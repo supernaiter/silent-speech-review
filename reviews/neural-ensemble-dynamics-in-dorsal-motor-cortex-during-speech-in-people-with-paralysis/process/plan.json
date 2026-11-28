@@ -1,0 +1,80 @@
+{
+ "target": "doi-10.7554-elife.46015",
+ "first_public": "2018-12",
+ "prior_cutoff": "2018-06",
+ "concurrent_window": "2018-06 to 2019-06",
+ "setting": "Decoder population: human studies that decode produced, attempted or imagined speech units (phonemes, vowels, syllables, words, speech activity or acoustic features) from intracranial recordings (ECoG, micro-ECoG, sEEG, depth or penetrating microelectrodes). Excluded: listening-only or perception decoding, reviews, encoding or mapping analyses without a decoder, non-speech BCIs, datasets. Versions of one study merged by title; one implant reported in several papers counts per paper but is named as one implant.",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "prompted overt repetition tasks (BrainGate2 research sessions)"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "no training-only signal; labels are the spoken class, relabelled by what was heard on the audio"
+  },
+  "M03": {
+   "class": "inherited",
+   "lineage": "per-participant, per-dataset supervised fit"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "overt speech by participants who can speak"
+  },
+  "M05": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "intracranial-speech-recording-site",
+     "inclusion_rule": "Setting above, first public before 2018-06 for the usual approach; design of interest: the cortical site and electrode type that the speech decoder reads: penetrating microelectrodes in dorsal (arm/hand, hand-knob) motor cortex versus ventral sensorimotor or premotor cortex, temporal or medial-frontal sites, or surface grids. Boundary: full-text site patterns count mentions (reference list removed); a dorsal grid electrode excluded from analysis does not count as a dorsal recording; surface microwire grids are not penetrating.",
+     "pattern": "published intracranial speech pattern (intracranial signal and speech unit in ledger text)",
+     "metric": "classification accuracy on a small closed set; within-participant site comparison"
+    }
+   ]
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "intracranial-speech-classifier-family",
+     "inclusion_rule": "Published table, appended. Population for this target: the 20 prior decoders of the setting (first public before 2018-06); design = classifier family and class-set size of the reported decoding (linear SVM / LDA / naive Bayes / nearest centroid or template / deep network; small closed set versus full phoneme inventory). Boundary: full-text design patterns are mention counts over the 13 prior decoders with full text.",
+     "metric": "single-trial classification accuracy, chance and class count stated"
+    }
+   ]
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "no language model or lexicon; closed task vocabulary"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "discrete class label"
+  },
+  "M09": {
+   "class": "not_applicable",
+   "lineage": "offline"
+  },
+  "M10": {
+   "class": "not_applicable",
+   "lineage": "offline"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "manual acoustic onsets and relabelling from the audio"
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "intracranial-speech-test-partition",
+     "inclusion_rule": "Published table, appended. Population for this target: the 20 prior decoders of the setting; design = how test data are separated from training data (leave-one-trial-out, k-fold, held-out block, session or day, held-out participant). Boundary: full-text partition patterns are mention counts over the 13 prior decoders with full text.",
+     "metric": "held-out unit of the reported accuracy"
+    }
+   ]
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "chronic research arrays, offline analysis"
+  }
+ }
+}
