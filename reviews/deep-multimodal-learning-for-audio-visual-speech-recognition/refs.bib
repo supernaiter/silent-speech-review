@@ -1,4 +1,4 @@
-% Entry order = reference numbers [1]-[14] in deep-multimodal-learning-for-audio-visual-speech-recognition.md. UTF-8.
+% Entry order = reference numbers [1]-[16] in deep-multimodal-learning-for-audio-visual-speech-recognition.md. UTF-8.
 
 @inproceedings{mroueh2015deep,
   author = {Mroueh, Youssef and Marcheret, Etienne and Goel, Vaibhava},
@@ -17,8 +17,9 @@
   title = {{Neural Architectures for Sensorfusion in Speechrecognition}},
   booktitle = {ESCA Workshop on Audio-Visual Speech Processing (AVSP 1997)},
   year = {1997},
+  pages = {57-60},
   url = {https://www.isca-archive.org/avsp_1997/krone97_avsp.html},
-  note = {Prior; deciding prior for M06 (hidden-layer fusion, two-step training) and M12 (25 nets per architecture).}
+  note = {Prior; hidden-layer fusion and two-step training (M06); one speaker, 25 nets per architecture (M12 context).}
 }
 
 @inproceedings{talle1999audiovisual,
@@ -27,18 +28,7 @@
   booktitle = {Auditory-Visual Speech Processing (AVSP 1999)},
   year = {1999},
   url = {https://www.isca-archive.org/avsp_1999/talle99_avsp.html},
-  note = {Prior; deciding prior for M06 (intermediate integration of hidden layers) and M12 (25 runs per architecture).}
-}
-
-@inproceedings{potamianos2000stream,
-  author = {Potamianos, Gerasimos and Neti, Chalapathy},
-  title = {{Stream confidence estimation for audio-visual speech recognition}},
-  booktitle = {6th International Conference on Spoken Language Processing (ICSLP 2000)},
-  year = {2000},
-  volume = {3},
-  pages = {746-749},
-  doi = {10.21437/ICSLP.2000-643},
-  note = {Prior; IBM ViaVoice-script AV database; phonetic classification with exponents on a held-out set; deciding prior for M12.}
+  note = {Prior; hidden-layer fusion and two-step training (M06); one speaker, 25 runs per architecture (M12 context).}
 }
 
 @inproceedings{potamianos2001large,
@@ -48,17 +38,7 @@
   year = {2001},
   pages = {1027-1030},
   doi = {10.21437/Eurospeech.2001-294},
-  note = {Prior; IBM ViaVoice AV database, 10,400-word vocabulary, speaker-independent split; deciding prior for M12.}
-}
-
-@inproceedings{potamianos2003audiovisual,
-  author = {Potamianos, Gerasimos and Neti, Chalapathy},
-  title = {{Audio-Visual Speech Recognition in Challenging Environments}},
-  booktitle = {8th European Conference on Speech Communication and Technology (Eurospeech 2003)},
-  year = {2003},
-  pages = {1293-1296},
-  doi = {10.21437/Eurospeech.2003-410},
-  note = {Prior; stream exponents on a held-out set by WER; deciding prior for M12.}
+  note = {Prior; decoded speaker-independent WER on 26 unseen subjects; best comparable prior for M12.}
 }
 
 @inproceedings{rouditchenko2024whisperflamingo,
@@ -72,16 +52,6 @@
   note = {Later; Table 3 tabulates clean and 0 dB babble LRS3 WER, audio-only and audio-visual, per model; state of the art for M06.}
 }
 
-@inproceedings{marcheret2004efficient,
-  author = {Marcheret, Etienne and Chu, Stephen M. and Goel, Vaibhava and Potamianos, Gerasimos},
-  title = {{Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition}},
-  booktitle = {Interspeech 2004},
-  year = {2004},
-  pages = {2297-2300},
-  doi = {10.21437/Interspeech.2004-680},
-  note = {Prior; two of the target authors; multi-stream HMM fusion.}
-}
-
 @inproceedings{duchnowski1994see,
   author = {Duchnowski, Paul and Meier, Uwe and Waibel, Alex},
   title = {{See me, hear me: integrating automatic speech recognition and lip-reading}},
@@ -90,25 +60,6 @@
   pages = {547-550},
   doi = {10.21437/ICSLP.1994-139},
   note = {Prior; MS-TDNN with separate streams up to a phoneme/viseme layer.}
-}
-
-@inproceedings{ngiam2011multimodal,
-  author = {Ngiam, Jiquan and Khosla, Aditya and Kim, Mingyu and Nam, Juhan and Lee, Honglak and Ng, Andrew Y.},
-  title = {{Multimodal Deep Learning}},
-  booktitle = {Proceedings of the 28th International Conference on Machine Learning (ICML 2011)},
-  year = {2011},
-  url = {https://ai.stanford.edu/~ang/papers/icml11-MultimodalDeepLearning.pdf},
-  note = {Prior; cited by the target; concatenation of separately learned audio and video features, clean and 0 dB CUAVE.}
-}
-
-@inproceedings{karpov2010viseme,
-  author = {Karpov, Alexey and Ronzhin, Andrey and Markov, Konstantin and Zelezny, Milos},
-  title = {{Viseme-Dependent Weight Optimization for CHMM-Based Audio-Visual Speech Recognition}},
-  booktitle = {Interspeech 2010},
-  year = {2010},
-  pages = {2678-2681},
-  doi = {10.21437/Interspeech.2010-710},
-  note = {Prior; class-specific (phoneme-viseme) stream weights, closest prior to a class-specific cross-modal term.}
 }
 
 @inproceedings{huang2013audiovisual,
@@ -121,16 +72,53 @@
   note = {Prior; DBN-based audio-visual recognition; not cited by the target.}
 }
 
-@inproceedings{stafylakis2017combining,
-  author = {Stafylakis, Themos and Tzimiropoulos, Georgios},
-  title = {{Combining Residual Networks with LSTMs for Lipreading}},
-  booktitle = {Interspeech 2017},
-  year = {2017},
-  pages = {3652-3656},
-  doi = {10.21437/Interspeech.2017-85},
-  eprint = {1703.04105},
-  archivePrefix = {arXiv},
+@inproceedings{ninomiya2015integration,
+  author = {Ninomiya, Hiroshi and Kitaoka, Norihide and Tamura, Satoshi and Iribe, Yurie and Takeda, Kazuya},
+  title = {{Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition}},
+  booktitle = {Interspeech 2015},
+  year = {2015},
+  pages = {563-567},
+  doi = {10.21437/Interspeech.2015-204},
   note = {Later; describes Huang and Kingsbury 2013.}
+}
+
+@inproceedings{liu2019exploiting,
+  author = {Liu, Shansong and Hu, Shoukang and Wang, Yi and Yu, Jianwei and Su, Rongfeng and Liu, Xunying and Meng, Helen},
+  title = {{Exploiting Visual Features Using Bayesian Gated Neural Networks for Disordered Speech Recognition}},
+  booktitle = {Interspeech 2019},
+  year = {2019},
+  pages = {4120-4124},
+  doi = {10.21437/Interspeech.2019-1536},
+  note = {Later; describes Huang and Kingsbury 2013.}
+}
+
+@inproceedings{ngiam2011multimodal,
+  author = {Ngiam, Jiquan and Khosla, Aditya and Kim, Mingyu and Nam, Juhan and Lee, Honglak and Ng, Andrew Y.},
+  title = {{Multimodal Deep Learning}},
+  booktitle = {Proceedings of the 28th International Conference on Machine Learning (ICML 2011)},
+  year = {2011},
+  url = {https://ai.stanford.edu/~ang/papers/icml11-MultimodalDeepLearning.pdf},
+  note = {Prior; cited by the target; concatenation of separately learned audio and video features, clean and 0 dB CUAVE.}
+}
+
+@inproceedings{miyajima2000audiovisual,
+  author = {Miyajima, Chiyomi and Tokuda, Keiichi and Kitamura, Tadashi},
+  title = {{Audio-Visual Speech Recognition Using MCE-Based HMMs and Model-Dependent Stream Weights}},
+  booktitle = {6th International Conference on Spoken Language Processing (ICSLP 2000)},
+  year = {2000},
+  pages = {1023-1026},
+  doi = {10.21437/ICSLP.2000-446},
+  note = {Prior; model-dependent stream weights; nearest prior to unit-dependent cross-modal weighting (M06).}
+}
+
+@inproceedings{karpov2010viseme,
+  author = {Karpov, Alexey and Ronzhin, Andrey and Markov, Konstantin and Zelezny, Milos},
+  title = {{Viseme-Dependent Weight Optimization for CHMM-Based Audio-Visual Speech Recognition}},
+  booktitle = {Interspeech 2010},
+  year = {2010},
+  pages = {2678-2681},
+  doi = {10.21437/Interspeech.2010-710},
+  note = {Prior; class-specific (phoneme-viseme) stream weights, closest prior to a class-specific cross-modal term.}
 }
 
 @inproceedings{haliassos2026usr2,
@@ -142,4 +130,35 @@
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2602.19316},
   note = {Later; protocol state of the art for M12 (three seeds).}
+}
+
+@inproceedings{potamianos2000stream,
+  author = {Potamianos, Gerasimos and Neti, Chalapathy},
+  title = {{Stream confidence estimation for audio-visual speech recognition}},
+  booktitle = {6th International Conference on Spoken Language Processing (ICSLP 2000)},
+  year = {2000},
+  volume = {3},
+  pages = {746-749},
+  doi = {10.21437/ICSLP.2000-643},
+  note = {Prior; IBM ViaVoice-script AV database; phonetic classification with exponents on a held-out set; deciding prior for M12.}
+}
+
+@inproceedings{potamianos2003audiovisual,
+  author = {Potamianos, Gerasimos and Neti, Chalapathy},
+  title = {{Audio-Visual Speech Recognition in Challenging Environments}},
+  booktitle = {8th European Conference on Speech Communication and Technology (Eurospeech 2003)},
+  year = {2003},
+  pages = {1293-1296},
+  doi = {10.21437/Eurospeech.2003-410},
+  note = {Prior; decoded WER, stream exponents set on held-out data (M12).}
+}
+
+@inproceedings{marcheret2004efficient,
+  author = {Marcheret, Etienne and Chu, Stephen M. and Goel, Vaibhava and Potamianos, Gerasimos},
+  title = {{Efficient Likelihood Computation in Multi-Stream HMM based Audio-Visual Speech Recognition}},
+  booktitle = {Interspeech 2004},
+  year = {2004},
+  pages = {2297-2300},
+  doi = {10.21437/Interspeech.2004-680},
+  note = {Prior; two of the target authors; multi-stream HMM fusion.}
 }
