@@ -208,6 +208,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders of speech-related or neural signals (any modality: EEG, intracranial, EMG, ultrasound, video) that update model weights or normalization state from unlabeled test data at use time (self-supervised test-time training, entropy minimization such as Tent, pseudo-label self-training, source-free adaptation). Boundary: training-only auxiliary losses are M02; supervised recalibration on labeled target data is excluded; flip or crop test-time augmentation without parameter updates is a pattern match only; citing-only mentions count as full-text hits; versions count once.
 - Used in: [NeuroTTT: Bridging Pretrain–Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](../../reviews/neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim/)
 
+## visual-speech-speaker-adaptation
+
+- Table: [`visual-speech-speaker-adaptation.csv`](visual-speech-speaker-adaptation.csv) (1526 slot-filled, 76 pattern match, usual design in 19, 3 read in full)
+- Inclusion rule: Lip-reading decoders in the filtered population, classified by how they adapt or normalise a visual recognizer to a speaker: model adaptation (MLLR, MAP), feature or speaker mean normalisation, fine-tuning on target-speaker data, speaker embeddings or adaptors (i-vectors, user-dependent padding, LHUC), adversarial speaker removal. Boundary: a study counts under every design its full text names, related-work mentions included (upper bound); acoustic-only adaptation without a visual stream is excluded; versions count once; dated against 2008-09.
+- Used in: [The challenge of multispeaker lip-reading](../../reviews/the-challenge-of-multispeaker-lip-reading/)
+
 ## word-concatenation-sentence-training-data
 
 - Table: [`word-concatenation-sentence-training-data.csv`](word-concatenation-sentence-training-data.csv) (1526 slot-filled, 54 pattern match, usual design in 17, 3 read in full)

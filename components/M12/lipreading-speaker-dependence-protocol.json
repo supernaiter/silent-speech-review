@@ -14053,6 +14053,64 @@
    "loc": "Sec. 4",
    "quote": "AV dataset contains speech data from 10 males and 266 words (216 ATR phonemically-balanced words and 50 other words) for each male.",
    "by": "lipreading-using-convolutional-neural-network"
+  },
+  {
+   "pid": "isca-meier97_avsp",
+   "role": "prior",
+   "loc": "Sec. 3; Tables 2-3",
+   "quote": "trained on 6 speakers and tested on 1 new speaker, this was",
+   "by": "the-challenge-of-multispeaker-lip-reading"
+  },
+  {
+   "pid": "isca-meier97_avsp",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "dependend results for these speakers are shown in table 2.",
+   "by": "the-challenge-of-multispeaker-lip-reading"
+  },
+  {
+   "pid": "isca-potamianos01-impaired",
+   "role": "prior",
+   "loc": "Abstract; Table 2",
+   "quote": "we adapt the parameters of a speaker-independent, audio-visual hidden Markov model, trained on a large database of hearing subjects",
+   "by": "the-challenge-of-multispeaker-lip-reading"
+  },
+  {
+   "pid": "bguir-2026-makarvsr",
+   "role": "sota",
+   "loc": "Abstract; Discussion",
+   "quote": "of the experiments, an average recognition accuracy of 14.3 % was achieved.",
+   "by": "the-challenge-of-multispeaker-lip-reading",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "End-to-End (Raw Image) 36.8 (2.9) 42.6",
+   "by": "the-challenge-of-multispeaker-lip-reading",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-luettin96_icslp",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "i.e. 11 subjects were used for training and the 12th subject for",
+   "by": "the-challenge-of-multispeaker-lip-reading"
+  },
+  {
+   "pid": "isca-vanegas98_icslp",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "In the method, one of 12 subjects was used for",
+   "by": "the-challenge-of-multispeaker-lip-reading"
+  },
+  {
+   "pid": "avsp99-movellan99_avsp",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "11 subjects, leaving a subject out for generalization testing",
+   "by": "the-challenge-of-multispeaker-lip-reading"
   }
  ],
  "known_item_recall": {
@@ -14334,7 +14392,9 @@
    "isca-lan10_avsp",
    "isca-miyajima00_icslp",
    "isca-yoshida10_avsp",
-   "w2076462394-ngiamavsr"
+   "w2076462394-ngiamavsr",
+   "isca-meier97_avsp",
+   "isca-potamianos01-impaired"
   ],
   "unread": 1359,
   "confirmed_unique": 0,
@@ -14342,7 +14402,8 @@
  },
  "used_by": [
   "lipreading-using-convolutional-neural-network",
-  "lipreading-with-long-short-term-memory"
+  "lipreading-with-long-short-term-memory",
+  "the-challenge-of-multispeaker-lip-reading"
  ],
  "dated_pattern_counts_lipreading-using-convolutional-neural-network": {
   "cutoffs": "first public relative to the target (2014-09): prior before 2014-03, [concurrent] 2014-03 to 2015-03, [later] after 2015-03; month from the arXiv id, ICASSP May, ISCA venues September, checked overrides for five journal or conference items, else year (2014 and 2015 without a month: date unresolved)",
@@ -14592,6 +14653,236 @@
   "pid": "arxiv-1904.01954",
   "year": 2019,
   "metric": "AVLetters2 26-letter visual-only classification accuracy, speaker-independent five-fold protocol of Cox et al. 2008, mean (SD) over ten runs, end-to-end raw-image model; Cox et al. AAM+HMM listed at 8.3%",
+  "value": "36.8 (SD 2.9)",
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "dated_pattern_counts_the-challenge-of-multispeaker-lip-reading": {
+  "cutoffs": "first public relative to the target (2008-09, AVSP 2008): prior before 2008-03, [concurrent] 2008-03 to 2009-03, [later] after 2009-03; month from the arXiv id, ISCA venues September, checked journal and book months for six 2008-2009 items, else year",
+  "population": "one filtered lip-reading decoder population: optical-camera input and lip reading, VSR or AVSR named in the ledger text or the title (index titles filled from wiki manifests), plus 22 decoders found by a full-text recall check of pre-2010 folders (e.g. isca-cox97_avsp, isca-patterson01_avsp, isca-potamianos97_avsp, isca-vanegas98_icslp); versions merged by ledger key and by non-empty normalised real title (untitled rows never merged); non-decoders removed by a checked list (perception, neuroimaging, education, speaker identification or verification, synthesis and talking heads, tracking, VAD, corpora, enhancement, separation, toolboxes, surveys) and by a recognizer-term filter, prior and [concurrent] lists hand-checked; ligatures normalised before matching; target excluded; 79 prior, 10 [concurrent], 808 [later] (later list not hand-checked)",
+  "design_regex": {
+   "speaker_independent": "speaker[- ]independen|unseen speakers?|held[- ]out speakers?|leave[- ]one[- ](speaker|subject|talker)[- ]out|leaving (a|one|the) (different )?(speaker|subject|talker) out|speakers? (were |are )?not (seen|included|used) (in|during) training|test speakers? (were|are) (not|disjoint)|tested on (1|one|a) new speaker|round[- ]rob+in",
+   "speaker_dependent": "speaker[- ]dependen|same speakers?|seen speakers?",
+   "multi_speaker": "multi[- ]?speaker|multiple speakers|closed[- ]speaker",
+   "variability_or_significance": "standard deviation|standard error|confidence interval|significan(t|ce) (test|level)|statistically significant|p\\s?[<=]\\s?0?\\.\\d|t-test|wilcoxon|\\bANOVA\\b",
+   "cross_validation_or_jackknife": "cross[- ]validat|jack-?knife|leave[- ]one[- ]out|round[- ]rob+in"
+  },
+  "false_hits_removed": {},
+  "counts": {
+   "prior": {
+    "population": 79,
+    "speaker_independent": 32,
+    "speaker_dependent": 18,
+    "multi_speaker": 15,
+    "variability_or_significance": 16,
+    "cross_validation_or_jackknife": 13
+   },
+   "concurrent": {
+    "population": 10,
+    "speaker_independent": 6,
+    "speaker_dependent": 2,
+    "multi_speaker": 2,
+    "variability_or_significance": 3,
+    "cross_validation_or_jackknife": 3
+   },
+   "later": {
+    "population": 808,
+    "speaker_independent": 271,
+    "speaker_dependent": 212,
+    "multi_speaker": 182,
+    "variability_or_significance": 305,
+    "cross_validation_or_jackknife": 88
+   },
+   "unresolved": {
+    "population": 0,
+    "speaker_independent": 0,
+    "speaker_dependent": 0,
+    "multi_speaker": 0,
+    "variability_or_significance": 0,
+    "cross_validation_or_jackknife": 0
+   }
+  },
+  "prior_pids": {
+   "speaker_independent": [
+    "avsp-nakadai03-humanoidavsr",
+    "avsp99-movellan99_avsp",
+    "isca-baldwin99_avsp",
+    "isca-dean07-fhmm",
+    "isca-dean07-mshmm",
+    "isca-duchnowski94_icslp",
+    "isca-gan07-af",
+    "isca-heckmann03_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-lee01b_eurospeech",
+    "isca-lucey05_avsp",
+    "isca-lucey05b_avsp",
+    "isca-luettin96_icslp",
+    "isca-martinez04_interspeech",
+    "isca-meier97_avsp",
+    "isca-miyajima00_icslp",
+    "isca-potamianos01-impaired",
+    "isca-potamianos01_eurospeech",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-potamianos97_avsp",
+    "isca-scanlon03_avsp",
+    "isca-seymour05_postfusion",
+    "isca-seymour07-mwsp",
+    "isca-shao06_interspeech",
+    "isca-shdaifat05_interspeech",
+    "isca-vanegas98_icslp",
+    "isca-wiggers02_icslp",
+    "isca-wu07d-2dpca",
+    "isca-yoshinaga03_avsp",
+    "w1502046690-nitech"
+   ],
+   "speaker_dependent": [
+    "avsp-nakadai03-humanoidavsr",
+    "isca-andreobrecht97_avsp",
+    "isca-barker07-avsfd",
+    "isca-daubias02_icslp",
+    "isca-gan07-af",
+    "isca-gao00c_icslp",
+    "isca-gurbuz01_eurospeech",
+    "isca-lucey05_avsp",
+    "isca-martinez04_interspeech",
+    "isca-meier97_avsp",
+    "isca-patterson01-noisefusion",
+    "isca-potamianos01-impaired",
+    "isca-rogozan97_avsp",
+    "isca-seymour05_postfusion",
+    "isca-seymour07-mwsp",
+    "isca-shdaifat05_interspeech",
+    "isca-watanabe90_icslp",
+    "oa-W2257285929"
+   ],
+   "multi_speaker": [
+    "isca-barker07-avsfd",
+    "isca-duchnowski94_icslp",
+    "isca-huang03_avsp",
+    "isca-lucey07-multipose",
+    "isca-lucey07-pose",
+    "isca-meier97_avsp",
+    "isca-potamianos01-impaired",
+    "isca-potamianos01_eurospeech",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-potamianos05-sym",
+    "isca-scanlon04-interspeech",
+    "isca-shdaifat01_eurospeech",
+    "oa-W1607796654",
+    "oa-W2257285929"
+   ],
+   "variability_or_significance": [
+    "isca-barker07-avsfd",
+    "isca-chaloupka04-interspeech",
+    "isca-dean07-mshmm",
+    "isca-gao00c_icslp",
+    "isca-hueber07-uscont",
+    "isca-lucey01_eurospeech",
+    "isca-lucey05_avsp",
+    "isca-martinez04_interspeech",
+    "isca-matthews98_avsp",
+    "isca-potamianos05-sym",
+    "isca-scanlon03_avsp",
+    "isca-seymour05_postfusion",
+    "isca-shdaifat03_avsp",
+    "oa-W2257285929",
+    "oa-W3099202502",
+    "openaccess_avsp_talle99"
+   ],
+   "cross_validation_or_jackknife": [
+    "avsp99-movellan99_avsp",
+    "isca-daubias02_icslp",
+    "isca-duchnowski94_icslp",
+    "isca-hueber07-uscont",
+    "isca-luettin96_icslp",
+    "isca-meier97_avsp",
+    "isca-miyajima00_icslp",
+    "isca-scanlon03_avsp",
+    "isca-vogt97_avsp",
+    "isca-yoshinaga03_avsp",
+    "oa-W2257285929",
+    "openaccess_avsp_talle99",
+    "w1502046690-nitech"
+   ]
+  },
+  "concurrent_pids": {
+   "speaker_independent": [
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.5772-6364",
+    "isca-chetty08-avfusion",
+    "isca-gocke08_avsp",
+    "isca-lucey08-poseinv",
+    "isca-lucey08_avsp"
+   ],
+   "speaker_dependent": [
+    "doi-10.1109-tasl.2008.2011515",
+    "isca-hueber08b-usphone"
+   ],
+   "multi_speaker": [
+    "isca-hueber08_interspeech",
+    "isca-lucey08_avsp"
+   ],
+   "variability_or_significance": [
+    "doi-10.5772-6364",
+    "isca-hueber08_interspeech",
+    "isca-hueber08b-usphone"
+   ],
+   "cross_validation_or_jackknife": [
+    "doi-10.5281-zenodo.38970",
+    "isca-hueber08_interspeech",
+    "isca-hueber08b-usphone"
+   ]
+  },
+  "note": "full-text pattern matches with reference lists removed; related-work mentions included (upper bounds); mention counts over the stated population"
+ },
+ "inclusion_rule_the-challenge-of-multispeaker-lip-reading": "The same filtered lip-reading decoder population, classified by the evaluation partition its full text names: speaker-independent (held-out or new speakers, leave-one-speaker-out or round robin), speaker-dependent (same or seen speakers), multi-speaker (test speakers in training), cross-validation, and whether a standard deviation, standard error, interval or significance test is reported. Boundary: a study counts under every partition its text names, related-work mentions included (upper bound); versions count once; dated against 2008-09; prior studies naming both speaker-independent and speaker-dependent tests read by hand for a measured comparison on the same data.",
+ "usual_approach_the-challenge-of-multispeaker-lip-reading": {
+  "design": "speaker-independent test named (mention count)",
+  "n": 32,
+  "tier": "pattern match",
+  "population_unique": 79,
+  "pids": [
+   "isca-luettin96_icslp",
+   "isca-vanegas98_icslp",
+   "avsp99-movellan99_avsp",
+   "isca-meier97_avsp",
+   "isca-potamianos01-impaired"
+  ],
+  "note": "Dated against 2008-09 over 79 prior lip-reading decoders (mention counts, upper bounds): speaker-independent named 32 (the pattern includes \"leaving a subject out\", which matches avsp99-movellan99_avsp), speaker-dependent 18, multi-speaker 15, cross-validation or round robin 13, standard deviation, standard error, interval or significance 16. Both speaker-independent and speaker-dependent named: 9; hand check: 2 measure visual-only accuracy on held-out speakers next to within-speaker or adapted models (isca-meier97_avsp, SD and 7-speaker round robin; isca-potamianos01-impaired, speaker-independent HMMs unadapted and adapted to an unseen subject); the other 7 are acoustic-model, intro or related-work mentions or one partition only. [Concurrent] 10: speaker-independent 6. [Later] 808: speaker-independent 271, speaker-dependent 212, multi-speaker 182. The target itself calls multi-speaker testing widely adopted (Sec. 3). Read held-out-speaker visual-only priors on Tulips1 (12 subjects, 4 digits): isca-luettin96_icslp, isca-vanegas98_icslp, avsp99-movellan99_avsp."
+ },
+ "hand_check_the-challenge-of-multispeaker-lip-reading": {
+  "both_si_and_sd_named_prior": [
+   "avsp-nakadai03-humanoidavsr",
+   "isca-gan07-af",
+   "isca-lucey05_avsp",
+   "isca-martinez04_interspeech",
+   "isca-meier97_avsp",
+   "isca-potamianos01-impaired",
+   "isca-seymour05_postfusion",
+   "isca-seymour07-mwsp",
+   "isca-shdaifat05_interspeech"
+  ],
+  "measured_visual_only_held_out_with_within_speaker_or_adapted": [
+   "isca-meier97_avsp",
+   "isca-potamianos01-impaired"
+  ],
+  "others": "nakadai03 acoustic models only; gan07 introduction; lucey05 test speakers seen in training (non-adapted against MLLR); martinez04 and shdaifat05 speaker-dependent with related-work mention; seymour05 speaker-dependent only; seymour07 speaker-independent only",
+  "held_out_speaker_visual_only_prior_tests_read": [
+   "isca-luettin96_icslp",
+   "isca-vanegas98_icslp",
+   "avsp99-movellan99_avsp",
+   "isca-meier97_avsp",
+   "isca-potamianos01-impaired"
+  ]
+ },
+ "state_of_the_art_the-challenge-of-multispeaker-lip-reading": {
+  "pid": "arxiv-1904.01954",
+  "year": 2019,
+  "metric": "AVLetters2 26-letter visual-only accuracy, the target's five-fold speaker-held-out protocol, end-to-end raw-image model, mean (SD) over ten runs, no external data; lists the target's AAM+HMM at 8.3%",
   "value": "36.8 (SD 2.9)",
   "unit": "%",
   "timing": "later",
