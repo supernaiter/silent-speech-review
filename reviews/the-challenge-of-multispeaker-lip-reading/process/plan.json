@@ -1,0 +1,75 @@
+{
+ "target": "isca-cox08_avsp",
+ "first_public": "2008-09",
+ "population": "one filtered lip-reading decoder population dated against 2008-09 (79 prior, 10 [concurrent], 808 [later])",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "read isolated alphabet letters (AVletters, Matthews et al. 2002)"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "hand-labelled AAM landmarks (Matthews et al. 2002; Cootes et al. 2001)"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "visual-speech-speaker-adaptation",
+     "inclusion_rule": "Lip-reading decoders in the filtered population, classified by how they adapt or normalise a visual recognizer to a speaker: model adaptation (MLLR, MAP), feature or speaker mean normalisation, fine-tuning on target-speaker data, speaker embeddings or adaptors (i-vectors, user-dependent padding, LHUC), adversarial speaker removal. Boundary: a study counts under every design its full text names, related-work mentions included (upper bound); acoustic-only adaptation without a visual stream is excluded; versions count once; dated against 2008-09.",
+     "metric": "visual-only accuracy or WER on unseen speakers before and after adaptation"
+    }
+   ]
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "manually segmented isolated words, offline"
+  },
+  "M05": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "visual-speech-roi-selection",
+     "reuse": "components/M05/visual-speech-roi-selection.json",
+     "inclusion_rule": "The same filtered lip-reading decoder population, classified by the facial region the full text names (mouth or lip RoI, lower face with jaw or cheeks, whole face) and by capture resolution named (high definition or 1920x1080 against standard-definition frame sizes). Boundary: full-face recording followed by a mouth crop counts as mouth RoI after hand check; mentions included (upper bound); dated against 2008-09.",
+     "metric": "visual-only accuracy, face against mouth input"
+    }
+   ]
+  },
+  "M06": {
+   "class": "inherited",
+   "lineage": "AAM and sieve features with HTK word HMMs (Matthews et al. 2002)"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "closed 26-letter vocabulary, no LM"
+  },
+  "M08": {
+   "class": "inherited"
+  },
+  "M09": {
+   "class": "inherited"
+  },
+  "M10": {
+   "class": "inherited"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "prompt labels of read letters"
+  },
+  "M12": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "lipreading-speaker-dependence-protocol",
+     "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+     "inclusion_rule": "The same filtered lip-reading decoder population, classified by the evaluation partition its full text names: speaker-independent (held-out or new speakers, leave-one-speaker-out or round robin), speaker-dependent (same or seen speakers), multi-speaker (test speakers in training), cross-validation, and whether a standard deviation, standard error, interval or significance test is reported. Boundary: a study counts under every partition its text names, related-work mentions included (upper bound); versions count once; dated against 2008-09; prior studies naming both speaker-independent and speaker-dependent tests read by hand for a measured comparison on the same data.",
+     "metric": "visual-only accuracy under held-out speakers (AVLetters2 five-fold protocol)"
+    }
+   ]
+  },
+  "M13": {
+   "class": "inherited"
+  }
+ }
+}
