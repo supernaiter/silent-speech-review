@@ -1,0 +1,1414 @@
+{
+ "topic": "visual-speech-speaker-adaptation",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*optical_camera)(?=.*(lip[- ]?read|visual speech|\\bvsr\\b|\\bavsr\\b|speech[- ]?read))(?=.*(speaker[- ]adapt|MLLR|maximum likelihood linear regression|MAP adapt|speaker normali|user[- ]dependent|speaker[- ]specific (fine|adapt)|adapt\\w* to (unseen|new|target|test) (speaker|user)s?|unseen speaker|target speaker))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Lip-reading decoders in the filtered population, classified by how they adapt or normalise a visual recognizer to a speaker: model adaptation (MLLR, MAP), feature or speaker mean normalisation, fine-tuning on target-speaker data, speaker embeddings or adaptors (i-vectors, user-dependent padding, LHUC), adversarial speaker removal. Boundary: a study counts under every design its full text names, related-work mentions included (upper bound); acoustic-only adaptation without a visual stream is excluded; versions count once; dated against 2008-09.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 93,
+  "string_match_unique": 76,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2204.01726",
+     "doi-10.1109-taslp.2018.2835719",
+     "isca-wang11k_interspeech",
+     "arxiv-2606.09667"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21203-rs.3.rs-11207165-v1",
+     "arxiv-2501.01518",
+     "isca-kandala19_interspeech",
+     "isca-tao14_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2508.07233",
+     "doi-10.1038-s41597-025-06193-0",
+     "isca-khan13_interspeech",
+     "arxiv-2607.08112"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization={'optimizer': 'adam'",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2309.10455",
+     "arxiv-2607.08112"
+    ]
+   },
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-wang11k_interspeech",
+     "arxiv-2606.09667"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=adapt to unseen target speaker using unlabeled target data only",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1708.01565"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=cd-unit posterior (phn or vis) -> hybrid dnn-hmm or gmm+sat-hmm",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1805.02924"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=recognition pretrain + joint sep+rec fine-tune; ctc or ctc+a*si-snr",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2005.08571"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=adamw lr0.001 bs112(grid)/220(lrw-id); adapt only padding lr0.01; 5-fold mean",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2208.04498"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=adam lr0.0003, -50% if no improvement 4 epochs; ctc replaced by seq2seq on cmlr",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2302.02141"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "speaker_embedding_or_adaptor",
+    "n": 23,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2602.01908",
+     "arxiv-2508.07233",
+     "isca-wu25h-lingconstraints",
+     "arxiv-2309.17189",
+     "isca-borsdorf24-wtimit2mix"
+    ]
+   },
+   {
+    "design": "mllr_or_map",
+    "n": 17,
+    "tier": "pattern match",
+    "pids": [
+     "isca-kandala19-vivectors",
+     "isca-sari18-avicar",
+     "isca-abdelaziz17_turboavsr",
+     "isca-schabus13_avsp",
+     "isca-schabus12_interspeech"
+    ]
+   },
+   {
+    "design": "feature_normalisation",
+    "n": 11,
+    "tier": "pattern match",
+    "pids": [
+     "ecva-kim22-udp",
+     "doi-10.1109-taslp.2018.2835719",
+     "isca-sari18-avicar",
+     "isca-schabus13_avsp",
+     "isca-schabus12_interspeech"
+    ]
+   },
+   {
+    "design": "adversarial_speaker_removal",
+    "n": 7,
+    "tier": "pattern match",
+    "pids": [
+     "isca-wand17_dalip",
+     "arxiv-1708.01565",
+     "arxiv-2208.04498",
+     "arxiv-2310.05058",
+     "arxiv-2403.16071"
+    ]
+   },
+   {
+    "design": "fine_tuning_on_target_speaker",
+    "n": 4,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1145-3544548.3581465",
+     "arxiv-2302.08102",
+     "arxiv-2409.00986",
+     "arxiv-2502.05758"
+    ]
+   }
+  ],
+  "metric_pattern": "acc|WER|word error|error",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "WER at −5 dB babble (whisper-ft)",
+   "value": 137.05,
+   "unit": "percent",
+   "raw": "137.05% at −5 dB babble noise",
+   "pid": "arxiv-2607.08112",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "unadapted AV WER, LVCSR (insertion-driven >100%)",
+   "value": 106.0,
+   "unit": "percent_wer",
+   "raw": "106.0%",
+   "pid": "isca-potamianos01_avsp",
+   "year": 2001,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "mixed WER -15..-5dB speech",
+   "value": 102.4,
+   "unit": null,
+   "raw": "102.4",
+   "pid": "arxiv-2309.08030",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "face-ID accuracy",
+   "value": 99.0,
+   "unit": "%",
+   "raw": "eigenfaces+SVM face recognition ~99% accuracy on 20 speakers",
+   "pid": "doi-10.3390-app13116521",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "impl lipnet acc",
+   "value": 95.2,
+   "unit": "acc",
+   "raw": "95.2",
+   "pid": "arxiv-2302.02141",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "%WER",
+   "value": 94.1,
+   "unit": "percent",
+   "raw": "94.1",
+   "pid": "arxiv-2606.09667",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t4 5m s7",
+   "value": 92.05,
+   "unit": "acc",
+   "raw": "92.05",
+   "pid": "arxiv-2208.04498",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t7 baseline s7",
+   "value": 91.95,
+   "unit": "acc",
+   "raw": "91.95",
+   "pid": "arxiv-2302.08102",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Acc",
+   "value": 91.69,
+   "unit": "percent",
+   "raw": "0.9169",
+   "pid": "arxiv-2508.07233",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRW-ID ACC% (5-min adapt)",
+   "value": 90.45,
+   "unit": "percent",
+   "raw": "",
+   "pid": "bmvc23-separable-vsr",
+   "year": 2023,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1708.01565",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtrainingwandschmidhube",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training (Wand & Schmidhuber)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1708.01565 | title=Improving Speaker-Independent Lipreading with Domain-Adversarial Training (Wand & Schm"
+  },
+  {
+   "pid": "arxiv-1711.08789",
+   "key": "t:visualspeechenhancement",
+   "title": "Visual Speech Enhancement",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1711.08789 | title=Visual Speech Enhancement | Study.research_objective=Ephrat/Mosseri/Lang/Halperin/T. W"
+  },
+  {
+   "pid": "arxiv-1805.02924",
+   "key": "t:comparingphonemesandvisemeswithdnnbasedlipreading",
+   "title": "Comparing phonemes and visemes with DNN-based lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1805.02924 | title=Comparing phonemes and visemes with DNN-based lipreading | Study.research_objective=Th"
+  },
+  {
+   "pid": "arxiv-2005.08571",
+   "key": "t:audiovisualmultichannelrecognitionofoverlappedspeech",
+   "title": "Audio-visual Multi-channel Recognition of Overlapped Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2005.08571 | title=Audio-visual Multi-channel Recognition of Overlapped Speech | Study.research_objective"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "key": "t:liptospeechsynthesiswithvisualcontextattentionalgan",
+   "title": "Lip to Speech Synthesis with Visual Context Attentional GAN",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2204.01726 | title=Lip to Speech Synthesis with Visual Context Attentional GAN | authors=Minsu Kim, Joann"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "key": "t:speakeradaptivelipreadingwithuserdependentpadding",
+   "title": "Speaker-adaptive Lip Reading with User-dependent Padding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2208.04498 | title=Speaker-adaptive Lip Reading with User-dependent Padding | Study.research_objective=us"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "key": "t:lipformerlearningtolipreadunseenspeakersbasedonvisuallandmarktransformers",
+   "title": "LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2302.02141 | title=LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers |"
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "key": "t:prompttuningofdeepneuralnetworksforspeakeradaptivevisualspeechrecognition",
+   "title": "Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2302.08102 | title=Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition |"
+  },
+  {
+   "pid": "arxiv-2303.07005",
+   "key": "t:realtimeaudiovisualendtoendspeechenhancement",
+   "title": "Real-Time Audio-Visual End-to-End Speech Enhancement",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2303.07005 | title=Real-Time Audio-Visual End-to-End Speech Enhancement | authors=Zhu Z, Yang H, Tang M,"
+  },
+  {
+   "pid": "arxiv-2306.06495",
+   "key": "t:audiovisualspeechenhancementwithselectiveoffscreenspeechextraction",
+   "title": "Audio-Visual Speech Enhancement With Selective Off-Screen Speech Extraction",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2306.06495 | title=Audio-Visual Speech Enhancement With Selective Off-Screen Speech Extraction | authors="
+  },
+  {
+   "pid": "arxiv-2308.08143",
+   "key": "t:iianetanintraandintermodalityattentionnetworkforaudiovisualspeechseparation",
+   "title": "IIANet: An Intra- and Inter-Modality Attention Network for Audio-Visual Speech Separation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2308.08143 | title=IIANet: An Intra- and Inter-Modality Attention Network for Audio-Visual Speech Separat"
+  },
+  {
+   "pid": "arxiv-2309.08030",
+   "key": "t:av2wavdiffusionbasedresynthesisfromcontinuousselfsupervisedfeaturesforaudiovisua",
+   "title": "AV2Wav: Diffusion-Based Re-synthesis from Continuous Self-supervised Features for Audio-Visual Speech Enhancement",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2309.08030 | title=AV2Wav: Diffusion-Based Re-synthesis from Continuous Self-supervised Features for Audi"
+  },
+  {
+   "pid": "arxiv-2309.10455",
+   "key": "t:incorporatingultrasoundtongueimagesforaudiovisualspeechenhancement",
+   "title": "Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2309.10455 | title=Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement | authors=R"
+  },
+  {
+   "pid": "arxiv-2309.11059",
+   "key": "t:deepcomplexunetwithconformerforaudiovisualspeechenhancement",
+   "title": "Deep Complex U-Net with Conformer for Audio-Visual Speech Enhancement",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2309.11059 | title=Deep Complex U-Net with Conformer for Audio-Visual Speech Enhancement | authors=Ahmed"
+  },
+  {
+   "pid": "arxiv-2309.17189",
+   "key": "t:rtfsnetrecurrenttimefrequencymodellingforefficientaudiovisualspeechseparation",
+   "title": "RTFS-Net: Recurrent Time-Frequency Modelling for Efficient Audio-Visual Speech Separation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2309.17189 | title=RTFS-Net: Recurrent Time-Frequency Modelling for Efficient Audio-Visual Speech Separat"
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "key": "t:learningseparablehiddenunitcontributionsforspeakeradaptivelipreading",
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2310.05058 | title=Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading | Study."
+  },
+  {
+   "pid": "arxiv-2310.19581",
+   "key": "t:seeingthroughtheconversationaudiovisualspeechseparationbasedondiffusionmodel",
+   "title": "Seeing Through the Conversation: Audio-Visual Speech Separation based on Diffusion Model",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2310.19581 | title=Seeing Through the Conversation: Audio-Visual Speech Separation based on Diffusion Mod"
+  },
+  {
+   "pid": "arxiv-2310.19644",
+   "key": "t:scenarioawareaudiovisualtfgridnetfortargetspeechextraction",
+   "title": "Scenario-Aware Audio-Visual TF-GridNet for Target Speech Extraction",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2310.19644 | title=Scenario-Aware Audio-Visual TF-GridNet for Target Speech Extraction | authors=Pan Z, W"
+  },
+  {
+   "pid": "arxiv-2311.12480",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2311.12480 | title=Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish | Study.re"
+  },
+  {
+   "pid": "arxiv-2403.16071",
+   "key": "t:landmarkguidedcrossspeakerlipreadingwithmutualinformationregularization",
+   "title": "Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2403.16071 | title=Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization | aut"
+  },
+  {
+   "pid": "arxiv-2409.00986",
+   "key": "t:personalizedlipreadingadaptingtoyouruniquelipmovementswithvisionandlanguage",
+   "title": "Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2409.00986 | title=Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Langua"
+  },
+  {
+   "pid": "arxiv-2501.01518",
+   "key": "t:readingtolistenatthecocktailpartymultimodalspeechseparation",
+   "title": "Reading to Listen at the Cocktail Party: Multi-Modal Speech Separation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.01518 | title=Reading to Listen at the Cocktail Party: Multi-Modal Speech Separation | authors=Akam"
+  },
+  {
+   "pid": "arxiv-2502.05758",
+   "key": "t:targetspeakerlipreadingbyaudiovisualselfdistillationpretrainingandspeakeradaptat",
+   "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2502.05758 | title=Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Ad"
+  },
+  {
+   "pid": "arxiv-2504.15792",
+   "key": "t:developmentandevaluationofadeeplearningalgorithmforgermanwordrecognitionfromlipm",
+   "title": "Development and evaluation of a deep learning algorithm for German word recognition from lip movements",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2504.15792 | title=Development and evaluation of a deep learning algorithm for German word recognition fr"
+  },
+  {
+   "pid": "arxiv-2505.22024",
+   "key": "t:resoundspeechreconstructionfromsilentvideosviaacousticsemanticdecomposedmodeling",
+   "title": "RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2505.22024 | title=RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Mod"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "key": "t:learningspeakerinvariantvisualfeaturesforlipreading",
+   "title": "Learning Speaker-Invariant Visual Features for Lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2506.07572 | title=Learning Speaker-Invariant Visual Features for Lipreading | Study.research_objective=S"
+  },
+  {
+   "pid": "arxiv-2508.07233",
+   "key": "t:landmarkguidedvisualfeatureextractorforvisualspeechrecognitionwithlimitedresourc",
+   "title": "Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2508.07233 | paper_version=2508.07233v1 | title=Landmark Guided Visual Feature Extractor for Visual Speec"
+  },
+  {
+   "pid": "arxiv-2508.13624",
+   "key": "t:leveragingmambawithfullfacevisionforaudiovisualspeechenhancement",
+   "title": "Leveraging Mamba with Full-Face Vision for Audio-Visual Speech Enhancement",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2508.13624 | doi=10.48550/arxiv.2508.13624 | title=Leveraging Mamba with Full-Face Vision for Audio-Visua"
+  },
+  {
+   "pid": "arxiv-2602.01908",
+   "key": "t:lipsodyliptospeechsynthesiswithenhancedprosodyconsistency",
+   "title": "LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2602.01908 | title=LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency | authors=Jaejun Le"
+  },
+  {
+   "pid": "arxiv-2603-21808-mandarin",
+   "key": "t:cascadefreemandarinvisualspeechrecognitionviasemanticguidedcrossrepresentational",
+   "title": "Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment | authors=Yang,"
+  },
+  {
+   "pid": "arxiv-2603.13952",
+   "key": "t:llmguidedreinforcementlearningforaudiovisualspeechenhancement",
+   "title": "LLM-Guided Reinforcement Learning for Audio-Visual Speech Enhancement",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.13952 | doi=10.48550/arxiv.2603.13952 | title=LLM-Guided Reinforcement Learning for Audio-Visual Spe"
+  },
+  {
+   "pid": "arxiv-2606.09667",
+   "key": "t:crossmodalmaskingforrobustsilentspeechsynthesisusingsemgandlipreading",
+   "title": "Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2606.09667 | paper_version=2606.09667v1 | source_url=https://arxiv.org/pdf/2606.09667v1 | title=Cross-Mod"
+  },
+  {
+   "pid": "arxiv-2607-08112-vsro200",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "title": "VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness | author"
+  },
+  {
+   "pid": "arxiv-2607.08112",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "title": "VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2607.08112v1 | source_url=https://arxiv.org/pdf/2607.08112v1 | title=VSRo-200: A Romanian Visual Speech Re"
+  },
+  {
+   "pid": "arxiv-2608.08510-mcorec",
+   "key": "t:fromspeechtointeractionanalyzingmultimodalsystemsincocktailpartyscenarios",
+   "title": "From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scenarios",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.08510-mcorec | title=From Speech to Interaction: Analyzing Multimodal Systems in Cocktail-Party Scen"
+  },
+  {
+   "pid": "bmvc23-separable-vsr",
+   "key": "t:learningseparablehiddenunitcontributionsforspeakeradaptivelipreading",
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading | authors=Luo S, Yang S, Shan S, Che"
+  },
+  {
+   "pid": "cvf23-choi_diffv2s",
+   "key": "t:diffv2sdiffusionbasedvideotospeechsynthesiswithvisionguidedspeakerembedding",
+   "title": "DiffV2S: Diffusion-based Video-to-Speech Synthesis with Vision-guided Speaker Embedding",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf23-choi_diffv2s | title=DiffV2S: Diffusion-based Video-to-Speech Synthesis with Vision-guided Speaker Embedd"
+  },
+  {
+   "pid": "doi-10.1007-s00106-021-01143-9",
+   "key": "t:developmentandevaluationofadeeplearningalgorithmforgermanwordrecognitionfromlipm",
+   "title": "Development and evaluation of a deep learning algorithm for German word recognition from lip movements",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1007/s00106-021-01143-9 | title=Development and evaluation of a deep learning algorithm for German word reco"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-06193-0",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.1038/s41597-025-06193-0 | title=A Kazakh language Dataset of Lip Movements for Command Recognition | aut"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2018.2835719",
+   "key": "t:usingvisualspeechinformationinmaskingmethodsforaudiospeakerseparation",
+   "title": "Using Visual Speech Information in Masking Methods for Audio Speaker Separation",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1109-taslp.2018.2835719 | title=Using Visual Speech Information in Masking Methods for Audio Speaker Sep"
+  },
+  {
+   "pid": "doi-10.1109-tcsvt.2023.3282224",
+   "key": "t:lipformerlearningtolipreadunseenspeakersbasedonvisuallandmarktransformers",
+   "title": "LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers | authors=Feng Xue; Yu Li; De"
+  },
+  {
+   "pid": "doi-10.1145-3544548.3581465",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LipLearner: Customizable Silent Speech Interactions on Mobile Devices | authors=Zixiong Su; Shitao Fang; Yuta Ito;"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165-v1",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-11207165/v1 | title=The First Character-Level Visual Speech Recognition for Bangla: Task, Prot"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165.v1",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.21203/rs.3.rs-11207165/v1 | title=The First Character-Level Visual Speech Recognition for Bangla: Task,"
+  },
+  {
+   "pid": "doi-10.3126-joeis.v4i1.81574",
+   "key": "t:lipreadingusingconvolutionalneuralnetworks",
+   "title": "Lip Reading Using Convolutional Neural Networks",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3126-joeis.v4i1.81574 | title=Lip Reading Using Convolutional Neural Networks | authors=Chirag Khatiwada"
+  },
+  {
+   "pid": "doi-10.3390-app13116521",
+   "key": "p:doi-10.3390-app13116521",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Applied Sciences 13(11):6521 | needs_manual_check=Table 2/3 per-cell values extracted from figure-region text; CI"
+  },
+  {
+   "pid": "ecva-kim22-udp",
+   "key": "t:speakeradaptivelipreadingwithuserdependentpadding",
+   "title": "Speaker-adaptive Lip Reading with User-dependent Padding",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speaker-adaptive Lip Reading with User-dependent Padding | authors=Kim, Kim, Ro | Study.research_objective=Speaker"
+  },
+  {
+   "pid": "ib22-vsr-sat",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=ib22-vsr-sat | title=Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish | authors=Davi"
+  },
+  {
+   "pid": "isca-abdelaziz17_turboavsr",
+   "key": "t:turbodecodersforaudiovisualcontinuousspeechrecognition",
+   "title": "Turbo Decoders for Audio-visual Continuous Speech Recognition",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-abdelaziz17_turboavsr | title=Turbo Decoders for Audio-visual Continuous Speech Recognition | authors=Ahme"
+  },
+  {
+   "pid": "isca-abdelaziz17b_interspeech",
+   "key": "t:ntcdtimitanewdatabaseandbaselinefornoiserobustaudiovisualspeechrecognition",
+   "title": "NTCD-TIMIT: A New Database and Baseline for Noise-Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=NTCD-TIMIT: A New Database and Baseline for Noise-Robust Audio-Visual Speech Recognition | task_family=sentence_re"
+  },
+  {
+   "pid": "isca-abdelaziz17b_ntcd",
+   "key": "t:ntcdtimitanewdatabaseandbaselinefornoiserobustaudiovisualspeechrecognition",
+   "title": "NTCD-TIMIT: A New Database and Baseline for Noise-robust Audio-visual Speech Recognition",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-abdelaziz17b_ntcd | title=NTCD-TIMIT: A New Database and Baseline for Noise-robust Audio-visual Speech Rec"
+  },
+  {
+   "pid": "isca-afouras19_lipsconcealed",
+   "key": "t:mylipsareconcealedaudiovisualspeechenhancementthroughobstructions",
+   "title": "My Lips Are Concealed: Audio-Visual Speech Enhancement Through Obstructions",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-afouras19_lipsconcealed | title=My Lips Are Concealed: Audio-Visual Speech Enhancement Through Obstruction"
+  },
+  {
+   "pid": "isca-barker07-avsfd",
+   "key": "t:audiovisualspeechfragmentdecoding",
+   "title": "Audio-Visual Speech Fragment Decoding",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-barker07-avsfd | title=Audio-Visual Speech Fragment Decoding | authors=Barker Jon, Shao Xu | venue=Auditor"
+  },
+  {
+   "pid": "isca-blanco26-phonewise",
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish | authors=del Blanco, Gimeno"
+  },
+  {
+   "pid": "isca-borsdorf24-wtimit2mix",
+   "key": "t:wtimit2mixacocktailpartymixturesdatabasetostudytargetspeakerextractionfornormala",
+   "title": "wTIMIT2mix: A Cocktail Party Mixtures Database to Study Target Speaker Extraction for Normal and Hearing Impaired",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=wTIMIT2mix: A Cocktail Party Mixtures Database to Study Target Speaker Extraction for Normal and Hearing Impaired"
+  },
+  {
+   "pid": "isca-chaloupka06_tvseg",
+   "key": "t:visualspeechsegmentationandspeakerrecognitionfortranscriptionoftvnews",
+   "title": "Visual Speech Segmentation and Speaker Recognition for Transcription of TV News",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-chaloupka06_tvseg | title=Visual Speech Segmentation and Speaker Recognition for Transcription of TV News"
+  },
+  {
+   "pid": "isca-chen22o_interspeech",
+   "key": "t:audiovisualspeechrecognitioninmisp2021challengedatasetreleaseanddeepanalysis",
+   "title": "Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis | venue=Proc. Interspeech"
+  },
+  {
+   "pid": "isca-cox08_avsp",
+   "key": "p:isca-cox08_avsp",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=isolated_word_recognition | scope_limits=26 alphabet letters, isolated words; 7 repetitions per speaker | ex"
+  },
+  {
+   "pid": "isca-dean05_avsp",
+   "key": "t:audiovisualspeakeridentificationusingthecuavedatabase",
+   "title": "Audio-visual speaker identification using the CUAVE database",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Audio-visual speaker identification using the CUAVE database | authors=David Dean, Patrick Lucey, Sridha Sridharan"
+  },
+  {
+   "pid": "isca-gabbay18_vispeech",
+   "key": "t:visualspeechenhancement",
+   "title": "Visual Speech Enhancement",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-gabbay18_vispeech | title=Visual Speech Enhancement | authors=Aviv Gabbay, Asaph Shamir, Shmuel Peleg | ve"
+  },
+  {
+   "pid": "isca-gogate23_interspeech",
+   "key": "t:applicationforrealtimeaudiovisualspeechenhancement",
+   "title": "Application for Real-time Audio-Visual Speech Enhancement",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Application for Real-time Audio-Visual Speech Enhancement | venue=Proc. Interspeech 2023:2026-2027 (show & tell) |"
+  },
+  {
+   "pid": "isca-gogate25_interspeech",
+   "key": "t:towardspersonalisedaudiovisualspeechenhancement",
+   "title": "Towards Personalised Audio Visual Speech Enhancement",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Personalised Audio Visual Speech Enhancement | venue=Proc. Interspeech 2025 | intended_use_cases=noisy_env"
+  },
+  {
+   "pid": "isca-huang05e_interspeech",
+   "key": "p:isca-huang05e_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | tested_population=healthy_volunteers | task_family=isolated_word_recognition"
+  },
+  {
+   "pid": "isca-huang09b_combineddt",
+   "key": "t:combineddiscriminativetrainingformultistreamhmmbasedaudiovisualspeechrecognition",
+   "title": "Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speech Recognition",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-huang09b_combineddt | title=Combined Discriminative Training for Multi-Stream HMM-based Audio-Visual Speec"
+  },
+  {
+   "pid": "isca-huang09b_interspeech",
+   "key": "p:isca-huang09b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=train audio and visual stream parameters jointly to"
+  },
+  {
+   "pid": "isca-kandala19-vivectors",
+   "key": "t:speakeradaptationforlipreadingusingvisualidentityvectors",
+   "title": "Speaker Adaptation for Lip-reading Using Visual Identity Vectors",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speaker Adaptation for Lip-reading Using Visual Identity Vectors | authors=Kandala, Oba, Haeb-Umbach | venue=Inter"
+  },
+  {
+   "pid": "isca-kandala19_interspeech",
+   "key": "t:speakeradaptationforlipreadingusingvisualidentityvectors",
+   "title": "Speaker Adaptation for Lip-reading Using Visual Identity Vectors",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speaker Adaptation for Lip-reading Using Visual Identity Vectors | system_name=lip-reading speaker adaptation via"
+  },
+  {
+   "pid": "isca-kawashima10_timstruct",
+   "key": "t:speechestimationinnonstationarynoiseenvironmentsusingtimingstructuresbetweenmout",
+   "title": "Speech Estimation in Non-Stationary Noise Environments Using Timing Structures between Mouth Movements and Sound Signals",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-kawashima10_timstruct | title=Speech Estimation in Non-Stationary Noise Environments Using Timing Structur"
+  },
+  {
+   "pid": "isca-khan13_interspeech",
+   "key": "t:speakerseparationusingvisualspeechfeaturesandsinglechannelaudio",
+   "title": "Speaker Separation Using Visual Speech Features and Single-channel Audio",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/khan13-interspeech | title=Speaker Separation Using Visual Speech Features and Single-channel Audio | auth"
+  },
+  {
+   "pid": "isca-lucey05_avsp",
+   "key": "t:problemsassociatedwithcurrentareabasedvisualspeechfeatureextractiontechniques",
+   "title": "Problems associated with current area-based visual speech feature extraction techniques",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Problems associated with current area-based visual speech feature extraction techniques | authors=Patrick Lucey, D"
+  },
+  {
+   "pid": "isca-nguyen25b_interspeech",
+   "key": "t:cocktailpartyaudiovisualspeechrecognition",
+   "title": "Cocktail-Party Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-nguyen25b_interspeech | title=Cocktail-Party Audio-Visual Speech Recognition | authors=Thai-Binh Nguyen, N"
+  },
+  {
+   "pid": "isca-potamianos01-impaired",
+   "key": "t:automaticspeechreadingofimpairedspeech",
+   "title": "Automatic speechreading of impaired speech",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-potamianos01-impaired | title=Automatic speechreading of impaired speech | authors=Gerasimos Potamianos, C"
+  },
+  {
+   "pid": "isca-potamianos01_avsp",
+   "key": "t:automaticspeechreadingofimpairedspeech",
+   "title": "AUTOMATIC SPEECHREADING OF IMPAIRED SPEECH",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=AUTOMATIC SPEECHREADING OF IMPAIRED SPEECH | authors=Gerasimos Potamianos, Chalapathy Neti | venue=Proc. AVSP 2001"
+  },
+  {
+   "pid": "isca-potamianos03_eurospeech",
+   "key": "t:audiovisualspeechrecognitioninchallengingenvironments",
+   "title": "Audio-Visual Speech Recognition in Challenging Environments",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Audio-Visual Speech Recognition in Challenging Environments | venue=Proc. Eurospeech 2003 | task_family=isolated_w"
+  },
+  {
+   "pid": "isca-sari18-avicar",
+   "key": "t:speakeradaptiveaudiovisualfusionfortheopenvocabularysectionofavicar",
+   "title": "Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR | authors=Sari, Takeda | venue=Inte"
+  },
+  {
+   "pid": "isca-sari18_avicar",
+   "key": "t:speakeradaptiveaudiovisualfusionfortheopenvocabularysectionofavicar",
+   "title": "Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-sari18_avicar | title=Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR | aut"
+  },
+  {
+   "pid": "isca-schabus12_interspeech",
+   "key": "t:speakeradaptivevisualspeechsynthesisinthehmmframework",
+   "title": "Speaker-adaptive visual speech synthesis in the HMM-framework",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speaker-adaptive visual speech synthesis in the HMM-framework | authors=Dietmar Schabus, Michael Pucher, Gregor Ho"
+  },
+  {
+   "pid": "isca-schabus13_avsp",
+   "key": "t:objectiveandsubjectivefeatureevaluationforspeakeradaptivevisualspeechsynthesis",
+   "title": "Objective and subjective feature evaluation for speaker-adaptive visual speech synthesis",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Objective and subjective feature evaluation for speaker-adaptive visual speech synthesis | authors=Dietmar Schabus"
+  },
+  {
+   "pid": "isca-tao14_interspeech",
+   "key": "t:lipreadingapproachforisolateddigitsrecognitionunderwhisperandneutralspeech",
+   "title": "Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech | system_name=Visual-only lip"
+  },
+  {
+   "pid": "isca-thangthai17_interspeech",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving Computer Lipreading via DNN Sequence Discriminative Training Techniques",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Improving Computer Lipreading via DNN Sequence Discriminative Training Techniques | task_family=sentence_recogniti"
+  },
+  {
+   "pid": "isca-thangthai17_lipdnn",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-thangthai17_lipdnn | title=Improving computer lipreading via DNN sequence discriminative training techniqu"
+  },
+  {
+   "pid": "isca-thangthai17_lipread",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-thangthai17_lipread | title=Improving computer lipreading via DNN sequence discriminative training techniq"
+  },
+  {
+   "pid": "isca-thangthai18_interspeech",
+   "key": "t:buildinglargevocabularyspeakerindependentlipreadingsystems",
+   "title": "Building Large-Vocabulary Speaker-Independent Lipreading Systems",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Building Large-Vocabulary Speaker-Independent Lipreading Systems | task_family=sentence_recognition | Study.study_"
+  },
+  {
+   "pid": "isca-wand17_dalip",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-wand17_dalip | title=Improving Speaker-Independent Lipreading with Domain-Adversarial Training | authors=M"
+  },
+  {
+   "pid": "isca-wand17_interspeech",
+   "key": "p:isca-wand17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Interspeech 2017 | task_family=isolated_word_recognition | vocabulary_regime=closed_lexicon | scope_limits=English"
+  },
+  {
+   "pid": "isca-wand17_lipread",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-wand17_lipread | title=Improving Speaker-Independent Lipreading with Domain-Adversarial Training | authors"
+  },
+  {
+   "pid": "isca-wang11k_interspeech",
+   "key": "t:textdriven3dphotorealistictalkinghead",
+   "title": "Text Driven 3D Photo-Realistic Talking Head",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/wang11k-interspeech | title=Text Driven 3D Photo-Realistic Talking Head | authors=Lijuan Wang, Wei Han, Fr"
+  },
+  {
+   "pid": "isca-wu24h-unifiedav",
+   "key": "t:unifiedaudiovisualcuesfortargetspeakerextraction",
+   "title": "Unified Audio Visual Cues for Target Speaker Extraction",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Unified Audio Visual Cues for Target Speaker Extraction | authors=Wu, Wang, et-al | venue=Interspeech 2024 | Study"
+  },
+  {
+   "pid": "isca-wu25h-lingconstraints",
+   "key": "t:incorporatinglinguisticconstraintsfromexternalknowledgesourceforaudiovisualtarge",
+   "title": "Incorporating Linguistic Constraints from External Knowledge Source for Audio-Visual Target Speaker",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Incorporating Linguistic Constraints from External Knowledge Source for Audio-Visual Target Speaker | venue=Inters"
+  },
+  {
+   "pid": "mdpi-app13116521_sa",
+   "key": "t:comparingspeakeradaptationmethodsforvisualspeechrecognitionforcontinuousspanish",
+   "title": "Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous Spanish",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=mdpi-app13116521_sa | title=Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous S"
+  },
+  {
+   "pid": "nepjol-81574-cnnlip",
+   "key": "t:lipreadingusingconvolutionalneuralnetworks",
+   "title": "Lip Reading Using Convolutional Neural Networks",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lip Reading Using Convolutional Neural Networks | authors=Khatiwada, Pokharel, Rawal, Maharjan (Khwopa College of"
+  },
+  {
+   "pid": "pmc-12675527-kazakh-lip",
+   "key": "t:akazakhlanguagedatasetoflipmovementsforcommandrecognition",
+   "title": "A Kazakh language Dataset of Lip Movements for Command Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Kazakh language Dataset of Lip Movements for Command Recognition | authors=Kenzheakhmetov B, Amankos A, Amirgali"
+  },
+  {
+   "pid": "pmc-9844948-vsricu",
+   "key": "t:twostagevisualspeechrecognitionforintensivecarepatients",
+   "title": "Two-stage visual speech recognition for intensive care patients",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9844948-vsricu | title=Two-stage visual speech recognition for intensive care patients | authors=H. Laux, A"
+  }
+ ],
+ "usual_approach": {
+  "design": "feature or speaker mean normalisation named (mention count)",
+  "n": 19,
+  "tier": "pattern match",
+  "population_unique": 79,
+  "pids": [
+   "isca-potamianos01_eurospeech",
+   "isca-lucey05_avsp",
+   "isca-huang05e_interspeech",
+   "isca-vanegas98_icslp",
+   "isca-dean07-mshmm"
+  ],
+  "note": "Dated against 2008-09 over the 79 prior lip-reading decoders of the filtered population (mention counts, upper bounds): feature or speaker mean normalisation 19, speaker adaptation named 8, MLLR or MAP 7, fine-tuning on target-speaker data 0, speaker embeddings or adaptors 0, adversarial speaker removal 0. Read priors with MLLR on visual HMMs: isca-potamianos01-impaired (speaker-independent visual-only HMMs adapted to an unseen subject, separate adaptation and test sets), isca-lucey05_avsp (per-speaker MLLR, test speakers seen in training). [Concurrent] 10: mean normalisation 5, MLLR or MAP 0. [Later] 808: speaker embeddings or adaptors 73, speaker adaptation named 77, adversarial speaker removal 25, MLLR or MAP 18. The ledger slot-filled values among the 76 ledger-pattern studies (supervision_kind) do not describe the adaptation design. The target's own ref [16] (Potamianos and Potamianos, Eurospeech 1999, doi:10.21437/Eurospeech.1999-330, not in the wiki) adapts audio-only and visual-only HMMs by MAP and MLLR and applies visual feature mean normalisation (published ISCA abstract); the target takes its normalisation and adaptation \"as in [16]\" (Sec. 4)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-potamianos01-impaired",
+   "role": "prior",
+   "loc": "Abstract; Sec. 5; Table 2",
+   "quote": "Unadapted 52.381 48.016 24.801",
+   "by": "the-challenge-of-multispeaker-lip-reading"
+  },
+  {
+   "pid": "isca-lucey05_avsp",
+   "role": "prior",
+   "loc": "Sec. 4; Table 1",
+   "quote": "The speaker dependent models were developed using per-speaker maximum likelihood linear regression (MLLR) adaptation of the HMMs.",
+   "by": "the-challenge-of-multispeaker-lip-reading"
+  },
+  {
+   "pid": "bmvc23-separable-vsr",
+   "role": "sota",
+   "loc": "Table 4; Sec. 4.1",
+   "quote": "5 87.91 89.99 - 89.96 90.45 17.55 16.72",
+   "by": "the-challenge-of-multispeaker-lip-reading",
+   "timing": "later"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": []
+ },
+ "dated_pattern_counts_the-challenge-of-multispeaker-lip-reading": {
+  "cutoffs": "first public relative to the target (2008-09, AVSP 2008): prior before 2008-03, [concurrent] 2008-03 to 2009-03, [later] after 2009-03; month from the arXiv id, ISCA venues September, checked journal and book months for six 2008-2009 items, else year",
+  "population": "one filtered lip-reading decoder population: optical-camera input and lip reading, VSR or AVSR named in the ledger text or the title (index titles filled from wiki manifests), plus 22 decoders found by a full-text recall check of pre-2010 folders (e.g. isca-cox97_avsp, isca-patterson01_avsp, isca-potamianos97_avsp, isca-vanegas98_icslp); versions merged by ledger key and by non-empty normalised real title (untitled rows never merged); non-decoders removed by a checked list (perception, neuroimaging, education, speaker identification or verification, synthesis and talking heads, tracking, VAD, corpora, enhancement, separation, toolboxes, surveys) and by a recognizer-term filter, prior and [concurrent] lists hand-checked; ligatures normalised before matching; target excluded; 79 prior, 10 [concurrent], 808 [later] (later list not hand-checked)",
+  "design_regex": {
+   "mllr_or_map": "MLLR|maximum likelihood linear regression|MAP adaptation|maximum a posteriori adaptation|MAP\\+MLLR",
+   "speaker_adaptation_named": "speaker[- ]adapt|adapt\\w* (the )?(HMMs?|models?|recogni[sz]ers?) to (a|the|each|new|unseen|target)",
+   "feature_normalisation": "(feature|speaker|cepstral) mean (normali[sz]|subtract)|mean[- ]normali[sz]ation|mean[- ]removed|speaker normali[sz]ation|z[- ]?score",
+   "fine_tuning_on_target_speaker": "fine[- ]?tun\\w*[^.]{0,80}(target|unseen|new|test) (speaker|user)|(target|unseen|new|test) (speaker|user)s?[^.]{0,80}fine[- ]?tun",
+   "speaker_embedding_or_adaptor": "user[- ]dependent padding|speaker (embedding|code|identity vector)|i-?vectors?\\b|hidden unit contributions?|LHUC",
+   "adversarial_speaker_removal": "domain[- ]adversarial|adversarial[^.]{0,40}speaker|speaker[^.]{0,40}adversarial"
+  },
+  "false_hits_removed": {},
+  "counts": {
+   "prior": {
+    "population": 79,
+    "mllr_or_map": 7,
+    "speaker_adaptation_named": 8,
+    "feature_normalisation": 19,
+    "fine_tuning_on_target_speaker": 0,
+    "speaker_embedding_or_adaptor": 0,
+    "adversarial_speaker_removal": 0
+   },
+   "concurrent": {
+    "population": 10,
+    "mllr_or_map": 0,
+    "speaker_adaptation_named": 1,
+    "feature_normalisation": 5,
+    "fine_tuning_on_target_speaker": 0,
+    "speaker_embedding_or_adaptor": 0,
+    "adversarial_speaker_removal": 0
+   },
+   "later": {
+    "population": 808,
+    "mllr_or_map": 18,
+    "speaker_adaptation_named": 77,
+    "feature_normalisation": 54,
+    "fine_tuning_on_target_speaker": 10,
+    "speaker_embedding_or_adaptor": 73,
+    "adversarial_speaker_removal": 25
+   },
+   "unresolved": {
+    "population": 0,
+    "mllr_or_map": 0,
+    "speaker_adaptation_named": 0,
+    "feature_normalisation": 0,
+    "fine_tuning_on_target_speaker": 0,
+    "speaker_embedding_or_adaptor": 0,
+    "adversarial_speaker_removal": 0
+   }
+  },
+  "prior_pids": {
+   "mllr_or_map": [
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-lucey05_avsp",
+    "isca-potamianos01-impaired",
+    "isca-vanegas98_icslp",
+    "isca-yoshinaga03_avsp",
+    "oa-W3099202502"
+   ],
+   "speaker_adaptation_named": [
+    "avsp-nakadai03-humanoidavsr",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-lucey05_avsp",
+    "isca-potamianos01-impaired",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-vanegas98_icslp"
+   ],
+   "feature_normalisation": [
+    "isca-dean07-fhmm",
+    "isca-dean07-mshmm",
+    "isca-huang03_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-lucey02_icslp",
+    "isca-lucey05_avsp",
+    "isca-lucey07-multipose",
+    "isca-lucey07-pose",
+    "isca-marcheret04-interspeech",
+    "isca-potamianos00c_icslp",
+    "isca-potamianos01-impaired",
+    "isca-potamianos01_eurospeech",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-vanegas98_icslp",
+    "isca-yoshinaga03_avsp",
+    "oa-W2257285929",
+    "oa-W3099202502"
+   ],
+   "fine_tuning_on_target_speaker": [],
+   "speaker_embedding_or_adaptor": [],
+   "adversarial_speaker_removal": []
+  },
+  "concurrent_pids": {
+   "mllr_or_map": [],
+   "speaker_adaptation_named": [
+    "doi-10.1109-tasl.2008.2011515"
+   ],
+   "feature_normalisation": [
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.5772-6364",
+    "isca-chaloupka08_avsp",
+    "isca-lucey08-poseinv",
+    "isca-lucey08_avsp"
+   ],
+   "fine_tuning_on_target_speaker": [],
+   "speaker_embedding_or_adaptor": [],
+   "adversarial_speaker_removal": []
+  },
+  "note": "full-text pattern matches with reference lists removed; related-work mentions included (upper bounds); mention counts over the stated population"
+ },
+ "ledger_candidate_tally": {
+  "design": "supervision_kind=paired_audio",
+  "n": 4,
+  "tier": "slot-filled",
+  "pids": [
+   "arxiv-2204.01726",
+   "doi-10.1109-taslp.2018.2835719",
+   "isca-wang11k_interspeech",
+   "arxiv-2606.09667"
+  ],
+  "population_unique": 30
+ },
+ "state_of_the_art": {
+  "pid": "bmvc23-separable-vsr",
+  "year": 2023,
+  "metric": "LRW-ID 500-word visual-only accuracy on 20 unseen speakers with 5 minutes of adaptation data per speaker, adaptation and test sets disjoint (87.91% without adaptation); GRID 3.59% WER with about 5 minutes",
+  "value": 90.45,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "used_by": [
+  "the-challenge-of-multispeaker-lip-reading"
+ ],
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 76,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "feature or speaker mean normalisation named (mention count)",
+   "n": 19,
+   "tier": "pattern match",
+   "population_unique": 79
+  },
+  "state_of_the_art": {
+   "pid": "bmvc23-separable-vsr",
+   "year": 2023,
+   "metric": "LRW-ID 500-word visual-only accuracy on 20 unseen speakers with 5 minutes of adaptation data per speaker, adaptation and test sets disjoint (87.91% without adaptation); GRID 3.59% WER with about 5 minutes",
+   "value": 90.45,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 3,
+  "read_prior": [
+   "isca-lucey05_avsp",
+   "isca-potamianos01-impaired"
+  ],
+  "unread": 93,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ }
+}
