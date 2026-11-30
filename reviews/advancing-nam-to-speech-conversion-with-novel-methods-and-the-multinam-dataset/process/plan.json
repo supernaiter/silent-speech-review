@@ -1,0 +1,52 @@
+{
+ "target": [
+  "arxiv-2412.18839"
+ ],
+ "gate": "component paper: NAM-to-speech converter study (training-target simulation by forced-alignment TTS and by a video-conditioned diffusion model, Seq2Seq converter) with a released NAM/whisper/video corpus",
+ "time_frame": "First public 2024-12 (arXiv v1, 25 Dec 2024); published ICASSP 2025 (2025-04). Prior = first public before 2024-06; [concurrent] = 2024-06 to 2025-06; [later] after 2025-06. The same group's Interspeech 2024 paper (arXiv 2024-07) and StethoSpeech (IMWUT, 2024-08) are [concurrent] by date although the target uses them as its baselines; Interspeech 2025 (2025-08) is [later].",
+ "setting": "One setting across slots: systems that convert speech produced without vocal-fold vibration (non-audible murmur or whisper), captured by a body-conducted sensor or an air microphone, into audible speech audio, plus the corpora released for that task. Electrolaryngeal, esophageal and other alaryngeal-voiced input, recognition-only systems, normal-to-whisper synthesis, speaker verification, overviews and reviews are excluded; versions and multiple reports of one experiment count once.",
+ "changed": [
+  "M02",
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Two healthy speakers read LJSpeech sentences in a soft whisper while murmuring (MultiNAM); one CSTR speaker for whisper-only comparisons",
+  "M03": "Per-speaker or pooled training; lip-to-speech simulators trained on LRS3; synthetic NAM from HuBERT units via a NAM HiFi-GAN, as in the group's LJNAM augmentation",
+  "M04": "Murmur/soft whisper read aloud",
+  "M06": "Non-autoregressive FastSpeech2-style Seq2Seq from NAM to HuBERT-space embeddings with an auxiliary CTC head (group's Interspeech 2024 design)",
+  "M07": "None at use time; ground-truth text used only to build training targets",
+  "M08": "Speech waveform in one fixed voice via HiFi-GAN",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "LJSpeech prompt text as the WER reference",
+  "M13": "Off-the-shelf Bluetooth digital stethoscope; no latency or compute reported"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "whisper-to-normal-training-pairing",
+   "inclusion_rule": "Reused published table (whisper, NAM or alaryngeal speech converted to voiced speech audio, classified by how the converter is supervised). Filter added for this review: NAM or whisper input only (electrolaryngeal and other alaryngeal-voiced input excluded), conversion systems only (recognizers, analysis studies, corpora and overviews excluded), and each study classified by the source of the training target: recorded speech or whisper of the same speaker time-aligned with the input (parallel), unpaired or non-parallel data, or a target synthesized without a recording of the target utterance (text-to-speech, resynthesis, lip-to-speech); dated at 2024-12.",
+   "pattern": "reuse (published ledger pattern)",
+   "design_field": "supervision (M02/M03)",
+   "metric": "WER of converted speech (ASR), same corpus and speaker where possible"
+  },
+  {
+   "slot": "M05",
+   "topic": "nam-whisper-corpus-paired-channels",
+   "inclusion_rule": "Within the same population (NAM or whisper to speech conversion systems and corpora released for that task), classify which channels are recorded in parallel with the murmur or whisper: an air microphone (voiced speech or whisper) and face or lip video; record speakers and duration. Boundary: recognition-only NAM studies with video are noted outside the count; corpora cited by included studies but not in the ledger are named through the citing paper and labelled; versions count once.",
+   "pattern": "ledger: NAM/murmur/whisper term AND corpus/database/video/lip term",
+   "design_field": "modalities|sensor",
+   "metric": "corpus size (speakers, hours) and channels"
+  },
+  {
+   "slot": "M12",
+   "topic": "whisper-conversion-evaluation",
+   "inclusion_rule": "Reused published table (same population as the M02 table; classified by evaluation measure: listener ratings, spectral distance, ASR error, listener transcription). Added for this review: dated counts over the filtered NAM/whisper converters prior to 2024-06, and whether the test split is stated.",
+   "pattern": "reuse",
+   "metric": "WER of converted speech with the recognizer and split stated"
+  }
+ ]
+}
