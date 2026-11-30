@@ -103,6 +103,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: EEG imagined, inner or covert speech decoders or detectors whose ledger records cross-subject training, held-out-subject testing, transfer learning, fine-tuning or calibration; classified by full-text pattern into fine-tuning or calibration on the target subject, zero-shot held-out-subject testing, per-subject-only training, domain adaptation and subject-cyclic training schedules. Boundary: reviews and datasets without a decoder are counted by the ledger pattern but carry no design; every named design counts (upper bound); versions of one study count once.
 - Used in: [Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration](../../reviews/subject-independent-imagined-speech-detection-via-cross-subject-generalization-and-calibration/)
 
+## inner-speech-silence-label-training
+
+- Table: [`inner-speech-silence-label-training.csv`](inner-speech-silence-label-training.csv) (1526 slot-filled, 321 pattern match, 4 read in full)
+- Inclusion rule: Speech decoders of any signal whose ledger names both an imagined/inner/covert speech condition and an overt/attempted/vocalized condition; the design compared is how the non-target condition enters training: separate detectors or classifiers per mode, a speech-mode classifier, pooled training of both modes as targets, or the non-target speech condition labelled as silence/rest so the decoder learns to emit nothing. Boundary: generic silence or blank tokens in CTC and rest classes without a second speech behaviour do not count as the target design; full-text pattern counts (reference list removed) are upper bounds; versions once.
+- Used in: [Inner speech in motor cortex and implications for speech neuroprostheses](../../reviews/inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/)
+
 ## intracranial-closed-loop-decoder-recalibration
 
 - Table: [`intracranial-closed-loop-decoder-recalibration.csv`](intracranial-closed-loop-decoder-recalibration.csv) (1526 slot-filled, 223 pattern match, usual design in 5, 2 read in full)

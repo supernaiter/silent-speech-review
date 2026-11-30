@@ -1,0 +1,85 @@
+{
+ "slug": "inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses",
+ "target": "pmc-12360486-innercell",
+ "first_public": "2024-10 (bioRxiv v1 2024-10-05, Representation of verbal thought in motor cortex, with the 50-word online inner-speech decoder and imagery-silenced training); the 125,000-word online results and the keyword gate first appear in Cell (issue 2025-08; sessions dated 2024-12 to 2025-01). Prior < 2024-04 for M01/M03/M04; prior < 2025-02 for the M09 keyword gate; [concurrent] within six months of each date.",
+ "setting": "One setting across slots: speech decoders of any signal type; novelty is judged against every signal; the M09 gate population is restricted to closed-loop intracranial speech BCIs because only those have a use-time output to gate.",
+ "prep": "no prep/ and no notes.json in the work dir; the writer read the target text (fullest folder pmc-12360486-innercell, PMC12360486 BioC text incl. STAR Methods and figure legends) and the named passages",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "cued imagined trials, as in imagined-speech decoders; pooled with earlier attempted-speech data"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "cued sentence text as CTC phoneme targets (Willett 2023)"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "inner-speech-silence-label-training",
+     "inclusion_rule": "Speech decoders of any signal whose ledger names both an imagined/inner/covert speech condition and an overt/attempted/vocalized condition; the design compared is how the non-target condition enters training: separate detectors or classifiers per mode, a speech-mode classifier, pooled training of both modes as targets, or the non-target speech condition labelled as silence/rest so the decoder learns to emit nothing. Boundary: generic silence or blank tokens in CTC and rest classes without a second speech behaviour do not count as the target design; full-text pattern counts (reference list removed) are upper bounds; versions once.",
+     "pattern": "ledger: imagined/inner/covert speech AND attempted/overt/vocalized",
+     "design_field": "full-text regexes (non_target_speech_labelled_silence, speech_mode_classifier, pooled_mode_training, rest_or_silence_class)",
+     "metric": "false-output rate on inner-speech trials; attempted-speech WER"
+    }
+   ]
+  },
+  "M04": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "inner-speech-sentence-decoding",
+     "inclusion_rule": "Decoders of any signal whose ledger names imagined, inner, covert, internal or unspoken speech (or speech imagery) as a condition; the design compared is the use-time output from inner speech: closed-set classification of words, syllables or vowels, audio synthesis, offline sentence or language decoding, or online sentence decoding to text with a vocabulary and language model. Boundary: attempted or mouthed speech by paralysed users is not inner speech; full-text mentions in related work and reviews enter the pattern counts (upper bounds); versions once; usual approach judged on studies first public before 2024-04.",
+     "pattern": "ledger: (imagined|inner|covert|internal|unspoken) speech | speech imagery",
+     "design_field": "full-text regexes (word error rate, online/real-time, intracranial, language model); prior studies with WER and online terms read at snippet level",
+     "metric": "online WER % by vocabulary size"
+    }
+   ]
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "Utah arrays on precentral gyrus, threshold crossings and spike-band power (BrainGate2)"
+  },
+  "M06": {
+   "class": "inherited",
+   "lineage": "5-layer GRU RNN with CTC, phoneme logits every 80 ms (Willett 2023, Card 2024)"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "Kaldi n-gram WFST (50-word or 125,000-word CMU dictionary), OPT rescoring for T15 (Card 2024)"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "text on screen"
+  },
+  "M09": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "neural-speech-bci-output-gating",
+     "inclusion_rule": "Closed-loop intracranial speech decoders (ECoG, sEEG, intracortical; ledger names real-time, online or closed-loop operation); the design compared is what enables output at use time: keyword or wake word, speech or attempt detection, an explicit switch (gaze, button, click), or an activation command sequence. Boundary: full-text pattern counts (reference list removed when detectable) include mentions in related work, so counts are upper bounds; versions once; prior = first public before 2025-02.",
+     "pattern": "ledger: intracranial AND closed-loop/real-time/online AND speech",
+     "design_field": "full-text regexes keyword_or_wake_word, speech_detection_start, explicit_switch, command_sequence_activation",
+     "metric": "keyword detection accuracy; false activations"
+    }
+   ]
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "none in the online tests"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "cued sentence text as reference"
+  },
+  "M12": {
+   "class": "inherited",
+   "lineage": "aggregate WER with bootstrap CI and shuffled-label chance (Willett 2023); evaluation conditions taken up in the claims section"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "percutaneous BrainGate2 system"
+  }
+ }
+}
