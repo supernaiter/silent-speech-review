@@ -91,6 +91,25 @@ def section_of(p):
         return "video"
     if mods & {"acoustic", "microphone", "vibration", "ultrasound"}:
         return "acoustic"
+    # Rows without modality tags: classify from the sensor text, then the title.
+    text = sensor + " " + str(p.get("input_modality") or "").lower() + " " + str(p.get("sensor_hardware") or "").lower()
+    brain = ("ecog", "electrocortico", "intracortical", "microelectrode", "utah array", "seeg", "stereo-eeg",
+             "intracranial", "eeg", "meg", "magnetoenceph", "fmri", "cortex", "cortical", "neural activity", "brain")
+    video = ("video", "camera", "mouth crop", "mouth roi", "lip", "face crop", "rgb", "frames", "visual")
+    if "emg" in text or "electromyo" in text:
+        return "emg"
+    if any(w in title for w in ("lip", "visual speech", "audio-visual", "audiovisual", "vsr", "avsr")):
+        return "video"
+    if any(w in text + " " + title for w in ("murmur", "nam microphone", "strain", "accelerometer", "imu")):
+        return "acoustic"
+    if any(w in text for w in brain) or any(w in title for w in ("cortex", "cortical", "electrocortico", "brain", "neural", "neuroprosthe", "ecog", "eeg", "meg ")):
+        return "brain"
+    if any(w in text for w in ("radar", "wi-fi", "wifi", "rfid", "mmwave")):
+        return "rf"
+    if any(w in text for w in video):
+        return "video"
+    if "microphone" in text:
+        return "acoustic"
     return "other"
 
 
