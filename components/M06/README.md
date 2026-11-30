@@ -297,6 +297,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Video-to-speech studies (the 165-study population of the M06 video-to-speech-synthesis table), classified by whether the waveform generator is trained together with the visual-to-acoustic path (joint end-to-end waveform training) or is a pre-trained or separately trained vocoder, and whether a DDSP or harmonic-plus-noise signal model is used. Boundary: a study counts under every design its full text names (related-work mentions included, upper bound); end-to-end training that stops at mel or units with a separate vocoder is not joint waveform training; versions count once.
 - Used in: [NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing](../../reviews/naturall2s-end-to-end-high-quality-multispeaker-lip-to-speech-synthesis-with-differential-digita/), [SVTS: Scalable Video-to-Speech Synthesis](../../reviews/svts-scalable-video-to-speech-synthesis/)
 
+## lightweight-lipreading-network
+
+- Table: [`lightweight-lipreading-network.csv`](lightweight-lipreading-network.csv) (7345 slot-filled, 52 pattern match, usual design in 2, 6 read in full)
+- Inclusion rule: Lip-reading decoders (video at test) whose full text names depthwise-separable convolution or a mobile image backbone (MobileNet, ShuffleNet, SqueezeNet, EfficientNet, GhostNet) as part of the recogniser, compared on the 156 prior and 22 [concurrent] studies of the shared population; separately, a depthwise-separable temporal (1D) convolution back end. Boundary: mentions in related work and references are not designs (snippets read for prior and concurrent hits); compression by quantisation or pruning only is out.
+- Used in: [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
+
 ## lip-landmark-geometric-stream
 
 - Table: [`lip-landmark-geometric-stream.csv`](lip-landmark-geometric-stream.csv) (7345 slot-filled, 1116 pattern match, usual design in 368, 5 read in full)
