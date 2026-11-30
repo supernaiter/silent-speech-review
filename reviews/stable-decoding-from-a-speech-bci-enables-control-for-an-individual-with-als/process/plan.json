@@ -1,0 +1,85 @@
+{
+ "slug": "stable-decoding-from-a-speech-bci-enables-control-for-an-individual-with-als",
+ "target": "pmc-10724434-stablebci",
+ "first_public": "2023-10 (Advanced Science online 2023-10-24; received 2023-07-17; no preprint found on Crossref); prior < 2023-04, [concurrent] 2023-04 to 2024-04",
+ "setting": "One setting across slots: closed-loop intracranial speech decoders (ECoG, sEEG, intracortical; produced, attempted, mimed or imagined speech; output to the user in real time). Narrower than any-signal because the designs compared (recalibration of a cortical decoder, self-paced detection of speech attempts from cortex) are defined on implanted recordings; non-speech BCIs cited by the target (cursor, click) are named, not counted.",
+ "prep": "no prep/ and no notes.json in the work dir; free reader models unavailable (probe timeout 2026-11-30); writer read the target text and the named passages",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "cued overt reading of the six command words (and silent miming for the second decoder)"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "cued word identity as class label; onsets from audio voice activity detection"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "intracranial-closed-loop-decoder-recalibration",
+     "inclusion_rule": "closed-loop intracranial speech decoders classified by calibration regime across days (same-session or same-day training; accumulated multi-day training; frozen decoder used online for a month or more)",
+     "pattern": "intracranial AND (closed loop | real time | online decoding) AND speech, ledger scope",
+     "design_field": "full-text regex retrained/recalibrated vs no-recalibration wording, then classification of the prior population from read passages",
+     "metric": "online accuracy % over time; days between training and test"
+    }
+   ]
+  },
+  "M04": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "intracranial-self-paced-speech-command-control",
+     "inclusion_rule": "same population, classified by use-time action (every attempt cued; self-initiated start with cued items; self-paced uncued) and by what the output drives",
+     "pattern": "same as M03",
+     "design_field": "full-text regex self-paced / cued / device control, then classification from read passages",
+     "metric": "online accuracy %, false detections per min"
+    }
+   ]
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "8x8 subdural ECoG grid over ventral sensorimotor cortex, 60 of 64 electrodes, 70-170 Hz high gamma"
+  },
+  "M06": {
+   "class": "inherited",
+   "lineage": "high-gamma event detection then window classification (Moses 2019/2021 detect-then-classify lineage); InceptionTime CNN; 0.55 score threshold"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "no language model; interface rule after enter (only back valid)"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "six discrete commands mapped to grid navigation and device actions"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "enter selects; no separate confirmation"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "back command unselects"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "transcribed audio (overt) or lip movements (mimed) as ground truth"
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "self-paced-speech-bci-detection-errors",
+     "inclusion_rule": "same population, classified by whether chance level and false-detection rate are reported",
+     "pattern": "same as M03",
+     "design_field": "full-text regex chance / false positive",
+     "metric": "false detections per min; chance %"
+    }
+   ]
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "chronic percutaneous ECoG implant in a person with ALS, laboratory sessions (CortiCom, NCT03567213)"
+  }
+ }
+}
