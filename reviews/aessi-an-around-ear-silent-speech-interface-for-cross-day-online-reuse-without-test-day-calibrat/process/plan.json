@@ -1,0 +1,51 @@
+{
+ "target": "arxiv-2609.21436",
+ "setting_definition": "Speech or language decoders from any non-acoustic or neural signal whose test data come from a session or day later than all training data; novelty precedents are counted from any signal.",
+ "changed": [
+  "M03",
+  "M12"
+ ],
+ "incidental": [
+  "M06"
+ ],
+ "inherited": {
+  "M01": "Silent articulation of cued Mandarin sentences, whispering discouraged",
+  "M02": "Sentence class labels only; no audio or phoneme supervision",
+  "M04": "Silent articulation within a fixed 3 s cue window",
+  "M05": "Bilateral cEEGrid around-ear arrays, 18 of 20 channels, TMSi SAGA 32+ at 1 kHz (cEEGrid lineage; around-ear silent speech also in the concurrent Inoue et al. JNE 2026)",
+  "M07": "None: closed 25-sentence set, no language model",
+  "M08": "One of 25 sentence labels per window",
+  "M09": "Space bar starts each window; participant marks correctness with 1/0 keypress",
+  "M10": "None",
+  "M11": "Cued targets; live targets from RANDOM.ORG on an independent tablet, checked against video",
+  "M13": "Wired amplifier, CPU replay median 31.70 ms; about 5.4 min electrode set-up per visit"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "emg-cross-session-recalibration",
+   "reuse": "components/M03/emg-cross-session-recalibration.json",
+   "inclusion_rule": "Reused published table: surface-EMG speech or silent-speech decoders tested on a session or day not used for training, classified by how the session shift is handled (no recalibration, supervised fine-tuning on new-session data, unsupervised or feature-level adaptation). For this review the population is filtered to decoders with a real held-out-session test (reviews, datasets without decoders, radar, EOG and same-session-only studies removed; versions merged) and dated relative to 2026-09.",
+   "pattern": "published pattern",
+   "design_field": "full-text classification of session handling",
+   "metric": "accuracy on an unseen session without new labeled session data"
+  },
+  {
+   "slot": "M12",
+   "topic": "online-later-day-test-without-test-day-data",
+   "inclusion_rule": "Speech or language decoders (any signal, invasive or not) that evaluate on a session or day later than all training data with no labeled data from the test day, classified by whether that evaluation is online (live, per-trial feedback) or offline replay. Boundary: reviews, non-speech BCIs (cursor, motor, P300 spellers), same-session tests, and studies that only call for such tests are excluded; versions count once; works first public within six months of 2026-09 are concurrent, not prior.",
+   "pattern": "ledger: session/day shift wording plus online wording plus speech wording; full text: no-recalibration wording within 600 characters of online wording, plug-and-play, frozen decoder",
+   "design_field": "hand classification of the filtered decoders",
+   "metric": "online accuracy on a later day with a frozen model"
+  },
+  {
+   "slot": "M06",
+   "topic": "wearable-silent-sentence-decoding",
+   "reuse": "components/M06/wearable-silent-sentence-decoding.json",
+   "inclusion_rule": "Reused published table: sentence or phrase recognition from silently articulated speech measured by body-worn or contact non-video sensors; design compared is how a sentence is decoded (whole-sentence classification, HMM, CTC, attention sequence-to-sequence); full-text mention counts, related-work mentions included.",
+   "pattern": "published pattern",
+   "design_field": "published full-text decoder counts",
+   "metric": "closed-set phrase accuracy and its split"
+  }
+ ]
+}
