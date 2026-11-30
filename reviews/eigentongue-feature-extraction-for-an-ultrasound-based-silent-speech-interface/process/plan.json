@@ -1,0 +1,64 @@
+{
+ "target": "icassp2007-hueber-eigentongue-ssi",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Read IEEE/Harvard sentences by one speaker; lab protocol of the group's ultrasound SSI work (Denby et al. 2006).",
+  "M02": "Paired audio LSF targets, as in the earlier ultrasound-to-LSF mapping of the group.",
+  "M03": "Per-speaker MLP training; details unstated (not_reported).",
+  "M04": "Vocalized speech, as in the group's earlier work; silent articulation not tested.",
+  "M05": "30 Hz ultrasound with HATS head support and embedded lip profile (Stone's Vocal Tract Visualization Lab).",
+  "M07": "No lexicon or language model in a frame-wise regression.",
+  "M08": "LSF output for LPC synthesis, from the earlier mapping lineage.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Reference LSFs from the simultaneous audio.",
+  "M13": "Laboratory system with head support."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "ultrasound-tongue-image-features",
+   "reuse": "components/M06/ultrasound-tongue-image-features.json",
+   "inclusion_rule": "Include studies that compress ultrasound tongue images (with or without lip images) into feature vectors for recognition, synthesis or articulatory mapping by DCT, PCA/EigenTongues, autoencoders or learned CNN encoders. Boundary: exclude contour-only tracking without a feature vector used downstream, raw-image end-to-end models with no stated feature stage, and reviews; count versions once.",
+   "pattern": "^(?=.*ultrasound_imaging)(?=.*(\\bDCT\\b|discrete cosine|eigen-?tongue|\\bPCA\\b|principal component|auto-?encoder|bottleneck feature))",
+   "fulltext_pattern": "ultrasound within 300 characters of eigentongue / PCA / principal component analysis",
+   "design_field": "representation_kind",
+   "metric": "WER (recognition) and NMSE (regression), lower is better",
+   "time_window": "usual approach judged on studies first public up to 2007-10 (prior plus concurrent)"
+  },
+  {
+   "slot": "M12",
+   "topic": "ultrasound-to-speech-output-evaluation",
+   "reuse": "components/M12/ultrasound-to-speech-output-evaluation.json",
+   "inclusion_rule": "Include studies that synthesize speech or acoustic features from ultrasound tongue images (with or without lip video) and evaluate the output; classify the output measures used (MCD or other spectral distance, MUSHRA or MOS ratings, listener transcription or identification, ASR on the synthesized speech). Boundary: exclude recognition-only studies, contour tracking and reviews (they inflate the pattern match, an upper bound); count versions once by key.",
+   "metric": "output measure and test protocol",
+   "time_window": "no ultrasound-to-speech study before the target; cross-signal articulatory/visual-to-LSP priors used as the yardstick"
+  }
+ ],
+ "deciding_priors": {
+  "M06": [
+   "isca-lucey05_avsp",
+   "openaccess_avsp_barker99",
+   "isca-hueber07_interspeech (concurrent)",
+   "Denby and Stone 2004 / Denby et al. 2006 via the target's [3],[4]"
+  ],
+  "M12": [
+   "openaccess_avsp_barker99",
+   "isca-engwall05_interspeech"
+  ]
+ },
+ "state_of_the_art": {
+  "M06": [
+   "arxiv-1903.00888",
+   "arxiv-1904.05259"
+  ],
+  "M12": [
+   "isca-sonkar26_interspeech (published topic table)"
+  ]
+ }
+}
