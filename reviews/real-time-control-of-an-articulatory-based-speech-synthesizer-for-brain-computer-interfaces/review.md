@@ -1,0 +1,99 @@
+# Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces
+
+Florent Bocquelet, Thomas Hueber, Laurent Girin, Christophe Savariaux, Blaise Yvert. PLOS Computational Biology 12(11): e1005119, 2016. [doi:10.1371/journal.pcbi.1005119](https://doi.org/10.1371/journal.pcbi.1005119)
+
+## Verdict
+
+The paper [[1]](#ref-1) changes a causal EMA-to-mel-cepstra DNN run in a closed loop under silent articulation (M06) and a linear calibration that lets new speakers drive a one-speaker synthesizer (M03); both are standard. The same group ran this loop and calibration protocol for one speaker in 2015 [[2]](#ref-2), uncited, and eight speakers had driven an EMA-controlled synthesizer in real time [[3]](#ref-3) (Appendix). The addition is four speakers, three new, scored by 12 listeners: closed-loop identification of 86% for 7 vowels and 49% for 7 voiced consonants, against 99% and 61% offline on the same items. The claim of intelligible real-time speech outruns this: closed-loop output was scored by forced choice only, the 96% sentence word accuracy is offline with original pitch, and unvoiced and nasal consonants were left out (§Methods). Tolerance of 2.5 mm calibration error in EMA input does not test cortical decoding of articulators, which the BCI framing needs.
+
+## Against the field, component by component
+
+### M06 Processing: causal closed-loop articulatory synthesis
+
+**Usual approach:** Before 2016-05, 16 studies synthesized speech from measured EMA or PMA; 14 of 16 predict mel-cepstral or other parametric vocoder features and 4 of 16 use a DNN (pattern match, Appendix). The paper keeps it (25 mel-cepstra, MLSA) and departs by running the DNN on 4 past frames in a closed loop with audio delay under 30 ms.
+
+**State of the art:** Mapping: 18.5% listener WER in 2022 (MNGU0, one speaker, offline) [[4]](#ref-4) [later]; real time: a 2018 PMA phone app, delay below 50 ms, about 75% words correct (six speaker-dependent systems) [[5]](#ref-5) [later]. Neither shares corpus or metric with the paper.
+
+Closed loops with user feedback are 3 of 29 prior keys in the causal-synthesis table (Appendix): intracortical formant vowels [[6]](#ref-6), an EMA-driven synthesizer used by 4 healthy and 4 dysarthric speakers for two vowels [[3]](#ref-3), and the authors' pilot, the same DNN-MLSA chain under silent articulation for one speaker, at 56.8% identification against 78.8% offline [[2]](#ref-2). Over the pilot it changes the excitation (fixed-pitch voicing, not white noise), uses 4 past frames instead of 10, and adds speakers. The authors' priority claim for different speakers producing consonants as well as vowels (§Discussion) holds only in that narrow form. Verdict: standard.
+
+### M03 Calibration: linear speaker-to-reference mapping
+
+**Usual approach:** In the setting, 13 of 16 prior studies have no calibration step and 3 of 16 calibrate first (Appendix): a speaker-specific calibration of a fixed transform [[3]](#ref-3), offline cross-speaker Procrustes transforms [[7]](#ref-7), and a neural-network map learned from 50 synchronously repeated sentences across sessions [[2]](#ref-2). The paper keeps that protocol (50 sentences, 40 for training) but swaps the network for a frame-by-frame linear map, applied to new speakers.
+
+**State of the art:** The table's best adapted result is lip reading in 2024, 40.9% WER on 20 target speakers from 47.3% unadapted [[8]](#ref-8) [later]; across signals, the like-for-like yardstick is the paper's own reference-versus-new-speaker test.
+
+Calibration error was 2.5 mm ± 1.5 mm (Fig. 9C), and new speakers matched the reference speaker on consonants (P = 0.262) but not vowels (P = 0.002). A linear map suffices for voiced VCVs, but with no unadapted control and no comparison with the 2015 network it is a choice, not a finding. Verdict: standard.
+
+### M12 Evaluation: closed-loop forced choice
+
+**Usual approach:** In the setting, 10 of 16 prior studies run a listener test and 4 of 16 use forced-choice identification (pattern match, Appendix). As in its pilot [[2]](#ref-2), 12 listeners pick the vowel or consonant from a closed list (chance 14%).
+
+**State of the art:** Closed-loop intracortical voice synthesis reached 43.75% median open-transcription WER in 2025 [[9]](#ref-9) [later]; it sets the reporting standard, open transcription, not a comparable number.
+
+Open transcription was run only offline (30 sentences, 96% and 92% word accuracy) with original pitch; the authors credit closed vocabulary and syntax for that score (§Discussion). Verdict: standard; the test covers 14 of 34 phone classes (inference).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Overt read speech, one speaker | Speaker-specific recordings | – | standard |
+| M02 Training-only supervision | Paired-audio regression | Paired-audio regression | – | standard |
+| M03 Training and adaptation | Linear map, 40 shadowed sentences | No calibration step (confirmed 13) | 40.9% WER, lip reading [[8]](#ref-8) | standard |
+| M04 Use-time action | Silent articulation, live feedback | Overt articulation | – | standard |
+| M05 Sensors | EMA, 9 coils; 6 in real time | EMA coils | – | standard |
+| M06 Processing and decoding | Causal DNN to mel-cepstra, MLSA | Parametric vocoder features (pattern match 14) | 18.5% WER, offline [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | None | None | – | standard |
+| M08 Output | Fixed-pitch voiced excitation | Vocoder output | – | standard |
+| M09 Confirmation | Live playback | Playback | – | standard |
+| M10 Correction | None | None | – | not applicable |
+| M11 Reference construction | Intended item | Intended item | – | standard |
+| M12 Evaluation | Forced choice, 12 listeners | Listener test (pattern match 10) | 43.75% WER, intracortical [[9]](#ref-9) | standard |
+| M13 Device and cost | Lab EMA, audio under 30 ms | Lab articulography | – | standard |
+
+## Where the claims outrun the evidence
+
+- The paper sets itself beyond EMA sentence classification (§Discussion) but omits its own 2015 closed loop [[2]](#ref-2).
+- "Intelligible" closed-loop output is 49% consonant identification against 14% chance (Fig. 11A); spontaneous conversations with 2 of 4 subjects are "not reported here" (§Discussion).
+- The offline-to-closed-loop drop, about 20% relative on consonants and 13% on vowels (inference), mixes silent articulation and calibration error, so it does not show the DNN robustness claimed in §Discussion.
+- Free control is about 10 minutes in §Methods and about 20 in §Discussion, and no per-repetition data back "no significant improvement".
+- The articulatory route for BCIs is untested here, as conceded (§Discussion); the later ECoG test was offline, with the direct decoder 0.54 dB MCD worse for one participant [[10]](#ref-10) [later].
+
+## What the field needs next
+
+1. M12: open transcription of closed-loop words and sentences.
+2. M03: an unadapted control and the 2015 nonlinear map on the same speakers.
+3. M08: predicted voicing and pitch, to test unvoiced and nasal phones in the closed loop.
+4. M06: drive the synthesizer from cortically decoded articulators, against direct acoustic decoding.
+
+## Questions for the authors
+
+- What is the total movement-to-sound delay?
+- How did accuracy change across the three repetitions?
+- What do new speakers score without calibration?
+- Why is the 2015 pilot not cited?
+
+## Appendix: literature search
+
+Setting for all topics: decoders that synthesize speech audio from measured point-tracking articulography (EMA or PMA), versions merged by title; prior = first public before 2016-05, [concurrent] 2016-05 to 2017-05. Dated population: full-text pattern (articulography AND synthesis) over wiki papers up to 2017 with text (168 title-merged keys), filtered to 16 prior unique studies.
+
+- **M06 / articulography-to-speech-synthesis.** Inclusion rule: published table rule (speech audio synthesized from measured EMA, PMA or magnetic tracking; inversion, talking heads and model-only synthesizers excluded). Ledger counts: 69 unique studies pattern match (all years). Usual design all years: parametric vocoder features, 40 of 69 (pattern match). At target time: parametric vocoder features 14 of 16, DNN mapping 4 of 16 (pattern match). Read in full: [[4]](#ref-4), [[11]](#ref-11), [[7]](#ref-7), [[5]](#ref-5). Known-item recall 1.0 (published table).
+- **M06 / causal-closed-loop-speech-synthesis.** Inclusion rule: published table rule (online synthesis from a non-acoustic signal played back to the user). Ledger counts: 87 unique studies pattern match; 88 title-merged keys, 29 prior. Usual design all years: ProcessingStep.step_role=generate, 24 of 84 (slot-filled). Prior closed loops with user feedback: 3 ([[6]](#ref-6), [[3]](#ref-3), [[2]](#ref-2)); in the point-tracking setting 2 of 16. Read in full: [[6]](#ref-6), [[3]](#ref-3), [[2]](#ref-2), [[5]](#ref-5). Known-item recall 1.0 (published table).
+- **M03 / articulatory-speech-model-speaker-session-adaptation.** Inclusion rule: published table rule (adaptation of a non-acoustic speech model to a new speaker or session with an unadapted or retraining comparison). Ledger counts: 93 unique studies pattern match. Usual design all years: linear transforms or weight updates, 17 of 93 (pattern match). At target time in the setting: calibration before the synthesizer 3 of 16, no calibration step 13 of 16. Read in full: [[3]](#ref-3), [[7]](#ref-7), [[2]](#ref-2). Known-item recall 1.0 (published table).
+- **M12 / listener-intelligibility-test.** Inclusion rule: published table rule (human listeners transcribe or identify speech synthesized from non-acoustic signals). Ledger counts: 37 unique studies pattern match, 79 in the topic population. Usual design all years: crowd workers, 15 of 79 (pattern match). At target time in the setting: listener test 10 of 16, VCV or CV items 6 of 16, forced-choice identification 4 of 16 (pattern match). Read in full: [[2]](#ref-2), [[7]](#ref-7). Known-item recall 1.0 (published table).
+- Cited by the target and outside the wiki: Toda, Black and Tokuda 2008, the GMM articulatory-to-acoustic mapping the paper names as the prior state of the art (reference 34 of the paper).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Bocquelet, F., Hueber, T., Girin, L., Savariaux, C., Yvert, B. “Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces.” *PLOS Computational Biology*, 2016, 12(11), e1005119. doi:[10.1371/journal.pcbi.1005119](https://doi.org/10.1371/journal.pcbi.1005119). Target. Version of record, published 23 Nov 2016. [wiki: doi-10.1371-journal.pcbi.1005119](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1371-journal.pcbi.1005119/article.md)
+2. <a id="ref-2"></a>Bocquelet, F., Hueber, T., Girin, L., Savariaux, C., Yvert, B. “Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a pilot study.” *Proc. Interspeech 2015*, 2015, 2405-2409. doi:[10.21437/Interspeech.2015-520](https://doi.org/10.21437/Interspeech.2015-520). [wiki: isca-bocquelet15_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-bocquelet15_interspeech/article.md) [wiki: isca-bocquelet15-dnnsynth](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-bocquelet15-dnnsynth/article.md)
+3. <a id="ref-3"></a>Berry, J., Kolb, A., North, C., Johnson, M. T. “Acoustic and Kinematic Characteristics of Vowel Production through a Virtual Vocal Tract in Dysarthria.” *Proc. Interspeech 2014*, 2014, 1588-1592. doi:[10.21437/Interspeech.2014-378](https://doi.org/10.21437/Interspeech.2014-378). [wiki: isca-berry14_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-berry14_interspeech/article.md)
+4. <a id="ref-4"></a>Wu, P., Watanabe, S., Goldstein, L., Black, A. W., Anumanchipalli, G. K. “Deep Speech Synthesis from Articulatory Representations.” *Proc. Interspeech 2022*, 2022. doi:[10.21437/Interspeech.2022-10892](https://doi.org/10.21437/Interspeech.2022-10892). arXiv:[2209.06337](https://arxiv.org/abs/2209.06337). [later] [wiki: arxiv-2209.06337](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2209.06337/article.md)
+5. <a id="ref-5"></a>Gonzalez, J. A., Green, P. D. “A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy.” *Revista de Logopedia, Foniatría y Audiología*, 2018, 38, 148-154. doi:[10.1016/j.rlfa.2018.07.004](https://doi.org/10.1016/j.rlfa.2018.07.004). [later] [wiki: doi-10.1016-j.rlfa.2018.07.004](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1016-j.rlfa.2018.07.004/article.md)
+6. <a id="ref-6"></a>Guenther, F. H., Brumberg, J. S., Wright, E. J., Nieto-Castanon, A., Tourville, J. A., Panko, M., et al. “A Wireless Brain-Machine Interface for Real-Time Speech Synthesis.” *PLoS ONE*, 2009, 4(12), e8218. doi:[10.1371/journal.pone.0008218](https://doi.org/10.1371/journal.pone.0008218). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-wireless-brain-machine-interface-for-real-time-speech-synthesis) [wiki: doi-10.1371-journal.pone.0008218](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1371-journal.pone.0008218/article.md) [wiki: pmc-2784218-wireless](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-2784218-wireless/article.md) [wiki: pmc-2784218-wirelesssynth](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-2784218-wirelesssynth/article.md)
+7. <a id="ref-7"></a>Aryal, S., Gutierrez-Osuna, R. “Articulatory-based conversion of foreign accents with deep neural networks.” *Proc. Interspeech 2015*, 2015, 3385-3389. doi:[10.21437/Interspeech.2015-145](https://doi.org/10.21437/Interspeech.2015-145). [wiki: isca-aryal15_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-aryal15_interspeech/article.md)
+8. <a id="ref-8"></a>Yeo, J. H., Kim, C. W., Kim, H., Rha, H., Han, S., Cheng, W., et al. “Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language.” *arXiv preprint*, 2024. arXiv:[2409.00986](https://arxiv.org/abs/2409.00986). [later] [wiki: arxiv-2409.00986](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2409.00986/article.md)
+9. <a id="ref-9"></a>Wairagkar, M., Card, N. S., Singer-Clark, T., Hou, X., Iacobacci, C., Miller, L. M., et al. “An instantaneous voice-synthesis neuroprosthesis.” *Nature*, 2025, 644, 145-152. doi:[10.1038/s41586-025-09127-3](https://doi.org/10.1038/s41586-025-09127-3). [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/an-instantaneous-voice-synthesis-neuroprosthesis) [wiki: pmc-12369848-voice-synth-np](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12369848-voice-synth-np/article.md) [wiki: doi-10.1038-s41586-025-09127-3](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-025-09127-3/article.md)
+10. <a id="ref-10"></a>Anumanchipalli, G. K., Chartier, J., Chang, E. F. “Speech synthesis from neural decoding of spoken sentences.” *Nature*, 2019, 568, 493-498. doi:[10.1038/s41586-019-1119-1](https://doi.org/10.1038/s41586-019-1119-1). [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/speech-synthesis-from-neural-decoding-of-spoken-sentences) [wiki: doi-10.1038-s41586-019-1119-1](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-019-1119-1/article.md)
+11. <a id="ref-11"></a>Aryal, S., Gutierrez-Osuna, R. “Data driven articulatory synthesis with deep neural networks.” *Computer Speech and Language*, 2016, 36, 260-273. doi:[10.1016/j.csl.2015.02.003](https://doi.org/10.1016/j.csl.2015.02.003). Available online 5 March 2015. [wiki: doi-10.1016-j.csl.2015.02.003](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1016-j.csl.2015.02.003/article.md)
