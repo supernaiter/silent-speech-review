@@ -1329,6 +1329,42 @@
    "role": "prior",
    "loc": "Sec. 3.5",
    "quote": "The three different networks all have 64×128 pixel images as input and are predicting the log(ContF0), log(MVF), and MGC-LSP features."
+  },
+  {
+   "pid": "openaccess_avsp_barker99",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "The three data partitions were rotated between the"
+  },
+  {
+   "pid": "isca-engwall05_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "A jackknife training and testing procedure was used, in which the corpus was rotated so that all utterances were synthesized based on a training material including all other utterances."
+  },
+  {
+   "pid": "isca-engwall05_interspeech",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "The synthesis was evaluated statistically by the correlation between the original and estimated line spectrum pairs and perceptually, by informal subjective judgment."
+  },
+  {
+   "pid": "icassp2007-hueber-eigentongue-ssi",
+   "role": "target",
+   "loc": "Sec. 4",
+   "quote": "A total of 71502 frames are used for training, with an independent set of 971 frames for model selection and validation."
+  },
+  {
+   "pid": "isca-kaburagi98_icslp",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "one out of 488 utterances was selected as the test utterance"
+  },
+  {
+   "pid": "isca-sonkar26_interspeech",
+   "role": "sota",
+   "loc": "Sec. 6",
+   "quote": "Synthesized speech is evaluated using OpenAI Whisper Medium ASR"
   }
  ],
  "state_of_the_art": {
@@ -1381,6 +1417,7 @@
   "3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces",
   "adaptation-of-tongue-ultrasound-based-silent-speech-interfaces-using-spatial-transformer-networks",
   "conformer-based-ultrasound-to-speech-conversion",
+  "eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface",
   "improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks",
   "improving-neural-silent-speech-interface-models-by-adversarial-training",
   "speech-reconstruction-from-silent-tongue-and-lip-articulation-by-pseudo-target-generation-and-domain-adversarial-training",
@@ -1919,6 +1956,53 @@
    "isca-csapo20b-uswaveglow"
   ],
   "unread": 70,
+  "confirmed_unique": 0,
+  "known_item_recall": 0.57
+ },
+ "usual_approach_at_target_time_eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface": {
+  "design": "rotated held-out utterances: three earlier articulatory- or visual-to-acoustic mappings (Kaburagi and Honda 1998, leave-one-utterance-out over 488 utterances with cepstral distance and a listening test; Barker and Berthommier 1999, three-fold rotation; Engwall 2005, jackknife with informal listening)",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 3,
+  "note": "Setting: mappings from measured articulation or lip video to acoustic spectra, any signal. No ultrasound-to-speech study first public before 2007-04 is among the 51 unique pattern-match studies; the target's own references [3] and [4] (Denby et al. 2006; Denby and Stone 2004) are earlier ultrasound-to-speech mappings of the group that are not in the wiki. The three read priors all rotate held-out utterances over the whole corpus; the target scores one 971-frame set that also selected the models. isca-engwall99_eurospeech (1999) is a vocal-tract model, not a mapping."
+ },
+ "tally_eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 51,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "spectral distance (MCD, 21), often with a MUSHRA naturalness test (14); no intelligibility measure",
+   "n": 21,
+   "tier": "pattern match",
+   "population_unique": 51
+  },
+  "state_of_the_art": {
+   "pid": "isca-sonkar26_interspeech",
+   "year": 2026,
+   "metric": "ASR WER on synthesized speech, TaL80 multi-speaker (81 speakers pooled, 95/5 utterance split); 15.93% on TaL1 single speaker",
+   "value": 31.64,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 18,
+  "read_prior": [
+   "arxiv-1904.05259",
+   "arxiv-2011.09804",
+   "doi-10-1109-icassp-2018-8461732",
+   "doi-10.1016-j.csl.2015.09.008",
+   "doi-10.1145-3290605.3300376",
+   "doi-10.12700-aph.17.7.2020.7.6",
+   "doi-10.21437-ssw-2023-36",
+   "isca-csapo17-us2speech",
+   "isca-csapo19-usvocoder",
+   "isca-csapo20b-uswaveglow",
+   "isca-engwall05_interspeech",
+   "isca-hueber11-usmapping",
+   "isca-kaburagi98_icslp",
+   "openaccess_avsp_barker99"
+  ],
+  "unread": 81,
   "confirmed_unique": 0,
   "known_item_recall": 0.57
  }
