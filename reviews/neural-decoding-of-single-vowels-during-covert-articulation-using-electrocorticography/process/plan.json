@@ -1,0 +1,50 @@
+{
+ "target": [
+  "pmc-3945950-covertvowel",
+  "pmc-3945950-covertvowl",
+  "doi-10.3389-fnhum.2014.00125"
+ ],
+ "first_public": "2014-03",
+ "population_boundary": "Human intracranial decoders of produced, attempted or imagined speech (hand-screened population of the published intracranial tables), first public before 2013-09; [concurrent] 2013-09 to 2014-09. Same boundary for M04, M06 and M12; novelty also checked across signals (EEG vowel imagery cited by the target).",
+ "changed": [
+  "M04",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Training data are the same cued covert trials that are tested; no separate training-time action.",
+  "M02": "No training-only signal; labels are the displayed vowel.",
+  "M03": "Per-subject, per-electrode training; z-scores from training trials only (Sec. 2.4).",
+  "M05": "Clinical subdural grids (10 mm spacing, 1000 Hz, nasion scalp reference) in four epilepsy patients; placement by clinical need.",
+  "M07": "None; closed three-class set.",
+  "M08": "Vowel class label (/a/, /i/, /u/).",
+  "M09": "Offline mapping study; none.",
+  "M10": "Offline; none.",
+  "M11": "Label = displayed hiragana; no EMG, overt or timing check of covert articulation (Pei/Leuthardt lineage).",
+  "M13": "Bedside clinical recordings, one 120 s run per subject, offline analysis, no code."
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "intracranial-covert-isolated-vowel-task",
+   "reuse": null,
+   "pattern": "intracranial signal term + speech term in ledger text (as components/M12/intracranial-speech-test-partition)",
+   "metric": "covert vowel or speech-unit classification accuracy against chance; control conditions"
+  },
+  {
+   "slot": "M06",
+   "topic": "intracranial-speech-unit-classification",
+   "reuse": "components/M06/intracranial-speech-unit-classification.json (append-only; this review's tally under prior_tally_<slug>)",
+   "metric": "speech-unit classification accuracy; single versus joint electrodes"
+  },
+  {
+   "slot": "M12",
+   "topic": "intracranial-electrode-wise-significance-correction",
+   "reuse": null,
+   "metric": "multiple-comparison correction across electrodes/units/classes"
+  }
+ ],
+ "prep_used": "No prep directory existed; plan, audits and comparator reading built from scratch."
+}
