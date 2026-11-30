@@ -1,0 +1,59 @@
+{
+ "target": "arxiv-2007.06504",
+ "first_public": "2020-07",
+ "chronology": "prior = first public before 2020-01; [concurrent] = 2020-01 to 2021-01; [later] = after 2021-01",
+ "population": "tools/pop.py: one filtered lip-reading decoder population (520 unique studies after merging versions by normalised title, ledger key, arXiv number and one manual retitle; target excluded): prior 156, [concurrent] 22, [later] 332, date unresolved 10",
+ "changed": [
+  "M02",
+  "M06",
+  "M13"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRW and LRW-1000 broadcast speech video; no own recording",
+  "M03": "MS-TCN recipe of Martinez et al. 2020 with AdamW, cosine schedule without warm-up, mixup and variable-length augmentation; random initialisation, no external data",
+  "M04": "Overt speech of TV speakers, audio unused",
+  "M05": "Grayscale mouth ROI 96x96 cropped to 88x88 (LRW), provided crops (LRW-1000)",
+  "M07": "None: closed 500/1000-class softmax",
+  "M08": "One word class per clip",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "LRW and LRW-1000 labels and splits as distributed"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "knowledge-distillation-in-speech-decoding",
+   "reuse": "components/M02/knowledge-distillation-in-speech-decoding.json",
+   "inclusion_rule": "Published rule kept. For this review: the design is compared on the 156 prior and 22 [concurrent] lip-reading decoders of the shared population (tools/pop.py), classified by full-text pattern (reference lists cut) for any teacher-student distillation, same-architecture self-distillation in generations (born-again), and sequential distillation through intermediate-capacity teachers; every prior and concurrent hit snippet read. Boundary: related-work mentions and reference-list hits are not designs; audio-visual or ASR teachers count as distillation but not as self-distillation; image-classification precedents outside the wiki are named through the target's citation.",
+   "pattern": "kd / selfkd / seqkd regexes in tools/m02.json",
+   "metric": "LRW top-1 accuracy gain of a distilled student over its own teacher"
+  },
+  {
+   "slot": "M06",
+   "topic": "lightweight-lipreading-network",
+   "inclusion_rule": "Lip-reading decoders (video at test) whose full text names depthwise-separable convolution or a mobile image backbone (MobileNet, ShuffleNet, SqueezeNet, EfficientNet, GhostNet) as part of the recogniser, compared on the 156 prior and 22 [concurrent] studies of the shared population; separately, a depthwise-separable temporal (1D) convolution back end. Boundary: mentions in related work and references are not designs (snippets read for prior and concurrent hits); compression by quantisation or pruning only is out.",
+   "pattern": "(?i)depthwise|separable conv|mobilenet|shufflenet|lightweight|light-weight|efficient",
+   "design_field": "full-text regexes in tools/m06.json",
+   "metric": "LRW top-1 accuracy at a given FLOPs budget"
+  },
+  {
+   "slot": "M13",
+   "topic": "lipreading-compute-cost-reporting",
+   "inclusion_rule": "Lip-reading decoders of the shared population classified by what their full text reports about inference cost: FLOPs or multiply-adds, parameter counts, latency or run time, and a timing measured on a named device (phone, embedded board, CPU). Boundary: pattern counts include mentions; the prior and concurrent device-timing hits were read and only measurements of a lip-reading model count.",
+   "pattern": "(?i)FLOPs|multiply-add|parameters|latency|inference time|smartphone|mobile device|on-device",
+   "design_field": "full-text regexes in tools/m13.json",
+   "metric": "measured latency or FLOPs at a stated accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrw-word-accuracy",
+   "reuse": "components/M12/lrw-word-accuracy.json",
+   "inclusion_rule": "Published rule kept (visual-only LRW top-1; word-boundary results labelled). For this review: the 29 prior LRW decoders of the shared population (pattern LRW in full text), classified for a run spread (standard deviation or plus-minus within the LRW sentence).",
+   "pattern": "lrw / lrw_spread regexes in tools/m12.json",
+   "metric": "LRW top-1 accuracy, single run vs mean and spread"
+  }
+ ]
+}
