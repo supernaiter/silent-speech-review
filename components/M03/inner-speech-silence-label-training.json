@@ -1,0 +1,4350 @@
+{
+ "topic": "inner-speech-silence-label-training",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*((imagined|inner|covert|internal)[ _-]speech|speech[ _-]imagery))(?=.*(attempted|overt|vocali[sz]ed|audible))",
+ "scope": "ledger",
+ "fulltext_pattern": "(inner|imagined|covert|internal)\\s+speech[^.]{0,120}label(l)?ed (as|with)[^.]{0,30}(silence|silent|rest|null|non-speech)|label(l)?ed (as|with)[^.]{0,30}(silence|rest|null|non-speech)[^.]{0,120}(inner|imagined|covert)\\s+speech",
+ "inclusion_rule": "Speech decoders of any signal whose ledger names both an imagined/inner/covert speech condition and an overt/attempted/vocalized condition; the design compared is how the non-target condition enters training: separate detectors or classifiers per mode, a speech-mode classifier, pooled training of both modes as targets, or the non-target speech condition labelled as silence/rest so the decoder learns to emit nothing. Boundary: generic silence or blank tokens in CTC and rest classes without a second speech behaviour do not count as the target design; full-text pattern counts (reference list removed) are upper bounds; versions once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 401,
+  "string_match_unique": 321,
+  "fulltext_only_folders": 1
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=other",
+    "n": 19,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.25204",
+     "biorxiv-2026-715074-pupilspeech",
+     "doi-10.1038-s41598-026-37421-1",
+     "pmc-13364026-tripolar",
+     "pmc-13482365-dirword"
+    ]
+   },
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.05751",
+     "arxiv-2607.29112",
+     "arxiv-2609.31992",
+     "doi-10.1088-1741-2552.ae8576",
+     "doi-10.3389-fneng.2014.00014"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 6,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.3389-fnhum.2026.1812507",
+     "pmc-13431270-innersupp",
+     "arxiv-2509.24700",
+     "doi-10.1038-s41598-025-18537-2",
+     "kyutech-neuro157-innerspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21203-rs.3.rs-9916752.v1",
+     "doi-10.64898-2026.02.27.708564",
+     "arxiv-2406.11568",
+     "doi-10.1371-journal.pone.0233282",
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "adaptation=machine_finetuning",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.29112",
+     "arxiv-2608.25204",
+     "arxiv-2509.24700",
+     "arxiv-2406.11568",
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization={'optimizer': 'adamw'",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.05165",
+     "arxiv-2506.16969",
+     "arxiv-2609.10296"
+    ]
+   },
+   {
+    "design": "supervision_kind=gesture_label",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607-27268-eegfm",
+     "doi-10.21203-rs.3.rs-9365678-v1",
+     "isca-diener20_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=self_supervised",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s41598-026-37421-1",
+     "arxiv-2607.12071",
+     "doi-10.3389-fnins.2025.1565848"
+    ]
+   },
+   {
+    "design": "adaptation=none",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2406.11568",
+     "arxiv-2609.10296"
+    ]
+   },
+   {
+    "design": "adaptation=other",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.24313",
+     "arxiv-2509.24700"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "rest_or_silence_class",
+    "n": 51,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2604.02362-cipher",
+     "arxiv-2604.16441",
+     "arxiv-2607-27268-eegfm",
+     "arxiv-2607-27268-eegfmspeech",
+     "doi-10.1073-pnas.2536563123"
+    ]
+   },
+   {
+    "design": "speech_mode_classifier",
+    "n": 30,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1088-1741-2552-aeb073",
+     "doi-10.21203-rs.3.rs-9365678-v1",
+     "doi-10.3390-s26103212",
+     "doi-10.3390-s26134084",
+     "pmc-13482365-dirword"
+    ]
+   },
+   {
+    "design": "pooled_mode_training",
+    "n": 5,
+    "tier": "pattern match",
+    "pids": [
+     "cell-40816265-innersp",
+     "doi-10.3389-fninf.2025.1583428",
+     "doi-10.1101-2024.03.21.586130",
+     "doi-10.1101-2024.10.04.616375",
+     "arxiv-2511.21740"
+    ]
+   },
+   {
+    "design": "non_target_speech_labelled_silence",
+    "n": 2,
+    "tier": "pattern match",
+    "pids": [
+     "cell-40816265-innersp",
+     "doi-10.1101-2024.10.04.616375"
+    ]
+   }
+  ],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  "pmc-12360486-innercell"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1904.04352",
+   "key": "t:hierarchicaldeepfeaturelearningfordecodingimaginedspeechfromeeg",
+   "title": "Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1904.04352 | title=Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG | venue=works"
+  },
+  {
+   "pid": "arxiv-2006.12594",
+   "key": "t:articulatorywavenetautoregressivemodelforacoustictoarticulatoryinversion",
+   "title": "Articulatory-WaveNet: Autoregressive Model For Acoustic-to-Articulatory Inversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Articulatory-WaveNet: Autoregressive Model For Acoustic-to-Articulatory Inversion | intended_use_cases=research_of"
+  },
+  {
+   "pid": "arxiv-2008.07660",
+   "key": "t:revisitingtheapplicationoffeatureselectionmethodstospeechimagerybcidatasets",
+   "title": "Revisiting the Application of Feature Selection Methods to Speech Imagery BCI Datasets",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2008.07660 | doi=arXiv:2008.07660 | title=Revisiting the Application of Feature Selection Methods to Spee"
+  },
+  {
+   "pid": "arxiv-2009.02816",
+   "key": "t:acomparisonofoscillatorycharacteristicsincovertspeechandspeechperceptiontasks",
+   "title": "A comparison of oscillatory characteristics in covert speech and speech perception tasks",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2009.02816 | doi=10.48550/arxiv.2009.02816 | title=A comparison of oscillatory characteristics in covert"
+  },
+  {
+   "pid": "arxiv-2105.14787",
+   "key": "t:voiceofyourbraincognitiverepresentationsofimaginedspeechovertspeechandspeechperc",
+   "title": "Voice of Your Brain: Cognitive Representations of Imagined Speech, Overt Speech, and Speech Perception Based on EEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2105.14787 | title=Voice of Your Brain: Cognitive Representations of Imagined Speech, Overt Speech, and S"
+  },
+  {
+   "pid": "arxiv-2107-07064-dal",
+   "key": "t:dalfeaturelearningfromovertspeechtodecodeimaginedspeechbasedeegsignalswithconvol",
+   "title": "DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2107-07064-dal | title=DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signal"
+  },
+  {
+   "pid": "arxiv-2107.07064",
+   "key": "t:dalfeaturelearningfromovertspeechtodecodeimaginedspeechbasedeegsignalswithconvol",
+   "title": "DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2107.07064 | title=DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals wi"
+  },
+  {
+   "pid": "arxiv-2112.08569",
+   "key": "t:towardimaginedspeechbasedsmartcommunicationsystempotentialapplicationsonmetavers",
+   "title": "Toward Imagined Speech based Smart Communication System: Potential Applications on Metaverse Conditions",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2112.08569 | paper_version=2112.08569v3 | title=Toward Imagined Speech based Smart Communication System:"
+  },
+  {
+   "pid": "arxiv-2112.09239",
+   "key": "t:eegtransformerselfattentionfromtransformerarchitecturefordecodingeegofimaginedsp",
+   "title": "EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2112.09239 | title=EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imag"
+  },
+  {
+   "pid": "arxiv-2205.13755",
+   "key": "t:acoustictoarticulatoryspeechinversionwithmultitasklearning",
+   "title": "Acoustic-to-articulatory Speech Inversion with Multi-task Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Acoustic-to-articulatory Speech Inversion with Multi-task Learning | intended_use_cases=research_of_inner_speech,"
+  },
+  {
+   "pid": "arxiv-2210.11723",
+   "key": "t:evidenceofvocaltractarticulationinselfsupervisedlearningofspeech",
+   "title": "Evidence of Vocal Tract Articulation in Self-Supervised Learning of Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Evidence of Vocal Tract Articulation in Self-Supervised Learning of Speech | intended_use_cases=research_of_inner_"
+  },
+  {
+   "pid": "arxiv-2210.15173",
+   "key": "t:articulationganunsupervisedmodelingofarticulatorylearning",
+   "title": "Articulation GAN: Unsupervised Modeling of Articulatory Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Articulation GAN: Unsupervised Modeling of Articulatory Learning | intended_use_cases=research_of_inner_speech, sp"
+  },
+  {
+   "pid": "arxiv-2302.06774",
+   "key": "t:speakerindependentacoustictoarticulatoryspeechinversion",
+   "title": "Speaker-Independent Acoustic-to-Articulatory Speech Inversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speaker-Independent Acoustic-to-Articulatory Speech Inversion | intended_use_cases=research_of_inner_speech, other"
+  },
+  {
+   "pid": "arxiv-2306.12789",
+   "key": "t:russianassimilatorypalatalizationisincompleteneutralization",
+   "title": "Russian assimilatory palatalization is incomplete neutralization",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Russian assimilatory palatalization is incomplete neutralization | intended_use_cases=research_of_inner_speech, ot"
+  },
+  {
+   "pid": "arxiv-2312.05814",
+   "key": "t:neuralspeechembeddingsforspeechsynthesisbasedondeepgenerativenetworks",
+   "title": "Neural Speech Embeddings for Speech Synthesis Based on Deep Generative Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2312.05814v2 | source_url=https://arxiv.org/pdf/2312.05814v2 | title=Neural Speech Embeddings for Speech S"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "key": "t:towardsanendtoendframeworkforinvasivebrainsignaldecodingwithlargelanguagemodels",
+   "title": "Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2406.11568 | paper_version=2406.11568v1 | title=Towards an End-to-End Framework for Invasive Brain Signal"
+  },
+  {
+   "pid": "arxiv-2406.17329",
+   "key": "t:speakerindependentacoustictoarticulatoryinversionthroughmultichannelattentiondis",
+   "title": "Speaker-Independent Acoustic-to-Articulatory Inversion through Multi-Channel Attention Discriminator",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speaker-Independent Acoustic-to-Articulatory Inversion through Multi-Channel Attention Discriminator | intended_us"
+  },
+  {
+   "pid": "arxiv-2407.08751",
+   "key": "p:arxiv-2407.08751",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=system_proposal | Study.research_objective=generative model producing realistic conditional spiking d"
+  },
+  {
+   "pid": "arxiv-2408.04363",
+   "key": "t:simulatingarticulatorytrajectorieswithphonologicalfeatureinterpolation",
+   "title": "Simulating articulatory trajectories with phonological feature interpolation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Simulating articulatory trajectories with phonological feature interpolation | intended_use_cases=research_of_inne"
+  },
+  {
+   "pid": "arxiv-2408.05641",
+   "key": "t:towardsaquantitativeanalysisofcoarticulationwithaphonemetoarticulatorymodel",
+   "title": "Towards a Quantitative Analysis of Coarticulation with a Phoneme-to-Articulatory Model",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards a Quantitative Analysis of Coarticulation with a Phoneme-to-Articulatory Model | intended_use_cases=resear"
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "key": "t:whispermaskanoisesuppressivemasktypemicrophoneforwhisperspeech",
+   "title": "WhisperMask: A Noise Suppressive Mask-Type Microphone for Whisper Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2408.12500 | paper_version=2408.12500v1 | source_url=https://arxiv.org/pdf/2408.12500v1 | title=WhisperMa"
+  },
+  {
+   "pid": "arxiv-2411-09243-unifpar",
+   "key": "t:towardsunifiedneuraldecodingofperceivedspokenandimaginedspeechfromeegsignals",
+   "title": "Towards unified neural decoding of perceived, spoken and imagined speech from EEG signals",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2411-09243-unifpar | title=Towards unified neural decoding of perceived, spoken and imagined speech from"
+  },
+  {
+   "pid": "arxiv-2412.12215",
+   "key": "t:imaginedspeechstateclassificationforrobustbraincomputerinterface",
+   "title": "Imagined Speech State Classification for Robust Brain-Computer Interface",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2412.12215 | title=Imagined Speech State Classification for Robust Brain-Computer Interface | venue=confe"
+  },
+  {
+   "pid": "arxiv-2501.06326",
+   "key": "t:oncreatingabraintotextdecoder",
+   "title": "On Creating A Brain-To-Text Decoder",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.06326 | title=On Creating A Brain-To-Text Decoder | venue=arXiv 2025 (workshop); v2 | Study.research"
+  },
+  {
+   "pid": "arxiv-2501.14790",
+   "key": "t:towardsdynamicneuralcommunicationandspeechneuroprosthesisbasedonvisemedecoding",
+   "title": "Towards Dynamic Neural Communication and Speech Neuroprosthesis Based on Viseme Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2501.14790v1 | source_url=https://arxiv.org/pdf/2501.14790v1 | title=Towards Dynamic Neural Communication"
+  },
+  {
+   "pid": "arxiv-2502-04132-covtr",
+   "key": "t:transferlearningforcovertspeechclassificationusingeeghilbertenvelopeandtemporalf",
+   "title": "Transfer learning for covert speech classification using EEG Hilbert envelope and temporal fine structure",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2502-04132-covtr | title=Transfer learning for covert speech classification using EEG Hilbert envelope an"
+  },
+  {
+   "pid": "arxiv-2502.04132",
+   "key": "t:transferlearningforcovertspeechclassificationusingeeghilbertenvelopeandtemporalf",
+   "title": "Transfer Learning for Covert Speech Classification Using EEG Hilbert Envelope and Temporal Fine Structure",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2502.04132 | title=Transfer Learning for Covert Speech Classification Using EEG Hilbert Envelope and Temp"
+  },
+  {
+   "pid": "arxiv-2504.03762",
+   "key": "t:decodingcovertspeechfromeegusingafunctionalareasspatiotemporaltransformer",
+   "title": "Decoding Covert Speech from EEG Using a Functional Areas Spatio-Temporal Transformer",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2504.03762 | title=Decoding Covert Speech from EEG Using a Functional Areas Spatio-Temporal Transformer |"
+  },
+  {
+   "pid": "arxiv-2505.15355",
+   "key": "t:decodingphonepairsfrommegsignalsacrossspeechmodalities",
+   "title": "Decoding Phone Pairs from MEG Signals Across Speech Modalities",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2505.15355 | title=Decoding Phone Pairs from MEG Signals Across Speech Modalities | authors=Xabier de Zua"
+  },
+  {
+   "pid": "arxiv-2506.16969",
+   "key": "t:statespacemodelsinefficientwhisperedandmultidialectspeechrecognition",
+   "title": "State-Space Models in Efficient Whispered and Multi-dialect Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2506.16969v2 | title=State-Space Models in Efficient Whispered and Multi-dialect Speech Recognition | auth"
+  },
+  {
+   "pid": "arxiv-2508.18127",
+   "key": "t:anintroductiontosilentparalinguistics",
+   "title": "An Introduction to Silent Paralinguistics",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2508.18127 | paper_version=2508.18127v1 | title=An Introduction to Silent Paralinguistics | authors=Zhao"
+  },
+  {
+   "pid": "arxiv-2509.24302",
+   "key": "t:leaflanguageeegalignedfoundationmodelforbraincomputerinterfaces",
+   "title": "LEAF: Language-EEG Aligned Foundation Model for Brain-Computer Interfaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.24302 | title=LEAF: Language-EEG Aligned Foundation Model for Brain-Computer Interfaces | venue=unde"
+  },
+  {
+   "pid": "arxiv-2509.24700",
+   "key": "t:arobustmultiscaleframeworkwithtesttimeadaptationforseegbasedspeechdecoding",
+   "title": "A Robust Multi-Scale Framework with Test-Time Adaptation for sEEG-Based Speech Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2509.24700v1 | title=A Robust Multi-Scale Framework with Test-Time Adaptation for sEEG-Based Speech Decod"
+  },
+  {
+   "pid": "arxiv-2510.27247",
+   "key": "t:reconstructingunseensentencesfromspeechrelatedbiosignalsforopenvocabularyneuralc",
+   "title": "Reconstructing Unseen Sentences from Speech-related Biosignals for Open-vocabulary Neural Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2510.27247 | paper_version=arXiv 2510.27247v1; 11-page PDF dated 31 October 2025 | title=Reconstructing U"
+  },
+  {
+   "pid": "arxiv-2511.04691",
+   "key": "t:apennyforyourthoughtsdecodingspeechfrominexpensivebrainsignals",
+   "title": "A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2511.04691 | paper_version=2511.04691v1 | title=A Penny for Your Thoughts: Decoding Speech from Inexpensi"
+  },
+  {
+   "pid": "arxiv-2511.07918",
+   "key": "t:distinctthetasynchronyacrossspeechmodesperceivedspokenwhisperedandimagined",
+   "title": "Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined | paper_version=2511.0791"
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "key": "t:catnetacrossattentiontonenetworkforcrosssubjecteegemgfusiontonedecoding",
+   "title": "CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2511.10935 | paper_version=2511.10935v1 | title=CAT-Net: A Cross-Attention Tone Network for Cross-Subject"
+  },
+  {
+   "pid": "arxiv-2511.13739",
+   "key": "t:subjectindependentimaginedspeechdetectionviacrosssubjectgeneralizationandcalibra",
+   "title": "Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2511.13739 | title=Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Cal"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "key": "t:acrossspeciesneuralfoundationmodelforendtoendspeechdecoding",
+   "title": "A cross-species neural foundation model for end-to-end speech decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2511.21740 | title=A cross-species neural foundation model for end-to-end speech decoding | venue=arXiv 2"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "t:posterrecognizinghiddenintheearprivatekeyforreliablesilentspeechinterfaceusingmu",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2512.16518 | arxiv_id=2512.16518v1 | title=Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable"
+  },
+  {
+   "pid": "arxiv-2601.20447",
+   "key": "t:assemblingthemindsmosaictowardseegsemanticintentdecoding",
+   "title": "Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2601.20447 | title=Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding | authors=Jiahe Li,"
+  },
+  {
+   "pid": "arxiv-2602-01247-mechint",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes | authors=Maryam Maghsoudi, Ayushi Mish"
+  },
+  {
+   "pid": "arxiv-2602-22597-vmi",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech | authors=Maghsoudi, Chillale, Shamma"
+  },
+  {
+   "pid": "arxiv-2602.01247",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.01247 | paper_version=2602.01247v1 | title=Mechanistic Interpretability of Brain-to-Speech Models Ac"
+  },
+  {
+   "pid": "arxiv-2602.01247-mib2s",
+   "key": "t:mechanisticinterpretabilityofbraintospeechmodelsacrossspeechmodes",
+   "title": "Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.01247-mib2s | title=Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes | aut"
+  },
+  {
+   "pid": "arxiv-2602.22597",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.22597 | title=Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech | venue=I"
+  },
+  {
+   "pid": "arxiv-2602.22597-vmi",
+   "key": "t:investigatingneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Investigating Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2602.22597-vmi | title=Investigating Neural Representations of Vocalized, Mimed, and Imagined Speech | au"
+  },
+  {
+   "pid": "arxiv-2603.08046",
+   "key": "t:whispearabidirectionalframeworkforscalingwhisperedspeechconversionviapseudoparal",
+   "title": "WhispEar: A Bi-directional Framework for Scaling Whispered Speech Conversion via Pseudo-Parallel Whisper Generation",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2603.08046v1 | title=WhispEar: A Bi-directional Framework for Scaling Whispered Speech Conversion via Pseu"
+  },
+  {
+   "pid": "arxiv-2603.18299",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2603.18299v1 | title=ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | authors=Zhanqi"
+  },
+  {
+   "pid": "arxiv-2604.02362-cipher",
+   "key": "t:cipherconformerbasedinferenceofphonemesfromhighdensityeegrepresentations",
+   "title": "CIPHER: Conformer-based Inference of Phonemes from High-density EEG Representations",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.02362-cipher | title=CIPHER: Conformer-based Inference of Phonemes from High-density EEG Representat"
+  },
+  {
+   "pid": "arxiv-2604.05751",
+   "key": "t:braintospeechprosodyfeatureengineeringandtransformerbasedreconstruction",
+   "title": "Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.05751 | paper_version=arXiv:2604.05751v1; Springer edited-volume chapter PDF | title=Brain-to-Speech"
+  },
+  {
+   "pid": "arxiv-2604.16441",
+   "key": "t:iphonemebraintotextcommunicationforalsusingconformerxldecoding",
+   "title": "iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2604.16441 | paper_version=2604.16441v1 | title=iPhoneme: Brain-to-Text Communication for ALS Using Confo"
+  },
+  {
+   "pid": "arxiv-2605.08075",
+   "key": "t:zeroshotimaginedspeechdecodingviaimaginedtolistenedmegmapping",
+   "title": "Zero-Shot Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Zero-Shot Imagined Speech Decoding via Imagined-to-Listened MEG Mapping | arxiv_id=2605.08075v1 | paper_version=ar"
+  },
+  {
+   "pid": "arxiv-2605.24313",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2605.24313 | paper_version=2605.24313v1 | title=End-to-End Intracortical Speech Decoding from Neural Acti"
+  },
+  {
+   "pid": "arxiv-2606.07435",
+   "key": "t:thelipreadinggapdovsrmodelsperceivevisualspeechlikehumanlipreaders",
+   "title": "The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders?",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2606.07435v2 | title=The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders? | Stu"
+  },
+  {
+   "pid": "arxiv-2606.20696",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2606.20696 | paper_version=2606.20696v1 | title=MindAlign: Decoding Inner Speech from fMRI Signals via Mu"
+  },
+  {
+   "pid": "arxiv-2607-27268-eegfm",
+   "key": "t:doeegfoundationmodelstransfertospeechabenchmarkonovertandimaginedspeechdecoding",
+   "title": "Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | authors=Khanday,"
+  },
+  {
+   "pid": "arxiv-2607-27268-eegfmspeech",
+   "key": "t:doeseegfoundationmodelstransfertospeechabenchmarkonovertandimaginedspeechdecodin",
+   "title": "Does EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Does EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding | authors=Khanday"
+  },
+  {
+   "pid": "arxiv-2607.05165",
+   "key": "t:physiologicalnoiseaugmentationimprovesnoninvasivebraintospeech",
+   "title": "Physiological Noise Augmentation Improves Non-Invasive Brain-to-Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2607.05165 | paper_version=arXiv 2607.05165v1 [cs.LG], 6 Jul 2026 (18-page PDF) | title=Physiological Noi"
+  },
+  {
+   "pid": "arxiv-2607.12071",
+   "key": "t:beyondparalleltrackinginteractivemultifeaturefusiondrivessemanticreconstructionf",
+   "title": "Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain Recordings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain"
+  },
+  {
+   "pid": "arxiv-2607.12079",
+   "key": "t:thecapacityofthoughtbenchmarkingllama32insemanticfmrineurallanguagedecodingandim",
+   "title": "The Capacity of Thought: Benchmarking Llama 3.2 in Semantic fMRI Neural Language Decoding and Improving the Huth Encoding-Model Baseline",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2607.12079 | title=The Capacity of Thought: Benchmarking Llama 3.2 in Semantic fMRI Neural Language Decod"
+  },
+  {
+   "pid": "arxiv-2607.26751",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | arxiv_id=2"
+  },
+  {
+   "pid": "arxiv-2607.27268",
+   "key": "t:doeegfoundationmodelstransfertospeechabenchmarkonovertandimaginedspeechdecoding",
+   "title": "Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2607.27268 | paper_version=2607.27268v2 | title=Do EEG Foundation Models Transfer to Speech? A Benchmark"
+  },
+  {
+   "pid": "arxiv-2607.27268-eegf",
+   "key": "t:doeegfoundationmodelstransfertospeechabenchmarkonovertandimaginedspeechdecoding",
+   "title": "Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2607.27268-eegf | title=Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Sp"
+  },
+  {
+   "pid": "arxiv-2607.29112",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2607.29112v1 | source_url=https://arxiv.org/pdf/2607.29112v1 | title=DoubleHelix: Structured Cross-Modal F"
+  },
+  {
+   "pid": "arxiv-2608.13072",
+   "key": "t:eegprimeprototypealignedrepresentationlearningwithmultilevelconditioningforeegde",
+   "title": "EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.13072 | title=EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for"
+  },
+  {
+   "pid": "arxiv-2608.13610",
+   "key": "t:loopvsraloopengineeringframeworkforautomatedrepairofvisualspeechrecognitioninfer",
+   "title": "LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines | auth"
+  },
+  {
+   "pid": "arxiv-2608.18114",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecordings",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings | arxiv_id=2608.18114v1 | paper_version="
+  },
+  {
+   "pid": "arxiv-2608.25204",
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodingatscale",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.25204 | paper_version=arXiv 2608.25204v1 [cs.LG], 25 Aug 2026 | title=LibriBrain100: One Hundred Hou"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=From Neurons to Conversation: Speech Brain-Computer Interfaces | authors=Khajehnejad, Habibollahi, Boccato, Sousa,"
+  },
+  {
+   "pid": "arxiv-2609.02887",
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.02887 | doi=10.48550/arxiv.2609.02887 | title=A Common Measure of Communication for Speech Brain-Com"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "key": "t:thesemanticbottleneckleveragingsemanticrepresentationsfornoninvasivespeechdecodi",
+   "title": "The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding | arxiv_id=2609.1029"
+  },
+  {
+   "pid": "arxiv-2609.24095",
+   "key": "t:hdndhierarchicaldynamicneuraldecodingformultilingualwordcharacterretrievalfromno",
+   "title": "HDND: Hierarchical Dynamic Neural Decoding for Multilingual Word/Character Retrieval from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2609.24095v2 | title=HDND: Hierarchical Dynamic Neural Decoding for Multilingual Word/Character Retrieval"
+  },
+  {
+   "pid": "arxiv-2609.31992",
+   "key": "t:mechanisticinterpretabilityrevealssharedcausalsubspacesinbraintospeechdecoders",
+   "title": "Mechanistic Interpretability Reveals Shared Causal Subspaces in Brain-to-Speech Decoders",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.31992 | paper_version=arXiv:2609.31992v1 [cs.LG], 25 Sep 2026 (PDF, 5 pages) | title=Mechanistic Int"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.36736 | doi=10.48550/arxiv.2609.36736 | title=From Neurons to Conversation: Speech Brain-Computer In"
+  },
+  {
+   "pid": "avsp-schwartz01_selflipread",
+   "key": "t:isiteasiertolipreadonesownspeechgesturesthanthoseofsomebodyelseitseemsnot",
+   "title": "Is it easier to lipread one's own speech gestures than those of somebody else? It seems not!",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:schwartz01_avsp | title=Is it easier to lipread one's own speech gestures than those of somebody else? It"
+  },
+  {
+   "pid": "biorxiv-2026-715074-pupilspeech",
+   "key": "t:dissociablepupillinkedarousalduringovertandinner",
+   "title": "Dissociable pupil-linked arousal during overt and inner",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Dissociable pupil-linked arousal during overt and inner | venue=bioRxiv preprint (2026) | doi=10.64898/2026.03.29."
+  },
+  {
+   "pid": "biorxiv-747136-chinesewords",
+   "key": "t:sharedanddistincttemporalrepresentationsofchinesewordsacrossimaginedsilentandove",
+   "title": "Shared and distinct temporal representations of Chinese words across imagined, silent, and overt speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Shared and distinct temporal representations of Chinese words across imagined, silent, and overt speech | venue=bi"
+  },
+  {
+   "pid": "cell-40816265-innersp",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Inner speech in motor cortex and implications for speech neuroprostheses | authors=Kunz, Krasa, Kamdar, ... Hender"
+  },
+  {
+   "pid": "cognneurodyn-42787344-seeginternal",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A stereoencephalography study of internal speech | authors=Naumov AV, Soghoyan GA, Makarova AV | venue=Cognitive N"
+  },
+  {
+   "pid": "commsbio-11102-covtsig",
+   "key": "t:spatiotemporalencodingsignaturesofcovertspeechrevealedbysourcelocalizedeegandfmr",
+   "title": "Spatiotemporal encoding signatures of covert speech revealed by source-localized EEG and fMRI",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Spatiotemporal encoding signatures of covert speech revealed by source-localized EEG and fMRI | authors=Zhang W, J"
+  },
+  {
+   "pid": "doi-10.1001-jama.2019.19813",
+   "key": "t:towardaspeechneuroprosthesis",
+   "title": "Toward a Speech Neuroprosthesis",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1001-jama.2019.19813 | doi=10.1001/jama.2019.19813 | title=Toward a Speech Neuroprosthesis | venue=JAMA"
+  },
+  {
+   "pid": "doi-10.1002-brb3.2042",
+   "key": "t:keepingtheinnervoiceinsidetheheadapilotfmristudy",
+   "title": "Keeping the inner voice inside the head, a pilot fMRI study",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1002-brb3.2042 | title=Keeping the inner voice inside the head, a pilot fMRI study | authors=Stephane, D"
+  },
+  {
+   "pid": "doi-10.1002-hbm.1060",
+   "key": "t:comparingcorticalactivationsforsilentandovertspeechusingeventrelatedfmri",
+   "title": "Comparing cortical activations for silent and overt speech using event-related fMRI",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.1002/hbm.1060 | title=Comparing cortical activations for silent and overt speech using event-related fMR"
+  },
+  {
+   "pid": "doi-10.1007-s00415-026-13734-z",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1007/s00415-026-13734-z | title=The evolution of speech communication devices for anarthria: a review | auth"
+  },
+  {
+   "pid": "doi-10.1007-s10916-018-1137-9",
+   "key": "t:therelativecontributionofhighgammalinguisticprocessingstagesofwordproductionandm",
+   "title": "The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1007/s10916-018-1137-9 | title=The Relative Contribution of High-Gamma Linguistic Processing Stages of Word"
+  },
+  {
+   "pid": "doi-10.1007-s11948-020-00218-0",
+   "key": "t:brainrecordingmindreadingandneurotechnologyethicalissuesfromconsumerdevicestobra",
+   "title": "Brain Recording, Mind-Reading, and Neurotechnology: Ethical Issues from Consumer Devices to Brain-Based Speech Decoding",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1007-s11948-020-00218-0 | doi=10.1007/s11948-020-00218-0 | title=Brain Recording, Mind-Reading, and Neur"
+  },
+  {
+   "pid": "doi-10.1007-s13347-019-00389-0",
+   "key": "t:controlandownershipofneuroprostheticspeech",
+   "title": "Control and Ownership of Neuroprosthetic Speech",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1007-s13347-019-00389-0 | doi=10.1007/s13347-019-00389-0 | title=Control and Ownership of Neuroprostheti"
+  },
+  {
+   "pid": "doi-10.1007-s13534-020-00152-x",
+   "key": "t:multiclasscovertspeechclassificationusingextremelearningmachine",
+   "title": "Multiclass covert speech classification using extreme learning machine",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1007-s13534-020-00152-x | title=Multiclass covert speech classification using extreme learning machine |"
+  },
+  {
+   "pid": "doi-10.1016-j.cell.2025.06.015",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.1016/j.cell.2025.06.015 | title=Inner speech in motor cortex and implications for speech neuroprostheses | a"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2025.116241",
+   "key": "t:movingbeyondthemotorcortexabrainwideevaluationoftargetlocationsforintracranialsp",
+   "title": "Moving beyond the motor cortex: A brain-wide evaluation of target locations for intracranial speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.celrep.2025.116241 | doi=10.1016/j.celrep.2025.116241 | title=Moving beyond the motor cortex: A b"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2110942",
+   "key": "t:emergenttechnologiesinclinicalneurophysiologytostudythecentralnervoussystemifcnh",
+   "title": "Emergent technologies in clinical neurophysiology to study the central nervous system: IFCN handbook chapter",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.clinph.2025.2110942 | title=Emergent technologies in clinical neurophysiology to study the central ne"
+  },
+  {
+   "pid": "doi-10.1016-j.dib.2025.112258",
+   "key": "t:simultaneouseegandfmridataduringaninnerspeechtask",
+   "title": "Simultaneous EEG and fMRI data during an inner speech task",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.dib.2025.112258 | doi=10.1016/j.dib.2025.112258 | title=Simultaneous EEG and fMRI data during an"
+  },
+  {
+   "pid": "doi-10.1016-j.isci.2018.09.016",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.isci.2018.09.016 | doi=10.1016/j.isci.2018.09.016 | title=Neurolinguistics Research Advancing Dev"
+  },
+  {
+   "pid": "doi-10.1016-j.jphysparis.2017.07.002",
+   "key": "t:keyconsiderationsindesigningaspeechbraincomputerinterface",
+   "title": "Key considerations in designing a speech brain-computer interface",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.jphysparis.2017.07.002 | doi=10.1016/j.jphysparis.2017.07.002 | title=Key considerations in desig"
+  },
+  {
+   "pid": "doi-10.1016-j.neubiorev.2022.104783",
+   "key": "t:opportunitiespitfallsandtradeoffsindesigningprotocolsformeasuringtheneuralcorrel",
+   "title": "Opportunities, pitfalls and trade-offs in designing protocols for measuring the neural correlates of speech",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.neubiorev.2022.104783 | doi=10.1016/j.neubiorev.2022.104783 | title=Opportunities, pitfalls and t"
+  },
+  {
+   "pid": "doi-10.1016-j.neuropsychologia.2024.108997",
+   "key": "t:evidencefromaphasiasuggestsabidirectionalrelationshipbetweeninnerspeechandexecut",
+   "title": "Evidence from Aphasia Suggests a Bidirectional Relationship between Inner Speech and Executive Function",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.neuropsychologia.2024.108997 | title=Evidence from Aphasia Suggests a Bidirectional Relationship"
+  },
+  {
+   "pid": "doi-10.1016-j.nicl.2018.05.026",
+   "key": "t:traitrelatedsensorimotordeficitsinpeoplewhostutteraneeginvestigationofrhythmdyna",
+   "title": "Trait related sensorimotor deficits in people who stutter: An EEG investigation of μ rhythm dynamics during spontaneous fluency",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1016/j.nicl.2018.05.026 | title=Trait related sensorimotor deficits in people who stutter: An EEG investigat"
+  },
+  {
+   "pid": "doi-10.1016-j.tics.2023.08.014",
+   "key": "t:innerspeechaslanguageprocessandcognitivetool",
+   "title": "Inner speech as language process and cognitive tool",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Trends in Cognitive Sciences 27(12):1180-1192 (Dec 2023), Review article, CC BY open access | title=Inner speech a"
+  },
+  {
+   "pid": "doi-10.1016-j.xcrm.2023.101115",
+   "key": "t:reconstructinglanguagefrombrainsignalsanddeconstructingadversarialthoughtreading",
+   "title": "Reconstructing language from brain signals and deconstructing adversarial thought-reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1016-j.xcrm.2023.101115 | doi=10.1016/j.xcrm.2023.101115 | title=Reconstructing language from brain sign"
+  },
+  {
+   "pid": "doi-10.1038-s41467-021-27725-3",
+   "key": "t:imaginedspeechcanbedecodedfromlowandcrossfrequencyintracranialeegfeatures",
+   "title": "Imagined speech can be decoded from low- and cross-frequency intracranial EEG features",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41467-021-27725-3 | doi=10.1038/s41467-021-27725-3 | title=Imagined speech can be decoded from low"
+  },
+  {
+   "pid": "doi-10.1038-s41562-024-01867-y",
+   "key": "t:representationofinternalspeechbysingleneuronsinhumansupramarginalgyrus",
+   "title": "Representation of internal speech by single neurons in human supramarginal gyrus",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41562-024-01867-y | title=Representation of internal speech by single neurons in human supramargin"
+  },
+  {
+   "pid": "doi-10.1038-s41583-024-00802-4",
+   "key": "t:thelanguagenetworkasanaturalkindwithinthebroaderlandscapeofthehumanbrain",
+   "title": "The language network as a natural kind within the broader landscape of the human brain",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41583-024-00802-4 | title=The language network as a natural kind within the broader landscape of the h"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02456-0",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41593-026-02456-0 | title=A neural architecture for imagined and overt speech motor dynamics | aut"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-04741-2",
+   "key": "p:doi-10.1038-s41597-025-04741-2",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=dataset_resource | population_description=22-year-old male neurosurgical patient undergoing treatment"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-05187-2",
+   "key": "p:doi-10.1038-s41597-025-05187-2",
+   "title": null,
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=Scientific Data | needs_manual_check=Table 1/Table 2 per-participant trial counts verified at block totals only, F"
+  },
+  {
+   "pid": "doi-10.1038-s41597-025-05926-5",
+   "key": "t:aneegbasedimaginedspeechdatabaseforcomparingparadigmdesigns",
+   "title": "An EEG-based Imagined Speech Database for comparing Paradigm Designs",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.1038/s41597-025-05926-5 | title=An EEG-based Imagined Speech Database for comparing Paradigm Designs | a"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-62230-9",
+   "key": "t:feasibilityofdecodingcovertspeechinecogwithatransformertrainedonovertspeech",
+   "title": "Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41598-024-62230-9 | doi=10.1038/s41598-024-62230-9 | title=Feasibility of decoding covert speech i"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-18537-2",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeechproductioninanelect",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech production in an electrocorticography study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41598-025-18537-2 | title=Mimed speech as an intermediary state between overt and imagined speech prod"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-37421-1",
+   "key": "t:murhythmmotorauditorydelayinimaginedspeechmirrorsovertspeechtiming",
+   "title": "Mu rhythm motor-auditory delay in imagined speech mirrors overt speech timing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1038/s41598-026-37421-1 | title=Mu rhythm motor-auditory delay in imagined speech mirrors overt speech timin"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordingsofneura",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s42003-021-02578-0 | doi=10.1038-s42003-021-02578-0 | title=Real-time synthesis of imagined speech"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s42003-025-08511-z | title=Progress, challenges and future of linguistic neural decoding with deep"
+  },
+  {
+   "pid": "doi-10.1038-srep25803",
+   "key": "t:wordpairclassificationduringimaginedspeechusingdirectbrainrecordings",
+   "title": "Word pair classification during imagined speech using direct brain recordings",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-srep25803 | doi=10.1038/srep25803 | title=Word pair classification during imagined speech using dir"
+  },
+  {
+   "pid": "doi-10.1073-pnas.2219310120",
+   "key": "t:neuralrepresentationsofthecontentandproductionofhumanvocalization",
+   "title": "Neural representations of the content and production of human vocalization",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1073-pnas.2219310120 | doi=10.1073/pnas.2219310120 | title=Neural representations of the content and pro"
+  },
+  {
+   "pid": "doi-10.1073-pnas.2536563123",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1073-pnas.2536563123 | title=Temporally structured motor and auditory representations in covert syllable"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aae466",
+   "key": "t:braintospeechdecodingwillrequirelinguisticandpragmaticdata",
+   "title": "Brain-to-speech decoding will require linguistic and pragmatic data",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1088/1741-2552/aae466 | title=Brain-to-speech decoding will require linguistic and pragmatic data | authors="
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ab0c59",
+   "key": "p:doi-10.1088-1741-2552-ab0c59",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=DenseNet3D ECoG-to-logMel synthesizer + WaveNet | task_family=speech_reconstruction | intended_use_cases=spe"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae1ea2",
+   "key": "t:magnetoencephalographymegbasednoninvasivechinesespeechdecoding",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1088-1741-2552-ae1ea2 | title=Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding |"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae3a1b",
+   "key": "t:wordclassificationacrossspeechmodesfromlowdensityelectrocorticographysignals",
+   "title": "Word classification across speech modes from low-density electrocorticography signals",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1088/1741-2552/ae3a1b | title=Word classification across speech modes from low-density electrocorticography"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aea4f7",
+   "key": "t:leakageauditedbenchmarkingrevealslimitedevidenceforcrosssubjectauditoryevokedeeg",
+   "title": "Leakage-Audited Benchmarking Reveals Limited Evidence for Cross-Subject Auditory-Evoked EEG Vowel Perception Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1088-1741-2552-aea4f7 | title=Leakage-Audited Benchmarking Reveals Limited Evidence for Cross-Subject Au"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aeb073",
+   "key": "t:involuntaryfacialmuscleactivityduringimaginedvocalisationcontaminateseegandenabl",
+   "title": "Involuntary facial muscle activity during imagined vocalisation contaminates EEG and enables emotion decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1088-1741-2552-aeb073 | title=Involuntary facial muscle activity during imagined vocalisation contaminat"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1088/1741-2552/ae8576 | title=Cross-subject decoding of human neural data for speech brain computer interfac"
+  },
+  {
+   "pid": "doi-10.1093-cercor-bhad389",
+   "key": "t:neurophysiologicalevidenceofmotorpreparationininnerspeechandtheeffectofcontentpr",
+   "title": "Neurophysiological evidence of motor preparation in inner speech and the effect of content predictability",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1093-cercor-bhad389 | doi=10.1093/cercor/bhad389 | title=Neurophysiological evidence of motor preparatio"
+  },
+  {
+   "pid": "doi-10.1093-cercor-bhh124",
+   "key": "p:doi-10.1093-cercor-bhh124",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | tested_population=healthy_volunteers | population_description=6 right-handed"
+  },
+  {
+   "pid": "doi-10.1093-jmp-jhac011",
+   "key": "t:speakerresponsibilityforsyntheticspeechderivedfromneuralactivity",
+   "title": "Speaker Responsibility for Synthetic Speech Derived from Neural Activity",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1093-jmp-jhac011 | doi=10.1093/jmp/jhac011 | title=Speaker Responsibility for Synthetic Speech Derived f"
+  },
+  {
+   "pid": "doi-10.1101-2021.01.26.428315",
+   "key": "t:imaginedspeechcanbedecodedfromlowandcrossfrequencyfeaturesinperceptualspace",
+   "title": "Imagined speech can be decoded from low- and cross-frequency features in perceptual space",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2021.01.26.428315 | doi=10.1101/2021.01.26.428315 | title=Imagined speech can be decoded from low-"
+  },
+  {
+   "pid": "doi-10.1101-2021.05.23.445249",
+   "key": "t:anoteondecodingelicitedandselfgeneratedinnerspeech",
+   "title": "A note on decoding elicited and self-generated inner speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A note on decoding elicited and self-generated inner speech | venue=bioRxiv 2021.05.23.445249 (preprint) | intende"
+  },
+  {
+   "pid": "doi-10.1101-2022.05.30.494046",
+   "key": "t:speechimagerydecodingasawindowtospeechplanningandproduction",
+   "title": "Speech imagery decoding as a window to speech planning and production",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2022.05.30.494046 | doi=10.1101/2022.05.30.494046 | title=Speech imagery decoding as a window to sp"
+  },
+  {
+   "pid": "doi-10.1101-2022.06.07.495084",
+   "key": "t:speechdecodingfromasmallsetofspatiallysegregatedminimallyinvasiveintracranialeeg",
+   "title": "Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1101/2022.06.07.495084 | title=Speech decoding from a small set of spatially segregated minimally invasive i"
+  },
+  {
+   "pid": "doi-10.1101-2022.08.04.502829",
+   "key": "t:thenestedhierarchyofovertmouthedandimaginedspeechactivityevidentinintracranialre",
+   "title": "The Nested Hierarchy of Overt, Mouthed, and Imagined Speech Activity Evident in Intracranial Recordings",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2022.08.04.502829 | doi=10.1101/2022.08.04.502829 | title=The Nested Hierarchy of Overt, Mouthed, a"
+  },
+  {
+   "pid": "doi-10.1101-2022.09.29.509744",
+   "key": "t:semanticreconstructionofcontinuouslanguagefromnoninvasivebrainrecordings",
+   "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1101/2022.09.29.509744 | title=Semantic reconstruction of continuous language from non-invasive brain record"
+  },
+  {
+   "pid": "doi-10.1101-2022.09.30.510259-vocalmeg",
+   "key": "t:neuralrepresentationsofthecontentandproductionofhumanvocalization",
+   "title": "Neural representations of the content and production of human vocalization",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural representations of the content and production of human vocalization | authors=Voigtlaender VA; Sandhaeger F"
+  },
+  {
+   "pid": "doi-10.1101-2022.11.13.516334",
+   "key": "t:onlinedecodingofcovertspeechbasedonthepassiveperceptionofspeech",
+   "title": "Online decoding of covert speech based on the passive perception of speech",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2022.11.13.516334 | title=Online decoding of covert speech based on the passive perception of speec"
+  },
+  {
+   "pid": "doi-10.1101-2023.11.12.566678",
+   "key": "t:investigationofcontributionsfromcorticalandsubcorticalbrainstructuresforspeechde",
+   "title": "Investigation of contributions from cortical and subcortical brain structures for speech decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Investigation of contributions from cortical and subcortical brain structures for speech decoding | language=manda"
+  },
+  {
+   "pid": "doi-10.1101-2024.02.05.578911",
+   "key": "t:feasibilityofdecodingcovertspeechinecogwithatransformertrainedonovertspeech",
+   "title": "Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.02.05.578911 | doi=10.1101/2024.02.05.578911 (published: 10.1038/s41598-024-62230-9) | title=F"
+  },
+  {
+   "pid": "doi-10.1101-2024.03.21.586130",
+   "key": "t:evidenceforcommonspikebasedtemporalcodingofovertandcovertspeechinparstriangulari",
+   "title": "Evidence for common spike-based temporal coding of overt and covert speech in pars triangularis of human Broca's area",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.03.21.586130 | title=Evidence for common spike-based temporal coding of overt and covert speec"
+  },
+  {
+   "pid": "doi-10.1101-2024.05.09.591996",
+   "key": "t:delineatingneuralcontributionstoelectroencephalogrambasedspeechdecoding",
+   "title": "Delineating neural contributions to electroencephalogram-based speech decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Delineating neural contributions to electroencephalogram-based speech decoding | intended_use_cases=speech_restora"
+  },
+  {
+   "pid": "doi-10.1101-2024.07.18.604038",
+   "key": "t:howdoweimagineaspeechatriplenetworkmodelforsituationallysimulatedinnerspeech",
+   "title": "How do we imagine a speech? A triple network model for situationally simulated inner speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.07.18.604038 | doi=10.1101/2024.07.18.604038 | title=How do we imagine a speech? A triple netw"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.21.608927",
+   "key": "t:speechsynthesisfromelectrocorticogramduringimaginedspeechusingatransformerbasedd",
+   "title": "Speech Synthesis from Electrocorticogram During Imagined Speech Using a Transformer-Based Decoder and Pretrained Vocoder",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.08.21.608927 | doi=10.1101/2024.08.21.608927 | title=Speech Synthesis from Electrocorticogram"
+  },
+  {
+   "pid": "doi-10.1101-2024.10.04.616375",
+   "key": "t:representationofverbalthoughtinmotorcortexandimplicationsforspeechneuroprosthese",
+   "title": "Representation of verbal thought in motor cortex and implications for speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.10.04.616375 | doi=10.1101/2024.10.04.616375 | title=Representation of verbal thought in motor"
+  },
+  {
+   "pid": "doi-10.1101-2025.08.12.668516",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.1101/2025.08.12.668516 | title=Decoding intended speech with an intracortical brain-computer interface i"
+  },
+  {
+   "pid": "doi-10.1109-access.2024.3356597",
+   "key": "p:doi-10.1109-access.2024.3356597",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | tested_population=healthy_volunteers | task_family=isolated_word_recognition"
+  },
+  {
+   "pid": "doi-10.1109-msp.2024.3484629",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1109/msp.2024.3484629 | title=Emerging Brain-to-Content Technologies from Generative AI and Deep Representat"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "key": "t:emgtospeechdirectgenerationofspeechfromfacialelectromyographicsignals",
+   "title": "EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | authors=M. Janke; L. Diener | v"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2752365",
+   "key": "t:biosignalbasedspokencommunicationasurvey",
+   "title": "Biosignal-based Spoken Communication: A Survey",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.1109/TASLP.2017.2752365 | title=Biosignal-based Spoken Communication: A Survey | authors=Tanja Schultz,"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.aec0518",
+   "key": "t:hybridspatialorganizationandevidenceformagnitudeindependentneuralcodingoflinguis",
+   "title": "Hybrid spatial organization and evidence for magnitude-independent neural coding of linguistic information during sentence production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1126/sciadv.aec0518 | title=Hybrid spatial organization and evidence for magnitude-independent neural coding"
+  },
+  {
+   "pid": "doi-10.1126-science.1174481",
+   "key": "p:doi-10.1126-science.1174481",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=Broca LFP linguistic-sequence characterization (Sahin) | task_family=inner_experience_analysis | intended_us"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.1375",
+   "key": "t:timeresolvedhemodynamicresponsestosentencelevelspeechperceptionproductionandself",
+   "title": "Time-resolved hemodynamic responses to sentence-level speech perception, production, and self-monitoring",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1162/imag.a.1375 | title=Time-resolved hemodynamic responses to sentence-level speech perception, production"
+  },
+  {
+   "pid": "doi-10.1162-jocn_a_02318",
+   "key": "t:docorollarydischargescontaininformationaboutthevolumeofinnerspeechanerpstudy",
+   "title": "Do Corollary Discharges Contain Information About the Volume of Inner Speech? An ERP Study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1162/jocn_a_02318 | title=Do Corollary Discharges Contain Information About the Volume of Inner Speech? An E"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0147932",
+   "key": "t:exploringtheecologicalvalidityofthinkingondemandneuralcorrelatesofelicitedvsspon",
+   "title": "Exploring the Ecological Validity of Thinking on Demand: Neural Correlates of Elicited vs. Spontaneously Occurring Inner Speech",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1371-journal.pone.0147932 | doi=10.1371/journal.pone.0147932 | title=Exploring the Ecological Validity o"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0166872",
+   "key": "t:spatiotemporalprogressionofcorticalactivityrelatedtocontinuousovertandcovertspee",
+   "title": "Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Covert Speech Production in a Reading Task",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1371-journal.pone.0166872 | title=Spatio-Temporal Progression of Cortical Activity Related to Continuous"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0228452",
+   "key": "t:brainactivationduringnonhabitualspeechproductionrevisitingtheeffectsofsimulatedd",
+   "title": "Brain activation during non-habitual speech production: Revisiting the effects of simulated disfluencies in fluent speakers",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1371-journal.pone.0228452 | title=Brain activation during non-habitual speech production: Revisiting the"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0233282",
+   "key": "t:canwedecodephoneticfeaturesininnerspeechusingsurfaceelectromyography",
+   "title": "Can we decode phonetic features in inner speech using surface electromyography?",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.1371/journal.pone.0233282 | title=Can we decode phonetic features in inner speech using surface electrom"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2026.0170136",
+   "key": "t:eegbasedimaginedspeechdecodingareview",
+   "title": "EEG-Based Imagined-Speech Decoding: A Review",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EEG-Based Imagined-Speech Decoding: A Review | ReviewProtocol.selection_criteria=non-invasive EEG + explicitly ins"
+  },
+  {
+   "pid": "doi-10.1523-ENEURO.0297-24.2025",
+   "key": "t:gammaandthetaalphabandoscillationsintheelectroencephalogramdistinguishthecontent",
+   "title": "Gamma and Theta/Alpha-Band Oscillations in the Electroencephalogram Distinguish the Content of Inner Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1523/ENEURO.0297-24.2025 | title=Gamma and Theta/Alpha-Band Oscillations in the Electroencephalogram Disting"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0047-26.2026",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1523/ENEURO.0047-26.2026 | title=Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induce"
+  },
+  {
+   "pid": "doi-10.1523-eneuro.0297-24.2025",
+   "key": "t:gammaandthetaalphabandoscillationsintheelectroencephalogramdistinguishthecontent",
+   "title": "Gamma and Theta/Alpha-Band Oscillations in the Electroencephalogram Distinguish the Content of Inner Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-eneuro.0297-24.2025 | doi=10.1523/eneuro.0297-24.2025 | title=Gamma and Theta/Alpha-Band Oscillatio"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.1950-09.2010",
+   "key": "t:lipreadingandcovertspeechproductionsimilarlymodulatehumanauditorycortexresponses",
+   "title": "Lipreading and Covert Speech Production Similarly Modulate Human Auditory-Cortex Responses to Pure Tones",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-jneurosci.1950-09.2010 | title=Lipreading and Covert Speech Production Similarly Modulate Human Aud"
+  },
+  {
+   "pid": "doi-10.17851-2237-2083.30.3.1314-1338",
+   "key": "p:doi-10.17851-2237-2083.30.3.1314-1338",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tested_population=healthy_volunteers | intended_use_cases=research_of_inner_speech | modalities=surface_emg, scalp_eeg |"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-1196637-v1",
+   "key": "t:slowfiringsingleunitsareessentialforoptimaldecodingofsilentspeech",
+   "title": "Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-1196637/v1 | title=Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speec"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3927907-v1",
+   "key": "t:feasibilityofdecodingcovertspeechinecogwithatransformertrainedonovertspeech",
+   "title": "Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-3927907-v1 | title=Feasibility of decoding covert speech in ECoG with a Transformer traine"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-7306546-v1",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-7306546/v1 | title=A stereoencephalography study of internal speech | authors=Naumov A, Soghoy"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9141990-v1",
+   "key": "t:contactlessopticaldecodingofcorticallanguageresponsesviaregiontransferablespeckl",
+   "title": "Contactless optical decoding of cortical language responses via region-transferable speckle dynamics",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-9141990/v1 | title=Contactless optical decoding of cortical language responses via region-tran"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9365678-v1",
+   "key": "t:semanticawaredecodingofcovertinnerspeechamultimodaleegemgaudioframework",
+   "title": "Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-9365678-v1 | title=Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Au"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9372156-v1",
+   "key": "t:silentverbgenerationduringfmrirevealspostradiotherapyalterationsincerebellarcere",
+   "title": "Silent Verb Generation during fMRI Reveals Post-Radiotherapy Alterations in Cerebellar-Cerebral Language Regions in Patients Treated for Medulloblastoma",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-9372156/v1 | title=Silent Verb Generation during fMRI Reveals Post-Radiotherapy Alterations in"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9916752.v1",
+   "key": "t:noninvasivebraintotextbcisphonemelevelsentencereconstructionfrommeg",
+   "title": "Non-Invasive Brain-to-Text BCIs: Phoneme-Level Sentence Reconstruction from MEG",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.21203/rs.3.rs-9916752/v1 | title=Non-Invasive Brain-to-Text BCIs: Phoneme-Level Sentence Reconstruction"
+  },
+  {
+   "pid": "doi-10.31219-osf.io-gaum4",
+   "key": "t:bridgingphenomenologyandneuralmechanismsofinnerspeechalemetaanalysisonegocentric",
+   "title": "Bridging Phenomenology and Neural Mechanisms of Inner Speech: ALE Meta-Analysis on Egocentricity and Intentionality in a Dual-Mechanistic Framework",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.31219-osf.io-gaum4 | doi=10.31219/osf.io/gaum4 | title=Bridging Phenomenology and Neural Mechanisms of I"
+  },
+  {
+   "pid": "doi-10.3389-fncom.2026.1816522",
+   "key": "t:megstatedynamicsofsentencegenerationevidenceforacompensatorysegmentationmechanis",
+   "title": "MEG state dynamics of sentence generation: evidence for a compensatory segmentation mechanism in healthy aging",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fncom.2026.1816522 | title=MEG state dynamics of sentence generation: evidence for a compensatory s"
+  },
+  {
+   "pid": "doi-10.3389-fneng.2014.00014",
+   "key": "t:decodingspectrotemporalfeaturesofovertandcovertspeechfromthehumancortex",
+   "title": "Decoding spectrotemporal features of overt and covert speech from the human cortex",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.3389/fneng.2014.00014 | title=Decoding spectrotemporal features of overt and covert speech from the huma"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2014.00125",
+   "key": "p:doi-10.3389-fnhum.2014.00125",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=ECoG covert-vowel decoder (Ikeda/NAIST) | task_family=inner_experience_analysis | intended_use_cases=speech_"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2020.00209",
+   "key": "t:betterphonologicalshorttermmemoryislinkedtoimprovedcorticalmemoryrepresentations",
+   "title": "Better Phonological Short-Term Memory Is Linked to Improved Cortical Memory Representations for Word Forms and Better Word Learning",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnhum.2020.00209 | title=Better Phonological Short-Term Memory Is Linked to Improved Cortical Memory Re"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2022.804832",
+   "key": "t:theroleofmotorinhibitionduringcovertspeechproduction",
+   "title": "The Role of Motor Inhibition During Covert Speech Production",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2022.804832 | title=The Role of Motor Inhibition During Covert Speech Production | authors=Na"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2022.841035",
+   "key": "t:braincomputerinterfacesandcommunicationdisabilitiesethicallegalandsocialaspectso",
+   "title": "Brain Computer Interfaces and Communication Disabilities: Ethical, Legal, and Social Aspects of Decoding Speech From the Brain",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2022.841035 | doi=10.3389/fnhum.2022.841035 | title=Brain Computer Interfaces and Communicati"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1298129",
+   "key": "t:recommendationsforpromotinguseragencyinthedesignofspeechneuroprostheses",
+   "title": "Recommendations for promoting user agency in the design of speech neuroprostheses",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2023.1298129 | doi=10.3389/fnhum.2023.1298129 | title=Recommendations for promoting user agen"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1398065",
+   "key": "t:decodingimaginedspeechwithdelaydifferentialanalysis",
+   "title": "Decoding imagined speech with delay differential analysis",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2024.1398065 | doi=10.3389/fnhum.2024.1398065 | title=Decoding imagined speech with delay dif"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2024.1420334",
+   "key": "t:theethicalsignificanceofusercontrolinaidrivenspeechbcisanarrativereview",
+   "title": "The ethical significance of user-control in AI-driven speech-BCIs: a narrative review",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.3389/fnhum.2024.1420334 | title=The ethical significance of user-control in AI-driven speech-BCIs: a nar"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2025.1637174",
+   "key": "t:neuralsignalsmachinelearningandthefutureofinnerspeechrecognition",
+   "title": "Neural signals, machine learning, and the future of inner speech recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnhum.2025.1637174 | doi=10.3389/fnhum.2025.1637174 | title=Neural signals, machine learning, and t"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1757752",
+   "key": "t:towardsanunderstandingofsomatosensoryperturbationoncovertspeechproductionafuncti",
+   "title": "Towards an understanding of somatosensory perturbation on covert speech production: a functional near infrared spectroscopy study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.3389/fnhum.2026.1757752 | title=Towards an understanding of somatosensory perturbation on covert speech"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1812507",
+   "key": "t:corticalactivityincreasesinspeechmotorareasasafunctionofthesubjectiveloudnessofi",
+   "title": "Cortical activity increases in speech motor areas as a function of the subjective loudness of inner speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnhum.2026.1812507 | title=Cortical activity increases in speech motor areas as a function of the subje"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1838064",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.3389/fnhum.2026.1838064 | title=The current status of foundation models in decoding inner speech from no"
+  },
+  {
+   "pid": "doi-10.3389-fninf.2025.1583428",
+   "key": "t:frompronouncedtoimaginedimprovingspeechdecodingwithmulticonditioneegdata",
+   "title": "From pronounced to imagined: improving speech decoding with multi-condition EEG data",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fninf.2025.1583428 | doi=10.3389/fninf.2025.1583428 | title=From pronounced to imagined: improving"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2016.00429",
+   "key": "t:automaticspeechrecognitionfromneuralsignalsafocusedreview",
+   "title": "Automatic Speech Recognition from Neural Signals: A Focused Review",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnins.2016.00429 | title=Automatic Speech Recognition from Neural Signals: A Focused Review | autho"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2018.00422",
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallengestowardaspeechpr",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges Toward a Speech Prosthesis",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnins.2018.00422 | doi=10.3389/fnins.2018.00422 | title=Decoding Inner Speech Using Electrocorticog"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2020.00290",
+   "key": "t:decodingimaginedandspokenphrasesfromnoninvasivemagnetoencephalographysignals",
+   "title": "Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnins.2020.00290 | doi=10.3389/fnins.2020.00290 | title=Decoding Imagined and Spoken Phrases From N"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2021.642251",
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "title": "Decoding Covert Speech From EEG-A Comprehensive Review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fnins.2021.642251 | doi=10.3389/fnins.2021.642251 | title=Decoding Covert Speech From EEG-A Compreh"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2024.1345308",
+   "key": "t:speechdecodingusingcorticalandsubcorticalelectrophysiologicalsignals",
+   "title": "Speech decoding using cortical and subcortical electrophysiological signals",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3389/fnins.2024.1345308 | title=Speech decoding using cortical and subcortical electrophysiological signals"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2025.1565848",
+   "key": "t:synthesizingintelligibleutterancesfromeegofimaginedspeech",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Synthesizing intelligible utterances from EEG of imagined speech | system_name=XI model end-to-end imagined-speech"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2024.1335425",
+   "key": "t:innerspeechinthedailylivesofpeoplewithaphasia",
+   "title": "Inner speech in the daily lives of people with aphasia",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fpsyg.2024.1335425 | title=Inner speech in the daily lives of people with aphasia | authors=Alexand"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2026.1833448",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-fpsyg.2026.1833448 | title=Decoding Chinese speech across multiple neural conditions via EEG: datas"
+  },
+  {
+   "pid": "doi-10.3389-frsip.2022.760643",
+   "key": "t:imaginedspeechclassificationusingsixphoneticallydistributedwords",
+   "title": "Imagined Speech Classification Using Six Phonetically Distributed Words",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3389-frsip.2022.760643 | doi=10.3389/frsip.2022.760643 | title=Imagined Speech Classification Using Six"
+  },
+  {
+   "pid": "doi-10.3390-ai6090222",
+   "key": "t:dualstreamformeradualbranchtransformerarchitectureforvisualspeechrecognition",
+   "title": "Dual-Stream Former: A Dual-Branch Transformer Architecture for Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-ai6090222 | title=Dual-Stream Former: A Dual-Branch Transformer Architecture for Visual Speech Reco"
+  },
+  {
+   "pid": "doi-10.3390-brainsci10030148",
+   "key": "t:thebraindifferentiallypreparesinnerandovertspeechproductionelectrophysiologicala",
+   "title": "The Brain Differentially Prepares Inner and Overt Speech Production: Electrophysiological and Hemodynamic Evidence",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-brainsci10030148 | title=The Brain Differentially Prepares Inner and Overt Speech Production: Elect"
+  },
+  {
+   "pid": "doi-10.3390-brainsci10120939",
+   "key": "t:innerversusovertspeechproductiondoesthismakeadifferenceinthedevelopingbrain",
+   "title": "Inner versus Overt Speech Production: Does This Make a Difference in the Developing Brain?",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-brainsci10120939 | title=Inner versus Overt Speech Production: Does This Make a Difference in the D"
+  },
+  {
+   "pid": "doi-10.3390-s18092989",
+   "key": "t:classificationofovertandcovertspeechfornearinfraredspectroscopybasedbraincompute",
+   "title": "Classification of Overt and Covert Speech for Near-Infrared Spectroscopy-Based Brain Computer Interface",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s18092989 | title=Classification of Overt and Covert Speech for Near-Infrared Spectroscopy-Based Br"
+  },
+  {
+   "pid": "doi-10.3390-s25133987",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain-Computer Interface",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s25133987 | title=Towards Predictive Communication: The Fusion of Large Language Models and Brain-C"
+  },
+  {
+   "pid": "doi-10.3390-s26092749",
+   "key": "t:decodingmandarinactionverbsfromeegusingaduallstmnetworktowardspracticalassistive",
+   "title": "Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical Assistive Brain–Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.3390/s26092749 | title=Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical"
+  },
+  {
+   "pid": "doi-10.3390-s26103212",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s26103212 | title=Imagined Speech Brain–Computer Interface: A Task-Oriented Review of Neural Decodi"
+  },
+  {
+   "pid": "doi-10.3390-s26134084",
+   "key": "t:comparativeanalysisoftripolarconcentricringandconventionalelectrodesforovertandc",
+   "title": "Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for Overt and Covert Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.3390/s26134084 | title=Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for"
+  },
+  {
+   "pid": "doi-10.3724-sp.j.1042.2023.00608",
+   "key": "t:neuralmechanismofspeechimagery",
+   "title": "Neural mechanism of speech imagery (言语想象的神经机制)",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3724-sp.j.1042.2023.00608 | doi=10.3724/SP.J.1042.2023.00608 | title=Neural mechanism of speech imagery"
+  },
+  {
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "key": "p:doi-10.5075-epfl-thesis-7740",
+   "title": null,
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=speech_reconstruction | task_family=phoneme_or_character_classification | task_family=isolated_word_recognit"
+  },
+  {
+   "pid": "doi-10.64898-2025.11.30.691403",
+   "key": "t:representationalignmentandgenerationacomprehensivesurveyoffoundationmodelsfornon",
+   "title": "Representation, Alignment, and Generation: A Comprehensive Survey of Foundation Models for Non-Invasive Brain Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.64898/2025.11.30.691403 | title=Representation, Alignment, and Generation: A Comprehensive Survey of Foundat"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.64898-2026.02.27.708564 | title=Cross-subject decoding of human neural data for speech Brain Computer In"
+  },
+  {
+   "pid": "doi-10.64898-2026.04.27.721195",
+   "key": "t:premotorcortexusesacompositionalneuralgeometrytoplanwords",
+   "title": "Premotor cortex uses a compositional neural geometry to plan words",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.64898/2026.04.27.721195 | title=Premotor cortex uses a compositional neural geometry to plan words | authors"
+  },
+  {
+   "pid": "doi-10.7507-1001-5515.202107018",
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspeechimagery",
+   "title": "[Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.7507-1001-5515.202107018 | doi=10.7507/1001-5515.202107018 | title=[Key technology of brain-computer int"
+  },
+  {
+   "pid": "doi-10.7717-peerj-cs.2938",
+   "key": "t:systematicreviewprogressineegbasedspeechimagerybraincomputerinterfacedecodingand",
+   "title": "Systematic review: progress in EEG-based speech imagery brain-computer interface decoding and encoding research",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.7717-peerj-cs.2938 | doi=10.7717/peerj-cs.2938 | title=Systematic review: progress in EEG-based speech i"
+  },
+  {
+   "pid": "doi-s42003-026-11102-1-covtsig",
+   "key": "t:spatiotemporalencodingsignaturesofcovertspeechrevealedbysourcelocalizedeegandfmr",
+   "title": "Spatiotemporal encoding signatures of covert speech revealed by source-localized EEG and fMRI",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Spatiotemporal encoding signatures of covert speech revealed by source-localized EEG and fMRI | authors=Zhang W, J"
+  },
+  {
+   "pid": "hal-4579676-semmotor",
+   "key": "t:thecontributionofsensorymotorinteractionstoimaginedspeech",
+   "title": "The contribution of sensory-motor interactions to imagined speech",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The contribution of sensory-motor interactions to imagined speech | authors=Bouton Sophie, Proix Timothee, Martin"
+  },
+  {
+   "pid": "ib24-neural2speech",
+   "key": "t:neural2speechdecodingspeechandlanguagefromthehumanbrain",
+   "title": "#neural2speech: Decoding Speech and Language from the Human Brain",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=ib24-neural2speech | title=#neural2speech: Decoding Speech and Language from the Human Brain | authors=Xabier d"
+  },
+  {
+   "pid": "iber24-eegperimag",
+   "key": "t:decodingthemindneuraldifferencesandsemanticrepresentationinperceptionandimaginat",
+   "title": "Decoding the Mind: Neural Differences and Semantic Representation in Perception and Imagination Across Modalities",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=iber24-eegperimag | title=Decoding the Mind: Neural Differences and Semantic Representation in Perception and I"
+  },
+  {
+   "pid": "iber24-seegovc",
+   "key": "t:comparativeanalysisofpowerdynamicsfrominvasiveeegrecordingsduringovertandcoverts",
+   "title": "Comparative Analysis of Power Dynamics from Invasive EEG Recordings During Overt and Covert Speech Production in Epilepsy Patients",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=iber24-seegovc | title=Comparative Analysis of Power Dynamics from Invasive EEG Recordings During Overt and Cov"
+  },
+  {
+   "pid": "isca-ali08b_interspeech",
+   "key": "p:isca-ali08b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=test whether velar McGurk fusion occurs in real Engl"
+  },
+  {
+   "pid": "isca-babacan13_interspeech",
+   "key": "t:aquantitativecomparisonofglottalclosureinstantestimationalgorithmsonalargevariet",
+   "title": "A Quantitative Comparison of Glottal Closure Instant Estimation Algorithms on a Large Variety of Singing Sounds",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Quantitative Comparison of Glottal Closure Instant Estimation Algorithms on a Large Variety of Singing Sounds |"
+  },
+  {
+   "pid": "isca-barbier15b_interspeech",
+   "key": "t:speechplanningin4yearoldchildrenversusadultsacousticandarticulatoryanalyses",
+   "title": "Speech planning in 4-year-old children versus adults: Acoustic and articulatory analyses",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speech planning in 4-year-old children versus adults: Acoustic and articulatory analyses | language=canadian_frenc"
+  },
+  {
+   "pid": "isca-birkholz07b_interspeech",
+   "key": "t:articulatorysynthesisofsinging",
+   "title": "Articulatory Synthesis of Singing",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/birkholz07b-interspeech | title=Articulatory Synthesis of Singing | authors=Peter Birkholz | venue=Intersp"
+  },
+  {
+   "pid": "isca-boatman94_icslp",
+   "key": "t:corticalrepresentationofspeechperceptionandproductionasrevealedbydirectcorticale",
+   "title": "Cortical representation of speech perception and production, as revealed by direct cortical electrical interference",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cortical representation of speech perception and production, as revealed by direct cortical electrical interferenc"
+  },
+  {
+   "pid": "isca-calderondepalma23_interspeech",
+   "key": "t:effectsofspectralandtemporalmodulationdegradationonintelligibilityandcorticaltra",
+   "title": "Effects of spectral and temporal modulation degradation on intelligibility and cortical tracking of speech signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Effects of spectral and temporal modulation degradation on intelligibility and cortical tracking of speech signals"
+  },
+  {
+   "pid": "isca-campbell96b_icslp",
+   "key": "t:seeingspeechinspaceandtimepsychologicalandneurologicalfindings",
+   "title": "Seeing speech in space and time: psychological and neurological findings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Seeing speech in space and time: psychological and neurological findings | venue=Proc. ICSLP 1996 (Philadelphia) |"
+  },
+  {
+   "pid": "isca-cantisani23_interspeech",
+   "key": "t:investigatingthecorticaltrackingofspeechandmusicwithsungspeech",
+   "title": "Investigating the cortical tracking of speech and music with sung speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Investigating the cortical tracking of speech and music with sung speech | venue=Proc. Interspeech 2023:5157-5161"
+  },
+  {
+   "pid": "isca-chandramohan96_icslp",
+   "key": "t:amultipledeformabletemplateapproachforvisualspeechrecognition",
+   "title": "A multiple deformable template approach for visual speech recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A multiple deformable template approach for visual speech recognition | venue=Proc. ICSLP 1996 (Philadelphia) | ta"
+  },
+  {
+   "pid": "isca-chandrashekara13_interspeech",
+   "key": "t:effectofcontextrebindingandnoiseonaudiovisualspeechfusion",
+   "title": "Effect of context, rebinding and noise, on audiovisual speech fusion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Effect of context, rebinding and noise, on audiovisual speech fusion | intended_use_cases=noisy_environment, resea"
+  },
+  {
+   "pid": "isca-colin00_icslp",
+   "key": "t:visuallipreadingofvoicingforfrenchstopconsonants",
+   "title": "Visual lipreading of voicing for French stop consonants",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Visual lipreading of voicing for French stop consonants | venue=Proc. ICSLP 2000 (Beijing) | authors=Colin, Radeau"
+  },
+  {
+   "pid": "isca-dang02_icslp",
+   "key": "t:investigationofcoarticulationbasedonelectromagneticarticulographicdata",
+   "title": "Investigation of coarticulation based on electromagnetic articulographic data",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Investigation of coarticulation based on electromagnetic articulographic data | venue=Proc. ICSLP 2002 (Denver) |"
+  },
+  {
+   "pid": "isca-diener20_interspeech",
+   "key": "t:towardssilentparalinguisticsderivingspeakingmodeandspeakeridfromelectromyographi",
+   "title": "Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals | system_name"
+  },
+  {
+   "pid": "isca-duraisamy25-coverteeg",
+   "key": "t:functionalconnectivityandhilbertbasedfeaturesforcovertspeecheegvariabilityanalys",
+   "title": "Functional Connectivity and Hilbert-Based Features for Covert Speech EEG Variability Analysis",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Functional Connectivity and Hilbert-Based Features for Covert Speech EEG Variability Analysis | authors=Duraisamy,"
+  },
+  {
+   "pid": "isca-duraisamy25_interspeech",
+   "key": "t:functionalconnectivityandhilbertbasedfeaturesforcovertspeecheegvariabilityanalys",
+   "title": "Functional Connectivity and Hilbert-Based Features for Covert Speech EEG Variability Analysis and Classification",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Functional Connectivity and Hilbert-Based Features for Covert Speech EEG Variability Analysis and Classification |"
+  },
+  {
+   "pid": "isca-erjavec13_interspeech",
+   "key": "t:effectsofmouthonlyandwholefacedisplaysonaudiovisualspeechperceptioninnoise",
+   "title": "Effects of Mouth-Only and Whole-Face Displays on Audio-Visual Speech Perception in Noise",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Effects of Mouth-Only and Whole-Face Displays on Audio-Visual Speech Perception in Noise | intended_use_cases=othe"
+  },
+  {
+   "pid": "isca-friedrichs24_interspeech",
+   "key": "t:temporalcoregistrationofsimultaneouselectromagneticarticulographyandelectroencep",
+   "title": "Temporal Co-Registration of Simultaneous Electromagnetic Articulography and Electroencephalography for Precise Articulatory and Neural Data Alignment",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Temporal Co-Registration of Simultaneous Electromagnetic Articulography and Electroencephalography for Precise Art"
+  },
+  {
+   "pid": "isca-gao23c_interspeech",
+   "key": "t:anovelinterpretableandgeneralizableresynchronizationmodelforcuedspeechbasedonamu",
+   "title": "A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speech based on a Multi-Cuer Corpus",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-gao23c_interspeech | title=A Novel Interpretable and Generalizable Re-synchronization Model for Cued Speec"
+  },
+  {
+   "pid": "isca-geng25b_interspeech",
+   "key": "t:eegbasedvoiceconversionhearingthevoiceofyourbrain",
+   "title": "EEG-based Voice Conversion: Hearing the Voice of Your Brain",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EEG-based Voice Conversion: Hearing the Voice of Your Brain | venue=Proc. Interspeech 2025 | intended_use_cases=sp"
+  },
+  {
+   "pid": "isca-grootswagers13_interspeech",
+   "key": "t:wordidentificationusingphoneticfeaturestowardsamethodtosupportmultivariatefmrisp",
+   "title": "Word Identification using Phonetic Features: towards a method to support multivariate fMRI speech decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Word Identification using Phonetic Features: towards a method to support multivariate fMRI speech decoding | inten"
+  },
+  {
+   "pid": "isca-heeren09_interspeech",
+   "key": "p:isca-heeren09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=determine whether whispered speech can convey statem"
+  },
+  {
+   "pid": "isca-hofe08_interspeech",
+   "key": "t:antonananimatronicmodelofahumantongueandvocaltract",
+   "title": "AnTon: an Animatronic Model of a Human Tongue and Vocal Tract",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/hofe08-interspeech | title=AnTon: an Animatronic Model of a Human Tongue and Vocal Tract | authors=Robin H"
+  },
+  {
+   "pid": "isca-inoue25b_interspeech",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-inoue25b_interspeech | title=A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode"
+  },
+  {
+   "pid": "isca-kiritani94_icslp",
+   "key": "t:intonationpatternwithfocusandrelatedmuscleactivitiesintokyodialect",
+   "title": "Intonation pattern with focus and related muscle activities in Tokyo dialect",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Intonation pattern with focus and related muscle activities in Tokyo dialect | venue=Proc. ICSLP 1994 (Yokohama) |"
+  },
+  {
+   "pid": "isca-kouklia13_interspeech",
+   "key": "t:perceptualacousticandelectroglottographiccorrelatesof3aggressiveattitudesinfrenc",
+   "title": "Perceptual, acoustic and electroglottographic correlates of 3 aggressive attitudes in French: a pilot study",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Perceptual, acoustic and electroglottographic correlates of 3 aggressive attitudes in French: a pilot study | inte"
+  },
+  {
+   "pid": "isca-kroos09_interspeech",
+   "key": "p:isca-kroos09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=system_proposal | Study.research_objective=use EMA sensor orientation angles (azimuth/elevation) for"
+  },
+  {
+   "pid": "isca-lancia13_interspeech",
+   "key": "t:measuringlaryngealizationinrunningspeechinteractionwithcontrastivetonesinyallagz",
+   "title": "Measuring laryngealization in running speech: interaction with contrastive tones in Yalálag Zapotec",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Measuring laryngealization in running speech: interaction with contrastive tones in Yalálag Zapotec | intended_use"
+  },
+  {
+   "pid": "isca-lee25d_interspeech",
+   "key": "t:articulatoryfeaturepredictionfromsurfaceemgduringspeechproduction",
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Articulatory Feature Prediction from Surface EMG during Speech Production | venue=Proc. Interspeech 2025 | intende"
+  },
+  {
+   "pid": "isca-lewkowicz02_icslp",
+   "key": "t:perceptionandintegrationofaudiovisualspeechinhumaninfants",
+   "title": "Perception and integration of audiovisual speech in human infants",
+   "year": 2002,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:lewkowicz02_icslp | title=Perception and integration of audiovisual speech in human infants | authors=Davi"
+  },
+  {
+   "pid": "isca-li25j_interspeech",
+   "key": "t:eegbasedspeechdecodingbasedonmultimodejointmodeling",
+   "title": "EEG-based Speech Decoding Based on Multi-mode Joint Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-li25j_interspeech | title=EEG-based Speech Decoding Based on Multi-mode Joint Modeling | authors=Peiran Li"
+  },
+  {
+   "pid": "isca-macintyre23_interspeech",
+   "key": "t:effectsofspectraldegradationonthecorticaltrackingofthespeechenvelope",
+   "title": "Effects of spectral degradation on the cortical tracking of the speech envelope",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Effects of spectral degradation on the cortical tracking of the speech envelope | venue=Proc. Interspeech 2023:518"
+  },
+  {
+   "pid": "isca-maghsoudi26_interspeech",
+   "key": "t:relatingtheneuralrepresentationsofvocalizedmimedandimaginedspeech",
+   "title": "Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-maghsoudi26_interspeech | title=Relating the Neural Representations of Vocalized, Mimed, and Imagined Spee"
+  },
+  {
+   "pid": "isca-meltzner08_semg",
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-meltzner08_semg | title=Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EM"
+  },
+  {
+   "pid": "isca-menezes25_interspeech",
+   "key": "t:multimodalsilentrecognitionofphonemesusingradarandoptopalatographicsilentspeechi",
+   "title": "Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces | venue=Proc."
+  },
+  {
+   "pid": "isca-munhall00_icslp",
+   "key": "t:studiesofaudiovisualspeechperceptionusingproductionbasedanimation",
+   "title": "Studies of audiovisual speech perception using production-based animation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Studies of audiovisual speech perception using production-based animation | venue=Proc. ICSLP 2000 (Beijing) | aut"
+  },
+  {
+   "pid": "isca-nakamura09c_interspeech",
+   "key": "t:exploringvocalizationoflinenglishanepgandemastudy",
+   "title": "Exploring Vocalization of /l/ in English: an EPG and EMA study",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/nakamura09c-interspeech | title=Exploring Vocalization of /l/ in English: an EPG and EMA study | authors=M"
+  },
+  {
+   "pid": "isca-parida15_interspeech",
+   "key": "t:estimationoftheairtissueboundariesofthevocaltractinthemidsagittalplanefromelectr",
+   "title": "Estimation of the air-tissue boundaries of the vocal tract in the mid-sagittal plane from electromagnetic articulograph data",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Estimation of the air-tissue boundaries of the vocal tract in the mid-sagittal plane from electromagnetic articulo"
+  },
+  {
+   "pid": "isca-rosenblum02_icslp",
+   "key": "t:theperceptualbasisforaudiovisualspeechintegration",
+   "title": "The perceptual basis for audiovisual speech integration",
+   "year": 2002,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:rosenblum02_icslp | title=The perceptual basis for audiovisual speech integration | authors=Lawrence D. Ro"
+  },
+  {
+   "pid": "isca-scheck23_interspeech",
+   "key": "t:steganspeechtoelectromyographysignalconversionusinggenerativeadversarialnetworks",
+   "title": "STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks | system_name=STE-GAN:"
+  },
+  {
+   "pid": "isca-scobbie13_interspeech",
+   "key": "t:theedinburghspeechproductionfacilitydoubletalkcorpus",
+   "title": "The Edinburgh Speech Production Facility DoubleTalk Corpus",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/scobbie13-interspeech | title=The Edinburgh Speech Production Facility DoubleTalk Corpus | authors=James M"
+  },
+  {
+   "pid": "isca-sekiyama96_icslp",
+   "key": "t:afewfactorswhichaffectthedegreeofincorporatinglipreadinformationintospeechpercep",
+   "title": "A few factors which affect the degree of incorporating lip-read information into speech perception",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A few factors which affect the degree of incorporating lip-read information into speech perception | venue=Proc. I"
+  },
+  {
+   "pid": "isca-sharma21_interspeech",
+   "key": "t:acomparativestudyofdifferentemgfeaturesforacousticstoemgmapping",
+   "title": "A Comparative Study of Different EMG Features for Acoustics-to-EMG Mapping",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Comparative Study of Different EMG Features for Acoustics-to-EMG Mapping | system_name=AEI (acoustics→EMG-invers"
+  },
+  {
+   "pid": "isca-shigeno98_icslp",
+   "key": "t:culturalsimilaritiesanddifferencesintherecognitionofaudiovisualspeechstimuli",
+   "title": "Cultural similarities and differences in the recognition of audio-visual speech stimuli",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cultural similarities and differences in the recognition of audio-visual speech stimuli | venue=Proc. ICSLP 1998 ("
+  },
+  {
+   "pid": "isca-skarnitzl13_interspeech",
+   "key": "t:thephonologicalvoicingcontrastinczechanepgstudyofphonatedandwhisperedfricatives",
+   "title": "The phonological voicing contrast in Czech: An EPG study of phonated and whispered fricatives",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The phonological voicing contrast in Czech: An EPG study of phonated and whispered fricatives | intended_use_cases"
+  },
+  {
+   "pid": "isca-smith13c_interspeech",
+   "key": "t:identifyingconsonantaltasksviameasuresoftongueshapingarealtimemriinvestigationof",
+   "title": "Identifying consonantal tasks via measures of tongue shaping: a real-time MRI investigation of the production of vocalized syllabic /l/ in American English",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/smith13c-interspeech | title=Identifying consonantal tasks via measures of tongue shaping: a real-time MRI"
+  },
+  {
+   "pid": "isca-tiippana13_interspeech",
+   "key": "t:acousticandvisualphoneticfeaturesinthemcgurkeffectanaudiovisualspeechillusion",
+   "title": "Acoustic and visual phonetic features in the McGurk effect - an audiovisual speech illusion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Acoustic and visual phonetic features in the McGurk effect - an audiovisual speech illusion | intended_use_cases=r"
+  },
+  {
+   "pid": "isca-tuan02_icslp",
+   "key": "t:aphoneticstudyofvietnamesetonesacousticandelectroglottographicmeasurements",
+   "title": "A phonetic study of Vietnamese tones: acoustic and electroglottographic measurements",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A phonetic study of Vietnamese tones: acoustic and electroglottographic measurements | venue=Proc. ICSLP 2002 (Den"
+  },
+  {
+   "pid": "isca-yan23_interspeech",
+   "key": "t:combininglanguagecorporainajapaneseelectromagneticarticulographydatabaseforacous",
+   "title": "Combining language corpora in a Japanese electromagnetic articulography database for acoustic-to-articulatory inversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Combining language corpora in a Japanese electromagnetic articulography database for acoustic-to-articulatory inve"
+  },
+  {
+   "pid": "isca-zulfikar24_interspeech",
+   "key": "t:analyzingspeechmotormovementusingsurfaceelectromyographyinminimallyverbaladultsw",
+   "title": "Analyzing Speech Motor Movement using Surface Electromyography in Minimally Verbal Adults with Autism Spectrum Disorder",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Analyzing Speech Motor Movement using Surface Electromyography in Minimally Verbal Adults with Autism Spectrum Dis"
+  },
+  {
+   "pid": "kyutech-neuro157-innerspeech",
+   "key": "t:innerspeechrecognitionusingeegsignalswithreservoircomputing",
+   "title": "Inner Speech Recognition Using EEG Signals with Reservoir Computing",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=kyutech:neuro_157 | title=Inner Speech Recognition Using EEG Signals with Reservoir Computing | authors=Arie Ra"
+  },
+  {
+   "pid": "lirias-90c2-ecogmode",
+   "key": "t:speechmodeclassificationfromelectrocorticographytransferbetweenelectrodesandpart",
+   "title": "Speech mode classification from electrocorticography: transfer between electrodes and participants",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Speech mode classification from electrocorticography: transfer between electrodes and participants | authors=de Bo"
+  },
+  {
+   "pid": "natneuro-02456-motordyn",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A neural architecture for imagined and overt speech motor dynamics | authors=Zhao Z, Wang Z, Liu Y, Qian Y, Yin Y,"
+  },
+  {
+   "pid": "nemar-251-vocalmind",
+   "key": "t:vocalmindastereotacticeegdatasetforvocalizedmimedandimaginedspeechintonallanguag",
+   "title": "VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech in Tonal Language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech in Tonal Language | Study.study_de"
+  },
+  {
+   "pid": "nemar-on006465-cpseed",
+   "key": "t:3mcpseedaneegbaseddatasetforchinesepinyinproductioninovertsilentintendedandimagi",
+   "title": "3M-CPSEED: An EEG-based Dataset for Chinese Pinyin Production in Overt, Silent-intended, and Imagined Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=3M-CPSEED: An EEG-based Dataset for Chinese Pinyin Production in Overt, Silent-intended, and Imagined Speech | Stu"
+  },
+  {
+   "pid": "oa-W7132988407",
+   "key": "t:trainingacovertspeechbraincomputerinterfacethroughthepassiveperceptionofspeech",
+   "title": "Training a Covert Speech Brain-Computer Interface Through the Passive Perception of Speech",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=oa-W7132988407 | doi=TSpace handle (University of Toronto) | title=Training a Covert Speech Brain-Computer Inte"
+  },
+  {
+   "pid": "openaccess_avsp_barker99",
+   "key": "t:estimationofspeechacousticsfromvisualspeechfeaturesacomparisonoflinearandnonline",
+   "title": "Estimation of speech acoustics from visual speech features: A comparison of linear and non-linear models",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca_archive:barker99_avsp | title=Estimation of speech acoustics from visual speech features: A comparison of"
+  },
+  {
+   "pid": "openaccess_avsp_berthommier01",
+   "key": "t:audiovisualrecognitionofspectrallyreducedspeech",
+   "title": "Audio-visual recognition of spectrally reduced speech",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca_archive:berthommier01_avsp | title=Audio-visual recognition of spectrally reduced speech | authors=Frederi"
+  },
+  {
+   "pid": "osf-d4jtu",
+   "key": "t:assessingvisualspeechcommunicationabilitiescrosssituationalconsistencyinlipreada",
+   "title": "Assessing Visual Speech Communication Abilities: Cross-situational Consistency in Lipreadability",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Assessing Visual Speech Communication Abilities: Cross-situational Consistency in Lipreadability | authors=Joel My"
+  },
+  {
+   "pid": "osf-jfuws",
+   "key": "t:avoicewithoutamouthnomoretheneurobiologyoflanguageandconsciousness",
+   "title": "A voice without a mouth no more: The neurobiology of language and consciousness",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.31234/osf.io/jfuws | title=A voice without a mouth no more: The neurobiology of language and consciousness |"
+  },
+  {
+   "pid": "pmc-10751289-innerspeech-rp",
+   "key": "t:neurophysiologicalevidenceofmotorpreparationininnerspeechandtheeffectofcontentpr",
+   "title": "Neurophysiological evidence of motor preparation in inner speech and the effect of content predictability",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neurophysiological evidence of motor preparation in inner speech and the effect of content predictability | author"
+  },
+  {
+   "pid": "pmc-10849751-covertcortical",
+   "key": "t:covertcorticalprocessingadiagnosisinsearchofadefinition",
+   "title": "Covert cortical processing: a diagnosis in search of a definition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-10849751-covertcortical | title=Covert cortical processing: a diagnosis in search of a definition | authors"
+  },
+  {
+   "pid": "pmc-11106343-covert",
+   "key": "t:feasibilityofdecodingcovertspeechinecogwithatransformer",
+   "title": "Feasibility of decoding covert speech in ECoG with a Transformer",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Feasibility of decoding covert speech in ECoG with a Transformer | authors=covert-speech group | Study.research_ob"
+  },
+  {
+   "pid": "pmc-11106343-coverttransf",
+   "key": "t:feasibilityofdecodingcovertspeechinecogwithatransformertrain",
+   "title": "Feasibility of decoding covert speech in ECoG with a Transformer train",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Feasibility of decoding covert speech in ECoG with a Transformer train | authors=covert-transformer group | Study."
+  },
+  {
+   "pid": "pmc-11106343-ecogtransformer",
+   "key": "t:feasibilityofdecodingcovertspeechinecogwithatransformertrainedonovertspeech",
+   "title": "Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11106343-ecogtransformer | title=Feasibility of decoding covert speech in ECoG with a Transformer trained o"
+  },
+  {
+   "pid": "pmc-11188989-als-meg",
+   "key": "t:automaticdetectionofalsfromsingletrialmegsignalsduringspeechtasksapilotstudy",
+   "title": "Automatic detection of ALS from single-trial MEG signals during speech tasks: a pilot study",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11188989-als-meg | title=Automatic detection of ALS from single-trial MEG signals during speech tasks: a pi"
+  },
+  {
+   "pid": "pmc-11226700-imagineddetect",
+   "key": "t:imaginedspeecheventdetectionfromelectrocorticographyanditstransferbetweenspeechm",
+   "title": "Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11226700-imagineddetect | title=Imagined speech event detection from electrocorticography and its transfer"
+  },
+  {
+   "pid": "pmc-11338302-cortico-cerebellar-monitoring",
+   "key": "t:corticocerebellarmonitoringofspeechsequenceproduction",
+   "title": "Cortico-cerebellar monitoring of speech sequence production",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11338302-cortico-cerebellar-monitoring | title=Cortico-cerebellar monitoring of speech sequence production"
+  },
+  {
+   "pid": "pmc-11351572-iad-dtw",
+   "key": "t:iterativealignmentdiscoveryofspeechassociatedneuralactivity",
+   "title": "Iterative alignment discovery of speech-associated neural activity",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11351572-iad-dtw | title=Iterative alignment discovery of speech-associated neural activity | authors=R. Ra"
+  },
+  {
+   "pid": "pmc-11393141-7t-phoneme",
+   "key": "t:decodingsingleandpairedphonemesusing7tfunctionalmri",
+   "title": "Decoding Single and Paired Phonemes Using 7T Functional MRI",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11393141-7t-phoneme | title=Decoding Single and Paired Phonemes Using 7T Functional MRI | authors=Maria Ara"
+  },
+  {
+   "pid": "pmc-11424044-ailistener",
+   "key": "t:usingautomaticspeechrecognitiontomeasuretheintelligibilityofspeechsynthesizedfro",
+   "title": "Using Automatic Speech Recognition to Measure the Intelligibility of Speech Synthesized from Brain Signals",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11424044-ailistener | title=Using Automatic Speech Recognition to Measure the Intelligibility of Speech Syn"
+  },
+  {
+   "pid": "pmc-11449488-avhmotorsensory",
+   "key": "t:impairedmotortosensorytransformationmediatesauditoryhallucinations",
+   "title": "Impaired motor-to-sensory transformation mediates auditory hallucinations",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11449488-avhmotorsensory | title=Impaired motor-to-sensory transformation mediates auditory hallucinations"
+  },
+  {
+   "pid": "pmc-11564751-cue-inflation",
+   "key": "t:usingdatafromcuepresentationsresultsingrosslyoverestimatingsemanticbciperformanc",
+   "title": "Using data from cue presentations results in grossly overestimating semantic BCI performance",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11564751-cue-inflation | title=Using data from cue presentations results in grossly overestimating semantic"
+  },
+  {
+   "pid": "pmc-11666235-cortico-subcortical",
+   "key": "t:frequencyspecificcorticosubcorticalinteractionincontinuousspeakingandlistening",
+   "title": "Frequency-specific cortico-subcortical interaction in continuous speaking and listening",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11666235-cortico-subcortical | title=Frequency-specific cortico-subcortical interaction in continuous speak"
+  },
+  {
+   "pid": "pmc-11783984-phonological-store",
+   "key": "t:thephonologicalstoreofworkingmemoryacritiqueandanalternativeperceptualmotorappro",
+   "title": "The phonological store of working memory: A critique and an alternative, perceptual-motor, approach to verbal short-term memory",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11783984-phonological-store | title=The phonological store of working memory: A critique and an alternative"
+  },
+  {
+   "pid": "pmc-11810546-innergamma",
+   "key": "t:gammaandthetaalphabandoscillationsintheelectroencephalogramdistinguishthecontent",
+   "title": "Gamma and Theta/Alpha-Band Oscillations in the Electroencephalogram Distinguish the Content of Inner Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11810546-innergamma | title=Gamma and Theta/Alpha-Band Oscillations in the Electroencephalogram Distinguish"
+  },
+  {
+   "pid": "pmc-11842755-bcilearning",
+   "key": "t:learningtooperateanimaginedspeechbraincomputerinterfaceinvolvesthespatialandfreq",
+   "title": "Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11842755-bcilearning | title=Learning to operate an imagined speech Brain-Computer Interface involves the s"
+  },
+  {
+   "pid": "pmc-12009324-vocalmind",
+   "key": "t:vocalmindastereotacticeegdatasetforvocalizedmimedandimaginedspeech",
+   "title": "VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech | authors=VocalMind group | Study."
+  },
+  {
+   "pid": "pmc-12026362-invasive-bci-communication",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain–Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12026362-invasive-bci-communication | title=Invasive Brain–Computer Interface for Communication: A Scoping"
+  },
+  {
+   "pid": "pmc-12026362-invbcirev",
+   "key": "t:invasivebraincomputerinterfaceforcommunicationascopingreview",
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Invasive Brain-Computer Interface for Communication: A Scoping Review | venue=Brain Sciences | doi=10.3390/brainsc"
+  },
+  {
+   "pid": "pmc-12038182-seeg-mandarin",
+   "key": "t:acousticinspiredbraintosentencedecoderforlogosyllabiclanguage",
+   "title": "Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12038182-seeg-mandarin | title=Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language | auth"
+  },
+  {
+   "pid": "pmc-12043648-eeg-utterance-synth",
+   "key": "t:synthesizingintelligibleutterancesfromeegofimaginedspeech",
+   "title": "Synthesizing intelligible utterances from EEG of imagined speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12043648-eeg-utterance-synth | title=Synthesizing intelligible utterances from EEG of imagined speech | aut"
+  },
+  {
+   "pid": "pmc-12106081-whisperecog",
+   "key": "t:aunifiedacoustictospeechtolanguageembeddingspacecapturestheneuralbasisofnaturall",
+   "title": "A unified acoustic-to-speech-to-language embedding space captures the neural basis of natural language processing in everyday conversations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12106081-whisperecog | title=A unified acoustic-to-speech-to-language embedding space captures the neural b"
+  },
+  {
+   "pid": "pmc-12245923-pron2img-eeg",
+   "key": "t:frompronouncedtoimaginedimprovingspeechdecodingwithmulticonditioneegdata",
+   "title": "From pronounced to imagined: improving speech decoding with multi-condition EEG data",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12245923-pron2img-eeg | title=From pronounced to imagined: improving speech decoding with multi-condition E"
+  },
+  {
+   "pid": "pmc-12287026-is-recog",
+   "key": "t:neuralsignalsmachinelearningandthefutureofinnerspeechrecognition",
+   "title": "Neural signals, machine learning, and the future of inner speech recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Neural signals, machine learning, and the future of inner speech recognition | venue=Frontiers in Human Neuroscien"
+  },
+  {
+   "pid": "pmc-12319751-megartifact",
+   "key": "t:automatedspeechartefactremovalfrommegdatautilizingfacialgesturesandmutualinforma",
+   "title": "Automated speech artefact removal from MEG data utilizing facial gestures and mutual information",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12319751-megartifact | title=Automated speech artefact removal from MEG data utilizing facial gestures and"
+  },
+  {
+   "pid": "pmc-12319848-rsa-reading",
+   "key": "t:differentialweightingofinformationduringaloudandsilentreadingevidencefromreprese",
+   "title": "Differential weighting of information during aloud and silent reading: Evidence from representational similarity analysis of fMRI data",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12319848-rsa-reading | title=Differential weighting of information during aloud and silent reading: Evidenc"
+  },
+  {
+   "pid": "pmc-12333864-bci20",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12333864-bci20 | title=Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Le"
+  },
+  {
+   "pid": "pmc-12337102-sharedpercept",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12337102-sharedpercept | title=Implications of shared motor and perceptual activations on the sensorimotor"
+  },
+  {
+   "pid": "pmc-12354118-erpfeedback",
+   "key": "t:erpsignalsduringspeecharticulationdoesauditoryfeedbackmaskotherongoingcognitivem",
+   "title": "ERP Signals During Speech Articulation: Does Auditory Feedback Mask Other Ongoing Cognitive-motor Processes?",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12354118-erpfeedback | title=ERP Signals During Speech Articulation: Does Auditory Feedback Mask Other Ongo"
+  },
+  {
+   "pid": "pmc-12360486-inner-motor",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-12360486-inner-motor | title=Inner speech in motor cortex and implications for speech neuroprostheses | aut"
+  },
+  {
+   "pid": "pmc-12360486-innercell",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": ""
+  },
+  {
+   "pid": "pmc-12360486-innermtrcx",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-12360486-innermtrcx | title=Inner speech in motor cortex and implications for speech neuroprostheses | auth"
+  },
+  {
+   "pid": "pmc-12453656-eegspeech-review",
+   "key": "t:systematicreviewprogressineegbasedspeechimagerybraincomputerinterfacedecodingand",
+   "title": "Systematic review: progress in EEG-based speech imagery brain-computer interface decoding and encoding research",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Systematic review: progress in EEG-based speech imagery brain-computer interface decoding and encoding research |"
+  },
+  {
+   "pid": "pmc-12460843-linguistic-neural-decoding",
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12460843-linguistic-neural-decoding | title=Progress, challenges and future of linguistic neural decoding w"
+  },
+  {
+   "pid": "pmc-12480242-mimed",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeech",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Mimed speech as an intermediary state between overt and imagined speech | authors=mimed-speech group | Study.resea"
+  },
+  {
+   "pid": "pmc-12480242-mimedecog",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeechproductioninanelect",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech production in an electrocorticography study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12480242-mimedecog | title=Mimed speech as an intermediary state between overt and imagined speech producti"
+  },
+  {
+   "pid": "pmc-12480242-mimedspeech",
+   "key": "t:mimedspeechasanintermediarystatebetweenovertandimaginedspeechproductioninanelect",
+   "title": "Mimed speech as an intermediary state between overt and imagined speech production in an electroencephalography study",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Mimed speech as an intermediary state between overt and imagined speech production in an electroencephalography st"
+  },
+  {
+   "pid": "pmc-12589180-egx",
+   "key": "t:deeplearningforinnerspeechrecognitionapilotcomparativestudyofeegnetandaspectrote",
+   "title": "Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer on bimodal EEG-fMRI data",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12589180-egx | title=Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a"
+  },
+  {
+   "pid": "pmc-12686446-mandataset",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin | venue=Scien"
+  },
+  {
+   "pid": "pmc-12686446-mdataset",
+   "key": "t:anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12686446-mdataset | title=An open dataset of multidimensional signals based on different speech patterns in"
+  },
+  {
+   "pid": "pmc-12808263-3m-cpseed",
+   "key": "t:3mcpseedaneegbaseddatasetforchinesepinyinproductioninovertmouthedandimaginedspee",
+   "title": "3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12808263-3m-cpseed | title=3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed,"
+  },
+  {
+   "pid": "pmc-12808263-3mcpseed",
+   "key": "t:3mcpseedaneegbaseddatasetforchinesepinyinproductioninovertmouthedandimaginedspee",
+   "title": "3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech | authors=Ma"
+  },
+  {
+   "pid": "pmc-12909796-mu",
+   "key": "t:murhythmmotorauditorydelayinimaginedspeechmirrorsovertspeechtiming",
+   "title": "Mu rhythm motor–auditory delay in imagined speech mirrors overt speech timing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12909796-mu | title=Mu rhythm motor–auditory delay in imagined speech mirrors overt speech timing | authors"
+  },
+  {
+   "pid": "pmc-12909796-murhythm",
+   "key": "t:murhythmmotorauditorydelayinimaginedspeechmirrorsovertspeech",
+   "title": "Mu rhythm motor-auditory delay in imagined speech mirrors overt speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Mu rhythm motor-auditory delay in imagined speech mirrors overt speech | authors=mu-rhythm group | Study.research_"
+  },
+  {
+   "pid": "pmc-12937506-corticalflow",
+   "key": "t:neuralactivityflowsthroughcorticalsubnetworksduringspeechproduction",
+   "title": "Neural activity flows through cortical subnetworks during speech production",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12937506-corticalflow | title=Neural activity flows through cortical subnetworks during speech production |"
+  },
+  {
+   "pid": "pmc-12962650-dualpath",
+   "key": "t:highfidelityneuralspeechreconstructionthroughanefficientacousticlinguisticdualpa",
+   "title": "High-fidelity neural speech reconstruction through an efficient acoustic-linguistic dual-pathway framework",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12962650-dualpath | title=High-fidelity neural speech reconstruction through an efficient acoustic-linguist"
+  },
+  {
+   "pid": "pmc-13165879-verb",
+   "key": "t:decodingmandarinactionverbsfromeegusingaduallstmnetworktowardspracticalassistive",
+   "title": "Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical Assistive Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13165879-verb | title=Decoding Mandarin Action Verbs from EEG Using a Dual-LSTM Network: Towards Practical"
+  },
+  {
+   "pid": "pmc-13176268-inloud",
+   "key": "t:corticalactivityincreasesinspeechmotorareasasafunctionofthesubjectiveloudnessofi",
+   "title": "Cortical activity increases in speech motor areas as a function of the subjective loudness of inner speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cortical activity increases in speech motor areas as a function of the subjective loudness of inner speech | venue"
+  },
+  {
+   "pid": "pmc-13176268-inner",
+   "key": "t:corticalactivityincreasesinspeechmotorareasasafunctionofthesubjectiveloudnessofi",
+   "title": "Cortical activity increases in speech motor areas as a function of the subjective loudness of inner speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13176268-inner | title=Cortical activity increases in speech motor areas as a function of the subjective lo"
+  },
+  {
+   "pid": "pmc-13191437-somato",
+   "key": "t:towardsanunderstandingofsomatosensoryperturbationoncovertspeechproductionafuncti",
+   "title": "Towards an understanding of somatosensory perturbation on covert speech production: a functional near infrared spectroscopy study",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13191437-somato | title=Towards an understanding of somatosensory perturbation on covert speech production:"
+  },
+  {
+   "pid": "pmc-13191437-somatpert",
+   "key": "t:towardsanunderstandingofsomatosensoryperturbationoncovertspeechproduction",
+   "title": "Towards an understanding of somatosensory perturbation on covert speech production",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Towards an understanding of somatosensory perturbation on covert speech production | authors=somatpert group | Stu"
+  },
+  {
+   "pid": "pmc-13194996-seeg-ssd",
+   "key": "t:distributedcorticosubcorticalnetworksenablerobustspeechstatedetectionfromsparsei",
+   "title": "Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13194996-seeg-ssd | title=Distributed cortico-subcortical networks enable robust speech state detection fro"
+  },
+  {
+   "pid": "pmc-13211074-isbcirev",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain-Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Imagined Speech Brain-Computer Interface: A Task-Oriented Review of Neural Decoding | authors=Zhang, Siok, Wang, C"
+  },
+  {
+   "pid": "pmc-13211074-isreview",
+   "key": "t:imaginedspeechbraincomputerinterfaceataskorientedreviewofneuraldecoding",
+   "title": "Imagined Speech Brain-Computer Interface: A Task-Oriented Review of Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Imagined Speech Brain-Computer Interface: A Task-Oriented Review of Neural Decoding | doi=10.3390/s26103212 | Stud"
+  },
+  {
+   "pid": "pmc-13236962-cbci-als-coa",
+   "key": "t:clinicalevaluationofcommunicationbraincomputerinterfacesinamyotrophiclateralscle",
+   "title": "Clinical evaluation of communication brain computer interfaces in amyotrophic lateral sclerosis: a landscape analysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13236962-cbci-als-coa | title=Clinical evaluation of communication brain computer interfaces in amyotrophic"
+  },
+  {
+   "pid": "pmc-13261007-cdprimer",
+   "key": "t:aprimeroncorollarydischargesneuralsignalsthatdistinguishselffromworld",
+   "title": "A primer on corollary discharges: neural signals that distinguish 'Self' from 'World'",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13261007-cdprimer | title=A primer on corollary discharges: neural signals that distinguish 'Self' from 'Wo"
+  },
+  {
+   "pid": "pmc-13317629-fullstack",
+   "key": "t:fullstackarchitecturesforintelligentbraincomputerinterfaces",
+   "title": "Full-Stack Architectures for Intelligent Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13317629-fullstack | title=Full-Stack Architectures for Intelligent Brain-Computer Interfaces | authors=rev"
+  },
+  {
+   "pid": "pmc-13335209-celrep",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13335209-celrep | title=Decoding intended speech with an intracortical brain-computer interface in a person"
+  },
+  {
+   "pid": "pmc-13364026-tcre",
+   "key": "t:comparativeanalysisoftripolarconcentricringandconventionalelectrodesforovertandc",
+   "title": "Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for Overt and Covert Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for Overt and Covert Speech | doi=10"
+  },
+  {
+   "pid": "pmc-13364026-tripolar",
+   "key": "t:comparativeanalysisoftripolarconcentricringandconventionalelectrodesforovertandc",
+   "title": "Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for Overt and Covert Speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for Overt and Covert Speech | doi=10"
+  },
+  {
+   "pid": "pmc-13391774-megdecode",
+   "key": "t:megneuraldecodingpipelinetheissuesresidingwithinthedataandmethodstoimproveyourde",
+   "title": "MEG Neural Decoding Pipeline: The Issues Residing Within The Data and Methods to Improve Your Decoding Accuracy",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13391774-megdecode | title=MEG Neural Decoding Pipeline: The Issues Residing Within The Data and Methods to"
+  },
+  {
+   "pid": "pmc-13431270-innersis",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13431270-innersis | title=Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Supp"
+  },
+  {
+   "pid": "pmc-13431270-innersupp",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression | doi=10.1523/ENEURO.0047"
+  },
+  {
+   "pid": "pmc-13453738-chineeg",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13453738-chineeg | title=Decoding Chinese speech across multiple neural conditions via EEG: dataset constru"
+  },
+  {
+   "pid": "pmc-13453738-chinese-eeg",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13453738-chinese-eeg | title=Decoding Chinese speech across multiple neural conditions via EEG: dataset con"
+  },
+  {
+   "pid": "pmc-13453738-cneeg",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability drive"
+  },
+  {
+   "pid": "pmc-13471325-ebr-ecs",
+   "key": "t:neuromodulationbyelectricalstimulationtimingduringpicturenamingtaskbasedonhighga",
+   "title": "Neuromodulation by electrical stimulation timing during picture naming task based on high gamma dynamics",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13471325-ebr-ecs | title=Neuromodulation by electrical stimulation timing during picture naming task based"
+  },
+  {
+   "pid": "pmc-13482365-dirword",
+   "key": "t:eegbasedbraincomputerinterfacebcidatasetfordirectionalwordrecognition",
+   "title": "EEG-based brain-computer interface (BCI) dataset for directional word recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EEG-based brain-computer interface (BCI) dataset for directional word recognition | venue=Scientific Data | doi=10"
+  },
+  {
+   "pid": "pmc-13482365-dirwordeeg",
+   "key": "t:eegbasedbraincomputerinterfacebcidatasetfordirectionalwordrecognition",
+   "title": "EEG-based brain-computer interface (BCI) dataset for directional word recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EEG-based brain-computer interface (BCI) dataset for directional word recognition | venue=Scientific Data | doi=10"
+  },
+  {
+   "pid": "pmc-13578806-covertsyll",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13578806-covertsyll | title=Temporally structured motor and auditory representations in covert syllable pro"
+  },
+  {
+   "pid": "pmc-13578806-covsyll",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Temporally structured motor and auditory representations in covert syllable production | doi=10.1073/pnas.25365631"
+  },
+  {
+   "pid": "pmc-13578806-cvsyll",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13578806-cvsyll | title=Temporally structured motor and auditory representations in covert syllable product"
+  },
+  {
+   "pid": "pmc-13596444-megplan",
+   "key": "t:spatiotemporaldynamicsoflexicalandmorphosyntacticplanningduringlanguageproductio",
+   "title": "Spatiotemporal dynamics of lexical and morphosyntactic planning during language production revealed by magnetoencephalography",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13596444-megplan | title=Spatiotemporal dynamics of lexical and morphosyntactic planning during language pr"
+  },
+  {
+   "pid": "pmc-13597393-rhymeinner",
+   "key": "t:innerspeechrelatedbrainareasmappedusinganovelrhymingtask",
+   "title": "Inner speech-related brain areas mapped using a novel rhyming task",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Inner speech-related brain areas mapped using a novel rhyming task | authors=Barbosa et al. | venue=Frontiers in P"
+  },
+  {
+   "pid": "pmc-13601420-seeginner",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13601420-seeginner | title=A stereoencephalography study of internal speech | authors=A. V. Naumov, G. A. S"
+  },
+  {
+   "pid": "pmc-13645647-avh-corollary",
+   "key": "t:corollarydischargedysfunctiontoinnerspeechanditsrelationshiptoauditoryverbalhall",
+   "title": "Corollary Discharge Dysfunction to Inner Speech and its Relationship to Auditory Verbal Hallucinations in Patients with Schizophrenia Spectrum Disorders",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Corollary Discharge Dysfunction to Inner Speech and its Relationship to Auditory Verbal Hallucinations in Patients"
+  },
+  {
+   "pid": "pmc-2291537-narrativeasl",
+   "key": "t:narrativespeechproductionanfmristudyusingcontinuousarterialspinlabeling",
+   "title": "NARRATIVE SPEECH PRODUCTION: AN fMRI STUDY USING CONTINUOUS ARTERIAL SPIN LABELING",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-2291537-narrativeasl | title=NARRATIVE SPEECH PRODUCTION: AN fMRI STUDY USING CONTINUOUS ARTERIAL SPIN LABE"
+  },
+  {
+   "pid": "pmc-2832801-puretones",
+   "key": "t:lipreadingandcovertspeechproductionsimilarlymodulatehumanauditorycortexresponses",
+   "title": "Lipreading and Covert Speech Production Similarly Modulate Human Auditory-Cortex Responses to Pure Tones",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lipreading and Covert Speech Production Similarly Modulate Human Auditory-Cortex Responses to Pure Tones | authors"
+  },
+  {
+   "pid": "pmc-3158430-fwdmodels",
+   "key": "t:mentalimageryofspeechandmovementimplicatesthedynamicsofinternalforwardmodels",
+   "title": "Mental imagery of speech and movement implicates the dynamics of internal forward models",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3158430-fwdmodels | title=Mental imagery of speech and movement implicates the dynamics of internal forward"
+  },
+  {
+   "pid": "pmc-3187541-innerspeech",
+   "key": "t:theneuralcorrelatesofinnerspeechdefinedbyvoxelbasedlesionsymptommapping",
+   "title": "The neural correlates of inner speech defined by voxel-based lesion–symptom mapping",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=The neural correlates of inner speech defined by voxel-based lesion–symptom mapping | doi=10.1093/brain/awr232 | S"
+  },
+  {
+   "pid": "pmc-3269422-speechrecon",
+   "key": "t:reconstructingspeechfromhumanauditorycortex",
+   "title": "Reconstructing speech from human auditory cortex",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3269422-speechrecon | title=Reconstructing speech from human auditory cortex | authors=B. N. Pasley, S. V."
+  },
+  {
+   "pid": "pmc-3342676-gammaevol",
+   "key": "t:temporalevolutionofgammaactivityinhumancortexduringanovertandcovertwordrepetitio",
+   "title": "Temporal evolution of gamma activity in human cortex during an overt and covert word repetition task",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3342676-gammaevol | title=Temporal evolution of gamma activity in human cortex during an overt and covert w"
+  },
+  {
+   "pid": "pmc-3398395-price20yr",
+   "key": "t:areviewandsynthesisofthefirst20yearsofpetandfmristudiesofheardspeechspokenlangua",
+   "title": "A review and synthesis of the first 20 years of PET and fMRI studies of heard speech, spoken language and reading",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3398395-price20yr | title=A review and synthesis of the first 20 years of PET and fMRI studies of heard spe"
+  },
+  {
+   "pid": "pmc-3995015-deverp",
+   "key": "t:audiovisualspeechperceptionadevelopmentalerpinvestigation",
+   "title": "Audio-visual speech perception: a developmental ERP investigation",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3995015-deverp | title=Audio-visual speech perception: a developmental ERP investigation | authors=V. C. P."
+  },
+  {
+   "pid": "pmc-4034498-overtcovert",
+   "key": "t:decodingspectrotemporalfeaturesofovertandcovertspeechfromthehumancortex",
+   "title": "Decoding spectrotemporal features of overt and covert speech from the human cortex",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4034498-overtcovert | title=Decoding spectrotemporal features of overt and covert speech from the human cor"
+  },
+  {
+   "pid": "pmc-4034498-spectemp",
+   "key": "t:decodingspectrotemporalfeaturesofovertandcovertspeechfromthe",
+   "title": "Decoding spectrotemporal features of overt and covert speech from the",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding spectrotemporal features of overt and covert speech from the | authors=spectrotemporal group | Study.rese"
+  },
+  {
+   "pid": "pmc-4117430-noprelead",
+   "key": "t:nothereisno150msleadofvisualspeechonauditoryspeechbutarangeofaudiovisualasynchro",
+   "title": "No, there is no 150 ms lead of visual speech on auditory speech, but a range of audiovisual asynchronies varying from small audio lead to large audio lag",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4117430-noprelead | title=No, there is no 150 ms lead of visual speech on auditory speech, but a range of a"
+  },
+  {
+   "pid": "pmc-4338752-ecogsegment",
+   "key": "t:electrocorticographicrepresentationsofsegmentalfeaturesincontinuousspeech",
+   "title": "Electrocorticographic representations of segmental features in continuous speech",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4338752-ecogsegment | title=Electrocorticographic representations of segmental features in continuous speec"
+  },
+  {
+   "pid": "pmc-4538954-innerspeech",
+   "key": "t:innerspeechdevelopmentcognitivefunctionsphenomenologyandneurobiology",
+   "title": "Inner speech: development, cognitive functions, phenomenology, and neurobiology",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4538954-innerspeech | title=Inner speech: development, cognitive functions, phenomenology, and neurobiology"
+  },
+  {
+   "pid": "pmc-4538954-innerspeechrev",
+   "key": "t:innerspeechdevelopmentcognitivefunctionsphenomenologyandneurobiology",
+   "title": "Inner Speech: Development, Cognitive Functions, Phenomenology, and Neurobiology",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Inner Speech: Development, Cognitive Functions, Phenomenology, and Neurobiology | authors=Alderson-Day B, Fernyhou"
+  },
+  {
+   "pid": "pmc-4786411-motorauditory",
+   "key": "t:theauditoryrepresentationofspeechsoundsinhumanmotorcortex",
+   "title": "The auditory representation of speech sounds in human motor cortex",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4786411-motorauditory | title=The auditory representation of speech sounds in human motor cortex | authors="
+  },
+  {
+   "pid": "pmc-4863149-ecog-word-pairs",
+   "key": "t:wordpairclassificationduringimaginedspeechusingdirectbrainrecordings",
+   "title": "Word pair classification during imagined speech using direct brain recordings",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4863149-ecog-word-pairs | title=Word pair classification during imagined speech using direct brain recordin"
+  },
+  {
+   "pid": "pmc-5116473-bbci",
+   "key": "t:theberlinbraincomputerinterfaceprogressbeyondcommunicationandcontrol",
+   "title": "The Berlin Brain-Computer Interface: Progress Beyond Communication and Control",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5116473-bbci | title=The Berlin Brain-Computer Interface: Progress Beyond Communication and Control | autho"
+  },
+  {
+   "pid": "pmc-5119784-cortprog",
+   "key": "t:spatiotemporalprogressionofcorticalactivityrelatedtocontinuousovertandcovertspee",
+   "title": "Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Covert Speech Production in a Reading Task",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Covert Speech Production in a Rea"
+  },
+  {
+   "pid": "pmc-5119784-spatio",
+   "key": "t:spatiotemporalprogressionofcorticalactivityrelatedtocontinuousovertandcovertspee",
+   "title": "Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Covert Speech Production in a Reading Task",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5119784-spatio | title=Spatio-Temporal Progression of Cortical Activity Related to Continuous Overt and Cov"
+  },
+  {
+   "pid": "pmc-5714499-efference-inner-speech",
+   "key": "t:neurophysiologicalevidenceofefferencecopiestoinnerspeech",
+   "title": "Neurophysiological evidence of efference copies to inner speech",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5714499-efference-inner-speech | title=Neurophysiological evidence of efference copies to inner speech | au"
+  },
+  {
+   "pid": "pmc-5895763-hybridvsmc",
+   "key": "t:decodingspeechwithintegratedhybridsignalsrecordedfromthehumanventralmotorcortex",
+   "title": "Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5895763-hybridvsmc | title=Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral M"
+  },
+  {
+   "pid": "pmc-6021529-innerspeechreview",
+   "key": "t:decodinginnerspeechusingelectrocorticographyprogressandchallengestowardaspeechpr",
+   "title": "Decoding Inner Speech Using Electrocorticography: Progress and Challenges Toward a Speech Prosthesis",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-6021529-innerspeechreview | title=Decoding Inner Speech Using Electrocorticography: Progress and Challenges"
+  },
+  {
+   "pid": "pmc-6174918-dsbci-review",
+   "key": "t:neurolinguisticsresearchadvancingdevelopmentofadirectspeechbraincomputerinterfac",
+   "title": "Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Computer Interface",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-6174918-dsbci-review | title=Neurolinguistics Research Advancing Development of a Direct-Speech Brain-Compu"
+  },
+  {
+   "pid": "pmc-6871832-innerspeech",
+   "key": "t:modulationofactivityintemporalcortexduringgenerationofinnerspeech",
+   "title": "Modulation of activity in temporal cortex during generation of inner speech",
+   "year": 2002,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Modulation of activity in temporal cortex during generation of inner speech | authors=Shergill SS, Brammer MJ, Fuk"
+  },
+  {
+   "pid": "pmc-6974026-vowelcvc",
+   "key": "t:identificationofvowelsinconsonantvowelconsonantwordsfromspeechimagerybasedeegsig",
+   "title": "Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | authors=Chenga"
+  },
+  {
+   "pid": "pmc-7235109-elm",
+   "key": "t:multiclasscovertspeechclassificationusingextremelearningmachine",
+   "title": "Multiclass covert speech classification using extreme learning machine",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Multiclass covert speech classification using extreme learning machine | authors=Pawar; Dhage | venue=Biomedical E"
+  },
+  {
+   "pid": "pmc-7472624-hpopt",
+   "key": "t:evaluationofhyperparameteroptimizationinmachineanddeeplearningmethodsfordecoding",
+   "title": "Evaluation of hyperparameter optimization in machine and deep learning methods for decoding imagined speech EEG",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-7472624-hpopt | title=Evaluation of hyperparameter optimization in machine and deep learning methods for de"
+  },
+  {
+   "pid": "pmc-7668411-meg-sensor-selection",
+   "key": "t:megsensorselectionforneuralspeechdecoding",
+   "title": "MEG Sensor Selection for Neural Speech Decoding",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-7668411-meg-sensor-selection | title=MEG Sensor Selection for Neural Speech Decoding | authors=D. Dash, A."
+  },
+  {
+   "pid": "pmc-7762104-childinnerspeech",
+   "key": "t:innerversusovertspeechproductiondoesthismakeadifferenceinthedevelopingbrain",
+   "title": "Inner versus Overt Speech Production: Does This Make a Difference in the Developing Brain?",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-7762104-childinnerspeech | title=Inner versus Overt Speech Production: Does This Make a Difference in the D"
+  },
+  {
+   "pid": "pmc-8116487-coverteeg-review",
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "title": "Decoding Covert Speech From EEG—A Comprehensive Review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Covert Speech From EEG—A Comprehensive Review | authors=Panachakel JT, Ramakrishnan AG | venue=Frontiers"
+  },
+  {
+   "pid": "pmc-8116487-covertrev",
+   "key": "t:decodingcovertspeechfromeegacomprehensivereview",
+   "title": "Decoding Covert Speech From EEG-A Comprehensive Review",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding Covert Speech From EEG-A Comprehensive Review | authors=Panachakel; Ramakrishnan | venue=Frontiers in Neu"
+  },
+  {
+   "pid": "pmc-8460739-realtimesynth",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordingsofneura",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-8460739-realtimesynth | title=Real-time synthesis of imagined speech processes from minimally invasive reco"
+  },
+  {
+   "pid": "pmc-8748882-cfc",
+   "key": "t:imaginedspeechcanbedecodedfromlowandcrossfrequencyintracranialeegfeatures",
+   "title": "Imagined speech can be decoded from low- and cross-frequency intracranial EEG features",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-8748882-cfc | title=Imagined speech can be decoded from low- and cross-frequency intracranial EEG features"
+  },
+  {
+   "pid": "pmc-8748882-imaginedecog",
+   "key": "t:imaginedspeechcanbedecodedfromlowandcrossfrequencyintracranialeegfeatures",
+   "title": "Imagined speech can be decoded from low- and cross-frequency intracranial EEG features",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-8748882-imaginedecog | title=Imagined speech can be decoded from low- and cross-frequency intracranial EEG"
+  },
+  {
+   "pid": "pmc-8844234-thinkoutloud",
+   "key": "t:thinkingoutloudanopenaccesseegbasedbcidatasetforinnerspeechrecognition",
+   "title": "Thinking out loud, an open-access EEG-based BCI dataset for inner speech recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-8844234-thinkoutloud | title=Thinking out loud, an open-access EEG-based BCI dataset for inner speech recog"
+  },
+  {
+   "pid": "pmc-9101004-eegbcirev2",
+   "key": "t:pastpresentandfutureofeegbasedbciapplications",
+   "title": "Past, present, and future of EEG-based BCI applications",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9101004-eegbcirev2 | title=Past, present, and future of EEG-based BCI applications | authors=K. Värbu, N. M"
+  },
+  {
+   "pid": "pmc-9382878-slowunits",
+   "key": "t:slowfiringsingleunitsareessentialforoptimaldecodingofsilentspeech",
+   "title": "Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-9382878-slowunits | title=Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech | au"
+  },
+  {
+   "pid": "pmc-pmc12217091",
+   "key": "t:theroleoftheleftposteriortemporalcortexinspeechmonitoring",
+   "title": "The role of the left posterior temporal cortex in speech monitoring",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-pmc12217091 | title=The role of the left posterior temporal cortex in speech monitoring | review_state=sour"
+  },
+  {
+   "pid": "pmc-pmc4863149",
+   "key": "t:wordpairclassificationduringimaginedspeechusingdirectbrainrecordings",
+   "title": "Word pair classification during imagined speech using direct brain recordings",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-pmc4863149 | title=Word pair classification during imagined speech using direct brain recordings | authors="
+  },
+  {
+   "pid": "pmc12009324_vocalmind",
+   "key": "t:vocalmindastereotacticeegdatasetforvocalizedmimedandimaginedspeechintonallanguag",
+   "title": "VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech in Tonal Language",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc12009324_vocalmind | title=VocalMind: A Stereotactic EEG Dataset for Vocalized, Mimed, and Imagined Speech i"
+  },
+  {
+   "pid": "pmc12929501-indivbci",
+   "key": "t:individualizedbraincomputerinterfaceforpeoplewithdisabilitiesareview",
+   "title": "Individualized brain-computer interface for people with disabilities: a review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc12929501-indivbci | title=Individualized brain-computer interface for people with disabilities: a review | a"
+  },
+  {
+   "pid": "pmc13168568-phonenc",
+   "key": "t:linguisticstructureandlanguagefamiliaritysharpenphonemeencodinginthebrain",
+   "title": "Linguistic structure and language familiarity sharpen phoneme encoding in the brain",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13168568-phonenc | title=Linguistic structure and language familiarity sharpen phoneme encoding in the brain"
+  },
+  {
+   "pid": "pmc13407005-viarr",
+   "key": "t:adeeplearningframeworkforeegbaseddecodingofvisuallyimaginedarrowswithdifferentco",
+   "title": "A Deep Learning Framework for EEG-Based Decoding of Visually Imagined Arrows with Different Colors and Directions",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13407005-viarr | title=A Deep Learning Framework for EEG-Based Decoding of Visually Imagined Arrows with Dif"
+  },
+  {
+   "pid": "pmc13431270-innersis",
+   "key": "t:exploringthemechanismsunderlyingthephenomenonofinnerspeakinginducedsuppression",
+   "title": "Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppression",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13431270-innersis | title=Exploring the Mechanisms Underlying the Phenomenon of Inner Speaking-Induced Suppr"
+  },
+  {
+   "pid": "pmc13491566-rhythm",
+   "key": "t:corticaltrackingofspeechacrossrhythmclassesinenglishfrenchandjapaneselearning4an",
+   "title": "Cortical Tracking of Speech Across Rhythm Classes in English-, French-, and Japanese-Learning 4- and 8-Month-Old Infants",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13491566-rhythm | title=Cortical Tracking of Speech Across Rhythm Classes in English-, French-, and Japanese"
+  },
+  {
+   "pid": "pmc13564590-verbfmri",
+   "key": "t:silentverbgenerationduringfmrirevealspostradiotherapyalterationsincerebellarcere",
+   "title": "Silent Verb Generation During fMRI Reveals Post-Radiotherapy Alterations in Cerebellar-Cerebral Language Regions in Patients Treated for Medulloblastoma",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13564590-verbfmri | title=Silent Verb Generation During fMRI Reveals Post-Radiotherapy Alterations in Cerebe"
+  },
+  {
+   "pid": "pmc2700967_avstats",
+   "key": "t:thenaturalstatisticsofaudiovisualspeech",
+   "title": "The Natural Statistics of Audiovisual Speech",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc2700967_avstats | title=The Natural Statistics of Audiovisual Speech | authors=Chandramouli Chandrasekaran,"
+  },
+  {
+   "pid": "pmc7252628_innerspeech",
+   "key": "t:canwedecodephoneticfeaturesininnerspeechusingsurfaceelectromyography",
+   "title": "Can we decode phonetic features in inner speech using surface electromyography?",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc7252628_innerspeech | title=Can we decode phonetic features in inner speech using surface electromyography?"
+  },
+  {
+   "pid": "pmcid-PMC13453738",
+   "key": "t:decodingchinesespeechacrossmultipleneuralconditionsviaeegdatasetconstructionandi",
+   "title": "Decoding Chinese speech across multiple neural conditions via EEG: dataset construction and interpretability driven spatial optimization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmcid:PMC13453738 | title=Decoding Chinese speech across multiple neural conditions via EEG: dataset constructi"
+  },
+  {
+   "pid": "pnas-2026-covert-syllable-meg",
+   "key": "t:temporallystructuredmotorandauditoryrepresentationsincovertsyllableproduction",
+   "title": "Temporally structured motor and auditory representations in covert syllable production",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pnas-2026-covert-syllable-meg | title=Temporally structured motor and auditory representations in covert syllab"
+  },
+  {
+   "pid": "rs-10142978-stn-speech-neurons",
+   "key": "t:anintraoperativestudyofspeechrelatedneuronalactivityinthesubthalamicnucleusofpar",
+   "title": "An Intraoperative Study of Speech-Related Neuronal Activity in the Subthalamic Nucleus of Parkinson Disease Patients",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=rs-10142978-stn-speech-neurons | title=An Intraoperative Study of Speech-Related Neuronal Activity in the Subth"
+  },
+  {
+   "pid": "rs-31374711-coverteegltj",
+   "key": "t:decodingcovertspeechforintuitivecontrolofbraincomputer",
+   "title": "Decoding covert speech for intuitive control of brain-computer",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Decoding covert speech for intuitive control of brain-computer | authors=Tottrup et al | Study.research_objective="
+  },
+  {
+   "pid": "rs-7306546-seeg-innerspeech",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A stereoencephalography study of internal speech | authors=Naumov A, Soghoyan G, Makarova A, Syrov N, Skripnikov A"
+  },
+  {
+   "pid": "rs-7306546-seegint",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A stereoencephalography study of internal speech | authors=Naumov, Soghoyan, Makarova, Syrov, Skripnikov, Kustov,"
+  },
+  {
+   "pid": "sdata-2026-07745-eegtv",
+   "key": "t:adatasetwithbilingualtvcommandsforsilentspeechinterfacesusingelectroencephalogra",
+   "title": "A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals | venue=Sc"
+  },
+  {
+   "pid": "zenodo-23184990-lingframe",
+   "key": "t:machinescanproducewhatwespeakinthebrainalinguisticframeworkfordecodinginnerspeec",
+   "title": "Machines Can Produce What We Speak in the Brain: A Linguistic Framework for Decoding Inner Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Machines Can Produce What We Speak in the Brain: A Linguistic Framework for Decoding Inner Speech | Study.research"
+  }
+ ],
+ "usual_approach": {
+  "design": "imagery-naive: decoder trained on the target (attempted) mode only, as the target states for current BCIs (Results); alternatives counted: rest_or_silence_class 16, speech_mode_classifier 8 of 80",
+  "n": null,
+  "tier": "pattern match",
+  "population_unique": 80,
+  "pids": [
+   "doi-10.1038-s41467-021-27725-3",
+   "doi-10.1101-2022.08.04.502829",
+   "doi-10.1038-s41467-019-10994-4"
+  ],
+  "basis": "authors statement of the baseline; pattern counts for the alternatives in tally_at_target_time"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1038-s41467-021-27725-3",
+   "role": "prior",
+   "loc": "Fig. 2 legend",
+   "quote": "Discrimination among tasks (listening vs overt vs imagined) using classification with power features for study 1."
+  },
+  {
+   "pid": "doi-10.1101-2022.08.04.502829",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Speech activity detection models are constructed using spatial, spectral, and temporal brain activity features"
+  },
+  {
+   "pid": "pmc-12360486-innercell",
+   "role": "target",
+   "loc": "Results, Unintentional decoding; Fig. 7A-B",
+   "quote": "Offline testing showed that the imagery-silenced strategy maintained decoding performance for attempted speech (Figure 7A) while effectively preventing decoding during inner speech trials (Figure 7B)."
+  },
+  {
+   "pid": "doi-10.1038-s41467-019-10994-4",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "We used these high gamma signals to perform real-time speech event detection, predicting which time segments of the neural activity occurred during question perception"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 2,
+  "found": 1,
+  "recall": 0.5,
+  "missed": [
+   "doi-10.1038-s41467-019-10994-4"
+  ]
+ },
+ "tally_at_target_time": {
+  "cutoff": "prior = first public before 2024-04 (target bioRxiv v1 2024-10-05, which already reports imagery-silenced training); [concurrent] 2024-04 to 2025-04",
+  "population": "ledger-pattern candidates (both an imagined/inner/covert and an overt/attempted/vocalized speech condition), titles normalised and merged, reviews, theses and dataset papers removed, target versions excluded; index year as first public",
+  "population_all_years_unique": 267,
+  "prior_population_unique": 80,
+  "design_counts": [
+   {
+    "design": "non_target_speech_labelled_silence",
+    "n": 0,
+    "tier": "pattern match",
+    "pids": []
+   },
+   {
+    "design": "speech_mode_classifier",
+    "n": 8,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1007-s13347-019-00389-0",
+     "doi-10.1016-j.isci.2018.09.016",
+     "doi-10.1016-j.neubiorev.2022.104783",
+     "doi-10.1038-s41467-021-27725-3",
+     "doi-10.1038-srep25803",
+     "doi-10.1371-journal.pone.0233282",
+     "doi-10.3390-s18092989",
+     "pmc-4538954-innerspeech"
+    ]
+   },
+   {
+    "design": "pooled_mode_training",
+    "n": 0,
+    "tier": "pattern match",
+    "pids": []
+   },
+   {
+    "design": "rest_or_silence_class",
+    "n": 16,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2112.08569",
+     "doi-10.1007-s13347-019-00389-0",
+     "doi-10.1016-j.neubiorev.2022.104783",
+     "doi-10.1093-cercor-bhad389",
+     "doi-10.1101-2022.06.07.495084",
+     "doi-10.1109-taslp-2017-2738568",
+     "oa-W7132988407",
+     "openaccess_avsp_berthommier01"
+    ]
+   }
+  ],
+  "all_years_note": "non_target_speech_labelled_silence matches only the two target versions in all years (ledger_tally pattern_counts)"
+ },
+ "state_of_the_art": {
+  "pid": "pmc-12360486-innercell",
+  "year": 2025,
+  "metric": "inner-speech trials labelled as silence in RNN training: attempted-speech WER preserved and inner-speech output suppressed, offline, 3 participants x 10 seeds, 50-word sentences; no other study in the population uses the design; public since the 2024-10 preprint",
+  "value": "offline only (rates read from Fig. 7B)",
+  "timing": "target",
+  "confirmed_in_text": true
+ },
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 321,
+  "fulltext_only_folders": 1,
+  "usual_approach": {
+   "design": "imagery-naive: decoder trained on the target (attempted) mode only, as the target states for current BCIs (Results); alternatives counted: rest_or_silence_class 16, speech_mode_classifier 8 of 80",
+   "n": null,
+   "tier": "pattern match",
+   "population_unique": 80
+  },
+  "state_of_the_art": {
+   "pid": "pmc-12360486-innercell",
+   "year": 2025,
+   "metric": "inner-speech trials labelled as silence in RNN training: attempted-speech WER preserved and inner-speech output suppressed, offline, 3 participants x 10 seeds, 50-word sentences; no other study in the population uses the design; public since the 2024-10 preprint",
+   "value": "offline only (rates read from Fig. 7B)",
+   "timing": "target",
+   "confirmed_in_text": true
+  },
+  "read": 4,
+  "read_prior": [
+   "doi-10.1038-s41467-019-10994-4",
+   "doi-10.1038-s41467-021-27725-3",
+   "doi-10.1101-2022.08.04.502829"
+  ],
+  "unread": 402,
+  "confirmed_unique": 0,
+  "known_item_recall": 0.5
+ },
+ "used_by": [
+  "inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses"
+ ]
+}
