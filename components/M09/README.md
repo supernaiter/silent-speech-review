@@ -2,6 +2,88 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## decoded-speech-route-to-voice-controlled-device
+
+- Table: [`decoded-speech-route-to-voice-controlled-device.csv`](decoded-speech-route-to-voice-controlled-device.csv) (82 slot-filled, 183 pattern match, usual design in 43, 2 read in full)
+- Inclusion rule: Silent-speech, lip-reading and other non-acoustic speech decoders (any signal) whose ledger names commands, interaction or an interface, plus any study whose full text names a smart speaker or voice assistant; design compared: how the decoded output reaches a device or person at use time (decoded command or text sent to an application; synthesized speech played to a human listener; synthesized speech played acoustically into an unmodified voice-controlled device). Boundary: acoustic-input systems (whisper, NAM microphones) and studies that name assistants only as motivation do not count for the acoustic route; reviews are excluded; versions count once.
+- Used in: [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../../reviews/sottovoce/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks |  |  |
+| A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| F0 Estimation for DNN-Based Ultrasound Silent Speech Interfaces | 2018 |  |
+| Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
+| doi-10.1088-1741-2552-aac965 |  |  |
+| Generating Intelligible Audio Speech from Visual Speech | 2017 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+| Desarrollo de interfaces para la detección del habla sub-vocal | 2013 |  |
+| Multimodal HMM-based speech-to-speech conversion system for silent speech interfaces | 2009 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph |  |  |
+| A Spectral Mapping Method for EMG-based Recognition of Silent Speech | 2010 |  |
+| Session-Independent EMG-Based Speech Recognition | 2011 |  |
+| Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge | 2010 |  |
+| Direct Speech Generation for a Silent Speech Interface based on Permanent Magnet Articulography | 2016 |  |
+| Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing | 2016 |  |
+| Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface | 2007 |  |
+| Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a Pilot Study | 2015 |  |
+| Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface | 2011 |  |
+| Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface Employing a Language Model |  |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface |  |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| Disordered Speech Recognition Using Acoustic and sEMG Signals | 2009 |  |
+| Towards a Practical Silent Speech Recognition System | 2014 |  |
+| Towards a Practical Silent Speech Recognition System |  |  |
+| Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface | 2010 |  |
+| Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface | 2010 |  |
+| Enhancing Multimodal Silent Speech Interfaces with Feature Selection | 2014 |  |
+| Enhancing Multimodal Silent Speech Interfaces with Feature Selection |  |  |
+| Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography | 2014 |  |
+| Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography |  |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Corpus | 2017 |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary |  |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary | 2017 |  |
+| isca-hofe10 |  |  |
+| Evaluation of a Silent Speech Interface Based on Magnetic Sensing | 2010 |  |
+| Evaluation of a Silent Speech Interface Based on Magnetic Sensing | 2010 |  |
+| Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA | 2011 |  |
+| Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA |  |  |
+| Performance of the MVOCA Silent Speech Interface Across Multiple Speakers | 2013 |  |
+| Performance of the MVOCA Silent Speech Interface Across Multiple Speakers |  |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Continuous-Speech Phone Recognition   from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface | 2008 |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface | 2008 |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface | 2009 |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface | 2009 |  |
+| isca-hueber09_interspeech |  |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface | 2009 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface |  |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface |  |  |
+| Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition | 2010 |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face | 2008 |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face | 2008 |  |
+| The MUTE Silent Speech Recognition System | 2013 |  |
+| Multi resolution discriminative models for subvocalic speech recognition | 2010 |  |
+| Quality Conversion of Non-Acoustic Signals for Facilitating Human-to-Human Speech Communication | 2010 |  |
+| Silent-Speech Command Word Recognition using Electro-Optical Stomatography | 2016 |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces | 2012 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces |  |  |
+| Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition | 2014 |  |
+| Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training | 2015 |  |
+| Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging | 2011 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+
 ## neural-speech-bci-output-gating
 
 - Table: [`neural-speech-bci-output-gating.csv`](neural-speech-bci-output-gating.csv) (82 slot-filled, 223 pattern match, usual design in 9, 4 read in full)

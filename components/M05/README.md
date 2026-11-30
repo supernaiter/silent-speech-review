@@ -143,6 +143,65 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech or silent-speech decoding studies whose ledger names a skin-mounted mechanical sensor (strain sensor or gauge, piezoresistive, piezoelectric or triboelectric film, textile or crack-based sensor, artificial throat); the design compared is the number of sensing channels (one versus several) and the placement (throat or neck versus face). Boundary: contactless radar and palatal pressure plates are excluded when read; reviews counted but not used as state of the art.
 - Used in: [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../../reviews/ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/)
 
+## ultrasound-to-speech-input-streams
+
+- Table: [`ultrasound-to-speech-input-streams.csv`](ultrasound-to-speech-input-streams.csv) (7329 slot-filled, 51 pattern match, usual design in 7, 4 read in full)
+- Inclusion rule: Ultrasound-to-acoustic mapping studies (a trained model from ultrasound tongue images, with or without lip video, to acoustic features or a waveform); design compared: ultrasound only versus ultrasound plus lip video at the input. Boundary: recognition-only, contour tracking, inverse mapping and reviews are excluded; versions count once.
+- Used in: [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../../reviews/sottovoce/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces | 2019 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis |  |  |
+| TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos |  |  |
+| 3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces |  |  |
+| Improving Neural Silent Speech Interface Models by Adversarial Training |  |  |
+| Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input |  |  |
+| Adaptation of Tacotron2-based Text-To-Speech for Articulatory-to-Acoustic Mapping using Ultrasound Tongue Imaging |  |  |
+| Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks |  |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks |  |  |
+| Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training |  |  |
+| Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks |  |  |
+| Conformer-based Ultrasound-to-Speech Conversion | 2025 |  |
+| F0 Estimation for DNN-Based Ultrasound Silent Speech Interfaces | 2018 |  |
+| Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM | 2016 |  |
+| End-to-End Mandarin Speech Reconstruction Based on Ultrasound Tongue Images Using Deep Learning | 2025 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+| Applying DNN Adaptation to Reduce the Session Dependency of Ultrasound-Based Silent Speech Interfaces | 2020 |  |
+| doi-10.1587-transinf.2021edp7090 | 2021 |  |
+| doi-10.1609-aaai.v35i16.17693 | 2021 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces |  |  |
+| doi-10.21437-ssw-2023-36 | 2023 |  |
+| Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping | 2022 |  |
+| Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface | 2007 |  |
+| Ouisper: Corpus Based Synthesis Driven by Articulatory Data | 2007 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface |  |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder | 2019 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis | 2020 |  |
+| isca-csapo20b_interspeech |  |  |
+| isca-hueber08_interspeech |  |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Conformer-based Ultrasound-to-Speech Conversion | 2025 |  |
+| Conformer-based Ultrasound-to-Speech Conversion | 2025 |  |
+| An Articulatory-Based Singing Voice Synthesis Using Tongue and Lips Imaging |  |  |
+| Neural Speaker Embeddings for Ultrasound-Based Silent Speech Interfaces |  |  |
+| Tongue2Speech: Real-Time Speech Synthesis from Tongue Ultrasound Videos via Spatiotemporal Transformers | 2026 |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks |  |  |
+| Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping | 2022 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+
 ## video-to-speech-visual-input-stream
 
 - Table: [`video-to-speech-visual-input-stream.csv`](video-to-speech-visual-input-stream.csv) (7329 slot-filled, 165 pattern match, usual design in 76, 4 read in full)

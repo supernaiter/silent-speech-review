@@ -2,6 +2,6 @@
 
 **This review has moved to [reviews/sottovoce/](sottovoce/).**
 
-SottoVoce reconstructs speech audio from under-jaw ultrasound images with two DNNs to control unmodified smart speakers; command success rose from 42.5% to 65.0% with the second network, versus 90.0% for real audio.
+Audio route into an unmodified smart speaker (M09) is ahead; CNN mapping (M06) and ultrasound-only input (M05) are standard; silent use (M04) and the unreported held-out split (M12) are behind.
 
 [Read the full review](sottovoce/) · [All reviews](../README.md)
