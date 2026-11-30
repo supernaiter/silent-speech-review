@@ -14,6 +14,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that classify or decode imagined, covert or inner speech from EEG or MEG and state whether each test decision uses one trial or an average over repeated trials of the same item. Boundary: averaging over subjects, folds or seeds is not test-trial averaging; ERP figures averaged for display only are excluded; perceived or overt speech alone is excluded; versions of one study count once.
 - Used in: [Physiological Noise Augmentation Improves Non-Invasive Brain-to-Speech](../../reviews/physiological-noise-augmentation-improves-non-invasive-brain-to-speech/)
 
+## intracranial-covert-isolated-vowel-task
+
+- Table: [`intracranial-covert-isolated-vowel-task.csv`](intracranial-covert-isolated-vowel-task.csv) (5595 slot-filled, 618 pattern match, usual design in 5, 3 read in full)
+- Inclusion rule: Ledger pattern: intracranial signal term and speech term in the ledger text (618 unique studies, all years). Population: the 7 intracranial speech decoders first public before 2013-09 (setting above). Design of interest: the use-time action decoded (overt, attempted or covert production; isolated vowels or phonemes versus words) and the control conditions recorded with it (rest, overt condition on the same items). Boundary: attempted speech by paralysed participants counts as attempted, not covert; perception-only studies and mapping without a decoder are off-population; versions count once.
+- Used in: [Neural decoding of single vowels during covert articulation using electrocorticography](../../reviews/neural-decoding-of-single-vowels-during-covert-articulation-using-electrocorticography/)
+
 ## intracranial-self-paced-speech-command-control
 
 - Table: [`intracranial-self-paced-speech-command-control.csv`](intracranial-self-paced-speech-command-control.csv) (5595 slot-filled, 223 pattern match, usual design in 7, 2 read in full)

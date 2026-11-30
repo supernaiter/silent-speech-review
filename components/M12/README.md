@@ -108,6 +108,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same 33-study intracortical text-entry population as the M06 topic; the design compared is the rate metric reported for communication: achieved bitrate on a cued grid, information transfer rate (ITR), correct characters per minute (ccpm), words per minute, word error rate alongside the rate. Boundary: full-text pattern counts with the reference list removed (upper bound; definitions and related-work mentions count); a study counts under every metric it names; the target is included.
 - Used in: [High performance communication by people with paralysis using an intracortical brain-computer interface](../../reviews/high-performance-communication-by-people-with-paralysis-using-an-intracortical-brain-computer-interf/)
 
+## intracranial-electrode-wise-significance-correction
+
+- Table: [`intracranial-electrode-wise-significance-correction.csv`](intracranial-electrode-wise-significance-correction.csv) (6960 slot-filled, 618 pattern match, usual design in 4, 4 read in full)
+- Inclusion rule: Ledger pattern as for M04 (618 unique studies, all years). Population: the same 7 intracranial speech decoders first public before 2013-09. Design of interest: whether significance of decoding or tuning, tested across many electrodes, units or classes, is corrected for multiple comparisons (Bonferroni, false discovery rate) or tested per site at an uncorrected threshold. Boundary: a correction that is only discussed and then declined counts as uncorrected; versions count once.
+- Used in: [Neural decoding of single vowels during covert articulation using electrocorticography](../../reviews/neural-decoding-of-single-vowels-during-covert-articulation-using-electrocorticography/)
+
 ## intracranial-imagined-speech-test-partition
 
 - Table: [`intracranial-imagined-speech-test-partition.csv`](intracranial-imagined-speech-test-partition.csv) (6960 slot-filled, 89 pattern match, usual design in 3, 6 read in full)
