@@ -1,0 +1,65 @@
+{
+ "target": "arxiv-2303.01758",
+ "target_pids": [
+  "arxiv-2303.01758",
+  "doi-10.1145-3290605.3300376",
+  "sottovoce"
+ ],
+ "first_public": "2019-05",
+ "dating": "CHI 2019 version of record (Crossref published 2019-05-02); prior = before 2018-11, [concurrent] = 2018-11 to 2019-11",
+ "setting": "One setting across slots: speech decoding or synthesis from non-acoustic speech-production signals measured on the speaker (any signal; lip video counts). M05, M06 and M12 counts use the ultrasound-to-acoustic mapping subset of this setting (10 prior unique studies); M04 and M09 count any signal.",
+ "changed": [
+  "M04",
+  "M05",
+  "M06",
+  "M09"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "paired voiced recording of commands, speaker-dependent (Csapo 2017 / Toth 2018 lineage)",
+  "M02": "paired-audio mel targets from voiced speech (direct-synthesis lineage)",
+  "M03": "per-speaker training, no validation set stated",
+  "M07": "no lexicon or language model at use time (direct synthesis)",
+  "M08": "mel spectrum inverted by Griffin-Lim to an audible waveform",
+  "M10": "no correction step; informal user practice after listening",
+  "M11": "mel encode/decode of the original voice as ceiling",
+  "M13": "author caveat on continuous ultrasound emission; no wearable evaluated"
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "overt-to-silent-transfer",
+   "reuse": "components/M04/overt-to-silent-transfer.json",
+   "inclusion_rule": "published rule (decoder trained only on overt speech applied to silent speech without retraining, results reported; any signal)",
+   "metric": "relative drop from overt to silent input"
+  },
+  {
+   "slot": "M05",
+   "topic": "ultrasound-to-speech-input-streams",
+   "inclusion_rule": "Ultrasound-to-acoustic mapping studies (trained model from ultrasound tongue images, with or without lip video, to acoustic features or waveform); design compared: ultrasound only versus ultrasound plus lip video at the input. Boundary: recognition-only, contour tracking, inverse mapping and reviews excluded; versions count once.",
+   "pattern": "same as M06 ultrasound-to-speech-network-architecture",
+   "design_regex": "lip_video"
+  },
+  {
+   "slot": "M06",
+   "topic": "ultrasound-to-speech-network-architecture",
+   "reuse": "components/M06/ultrasound-to-speech-network-architecture.json",
+   "inclusion_rule": "published rule",
+   "metric": "ASR WER on synthesized speech"
+  },
+  {
+   "slot": "M09",
+   "topic": "decoded-speech-route-to-voice-controlled-device",
+   "inclusion_rule": "Silent-speech, lip-reading and other non-acoustic speech decoders (any signal) whose ledger names commands, interaction or an interface, plus any study whose full text names a smart speaker or voice assistant; design compared: how the decoded output reaches the device or person at use time (decoded command or text sent to an application; synthesized speech played to a human listener; synthesized speech played acoustically into an unmodified voice-controlled device). Boundary: acoustic-input systems (whisper, NAM microphones) and studies that only name assistants as motivation do not count for the acoustic route; reviews excluded; versions count once.",
+   "metric": "device command success"
+  },
+  {
+   "slot": "M12",
+   "topic": "ultrasound-to-speech-test-partition",
+   "inclusion_rule": "Same population as M05; design compared: whether results are reported on utterances held out from training (stated test or held-out set). Boundary: a study counts when its own experiments state the partition; mentions in related work do not count.",
+   "metric": "ASR WER on synthesized speech"
+  }
+ ]
+}
