@@ -1,0 +1,1569 @@
+{
+ "topic": "lightweight-lipreading-network",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?i)(lip[- ]?read|visual speech recognition|\\bvsr\\b|\\blrw\\b).{0,400}(depthwise|separable conv|mobilenet|shufflenet|lightweight|light-weight|efficient)|(depthwise|separable conv|mobilenet|shufflenet|lightweight|light-weight).{0,400}(lip[- ]?read|visual speech recognition|\\bvsr\\b|\\blrw\\b)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Lip-reading decoders (video at test) whose full text names depthwise-separable convolution or a mobile image backbone (MobileNet, ShuffleNet, SqueezeNet, EfficientNet, GhostNet) as part of the recogniser, compared on the 156 prior and 22 [concurrent] studies of the shared population; separately, a depthwise-separable temporal (1D) convolution back end. Boundary: mentions in related work and references are not designs (snippets read for prior and concurrent hits); compression by quantisation or pruning only is out.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 60,
+  "string_match_unique": 52,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 24,
+    "tier": "slot-filled",
+    "pids": [
+     "entropy-27-01121-mviblip",
+     "arxiv-2303.07005",
+     "arxiv-2306.00160",
+     "doi-10.3390-electronics12051151",
+     "arxiv-2007.06504"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 23,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21203-rs.3.rs-10510743-v1",
+     "zenodo-19695887-lipsynclite",
+     "entropy-27-01121-mviblip",
+     "irjmets-86256-lipread",
+     "doi-10.3390-electronics12051151"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 13,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2412.18839",
+     "entropy-27-01121-mviblip",
+     "arxiv-2205.10839-vsa-survey",
+     "isca-ahn24-syncvsr",
+     "arxiv-2403.01087"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 12,
+    "tier": "slot-filled",
+    "pids": [
+     "entropy-27-01121-mviblip",
+     "isca-cisar07_avsp",
+     "arxiv-2108.03543",
+     "arxiv-2205.10839",
+     "arxiv-2207.11094"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=postprocess",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2007.06504",
+     "arxiv-1809.04966",
+     "arxiv-2212.06246",
+     "arxiv-2301.01456",
+     "arxiv-2307.04552"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21203-rs.3.rs-10510743-v1",
+     "arxiv-2412.18839",
+     "entropy-27-01121-mviblip",
+     "arxiv-2205.10839-vsa-survey",
+     "arxiv-2007.06504"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21203-rs.3.rs-10510743-v1",
+     "arxiv-2412.18839",
+     "entropy-27-01121-mviblip",
+     "arxiv-2205.10839-vsa-survey",
+     "arxiv-2403.01087"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2303.07005",
+     "arxiv-2306.00160",
+     "arxiv-2403.01087",
+     "isca-cornu15_interspeech",
+     "isca-zelezny08_avsp"
+    ]
+   },
+   {
+    "design": "decoder_route=closed_set_classification",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2007.06504",
+     "isca-shrivastava19_interspeech"
+    ]
+   },
+   {
+    "design": "decoder_route=recognition_to_text",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.3390-e22121367",
+     "isca-koumparoulis19_interspeech"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "(?i)LRW.*(acc|top-1)|top-1.*LRW",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "LRW ensemble acc %",
+   "value": 88.5,
+   "unit": "percent",
+   "raw": "LRW top-1 acc ensemble",
+   "pid": "arxiv-2007.06504",
+   "year": 2021,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRW SOTA accuracy",
+   "value": 88.5,
+   "unit": "%",
+   "raw": "SOTA 88.5% on LRW (cross-modal mutual learning)",
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRW acc %",
+   "value": 86.2,
+   "unit": "percent",
+   "raw": "86.2% vs MS-TCN 85.3, 2-stream 3DCNN 84.1, LRW baseline 61.1; LipFormer 87.3 (full-scale pretrained)",
+   "pid": "entropy-27-01121-mviblip",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRW top-1 word accuracy (MobiVSR-2 70.8%)",
+   "value": 70.8,
+   "unit": "percent",
+   "raw": "top-1 LRW accuracy 70.8% (MobiVSR-2); MobiVSR-1 70.1; top-5 88-89",
+   "pid": "isca-shrivastava19_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1809.04966",
+   "key": "t:realtimelightweightchaoticencryptionfor5giotenabledlipreadingdrivensecurehearing",
+   "title": "Real-Time Lightweight Chaotic Encryption for 5G IoT Enabled Lip-Reading Driven Secure Hearing-Aid",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1809.04966 | title=Real-Time Lightweight Chaotic Encryption for 5G IoT Enabled Lip-Reading Driven Secure Hearing-Aid | Study.research_objective=5G/IoT AV hearing-aid pipeline: LSTM lip-reading regression -> EVWF audio-visual speech enhancement -> chaotic encryption; LSTM MSE vs visual-frame context, PESQ/MOS"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "key": "t:towardspracticallipreadingwithdistilledandefficientmodels",
+   "title": "Towards Practical Lipreading with Distilled and Efficient Models",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2007.06504 | title=Towards Practical Lipreading with Distilled and Efficient Models | authors=Pingchuan Ma, Brais Martinez, Stavros Petridis, Maja Pantic | venue=ICASSP 2021 (arXiv:2007.06504) | Study.research_objective=Bridge accuracy-efficiency gap for deployable lipreading: self-distillation SOTA + lightweight DS-TCN head + sequential KD to recover accuracy | Study.study_design=controlled_experiment | task_family=isolated_word_"
+  },
+  {
+   "pid": "arxiv-2108.03543",
+   "key": "t:spatiotemporalattentionmechanismandknowledgedistillationforlipreading",
+   "title": "Spatio-Temporal Attention Mechanism and Knowledge Distillation for Lip Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ask.scope=T2 component ablation 5 configs on LRW Top-1. | intended_use_cases=assistive_text_entry | Cohort.demographics=LRW BBC speakers | modalities=optical_camera | Acquisition.sensor_geometry={'electrodes': 'lip region + lip-alignment normalization', 'coordinate_system': 'face'} | dataset_description=LRW 500-class English word corpus | split_protocol=subject_holdout | representation_kind=aligned lip frames | technical_essence=lip-alignment augmentation to cancel pose variation | technical_essence=lightweight spatio-temporal attention (Rao2018-style) | technical_essence=knowledge distillation (Mabrouk) on Feng2020 baseline | e"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "'coordinate_system': 'face'} | dataset_description=T1 survey of ~15 AV datasets (AVICAR/GRID/MODALITY/OuluVS2/LRS2/LRS3/LRW/LRW-1000/LSVSR/ObamaSet/VOCASET/HDTF/MEAD/MuAViC): hours/vocab/utterances/subjects/imgsize/fps/env/type/year | representation_kind=lip/face ROI video frames | representation_kind=SSL/contrastive/mutual-learning representations; LM decoders | representation_kind=acc%/WER%/CER% (VSR); PSNR/SSIM/LMD (VSG) | technical_essence=visual frontends: VGG-M, C3D-ResNet18/34, ST-GCN, ASST-GCN, SE-C3D, EfficientNetV2, VTP (T2 pros/cons) | technical_essence=temporal backends: BiLSTM/BiGRU/BiConvLSTM, MS-TCN, Transformer/Conformer"
+  },
+  {
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "taken seriously | overclaim_risk=fair sentence-level comparison blocked by extra training data and external LMs | claim=VSR (lip reading) and VSG (lip sequence generation) are the two formal-dual fundamental problems of VSA | author_claimed_contribution=unified side-by-side review of VSR and VSG with common core technical points | claim=deep VSR vastly outperforms human lip-readers and saturates GRID (1.3% WER); in-the-wild sentence-level remains open | claim=open gaps: label-efficient learning, multilingual VSA, extended applications, virtual characters, security/robustness, privacy preservation | GRID"
+  },
+  {
+   "pid": "arxiv-2207.11094",
+   "key": "p:arxiv-2207.11094",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ncoding=natural_utterance | vocabulary_regime=open_vocabulary | dataset_id=LRS3 trainval 31,982 utterances (in-the-wild lip reading) | Dataset.deduplication=user studies use only MEAD/TCD-TIMIT to avoid LRS3 intra-dataset bias | modalities=optical_camera | Representation.transformation_definition=FLAME expression psi + jaw pose theta per frame predicted by MobileNetv2 + temporal conv over K=20 sequences; DECA-frozen identity/albedo/camera/light path (EMOCA-style two-path), ResNet50 b"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "key": "t:jointlylearningvisualandauditoryspeechrepresentationsfromrawdata",
+   "title": "Jointly Learning Visual and Auditory Speech Representations from Raw Data",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "research_objective=RAVEn single-stage joint AV SSL from raw data: momentum-encoder targets, masked inputs predicted via lightweight Transformer predictors, asymmetric cross+within-modal losses; LRS3 30h/433h low/high-resource VSR+ASR (23.1/1.4 best). | task_family=sentence_recognition | extra.Task.scope=LRS3 ft 30h(low)/433h(high) VSR+ASR; ablations prediction tasks/masking/mask-pos/loss/predictor. | Cohort.demographics=TED speakers (LRS3 ~50k vocab) +"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ription=LRS2-BBC pretrain+trainval | dataset_description=LRS3-TED pretrain+trainval (LM text too) | dataset_description=LRW word-level | representation_kind=STFT 400win/160hop/512fft -> 80mel, 20ms frames; stem conv2d 32x180 | representation_kind=3D conv 5x7x7 + ResNet-18 + GAP -> 256d | representation_kind=BPE tokens, WER | technical_essence=audio FE 1.2M: STFT->80mel->conv2d stem->linear180 | technical_essence=visual FE 11.3M: conv3d stem + ResNet18 + pool + linear256 | technical_essence=Efficient Conformer back-end, grouped attn rel-pos, strided downsample + BPE targets | technical_essence=patch attention size3 st"
+  },
+  {
+   "pid": "arxiv-2303.07005",
+   "key": "t:realtimeaudiovisualendtoendspeechenhancement",
+   "title": "Real-Time Audio-Visual End-to-End Speech Enhancement",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".sensor_geometry=16 kHz audio / 25 fps 360p video; mouth ROI frames via face+landmark detection + similarity transform (lipreading pipeline); video upsampled by frame replication to audio frame rate | Representation.transformation_definition=audio encoder 2048 features (win320/hop160 STFT); video encoder ShuffleNetV2 0.5x on mouth ROI; masking network fuses AV features -> mask on audio features -> decoder | extra.Configuration.confi"
+  },
+  {
+   "pid": "arxiv-2306.00160",
+   "key": "t:audiovisualspeechseparationinnoisyenvironmentswithalightweightiterativemodel",
+   "title": "Audio-Visual Speech Separation in Noisy Environments with a Lightweight Iterative Model",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "audio, CV=128 video | extra.Decoder.inference_information=4-layer conv AE (5.5k params) reconstructs single lip frames; LipReadingTCN (32M params) linguistic embeddings give best separation but too costly — AE chosen for lightweight | extra.Decoder.inference_information=negative SI-SDR objective; AV models keep speaker order from visual inputs, audio"
+  },
+  {
+   "pid": "arxiv-2307.04552",
+   "key": "t:sparsevsrlightweightandnoiserobustvisualspeechrecognition",
+   "title": "SparseVSR: Lightweight and Noise Robust Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2307.04552 | title=SparseVSR: Lightweight and Noise Robust Visual Speech Recognition | Study.research_objective=Iterative LRR pruning w/ rewinding of BASE-S/L VSR on LRS3: 19.5% WER at 10% sparse BASE-L (noise-augmented); beats dense up to 70% sparsity & distilled/8-bit counterpart"
+  },
+  {
+   "pid": "arxiv-2312.09727",
+   "key": "t:litevsrefficientvisualspeechrecognitionbylearningfromspeechrepresentationsofunla",
+   "title": "LiteVSR: Efficient Visual Speech Recognition by Learning from Speech Representations of Unlabeled Data",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2312.09727 | title=LiteVSR: Efficient Visual Speech Recognition by Learning from Speech Representations of Unlabeled Data | Study.research_objective=Efficient CTC VSR pretrained to match a frozen ASR encoder (NeMo Conformer d=176) on 639h unlabeled AV data, then FT 59h: 47.4/54"
+  },
+  {
+   "pid": "arxiv-2401.09802",
+   "key": "t:efficienttrainingformultilingualvisualspeechrecognitionpretrainingwithdiscretize",
+   "title": "Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2401.09802 | title=Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation | Study.research_objective=mAV-HuBERT (5512h AV pretrain, 9 langs) -> discretized visual speech units (1000-cluster HuBERT targets) -> efficient unit-to-text pretrain w/ progressive mask curriculum -> continuous-ft single multilingual VSR; SOTA Es/It/Fr, 2nd En/Pt"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "key": "t:towardsaccurateliptospeechsynthesisinthewild",
+   "title": "Towards Accurate Lip-to-Speech Synthesis in-the-Wild",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tion, assistive_text_entry | tested_population=healthy_volunteers | Dataset.content_inventory=TCD-TIMIT lab 3 speakers; LRW ~150h single-word; LRS2 ~230h BBC 59k vocab; LRS3 ~430h 150k utt; 80-band mel hop10ms win25ms @16kHz | modalities=optical_camera | intrusiveness=external_noncontact | Representation.feature_dimensions=VTP visual backbone features + sub-word text tokens (data-efficient, strong lip-shape localization vs AV-HuBERT/Deep-Lip-Reading features); speaker identity embedding from reference audio"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ardware=Google TPU (TRC ack) | EvaluationProtocol.statistical_plan={'metrics': 'Top-1 acc%, WER%, perplexity', 'test': 'LRW/CAS-VSR-W1K/LRS2/LRS3; 3-seed avg for ours'} | Claim.claim_scope=SyncVSR SOTA data-efficient VSR across all budgets; first landmark sentence-level VSR; audio-token sync >> masked reconstruction. | Study.unit_of_a"
+  },
+  {
+   "pid": "arxiv-2409.00481",
+   "key": "t:dcimavsrefficientaudiovisualspeechrecognitionviadualconformerinteractionmodule",
+   "title": "DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "53M@818h); AVEC graft; DCIM structure ablation; SNR sweep | TrainingRun.training_objective=Adam warmup; ASR 100ep bs64, VSR 30ep bs32, AVSR 20ep bs32 post-pretrain (or 80ep direct); parameter-efficient tuning | EvaluationProtocol.statistical_plan={'metrics': 'WER%', 'test': 'LRS2/LRS3 test; SNR -5..20 NOISEX-92'} | Clai"
+  },
+  {
+   "pid": "arxiv-2412.18839",
+   "key": "t:advancingnamtospeechconversionwithnovelmethodsandthemultinamdataset",
+   "title": "Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "diffusion probabilistic model (DDPM) on video → mel-spectrograms; guided by predicted transcriptions from a pre-trained lip-reading network or ground-truth text; pre-trained on LRS3 | ProcessingStep.architecture={'backbone': 'DDPM [22]', 'original_video_features': 'pre-trained ShuffleNet v2 + Temporal Convolutional Network + ResNet-18 (as in [22])'} | technical_essence=HiFiGAN speech decoder trained on re"
+  },
+  {
+   "pid": "arxiv-2501.13996",
+   "key": "t:integratingpersianlipreadinginsurenavhumanoidrobotforhumanrobotinteraction",
+   "title": "Integrating Persian Lip Reading in Surena-V Humanoid Robot for Human-Robot Interaction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2501.13996 | title=Integrating Persian Lip Reading in Surena-V Humanoid Robot for Human-Robot Interaction | Study.research_objective=Persian lip-reading for Surena-V HRI: custom 7-command fa dataset (20 participants, 2800 clips); indirect landmark→MobileNet path vs direct CNN and LSTM on raw frames; LSTM integrated on robot with YOLOv5 object detection. | task_family=isolate"
+  },
+  {
+   "pid": "arxiv-2502.04834",
+   "key": "t:lightweightoperationsforvisualspeechrecognition",
+   "title": "Lightweight Operations for Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2502.04834 | title=Lightweight Operations for Visual Speech Recognition | Study.research_objective=Lightweight VSR on LRW: Ghost + GhostV2(DFC attention) modules inside ResNet feature extractor and MS-TCN/DC-TCN sequence models; Partial Temp"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "key": "t:swinlipanefficientvisualspeechencoderforlipreadingusingswintransformer",
+   "title": "SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2505.04394 | title=SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer | Study.research_objective=SwinLip: lightweight Swin-T visual encoder w/ 3D Spatio-Temporal Embedding (stride-1, (3,5,5) kernel) + integrated 1D Convolutional Attentio"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "key": "t:td3netatemporaldenselyconnectedmultidilatedconvolutionalnetworkforlipreading",
+   "title": "TD3Net: A temporal densely connected multi-dilated convolutional network for lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "inate_system': 'dataset-native', 'notes': 'word-boundary binary indicator vector optional input'} | dataset_description=LRW English BBC word clips | dataset_description=LRW-1000 Mandarin CCTV | representation_kind=3Dconv+ResNet18/EffNetV2-S frame features (512ch x 29) -> TD3Net temporal features | technical_essence=3D conv + ResNet-18 or EfficientNetV2-S frontend; frontend 16.9 GFLOPs (frame-wise) | technical_essence=TD3Net backend: B=4 TD3 blocks x N=10 TD2 blocks"
+  },
+  {
+   "pid": "arxiv-2508.17894",
+   "key": "t:designingpracticalmodelsforisolatedwordvisualspeechrecognition",
+   "title": "Designing Practical Models for Isolated Word Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2508.17894 | title=Designing Practical Models for Isolated Word Visual Speech Recognition | Study.research_objective=Design a compact efficient isolated-word VSR model: benchmark lightweight CNN feature extractors + customized TCN temporal blocks on LRW; best = MobileNetV4-S + TCN with Star-V block (88.1% acc, 2.0 GFLOP, 14.0M params, 15.65x fewer FLOPs than ResNet baseline). | task_famil"
+  },
+  {
+   "pid": "arxiv-2511.22443",
+   "key": "t:doyouseewhatisaygeneralizabledeepfakedetectionbasedonvisualspeechrecognition",
+   "title": "Do You See What I Say? Generalizable Deepfake Detection based on Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "en; LIA, PiRenderer video-driven) | modalities=microphone, optical_camera | Acquisition.sensor_geometry={'electrodes': 'VSR video (mouth/face) features', 'coordinate_system': 'dataset-native', 'notes': 'frozen pretrained VSR encoder frontend'} | dataset_description=Authentica-Vox: 3916 real + 31326 fake / 37 IDs; Authentica-HDTF: 409 real + 2744 fake / 265 IDs; FF++ eval-only baseline | representation_kind=frozen pretrained VSR temporal embeddings (vs VideoMAE/EfficientNetB4/LAA-Net ablations); t-SNE separable clusters | technical_essence=Pretrained VSR encoder extracts temporal lip-read"
+  },
+  {
+   "pid": "arxiv-2606.07435-lipgap",
+   "key": "t:thelipreadinggapdovsrmodelsperceivevisualspeechlikehumanlipreaders",
+   "title": "The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders?",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "els gain most on visemes humans find hardest and barely track visual clarity | extra.Limitation.limitation=LRS3-trained VSR patterns are domain-specific; MaFI out-of-domain exposes linguistic memorization; human-model error overlap remains modest (rho 0.05-0.35) | extra.Limitation.status=acknowledged | model vs human WER | frequency correlation | participant count | training hours | overlap coefficient"
+  },
+  {
+   "pid": "cvf23-djilali_lip2vec",
+   "key": "t:lip2vecefficientandrobustvisualspeechrecognitionvialatenttolatentvisualtoaudiore",
+   "title": "Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "'decode': 'ctc'} | extra.Output.output_kind=recognized text transcript from lip video | Claim.claim_scope=reprogramming VSR as ASR via latent-to-latent prior narrows the performance gap vs direct text training | Claim.claim_scope=Lip2Vec on par with fully-supervised on LRS3 and better OOD on VoxCeleb2-en; best 26.0 WER (Large, 1759h+433h) | Claim.claim_scope=works without labeled video-text pairs and without finetuning video encoder — efficient + CTC-fast inference | extra.Limitation.limitation=relies on pretrained AV-HuBERT visual encoder quality; OOD degradati"
+  },
+  {
+   "pid": "doi-10.1016-j.heares.2025.109355",
+   "key": "t:moderatepresbycusisboostsaudiovisualintegrationbutnotlipreading",
+   "title": "Moderate presbycusis boosts audio-visual integration, but not lip-reading.",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "del only up to moderate HL; cross-sectional HA-use variable | SRT80 auditory-only | SRT80 audio-visual | AV gain mean | lip-reading % words | moderate-HL group AV gain | HA-use coefficient on AV gain"
+  },
+  {
+   "pid": "doi-10.1101-2020.06.03.131813",
+   "key": "t:typicallipreadingandaudiovisualspeechperceptionwithoutmotorsimulation",
+   "title": "Typical lipreading and audiovisual speech perception without motor simulation",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation hypothesis: do individuals born unable to imitate lip movements (Moebius syndrome facial paralysis) show impaired lipreading and audiovisual speech perception? | Study.unit_of_analysis=single-case: each IMS vs control distribution via Crawford-Howell modified t-test, alpha p>0.2 for typically-efficient threshold | task_family=isolated_word_recognition | target_population=speech_impairment | production_labels=ordinary_vo"
+  },
+  {
+   "pid": "doi-10.1109-icip.2010.5650963",
+   "key": "t:aninvestigationintofeaturesformultiviewlipreading",
+   "title": "An Investigation Into Features For Multi-View Lipreading",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l_noncontact | sensor_hardware=multi-view camera rig recording the initial phase of a dedicated multi-view audio-visual lipreading corpus | ProcessingStep.architecture=2D discrete cosine transform features on the lip region; triangular energy mask vs Minimum Cross-Pose Variance (MPVC) selection of 15 coefficients (14+DC) | ProcessingStep.architecture=MPVC mask keeping coefficients with minimum variance across pose angles | tested_population=healthy_volunteers | TrainingRun.optimization=speaker-dep"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10510743-v1",
+   "key": "t:cmtdcascadedmultitokendisambiguationmodelforlipreading",
+   "title": "CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "0 (GRID), max 80/60 epochs, warm-up+decay; hierarchical objective next-token priority + decayed longer-horizon weights; lightweight pretrained 3-gram LM for FTAI | EvaluationProtocol.test_material_selection=sentence-level CMLR (Chinese) + GRID (English) benchmarks; CER/WER; baselines split into visual-enhancement vs linguistic-prior; ablation + path-budget efficiency | system_boundary=visual-only silent-video lipreading; single visual stream (no aux modalities); LM engaged only when visual evidence flagged ambiguous | SystemConfigurat"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "key": "t:automaticlipreadingusingconvolutionalneuralnetworksandorthogonalmoments",
+   "title": "Automatic lipreading using convolutional neural networks and orthogonal moments",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "small orders shows optimization efficiency | Claim.claim_scope=GWO-optimized QMM local parameters enable high-accuracy lightweight lipreading | extra.Limitation.limitation=small dataset: 5 speakers x 7 reps letters only; no cross-dataset or speaker-independe"
+  },
+  {
+   "pid": "doi-10.28991-esj-2024-08-06-024",
+   "key": "t:slowfasttcnadeeplearningapproachforvisualspeechrecognition",
+   "title": "SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "flip', 'time mask']} | extra.Output.output_kind=predicted word label | Claim.claim_scope=SlowFast-TCN reaches 92.3% on LRW subset A with lowest loss/time balance | Claim.claim_scope=proposed model outperforms ShuffleNetV2+MS-DC-TCN (91.57%) and 3DCNN+LSTM (76.10%) | Claim.claim_scope=TCN contributes most to accuracy (89.1% when removed);"
+  },
+  {
+   "pid": "doi-10.3390-e22121367",
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-e22121367 | title=Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features | authors=Zhang, Xu, Abel, Smith, Watt, Hussain, Gao | review_state=source_checked | task_family=sentence_recognition | task_encoding=natural_utterance | production_labels=silent_articulation, ordinary_voiced_speech | modalities=optical_camera | observed_quantities=position, shape | intrusiveness=external_noncontact | technical_essence=Lightweight explainable VSR: psychologically motivated 3D geometric lip features from Gabor image patches feed an LSTM; on GRID wit"
+  },
+  {
+   "pid": "doi-10.3390-electronics12051151",
+   "key": "t:researchonalipreadingalgorithmbasedonefficientghostnet",
+   "title": "Research on a Lip Reading Algorithm Based on Efficient-GhostNet",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-electronics12051151 | doi=10.3390/electronics12051151 | title=Research on a Lip Reading Algorithm Based on Efficient-GhostNet | authors=Zhang G, Lu Y | venue=Electronics 12(5):1151 | task_family=isolated_word_recognition | extra.Task.target=predict spoken digit 0-9 from lip-motion video using lightweight Efficient-GhostNet spatial features + GRU temporal modeling on a self-made Asian dataset | production_labels=ordinary_voiced_spee"
+  },
+  {
+   "pid": "entropy-27-01121-mviblip",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling | authors=Yuzhe Li, Haocheng Sun, Jiayi Cai, Jin Wu | venue=Entropy 27(11):1121 (MDPI) | paper_version=publisher version (CC-BY OA) | Study.research_objective=data-efficient visual speech recognition via multi-view learning: landmark time series + recurrence plots fused with information bottl"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "key": "t:endtoendneuromorphiclipreading",
+   "title": "End-to-end Neuromorphic Lip Reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=End-to-end Neuromorphic Lip Reading | authors=Bulzomi Hugo, Schweiker Marcel, Gruel Amelie, Martinet Jean | venue=IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW) 2023 | doi=10.1109/CVPRW59228.2023.00431 | Study.research_objective=first end-to-end neuromorphic (SNN) lip-reading model: classify short event-camera lip-motion sequences into word categories with energy-efficient low-latency spiking networks | Study.study_design=system_proposal | task_family=isolated_word_recognition | ProductionC"
+  },
+  {
+   "pid": "ib24-simt-avsr",
+   "key": "t:towardsparameterefficientnonautoregressivespanishaudiovisualspeechrecognition",
+   "title": "Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=ib24-simt-avsr | title=Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition | authors=David Gimeno-Gomez, Carlos-D. Martinez-Hinarejos | venue=IberSPEECH 2024 | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=Design parameter-efficient AND non-autoregressive AVSR for continuous Spanish in the wild: first application of the Sim-T layer-sharing transforme"
+  },
+  {
+   "pid": "iber24-simtavsr",
+   "key": "t:towardsparameterefficientnonautoregressivespanishaudiovisualspeechrecognition",
+   "title": "Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=iber24-simtavsr | title=Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition | authors=Gimeno-Gomez David, Martinez-Hinarejos Carlos-D. | venue=IberSPEECH 2024 | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=Bring the parameter-efficient Sim-T layer-sharing scheme (grouped weight sharing + attention-score multiplexing) into end-to-end AVSR for continuous"
+  },
+  {
+   "pid": "iccv25-thomas_vallr",
+   "key": "t:vallrvisualasrlanguagemodelforlipreading",
+   "title": "VALLR: Visual ASR Language Model for Lip Reading",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=iccv25-thomas_vallr | title=VALLR: Visual ASR Language Model for Lip Reading | authors=Marshall Thomas, Edward Fish, Richard Bowden | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=data-efficient visual lip reading by decomposing video->phoneme (ViT+CTC) then phoneme->sentence (fine-tuned LLM) | Study.unit_of_anal"
+  },
+  {
+   "pid": "irjmets-86256-lipread",
+   "key": "t:lipreadingmodelconvertsilentvideototext",
+   "title": "LIP READING MODEL – CONVERT SILENT VIDEO TO TEXT",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LIP READING MODEL – CONVERT SILENT VIDEO TO TEXT | authors=Pradnya Kasture, Titiksha Chaudhari, Vishwa Patil, Snehal Chougule | venue=IRJMETS 7(11) Nov 2025 | doi=10.56726/irjmets86256 | Study.research_objective=end-to-end visual-only speech recognition (silent video to text) via LipSyncNet = 3DCNN+EfficientNetB0+BiLSTM+CTC; Streamlit real-time deployment | Study.study_design=system_proposal | task_family=sentence_recognition"
+  },
+  {
+   "pid": "isca-ahn24-syncvsr",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization | venue=Interspeech 2024 | Study.research_objective=data-efficient VSR crossmodal token synchronization | Study.study_design=controlled_experiment | task_family=sentence_recognition | ex"
+  },
+  {
+   "pid": "isca-ahn24_interspeech",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-ahn24_interspeech | title=SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization | authors=Junxiao Ahn, et al. | venue=Interspeech 2024 | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=data-efficient end-to-end VSR that synchronizes visual representations to quantized audio tokens frame-by-frame, addressing homophene"
+  },
+  {
+   "pid": "isca-cappellazzo25_interspeech",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=make LLM-based audio-visual speech recognition efficient: scale capacity via Sparse Mixture of Projectors (MoE projectors) without raising inference cost, enabling smaller LLMs"
+  },
+  {
+   "pid": "isca-cisar07_avsp",
+   "key": "t:developmentandtestingofnewcombinedvisualspeechparameterization",
+   "title": "Development and Testing of New Combined Visual Speech Parameterization",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pert-designed 18-param hybrid visual parameterization beats pixel-only DCT on both English and Czech AV corpora | claim=lip-reading expertise identifies inner-mouth objects (teeth/tongue/gap) as critical, guiding better parameterizations | extra.Limitation.limitation=shape features harder to extract; imprecise lip tracking; classic shape-only misses inner mouth | extra.Limitation.limitation=direct segmentation of teeth/tongue impractical at ROI resolution -> fell back to DCT coefficients; XM2VTS has only isolated digits | SystemConfiguration.component_versions=HMM multimodal recognizer, feature concat, z"
+  },
+  {
+   "pid": "isca-cornu15_interspeech",
+   "key": "t:reconstructingintelligibleaudiospeechfromvisualspeechfeatures",
+   "title": "Reconstructing intelligible audio speech from visual speech features",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "2 for LPC and Mel-filterbank targets) and human word-accuracy intelligibility of reconstructed audio alone, video-only (lipreading), and reconstructed audio+video | task_encoding=natural_utterance | task_family=speech_reconstruction | modalities=optical_camera | body_sites=lips, face, other | intrusiveness=external_noncontact | Representation.feature_dimensions=visual: 2D-DCT 36 coefficients (zigzag, low region) or AAM 13 coefficients, both + velocity temporal derivatives; audio targets: LPC coefficients (2-14) or Mel-filterbank amplitudes (4-20 channels) | Dataset.content_inventory=GRID audiovisual database: 34 speakers"
+  },
+  {
+   "pid": "isca-fernandezlopez23-sparsevsr",
+   "key": "t:sparsevsrlightweightandnoiserobustvisualspeechrecognition",
+   "title": "SparseVSR: Lightweight and Noise Robust Visual Speech Recognition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=SparseVSR: Lightweight and Noise Robust Visual Speech Recognition | authors=Fernandez-Lopez, Sukno | venue=Interspeech 2023 | Study.research_objective=lightweight noise-robust sparse VSR | Study.study_design=controlled_experiment | task_family=sentence_recognition | extra.Production.scope_note=visual speech recognition study | modalities=optical_camera | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperpa"
+  },
+  {
+   "pid": "isca-fernandezlopez23_interspeech",
+   "key": "t:sparsevsrlightweightandnoiserobustvisualspeechrecognition",
+   "title": "SparseVSR: Lightweight and Noise Robust Visual Speech Recognition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-fernandezlopez23_interspeech | title=SparseVSR: Lightweight and Noise Robust Visual Speech Recognition | authors=Adriana Fernandez-Lopez, Honglie Chen, Pingchuan Ma, Alexandros Haliassos, Stavros Petridis, Maja Pantic | venue=Interspeech 2023 | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=generate lightweight VSR via magnitude-based pruning that matches/beats the dense equivalent, especially under visual noise | Study.unit_of_anal"
+  },
+  {
+   "pid": "isca-koumparoulis19-mobilipnet",
+   "key": "t:mobilipnetresourceefcientdeeplearningbasedlipreading",
+   "title": "MobiLipNet: Resource-efﬁcient deep learning based lipreading",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MobiLipNet: Resource-efﬁcient deep learning based lipreading | authors=Koumparoulis, Potamianos | venue=Interspeech 2019 | Study.research_objective=resource-efficient deep learning lipreading | Study.study_design=controlled_experiment | task_family=isolated_word_recognition | extra.Pro"
+  },
+  {
+   "pid": "isca-koumparoulis19_interspeech",
+   "key": "t:mobilipnetresourceefficientdeeplearningbasedlipreading",
+   "title": "MobiLipNet: Resource-Efficient Deep Learning Based Lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=instructed_content | production_labels=ordinary_voiced_speech | representation_kind=raw mouth-ROI frame triplets -> 3D depthwise+pointwise (or pointwise-only) separable convs; half-ROI variants (left-half symmetric input w/ or w/o normalization); shared BN+ReLU; per-frame posteriors | decoder_route=recognition_to_text | technical_essence=separable convolutions collapse lipreading cost: pointwise-temporal V2 hits ResNet-level WER (53.01 vs 52.94) at ~37x fewer FLOPs and ~106x fewer params — accu"
+  },
+  {
+   "pid": "isca-li23k-avencoder",
+   "key": "t:anefcientandnoiserobustaudiovisualencoderforaudiovisualspeechrecognition",
+   "title": "An Efﬁcient and Noise-Robust Audiovisual Encoder for Audiovisual Speech Recognition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An Efﬁcient and Noise-Robust Audiovisual Encoder for Audiovisual Speech Recognition | authors=Li, Shum, Pariente, Wong | venue=Interspeech 2023 | Study.research_objective=efficient noise-robust AV encoder for AVSR | Study.study_design=controlled_experiment | task_family=sentence_recognition | extra."
+  },
+  {
+   "pid": "isca-scanlon04_interspeech",
+   "key": "t:mutualinformationbasedvisualfeatureselectionforlipreading",
+   "title": "Mutual information based visual feature selection for lipreading",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-scanlon04_interspeech | title=Mutual information based visual feature selection for lipreading | authors=Patricia Scanlon, Gerasimos Potamianos, Vit Libal, Stephen M. Chu | venue=INTERSPEECH 2004, Jeju | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=replace energy-based selection of transform-domain visual features (e.g. DCT coefficients of the mouth ROI) with a discriminative criterion — mutual information between each frequency component and the speech"
+  },
+  {
+   "pid": "isca-shrivastava19-mobivsr",
+   "key": "t:mobivsrefcientandlightweightneuralnetworkforvisualspeechrecognitiononmobiledevic",
+   "title": "MobiVSR: Efﬁcient and Light-weight Neural Network for Visual Speech Recognition on Mobile Devices",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MobiVSR: Efﬁcient and Light-weight Neural Network for Visual Speech Recognition on Mobile Devices | authors=Shrivastava, Saxena, Sharma, Singh | venue=Interspeech 2019 | Study.research_objective=efficient light-weight VSR on mobile devices | Study.study_design=controlled_experiment | task_family=isolated_word_recognition | extra.Production.scope_note=visual speech recognition study | modalities=optical_camera | SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperpa"
+  },
+  {
+   "pid": "isca-shrivastava19_interspeech",
+   "key": "t:mobivsrefficientandlightweightneuralnetworkforvisualspeechrecognitiononmobiledev",
+   "title": "MobiVSR: Efficient and Light-weight Neural Network for Visual Speech Recognition on Mobile Devices",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MobiVSR: Efficient and Light-weight Neural Network for Visual Speech Recognition on Mobile Devices | system_name=mouth-crop video → depthwise 3D conv frontend w/ channel shuffle → LipRes residual bloc"
+  },
+  {
+   "pid": "isca-zelezny08_avsp",
+   "key": "t:analysisoftechnologiesandresourcesformultimodalinformationkioskfordeafusers",
+   "title": "Analysis of technologies and resources for multimodal information kiosk for deaf users",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "R-A/SLR-B corpora | Czech text -> textual sign repr -> HamNoSys-style symbolic repr -> hand trajectories -> 3D avatar | lip-reading channel disambiguates confusable signs (similar manual gestures) | touch-screen choice selection more efficient than finger-spelled city names | kiosk scenario: train info/authorities, public-place install, GUI feedback loop"
+  },
+  {
+   "pid": "lrec22-glips",
+   "key": "t:amultimodalgermandatasetforautomaticlipreadingsystemsandtransferlearning",
+   "title": "A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "te=Spontaneous parliamentary speech; each clip encodes one word of interest in 1.16 s context — format chosen to mirror LRW for cross-dataset compatibility | representation_kind=500 word classes × ~500 instances, H264 MPEG-4 video clips, one word of interest per clip — structurally identical to LRW for transfer studies | ProcessingStep.architecture=X3D (Feichtenhofer) expanding a 2D image classification network along temporal/spatial axes for efficient spatiotemporal video classification; PyTorch Lightning Flash implementation; from-scratch vs transfer-learned variants"
+  },
+  {
+   "pid": "mdpi-app13116521_sa",
+   "key": "t:comparingspeakeradaptationmethodsforvisualspeechrecognitionforcontinuousspanish",
+   "title": "Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous Spanish",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "test sets across adaptation strategies and data-scarcity settings | representation_kind=hybrid CTC/Attention end-to-end VSR features (~52.5M params) | ProcessingStep.architecture={'base': 'mst_ctc_attention', 'adaptation': ['ts_sat', 'fine_tune', 'adapters'], 'lm': 'fixed'} | extra.Output.output_kind=decoded Spanish word sequence (WER) | Claim.claim_scope=Adapters are a viable parameter-efficient adaptation for VSR (first reported) | Claim.claim_scope=TS-SAT reaches 24.9% WER vs 32.9% best Adapter (32.9 train-set"
+  },
+  {
+   "pid": "pmc-12651204-mviblip",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseriesmode",
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12651204-mviblip | title=MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling | authors=Yuzhe Li, Haocheng Sun, Jiayi Cai, Jin Wu | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=Data-efficient VSR via multi-view IB: fuse landmark-trajectory time series with recurrence-plot textures, keeping view-shared articula"
+  },
+  {
+   "pid": "pmc-3837007-fmrispeechread",
+   "key": "t:effectivecerebralconnectivityduringsilentspeechreadingrevealedbyfunctionalmagnet",
+   "title": "Effective cerebral connectivity during silent speech reading revealed by functional magnetic resonance imaging",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "osterior temporal auditory cortex? Map both the activation map and the directional effective connectivity during silent lipreading of vowels | Study.unit_of_analysis=19 healthy right-handed volunteers (10F, 20-28 y) event-related fMRI of silent 1250-ms videoclips (24 fps) of a female face articulating Finnish /a/, /i/ (non-targets) and /o/ (target); button-press task; SPM5 GLM activations plus structural-equation-model effective connectivity among Talairach-defined ROIs, path coefficients bootstrap-validated over 19 subjects × 100 resamples with Wilcoxon signed-rank | task_encoding=natural_utterance | tas"
+  },
+  {
+   "pid": "pmc-7761847-gabor-vsr",
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures",
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features | authors=Zhang Xuejie, Xu Yan, Abel Andrew K., Smith Leslie S. et al. | doi=10.3390/e22121367 | Study.research_objective=recognize speech visually on the Grid corpus with lightweight, psychologically motivated low-dimensional Gabor-based geometric lip features + LSTM, matching less explainable feature"
+  },
+  {
+   "pid": "pmc-9927859-lipnarr",
+   "key": "t:lipreadinganaturalisticnarrativeinafemalepopulationneuralcharacteristicssharedwi",
+   "title": "Lipreading a naturalistic narrative in a female population: Neural characteristics shared with listening and reading",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ubstrates, though higher-level linguistic cortices engage more consistently for listening/reading — paralleling limited lipreading comprehension | claim=higher lipreading test score and subjective comprehension associate with activity in superior and middle temporal cortex — skilled lipreaders may use phonological-processing areas efficiently | technical_limits=female-only sample; lipreading comprehension limited (6-100% range, mean ~50.7%); cartoon-face mas"
+  },
+  {
+   "pid": "zenodo-19695887-lipsynclite",
+   "key": "t:lipsyncliteanefficientlipmovementbasedvisualspeechrecognition",
+   "title": "LipSyncLite - An Efficient Lip-movement-based Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LipSyncLite - An Efficient Lip-movement-based Visual Speech Recognition | venue=IJERT (Zenodo deposit 19695887) | doi=10.5281/zenodo.19695887 | Study.research_objective=lightweight efficient lip-movement VSR balancing accuracy and computational cost | Study.study_design=system_proposal | task_family=sentence_"
+  }
+ ],
+ "usual_approach": {
+  "design": "full-size convolutional front end (3D conv + ResNet) with a recurrent or temporal-convolution back end; a depthwise-separable or mobile backbone in 2 of 156 prior decoders; a depthwise-separable temporal back end in 0",
+  "n": 2,
+  "tier": "pattern match",
+  "population_unique": 156,
+  "pids": [
+   "arxiv-1905.03968",
+   "isca-koumparoulis19-mobilipnet"
+  ],
+  "note": "design counts at the target date, snippets read; [concurrent] 2 of 22 (one with a depthwise-separable temporal back end); [later] mobile backbone 32, depthwise-separable 9 (pattern match, mentions included)"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2007.06504",
+   "role": "target",
+   "loc": "Table 3; Sec. 2",
+   "quote": "we replace standard convolutions with depthwise separable convolutions in MS-TCN.",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models"
+  },
+  {
+   "pid": "arxiv-1905.03968",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "From the Table 2, it can be inferred that MobiVSR-1 achieves 72.2% accuracy on LRW dataset",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models"
+  },
+  {
+   "pid": "isca-shrivastava19-mobivsr",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "MobiVSR-1 14.2 4.4 34.9 10.75 70.1 88.0",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models"
+  },
+  {
+   "pid": "isca-shrivastava19-mobivsr",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "along with channel shufﬂing for the ﬁrst time in the domain of VSR",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models"
+  },
+  {
+   "pid": "isca-koumparoulis19-mobilipnet",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "introducing the temporal dimension as part of either the depthwise or the pointwise MobileNet convolutions.",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models"
+  },
+  {
+   "pid": "cvf-xu20-aemsr",
+   "role": "prior",
+   "loc": "Fig. 3",
+   "quote": "are all depthwise separable",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2508.17894",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "MobileNetV4 + TCN (Star-V block) 2.0 14.0 88.1",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models",
+   "timing": "later"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 2,
+  "recall": 0.5,
+  "missed": [
+   "arxiv-1905.03968",
+   "isca-koumparoulis20-resource"
+  ]
+ },
+ "dated_pattern_counts_towards-practical-lipreading-with-distilled-and-efficient-models": {
+  "cutoffs": "first public relative to the target (2020-07): prior before 2020-01, [concurrent] 2020-01 to 2021-01, [later] after 2021-01; month from the arXiv id or the venue, else year (2020 year-only = date unresolved); one filtered lip-reading decoder population (tools/pop.py: 520 unique studies, versions merged by normalised title with ligatures expanded, ledger key, arXiv number and one manual retitle; empty titles never merged; perception and non-decoder rows removed on reading); target excluded; reference lists cut before matching",
+  "population": 520,
+  "status": {
+   "later": 332,
+   "prior": 156,
+   "concurrent": 22,
+   "unresolved": 10
+  },
+  "design_regex": {
+   "dsconv": "depth[- ]?wise[- ]separable|depthwise convolution|separable convolution",
+   "mobile": "mobilenet|shufflenet|squeezenet|efficientnet|ghostnet",
+   "dstemporal": "(depth[- ]?wise|separable)[^.]{0,60}(temporal|1d|tcn)|(temporal|tcn)[^.]{0,60}depth[- ]?wise"
+  },
+  "counts": {
+   "later": {
+    "mobile": 32,
+    "dstemporal": 7,
+    "dsconv": 9
+   },
+   "prior": {
+    "dsconv": 3,
+    "mobile": 2,
+    "dstemporal": 2
+   },
+   "concurrent": {
+    "dsconv": 2,
+    "mobile": 1,
+    "dstemporal": 1
+   }
+  },
+  "pids": {
+   "later": {
+    "mobile": [
+     "acisc-6479124-inlip",
+     "arxiv-2306.03258",
+     "arxiv-2307.04552",
+     "arxiv-2312.10088",
+     "arxiv-2402.11520",
+     "arxiv-2501.13996",
+     "arxiv-2502.04834",
+     "arxiv-2505.04394",
+     "arxiv-2506.16073",
+     "arxiv-2508.07233",
+     "arxiv-2508.17894",
+     "arxiv-2609-24391-navir",
+     "cmes-2025-063186",
+     "cseij-15110-hybatten",
+     "doi-10.1038-s41598-025-26303-7",
+     "doi-10.1038-s41598-026-53299-5",
+     "doi-10.1109-cvprw59228.2023.00609",
+     "doi-10.21203-rs.3.rs-10510743-v1",
+     "doi-10.28991-esj-2024-08-06-024",
+     "doi-10.3390-s23042053",
+     "doi-10.3390-s25082366",
+     "ijai-2024-turkish",
+     "in24-lipger",
+     "irjmets-83126-lipdecoder",
+     "irjmets-86256-lipmodel",
+     "isca-li23k_interspeech",
+     "isca-li25q-hybridav",
+     "isca-makishima25b_interspeech",
+     "isca-makishima26b_interspeech",
+     "mdpi-math11071733",
+     "pmc-9963439-lipnoise",
+     "zenodo-22978645-tagalogvsr"
+    ],
+    "dstemporal": [
+     "arxiv-2102.06657",
+     "arxiv-2310.05058",
+     "arxiv-2402.11520",
+     "arxiv-2402.13004",
+     "doi-10.1038-s41598-026-62988-0",
+     "doi-10.28991-esj-2024-08-06-024",
+     "doi-10.3390-s25082366"
+    ],
+    "dsconv": [
+     "arxiv-2211.10883",
+     "arxiv-2402.11520",
+     "arxiv-2501.13996",
+     "arxiv-2502.04834",
+     "arxiv-2606-31225-otcfm",
+     "doi-10.1038-s41598-026-62988-0",
+     "doi-10.3390-s25082366",
+     "isca-makishima25b_interspeech",
+     "isca-makishima26b_interspeech"
+    ]
+   },
+   "prior": {
+    "dsconv": [
+     "arxiv-1806.06053",
+     "arxiv-1905.03968",
+     "isca-koumparoulis19-mobilipnet"
+    ],
+    "mobile": [
+     "arxiv-1905.03968",
+     "isca-koumparoulis19-mobilipnet"
+    ],
+    "dstemporal": [
+     "arxiv-1905.03968",
+     "isca-koumparoulis19-mobilipnet"
+    ]
+   },
+   "concurrent": {
+    "dsconv": [
+     "cvf-xu20-aemsr",
+     "isca-koumparoulis20-resource"
+    ],
+    "mobile": [
+     "isca-koumparoulis20-resource"
+    ],
+    "dstemporal": [
+     "isca-koumparoulis20-resource"
+    ]
+   }
+  },
+  "merged_versions": {
+   "acl-2023-848-univpm": [
+    "arxiv-2306.10563"
+   ],
+   "acl-2025-mms-llama": [
+    "arxiv-2503.11315"
+   ],
+   "acl-emnlp24-vspll": [
+    "arxiv-2402.15151"
+   ],
+   "arxiv-1611.05358": [
+    "cvf-chung17-lipreadwild"
+   ],
+   "arxiv-1710.07168": [
+    "isca-zimmermann17_avsp"
+   ],
+   "arxiv-1802.06399": [
+    "doi-10.1109-icassp.2018.8461596"
+   ],
+   "arxiv-1805.11688": [
+    "isca-sterpu17_avsp"
+   ],
+   "arxiv-1806.06053": [
+    "isca-afouras18b_deeplipread",
+    "isca-afouras18b_interspeech"
+   ],
+   "arxiv-1809.02108": [
+    "doi-10.1109-tpami.2018.2889052"
+   ],
+   "arxiv-1810.00108": [
+    "doi-10.1109-slt.2018.8639643"
+   ],
+   "arxiv-1905.03968": [
+    "isca-shrivastava19-mobivsr",
+    "isca-shrivastava19_interspeech"
+   ],
+   "arxiv-1906.02112": [
+    "isca-ma19b-lombard"
+   ],
+   "arxiv-1908.04917": [
+    "doi-10.1145-3338533.3366579"
+   ],
+   "arxiv-1911.04890": [
+    "doi-10.1109-asru46091.2019.9004036"
+   ],
+   "arxiv-1911.06095": [
+    "doi-10.1109-icassp40776.2020.9054384"
+   ],
+   "arxiv-1911.11502": [
+    "doi-10.1609-aaai.v34i04.6174"
+   ],
+   "arxiv-2005.08571": [
+    "isca-yu20f_avmcs"
+   ],
+   "arxiv-2005.09297": [
+    "isca-sterpu20-transformer"
+   ],
+   "arxiv-2009.14233": [
+    "cvf-ma21-dctcn"
+   ],
+   "arxiv-2106.09171": [
+    "isca-ma21c_interspeech"
+   ],
+   "arxiv-2110.07603": [
+    "cvf-prajwal22-subword-vtp",
+    "cvpr22-prajwal"
+   ],
+   "arxiv-2201.01763": [
+    "isca-shi22_interspeech"
+   ],
+   "arxiv-2201.10439": [
+    "isca-serdyuk22-videofrontend",
+    "isca-serdyuk22_interspeech"
+   ],
+   "arxiv-2202.13084": [
+    "doi-10.1038-s42256-022-00550-z",
+    "doi-10.21203-rs.3.rs-1386805-v1"
+   ],
+   "arxiv-2203.07996": [
+    "doi-10.18653-v1-2022.acl-long.308"
+   ],
+   "arxiv-2204.01265": [
+    "cvf-kim21-mabm"
+   ],
+   "arxiv-2208.04498": [
+    "ecva-kim22-udp"
+   ],
+   "arxiv-2211.02133": [
+    "isca-ma23_interspeech"
+   ],
+   "arxiv-2301.01456": [
+    "cvf-burchi23-avec"
+   ],
+   "arxiv-2302.02141": [
+    "doi-10.1109-tcsvt.2023.3282224"
+   ],
+   "arxiv-2302.05907": [
+    "doi-10.1145-3544548.3581465"
+   ],
+   "arxiv-2303.05309": [
+    "cvf23-cheng_mixspeech"
+   ],
+   "arxiv-2303.08536": [
+    "cvf-hong23-avrelscore",
+    "cvf-hong23-watchlisten",
+    "cvf-hong23-wol",
+    "doi-10.1109-cvpr52729.2023.01801"
+   ],
+   "arxiv-2303.17200": [
+    "cvf23-liu_synthvsr"
+   ],
+   "arxiv-2305.14203": [
+    "isca-kashiwagi23_interspeech"
+   ],
+   "arxiv-2307.04552": [
+    "isca-fernandezlopez23_interspeech"
+   ],
+   "arxiv-2308.09311": [
+    "cvf-kim23-lowresource-lipread",
+    "cvf23-kim_lowres",
+    "doi-10.1109-iccv51070.2023.01409"
+   ],
+   "arxiv-2310-04858-romanian": [
+    "arxiv-2310.04858"
+   ],
+   "arxiv-2310.05058": [
+    "bmvc23-separable-vsr"
+   ],
+   "arxiv-2311.12468": [
+    "doi-10.21437-iberspeech.2021-47"
+   ],
+   "arxiv-2311.12480": [
+    "ib22-vsr-sat"
+   ],
+   "arxiv-2403.04245": [
+    "cvf-dai24-modalbias",
+    "cvf-dai24-modalitybias"
+   ],
+   "arxiv-2406.10082": [
+    "in24-whisperflamingo",
+    "isca-rouditchenko24_interspeech"
+   ],
+   "arxiv-2406.17614": [
+    "isca-fernandezlopez24_interspeech"
+   ],
+   "arxiv-2409.05307": [
+    "arxiv-2409.05307-ral-lipreading"
+   ],
+   "arxiv-2409.12319": [
+    "doi-10.1109-icassp49660.2025.10889251"
+   ],
+   "arxiv-2410-16438-alignvsr": [
+    "arxiv-2410.16438"
+   ],
+   "arxiv-2503.06273": [
+    "cvf-yeo25-zeroavsr",
+    "iccv25-yeo_zeroavsr"
+   ],
+   "arxiv-2503.21408": [
+    "iccv25-thomas_vallr"
+   ],
+   "arxiv-2504.15792": [
+    "doi-10.1007-s00106-021-01143-9",
+    "pmc-9160146-germandl"
+   ],
+   "arxiv-2505.14336": [
+    "isca-cappellazzo25_interspeech"
+   ],
+   "arxiv-2505.22024": [
+    "arxiv-2505.22024-resound",
+    "isca-pham25_interspeech"
+   ],
+   "arxiv-2506.02178": [
+    "isca-nguyen25b_interspeech"
+   ],
+   "arxiv-2506.04635": [
+    "arxiv-2506.04635-vicocktail",
+    "isca-nguyen25d_interspeech"
+   ],
+   "arxiv-2509-16023-visemes": [
+    "arxiv-2509.16023"
+   ],
+   "arxiv-2509-16031-glip": [
+    "arxiv-2509.16031"
+   ],
+   "arxiv-2510-04136-mome": [
+    "arxiv-2510.04136"
+   ],
+   "arxiv-2510-13281-twoheads": [
+    "arxiv-2510.13281"
+   ],
+   "arxiv-2510-22603-atsink": [
+    "arxiv-2510-22603-attsink",
+    "arxiv-2510.22603"
+   ],
+   "arxiv-2510-22961-sfmavsr": [
+    "arxiv-2510.22961"
+   ],
+   "arxiv-2511-07253-omniavsr": [
+    "arxiv-2511.07253"
+   ],
+   "arxiv-2512-20032-vallrpin": [
+    "arxiv-2512.20032"
+   ],
+   "arxiv-2601-20881-malipnet": [
+    "arxiv-2601.20881",
+    "arxiv-2601.20881-malipnet"
+   ],
+   "arxiv-2602-08293-bneckfuse": [
+    "arxiv-2602.08293"
+   ],
+   "arxiv-2603-03811-sparseavsr": [
+    "arxiv-2603.03811",
+    "isca-su26_interspeech"
+   ],
+   "arxiv-2603-12046-drshapav": [
+    "arxiv-2603.12046"
+   ],
+   "arxiv-2603-21808-mandarin": [
+    "arxiv-2603.21808"
+   ],
+   "arxiv-2604-00982-visg": [
+    "arxiv-2604.00982",
+    "arxiv-2604.00982-visg"
+   ],
+   "arxiv-2605-01673-dpcnet": [
+    "arxiv-2605.01673",
+    "arxiv-2605.01673-dpcnet"
+   ],
+   "arxiv-2605-28456-dllmvsr": [
+    "arxiv-2605.28456"
+   ],
+   "arxiv-2606-00751-filmhp": [
+    "arxiv-2606-00751-hpvsr",
+    "arxiv-2606.00751"
+   ],
+   "arxiv-2606-05763-m2savsr": [
+    "arxiv-2606.05763",
+    "arxiv-2606.05763-m2savsr"
+   ],
+   "arxiv-2606-07259-genvsr": [
+    "arxiv-2606.07259",
+    "arxiv-2606.07259-mv2lrs3",
+    "isca-lin26m_interspeech"
+   ],
+   "arxiv-2606-29632-vibavsr": [
+    "arxiv-2606.29632",
+    "arxiv-2606.29632-vibavsr",
+    "isca-arora26b_interspeech"
+   ],
+   "arxiv-2607-06892-ubgnet": [
+    "arxiv-2607.06892",
+    "arxiv-2607.06892-ubgnet"
+   ],
+   "arxiv-2607-08236-tvta": [
+    "arxiv-2607.08236",
+    "arxiv-2607.08236-tvta"
+   ],
+   "arxiv-2607-09001-otalign": [
+    "arxiv-2607.09001-otavsr"
+   ],
+   "arxiv-2607-29112-doublehelix": [
+    "arxiv-2607.29112-doublehelix"
+   ],
+   "arxiv-2608-26213-agrs": [
+    "arxiv-2608.26213-relacd",
+    "isca-kim26h_interspeech"
+   ],
+   "arxiv-2609-20839-currnoise": [
+    "arxiv-2609-20839-currvsr",
+    "arxiv-2609.20839-pect"
+   ],
+   "arxiv-2609-24391-navir": [
+    "arxiv-2609.24391",
+    "arxiv-2609.24391-navir"
+   ],
+   "arxiv-2609-28988-korlip": [
+    "arxiv-2609-28988-korlip2",
+    "arxiv-2609-28988-krlip",
+    "arxiv-2609.28988",
+    "arxiv-2609.28988-korlip"
+   ],
+   "arxiv-2609-29443-filmvsr": [
+    "arxiv-2609.29443",
+    "arxiv-2609.29443-drfilm"
+   ],
+   "cmes-2025-063186": [
+    "cmes-63186-rehab",
+    "doi-10.32604-cmes.2025.063186"
+   ],
+   "cvf-ren21-master-kd": [
+    "cvpr21-ren"
+   ],
+   "cvf-xu20-aemsr": [
+    "cvf-xu20-msr"
+   ],
+   "cvf-yuan25-notonlyvision": [
+    "iccv25-yuan-notonlyvision",
+    "iccv25-yuan_nov",
+    "w7160108862-periphvsr"
+   ],
+   "cvf-zhang24-es3": [
+    "cvf24-zhang_es3"
+   ],
+   "doi-10.1002-brb3.2869": [
+    "pmc-9927859-lipneuro"
+   ],
+   "doi-10.1038-s41598-022-26155-5": [
+    "pmc-9844948-icuvsr",
+    "pmc-9844948-vsricu"
+   ],
+   "doi-10.1038-s41598-025-26303-7": [
+    "pmc-12749688-multistream",
+    "pmc-12749688-signkeynet",
+    "pmc-12749688-signkeynet-miracl"
+   ],
+   "doi-10.1038-s41598-026-53299-5": [
+    "pmc-13527132-ulra",
+    "pmc-13527132-urdu",
+    "pmc-13527132-urdulip",
+    "pmc-13527132-urdulr",
+    "w7164654225-urdu"
+   ],
+   "doi-10.1038-s41598-026-62988-0": [
+    "scirep-62988-livevsr-net"
+   ],
+   "doi-10.1093-deafed-enac019": [
+    "pmc-9486589-dhhlipread"
+   ],
+   "doi-10.1109-access.2020.3040906": [
+    "ieee-9272286-vislrs2"
+   ],
+   "doi-10.1523-eneuro.0209-22.2022": [
+    "pmc-9239847-brohl"
+   ],
+   "doi-10.20944-preprints202505.0540.v1": [
+    "doi-10.3390-electronics14122310",
+    "mdpi-e14122310_multiavsr"
+   ],
+   "doi-10.21203-rs.3.rs-10510743-v1": [
+    "doi-10.21203-rs.3.rs-10510743.v1",
+    "doi-10.21203-rs.3.rs-10510743v1",
+    "rs-10510743-cmtd",
+    "rsquare-10510743-cmtd"
+   ],
+   "doi-10.21203-rs.3.rs-11207165-v1": [
+    "doi-10.21203-rs.3.rs-11207165.v1",
+    "rs-11207165-bangla-vsr"
+   ],
+   "doi-10.21203-rs.3.rs-8670830-v1": [
+    "doi-10.21203-rs.3.rs-8670830.v1",
+    "rsquare-8670830-avsrnoise"
+   ],
+   "doi-10.21437-dc.2026-9": [
+    "isca-dc2026-9",
+    "isca-dc26-9-lin-avsr-generalisation",
+    "isca-lin26_dc"
+   ],
+   "doi-10.21437-interspeech.2026-1163": [
+    "isca-joo26-codeswitch",
+    "isca-joo26_interspeech"
+   ],
+   "doi-10.21437-interspeech.2026-2081": [
+    "isca-simic26-adaptive",
+    "isca-simic26_interspeech"
+   ],
+   "doi-10.21437-interspeech.2026-266": [
+    "isca-a26-mtcavsr"
+   ],
+   "doi-10.22190-teme230125057k": [
+    "teme-230125057k"
+   ],
+   "doi-10.22452-mjcs.vol38no4.4": [
+    "mjcs-38-4-lipcoordnet"
+   ],
+   "doi-10.28991-esj-2024-08-06-024": [
+    "esj-2024-08-06-024"
+   ],
+   "doi-10.3126-joeis.v4i1.81574": [
+    "nepjol-81574-cnnlip"
+   ],
+   "doi-10.3390-e22121367": [
+    "pmc-7761847-gabor-vsr"
+   ],
+   "doi-10.3390-e27111121": [
+    "entropy-27-01121-mviblip",
+    "entropy-27-1121-mvib",
+    "pmc-12651204-mviblip"
+   ],
+   "doi-10.3390-jimaging7050091": [
+    "pmc-8321361-altconv-lipread"
+   ],
+   "doi-10.3390-s21237890": [
+    "pmc-8659639-vis2word",
+    "pmc-8659639-viseme2word"
+   ],
+   "doi-10.3390-s22010072": [
+    "pmc-8747278-mcnnlip"
+   ],
+   "doi-10.3390-s22103732": [
+    "pmc-9147953-reldyn-lipread"
+   ],
+   "doi-10.3390-s22155501": [
+    "pmc-9370936-reliability-avsr"
+   ],
+   "doi-10.3390-s22207738": [
+    "pmc-9609693-mavsr"
+   ],
+   "doi-10.3390-s23041834": [
+    "pmc-9959127-avsrwild",
+    "pmc-9959127-wav2lip-avsr"
+   ],
+   "doi-10.3390-s23042053": [
+    "pmc-9963439-avsrnoisy"
+   ],
+   "doi-10.3390-s23042284": [
+    "pmc-9967234-mobavsr",
+    "pmc-9967234-mobileavsr"
+   ],
+   "doi-10.3390-s25082366": [
+    "mdpi-s25082366_ptm",
+    "pmc-12031098-ptmst3d",
+    "pmc-12031098-st3d-ptm"
+   ],
+   "doi-10.3758-s13414-024-03001-6": [
+    "pmc-11864895-gaze-talker"
+   ],
+   "doi-10.3758-s13428-023-02216-z": [
+    "pmc-11289175-mouthnorms"
+   ],
+   "ib24-simt-avsr": [
+    "iber24-simtavsr"
+   ],
+   "ijai-2024-turkish": [
+    "w4400733400-turkish24"
+   ],
+   "ijcisim-2026-2986": [
+    "ijcisim-2986-3dconv"
+   ],
+   "in24-interleaved-av": [
+    "isca-li24i_interspeech"
+   ],
+   "in24-lipger": [
+    "isca-ghosh24b_interspeech"
+   ],
+   "interspeech-2023-969-pov": [
+    "isca-pouthier23_interspeech"
+   ],
+   "irjmets-86256-lipmodel": [
+    "irjmets-86256-lipread"
+   ],
+   "isca-abdelaziz14-streamw": [
+    "isca-abdelaziz14_interspeech"
+   ],
+   "isca-chen21k-hpc": [
+    "isca-chen21k_interspeech"
+   ],
+   "isca-cisar07-comb": [
+    "isca-cisar07-combvis",
+    "isca-cisar07_avsp"
+   ],
+   "isca-gan07-af": [
+    "isca-gan07-afavsr"
+   ],
+   "isca-huang09b-cdt": [
+    "isca-huang09b_combineddt",
+    "isca-huang09b_msavsr"
+   ],
+   "isca-hueber07_interspeech": [
+    "isca-hueber07_ssiphone"
+   ],
+   "isca-kjellstrom07_capt": [
+    "isca-kjellstrom07_interspeech"
+   ],
+   "isca-koumparoulis19-mobilipnet": [
+    "isca-koumparoulis19_interspeech"
+   ],
+   "isca-koumparoulis20-resource": [
+    "isca-koumparoulis20_interspeech"
+   ],
+   "isca-li25q-hybridav": [
+    "isca-li25q_interspeech"
+   ],
+   "isca-liu18h-cuedspeech": [
+    "isca-liu18h_cuedspeech"
+   ],
+   "isca-lucey07-pose": [
+    "isca-lucey07-poseinv",
+    "isca-lucey07-poselip"
+   ],
+   "isca-miao16-opendomain": [
+    "isca-miao16_interspeech"
+   ],
+   "isca-noda14-cnnlip": [
+    "isca-noda14_interspeech"
+   ],
+   "isca-potamianos01-impaired": [
+    "isca-potamianos01_avsp"
+   ],
+   "isca-qu19-lipsound": [
+    "isca-qu19_interspeech"
+   ],
+   "isca-rose21-overlapav": [
+    "isca-rose21_interspeech"
+   ],
+   "isca-rose22-activespeaker": [
+    "isca-rose22_interspeech"
+   ],
+   "isca-sankar23-cuedspeech": [
+    "isca-sankar23_interspeech"
+   ],
+   "isca-stafylakis17-resnetlstm": [
+    "isca-stafylakis17_lipread"
+   ],
+   "isca-thangthai17_interspeech": [
+    "isca-thangthai17_lipdnn",
+    "isca-thangthai17_lipread"
+   ],
+   "isca-thangthai18_interspeech": [
+    "isca-thangthai18_lipread"
+   ],
+   "isca-wand17_dalip": [
+    "isca-wand17_lipread"
+   ],
+   "isca-yang23w-e2eavsr": [
+    "isca-yang23w_interspeech"
+   ],
+   "pmc-11340274-v5mt-vsr-jclub": [
+    "pmc-11340274-v5mtjc"
+   ]
+  },
+  "classified_on_reading": {
+   "prior_population": 156,
+   "depthwise_or_mobile_backbone_used": [
+    "arxiv-1905.03968 (MobiVSR: depthwise-separable 3D convolution with channel shuffling; LRW)",
+    "isca-koumparoulis19-mobilipnet (MobileNet extended to 3D; TCD-TIMIT)"
+   ],
+   "mention_only": [
+    "arxiv-1806.06053"
+   ],
+   "depthwise_separable_temporal_backend": [],
+   "temporal_in_depthwise_frontend": [
+    "isca-koumparoulis19-mobilipnet"
+   ],
+   "concurrent_population": 22,
+   "concurrent_used": [
+    "isca-koumparoulis20-resource (MobiLipNetV3, TCD-TIMIT)",
+    "cvf-xu20-aemsr (depthwise-separable 1D temporal convolution blocks)"
+   ],
+   "concurrent_depthwise_separable_temporal_backend": [
+    "cvf-xu20-aemsr"
+   ],
+   "outside_lipreading_prior": "QuartzNet (arXiv 1910.10261, 2019-10): time-channel separable 1D convolution in acoustic speech recognition",
+   "note_mobilipnet": "depthwise kernels span frames inside the 3D front end; temporal model is a TDNN"
+  }
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2508.17894",
+  "year": 2025,
+  "metric": "LRW top-1 of MobileNetV4 + TCN (Star-V block) at 14.0 M parameters (target: 85.3% at 9.3 M), no distillation, single value; FLOPs (2.0 G) follow another count (own ResNet-18 + TCN baseline 31.2 G against 10.31 G in the target), so FLOPs are not compared",
+  "value": 88.1,
+  "unit": "%",
+  "timing": "later"
+ },
+ "used_by": [
+  "towards-practical-lipreading-with-distilled-and-efficient-models"
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 52,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "full-size convolutional front end (3D conv + ResNet) with a recurrent or temporal-convolution back end; a depthwise-separable or mobile backbone in 2 of 156 prior decoders; a depthwise-separable temporal back end in 0",
+   "n": 2,
+   "tier": "pattern match",
+   "population_unique": 156
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2508.17894",
+   "year": 2025,
+   "metric": "LRW top-1 of MobileNetV4 + TCN (Star-V block) at 14.0 M parameters (target: 85.3% at 9.3 M), no distillation, single value; FLOPs (2.0 G) follow another count (own ResNet-18 + TCN baseline 31.2 G against 10.31 G in the target), so FLOPs are not compared",
+   "value": 88.1,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-1905.03968",
+   "cvf-xu20-aemsr",
+   "isca-koumparoulis19-mobilipnet",
+   "isca-shrivastava19-mobivsr"
+  ],
+  "unread": 60,
+  "confirmed_unique": 0,
+  "known_item_recall": 0.5
+ }
+}

@@ -2328,6 +2328,50 @@
    "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0",
    "by": "learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "role": "target",
+   "loc": "Table 1; Sec. 2",
+   "quote": "In this work, we use born-again distillation for improving the performance of the state-of-the-art model.",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models"
+  },
+  {
+   "pid": "arxiv-1911.11502",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "a pre-trained speech recognizer is given, and attempt to distill knowledge concealed in the speech recognizer to the target lip reader",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "role": "prior",
+   "loc": "Sec. 1.1",
+   "quote": "The closest work to ours is Wei et al. [31] who apply cross-modal distillation from ASR for learning audio-visual speech recognition.",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models"
+  },
+  {
+   "pid": "arxiv-2003.05709",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we make the two streams learn from each other in the learning process by introducing a bidirectional knowledge distillation loss to train the two branches jointly.",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "isca-koumparoulis19-mobilipnet",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "weight quantization [33], and model distillation [34]",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "role": "sota",
+   "loc": "Sec. 1; Table 2; Sec. 4",
+   "quote": "The accuracy achieved is 92.8% for a single model and 93.4% for an ensemble.",
+   "by": "towards-practical-lipreading-with-distilled-and-efficient-models",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -2368,7 +2412,8 @@
    "arxiv-1911.12747",
    "icassp2017-tatulli-multimodal-cnn-vsr",
    "isca-sari18-avicar",
-   "arxiv-2003.05709"
+   "arxiv-2003.05709",
+   "isca-koumparoulis19-mobilipnet"
   ],
   "unread": 188,
   "confirmed_unique": 0,
@@ -2378,7 +2423,8 @@
   "asr-is-all-you-need-cross-modal-distillation-for-lip-reading",
   "hearing-lips-improving-lip-reading-by-distilling-speech-recognizers",
   "knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface",
-  "learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading"
+  "learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading",
+  "towards-practical-lipreading-with-distilled-and-efficient-models"
  ],
  "recall_check_asr-is-all-you-need-cross-modal-distillation-for-lip-reading": {
   "scope": "all wiki studies with full text first public before 2020-06 (2,648 dated before 2019-05), any signal",
@@ -2840,6 +2886,731 @@
   "year": 2024,
   "metric": "LRW top-1 accuracy, LRW video only (157 h), vq-wav2vec audio tokens (pretrained on outside audio) as training targets, Transformer, no word boundaries, mean of three runs (95.0% with word boundaries); not like-for-like with the target",
   "value": 93.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "inclusion_rule_towards-practical-lipreading-with-distilled-and-efficient-models": "Published rule kept. For this review: the design is compared on the 156 prior and 22 [concurrent] lip-reading decoders of the shared population (tools/pop.py), classified by full-text pattern (reference lists cut) for any teacher-student distillation, same-architecture self-distillation in generations (born-again), and sequential distillation through intermediate-capacity teachers; every prior and concurrent hit snippet read. Boundary: related-work mentions and reference-list hits are not designs; audio-visual or ASR teachers count as distillation but not as self-distillation; image-classification precedents outside the wiki are named through the target's citation.",
+ "dated_pattern_counts_towards-practical-lipreading-with-distilled-and-efficient-models": {
+  "cutoffs": "first public relative to the target (2020-07): prior before 2020-01, [concurrent] 2020-01 to 2021-01, [later] after 2021-01; month from the arXiv id or the venue, else year (2020 year-only = date unresolved); one filtered lip-reading decoder population (tools/pop.py: 520 unique studies, versions merged by normalised title with ligatures expanded, ledger key, arXiv number and one manual retitle; empty titles never merged; perception and non-decoder rows removed on reading); target excluded; reference lists cut before matching",
+  "population": 520,
+  "status": {
+   "later": 332,
+   "prior": 156,
+   "concurrent": 22,
+   "unresolved": 10
+  },
+  "design_regex": {
+   "kd": "knowledge distillation|distill(ed|ing|ation)? (the )?knowledge|teacher[- ]student|student[- ]teacher",
+   "selfkd": "born[- ]again|self[- ]distill|in generations|same architecture as the teacher",
+   "seqkd": "teacher assistant|sequential distillation|intermediate[- ](capacity|size) (teacher|network)"
+  },
+  "counts": {
+   "later": {
+    "kd": 76,
+    "selfkd": 18
+   },
+   "prior": {
+    "kd": 4
+   },
+   "concurrent": {
+    "kd": 1
+   }
+  },
+  "pids": {
+   "later": {
+    "kd": [
+     "aaai-38133-linprovsr",
+     "acl-2024emnlp858-audiovsr",
+     "acl-2025-mms-llama",
+     "arxiv-2104.04784",
+     "arxiv-2108.03543",
+     "arxiv-2110.07603",
+     "arxiv-2201.02184",
+     "arxiv-2203.07996",
+     "arxiv-2204.01265",
+     "arxiv-2204.01725",
+     "arxiv-2207.05692",
+     "arxiv-2212.02782",
+     "arxiv-2212.06246",
+     "arxiv-2302.02141",
+     "arxiv-2302.06419",
+     "arxiv-2303.05309",
+     "arxiv-2303.09455",
+     "arxiv-2303.17200",
+     "arxiv-2305.04542",
+     "arxiv-2307.04552",
+     "arxiv-2307.10157",
+     "arxiv-2308.07593",
+     "arxiv-2308.09311",
+     "arxiv-2309.17395",
+     "arxiv-2310-04858-romanian",
+     "arxiv-2310.05058",
+     "arxiv-2311.14063",
+     "arxiv-2312.09727",
+     "arxiv-2401.09802",
+     "arxiv-2401.17604",
+     "arxiv-2402.05457",
+     "arxiv-2403.04245",
+     "arxiv-2403.18843",
+     "arxiv-2407.03563",
+     "arxiv-2409.05307",
+     "arxiv-2409.07210",
+     "arxiv-2410-16438-alignvsr",
+     "arxiv-2411.02256",
+     "arxiv-2502.04834",
+     "arxiv-2502.05758",
+     "arxiv-2502.05766",
+     "arxiv-2503.14928",
+     "arxiv-2503.21408",
+     "arxiv-2503.21785",
+     "arxiv-2504.18539",
+     "arxiv-2505.04394",
+     "arxiv-2506.16073",
+     "arxiv-2508.13576",
+     "arxiv-2510-04136-mome",
+     "arxiv-2510-22961-sfmavsr",
+     "arxiv-2511-07253-omniavsr",
+     "arxiv-2512.14083",
+     "arxiv-2601-20881-malipnet",
+     "arxiv-2602.19316",
+     "arxiv-2604-00982-visg",
+     "arxiv-2606-05763-m2savsr",
+     "arxiv-2606-07259-genvsr",
+     "arxiv-2607-08236-tvta",
+     "arxiv-2607-09001-otalign",
+     "arxiv-2607-29112-doublehelix",
+     "cmes-2025-063186",
+     "cvf-ren21-master-kd",
+     "doi-10.1038-s41598-022-26155-5",
+     "doi-10.1038-s41598-026-53299-5",
+     "doi-10.1038-s41598-026-62988-0",
+     "doi-10.31234-osf.io-dhbre",
+     "doi-10.3390-s25082366",
+     "doi-10.64388-irev9i6-1713196",
+     "eurasip-2024-25-vitaal",
+     "ib24-simt-avsr",
+     "ijraset-77475-deeplip",
+     "isca-botelho21_interspeech",
+     "isca-hori21-onlinecaption",
+     "isca-li23k_interspeech",
+     "isca-li25q-hybridav",
+     "isca-sankar23-cuedspeech"
+    ],
+    "selfkd": [
+     "arxiv-2204.01725",
+     "arxiv-2209.01383",
+     "arxiv-2212.02782",
+     "arxiv-2212.06246",
+     "arxiv-2305.04542",
+     "arxiv-2308.07593",
+     "arxiv-2310-04858-romanian",
+     "arxiv-2502.05758",
+     "arxiv-2504.18539",
+     "arxiv-2505.04394",
+     "arxiv-2512.14083",
+     "arxiv-2607-08236-tvta",
+     "cmes-2025-063186",
+     "cvf-ren21-master-kd",
+     "cvf-zhang24-es3",
+     "doi-10.1038-s41598-025-26303-7",
+     "isca-botelho21_interspeech",
+     "mdpi-math11071733"
+    ]
+   },
+   "prior": {
+    "kd": [
+     "arxiv-1806.06053",
+     "arxiv-1911.11502",
+     "arxiv-1911.12747",
+     "isca-koumparoulis19-mobilipnet"
+    ]
+   },
+   "concurrent": {
+    "kd": [
+     "arxiv-2003.05709"
+    ]
+   }
+  },
+  "merged_versions": {
+   "acl-2023-848-univpm": [
+    "arxiv-2306.10563"
+   ],
+   "acl-2025-mms-llama": [
+    "arxiv-2503.11315"
+   ],
+   "acl-emnlp24-vspll": [
+    "arxiv-2402.15151"
+   ],
+   "arxiv-1611.05358": [
+    "cvf-chung17-lipreadwild"
+   ],
+   "arxiv-1710.07168": [
+    "isca-zimmermann17_avsp"
+   ],
+   "arxiv-1802.06399": [
+    "doi-10.1109-icassp.2018.8461596"
+   ],
+   "arxiv-1805.11688": [
+    "isca-sterpu17_avsp"
+   ],
+   "arxiv-1806.06053": [
+    "isca-afouras18b_deeplipread",
+    "isca-afouras18b_interspeech"
+   ],
+   "arxiv-1809.02108": [
+    "doi-10.1109-tpami.2018.2889052"
+   ],
+   "arxiv-1810.00108": [
+    "doi-10.1109-slt.2018.8639643"
+   ],
+   "arxiv-1905.03968": [
+    "isca-shrivastava19-mobivsr",
+    "isca-shrivastava19_interspeech"
+   ],
+   "arxiv-1906.02112": [
+    "isca-ma19b-lombard"
+   ],
+   "arxiv-1908.04917": [
+    "doi-10.1145-3338533.3366579"
+   ],
+   "arxiv-1911.04890": [
+    "doi-10.1109-asru46091.2019.9004036"
+   ],
+   "arxiv-1911.06095": [
+    "doi-10.1109-icassp40776.2020.9054384"
+   ],
+   "arxiv-1911.11502": [
+    "doi-10.1609-aaai.v34i04.6174"
+   ],
+   "arxiv-2005.08571": [
+    "isca-yu20f_avmcs"
+   ],
+   "arxiv-2005.09297": [
+    "isca-sterpu20-transformer"
+   ],
+   "arxiv-2009.14233": [
+    "cvf-ma21-dctcn"
+   ],
+   "arxiv-2106.09171": [
+    "isca-ma21c_interspeech"
+   ],
+   "arxiv-2110.07603": [
+    "cvf-prajwal22-subword-vtp",
+    "cvpr22-prajwal"
+   ],
+   "arxiv-2201.01763": [
+    "isca-shi22_interspeech"
+   ],
+   "arxiv-2201.10439": [
+    "isca-serdyuk22-videofrontend",
+    "isca-serdyuk22_interspeech"
+   ],
+   "arxiv-2202.13084": [
+    "doi-10.1038-s42256-022-00550-z",
+    "doi-10.21203-rs.3.rs-1386805-v1"
+   ],
+   "arxiv-2203.07996": [
+    "doi-10.18653-v1-2022.acl-long.308"
+   ],
+   "arxiv-2204.01265": [
+    "cvf-kim21-mabm"
+   ],
+   "arxiv-2208.04498": [
+    "ecva-kim22-udp"
+   ],
+   "arxiv-2211.02133": [
+    "isca-ma23_interspeech"
+   ],
+   "arxiv-2301.01456": [
+    "cvf-burchi23-avec"
+   ],
+   "arxiv-2302.02141": [
+    "doi-10.1109-tcsvt.2023.3282224"
+   ],
+   "arxiv-2302.05907": [
+    "doi-10.1145-3544548.3581465"
+   ],
+   "arxiv-2303.05309": [
+    "cvf23-cheng_mixspeech"
+   ],
+   "arxiv-2303.08536": [
+    "cvf-hong23-avrelscore",
+    "cvf-hong23-watchlisten",
+    "cvf-hong23-wol",
+    "doi-10.1109-cvpr52729.2023.01801"
+   ],
+   "arxiv-2303.17200": [
+    "cvf23-liu_synthvsr"
+   ],
+   "arxiv-2305.14203": [
+    "isca-kashiwagi23_interspeech"
+   ],
+   "arxiv-2307.04552": [
+    "isca-fernandezlopez23_interspeech"
+   ],
+   "arxiv-2308.09311": [
+    "cvf-kim23-lowresource-lipread",
+    "cvf23-kim_lowres",
+    "doi-10.1109-iccv51070.2023.01409"
+   ],
+   "arxiv-2310-04858-romanian": [
+    "arxiv-2310.04858"
+   ],
+   "arxiv-2310.05058": [
+    "bmvc23-separable-vsr"
+   ],
+   "arxiv-2311.12468": [
+    "doi-10.21437-iberspeech.2021-47"
+   ],
+   "arxiv-2311.12480": [
+    "ib22-vsr-sat"
+   ],
+   "arxiv-2403.04245": [
+    "cvf-dai24-modalbias",
+    "cvf-dai24-modalitybias"
+   ],
+   "arxiv-2406.10082": [
+    "in24-whisperflamingo",
+    "isca-rouditchenko24_interspeech"
+   ],
+   "arxiv-2406.17614": [
+    "isca-fernandezlopez24_interspeech"
+   ],
+   "arxiv-2409.05307": [
+    "arxiv-2409.05307-ral-lipreading"
+   ],
+   "arxiv-2409.12319": [
+    "doi-10.1109-icassp49660.2025.10889251"
+   ],
+   "arxiv-2410-16438-alignvsr": [
+    "arxiv-2410.16438"
+   ],
+   "arxiv-2503.06273": [
+    "cvf-yeo25-zeroavsr",
+    "iccv25-yeo_zeroavsr"
+   ],
+   "arxiv-2503.21408": [
+    "iccv25-thomas_vallr"
+   ],
+   "arxiv-2504.15792": [
+    "doi-10.1007-s00106-021-01143-9",
+    "pmc-9160146-germandl"
+   ],
+   "arxiv-2505.14336": [
+    "isca-cappellazzo25_interspeech"
+   ],
+   "arxiv-2505.22024": [
+    "arxiv-2505.22024-resound",
+    "isca-pham25_interspeech"
+   ],
+   "arxiv-2506.02178": [
+    "isca-nguyen25b_interspeech"
+   ],
+   "arxiv-2506.04635": [
+    "arxiv-2506.04635-vicocktail",
+    "isca-nguyen25d_interspeech"
+   ],
+   "arxiv-2509-16023-visemes": [
+    "arxiv-2509.16023"
+   ],
+   "arxiv-2509-16031-glip": [
+    "arxiv-2509.16031"
+   ],
+   "arxiv-2510-04136-mome": [
+    "arxiv-2510.04136"
+   ],
+   "arxiv-2510-13281-twoheads": [
+    "arxiv-2510.13281"
+   ],
+   "arxiv-2510-22603-atsink": [
+    "arxiv-2510-22603-attsink",
+    "arxiv-2510.22603"
+   ],
+   "arxiv-2510-22961-sfmavsr": [
+    "arxiv-2510.22961"
+   ],
+   "arxiv-2511-07253-omniavsr": [
+    "arxiv-2511.07253"
+   ],
+   "arxiv-2512-20032-vallrpin": [
+    "arxiv-2512.20032"
+   ],
+   "arxiv-2601-20881-malipnet": [
+    "arxiv-2601.20881",
+    "arxiv-2601.20881-malipnet"
+   ],
+   "arxiv-2602-08293-bneckfuse": [
+    "arxiv-2602.08293"
+   ],
+   "arxiv-2603-03811-sparseavsr": [
+    "arxiv-2603.03811",
+    "isca-su26_interspeech"
+   ],
+   "arxiv-2603-12046-drshapav": [
+    "arxiv-2603.12046"
+   ],
+   "arxiv-2603-21808-mandarin": [
+    "arxiv-2603.21808"
+   ],
+   "arxiv-2604-00982-visg": [
+    "arxiv-2604.00982",
+    "arxiv-2604.00982-visg"
+   ],
+   "arxiv-2605-01673-dpcnet": [
+    "arxiv-2605.01673",
+    "arxiv-2605.01673-dpcnet"
+   ],
+   "arxiv-2605-28456-dllmvsr": [
+    "arxiv-2605.28456"
+   ],
+   "arxiv-2606-00751-filmhp": [
+    "arxiv-2606-00751-hpvsr",
+    "arxiv-2606.00751"
+   ],
+   "arxiv-2606-05763-m2savsr": [
+    "arxiv-2606.05763",
+    "arxiv-2606.05763-m2savsr"
+   ],
+   "arxiv-2606-07259-genvsr": [
+    "arxiv-2606.07259",
+    "arxiv-2606.07259-mv2lrs3",
+    "isca-lin26m_interspeech"
+   ],
+   "arxiv-2606-29632-vibavsr": [
+    "arxiv-2606.29632",
+    "arxiv-2606.29632-vibavsr",
+    "isca-arora26b_interspeech"
+   ],
+   "arxiv-2607-06892-ubgnet": [
+    "arxiv-2607.06892",
+    "arxiv-2607.06892-ubgnet"
+   ],
+   "arxiv-2607-08236-tvta": [
+    "arxiv-2607.08236",
+    "arxiv-2607.08236-tvta"
+   ],
+   "arxiv-2607-09001-otalign": [
+    "arxiv-2607.09001-otavsr"
+   ],
+   "arxiv-2607-29112-doublehelix": [
+    "arxiv-2607.29112-doublehelix"
+   ],
+   "arxiv-2608-26213-agrs": [
+    "arxiv-2608.26213-relacd",
+    "isca-kim26h_interspeech"
+   ],
+   "arxiv-2609-20839-currnoise": [
+    "arxiv-2609-20839-currvsr",
+    "arxiv-2609.20839-pect"
+   ],
+   "arxiv-2609-24391-navir": [
+    "arxiv-2609.24391",
+    "arxiv-2609.24391-navir"
+   ],
+   "arxiv-2609-28988-korlip": [
+    "arxiv-2609-28988-korlip2",
+    "arxiv-2609-28988-krlip",
+    "arxiv-2609.28988",
+    "arxiv-2609.28988-korlip"
+   ],
+   "arxiv-2609-29443-filmvsr": [
+    "arxiv-2609.29443",
+    "arxiv-2609.29443-drfilm"
+   ],
+   "cmes-2025-063186": [
+    "cmes-63186-rehab",
+    "doi-10.32604-cmes.2025.063186"
+   ],
+   "cvf-ren21-master-kd": [
+    "cvpr21-ren"
+   ],
+   "cvf-xu20-aemsr": [
+    "cvf-xu20-msr"
+   ],
+   "cvf-yuan25-notonlyvision": [
+    "iccv25-yuan-notonlyvision",
+    "iccv25-yuan_nov",
+    "w7160108862-periphvsr"
+   ],
+   "cvf-zhang24-es3": [
+    "cvf24-zhang_es3"
+   ],
+   "doi-10.1002-brb3.2869": [
+    "pmc-9927859-lipneuro"
+   ],
+   "doi-10.1038-s41598-022-26155-5": [
+    "pmc-9844948-icuvsr",
+    "pmc-9844948-vsricu"
+   ],
+   "doi-10.1038-s41598-025-26303-7": [
+    "pmc-12749688-multistream",
+    "pmc-12749688-signkeynet",
+    "pmc-12749688-signkeynet-miracl"
+   ],
+   "doi-10.1038-s41598-026-53299-5": [
+    "pmc-13527132-ulra",
+    "pmc-13527132-urdu",
+    "pmc-13527132-urdulip",
+    "pmc-13527132-urdulr",
+    "w7164654225-urdu"
+   ],
+   "doi-10.1038-s41598-026-62988-0": [
+    "scirep-62988-livevsr-net"
+   ],
+   "doi-10.1093-deafed-enac019": [
+    "pmc-9486589-dhhlipread"
+   ],
+   "doi-10.1109-access.2020.3040906": [
+    "ieee-9272286-vislrs2"
+   ],
+   "doi-10.1523-eneuro.0209-22.2022": [
+    "pmc-9239847-brohl"
+   ],
+   "doi-10.20944-preprints202505.0540.v1": [
+    "doi-10.3390-electronics14122310",
+    "mdpi-e14122310_multiavsr"
+   ],
+   "doi-10.21203-rs.3.rs-10510743-v1": [
+    "doi-10.21203-rs.3.rs-10510743.v1",
+    "doi-10.21203-rs.3.rs-10510743v1",
+    "rs-10510743-cmtd",
+    "rsquare-10510743-cmtd"
+   ],
+   "doi-10.21203-rs.3.rs-11207165-v1": [
+    "doi-10.21203-rs.3.rs-11207165.v1",
+    "rs-11207165-bangla-vsr"
+   ],
+   "doi-10.21203-rs.3.rs-8670830-v1": [
+    "doi-10.21203-rs.3.rs-8670830.v1",
+    "rsquare-8670830-avsrnoise"
+   ],
+   "doi-10.21437-dc.2026-9": [
+    "isca-dc2026-9",
+    "isca-dc26-9-lin-avsr-generalisation",
+    "isca-lin26_dc"
+   ],
+   "doi-10.21437-interspeech.2026-1163": [
+    "isca-joo26-codeswitch",
+    "isca-joo26_interspeech"
+   ],
+   "doi-10.21437-interspeech.2026-2081": [
+    "isca-simic26-adaptive",
+    "isca-simic26_interspeech"
+   ],
+   "doi-10.21437-interspeech.2026-266": [
+    "isca-a26-mtcavsr"
+   ],
+   "doi-10.22190-teme230125057k": [
+    "teme-230125057k"
+   ],
+   "doi-10.22452-mjcs.vol38no4.4": [
+    "mjcs-38-4-lipcoordnet"
+   ],
+   "doi-10.28991-esj-2024-08-06-024": [
+    "esj-2024-08-06-024"
+   ],
+   "doi-10.3126-joeis.v4i1.81574": [
+    "nepjol-81574-cnnlip"
+   ],
+   "doi-10.3390-e22121367": [
+    "pmc-7761847-gabor-vsr"
+   ],
+   "doi-10.3390-e27111121": [
+    "entropy-27-01121-mviblip",
+    "entropy-27-1121-mvib",
+    "pmc-12651204-mviblip"
+   ],
+   "doi-10.3390-jimaging7050091": [
+    "pmc-8321361-altconv-lipread"
+   ],
+   "doi-10.3390-s21237890": [
+    "pmc-8659639-vis2word",
+    "pmc-8659639-viseme2word"
+   ],
+   "doi-10.3390-s22010072": [
+    "pmc-8747278-mcnnlip"
+   ],
+   "doi-10.3390-s22103732": [
+    "pmc-9147953-reldyn-lipread"
+   ],
+   "doi-10.3390-s22155501": [
+    "pmc-9370936-reliability-avsr"
+   ],
+   "doi-10.3390-s22207738": [
+    "pmc-9609693-mavsr"
+   ],
+   "doi-10.3390-s23041834": [
+    "pmc-9959127-avsrwild",
+    "pmc-9959127-wav2lip-avsr"
+   ],
+   "doi-10.3390-s23042053": [
+    "pmc-9963439-avsrnoisy"
+   ],
+   "doi-10.3390-s23042284": [
+    "pmc-9967234-mobavsr",
+    "pmc-9967234-mobileavsr"
+   ],
+   "doi-10.3390-s25082366": [
+    "mdpi-s25082366_ptm",
+    "pmc-12031098-ptmst3d",
+    "pmc-12031098-st3d-ptm"
+   ],
+   "doi-10.3758-s13414-024-03001-6": [
+    "pmc-11864895-gaze-talker"
+   ],
+   "doi-10.3758-s13428-023-02216-z": [
+    "pmc-11289175-mouthnorms"
+   ],
+   "ib24-simt-avsr": [
+    "iber24-simtavsr"
+   ],
+   "ijai-2024-turkish": [
+    "w4400733400-turkish24"
+   ],
+   "ijcisim-2026-2986": [
+    "ijcisim-2986-3dconv"
+   ],
+   "in24-interleaved-av": [
+    "isca-li24i_interspeech"
+   ],
+   "in24-lipger": [
+    "isca-ghosh24b_interspeech"
+   ],
+   "interspeech-2023-969-pov": [
+    "isca-pouthier23_interspeech"
+   ],
+   "irjmets-86256-lipmodel": [
+    "irjmets-86256-lipread"
+   ],
+   "isca-abdelaziz14-streamw": [
+    "isca-abdelaziz14_interspeech"
+   ],
+   "isca-chen21k-hpc": [
+    "isca-chen21k_interspeech"
+   ],
+   "isca-cisar07-comb": [
+    "isca-cisar07-combvis",
+    "isca-cisar07_avsp"
+   ],
+   "isca-gan07-af": [
+    "isca-gan07-afavsr"
+   ],
+   "isca-huang09b-cdt": [
+    "isca-huang09b_combineddt",
+    "isca-huang09b_msavsr"
+   ],
+   "isca-hueber07_interspeech": [
+    "isca-hueber07_ssiphone"
+   ],
+   "isca-kjellstrom07_capt": [
+    "isca-kjellstrom07_interspeech"
+   ],
+   "isca-koumparoulis19-mobilipnet": [
+    "isca-koumparoulis19_interspeech"
+   ],
+   "isca-koumparoulis20-resource": [
+    "isca-koumparoulis20_interspeech"
+   ],
+   "isca-li25q-hybridav": [
+    "isca-li25q_interspeech"
+   ],
+   "isca-liu18h-cuedspeech": [
+    "isca-liu18h_cuedspeech"
+   ],
+   "isca-lucey07-pose": [
+    "isca-lucey07-poseinv",
+    "isca-lucey07-poselip"
+   ],
+   "isca-miao16-opendomain": [
+    "isca-miao16_interspeech"
+   ],
+   "isca-noda14-cnnlip": [
+    "isca-noda14_interspeech"
+   ],
+   "isca-potamianos01-impaired": [
+    "isca-potamianos01_avsp"
+   ],
+   "isca-qu19-lipsound": [
+    "isca-qu19_interspeech"
+   ],
+   "isca-rose21-overlapav": [
+    "isca-rose21_interspeech"
+   ],
+   "isca-rose22-activespeaker": [
+    "isca-rose22_interspeech"
+   ],
+   "isca-sankar23-cuedspeech": [
+    "isca-sankar23_interspeech"
+   ],
+   "isca-stafylakis17-resnetlstm": [
+    "isca-stafylakis17_lipread"
+   ],
+   "isca-thangthai17_interspeech": [
+    "isca-thangthai17_lipdnn",
+    "isca-thangthai17_lipread"
+   ],
+   "isca-thangthai18_interspeech": [
+    "isca-thangthai18_lipread"
+   ],
+   "isca-wand17_dalip": [
+    "isca-wand17_lipread"
+   ],
+   "isca-yang23w-e2eavsr": [
+    "isca-yang23w_interspeech"
+   ],
+   "pmc-11340274-v5mt-vsr-jclub": [
+    "pmc-11340274-v5mtjc"
+   ]
+  },
+  "classified_on_reading": {
+   "prior_population": 156,
+   "distillation_used": [
+    "arxiv-1911.11502",
+    "arxiv-1911.12747"
+   ],
+   "audio_or_asr_teacher": [
+    "arxiv-1911.11502",
+    "arxiv-1911.12747"
+   ],
+   "same_architecture_self_distillation": [],
+   "sequential_or_intermediate_teacher": [],
+   "mention_only": [
+    "arxiv-1806.06053 (teacher-student for online ASR, related work)",
+    "isca-koumparoulis19-mobilipnet (distillation named as future combination)"
+   ],
+   "concurrent_population": 22,
+   "concurrent_distillation_used": [
+    "arxiv-2003.05709 (bidirectional distillation between two jointly trained video branches)"
+   ],
+   "concurrent_self_distillation": [],
+   "later_selfkd_pattern": 18,
+   "whole_wiki_any_signal_before_2020_01": {
+    "scanned_with_fulltext": 3897,
+    "regex": "born[- ]again|self[- ]distill|in generations|label refinery|teacher assistant|same architecture as (the|its) teacher",
+    "hits": 0
+   },
+   "outside_ledger_distillation_prior": "Li et al. 2019 (ICASSP, doi 10.1109/ICASSP.2019.8682868): audio teacher, audio-visual student, named in arxiv-1911.12747 Sec. 1.1",
+   "concurrent_dc_tcn_without_distillation": "arxiv-2009.14233, 88.4% LRW (as listed in arxiv-2305.04542 Table 2)",
+   "outside_wiki_precedents_cited_by_target": [
+    "Bagherinezhad et al. 2018, Label Refinery (arXiv 1805.02641)",
+    "Furlanello et al. 2018, Born-again neural networks (ICML)",
+    "Yang et al. 2019, Training deep neural networks in generations (AAAI)",
+    "Martinez et al. 2020, real-to-binary convolutions (ICLR), sequential teacher-student"
+   ]
+  }
+ },
+ "usual_approach_towards-practical-lipreading-with-distilled-and-efficient-models": {
+  "design": "no distillation: 154 of 156 prior lip-reading decoders; the 2 that distil use an ASR teacher; same-architecture self-distillation 0, sequential teachers 0",
+  "n": 154,
+  "tier": "pattern match",
+  "population_unique": 156,
+  "note": "design counts at the target date (snippets of every prior and concurrent hit read); [concurrent]: 1 of 22 distils (peer branches)"
+ },
+ "state_of_the_art_towards-practical-lipreading-with-distilled-and-efficient-models": {
+  "pid": "arxiv-2209.01383",
+  "year": 2022,
+  "metric": "LRW top-1 of a same-architecture self-distilled ResNet-18 + DC-TCN student with word boundaries, LRW only: teacher 92.1%, best student 92.8%, ensemble 93.4%; gain 0.6-0.7 points; single runs",
+  "value": 92.8,
   "unit": "%",
   "timing": "later"
  }
