@@ -1,0 +1,2979 @@
+{
+ "topic": "nam-whisper-corpus-paired-channels",
+ "slot": "M05",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(non[- ]?audible|murmur|\\bNAM\\b|whisper\\w*)[^|]{0,200}(corpus|database|dataset|video|lip|camera|visual)|(corpus|database|dataset|video|lip|camera|visual)[^|]{0,200}(non[- ]?audible|murmur|\\bNAM\\b|whisper\\w*)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Within the same population (NAM or whisper to speech conversion systems and corpora released for that task), classify which channels are recorded in parallel with the murmur or whisper: an air microphone (voiced speech or whisper) and face or lip video; record speakers and duration. Boundary: recognition-only NAM studies with video are noted outside the count; corpora cited by included studies but not in the ledger are named through the citing paper and labelled; versions count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8898,
+  "slot_filled_unique": 7329,
+  "string_match_folders": 259,
+  "string_match_unique": 215,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M05",
+  "design_slot_fill": 0.989,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "modalities=microphone",
+    "n": 129,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.20219",
+     "arxiv-2604.20229",
+     "arxiv-2606-05763-m2savsr",
+     "arxiv-2606-29632-vibavsr",
+     "arxiv-2606.05763-m2savsr"
+    ]
+   },
+   {
+    "design": "modalities=optical_camera",
+    "n": 78,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.20219",
+     "arxiv-2603.14267",
+     "arxiv-2606-05763-m2savsr",
+     "arxiv-2606-29632-vibavsr",
+     "arxiv-2606.00751"
+    ]
+   },
+   {
+    "design": "modalities=contact_microphone",
+    "n": 38,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2412.18839",
+     "doi-10.1145-3652920.3652925",
+     "doi-10.21203-rs.3.rs-5443479-v1",
+     "naist-tsuruta-nam-intel",
+     "doi-10.7488-ds-2994"
+    ]
+   },
+   {
+    "design": "modalities=other",
+    "n": 28,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2601.18177",
+     "apsipa-2025-p302-clinavsr",
+     "arxiv-2509.23833-aishell6",
+     "doi-10.1109-slt48900.2021.9383619",
+     "doi-10.21437-interspeech.2021-23"
+    ]
+   },
+   {
+    "design": "modalities=surface_emg",
+    "n": 12,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-lee26r_interspeech",
+     "arxiv-2510.27247",
+     "doi-10.5220-0002814100220031",
+     "isca-janke10_interspeech",
+     "doi-10.1109-icassp.2007.366934"
+    ]
+   },
+   {
+    "design": "modalities=vibration_sensor",
+    "n": 9,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2501.01636",
+     "doi-10.14419-ijet.v7i2.32.15723",
+     "doi-10.21437-interspeech.2015-583",
+     "doi-10.1109-isspit.2012.6621308",
+     "doi-10.1016-j.specom.2009.11.005"
+    ]
+   },
+   {
+    "design": "modalities=scalp_eeg",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.37601-sense",
+     "arxiv-2508.04240",
+     "arxiv-2510.27247",
+     "arxiv-2407.07595",
+     "doi-10.1109-access.2020.3026579"
+    ]
+   },
+   {
+    "design": "modalities=ultrasound_imaging",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2103.00333",
+     "arxiv-2403.05820",
+     "doi-10.1109-access.2020.3026579"
+    ]
+   },
+   {
+    "design": "modalities=magnetic_tracking",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "issp2011-hueber-ema-silent",
+     "doi-10.1109-access.2020.3026579",
+     "isca-bocquelet15_interspeech"
+    ]
+   },
+   {
+    "design": "modalities=ecog",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.celrep.2024.114924",
+     "doi-10.1109-access.2020.3026579"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "\\bWER\\b|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "t2 example wer",
+   "value": 0.0,
+   "unit": "percent",
+   "raw": "0.0",
+   "pid": "arxiv-2510.13281",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "standard deviation of WER across 3 data shuffles",
+   "value": 0.05,
+   "unit": "percent",
+   "raw": "±0.05 percentage points (SD)",
+   "pid": "arxiv-2607.08112",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER% (Table 2)",
+   "value": 0.12,
+   "unit": "percent",
+   "raw": "0.12",
+   "pid": "arxiv-2506.16969",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER standard deviation (%)",
+   "value": 0.3,
+   "unit": "percent",
+   "raw": "0.3",
+   "pid": "arxiv-2606.07259",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "HuBERT LS960Wpu-pu wer",
+   "value": 0.32,
+   "unit": "percent",
+   "raw": "0.32",
+   "pid": "arxiv-2208.10499",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "0.56 clean WER",
+   "value": 0.56,
+   "unit": "% WER",
+   "raw": "Large V2 clean WER on LRS3-TED",
+   "pid": "isca-yang25e_interspeech",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 0.65,
+   "unit": "percent",
+   "raw": "0.65",
+   "pid": "arxiv-2606.05763",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T1 mw-a-off wer",
+   "value": 0.68,
+   "unit": "percent",
+   "raw": "0.68",
+   "pid": "arxiv-2603.22915",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS3 clean WER",
+   "value": 0.68,
+   "unit": "percent",
+   "raw": "0.68% WER clean LRS3+VoxCeleb2 (0.83 LRS3-only)",
+   "pid": "arxiv-2607-29112-doublehelix",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 0.71,
+   "unit": "percent",
+   "raw": "0.71",
+   "pid": "arxiv-2607.09001",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "acl-2025-mms-llama",
+   "key": "t:mmsllamaefficientllmbasedaudiovisualspeechrecognitionwithminimalmultimodalspeech",
+   "title": "MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=multimodal speech tokens compressed to 3.5 tokens/sec via AV Q-Former | ProcessingStep.architecture={'audio_encoder': 'whisper', 'visual_encoder': 'av_hubert', 'decoder': 'llama3.2-3b', 'adapter': 'early_avfusion+qformer'} | extra.Output.output_kind=text t"
+  },
+  {
+   "pid": "acl-2025acl753-misp",
+   "key": "t:mispmeetingarealworlddatasetwithmultimodalcuesforlongformmeetingtranscriptionand",
+   "title": "MISP-Meeting: A Real-World Dataset with Multimodal Cues for Long-form Meeting Transcription and Summarization",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "seline (far-field single-channel extraction) | system_name=Whisper-v3-Large FT + GSS + LM(0.2) audio-only | system_name=Whisper-v3-Large FT + GSS + AVSR (visual branch + cross-attn fusion) | InformationUse.retrieval_scope=far-field 8-channel meeting audio (GSS-enhanced) + near-fi"
+  },
+  {
+   "pid": "apsipa-2025-p302-clinavsr",
+   "key": "t:robustaudiovisualspeechrecognitioninnoisyclinicalenvironments",
+   "title": "Robust Audio-Visual Speech Recognition in Noisy Clinical Environments",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "on | observed_quantities=position, other | intrusiveness=external_noncontact | Representation.transformation_definition=lip-movement visual embeddings + lip-activity audio masking + noise/crosstalk detection (NISQA MOS + speaker count) -> dynamic decision module -> Whisper ASR transcript | system_name=AVSR pipeline for automatic visual acuity screening with dynamic modality selection | syst"
+  },
+  {
+   "pid": "arxiv-1709.09364",
+   "key": "t:researchonseveralkeytechnologiesinpracticalspeechemotionrecognition",
+   "title": "Research on several key technologies in practical speech emotion recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "on labels, ear-labeled ground truth | Acquisition.sensor_geometry={'electrodes': 'mic', 'coordinate_system': 'other'} | dataset_description=2000 short + 1000 long emotional sentences GMM train; ~15min/emo continuous whispered test | representation_kind=prosodic (short-time energy) + sound-quality + spectral/formant features; pitch absent | rep"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "key": "t:visualonlyrecognitionofnormalwhisperedandsilentspeech",
+   "title": "Visual-Only Recognition of Normal, Whispered and Silent Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1802.06399 | title=Visual-Only Recognition of Normal, Whispered and Silent Speech | venue=ICASSP 2018; v1 | Study.research_objective=Subject-independent visual-only lipreading of 10 d"
+  },
+  {
+   "pid": "arxiv-1808.10687",
+   "key": "t:whisperedtovoicedalaryngealspeechconversionwithgenerativeadversarialnetworks",
+   "title": "Whispered-to-voiced Alaryngeal Speech Conversion with Generative Adversarial Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "healthy British subjects (2 female) | Acquisition.sensor_geometry={'electrodes': 'mic', 'coordinate_system': 'other'} | dataset_description=parallel voiced/whispered utterances, ~10% test, 16384-sample windows / 50ms hop | representation_kind=raw waveform segments (16kHz), unpaired-ca"
+  },
+  {
+   "pid": "arxiv-1912.05289",
+   "key": "t:voiceconversionforwhisperedspeechsynthesis",
+   "title": "Voice Conversion for Whispered Speech Synthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1912.05289 | title=Voice Conversion for Whispered Speech Synthesis | Study.research_objective=speaker-to-whisper voice conversion: SD/sprocket GMM vs All/Excl multi-speaker DNN vs handcrafted DSP on internal 5-speaker + wTIMIT 25-speaker corpora; MUSHRA naturalness+similarity + MOS intelligibility; cross-dataset and cross-gender generalization; ICC(2,k) reliability + Holm-Bonferroni t-tests. | task_family=speech_reconstruction |"
+  },
+  {
+   "pid": "arxiv-2004.09347",
+   "key": "t:endtoendwhispertonaturalspeechconversionusingmodifiedtransformernetwork",
+   "title": "End-to-End Whisper to Natural Speech Conversion using Modified Transformer Network",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nsor_geometry={'electrodes': 'mic', 'coordinate_system': 'other'} | dataset_description=LibriSpeech 960h ASR pretrain | dataset_description=SWPC-066 100h speech + 100h whisper augmentation | dataset_description=wTIMIT whisper conversion/eval set | dataset_description=CHAINS whisper eval set (in"
+  },
+  {
+   "pid": "arxiv-2005.01972",
+   "key": "t:endtoendwhisperedspeechrecognitionwithfrequencyweightedapproachesandpseudowhispe",
+   "title": "End-to-end Whispered Speech Recognition with Frequency-weighted Approaches and Pseudo Whisper Pre-training",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pered/normal + LibriSpeech 460/960h | Acquisition.sensor_geometry={'electrodes': 'mic', 'coordinate_system': 'other'} | dataset_description=wTIMIT whispered+normal; original partition had train/test utterance overlap -> re-partitioned 400/25/25 | dataset_description=LibriSpee"
+  },
+  {
+   "pid": "arxiv-2101.05313",
+   "key": "t:whisperedandlombardneuralspeechsynthesis",
+   "title": "Whispered and Lombard Neural Speech Synthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "'coordinate_system': 'other'} | dataset_description=VCTK multi-speaker for pre-training + ~40min per style fine-tune | dataset_description=CSTR Lombard + internal male + CSTR whisper corpora | representation_kind=512-dim text encoder -> mel-spectrogram (25ms frame/10ms shift); stepwise monotonic atten"
+  },
+  {
+   "pid": "arxiv-2103.00333",
+   "key": "t:silentversusmodalmultispeakerspeechrecognitionfromultrasoundandvideo",
+   "title": "Silent versus modal multi-speaker speech recognition from ultrasound and video",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "from ultrasound and video | venue=Interspeech 2021; v1 | Study.research_objective=Multi-speaker + speaker-dependent UTI/lip-video ASR (Kaldi TDNN on 128-d bottleneck feats, raw vs fMLLR) trained on modal speech, tested on modal/silent/whispered TaL; analysis of duration/articulatory-space differences. | task_family=sentence_recognition | intended_use_cases=speec"
+  },
+  {
+   "pid": "arxiv-2111.01342",
+   "key": "t:attentionguidedgenerativeadversarialnetworkforwhispertonormalspeechconversionaga",
+   "title": "Attention-Guided Generative Adversarial Network for Whisper to Normal Speech Conversion (AGAN-W2SC)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r/baselines/proposed/normal + F0-curve qualitative check. | intended_use_cases=speech_restoration | Cohort.demographics=whisper/normal parallel corpus (same train/test as baselines) | Acquisition.sensor_geometry={'electrodes': 'mic', 'coordinate_system': 'other'} | data"
+  },
+  {
+   "pid": "arxiv-2208.10499",
+   "key": "t:dualvoicespeechinteractionthatdiscriminatesbetweennormalandwhisperedvoiceinputui",
+   "title": "DualVoice: Speech Interaction that Discriminates between Normal and Whispered Voice Input (UIST 2022)",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "speaker | Acquisition.sensor_geometry={'electrodes': 'mic', 'coordinate_system': 'other', 'sampling_rate_hz': 16000} | dataset_description=wTIMIT normal + whisper sentences | dataset_description=per-user whisper phrases (Table 1 prompt set) | split_protocol=subject_holdout | repres"
+  },
+  {
+   "pid": "arxiv-2212.01775",
+   "key": "t:generativemodelsforimprovednaturalnessintelligibilityandvoicingofwhisperedspeech",
+   "title": "Generative Models for Improved Naturalness, Intelligibility, and Voicing of Whispered Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "4 systems x3 dims; pitch-contour case study. | intended_use_cases=speech_restoration | Cohort.demographics=wTIMIT-like whisper corpus speakers (incl. male 014) | Acquisition.sensor_geometry={'electrodes': 'mic', 'coordinate_system': 'other'} | dataset_d"
+  },
+  {
+   "pid": "arxiv-2303.00502",
+   "key": "t:ontheaudiovisualsynchronizationforliptospeechsynthesis",
+   "title": "On the Audio-visual Synchronization for Lip-to-Speech Synthesis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "est_material_selection=conventional + time-aligned STOI/ESTOI/PESQ/MCD, Offset-R2 (full + sign-only), word/keyword WER (Whisper refs for Lip2Wav); alignment-sensitivity quantified on duplicated audio (Table 3) | system_boundary=silent lip video (+speaker emb)"
+  },
+  {
+   "pid": "arxiv-2303.00628",
+   "key": "t:muavicamultilingualaudiovisualcorpusforrobustspeechrecognitionandrobustspeechtot",
+   "title": "MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "orpus for Robust Speech Recognition and Robust Speech-to-Text Translation | Study.research_objective=MuAViC TED/TEDx AV corpus 1200h/8000+ spk/9 langs; AVSR + En-X & X-En AVST baselines (AV-HuBERT + M2M-100 MT + Whisper); noise-robustness babble/speech/music @SNR -10/0/10. | task_family=sentence_recognition | extra.Task.scope=9-lang ASR/"
+  },
+  {
+   "pid": "arxiv-2303.01639",
+   "key": "t:wesperzeroshotandrealtimewhispertonormalvoiceconversionforwhisperbasedspeechinte",
+   "title": "WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "/ 4-MEMS directional array mic / phone mic w/ pop guard + soundproofing; NAM mic proposed for fully inaudible input. | dataset_description=wTIMIT: normal+whisper corpus, 58h; LPC-converted synthetic whispers augment. | dataset_description=LJSpeech single-speaker corpus -> target voice of the UTS decoder. | Cohort.demographics"
+  },
+  {
+   "pid": "arxiv-2303.07442",
+   "key": "t:aprocessingframeworktoaccesslargequantitiesofwhisperedspeechfoundinasmr",
+   "title": "A processing framework to access large quantities of whispered speech found in ASMR",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g framework to access large quantities of whispered speech found in ASMR | Study.research_objective=pipeline to harvest whispered speech from ASMR video: Edyson semi-auto labeling (PCA/t-SNE 2D, snippets 100-1000ms) -> WAD whisper-activity-detection (SVM RASTA-PLP / VAD /"
+  },
+  {
+   "pid": "arxiv-2305.11095",
+   "key": "t:promptingthehiddentalentofwebscalespeechmodelsforzeroshottaskgeneralization",
+   "title": "Prompting the Hidden Talent of Web-Scale Speech Models for Zero-Shot Task Generalization",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "f Web-Scale Speech Models for Zero-Shot Task Generalization | Study.research_objective=Zero-shot task generalization of Whisper via prompt engineering: AVSR via CLIP-retrieved object prompt (+9% WER rel), CS-ASR via concat lang tokens (+19% MER rel), En->X ST via <|asr|> task token (+"
+  },
+  {
+   "pid": "arxiv-2306.06514",
+   "key": "t:vocoderfreenonparallelconversionofwhisperedspeechwithmaskedcycleconsistentgenera",
+   "title": "Vocoder-Free Non-Parallel Conversion of Whispered Speech With Masked Cycle-Consistent Generative Adversarial Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "version of audible whispered speech to normally phonated speech; no silent-articulation or SSI decoding is evaluated. | dataset_description=Approximately 450 phonetically compact TIMIT sentences; speakers produce voiced and whispered forms. | Dataset.counts_by_unit={'speakers_total': 49} | Cohort.demographics={'female_speakers': 24, 'male_speakers': 2"
+  },
+  {
+   "pid": "arxiv-2307.03168",
+   "key": "t:recoveringimplicitpitchcontoursfromformantsinwhisperedspeech",
+   "title": "Recovering implicit pitch contours from formants in whispered speech",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "es; model output is a pitch-feature contour, not synthesized speech audio. | production_labels=ordinary_voiced_speech | dataset_description=Paired phonated and whispered recordings; analysis subset comprises paired sentences and vocalic phonemes. | Dataset.counts_by_unit={'matched_pairs':"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "key": "t:lip2vecefficientandrobustvisualspeechrecognitionvialatenttolatentvisualtoaudiore",
+   "title": "Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "for latent targets', 'coordinate_system': 'face'} | dataset_description=LRS3 433h unlabeled PT + 30h/433h trainval FT | dataset_description=VoxCeleb2-en 1759h unlabeled; 30h subset ablation + OOD test folds (Whisper pseudo-labeled) | representation_kind=frozen AV-HuBERT video latents | representation_kind=frozen Wav2Vec2.0 ASR latent"
+  },
+  {
+   "pid": "arxiv-2309.08030",
+   "key": "t:av2wavdiffusionbasedresynthesisfromcontinuousselfsupervisedfeaturesforaudiovisua",
+   "title": "AV2Wav: Diffusion-Based Re-synthesis from Continuous Self-supervised Features for Audio-Visual Speech Enhancement",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uBERT, generate clean waveform with diffusion; avoid unrecoverable masking | production_labels=ordinary_voiced_speech | Dataset.collection_protocol=VoxCeleb2 (English subset via Whisper-large-v2) + LRS3 = 1,967 h; NQE P-SI-SDR filter -> 616 h (>23) or 306 h (>25) near-clean subset; fine-tune on AVSE chal"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "key": "t:visualspeechrecognitionforlanguageswithlimitedlabeleddatausingautomaticlabelsfro",
+   "title": "Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2309.08535 | title=Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper | Study.research_objective=Whisper LID+ASR auto-labels VoxCeleb2+AVSpeech (~4,500h non-En pool) for FR/IT/ES/PT VSR; ne"
+  },
+  {
+   "pid": "arxiv-2311.05179",
+   "key": "t:improvingwhisperedspeechrecognitionperformanceusingpseudowhisperedbaseddataaugme",
+   "title": "IMPROVING WHISPERED SPEECH RECOGNITION PERFORMANCE USING PSEUDO-WHISPERED BASED DATA AUGMENTATION",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oustic-condition ablation tests. | extra.Output.output_kind=pseudo-whispered speech audio | question=Does adding pseudo-whispered speech generated from normal datasets reduce WER on real whispered speech? | question=Which acoustic changes—glottal-source removal versus formant-bandwidth"
+  },
+  {
+   "pid": "arxiv-2401.09759",
+   "key": "t:slideavsradatasetofpaperexplanationvideosforaudiovisualspeechrecognition",
+   "title": "SlideAVSR: A Dataset of Paper Explanation Videos for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ideAVSR: A Dataset of Paper Explanation Videos for Audio-Visual Speech Recognition | Study.research_objective=SlideAVSR dataset (36.45h, 245 paper-explanation videos, 220 speakers, SAE TestB) + DocWhisper: slide-OCR words (+FQ Ranker freq sorting) as Whisper prompts; WER 6.91 TestA / 10.01 TestB at K=100 vs Whisper 8.07/11.25. | task_family=sentence_recognition | extra.Task.scope=ASR+AVSR WER on SlideAVSR TestA/TestB vs prompt K and"
+  },
+  {
+   "pid": "arxiv-2402.05457",
+   "key": "t:itsnevertoolatefusingacousticinformationintolargelanguagemodelsforautomaticspeec",
+   "title": "It's Never Too Late: Fusing Acoustic Information into Large Language Models for Automatic Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "333 | dataset_description=CHiME-4 noise 8738 train / test-real 1320 | dataset_description=LRS3 AVSR babble-noise eval | dataset_description=Hyporadise 316k+ hypothesis-transcription pairs (>=5 hyps/utt, whisper-large-v2 beam) | dataset_description=LibriSpeech CTC pretrain for early-fusion tokenizers + Conformer ASR example | rep"
+  },
+  {
+   "pid": "arxiv-2403.05820",
+   "key": "t:anaudiotextualdiffusionmodelforconvertingspeechsignalsintoultrasoundtongueimagin",
+   "title": "An Audio-textual Diffusion Model For Converting Speech Signals Into Ultrasound Tongue Imaging Data",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dition. | intended_use_cases=speech_restoration, assistive_text_entry | extra.Task.scope=Auxiliary transcription: large Whisper ASR (CER 0.02% on this Mandarin speech-ultrasound corpus) -> BERT word embeddings. | production_instruction=Mandarin vowel/word/sentence speech tasks during synchronized UTI+au"
+  },
+  {
+   "pid": "arxiv-2406.00038",
+   "key": "t:vispermultilingualaudiovisualspeechrecognition",
+   "title": "ViSpeR: Multilingual Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "6.00038 | title=ViSpeR: Multilingual Audio-Visual Speech Recognition | Study.research_objective=ViSpeR multilingual VSR dataset (fr/es/ar/zh + en WildVSR; TedX+Wild splits, ~0.8-1.2M clips/lang) from YouTube keyword-search + 100-frame binary prefilter (20% kept) + Whisper transcripts verified by Seamless-M4T; Auto-AVSR-style enc-dec baseline, multilingual WER/CER. | task_family=sentence_re"
+  },
+  {
+   "pid": "arxiv-2406.01512",
+   "key": "t:madmultialignmentmegtotextdecoding",
+   "title": "MAD: Multi-Alignment MEG-to-Text Decoding",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r hidden states + text tokens as alignment targets | ProcessingStep.architecture=dual-stream: brain module + pretrained Whisper encoder-decoder w/ LoRA; loss = λm·mel-CLIP-contrastive + λe·semantic-hidden + λt·text-recon; no teacher forcing at eval | supervision_kind=paired_audio | Training"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2406.10082 | title=Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | Study.research_objective=Whisper-Flamingo: gated cross-attention (Flamingo-style,"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "key": "t:scalinglawinneuraldatanoninvasivespeechdecodingwith175hoursofeegdata",
+   "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=arXiv; Araya Inc., Tokyo | task_family=sentence_recognition | extra.Task.target=open-vocabulary speech decoding: CLIP contrastive alignment of 5s EEG segments (HTNet+Conformer encoder) with frozen audio embeddings (wav2vec2.0/Whisper/Encodec) -> zero-shot segment classification + diffusion-vocoder reconstruction; scaling question: accuracy vs total EE"
+  },
+  {
+   "pid": "arxiv-2407.18541",
+   "key": "t:towardsimprovingnamtospeechsynthesisintelligibilityusingselfsupervisedspeechmode",
+   "title": "Towards Improving NAM-to-Speech Synthesis Intelligibility using Self-Supervised Speech Models",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nd ability to render novel voices. | task_family=speech_reconstruction | task_encoding=natural_utterance | scope_limits=NAM-to-speech synthesis on the CSTR NAM TIMIT Plus corpus; speech-text intelligibility is assessed by ASR on synthesized speech. | question=Can paired whisper data and self-supe"
+  },
+  {
+   "pid": "arxiv-2407.21211",
+   "key": "t:leveragingselfsupervisedmodelsforautomaticwhisperedspeechrecognition",
+   "title": "Leveraging Self-Supervised Models for Automatic Whispered Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ch; not silent articulation, inner speech, or speech-to-speech conversion. | production_labels=ordinary_voiced_speech | Dataset.counts_by_unit={'style': 'whisper', 'utterances': 8460, 'speakers': 20, 'dialect': 'Singaporean', 'duration_h': 11, 'use': 'train'} | DataPartition.parti"
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "key": "t:whispermaskanoisesuppressivemasktypemicrophoneforwhisperspeech",
+   "title": "WhisperMask: A Noise Suppressive Mask-Type Microphone for Whisper Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ems': 'Four noisy device recordings and one hidden reference item', 'recording_material': 'five phrases from Text Entry dataset, read by four proficient English speakers (1 male, 3 female)', 'recording_noise': '80 dB background; reference pin-mic recording at 30 dB', 'recording_devices': ['WhisperMask', 'pin microphone', 'AirPods Pro2', 'throat microphone'], 'raters': '25 native English adults recruited via Mechanical"
+  },
+  {
+   "pid": "arxiv-2408.13746",
+   "key": "t:quarteredspectralenvelopeand1dcnnbasedclassificationofnormallyphonatedandwhisper",
+   "title": "Quartered Spectral Envelope and 1D-CNN-based Classification of Normally Phonated and Whispered Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dataset_description=Train normal speech duration reported as 15h 31m. | dataset_description=Train whisper speech duration reported as 16h 25m. | dataset_description=Test normal speech duration reported as 1h 19m. | dataset_de"
+  },
+  {
+   "pid": "arxiv-2408.14777",
+   "key": "t:quarteredchirpspectralenvelopeforwhisperedvsnormalspeechclassification",
+   "title": "Quartered Chirp Spectral Envelope for Whispered vs Normal Speech Classification",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "E+1DCNN and LFBE+LSTM systems? (Curator reconstruction; the paper does not state this as a single explicit question.) | Dataset.counts_by_unit={'train': {'normal': {'utterances': 10934, 'duration': '15h 31m'}, 'whisper': {'utterances': 10245, 'duration': '16h 25m'}}, 'test': {'normal': {'utterances': 725, 'duration': '1h 19m'}, 'whisper"
+  },
+  {
+   "pid": "arxiv-2408.14797",
+   "key": "t:maskcycleganbasedwhispertonormalspeechconversion",
+   "title": "MaskCycleGAN-based Whisper to Normal Speech Conversion",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ker-dependent conversion with training and testing one speaker at a time; exact utterance membership is not reported. | Dataset.content_inventory={'speaking_styles': ['normal', 'whisper'], 'parallel_status': 'predominantly parallel', 'recording_locations_in_source_dataset': ['Singapore', 'United States']"
+  },
+  {
+   "pid": "arxiv-2409.00986",
+   "key": "t:personalizedlipreadingadaptingtoyouruniquelipmovementswithvisionandlanguage",
+   "title": "Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language | Study.research_objective=Speaker-adaptive lip reading on new VoxLRS-SA (baseline 1.7Kh/~9K spk from LRS3+VoxCeleb2 via Facenet speaker-ID + Whisper pseudo-labels; 20 adapt speakers ~45min). Vision-level: padding prompts+LoRA on spatial+temporal conformer stages; lang"
+  },
+  {
+   "pid": "arxiv-2409.07210",
+   "key": "t:enhancingctcbasedvisualspeechrecognition",
+   "title": "Enhancing CTC-Based Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ": 'video-only'} | dataset_description=LRS2+LRS3: 639h unlabeled pre-train; 59h labeled FT (LRS2-main + LRS3-trainval) | dataset_description=VoxCeleb2 en <=6s subset 350h pseudo-labeled by Whisper medium.en | representation_kind=normalized audio-teacher feature space: N(f)=(f-mu)/sigma train-time, de-norm at infere"
+  },
+  {
+   "pid": "arxiv-2409.12319",
+   "key": "t:largelanguagemodelsarestrongaudiovisualspeechrecognitionlearners",
+   "title": "Large Language Models are Strong Audio-Visual Speech Recognition Learners",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Models are Strong Audio-Visual Speech Recognition Learners | Study.research_objective=Llama-AVSR: pre-trained encoders (Whisper audio / AV-HuBERT video) -> compression-rate-K projectors -> Llama3.1-8B LLM + LoRA for ASR/VSR/AVSR on LRS3 (+VoxCeleb2). New SOTA: ASR 0.79%"
+  },
+  {
+   "pid": "arxiv-2412.18839",
+   "key": "t:advancingnamtospeechconversionwithnovelmethodsandthemultinamdataset",
+   "title": "Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2412.18839 | paper_version=arXiv:2412.18839v2 [cs.SD] 23 Jan 2025 | title=Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset | authors=Neil Shah, Shirish Karande, Vineet Gandhi | venue=CVIT, IIIT Hyderabad, India; TCS Research Pune, India — ICA"
+  },
+  {
+   "pid": "arxiv-2501.01636",
+   "key": "t:whisphonewhisperinginputearbuds",
+   "title": "Whisphone: Whispering Input Earbuds",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uds (BOSE QuietComfort Ultra; PineBuds Pro variant); offline ANC max strength; wired USB audio interface or Bluetooth | Dataset.collection_protocol=single adult male subject; 15 common Japanese phrases x3 whispers each @40dB(A) from 1m; background train-platform noise calibrated 60/80dB(A); quiet env 33dB(A); mic inside/outside can"
+  },
+  {
+   "pid": "arxiv-2501.05213",
+   "key": "t:glamsigngreeklanguagemultimodallipreadingwithintegratedsignlanguageaccessibility",
+   "title": "GLaM-Sign: Greek Language Multimodal Lip Reading with Integrated Sign Language Accessibility",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ing with Integrated Sign Language Accessibility | Study.research_objective=Create + release GLaM-Sign: Greek multimodal corpus for lip-reading + GSL accessibility (FEELIT/tourism). Pipeline: Whisper large-v2 transcription (sentence+word SRT), Subtitle-Edit manual review, N-gram phonetic-error correction, face crop 12"
+  },
+  {
+   "pid": "arxiv-2502.01547",
+   "key": "t:mwhisperflamingoformultilingualaudiovisualnoiserobustspeechrecognition",
+   "title": "mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2502.01547 | title=mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition | Study.research_objective=Multilingual AVSR: prepend multilingual AV-HuBERT visual fea"
+  },
+  {
+   "pid": "arxiv-2502.01709",
+   "key": "t:adapterbasedmultiagentavsrextensionforpretrainedasrmodels",
+   "title": "Adapter-Based Multi-Agent AVSR Extension for Pre-Trained ASR Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sed Multi-Agent AVSR Extension for Pre-Trained ASR Models | Study.research_objective=LoRa adapter-sets extending frozen Whisper ASR with AV-HuBERT-style visual encoder for AVSR; noise-category- and noise-level-specific adapter-sets + classifiers to select per input; base/small m"
+  },
+  {
+   "pid": "arxiv-2503.06362",
+   "key": "t:adaptiveaudiovisualspeechrecognitionviamatryoshkabasedmultimodalllms",
+   "title": "Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rch_objective=Llama-MTSK: first Matryoshka multimodal LLM AVSR — one model supports elastic inference at multiple audio/video token compression rates via 3 LoRA schemes (MS multi-scale, SS single-scale, MSS). Frozen Whisper+A V-HuBERT encoders, projectors, Llama-3 LLM. SOTA LRS2/LRS3 incl. single-model matching per-rate-trained Llama-AVSR; -"
+  },
+  {
+   "pid": "arxiv-2503.11315",
+   "key": "t:mmsllamaefficientllmbasedaudiovisualspeechrecognitionwithminimalmultimodalspeech",
+   "title": "MMS-LLaMA: Efficient LLM-based Audio-Visual Speech Recognition with Minimal Multimodal Speech Tokens",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ties=optical_camera, microphone | Acquisition.sensor_geometry={'electrodes': 'RetinaFace mouth crop 96x96 grayscale + hflip; audio 16kHz babble@75%; Whisper→80-mel pad30s; video 25fps', 'coordinate_system': 'dataset-native', 'notes': 'audio+visual both to model; visual-only b"
+  },
+  {
+   "pid": "arxiv-2504.15066",
+   "key": "t:chineselipsachineseaudiovisualspeechrecognitiondatasetwithlipreadingandpresentat",
+   "title": "Chinese-LiPS: A Chinese audio-visual speech recognition dataset with Lip-reading and Presentation Slides",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ese audio-visual speech recognition dataset with Lip-reading and Presentation Slides | Study.research_objective=Chinese-LiPS: 100h/36208 clips/207 Mandarin speakers, speech+lip+slide videos; ASR experiments (Whisper-large-v2 + lip + OCR + InternVL2 semantics) showing complementary visual modalities cut CER. | task_family=sentence_rec"
+  },
+  {
+   "pid": "arxiv-2505.03186",
+   "key": "t:cogenavversatileaudiovisualrepresentationlearningviacontrastivegenerativesynchro",
+   "title": "CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "p features; generative head; modality dropping ablated (AV:0.2-0.4 V:0.4-0.6 A:0.2) | technical_essence=SR head: frozen Whisper-small (Base train) / Whisper-medium (Large); clean AVSR adapts via cross-attn K/V visual, Q audio; only 10M Feature Adaptation fine-tuned; beam 3 | technical_essence=AVSS/AVSE: frozen CoGenAV visual features"
+  },
+  {
+   "pid": "arxiv-2505.13971",
+   "key": "t:themultimodalinformationbasedspeechprocessingmisp2025challengeaudiovisualdiariza",
+   "title": "The Multimodal Information Based Speech Processing (MISP) 2025 Challenge: Audio-Visual Diarization and Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ines vs teams: track1 5 rows; track2/3 3 rows; modality A vs AV columns | TrainingRun.training_objective=3-stage: V-VAD visual pretrain -> audio+decoder -> joint FT; participant pretrains VoxBlink2/VoxCeleb2/WavLM/Whisper + external sets | EvaluationProtocol.statistical_plan={'metrics': 'DER, CER, cpCER', 'datasets': 'MISP-Meeting eval 3h'"
+  },
+  {
+   "pid": "arxiv-2505.14336",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tes': ''} | dataset_description=LRS3: 433h transcribed English TED clips, largest public AVSR set | representation_kind=Whisper audio tokens + AVH-large video tokens -> compress3 stack -> SMoP experts -> Llama | technical_essence=SMoP: 2-layer MLP expert pools + Token-Choice to"
+  },
+  {
+   "pid": "arxiv-2506.02178",
+   "key": "t:cocktailpartyaudiovisualspeechrecognition",
+   "title": "Cocktail-Party Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lips labeled <unk>'} | dataset_description=LRS2 train+pretrain; test augmented w/ up to 2 interferers SNR {-5,0,5,10} | dataset_description=Vox2 train; Whisper-large transcribed English kept | dataset_description=AVYT from 6,533h YouTube: silent-face 77h/79k + talking-face 1449h"
+  },
+  {
+   "pid": "arxiv-2506.04635",
+   "key": "t:vicocktailautomatedmultimodaldatacollectionforvietnameseaudiovisualspeechrecogni",
+   "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "bset | extra.Configuration.configuration_scope=9 model rows: AV1-4 (AVH/Conf x en/ml/scratch), A1-5 audio-only (W2V2,PhoWhisper,AVH en/ml/scratch), V1-5 visual-only; grid SNR{-5,0,5,10,inf} x {0,1,2} interferers | EvaluationProtocol.statistical_plan={'metrics': 'WER', 'datasets'"
+  },
+  {
+   "pid": "arxiv-2506.04635-vicocktail",
+   "key": "t:vicocktailautomatedmultimodaldatacollectionforvietnameseaudiovisualspeechrecogni",
+   "title": "ViCocktail: Automated Multi-Modal Data Collection for Vietnamese Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "image sequences + audio waveform | ProcessingStep.architecture={'models': 'A1 Wav2Vec2-Conformer CTC/Att (audio), A2 PhoWhisper (audio), V1 visual-only, AV1 AV-HuBERT visual+audio', 'visual': 'modified 3D-ResNet-18 + Conformer/Transformer'} | extra.Output.output_kind=Vietnamese text transcript | Claim.claim_"
+  },
+  {
+   "pid": "arxiv-2506.16969",
+   "key": "t:statespacemodelsinefficientwhisperedandmultidialectspeechrecognition",
+   "title": "State-Space Models in Efficient Whispered and Multi-dialect Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ances_approx': 13000, 'training_duration_hours': 16, 'test_utterances_approx': 2500, 'test_duration_hours_approx': 4} | Dataset.collection_protocol=Dataset split is described as training/test with normal and whispered examples for each dialect; exact participant/utterance membership is not given in this manuscript. | Dataset.counts_by_"
+  },
+  {
+   "pid": "arxiv-2508.04240",
+   "key": "t:chineseeeg2aneegdatasetformultimodalsemanticalignmentandneuraldecodingduringread",
+   "title": "ChineseEEG-2: An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s ChineseEEG (silent reading) with Reading-Aloud + Passive-Listening modalities on same corpus | Study.unit_of_analysis=dataset release: ~10.7h RA (4 participants, EEG+audio) + ~21.6h PL (8 participants); QC via ISC across delta/theta/alpha/beta + Whisper transcript semantic-similarity validation | task_encoding=natural_utterance | target_population=general_population, spe"
+  },
+  {
+   "pid": "arxiv-2508.09913",
+   "key": "p:arxiv-2508.09913",
+   "title": null,
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "vocabulary_regime=open_vocabulary | extra.Production.scope_note=recorded talking-face videos; FF++ + FakeAVCeleb English-dominant, KoDF Korean; Whisper language ID splits EN/AR/ES/RU/UK/TL/others | extra.Measurement.modality=audiovisual: mouth-cropped video frames + MFCC"
+  },
+  {
+   "pid": "arxiv-2509-23833-aishell6w",
+   "key": "t:aishell6whisperachinesemandarinaudiovisualwhisperspeechdatasetwithspeechrecognit",
+   "title": "AISHELL6-WHISPER: A Chinese Mandarin Audio-Visual Whisper Speech Dataset with Speech Recognition Baselines",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=AISHELL6-WHISPER: A Chinese Mandarin Audio-Visual Whisper Speech Dataset with Speech Recognition Baselines | authors=Li, Su, Liu, Bu, Wan, Suo, Li (Wuhan University et al.) | venue=arXiv 2509."
+  },
+  {
+   "pid": "arxiv-2509.23833",
+   "key": "t:aishell6whisperachinesemandarinaudiovisualwhisperspeechdatasetwithspeechrecognit",
+   "title": "AISHELL6-Whisper: A Chinese Mandarin Audio-visual Whisper Speech Dataset with Speech Recognition Baselines",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.23833 | paper_version=2509.23833v1 | source_url=https://arxiv.org/pdf/2509.23833v1 | title=AISHELL6-Whisper: A Chinese Mandarin Audio-visual Whisper Speech Dataset with Speech Recognition Baselines | authors=Cancan Li, Fei Su, Juan Liu, Hui Bu, Yulong Wan, Hongbin Suo, Ming Li | abs"
+  },
+  {
+   "pid": "arxiv-2509.23833-aishell6",
+   "key": "t:aishell6whisperachinesemandarinaudiovisualwhisperspeechdatasetwithspeechrecognit",
+   "title": "AISHELL6-whisper: A Chinese Mandarin Audio-visual WHISPER SPEECH Dataset with Speech Recognition Baselines",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=AISHELL6-whisper: A Chinese Mandarin Audio-visual WHISPER SPEECH Dataset with Speech Recognition Baselines | authors=Cancan Li, Fei Su, Juan Liu, Hui Bu, Yulong Wan, Hongbin Suo, Ming Li | ven"
+  },
+  {
+   "pid": "arxiv-2510.04136",
+   "key": "t:momemixtureofmatryoshkaexpertsforaudiovisualspeechrecognition",
+   "title": "MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_kind=Matryoshka audio-visual tokens at multiple granularities (avg-pooling / stacking compression) | technical_essence=Whisper-medium audio encoder + BRAVEn visual encoder, frozen | technical_essence=MoME module: shared router + routed/shared bottleneck experts parallel to frozen LL"
+  },
+  {
+   "pid": "arxiv-2510.13281",
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "pothesis streams fused in language space by LLM; RelPrompt reliability masks. DualHyp+RelPrompt WER 13.2% audio / 11.3% visual corruption vs Whisper 25.8/26.7 (48.8%/57.7% relative improvement). | task_family=sentence_recognition | extra.Task.scope=Generative error co"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "key": "t:adaptingspeechfoundationmodelsforunifiedmultimodalspeechrecognitionwithlargelang",
+   "title": "Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d=frozen WavLM/SFM audio reps + visual-injected AV reps; LLM text decode | technical_essence=Frozen SFM (WavLM default; Whisper/Conformer-Speech generalization) + visual injection into SFM blocks | technical_essence=VIPT: corrupted AV inputs predict clean audio reps; modality dropout at f"
+  },
+  {
+   "pid": "arxiv-2510.27247",
+   "key": "t:reconstructingunseensentencesfromspeechrelatedbiosignalsforopenvocabularyneuralc",
+   "title": "Reconstructing Unseen Sentences from Speech-related Biosignals for Open-vocabulary Neural Communication",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rthria due to cerebellar ataxia. | dataset_id=474-sentence English set (460 MOCHA-TIMIT plus 14 additional sentences) | dataset_description=For each healthy participant, one final retained trial was used for each of 474 target sentences in each of overt, whispered and imagined modes; 39 phoneme classes plus silence. The target sentence was displayed on screen. | Dataset.collection_"
+  },
+  {
+   "pid": "arxiv-2511.01056",
+   "key": "t:whispervcdecoupledcrossdomainalignmentandspeechgenerationforlowresourcewhisperto",
+   "title": "WhisperVC: Decoupled Cross-Domain Alignment and Speech Generation for Low-Resource Whisper-to-Normal Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "evaluated. | intended_use_cases=speech_restoration, private_communication | production_labels=ordinary_voiced_speech | dataset_id=AISHELL6-Whisper | dataset_description=Paired whispered-normal Mandarin speech corpus used to train all three Mandarin components and ev"
+  },
+  {
+   "pid": "arxiv-2511.07253",
+   "key": "t:omniavsrtowardsunifiedmultimodalspeechrecognitionwithlargelanguagemodels",
+   "title": "Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "icrophone, optical_camera | Acquisition.sensor_geometry={'electrodes': 'audio + mouth ROI 96x96', 'coordinate_system': 'dataset-native', 'notes': 'Whisper-medium audio enc; AV-HuBERT-Large visual enc'} | dataset_description=LRS2 225h BBC + LRS3 433h TED; z-norm utterance au"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "t:posterrecognizinghiddenintheearprivatekeyforreliablesilentspeechinterfaceusingmu",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_feature': 'n_fft = hop_length ≈42 ms as printed'} | dataset_id=ReHEarSSE subset plus one newly recruited participant | Dataset.content_inventory={'basis': 'subset of ReHEarSSE [5] for ten participants plus newly collected data for one participant', 'modalities': ['whisper audio', 'ultrasonic ECDM'], 'word_lexicon': 'same 50 words across four rounds', 'public_data_link_for_HEarID': 'not rep"
+  },
+  {
+   "pid": "arxiv-2601.18177",
+   "key": "t:lipsiricontactlessopensentencesilentspeechwithwifibackscatter",
+   "title": "Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ens restricted to a configured lexicon. | extra.Production.classification_note=Participants silently articulate visible lip/jaw movements; the recognition input is RF backscatter, not vocal audio. Spontaneous inner speech, imagined speech without articulation, whisper, and NAM are not tested. | sensor_hardware=A frequency-shifting tag is placed on a nearby object/bracket; the participant faces"
+  },
+  {
+   "pid": "arxiv-2601.18393",
+   "key": "t:ocrenhancedmultimodalasrcanreadwhilelistening",
+   "title": "OCR-Enhanced Multimodal ASR Can Read While Listening",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=OCR-Enhanced Multimodal ASR Can Read While Listening | venue=conference paper (2026) | Study.research_objective=Donut-Whisper: visual OCR (Donut) of embedded subtitles + audio (Whisper) via sliding-window Q-Former cross-attention on 57h zh + 37h en movi"
+  },
+  {
+   "pid": "arxiv-2602.06460",
+   "key": "t:emgtospeechwithfewerchannels",
+   "title": "EMG-to-Speech with Fewer Channels",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rect_signal_to_audio | technical_essence=HiFi-GAN converts predicted mel spectrograms to waveforms. | technical_essence=Whisper medium transcribes synthesized waveforms for WER evaluation; outputs are compared against corpus ground-truth text. | system_name=Gaddy-framework EMG-to-speech encoder with HiFi-GAN vocoder and Whisper-medium evaluat"
+  },
+  {
+   "pid": "arxiv-2602.08293",
+   "key": "t:crossmodalbottleneckfusionfornoiserobustaudiovisualspeechrecognition",
+   "title": "Cross-Modal Bottleneck Fusion For Noise Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "white'} | dataset_description=LRS2 ~225h + LRS3 ~438h; combined 664h CoBRA training set | representation_kind=AV-HuBERT visual + Whisper audio features through shared bottleneck tokens | technical_essence=CoBRA bottleneck fusion at layer Lf=4 with Fb=32 to"
+  },
+  {
+   "pid": "arxiv-2602.20219",
+   "key": "t:anapproachtocombiningvideoandspeechwithlargelanguagemodelsinhumanrobotinteractio",
+   "title": "An Approach to Combining Video and Speech with Large Language Models in Human-Robot Interaction",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rUco markers, GUI live feed | system_boundary=desktop consumer hardware: Dobot Magician arm with suction end-effector + camera + GUI; CPU/GPU split (LLaMA on GPU, Florence-2/Whisper/AST on CPU) | SystemConfiguration.runtime_hardware=consumer-grade PC with NVIDIA RTX 4070 GPU (8 GB); CPU/GPU task dist"
+  },
+  {
+   "pid": "arxiv-2603.01415",
+   "key": "t:theustcnercslipsystemsforthechime9mcorecchallenge",
+   "title": "The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=CHiME-9 challenge system description (2026) | Study.research_objective=Cascaded AV MCoRec: AV-ASD -> semantic AVTSE -> Whisper/LLM AVSR (S1 face-Trans, S2 face/lip+Whisper, S3/S3-UASR + Qwen) -> ROVER + LLM conversation clustering: Speaker-WER 32.44->31.40, cluster F1=100, JACER 15."
+  },
+  {
+   "pid": "arxiv-2603.03811",
+   "key": "t:robustllmbasedaudiovisualspeechrecognitionwithsparsemodalityalignmentandvisualun",
+   "title": "Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dality Alignment and Visual Unit-Guided Refinement | venue=conference paper (2026) | Study.research_objective=AVUR-LLM: Whisper+AV-HuBERT encoders -> LLaMA2-7B w/ sparse modality alignment (SMA), audio masking fusion (AMF), visual-unit N-best rescoring (VUR): AVSR 0.75/0.68 WER (433/1759h), 37% rel @0dB, 12.9 @-10dB. | task_family=sentence_recognit"
+  },
+  {
+   "pid": "arxiv-2603.04296",
+   "key": "t:floww2nwhisperedtonormalspeechconversionviaflowmatching",
+   "title": "FlowW2N: Whispered-to-Normal Speech Conversion via Flow-Matching",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "al pairs from wTIMIT, EARS, and the whispered class in Expresso; FT-DTW applies Dynamic Time Warping before training. | dataset_description=EARS is listed as a real whisper-normal pair source for Paired-Base fine-tuning; further corpus details are not reported here. | dataset_description=The"
+  },
+  {
+   "pid": "arxiv-2603.07263",
+   "key": "t:seeingthecontextrichvisualcontextawarespeechrecognitionviamultimodalreasoning",
+   "title": "Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aises CER (2.65/12.66, 5.29/18.94); single-modality dominance failure shown (Intern-S1 71.94). | Study.unit_of_analysis=Dataset built by Whisper-Large-V3 CER filtering (keep 0<CER<1); all T2 rows are authors own evaluations. | sampled utt | filtered utt | a800 gpu"
+  },
+  {
+   "pid": "arxiv-2603.08046",
+   "key": "t:whispearabidirectionalframeworkforscalingwhisperedspeechconversionviapseudoparal",
+   "title": "WhispEar: A Bi-directional Framework for Scaling Whispered Speech Conversion via Pseudo-Parallel Whisper Generation",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed-semantic bidirectional W2N/N2W system, pseudo-parallel data scaling, and bilingual wEar dataset construction. | tags=whispered-speech conversion, pseudo-parallel data, bilingual dataset, flow matching | Study.study_design=controlled_experiment | Study.research_objective=Develop bidirectional whisper/norm"
+  },
+  {
+   "pid": "arxiv-2603.10324",
+   "key": "t:nasovoceanosemountedlowaudibilityspeechinterfaceforalwaysavailablespeechinteract",
+   "title": "NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "plotted curve) | Fig.7 normal character_error_rate enhanced, SNR -10 dB (visually estimated from plotted curve) | Fig.7 whisper word_error_rate mic, SNR 20 dB (visually estimated from plotted curve) | Fig.7 whisper word_error_rate mic, SNR 10 dB (visually estimated from plotted curve)"
+  },
+  {
+   "pid": "arxiv-2603.11715",
+   "key": "t:affectdecodinginphonatedandsilentspeechproductionfromsurfaceemg",
+   "title": "Affect Decoding in Phonated and Silent Speech Production from Surface EMG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ical_essence=EMG: fourth-order 100-Hz high-pass, 50-Hz notch and harmonics, anti-alias filtering, decimation to 1 kHz, clipping at ±10 SD, robust baseline median/IQR scaling. Audio: noise reduction, peak RMS target 0.5, resampling to 16 kHz; onset crop 0.56 s and end margin 0.54 s. Whisper-small transcript metadata was not used. | representation_kind=92-D structural EMG feature set (mean rectified value, st"
+  },
+  {
+   "pid": "arxiv-2603.12046",
+   "key": "t:drshapavdecodingrelativemodalitycontributionsviashapleyattributioninaudiovisuals",
+   "title": "Dr. SHAP-AV: Decoding Relative Modality Contributions via Shapley Attribution in Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "+ MUSAN babble (Auto-AVSR) | modalities=microphone, optical_camera | Acquisition.sensor_geometry={'electrodes': 'audio (Whisper 50Hz) + video (AV-HuBERT 25fps)', 'coordinate_system': 'dataset-native', 'notes': 'SNR grid inf/10/5/0/-5/-10 dB additive noise'} | dataset_description=LRS2 + LRS3 test sets with addi"
+  },
+  {
+   "pid": "arxiv-2603.14267",
+   "key": "t:diflowdubberdiscreteflowmatchingforautomatedvideodubbingviacrossmodalalignmentan",
+   "title": "DiFlowDubber: Discrete Flow Matching for Automated Video Dubbing via Cross-Modal Alignment and Synchronization",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "FaPro face-prosody + DFPA + RVQ codec) for content accuracy, prosody, acoustics, lip sync | Study.unit_of_analysis=per-clip: WER(Whisper-V3), SECS, UTMOS, MOS-S, LSE-C/D, Emo-SIM, RTF; vs 6 baselines on Chem+GRID, 128 NFEs | task_encoding=natural_utterance"
+  },
+  {
+   "pid": "arxiv-2603.14853",
+   "key": "t:whispsynthscalingmultilingualwhispercorpusthroughrealdatacurationandanovelpitchf",
+   "title": "WhispSynth: Scaling Multilingual Whisper Corpus through Real Data Curation and A Novel Pitch-free Generative Framework",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=WhispSynth: Scaling Multilingual Whisper Corpus through Real Data Curation and A Novel Pitch-free Generative Framework | paper_version=2603.14853v1 | source_url=https:"
+  },
+  {
+   "pid": "arxiv-2603.22915",
+   "key": "t:whenavsrmeetsvideoconferencingdatasetdegradationandthehiddenmechanismbehindperfo",
+   "title": "When AVSR Meets Video Conferencing: Dataset, Degradation, and the Hidden Mechanism Behind Performance Collapse",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ind=lip-cropped video frames + mono 16kHz audio, platform-degraded + offline | technical_essence=evaluated AVSR models mWhisper-Flamingo / LiPS-AVSR / Auto-AVSR across modalities A/AV/V | technical_essence=transcript decode scored by WER/CER | extra.Output.outpu"
+  },
+  {
+   "pid": "arxiv-2604.20229",
+   "key": "t:enhancingspeakerverificationwithwhisperedspeechviapostprocessing",
+   "title": "Enhancing Speaker Verification with Whispered Speech via Post-Processing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "speaker embedding/verification score or decision, not synthesized speech. | production_labels=ordinary_voiced_speech | dataset_description=English corpus of paired neutral/whisper fable and sentence readings; included solo/whisper readings for f01–f04 and s01–s33 with unpaired recordings excluded. | Dataset.counts_by_unit={'speakers': 36, 'recorded"
+  },
+  {
+   "pid": "arxiv-2606-05763-m2savsr",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "modal synchrony for fine-grained fusion; releases AISHELL8-RealScene public multi-scenario multi-view conversational AV dataset; English+Mandarin benchmarks; noisy WER 5.52->2.02% (63.4% rel) with multi-view 1759h; 18.4/18.0% rel vs Whisper-Flamingo at 5/15deg viewpoints; 15.5% rel under visual masking | Study.study_design=controlled_experiment | task_family"
+  },
+  {
+   "pid": "arxiv-2606-29632-vibavsr",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "title": "VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "B-AVSR: Variational Information Bottleneck layers inserted at targeted positions inside the LLM backbone of Llama-AVSR (Whisper-medium audio + AV-HuBERT video + Llama-3.2-1B, LoRA) to regularize representations under corrupted audio; evaluated on LRS2 under babble/speech noise"
+  },
+  {
+   "pid": "arxiv-2606.00751",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ometric input; predict phonemes, then reconstruct word-level text. | extra.Production.classification_note=The benchmark videos contain ordinary spoken utterances. The recognition model is visual-only (plus pose estimated from the same video); no silent/non-vocal, imagined/inner speech, whisper, NAM, or assistive communication interaction is tested. | modalities=optical_camera | Representation.feature_dimensions=96×9"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "apparatus and reference annotations are not part of runtime system. | SystemConfiguration.component_versions={'audio': 'Whisper Large encoder; 2-layer Conv1D audio front-end', 'visual': 'AV-HuBERT Large-initialized ResNet-18 frontend and MVL encoder; 24 Transformer blocks, 16 heads, width 1024, FFN 409"
+  },
+  {
+   "pid": "arxiv-2606.05763-m2savsr",
+   "key": "t:modalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspeechreco",
+   "title": "Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ce_checked | Study.study_design=system_proposal | Study.research_objective=Robust AVSR under real-world viewpoint/audio/visual degradation: multi-view SSL encoder for view-invariant visual speech reps + modality-aware fusion of quality g_q and synchrony g_s for gated visual injection into a Whisper decoder | Study.unit_of_analysis=WER across LRS3 (433/1,759h + ms multi-view variants), MISP2021-AVSR, OuluVS2 (5 fixed"
+  },
+  {
+   "pid": "arxiv-2606.07259",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nd error rates. | extra.Output.output_kind=Text transcription of spoken language | extra.Production.classification_note=Corpus utterances contain acoustic speech audio and video; this is conventional audio-visual speech recognition, not a non-vocal/whisper/NAM/imagined/inner-speech protocol. | modalities=microphone, optical_camera | Claim.claim_scope=Evaluation of five AVSR sys"
+  },
+  {
+   "pid": "arxiv-2606.07259-mv2lrs3",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ate -> 8-14% gains for Llama/WF | extra.Output.output_kind=Released MV2LRS3 matched test set + all extracted metadata | Dataset.collection_protocol=MV2LRS3: MultiVSR (~12,000h multilingual) subsampled to match LRS3-Test (0.9h, 1,321 utt) on 7 factors; WhisperX machine transcripts, 1h manual verification 2.3% WER | Claim.claim_scope=No model sustains near-1% WER under strictly d"
+  },
+  {
+   "pid": "arxiv-2606.29632",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "title": "VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "utput_kind=Autoregressively generated transcript | extra.Production.classification_note=The study is conventional audio-visual speech recognition. It does not report a non-vocal, whisper, NAM, imagined-speech, or inner-speech production protocol. | modalities=microphone, optical_camera | dataset_description=LR"
+  },
+  {
+   "pid": "arxiv-2607-09001-otalign",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "v 2607.09001 | Study.research_objective=OT-based semantic alignment for LLM-AVSR: probabilistic coupling matrices align Whisper acoustic + AV-HuBERT visual features to LLaMA3.2-3B linguistic embedding space before fusion, virtual bucket for unbalanced OT; LRS3-TED best 7.16/"
+  },
+  {
+   "pid": "arxiv-2607-29112-doublehelix",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uantities=position, shape, air_acoustics | intrusiveness=external_noncontact | Representation.transformation_definition=Whisper audio + AV-HuBERT visual features -> ReverseParallelHelix iterative cross-modal interaction -> QualitySensor gating -> HelixReplication enhancem"
+  },
+  {
+   "pid": "arxiv-2607.06892",
+   "key": "t:ubgnetanuncertaintyawarebayesiangatingnetworkforrobustaudiovisualspeechrecogniti",
+   "title": "UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ut_kind=Transcript / word sequence | modalities=microphone, optical_camera | extra.Production.classification_note=Audio-visual speech recognition is studied on speech datasets; the paper does not specify a non-vocal, whispered, NAM, inner-speech, or silent-articulation production protocol for the evaluated speakers. | Dataset.sampling_bias=AVCocktai"
+  },
+  {
+   "pid": "arxiv-2607.08112",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "title": "VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| system_name=MultiVSR-following visual-only sentence recognizer trained with Romanian ASR pseudo-labels. | system_name=Whisper audio model and MultiVSR visual model combined with entropy-aware token-distribution fusion. | production_labels=ordinary_voiced_speech | modalities=op"
+  },
+  {
+   "pid": "arxiv-2607.09001",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "LLaMA3.2-3B AVSR with OT semantic alignment and fusion. | SystemConfiguration.component_versions={'acoustic_encoder': 'Whisper medium', 'visual_encoder': 'AV-HuBERT large', 'decoder': 'LLaMA3.2-3B', 'alignment': 'OT before feature fusion'} | extra.Configuration.c"
+  },
+  {
+   "pid": "arxiv-2607.09001-otavsr",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eakers | production_labels=ordinary_voiced_speech | modalities=microphone, optical_camera | Acquisition.sensor_geometry=Whisper acoustic encoder + AV-HuBERT visual encoder on 96x96 mouth crops; LLaMA3.2-3B decoder | representation_kind=Whisper/AV-HuBERT hidden reps as source distrib"
+  },
+  {
+   "pid": "arxiv-2607.29112",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "erances_approx': 152000, 'validation_hours_approx': 30, 'test_hours_approx': 1} | dataset_id=VoxCeleb2 English subset | dataset_description=VoxCeleb2 is reported as 2442 hours overall; the English subset (1326 hours) is used for training after Whisper-generated pseudo-labeling because manual transcripts are unavailable. | Dataset.content_inventory={'total_hours': 2442,"
+  },
+  {
+   "pid": "arxiv-2607.29112-doublehelix",
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisualspeechrecognitionwithllms",
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "duction_labels=ordinary_voiced_speech | modalities=microphone, optical_camera | Acquisition.sensor_geometry=Pre-trained Whisper audio + AV-HuBERT video encoders producing modality tokens | representation_kind=Helix-space fused tokens: asymmetric pathway weighting (audio"
+  },
+  {
+   "pid": "arxiv-2608.10836",
+   "key": "t:whisperawarellmselfsuperviseduncertaintylearningforrobustwhisperedspeechrecognit",
+   "title": "Whisper-Aware LLM: Self-Supervised Uncertainty Learning for Robust Whispered Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ataset_description=LibriSpeech [12]; train split in fine-tuning set; LibriSpeech-clean test set for general ASR eval. | dataset_description=wTIMIT [13/15] English whisper corpus; official test set used, covering US and Singaporean accents under normal and whispered conditions. | dataset_id=AISHELL6-Whisper | dataset_description=AISHELL6-Whisper [2/14] Chinese Mandarin audio-visual w"
+  },
+  {
+   "pid": "arxiv-2608.13610",
+   "key": "t:loopvsraloopengineeringframeworkforautomatedrepairofvisualspeechrecognitioninfer",
+   "title": "LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rance duration distribution, memory use, and deployment/edge-hardware cost are not detailed. | technical_limits=This is visual speech recognition inference-pipeline repair, not a study of silent speech, non-audible vocalization, imagined speech, or inner speech; its outcomes do not establish SSI decoding performance. | healthy input"
+  },
+  {
+   "pid": "arxiv-2608.26213",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=Llama-AVSR (Llama-3.1-8B) — full audio-video Expert | SystemConfiguration.component_versions={'llm': 'Llama-3.1-8B', 'visual_encoder': 'AV-HuBERT-Large (frozen)', 'audio_encoder': 'Whisper-Medium (frozen)', 'projection_layers': 'LoRA applied'} | extra.Configuration.configuration_scope={'conditioning': 'audi"
+  },
+  {
+   "pid": "arxiv-2608.26213-relacd",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "els=ordinary_voiced_speech | modalities=microphone, optical_camera | Acquisition.sensor_geometry=Frozen AV-HuBERT-Large visual encoder + frozen Whisper audio encoder (Whisper-Small for Omni-AVSR) | representation_kind=Expert (audio+video) vs Amateur (audio-only) token-level log-probs within on"
+  },
+  {
+   "pid": "arxiv-2609.20839",
+   "key": "t:curriculumbasednoiseadaptationforphonemetotextreconstructioninvisualspeechrecogn",
+   "title": "Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "応が文再構成WERを改善するか。 | task_family=sentence_recognition | task_encoding=natural_utterance | scope_limits=Benchmark VSR uses video-derived phoneme sequences to reconstruct natural-language sentences. The reported experiments do not describe non-vocal articulation, imagined/inner speech, whisper-only or NAM input, assistive-device interaction, target users, or a silent-speech interface evaluation. | system_name=PECT-NLLB pho"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "key": "t:sensesemanticneuralspeechsynthesisfrombraindynamicsviaspatialgraphencoding",
+   "title": "SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "serves high-level content, not only waveform fidelity | Study.unit_of_analysis=Per-trial EEG-speech pairs from the N400 corpus (18 subjects x 400 sentences = 7,200 pairs); acoustic metrics MCD/Mel-Corr/STOI and semantic metrics WER (Whisper-large), BERTScore, CLIP-Sim under held-out and cross-subject conditions | task_encoding=task_evoked_inner | task_family"
+  },
+  {
+   "pid": "asru2003-heracleous-iterative-mllr-nam",
+   "key": "t:accuratehiddenmarkovmodelsfornonaudiblemurmurnamrecognitionbasedoniterativesuper",
+   "title": "Accurate Hidden Markov Models for Non-Audible Murmur (NAM) Recognition Based on Iterative Supervised Adaptation",
+   "year": 2003,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "16, 'unit': 'kHz'} | Representation.feature_dimensions={'mfcc': 12, 'delta_mfcc': 12, 'delta_energy': 1, 'total': 25} | Dataset.content_inventory=JNAS corpus for initial models; 72 NAM utterances (quiet, background music, TV-news) for eval; up to 350 NAM utterances for adaptation | ProcessingStep.architecture=iterative supervised MLLR: adapt initial models with small NAM"
+  },
+  {
+   "pid": "cvf-niu23-slts-avsync",
+   "key": "t:ontheaudiovisualsynchronizationforliptospeechsynthesis",
+   "title": "On the Audio-visual Synchronization for Lip-to-Speech Synthesis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "guration.configuration_scope=90-5-5 train/val/test; lr 1e-4; model selection by aligned-STOI every 1k (GRID/TCD) or 5k (Lip2Wav) iters; evaluation reports vanilla + aligned metrics; w-WER via Whisper-medium, k-WER via ad-hoc Kaldi for GRID grammar | EvaluationProtocol.experimental_design=(1) Inject controlled offsets"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2024.114924",
+   "key": "p:doi-10.1016-j.celrep.2024.114924",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oducing 158-160 sentences each (approx 790 total, ~30 repetitions per tonal syllable); evaluation blocks trials 13-16 | Dataset.collection_protocol=Visual go-cue guided sentence production, 4 blocks x 4 trials x 10 sentences, randomized order; PA1-PA4 articulated normally, PA5 whispered; audio synchronized with ECoG | Dataset.counts_by_unit=10 sentence types; 40 Chinese characters; 10 base syllables; 4 l"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.11.005",
+   "key": "t:improvementtoanamcapturedwhispertospeechsystem",
+   "title": "Improvement to a NAM-captured whisper-to-speech system",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "(Elsevier); HAL manuscript of Interspeech 2008 paper, GIPSA-lab | task_family=speech_reconstruction | extra.Task.target=NAM/whisper→modal speech via statistical GMM mapping; improve naturalness via (a) LDA spectral reduction vs PCA + F0/voicing estimation, (b) audiovisual lip-capture fusion | production_labels=whisper, NAM | extra.Production.instruction=whisper used as NAM proxy (accurate phon"
+  },
+  {
+   "pid": "doi-10.1038-s41467-026-71284-4",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sensor_geometry=four 64-electrode Utah arrays (1.5mm) in left vPCG areas 55b/6v/4 (T15); T16: 2×6d, 6v, border 6v/55b | Dataset.content_inventory=25 conditions: 6 words × 4 loudness + DO NOTHING; 25 reps/participant; modes mime/whisper/normal/loud | Dataset.collection_protocol=instructed attempted speech per mode/loudness; repetitions per condition | Da"
+  },
+  {
+   "pid": "doi-10.1088-1742-6596-1237.2.022106",
+   "key": "p:doi-10.1088-1742-6596-1237.2.022106",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ROI sequences + 106 face keypoints; syllable start/end labels for audio and video | technical_essence=release parallel whisper/normal AV corpus (103 syllables+100 sentences) then validate via GMM/DNN whisper-to-normal and m2f conversion, plus AVDCNN multimodal co"
+  },
+  {
+   "pid": "doi-10.1101-2025.05.30.657105",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", severe dysarthria) 4x64 Utah arrays along vPCG (6v,4,55b); T16 (pontine stroke, dysarthria) arrays in 6d,6v,55b/PEF | Dataset.content_inventory=word-loudness task: 6 words x 4 loudness levels (MIME/WHISPER/NORMAL/LOUD); closed-loop: 300 unique Switchboard sentences (250 train / 50 eval) with pseudorandom case formatting cue"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed studies: EEG, ECoG, implanted microelectrode arrays (brain); sEMG, intramuscular EMG (muscle); EMA, PMA, ultrasound, video/lipreading, NAM microphone (articulator/glottal effects) | ProductionCondition.activity_origin=attempted_speech | production_labels=sil"
+  },
+  {
+   "pid": "doi-10.1109-access.2025.3612004",
+   "key": "t:silentwhisperenablinguserindependentultralowvolumewhisperedspeechrecognition",
+   "title": "SilentWhisper: Enabling User-Independent Ultra-Low Volume Whispered Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "waveform -> Whisper encoder features (log-Mel spectrogram implied) | Representation.transformation_definition=max 30 s clips, 16 kHz mono resampling for Whisper input | ProcessingStep.hyperparameters=1 epoch, eff batch 4 (per-dev 1 x grad-accum 4), AdamW lr 1e-5, warmup 500, FP16"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "key": "t:sessionindependentnonaudiblespeechrecognitionusingsurfaceelectromyography",
+   "title": "Session Independent Non-Audible Speech Recognition Using Surface Electromyography",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ers differ in muscle movements; pooled training covers both'} | Cohort.demographics=speakers recorded across sessions | Dataset.collection_protocol=sEMG recordings of audible and non-audible speech across sessions | DataPartition.split_axes=session-axis: same-position vs repositioned electrodes | claim=97.3%"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2003.1200069",
+   "key": "t:nonaudiblemurmurrecognitioninputinterfaceusingstethoscopicmicrophoneattachedtoth",
+   "title": "Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin",
+   "year": 2003,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ate_communication, assistive_text_entry | tested_population=healthy_volunteers | Cohort.demographics=one male speaker | dataset_id=ATR 525 phonetically balanced Japanese sentences read 4x with NAM (2100 training files); 24 test utterances x 3 environments | Dataset.content_inventory={'train_files': 2100, 'sentences"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2007.366934",
+   "key": "t:continuouselectromyographicspeechrecognitionwithamultistreamdecodingarchitecture",
+   "title": "Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion | ProductionCondition.activity_origin=overt_articulation | Cohort.demographics=CMU continuous EMG corpus speakers | Dataset.collection_protocol=continuous non-audible speech with surface EMG | DataPartition.split_axes=phone-based train/test | claim=AF multi-stream decoding improves WER"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2018.8461596",
+   "key": "t:visualonlyrecognitionofnormalwhisperedandsilentspeech",
+   "title": "Visual-Only Recognition of Normal, Whispered and Silent Speech",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Visual-Only Recognition of Normal, Whispered and Silent Speech | authors=S. Petridis; J. Shen; D. Cetin; M. Pantic | venue=Proc. ICASSP 2018 | Study.research_object"
+  },
+  {
+   "pid": "doi-10.1109-iccme.2012.6275604",
+   "key": "p:doi-10.1109-iccme.2012.6275604",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l training set ~50 utterance pairs body-conducted vs target natural speech, same speaker; time-aligned frame features | Dataset.collection_protocol=speaker-dependent parallel recording; prior-study corpora (NAM/whisper/soft/normal voices) | Representation.transformation_definition=spectral segment feature Xt: PCA-reduced concatenation o"
+  },
+  {
+   "pid": "doi-10.1109-iscslp.2012.6423522",
+   "key": "p:doi-10.1109-iscslp.2012.6423522",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ") sections; hemi-anechoic chamber 96kHz/24bit Pro Tools HD; released CSTR-NAM-TIMIT-Plus v0.81 (also TIMIT sentences) | Dataset.collection_protocol=simultaneous dual-channel whispered speech, clean & real noisy sections | Representation.transformation_definition=MFCC 12th + logE + delta + acceleration"
+  },
+  {
+   "pid": "doi-10.1109-isspit.2012.6621308",
+   "key": "t:blindspeechextractionfornonaudiblemurmurwithspeakersmovementnoise",
+   "title": "Blind speech extraction for non-audible murmur with speaker's movement noise",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "by nonstationary speaker-movement noise; compare ICA estimators, postfilters, mic types | extra.Production.instruction=NAM utterance from Japanese Newspaper Corpus (~10 s) uttered while moving (nonstationary contact noise) vs not moving | modalities=vibration_sensor | sensor_hardwar"
+  },
+  {
+   "pid": "doi-10.1109-slt48900.2021.9383619",
+   "key": "t:talasynchronisedmultispeakercorpusofultrasoundtongueimagingaudioandlipvideos",
+   "title": "TaL: A Synchronised Multi-Speaker Corpus of Ultrasound Tongue Imaging, Audio, and Lip Videos",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ssingStep.architecture=articulatory-to-acoustic: 3D-CNN encoder -> 2-layer BLSTM (256/dir) -> fc-43 acoustic features | Dataset.collection_protocol=prompts from accent paragraph/Rainbow/Harvard/TIMIT/children stories/LibriSpeech; tags aud,xaud,spo,sil,whi,cal,swa; TaL1 adds whispered+repeat cross-prompts; CC BY-NC 4.0 | SystemConfiguration.system_lifecycle=implemented_evaluated | system_boundary=corpu"
+  },
+  {
+   "pid": "doi-10.1121-1.3384185",
+   "key": "t:voiceconversionforenhancingvarioustypesofbodyconductedspeechdetectedwithnonaudib",
+   "title": "Voice conversion for enhancing various types of body-conducted speech detected with non-audible murmur microphone",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_speech, other | Cohort.demographics=not reported (overview talk abstract; refers to previously developed techniques) | Dataset.collection_protocol=NAM microphone captures body-conducted speech: extremely soft whisper, normal speech; noise-proof structure robust against external noise | Acquisition.sensor_geometry=NAM microphone (body-"
+  },
+  {
+   "pid": "doi-10.1145-3544548.3580706",
+   "key": "p:doi-10.1145-3544548.3580706",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion=healthy_volunteers, target_users | TrainingRun.initialization=self-supervised pre-training on LibriSpeech 960h (LPC-whispered) + wTIMIT 58 h; no paired whisper-normal dataset, no transcripts | supervision_kind=self_supervised, unpaired | dataset_description=training: LibriSpeech 960h LPC-synth"
+  },
+  {
+   "pid": "doi-10.1145-3652920.3652925",
+   "key": "p:doi-10.1145-3652920.3652925",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ry phrase dataset | dataset_description=20 phrases per participant (ASR study); 5 phrases for recording-quality study | Dataset.collection_protocol=read aloud under white noise 40/60/80 dB + ambient 30 dB; natural + whispered | sensor_hardware=WhisperMask: conductive fabric electrode + 12.5um PFA film electret, 200um silver-plated polyester cl"
+  },
+  {
+   "pid": "doi-10.1155-2007-94068",
+   "key": "t:unvoicedspeechrecognitionusingtissueconductiveacousticsensor",
+   "title": "Unvoiced speech recognition using tissue-conductive acoustic sensor",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tegration experiments) | Cohort.demographics=1 female (real-noise & Lombard experiments, different from male speaker) | Dataset.collection_protocol=20k-word dictation: 350 NAM adaptation + 48 test (male); female: 100 clean adaptation + 24 utts/noise-type/level (car/office/crowd/poster @50/60dBA"
+  },
+  {
+   "pid": "doi-10.1250-ast.29.195",
+   "key": "t:vocaltractshapesofnonaudiblemurmurproduction",
+   "title": "Vocal tract shapes of non-audible murmur production",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hardware=SHIMADZU-Marconi MAGNEX ECLIPS 1.5T MRI at ATR-BAIC; RF-FAST sequence TE 3ms TR 12ms; phonation-synchronized | Dataset.collection_protocol=3 adult male subjects 22-30yo; vowel /i/ (articulatory-stability choice); 3 production styles SW/WW/NAM; sagittal for S1-2, coronal for S3 | Representation.windowing=sagittal 512x512px FOV256mm slice1mm res 0.5x0.5x1.0mm (S"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0086980",
+   "key": "t:influenceofmusicaltrainingonunderstandingvoicedandwhisperedspeechinnoise",
+   "title": "Influence of Musical Training on Understanding Voiced and Whispered Speech in Noise",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Exp2 QuickSIN/HINT) | elicitation=instructed_content | production_instruction=listener hears nonsense sentences (Helfer corpus recorded by Freyman et al.) in speech-shaped noise and types the 3 key words per sentence; conditions: voiced (VS), whispered (WS), adjusted-WS (spectro-temporal envelope rank-matched to VS in 1/3-octave 50-8000Hz subbands, 50ms Hanning 50% over"
+  },
+  {
+   "pid": "doi-10.14419-ijet.v7i2.32.15723",
+   "key": "t:conversionofbodyconductedunvoicedspeechmurmurtonormalspeechusinghiddenmarkovmode",
+   "title": "Conversion of body conducted unvoiced speech (murmur) to normal speech using hidden Markov model (HMM)",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "format data collection and proposes HMM separation measures as analysis | modalities=vibration_sensor | sensor_hardware=NAM microphone behind ear — body-conductive; cited for data collection but no NAM corpus is actually recorded in this paper | Dataset.collection_protocol=five audio files of isolated English words (banana, co"
+  },
+  {
+   "pid": "doi-10.1587-elex.6.77",
+   "key": "t:exploitingvisualinformationfornamrecognition",
+   "title": "Exploiting visual information for NAM recognition",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1587-elex.6.77 | doi=10.1587/elex.6.77 | title=Exploiting visual information for NAM recognition | venue=IEICE Electronics Express 6(2) 77-83 | task_family=phoneme_or_character_classification | extra.Task"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-5443479-v1",
+   "key": "t:integratinggraywolfoptimizationwithdeeplearningforenhancingnamtospeechconversion",
+   "title": "Integrating Gray Wolf Optimization with Deep Learning for Enhancing NAM-to-Speech Conversion",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ties=contact_microphone | sensor_hardware=near-acoustic (NAM) microphone; paired whispered + normal speech recordings | Dataset.collection_protocol=aligned NAM + whispered + normal speech from \"multiple speakers\" (counts not reported); phonemes/words/sentences; alignment: 50% whispered-aligned, 25% NAM+normal, 25% all three | Representation.windowing=spectral envelope + MFCC + F0 features; F0 for voicing info | technica"
+  },
+  {
+   "pid": "doi-10.21437-dc.2026-9",
+   "key": "t:towardsadaptiveandgeneralisableaudiovisualspeechrecognition",
+   "title": "Towards Adaptive and Generalisable Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "itting not genuine AVSR ability | Claim.claim_scope=on distribution-matched MV2LRS3, several SoTA models are WORSE with video (Llama-AVSR/Whisper-Flamingo/USR) — visual info not optimally used; degradation ≈ linear vs LRS3 | extra.Limitation.limitation=0.9h LRS3 te"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2005-215",
+   "key": "t:remodelingofthesensorfornonaudiblemurmurnam",
+   "title": "Remodeling of the sensor for non-audible murmur (NAM)",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ") | Cohort.demographics=1 male speaker (LVCR corpus) | Cohort.demographics=12 volunteers teens-60s, 6 male + 6 female | Dataset.collection_protocol=1 male: 400 newspaper article sentences NAM/BTOS training + 24 eval @16kHz per sensor type | split_protocol=sentence_holdout | Representation.windowing=HMM LVCR: P"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-224",
+   "key": "t:technologiesforprocessingbodyconductedspeechdetectedwithnonaudiblemurmurmicropho",
+   "title": "Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "AM recognition for general speakers + style/noise robustness | production_labels=NAM, whisper, ordinary_voiced_speech | Dataset.collection_protocol=~130-220 NAM utts/speaker (Japanese newspaper) for train/adaptation + 20 test utts/speaker (balanced perplexity/OOV), 6-fold CV over"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-230",
+   "key": "t:multimodalhmmbasedspeechtospeechconversionsystemforsilentspeechinterfaces",
+   "title": "Multimodal HMM-based speech-to-speech conversion system for silent speech interfaces",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "otation, lip rounding, upper/lower lip, throat-larynx/hyoid) + deltas | Cohort.demographics=1 native Japanese speaker | Dataset.collection_protocol=audiovisual corpus [6]: whisper+modal speech, acoustic 16kHz + 142-bead 50Hz capture; 150 train / 40 test utterances | split_protocol=sentence_holdout"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2015-583",
+   "key": "t:nonaudiblemurmurenhancementbasedonstatisticalconversionusingairandbodyconductive",
+   "title": "Non-audible murmur enhancement based on statistical conversion using air- and body-conductive microphones in noisy environments",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "loser to natural speech but noise-fragile | Cohort.demographics=1 Japanese male speaker (NAM/normal/whisper parallel) | Dataset.collection_protocol=50 phoneme-balanced sentences @16kHz: NAM (air+body), normal speech, whisper; crowd noises recorded through both mics in soundproof room | split_protocol=sentence_holdout | Representation.windowin"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2021-23",
+   "key": "t:silentversusmodalmultispeakerspeechrecognitionfromultrasoundandvideo",
+   "title": "Silent versus Modal Multi-Speaker Speech Recognition from Ultrasound and Video",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "flat-start from BNF; mono+triphone stages) + in-domain bigram LM | adaptation=feature_calibration, machine_finetuning | Dataset.collection_protocol=TaL corpus (82 speakers): modal-trained multi-speaker vs speaker-dependent scenarios; matched modal/silent(/whispered TaL1) test sets; 145 utts/speaker subset; excludes prompts co-occurring in test | SystemConfiguration.system_lifecycle="
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-266",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "production_labels=ordinary_voiced_speech | modalities=optical_camera, microphone | intrusiveness=external_noncontact | Dataset.content_inventory=LRS3 + 1,326h VoxCeleb2 English (Whisper-Large-v2 transcripts); MuAViC En-X (4 languages) | Dataset.collection_protocol=16kHz/25fps; 96×96 mouth crop; babble MU"
+  },
+  {
+   "pid": "doi-10.21437-speechprosody.2008-25",
+   "key": "t:predictingf0andvoicingfromnamcapturedwhisperedspeech",
+   "title": "Predicting F0 and voicing from NAM-captured whispered speech",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aphics=1 French male speaker (whisper/speech pairs) | Cohort.demographics=16 French listeners who had never heard NAM | Dataset.collection_protocol=200 whisper/speech utterance pairs, French male, NAM+headset; whisper 4.9min (9.7 w/sil), speech 4.8min (7.2 w/sil); transcription-guided alignment | Dataset.collection_protocol=70 utteranc"
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "key": "t:aspectralmappingmethodforemgbasedrecognitionofsilentspeech",
+   "title": "A Spectral Mapping Method for EMG-based Recognition of Silent Speech",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "finition=PSD per utterance/channel via Welch method; TD15 feature | Cohort.demographics=7 male + 1 female, ages 24-28 | Dataset.collection_protocol=50 English sentences x3 (audible, whispered, silently mouthed); 10 BASE + 40 SPEC sets per session | claim=spectral mapping improves silent-speech recognition up t"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.8338270",
+   "key": "t:vocalhumrealtimewhispertospeechenhancementforpatientswithvocalfrailty",
+   "title": "VocalHUM: real-time whisper-to-speech enhancement for patients with vocal frailty",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iming=3 audio examples Italian/English/Spanish (male speaker); preliminary evaluation online anonymous GDPR-compliant | Dataset.collection_protocol=real whispering recordings (male speaker, Italian primary) + synthesized vowels; permanent link provided | Representation.windowing=102"
+  },
+  {
+   "pid": "doi-10.7488-ds-2994",
+   "key": "t:cstrnamtimitplusversion08",
+   "title": "CSTR NAM TIMIT Plus (Version 0.8)",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "TIMIT Plus (Version 0.8) | venue=University of Edinburgh DataShare dataset release (CSTR) | extra.Task.target=parallel NAM + air-conducted whispered-speech corpus for silent-speech-interface / NAM-to-speech conversion research; command-vocabulary subset (kiku) for voice-command rec"
+  },
+  {
+   "pid": "eurasip2007-heracleous-tissue-conductive",
+   "key": "t:unvoicedspeechrecognitionusingtissueconductiveacousticsensor",
+   "title": "Unvoiced Speech Recognition Using Tissue-Conductive Acoustic Sensor",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "noise | evidence_relation=supported_within_scope | technical_limits=speaker-dependent experiments only, small test set; NAM signal lacks F0 and is low-pass limited by body tissue/lip-radiation loss | 93.9% word accuracy | 92.1% word accuracy"
+  },
+  {
+   "pid": "hal-4801000-avsrgap",
+   "key": "t:multimodalintegrationinaudiovisualspeechrecognitionhowfararewefromhumanlevelrobu",
+   "title": "Multimodal Integration in Audio-Visual Speech Recognition: How Far Are We From Human-Level Robustness?",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "workshop preliminary results; only 5 participants; ba/da categorical probe does not cover full-vocabulary integration | Dataset.counts_by_unit=AVSpeech (English ba/da utterances, Whisper-transcribed) for probe training; LRS3 WER context figures | LRS3 AV WER 2024 | LRS3 V-only WER 2024 | participants"
+  },
+  {
+   "pid": "ib24-liprtve-ext",
+   "key": "t:extendingliprtvetowardsalargescaleaudiovisualdatasetforcontinuousspanishinthewil",
+   "title": "Extending LIP-RTVE: Towards A Large-Scale Audio-Visual Dataset for Continuous Spanish in the Wild",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "face/lip key points and manual-verified transcription | ProcessingStep.architecture=AnnoTheia semi-automatic pipeline: Whisper-based automatic pre-annotation + automatic speaker detection → annotator verifies highlighted face, lip landmarks and transcript; ~11 h annotated per month at 5 h/day part-time vs ~8 h before (≈300% productivity gain) | Eva"
+  },
+  {
+   "pid": "iber24-liprtve",
+   "key": "t:extendingliprtvetowardsalargescaleaudiovisualdatasetforcontinuousspanishinthewil",
+   "title": "Extending LIP-RTVE: Towards A Large-Scale Audio-Visual Dataset for Continuous Spanish in the Wild",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y continuous speech segment without significant pauses | ProcessingStep.architecture=AnnoTheia semi-automatic pipeline: Whisper pre-annotation → active-speaker detection → lip landmark marking → human verify face/landmarks → edit transcript; samples rejected only on detection/landmark failure |"
+  },
+  {
+   "pid": "icassp2011-babani-transformed-nam-sat",
+   "key": "t:acousticmodeltrainingfornonaudiblemurmurrecognitionusingtransformednormalspeechd",
+   "title": "Acoustic Model Training for Non-Audible Murmur Recognition Using Transformed Normal Speech Data",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=healthy_volunteers | modalities=contact_microphone | intrusiveness=skin_contact | Acquisition.signal_quality=amplified NAM fairly intelligible but unnatural; high-frequency components over ~3-4 kHz severely attenuated by body conduction (no lip radiation, low-pass soft tissue) | Representation.feature_dimensions={'mfcc': 12, 'delta_mfcc': 12, 'delta_energy': 1,"
+  },
+  {
+   "pid": "ieice2004-nakajima-nam-recognition",
+   "key": "t:nonaudiblemurmurrecognition",
+   "title": "Non-Audible Murmur Recognition",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "low the mastoid — best consonant/vowel power ratio; head sites pick up carotid pulse noise | Acquisition.signal_quality=NAM = unvoiced articulatory breath conducted in the body, inaudible to others; spectrum renders formants only to ~2kHz (F3+ absent), soft-tissue low-pass, no lip-radiation; consonant power strong vs vowels; when amplified sounds like muffled whisper | Representation.feature_dimens"
+  },
+  {
+   "pid": "ieice2006-nakajima-soft-silicone-nam-mic",
+   "key": "t:developmentofsoftsiliconeconductiontypenammicrophonesforcommunicationusingnonaud",
+   "title": "Development of Soft Silicone Conduction Type NAM Microphones for Communication Using Non-audible Murmur as an Interface",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Representation.feature_dimensions={'bandwidth': '~7kHz vs 2kHz stethoscope cutoff', 'features': 'MFCC-based for HMM'} | Dataset.content_inventory=400 newspaper sentences (train) + 24 evaluation sentences read as NAM by a specific male speaker; TSP background noise during NAM utterances; sentence/meaningful/meaningless-word listening test materials | ProcessingStep.architecture=PTM acoustic mo"
+  },
+  {
+   "pid": "in24-lipger",
+   "key": "t:lipgervisuallyconditionedgenerativeerrorcorrectionforrobustautomaticspeechrecogn",
+   "title": "LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ering speakers, AudioSet background at random SNR 0–40 dB; EasyCom supplies real egocentric noise | representation_kind=LipHyp resource: 601k+ pairs of (N-best hypothesis list H_i from beam search, ground-truth transcription T_i, lip video V_i); instruction-response pairs built per ASR back-end (WavLM, Whisper Base, Auto-AVSR — all speech-only so no visual leak into hypotheses) | ProcessingStep.architecture=LLaMA-adapter multim"
+  },
+  {
+   "pid": "in24-whisperflamingo",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=in24-whisperflamingo | title=Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | authors=Andrew Rouditchenko, Yuan Gong, Samuel Thomas, Leonid Karlinsky, Hilde Kue"
+  },
+  {
+   "pid": "irjmets-86631-ailip",
+   "key": "t:aibasedlipreadingrecognitionmodelusingdeeplearning",
+   "title": "AI-BASED LIP READING RECOGNITION MODEL USING DEEP LEARNING",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ar Babu S (Bapuji Institute of Engineering and Technology) | venue=IRJMETS 7(12) Dec 2025 | Study.research_objective=AI lip-reading web system design: ResNet visual features + Conformer encoder + Transformer decoder; ASR auto-labeling via Whisper/wav2vec2/HuBERT/Conformer-Transducer; WER + confidence output; React frontend, Flask/FastAPI backend — no quantitative"
+  },
+  {
+   "pid": "isca-agrawal21-whispervae",
+   "key": "t:whisperspeechenhancementusingjointvariationalautoencoderforimprovedspeechrecogni",
+   "title": "Whisper Speech Enhancement Using Joint Variational Autoencoder for Improved Speech Recognition",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=joint-VAE whisper enhancement for ASR | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers | metric"
+  },
+  {
+   "pid": "isca-airaksinen14_interspeech",
+   "key": "t:parameterizationoftheglottalsourcewiththephaseplaneplot",
+   "title": "Parameterization of the glottal source with the phase plane plot",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eometric mean of cosine/sine DFT energies (Ecos, Esin); inverse NAQ appears as a single point in the same phase plane | Dataset.content_inventory=synthetic set: LF-pulse-excited vowels, 4 phonation types (creaky, modal, breathy, voiced whisper), F0 80-260 Hz step 10 Hz, 6 vowels; real set: vowel [a] in breathy/modal/pressed by 1 male + 1 female Finnish speaker,"
+  },
+  {
+   "pid": "isca-ardaillon22-whisperdec",
+   "key": "t:voicingdecisionbasedonphonemesclassificationandspectralmomentsforwhispertospeech",
+   "title": "Voicing decision based on phonemes classification and spectral moments for whisper-to-speech conversion",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=voicing decision whisper conversion | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers | metric"
+  },
+  {
+   "pid": "isca-arora26b_interspeech",
+   "key": "t:vibavsrvariationalinformationbottleneckfornoiserobustllmbasedaudiovisualspeechre",
+   "title": "VIB-AVSR: Variational Information Bottleneck for Noise-Robust LLM-Based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "transcribed); MUSAN babble+speech noise at -10..5dB + ∞ clean; noisy- and clean-trained variants | representation_kind=Whisper-medium audio enc + AV-HuBERT video enc → linear projectors → Llama-3.2-1B; VIB compresses audio hidden states Z_a|H_a w/ KL prior, comp rate 3/3 | Process"
+  },
+  {
+   "pid": "isca-ashihara19-whisperdet",
+   "key": "t:neuralwhisperedspeechdetectionwithimbalancedlearning",
+   "title": "Neural Whispered Speech Detection with Imbalanced Learning",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=neural whispered speech detection | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers"
+  },
+  {
+   "pid": "isca-ashihara19_interspeech",
+   "key": "t:neuralwhisperedspeechdetectionwithimbalancedlearning",
+   "title": "Neural Whispered Speech Detection with Imbalanced Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ctivity_mask | elicitation=instructed_content | supervision_kind=gesture_label | tested_population=healthy_volunteers | dataset_description=CHAINS (36spk,4.7h,4896utt) + CSJ (1388spk,645h) as non-whisper mass + new whispered corpus: 10 JA subjects, 6 mics, 3 distances, neutral+whisper | Study.study_design=controlled_experiment | Study.research_objective=utterance-level whisper detection robust to imbal"
+  },
+  {
+   "pid": "isca-auerjr01-lexicon",
+   "key": "t:theinfluenceofthelexicononvisualspokenwordrecognition",
+   "title": "The influence of the lexicon on visual spoken word recognition",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ationRun.execution_artifacts=Item accuracy correlates r=.64 between hearing (13%) and deaf (28%) groups [t(304)=5.826]; NAM predicts accuracy in both (hearing r=.44*, deaf r=.48*; frequency deaf r=.28*); low LEC + high frequency words recognized better [F(2,28)=239.45, F(1,14)=463.16]; NAMvideo stays significant partialling group (hearing r=.33, deaf r=.24) | extra.Output.output_kind=Word identifications typed a"
+  },
+  {
+   "pid": "isca-bocquelet15_interspeech",
+   "key": "t:realtimecontrolofadnnbasedarticulatorysynthesizerforsilentspeechconversionapilot",
+   "title": "Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a pilot study",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n: a pilot study | system_name=Real-time silent-speech conversion: NDI Wave 3D EMA (7→6 coils: tongue tip/blade/dorsum, lips, jaw, soft palate; 400Hz downsampled, midsagittal) → DNN 3×200 hidden, 10-frame context → 25 mel-cepstrum → MLSA vocoder + white-noise excitation → whispered-like audio feedback <50ms latency in Max/MSP; session adaptation via cascaded 2×50 leaky-ReLU articulatory→articulatory"
+  },
+  {
+   "pid": "isca-borsdorf24_interspeech",
+   "key": "t:wtimit2mixacocktailpartymixturesdatabasetostudytargetspeakerextractionfornormala",
+   "title": "wTIMIT2mix: A Cocktail Party Mixtures Database to Study Target Speaker Extraction for Normal and Whispered Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=wTIMIT2mix: A Cocktail Party Mixtures Database to Study Target Speaker Extraction for Normal and Whispered Speech | system_name=SpEx+ time-domain TSE: shared speech/speaker encoder → speaker embedder + extractor; losses SI-SDR"
+  },
+  {
+   "pid": "isca-cabral11_interspeech",
+   "key": "t:evaluationofglottalepochdetectionalgorithmsondifferentvoicetypes",
+   "title": "Evaluation of Glottal Epoch Detection Algorithms on Different Voice Types",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "residual phase (DYPSA), energy contour (find_pmarks), mean-based zero-frequency signal (ZZF, SEDREAMS), wavelet LOMA | Dataset.content_inventory=ARCTIC bdl+slt first 100 sentences each (modal); Male VQ 10 sonorant sentences x 7 qualities (breathy/creaky*/falsetto/harsh/lax/tense/modal; whisper excluded, no glottal vibration; creaky* mislabeled-tense kept) | ProcessingStep.architecture=EGG pitchmarks (Edinburgh"
+  },
+  {
+   "pid": "isca-cappellazzo25_interspeech",
+   "key": "t:scalingandenhancingllmbasedavsrasparsemixtureofprojectorsapproach",
+   "title": "Scaling and Enhancing LLM-based AVSR: A Sparse Mixture of Projectors Approach",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", Disjoint-Routers) project AV features for the LLM | ProcessingStep.architecture={'model': 'llama_smop', 'encoders': ['whisper_audio', 'avhubert_video'], 'projector': 'sparse_moe_smop_dedr', 'llm': 'llama_lora', 'prompt': 'prompt_plus_text'} | extra.Output.output_kind=A"
+  },
+  {
+   "pid": "isca-carlin06_interspeech",
+   "key": "p:isca-carlin06_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nce_construction=task_inferred | generalization_gap=test files are artificial concatenations of a proprietary Air Force corpus, not natural telephone calls; detection threshold 2.5s misses short whispers; speaker/gender counts unreported | dataset_id=Air Force male/female NP+whisper utterance corpus -> 15 concatenated tes"
+  },
+  {
+   "pid": "isca-diener20_interspeech",
+   "key": "t:towardssilentparalinguisticsderivingspeakingmodeandspeakeridfromelectromyographi",
+   "title": "Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "assification | elicitation=instructed_content | supervision_kind=gesture_label | tested_population=healthy_volunteers | dataset_description=EMG-UKA parallel EMG-Speech corpus: 8 speakers × audible/whisper/silent; 32 multi-mode sessions (50 utts each mode); trial corpus public, full corpus via ELRA | split_protocol=session_"
+  },
+  {
+   "pid": "isca-dohen07-whisperfocus",
+   "key": "t:auditoryvisualperceptionofacousticallydegradedprosodiccontrastivefocusinfrench",
+   "title": "Auditory-visual perception of acoustically degraded prosodic contrastive focus in French",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "CA) | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=Does adding the visual modality enhance perception of acoustically degraded (whispered) prosodic contrastive focus in French? | Study.unit_of_analysis=Focus-constituent identification accuracy per modality"
+  },
+  {
+   "pid": "isca-fan09_interspeech",
+   "key": "p:isca-fan09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sed GMM whisper speaker ID (UTD CRSS) | reproduction_status=original_report | EvaluationProtocol.experimental_design=UT-Whisper corpus: 10 speakers; neutral = 20 read TIMIT + 7 spontaneous; whisper = 20 read TIMIT + 3 spontaneous; GMMs trained on neutral"
+  },
+  {
+   "pid": "isca-fan11_interspeech",
+   "key": "t:acousticanalysisofwhisperedspeechforphonemeandspeakerdependency",
+   "title": "Acoustic Analysis of Whispered Speech for Phoneme and Speaker Dependency",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "o_text | output_types=text, acoustic_features | elicitation=instructed_content | tested_population=healthy_volunteers | dataset_description=paired whisper/neutral corpus from [4]: 10 male AE speakers × 10 TIMIT sentences, ASHA sound booth; same phoneme context across speake"
+  },
+  {
+   "pid": "isca-fan11b_interspeech",
+   "key": "t:speakeridenticationforwhisperedspeechusingatrainingfeaturetransformationfromneut",
+   "title": "Speaker Identiﬁcation for Whispered Speech Using A Training Feature Transformation From Neutral To Whisper",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sis | decoder_route=closed_set_classification | elicitation=instructed_content | tested_population=healthy_volunteers | dataset_description=UT-VocalEffort II corpus: 28 female native-AE speakers; ~4.5 min neutral training each, ~34 whispered test utterances each; closed-set text-independent ID | Study.study_design=controlled_experiment | Study.research_object"
+  },
+  {
+   "pid": "isca-ghaffarzadegan14-whisperasr",
+   "key": "t:modelandfeaturebasedcompensationforwhisperedspeechrecognition",
+   "title": "Model and Feature Based Compensation for Whispered Speech Recognition",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "SystemConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=compensated whispered ASR | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers | metric"
+  },
+  {
+   "pid": "isca-ghaffarzadegan14_interspeech",
+   "key": "t:modelandfeaturebasedcompensationforwhisperedspeechrecognition",
+   "title": "Model and Feature Based Compensation for Whispered Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ext | elicitation=instructed_content | supervision_kind=paired_audio, unpaired | tested_population=healthy_volunteers | dataset_description=VEII read set: 41 TIMIT sents + 2 newspaper paragraphs per subject, neutral/whispered; closed-speakers adapt/test pools vs open-speakers test (Table 1: e.g. closed 348 Wh sents test, open 360); TIMIT train"
+  },
+  {
+   "pid": "isca-gudepu20-whispercyc",
+   "key": "t:whisperaugmentedendtoendhybridspeechrecognitionsystemcycleganapproach",
+   "title": "Whisper Augmented End-to-End/Hybrid Speech Recognition System — CycleGAN Approach",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "mConfiguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=CycleGAN whisper-augmented ASR | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers | metric"
+  },
+  {
+   "pid": "isca-gusev24_interspeech",
+   "key": "t:improvementspeakersimilarityforzeroshotanytoanyvoiceconversionofwhisperedandregu",
+   "title": "Improvement Speaker Similarity for Zero-Shot Any-to-Any Voice Conversion of Whispered and Regular Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "usly in whisper + regular-voice references, recruited via Upwork | dataset_id=LibriTTS+VCTK (+VoxTube+TEDX for D_EXT) | dataset_description=train: LibriTTS 245h/1151spk read, VCTK 44h/109 read, VoxTube 1454h/1551 spontaneous, TEDX 309h/2137 — whispered versions synthesized via Praat; test: CV 7.7h/100 read, LS test-clean 2.2h/40, Chains parallel whisper+voice, WhiSp spo"
+  },
+  {
+   "pid": "isca-heeren09_interspeech",
+   "key": "p:isca-heeren09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "% of whispered and 97.5% of phonated tones | evidence_relation=supported_within_scope | technical_limits=small scripted corpus; phonetically-trained speakers; one speaker excluded; 2 listeners excluded; single vowel context; whisper question ID still 16pt below phonated | participants | stimuli | acousticItems | percQWhisper | percQPhonated | ldaWhis"
+  },
+  {
+   "pid": "isca-heracleous04-interspeech",
+   "key": "p:isca-heracleous04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dE; NAM retains only low-frequency components | decoder_route=recognition_to_text | vocabulary_regime=closed_lexicon | dataset_id=JNAS (initial) + 1800 NAM train + 710 NAM adaptation + 24 test | ProductionCondition.activity_origin=overt_articulation | validation_state=demonstrated_test | ac"
+  },
+  {
+   "pid": "isca-heracleous04_interspeech",
+   "key": "t:nonaudiblemurmurnamspeechrecognitionusingastethoscopicnammicrophone",
+   "title": "NON-AUDIBLE MURMUR (NAM) SPEECH RECOGNITION USING A STETHOSCOPIC NAM MICROPHONE",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Japanese dictation; initial models SI/GI 3000-state PTM HMMs | adaptation=user_specific_training, machine_finetuning | Dataset.collection_protocol=NAM utterances: 1800 for initial retrain, 710 adaptation, 24 test; Julius JNAS base models | SystemConfiguration.system_lif"
+  },
+  {
+   "pid": "isca-heracleous05_interspeech",
+   "key": "p:isca-heracleous05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ">1kHz (-36dB @5kHz) requiring adaptation; small test sets (48 dictation / 18+24 KWS utterances); simulated noise only | dataset_id=in-house NAM utterance set adapted from JNAS (350 train / 48 test NAM utterances, single male); not released | wordAccuracy | detectionRate | figureOfMerit | participantCount | trainingSamp"
+  },
+  {
+   "pid": "isca-heracleous05b_interspeech",
+   "key": "p:isca-heracleous05b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "only (assumed clean recording); reduced NAM training data (50-100 utts) vs 350 in prior work — lower clean baselines | dataset_id=in-house female-speaker NAM corpus: 100 clean train, 24/cell test across office/car/poster/crowd ×50/60dBA + Lombard set; not released | changed_ro"
+  },
+  {
+   "pid": "isca-heracleous10",
+   "key": "p:isca-heracleous10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=ATR NAM+visual AV phoneme classification: late-fusion of NAM-HMM and visual-HMM classifiers (HTK3.4) | modalities=contact_microphone, optical_camera | sensor_hardware=NAM microphone attached behi"
+  },
+  {
+   "pid": "isca-heracleous10-nam",
+   "key": "t:nonaudiblemurmurrecognitionbasedonfusionofaudioandvisualstreams",
+   "title": "Non-Audible Murmur recognition based on fusion of audio and visual streams",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Non-Audible Murmur recognition based on fusion of audio and visual streams | authors=Heracleous, Kaino, Saruwatari, Shikano | venue=Interspeech 2010 | Study.research_objective=non-audibl"
+  },
+  {
+   "pid": "isca-heracleous10_interspeech",
+   "key": "t:nonaudiblemurmurrecognitionbasedonfusionofaudioandvisualstreams",
+   "title": "Non-Audible Murmur Recognition Based on Fusion of Audio and Visual Streams",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca:heracleous10_interspeech | title=Non-Audible Murmur Recognition Based on Fusion of Audio and Visual Streams | authors=Panikos Heracleous, Norihiro Hagita | venue=Interspeech 2010 | review_state=source_checked | Study.st"
+  },
+  {
+   "pid": "isca-holzrichter09_radar",
+   "key": "t:characterizingsilentandpseudosilentspeechusingradarlikesensors",
+   "title": "Characterizing Silent and Pseudo-Silent Speech using Radar-like Sensors",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.unit_of_analysis=3-site ~2.3GHz quasi-CW interferometric EM sensing (<0.2mW) of vocal folds/pharynx-tongue-palate/lips-jaw; contact-disappearance and ~4µm wall-vibration signals across silent/murmured/voiced speech | task_encoding=attempted_utterance | task_family=speech_activity_detection | intended_use_cases=privat"
+  },
+  {
+   "pid": "isca-iyer11_interspeech",
+   "key": "t:segregationofwhisperedspeechinterleavedwithnoiseorspeechmaskers",
+   "title": "Segregation of whispered speech interleaved with noise or speech maskers",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "by randomizing phase of target spectrum | output_types=semantic_representation | tested_population=healthy_volunteers | dataset_description=CRM phrases (8 call signs × 4 colors × 8 numbers), voiced+whispered recordings of 8 talkers (4M/4F) at 32 kHz; noise masker = phase-randomized target spectrum at +8 dB; speech maskers dif"
+  },
+  {
+   "pid": "isca-janke10",
+   "key": "p:isca-janke10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "by the very audible-silent discrepancy the paper studies; speaker- and session-dependent throughout | technical_limits=Corpus is small (8 speakers, 22 sessions) and mapping factors are recomputed per session/channel; whispered-mode data absent from prior EMG-PIT corpus | WER baseline silent EMG | WER consonant mapping | WER vowel mapping | rela"
+  },
+  {
+   "pid": "isca-janke10_interspeech",
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition",
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Step.architecture=trained acoustic model + trigram Broadcast News LM; cross-modal initialization; 108-word test vocab | Dataset.collection_protocol=per session: 50 English sentences x3 modes (audible, whispered, silently-mouthed); 10 BASE fixed + 40 SPEC; 22 sessions total; BASE=test, SPEC=train | SystemConfiguration.system_life"
+  },
+  {
+   "pid": "isca-jou04-interspeech",
+   "key": "p:isca-jou04-interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", ~3-4min adaptation each, 12 test utt/speaker; improvement saturates ~50 MLLR iterations; channel+speaker confounded | dataset_id=CMU ISL whisper corpus (4 spk) + Broadcast News training set (6466 spk, 66.48h) | changed_roles=input, production | changed_roles=train"
+  },
+  {
+   "pid": "isca-jou04_interspeech",
+   "key": "t:adaptationforsoftwhisperrecognitionusingathroatmicrophone",
+   "title": "Adaptation for Soft Whisper Recognition Using a Throat Microphone",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "debooks, 40k lexicon, trigram LM (perplexity 231.75), BN-trained | adaptation=machine_finetuning, feature_calibration | Dataset.collection_protocol=50 sentences/person x2 styles (normal + soft whisper) simultaneous close-talk+throat; 38 phonetically-balanced for adaptation; 16kHz | SystemConfiguration.system_lifecycle="
+  },
+  {
+   "pid": "isca-kim05_avsp",
+   "key": "t:avisualconcomitantofthelombardreflex",
+   "title": "A visual concomitant of the Lombard reflex",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", Harold Hill | venue=Proc. AVSP 2005, British Columbia | Study.research_objective=characterize how head/face movement (visual speech) varies with communicative environment: Lombard speech + whisper | Study.study_design=controlled_experiment | Study.unit_of_analysis=functional PC strength of head/face movement per co"
+  },
+  {
+   "pid": "isca-kim09h_interspeech",
+   "key": "p:isca-kim09h_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=test whether exaggerated speech modes (noise/whisper) improve visual-only speaker discriminability from rigid+non-rigid 3D facial motion | intended_use_cases=device_control, other | Produc"
+  },
+  {
+   "pid": "isca-kim09h_visspeaker",
+   "key": "t:speakerdiscriminabilityforvisualspeechmodes",
+   "title": "Speaker discriminability for visual speech modes",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=determine whether speaking mode (noise vs quiet vs whisper) affects speaker discriminability in visual motion data | Study.unit_of_analysis=4 talkers x 10 sentences x2; Optotrak 3D markers 60Hz; rigid head vs non-rigid fac"
+  },
+  {
+   "pid": "isca-kim26h_interspeech",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "se/speech/music mixed 1:1:1 @0,-5,-10,-15dB; OOD LRS2 with same corruption | representation_kind=frozen AV-HuBERT-Large visual + frozen Whisper(-S/-M) audio encoders → LLM; token reliability signals: audio-region attention Et, entropy Ht, JS divergence JSt betwee"
+  },
+  {
+   "pid": "isca-lee14b-whisperedmandarin",
+   "key": "t:awhisperedmandarincorpusforspeechtechnologyapplications",
+   "title": "A Whispered Mandarin Corpus for Speech Technology Applications",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Whispered Mandarin Corpus for Speech Technology Applications | venue=Interspeech 2014 | Study.research_objective=whispered Mandarin speech corpus"
+  },
+  {
+   "pid": "isca-lee14b_interspeech",
+   "key": "t:awhisperedmandarincorpusforspeechtechnologyapplications",
+   "title": "A Whispered Mandarin Corpus for Speech Technology Applications",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A Whispered Mandarin Corpus for Speech Technology Applications | system_name=iWhisper-Mandarin corpus + baseline pipelines: ATH-750COM USB headset"
+  },
+  {
+   "pid": "isca-lee26r_interspeech",
+   "key": "t:getsguidingemgtospeechsynthesisviasilentspeechrecognition",
+   "title": "GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "peech by adding SSR-derived semantic guidance to a diffusion ETS model | Study.unit_of_analysis=silent-EMG test WER via Whisper+DeepSpeech; guidance-weight ablation on Gaddy&Klein single-subject dataset | task_encoding=attempted_utterance | task_family=speech_reconstruction | target_population=speech_impairment | tested_"
+  },
+  {
+   "pid": "isca-lim16-whispertl",
+   "key": "t:transferlearningwithbottleneckfeaturenetworksforwhisperedspeechrecognition",
+   "title": "Transfer Learning with Bottleneck Feature Networks for Whispered Speech Recognition",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Configuration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=transfer-learning whispered ASR | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers | metric"
+  },
+  {
+   "pid": "isca-lim16_interspeech",
+   "key": "t:transferlearningwithbottleneckfeaturenetworksforwhisperedspeechrecognition",
+   "title": "Transfer Learning with Bottleneck Feature Networks for Whispered Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tion_to_text | elicitation=instructed_content | supervision_kind=phoneme_label | tested_population=healthy_volunteers | dataset_description=wTIMIT: 48 spk × 450 sents whispered+neutral, 52.1h/5326 triphones; iWhisper-Mandarin: 80 spk, 32.5h/3720; MASS Malay: 52.2h/11372 (LVASR train); ~15h/lang forced-alignment subsets for BNF | split"
+  },
+  {
+   "pid": "isca-lin26m_interspeech",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers",
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "modalities=optical_camera, microphone | intrusiveness=external_noncontact | Acquisition.sensor_geometry=MultiVSR source videos, mouth-ROI crops per Auto-AVSR pipeline; WhisperX machine transcripts verified 2.3% WER on 1h; head pose via 6DRepNet | representation_kind=7-dim distributional attribut"
+  },
+  {
+   "pid": "isca-luo25b-mispavsr",
+   "key": "t:pseudolabelsbasedneuralspeechenhancementfortheavsrtaskinthemispmeetingchallenge",
+   "title": "Pseudo Labels-based Neural Speech Enhancement for the AVSR Task in the MISP-Meeting Challenge",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "mer → optional T-F mask) → G-SpatialNet narrow/cross-band enhancer trained on TLS pseudo labels → fine-tuned Paraformer/Whisper ASR back-end (video excluded) | extra.Configuration.configuration_scope=TLS: GCC-PHAT time alignment of close-talk speech segments (CTSS) →"
+  },
+  {
+   "pid": "isca-mcloughlin13_interspeech",
+   "key": "t:reconstructionofcontinuousvoicedspeechfromwhispers",
+   "title": "Reconstruction of continuous voiced speech from whispers",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "model | decoder_route=direct_signal_to_audio | elicitation=instructed_content | tested_population=healthy_volunteers | dataset_description=16 TIMIT sentences (DR1-8, male+female) double-ended; separately recorded whispered/spoken TIMIT sentences in anechoic chamber for P.563 single-ended eval | Study.study_design=controlled_experiment | Stu"
+  },
+  {
+   "pid": "isca-meenakshi15_interspeech",
+   "key": "t:adiscriminativeanalysiswithinandacrossvoicedandunvoicedconsonantsinneutralandwhi",
+   "title": "A discriminative analysis within and across voiced and unvoiced consonants in neutral and whispered speech in multiple Indian languages",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "del | decoder_route=closed_set_classification | elicitation=instructed_content | tested_population=healthy_volunteers | dataset_description=14 /a/-VCV consonant stimuli (7 V-UV pairs across 6 places of articulation) × 7 tokens × 12 speakers × 2 modes → 1174 neutral + 1141 whispered usable tokens | Study.study_design=controlled_experiment | Study.research_objective=quantify V-UV consonant discriminab"
+  },
+  {
+   "pid": "isca-meenakshi17-whisperedvu",
+   "key": "t:arobustvoicedunvoicedphonemeclassificationfromwhisperedspeechusingthecolorrepres",
+   "title": "A robust Voiced/Unvoiced phoneme classification from whispered speech using the \"Color\" representation",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tem_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=whispered voiced/unvoiced phoneme classification | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers | metric"
+  },
+  {
+   "pid": "isca-meenakshi17_interspeech",
+   "key": "t:arobustvoicedunvoicedphonemeclassificationfromwhisperedspeechusingthecolorofwhis",
+   "title": "A robust Voiced/Unvoiced phoneme classification from whispered speech using the ‘color’ of whispered phonemes and Deep Neural Network",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "assification | elicitation=instructed_content | supervision_kind=phoneme_label | tested_population=healthy_volunteers | dataset_description=460 MOCHA-TIMIT sentences whispered per subject, ~35k frames/subject, anechoic Sennheiser e822S | split_protocol=subject_holdout | Study.study_design=contr"
+  },
+  {
+   "pid": "isca-meenakshi18-whisper2neutral",
+   "key": "t:whisperedspeechtoneutralspeechconversionusingbidirectionallstms",
+   "title": "Whispered speech to neutral speech conversion using bidirectional LSTMs",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "uration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=BLSTM whispered-to-neutral conversion | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers | metric"
+  },
+  {
+   "pid": "isca-meenakshi18_interspeech",
+   "key": "t:whisperedspeechtoneutralspeechconversionusingbidirectionallstms",
+   "title": "Whispered speech to neutral speech conversion using bidirectional LSTMs",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "stic_features | elicitation=instructed_content | supervision_kind=paired_audio | tested_population=healthy_volunteers | dataset_description=6 speakers × 460 MOCHA-TIMIT sentences in both whispered and neutral modes, parallel | evaluation_mode=qualitative_only | Study.study_design=controlled_experiment | Study.resea"
+  },
+  {
+   "pid": "isca-meynadier13_interspeech",
+   "key": "t:aerodynamicanddurationalcuesofphonologicalvoicinginwhisper",
+   "title": "Aerodynamic and durational cues of phonological voicing in whisper",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "steady-state) + Po curves + airflow measures | elicitation=instructed_content | tested_population=healthy_volunteers | dataset_description=audio+aerodynamic recordings of two randomized isolated-word lists read modal+whisper by 4 French speakers in anechoic room | Study.study_design=controlled_experiment | Study.research_objective=test whethe"
+  },
+  {
+   "pid": "isca-moriguchi13_interspeech",
+   "key": "t:adigitalsignalprocessorimplementationofsilentelectrolaryngealspeechenhancementba",
+   "title": "A Digital Signal Processor Implementation of Silent/Electrolaryngeal Speech Enhancement based on Real-Time Statistical Voice Conversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ancement_to_audio | elicitation=instructed_content | acoustic_mode=non_audible_murmur | supervision_kind=paired_audio | dataset_description=per speaker: 140 newspaper sentences in parallel NAM + whisper @16kHz (70 train/70 test); EL corpus 50 sentences (40 train/10 test), laryngectomee vs target normal speaker | split_pr"
+  },
+  {
+   "pid": "isca-naini19-whispercos",
+   "key": "t:whispertoneutralmappingusingcosinesimilaritymaximizationinivectorspaceforspeaker",
+   "title": "Whisper to neutral mapping using cosine similarity maximization in i-vector space for speaker veriﬁcation",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=whisper-to-neutral i-vector mapping | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers | metric"
+  },
+  {
+   "pid": "isca-naini19_interspeech",
+   "key": "t:whispertoneutralmappingusingcosinesimilaritymaximizationinivectorspaceforspeaker",
+   "title": "Whisper to neutral mapping using cosine similarity maximization in i-vector space for speaker verification",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "spaces | elicitation=instructed_content | supervision_kind=paired_audio | tested_population=healthy_volunteers, other | dataset_description=5 databases: CHAINS (36 spk, 6 vocal-effort modes, 44.1kHz), wTIMIT (48 spk, 460 MOCHA-TIMIT sents, 44.1kHz), VoxCeleb1 (1251 spk, 16k), wSPIRE (in-house whisper), +1; all resampled 16kHz; 10 neutral/whisper pairs per speaker for enrollment/test | split_protocol=subject_holdout |"
+  },
+  {
+   "pid": "isca-naini20-whisperactivity",
+   "key": "t:whisperactivitydetectionusingcnnlstmbasedattentionpoolingnetworktrainedforaspeak",
+   "title": "Whisper activity detection using CNN-LSTM based attention pooling network trained for a speaker",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iguration.system_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=whisper activity CNN-LSTM detection | Dataset.counts_by_unit=whisper corpus | tested_population=healthy_volunteers"
+  },
+  {
+   "pid": "isca-naini20_interspeech",
+   "key": "t:whisperactivitydetectionusingcnnlstmbasedattentionpoolingnetworktrainedforaspeak",
+   "title": "Whisper activity detection using CNN-LSTM based attention pooling network trained for a speaker identification task",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed by weights | decoder_route=component_detection | output_types=activity_mask | tested_population=healthy_volunteers | dataset_description=wSPIRE + wTIMIT + CHAINS whisper corpora (up to 186 speakers); test = 10 whispered utterances/speaker with 1-2s random silence + 8 noise types (4 seen: babble/factory/machine/pink; 4 unseen: hfchannel/m"
+  },
+  {
+   "pid": "isca-nakagiri06_interspeech",
+   "key": "p:isca-nakagiri06_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "MOS on human-voice naturalness not speech quality; converted audio still below natural whisper/speech intelligibility | dataset_id=4-way parallel corpus: NAM/BTW/whisper/speech x 149 utterances, 1 female, 64 train/85 eval | changed_roles=model, output, representation | recordedSpeakers |"
+  },
+  {
+   "pid": "isca-nakajima03_eurospeech",
+   "key": "t:nonaudiblemurmurrecognition",
+   "title": "Non-Audible Murmur Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "F0 contours due to absent vocal-fold vibration | population_description=one male speaker (training + eval recordings) | dataset_id=ATR 525 phonetically-balanced Japanese sentence set read with NAM x4 = 2100 sampling files | dataset_description=flesh-conducted NAM waveforms at 16 kHz from stethoscopic mic behind ear"
+  },
+  {
+   "pid": "isca-nakajima05_interspeech",
+   "key": "t:remodelingofthesensorfornonaudiblemurmurnam",
+   "title": "Remodeling of the Sensor for Non-Audible Murmur (NAM)",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-silicone yields visibly wider bandwidth', 'features': '16kHz sampling; standard LVCR front-end (HTK PTM triphones)'} | Dataset.content_inventory=speaker set: 400 train + 24 eval newspaper sentences (NAM+BTOS); hearing set: 12 sentences / 12 words / 12 meaningless 3-4-mora jargons per speech-type x sensor x rate (8/16kHz)"
+  },
+  {
+   "pid": "isca-nakamura07_interspeech",
+   "key": "t:impactofvarioussmallsoundsourcesignalsonvoiceconversionaccuracyinspeechcommunica",
+   "title": "Impact of Various Small Sound Source Signals on Voice Conversion Accuracy in Speech Communication Aid for Laryngectomees",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cquisition.sensor_geometry=external vibration unit emitting extremely small source signals (F0=100Hz) against the neck; NAM mic captures body-transmitted artificial speech; headphone auditory feedback to speaker; no lip radiation -> missing high frequencies, partially restored by compensation wave (4-5kHz info) | Representation.feature_d"
+  },
+  {
+   "pid": "isca-nakamura09_interspeech",
+   "key": "t:electrolaryngealspeechenhancementbasedonstatisticalvoiceconversion",
+   "title": "Electrolaryngeal Speech Enhancement Based on Statistical Voice Conversion",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "0 dims; output = joint static+dynamic feature vectors (STRAIGHT analysis); F0 output = log-scaled static + dynamic F0 | Dataset.content_inventory=49 phoneme-balanced Japanese sentences per speaker — 42 train / 7 test; DTW-aligned parallel EL->normal and EL->whisper corpora | ProcessingStep.architecture=GMM joint-density ML voice conversion: spectral GMM M=32 + F0 GMM M=8 (F0 alignme"
+  },
+  {
+   "pid": "isca-nguyen25b_interspeech",
+   "key": "t:cocktailpartyaudiovisualspeechrecognition",
+   "title": "Cocktail-Party Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "al modality as query to isolate the target speaker in a mixed audio signal | ProcessingStep.architecture={'pipeline': ['video_shot_detect', 'face_detect', 'face_track', 'av_sync', 'active_spk_detect'], 'corpus': 'avyt_silent_face', 'decoder': 'avsr_whisper_flamingo'} | extra.Output.output_kind=transcribed target-speaker text (WER) | Claim.claim_scope=prior AVSR models assume idealiz"
+  },
+  {
+   "pid": "isca-obin12_interspeech",
+   "key": "t:criesandwhispersclassificationofvocaleffortinexpressivespeech",
+   "title": "Cries and Whispers: Classification of Vocal Effort in Expressive Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "and Whispers: Classification of Vocal Effort in Expressive Speech | system_name=3-class vocal-effort classifier: French video-game speech → 13 MFCC (25ms/5ms, 25 Mel bands) + TEO + soft VUV per Mel band + voice-quality VQ (Rd tension, ∆GCI creakiness) → GMM-UBM supervector → RBF-kernel SVM with stream fusion → whispered/soft, normal, loud/shouted | task_family=phoneme_or_character_classification | observed_quantities=air_acoustics, tissu"
+  },
+  {
+   "pid": "isca-otani10_interspeech",
+   "key": "t:physicsofbodyconductedsilentspeechproductionpropagationandrepresentationofnonaud",
+   "title": "Physics of Body-Conducted Silent Speech: Production, Propagation and Representation of Non-Audible Murmur",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hitecture=numerical acoustic simulation of NAM propagation through soft tissue; transfer functions Inam/Iin, Iout/Iin | Dataset.collection_protocol=50 ATR phoneme-balanced Japanese sentences in NAM weak-whisper mode; reread on noise; male+female speakers | SystemConfiguration.system_lifecycle=implemented_evaluated | system_bound"
+  },
+  {
+   "pid": "isca-prajwal24_interspeech",
+   "key": "t:speechrecognitionmodelsarestronglipreaders",
+   "title": "Speech Recognition Models are Strong Lip-readers",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "odal mapping M = 2-FC MLP (ReLU+LN) + N=3 transformer encoder layers (C=1024, heads=16) mapping AV-HuBERT features into Whisper audio space; h_enc fed directly at start of frozen Whisper-medium-English encoder; BPE decoding, beam 40, no LM/TTA; Whisper decoder cross-attention over mapped visual features mirrors audio attention | TrainingRun.selection_data=LRS3-trainval 30h or 433h labeled video-text; encoder pre"
+  },
+  {
+   "pid": "isca-rouditchenko24-whisperflamingo",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | authors=Rouditchenko, Panagakis, Zisserman, et-al | venue=Interspeech 2024 | Study"
+  },
+  {
+   "pid": "isca-rouditchenko24_interspeech",
+   "key": "t:whisperflamingointegratingvisualfeaturesintowhisperforaudiovisualspeechrecogniti",
+   "title": "Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-rouditchenko24_interspeech | title=Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | authors=Andrew Rouditchenko, Yuan Gong, Samuel Thomas, Leonid Karlinsky, Hilde Kue"
+  },
+  {
+   "pid": "isca-sadjadi10b-nonac",
+   "key": "t:qualityconversionofnonacousticsignalsforfacilitatinghumantohumanspeechcommunicat",
+   "title": "Quality Conversion of Non-Acoustic Signals for Facilitating Human-to-Human Speech Communication",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "m_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=non-acoustic to acoustic speech quality conversion | Dataset.counts_by_unit=NAM-based corpus | tested_population=healthy_volunteers"
+  },
+  {
+   "pid": "isca-shah25_interspeech",
+   "key": "t:namtospeechconversionwithmultitaskenhancedautoregressivemodels",
+   "title": "NAM-to-Speech Conversion with Multitask-Enhanced Autoregressive Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "training still worse than SOTA (ours 43-52 CER vs 9.76-34.08); augmentation hurts StethoSpeech | population_description=NAM speakers from StethoText corpus (4.38h S01) and MultiNAM corpus (2.30h S02; paired NAM+video+whisper+text); zero-shot test on held-out speakers S11/S12 and cross-gender all-male/all-female splits | dataset_id=Ste"
+  },
+  {
+   "pid": "isca-su26_interspeech",
+   "key": "t:robustllmbasedaudiovisualspeechrecognitionwithsparsemodalityalignmentandvisualun",
+   "title": "Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=LRS3 TED AV (433h) + VoxCeleb2 (1326h); MUSAN babble @ -10..10dB; 80-d log-Mel + AV-HuBERT video | representation_kind=Whisper audio + AV-HuBERT video encoders → SMA-aligned joint features; layer-ℓ visual features discretized into visual tokens; LLaMA2-7B + LoRA r16 | ProcessingStep.architecture={'stages': ['Whisper enc / AV-HuBERT enc (frozen)', 'SMA spa"
+  },
+  {
+   "pid": "isca-tajiri15_interspeech",
+   "key": "t:nonaudiblemurmurenhancementbasedonstatisticalconversionusingairandbodyconductive",
+   "title": "Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones in Noisy Environments",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ted_content | acoustic_mode=non_audible_murmur | supervision_kind=paired_audio | tested_population=healthy_volunteers | dataset_description=50 phoneme-balanced Japanese sentences × 1 male speaker, simultaneous AC+BC NAM; crowd noise 1 (street) & 2 (exhibition hall) versions | split_protocol=sentence_holdout | Study.study_design=system_pr"
+  },
+  {
+   "pid": "isca-tao14-digitlip",
+   "key": "t:lipreadingapproachforisolateddigitsrecognitionunderwhisperandneutralspeech",
+   "title": "Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech | venue=Interspeech 2014 | Study.research_objective=lipreading for isolated digits under whisper and"
+  },
+  {
+   "pid": "isca-tao14_interspeech",
+   "key": "t:lipreadingapproachforisolateddigitsrecognitionunderwhisperandneutralspeech",
+   "title": "Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech | system_name=Visual-only lipreading: HD frontal camera → deformable-model 9-landmark face alignment"
+  },
+  {
+   "pid": "isca-tao15_interspeech",
+   "key": "t:anunsupervisedvisualonlyvoiceactivitydetectionapproachusingtemporalorofacialfeat",
+   "title": "An Unsupervised Visual-only Voice Activity Detection Approach Using Temporal Orofacial Features",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "w_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=build a fully unsupervised visual-only VAD that detects speech presence from temporal orofacial features alone, remaining insensitive to vocal style (whisper) and background noise where acoustic VADs degrade | Study.unit_of_analysis=frame-level speech/silence detection accurac"
+  },
+  {
+   "pid": "isca-tatara02_icslp",
+   "key": "t:experimentsonrecognitionoflavaliermicrophonespeechandwhisperedspeechinrealworlde",
+   "title": "Experiments on recognition of lavalier microphone speech and whispered speech in real world environments",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed_use_cases=private_communication, noisy_environment, other | ProductionCondition.activity_origin=overt_articulation | dataset_description=lavalier corpus: 8600 sent, 53 speakers, 4 envs (soundproof/office/street/3 car types), 60 sent per speaker per env, dual lavaliers (spectacles+body); whisper corpus: >6000 sent normal+whispered, 100+ speakers, 50 sent each from ATR sets A-I | observed_quantities=air_acoustics | Study.study_design=controlled_expe"
+  },
+  {
+   "pid": "isca-toda05_interspeech",
+   "key": "p:isca-toda05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "; small parallel corpus (50 train pairs, 5.9min); spectral estimation accuracy insufficient; U/V decision error 11.1% | dataset_id=in-house parallel NAM/speech corpus (50 train + 53 opt pairs, single Japanese male); not released | changed_roles=representation | wordCorrec"
+  },
+  {
+   "pid": "isca-toda09_interspeech",
+   "key": "t:technologiesforprocessingbodyconductedspeechdetectedwithnonaudiblemurmurmicropho",
+   "title": "Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "V for voiced targets); NAM has no vocal-fold vibration so F0 must be estimated from spectra or whisper used as target | Dataset.content_inventory=58 general speakers: 20 test utts + ~130-220 train/adapt NAM utts each (Japanese newspaper text, 60k-word trigram); 1 female speaker: 4 clean styles + voiced/unvoiced at 50/60/70 d"
+  },
+  {
+   "pid": "isca-tran08_interspeech",
+   "key": "t:improvementtoanamcapturedwhispertospeechsystem",
+   "title": "Improvement to a NAM captured whisper-to-speech system",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "w_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=improve naturalness of GMM whisper-to-speech (NAM-captured) conversion for silent speech telephone: (1) LDA instead of PCA on spectral segment features + larger context windows for F0 estimation; (2) integrate visual (lip/face) information to improve spectral, F0, and voicing estimation | Study.unit_of_analysis=objective F0 error (%), mel-"
+  },
+  {
+   "pid": "isca-walliczek06_interspeech",
+   "key": "t:subwordunitbasednonaudiblespeechrecognitionusingsurfaceelectromyography",
+   "title": "Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ers | tested_population=healthy_volunteers | Session.session_timing={'sessions_per_speaker': 5, 'total_sessions': 10} | dataset_description=32 English expressions built from 21 shared syllables; 20 non-audible instances per word + 20 silence instances per session; 2 subjects x 5 sessions; 6523 s total | Dataset.counts_by_unit={"
+  },
+  {
+   "pid": "isca-wand11_interspeech",
+   "key": "t:investigationsonspeakingmodediscrepanciesinemgbasedspeechrecognition",
+   "title": "Investigations on Speaking Mode Discrepancies in EMG-based Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "spectrum | decoder_route=recognition_to_text | elicitation=instructed_content | tested_population=healthy_volunteers | dataset_description=EMG-UKA corpus: parallel audible/whispered/silent EMG; ~211s audible + ~214s silent per session | split_protocol=sentence_holdout | supervision_kind=gesture_label"
+  },
+  {
+   "pid": "isca-whispery05",
+   "key": "t:whisperyspeechrecognitionusingadaptedarticulatoryfeatures",
+   "title": "Whispery Speech Recognition using Adapted Articulatory Features",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dition.activity_origin=overt_articulation | Cohort.demographics=4 American-English native speakers, 2 male + 2 female | dataset_description=Broadcast News 66.48 hr/6466 speakers training; 4-speaker whisper adaptation 712.8 s; 153.1 s test | dataset_id=Broadcast News + CMU throat-mic whisper set | speaker_split=within_subjec"
+  },
+  {
+   "pid": "isca-yang25e_interspeech",
+   "key": "t:visuallyadaptiveguidedrobustspeechrecognitionwithparameterefficientadaptation",
+   "title": "Visually-Adaptive Guided Robust Speech Recognition with Parameter-Efficient Adaptation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=Interspeech 2025 | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=extend Whisper with an auxiliary visual encoder for AVSR using LoRA lightweight adapters, exploiting existing self/cross-attention to integrate visual information under noise | Study.unit_of_analysis=WER on LRS3-TED under Wham noise SNRs (-15..5 dB) and clean, normal vs"
+  },
+  {
+   "pid": "isca-zeroual05_interspeech",
+   "key": "p:isca-zeroual05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "er; relative (not absolute) measures; 9 consonants only; endoscope-placement variability mitigated but not eliminated | dataset_id=in-house endoscopic video set: 9 MA items x (2 normal + 2 whispered) repetitions; not released | changed_roles=production_condition | participantCount | itemCount | frameRate | fStatistic"
+  },
+  {
+   "pid": "isca-zhang09_interspeech",
+   "key": "t:advancementsinwhisperislanddetectionwithinnormallyphonatedaudiostreams",
+   "title": "Advancements in Whisper-Island Detection within Normally Phonated Audio Streams",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "4-D SIE over 4 time sub-frames — all over 300-8000 Hz (previously 300-3000 Hz); MFCC used only as classifier baseline | Dataset.content_inventory=UT-VE I: 12 males x 5 vocal efforts (whisper/soft/neutral/loud/shouted), 3 phases (5-token sessions of 5 TIMIT sentences, 20 neutral sentences, 1-min spontaneous pe"
+  },
+  {
+   "pid": "isca-zhang11j_interspeech",
+   "key": "t:framelevelvocaleffortlikelihoodspacemodelingforimprovedwhisperislanddetection",
+   "title": "Frame-Level Vocal Effort Likelihood Space Modeling for Improved Whisper-Island Detection",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eme-balanced mono-effort GMMs; front-end acoustics = 4-D WhID (entropy ratio, 2-band SIE, spectral tilt) or 13-D MFCC | Dataset.content_inventory=UT-VocalEffort II: neutral speech with embedded whisper islands (41 alternating TIMIT sentences; newspaper paragraphs with 1-2-sentence islands; 5 whispered 2-3-word phrases per paragraph); 20 islands/stream, 1182 total | ProcessingStep.architecture=WhID/MFCC frame -> mono-ef"
+  },
+  {
+   "pid": "issp2011-hueber-ema-silent",
+   "key": "t:differencesinarticulatorystrategiesbetweensilentwhisperedandnormalspeechapilotst",
+   "title": "Differences in articulatory strategies between silent, whispered and normal speech? A pilot study using electromagnetic articulography",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l) show higher tongue in silent | claim=silent articulation is more resistant to coarticulation: mean coil dispersion ellipse area 1 mm2 silent vs 2 mm2 whispered/normal | technical_limits=pilot study: single native French speaker, VCV items only, preliminary results | extra.Limita"
+  },
+  {
+   "pid": "isspit2012-itoi-blind-speech-extraction-nam",
+   "key": "t:blindspeechextractionfornonaudiblemurmurspeechwithspeakersmovementnoise",
+   "title": "Blind Speech Extraction for Non-Audible Murmur Speech with Speaker's Movement Noise",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r (QPWF) nonlinear noise reduction | EvaluationProtocol.test_material_selection=~10 s utterance from Japanese Newspaper Corpus; simulated mixtures: stationary-recorded NAM + movement noise at 0-dB SNR; NRR equated at 3/6/9 dB then CD compared | system_boundary=multi-mic NAM capture (NAM/thr"
+  },
+  {
+   "pid": "jasj2007-nakajima-urethane-nam-mic",
+   "key": "t:attachmentmethodsfordailyuseofnammicrophonesdevelopmentofaurethaneelastomernammi",
+   "title": "Attachment methods for daily use of NAM microphones: development of a urethane-elastomer NAM microphone",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "loss; wire contact remains largest motion noise source | Acquisition.temporal_resolution={'value': 16, 'unit': 'kHz'} | Dataset.content_inventory=same-speaker NAM signals captured simultaneously by silicone and urethane mics at equal output level | ProcessingStep.architecture=signa"
+  },
+  {
+   "pid": "naist-4544",
+   "key": "t:audiblenormalspeechandinaudiblemurmurrecognitionusingnammicrophone",
+   "title": "Audible (normal) speech and inaudible murmur recognition using NAM microphone",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "bration | TrainingRun.training_objective=adapt HMMs to inaudible murmur with limited NAM data via MLLR/iterative MLLR | Dataset.collection_protocol=72 NAM utterances recorded under quiet, music, TV-news environments | SystemConfiguration.system_lifecycle=implemented_evaluat"
+  },
+  {
+   "pid": "naist-4824",
+   "key": "t:atissueconductiveacousticsensorappliedinspeechrecognitionforprivacy",
+   "title": "A tissue-conductive acoustic sensor applied in speech recognition for privacy",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ature_calibration | TrainingRun.training_objective=adapt clean-speech HMMs to non-audible murmur with ~100 utterances | Dataset.collection_protocol=100 clean NAM training utterances; test 24 clean + simulated office noise at 50/60 dBA superimposed; real-noise Lombard recordings at"
+  },
+  {
+   "pid": "naist-babani-nam-sat",
+   "key": "t:improvingperformanceofnonaudiblemurmurrecognitionusingtransformednormalspeechdat",
+   "title": "Improving Performance of Non-Audible Murmur Recognition Using Transformed Normal Speech Data",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-density HMM Japanese NAM recognizer (Julius-based pipeline) | adaptation=user_specific_training, feature_calibration | Dataset.collection_protocol=NAM corpus + transformed normal speech for SAT; Japanese | SystemConfiguration.system_lifecycle=implemented_evaluated | sys"
+  },
+  {
+   "pid": "naist-msc2005-takenae-nam-noise",
+   "key": "t:nonaudiblemurmurnamrecognitioninnoisyenvironments",
+   "title": "Non-Audible Murmur (NAM) Recognition in Noisy Environments",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "alities=contact_microphone, microphone | intrusiveness=skin_contact | Acquisition.sensor_geometry=body-contact wearable NAM mic on skin behind ear; reference mic on outer side of NAM mic capturing environmental noise only; close-talking mic 3cm from lips | Acquisition.temporal_resolution={'value': 16, 'unit': 'kHz'} | Acquisition.signal_quality=NAM-mic signal includes bo"
+  },
+  {
+   "pid": "naist-msc2010-hatano-nam-learning",
+   "key": "t:technologiesforsupportingnamutteranceacquisition",
+   "title": "Technologies for Supporting NAM Utterance Acquisition",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "LD phoneme-distance', 'SNR'], 'perceptual': '6 factors incl. voice-loudness, clarity, noise-volume (7-point scores)'} | Dataset.content_inventory=NAM recordings of 58 speakers (tens of sentences each) scored on 6 perceptual factors by 1 listener; recognition-rate per s"
+  },
+  {
+   "pid": "naist-phd2005-nakajima-nam-interface",
+   "key": "t:naminterfacecommunicationdevelopmentandevaluationoffleshconductionvoicesensorsas",
+   "title": "NAM Interface Communication: Development and evaluation of flesh conduction voice sensors as the basis",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "trum': 'formants to 2kHz for NAM (stethoscope mic); wider for silicone mic', 'prosody': 'array power-ratio F0 proxy'} | Dataset.content_inventory=NAM: ATR phoneme-balanced 525 sentences x4 + JNAS Mainichi newspaper 1255 sentences x2 = 4610 samples; BTOS: ATR 525 x2 = 1"
+  },
+  {
+   "pid": "naist-specom2005-nam",
+   "key": "t:tissueconductiveunvoicedspeechrecognitionincleanandnoisyenvironments",
+   "title": "Tissue-conductive unvoiced speech recognition in clean and noisy environments",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ture=Julius 20k-vocab Japanese dictation engine, HMM tied-mixture triphone states | adaptation=user_specific_training | Dataset.collection_protocol=NAM utterances, male speaker; train 350/test 48 clean + simulated & real noise at 60/70 dBA | SystemConfiguration.system_li"
+  },
+  {
+   "pid": "naist-tsuruta-nam-intel",
+   "key": "t:improvingintelligibilityofenhancednonaudiblemurmurspeechinnoisyenvironments",
+   "title": "Improving Intelligibility of Enhanced Non-Audible Murmur Speech in Noisy Environments",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "F0) | ProcessingStep.architecture=GMM-based feature conversion NAM->target speech | adaptation=user_specific_training | Dataset.collection_protocol=NAM + parallel speech; listening: 20 words per condition, 8 listeners, quiet vs office noise SNR 0/-10dB | SystemConfigurat"
+  },
+  {
+   "pid": "oa-W2270281106",
+   "key": "t:improvingperformanceofnonaudiblemurmurrecognitionusingtransformednormalspeechdat",
+   "title": "Improving Performance of Non-Audible Murmur Recognition Using Transformed Normal Speech Data",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ized CMLLR transforms and regression-tree classes | production_labels=NAM, ordinary_voiced_speech | Cohort.demographics=NAM corpus: 42 training speakers, 41 test speakers; normal speech: 298 speakers (SP) | sensor_hardware=NAM microphone sensing body"
+  },
+  {
+   "pid": "oa-W2281035153",
+   "key": "t:tissueconductiveunvoicedspeechrecognitionincleanandnoisyenvironments",
+   "title": "Tissue-conductive unvoiced speech recognition in clean and noisy environments",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "100 clean utterances (real-noise exp); test 48 simulated noisy utterances, or 24 per noise type per level real noise | Dataset.collection_protocol=clean NAM utterances + office noise replayed at 50/60/70 dBA re-recorded via NAM mic (simulated); real-noise utterances with 4 noise types x 24 utterances; 20k-word Japanese dictation task | Dataset.c"
+  },
+  {
+   "pid": "oa-W7208329458",
+   "key": "t:dsprealtimestatisticalvoiceconversionimplementationondsp",
+   "title": "リアルタイム統計的声質変換のDSP上への実装 (Real-time statistical voice conversion implementation on DSP)",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Session.session_timing=NAM-to-Whisper: 70 sentences per speaker (ATR); EL-to-Speech: ATR 40 train + 10 test sentences | Dataset.collection_protocol=NAM-to-Whisper: 70 sentences/speaker from ATR; EL-to-Speech: 40 sentences train, separate 10 test; 16 kHz; mel-cepstrum orders 0-24 |"
+  },
+  {
+   "pid": "pmc-13270037-pcgmodes",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e2 participants T15 (ALS, four 64-ch arrays in 6v/4/55b) and T16 (pontine stroke; two arrays 6d, one 6v, one 55b/PEF) | Dataset.content_inventory=intracortical spiking recordings from vPCG-area Utah arrays during cued mime/whisper/normal/loud word attempts in 2 BrainGate2 participants | modalities=intracortical_microelectrode | sensor_hardware=64-m"
+  },
+  {
+   "pid": "pmc-3715375-invsr",
+   "key": "t:investigatingspeechreadinganddeafness",
+   "title": "Investigating Speechreading and Deafness",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ood density over visual similarity | ProcessingStep.architecture=activation-competition framework adapted from auditory NAM; computational retranscription analysis of visual lexical distinctiveness | EvaluationProtocol.experimental_design=isolated-word identification across lexical equivalenc"
+  },
+  {
+   "pid": "pmc-8460739-realtimesynth",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordingsofneura",
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t intelligible | extra.Output.output_kind=Continuous audible speech waveform fed back to the participant in real time | Dataset.collection_protocol=100 Dutch words drawn randomly from a phonetically balanced 250-word list, displayed 2 s then 1 s fixation cross; three runs: read aloud (open-loop), whisper, imagine — the latter two with live decoded-audio feedback | Claim.claim_scope=Audible speech can be synthesized in rea"
+  },
+  {
+   "pid": "w-2246823171",
+   "key": "t:silentcommunicationwhisperedspeechtoclearspeechconversion",
+   "title": "Silent Communication: whispered speech-to-clear speech conversion",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "EIHT + GIPSA-lab (HAL tel-00614289) | task_family=speech_reconstruction | language=french, japanese | extra.Task.target=whispered/NAM speech to clear phonated speech conversion: (Ch4) GMM-based mapping with improved F0/voicing via neural net + visual features; (Ch5) multi-stream HMM recognition+synthesis with audiovisual input | production_labels=whisper, NAM | modalities=contact_microphone, microphone | sensor_hardware=NAM microphone + h"
+  }
+ ],
+ "usual_approach": {
+  "design": "NAM or whisper recorded with an air-microphone channel (speech or whisper), without video",
+  "n": 21,
+  "tier": "pattern match",
+  "population_unique": 23,
+  "pids": [
+   "isca-toda05_interspeech",
+   "isca-shah18b-gannam",
+   "doi-10.7488-ds-2994",
+   "arxiv-2212.01775"
+  ],
+  "note": "dated at 2024-12; 2 of 23 record face or lip video (Tran 2008 with NAM; Zhou 2019 with whisper and normal speech); ledger pattern (mention count) 215 unique studies"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-tran08_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4.1-4.2",
+   "quote": "The database consists of 120 sentences for training and 25 sentences for the testing, pronounced by a native Japanese speaker.",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  },
+  {
+   "pid": "doi-10.1088-1742-6596-1237.2.022106",
+   "role": "prior",
+   "loc": "Abstract; Sec. 1; Table 1",
+   "quote": "5 male and 5 female participants pronounced the syllables and sentences in whisper and normal styles respectively",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  },
+  {
+   "pid": "isca-heracleous10_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "the visual information extracted from the talker’s facial movements is fused with NAM speech using three fusion methods",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  },
+  {
+   "pid": "isca-shah25_interspeech",
+   "role": "sota",
+   "loc": "Sec. 4",
+   "quote": "The StethoText corpus includes 4.38 hours of data from a male speaker (S01) and 4.18 hours from a female speaker (S02).",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": []
+ },
+ "dated_counts": {
+  "cutoff": "prior = first public before 2024-06 (target first public 2024-12, arXiv v1); [concurrent] = 2024-06 to 2025-06; [later] after",
+  "filter": "Same population as the M02 filter (21 prior converters), plus corpora released for NAM or whisper conversion (2 in the wiki, 2 named through a citing corpus paper); recognition-only NAM studies with video noted outside the count",
+  "prior_unique": 23,
+  "prior_named_outside_ledger": 2,
+  "video_recorded": {
+   "in_ledger": 2,
+   "pids": [
+    "isca-tran08_interspeech",
+    "doi-10.1088-1742-6596-1237.2.022106"
+   ],
+   "named_through_citation": 2
+  },
+  "nam_with_video_in_population": 1,
+  "outside_population_nam_recognition_with_video": [
+   "isca-heracleous10_interspeech",
+   "doi-10.1587-elex.6.77"
+  ],
+  "corpora": [
+   {
+    "pids": [
+     "doi-10.7488-ds-2994"
+    ],
+    "first_public": "2012-05",
+    "channels": "NAM + simultaneous headset whisper",
+    "speakers": 1,
+    "size": "421 newspaper + 460 TIMIT sentences (40 min used in the target)"
+   },
+   {
+    "pids": [
+     "doi-10.1088-1742-6596-1237.2.022106"
+    ],
+    "first_public": "2019-06",
+    "channels": "whisper + normal speech + face and lip video",
+    "speakers": 10,
+    "size": "103 syllables and 100 sentences per mode"
+   },
+   {
+    "pids": [
+     "not in wiki: Japanese audiovisual whisper corpus, 2002 (described through doi-10.1088-1742-6596-1237.2.022106 ref. [15])"
+    ],
+    "first_public": "2002",
+    "channels": "whisper + video",
+    "speakers": 11
+   },
+   {
+    "pids": [
+     "not in wiki: English audiovisual whisper corpus, 2013 (described through doi-10.1088-1742-6596-1237.2.022106 ref. [16])"
+    ],
+    "first_public": "2013",
+    "channels": "whisper + video",
+    "speakers": 111
+   }
+  ],
+  "concurrent": [
+   {
+    "pid": "not in wiki: StethoText corpus (StethoSpeech, IMWUT 2024, doi:10.1145/3678515)",
+    "first_public": "2024-08",
+    "channels": "NAM (clinical stethoscope) + text",
+    "size": "4.38 h + 4.18 h from two speakers plus 7 h from ten others (isca-shah25_interspeech Sec. 4)"
+   }
+  ]
+ },
+ "ledger_pattern_note": "ledger pattern match (mention count, all years) 215 unique studies; design counts use the filtered population",
+ "state_of_the_art": {
+  "pid": "isca-shah25_interspeech",
+  "year": 2025,
+  "metric": "largest NAM corpus in the population: StethoText, 4.38 h and 4.18 h from two speakers plus 7 h from ten others, NAM and text without video ([concurrent] corpus, sizes from the [later] paper)",
+  "value": 4.38,
+  "unit": "h",
+  "timing": "concurrent"
+ },
+ "used_by": [
+  "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+ ],
+ "tally": {
+  "slot_filled_unique": 7329,
+  "string_match_unique": 215,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "NAM or whisper recorded with an air-microphone channel (speech or whisper), without video",
+   "n": 21,
+   "tier": "pattern match",
+   "population_unique": 23
+  },
+  "state_of_the_art": {
+   "pid": "isca-shah25_interspeech",
+   "year": 2025,
+   "metric": "largest NAM corpus in the population: StethoText, 4.38 h and 4.18 h from two speakers plus 7 h from ten others, NAM and text without video ([concurrent] corpus, sizes from the [later] paper)",
+   "value": 4.38,
+   "unit": "h",
+   "timing": "concurrent"
+  },
+  "read": 4,
+  "read_prior": [
+   "doi-10.1088-1742-6596-1237.2.022106",
+   "isca-heracleous10_interspeech",
+   "isca-tran08_interspeech"
+  ],
+  "unread": 259,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ }
+}

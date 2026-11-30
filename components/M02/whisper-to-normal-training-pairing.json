@@ -76,6 +76,46 @@
     "pids": [
      "doi-10.1145-3544548.3580706"
     ]
+   },
+   {
+    "design": "InformationUse.access_class=privileged_training",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2412.18839"
+    ]
+   },
+   {
+    "design": "information_availability=training_only",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2412.18839"
+    ]
+   },
+   {
+    "design": "target_relation=other",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2412.18839"
+    ]
+   },
+   {
+    "design": "InformationUse.use_stage=training",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2412.18839"
+    ]
+   },
+   {
+    "design": "InformationUse.information_consumer=synthetic-nam generator (hifigan decoder) training on recorded multinam nams",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2412.18839"
+    ]
    }
   ],
   "pattern_counts": [
@@ -206,6 +246,33 @@
    "value": 12.43,
    "unit": "percent",
    "raw": "12.43",
+   "pid": "arxiv-2407.18541",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER%",
+   "value": 9.22,
+   "unit": "percent",
+   "raw": "9.22%",
+   "pid": "arxiv-2407.21211",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Table2 wtn wer",
+   "value": 11.55,
+   "unit": "%",
+   "raw": "11.55",
+   "pid": "arxiv-2303.01639",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER",
+   "value": 24.73,
+   "unit": "percent",
+   "raw": "24.73",
    "pid": "arxiv-2407.18541",
    "year": 2024,
    "tier": "ledger only"
@@ -969,6 +1036,41 @@
    "role": "target",
    "loc": "Sec. 3.1",
    "quote": "960 hours"
+  },
+  {
+   "pid": "isca-toda05_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3.1; Sec. 4.1",
+   "quote": "Using automatically time-aligned source and target features, we train a GMM",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  },
+  {
+   "pid": "isca-nakagiri06_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "We can avoid the F0 estimation by using not speech but whisper as the target speech.",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  },
+  {
+   "pid": "isca-tran08_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3.1; Sec. 4",
+   "quote": "The conversion system is built using audiovisual data.",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  },
+  {
+   "pid": "arxiv-2407.18541",
+   "role": "prior",
+   "loc": "Abstract; Sec. 5",
+   "quote": "Unlike conventional methods that explicitly record ground-truth speech, our methodology relies on self-supervision and speech-to-speech synthesis to simulate ground-truth speech.",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  },
+  {
+   "pid": "isca-shah25_interspeech",
+   "role": "sota",
+   "loc": "Sec. 2; Sec. 4.2; Tables 1-2",
+   "quote": "Results are reported on a 5% test split for two primary speakers from each dataset.",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
   }
  ],
  "known_item_recall": {
@@ -1007,13 +1109,408 @@
   "read_prior": [
    "arxiv-2004.09347",
    "arxiv-2111.01342",
-   "arxiv-2212.01775"
+   "arxiv-2212.01775",
+   "arxiv-2407.18541",
+   "isca-nakagiri06_interspeech",
+   "isca-toda05_interspeech",
+   "isca-tran08_interspeech"
   ],
   "unread": 71,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
  },
  "used_by": [
+  "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset",
   "wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions"
- ]
+ ],
+ "known_item_recall_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": {
+  "seeds_in_wiki": 8,
+  "found": 5,
+  "recall": 0.62,
+  "missed": [
+   "isca-nakagiri06_interspeech",
+   "isca-tajiri15-namenha",
+   "isca-toda05_interspeech"
+  ]
+ },
+ "inclusion_rule_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": "Reused published table (whisper, NAM or alaryngeal speech converted to voiced speech audio, classified by how the converter is supervised). Filter added for this review: NAM or whisper input only (electrolaryngeal and other alaryngeal-voiced input excluded), conversion systems only (recognizers, analysis studies, corpora and overviews excluded), and each study classified by the source of the training target: recorded speech or whisper of the same speaker time-aligned with the input (parallel), unpaired or non-parallel data, or a target synthesized without a recording of the target utterance (text-to-speech, resynthesis, lip-to-speech); dated at 2024-12.",
+ "dated_counts_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": {
+  "cutoff": "prior = first public before 2024-06 (target first public 2024-12, arXiv v1); [concurrent] = 2024-06 to 2025-06; [later] after",
+  "filter": "NAM or whisper input converted to audible speech audio; electrolaryngeal and other alaryngeal-voiced input, recognizers, analysis studies, normal-to-whisper synthesis, speaker verification, corpora and overviews excluded; versions and multiple reports merged; titles normalised and merged by real title",
+  "prior_unique": 21,
+  "prior_nam": 12,
+  "prior_whisper": 9,
+  "design_counts": {
+   "parallel recorded target": 16,
+   "unpaired": 2,
+   "no voiced target": 2,
+   "not stated": 1,
+   "synthesized target (TTS, resynthesis, lip-to-speech)": 0
+  },
+  "video_as_input": 1,
+  "video_as_training_target": 0,
+  "population": [
+   {
+    "pids": [
+     "isca-toda05_interspeech"
+    ],
+    "first_public": "2005-09",
+    "input": "NAM",
+    "target_source": "parallel recorded speech",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "isca-nakagiri06_interspeech"
+    ],
+    "first_public": "2006-09",
+    "input": "NAM",
+    "target_source": "parallel recorded whisper",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "doi-10.21437-speechprosody.2008-25"
+    ],
+    "first_public": "2008-05",
+    "input": "NAM",
+    "target_source": "parallel recorded speech",
+    "video_input": false,
+    "evaluation": [
+     "listener"
+    ]
+   },
+   {
+    "pids": [
+     "isca-tran08_interspeech",
+     "doi-10.1016-j.specom.2009.11.005",
+     "w-2246823171"
+    ],
+    "first_public": "2008-09",
+    "input": "NAM",
+    "target_source": "parallel recorded speech",
+    "video_input": true,
+    "evaluation": [
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "doi-10.1109-icassp.2009.4960405",
+     "doi-10.1121-1.3384185"
+    ],
+    "first_public": "2009-04",
+    "input": "NAM",
+    "target_source": "parallel recorded speech or whisper",
+    "video_input": false,
+    "evaluation": [
+     "listener"
+    ]
+   },
+   {
+    "pids": [
+     "apsipa2010-deguchi-acoustic-compensation",
+     "w-2256880750"
+    ],
+    "first_public": "2010-12",
+    "input": "NAM",
+    "target_source": "parallel recorded speech",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "isca-moriguchi13_interspeech",
+     "oa-W7208329458"
+    ],
+    "first_public": "2013-08",
+    "input": "NAM",
+    "target_source": "parallel recorded whisper",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "asr",
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "isca-tajiri15-namenha",
+     "isca-tajiri15_interspeech",
+     "doi-10.21437-interspeech.2015-583"
+    ],
+    "first_public": "2015-09",
+    "input": "NAM",
+    "target_source": "parallel recorded speech or whisper",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "naist-tsuruta-nam-intel",
+     "oa-W7208151103",
+     "naist-tsuruda-2015-nam-noise"
+    ],
+    "first_public": "2015",
+    "input": "NAM",
+    "target_source": "parallel recorded speech or whisper",
+    "video_input": false,
+    "evaluation": [
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "isca-shah18b-gannam",
+     "isca-shah18b_interspeech"
+    ],
+    "first_public": "2018-09",
+    "input": "NAM",
+    "target_source": "parallel recorded whisper (simultaneous)",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "asr",
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "doi-10.14419-ijet.v7i2.32.15723"
+    ],
+    "first_public": "2018",
+    "input": "NAM",
+    "target_source": "not stated",
+    "video_input": false,
+    "evaluation": []
+   },
+   {
+    "pids": [
+     "not in wiki: Malaviya et al., Mspec-Net, ICASSP 2020, doi:10.1109/ICASSP40776.2020.9052966 (target ref. [12]; described through the target Sec. I and arxiv-2407.18541 Sec. 5.1)"
+    ],
+    "first_public": "2020-05",
+    "input": "NAM",
+    "target_source": "parallel recorded speech (DTW)",
+    "video_input": false,
+    "evaluation": [
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "isca-meenakshi18-whisper2neutral",
+     "isca-meenakshi18_interspeech"
+    ],
+    "first_public": "2018-09",
+    "input": "whisper",
+    "target_source": "parallel recorded speech",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "arxiv-1808.10687"
+    ],
+    "first_public": "2018-08",
+    "input": "whisper",
+    "target_source": "parallel recorded speech",
+    "video_input": false,
+    "evaluation": [
+     "listener"
+    ]
+   },
+   {
+    "pids": [
+     "arxiv-2004.09347"
+    ],
+    "first_public": "2020-04",
+    "input": "whisper",
+    "target_source": "parallel recorded speech",
+    "video_input": false,
+    "evaluation": [
+     "asr"
+    ]
+   },
+   {
+    "pids": [
+     "arxiv-2111.01342"
+    ],
+    "first_public": "2021-11",
+    "input": "whisper",
+    "target_source": "parallel recorded speech (DTW)",
+    "video_input": false,
+    "evaluation": []
+   },
+   {
+    "pids": [
+     "isca-ardaillon22-whisperdec",
+     "isca-ardaillon22_interspeech"
+    ],
+    "first_public": "2022-09",
+    "input": "whisper",
+    "target_source": "no voiced target (phoneme labels, rules)",
+    "video_input": false,
+    "evaluation": []
+   },
+   {
+    "pids": [
+     "arxiv-2212.01775"
+    ],
+    "first_public": "2022-12",
+    "input": "whisper",
+    "target_source": "parallel recorded speech (DTW)",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "arxiv-2303.01639",
+     "doi-10.1145-3544548.3580706"
+    ],
+    "first_public": "2023-03",
+    "input": "whisper",
+    "target_source": "unpaired",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "asr"
+    ]
+   },
+   {
+    "pids": [
+     "arxiv-2306.06514"
+    ],
+    "first_public": "2023-06",
+    "input": "whisper",
+    "target_source": "unpaired",
+    "video_input": false,
+    "evaluation": [
+     "listener",
+     "spectral"
+    ]
+   },
+   {
+    "pids": [
+     "doi-10.5281-zenodo.8338270"
+    ],
+    "first_public": "2023",
+    "input": "whisper",
+    "target_source": "no voiced target (signal processing)",
+    "video_input": false,
+    "evaluation": [
+     "listener"
+    ]
+   }
+  ],
+  "concurrent": [
+   [
+    "arxiv-2407.18541",
+    "isca-shah24-namssl",
+    "2024-07",
+    "resynthesis of recorded whisper (HuBERT units to HiFi-GAN), same group"
+   ],
+   [
+    "not in wiki: StethoSpeech, Shah et al., IMWUT 8(3), doi:10.1145/3678515 (target ref. [14])",
+    "2024-08",
+    "TTS with NAM-text forced-alignment durations, same group"
+   ],
+   [
+    "arxiv-2408.14797",
+    "2024-08",
+    "unpaired (MaskCycleGAN)"
+   ],
+   [
+    "isca-gusev24_interspeech",
+    "2024-09",
+    "any-to-any conversion to a reference voice"
+   ],
+   [
+    "doi-10.21203-rs.3.rs-5443479-v1",
+    "2024-12",
+    "parallel time-aligned NAM, whisper and normal speech"
+   ]
+  ],
+  "later": [
+   [
+    "isca-shah25-nammultitask",
+    "isca-shah25_interspeech",
+    "2025-08",
+    "TTS from text without alignment, same group"
+   ],
+   [
+    "arxiv-2511.01056",
+    "2025-11",
+    "whisper"
+   ],
+   [
+    "arxiv-2603.04296",
+    "2026-03",
+    "synthetic whisper pairs"
+   ],
+   [
+    "arxiv-2603.08046",
+    "2026-03",
+    "pseudo-parallel"
+   ]
+  ],
+  "target_reference_list_check": "Target refs [12]-[14] checked: [12] Mspec-Net (prior, parallel DTW, counted), [13] and [14] same-group [concurrent].",
+  "same_group_earlier": {
+   "note": "The target builds on two earlier same-group papers, first public 2024-07 and 2024-08 (within six months, [concurrent] by date), cited as its refs [13] and [14] and reused as baselines; counted here as earlier designs.",
+   "pids": [
+    "arxiv-2407.18541",
+    "not in wiki: StethoSpeech, IMWUT 8(3), doi:10.1145/3678515"
+   ],
+   "earlier_unique_incl_same_group": 23,
+   "design_counts_incl_same_group": {
+    "parallel recorded target": 16,
+    "synthesized target (TTS or resynthesis), both same group": 2,
+    "unpaired": 2,
+    "no voiced target": 2,
+    "not stated": 1,
+    "video-derived target": 0
+   }
+  }
+ },
+ "usual_approach_at_target_time_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": {
+  "design": "recorded speech or whisper time-aligned with the NAM or whisper input (parallel)",
+  "n": 16,
+  "tier": "pattern match",
+  "population_unique": 21,
+  "pids": [
+   "isca-toda05_interspeech",
+   "isca-nakagiri06_interspeech",
+   "isca-tran08_interspeech",
+   "isca-shah18b-gannam",
+   "arxiv-2212.01775"
+  ],
+  "note": "dated at 2024-12 over the filtered population; classification from full-text snippets; synthesized targets 0 prior, 2 [concurrent] (same group)"
+ },
+ "state_of_the_art_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": {
+  "pid": "isca-shah25_interspeech",
+  "year": 2025,
+  "metric": "WER of converted speech on MultiNAM S01 (S02 40.10%), whisper-medium, 5% test split, trained on all StethoText and MultiNAM pairs plus synthetic pairs (83.52 h); targets from text-to-speech without alignment",
+  "value": 17.85,
+  "unit": "%",
+  "timing": "later"
+ }
 }

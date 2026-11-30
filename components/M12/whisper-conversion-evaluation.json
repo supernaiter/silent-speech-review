@@ -1028,6 +1028,27 @@
    "role": "target",
    "loc": "Table 2",
    "quote": "WESPER[wTIMIT(W)] 26.68 12.70 0.52"
+  },
+  {
+   "pid": "isca-toda05_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4.3.1",
+   "quote": "Ten Japanese listeners who have never listened to NAM participated in the test.",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  },
+  {
+   "pid": "isca-shah25_interspeech",
+   "role": "sota",
+   "loc": "Sec. 4; Table 4",
+   "quote": "Results are reported on a 5% test split for two primary speakers from each dataset.",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
+  },
+  {
+   "pid": "arxiv-2407.18541",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "we randomly allocate 13% of the data for the test set",
+   "used_by": "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset"
   }
  ],
  "state_of_the_art": {
@@ -1059,13 +1080,61 @@
   "read": 4,
   "read_prior": [
    "arxiv-2004.09347",
-   "arxiv-2111.01342"
+   "arxiv-2111.01342",
+   "arxiv-2407.18541",
+   "isca-toda05_interspeech"
   ],
   "unread": 71,
   "confirmed_unique": 0,
   "known_item_recall": null
  },
  "used_by": [
+  "advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset",
   "wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions"
- ]
+ ],
+ "known_item_recall_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": {
+  "seeds_in_wiki": 8,
+  "found": 5,
+  "recall": 0.62,
+  "missed": [
+   "isca-nakagiri06_interspeech",
+   "isca-tajiri15-namenha",
+   "isca-toda05_interspeech"
+  ]
+ },
+ "inclusion_rule_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": "Reused published table (same population as the M02 table; classified by evaluation measure: listener ratings, spectral distance, ASR error, listener transcription). Added for this review: dated counts over the filtered NAM/whisper converters prior to 2024-06, and whether the test split is stated.",
+ "dated_counts_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": {
+  "cutoff": "prior = first public before 2024-06 (target first public 2024-12, arXiv v1); [concurrent] = 2024-06 to 2025-06; [later] after",
+  "filter": "NAM or whisper input converted to audible speech audio; electrolaryngeal and other alaryngeal-voiced input, recognizers, analysis studies, normal-to-whisper synthesis, speaker verification, corpora and overviews excluded; versions and multiple reports merged; titles normalised and merged by real title",
+  "prior_unique": 21,
+  "measure_counts": {
+   "listener rating or transcription": 14,
+   "spectral distance (MCD)": 12,
+   "ASR WER/CER": 4,
+   "none stated": 3,
+   "ASR only": 1
+  },
+  "note": "pattern match over full text (reference list removed); a study counts under every measure; Mspec-Net counted as MCD only per arxiv-2407.18541 Sec. 5.1"
+ },
+ "usual_approach_at_target_time_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": {
+  "design": "listener rating or transcription of converted speech",
+  "n": 14,
+  "tier": "pattern match",
+  "population_unique": 21,
+  "pids": [
+   "isca-toda05_interspeech",
+   "isca-nakagiri06_interspeech",
+   "isca-shah18b-gannam",
+   "arxiv-2212.01775",
+   "arxiv-2303.01639"
+  ]
+ },
+ "state_of_the_art_advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset": {
+  "pid": "isca-shah25_interspeech",
+  "year": 2025,
+  "metric": "NAM-to-speech WER with stated 5% per-speaker test split, whisper-medium, and zero-shot unseen speakers (S11 27.72% WER, StethoText)",
+  "value": 27.72,
+  "unit": "%",
+  "timing": "later"
+ }
 }
