@@ -1362,6 +1362,27 @@
    "role": "sota",
    "loc": "Table 3; Table 4",
    "quote": "The proposed method achieves a marginally higher WER of 40.9%"
+  },
+  {
+   "pid": "isca-aryal15_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "mapped to the nonnative articulatory space via a Procrustes transform",
+   "by": "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
+  },
+  {
+   "pid": "isca-bocquelet15_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.2.1",
+   "quote": "a neural network (with 2 hidden layers of 50 leaky rectified units) was trained on the calibration data",
+   "by": "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
+  },
+  {
+   "pid": "isca-berry14_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "speaker-specific calibrations based on differences in the available physical working space within the oral cavity were necessary",
+   "by": "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
   }
  ],
  "known_item_recall": {
@@ -1402,13 +1423,67 @@
   "read_prior": [
    "doi-10.12700-aph.17.7.2020.7.6",
    "ecva-kim22-udp",
-   "isca-csapo20d-usmisalign"
+   "isca-csapo20d-usmisalign",
+   "isca-aryal15_interspeech",
+   "isca-berry14_interspeech",
+   "isca-bocquelet15_interspeech"
   ],
   "unread": 104,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
  },
  "used_by": [
-  "adaptation-of-tongue-ultrasound-based-silent-speech-interfaces-using-spatial-transformer-networks"
- ]
+  "adaptation-of-tongue-ultrasound-based-silent-speech-interfaces-using-spatial-transformer-networks",
+  "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
+ ],
+ "tally_at_target_time_real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces": {
+  "setting": "Setting (one definition for all slots): decoders that synthesize speech audio from measured point-tracking articulography (EMA or PMA/magnetic tracking); reviews, acoustic-to-articulatory inversion, talking heads, recognisers and model-only articulatory synthesizers excluded; versions merged by title. Prior = first public before 2016-05 (target first public 2016-11; [concurrent] 2016-05 to 2017-05).",
+  "basis": "full-text pattern (EMA|articulograph|PMA|permanent magnet) AND (articulatory-to-acoustic|speech synthesis|vocoder|audible speech) over every wiki paper with text first public up to 2017 (168 title-merged keys), then filtered by title and abstract to the setting",
+  "prior_population_unique": 16,
+  "prior_pids": [
+   "isca-kaburagi98_icslp",
+   "isca-engwall05_interspeech",
+   "isca-steiner09_interspeech",
+   "isca-felps10_interspeech",
+   "isca-hofe11-mvoca",
+   "isca-toutios12_interspeech",
+   "isca-toutios13_interspeech",
+   "isca-bocquelet14_interspeech (also doi-10.21437-interspeech.2014-449)",
+   "isca-berry14_interspeech",
+   "isca-tobing14_interspeech",
+   "isca-tobing15_interspeech",
+   "isca-aryal15_interspeech",
+   "doi-10.1016-j.csl.2015.02.003 (online 2015-03)",
+   "isca-bocquelet15_interspeech (also isca-bocquelet15-dnnsynth)",
+   "doi-10.5220-0005754100960105",
+   "doi-10.1016-j.csl.2016.02.002 (online 2016-03)"
+  ],
+  "concurrent": [
+   "isca-liu16g_interspeech (2016-09)"
+  ],
+  "excluded_examples": {
+   "isca-fukui10_interspeech": "mechanical talking robot",
+   "doi-10.3115-v1-w14-1906": "sentence classification with playback, not synthesis",
+   "isca-hofe13_interspeech": "recognition",
+   "doi-10.1016-j.csl.2015.09.008": "ultrasound, outside the point-tracking setting",
+   "Toda, Black and Tokuda 2008 (doi 10.1016/j.specom.2007.09.001)": "not in the wiki; cited by the target as [34]"
+  },
+  "calibration_before_synthesizer": {
+   "n": 3,
+   "of": 16,
+   "tier": "read",
+   "pids": [
+    "isca-berry14_interspeech (speaker-specific calibration of a speaker-independent transform, real time, vowels)",
+    "isca-aryal15_interspeech (cross-speaker Procrustes transforms from phone centroids, offline)",
+    "isca-bocquelet15_interspeech (cross-session neural-network mapping from 50 synchronously repeated sentences, real time, one speaker)"
+   ]
+  },
+  "linear_cross_speaker": 1,
+  "target_design": "least-squares linear map, frame by frame, from 40 silently shadowed sentences, new speakers and a new session",
+  "no_calibration_step": {
+   "n": 13,
+   "of": 16,
+   "design": "no calibration step before the synthesizer (speaker-dependent mapping)"
+  }
+ }
 }

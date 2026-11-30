@@ -1026,6 +1026,27 @@
    "role": "target",
    "loc": "Table I",
    "quote": "EMA2S L(1), L(2) ! 7.176 1.350 0.716 0.868"
+  },
+  {
+   "pid": "isca-aryal15_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "3 previous, 1 current, 3 future",
+   "by": "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.02.003",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "a DNN with 2 layers of 512 hidden units required only 267 ms for each second of speech",
+   "by": "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
+  },
+  {
+   "pid": "doi-10.1016-j.rlfa.2018.07.004",
+   "role": "sota",
+   "loc": "Results; Table 2",
+   "quote": "On average, around 75% intelligibility is obtained when considering all subjects in our study, but this value yields 92% for the subject M4.",
+   "by": "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
   }
  ],
  "known_item_recall": {
@@ -1062,13 +1083,87 @@
   },
   "read": 3,
   "read_prior": [
-   "isca-taguchi18_interspeech"
+   "isca-taguchi18_interspeech",
+   "doi-10.1016-j.csl.2015.02.003",
+   "isca-aryal15_interspeech"
   ],
   "unread": 76,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
  },
  "used_by": [
-  "ema2s-an-end-to-end-multimodal-articulatory-to-speech-system"
- ]
+  "ema2s-an-end-to-end-multimodal-articulatory-to-speech-system",
+  "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
+ ],
+ "tally_at_target_time_real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces": {
+  "setting": "Setting (one definition for all slots): decoders that synthesize speech audio from measured point-tracking articulography (EMA or PMA/magnetic tracking); reviews, acoustic-to-articulatory inversion, talking heads, recognisers and model-only articulatory synthesizers excluded; versions merged by title. Prior = first public before 2016-05 (target first public 2016-11; [concurrent] 2016-05 to 2017-05).",
+  "basis": "full-text pattern (EMA|articulograph|PMA|permanent magnet) AND (articulatory-to-acoustic|speech synthesis|vocoder|audible speech) over every wiki paper with text first public up to 2017 (168 title-merged keys), then filtered by title and abstract to the setting",
+  "prior_population_unique": 16,
+  "prior_pids": [
+   "isca-kaburagi98_icslp",
+   "isca-engwall05_interspeech",
+   "isca-steiner09_interspeech",
+   "isca-felps10_interspeech",
+   "isca-hofe11-mvoca",
+   "isca-toutios12_interspeech",
+   "isca-toutios13_interspeech",
+   "isca-bocquelet14_interspeech (also doi-10.21437-interspeech.2014-449)",
+   "isca-berry14_interspeech",
+   "isca-tobing14_interspeech",
+   "isca-tobing15_interspeech",
+   "isca-aryal15_interspeech",
+   "doi-10.1016-j.csl.2015.02.003 (online 2015-03)",
+   "isca-bocquelet15_interspeech (also isca-bocquelet15-dnnsynth)",
+   "doi-10.5220-0005754100960105",
+   "doi-10.1016-j.csl.2016.02.002 (online 2016-03)"
+  ],
+  "concurrent": [
+   "isca-liu16g_interspeech (2016-09)"
+  ],
+  "excluded_examples": {
+   "isca-fukui10_interspeech": "mechanical talking robot",
+   "doi-10.3115-v1-w14-1906": "sentence classification with playback, not synthesis",
+   "isca-hofe13_interspeech": "recognition",
+   "doi-10.1016-j.csl.2015.09.008": "ultrasound, outside the point-tracking setting",
+   "Toda, Black and Tokuda 2008 (doi 10.1016/j.specom.2007.09.001)": "not in the wiki; cited by the target as [34]"
+  },
+  "pattern_counts_prior": {
+   "mel_cepstral_or_parametric_vocoder": {
+    "n": 14,
+    "of": 16,
+    "tier": "pattern match"
+   },
+   "dnn_mapping": {
+    "n": 4,
+    "of": 16,
+    "tier": "pattern match",
+    "pids": [
+     "isca-bocquelet14_interspeech",
+     "isca-aryal15_interspeech",
+     "doi-10.1016-j.csl.2015.02.003",
+     "isca-bocquelet15_interspeech"
+    ]
+   },
+   "gmm_mention": {
+    "n": 8,
+    "of": 16,
+    "tier": "pattern match"
+   }
+  },
+  "usual_design_at_target_time": "statistical mapping (GMM, lookup or DNN) to mel-cepstral or other parametric vocoder features, offline; target matches it"
+ },
+ "state_of_the_art_real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces": {
+  "pid": "arxiv-2209.06337",
+  "year": 2022,
+  "metric": "listener open-transcription WER, EMA-to-speech, MNGU0 single English speaker, offline",
+  "value": 18.5,
+  "unit": "%",
+  "timing": "later",
+  "real_time_reference": {
+   "pid": "doi-10.1016-j.rlfa.2018.07.004",
+   "year": 2018,
+   "metric": "open transcription, about 75% words correct averaged over 6 speaker-dependent PMA systems (92% best), app delay below 50 ms",
+   "timing": "later"
+  }
+ }
 }
