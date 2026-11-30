@@ -688,6 +688,43 @@
    "role": "sota",
    "loc": "Abstract",
    "quote": "AESSI achieved 92.24% mean accuracy without test -day calibration."
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Our best session-independent recognition system, trained on 280 utterances of 7 different sessions, achieves an average 21.93% Word Error Rate (WER) on a testing vocabulary of 108 words."
+  },
+  {
+   "pid": "arxiv-2506.13835",
+   "role": "prior",
+   "loc": "Sec. 4.2; Fig. 3",
+   "quote": "dataset demonstrated reasonable zero-shot calibration"
+  },
+  {
+   "pid": "arxiv-2603.02847",
+   "role": "prior",
+   "timing": "concurrent",
+   "loc": "Abstract; Sec. I",
+   "quote": "In an inter-session setting, the system achieves average accuracies of 71.1±8.3% and 59.3±2.2% for vocalized and silent speech, respectively."
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "role": "sota",
+   "loc": "Results (NATO-motor task)",
+   "quote": "Across 19 sessions after freezing the classifier, we observed a mean classification accuracy of 96.8% (99% CI [94.5, 98.6])"
+  },
+  {
+   "pid": "pmc-8913675-sfcw-radar",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "accuracies of 99.17% and 88.87% for the speaker-dependent multi-session and inter-session accuracy, respectively"
+  },
+  {
+   "pid": "arxiv-2504.21214",
+   "role": "prior",
+   "loc": "Sec. 4.2.1",
+   "quote": "2 sessions from each participant were held out from the 16 sessions during the pretraining and finetuning stages"
   }
  ],
  "known_item_recall": {
@@ -723,13 +760,370 @@
   "read": 3,
   "read_prior": [
    "arxiv-2509.21964",
-   "doi-10.1109-asru.2005.1566521"
+   "doi-10.1109-asru.2005.1566521",
+   "arxiv-2506.13835",
+   "arxiv-2603.02847",
+   "doi-10.5220-0003169702950300"
   ],
   "unread": 41,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
  },
  "used_by": [
+  "aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat",
   "silentwear-an-ultra-low-power-wearable-system-for-emg-based-silent-speech-recognition"
- ]
+ ],
+ "filtered_population_aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat": {
+  "population_unique_prior": 26,
+  "online_prior": 9,
+  "offline_prior": 17,
+  "noninvasive_prior": 17,
+  "noninvasive_online_prior": 1,
+  "pooled_other_users_prior": 2,
+  "members": [
+   {
+    "pid": "doi-10.1109-asru.2005.1566521",
+    "first_public": "2005-11",
+    "signal": "surface EMG",
+    "mode": "offline",
+    "session_handling": "no new-session labels (normalization/adaptation compared)",
+    "pooled_other_users": false,
+    "basis": "session-independent training; repositioning drop reported"
+   },
+   {
+    "pid": "doi-10.5220-0003169702950300",
+    "first_public": "2011-01",
+    "signal": "surface EMG",
+    "mode": "offline",
+    "session_handling": "no new-session labels; supervised adaptation also reported",
+    "pooled_other_users": false,
+    "basis": "read: 21.93% WER on unseen sessions, 108 words"
+   },
+   {
+    "pid": "isca-wand14_interspeech",
+    "first_public": "2014-09",
+    "signal": "surface EMG",
+    "mode": "offline",
+    "session_handling": "unsupervised adaptation",
+    "pooled_other_users": false,
+    "basis": "title states unsupervised adaptation"
+   },
+   {
+    "pid": "isca-wand18_interspeech",
+    "first_public": "2018-09",
+    "signal": "surface EMG",
+    "mode": "offline",
+    "session_handling": "domain-adversarial training with unlabeled session data",
+    "pooled_other_users": false,
+    "basis": "title states session-independent domain-adversarial training"
+   },
+   {
+    "pid": "doi-10.12700-aph.17.7.2020.7.6",
+    "first_public": "2020",
+    "signal": "ultrasound",
+    "mode": "offline",
+    "session_handling": "cross-session without adaptation as benchmark; supervised adaptation",
+    "pooled_other_users": false,
+    "basis": "snippet: cross-session synthesis without adaptation as benchmark"
+   },
+   {
+    "pid": "arxiv-2506.13835",
+    "first_public": "2025-06",
+    "signal": "scalp EEG + EMG",
+    "mode": "offline",
+    "session_handling": "zero-shot on new-day patient data, then calibration",
+    "pooled_other_users": true,
+    "basis": "read: pooled multi-participant pretraining; zero-shot then calibration"
+   },
+   {
+    "pid": "arxiv-2509.21964",
+    "first_public": "2025-09",
+    "signal": "surface EMG",
+    "mode": "offline",
+    "session_handling": "no new-session labels (leave-one-session-out)",
+    "pooled_other_users": false,
+    "basis": "read: 54+-7% silent, 8 words, one volunteer"
+   },
+   {
+    "pid": "doi-10.64898-2026.02.19.26346583",
+    "first_public": "2026-02",
+    "signal": "intracortical",
+    "mode": "offline",
+    "session_handling": "fixed reference-session classifier applied to other sessions",
+    "pooled_other_users": false,
+    "basis": "snippet; online use fine-tunes on session data"
+   },
+   {
+    "pid": "doi-10.1056-nejmoa2027540",
+    "first_public": "2021-07",
+    "signal": "ECoG",
+    "mode": "online",
+    "session_handling": "models trained on earlier data, no daily recalibration",
+    "pooled_other_users": false,
+    "basis": "snippet"
+   },
+   {
+    "pid": "doi-10.1038-s41586-023-06443-4",
+    "first_public": "2023-08",
+    "signal": "ECoG",
+    "mode": "online",
+    "session_handling": "classifier frozen at day 40",
+    "pooled_other_users": false,
+    "basis": "read: 96.8% over 19 later sessions"
+   },
+   {
+    "pid": "doi-10.1002-advs.202304853",
+    "first_public": "2023-10",
+    "signal": "ECoG",
+    "mode": "online",
+    "session_handling": "fixed decoder, no retraining or recalibration for 3 months",
+    "pooled_other_users": false,
+    "basis": "read: 90.59% median, 6 commands, 35 sessions"
+   },
+   {
+    "pid": "arxiv-2311.03611",
+    "first_public": "2023-11",
+    "signal": "intracortical (handwriting brain-to-text)",
+    "mode": "online",
+    "session_handling": "no-recalibration blocks and unsupervised recalibration",
+    "pooled_other_users": false,
+    "basis": "snippet"
+   },
+   {
+    "pid": "doi-10.1038-s41598-024-60277-2",
+    "first_public": "2024-04",
+    "signal": "ECoG",
+    "mode": "online",
+    "session_handling": "training data from 5.5 months before testing",
+    "pooled_other_users": false,
+    "basis": "snippet"
+   },
+   {
+    "pid": "doi-10.1038-s41551-024-01207-5",
+    "first_public": "2024-05",
+    "signal": "ECoG",
+    "mode": "online",
+    "session_handling": "models used without recalibration for phrase decoding",
+    "pooled_other_users": false,
+    "basis": "snippet"
+   },
+   {
+    "pid": "doi-10.1056-nejmoa2314132",
+    "first_public": "2024-08",
+    "signal": "intracortical",
+    "mode": "online",
+    "session_handling": "decoder from previous days used at the start of a new session",
+    "pooled_other_users": false,
+    "basis": "snippet"
+   },
+   {
+    "pid": "doi-10.1101-2025.04.24.25326368",
+    "first_public": "2025-04",
+    "signal": "ECoG",
+    "mode": "online",
+    "session_handling": "no day-of recalibration during online evaluations",
+    "pooled_other_users": false,
+    "basis": "snippet"
+   },
+   {
+    "pid": "doi-10.1145-3491102.3502015",
+    "first_public": "2022-04",
+    "signal": "electropalatography (intraoral)",
+    "mode": "online",
+    "session_handling": "live text entry with training collected over days or months before",
+    "pooled_other_users": false,
+    "basis": "read: 7 participants, 87% live accuracy; added from the target's reference list"
+   },
+   {
+    "pid": "isca-raugas10",
+    "first_public": "2010-09",
+    "signal": "surface EMG",
+    "mode": "offline",
+    "session_handling": "session-independent models scored on unseen sessions",
+    "pooled_other_users": false,
+    "basis": "text: session-dependent and session-independent scenarios"
+   },
+   {
+    "pid": "outside-ledger:diener2018-session-independent-array-emg2speech",
+    "first_public": "2018",
+    "signal": "surface EMG array",
+    "mode": "offline",
+    "session_handling": "EMG-to-speech scored on unseen sessions",
+    "pooled_other_users": false,
+    "basis": "described in doi-10.26092-elib.5498 and isca-botelho20_interspeech (cited as [9]); not in the wiki"
+   },
+   {
+    "pid": "pmc-8781659-fmcw-radar",
+    "first_public": "2022-01",
+    "signal": "FMCW radar",
+    "mode": "offline",
+    "session_handling": "trained on session 1, tested on session 2 (about three months later)",
+    "pooled_other_users": false,
+    "basis": "text: session 1 for training, session 2 for testing"
+   },
+   {
+    "pid": "pmc-8913675-sfcw-radar",
+    "first_public": "2022-03",
+    "signal": "SFCW radar",
+    "mode": "offline",
+    "session_handling": "inter-session test, antennas reattached",
+    "pooled_other_users": false,
+    "basis": "read: 88.87% inter-session, 50 words, two speakers"
+   },
+   {
+    "pid": "isca-aminidigehsara22_interspeech",
+    "first_public": "2022-09",
+    "signal": "radar headset",
+    "mode": "offline",
+    "session_handling": "one session held out, antennas dismounted and remounted",
+    "pooled_other_users": false,
+    "basis": "text: single session left as hold-out test set"
+   },
+   {
+    "pid": "outside-ledger:gaddy2022-thesis (target ref [10])",
+    "first_public": "2022-05",
+    "signal": "surface EMG",
+    "mode": "offline",
+    "session_handling": "four entire held-out sessions, each recorded on a different day; real-time prototype only qualitative",
+    "pooled_other_users": false,
+    "basis": "thesis Sec. 4.3.3-4.3.4 (EECS-2022-68); named by the target"
+   },
+   {
+    "pid": "doi-10.3390-app13137746",
+    "first_public": "2023-06",
+    "signal": "surface EMG",
+    "mode": "offline",
+    "session_handling": "tested with data from a different session; inter-speaker training also compared",
+    "pooled_other_users": false,
+    "basis": "text: accuracy drops when tested on a different session"
+   },
+   {
+    "pid": "arxiv-2504.21214",
+    "first_public": "2025-04",
+    "signal": "scalp EEG",
+    "mode": "offline",
+    "session_handling": "two of 16 sessions per participant held out; unlabeled pretraining pooled over 12 participants",
+    "pooled_other_users": true,
+    "basis": "read: Sec. 4.2.1, 105 h unlabeled pretraining, cross-session test"
+   },
+   {
+    "pid": "arxiv-2509.26409",
+    "first_public": "2025-09",
+    "signal": "IR-UWB radar (contactless)",
+    "mode": "offline",
+    "session_handling": "leave-one-session-out over 20 sessions",
+    "pooled_other_users": false,
+    "basis": "text: leave-one-session-out cross-validation"
+   }
+  ],
+  "concurrent_excluded": [
+   {
+    "pid": "arxiv-2603.02847",
+    "first_public": "2026-03",
+    "signal": "surface EMG",
+    "mode": "offline",
+    "session_handling": "inter-session test; incremental fine-tuning on new-day data"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ae54d0",
+    "first_public": "2026-03",
+    "signal": "around-ear EEG/EMG",
+    "mode": "online",
+    "session_handling": "test-day calibration runs before online use"
+   },
+   {
+    "pid": "pmc-13006734-cvos-ssi",
+    "first_public": "2026-03",
+    "signal": "strain (optical)",
+    "mode": "online",
+    "session_handling": "attachment-state compensation, reattachment test"
+   },
+   {
+    "pid": "doi-10.1016-j.celrep.2026.117162",
+    "first_public": "2026",
+    "signal": "intracortical",
+    "mode": "offline",
+    "session_handling": "RNN from day 46 evaluated on later days without retraining"
+   }
+  ],
+  "outside_ledger_named_by_target": [
+   {
+    "ref": "Gaddy 2022 thesis (target ref [10])",
+    "decision": "included (offline, four held-out sessions on different days)"
+   }
+  ],
+  "rule": "One filtered decoder population for M03 and M12: speech-production decoders (any signal) with a test on a session not used for training and a result that uses no labeled data from that session; reviews, non-speech BCIs, perception studies, datasets, same-session or random splits and test-day calibration removed; versions merged by title; dated by first public month; works within six months of 2026-09 are concurrent.",
+  "unresolved": [
+   {
+    "ref": "MindSpeak, ACM MM 2025 demo (target ref [37]), doi 10.1145/3746027.3754486",
+    "first_public": "2025-10",
+    "signal": "scalp EEG",
+    "status": "not openly available; the target describes a date-separated holdout plus a real-time prototype, without a scored live later-day test; not counted"
+   }
+  ],
+  "excluded_versions_or_duplicates": [
+   {
+    "pid": "doi-10.14232-phd.11818",
+    "reason": "thesis report of the ultrasound session experiment already counted (doi-10.12700-aph.17.7.2020.7.6)"
+   }
+  ]
+ },
+ "usual_approach_at_target_time_aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat": {
+  "design": "per-user model trained on the user's own earlier sessions, scored on a later session with no labels from it",
+  "n": 24,
+  "tier": "pattern match",
+  "population_unique": 26,
+  "note": "Filtered population of 26 prior decoders (all signals): 24 train on one user's own data; 2 pool other participants (Inoue et al. 2025, zero-shot on new-day data, then calibration; Zhou et al. 2025, unlabeled EEG pretraining over 12 participants). Published all-years pattern counts above include the target and are mention counts."
+ },
+ "state_of_the_art_aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat": {
+  "pid": "doi-10.1038-s41586-023-06443-4",
+  "year": 2023,
+  "metric": "accuracy on later sessions with no labels from them (classifier frozen at day 40), 26 NATO code words plus hand-motor targets, ECoG, one participant; best non-invasive prior: pmc-8913675-sfcw-radar, 88.87% inter-session, 50 words, two speakers, offline",
+  "value": 96.8,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "candidate_decisions_aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat": {
+  "arxiv-2509.04507": "excluded: random test split, no held-out session",
+  "arxiv-2509.21964": "included (offline, leave-one-session-out)",
+  "arxiv-2602.01879": "excluded: no held-out session test",
+  "arxiv-2603.02847": "concurrent (2026-03)",
+  "arxiv-2606.01264": "excluded: dataset; concurrent",
+  "arxiv-2609.21436": "target",
+  "arxiv-2609.36687-myocodec": "excluded: concurrent codec, not a speech decoder",
+  "doi-10.1016-j.specom.2009.08.002": "excluded: review",
+  "doi-10.1016-j.specom.2010.01.001": "excluded: session-dependent evaluation",
+  "doi-10.1038-s41467-022-33457-9": "version of pmc-9530138-straintssi; excluded: no later-session test",
+  "doi-10.1038-s41597-022-01147-2": "excluded: dataset",
+  "doi-10.1038-s44460-025-00010-2": "excluded: review",
+  "doi-10.1109-access.2020.3026579": "excluded: review",
+  "doi-10.1109-access.2024.3356597": "excluded: multi-day collection without a held-out-session result",
+  "doi-10.1109-asru.2005.1566521": "included (offline)",
+  "doi-10.1109-icassp.2006.1660093": "excluded: single-session data",
+  "doi-10.1109-taslp-2017-2738568": "excluded: session-dependent evaluation",
+  "doi-10.1186-1475-925x-10-31": "excluded: survey",
+  "doi-10.22214-ijraset.2026.82364": "concurrent (2026-07)",
+  "doi-10.3390-app13137746": "included (offline, different-session test)",
+  "doi-10.5220-0001549601550162": "excluded: electrodes not removed between sessions",
+  "doi-10.5220-0003169702950300": "included (offline)",
+  "doi-10.5220-0003786100910100": "excluded: single-session evaluation",
+  "isca-aminidigehsara22_interspeech": "included (offline, remounted hold-out session)",
+  "isca-botelho20_interspeech": "excluded: speech-to-EMG, not a speech decoder",
+  "isca-fang12_eog": "excluded: eye-movement input, not speech production",
+  "isca-jou06_interspeech": "excluded: single-session data",
+  "isca-raugas10": "included (offline, session-independent)",
+  "isca-salomons23_interspeech": "excluded: no held-out session test",
+  "isca-simada90_icslp": "excluded: physiology, no decoder",
+  "isca-wand14_interspeech": "included (offline)",
+  "isca-wand18_interspeech": "included (offline)",
+  "pmc-11842755-bcilearning": "excluded: classifier recalibrated on each test day",
+  "pmc-13006734-cvos-ssi": "concurrent (2026-03)",
+  "pmc-4466523-emgnasal": "excluded: no held-out session test",
+  "pmc-8569408-semgchannels": "excluded: SSVEP, non-speech BCI",
+  "pmc-8781659-fmcw-radar": "included (offline, session 2 test)",
+  "pmc-8791746-persianwords": "excluded: Monte-Carlo cross-validation mixing sessions",
+  "pmc-8913675-sfcw-radar": "included (offline, inter-session)",
+  "pmc-9530138-straintssi": "excluded: no later-session test",
+  "zenodo-22441724-leakctrl": "excluded: concurrent (2026)"
+ }
 }

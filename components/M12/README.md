@@ -252,6 +252,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural decoding or neural-response prediction studies that test significance against an empirical null built by shuffling or permuting the data (labels, trials, time, channels) rather than only against a theoretical chance level. Boundary: studies that report only theoretical chance are excluded; a null that is mentioned but not described still counts; versions of one study count once.
 - Used in: [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../../reviews/a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/), [Brain-to-text: decoding spoken phrases from phone representations in the brain](../../reviews/brain-to-text-decoding-spoken-phrases-from-phone-representations-in-the-brain/), [Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes](../../reviews/mechanistic-interpretability-of-brain-to-speech-models-across-speech-modes/), [Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech](../../reviews/relating-the-neural-representations-of-vocalized-mimed-and-imagined-speech/), [Semantic reconstruction of continuous language from non-invasive brain recordings](../../reviews/semantic-reconstruction-of-continuous-language-from-non-invasive-brain-recordings/), [Transfer Learning from ImageNet for MEG-Based Decoding of Imagined Speech](../../reviews/transfer-learning-from-imagenet-for-meg-based-decoding-of-imagined-speech/), [Zero-Shot Imagined Speech Decoding via Imagined-to-Listened MEG Mapping](../../reviews/zero-shot-imagined-speech-decoding-via-imagined-to-listened-meg-mapping/)
 
+## online-later-day-test-without-test-day-data
+
+- Table: [`online-later-day-test-without-test-day-data.csv`](online-later-day-test-without-test-day-data.csv) (6960 slot-filled, 56 pattern match, usual design in 16, 6 read in full)
+- Inclusion rule: Speech or language decoders (any signal, invasive or not) that evaluate on a session or day later than all training data with no labeled data from the test day, classified by whether that evaluation is online (live, per-trial feedback) or offline. Boundary: reviews, non-speech BCIs (cursor, motor, P300 or SSVEP spellers), datasets without a decoder, same-session tests and studies that only call for such tests are excluded; versions count once; works first public within six months of 2026-09 are concurrent, not prior.
+- Used in: [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../../reviews/aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication |  |  |
+| AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration | 2026 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| doi-10.1038-s41551-024-01207-5 | 2024 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2024 |  |
+| doi-10.1101-2025.04.24.25326368 |  |  |
+| Restoring brain-to-text communication in a person with dysarthria from pontine stroke using an intracortical brain-computer interface | 2026 |  |
+| SilentSpeller: Towards mobile, hands-free, silent speech text entry using electropalatography | 2022 |  |
+
 ## radar-ssr-speaker-split
 
 - Table: [`radar-ssr-speaker-split.csv`](radar-ssr-speaker-split.csv) (6960 slot-filled, 32 pattern match, usual design in 22, 3 read in full)
