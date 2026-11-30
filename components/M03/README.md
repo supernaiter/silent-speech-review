@@ -103,6 +103,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: EEG imagined, inner or covert speech decoders or detectors whose ledger records cross-subject training, held-out-subject testing, transfer learning, fine-tuning or calibration; classified by full-text pattern into fine-tuning or calibration on the target subject, zero-shot held-out-subject testing, per-subject-only training, domain adaptation and subject-cyclic training schedules. Boundary: reviews and datasets without a decoder are counted by the ledger pattern but carry no design; every named design counts (upper bound); versions of one study count once.
 - Used in: [Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration](../../reviews/subject-independent-imagined-speech-detection-via-cross-subject-generalization-and-calibration/)
 
+## intracranial-closed-loop-decoder-recalibration
+
+- Table: [`intracranial-closed-loop-decoder-recalibration.csv`](intracranial-closed-loop-decoder-recalibration.csv) (1526 slot-filled, 223 pattern match, usual design in 5, 2 read in full)
+- Inclusion rule: Setting above (closed-loop intracranial speech decoders); classified by calibration regime across days: decoder trained or refit in the session or on the day of use; trained on data accumulated over weeks or months and refit; or one frozen decoder (and frozen normalization) used online for a month or more. Boundary: offline stability analyses are noted but do not count as online use; non-speech BCIs (cursor, click) are named from the target's own citations, not counted.
+- Used in: [Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months](../../reviews/stable-decoding-from-a-speech-bci-enables-control-for-an-individual-with-als/)
+
 ## length-curriculum
 
 - Table: [`length-curriculum.csv`](length-curriculum.csv) (18 confirmed, 71 candidates read, 5 unread)

@@ -264,6 +264,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as M08 rtmri-decoder-output (88 unique ledger studies whose ledger text names rtMRI, real-time or dynamic MRI, MRI-TIMIT, USC-TIMIT or the Vocal Tract Morphology MRI database). The design compared is the test protocol of studies that train a decoder or classifier on vocal-tract MRI: held-out (unseen) test speakers, sentence-disjoint test material, and repeated splits, folds or seeds. Boundary: a study counts under every protocol its full text names (upper bound, related-work mentions included); analysis-only studies without a trained model fall outside the comparison even when matched.
 - Used in: [Silent Speech and Emotion Recognition from Vocal Tract Shape Dynamics in Real-Time MRI](../../reviews/silent-speech-and-emotion-recognition-from-vocal-tract-shape-dynamics-in-real-time-mri/)
 
+## self-paced-speech-bci-detection-errors
+
+- Table: [`self-paced-speech-bci-detection-errors.csv`](self-paced-speech-bci-detection-errors.csv) (6960 slot-filled, 223 pattern match, usual design in 7, 3 read in full)
+- Inclusion rule: Setting above; classified by what the evaluation reports for a detect-then-decode loop: a chance level, and a false-detection (false-positive) rate for attempts the user did not make. Boundary: full-text pattern counts with the reference list removed, read where they decide; a study counts under every design it names.
+- Used in: [Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months](../../reviews/stable-decoding-from-a-speech-bci-enables-control-for-an-individual-with-als/)
+
 ## silent-emg-voicing-benchmark
 
 - Table: [`silent-emg-voicing-benchmark.csv`](silent-emg-voicing-benchmark.csv) (6960 slot-filled, 16 pattern match, usual design in 9, 4 read in full)
