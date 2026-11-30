@@ -1620,7 +1620,10 @@
   "read_prior": [
    "arxiv-2111.01457",
    "doi-10.1038-s41586-019-1119-1",
-   "isca-taguchi18_interspeech"
+   "isca-taguchi18_interspeech",
+   "doi-10.1016-j.csl.2015.09.008",
+   "isca-aryal15_interspeech",
+   "isca-bocquelet15_interspeech"
   ],
   "unread": 0,
   "confirmed_unique": 29,
@@ -1636,6 +1639,7 @@
   "emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals",
   "generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co",
   "online-speech-synthesis-using-a-chronically-implanted-brain-computer-interface-in-an-individual-with",
+  "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces",
   "sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language",
   "speech-synthesis-from-neural-decoding-of-spoken-sentences",
   "ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder"
@@ -1874,6 +1878,20 @@
    "loc": "Sec. 4.1.3.2",
    "quote": "accuracy of 60.4%, compared to 54% for the HMM+dyn approach",
    "by": "emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals"
+  },
+  {
+   "pid": "isca-bocquelet15_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3.4; Table 2",
+   "quote": "The subjects correctly identified 56.8% of the phones",
+   "by": "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
+  },
+  {
+   "pid": "isca-aryal15_interspeech",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "(N=15) to transcribe 46 test utterances",
+   "by": "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
   }
  ],
  "state_of_the_art": {
@@ -2459,5 +2477,57 @@
    "year": 2024,
    "tier": "ledger only"
   }
- ]
+ ],
+ "tally_at_target_time_real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces": {
+  "setting": "Setting (one definition for all slots): decoders that synthesize speech audio from measured point-tracking articulography (EMA or PMA/magnetic tracking); reviews, acoustic-to-articulatory inversion, talking heads, recognisers and model-only articulatory synthesizers excluded; versions merged by title. Prior = first public before 2016-05 (target first public 2016-11; [concurrent] 2016-05 to 2017-05).",
+  "basis": "full-text pattern (EMA|articulograph|PMA|permanent magnet) AND (articulatory-to-acoustic|speech synthesis|vocoder|audible speech) over every wiki paper with text first public up to 2017 (168 title-merged keys), then filtered by title and abstract to the setting",
+  "prior_population_unique": 16,
+  "prior_pids": [
+   "isca-kaburagi98_icslp",
+   "isca-engwall05_interspeech",
+   "isca-steiner09_interspeech",
+   "isca-felps10_interspeech",
+   "isca-hofe11-mvoca",
+   "isca-toutios12_interspeech",
+   "isca-toutios13_interspeech",
+   "isca-bocquelet14_interspeech (also doi-10.21437-interspeech.2014-449)",
+   "isca-berry14_interspeech",
+   "isca-tobing14_interspeech",
+   "isca-tobing15_interspeech",
+   "isca-aryal15_interspeech",
+   "doi-10.1016-j.csl.2015.02.003 (online 2015-03)",
+   "isca-bocquelet15_interspeech (also isca-bocquelet15-dnnsynth)",
+   "doi-10.5220-0005754100960105",
+   "doi-10.1016-j.csl.2016.02.002 (online 2016-03)"
+  ],
+  "concurrent": [
+   "isca-liu16g_interspeech (2016-09)"
+  ],
+  "excluded_examples": {
+   "isca-fukui10_interspeech": "mechanical talking robot",
+   "doi-10.3115-v1-w14-1906": "sentence classification with playback, not synthesis",
+   "isca-hofe13_interspeech": "recognition",
+   "doi-10.1016-j.csl.2015.09.008": "ultrasound, outside the point-tracking setting",
+   "Toda, Black and Tokuda 2008 (doi 10.1016/j.specom.2007.09.001)": "not in the wiki; cited by the target as [34]"
+  },
+  "pattern_counts_prior": {
+   "listener_test": {
+    "n": 10,
+    "of": 16
+   },
+   "vcv_or_cv_items": {
+    "n": 6,
+    "of": 16
+   },
+   "listener_transcription_mention": {
+    "n": 7,
+    "of": 16
+   },
+   "forced_choice_identification": {
+    "n": 4,
+    "of": 16
+   }
+  },
+  "tier": "pattern match (upper bounds)"
+ }
 }

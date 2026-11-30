@@ -1,0 +1,25 @@
+# Triage of the evaluation
+
+Applied 12, rejected 0, unverified 0. No verdict changed: M03, M06 and M12 stay standard.
+
+| # | applied/rejected/unverified | Evidence | Where applied |
+|---|---|---|---|
+| 1 | applied | The causal table's 29 prior keys include a review (doi-10.1586-erd.10.34), talking heads, visualisation, inversion and duplicate Guenther reports, so 29 is not a decoder-only denominator. | M06 body: "3 of 29 prior keys" removed; closed loops are now listed across signals plus "2 of 16 in the setting". Appendix causal line: 29 is labelled as not a decoder denominator. Causal audit `tally_at_target_time_<slug>.note` updated. extra.json design_counts. |
+| 2 | applied | The target's reference list has Cler et al. 2014 [62] ("Surface electromyographic control of speech synthesis", notes t46) and Kello and Plaut 2004 [32] (notes t47); neither is in the wiki. | Appendix "Cited by the target and outside the wiki" now names both, described through the target's citation only. M06 body names sEMG control among prior closed loops. extra.json toda2008 field. |
+| 3 | applied | Bocquelet et al. 2014 (isca-bocquelet14_interspeech): a DNN EMA-to-mel-cepstra/MLSA mapping that is more robust to EMA noise (b14a), and an offline forced-choice vowel/VCV test (b14b, Sec. 3). The target's Discussion cites it as [35] ("This confirms our previous results", t36). Crossref DOI 10.21437/Interspeech.2014-449. | refs.json: bocquelet2014robust added. M06 body: "The DNN map and its noise robustness come from the group's 2014 paper". M12 usual approach cites the 2014 and 2015 papers. Appendix causal line: read in full. Causal audit read_fulltext and deciding_priors_read. verdict.json position. |
+| 4 | applied | The pilot recalibrated one speaker across sessions; "the calibration was made on modal speech" (pilot Sec. 3.4, b15k); the pilot reports no 40/10 split. The target calibrates new speakers from silent repetition (t8, t10). | M03 usual approach and the following sentence rewritten. Verdict sentence 2 reads "ran this DNN-MLSA loop for one speaker across sessions". M03 slot note: "Calibration set as in the 2015 pilot, applied across speakers". verdict.json short and position. |
+| 5 | applied | The offline scores used FixedPitch with all 27 parameters (t45), with 10- and 16-way choices (vowel chance 10%, t44); the closed loop used 14 parameters and 7-way choices (chance 14%, t19). | Verdict sentence 3: "from a 27-parameter synthesizer and larger response sets". Claims bullet on the drop: "14 against 27 parameters and smaller response sets". |
+| 6 | applied | Gonzalez and Green 2018: subjects read aloud (gz4); 75% is listener transcription (s3); the paper does not say the scored samples came from the app (Results checked). | M06 state of the art: the delay below 50 ms is separated from the 75%, which is described as transcription of overt read speech, not stated to come from the app. |
+| 7 | applied | Methods: three repetitions, about 10 minutes of free control between them (t30). Discussion: about 20 minutes "between the two productions of test items" (t30b). The conflict is two productions against three repetitions. | Claims bullet rewritten: "§Methods has three repetitions and §Discussion "two productions"". |
+| 8 | applied | The pilot had ten listeners (b15i, "Ten subjects participated to an intelligibility test"). | M12 usual approach: "As in the group's 2014 and 2015 papers, listeners, here 12, pick ...". |
+| 9 | applied | The Discussion states the hypothesis "will need to be tested in future BCI experiment" (t35). | Verdict final sentence opens "As the authors concede (§Discussion)". |
+| 10 | applied | M06: the closed loop (pilot), DNN-MLSA (2014, 2015) and multi-speaker real-time EMA control (Berry) are all precedented. M03: the usual design is no calibration (13 of 16); "standard" rests on the three calibrating precedents. | M06 body: "scope, not a new protocol, so not ahead". M03 body: "Verdict: standard, on these precedents rather than the usual no-calibration design." |
+| 11 | applied | Full sentence in the target's Discussion (t31). | Appendix: the priority claim is quoted in full, with the prior closed loops it must be read against. The M06 body points to it ("quoted in the Appendix"); the body limit did not allow the full quote there. |
+| 12 | applied | Yeo et al. 2024: the proposed method's 40.9% is "marginally higher" than full fine-tuning at 39.6% (s6, s6b); adaptation uses 1 to 45 minutes (s6c). | M03 state of the art: "40.9% WER for the proposed adaptation (up to 45 minutes per speaker) from 47.3% unadapted, 39.6% with full fine-tuning". |
+
+Outside the review: the wiki DOI for isca-aryal15_interspeech (2015-315) is wrong. The review already uses 2015-145, and extra.json bibliography records this. The wiki is not changed.
+
+Gates after triage:
+- check_review: 0 FAIL, 1 WARN (read budget, 22 against 8); body 6,998 characters.
+- verify_quotes: 88 found, 0 missing, 5 unchecked.
+- audit_tally: 4 audits, no FAIL or WARN, known-item recall 1.0 each.
