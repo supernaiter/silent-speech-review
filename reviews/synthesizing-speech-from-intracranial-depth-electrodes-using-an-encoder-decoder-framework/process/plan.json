@@ -1,0 +1,46 @@
+{
+ "target": "arxiv-2111.01457",
+ "target_versions": [
+  "arxiv-2111.01457"
+ ],
+ "first_public": "2021-11",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Overt reading of 100 Dutch sentences with paired audio (same group sEEG paradigm, Angrick 2021)",
+  "M02": "80-bin mel spectrogram of paired audio, Tacotron-2 recipe",
+  "M03": "Per-participant training, fixed split, five random initializations; learning rate tuned on P3",
+  "M04": "Overt reading, offline",
+  "M05": "sEEG depth electrodes, high-gamma 70-170 Hz (same group, Angrick 2021)",
+  "M07": "None: direct spectrogram regression",
+  "M08": "Pretrained WaveGlow, unmodified",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Simultaneously recorded audio",
+  "M13": "Offline; authors concede not real time"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "neural-speech-synthesis-decoder",
+   "reuse": "components/M06/neural-speech-synthesis-decoder.json",
+   "inclusion_rule": "Published screened population (acoustic reconstruction from neural recordings during speech production) recut at the target date (prior before 2021-05), classified by the neural-to-acoustic mapping: frame-wise with fixed context, recurrent sequence regression, unit selection or pattern matching, attention encoder-decoder. Novelty of the attention decoder checked across all non-acoustic input signals with a whole-wiki full-text pattern.",
+   "pattern": "published",
+   "design_field": "designs checked in text for the 10 prior studies",
+   "metric": "spectrogram Pearson correlation, same participants and protocol"
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-speech-synthesis-null-reference",
+   "reuse": "components/M12/neural-speech-synthesis-null-reference.json",
+   "inclusion_rule": "Same recut population; design compared: spectrogram-level metric scored against a decoder-level null (time-swap, shuffle, random units, non-speech data); listener tests counted separately.",
+   "pattern": "published",
+   "design_field": "designs checked in text",
+   "metric": "null-referenced correlation, identification accuracy"
+  }
+ ]
+}

@@ -2685,6 +2685,42 @@
    "role": "prior",
    "loc": "Sec. III-A",
    "quote": "The average accuracy of imagined speech was 35.07% for 13 classes, including 9 subjects’ performances."
+  },
+  {
+   "pid": "doi-10.1101-478644",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "To reconstruct a spectrogram based on broken alignment, we performed additional network training in a 5-fold cross validation with the randomized dataset.",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "role": "prior",
+   "loc": "Results, open-loop",
+   "quote": "We repeated this procedure 100 times and compared the distribution of correlation coefficients with those from the real data",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "we shuffled the order of the electrodes that were fed into the decoder",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "role": "sota",
+   "loc": "Results",
+   "quote": "Word classification accuracy was highly significant (reaching accuracy of 92%–100%, chance level of 8%) across all subjects and models.",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
+  },
+  {
+   "pid": "doi-10.1038-s41597-022-01542-9",
+   "role": "prior",
+   "loc": "Technical validation",
+   "quote": "it can be seen that the results are mostly driven by the accurate reconstruction of speech versus silence",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework",
+   "timing": "concurrent"
   }
  ],
  "prior_screen": {
@@ -2789,6 +2825,204 @@
   "known_item_recall": null
  },
  "used_by": [
+  "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech"
- ]
+ ],
+ "prior_time_tally_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "cutoff": "prior = first public before 2021-05 (target arXiv v1 2021-11); [concurrent] 2021-05 to 2022-05; later after 2022-05",
+  "population": "published screened population of this table (acoustic reconstruction from neural recordings during speech production, perception/text-only/classify-then-play/reviews excluded, versions once), recut at the target date; isca-angrick20_interspeech added (intracranial logMel estimation, same group, missed by the ledger pattern because its production field is empty); doi-10.1038-s41597-022-01542-9 merged into doi-10.1101-2022.04.05.487183; doi-10.1109-embc48229.2022.9871301 is later (2022-07); arxiv-2004.04731 (Krishna 2020) included as in the M06 topic",
+  "prior_unique": 11,
+  "intracranial_prior_unique": 8,
+  "concurrent_unique": 3,
+  "later_or_unresolved": "not screened",
+  "prior": {
+   "doi-10.1371-journal.pone.0008218": {
+    "first_public": "2009-12",
+    "signal": "intracortical",
+    "mode": "attempted",
+    "mapping": "frame-wise: Kalman filter to formants"
+   },
+   "doi-10.3389-fneng.2014.00014": {
+    "first_public": "2014-05",
+    "signal": "ECoG",
+    "mode": "overt and covert",
+    "mapping": "frame-wise: linear regression to spectrotemporal features"
+   },
+   "doi-10.1101-478644": {
+    "first_public": "2018-11",
+    "signal": "ECoG",
+    "mode": "overt",
+    "mapping": "frame-wise: 3D DenseNet over 9 stacked 50 ms frames"
+   },
+   "doi-10.1038-s41586-019-1119-1": {
+    "first_public": "2018-11",
+    "signal": "ECoG",
+    "mode": "overt and mimed",
+    "mapping": "recurrent: stacked bLSTM (direct and via articulatory features)"
+   },
+   "arxiv-1908.05743-eegasr": {
+    "first_public": "2019-08",
+    "signal": "scalp EEG",
+    "mode": "reading aloud",
+    "mapping": "recurrent: LSTM regression of speech spectrum (and GAN)"
+   },
+   "doi-10.3389-fnins.2019.01267": {
+    "first_public": "2019-11",
+    "signal": "ECoG",
+    "mode": "overt",
+    "mapping": "unit selection by cosine similarity"
+   },
+   "isca-clayton20_interspeech": {
+    "first_public": "2020-10",
+    "signal": "scalp EEG",
+    "mode": "spoken, heard, imagined",
+    "mapping": "frame-wise: dense network regression of vocoder features"
+   },
+   "isca-angrick20_interspeech": {
+    "first_public": "2020-10",
+    "signal": "ECoG and depth electrodes",
+    "mode": "overt",
+    "mapping": "frame-wise: LDA on quantized logMel intervals"
+   },
+   "doi-10.1088-1741-2552-abbfef": {
+    "first_public": "2020-11 (synthesis added in the journal version; bioRxiv 2020-07 without it)",
+    "signal": "intracortical",
+    "mode": "overt",
+    "mapping": "unit selection (Brain-to-Speech pattern matching)"
+   },
+   "doi-10.1038-s42003-021-02578-0": {
+    "first_public": "2020-12",
+    "signal": "sEEG",
+    "mode": "overt, whispered, imagined",
+    "mapping": "frame-wise: LDA on quantized logMel intervals, causal"
+   },
+   "arxiv-2004.04731": {
+    "first_public": "2020-04",
+    "signal": "scalp EEG",
+    "mode": "spoken sentences",
+    "mapping": "attention encoder-decoder",
+    "null": "none: MCD compared with the authors' earlier model; no listener test"
+   }
+  },
+  "concurrent": {
+   "doi-10.1109-embc46164.2021.9629711": {
+    "first_public": "2021-11",
+    "signal": "sEEG",
+    "mode": "overt",
+    "design": "frame-wise: shaft-wise multi-input CNN, 43,400-50,900 weights; time-swap chance"
+   },
+   "doi-10.1109-icassp43922.2022.9747300": {
+    "first_public": "2022-05",
+    "signal": "sEEG",
+    "mode": "overt",
+    "design": "unit selection; chance level"
+   },
+   "doi-10.1101-2022.04.05.487183": {
+    "first_public": "2022-04",
+    "signal": "sEEG",
+    "mode": "overt",
+    "design": "linear regression baseline; randomization"
+   }
+  },
+  "same_group_priors": [
+   "doi-10.1101-478644",
+   "doi-10.3389-fnins.2019.01267",
+   "isca-angrick20_interspeech",
+   "doi-10.1038-s42003-021-02578-0"
+  ],
+  "target_reference_list_check": "acoustic decoders cited by the target: [7] Martin 2014, [16] Angrick 2019, [21] Anumanchipalli 2019, [26] Angrick 2021 (prior, all in this population); [25] Angrick ICASSP 2022 [concurrent]; [46] Berezutskaya bioRxiv 2022-08 [later]; [17] Akbari 2019 is heard-speech reconstruction (pmc-6351601-intelligible, excluded as perception). Prior population members not cited by the target: Guenther 2009, Krishna 2019, Herff 2019, Clayton 2020, Angrick 2020, Wilson 2020. [19] Makin 2020: text output, outside the population.",
+  "condition": "acoustic reconstruction metric (correlation, MCD) compared against a decoder-level null: misaligned, shuffled, random-unit or non-speech neural data passed through the same decoder",
+  "design_counts": [
+   {
+    "design": "decoder-level null for the acoustic metric",
+    "n": 7,
+    "of": 11,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "doi-10.3389-fneng.2014.00014",
+     "doi-10.1101-478644",
+     "doi-10.1038-s41586-019-1119-1",
+     "doi-10.3389-fnins.2019.01267",
+     "isca-angrick20_interspeech",
+     "doi-10.1088-1741-2552-abbfef",
+     "doi-10.1038-s42003-021-02578-0"
+    ]
+   },
+   {
+    "design": "decoder-level null for the acoustic metric, intracranial only",
+    "n": 7,
+    "of": 8,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "doi-10.3389-fneng.2014.00014",
+     "doi-10.1101-478644",
+     "doi-10.1038-s41586-019-1119-1",
+     "doi-10.3389-fnins.2019.01267",
+     "isca-angrick20_interspeech",
+     "doi-10.1088-1741-2552-abbfef",
+     "doi-10.1038-s42003-021-02578-0"
+    ]
+   },
+   {
+    "design": "listener identification or transcription test",
+    "n": 2,
+    "of": 11,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "doi-10.1038-s41586-019-1119-1",
+     "doi-10.3389-fnins.2019.01267"
+    ]
+   }
+  ],
+  "note": "The published design count null_or_chance_reference (9 of 13, population first public before 2022-07) includes the target through the chance threshold of its listening test, and two [concurrent] works (doi-10.1109-embc46164.2021.9629711, doi-10.1109-icassp43922.2022.9747300); without these three and with isca-angrick20_interspeech added it gives the 7 prior decoder-level nulls here. The target's spectrogram metrics have no null (Sec. 3.1)."
+ },
+ "usual_approach_at_target_time_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "design": "acoustic metric scored against a decoder-level null",
+  "n": 7,
+  "matched": 7,
+  "population": 11,
+  "tier": "pattern match"
+ },
+ "state_of_the_art_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "pid": "doi-10.1088-1741-2552-ace8be",
+  "year": 2023,
+  "first_public": "2022-08",
+  "metric": "spectrogram Pearson r, VAD match and STOI tested against a non-parametric permutation null (lower bound from data shifts, upper bound from original audio); HD ECoG, five subjects, 12 overt words, per-subject models; an automatic classifier trained on target audio identifies the words from the reconstructions at 92-100% (chance 8%)",
+  "value": "92-100% (chance 8%)",
+  "timing": "later"
+ },
+ "inclusion_rule_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": "Same recut population as the M06 topic. Design compared: whether the spectrogram-level metric is scored against a decoder-level null; listener tests counted separately. Boundary: a chance threshold for a listener test alone does not count as an acoustic-metric null; versions once.",
+ "tally_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 179,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "reconstruction scored against a chance, randomized or non-speech null",
+   "n": 9,
+   "tier": "pattern match",
+   "population_unique": 13
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2510.27247",
+   "year": 2025,
+   "metric": "phoneme accuracy on 30 sentences absent from training, EEG only, overt speech, 15 participants, chance from the most frequent phoneme (11%), Wilcoxon test; no imagined-speech result",
+   "value": 36.83,
+   "unit": "% phoneme accuracy",
+   "timing": "later"
+  },
+  "read": 10,
+  "read_prior": [
+   "arxiv-2112.08569",
+   "arxiv-2112.09239",
+   "doi-10.1038-s41586-019-1119-1",
+   "doi-10.1038-s41597-022-01542-9",
+   "doi-10.1038-s42003-021-02578-0",
+   "doi-10.1101-478644",
+   "doi-10.3389-fneng.2014.00014",
+   "doi-10.3389-fnins.2019.01267"
+  ],
+  "unread": 185,
+  "confirmed_unique": 13,
+  "known_item_recall": null
+ }
 }
