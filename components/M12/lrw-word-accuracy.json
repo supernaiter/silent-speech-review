@@ -2391,6 +2391,62 @@
    "quote": "Proposed method(MTLAM) 91.7 54.3",
    "by": "towards-practical-lipreading-with-distilled-and-efficient-models",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Sec. 4",
+   "quote": "metrics were obtained from the average of three random seeds.",
+   "by": "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-stafylakis17-resnetlstm",
+   "role": "prior",
+   "loc": "Abstract / Sec. 5",
+   "quote": "83.0%, yielding 6.8% absolute improvement over the current state-of-the-art, without using information about word boundaries during training or testing",
+   "by": "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "V (End-to-End) 82.0",
+   "by": "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "role": "prior",
+   "loc": "Table III",
+   "quote": "D3D 78.0%",
+   "by": "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "role": "prior",
+   "loc": "Table 6",
+   "quote": "V16 Not used 15.67",
+   "by": "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-1908.11618",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Proposed Model 83.34% 36.91%",
+   "by": "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Multi-Scale TCN (Ours) ResNet18∗ 85.3 41.4",
+   "by": "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -2438,7 +2494,11 @@
    "arxiv-1803.04988",
    "arxiv-1810.06990",
    "arxiv-1811.01194",
-   "arxiv-1905.02540"
+   "arxiv-1905.02540",
+   "arxiv-1802.06424",
+   "arxiv-1908.11618",
+   "arxiv-2001.08702",
+   "isca-stafylakis17-resnetlstm"
   ],
   "unread": 191,
   "confirmed_unique": 0,
@@ -2449,6 +2509,7 @@
   "combining-residual-networks-with-lstms-for-lipreading",
   "distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading",
   "landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource",
+  "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
   "lipreading-using-temporal-convolutional-networks",
   "lira-learning-visual-speech-representations-from-audio-through-self-supervision",
   "towards-practical-lipreading-with-distilled-and-efficient-models"
@@ -4015,5 +4076,204 @@
   "value": 93.2,
   "unit": "%",
   "timing": "later"
- }
+ },
+ "dated_pattern_counts_learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading": {
+  "cutoffs": "first public relative to the target (2019-05, arXiv:1905.02540): prior before 2018-11, [concurrent] 2018-11 to 2019-11, [later] after 2019-11; month from the arXiv id or the venue (Crossref checked for journal and proceedings dates), else year; one shared population for all topics (tools/pop.py): lip-reading, VSR and AVSR decoders named in title or ledger, with titles naming surveys, datasets, perception, neuroimaging, education, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed, studies that run decoders added on reading although their titles name a dataset or survey (arxiv-1810.06990 runs three decoders on LRW and LRW-1000; arxiv-1810.10597 trains and compares lip-reading classifiers on TCD-TIMIT; oa-W629242906 not matched by the inclusion pattern and stays out); perception / neuroimaging / education and non-decoder rows removed on reading (tools/exclude_reading.json, tools/exclude_local.json), versions merged by ledger key plus a merge list; target excluded; full-text pattern counts with reference lists removed are mention counts (upper bounds), denominators are the unique studies of the topic subset; every count below the population is either a mention count or a count after reading, as labelled",
+  "shared_population": {
+   "later": 407,
+   "prior": 174,
+   "concurrent": 29
+  },
+  "shared_population_total": 610,
+  "subset": "LRW / LRW-1000 word-level decoders (same subset as M06/word-lipreading-visual-frontend)",
+  "subset_regex": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+  "population": 100,
+  "status": {
+   "prior": 10,
+   "concurrent": 9,
+   "later": 81
+  },
+  "design_regex": {
+   "optical_flow": "optical[- ]?flow",
+   "deep_3d_named": "\\bi3d\\b|inflated 3d|\\bd3d\\b|3d[- ]?densenet|densenet[- ]?3d|3d[- ]?resnet|resnet[- ]?3d|\\bc3d\\b|3d convolution with (early fusion|multiple towers)",
+   "kinetics": "kinetics(?![- ]?(publishers|human))",
+   "imagenet_init": "(pre-?train|initiali[sz])\\w*[^.]{0,60}imagenet|imagenet[^.]{0,40}(pre-?train|initiali[sz])",
+   "3d_conv": "3d conv|3-d conv|three-dimensional conv|spatio-?temporal conv|\\bc3d\\b|conv3d|3d cnn",
+   "resnet": "resnet|residual network",
+   "3d_conv_and_resnet": "3d conv|3-d conv|spatio-?temporal conv|\\bc3d\\b|conv3d|3d cnn AND resnet|residual network",
+   "vgg": "\\bvgg",
+   "run_variability": "confidence interval|random seeds?|\\bseeds\\b|repeated (runs|experiments)|statistically signi(f|ﬁ)can|standard deviation|\\d ?(±|\\+/-) ?\\d"
+  },
+  "counts": {
+   "prior": {
+    "vgg": 5,
+    "3d_conv": 7,
+    "resnet": 6,
+    "3d_conv_and_resnet": 6,
+    "run_variability": 1,
+    "deep_3d_named": 3
+   },
+   "concurrent": {
+    "optical_flow": 2,
+    "deep_3d_named": 3,
+    "3d_conv": 9,
+    "resnet": 9,
+    "3d_conv_and_resnet": 9,
+    "vgg": 6,
+    "kinetics": 2,
+    "imagenet_init": 1
+   },
+   "later": {
+    "deep_3d_named": 25,
+    "kinetics": 6,
+    "3d_conv": 67,
+    "resnet": 72,
+    "3d_conv_and_resnet": 60,
+    "vgg": 30,
+    "optical_flow": 12,
+    "run_variability": 25,
+    "imagenet_init": 7
+   }
+  },
+  "pids": {
+   "prior": {
+    "vgg": [
+     "arxiv-1611.05358",
+     "arxiv-1703.04105",
+     "arxiv-1805.12371",
+     "arxiv-1810.06990",
+     "doi-10.1007-978-3-319-54184-6_6"
+    ],
+    "3d_conv": [
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990",
+     "doi-10.1007-978-3-319-54184-6_6"
+    ],
+    "resnet": [
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990"
+    ],
+    "3d_conv_and_resnet": [
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990"
+    ],
+    "run_variability": [
+     "arxiv-1802.06424"
+    ],
+    "deep_3d_named": [
+     "arxiv-1810.06178",
+     "arxiv-1810.06990",
+     "doi-10.1007-978-3-319-54184-6_6"
+    ]
+   },
+   "concurrent": {
+    "optical_flow": [
+     "arxiv-1811.01194",
+     "arxiv-1903.09616"
+    ],
+    "deep_3d_named": [
+     "arxiv-1811.01194",
+     "arxiv-1903.09616",
+     "arxiv-1908.11618"
+    ],
+    "3d_conv": [
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "cvf-zhang19-stfcsl",
+     "w3082193865-hahncnn"
+    ],
+    "resnet": [
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "cvf-zhang19-stfcsl",
+     "w3082193865-hahncnn"
+    ],
+    "3d_conv_and_resnet": [
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "cvf-zhang19-stfcsl",
+     "w3082193865-hahncnn"
+    ],
+    "vgg": [
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "cvf-zhang19-stfcsl",
+     "w3082193865-hahncnn"
+    ],
+    "kinetics": [
+     "arxiv-1903.09616",
+     "arxiv-1904.04817"
+    ],
+    "imagenet_init": [
+     "arxiv-1903.09616"
+    ]
+   }
+  },
+  "classified_on_reading": {
+   "prior_population": 10,
+   "run_variability_hits": [
+    "arxiv-1802.06424 (\"standard deviation\" refers to audio normalisation; not a run statistic)"
+   ],
+   "run_variability_reported_on_reading": 0,
+   "best_published_visual_only_lrw_without_word_boundaries_prior": [
+    "isca-stafylakis17-resnetlstm 83.0% (read)",
+    "arxiv-1810.06990 3D+2D 83.0% (read)",
+    "arxiv-1802.06424 82.0% (read)"
+   ],
+   "concurrent": [
+    "arxiv-1811.01194 V16 15.67% MCR = 84.33% accuracy without word boundaries (read; dated 2018-11: Crossref 2018-11-01, arXiv v1 2018-11-03)",
+    "arxiv-1908.11618 83.34% (read)",
+    "arxiv-1903.09616 82.07% (read)"
+   ],
+   "later": [
+    "arxiv-2001.08702 85.3% (read)",
+    "arxiv-2406.12233 93.2% without word boundaries (read)"
+   ]
+  }
+ },
+ "usual_approach_learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading": {
+  "design": "one top-1 accuracy on the LRW test set per system, no run count or dispersion",
+  "n": 10,
+  "tier": "pattern match",
+  "population_unique": 10,
+  "note": "Prior LRW / LRW-1000 decoders (before 2018-11): run-variability pattern 1 hit, 0 on reading, so 10 of 10 report single values. [concurrent] 9: 0 hits."
+ },
+ "state_of_the_art_learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1 accuracy, visual only at test, trained on LRW video only (157 h) with quantized audio-token targets from vq-wav2vec, frames only (no optical flow), no external image or video pre-training of the visual front end, no word-boundary input, mean of three seeds (95.0% with word boundaries)",
+  "value": 93.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "inclusion_rule_learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading": "Published rule kept. For this review: the 10 prior and 9 [concurrent] LRW / LRW-1000 decoders of the shared population, classified by run count or dispersion (pattern, hits read) and by the best published visual-only LRW top-1 accuracy without word boundaries before and around the target date."
 }

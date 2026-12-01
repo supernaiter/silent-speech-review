@@ -773,6 +773,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger names a camera modality and keyword spotting, wake words or hotwords; the design compared is how the keyword is specified and which signal is used: a fixed wake word or keyword set, a text or phoneme query (zero-shot), an enrolled example query (few-shot), audio-visual fusion or visual-only input. Boundary: a study counts under every design its full text (reference list removed) names (upper bound); audio-only KWS and visual forced alignment without spotting are pattern hits only; versions count once.
 - Used in: [LipLearner: Customizable Silent Speech Interactions on Mobile Devices](../../reviews/liplearner-customizable-silent-speech-interactions-on-mobile-devices/)
 
+## visual-speech-optical-flow-input
+
+- Table: [`visual-speech-optical-flow-input.csv`](visual-speech-optical-flow-input.csv) (7345 slot-filled, 1178 pattern match, usual design in 163, 7 read in full)
+- Inclusion rule: Decoders of the shared population (lip-reading, VSR and AVSR, 610 unique) classified by whether their full text names optical flow; every prior and [concurrent] hit read and classified as optical flow used as (part of) the visual input or as a mention only. Boundary: the population is not restricted to LRW because the claim tested is stated for visual lipreading in general; flow-like learned deformation fields count only if the paper calls them optical flow; reference lists removed.
+- Used in: [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../../reviews/learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/)
+
 ## wearable-silent-sentence-decoding
 
 - Table: [`wearable-silent-sentence-decoding.csv`](wearable-silent-sentence-decoding.csv) (7345 slot-filled, 54 pattern match, usual design in 30, 6 read in full)
@@ -801,4 +807,4 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`word-lipreading-visual-frontend.csv`](word-lipreading-visual-frontend.csv) (7345 slot-filled, 156 pattern match, usual design in 106, 6 read in full)
 - Inclusion rule: Studies whose ledger names the English LRW benchmark or the Mandarin LRW-1000 / CAS-VSR-W1K benchmark (word-level lip reading), classified by the visual front end their full text names: spatiotemporal (3D) convolution, ResNet trunk, VGG trunk, ViT or patch transformer. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); audio-visual studies stay in; versions count once by ledger key (the target has three keys); dated by first public month (prior before 2016-09, [concurrent] 2016-09 to 2017-09, [later] after).
-- Used in: [Combining Residual Networks with LSTMs for Lipreading](../../reviews/combining-residual-networks-with-lstms-for-lipreading/), [Discriminative Multi-modality Speech Recognition](../../reviews/discriminative-multi-modality-speech-recognition/)
+- Used in: [Combining Residual Networks with LSTMs for Lipreading](../../reviews/combining-residual-networks-with-lstms-for-lipreading/), [Discriminative Multi-modality Speech Recognition](../../reviews/discriminative-multi-modality-speech-recognition/), [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../../reviews/learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/)

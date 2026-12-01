@@ -1,0 +1,91 @@
+{
+ "target": "arxiv-1905.02540",
+ "versions": [
+  "arxiv-1905.02540"
+ ],
+ "first_public": "2019-05",
+ "first_public_note": "arXiv:1905.02540 v1 (May 2019); v2 19 Jul 2019 read; BMVC 2019. The first author's single-author arXiv:1903.09616 (2019-03) reports a different run of the same design (RGB input, Bi-GRU, 82.07%) and is treated as a separate same-group study, not a version.",
+ "chronology": "prior = first public before 2018-11; [concurrent] = 2018-11 to 2019-11; [later] = after 2019-11",
+ "setting": "One shared population for all topics: lip-reading, VSR and AVSR decoders of the wiki (tools/pop.py, 610 unique studies), with the LRW / LRW-1000 word-level subset (100 unique) where a count concerns the benchmark. The optical-flow topic is counted on the whole population because the authors state their optical-flow claim for visual lipreading in general (Sec. 1).",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRW broadcast speech video (overt, voiced); no own recording",
+  "M02": "Word-class labels only; no audio or other training-only target",
+  "M04": "Overt speech of TV speakers; audio unused; no word boundaries",
+  "M05": "Fixed 112 x 112 grayscale mouth crop (LRW lineage); flow is computed from the same frames",
+  "M07": "None: closed 500-class softmax, no language model",
+  "M08": "One word class per clip",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "LRW labels and splits as distributed",
+  "M13": "No parameter count, FLOPs or run time reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-visual-frontend",
+   "reuse": "components/M06/word-lipreading-visual-frontend.json",
+   "inclusion_rule": "Published rule kept. For this review: the 10 prior and 9 [concurrent] LRW / LRW-1000 word-level decoders of the shared population, classified by full-text pattern for 3D convolution, ResNet, both, VGG and a named deep 3D network (I3D, inflated 3D, D3D / 3D DenseNet, 3D ResNet, C3D, LRW-paper EF-3 / MT-3); every deep-3D hit read and classified as front end used or mention. Boundary: a front end counts as deep 3D only when all its convolutions are 3D and it has more than three 3D layers; versions once; the target excluded.",
+   "pattern": "published",
+   "design_field": "full-text design regexes (front end)",
+   "metric": "LRW top-1 accuracy, visual only, no word boundaries"
+  },
+  {
+   "slot": "M06",
+   "topic": "visual-speech-optical-flow-input",
+   "new": true,
+   "inclusion_rule": "Decoders of the shared population (lip-reading, VSR and AVSR, 610 unique) classified by whether their full text names optical flow; every prior and [concurrent] hit read and classified as optical flow used as (part of) the visual input or as a mention only. Boundary: the population is not restricted to LRW because the claim tested is stated for visual lipreading in general; flow-like learned deformation fields count only if the paper calls them optical flow; reference lists removed.",
+   "pattern": "lip[- ]?read|audio[- ]?visual speech recognition|multi-?modality speech recognition|\\bavsr\\b|visual speech recognition|\\bvsr\\b|\\blrw\\b|\\blrs ?[23]\\b|speechread",
+   "design_field": "full-text regex optical[- ]?flow",
+   "metric": "LRW top-1 accuracy"
+  },
+  {
+   "slot": "M03",
+   "topic": "visual-front-end-external-pretraining",
+   "new": true,
+   "inclusion_rule": "Decoders of the shared population and its LRW subset classified by whether their full text names Kinetics pre-training or ImageNet initialisation of the visual front end; hits read and classified as used or mentioned; the whole wiki searched for the same patterns before 2019-06. Boundary: pre-training on the target corpus itself or on another lip-reading corpus does not count; audio pre-training does not count.",
+   "pattern": "lip[- ]?read|audio[- ]?visual speech recognition|multi-?modality speech recognition|\\bavsr\\b|visual speech recognition|\\bvsr\\b|\\blrw\\b|\\blrs ?[23]\\b|speechread",
+   "design_field": "full-text regexes kinetics, imagenet initialisation",
+   "metric": "LRW top-1 accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrw-word-accuracy",
+   "reuse": "components/M12/lrw-word-accuracy.json",
+   "inclusion_rule": "Published rule kept. For this review: the 10 prior and 9 [concurrent] LRW / LRW-1000 decoders of the shared population, classified by run count or dispersion (pattern, hits read) and by the best published visual-only LRW top-1 accuracy without word boundaries before and around the target date.",
+   "pattern": "published",
+   "design_field": "published",
+   "metric": "LRW top-1 accuracy, visual only, no word boundaries"
+  }
+ ],
+ "deciding_priors": {
+  "M06": [
+   "w2594690981-lrw (prior: 3D VGG-M EF-3 (fully 3D) / MT-3 on LRW; cited by the target as [19])",
+   "arxiv-1810.06990 (prior: D3D fully 3D DenseNet front end, LRW 78.0%)",
+   "isca-stafylakis17-resnetlstm (prior: one 3D layer + ResNet-34, 83.0%)",
+   "doi-10.5220-0003731903220329, isca-shen10_avsp, oa-W2257285929 (prior: optical-flow visual features)"
+  ],
+  "M03": [
+   "arxiv-1810.10597 (prior: ImageNet-initialised CNN for lipreading)"
+  ],
+  "M12": [
+   "isca-stafylakis17-resnetlstm (83.0%)",
+   "arxiv-1802.06424 (82.0%)"
+  ],
+  "concurrent": [
+   "arxiv-1811.01194",
+   "arxiv-1903.09616",
+   "arxiv-1908.11618"
+  ],
+  "sota": [
+   "arxiv-2406.12233 (SyncVSR, LRW 93.2% without word boundaries)",
+   "arxiv-2001.08702 ([later] 85.3%)"
+  ]
+ }
+}
