@@ -2769,6 +2769,55 @@
    "loc": "Discussion",
    "quote": "And even though DN occasionally outperformed S2S, the improvements were marginal",
    "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "role": "prior",
+   "loc": "Sec. 2.2, footnote 1",
+   "quote": "Except for the learning rate, which we grid-searched from the candidate set",
+   "by": "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning"
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4.4; Table 3",
+   "quote": "Table 3 shows the details of the model architectures, as well as any hyperparameters which were tuned for by grid search.",
+   "by": "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "role": "prior",
+   "loc": "Network training",
+   "quote": "a random search was performed over the number of hidden layers, the number of units within the layers, the learning rate and the dropout probability applied to hidden layers",
+   "by": "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning"
+  },
+  {
+   "pid": "arxiv-2105.09652-spkdisent",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "were chosen by a random search procedure on the validation split",
+   "by": "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1007091",
+   "role": "prior",
+   "loc": "Discussion",
+   "quote": "required an extensive hyperparameter search over model architectures including layer numbers, layer dimensions, and nonlinearity",
+   "by": "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning"
+  },
+  {
+   "pid": "pmc-6435154-samprate",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "This problem can be resolved with a systematic assessment of parameter settings.",
+   "by": "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning"
+  },
+  {
+   "pid": "doi-10.1038-s42256-024-00824-8",
+   "role": "sota",
+   "loc": "Results; Fig. 2a",
+   "quote": "(mean PCC = 0.806 and 0.797 for non-causal and causal, respectively)",
+   "by": "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning"
   }
  ],
  "known_item_recall": {
@@ -2940,6 +2989,7 @@
   ]
  },
  "used_by": [
+  "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning",
   "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech"
  ],
@@ -3173,6 +3223,307 @@
    "doi-10.1088-1741-2552-ace8be",
    "isca-clayton20_interspeech",
    "isca-qu19-lipsound"
+  ],
+  "unread": 185,
+  "confirmed_unique": 13,
+  "known_item_recall": 1.0
+ },
+ "inclusion_rule_direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning": "Published population recut at the target date (prior = first public before 2022-02; [concurrent] 2022-02 to 2023-02): acoustic reconstruction from neural recordings (scalp EEG, ECoG, sEEG, intracortical) during speech production. Design compared: how the decoder settings are chosen (fixed from earlier work, hand-set or not described; a single-parameter grid; an automated per-participant search over preprocessing, target and architecture). Boundary: perception, text-only and classify-then-play excluded; versions once; a design counts only when the study uses it for its own acoustic decoder. Novelty of an automated search is checked across all input signals (whole-wiki full text) and in intracranial speech classification.",
+ "prior_time_tally_direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning": {
+  "cutoff": "prior = first public before 2022-02 (target bioRxiv 2022-08-04); [concurrent] 2022-02 to 2023-02; later after 2023-02",
+  "population": "the 11 priors of the published recut at 2021-05 plus arxiv-2111.01457 and doi-10.1109-embc46164.2021.9629711 (both 2021-11), which become prior at this date; arxiv-2004.04731 is outside the wiki ledger and read from arXiv",
+  "prior_unique": 13,
+  "intracranial_prior_unique": 10,
+  "prior": {
+   "doi-10.1371-journal.pone.0008218": {
+    "first_public": "2009-12",
+    "signal": "intracortical",
+    "mapping": "frame-wise (Kalman)",
+    "settings_choice": "not described",
+    "null": "none"
+   },
+   "doi-10.3389-fneng.2014.00014": {
+    "first_public": "2014-05",
+    "signal": "ECoG",
+    "mapping": "frame-wise (linear)",
+    "settings_choice": "not described",
+    "null": "decoder-level null"
+   },
+   "doi-10.1101-478644": {
+    "first_public": "2018-11",
+    "signal": "ECoG",
+    "mapping": "frame-wise (3D DenseNet)",
+    "settings_choice": "fixed",
+    "null": "decoder-level null (retrained time-swap)"
+   },
+   "doi-10.1038-s41586-019-1119-1": {
+    "first_public": "2018-11",
+    "signal": "ECoG",
+    "mapping": "recurrent (bLSTM)",
+    "settings_choice": "fixed values, early stopping on validation",
+    "null": "decoder-level null (electrode shuffle); listener transcription"
+   },
+   "arxiv-1908.05743-eegasr": {
+    "first_public": "2019-08",
+    "signal": "scalp EEG",
+    "mapping": "recurrent (LSTM)",
+    "settings_choice": "not described",
+    "null": "none"
+   },
+   "doi-10.3389-fnins.2019.01267": {
+    "first_public": "2019-11",
+    "signal": "ECoG",
+    "mapping": "unit selection",
+    "settings_choice": "not described",
+    "null": "decoder-level null (random units); four-option listener test"
+   },
+   "isca-clayton20_interspeech": {
+    "first_public": "2020-10",
+    "signal": "scalp EEG",
+    "mapping": "frame-wise (dense network)",
+    "settings_choice": "fixed for the regression; grid search for classifiers only",
+    "null": "none"
+   },
+   "isca-angrick20_interspeech": {
+    "first_public": "2020-10",
+    "signal": "ECoG and depth",
+    "mapping": "frame-wise (LDA quantization)",
+    "settings_choice": "not described",
+    "null": "decoder-level null"
+   },
+   "doi-10.1088-1741-2552-abbfef": {
+    "first_public": "2020-11",
+    "signal": "intracortical",
+    "mapping": "unit selection",
+    "settings_choice": "manual tuning",
+    "null": "decoder-level null"
+   },
+   "doi-10.1038-s42003-021-02578-0": {
+    "first_public": "2020-12",
+    "signal": "sEEG",
+    "mapping": "frame-wise (LDA quantization)",
+    "settings_choice": "fixed",
+    "null": "decoder-level null (retrained time-swap)"
+   },
+   "arxiv-2004.04731": {
+    "first_public": "2020-04",
+    "signal": "scalp EEG",
+    "mapping": "attention encoder-decoder",
+    "settings_choice": "not described",
+    "null": "none"
+   },
+   "arxiv-2111.01457": {
+    "first_public": "2021-11",
+    "signal": "sEEG",
+    "mapping": "attention encoder-decoder",
+    "settings_choice": "fixed from earlier work; learning rate grid on one participant",
+    "null": "none for MSE or r; two-option listener test"
+   },
+   "doi-10.1109-embc46164.2021.9629711": {
+    "first_public": "2021-11",
+    "signal": "sEEG",
+    "mapping": "frame-wise (multi-input CNN)",
+    "settings_choice": "not described",
+    "null": "decoder-level null (time-swap)"
+   }
+  },
+  "design_counts": [
+   {
+    "design": "settings fixed from earlier work, hand-set or not described",
+    "n": 12,
+    "of": 13,
+    "tier": "pattern match, designs checked in text"
+   },
+   {
+    "design": "single-parameter grid search (learning rate) on one participant",
+    "n": 1,
+    "of": 13,
+    "pids": [
+     "arxiv-2111.01457"
+    ]
+   },
+   {
+    "design": "automated per-participant search over preprocessing, target and architecture",
+    "n": 0,
+    "of": 13
+   },
+   {
+    "design": "mapping: frame-wise",
+    "n": 7,
+    "of": 13
+   },
+   {
+    "design": "mapping: recurrent sequence regression",
+    "n": 2,
+    "of": 13
+   },
+   {
+    "design": "mapping: unit selection",
+    "n": 2,
+    "of": 13
+   },
+   {
+    "design": "mapping: attention encoder-decoder",
+    "n": 2,
+    "of": 13
+   }
+  ],
+  "same_group_priors": {
+   "acoustic_decoders_before_2022_02": 0,
+   "other_earlier_work": [
+    "pmc-6433278-hdecog (HD ECoG phoneme classification, 2017-10, cited as [15])",
+    "pmc-6435154-samprate (systematic HFB sampling and smoothing assessment for ECoG classification, 2018-05)"
+   ],
+   "concurrent": [
+    "doi-10.1109-embc48229.2022.9871301 (perception; states lack of hyperparameter optimization)"
+   ]
+  },
+  "concurrent_screen": [
+   {
+    "pid": "arxiv-2301-07173-neurotalk",
+    "decision": "merged",
+    "first_public": "2023-01",
+    "reason": "version of arxiv-2301.07173"
+   },
+   {
+    "pid": "arxiv-2301.07173",
+    "decision": "include",
+    "first_public": "2023-01",
+    "reason": "EEG spoken and imagined speech to voice (NeuroTalk); versions arxiv-2301-07173-neurotalk, doi-10.1609-aaai.v37i5.25745 merged"
+   },
+   {
+    "pid": "doi-10.1016-j.jneumeth.2023.110036",
+    "decision": "exclude",
+    "first_public": "2022",
+    "reason": "journal version of the infant perception study"
+   },
+   {
+    "pid": "doi-10.1038-s41597-022-01542-9",
+    "decision": "merged",
+    "first_public": "2022-04",
+    "reason": "journal version of doi-10.1101-2022.04.05.487183"
+   },
+   {
+    "pid": "doi-10.1038-s41598-022-27332-2",
+    "decision": "exclude",
+    "first_public": "2023-01",
+    "reason": "speech-envelope decoding from EEG during listening (perception)"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ace8be",
+    "decision": "target",
+    "first_public": "2022-08",
+    "reason": "target"
+   },
+   {
+    "pid": "doi-10.1093-jmp-jhac011",
+    "decision": "exclude",
+    "first_public": "2022",
+    "reason": "ethics essay, no decoder"
+   },
+   {
+    "pid": "doi-10.1101-2022.04.05.487183",
+    "decision": "include",
+    "first_public": "2022-04",
+    "reason": "sEEG overt words; linear baseline reconstruction; same lab family (merged with doi-10.1038-s41597-022-01542-9)"
+   },
+   {
+    "pid": "doi-10.1109-embc48229.2022.9871301",
+    "decision": "exclude",
+    "first_public": "2022-07",
+    "reason": "same group; reconstruction of perceived film sound (perception)"
+   },
+   {
+    "pid": "doi-10.1109-icassp43922.2022.9747300",
+    "decision": "include",
+    "first_public": "2022-05",
+    "reason": "sEEG overt speech; unit-selection synthesis"
+   },
+   {
+    "pid": "doi-10.1609-aaai.v37i5.25745",
+    "decision": "merged",
+    "first_public": "2023-01",
+    "reason": "AAAI version of arxiv-2301.07173"
+   },
+   {
+    "pid": "doi-10.31234-osf.io-a6qfw",
+    "decision": "exclude",
+    "first_public": "2022",
+    "reason": "infant EEG speech perception, no production decoder"
+   },
+   {
+    "pid": "pmc-10510111-berezutskaya",
+    "decision": "target",
+    "first_public": "2022-08",
+    "reason": "target"
+   },
+   {
+    "pid": "pmc-9130409-bcispeechrev",
+    "decision": "exclude",
+    "first_public": "2022",
+    "reason": "review"
+   }
+  ],
+  "later_not_counted": 165,
+  "date_unresolved": [],
+  "target_reference_list_check": "Acoustic decoders cited by the target: [11] Martin 2014, [18] Anumanchipalli 2019, [20] Angrick 2019, [21] Herff 2019, [25] Wilson 2020, [26] Kohler 2021, [27] Angrick 2021 (all prior, in the population); [7] Pasley 2012 and [19] Akbari 2019 reconstruct perceived speech (excluded as perception); [70] Wang 2020 decodes stimulus speech (perception); [71] Berezutskaya EMBC 2022 [concurrent], perception; [63] Wairagkar NER 2023 [later]. Hyperparameter-search priors cited: [17] Livezey 2019 (ECoG classification). No cited acoustic decoder ran an automated multi-parameter search.",
+  "later_note": "first public after 2023-02 by version date; includes doi-10.1038-s41597-025-04741-2, nemar-251-vocalmind (2025), doi-10.1162-imag.a.146 (2025), doi-10.3389-fnins.2025.1565848 (2025), doi-10.1055-s-0045-1810103 (2026)"
+ },
+ "usual_approach_at_target_time_direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning": {
+  "design": "settings fixed from earlier work, hand-set or not described",
+  "n": 12,
+  "matched": 12,
+  "population": 13,
+  "tier": "pattern match"
+ },
+ "fulltext_check_direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning": {
+  "pattern": "optuna | hyperopt | bayesian (hyperparameter) optimization | tree-structured parzen | random search | hyperparameter search/optimization/tuning/sweep | grid search, in papers that also match speech synthesis / mel spectrogram / vocoder / spectrogram or speech reconstruction",
+  "scope": "whole wiki full text (reference list removed), year 2022 or earlier or undated, 5,867 folders scanned",
+  "hits_folders": 70,
+  "screen": "70 snippets screened. Neural-signal acoustic decoders with an automated multi-parameter search first public before 2022-02: 0 (arxiv-2111.01457 learning rate only; isca-clayton20_interspeech classifiers only; doi-10.1088-1741-2552-abbfef manual tuning; perception reconstructions excluded). Speech-synthesis decoders from other signals with automated search before 2022-02: 2 (doi-10.1109-taslp.2017.2716178 video, random search 2017; arxiv-2105.09652-spkdisent video, random search 2021-05). Intracranial speech classification with an extensive search: doi-10.1371-journal.pcbi.1007091 (2019)."
+ },
+ "target_designs_direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning": {
+  "search": "Optuna TPE, 100 trials per model and subject, scored on one validation repetition per word",
+  "space": "CAR or bipolar; 60-300 or 70-170 Hz; 160 or 360 ms; raw or clean audio; 40 or 80 mel bins; 15, 25 or 75 Hz; learning rate, dropout and architecture settings",
+  "architectures": "MLP, DenseNet, GRU sequence-to-sequence with global attention",
+  "baseline": "first random Optuna trial"
+ },
+ "state_of_the_art_direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning": {
+  "pid": "doi-10.1038-s42256-024-00824-8",
+  "year": 2024,
+  "first_public": "2023-09",
+  "metric": "mean spectrogram PCC across 48 ECoG participants, per-participant non-causal ResNet, 50 overt words, 350 training and 50 test trials each (LSTM 0.745 in the same pipeline)",
+  "value": 0.806,
+  "unit": "PCC",
+  "timing": "later"
+ },
+ "tally_direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 179,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "settings fixed from earlier work, hand-set or not described",
+   "n": 12,
+   "tier": "pattern match",
+   "population_unique": 13
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1038-s42256-024-00824-8",
+   "year": 2024,
+   "first_public": "2023-09",
+   "metric": "mean spectrogram PCC across 48 ECoG participants, per-participant non-causal ResNet, 50 overt words, 350 training and 50 test trials each (LSTM 0.745 in the same pipeline)",
+   "value": 0.806,
+   "unit": "PCC",
+   "timing": "later"
+  },
+  "read": 7,
+  "read_prior": [
+   "arxiv-2105.09652-spkdisent",
+   "arxiv-2111.01457",
+   "doi-10.1109-taslp.2017.2716178",
+   "doi-10.1371-journal.pcbi.1007091",
+   "isca-clayton20_interspeech",
+   "pmc-6435154-samprate"
   ],
   "unread": 185,
   "confirmed_unique": 13,
