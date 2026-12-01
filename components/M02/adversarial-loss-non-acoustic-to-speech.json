@@ -4956,6 +4956,27 @@
    "role": "sota",
    "loc": "Abstract; Sec. 3.2",
    "quote": "instead improve model performance by adding the HiFi-GAN adversarial loss"
+  },
+  {
+   "pid": "isca-vougioukas19_ganv2s",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "the adversarial loss is necessary for the production of speech",
+   "by": "lip-to-speech-synthesis-with-visual-context-attentional-gan"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "which is then fed to a waveform critic and a power critic",
+   "by": "lip-to-speech-synthesis-with-visual-context-attentional-gan"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "role": "sota",
+   "loc": "Table IV",
+   "quote": "End-to-end WGAN (2022) [20] 1.76 0.662 0.468 4.07",
+   "by": "lip-to-speech-synthesis-with-visual-context-attentional-gan"
   }
  ],
  "known_item_recall": {
@@ -5001,6 +5022,186 @@
   "known_item_recall": 1.0
  },
  "used_by": [
-  "improving-neural-silent-speech-interface-models-by-adversarial-training"
- ]
+  "improving-neural-silent-speech-interface-models-by-adversarial-training",
+  "lip-to-speech-synthesis-with-visual-context-attentional-gan"
+ ],
+ "inclusion_rule_lip-to-speech-synthesis-with-visual-context-attentional-gan": "Published all-signal table, recut for the video-to-speech population of the M06 audit at the target date (14 prior, 6 [concurrent]). Design compared: an adversarial loss on the video-to-speech mapping network itself (discriminator or critic), and whether discriminators judge several output resolutions. Boundary: off-the-shelf GAN vocoders and domain-adversarial speaker removal do not count; versions once.",
+ "prior_time_tally_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
+  "cutoff": "prior = first public before 2021-05 (target first public 2021-11-09, NeurIPS 2021 OpenReview record x6z8J_17LP3; arXiv v1 2022-04-04); [concurrent] 2021-05 to 2022-05; later after 2022-05, not counted",
+  "population": "video-to-speech synthesizers (speech audio generated from lip or face video alone at test) among the 187 candidate folders of components/M06/video-to-speech-synthesis, screened one by one; versions merged by title; the target reference list adds no further video-to-speech synthesizer (its [1]-[4], [10]-[12] are all in the population; [11] Yadav et al. 2020 is outside the wiki and is named through the target citation)",
+  "prior_unique": 14,
+  "concurrent_unique": 6,
+  "prior": {
+   "isca-cornu15-v2speech": {
+    "first_public": "2015-09",
+    "label": "Le Cornu and Milner, visual features to STRAIGHT spectral envelope"
+   },
+   "doi-10.1109-taslp.2017.2716178": {
+    "first_public": "2017-06",
+    "label": "Le Cornu and Milner, TASLP"
+   },
+   "arxiv-1701.00495": {
+    "first_public": "2017-01",
+    "label": "Vid2Speech"
+   },
+   "arxiv-1708.01204": {
+    "first_public": "2017-08",
+    "label": "Ephrat et al., two-tower CNN"
+   },
+   "arxiv-1710.09798": {
+    "first_public": "2017-10",
+    "label": "Lip2AudSpec"
+   },
+   "arxiv-1807.00619": {
+    "first_public": "2018-07",
+    "label": "Kumar et al., multi-view"
+   },
+   "arxiv-1907.01367": {
+    "first_public": "2019-01",
+    "label": "Lipper, multi-view (AAAI 2019)"
+   },
+   "isca-vougioukas19_ganv2s": {
+    "first_public": "2019-06",
+    "label": "Vougioukas et al., GAN waveform"
+   },
+   "isca-qu19-lipsound": {
+    "first_public": "2019-09",
+    "label": "LipSound"
+   },
+   "isca-uttam19-hushhush": {
+    "first_public": "2019-09",
+    "label": "Hush-Hush Speak"
+   },
+   "isca-michelsanti20-vid2voc": {
+    "first_public": "2020-04",
+    "label": "Michelsanti et al., WORLD features"
+   },
+   "arxiv-2005.08209": {
+    "first_public": "2020-05",
+    "label": "Lip2Wav"
+   },
+   "arxiv-2104.13332": {
+    "first_public": "2021-04",
+    "label": "Mira et al., end-to-end GAN"
+   },
+   "arxiv-2104.14467": {
+    "first_public": "2021-04",
+    "label": "practical lip-to-speech conversion, mobile"
+   }
+  },
+  "concurrent": {
+   "arxiv-2105.09652-spkdisent": {
+    "first_public": "2021-05",
+    "label": "Oneata et al., speaker disentanglement"
+   },
+   "arxiv-2107.12003": {
+    "first_public": "2021-07",
+    "label": "Facetron"
+   },
+   "cvf-kim21-mabm": {
+    "first_public": "2021-10",
+    "label": "Kim et al., memory bridging (same group)"
+   },
+   "arxiv-2112.04748": {
+    "first_public": "2021-12",
+    "label": "LipSound2"
+   },
+   "arxiv-2202.09081-vcvts": {
+    "first_public": "2022-02",
+    "label": "VCVTS"
+   },
+   "arxiv-2205.02058": {
+    "first_public": "2022-05",
+    "label": "SVTS"
+   }
+  },
+  "same_group": {
+   "earlier_video_to_speech": 0,
+   "earlier_other": [
+    "CroMM-VSR (lip reading, IEEE TMM 2021, target ref [22])"
+   ],
+   "concurrent": [
+    "cvf-kim21-mabm (ICCV 2021-10; memory bridging with a GRID lip-to-speech experiment, target ref [19])",
+    "Hong et al., Speech reconstruction with reminiscent sound via visual voice memory, IEEE/ACM TASLP 29, doi 10.1109/TASLP.2021.3126925 (online 2021-11; outside the wiki ledger; re-scored in Kefalas et al. Tables IV and VII)"
+   ]
+  },
+  "design_counts": [
+   {
+    "design": "regression loss only on spectral, vocoder or waveform targets",
+    "n": 12,
+    "of": 14,
+    "tier": "pattern match, designs checked in text"
+   },
+   {
+    "design": "adversarial loss on the mapping network",
+    "n": 2,
+    "of": 14,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "isca-vougioukas19_ganv2s",
+     "arxiv-2104.13332"
+    ]
+   },
+   {
+    "design": "adversarial-term mentions (upper bound, includes related work and speaker-adversarial losses)",
+    "n": 3,
+    "of": 14,
+    "tier": "pattern match (mention count)"
+   },
+   {
+    "design": "several discriminators or critics on different output views",
+    "n": 1,
+    "of": 14,
+    "tier": "designs checked in text",
+    "pids": [
+     "arxiv-2104.13332"
+    ]
+   }
+  ],
+  "concurrent_with_adversarial_mention": 2
+ },
+ "usual_approach_at_target_time_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
+  "design": "regression loss only on spectral, vocoder or waveform targets",
+  "n": 12,
+  "matched": 12,
+  "population": 14,
+  "tier": "pattern match"
+ },
+ "state_of_the_art_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
+  "pid": "arxiv-2306.15464-v2apretrain",
+  "year": 2024,
+  "metric": "ASR WER, GRID 4 seen speakers, one GRID recognizer, authors' samples; best row is a waveform GAN with waveform and power critics (journal version of Mira et al.); this paper 5.62% in the same table",
+  "value": 4.07,
+  "unit": "%",
+  "timing": "later",
+  "note": "SVTS-S [concurrent] 2.37% is the best row on the 33-speaker seen split of the same work (Table V)"
+ },
+ "tally_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 400,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "regression loss only on spectral, vocoder or waveform targets",
+   "n": 12,
+   "tier": "pattern match",
+   "population_unique": 14
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "year": 2024,
+   "metric": "ASR WER, GRID 4 seen speakers, one GRID recognizer, authors' samples; best row is a waveform GAN with waveform and power critics (journal version of Mira et al.); this paper 5.62% in the same table",
+   "value": 4.07,
+   "unit": "%",
+   "timing": "later",
+   "note": "SVTS-S [concurrent] 2.37% is the best row on the 33-speaker seen split of the same work (Table V)"
+  },
+  "read": 3,
+  "read_prior": [
+   "arxiv-2104.13332",
+   "isca-vougioukas19_ganv2s"
+  ],
+  "unread": 468,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ }
 }

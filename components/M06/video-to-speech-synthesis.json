@@ -2450,6 +2450,27 @@
    "loc": "Sec. 2.1",
    "quote": "fed to a single layer gated recurrent unit (GRU) net- work which produces a series features",
    "by": "learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "role": "prior",
+   "loc": "Sec. II; Abstract",
+   "quote": "encoder as the visual feature extractor and a two-layer BGRU-\nRNN",
+   "by": "lip-to-speech-synthesis-with-visual-context-attentional-gan"
+  },
+  {
+   "pid": "arxiv-2005.08209",
+   "role": "prior",
+   "loc": "Sec. 6",
+   "quote": "feed a speaker embedding as input to our model",
+   "by": "lip-to-speech-synthesis-with-visual-context-attentional-gan"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "role": "sota",
+   "loc": "Table IV",
+   "quote": "End-to-end WGAN (2022) [20] 1.76 0.662 0.468 4.07",
+   "by": "lip-to-speech-synthesis-with-visual-context-attentional-gan"
   }
  ],
  "known_item_recall": {
@@ -2512,6 +2533,7 @@
   "intelligible-lip-to-speech-synthesis-with-speech-units",
   "large-scale-unsupervised-audio-pre-training-for-video-to-speech-synthesis",
   "learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis",
+  "lip-to-speech-synthesis-with-visual-context-attentional-gan",
   "lip2audspec-speech-reconstruction-from-silent-lip-movements-video",
   "lipper-synthesizing-thy-speech-using-multi-view-lipreading",
   "multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video",
@@ -3964,5 +3986,811 @@
   "value": 0.583,
   "unit": "STOI",
   "timing": "later"
+ },
+ "inclusion_rule_lip-to-speech-synthesis-with-visual-context-attentional-gan": "Published population recut at the target date: video-to-speech synthesizers first public before 2021-05 (prior) or 2021-05 to 2022-05 ([concurrent]). Designs compared: how utterance-level visual context reaches the acoustic generator (recurrent layer over the whole clip; autoregressive attention decoder; attention from the generator into a global visual sequence at several resolutions), how the waveform is produced, and whether training spans many speakers. Boundary: enhancement or separation with audio at test, talking-head generation, tongue-imaging input and text-to-speech pipelines excluded; versions once; a design counts only when the study uses it in its own synthesizer (checked in the text for the counts marked so).",
+ "prior_time_tally_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
+  "cutoff": "prior = first public before 2021-05 (target first public 2021-11-09, NeurIPS 2021 OpenReview record x6z8J_17LP3; arXiv v1 2022-04-04); [concurrent] 2021-05 to 2022-05; later after 2022-05, not counted",
+  "population": "video-to-speech synthesizers (speech audio generated from lip or face video alone at test) among the 187 candidate folders of components/M06/video-to-speech-synthesis, screened one by one; versions merged by title; the target reference list adds no further video-to-speech synthesizer (its [1]-[4], [10]-[12] are all in the population; [11] Yadav et al. 2020 is outside the wiki and is named through the target citation)",
+  "prior_unique": 14,
+  "concurrent_unique": 6,
+  "prior": {
+   "isca-cornu15-v2speech": {
+    "first_public": "2015-09",
+    "label": "Le Cornu and Milner, visual features to STRAIGHT spectral envelope"
+   },
+   "doi-10.1109-taslp.2017.2716178": {
+    "first_public": "2017-06",
+    "label": "Le Cornu and Milner, TASLP"
+   },
+   "arxiv-1701.00495": {
+    "first_public": "2017-01",
+    "label": "Vid2Speech"
+   },
+   "arxiv-1708.01204": {
+    "first_public": "2017-08",
+    "label": "Ephrat et al., two-tower CNN"
+   },
+   "arxiv-1710.09798": {
+    "first_public": "2017-10",
+    "label": "Lip2AudSpec"
+   },
+   "arxiv-1807.00619": {
+    "first_public": "2018-07",
+    "label": "Kumar et al., multi-view"
+   },
+   "arxiv-1907.01367": {
+    "first_public": "2019-01",
+    "label": "Lipper, multi-view (AAAI 2019)"
+   },
+   "isca-vougioukas19_ganv2s": {
+    "first_public": "2019-06",
+    "label": "Vougioukas et al., GAN waveform"
+   },
+   "isca-qu19-lipsound": {
+    "first_public": "2019-09",
+    "label": "LipSound"
+   },
+   "isca-uttam19-hushhush": {
+    "first_public": "2019-09",
+    "label": "Hush-Hush Speak"
+   },
+   "isca-michelsanti20-vid2voc": {
+    "first_public": "2020-04",
+    "label": "Michelsanti et al., WORLD features"
+   },
+   "arxiv-2005.08209": {
+    "first_public": "2020-05",
+    "label": "Lip2Wav"
+   },
+   "arxiv-2104.13332": {
+    "first_public": "2021-04",
+    "label": "Mira et al., end-to-end GAN"
+   },
+   "arxiv-2104.14467": {
+    "first_public": "2021-04",
+    "label": "practical lip-to-speech conversion, mobile"
+   }
+  },
+  "concurrent": {
+   "arxiv-2105.09652-spkdisent": {
+    "first_public": "2021-05",
+    "label": "Oneata et al., speaker disentanglement"
+   },
+   "arxiv-2107.12003": {
+    "first_public": "2021-07",
+    "label": "Facetron"
+   },
+   "cvf-kim21-mabm": {
+    "first_public": "2021-10",
+    "label": "Kim et al., memory bridging (same group)"
+   },
+   "arxiv-2112.04748": {
+    "first_public": "2021-12",
+    "label": "LipSound2"
+   },
+   "arxiv-2202.09081-vcvts": {
+    "first_public": "2022-02",
+    "label": "VCVTS"
+   },
+   "arxiv-2205.02058": {
+    "first_public": "2022-05",
+    "label": "SVTS"
+   }
+  },
+  "same_group": {
+   "earlier_video_to_speech": 0,
+   "earlier_other": [
+    "CroMM-VSR (lip reading, IEEE TMM 2021, target ref [22])"
+   ],
+   "concurrent": [
+    "cvf-kim21-mabm (ICCV 2021-10; memory bridging with a GRID lip-to-speech experiment, target ref [19])",
+    "Hong et al., Speech reconstruction with reminiscent sound via visual voice memory, IEEE/ACM TASLP 29, doi 10.1109/TASLP.2021.3126925 (online 2021-11; outside the wiki ledger; re-scored in Kefalas et al. Tables IV and VII)"
+   ]
+  },
+  "design_counts": [
+   {
+    "design": "recurrent layer (GRU or LSTM) over the whole clip feeding a non-autoregressive decoder",
+    "n": 11,
+    "of": 14,
+    "tier": "pattern match (mention count, upper bound)"
+   },
+   {
+    "design": "autoregressive attention decoder (Tacotron-style)",
+    "n": 2,
+    "of": 14,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "isca-qu19-lipsound",
+     "arxiv-2005.08209"
+    ]
+   },
+   {
+    "design": "attention from the generator into a global visual sequence at several resolutions of a non-autoregressive generator",
+    "n": 0,
+    "of": 14,
+    "tier": "pattern match, designs checked in text"
+   },
+   {
+    "design": "trained on more than 4 speakers (GRID unseen split, all 33 GRID speakers or LRW)",
+    "n": 4,
+    "of": 14,
+    "tier": "designs checked in text",
+    "pids": [
+     "isca-vougioukas19_ganv2s",
+     "isca-michelsanti20-vid2voc",
+     "arxiv-2005.08209",
+     "arxiv-2104.13332"
+    ]
+   },
+   {
+    "design": "Griffin-Lim waveform",
+    "n": 4,
+    "of": 14,
+    "tier": "pattern match (mention count)"
+   },
+   {
+    "design": "neural vocoder named",
+    "n": 2,
+    "of": 14,
+    "tier": "pattern match (mention count)"
+   }
+  ],
+  "concurrent_screen": [
+   {
+    "pid": "arxiv-1701.00495",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2017-01",
+    "reason": "Vid2Speech"
+   },
+   {
+    "pid": "arxiv-1708.01204",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2017-08",
+    "reason": "Ephrat et al., two-tower CNN"
+   },
+   {
+    "pid": "arxiv-1710.09798",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2017-10",
+    "reason": "Lip2AudSpec"
+   },
+   {
+    "pid": "arxiv-1711.08789",
+    "decision": "exclude",
+    "reason": "audio-visual speech enhancement (noisy audio at test)"
+   },
+   {
+    "pid": "arxiv-1804.04121",
+    "decision": "exclude",
+    "reason": "audio-visual speech enhancement"
+   },
+   {
+    "pid": "arxiv-1807.00619",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2018-07",
+    "reason": "Kumar et al., multi-view"
+   },
+   {
+    "pid": "arxiv-1808.00046",
+    "decision": "exclude",
+    "reason": "lip-reading-driven speech enhancement (noisy audio at test)"
+   },
+   {
+    "pid": "arxiv-1808.09825",
+    "decision": "exclude",
+    "reason": "audio-visual speech enhancement"
+   },
+   {
+    "pid": "arxiv-1809.04966",
+    "decision": "exclude",
+    "reason": "encryption for lip-reading-driven enhancement"
+   },
+   {
+    "pid": "arxiv-1907.01367",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2019-01",
+    "reason": "Lipper, multi-view (AAAI 2019)"
+   },
+   {
+    "pid": "arxiv-1907.04975",
+    "decision": "exclude",
+    "reason": "audio-visual speech enhancement with occlusion"
+   },
+   {
+    "pid": "arxiv-1909.11919",
+    "decision": "exclude",
+    "reason": "denoising with visual cues (audio input)"
+   },
+   {
+    "pid": "arxiv-2005.08209",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2020-05",
+    "reason": "Lip2Wav"
+   },
+   {
+    "pid": "arxiv-2008.07191",
+    "decision": "exclude",
+    "reason": "audio-visual speech separation"
+   },
+   {
+    "pid": "arxiv-2101.05975",
+    "decision": "exclude",
+    "reason": "audio-visual speech enhancement"
+   },
+   {
+    "pid": "arxiv-2103.01463",
+    "decision": "exclude",
+    "reason": "audio-visual speech separation"
+   },
+   {
+    "pid": "arxiv-2104.13332",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-04",
+    "reason": "Mira et al., end-to-end GAN"
+   },
+   {
+    "pid": "arxiv-2104.14467",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2021-04",
+    "reason": "practical lip-to-speech conversion, mobile"
+   },
+   {
+    "pid": "arxiv-2105.09652-spkdisent",
+    "decision": "include",
+    "timing": "concurrent",
+    "first_public": "2021-05",
+    "reason": "Oneata et al., speaker disentanglement"
+   },
+   {
+    "pid": "arxiv-2107.12003",
+    "decision": "include",
+    "timing": "concurrent",
+    "first_public": "2021-07",
+    "reason": "Facetron"
+   },
+   {
+    "pid": "arxiv-2112.04748",
+    "decision": "include",
+    "timing": "concurrent",
+    "first_public": "2021-12",
+    "reason": "LipSound2"
+   },
+   {
+    "pid": "arxiv-2202.09081-vcvts",
+    "decision": "include",
+    "timing": "concurrent",
+    "first_public": "2022-02",
+    "reason": "VCVTS"
+   },
+   {
+    "pid": "arxiv-2203.17263",
+    "decision": "exclude",
+    "reason": "audio-visual speech enhancement by re-synthesis (noisy audio at test)"
+   },
+   {
+    "pid": "arxiv-2204.01265",
+    "decision": "merged",
+    "first_public": "2021-10",
+    "reason": "version of cvf-kim21-mabm"
+   },
+   {
+    "pid": "arxiv-2204.01726",
+    "decision": "target",
+    "first_public": "2021-11",
+    "reason": "target"
+   },
+   {
+    "pid": "arxiv-2205.02058",
+    "decision": "include",
+    "timing": "concurrent",
+    "first_public": "2022-05",
+    "reason": "SVTS"
+   },
+   {
+    "pid": "cvf-prajwal20-lip2wav",
+    "decision": "merged",
+    "first_public": "2020-05",
+    "reason": "version of arxiv-2005.08209"
+   },
+   {
+    "pid": "doi-10.1016-j.csl.2015.09.008",
+    "decision": "exclude",
+    "reason": "articulatory sensor (not video) to speech"
+   },
+   {
+    "pid": "doi-10.1016-j.specom.2009.11.005",
+    "decision": "exclude",
+    "reason": "NAM whisper-to-speech (acoustic input)"
+   },
+   {
+    "pid": "doi-10.1038-s41598-020-72375-y",
+    "decision": "exclude",
+    "reason": "animated characters for perception"
+   },
+   {
+    "pid": "doi-10.1109-taslp-2017-2716178",
+    "decision": "merged",
+    "first_public": "2017-06",
+    "reason": "version of doi-10.1109-taslp.2017.2716178"
+   },
+   {
+    "pid": "doi-10.1109-taslp.2017.2716178",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2017-06",
+    "reason": "Le Cornu and Milner, TASLP"
+   },
+   {
+    "pid": "doi-10.1109-tnnls.2022.3191677",
+    "decision": "merged",
+    "first_public": "2021-12",
+    "reason": "version of arxiv-2112.04748"
+   },
+   {
+    "pid": "doi-10.1145-3411764.3445565",
+    "decision": "exclude",
+    "reason": "silent speech text recognizer, no audio synthesis"
+   },
+   {
+    "pid": "doi-10.1609-aaai.v35i16.17693",
+    "decision": "exclude",
+    "reason": "TaLNet: ultrasound tongue plus lip video input (tongue imaging), outside lip/face video only"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2011-239",
+    "decision": "exclude",
+    "reason": "ultrasound and lip imaging (tongue imaging input)"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2011-316",
+    "decision": "exclude",
+    "reason": "EMA corpus"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2012-225",
+    "decision": "exclude",
+    "reason": "articulatory (EMA) to acoustic"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2015-139",
+    "decision": "merged",
+    "first_public": "2015-09",
+    "reason": "version of isca-cornu15-v2speech"
+   },
+   {
+    "pid": "doi-10.3390-s21041399",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.3758-s13423-021-02009-5",
+    "decision": "exclude",
+    "reason": "perception study"
+   },
+   {
+    "pid": "icassp2007-hueber-eigentongue-ssi",
+    "decision": "exclude",
+    "reason": "ultrasound and lip imaging recognition"
+   },
+   {
+    "pid": "icphs2007-hueber-ouisper",
+    "decision": "exclude",
+    "reason": "ultrasound and lip imaging corpus-based synthesis (tongue imaging input)"
+   },
+   {
+    "pid": "isca-almajai06_interspeech",
+    "decision": "exclude",
+    "reason": "audio-visual feature correlation analysis"
+   },
+   {
+    "pid": "isca-arb01-hmmviseme",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-barbulescu15_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-berger07_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-biasutto19_labialgru",
+    "decision": "exclude",
+    "reason": "labial coarticulation (lip motion) synthesis"
+   },
+   {
+    "pid": "isca-cornu15-v2speech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2015-09",
+    "reason": "Le Cornu and Milner, visual features to STRAIGHT spectral envelope"
+   },
+   {
+    "pid": "isca-cornu15_interspeech",
+    "decision": "merged",
+    "first_public": "2015-09",
+    "reason": "version of isca-cornu15-v2speech"
+   },
+   {
+    "pid": "isca-csapo17_interspeech",
+    "decision": "exclude",
+    "reason": "ultrasound to speech"
+   },
+   {
+    "pid": "isca-csapo17_ussynth",
+    "decision": "exclude",
+    "reason": "ultrasound to speech"
+   },
+   {
+    "pid": "isca-ding15_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-edge08_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-elisei05_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-engwall09_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-fagel04_massy",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-foucher98_avsp",
+    "decision": "exclude",
+    "reason": "audio-visual speech coder (audio transmitted)"
+   },
+   {
+    "pid": "isca-gagne98_avsp",
+    "decision": "exclude",
+    "reason": "visual-FM aid evaluation (perception)"
+   },
+   {
+    "pid": "isca-hofer07_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-hofer08_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-hofer10_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-hollenstein13_avsp",
+    "decision": "exclude",
+    "reason": "3D facial marker trajectories in a joint audio-visual HSMM, not video"
+   },
+   {
+    "pid": "isca-hueber08_segvocoder",
+    "decision": "exclude",
+    "reason": "ultrasound and optical lip images (tongue imaging input)"
+   },
+   {
+    "pid": "isca-inan19",
+    "decision": "exclude",
+    "reason": "audio-visual source separation"
+   },
+   {
+    "pid": "isca-kawashima10_timstruct",
+    "decision": "exclude",
+    "reason": "speech estimation with audio input in noise"
+   },
+   {
+    "pid": "isca-kim01_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-krnoul06_interspeech",
+    "decision": "exclude",
+    "reason": "audio-visual text-to-speech (talking head)"
+   },
+   {
+    "pid": "isca-krnoul07_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-krnoul09b_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-kroos01-facecoder",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-leone11_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-liu09_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-mattheyses10_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-michelsanti20-vid2voc",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2020-04",
+    "reason": "Michelsanti et al., WORLD features"
+   },
+   {
+    "pid": "isca-michelsanti20_interspeech",
+    "decision": "merged",
+    "first_public": "2020-04",
+    "reason": "version of isca-michelsanti20-vid2voc"
+   },
+   {
+    "pid": "isca-milner07-viswien",
+    "decision": "exclude",
+    "reason": "visually derived Wiener filter (noisy audio at test)"
+   },
+   {
+    "pid": "isca-ming13_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-morishima01-mmodal",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-musti10_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-musti11_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-musti13_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-odisio04_resynthesised",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-parocosta13_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-qu19-lipsound",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2019-09",
+    "reason": "LipSound"
+   },
+   {
+    "pid": "isca-rademan15_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-richmond09b_interspeech",
+    "decision": "exclude",
+    "reason": "EMA inversion"
+   },
+   {
+    "pid": "isca-robert07_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-sako00_icslp",
+    "decision": "exclude",
+    "reason": "HMM text-to-audio-visual synthesis"
+   },
+   {
+    "pid": "isca-schabus12_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-schabus15_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-shaw13_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-siciliano03_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-tamura18_avvc",
+    "decision": "exclude",
+    "reason": "audio-visual voice conversion (audio input)"
+   },
+   {
+    "pid": "isca-tamura99_eurospeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-theobald08_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-theobald08b_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-theobald08c_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-thomas07-voctext",
+    "decision": "exclude",
+    "reason": "perception of vocoded speech"
+   },
+   {
+    "pid": "isca-toutios10_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-toutios10_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-uttam19-hushhush",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2019-09",
+    "reason": "Hush-Hush Speak"
+   },
+   {
+    "pid": "isca-uttam19_interspeech",
+    "decision": "merged",
+    "first_public": "2019-09",
+    "reason": "version of isca-uttam19-hushhush"
+   },
+   {
+    "pid": "isca-vougioukas19_ganv2s",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2019-06",
+    "reason": "Vougioukas et al., GAN waveform"
+   },
+   {
+    "pid": "isca-wang09_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-wang10d_interspeech",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "isca-wu06d_interspeech",
+    "decision": "exclude",
+    "reason": "visual speech avatar synthesis"
+   },
+   {
+    "pid": "isca-wu11_avsp",
+    "decision": "exclude",
+    "reason": "talking-head, visual speech or audio-visual text-to-speech synthesis (face motion generated; speech not generated from video)"
+   },
+   {
+    "pid": "w-2246823171",
+    "decision": "exclude",
+    "reason": "whisper-to-speech conversion (acoustic input)"
+   }
+  ],
+  "later_not_counted": 78,
+  "date_unresolved": [],
+  "unclassified": 0,
+  "screen_counts": {
+   "candidate_folders": 187,
+   "include": 19,
+   "merged": 8,
+   "exclude": 81,
+   "target": 1,
+   "later": 78,
+   "unclassified": 0,
+   "note": "mention and design counts are over the 14 prior unique studies; the cvf-kim21-mabm folder joins the [concurrent] set through its merged arXiv version"
+  }
+ },
+ "usual_approach_at_target_time_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
+  "design": "recurrent layer over the whole clip feeding a non-autoregressive decoder",
+  "n": 11,
+  "matched": 11,
+  "population": 14,
+  "tier": "pattern match"
+ },
+ "target_designs_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
+  "context": "2-layer bi-GRU global visual features attended by the generator at 3 resolutions (audio-visual attention)",
+  "generator": "non-autoregressive 2D GAN on mel, 3 generators coarse to fine",
+  "waveform": "postnet to linear spectrogram, Griffin-Lim",
+  "speakers": "GRID 4, unseen 15/8/10, all 33; TCD-TIMIT 3; LRW"
+ },
+ "state_of_the_art_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
+  "pid": "arxiv-2306.15464-v2apretrain",
+  "year": 2024,
+  "metric": "ASR WER, GRID 4 seen speakers (1, 2, 4, 29), one GRID recognizer (0.1% on real audio), test samples supplied by each system's authors; best row is the journal version of the prior end-to-end GAN of Mira et al.; the same table scores this paper at 5.62%",
+  "value": 4.07,
+  "unit": "%",
+  "timing": "later",
+  "note": "SVTS-S [concurrent] 2.37% is the best row on the 33-speaker seen split of the same work (Table V)"
+ },
+ "tally_lip-to-speech-synthesis-with-visual-context-attentional-gan": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 165,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "recurrent layer over the whole clip feeding a non-autoregressive decoder",
+   "n": 11,
+   "tier": "pattern match",
+   "population_unique": 14
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "year": 2024,
+   "metric": "ASR WER, GRID 4 seen speakers (1, 2, 4, 29), one GRID recognizer (0.1% on real audio), test samples supplied by each system's authors; best row is the journal version of the prior end-to-end GAN of Mira et al.; the same table scores this paper at 5.62%",
+   "value": 4.07,
+   "unit": "%",
+   "timing": "later",
+   "note": "SVTS-S [concurrent] 2.37% is the best row on the 33-speaker seen split of the same work (Table V)"
+  },
+  "read": 3,
+  "read_prior": [
+   "arxiv-2005.08209",
+   "arxiv-2104.13332"
+  ],
+  "unread": 187,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
  }
 }
