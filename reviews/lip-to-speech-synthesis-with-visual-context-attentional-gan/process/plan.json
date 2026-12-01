@@ -1,0 +1,60 @@
+{
+ "target": "arxiv-2204.01726",
+ "first_public": "2021-12",
+ "changed": [
+  "M06",
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Overt read speech video with paired audio (GRID, TCD-TIMIT, LRW)",
+  "M03": "Speaker-dependent, unseen-speaker and all-speaker GRID training; random 40- and 50-frame windows; one run per setting",
+  "M04": "Overt speech video, audio muted at test",
+  "M05": "112x112 grayscale lip crop; 3D conv plus ResNet-18 front-end (lip-reading lineage)",
+  "M07": "No speaker information at use time (Lip2Wav needs a speaker embedding on LRW)",
+  "M08": "16 kHz waveform via postnet and Griffin-Lim",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Dataset recordings and transcripts; splits of prior work and of LipNet",
+  "M13": "Titan RTX; inference time for 3-s speech"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "video-to-speech-synthesis",
+   "reuse": "components/M06/video-to-speech-synthesis.json",
+   "inclusion_rule": "Published population recut at the target date (prior before 2021-06; [concurrent] 2021-06 to 2022-06), compared by how utterance-level visual context reaches the generator, how the waveform is produced, and whether training spans many speakers.",
+   "pattern": "published pattern",
+   "design_field": "full-text patterns, designs checked in text",
+   "metric": "ASR WER, STOI, ESTOI, PESQ on GRID and LRW"
+  },
+  {
+   "slot": "M02",
+   "topic": "adversarial-loss-non-acoustic-to-speech",
+   "reuse": "components/M02/adversarial-loss-non-acoustic-to-speech.json",
+   "inclusion_rule": "Published all-signal table, recut to the video-to-speech population at the target date; adversarial loss on the mapping network; off-the-shelf GAN vocoders and domain-adversarial losses excluded.",
+   "pattern": "published pattern",
+   "design_field": "full-text patterns, designs checked in text",
+   "metric": "ASR WER on GRID"
+  },
+  {
+   "slot": "M02",
+   "topic": "audio-visual-synchronization-loss-video-to-speech",
+   "inclusion_rule": "Same video-to-speech population; training-only synchronization objective between paired audio and video (contrastive or SyncNet-style); synchronization used only for evaluation does not count; whole-wiki full-text check through 2021.",
+   "pattern": "M06 video-to-speech population pattern",
+   "design_field": "full-text regex sync_loss",
+   "metric": "WER and time-aligned ESTOI on GRID"
+  },
+  {
+   "slot": "M12",
+   "topic": "video-to-speech-output-evaluation",
+   "reuse": "components/M12/video-to-speech-output-evaluation.json",
+   "inclusion_rule": "Published table recut at the target date; recognizer real-audio WER reported, one recognizer for all systems, listener test, unseen speakers, repeated runs.",
+   "pattern": "published pattern",
+   "design_field": "designs checked in text",
+   "metric": "ASR WER with stated recognizer"
+  }
+ ]
+}
