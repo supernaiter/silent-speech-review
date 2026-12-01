@@ -6,7 +6,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`adversarial-loss-non-acoustic-to-speech.csv`](adversarial-loss-non-acoustic-to-speech.csv) (31 slot-filled, 400 pattern match, usual design in 129, 3 read in full)
 - Inclusion rule: Include studies that generate speech (waveform, spectrogram or vocoder features) from a non-acoustic speech signal (ultrasound, EMA, PMA, EMG, lip or face video, radar, intracranial recordings) and train the mapping network itself with an adversarial (discriminator or critic) loss, alone or added to a regression loss. Boundary: exclude a GAN vocoder (HiFi-GAN, MelGAN, Parallel WaveGAN) trained only on audio and used off the shelf, domain-adversarial or gradient-reversal training against speaker or session, acoustic-input conversion (whisper, NAM) and reviews; the pattern match is an upper bound; versions count once by key.
-- Used in: [Improving Neural Silent Speech Interface Models by Adversarial Training](../../reviews/improving-neural-silent-speech-interface-models-by-adversarial-training/)
+- Used in: [Improving Neural Silent Speech Interface Models by Adversarial Training](../../reviews/improving-neural-silent-speech-interface-models-by-adversarial-training/), [Lip to Speech Synthesis with Visual Context Attentional GAN](../../reviews/lip-to-speech-synthesis-with-visual-context-attentional-gan/)
 
 ## asr-transcribed-unlabelled-video-training
 
@@ -31,6 +31,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Table: [`audio-only-pretraining-for-visual-speech-generation.csv`](audio-only-pretraining-for-visual-speech-generation.csv) (31 slot-filled, 165 pattern match, usual design in 9, 2 read in full)
 - Inclusion rule: Include the video-to-speech population of components/M06/video-to-speech-one-to-many-decoder (speech synthesized from lip or face video, audio muted at test) and count, from full text with the reference list removed, studies that pretrain the speech generator on audio without video before training with paired video, and studies that denoise or enhance the training target audio. Boundary: a study counts under every design its text names (upper bound, mentions and vocoder-only pretraining included); audio-visual enhancement with noisy audio at test is counted only if it is in that population; versions counted once.
 - Used in: [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../../reviews/lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/)
+
+## audio-visual-synchronization-loss-video-to-speech
+
+- Table: [`audio-visual-synchronization-loss-video-to-speech.csv`](audio-visual-synchronization-loss-video-to-speech.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Video-to-speech synthesizers (population of components/M06/video-to-speech-synthesis, 165 unique studies, pattern match; recut at the target date to 14 prior and 6 [concurrent]), compared by whether training adds an audio-visual synchronization objective that uses the paired audio only in training: a contrastive or SyncNet-style loss between audio and video features, or a loss on the timing of the generated audio against the video. Boundary: synchronization used only as an evaluation metric (LSE, SyncNet offset) does not count; speech-to-lip generation (talking heads) is outside the population; versions once. Boundary reason: the authors take the contrastive synchronization idea from SyncNet (target Sec. 3.2), and synchronization objectives already existed outside speech synthesis (SyncNet offset detection, UltraSync for ultrasound, a sync-expert loss in speech-to-video generation), so novelty is claimed only for video-to-speech synthesizers; the whole-wiki full-text check through 2021 finds no speech synthesizer from any signal with such a loss.
+- Used in: [Lip to Speech Synthesis with Visual Context Attentional GAN](../../reviews/lip-to-speech-synthesis-with-visual-context-attentional-gan/)
 
 ## auxiliary-phoneme-loss-in-speech-synthesis
 
