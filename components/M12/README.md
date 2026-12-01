@@ -62,6 +62,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding | 2026 | Sec. 3.2 |
 | An Improved Model for Voicing Silent Speech |  | Sec. 1 |
 
+## evaluation-of-3d-tongue-display-from-measured-data
+
+- Table: [`evaluation-of-3d-tongue-display-from-measured-data.csv`](evaluation-of-3d-tongue-display-from-measured-data.csv) (7345 slot-filled, 145 pattern match, usual design in 5, 4 read in full)
+- Inclusion rule: Include systems that animate a 3D tongue shape (model, mesh or surface) frame by frame from direct measurements of the tongue during speech (ultrasound, EMA, optopalatography, tagged MRI), any signal. Boundary: exclude 3D tongues driven by acoustics, text, face motion or muscle commands, static 3D anatomy or static reconstructions of sustained sounds, 2D-only displays, face-only talking heads, perception (listener) studies of an animation, decoders and reviews; count versions once by title and one system once across papers. Rule tightened in triage (2026-12-01) to apply the population rules; the earlier wording included reconstructions and did not exclude perception studies.
+- Used in: [Contour-based 3D tongue motion visualization using ultrasound image sequences](../../reviews/contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Progress in Animation of an EMA-Controlled Tongue Model for Acoustic-Visual Speech Synthesis |  |  |
+| Speech animation using electromagnetic articulography as motion capture data |  |  |
+| Contour-based 3D tongue motion visualization using ultrasound image sequences |  |  |
+| A real-time framework for visual feedback of articulatory data using statistical shape models |  |  |
+| Automatic animation of an articulatory tongue model from ultrasound images of the vocal tract | 2018 |  |
+| Automatic animation of an articulatory tongue model from ultrasound images using Gaussian mixture regression | 2014 |  |
+| A real-time framework for visual feedback of articulatory data using statistical shape models | 2016 |  |
+| Opti-speech: a real-time, 3d visual feedback system for speech training | 2014 |  |
+| From experiments to articulatory motion—A three dimensional talking head model | 2009 |  |
+| From experiments to articulatory motion — A three dimensional talking head model | 2009 |  |
+| Speech animation using EMA as motion capture data | 2013 |  |
+| Optopalatograph: real-time feedback of tongue movement in 3D | 1998 |  |
+| 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
+
 ## grid-sentence-lipreading-protocol
 
 - Table: [`grid-sentence-lipreading-protocol.csv`](grid-sentence-lipreading-protocol.csv) (6960 slot-filled, 93 pattern match, usual design in 54, 5 read in full)

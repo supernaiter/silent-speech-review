@@ -38,6 +38,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that classify imagined, covert or inner speech from scalp EEG (same population as the M06 imagined-speech EEG table); the design compared is whether decoding is run online with feedback (real-time, closed-loop) and its accuracy reported, or offline on recorded trials. Boundary: a mention of real-time use as future work or in related work is a pattern match only, not an online study; reviews excluded as deciding priors; versions count once.
 - Used in: [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../../reviews/eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/), [Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aphasia](../../reviews/lightweight-diffusion-based-framework-for-online-imagined-speech-decoding-in-aphasia/), [Toward Practical BCI: A Real-time Wireless Imagined Speech EEG Decoding System](../../reviews/toward-practical-bci-a-real-time-wireless-imagined-speech-eeg-decoding-system/)
 
+## runtime-of-3d-tongue-display-from-measured-data
+
+- Table: [`runtime-of-3d-tongue-display-from-measured-data.csv`](runtime-of-3d-tongue-display-from-measured-data.csv) (7345 slot-filled, 145 pattern match, usual design in 3, 3 read in full)
+- Inclusion rule: Include systems that animate a 3D tongue shape (model, mesh or surface) frame by frame from direct measurements of the tongue during speech (ultrasound, EMA, optopalatography, tagged MRI), any signal. Boundary: exclude 3D tongues driven by acoustics, text, face motion or muscle commands, static 3D anatomy or static reconstructions of sustained sounds, 2D-only displays, face-only talking heads, perception (listener) studies of an animation, decoders and reviews; count versions once by title and one system once across papers. Rule tightened in triage (2026-12-01) to apply the population rules; the earlier wording included reconstructions and did not exclude perception studies.
+- Used in: [Contour-based 3D tongue motion visualization using ultrasound image sequences](../../reviews/contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Progress in Animation of an EMA-Controlled Tongue Model for Acoustic-Visual Speech Synthesis |  |  |
+| Speech animation using electromagnetic articulography as motion capture data |  |  |
+| Contour-based 3D tongue motion visualization using ultrasound image sequences |  |  |
+| A real-time framework for visual feedback of articulatory data using statistical shape models |  |  |
+| Automatic animation of an articulatory tongue model from ultrasound images of the vocal tract | 2018 |  |
+| Automatic animation of an articulatory tongue model from ultrasound images using Gaussian mixture regression | 2014 |  |
+| A real-time framework for visual feedback of articulatory data using statistical shape models | 2016 |  |
+| Opti-speech: a real-time, 3d visual feedback system for speech training | 2014 |  |
+| From experiments to articulatory motion—A three dimensional talking head model | 2009 |  |
+| From experiments to articulatory motion — A three dimensional talking head model | 2009 |  |
+| Speech animation using EMA as motion capture data | 2013 |  |
+| Optopalatograph: real-time feedback of tongue movement in 3D | 1998 |  |
+| 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
+
 ## streaming-lip-reading-decoding
 
 - Table: [`streaming-lip-reading-decoding.csv`](streaming-lip-reading-decoding.csv) (6075 slot-filled, 25 pattern match, usual design in 5, 5 read in full)

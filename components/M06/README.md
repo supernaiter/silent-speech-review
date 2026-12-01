@@ -333,6 +333,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The Mandarin lip-reading decoder population (plan.population), classified from the full text (reference list removed) by the intermediate units named: pinyin or syllables, explicit tone prediction or tone labels, a multi-stage cascade, or none (direct characters or word classes). Boundary: counts are mentions (pattern match, upper bound; related-work discussion included); a study counts under every design its text names; versions once. Population: Mandarin lip-reading decoders: text-output lip-reading, VSR or AVSR systems that take lip or face video at test and report a result on a Mandarin corpus (LRW-1000, CMLR, CAS-VSR, CN-CVS, CNVSRC, MAVD, own corpora). Excluded: perception, neuroimaging and education studies, surveys, dataset or challenge description papers that report no decoder (dataset papers with baseline decoders such as LRW-1000 are included), enhancement, separation, synthesis and talking-face generation, cued speech, keyword spotting, non-visual modalities, non-Mandarin decoders. Versions merged by title (titles filled from manifests). Dated by first public version against 2019-08 (window 2019-02 to 2020-02 = concurrent).
 - Used in: [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../../reviews/a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/)
 
+## measured-tongue-data-to-3d-tongue-model
+
+- Table: [`measured-tongue-data-to-3d-tongue-model.csv`](measured-tongue-data-to-3d-tongue-model.csv) (7345 slot-filled, 145 pattern match, usual design in 5, 4 read in full)
+- Inclusion rule: Include systems that animate a 3D tongue shape (model, mesh or surface) frame by frame from direct measurements of the tongue during speech (ultrasound, EMA, optopalatography, tagged MRI), any signal. Boundary: exclude 3D tongues driven by acoustics, text, face motion or muscle commands, static 3D anatomy or static reconstructions of sustained sounds, 2D-only displays, face-only talking heads, perception (listener) studies of an animation, decoders and reviews; count versions once by title and one system once across papers. Rule tightened in triage (2026-12-01) to apply the population rules; the earlier wording included reconstructions and did not exclude perception studies.
+- Used in: [Contour-based 3D tongue motion visualization using ultrasound image sequences](../../reviews/contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Progress in Animation of an EMA-Controlled Tongue Model for Acoustic-Visual Speech Synthesis |  |  |
+| Speech animation using electromagnetic articulography as motion capture data |  |  |
+| Contour-based 3D tongue motion visualization using ultrasound image sequences |  |  |
+| A real-time framework for visual feedback of articulatory data using statistical shape models |  |  |
+| Automatic animation of an articulatory tongue model from ultrasound images of the vocal tract | 2018 |  |
+| Automatic animation of an articulatory tongue model from ultrasound images using Gaussian mixture regression | 2014 |  |
+| A real-time framework for visual feedback of articulatory data using statistical shape models | 2016 |  |
+| Opti-speech: a real-time, 3d visual feedback system for speech training | 2014 |  |
+| From experiments to articulatory motion—A three dimensional talking head model | 2009 |  |
+| From experiments to articulatory motion — A three dimensional talking head model | 2009 |  |
+| Speech animation using EMA as motion capture data | 2013 |  |
+| Optopalatograph: real-time feedback of tongue movement in 3D | 1998 |  |
+| 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
+
 ## neural-encoder-decoder-text-decoding
 
 - Table: [`neural-encoder-decoder-text-decoding.csv`](neural-encoder-decoder-text-decoding.csv) (7345 slot-filled, 145 pattern match, usual design in 63, 4 read in full)
@@ -517,6 +539,30 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks |  |  |
 | Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping | 2022 |  |
 | SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+
+## ultrasound-tongue-contour-extraction
+
+- Table: [`ultrasound-tongue-contour-extraction.csv`](ultrasound-tongue-contour-extraction.csv) (7345 slot-filled, 48 pattern match, usual design in 1, 3 read in full)
+- Inclusion rule: Include methods or tool evaluations that extract or track the tongue surface (contour, segmentation mask, keypoints or speckle-tracked surface points) from ultrasound tongue images, any year. Boundary: exclude phonetic studies that only use traced contours as measurements, decoders that consume contours or images, reviews and datasets, and contour prediction from non-ultrasound inputs (pellets, EMA, formants); count versions once by title.
+- Used in: [Contour-based 3D tongue motion visualization using ultrasound image sequences](../../reviews/contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Contour-based 3D tongue motion visualization using ultrasound image sequences |  |  |
+| BowNet: Dilated Convolution Neural Network for Ultrasound Tongue Contour Extraction |  |  |
+| Transfer Learning for Ultrasound Tongue Contour Extraction with Different Domains |  |  |
+| A CNN-based tool for automatic tongue contour tracking in ultrasound images |  |  |
+| IrisNet: Deep Learning for Automatic and Real-time Tongue Contour Tracking in Ultrasound Video Data using Peripheral Vision |  |  |
+| Deep Learning for Automatic Tracking of Tongue Surface in Real-time Ultrasound Videos, Landmarks instead of Contours |  |  |
+| UltraUNet: Real-Time Ultrasound Tongue Segmentation for Diverse Linguistic and Imaging Conditions | 2025 |  |
+| DUALCO-TRAIN: CROSS-DATASET ULTRASOUND TONGUE SEGMENTATION UNDER EXTREME DATA SCARCITY | 2026 |  |
+| Tongue Tracking in Ultrasound Images using EigenTongue Decomposition and Artificial Neural Networks |  |  |
+| Beyond the Edge: Markerless Pose Estimation of Speech Articulators from Ultrasound and Camera Images Using DeepLabCut | 2022 |  |
+| Error analysis of extracted tongue contours from 2D ultrasound images | 2015 |  |
+| Tongue Tracking in Ultrasound Images using EigenTongue Decomposition and Artificial Neural Networks |  |  |
+| Robust tongue tracking in ultrasound images: a multi-hypothesis approach | 2015 |  |
+| 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
+| Improving ultrasound pose estimation accuracy by training on co-registered EMA data | 2024 |  |
 
 ## ultrasound-tongue-image-features
 

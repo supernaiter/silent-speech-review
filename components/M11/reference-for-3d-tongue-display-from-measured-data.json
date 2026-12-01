@@ -1,0 +1,2281 @@
+{
+ "topic": "reference-for-3d-tongue-display-from-measured-data",
+ "slot": "M11",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(3[- ]?d[ _-]?(tongue|talking head|talker|articulat|vocal tract)|three[- ]dimensional (tongue|talking|articulat|vocal)|tongue[ _-]?(model|mesh|animation|surface)|talking head|avatar tongue|finite[- ]element)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Include systems that animate a 3D tongue shape (model, mesh or surface) frame by frame from direct measurements of the tongue during speech (ultrasound, EMA, optopalatography, tagged MRI), any signal. Boundary: exclude 3D tongues driven by acoustics, text, face motion or muscle commands, static 3D anatomy or static reconstructions of sustained sounds, 2D-only displays, face-only talking heads, perception (listener) studies of an animation, decoders and reviews; count versions once by title and one system once across papers. Rule tightened in triage (2026-12-01) to apply the population rules; the earlier wording included reconstructions and did not exclude perception studies.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 153,
+  "string_match_unique": 145,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 66,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-ouni17_avsp",
+     "isca-schabus15_avsp",
+     "isca-katz14_interspeech",
+     "isca-xu14b_interspeech",
+     "issp2014-wang-chinese-ath-training"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 45,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.23416",
+     "arxiv-2510.18629",
+     "cvpr22-prajwal",
+     "doi-10.1109-cvprw59228.2023.00609",
+     "doi-10.3390-s22031133"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 34,
+    "tier": "slot-filled",
+    "pids": [
+     "pmc-10209084-tongueshape",
+     "isca-bao15_interspeech",
+     "isca-skordilis15_interspeech",
+     "isca-chawah14_interspeech",
+     "isca-fabre14_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 25,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.23416",
+     "arxiv-2510.18629",
+     "isca-chawah14_interspeech",
+     "isca-fujimoto13_interspeech",
+     "isca-green13_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 24,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.08249",
+     "pmc-10209084-tongueshape",
+     "doi-10.1016-j.specom.2017.08.002",
+     "doi-10.21437-interspeech.2013-176",
+     "isca-toutios11_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=postprocess",
+    "n": 20,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.18629",
+     "doi-10.3390-s22031133",
+     "doi-10.1016-j.specom.2020.07.001",
+     "isca-parocosta13_avsp",
+     "isca-steiner13_avsp"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=select",
+    "n": 11,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.23416",
+     "arxiv-2510.18629",
+     "cvpr22-prajwal",
+     "isca-schabus15_avsp",
+     "issp2011-ben-youssef-speaker-indep-feedback"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=segment",
+    "n": 9,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.18629",
+     "qmu-palo-2019-prespeech",
+     "isca-skordilis15_interspeech",
+     "isca-hewer14_interspeech",
+     "isca-cosi09_avsp"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=retrieve",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-zhu13_interspeech",
+     "isca-krnoul09_avsp",
+     "isca-govokhina06_interspeech",
+     "isca-lundberg98_icslp",
+     "arxiv-1605.05967"
+    ]
+   },
+   {
+    "design": "model_family=hmm",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-wang11k_interspeech",
+     "isca-youssef11_interspeech",
+     "isca-wang10d_interspeech",
+     "isca-youssef10_interspeech",
+     "isca-wang09i_interspeech"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "error|RMS|distance|accuracy|latency|fps|frame",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "prior study: real tongue moves gave 7% higher WRR than rule-based synth",
+   "value": 0.48,
+   "unit": "accuracy",
+   "raw": "group classification real-vs-synth tongue anims = chance",
+   "pid": "isca-engwall09_avsp",
+   "year": 2009,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "nose-nose tracking error IQR upper bound",
+   "value": 0.6,
+   "unit": "mm",
+   "raw": "0.1 mm and 0.6 mm for 50%",
+   "pid": "doi-10.1016-j.specom.2020.07.001",
+   "year": 2020,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "model reconstruction error mm",
+   "value": 0.6,
+   "unit": null,
+   "raw": "0.60",
+   "pid": "isca-maguer17_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "reconstruction RMS full corpus",
+   "value": 0.9,
+   "unit": "mm",
+   "raw": "0.9mm RMS 1222 configs",
+   "pid": "isca-badin98_icslp",
+   "year": 1998,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "non-linear models higher variance + lower Euclidian error than linear",
+   "value": 0.935,
+   "unit": "variance",
+   "raw": "cum. variance 5 comps plain PCA (vs noME 0.945, gPCA 0.913, gnoME 0.928)",
+   "pid": "isca-madany08_avsp",
+   "year": 2008,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "inversion RMSE",
+   "value": 1.6,
+   "unit": "mm",
+   "raw": "HMM acoustic-articulatory inversion RMSE (speaker-dependent)",
+   "pid": "issp2011-ben-youssef-speaker-indep-feedback",
+   "year": 2011,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "inversion RMSE",
+   "value": 1.7,
+   "unit": "mm",
+   "raw": "EMA inversion RMSE = reference score",
+   "pid": "l2w2010-badin-visual-articulatory-feedback",
+   "year": 2010,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "facial PCA over 1800 adapted-mesh faces: 85% variance @20 PCs, 90-95% @30-60, 50 PCs -> 1.75mm avg error (sufficient for face identification)",
+   "value": 1.75,
+   "unit": "mm",
+   "raw": "average reconstruction error with 50 PCs",
+   "pid": "isca-kuratate05_avsp",
+   "year": 2005,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "latency minimized via bounded look-ahead in NN+decoder+control",
+   "value": 2,
+   "unit": "count",
+   "raw": "non-verbal classes: emphasis-linked + interaction-control gestures",
+   "pid": "isca-beskow09_avsp",
+   "year": 2009,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "mouth images warped onto personalized 3D wireframe into background video",
+   "value": 2,
+   "unit": "count",
+   "raw": "cost terms: target (phonetic match) + concatenation (smoothness)",
+   "pid": "isca-liu09_avsp",
+   "year": 2009,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1201.4080",
+   "key": "t:progressinanimationofanemacontrolledtonguemodelforacousticvisualspeechsynthesis",
+   "title": "Progress in Animation of an EMA-Controlled Tongue Model for Acoustic-Visual Speech Synthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Progress in Animation of an EMA-Controlled Tongue Model for Acoustic-Visual Speech Synthesis | language=french, german, english | task_family=intermediate_signal_processing |",
+   "decision": "include",
+   "first_public": "2012-01",
+   "chronology": "prior",
+   "design": "none",
+   "design_m11": "none",
+   "design_m12": "qualitative only",
+   "design_m13": "offline"
+  },
+  {
+   "pid": "arxiv-1310.8585",
+   "key": "t:speechanimationusingelectromagneticarticulographyasmotioncapturedata",
+   "title": "Speech animation using electromagnetic articulography as motion capture data",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "me coil distribution | technical_essence=treats articulograph coils as mocap markers: a NURBS spline threaded under the tongue surface is inverse-kinematics-constrained by coil hooks, propagating 3 point tracks into smooth full-surface tongue deformation",
+   "decision": "include",
+   "merged_into": "isca-steiner13_avsp",
+   "reason": "version of isca-steiner13_avsp (same title)",
+   "first_public": "2013-08",
+   "chronology": "prior",
+   "design": "input coils only",
+   "design_m11": "input coils only",
+   "design_m12": "quantitative fidelity to input",
+   "design_m13": "offline"
+  },
+  {
+   "pid": "arxiv-1605.05967",
+   "key": "t:contourbased3dtonguemotionvisualizationusingultrasoundimagesequences",
+   "title": "Contour-based 3D tongue motion visualization using ultrasound image sequences",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1605.05967 | title=Contour-based 3D tongue motion visualization using ultrasound image sequences | venue=ISSP 2016; v1 | Study.research_objective=Overall technica",
+   "decision": "include",
+   "first_public": "2016-03",
+   "chronology": "target",
+   "design": "none",
+   "design_m11": "none",
+   "design_m12": "qualitative only",
+   "design_m13": "offline, 1.2 s per frame"
+  },
+  {
+   "pid": "arxiv-1612.06114",
+   "key": "t:arealtimeframeworkforvisualfeedbackofarticulatorydatausingstatisticalshapemodels",
+   "title": "A real-time framework for visual feedback of articulatory data using statistical shape models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "o articulation drives only the speech-shape subspace — turns sparse fleshpoint tracks into dense anatomically-plausible tongue surface motion | evaluation_mode=qualitative_only | vocabulary_regime=open_vocabulary | content_novelty=new_words_and_sentences",
+   "decision": "include",
+   "merged_into": "isca-james16_rtema",
+   "reason": "version of isca-james16_rtema (same title)",
+   "first_public": "2016-09",
+   "chronology": "concurrent",
+   "design": "none",
+   "design_m11": "none",
+   "design_m12": "qualitative only",
+   "design_m13": "real-time"
+  },
+  {
+   "pid": "arxiv-2003.08808",
+   "key": "t:deeplearningforautomatictrackingoftonguesurfaceinrealtimeultrasoundvideoslandmar",
+   "title": "Deep Learning for Automatic Tracking of Tongue Surface in Real-time Ultrasound Videos, Landmarks instead of Contours",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2003.08808 | title=Deep Learning for Automatic Tracking of Tongue Surface in Real-time Ultrasound Videos, Landmarks instead of Contours | venue=ISSP 2020; v1 | Study.research_objective=TongueNe",
+   "decision": "exclude",
+   "reason": "2D contour tracking"
+  },
+  {
+   "pid": "arxiv-2207.11094",
+   "key": "p:arxiv-2207.11094",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-5 halved 5-fold at 50k iters; K=20 seq, batch 1 | Study.research_objective=preserve speech perception in reconstructed talking heads without transcripts/audio labels | Study.negative_findings=conformer features lose spatial mouth structure (use CNN fe",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "arxiv-2208.09796",
+   "key": "t:towardsmoocsforlipreadingusingsynthetictalkingheadstotrainhumansinlipreadingatsc",
+   "title": "Towards MOOCs for Lipreading: Using Synthetic Talking Heads to Train Humans in Lipreading at Scale",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2208.09796 | title=Towards MOOCs for Lipreading: Using Synthetic Talking Heads to Train Humans in Lipreading at Scale | Study.research_objective=automated TTS+driving-video pipeline generates synth",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "arxiv-2301.13430",
+   "key": "p:arxiv-2301.13430",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "derer photometric L2 800k iters (~72h) on RTX 3090 | Study.research_objective=generalizable, high-fidelity audio-driven 3D talking head synthesis robust to OOD audio | Study.negative_findings=person-specific NeRF methods LSP/AD-NeRF degrade under OOD audi",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "arxiv-2510.18629",
+   "key": "t:dynamicalmodelparametersfromultrasoundtonguekinematics",
+   "title": "Dynamical model parameters from ultrasound tongue kinematics",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s segment articulatory data. | Annotation.annotation_procedure=DeepLabCut markerless tracking with pre-trained 11-point tongue model + short tendon + hyoid landmarks; knots exported as Cartesian mm, rotated to occlusal plane via bite plate. | Represent",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "arxiv-2603.08249",
+   "key": "t:bootstrappingaudiovisualspeechrecognitioninzeroavresourcescenarios",
+   "title": "Bootstrapping Audiovisual Speech Recognition in Zero-AV-Resource Scenarios",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d-correlation test | Study.negative_findings=Whisper-large-v3 still better at clean/high SNR (18.3 vs 19.6%); synthetic talking heads have motion confined to mouth (no head pose) so real-AV gap remains; V-only config not fully competitive | claim=zero-",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "arxiv-2605.23416",
+   "key": "t:articulatorystrategyasasourceofvariationinacousticvoweldynamics",
+   "title": "Articulatory strategy as a source of variation in acoustic vowel dynamics",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "reater Manchester and Lancashire. | Annotation.annotation_procedure=DeepLabCut automatic contour labelling; pre-trained tongue model (Wrench & Balch-Tomes 2022); 11 anatomical landmarks from vallecula to tongue tip. | Annotation.annotation_procedure=Mo",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "cvpr22-prajwal",
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "isy, approximately aligned) | Dataset.collection_protocol=detection+tracking pipeline -> face-cropped clips centered on talking head; 224x224px @25fps; force-aligned word boundaries for pretrain split | DataPartition.split_axes={'train_sets': ['LRS2+LR",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2017.08.002",
+   "key": "t:automaticanimationofanarticulatorytonguemodelfromultrasoundimagesofthevocaltract",
+   "title": "Automatic animation of an articulatory tongue model from ultrasound images of the vocal tract",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi:10.1016/j.specom.2017.08.002 | title=Automatic animation of an articulatory tongue model from ultrasound images of the vocal tract | authors=Diandra Fabre, Thomas Hueber, Laurent Girin, Xavier Alameda-Pineda,",
+   "decision": "include",
+   "first_public": "2017-10",
+   "chronology": "later",
+   "design": "reference-speaker EMA",
+   "design_m11": "reference-speaker EMA",
+   "design_m12": "quantitative RMSE (mm)",
+   "design_m13": "real-time (claimed)"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2020.07.001",
+   "key": "p:doi-10.1016-j.specom.2020.07.001",
+   "title": null,
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ationProtocol.metric_denominator={'nose_probe_error': 'mm Euclidean 3D distance', 'distance_index': 'mm probe-origin to tongue surface', 'area_index': 'mm2'} | output_types=acoustic_features | extra.Limitation.limitation=probe cannot be repositioned iden",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07237-9",
+   "key": "t:saitemaatridimensionalelectromagneticarticulographydatabaseformandarinwithdivers",
+   "title": "SAIT-EMA: A Tridimensional Electromagnetic Articulography Database for Mandarin with Diverse Language Backgrounds",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| target_population=general_population | population_description=18 (12 native + 6 L2) | SAIT-EMA supplies time-aligned 3D tongue/lip/jaw kinematics + audio for native and L2 Mandarin speakers, enabling articulatory decoding and cross-language compa",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "doi-10.1109-cvprw59228.2023.00609",
+   "key": "t:visualspeechawareperceptual3dfacialexpressionreconstructionfromvideosspectre",
+   "title": "Visual Speech-Aware Perceptual 3D Facial Expression Reconstruction from Videos (SPECTRE)",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_analysis | extra.Task.target=3D mouth expression reconstruction faithful to speech perception | extra.Task.output_kind=3D talking head parameters (FLAME) | language=not language-bound (visual speech gestures) | modalities=optical_camera | Acquisition.sen",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "doi-10.1111-1460-6984.12478",
+   "key": "t:systematicreviewofultrasoundvisualbiofeedbackininterventionforspeechsounddisorde",
+   "title": "Systematic review of ultrasound visual biofeedback in intervention for speech sound disorders",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "intrusiveness=external_noncontact | sensor_hardware=ultrasound probe placed under the chin; mid-sagittal and/or coronal tongue-surface image shown as visual biofeedback on screen during production | ProductionCondition.activity_origin=instructed_imagery",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.1329",
+   "key": "t:atypicallowfrequencyandhighfrequencyneuralentrainmenttorhythmicaudiovisualspeech",
+   "title": "Atypical low-frequency and high-frequency neural entrainment to rhythmic audiovisual speech in adults with dyslexia",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ties=neural_activity | intrusiveness=skin_contact | technical_essence=48 adults (24 dyslexic + 24 controls) EEG-track a talking head repeating ba at 2 Hz; phase entrainment + band power in delta/theta/beta/low-gamma plus PAC/PPC show temporal-sampling",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2013-176",
+   "key": "t:realtimecontrolofa2danimationmodelofthevocaltractusingoptopalatography",
+   "title": "Real-time control of a 2D animation model of the vocal tract using optopalatography",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "or drive articulatory synthesis directly | evidence_relation=supported_within_scope | technical_limits=OPG senses only tongue surface distance at 5 midsagittal points + lip aperture; 2D mid-sagittal model, not full 3D tract; requires custom-molded pseud",
+   "decision": "exclude",
+   "reason": "2D animation only"
+  },
+  {
+   "pid": "doi-10.3390-s22031133",
+   "key": "t:beyondtheedgemarkerlessposeestimationofspeecharticulatorsfromultrasoundandcamera",
+   "title": "Beyond the Edge: Markerless Pose Estimation of Speech Articulators from Ultrasound and Camera Images Using DeepLabCut",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "stem_boundary=ultrasound + front lip video (TaL/UltraSuite corpora) -> DeepLabCut transfer-learned keypoint model -> 11 tongue-surface + lip/jaw/hyoid keypoints -> contours & kinematic measures | SystemConfiguration.system_lifecycle=implemented_evaluated",
+   "decision": "exclude",
+   "reason": "2D keypoint tracking"
+  },
+  {
+   "pid": "icassp2007-hueber-eigentongue-ssi",
+   "key": "t:eigentonguefeatureextractionforanultrasoundbasedsilentspeechinterface",
+   "title": "Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ingStep.architecture=tongue-contour modeling: 15 features/frame incl. 9 for contour coefficients; fails on frames where tongue surface invisible (e.g. /i/) | ProcessingStep.architecture=Eigentongue PCA projection: 29 features/frame (first 20 components +",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-arb01-hmmviseme",
+   "key": "t:hiddenmarkovmodelsforvisualspeechsynthesiswithlimiteddata",
+   "title": "Hidden Markov models for visual speech synthesis with limited data",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| extra.Output.output_kind=A state-tied HMM generator that fills in unseen triseme lip trajectories so a small-footage talking head can still speak any sentence | Claim.claim_scope=Triseme HMMs plus decision-tree state tying let visual-speech systems",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-badin08_interspeech",
+   "key": "t:canyoureadtonguemovements",
+   "title": "Can you \"read tongue movements\"?",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "/innate tongue-reading ability and (2) rapid learning of it, via audiovisual perception tests using an augmented-speech talking head displaying all articulators incl. tongue | Study.unit_of_analysis=consonant identification score (%) per condition x SN",
+   "decision": "exclude",
+   "merged_into": "isca-badin08_tongueread",
+   "reason": "perception (tongue-reading) study; version of isca-badin08_tongueread",
+   "first_public": "2008-09",
+   "chronology": "prior",
+   "design": "stimulus identity (listener test)",
+   "design_m11": "stimulus identity (listener test)",
+   "design_m12": "quantitative perceptual test",
+   "design_m13": "offline"
+  },
+  {
+   "pid": "isca-badin08_tongueread",
+   "key": "t:canyoureadtonguemovements",
+   "title": "Can you \"read tongue movements\"?",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ctive=test whether direct full vision of the tongue enables tongue reading: identification of VCVs with an articulatory talking head showing internal articulators in augmented speech | Study.unit_of_analysis=~12 French subjects (2 groups, F(1,10)); 32",
+   "decision": "exclude",
+   "first_public": "2008-09",
+   "chronology": "prior",
+   "design": "stimulus identity (listener test)",
+   "design_m11": "stimulus identity (listener test)",
+   "design_m12": "quantitative perceptual test",
+   "design_m13": "offline",
+   "reason": "perception (tongue-reading) study of an EMA-driven talking head"
+  },
+  {
+   "pid": "isca-badin98_icslp",
+   "key": "t:athreedimensionallineararticulatorymodelbasedonmridata",
+   "title": "A three-dimensional linear articulatory model based on MRI data",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "on; measurement noise in palate/pharynx alignment | extra.Task.target=audio-visual speech synthesis + language-learning talking heads; lateral consonants and transverse modes beyond midsagittal models | formant diff F1 orig-vs-5param | formant diff F2",
+   "decision": "exclude",
+   "reason": "articulatory model built from MRI, not driven frame by frame"
+  },
+  {
+   "pid": "isca-bailly08b_avsp",
+   "key": "t:retargetingcuedspeechhandgesturesfordifferenttalkingheadsandspeakers",
+   "title": "Retargeting cued speech hand gestures for different talking heads and speakers",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Retargeting cued speech hand gestures for different talking heads and speakers | authors=Gerard Bailly; Yu Fang; Frederic Elisei; Denis Beautemps | venue=Proc. AVSP 2008, Moreton Islan",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-bailly98_icslp",
+   "key": "t:synergybetweenjawandlipstonguemovementsconsequencesinarticulatorymodelling",
+   "title": "Synergy between jaw and lips/tongue movements: consequences in articulatory modelling",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "(J1X), -1:0.5 J1X posterior; captures synergetic jaw-tongue control not just mechanical coupling; lips slope ~1; rigid-tongue model gives halved curves max<1.0 | claim=composite model keeps data-prediction performance: jaw explains half the initial-mo",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-bao15_interspeech",
+   "key": "t:combinedcineandtaggedmrifortrackinglandmarksonthetonguesurface",
+   "title": "Combined cine- and tagged-MRI for tracking landmarks on the tongue surface",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.21437/Interspeech.2015-155 | title=Combined cine- and tagged-MRI for tracking landmarks on the tongue surface | authors=Honghao Bao, Wenhuan Lu, Kiyoshi Honda, Jianguo Wei, Qiang Fang, Jianwu Dang | venue=Proc. Interspeech 2015 |",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-barbosa04_talkingfaces",
+   "key": "t:targetpracticeontalkingfaces",
+   "title": "Target Practice on Talking Faces",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", Eric Vatikiotis-Bateson | venue=INTERSPEECH 2004, Jeju | review_state=source_checked | Study.research_objective=track talking heads from ordinary video and split head vs face motion into a common mode plus residual — without marker rigs or head-motio",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-berger07_avsp",
+   "key": "t:realisticfaceanimationfromsparsestereomeshes",
+   "title": "Realistic face animation from sparse stereo meshes",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "c. AVSP 2007, Hilvarenbeek, Netherlands | Study.research_objective=realistic dense face animation for language-learning talking heads via kinematics transfer | Study.study_design=system_proposal | Study.unit_of_analysis=dense-mesh animation quality + d",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-berry11_interspeech",
+   "key": "t:articulatoryreductioninmandarinchinesewords",
+   "title": "Articulatory Reduction in Mandarin Chinese Words",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_imaging | intrusiveness=external_noncontact | Acquisition.sensor_geometry=submental ultrasound transducer, midsagittal tongue surface; 30fps (33ms/frame); auto-traced contours via deep-belief-network extractor + manual correction | Representation.featur",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-beskow05_interspeech",
+   "key": "t:datadrivensynthesisofexpressivevisualspeechusinganmpeg4talkinghead",
+   "title": "Data-driven Synthesis of Expressive Visual Speech using an MPEG-4 Talking Head",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/beskow05-interspeech | title=Data-driven Synthesis of Expressive Visual Speech using an MPEG-4 Talking Head | authors=Jonas Beskow, Mikael Nordenberg | venue=Interspeech 2005 | review_state=source_checked | Study.study_design=c",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-beskow09_avsp",
+   "key": "t:synfaceverbalandnonverbalfaceanimationfromaudio",
+   "title": "SynFace - verbal and non-verbal face animation from audio",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Beskow; Giampiero Salvi; Samer Al Moubayed | venue=Proc. AVSP 2009, Norwich, UK | Study.research_objective=audio-driven talking head adding non-verbal channels for LIPS | Study.study_design=system_proposal | Study.unit_of_analysis=word recognition in n",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-birkholz10_interspeech",
+   "key": "t:articulatorysynthesisandperceptionofplosivevowelsyllableswithvirtualconsonanttar",
+   "title": "Articulatory Synthesis and Perception of Plosive-Vowel Syllables with Virtual Consonant Targets",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "mm beyond the closure (vs ~1 mm) improve the acoustics and intelligibility of synthesized plosive-vowel syllables in a 3D articulatory model | Study.unit_of_analysis=36 synthetic CV syllables (6 consonants x 3 vowels x 2 target distances) — spectrogra",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-chawah14_interspeech",
+   "key": "t:aneducationalplatformtocapturevisualizeandanalyzeraresinging",
+   "title": "An educational platform to capture, visualize and analyze rare singing",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "man Beat Box | claim=two planned modules — acoustic auto-adaptation learning for apprentices vs recorded masters, and a 3D tongue/lips/face singing avatar — are still under development | technical_limits=early/show-&-tell version: only capture and r",
+   "decision": "exclude",
+   "reason": "capture platform, no 3D tongue model"
+  },
+  {
+   "pid": "isca-cosi08_avsp",
+   "key": "t:describinginterfaceamatlabtoolforbuildingtalkingheads",
+   "title": "Describing INTERFACE a Matlab tool for building talking heads",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Describing INTERFACE a Matlab tool for building talking heads | authors=Piero Cosi; Graziano Tisato | venue=Proc. AVSP 2008, Moreton Island, Australia | Study.research_objective=in",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-cosi09_avsp",
+   "key": "t:lw2aaneasytooltotransformvoicewavfilesintotalkinganimations",
+   "title": "LW2A: an easy tool to transform voice wav files into talking animations",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ian HMM/ANN CSLU/SONIC', 'transcribe': 'FESTIVAL Italian', 'engine': 'LUCIA MPEG-4'} | system_name=LUCIA Italian MPEG-4 talking head | claim=wav+txt -> realistic synchronized expressive Italian talking animation | claim=APML tags enable expressive beha",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-czap11b_avsp",
+   "key": "t:improvingnaturalnessofvisualspeechsynthesis",
+   "title": "Improving naturalness of visual speech synthesis",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "authors=Laszlo Czap, Janos Matyas | venue=Proc. AVSP 2011 | Study.research_objective=improve naturalness of a Hungarian talking head for speechreading via static+dynamic observations, dominance-based coarticulation, facial gestures and Ekman emotions |",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-dang09_interspeech",
+   "key": "t:comparisonofvowelstructuresofjapaneseandenglishinarticulatoryandauditoryspaces",
+   "title": "Comparison of Vowel Structures of Japanese and English in Articulatory and Auditory Spaces",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tory 250Hz; English: UW X-ray Microbeam, audio 21739Hz + articulatory 146Hz; both measure upper/lower lip, lower jaw, 4 tongue-surface points x/y | Representation.feature_dimensions=14-dim articulatory vector (7 pellets x/y); 14-dim MFCC from identical f",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-dang98_icslp",
+   "key": "t:speechproductionofvowelsequencesusingaphysiologicalarticulatorymodel",
+   "title": "Speech production of vowel sequences using a physiological articulatory model",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=Proc. ICSLP 1998, Sydney | doi=10.21437/ICSLP.1998-733 | Study.research_objective=build a physiologically-based quasi-3D articulatory model (tongue, mandible, hyoid, tract wall) from speaker MRI, using a uniform mass-spring representation to compute",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-davis07_avsp",
+   "key": "t:makingathinkingtalkinghead",
+   "title": "Making a Thinking-Talking Head",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Making a Thinking-Talking Head | authors=C. Davis, J. Kim, T. Kuratate, J. Chen, Stelarc, D. Burnham | venue=Proc. AVSP 2007, Hilvarenbeek, Netherland",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-douros19b_interspeech",
+   "key": "p:isca-douros19b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nly 2 male subjects; SAMPA cannot represent non-French trills or geminated stops (case-by-case labels); supine/immobile 3D articulations may underestimate aperture; intra-speaker variability means some dynamic frames cannot be approximated from static",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-ekvall01-focalaccent",
+   "key": "t:nonverbalcorrelatestofocalaccentsinswedish",
+   "title": "Non-verbal correlates to focal accents in Swedish",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed to the primary stressed syllable of the focused word or to the accent-contour extremum? Needed to animate believable talking heads | Study.unit_of_analysis=Swedish (Stockholm-dialect) speakers read utterances whose focus assignments split accent I v",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-elisei01-vidtalkhead",
+   "key": "t:creatingandcontrollingvideorealistictalkingheads",
+   "title": "Creating and controlling video-realistic talking heads",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-elisei01-vidtalkhead | title=Creating and controlling video-realistic talking heads | authors=F. Elisei, M. Odisio, G. Bailly, P. Badin | venue=Proc. AVSP 2001 | review_state=source_checked | Study.stud",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-elisei07_avsp",
+   "key": "t:towardseyegazeawareanalysisandsynthesisofaudiovisualspeech",
+   "title": "Towards eye gaze aware analysis and synthesis of audiovisual speech",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "x Casari, Stephan Raidt | venue=Proc. AVSP 2007 | Study.research_objective=data-based eyelid/gaze deformation model for talking heads + analysis-by-synthesis gaze tracking from video | Study.study_design=system_proposal | scope_limits=eyelid geometry v",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-engwall05b_interspeech",
+   "key": "t:introducingvisualcuesinacoustictoarticulatoryinversion",
+   "title": "Introducing visual cues in acoustic-to-articulatory inversion",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "+profile | Study.unit_of_analysis=per-frame correlation between true and linear-estimated tongue data (EMA coil xy or 6 tongue-model parameters) under audio-only vs audio+face input sets; grouped by articulatory feature and consonant manner | task_enco",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-engwall08_interspeech",
+   "key": "t:canaudiovisualinstructionshelplearnersimprovetheirarticulationanultrasoundstudyo",
+   "title": "Can audio-visual instructions help learners improve their articulation? - an ultrasound study of short term changes",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "video+US+EM tracking recorded | ProcessingStep.architecture=ARTUR virtual teacher (KTH face + MRI/EMA-based vocal tract+tongue models): pre-generated feedback types P/S/E/V/C/A selected by hidden phonetically-trained wizard via shortcut keys — Wizard-o",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-engwall09_avsp",
+   "key": "t:canyoutelliftonguemovementsarerealorsynthesized",
+   "title": "Can you tell if tongue movements are real or synthesized?",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s=mu classification + Delta discrimination scores | task_family=inner_experience_analysis | extra.Task.scope=validating tongue animation naturalism for talking heads | elicitation=instructed_content | production_instruction=female Swedish speaker, QSMT-syn",
+   "decision": "exclude",
+   "first_public": "2009-09",
+   "chronology": "prior",
+   "design": "stimulus identity (listener test)",
+   "design_m11": "stimulus identity (listener test)",
+   "design_m12": "quantitative perceptual test",
+   "design_m13": "offline",
+   "reason": "perception study of the same KTH EMA-driven animation as isca-engwall09_interspeech"
+  },
+  {
+   "pid": "isca-engwall09_interspeech",
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t whether measured (real) tongue movements are easier to speech-read than rule-synthesized ones in an augmented-reality talking head — deciding between motor-realism (mirror neuron / speech motor theory) and hyperarticulated-synthetic-target hypotheses",
+   "decision": "exclude",
+   "first_public": "2009-09",
+   "chronology": "prior",
+   "design": "stimulus identity (listener test)",
+   "design_m11": "stimulus identity (listener test)",
+   "design_m12": "quantitative perceptual test",
+   "design_m13": "offline",
+   "reason": "perception (speechreading) study of the KTH EMA-driven animation"
+  },
+  {
+   "pid": "isca-engwall09_tongread",
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ties=optical_camera, microphone | intrusiveness=external_noncontact | Acquisition.sensor_geometry=AR display overlaying 3D tongue (from MRI+EMA+EPG model) on talking-head side view; normal + vocoded audio | representation_kind=real measured tongue t",
+   "decision": "exclude",
+   "merged_into": "isca-engwall09_interspeech",
+   "reason": "perception study; version of isca-engwall09_interspeech",
+   "first_public": "2009-09",
+   "chronology": "prior",
+   "design": "stimulus identity (listener test)",
+   "design_m11": "stimulus identity (listener test)",
+   "design_m12": "quantitative perceptual test",
+   "design_m13": "offline"
+  },
+  {
+   "pid": "isca-engwall09_tongueread",
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "3D motion capture (28 face markers) + Movetrack EMA tongue coils; MRI-informed tongue rig; AR side-view projection onto talking head | representation_kind=articulatory parameters driving AR intraoral tongue display; real (EMA-captured) vs rule-based sy",
+   "decision": "exclude",
+   "merged_into": "isca-engwall09_interspeech",
+   "reason": "perception study; version of isca-engwall09_interspeech",
+   "first_public": "2009-09",
+   "chronology": "prior",
+   "design": "stimulus identity (listener test)",
+   "design_m11": "stimulus identity (listener test)",
+   "design_m12": "quantitative perceptual test",
+   "design_m13": "offline"
+  },
+  {
+   "pid": "isca-engwall99_eurospeech",
+   "key": "t:modelingofthevocaltractinthreedimensions",
+   "title": "Modeling of the vocal tract in three dimensions",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lls, lips, teeth, tongue) compatible w/ KTH talking faces; 10 articulatory parameters; direct cross-sectional areas for 3D articulatory synthesis | Study.study_design=system_proposal | Study.unit_of_analysis=articulatory parameter deformations + cross-",
+   "decision": "exclude",
+   "reason": "vocal-tract model construction"
+  },
+  {
+   "pid": "isca-fabre14_interspeech",
+   "key": "t:automaticanimationofanarticulatorytonguemodelfromultrasoundimagesusinggaussianmi",
+   "title": "Automatic animation of an articulatory tongue model from ultrasound images using Gaussian mixture regression",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/fabre14-interspeech | title=Automatic animation of an articulatory tongue model from ultrasound images using Gaussian mixture regression | authors=Diandra Fabre, Thomas Hueber, Pierre Badin | venue=P",
+   "decision": "include",
+   "first_public": "2014-09",
+   "chronology": "prior",
+   "design": "reference-speaker EMA and phonetic labels",
+   "design_m11": "reference-speaker EMA and phonetic labels",
+   "design_m12": "quantitative decoder and expert test",
+   "design_m13": "offline"
+  },
+  {
+   "pid": "isca-fagel07_avsp",
+   "key": "t:intelligibilityofnaturaland3dclonedgermanspeech",
+   "title": "Intelligibility of natural and 3D-cloned German speech",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "2007, Hilvarenbeek, Netherlands | Study.research_objective=measure visual/AV intelligibility recovered by marker-cloned talking head vs natural face | Study.study_design=controlled_experiment | Study.unit_of_analysis=identification rates across 11 AV c",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-fagel08_avsp",
+   "key": "t:germantexttoaudiovisualspeechby3dspeakercloning",
+   "title": "German text-to-audiovisual-speech by 3-D speaker cloning",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ition rates A/V/AV w/ synthetic face | task_family=intermediate_signal_processing | extra.Task.scope=text-driven cloned talking head | elicitation=instructed_content | production_instruction=100 symmetric VCVs + 15 sustained vowels, 3 views, 398 face b",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-fagel08b_avsp",
+   "key": "t:guidednonlinearmodelestimationgnome",
+   "title": "Guided Non-Linear Model Estimation (gnoME)",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "or 1-6 components | task_family=intermediate_signal_processing | extra.Task.scope=articulatory parameter extraction for talking heads | elicitation=instructed_content | production_instruction=isolated VCV utterances | Cohort.demographics=1 female speak",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-fagel08c_avsp",
+   "key": "t:acomparisonofgermantalkingheadsinasmarthomeenvironment",
+   "title": "A comparison of German talking heads in a smart home environment",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A comparison of German talking heads in a smart home environment | authors=Sascha Fagel; Christine Kuehnel; Benjamin Weiss; Ina Wechsung; Sebastian Moeller",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-fagel11_avsp",
+   "key": "t:talkingheadsforelderlyandalzheimerpatientstheaprojectreport",
+   "title": "Talking heads for elderly and Alzheimer patients (THEA): project report",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Talking heads for elderly and Alzheimer patients (THEA): project report | authors=Sascha Fagel | venue=Proc. AVSP 2011, Volterra, It",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-fang08_interspeech",
+   "key": "t:amodelbasedinvestigationofactivationpatternsofthetonguemusclesforvowelproduction",
+   "title": "A model based investigation of activation patterns of the tongue muscles for vowel production",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.research_objective=estimate tongue muscle activations for the five sustained Japanese vowels via a physiological 3D articulatory model driven by optimization minimizing morphological difference between simulation and MRI observation | Study.unit",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-fang16_tongue3d",
+   "key": "t:animproved3dgeometrictonguemodel",
+   "title": "An improved 3D geometric Tongue model",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-fang16_tongue3d | title=An improved 3D geometric Tongue model | authors=Qiang Fang, Yun Chen, Haibo Wang, Jianguo Wei, Jianrong Wang, Xiyu Wu, Aijun Li | venue=Interspeech 2016 | re",
+   "decision": "exclude",
+   "reason": "static mesh construction from MRI/CBCT"
+  },
+  {
+   "pid": "isca-fels05_avsp",
+   "key": "t:artisynthanextensiblecrossplatform3darticulatoryspeechsynthesizer",
+   "title": "ArtiSynth: an extensible, cross-platform 3D articulatory speech synthesizer",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=ArtiSynth: an extensible, cross-platform 3D articulatory speech synthesizer | authors=Sidney Fels, Florian Vogt, Kees van den Doel, John E. Lloyd, Oliver Guenther | venue=Pr",
+   "decision": "exclude",
+   "reason": "simulation framework"
+  },
+  {
+   "pid": "isca-fivela11_interspeech",
+   "key": "t:coarticulationacrossprosodicdomainsinitaliananultrasoundinvestigation",
+   "title": "Coarticulation across prosodic domains in Italian: An ultrasound investigation",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d AG500 EMA (tongue dorsum coil for frame selection); audio | Representation.feature_dimensions=EdgeTrak semi-automatic tongue-surface contours, 100 interpolated points; tracking error 1.83-3.59 px (1px=0.295mm); frames selected at /i/-highest and /a/-lo",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-fujimoto13_interspeech",
+   "key": "t:timingdifferencesinarticulationbetweenvoicedandvoicelessstopconsonantsananalysis",
+   "title": "Timing differences in articulation between voiced and voiceless stop consonants: An analysis of cine-MRI data",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ent timing: ms when the highest tongue point reached the /k/ vs /g/ target (velocity -> 0 after peak), plus frame-level tongue-surface traces | task_encoding=natural_utterance | target_population=general_population | tested_population=healthy_volunteers",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-govokhina06_interspeech",
+   "key": "t:tdaanewtrainabletrajectoryformationsystemforfacialanimation",
+   "title": "TDA: a new trainable trajectory formation system for facial animation",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y/geometric parameter trajectory vs motion-capture reference | task_family=speech_reconstruction | extra.Task.scope=ECA talking head: symbolic phonetic string + durations -> articulatory trajectories; theory grounded in articulatory phonology/task dyna",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-grauwinkel07_avsp",
+   "key": "t:visualizationofinternalarticulatordynamicsforuseinspeechtherapyforchildrenwithsi",
+   "title": "Visualization of internal articulator dynamics for use in speech therapy for children with sigmatismus interdentalis",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "c. AVSP 2007, Hilvarenbeek, Netherlands | Study.research_objective=test whether internal-articulator visualization of a talking head helps children with interdental lisp learn /s,z/ | Study.study_design=controlled_experiment | Study.unit_of_analysis=id",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-grauwinkel07_internal",
+   "key": "t:visualinformationandredundancyconveyedbyinternalarticulator",
+   "title": "Visual Information and Redundancy Conveyed by Internal Articulator ",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y_design=controlled_experiment | Study.research_objective=does visualizing internal articulator dynamics in a synthetic talking head add speech-recognition-relevant visual information beyond external face motion, and does an explanation lesson unlock i",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-grauwinkel07_interspeech",
+   "key": "t:visualinformationandredundancyconveyedbyinternalarticulatordynamicsinsyntheticau",
+   "title": "Visual Information and Redundancy Conveyed by Internal Articulator Dynamics in Synthetic Audiovisual Speech",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tes=tongue, lips, jaw, palate, other | intrusiveness=external_noncontact | Acquisition.sensor_geometry=synthetic: MASSY talking head (3D VRML, transparent-skin option) parameterized by EMA-derived motion controls; internal articulator 3D models templat",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-green13_interspeech",
+   "key": "t:smashatoolforarticulatorydataprocessingandanalysis",
+   "title": "SMASH: A Tool for Articulatory Data Processing and Analysis",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ribe a standardized EMA data-collection protocol and SMASH, a Matlab GUI tool for processing, visualizing and analyzing 3D articulatory movement data, to improve efficiency and reliability of speech movement analysis | Study.unit_of_analysis=per-sensor",
+   "decision": "exclude",
+   "reason": "EMA trajectory analysis tool, no tongue model"
+  },
+  {
+   "pid": "isca-grimaldi10_interspeech",
+   "key": "t:articulatorygroundingofsouthernsalentinoharmonyprocesses",
+   "title": "Articulatory Grounding of Southern Salentino Harmony Processes",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Trak contours | Representation.feature_dimensions=vowel steady-state midpoint F0/F1/F2/F3 (25 ms window, focus F1/F2) + tongue-surface contours tip-to-hyoid as point traces for spline fitting | Dataset.content_inventory=90 stimuli: 10 tokens x 5 stressed",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-gurbuz05_interspeech",
+   "key": "t:realtimeouterlipcontourtrackingforhciapplications",
+   "title": "Real-time Outer Lip Contour Tracking for HCI Applications",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s users/skin-tones/lighting in stills and real-time videos; application demo of mouth-movement imitation on a graphical talking head; runs 30fps on commodity hardware | system_boundary=camera frames -> face/nose anchoring -> lip pixel classification ->",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-hayashi09_interspeech",
+   "key": "t:automeshingalgorithmforacousticanalysisofvocaltract",
+   "title": "Auto-meshing Algorithm for Acoustic Analysis of Vocal Tract",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_design=system_proposal | Study.research_objective=automate hexahedral mesh generation for FEM acoustic analysis of the 3-D vocal tract — manual meshing is slow and error-prone; key idea: overlapping domain decomposition (surface blocks + inner Cartesian",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-hazan08b_threview",
+   "key": "t:talkingheadsandpronunciationtrainingareview",
+   "title": "Talking heads and pronunciation training: a review",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-hazan08b_threview | title=Talking heads and pronunciation training: a review | authors=Valerie Hazan | venue=INTERSPEECH 2008, Brisbane | review_state=source_",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "isca-hewer14_interspeech",
+   "key": "t:ahybridapproachto3dtonguemodelingfromvocaltractmriusingunsupervisedimagesegmenta",
+   "title": "A hybrid approach to 3d tongue modeling from vocal tract MRI using unsupervised image segmentation and mesh deformation",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/hewer14-interspeech | title=A hybrid approach to 3d tongue modeling from vocal tract MRI using unsupervised image segmentation and mesh deformation | authors=Alexander Hewer, Ing",
+   "decision": "exclude",
+   "reason": "static 3D tongue segmented from volumetric MRI"
+  },
+  {
+   "pid": "isca-hill05_avsp",
+   "key": "t:usinggraphicstostudytheperceptionofspeechinnoiseandviceversa",
+   "title": "Using graphics to study the perception of speech-in-noise, and vice versa",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "05, British Columbia | Study.research_objective=determine what visual info matters for speech + develop robot-adaptable talking head | Study.study_design=controlled_experiment | Study.unit_of_analysis=% kana correct in babble noise | task_family=senten",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-hofe10",
+   "key": "p:isca-hofe10",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-minute sessions on the same day, pellets left in place between sessions | Session.mounting_state=pellets glued to lips/tongue surface; head unrestrained; same mounting across all four sessions | tested_population=healthy_volunteers | Cohort.demographics",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-james16_rtema",
+   "key": "t:arealtimeframeworkforvisualfeedbackofarticulatorydatausingstatisticalshapemodels",
+   "title": "A real-time framework for visual feedback of articulatory data using statistical shape models",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eview_state=source_checked | Study.study_design=system_proposal | Study.research_objective=open-source real-time EMA-to-3D-talker visualization for articulatory feedback (speech therapy / virtual talking head) | Study.unit_of_analysis=modular Python",
+   "decision": "include",
+   "first_public": "2016-09",
+   "chronology": "concurrent",
+   "design": "none",
+   "design_m11": "none",
+   "design_m12": "qualitative only",
+   "design_m13": "real-time"
+  },
+  {
+   "pid": "isca-karpov09_avasync",
+   "key": "t:audiovisualspeechasynchronymodelinginatalkinghead",
+   "title": "Audio-Visual Speech Asynchrony Modeling in a Talking Head",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-karpov09_avasync | title=Audio-Visual Speech Asynchrony Modeling in a Talking Head | authors=Alexey Karpov, Liliya Tsirulnik, Zdeněk Krňoul, Andrey Ronzhin, Boris Lobanov, Miloš Železný | venue=Interspe",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-karpov09_interspeech",
+   "key": "t:audiovisualspeechasynchronymodelinginatalkinghead",
+   "title": "Audio-Visual Speech Asynchrony Modeling in a Talking Head",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/karpov09-interspeech | title=Audio-Visual Speech Asynchrony Modeling in a Talking Head | authors=Alexey Karpov, Liliya Tsirulnik, Zdenek Krnoul, Andrey Ronzhin, Boris Lobanov, Milos Zelezny | venue=Interspe",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-katz14_interspeech",
+   "key": "t:optispeecharealtime3dvisualfeedbacksystemforspeechtraining",
+   "title": "Opti-speech: a real-time, 3d visual feedback system for speech training",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "experiment | Study.research_objective=provide talkers real-time 3D visual feedback of tongue/jaw movements via EMA — an avatar tongue (flesh-point markers + modeled surface) in a transparent head, with spherical target zones that flag correct place of a",
+   "decision": "include",
+   "first_public": "2014-09",
+   "chronology": "prior",
+   "design": "rater-judged target hits (task, not the displayed shape)",
+   "design_m11": "rater-judged target hits (task, not the displayed shape)",
+   "design_m12": "quantitative hit accuracy",
+   "design_m13": "real-time"
+  },
+  {
+   "pid": "isca-krnoul06_interspeech",
+   "key": "p:isca-krnoul06_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "es targets; results Czech-only 3-speaker corpus | extra.Task.target=natural+intelligible audio-visual speech synthesis (talking head) respecting backward+forward coarticulation (articulator inertia + planning) | system_boundary=27-dim optical markers -",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-krnoul07_avsp",
+   "key": "t:innovationsinczechaudiovisualspeechsynthesisforprecisearticulation",
+   "title": "Innovations in Czech Audio-Visual Speech Synthesis for Precise Articulation",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "precise Czech visual speech synthesis via new AV corpus, inner-lip parameterization, unit-selection trajectories, Petra talking head | Study.study_design=system_proposal | task_family=speech_reconstruction | scope_limits=data-driven visual synthesis tr",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-krnoul08_avsp",
+   "key": "t:evaluationofsynthesizedsignandvisualspeechbydeaf",
+   "title": "Evaluation of synthesized sign and visual speech by deaf",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ech->phrase translation -> sign language symbolic sequence | technical_essence=rule-based HamNoSys manual synthesizer + talking head lip engine | EvaluationProtocol.experimental_design={'spatial': 'projected 30cm image', 'temporal': 'immediate + 3-week",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-krnoul09_avsp",
+   "key": "t:refinementoflipshapeinsignspeechsynthesis",
+   "title": "Refinement of lip shape in sign speech synthesis",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ".experimental_design={'spatial': 'outer lip contour', 'temporal': '127 static templates'} | system_name=UWB sign-speech talking head shape model | SystemConfiguration.component_versions={'recon': 'affine SfM', 'shape': '8pt linear PC model', 'param-gro",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-krnoul09b_avsp",
+   "key": "t:uwb3dtalkingheadtextdrivensystemcontrolledbysatforlips2009",
+   "title": "UWB 3D talking head text-driven system controlled by SAT for LIPS 2009",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=UWB 3D talking head text-driven system controlled by SAT for LIPS 2009 | authors=Zdenek Krnoul; Milos Zelezny | venue=Proc. AVSP 2009, Norw",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-kroger06_interspeech",
+   "key": "t:modelingsensorytomotormappingsusingneuralnetsanda3darticulatoryspeechsynthesizer",
+   "title": "Modeling sensory-to-motor mappings using neural nets and a 3D articulatory speech synthesizer",
+   "year": 2006,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/kroger06-interspeech | title=Modeling sensory-to-motor mappings using neural nets and a 3D articulatory speech synthesizer | authors=Bernd J. Kroger, Peter Birkholz, Jim Kannampuzha, Christiane Neuschaefer-Rube | venue=I",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-kuratate05_avsp",
+   "key": "t:statisticalanalysisandsynthesisof3dfacesforauditoryvisualspeechanimation",
+   "title": "Statistical analysis and synthesis of 3D faces for auditory-visual speech animation",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed by nearest faces, not true subject dynamics; subjective/objective evals still needed | extra.Task.target=accurate AV talking heads for speech-perception stimuli (noisy-env benefit) | facial PCA over 1800 adapted-mesh faces: 85% variance @20 PCs, 90-",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-kuratate09_avsp",
+   "key": "t:arevirtualhumansuncannyvaryingspeechappearanceandmotion",
+   "title": "Are virtual humans uncanny?: varying speech, appearance and motion...",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=Proc. AVSP 2009, Norwich, UK | Study.research_objective=which modality degradations drive uncanny-valley rejection in talking heads | Study.study_design=controlled_experiment | Study.unit_of_analysis=naturalness+likeability ratings vs morph level and",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-kuratate10_avsp",
+   "key": "t:buildingspeakerspecificlipmodelsfortalkingheadsfrom3dfacedata",
+   "title": "Building speaker-specific lip models for talking heads from 3D face data",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Building speaker-specific lip models for talking heads from 3D face data | authors=Takaaki Kuratate; Marcia Riley | venue=Proc. AVSP 2010, Hakone, Japan | Study.research_obj",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-kuratate11_avsp",
+   "key": "t:maskbotalifesizetalkingheadanimatedrobotforavspeechandhumanrobotcommunicationres",
+   "title": "Mask-bot: a life-size talking head animated robot for AV speech and human-robot communication research",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Mask-bot: a life-size talking head animated robot for AV speech and human-robot communication research | authors=Takaaki Kuratate; Brennard Pierce; Gordon",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-kuratate99_eurospeech",
+   "key": "t:audiovisualsynthesisoftalkingfacesfromspeechproductioncorrelates",
+   "title": "Audio-visual synthesis of talking faces from speech production correlates",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "er prior ~60% | claim=3D head motion correlates with F0 at r=0.83 avg (pitch rotation & lateral translation highest) -> talking heads synthesizable from acoustics alone | extra.Limitation.limitation=EMG model unstable at alveopalatal/labial constrictio",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-leone11_avsp",
+   "key": "t:luciawebglawebbaseditalianmpeg4talkinghead",
+   "title": "LUCIA-WebGL: a web based Italian MPEG-4 talking head",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LUCIA-WebGL: a web based Italian MPEG-4 talking head | authors=G. Riccardo Leone; Piero Cosi | venue=Proc. AVSP 2011, Volterra, Italy | Study.research_objective=port LUCIA",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-li21_interspeech",
+   "key": "p:isca-li21_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "modalities=ultrasound_imaging, microphone | extra.Measurement.placement=submental probe on head stabilizer; midsagittal tongue surface (root, dorsum, blade visible) | Representation.transformation_definition=biofeedback parameter = blade displacement - d",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-liu09_avsp",
+   "key": "t:animagebasedtalkingheadsystem",
+   "title": "An image-based talking head system",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An image-based talking head system | authors=Kang Liu; Joern Ostermann | venue=Proc. AVSP 2009, Norwich, UK | Study.research_objective=photorealist",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-lu09_3dtalk",
+   "key": "t:fromexperimentstoarticulatorymotionathreedimensionaltalkingheadmodel",
+   "title": "From experiments to articulatory motion—A three dimensional talking head model",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-lu09_3dtalk | title=From experiments to articulatory motion—A three dimensional talking head model | authors=Xiao Bo Lu, William Thorpe, Kylie Foster, Peter Hunter | venue=Interspeech 2009 | review_state=sou",
+   "decision": "include",
+   "merged_into": "isca-lu09_interspeech",
+   "reason": "version of isca-lu09_interspeech (same title)",
+   "first_public": "2009-09",
+   "chronology": "prior",
+   "design": "MRI posture",
+   "design_m11": "MRI posture",
+   "design_m12": "quantitative geometric comparison",
+   "design_m13": "offline (68 s per frame)"
+  },
+  {
+   "pid": "isca-lu09_interspeech",
+   "key": "t:fromexperimentstoarticulatorymotionathreedimensionaltalkingheadmodel",
+   "title": "From experiments to articulatory motion — A three dimensional talking head model",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/lu09-interspeech | title=From experiments to articulatory motion — A three dimensional talking head model | authors=Xiao Bo Lu, William Thorpe, Kylie Foster, Peter Hunter | venue=Interspeech 2009 | review_state=sou",
+   "decision": "include",
+   "first_public": "2009-09",
+   "chronology": "prior",
+   "design": "MRI posture",
+   "design_m11": "MRI posture",
+   "design_m12": "quantitative geometric comparison",
+   "design_m13": "offline (68 s per frame)"
+  },
+  {
+   "pid": "isca-lundberg98_icslp",
+   "key": "t:reconstructingthetonguesurfacefromsixcrosssectionalcontoursultrasounddata",
+   "title": "Reconstructing the tongue surface from six cross-sectional contours: ultrasound data",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Reconstructing the tongue surface from six cross-sectional contours: ultrasound data | authors=Andrew J. Lundberg, Maureen Stone | venue=Proc. ICSLP 1998",
+   "decision": "exclude",
+   "first_public": "1998-11",
+   "chronology": "prior",
+   "design": "denser imaging (55-slice reconstruction)",
+   "design_m11": "denser imaging (55-slice reconstruction)",
+   "design_m12": "quantitative geometric error (mm)",
+   "design_m13": "offline",
+   "reason": "static reconstruction of sustained sounds, not frame by frame during speech"
+  },
+  {
+   "pid": "isca-madany08_avsp",
+   "key": "t:objectiveandperceptualevaluationofparameterizationsof3dmotioncapturedspeechdata",
+   "title": "Objective and perceptual evaluation of parameterizations of 3D motion captured speech data",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "models': 'PCA/gPCA/noME/gnoME', 'comps': 5, 'capture': 'Vicon 5cam 120Hz', 'stimuli': 189} | system_name=VRML synthetic talking head | claim=non-linear estimation models facial deformations more accurately | claim=param reconstructions retain original-",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-maguer17_interspeech",
+   "key": "p:isca-maguer17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_family=speech_reconstruction | vocabulary_regime=open_vocabulary | scope_limits=single speaker; articulatory targets = tongue-model parameters (not raw EMA); acoustic durations imposed on articulatory generation to keep sync; objective metrics only, n",
+   "decision": "exclude",
+   "reason": "driven by text"
+  },
+  {
+   "pid": "isca-maguer17_tongue",
+   "key": "t:anhmmdnncomparisonforsynchronizedtexttospeechandtonguemotionsynthesis",
+   "title": "An HMM/DNN Comparison for Synchronized Text-to-speech and Tongue Motion Synthesis",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tudy.study_design=controlled_experiment | Study.research_objective=compare HMM vs DNN generators for synchronized TTS + 3D tongue-surface articulatory animation | Study.unit_of_analysis=synthesized tongue-motion fit (minimization to EMA frames) and",
+   "decision": "exclude",
+   "reason": "driven by text"
+  },
+  {
+   "pid": "isca-mana07_avsp",
+   "key": "t:modellingofemotionalfacialexpressionsduringspeechinsynthetictalkingheadsusingahy",
+   "title": "Modelling of Emotional Facial Expressions during Speech in Synthetic Talking Heads using a Hybrid Approach",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Modelling of Emotional Facial Expressions during Speech in Synthetic Talking Heads using a Hybrid Approach | authors=Nadia Mana; Fabio Pianesi | venue=Proc. AVSP 2007, Hilvarenbeek, Netherlands | Study",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-miki99_eurospeech",
+   "key": "t:avocaltractmodelusingmultilineequivalentcircuits",
+   "title": "A Vocal Tract Model using Multi-line Equivalent Circuits",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ecorded speech; nasal/other branches proposed not evaluated | extra.Task.target=low-cost acoustical characterisation of 3-D vocal tract shapes incl. branches for sounds like liquids",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-niikawa98_icslp",
+   "key": "t:femanalysisofaspiratedairflowinthreedimensionalvocaltractduringfricativeconsonan",
+   "title": "FEM analysis of aspirated air flow in three-dimensional vocal tract during fricative consonant phonation",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=FEM analysis of aspirated air flow in three-dimensional vocal tract during fricative consonant phonation | authors=Takuya Niikawa, Masafumi Matsumura, Takashi Tachimura, Takeshi Wad",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-olives99_avsp",
+   "key": "t:audiovisualspeechsynthesisforfinnish",
+   "title": "AUDIO-VISUAL SPEECH SYNTHESIS FOR FINNISH",
+   "year": 1999,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n hearing the synthetic and natural voice presented at different signal to noise ratios | scope_limits=evaluate Finnish talking head: intelligibility benefit of synthetic/natural face with synthetic/natural voice across SNRs; identify weak synthetic vi",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-ostermann98_icslp",
+   "key": "t:integrationoftalkingheadsandtexttospeechsynthesizersforvisualtts",
+   "title": "Integration of talking heads and text-to-speech synthesizers for visual TTS",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Integration of talking heads and text-to-speech synthesizers for visual TTS | authors=Jorn Ostermann, Mark Beutnagel, Ariel Fischer, Yao Wang | ven",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-ouni17_avsp",
+   "key": "t:onthequalityofanexpressiveaudiovisualcorpusacasestudyofactedspeech",
+   "title": "On the quality of an expressive audiovisual corpus: a case study of acted speech",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ions >70% | audio alone weak for sadness/disgust/joy | visual channel carries expressivity | 3D points viable proxy for talking head",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-parocosta13_avsp",
+   "key": "t:assessingvisualspeechperceptionofsampledbasedtalkingheads",
+   "title": "Assessing visual speech perception of sampled-based talking heads",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Assessing visual speech perception of sampled-based talking heads | authors=Paula D. Paro Costa; José Mario De Martino | venue=Proc. AVSP 2013, Annecy, France | Study.research_objectiv",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-pelachaud01-italian",
+   "key": "t:modellinganitaliantalkinghead",
+   "title": "Modelling an Italian talking head",
+   "year": 2001,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-pelachaud01-italian | title=Modelling an Italian talking head | authors=C. Pelachaud, E. Magno-Caldognetto, C. Zmarich, P. Cosi | venue=Proc. AVSP 2001 | review_state=source_checked",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-perrier05_interspeech",
+   "key": "t:modelingtheproductionofvcvsequencesviatheinversionofabiomechanicalmodelofthetong",
+   "title": "Modeling the production of VCV sequences via the inversion of a biomechanical model of the tongue",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tural_utterance | target_population=general_population | body_sites=tongue, jaw, other | Acquisition.sensor_geometry=2D finite-element tongue midsagittal (17 upper-contour nodes; jaw/hyoid static rigid, jaw height single parameter); muscles as force gene",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-perrier98_icslp",
+   "key": "t:onloopsandarticulatorybiomechanics",
+   "title": "On loops and articulatory biomechanics",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ises from biomechanical/anatomical muscle arrangement rather than back-cavity air pressure, using a 2D FE biomechanical tongue model w/ tongue-palate contacts | Study.study_design=system_proposal | Study.unit_of_analysis=dorsal tongue-node trajectories",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-prajwal24_interspeech",
+   "key": "t:speechrecognitionmodelsarestronglipreaders",
+   "title": "Speech Recognition Models are Strong Lip-readers",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ies=optical_camera | sensor_hardware=25 fps video, 16kHz audio (unused at inference); detection/tracking pipeline crops talking head; tight mouth ROIs per AV-HuBERT | ProductionCondition.activity_origin=overt_articulation | production_labels=ordinary_v",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-preu13_interspeech",
+   "key": "t:realtimecontrolofa2danimationmodelofthevocaltractusingoptopalatography",
+   "title": "Real-time control of a 2D animation model of the vocal tract using optopalatography",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tive=least-squares fit of 20 coefficient sets (5 points x x/y) mapping 5 anterior palato-lingual distances to posterior tongue-surface point coordinates | EvaluationProtocol.test_material_selection=RMS deviation and correlation of predicted vs training p",
+   "decision": "exclude",
+   "reason": "2D animation only"
+  },
+  {
+   "pid": "isca-qin08_interspeech",
+   "key": "t:predictingtongueshapesfromafewlandmarklocations",
+   "title": "Predicting tongue shapes from a few landmark locations",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ontrolled_experiment | Study.research_objective=learn a nonlinear mapping from a few landmark (pellet) locations on the tongue surface to the full midsagittal tongue contour, and determine optimal landmark number/locations for EMA and X-ray databases | S",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-raidt07_avsp",
+   "key": "t:analyzingandmodelinggazeduringfacetofaceinteraction",
+   "title": "Analyzing and modeling gaze during face-to-face interaction",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "therlands | Study.research_objective=quantify gaze patterns in dyadic face-to-face dialog -> data-driven gaze model for talking head | Study.study_design=observational | Study.unit_of_analysis=fixation profiles (ROI %) per cognitive state and role | ta",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-robert05_avsp",
+   "key": "t:interspeakervariabilityoflabialcoarticulationwiththeviewofdevelopingaformalcoart",
+   "title": "Inter speaker variability of labial coarticulation with the view of developing a formal coarticulation model for French",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=10-speaker labial corpus to extract coarticulation invariants + phonetic-rule prediction algorithm for a lip-readable talking head | Study.study_design=controlled_experiment | Study.unit_of_analysis=normalized labial parameter trajectories (opening,",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-robert05_interspeech",
+   "key": "t:strategiesoflabialcoarticulation",
+   "title": "Strategies of labial coarticulation",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ive=derive speaker-independent invariants and rules of labial coarticulation (opening/stretching/protrusion) to drive a talking head lipreadable by deaf people; test look-ahead vs time-locked vs hybrid coarticulation models | Study.unit_of_analysis=nor",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-robert07_interspeech",
+   "key": "t:aphoneticconcatenativeapproachoflabialcoarticulation",
+   "title": "A phonetic concatenative approach of labial coarticulation",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=concatenative labial-coarticulation synthesis for a talking head: corpus-learned sigmoids for lip-aperture/protrusion/stretching/jaw-aperture trajectories, phoneme-level control strate",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-sanchez26b_interspeech",
+   "key": "t:fromlabtolaptopvalidating3dspeechkinematicswithmediapipefacemesh",
+   "title": "From Lab to Laptop: Validating 3D Speech Kinematics with MediaPipe Face Mesh",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dy_design=controlled_experiment | Study.research_objective=analytical validation: single-RGB-camera MediaPipe Face Mesh 3D articulator trajectories (mm-calibrated) vs simultaneous optical motion capture gold standard | Study.unit_of_analysis=per-landma",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-sangari05_avsp",
+   "key": "t:computationalmodelofsomecommunicationheadmovementsinaspeechact",
+   "title": "Computational model of some communication head movements in a speech act",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s, read speech — generalization to spontaneous dialogue untested | extra.Task.target=natural communicative gestures for talking heads/ECAs | head-movement extremes synchronize to primary stressed syllable of focal word regardless of Swedish accent-I/II",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-schabus15_avsp",
+   "key": "t:comparisonofdialectmodelsandphonemappingsinhsmmbasedvisualdialectspeechsynthesis",
+   "title": "Comparison of dialect models and phone mappings in HSMM-based visual dialect speech synthesis",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tatus=acknowledged | extra.Limitation.limitation=audio duration forced on visual model | extra.Task.target=dialectal AV talking head | author_claimed_contribution=first HSMM visual dialect comparison | extra.Protocol.evaluation_target=visual dialect sy",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-siciliano03_avsp",
+   "key": "t:lipreadabilityofasynthetictalkingfaceinnormalhearingandhearingimpairedlisteners",
+   "title": "Lipreadability of a Synthetic Talking Face in Normal Hearing and Hearing-Impaired Listeners",
+   "year": 2003,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sign=controlled_experiment | Study.research_objective=quantify lipreadability/intelligibility gain of Synface synthetic talking head vs audio-only and vs natural face, for NH and hearing-impaired listeners | Study.unit_of_analysis=percent keywords corr",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-skordilis15_interspeech",
+   "key": "t:experimentalassessmentofthetongueincompressibilityhypothesisduringspeechproducti",
+   "title": "Experimental Assessment of the Tongue Incompressibility Hypothesis During Speech Production",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r-projector stimulus | body_sites=tongue, other | intrusiveness=external_noncontact | Representation.feature_dimensions=3D tongue region segmented by seeded region growing inside a manual polygonal boundary; per-scan tongue volume (voxel count x vox",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-steiner13_avsp",
+   "key": "t:speechanimationusingemaasmotioncapturedata",
+   "title": "Speech animation using EMA as motion capture data",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "hors=Ingmar Steiner; Korin Richmond; Slim Ouni | venue=Proc. AVSP 2013, Annecy, France | Study.research_objective=drive 3D tongue/jaw model directly from EMA | Study.study_design=system_proposal | Study.unit_of_analysis=per-coil trajectory fidelity",
+   "decision": "include",
+   "first_public": "2013-08",
+   "chronology": "prior",
+   "design": "input coils only",
+   "design_m11": "input coils only",
+   "design_m12": "quantitative fidelity to input",
+   "design_m13": "offline"
+  },
+  {
+   "pid": "isca-svanfeldt05_talkhead",
+   "key": "t:perceptionexperimentcombiningaparametricloudspeakerandasynthetictalkinghead",
+   "title": "Perception Experiment Combining a Parametric Loudspeaker and a Synthetic Talking Head",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-svanfeldt05_talkhead | title=Perception Experiment Combining a Parametric Loudspeaker and a Synthetic Talking Head | authors=Gunilla Svanfeldt, Dirk Olszewski | venue=INTERSPEECH 2005, Lisbon | review_state=source_checked | Study.stud",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-tabain16_uscoronal",
+   "key": "t:apreliminaryultrasoundstudyofnasalandlateralcoronalsinarrernte",
+   "title": "A preliminary ultrasound study of nasal and lateral coronals in Arrernte",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "topped nasal and lateral series | extra.Limitation.limitation=preliminary study, n=2 female speakers; ultrasound images tongue surface only (no palate/teeth) | extra.Limitation.status=acknowledged | 92 | 87",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-theobald07_avsp",
+   "key": "t:arealtimespeechdriventalkingheadusingactiveappearancemodels",
+   "title": "A real-time speech-driven talking head using active appearance models",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A real-time speech-driven talking head using active appearance models | authors=Barry-John Theobald; Nicholas Wilkinson | venue=Proc. AVSP 2007, Hilvarenbeek,",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-toutios10_avsp",
+   "key": "t:towardsatrueacousticvisualspeechsynthesis",
+   "title": "Towards a true acoustic-visual speech synthesis",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=selected-unit trajectory continuity/intelligibility | task_family=speech_reconstruction | extra.Task.scope=coherent AV talking head (no stream asynchrony) | elicitation=instructed_content | production_instruction=319 medium French sentences read by ma",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-toutios11_interspeech",
+   "key": "t:weightoptimizationforbimodalunitselectiontalkingheadsynthesis",
+   "title": "Weight Optimization for Bimodal Unit-Selection Talking Head Synthesis",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/toutios11-interspeech | title=Weight Optimization for Bimodal Unit-Selection Talking Head Synthesis | authors=Asterios Toutios, Utpala Musti, Slim Ouni, Vincent Colotte | venue=Interspeech 2011 | review_state=",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-toutios11b_interspeech",
+   "key": "t:predictingtonguepositionsfromacousticsandfacialfeatures",
+   "title": "Predicting Tongue Positions from Acoustics and Facial Features",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion information (EMA-equivalent facial markers) to acoustics improves SVR acoustic-to-EMA tongue prediction for driving tongue animation in a talking head | Study.unit_of_analysis=per-channel RMSE (mm) and Pearson r over 6 tongue channels (tt/tb/td x,y), 5",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-vogt05_avsp",
+   "key": "t:finiteelementmodelingofthetongue",
+   "title": "Finite element modeling of the tongue",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Finite element modeling of the tongue | authors=Florian Vogt | venue=Proc. AVSP 2005, British Columbia | Study.research_objective=real",
+   "decision": "exclude",
+   "reason": "muscle-driven FE model"
+  },
+  {
+   "pid": "isca-wang09_avsp",
+   "key": "t:hmmbasedmotiontrajectorygenerationforspeechanimationsynthesis",
+   "title": "HMM-based motion trajectory generation for speech animation synthesis",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "analysis=synthesized-vs-captured trajectory fidelity | task_family=speech_reconstruction | extra.Task.scope=data-driven talking head for arbitrary speech | production_instruction=mocap recordings incl speaking styles and emotions | Cohort.demographics=",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-wang09i_artic3d",
+   "key": "t:evaluationofexternalandinternalarticulatordynamicsforpronunciationlearning",
+   "title": "Evaluation of External and Internal Articulator Dynamics for Pronunciation Learning",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=Interspeech 2009 | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=build a 3D talking head exposing external+internal articulator dynamics to teach confusable English phonemes to Chinese learners | Study.unit_o",
+   "decision": "exclude",
+   "reason": "driven by text"
+  },
+  {
+   "pid": "isca-wang09i_interspeech",
+   "key": "t:evaluationofexternalandinternalarticulatordynamicsforpronunciationlearning",
+   "title": "Evaluation of External and Internal Articulator Dynamics for Pronunciation Learning",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=build a data-driven 3D talking head showing both external (face) and internal (tongue/teeth) articulation to teach Chinese learners confusable English phon",
+   "decision": "exclude",
+   "reason": "driven by text"
+  },
+  {
+   "pid": "isca-wang10d_interspeech",
+   "key": "t:synthesizingphotorealtalkingheadviatrajectoryguidedsampleselection",
+   "title": "Synthesizing Photo-Real Talking Head via Trajectory-Guided Sample Selection",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/wang10d-interspeech | title=Synthesizing Photo-Real Talking Head via Trajectory-Guided Sample Selection | authors=Lijuan Wang, Xiaojun Qian, Wei Han, Frank K. Soong | venue=Interspeech",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-wang11k_interspeech",
+   "key": "t:textdriven3dphotorealistictalkinghead",
+   "title": "Text Driven 3D Photo-Realistic Talking Head",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/wang11k-interspeech | title=Text Driven 3D Photo-Realistic Talking Head | authors=Lijuan Wang, Wei Han, Frank K. Soong, Qiang Huo | venue=Interspeech 2011 | review_state=source_checked | Stud",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-wang14g_interspeech",
+   "key": "t:acrossspeakerarticulatorynormalizationforspeakerindependentsilentspeechrecogniti",
+   "title": "Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tle=Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition | system_name=AG500 EMA 3D articulatory SSI (4 coils: TongueTip, TongueBody, UpperLip, LowerLip) → per-phrase shape = 40 discretized landmarks → Procrustes",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-weiss05_interspeech",
+   "key": "p:isca-weiss05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ystem_boundary=graphemic text -> BOSS-DE phonemes -> 15-class viseme string -> visual unit selection -> video-realistic talking head | EvaluationRun.implementation_fidelity=already deployed: transcription module used in the running data-driven German a",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-wik08_aughead",
+   "key": "t:canvisualizationofinternalarticulatorssupportspeechperception",
+   "title": "Can visualization of internal articulators support speech perception?",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "veness=external_noncontact | Acquisition.sensor_geometry=MUSCLE head: front face + transparent-cheek side view exposing tongue animation; audio degraded at two levels | representation_kind=animated intra-oral articulator trajectories (tongue tip/dorsum) ap",
+   "decision": "exclude",
+   "reason": "rule-synthesized animation"
+  },
+  {
+   "pid": "isca-winkler11_interspeech",
+   "key": "t:biomechanicaltonguemodelsanapproachtostudyinginterspeakervariability",
+   "title": "Biomechanical Tongue Models: An Approach to Studying Inter-speaker Variability",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/winkler11-interspeech | title=Biomechanical Tongue Models: An Approach to Studying Inter-speaker Variability | authors=Ralf Winkler, Susanne Fuchs, Pascal Perrier, Mark Tiede |",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-wrench98_icslp",
+   "key": "t:optopalatographrealtimefeedbackoftonguemovementin3d",
+   "title": "Optopalatograph: real-time feedback of tongue movement in 3D",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "LP 1998, Sydney | doi=10.21437/ICSLP.1998-369 | Study.research_objective=demonstrate practical OPG prototype: real-time 3D tongue-palate distance sensing with graphical feedback, evaluated against theoretical optical model | Study.study_design=syste",
+   "decision": "include",
+   "first_public": "1998-11",
+   "chronology": "prior",
+   "design": "optical model and calibration",
+   "design_m11": "optical model and calibration",
+   "design_m12": "quantitative sensor accuracy",
+   "design_m13": "real-time"
+  },
+  {
+   "pid": "isca-xu14b_interspeech",
+   "key": "t:3dtonguemotionvisualizationbasedonultrasoundimagesequences",
+   "title": "3d tongue motion visualization based on ultrasound image sequences",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/xu14b-interspeech | title=3d tongue motion visualization based on ultrasound image sequences | authors=Kele Xu, Yin Yang, A. Jaumard-Hakoun, Martine Adda-D",
+   "decision": "include",
+   "first_public": "2014-09",
+   "chronology": "prior",
+   "design": "none",
+   "design_m11": "none",
+   "design_m12": "none (demonstration)",
+   "design_m13": "real-time (claimed)"
+  },
+  {
+   "pid": "isca-ying17_lchan",
+   "key": "t:temporaldynamicsoflateralchannelformationinl3demadatafromaustralianenglish",
+   "title": "Temporal Dynamics of Lateral Channel Formation in /l/: 3D EMA Data from Australian English",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ateralization duration is position-invariant; lateral channel is primary /l/ goal | extra.Output.output_kind=quantified 3-D articulatory timing model of lateral-channel formation for AusE /l/ | Claim.claim_scope=lateral-channel formation — not tongue-ti",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "isca-youssef09_interspeech",
+   "key": "t:acoustictoarticulatoryinversionusingspeechrecognitionandtrajectoryformationbased",
+   "title": "Acoustic-to-articulatory inversion using speech recognition and trajectory formation based on phoneme hidden Markov models",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "error | system_boundary=acoustic-to-articulatory inversion for augmented speech (show hidden articulators via a virtual talking head) — single-speaker EMA-grounded inversion; results comparable to MOCHA-GMM methods on a small corpus | SystemConfigurati",
+   "decision": "exclude",
+   "reason": "driven by acoustics"
+  },
+  {
+   "pid": "isca-youssef10_avsp",
+   "key": "t:acoustictoarticulatoryinversioninspeechbasedonstatisticalmodels",
+   "title": "Acoustic-to-articulatory inversion in speech based on statistical models",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=per-coil EMA coordinate trajectory error | task_family=intermediate_signal_processing | extra.Task.scope=drive virtual talking head hidden articulators | elicitation=instructed_content | production_instruction=VCV+DRT+sentences, slow controlled French",
+   "decision": "exclude",
+   "reason": "driven by acoustics"
+  },
+  {
+   "pid": "isca-youssef10_interspeech",
+   "key": "t:cantongueberecoveredfromfacetheanswerofdatadrivenstatisticalmodels",
+   "title": "Can tongue be recovered from face? The answer of data-driven statistical models",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "el_family=hmm, linear_model, other | ProcessingStep.architecture=MLR closed-form regression; HMM: HTK multi-stream face/tongue models (3-state, L/R/L-R context, bigram LM) -> face recognition -> HTS trajectory formation; GMM: EM joint model, MMSE mappi",
+   "decision": "exclude",
+   "reason": "driven by face motion"
+  },
+  {
+   "pid": "isca-youssef11_interspeech",
+   "key": "t:towardamultispeakervisualarticulatoryfeedbacksystem",
+   "title": "Toward a multi-speaker visual articulatory feedback system",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aptation split | system_boundary=EMA-trained acoustic-to-articulatory inversion driving an articulatory visual-feedback talking head — SSI-adjacent visualized-synthesis layer for CAPT and therapy | SystemConfiguration.system_lifecycle=implemented_evalu",
+   "decision": "exclude",
+   "reason": "driven by acoustics"
+  },
+  {
+   "pid": "isca-zhu13_interspeech",
+   "key": "t:faster3dvocaltractrealtimemriusingconstrainedreconstruction",
+   "title": "Faster 3D Vocal Tract Real-time MRI Using Constrained Reconstruction",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/zhu13-interspeech | title=Faster 3D Vocal Tract Real-time MRI Using Constrained Reconstruction | authors=Yinghua Zhu, Asterios Toutios, Shrikanth Narayanan, Krishna Na",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "issp2011-ben-youssef-speaker-indep-feedback",
+   "key": "t:towardaspeakerindependentvisualarticulatoryfeedbacksystem",
+   "title": "Toward a speaker-independent visual articulatory feedback system",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "HMM acoustic-articulatory inversion -> 2D EMA coil trajectories -> inverted 3D talking-head (MRI/CT-built jaw/lips/face+tongue models, 5+5 control params) -> augmented speech display | SystemConfiguration.system_lifecycle=implemented_evaluated | Proces",
+   "decision": "exclude",
+   "reason": "driven by acoustics"
+  },
+  {
+   "pid": "issp2014-wang-chinese-ath-training",
+   "key": "t:ontheuseofanarticulatorytalkingheadforsecondlanguagepronunciationtrainingthecase",
+   "title": "On the use of an articulatory talking head for second language pronunciation training: the case of Chinese learners of French",
+   "year": 2014,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=conf/issp2014/wang-chinese-ath-pronunciation-training | title=On the use of an articulatory talking head for second language pronunciation training: the case of Chinese learners of French | authors=Xiaoou Wang, Thomas Hueber",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "l2w2010-badin-visual-articulatory-feedback",
+   "key": "t:visualarticulatoryfeedbackforphoneticcorrectioninsecondlanguagelearning",
+   "title": "Visual articulatory feedback for phonetic correction in second language learning",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "arch_objective=design and test a visual articulatory feedback for CAPT: HMM acoustic-to-articulatory inversion drives a 3D talking head (OFC) for L2 phonetic correction | Study.unit_of_analysis=RMSE(mm) between measured and recovered EMA coil coordinates",
+   "decision": "exclude",
+   "reason": "driven by acoustics"
+  },
+  {
+   "pid": "pmc-10209084-tongueshape",
+   "key": "t:robustcorticalencodingof3dtongueshapeduringfeedinginmacaques",
+   "title": "Robust cortical encoding of 3D tongue shape during feeding in macaques",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Robust cortical encoding of 3D tongue shape during feeding in macaques | authors=Laurence-Chasen, Ross, Arce-McShane | venue=Nature Communications | Study.re",
+   "decision": "exclude",
+   "reason": "neural encoding study"
+  },
+  {
+   "pid": "pmc-12745750-signtrack",
+   "key": "t:corticaltrackingofsignlanguagetheroleoflanguageknowledgeintrackingofdifferentart",
+   "title": "Cortical tracking of sign language: The role of language knowledge in tracking of different articulators",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Acquisition.sensor_geometry=MEG 102 sensor triplets (magnetometer + 2 planar gradiometers), 4 HPI coils; depth-sensor 3D articulator tracking of stimulus videos | representation_kind=per-articulator 3D motion envelopes (RH/LH/head/torso/spine-base +",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "pmc-3400256-kidentrain",
+   "key": "t:neuralentrainmenttorhythmicallypresentedauditoryvisualandaudiovisualspeechinchil",
+   "title": "Neural entrainment to rhythmically presented auditory, visual, and audio-visual speech in children",
+   "year": 2012,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ensor Net @500 Hz, 200 Hz anti-alias LP, HP-filtered; FASTER artifact rejection + ICA eye-blink removal; video = silent talking head, lip-area extracted per frame for the visual power spectrum | representation_kind=Phase-locked power of sequence averag",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  },
+  {
+   "pid": "qmu-palo-2019-prespeech",
+   "key": "t:measuringprespeecharticulation",
+   "title": "Measuring Pre-Speech Articulation",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "peaker (the author); Exp2 token counts vary widely per participant (347-1254); UTI cannot see compression/stretching of tongue surface directly | extra.Limitation.limitation=single-subject modality comparison; heterogeneous per-speaker token counts | Exp",
+   "decision": "exclude",
+   "reason": "not a 3D tongue driven by direct tongue measurements (face-only talking head, acoustic- or text-driven animation, model construction, decoder, or analysis study)"
+  }
+ ],
+ "usual_approach": {
+  "design": "an external reference for the displayed tongue position or shape (MRI, EMA, sensor calibration)",
+  "n": 3,
+  "tier": "pattern match",
+  "pids": [
+   "isca-wrench98_icslp",
+   "isca-lu09_interspeech",
+   "isca-fabre14_interspeech"
+  ],
+  "population_unique": 7,
+  "note": "same 7 prior systems: shape or position reference 3 (Lu 2009 MRI, Wrench 1998 calibration, Fabre 2014 EMA); task reference only 1 (Katz 2014); none or input-only 3; Wrench 1998's reference is a sensor-distance calibration and its authors concede objective accuracy is pending"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-xu14b_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "drive the 3D model at the acquisition rate of the ultrasound images"
+  },
+  {
+   "pid": "isca-katz14_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "mapped to virtual control points on the 3D tongue model"
+  },
+  {
+   "pid": "isca-fabre14_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "Finally, the estimated EMA coordinates are used to animate"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2017.08.002",
+   "role": "sota",
+   "loc": "Sec. 4.2",
+   "quote": "considers the articulatory strategy of the reference speaker as the ground truth"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 7,
+  "found": 7,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art": {
+  "pid": "doi-10.1016-j.specom.2017.08.002",
+  "year": 2017,
+  "metric": "reference-speaker EMA control parameters as ground truth for ultrasound-driven tongue-model animation",
+  "value": 2.2,
+  "unit": "mm RMSE",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 145,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "an external reference for the displayed tongue position or shape (MRI, EMA, sensor calibration)",
+   "n": 3,
+   "tier": "pattern match",
+   "population_unique": 7
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1016-j.specom.2017.08.002",
+   "year": 2017,
+   "metric": "reference-speaker EMA control parameters as ground truth for ultrasound-driven tongue-model animation",
+   "value": 2.2,
+   "unit": "mm RMSE",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 4,
+  "read_prior": [
+   "isca-fabre14_interspeech",
+   "isca-katz14_interspeech",
+   "isca-xu14b_interspeech"
+  ],
+  "unread": 0,
+  "confirmed_unique": 11,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences"
+ ]
+}
