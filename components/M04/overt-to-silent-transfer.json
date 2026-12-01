@@ -1795,7 +1795,11 @@
    "isca-tao14_interspeech",
    "pmc-4034498-overtcovert",
    "doi-10.1016-j.csl.2015.09.008",
-   "isca-toth09_interspeech"
+   "isca-toth09_interspeech",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0002814100220031",
+   "dtic-ada410037",
+   "isca-manabe03_eurospeech"
   ],
   "known_item_recall": 1.0
  },
@@ -1809,6 +1813,7 @@
   "mechanistic-interpretability-of-brain-to-speech-models-across-speech-modes",
   "real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi",
   "relating-the-neural-representations-of-vocalized-mimed-and-imagined-speech",
+  "session-independent-emg-based-speech-recognition",
   "session-independent-non-audible-speech-recognition-using-surface-electromyography",
   "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video",
   "sottovoce",
@@ -2485,6 +2490,27 @@
    "loc": "Table 4; Sec. 4.1",
    "quote": "Direct transfer baseline 88.8 Without throat electrode 64.6 Our model 3.6",
    "used_by": "session-independent-non-audible-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "The average WER without spectral mapping is 62.13%, which by our mapping approach is improved to 54.58%.",
+   "used_by": "session-independent-emg-based-speech-recognition"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Table 5",
+   "quote": "audible on non-audible 72.8 84.5 64.3 73.8",
+   "used_by": "session-independent-emg-based-speech-recognition"
+  },
+  {
+   "pid": "isca-toth09_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "Training is performed on audible utterances with associated EMG signals, but testing can be performed on audible or silent utterances with associated EMG signals.",
+   "used_by": "session-independent-emg-based-speech-recognition"
   }
  ],
  "tally_by": {
@@ -3089,5 +3115,47 @@
   "unread": 0,
   "confirmed_unique": 28,
   "known_item_recall": 1.0
+ },
+ "dated_counts_session-independent-emg-based-speech-recognition": {
+  "cutoff": "prior = first public before 2010-07 (target 2011-01, BIOSIGNALS 2011, Rome, 26-29 January 2011); [concurrent] = 2010-07 to 2011-07; [later] = after 2011-07",
+  "setting": "speech decoding from non-acoustic speech-production signals (same setting as the published dated counts of this table)",
+  "prior_confirmed_in_table": 3,
+  "prior_ids": [
+   "doi-10.1109-asru.2005.1566521",
+   "isca-toth09_interspeech",
+   "doi-10.5220-0002814100220031"
+  ],
+  "prior_note": "all three sEMG and from the target group; Janke et al. 2010a named the setup Cross-Modal Testing and credits Maier-Hein et al. 2005 as the first",
+  "concurrent": {
+   "isca-florescu10_interspeech": "ultrasound and lip video, vocalized-to-silent test (2010-09)",
+   "isca-janke10_interspeech": "excluded by the table rule: audible model used only for alignment"
+  },
+  "semg_population_prior": 18,
+  "semg_cross_mode_prior": 3,
+  "target_meets": true,
+  "target_adds": "cross-modal testing of multi-session and session-independent models at 120 and 280 sentences against a 40-sentence session-dependent baseline"
+ },
+ "usual_approach_at_target_time_session-independent-emg-based-speech-recognition": {
+  "design": "one speaking mode, no cross-modal test",
+  "n": 15,
+  "tier": "confirmed (read passages), unique studies",
+  "population_unique": 18,
+  "cross_modal_prior": {
+   "n": 3,
+   "pids": [
+    "doi-10.1109-asru.2005.1566521",
+    "isca-toth09_interspeech",
+    "doi-10.5220-0002814100220031"
+   ]
+  },
+  "note": "15 of 18 prior sEMG decoders use one speaking mode; 3 test audible-trained models on silent EMG"
+ },
+ "state_of_the_art_session-independent-emg-based-speech-recognition": {
+  "pid": "arxiv-2010.02960",
+  "year": 2020,
+  "value": "88.8 vs 3.6",
+  "unit": "% WER",
+  "metric": "silent-EMG WER (human transcription of synthesized speech), 67-word closed vocabulary set, single speaker: vocalized-only training vs transfer of audio targets to silent EMG",
+  "timing": "later"
  }
 }
