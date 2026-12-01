@@ -172,6 +172,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies with any signal (video, ultrasound, EMG, neural, other) whose ledger mentions both overt (normal, vocalized, voiced, audible, modal) and silent (mouthed, silently articulated, unvoiced) speech production. The design compared is how overt recordings enter the training of a silent-speech decoder: pooled training without a cross-mode term, fine-tuning from an overt model, time-aligned target transfer (DTW / CCA from vocalized to silent), domain-adversarial invariance, or an explicit distance or divergence between paired overt and silent representations or outputs (metric learning, KL, contrastive, triplet). Boundary: overt-only training applied to silent test data belongs to M04 overt-to-silent-transfer; whisper-to-normal acoustic conversion and perception-versus-production comparisons are excluded; a study counts under every design its full text names (upper bound, related-work mentions included); reviews count as pattern matches only; versions of one study count once.
 - Used in: [Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning](../../reviews/improving-the-gap-in-visual-speech-recognition-between-normal-and-silent-speech-based-on-metric-learning/), [LipLearner: Customizable Silent Speech Interactions on Mobile Devices](../../reviews/liplearner-customizable-silent-speech-interactions-on-mobile-devices/), [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](../../reviews/sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/), [Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training](../../reviews/speech-reconstruction-from-silent-tongue-and-lip-articulation-by-pseudo-target-generation-and-domain-adversarial-training/)
 
+## overt-to-imagined-neural-transfer
+
+- Table: [`overt-to-imagined-neural-transfer.csv`](overt-to-imagined-neural-transfer.csv) (1526 slot-filled, 328 pattern match, usual design in 13, 4 read in full)
+- Inclusion rule: Decoders (classification or reconstruction) of imagined, covert or inner speech from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) in studies that also record an overt condition. Design compared: how overt data enter the imagined decoder: none (imagined trials only, overt analysed separately), an overt-trained model applied to imagined trials, or overt data used in training (shared features, transfer, fine-tuning, domain adaptation). Boundary: reviews, perception studies, speaker identification and studies without an overt condition are excluded; versions once; prior = first public before 2022-07.
+- Used in: [Towards Voice Reconstruction from EEG during Imagined Speech](../../reviews/towards-voice-reconstruction-from-eeg-during-imagined-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Correlation based Multi-phasal models for improved imagined speech EEG recognition |  |  |
+| DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder | 2021 |  |
+| EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech |  |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data | 2018 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+| A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech |  |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| doi-10.1088-1741-2560-8-4-046028 |  |  |
+| Imagined speech can be decoded from low- and cross-frequency features in perceptual space | 2021 |  |
+| Speech imagery decoding as a window to speech planning and production | 2022 |  |
+| doi-10.1109-tbme.2021.3132861 |  |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| doi-10.3389-fnhum.2014.00125 |  |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals | 2020 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
+| Neural Speech Decoding for Amyotrophic Lateral Sclerosis |  |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Decoding covert speech for intuitive control of brain-computer | 2019 |  |
+
 ## self-supervised-pretraining
 
 - Table: [`self-supervised-pretraining.csv`](self-supervised-pretraining.csv) (1526 slot-filled, 123 pattern match, usual design in 31, 3 read in full)
