@@ -1,0 +1,105 @@
+{
+ "target": "doi-10.5220-0003169702950300",
+ "first_public": "2011-01",
+ "setting": "surface-EMG speech decoders before 2010-07 (18 after merging versions and checking the target reference list); same yardstick as the 2005 review of the M03 table",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "audible read sentences, group corpus"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "sentence transcripts"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "emg-cross-session-recalibration",
+     "reuse": "components/M03/emg-cross-session-recalibration.json",
+     "inclusion_rule": "published rule; filtered population of prior sEMG decoders classified by session handling",
+     "metric": "WER on unseen sessions"
+    }
+   ]
+  },
+  "M04": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "overt-to-silent-transfer",
+     "reuse": "components/M04/overt-to-silent-transfer.json",
+     "inclusion_rule": "published rule",
+     "metric": "WER of audible-trained models on silent EMG"
+    }
+   ]
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "Maier-Hein 2005 positions, five channels"
+  },
+  "M06": {
+   "class": "inherited",
+   "lineage": "Schultz and Wand 2010 BDPF recognizer"
+  },
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "emg-recognition-grammar-and-language-model",
+     "reuse": "components/M07/emg-recognition-grammar-and-language-model.json",
+     "inclusion_rule": "published rule; prior sEMG decoders classified by decoding vocabulary",
+     "metric": "WER at 108 and 2102 words"
+    }
+   ]
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "word sequence"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "none, offline"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "none, offline"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "read prompts"
+  },
+  "M12": {
+   "class": "inherited",
+   "lineage": "session-averaged WER on BASE sentences; issues listed under claims"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "wired, offline"
+  }
+ },
+ "deciding_priors": [
+  "doi-10.1109-asru.2005.1566521",
+  "doi-10.5220-0001549601550162",
+  "doi-10.1016-j.specom.2009.12.002",
+  "isca-jou06_interspeech",
+  "doi-10.5220-0002814100220031"
+ ],
+ "concurrent": [
+  "isca-raugas10_interspeech",
+  "isca-sridhar10_interspeech",
+  "isca-janke10_interspeech"
+ ],
+ "sota": {
+  "M03": [
+   "isca-wand18_interspeech",
+   "isca-wand14_interspeech"
+  ],
+  "M04": [
+   "arxiv-2010.02960"
+  ],
+  "M07": [
+   "isca-wand14_interspeech",
+   "arxiv-2403.05583"
+  ]
+ }
+}
