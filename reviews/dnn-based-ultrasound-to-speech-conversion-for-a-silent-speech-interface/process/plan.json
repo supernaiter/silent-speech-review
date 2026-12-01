@@ -1,0 +1,68 @@
+{
+ "target": "isca-csapo17_ussynth",
+ "setting": "One population for every slot: systems that generate speech, or the spectral/vocoder features used to synthesize it, from ultrasound tongue images with or without lip video (direct mapping or recognition followed by synthesis), versions merged by title. Novelty and protocol precedents may also come from articulatory-to-speech mapping with other sensors (EMA, PMA, EMG); such works are named as cross-signal and never counted in the population.",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M08",
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Read sentences, one speaker (Denby/Hueber ultrasound lineage)",
+  "M02": "Vocoder targets from the parallel recorded audio",
+  "M03": "Speaker-dependent training; training amount and runs not reported",
+  "M04": "Vocalized reading; silent speech left to future work",
+  "M05": "Head-stabilized midsagittal ultrasound (Micro, 82 fps); lip video recorded but unused",
+  "M07": "No lexicon or language model",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Vocoder analysis of the parallel recorded speech",
+  "M13": "Laboratory setup; no real-time claim"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "ultrasound-to-speech-network-architecture",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Studies in the population above, classified by the mapping model from ultrasound (and lip) features to speech: recognition followed by unit selection, GMM/HMM joint-density mapping, shallow MLP regression, deep (3 or more hidden layers) network regression, CNN/RNN/attention models. Boundary: recognition-only, inversion, contour tracking, reviews and theses excluded; versions merged by title.",
+   "metric": "ASR WER on synthesized speech (lower better); like-for-like only within one corpus"
+  },
+  {
+   "slot": "M06",
+   "topic": "ultrasound-tongue-image-features",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Studies in the population above, classified by how the image enters the mapping: PCA/EigenTongues, DCT, autoencoder, supervised selection ranked by correlation with the acoustic targets, raw pixels, learned convolutional encoder; temporal context (frame history, derivatives, frame stacks) recorded separately.",
+   "metric": "same as above"
+  },
+  {
+   "slot": "M08",
+   "topic": "ultrasound-to-speech-excitation-source",
+   "pattern": "new; same population",
+   "inclusion_rule": "Studies in the population above that output audio, classified by where the excitation (F0, voicing) comes from: predicted from the articulatory input, a constant or template not taken from the test utterance, noise excitation, or copied from the test utterance's own recording (audio or EGG); implicit in a predicted mel spectrogram.",
+   "metric": "none comparable; protocol condition"
+  },
+  {
+   "slot": "M12",
+   "topic": "ultrasound-to-speech-output-evaluation",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Studies in the population above, classified by output evaluation: spectral distance on held-out test data, listener transcription or identification, preference or MUSHRA/MOS ratings, ASR on the synthesized speech; and whether a test set separate from model selection is used.",
+   "metric": "ASR WER on synthesized speech (lower better)"
+  }
+ ],
+ "deciding_priors": [
+  "icassp2007-hueber-eigentongue-ssi",
+  "doi-10.1016-j.specom.2009.11.004",
+  "isca-hueber11_interspeech",
+  "doi-10.21437-interspeech.2012-225",
+  "doi-10.1016-j.csl.2015.09.008",
+  "isca-jaumardhakoun16_interspeech",
+  "isca-bocquelet14_interspeech"
+ ],
+ "sota": "isca-sonkar26_interspeech",
+ "window": {
+  "target_first_public": "2017-08",
+  "prior_before": "2017-02",
+  "concurrent": "2017-02 to 2018-02"
+ }
+}
