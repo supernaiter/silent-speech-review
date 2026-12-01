@@ -289,7 +289,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`intracranial-synthesis-intermediate-representation.csv`](intracranial-synthesis-intermediate-representation.csv) (7345 slot-filled, 180 pattern match, usual design in 4, 5 read in full)
 - Inclusion rule: The published intracranial-synthesis population (studies whose ledger text names an intracranial signal and speech synthesis or spectrogram reconstruction; 180 unique studies), classified by the intermediate representation between neural features and sound that its full text names: direct (mel/log/linear) spectrogram regression, articulatory kinematic intermediate, vocoder-parameter target (LPC, WORLD, LPCNet, cepstra), GAN latent, self-supervised or codec units, differentiable parametric synthesizer (DDSP-style). Boundary: mention counts (upper bounds); the pattern also admits reviews, perception and lip or EMG studies that cite intracranial work; versions once; formant-parameter decoders driving a rule-based synthesizer (Guenther 2009) count as interpretable acoustic parameters but not as differentiable synthesis. Counts in the review use the filtered decoder population (decoder_population_a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis); the unfiltered pattern counts are mention counts only.
-- Used in: [A neural speech decoding framework leveraging deep learning and speech synthesis](../../reviews/a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/)
+- Used in: [A neural speech decoding framework leveraging deep learning and speech synthesis](../../reviews/a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/), [Decoding and synthesizing tonal language speech from brain activity](../../reviews/decoding-and-synthesizing-tonal-language-speech-from-brain-activity/)
 
 ## intracranial-synthesis-neural-features
 
@@ -302,6 +302,42 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Table: [`joint-end-to-end-lip-to-speech-training.csv`](joint-end-to-end-lip-to-speech-training.csv) (7345 slot-filled, 165 pattern match, usual design in 15, 3 read in full)
 - Inclusion rule: Video-to-speech studies (the 165-study population of the M06 video-to-speech-synthesis table), classified by whether the waveform generator is trained together with the visual-to-acoustic path (joint end-to-end waveform training) or is a pre-trained or separately trained vocoder, and whether a DDSP or harmonic-plus-noise signal model is used. Boundary: a study counts under every design its full text names (related-work mentions included, upper bound); end-to-end training that stops at mel or units with a separate vocoder is not joint waveform training; versions count once.
 - Used in: [NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing](../../reviews/naturall2s-end-to-end-high-quality-multispeaker-lip-to-speech-synthesis-with-differential-digita/), [SVTS: Scalable Video-to-Speech Synthesis](../../reviews/svts-scalable-video-to-speech-synthesis/)
+
+## lexical-tone-decoding
+
+- Table: [`lexical-tone-decoding.csv`](lexical-tone-decoding.csv) (7345 slot-filled, 0 pattern match, usual design in 2, 7 read in full)
+- Inclusion rule: Studies in the setting whose own decoder addresses lexical tone of a tonal language (Mandarin, Cantonese, Thai, Vietnamese and others): the tone term appears in title or abstract or at least three times outside the reference list, and the full text shows a decoder (classifier, recognizer or synthesizer) run on speech-production signals. Boundary: perception and neuroscience studies without a decoder, acoustic-only tone recognition, intonation or pitch-accent work, pure-tone or animal auditory studies, reviews and datasets are excluded; studies naming tone at most twice outside title and abstract are mentions and excluded, decoder-like titles screened by snippet; versions merged by title; target versions excluded. Design compared: how tone enters the decoder: a separate tone stream or model combined with segmental decoding; tone-only classification; tone folded into joint tonal units (toneme or tonal-syllable classes); tone left implicit in the output. A study counts under every design it uses.
+- Used in: [Decoding and synthesizing tonal language speech from brain activity](../../reviews/decoding-and-synthesizing-tonal-language-speech-from-brain-activity/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading |  |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning | 2026 |  |
+| LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning | 2025 |  |
+| doi-10.1016-j.celrep.2024.114924 |  |  |
+| Comparison of Classifiers for EMG based Speech Recognition | 2020 |  |
+| Acoustic inspired brain-to-sentence decoder for logosyllabic language | 2024 |  |
+| Investigation of contributions from cortical and subcortical brain structures for speech decoding |  |  |
+| doi-10.1101-2024.03.16.585337 |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading | 2019 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language | 2025 |  |
+| Classify Imaginary Mandarin Tones with Cortical EEG Signals | 2020 |  |
+| Classify Imaginary Mandarin Tones with Cortical EEG Signals |  |  |
+| Neural control of lexical tone production in human laryngeal motor cortex | 2023 |  |
+| Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language | 2025 |  |
+| Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language | 2022 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language | 2022 |  |
 
 ## lightweight-lipreading-network
 
