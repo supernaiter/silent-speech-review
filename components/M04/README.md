@@ -8,6 +8,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger text names decoding, classification or recognition together with imagined, covert, inner or unspoken speech (any signal: EEG, MEG, ECoG, sEEG, intracortical, EMG, video). The design of interest is a decoder trained and tested on imagined-speech trials, with an overt condition on the same items in the same participants, from intracranial recordings. Boundary: attempted speech by paralysed users is a different action and is not counted as imagined speech; the ledger pattern also admits lip-reading and perception studies that mention covert speech, so counts are upper bounds; versions of one study count once; usual approach judged on studies first public before 2011.
 - Used in: [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../../reviews/decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/)
 
+## covert-speech-paired-perception-condition
+
+- Table: [`covert-speech-paired-perception-condition.csv`](covert-speech-paired-perception-condition.csv) (5595 slot-filled, 202 pattern match, usual design in 23, 6 read in full)
+- Inclusion rule: Ledger pattern: imagined, covert, inner or silent speech within 120 characters of EEG or MEG in the ledger text (202 unique studies, all years). Population: the 30 non-invasive covert-speech studies first public before 2020-03 (setting in prior_tally). Design of interest: a listening condition recorded and analysed against covert speech in the same participants, and whether the heard items are the items produced covertly. Boundary: listening that only serves as a cue and is not analysed does not count; versions count once.
+- Used in: [A comparison of oscillatory characteristics in covert speech and speech perception](../../reviews/a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/)
+
 ## imagined-speech-test-trial-averaging
 
 - Table: [`imagined-speech-test-trial-averaging.csv`](imagined-speech-test-trial-averaging.csv) (5595 slot-filled, 68 pattern match, usual design in 9, 1 read in full)
