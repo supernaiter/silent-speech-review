@@ -150,11 +150,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/) (2019). Explicit tone stage (M06) is new in Mandarin lip reading but standard: no repeated runs, and its 1.59-point CER margin bundles tone with video attention; tone without video is worse (42.23%).
+- [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new (M06); Kinetics pre-training (M03) is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
 - [Lipper: Synthesizing Thy Speech using Multi-View Lipreading](../lipper-synthesizing-thy-speech-using-multi-view-lipreading/) (2019). Multi-view input (M05) and LPC/LSP regression (M06) are standard; the view gain shrinks to +2-6% on two held-out speakers. Evaluation (M12) lacks STOI/ESTOI, ASR WER and transcription.
 - [Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading](../spatio-temporal-fusion-based-convolutional-sequence-learning-for-lip-reading/) (2019). STFM and the convolutional encoder-decoder (M06) are standard: layout-keeping reduction predates it, baselines are weakened; LRW SOTA claim fails; LM use never stated (M07).
 - [Video-Driven Speech Reconstruction using Generative Adversarial Networks](../video-driven-speech-reconstruction-using-generative-adversarial-networks/) (2019). Direct-waveform GAN (M06) and speech-encoder perceptual loss (M02) are early but standard; the perceptual loss carries the words. Unseen-speaker WER 40.5% (successor 16%); no listener test.
 - [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels (M02) replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.
-- [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech (M06) is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
 
 ---
 
