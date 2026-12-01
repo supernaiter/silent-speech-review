@@ -1,6 +1,6 @@
 {
  "slug": "contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,31 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-01T01:38:25+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-01T01:44:31+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "12 findings, 12 accepted (11 changed the review, 1 recorded for wiki maintenance only), 0 rejected, 0 unverified. Verdict changes: M13 standard → behind. Additional writer correction: [later] count 2 → 1 in the M06 Appendix.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-01T01:54:18+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 94 found, 0 missing, 15 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-measured-tongue-data-to-3d-tongue-model": "ok",
+  "topic counts M06-ultrasound-tongue-contour-extraction": "ok",
+  "topic counts M11-reference-for-3d-tongue-display-from-measured-data": "ok",
+  "topic counts M12-evaluation-of-3d-tongue-display-from-measured-data": "ok",
+  "topic counts M13-runtime-of-3d-tongue-display-from-measured-data": "ok"
+ },
  "inputs": {
   "notes_sha256": "0b3add805801a35950e97c12d739f296966e43b85028eb20a42f5b11e682d47c",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +62,6 @@
  },
  "body_chars": {
   "draft": 16637,
-  "final": null
+  "final": 17959
  }
 }
