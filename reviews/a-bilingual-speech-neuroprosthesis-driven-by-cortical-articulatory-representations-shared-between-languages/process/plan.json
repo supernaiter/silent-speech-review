@@ -1,0 +1,45 @@
+{
+ "target": "pmc-11554235-bilingual",
+ "target_versions": [
+  "pmc-11554235-bilingual",
+  "pmc-pmc11554235"
+ ],
+ "prep": "no prep/ directory and no prep.done for this slug; plan, audits and comparator reading built by the writer",
+ "setting": "Speech decoding in two or more languages, or across languages, from any non-acoustic or audio-visual input in the wiki (neural, EMG, ultrasound, video and others; speech production: attempted, mimed, silent, overt or read-aloud speech and lip video; decoders of listened speech excluded). One population for both audited topics: full-text pattern (bilingual, multilingual, cross-lingual, cross-language, across or between languages, language-independent, two languages, code-switching; reference list removed), 1,001 unique studies in all years; acoustic-only systems outside the setting.",
+ "changed": [
+  "M03",
+  "M07"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Cued attempted words (isolated-target task, overt grunts after a mimed version); Moses 2021 lineage",
+  "M02": "Cued label timing; detector labels rest, preparation, speech",
+  "M04": "Word-by-word attempted speech, one word per 3.5-s cued window, detector-gated (Moses 2021 lineage)",
+  "M05": "128-channel ECoG over left SMC and IFG, HGA + LFS (Moses 2021 lineage; same implant)",
+  "M06": "Speech detector plus GRU word classifier, 10-model ensemble (Moses 2021 lineage); one output layer over both vocabularies",
+  "M08": "Words; conjugations broadcast from unconjugated forms",
+  "M09": "Detector activates and deactivates decoding",
+  "M10": "No user correction",
+  "M11": "Prompted phrases from a crowdsourced corpus",
+  "M12": "Block-wise median WER, language accuracy, offline CV; test phrases taken from the LM training corpus (Moses 2021 practice)",
+  "M13": "One participant, percutaneous connector, over 3.5 years after implantation"
+ },
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "multilingual-output-language-selection",
+   "inclusion_rule": "Setting (one definition for both topics): decoders, recognizers or synthesizers of speech content, and classifiers of the language spoken, from non-acoustic or audio-visual input in the wiki whose own experiments decode two or more languages or transfer a decoder across languages; speech production only (attempted, mimed, silent, overt or read-aloud speech, lip video); decoders of listened speech are excluded as perception studies. Listened-speech decoders are excluded because the target claims articulatory representations in attempted speech; counted with them, the neural cross-language priors add Correia 2015 (in the ledger) and Correia 2014 (target ref. 68), with no verdict change. Acoustic-only systems are outside the ledger; acoustic language recognition already scores parallel language-dependent decoders with language models (PPRLM; Gauvain 2004, isca-gauvain04_interspeech). Boundary: acoustic-only input, perception or neuroscience studies without a decoder, reviews, datasets without a multilingual decoder, and mentions (term at most twice outside title and abstract) are excluded; versions counted once; target versions excluded; prior means first public before 2023-11-20, [concurrent] 2023-11-20 to 2024-11-20 (target first public 2024-05-20). Design compared: how the output language is set at use time: given by the test set or a language-specific model, a joint model over shared units with no explicit choice, explicit language identification from the signal, output language fixed by a translation task, or competition between language-specific decoders scored by language models. A study counts under every design it uses.",
+   "pattern": "full-text multilingual pattern",
+   "design_field": "curated classes language_given, joint_model_shared_units, explicit_language_identification, output_language_fixed_by_task, lm_score_competition",
+   "metric": "language identification accuracy (higher)"
+  },
+  {
+   "slot": "M03",
+   "topic": "cross-language-decoder-training",
+   "inclusion_rule": "Setting (one definition for both topics): decoders, recognizers or synthesizers of speech content, and classifiers of the language spoken, from non-acoustic or audio-visual input in the wiki whose own experiments decode two or more languages or transfer a decoder across languages; speech production only (attempted, mimed, silent, overt or read-aloud speech, lip video); decoders of listened speech are excluded as perception studies. Listened-speech decoders are excluded because the target claims articulatory representations in attempted speech; counted with them, the neural cross-language priors add Correia 2015 (in the ledger) and Correia 2014 (target ref. 68), with no verdict change. Acoustic-only systems are outside the ledger; acoustic language recognition already scores parallel language-dependent decoders with language models (PPRLM; Gauvain 2004, isca-gauvain04_interspeech). Boundary: acoustic-only input, perception or neuroscience studies without a decoder, reviews, datasets without a multilingual decoder, and mentions (term at most twice outside title and abstract) are excluded; versions counted once; target versions excluded; prior means first public before 2023-11-20, [concurrent] 2023-11-20 to 2024-11-20. Design compared: how training uses the other language: pretraining in one language then fine-tuning or adapting in another, joint multilingual training, zero-shot test in a language absent from training, or per-language training only. A study counts under every design it uses.",
+   "pattern": "same population",
+   "design_field": "curated classes pretrain_then_transfer, joint_multilingual_training, zero_shot_cross_language_test, per_language_training_only",
+   "metric": "accuracy or error after transfer"
+  }
+ ]
+}
