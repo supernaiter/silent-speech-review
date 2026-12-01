@@ -358,7 +358,64 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`ultrasound-to-speech-output-evaluation.csv`](ultrasound-to-speech-output-evaluation.csv) (6960 slot-filled, 51 pattern match, usual design in 21, 3 read in full)
 - Inclusion rule: Include studies that synthesize speech or acoustic features from ultrasound tongue images (with or without lip video) and evaluate the output; classify the output measures used (MCD or other spectral distance, MUSHRA or MOS ratings, listener transcription or identification, ASR on the synthesized speech). Boundary: exclude recognition-only studies, contour tracking and reviews (they inflate the pattern match, an upper bound); count versions once by key.
-- Used in: [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../../reviews/3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/), [Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks](../../reviews/adaptation-of-tongue-ultrasound-based-silent-speech-interfaces-using-spatial-transformer-networks/), [Conformer-based Ultrasound-to-Speech Conversion](../../reviews/conformer-based-ultrasound-to-speech-conversion/), [Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface](../../reviews/eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface/), [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../../reviews/improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/), [Improving Neural Silent Speech Interface Models by Adversarial Training](../../reviews/improving-neural-silent-speech-interface-models-by-adversarial-training/), [Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training](../../reviews/speech-reconstruction-from-silent-tongue-and-lip-articulation-by-pseudo-target-generation-and-domain-adversarial-training/), [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../../reviews/speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/), [Ultra2Speech - A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images](../../reviews/ultra2speech-a-deep-learning-framework-for-formant-frequency-estimation-and-tracking-from-ultrasound-tongue-images/), [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../../reviews/voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/)
+- Used in: [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../../reviews/3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/), [Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks](../../reviews/adaptation-of-tongue-ultrasound-based-silent-speech-interfaces-using-spatial-transformer-networks/), [Conformer-based Ultrasound-to-Speech Conversion](../../reviews/conformer-based-ultrasound-to-speech-conversion/), [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../../reviews/dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/), [Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface](../../reviews/eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface/), [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../../reviews/improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/), [Improving Neural Silent Speech Interface Models by Adversarial Training](../../reviews/improving-neural-silent-speech-interface-models-by-adversarial-training/), [Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training](../../reviews/speech-reconstruction-from-silent-tongue-and-lip-articulation-by-pseudo-target-generation-and-domain-adversarial-training/), [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../../reviews/speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/), [Ultra2Speech - A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images](../../reviews/ultra2speech-a-deep-learning-framework-for-formant-frequency-estimation-and-tracking-from-ultrasound-tongue-images/), [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../../reviews/voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces | 2019 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis |  |  |
+| TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos |  |  |
+| 3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces |  |  |
+| Improving Neural Silent Speech Interface Models by Adversarial Training |  |  |
+| Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks |  |  |
+| Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input |  |  |
+| Adaptation of Tacotron2-based Text-To-Speech for Articulatory-to-Acoustic Mapping using Ultrasound Tongue Imaging |  |  |
+| Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks |  |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks |  |  |
+| Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training |  |  |
+| Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks |  |  |
+| Conformer-based Ultrasound-to-Speech Conversion | 2025 |  |
+| F0 Estimation for DNN-Based Ultrasound Silent Speech Interfaces | 2018 |  |
+| Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM | 2016 |  |
+| End-to-End Mandarin Speech Reconstruction Based on Ultrasound Tongue Images Using Deep Learning | 2025 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+| Applying DNN Adaptation to Reduce the Session Dependency of Ultrasound-Based Silent Speech Interfaces | 2020 |  |
+| doi-10.1609-aaai.v35i16.17693 | 2021 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces |  |  |
+| doi-10.21437-ssw-2023-36 | 2023 |  |
+| Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping | 2022 |  |
+| Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface | 2007 |  |
+| Ouisper: Corpus Based Synthesis Driven by Articulatory Data | 2007 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface |  |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder | 2019 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis | 2020 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Conformer-based Ultrasound-to-Speech Conversion | 2025 |  |
+| Conformer-based Ultrasound-to-Speech Conversion | 2025 |  |
+| An Articulatory-Based Singing Voice Synthesis Using Tongue and Lips Imaging |  |  |
+| Neural Speaker Embeddings for Ultrasound-Based Silent Speech Interfaces |  |  |
+| Tongue2Speech: Real-Time Speech Synthesis from Tongue Ultrasound Videos via Spatiotemporal Transformers | 2026 |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks |  |  |
+| Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping | 2022 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+| Ultra2Speech -- A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images |  |  |
+| Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces |  |  |
+| Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongue and Lips | 2008 |  |
+| Exploring Language Dependency in Ultrasound-to-Speech Synthesis | 2025 |  |
+| On the Role of the Tongue Region in Ultrasound-to-Acoustic Mapping | 2026 |  |
+| Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
 
 ## ultrasound-to-speech-test-partition
 
