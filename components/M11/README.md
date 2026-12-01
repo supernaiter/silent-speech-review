@@ -20,6 +20,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural (ECoG, sEEG, intracortical, EEG, MEG) studies of covert, imagined, mimed, inner or silent speech that decode or reconstruct speech and state how the covert ground truth is constructed. Design of interest: a continuous acoustic reconstruction scored against the same participant's overt recording of the same text, time-aligned (e.g. DTW). Boundary: class-label references, heard-stimulus references in perception studies and text-only references are other designs; acoustic whisper or NAM conversion is not neural; versions of one study count once.
 - Used in: [Decoding spectrotemporal features of overt and covert speech from the human cortex](../../reviews/decoding-spectrotemporal-features-of-overt-and-covert-speech-from-the-human-cortex/)
 
+## imagined-speech-acoustic-reference
+
+- Table: [`imagined-speech-acoustic-reference.csv`](imagined-speech-acoustic-reference.csv) (234 slot-filled, 179 pattern match, usual design in 3, 3 read in full)
+- Inclusion rule: Same population as the M06 topic (acoustic reconstruction from neural recordings during speech production). Design compared: the reference for trials without an audio track (imagined, covert, mimed, whispered): the same participant's overt recording of the same item, time-aligned (DTW). Boundary: overt-only studies have no such reference; class labels and text are other references; versions count once; prior = first public before 2022-07.
+- Used in: [Towards Voice Reconstruction from EEG during Imagined Speech](../../reviews/towards-voice-reconstruction-from-eeg-during-imagined-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework | 2022 |  |
+| doi-10.1038-s41586-019-1119-1 |  |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus | 2021 |  |
+| Speech Production in Intracranial Electroencephalography: iBIDS Dataset | 2022 |  |
+| Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks |  |  |
+| Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network Approach | 2021 |  |
+| Towards Closed-Loop Speech Synthesis From Stereotactic EEG: A Unit Selection Approach | 2022 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
+
 ## in-the-wild-sentence-benchmark
 
 - Table: [`in-the-wild-sentence-benchmark.csv`](in-the-wild-sentence-benchmark.csv) (5 confirmed, 49 candidates read, 293 unread)

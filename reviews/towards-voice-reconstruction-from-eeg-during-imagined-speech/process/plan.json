@@ -1,0 +1,70 @@
+{
+ "target": "arxiv-2301.07173",
+ "changed": [
+  "M02",
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Overt and imagined production of 12 English words or phrases plus a silent class, 100 trials each, cue protocol of the same group's 13-class imagined-speech classification study (Lee et al. 2022)",
+  "M04": "Imagined speech at test (spoken EEG also tested), word level",
+  "M05": "64-channel scalp EEG, 2,500 Hz, 30-120 Hz band; EMG removal described for spoken trials only",
+  "M07": "No use-time lexicon or language model (synthesis); closed vocabulary enters through class-wise CSP",
+  "M08": "Mel-spectrogram vocoded by pretrained HiFi-GAN",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Same participant's spoken recording of the same cue sequence, DTW-aligned, as reference for imagined trials (Martin et al. 2014 lineage); audited",
+  "M13": "Real-time use motivated; no latency or online run"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "auxiliary-phoneme-loss-in-speech-synthesis",
+   "inclusion_rule": "Speech synthesis from a non-acoustic signal (EMG, ultrasound, articulography, video, neural) whose training adds a phoneme, phone-state, CTC or text classification loss on a shared encoder that is discarded or used only as guidance at synthesis time. Boundary: recognition-only models, cascaded recognize-then-TTS systems, and regression-only auxiliary targets are excluded; versions counted once.",
+   "pattern": "ledger pattern auxiliary/multi-task near phone/CTC/HMM state",
+   "design_field": "M03 supervision_kind and full-text screen",
+   "metric": "CER or WER change when the auxiliary loss is removed",
+   "prior_cutoff": "first public before 2022-07",
+   "reuse": "components/M02/auxiliary-phoneme-loss-in-speech-synthesis.json"
+  },
+  {
+   "slot": "M03",
+   "topic": "overt-to-imagined-neural-transfer",
+   "inclusion_rule": "Decoders (classification or reconstruction) of imagined, covert or inner speech from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) in studies that also record an overt condition. Design compared: how overt data enter the imagined decoder: none (imagined trials only, overt analysed separately), an overt-trained model applied to imagined trials, or overt data used in training (shared features, transfer, fine-tuning, domain adaptation). Boundary: reviews, perception studies, speaker identification and studies without an overt condition are excluded; versions once; prior = first public before 2022-07.",
+   "pattern": "ledger pattern imagined/covert/inner speech with overt condition, neural signals",
+   "design_field": "full-text design regexes: overt model applied to imagined, overt data in imagined training, imagined only",
+   "metric": "presence of the design; imagined-speech accuracy with and without overt data",
+   "prior_cutoff": "first public before 2022-07"
+  },
+  {
+   "slot": "M06",
+   "topic": "neural-speech-synthesis-decoder",
+   "inclusion_rule": "Acoustic speech reconstruction or synthesis from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) during speech production in any mode (overt, attempted, mimed, whispered, imagined). Design compared: the mapping to acoustics (regression to acoustic features, unit selection or pattern matching, adversarial generator). Boundary: perception-only reconstruction, reviews, text-only decoders, limb-motor-imagery synthesizer control and classify-then-play systems are excluded; versions of one study count once; prior = first public before 2022-07.",
+   "pattern": "ledger pattern speech synthesis or reconstruction from neural recordings",
+   "design_field": "full-text design regexes: regression to acoustic features, unit selection, adversarial generator",
+   "metric": "listener WER, ASR CER/WER, correlation",
+   "prior_cutoff": "first public before 2022-07"
+  },
+  {
+   "slot": "M11",
+   "topic": "imagined-speech-acoustic-reference",
+   "inclusion_rule": "Same population as the M06 topic (acoustic reconstruction from neural recordings during speech production). Design compared: the reference for trials without an audio track (imagined, covert, mimed, whispered): the same participant's overt recording of the same item, time-aligned (DTW). Boundary: overt-only studies have no such reference; class labels and text are other references; versions count once; prior = first public before 2022-07.",
+   "pattern": "same population as the M06 topic",
+   "design_field": "full-text design regexes: non-overt condition, overt reference time-warped",
+   "metric": "presence of the design",
+   "prior_cutoff": "first public before 2022-07"
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-speech-synthesis-null-reference",
+   "inclusion_rule": "Same population as the M06 topic (acoustic reconstruction from neural recordings during speech production). Design compared: whether the reconstruction is scored against a null (chance level, randomized or shuffled baseline, non-speech or resting data passed through the same decoder and alignment). Boundary: pattern counts include mentions; versions count once; prior = first public before 2022-07.",
+   "pattern": "same population as the M06 topic",
+   "design_field": "full-text design regexes: null or chance reference, ASR scoring, listening test",
+   "metric": "presence of the design; score against the null",
+   "prior_cutoff": "first public before 2022-07"
+  }
+ ]
+}

@@ -252,6 +252,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that reconstruct a continuous acoustic speech representation (spectrogram, mel features, envelope or waveform) from neural recordings (EEG, MEG, ECoG, sEEG or intracortical) during perceived, produced, mimed or imagined speech and evaluate the reconstruction. Boundary: classification-only and text-only decoders are excluded; auditory attention decoding that only tracks an envelope to select a talker is counted by the ledger pattern but is not a reconstruction study; versions of one study count once. Design categories are full-text pattern matches and overlap: correlation, identification among candidates, mel-cepstral distortion, human listening test, STOI.
 - Used in: [Decoding spectrotemporal features of overt and covert speech from the human cortex](../../reviews/decoding-spectrotemporal-features-of-overt-and-covert-speech-from-the-human-cortex/), [Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity](../../reviews/real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi/), [Reconstructing Speech from Human Auditory Cortex](../../reviews/reconstructing-speech-from-human-auditory-cortex/), [Relating the Neural Representations of Vocalized, Mimed, and Imagined Speech](../../reviews/relating-the-neural-representations-of-vocalized-mimed-and-imagined-speech/), [Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks](../../reviews/speech-synthesis-from-ecog-using-densely-connected-3d-convolutional-neural-networks/), [Towards reconstructing intelligible speech from the human auditory cortex](../../reviews/towards-reconstructing-intelligible-speech-from-the-human-auditory-cortex/)
 
+## neural-speech-synthesis-null-reference
+
+- Table: [`neural-speech-synthesis-null-reference.csv`](neural-speech-synthesis-null-reference.csv) (6960 slot-filled, 179 pattern match, usual design in 9, 5 read in full)
+- Inclusion rule: Same population as the M06 topic (acoustic reconstruction from neural recordings during speech production). Design compared: whether the reconstruction is scored against a null (chance level, randomized or shuffled baseline, non-speech or resting data passed through the same decoder and alignment). Boundary: pattern counts include mentions; versions count once; prior = first public before 2022-07.
+- Used in: [Towards Voice Reconstruction from EEG during Imagined Speech](../../reviews/towards-voice-reconstruction-from-eeg-during-imagined-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework | 2022 |  |
+| doi-10.1038-s41586-019-1119-1 |  |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus | 2021 |  |
+| Speech Production in Intracranial Electroencephalography: iBIDS Dataset | 2022 |  |
+| Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks |  |  |
+| Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network Approach | 2021 |  |
+| Towards Closed-Loop Speech Synthesis From Stereotactic EEG: A Unit Selection Approach | 2022 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
+
 ## neural-text-unseen-sentence-test
 
 - Table: [`neural-text-unseen-sentence-test.csv`](neural-text-unseen-sentence-test.csv) (6960 slot-filled, 145 pattern match, usual design in 21, 4 read in full)

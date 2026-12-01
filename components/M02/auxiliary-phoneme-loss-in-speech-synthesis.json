@@ -628,6 +628,13 @@
    "role": "prior",
    "loc": "Sec. 2.4",
    "quote": "introduce an auxiliary loss of predicting phoneme"
+  },
+  {
+   "pid": "arxiv-2106.01933",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Ablation: Remove phoneme loss 51.7",
+   "by": "towards-voice-reconstruction-from-eeg-during-imagined-speech"
   }
  ],
  "known_item_recall": {
@@ -664,7 +671,8 @@
   },
   "read": 3,
   "read_prior": [
-   "isca-toth18-multitask"
+   "isca-toth18-multitask",
+   "arxiv-2106.01933"
   ],
   "unread": 38,
   "confirmed_unique": 0,
@@ -674,6 +682,7 @@
   "an-improved-model-for-voicing-silent-speech",
   "emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models",
   "sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language",
+  "towards-voice-reconstruction-from-eeg-during-imagined-speech",
   "vocoder-based-speech-synthesis-from-silent-videos"
  ],
  "ledger_tally_emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models": {
@@ -908,5 +917,41 @@
   "unread": 38,
   "confirmed_unique": 1,
   "known_item_recall": 0.25
+ },
+ "usual_approach_at_target_time_towards-voice-reconstruction-from-eeg-during-imagined-speech": {
+  "include": {
+   "isca-toth18_interspeech": "ultrasound-to-speech DNN multi-task with phone-state classification",
+   "isca-michelsanti20_interspeech": "video-to-vocoder-feature synthesis with a CTC lip-reading decoder (multi-task)",
+   "arxiv-2106.01933": "EMG-to-speech with an auxiliary phoneme loss, discarded after training"
+  },
+  "exclude": {
+   "arxiv-1805.11685": "lip-reading recognition, no synthesis",
+   "arxiv-1807.08469": "visual keyword spotting, no synthesis",
+   "arxiv-1810.00108": "audio-visual recognition, no synthesis",
+   "arxiv-1911.11610-impeegasr": "EEG speech recognition, no synthesis",
+   "arxiv-2004.09347": "whisper-to-speech conversion from an acoustic input",
+   "arxiv-2005.08571": "overlapped-speech recognition, no synthesis",
+   "arxiv-2106.13686-cmkdcs": "cued-speech recognition, no synthesis",
+   "arxiv-2204.01726": "lip-to-speech GAN without an auxiliary unit loss (phoneme term mentioned only)",
+   "doi-10.1088-1741-2552-abc742": "brain-to-text decoding, no synthesis",
+   "isca-cisar05_avsp": "audio-visual corpus, no synthesis",
+   "isca-yamamoto98_icslp": "speech-to-lip synthesis, acoustic input"
+  },
+  "cutoff_before": "2022-07",
+  "population_prior_unique": 14,
+  "date_unresolved_unique": 1,
+  "designs": [
+   {
+    "design": "auxiliary phoneme, phone-state or CTC loss in non-acoustic-to-speech synthesis",
+    "n": 3,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2106.01933",
+     "isca-michelsanti20_interspeech",
+     "isca-toth18_interspeech"
+    ]
+   }
+  ],
+  "note": "Prior-time population of the published table's ledger pattern (14 unique, 1 date unresolved); screened on content: 3 synthesis studies train with an auxiliary unit loss, 11 excluded."
  }
 }
