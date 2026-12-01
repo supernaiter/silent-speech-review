@@ -32,6 +32,72 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger names audio-visual speech recognition (AVSR) (the 349-study population of M06/avsr-audio-stream-input-representation), classified by the training regime their full text names: self-supervised pre-training (masked prediction, HuBERT/wav2vec-type, contrastive, unlabelled audio-visual data), noise added during training, and noise added during pre-training. Boundary: a study counts under every regime its text names (upper bound, related-work mentions included); for the state at the target's time only studies dated before 2022-01 count (year from the index, month from the arXiv id; ISCA ids give the year); visual-only lip reading without an audio stream is out; versions count once by key.
 - Used in: [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../../reviews/recurrent-neural-network-transducer-for-audio-visual-speech-recognition/), [Robust Self-Supervised Audio-Visual Speech Recognition](../../reviews/robust-self-supervised-audio-visual-speech-recognition/)
 
+## cross-language-decoder-training
+
+- Table: [`cross-language-decoder-training.csv`](cross-language-decoder-training.csv) (1526 slot-filled, 0 pattern match, usual design in 12, 4 read in full)
+- Inclusion rule: Setting (one definition for both topics): decoders, recognizers or synthesizers of speech content, and classifiers of the language spoken, from non-acoustic or audio-visual input in the wiki whose own experiments decode two or more languages or transfer a decoder across languages; speech production only (attempted, mimed, silent, overt or read-aloud speech, lip video); decoders of listened speech are excluded as perception studies. Listened-speech decoders are excluded because the target claims articulatory representations in attempted speech; counted with them, the neural cross-language priors add Correia 2015 (in the ledger) and Correia 2014 (target ref. 68), with no verdict change. Acoustic-only systems are outside the ledger; acoustic language recognition already scores parallel language-dependent decoders with language models (PPRLM; Gauvain 2004, isca-gauvain04_interspeech). Boundary: acoustic-only input, perception or neuroscience studies without a decoder, reviews, datasets without a multilingual decoder, and mentions (term at most twice outside title and abstract) are excluded; versions counted once; target versions excluded; prior means first public before 2023-11-20, [concurrent] 2023-11-20 to 2024-11-20. Design compared: how training uses the other language: pretraining in one language then fine-tuning or adapting in another, joint multilingual training, zero-shot test in a language absent from training, or per-language training only. A study counts under every design it uses.
+- Used in: [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../../reviews/a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| AudioVSR: Enhancing Video Speech Recognition with Audio Data | 2024 |  |
+| Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing | 2024 |  |
+| Synchronous Bidirectional Learning for Multilingual Lip Reading |  |  |
+| An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech |  |  |
+| Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | 2022 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning |  |  |
+| Exploiting Cross-domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition |  |  |
+| Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands |  |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation |  |  |
+| MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge |  |  |
+| Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper |  |  |
+| End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition | 2023 |  |
+| End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition |  |  |
+| Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model |  |  |
+| AV2AV: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation |  |  |
+| Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation |  |  |
+| Comparison of Conventional Hybrid and CTC/Attention Decoders for Continuous Visual Speech Recognition |  |  |
+| Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing |  |  |
+| XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception |  |  |
+| Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer |  |  |
+| ViSpeR: Multilingual Audio-Visual Speech Recognition |  |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| A V2A V: Direct Audio-Visual Speech to Audio-Visual Speech Translation with Unified Audio-Visual Speech Representation | 2024 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Towards optimizing electrode configurations for silent speech recognition based on high-density surface electromyography | 2021 |  |
+| Early language dissociation in the bilingual mind: Sensor-level MEG evidence | 2023 |  |
+| A Silent Password Recognition Framework Based on Lip Analysis | 2020 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Improvement of Acoustic Models Fused with Lip Visual Information for Low-Resource Speech | 2023 |  |
+| Spanish Lipreading in Realistic Scenarios: the LLEER project | 2022 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | 2024 |  |
+| Now you’re speaking my language: Visual language identiﬁcation | 2020 |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | 2023 |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | 2023 |  |
+| Exploiting Cross-Domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech | 2023 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Speech Recognition Models are Strong Lip-readers | 2024 |  |
+| Speech Recognition Models are Strong Lip-readers |  |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | 2024 |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation | 2024 |  |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos | 2019 |  |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos |  |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | 2022 |  |
+| Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous Spanish | 2023 |  |
+
 ## cross-lingual-encoder-transfer-to-video-speech
 
 - Table: [`cross-lingual-encoder-transfer-to-video-speech.csv`](cross-lingual-encoder-transfer-to-video-speech.csv) (1526 slot-filled, 468 pattern match, usual design in 43, 1 read in full)
