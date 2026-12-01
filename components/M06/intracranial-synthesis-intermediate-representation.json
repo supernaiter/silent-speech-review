@@ -19,7 +19,128 @@
   "design_slot": "M06",
   "design_slot_fill": 0.992,
   "sparse": false,
-  "design_values": [],
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 60,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.23969",
+     "arxiv-2603.11877",
+     "arxiv-2606-09667-xmask",
+     "arxiv-2606.31225",
+     "arxiv-2609-36736-speechbcirev"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 42,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609-04455-b2snet",
+     "arxiv-2609.31992",
+     "doi-10.1016-j.iccn.2026.104579",
+     "doi-10.64898-2026.03.02.709171",
+     "natneuro-02456-motordyn"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=generate",
+    "n": 33,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.23969",
+     "arxiv-2604.05751",
+     "arxiv-2606.31225",
+     "doi-10.64898-2026.03.02.709171",
+     "doi-10.1101-2025.05.27.656311"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 28,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.23969",
+     "arxiv-2604.05751",
+     "arxiv-2606.31225",
+     "arxiv-2609.31992",
+     "arxiv-2511.04691"
+    ]
+   },
+   {
+    "design": "decoder_route=direct_signal_to_audio",
+    "n": 28,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.31992",
+     "doi-10.7554-elife.109400",
+     "arxiv-2412.18839",
+     "arxiv-2510.27247",
+     "doi-10.1007-s13311-022-01190-2"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 24,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2604.05751",
+     "arxiv-2606-09667-xmask",
+     "arxiv-2609-04455-b2snet",
+     "arxiv-2609-36736-speechbcirev",
+     "doi-10.1038-s44460-025-00010-2"
+    ]
+   },
+   {
+    "design": "model_family=rnn",
+    "n": 24,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602-01247-mechint",
+     "arxiv-2609-36736-speechbcirev",
+     "arxiv-2609.04455",
+     "arxiv-2510.27247",
+     "pmc-11053081-onlinesyn"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 23,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2602.01247",
+     "doi-10.1038-s44460-025-00010-2",
+     "arxiv-2412.18839",
+     "arxiv-2510.27247",
+     "arxiv-2305.14359"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 19,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2510.23969",
+     "arxiv-2604.05751",
+     "arxiv-2606.31225",
+     "doi-10.1038-s44460-025-00010-2",
+     "nemar-241-cerebvoice"
+    ]
+   },
+   {
+    "design": "model_family=linear_model",
+    "n": 16,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.31992",
+     "arxiv-2312.13600",
+     "doi-10.3389-fnhum.2023.1124065",
+     "doi-10.1101-2022.04.05.487183",
+     "doi-10.1111-ejn.14912"
+    ]
+   }
+  ],
   "pattern_counts": [
    {
     "design": "direct_spectral_regression",
@@ -2432,6 +2553,18 @@
    "loc": "Abstract",
    "quote": "Recurrent neural networks first decoded directly recorded cortical activity into articulatory movement representations, and then transformed those representations into speech acoustics.",
    "by": "a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "The two-stage decoder approach is shown in Figure 1a–d."
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "based on a non-parametric permutation test"
   }
  ],
  "known_item_recall": {
@@ -2714,6 +2847,122 @@
   ]
  },
  "used_by": [
-  "a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis"
- ]
+  "a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis",
+  "decoding-and-synthesizing-tonal-language-speech-from-brain-activity"
+ ],
+ "inclusion_rule_decoding-and-synthesizing-tonal-language-speech-from-brain-activity": "Same population as the M12 null-reference topic: Intracranial synthesis decoders (ECoG, sEEG, intracortical) during produced speech, first public before 2022-12-09 (target published 2023-06-09 minus 6 months), merged from the screened populations of the published M06 and M12 synthesis tables; versions merged (ab0c59 = 478644; pmc-8460739 = s42003-021-02578-0; s41597-022-01542-9 = 2022.04.05.487183). 14 unique studies (Berezutskaya et al., bioRxiv 10.1101/2022.08.02.502503, first public 2022-08, counted as prior). Design compared: the intermediate between neural features and sound; decoded discrete linguistic labels (class labels fed to a synthesizer) is a design of its own. Boundary: text decoders read out by TTS and classify-then-play systems are outside.",
+ "prior_time_tally_decoding-and-synthesizing-tonal-language-speech-from-brain-activity": {
+  "cutoff": "2022-12-09",
+  "population_unique": 14,
+  "tier": "pattern match",
+  "design_counts": [
+   {
+    "design": "spectrogram regression",
+    "n": 8
+   },
+   {
+    "design": "unit selection",
+    "n": 3
+   },
+   {
+    "design": "formant or vocoder parameters",
+    "n": 2
+   },
+   {
+    "design": "articulatory intermediate",
+    "n": 1
+   },
+   {
+    "design": "decoded discrete labels as synthesizer input",
+    "n": 0
+   }
+  ],
+  "studies": [
+   {
+    "pid": "doi-10.1371-journal.pone.0008218",
+    "first_public": "2009-12",
+    "representation": "formant or vocoder parameters"
+   },
+   {
+    "pid": "doi-10.3389-fneng.2014.00014",
+    "first_public": "2014-05",
+    "representation": "spectrogram regression"
+   },
+   {
+    "pid": "doi-10.1101-478644",
+    "first_public": "2018-11",
+    "representation": "spectrogram regression"
+   },
+   {
+    "pid": "doi-10.1038-s41586-019-1119-1",
+    "first_public": "2018-11",
+    "representation": "articulatory intermediate"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2019.01267",
+    "first_public": "2019-11",
+    "representation": "unit selection"
+   },
+   {
+    "pid": "isca-angrick20_interspeech",
+    "first_public": "2020-10",
+    "representation": "spectrogram regression"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-abbfef",
+    "first_public": "2020-11",
+    "representation": "unit selection"
+   },
+   {
+    "pid": "doi-10.1038-s42003-021-02578-0",
+    "first_public": "2020-12",
+    "representation": "spectrogram regression"
+   },
+   {
+    "pid": "doi-10.1109-embc46164.2021.9629711",
+    "first_public": "2021-11",
+    "representation": "spectrogram regression"
+   },
+   {
+    "pid": "arxiv-2111.01457",
+    "first_public": "2021-11",
+    "representation": "spectrogram regression"
+   },
+   {
+    "pid": "doi-10.1101-2022.04.05.487183",
+    "first_public": "2022-04",
+    "representation": "spectrogram regression"
+   },
+   {
+    "pid": "doi-10.1109-icassp43922.2022.9747300",
+    "first_public": "2022-05",
+    "representation": "unit selection"
+   },
+   {
+    "pid": "doi-10.1109-embc48229.2022.9871301",
+    "first_public": "2022-07",
+    "representation": "formant or vocoder parameters"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ace8be",
+    "first_public": "2022-08",
+    "representation": "spectrogram regression"
+   }
+  ]
+ },
+ "usual_approach_at_target_time_decoding-and-synthesizing-tonal-language-speech-from-brain-activity": {
+  "design": "spectrogram regression",
+  "n": 8,
+  "population_unique": 14,
+  "tier": "pattern match"
+ },
+ "concurrent_decoding-and-synthesizing-tonal-language-speech-from-brain-activity": "Metzger 2023-08 (doi-10.1038-s41586-023-06443-4) synthesizes from discrete HuBERT units [concurrent]. Any-signal recognize-then-synthesize priors: Hueber 2008 (isca-hueber08_segvocoder), Tran 2009 (doi-10.21437-interspeech.2009-230).",
+ "state_of_the_art_decoding-and-synthesizing-tonal-language-speech-from-brain-activity": {
+  "pid": "doi-10.1101-2024.03.11.584533",
+  "year": 2024,
+  "timing": "later",
+  "value": 0.817,
+  "unit": "PCC",
+  "metric": "published table value: subject-specific spectrogram PCC, English, 43 participants; no tone measure, not like-for-like with the target"
+ }
 }
