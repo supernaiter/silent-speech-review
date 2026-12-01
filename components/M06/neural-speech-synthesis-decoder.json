@@ -2734,6 +2734,41 @@
    "role": "sota",
    "loc": "Abstract",
    "quote": "Our synthesized utterances’ average accuracy across all subjects was 91.23%"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "role": "sota",
+   "loc": "Discussion",
+   "quote": "for nine subjects with only sEEG electrodes implanted, we achieved mean PCC: 0.798",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "We use a bLSTM because of their ability to retain temporally distant dependencies when decoding a sequence",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
+  },
+  {
+   "pid": "isca-qu19-lipsound",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "a recurrent encoder and decoder with an attention mechanism front-end that generates mel-scale spectrograms from image sequences of video",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
+  },
+  {
+   "pid": "arxiv-2005.08209",
+   "role": "prior",
+   "loc": "Sec. 4.4",
+   "quote": "We adapt the Tacotron 2 [30] decoder",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "role": "prior",
+   "loc": "Discussion",
+   "quote": "And even though DN occasionally outperformed S2S, the improvements were marginal",
+   "by": "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework"
   }
  ],
  "known_item_recall": {
@@ -2905,6 +2940,242 @@
   ]
  },
  "used_by": [
+  "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech"
- ]
+ ],
+ "prior_time_tally_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "cutoff": "prior = first public before 2021-05 (target arXiv v1 2021-11); [concurrent] 2021-05 to 2022-05; later after 2022-05",
+  "population": "published screened population of this table (acoustic reconstruction from neural recordings during speech production, perception/text-only/classify-then-play/reviews excluded, versions once), recut at the target date; isca-angrick20_interspeech added (intracranial logMel estimation, same group, missed by the ledger pattern because its production field is empty); doi-10.1038-s41597-022-01542-9 merged into doi-10.1101-2022.04.05.487183; doi-10.1109-embc48229.2022.9871301 is later (2022-07); arxiv-2004.04731 (Krishna 2020, scalp EEG attention-regression) meets the inclusion rule and is included although outside the wiki ledger",
+  "prior_unique": 11,
+  "intracranial_prior_unique": 8,
+  "concurrent_unique": 3,
+  "later_or_unresolved": "not screened",
+  "prior": {
+   "doi-10.1371-journal.pone.0008218": {
+    "first_public": "2009-12",
+    "signal": "intracortical",
+    "mode": "attempted",
+    "mapping": "frame-wise: Kalman filter to formants"
+   },
+   "doi-10.3389-fneng.2014.00014": {
+    "first_public": "2014-05",
+    "signal": "ECoG",
+    "mode": "overt and covert",
+    "mapping": "frame-wise: linear regression to spectrotemporal features"
+   },
+   "doi-10.1101-478644": {
+    "first_public": "2018-11",
+    "signal": "ECoG",
+    "mode": "overt",
+    "mapping": "frame-wise: 3D DenseNet over 9 stacked 50 ms frames"
+   },
+   "doi-10.1038-s41586-019-1119-1": {
+    "first_public": "2018-11",
+    "signal": "ECoG",
+    "mode": "overt and mimed",
+    "mapping": "recurrent: stacked bLSTM (direct and via articulatory features)"
+   },
+   "arxiv-1908.05743-eegasr": {
+    "first_public": "2019-08",
+    "signal": "scalp EEG",
+    "mode": "reading aloud",
+    "mapping": "recurrent: LSTM regression of speech spectrum (and GAN)"
+   },
+   "doi-10.3389-fnins.2019.01267": {
+    "first_public": "2019-11",
+    "signal": "ECoG",
+    "mode": "overt",
+    "mapping": "unit selection by cosine similarity"
+   },
+   "isca-clayton20_interspeech": {
+    "first_public": "2020-10",
+    "signal": "scalp EEG",
+    "mode": "spoken, heard, imagined",
+    "mapping": "frame-wise: dense network regression of vocoder features"
+   },
+   "isca-angrick20_interspeech": {
+    "first_public": "2020-10",
+    "signal": "ECoG and depth electrodes",
+    "mode": "overt",
+    "mapping": "frame-wise: LDA on quantized logMel intervals"
+   },
+   "doi-10.1088-1741-2552-abbfef": {
+    "first_public": "2020-11 (synthesis added in the journal version; bioRxiv 2020-07 without it)",
+    "signal": "intracortical",
+    "mode": "overt",
+    "mapping": "unit selection (Brain-to-Speech pattern matching)"
+   },
+   "doi-10.1038-s42003-021-02578-0": {
+    "first_public": "2020-12",
+    "signal": "sEEG",
+    "mode": "overt, whispered, imagined",
+    "mapping": "frame-wise: LDA on quantized logMel intervals, causal"
+   },
+   "arxiv-2004.04731": {
+    "first_public": "2020-04",
+    "signal": "scalp EEG",
+    "mode": "spoken sentences",
+    "mapping": "attention encoder-decoder: GRU encoder-decoder with Luong attention regressing acoustic features",
+    "ledger": "outside the wiki ledger, read from arXiv"
+   }
+  },
+  "concurrent": {
+   "doi-10.1109-embc46164.2021.9629711": {
+    "first_public": "2021-11",
+    "signal": "sEEG",
+    "mode": "overt",
+    "design": "frame-wise: shaft-wise multi-input CNN, 43,400-50,900 weights; time-swap chance"
+   },
+   "doi-10.1109-icassp43922.2022.9747300": {
+    "first_public": "2022-05",
+    "signal": "sEEG",
+    "mode": "overt",
+    "design": "unit selection; chance level"
+   },
+   "doi-10.1101-2022.04.05.487183": {
+    "first_public": "2022-04",
+    "signal": "sEEG",
+    "mode": "overt",
+    "design": "linear regression baseline; randomization"
+   }
+  },
+  "same_group_priors": [
+   "doi-10.1101-478644",
+   "doi-10.3389-fnins.2019.01267",
+   "isca-angrick20_interspeech",
+   "doi-10.1038-s42003-021-02578-0"
+  ],
+  "target_reference_list_check": "acoustic decoders cited by the target: [7] Martin 2014, [16] Angrick 2019, [21] Anumanchipalli 2019, [26] Angrick 2021 (prior, all in this population); [25] Angrick ICASSP 2022 [concurrent]; [46] Berezutskaya bioRxiv 2022-08 [later]; [17] Akbari 2019 is heard-speech reconstruction (pmc-6351601-intelligible, excluded as perception). Prior population members not cited by the target: Guenther 2009, Krishna 2019, Herff 2019, Clayton 2020, Angrick 2020, Wilson 2020. [19] Makin 2020 (doi-10.1038-s41593-020-0608-8, 2020-03): ECoG-to-text recurrent encoder-decoder with an auxiliary MFCC regression of the encoder, no attention; outside the population by the text-only rule.",
+  "design_counts": [
+   {
+    "design": "frame by frame (linear, Kalman, LDA, dense or convolutional)",
+    "n": 6,
+    "of": 11,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "doi-10.1371-journal.pone.0008218",
+     "doi-10.3389-fneng.2014.00014",
+     "doi-10.1101-478644",
+     "isca-clayton20_interspeech",
+     "isca-angrick20_interspeech",
+     "doi-10.1038-s42003-021-02578-0"
+    ]
+   },
+   {
+    "design": "recurrent sequence regression",
+    "n": 2,
+    "of": 11,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "doi-10.1038-s41586-019-1119-1",
+     "arxiv-1908.05743-eegasr"
+    ]
+   },
+   {
+    "design": "unit selection or pattern matching",
+    "n": 2,
+    "of": 11,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "doi-10.3389-fnins.2019.01267",
+     "doi-10.1088-1741-2552-abbfef"
+    ]
+   },
+   {
+    "design": "attention encoder-decoder",
+    "n": 1,
+    "of": 11,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "arxiv-2004.04731"
+    ]
+   },
+   {
+    "design": "recurrent sequence regression, intracranial only",
+    "n": 1,
+    "of": 8,
+    "tier": "pattern match, designs checked in text",
+    "pids": [
+     "doi-10.1038-s41586-019-1119-1"
+    ]
+   },
+   {
+    "design": "attention encoder-decoder, intracranial only",
+    "n": 0,
+    "of": 8,
+    "tier": "pattern match, designs checked in text",
+    "pids": []
+   }
+  ]
+ },
+ "usual_approach_at_target_time_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "design": "frame-by-frame mapping (linear, Kalman, LDA, dense or convolutional)",
+  "n": 6,
+  "matched": 6,
+  "population": 11,
+  "tier": "pattern match"
+ },
+ "fulltext_check_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "pattern": "tacotron | attention-based / with attention / location-sensitive attention ... decoder|mel|spectrogram | decoder|mel-spectrogram ... attention mechanism",
+  "scope": "whole wiki full text (reference list removed), studies dated 2021 or earlier or undated, 8,995 folders scanned",
+  "hits_folders": 89,
+  "hits_unique": 76,
+  "screen": "89 snippets screened; neural-signal acoustic synthesis with an attention decoder first public before 2021-05: 0 (arxiv-1908.05743-eegasr uses attention only for text ASR); non-acoustic-signal synthesis with an attention decoder before 2021-05: 2 (isca-qu19-lipsound 2019-09, arxiv-2005.08209 2020-05, both lip video); [concurrent]: arxiv-2105.09652-spkdisent (video, Tacotron2 decoder, 2021-05), arxiv-2107.12051 (ultrasound, Tacotron2, 2021-07)",
+  "outside_ledger_prior": {
+   "arxiv-2004.04731": "Krishna, Tran, Carnahan, Tewfik, Advancing Speech Synthesis using EEG, arXiv 2020-04: GRU encoder-decoder with Luong attention regressing acoustic features from scalp EEG during spoken sentences; read from arXiv v1 (sha256 1ee3f10ae1982a8492d44e9f31f74f15cf7bdd52646a3eda3375cc87324b668f), not in the wiki"
+  },
+  "neural_attention_decoders_prior_incl_outside_ledger": {
+   "n": 1,
+   "pids": [
+    "arxiv-2004.04731"
+   ],
+   "intracranial": 0
+  }
+ },
+ "target_designs_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "mapping": "CNN front end, 3-layer bidirectional GRU encoder, autoregressive GRU decoder with additive attention, Tacotron-2 pre-net and post-net, 400 ms windows with 400 ms padding each side",
+  "parameters": 10411964,
+  "baseline": "DenseNet re-implemented with raw 50 ms input, 86,020 parameters"
+ },
+ "state_of_the_art_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "pid": "doi-10.1088-1741-2552-adab21",
+  "year": 2025,
+  "first_public": "2024-03",
+  "metric": "mean spectrogram PCC, nine sEEG-only participants, subject-specific SwinTW, offline, trial-segmented overt productions of the same 50 English words (350 training, 50 test trials), spectrogram from a participant-specific speech synthesizer",
+  "value": 0.798,
+  "unit": "PCC",
+  "timing": "later"
+ },
+ "inclusion_rule_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": "Published population recut at the target date: acoustic reconstruction from neural recordings (scalp EEG, ECoG, sEEG, intracortical) during speech production, classified by the neural-to-acoustic mapping (frame-wise with fixed context, recurrent sequence regression, unit selection or pattern matching, attention encoder-decoder). Boundary: perception, text-only and classify-then-play excluded; versions once; a design counts only when the study uses it for its own acoustic output, not when it mentions it. Novelty of the attention decoder is checked across all non-acoustic input signals.",
+ "tally_synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 179,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "regression from neural features to acoustic features (linear or neural network), vocoded or concatenated",
+   "n": 12,
+   "tier": "pattern match",
+   "population_unique": 13
+  },
+  "state_of_the_art": {
+   "pid": "pmc-12369848-voice-synth-np",
+   "year": 2025,
+   "metric": "median naive-listener open-transcription WER of instantaneously synthesized voice; intracortical, 256 electrodes, one participant with ALS, attempted speech",
+   "value": 43.75,
+   "unit": "% WER",
+   "timing": "later"
+  },
+  "read": 9,
+  "read_prior": [
+   "arxiv-2005.08209",
+   "doi-10.1038-s41586-019-1119-1",
+   "doi-10.1038-s42003-021-02578-0",
+   "doi-10.1088-1741-2552-ace8be",
+   "isca-clayton20_interspeech",
+   "isca-qu19-lipsound"
+  ],
+  "unread": 185,
+  "confirmed_unique": 13,
+  "known_item_recall": 1.0
+ }
 }
