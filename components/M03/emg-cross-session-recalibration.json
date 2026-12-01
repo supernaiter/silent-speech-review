@@ -725,6 +725,34 @@
    "role": "prior",
    "loc": "Sec. 4.2.1",
    "quote": "2 sessions from each participant were held out from the 16 sessions during the pretraining and finetuning stages"
+  },
+  {
+   "pid": "dtic-ada410037",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "The data set from each subject was split in half, with every second word used as part of the training set and the remaining words used as the test set.",
+   "used_by": "session-independent-non-audible-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-manabe03_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 5.2",
+   "quote": "To train the neural network, 9 sets of EMG were used, the remaining 1 set was used as recognition data.",
+   "used_by": "session-independent-non-audible-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "Our best session-independent recognition system, trained on 280 utterances of 7 different sessions, achieves an average 21.93% Word Error Rate (WER) on a testing vocabulary of 108 words.",
+   "used_by": "session-independent-non-audible-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-jou04_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The adaptation methods include: maximum likelihood linear regression, feature-space adaptation, and re-training with downsampling",
+   "used_by": "session-independent-non-audible-speech-recognition-using-surface-electromyography"
   }
  ],
  "known_item_recall": {
@@ -771,6 +799,7 @@
  },
  "used_by": [
   "aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat",
+  "session-independent-non-audible-speech-recognition-using-surface-electromyography",
   "silentwear-an-ultra-low-power-wearable-system-for-emg-based-silent-speech-recognition"
  ],
  "filtered_population_aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat": {
@@ -1125,5 +1154,239 @@
   "pmc-8913675-sfcw-radar": "included (offline, inter-session)",
   "pmc-9530138-straintssi": "excluded: no later-session test",
   "zenodo-22441724-leakctrl": "excluded: concurrent (2026)"
+ },
+ "read_outside_wiki_session-independent-non-audible-speech-recognition-using-surface-electromyography": [
+  {
+   "id": "ntrs-20030018896",
+   "citation": "Jorgensen, Lee, Agabon, Sub Auditory Speech Recognition based on EMG/EPG Signals, IJCNN 2003 (target ref. [2])",
+   "url": "https://ntrs.nasa.gov/citations/20030018896",
+   "sha256": "f82b5c28bb5b33fb7a67283d22b616ecd9073a477165dd7c26f23ec1b065b6b3",
+   "role": "prior",
+   "loc": "Sec. II-A, II-C",
+   "quote": "recognition was evaluated using 20 percent of the untrained word exemplars and signals from only one electrode pair randomly drawn from the data recording sessions.",
+   "retrieved_at": "2026-12-01T04:51:12Z"
+  },
+  {
+   "id": "ntrs-20050242013",
+   "citation": "Betts, Jorgensen, NASA/TM-2005-213471, November 2005",
+   "url": "https://ntrs.nasa.gov/citations/20050242013",
+   "sha256": "2367280c026833fb80c3dea2cfd40fee9852dd814524426ea9b376fa4448e43e",
+   "role": "prior",
+   "timing": "concurrent",
+   "loc": "Sec. 4.1; Sec. 5",
+   "quote": "The issue of sensor placement sensitivity was not addressed in this study.",
+   "retrieved_at": "2026-12-01T04:51:12Z"
+  }
+ ],
+ "filtered_population_session-independent-non-audible-speech-recognition-using-surface-electromyography": {
+  "cutoff": "prior = first public before 2005-05 (target 2005-11, ASRU 2005, 27 Nov - 1 Dec); [concurrent] = 2005-05 to 2006-05",
+  "setting": "surface-EMG speech decoders (word, vowel or phoneme recognition); any decoder from a non-acoustic speech-production signal checked for counterexamples",
+  "prior_unique": 5,
+  "members": [
+   {
+    "id": "dtic-ada410037",
+    "first_public": "2001-10",
+    "source": "ledger, read",
+    "session_handling": "single recording, alternate-word split; audible digits, 2 speakers",
+    "design": "within-recording"
+   },
+   {
+    "id": "isca-manabe03_eurospeech",
+    "first_public": "2003-09",
+    "source": "ledger, read",
+    "session_handling": "leave-one-set-out over 10 sets of one recording; mimed vowels, 3 speakers",
+    "design": "within-recording"
+   },
+   {
+    "id": "ntrs-20030018896",
+    "first_public": "2003-07",
+    "source": "target ref. [2], read (NTRS copy)",
+    "session_handling": "100 exemplars per word over 6 days; 20% test exemplars randomly drawn from all sessions",
+    "design": "pooled multi-session random split"
+   },
+   {
+    "id": "manabe-zhang-2004-embs",
+    "first_public": "2004-09",
+    "source": "target ref. [9], described through the target",
+    "session_handling": "not stated in the target",
+    "design": "unresolved"
+   },
+   {
+    "id": "jorgensen-binsted-2005-hicss",
+    "first_public": "2005-01",
+    "source": "target ref. [7], described through the target",
+    "session_handling": "not stated in the target",
+    "design": "unresolved"
+   }
+  ],
+  "versions_merged": {
+   "Chan et al. 2001 MBEC (target ref. [1]) and Chan et al. 2002 EMB Magazine (ref. [6])": "same data set as dtic-ada410037 (Sec. II: subset of the data of the previous study)",
+   "Manabe et al. CHI 2003 (ref. [8])": "vowel experiment reported again in isca-manabe03_eurospeech (its ref. [4])"
+  },
+  "concurrent": [
+   {
+    "id": "ntrs-20050242013",
+    "first_public": "2005-11",
+    "session_handling": "four sessions over three weeks pooled, random 70/30 split; placement sensitivity not addressed"
+   },
+   {
+    "id": "doi-10.1109-icassp.2006.1660093",
+    "first_public": "2006-05",
+    "session_handling": "single-session data (same group)"
+   }
+  ],
+  "counts": {
+   "held_out_session_test": 0,
+   "within_recording": 2,
+   "pooled_multi_session_random_split": 1,
+   "unresolved": 2
+  },
+  "same_group_prior": "Jou, Schultz, Waibel 2004 (isca-jou04_interspeech) and 2005 (isca-whispery05): MLLR, FSA and SAT for throat-microphone whisper; no session test",
+  "boundary": "held-out recording session of the same speaker after re-attaching contact sensors; held-out speakers and speaking-mode adaptation excluded",
+  "cross_signal_priors": {
+   "isca-vanegas98_icslp": "visual speech, intensity and location normalization similar to CMN and SAT; speaker tests",
+   "isca-potamianos01_avsp": "visual and audio-visual HMM adaptation (MAP/MLLR) to new speakers",
+   "asru2003-heracleous-iterative-mllr-nam": "iterative MLLR for a body-attached NAM microphone",
+   "isca-jou04_interspeech": "same group, throat microphone"
+  },
+  "unresolved_older_semg": {
+   "Sugie and Tsunoda 1985": "cited by Manabe 2003; not in the ledger",
+   "Morse et al. 1991": "cited by Manabe 2003; not in the ledger",
+   "Kumar et al. 2004": "not in the ledger"
+  }
+ },
+ "usual_approach_at_target_time_session-independent-non-audible-speech-recognition-using-surface-electromyography": {
+  "design": "session-dependent evaluation: training and test exemplars from the same recording(s), no held-out session",
+  "n": 3,
+  "tier": "confirmed (read), unique studies",
+  "population_unique": 5,
+  "pids": [
+   "dtic-ada410037",
+   "isca-manabe03_eurospeech",
+   "ntrs-20030018896"
+  ],
+  "note": "3 of 5 prior sEMG speech decoders read: 2 within-recording splits, 1 pooled multi-day random split; 2 known only through the target citation. Held-out-session test with normalization or adaptation: 0 of 5."
+ },
+ "state_of_the_art_session-independent-non-audible-speech-recognition-using-surface-electromyography": {
+  "pid": "arxiv-2609.21436",
+  "year": 2026,
+  "metric": "cross-day accuracy without test-day calibration, 25 Mandarin sentences, six participants, three seeds, around-ear electrodes",
+  "value": "92.24%",
+  "timing": "later",
+  "sEMG_like_for_like": {
+   "pid": "doi-10.5220-0003169702950300",
+   "year": 2011,
+   "value": 21.93,
+   "unit": "% WER",
+   "metric": "session-independent continuous sEMG recognition on unseen sessions, 280 utterances of 7 sessions; session-dependent baseline 19.96% on 40 sentences"
+  }
+ },
+ "candidate_decisions_session-independent-non-audible-speech-recognition-using-surface-electromyography": {
+  "doi-10.1109-asru.2005.1566521": "target",
+  "dtic-ada410037": "prior, excluded from the design: within-recording split",
+  "isca-manabe03_eurospeech": "prior, excluded from the design: within-recording split",
+  "doi-10.1109-icassp.2006.1660093": "concurrent; excluded: single-session data",
+  "isca-jou06_interspeech": "later (2006-09)",
+  "doi-10.5220-0003169702950300": "later (2011)"
+ },
+ "fulltext_run_session-independent-non-audible-speech-recognition-using-surface-electromyography": {
+  "fulltext_pattern": "(session[- ]independen|across[- ]sessions?\\b|inter[- ]?session|cross[- ]session|between[- ]sessions|re-?position(ing|ed)? (of )?(the )?electrodes|electrode (re-?placement|re-?positioning|re-?attachment|displacement|shift))",
+  "counts": {
+   "scanned_folders": 8995,
+   "scanned_unique": 7388,
+   "slot_filled_folders": 1608,
+   "slot_filled_unique": 1526,
+   "string_match_folders": 41,
+   "string_match_unique": 41,
+   "fulltext_only_folders": 713
+  },
+  "fulltext_only_folders": 713,
+  "recall_sample": [
+   "pmc-9534770-awakeassemblies",
+   "pmc-13650247-bci-dyslexia",
+   "pmc-6380887-lfads",
+   "pmc-8006181-dotvisualdecode",
+   "pmc-5893794-handfunc",
+   "pmc-12484789-eeg-multisensory",
+   "oa-W3088488915",
+   "doi-10.3390-s22166056",
+   "pmc-6436971-accessaac",
+   "pmc-6972753-brainspine",
+   "pmc-9721308-denovomani",
+   "pmc-11904493-tonal-b2t",
+   "pmc-12453634-dlpfcav",
+   "pmc-7670637-hgssvep",
+   "isca-hueber08_interspeech",
+   "pmc-2970568-lfpwords",
+   "pmc-9354666-bci2020",
+   "isca-hueber09_interspeech",
+   "biorxiv-2026-715074-pupilspeech",
+   "doi-10.1016-j.celrep.2026.117162",
+   "doi-10.14569-ijacsa.2026.0170136",
+   "pmc-6668456-hddot",
+   "isca-sharon20_interspeech",
+   "doi-10.1101-2025.08.12.668516",
+   "doi-10.1101-2024.08.14.607690",
+   "isca-okamoto08_interspeech",
+   "pmc-10104030-spatiallfilter",
+   "pmc-2677137-fmritask",
+   "pmc-10618714-emgbci",
+   "pmc-9424256-langatlas"
+  ],
+  "recall_sample_seed": 1,
+  "dated_le_2006": [
+   "baynes-1994-hemispheric",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.14288-1.0094936",
+   "isca-jou06_interspeech",
+   "isca-kojima06_interspeech",
+   "massaro-1993-lttrain"
+  ],
+  "dated_le_2006_decisions": {
+   "doi-10.14288-1.0094936": "excluded: lipreading perception test sessions, no decoder",
+   "isca-simada90_icslp": "excluded: physiology, no decoder",
+   "massaro-1993-lttrain": "excluded: perception training sessions",
+   "baynes-1994-hemispheric": "excluded: perception study",
+   "doi-10.1109-asru.2005.1566521": "target",
+   "doi-10.1109-icassp.2006.1660093": "concurrent, single-session",
+   "isca-jou06_interspeech": "later, single-session",
+   "isca-kojima06_interspeech": "later (2006-09), acoustic recordings over three sessions, no session adaptation of a production-signal decoder"
+  },
+  "recall_sample_decisions": "all 30 recall-sample folders are arXiv or journal papers first public after 2006; none is a prior",
+  "note": "counterexample hunt over the whole wiki full text; no decoder before 2005-11 tests on a held-out session"
+ },
+ "tally_session-independent-non-audible-speech-recognition-using-surface-electromyography": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 41,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "session-independent training, normalization or unsupervised / feature-space adaptation without new labeled session data",
+   "n": 11,
+   "tier": "pattern match",
+   "population_unique": 41
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2609.21436",
+   "year": 2026,
+   "metric": "cross-day accuracy without test-day calibration, around-ear electrophysiology, 25 Mandarin sentences, six held-out participants, three seeds",
+   "value": "92.24%",
+   "timing": "later"
+  },
+  "read": 12,
+  "read_prior": [
+   "arxiv-2504.21214",
+   "arxiv-2506.13835",
+   "arxiv-2509.21964",
+   "arxiv-2603.02847",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0003169702950300",
+   "dtic-ada410037",
+   "isca-jou04_interspeech",
+   "isca-manabe03_eurospeech",
+   "pmc-8913675-sfcw-radar"
+  ],
+  "unread": 41,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
  }
 }
