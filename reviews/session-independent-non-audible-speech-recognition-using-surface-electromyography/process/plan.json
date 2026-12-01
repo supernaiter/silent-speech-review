@@ -1,0 +1,94 @@
+{
+ "target": "doi-10.1109-asru.2005.1566521",
+ "first_public": "2005-11",
+ "setting": "speech decoding from non-acoustic speech-production signals; sEMG speech decoders as the comparison population, other signals checked for counterexamples",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "silent-mode training as in Jorgensen 2003 and Manabe 2003"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "prompted word labels, no training-only signal"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "emg-cross-session-recalibration",
+     "reuse": "components/M03/emg-cross-session-recalibration.json",
+     "inclusion_rule": "Surface-EMG speech decoders tested on a recording session not used for training (electrodes re-attached), classified by how the session shift is handled; boundary: same-session or pooled random splits count as session-dependent; reviews and non-decoders excluded; versions once.",
+     "pattern": "published table pattern (EMG + speech + session/re-attachment wording)",
+     "fulltext_pattern": "session independence / across-session / electrode re-placement wording, whole wiki, for the counterexample hunt",
+     "design_field": "supervision_kind|adaptation",
+     "metric": "word accuracy or WER on a held-out session"
+    }
+   ]
+  },
+  "M04": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "overt-to-silent-transfer",
+     "reuse": "components/M04/overt-to-silent-transfer.json",
+     "inclusion_rule": "Published rule: decoders trained only on overt speech applied to silent speech without retraining (any signal); boundary cases as published; the target is added as an include.",
+     "metric": "accuracy or WER of overt-trained models on silent test data versus matched-mode training"
+    }
+   ]
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "Chan et al. muscle set plus tongue sites; greedy channel ranking discussed under claims"
+  },
+  "M06": {
+   "class": "inherited",
+   "lineage": "per-word HMM as in Chan et al. 2001"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "none, closed set"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "word label"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "none, offline"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "none, offline"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "prompted words, push-to-talk"
+  },
+  "M12": {
+   "class": "incidental",
+   "point": "headline is within-session; across-session averages include backward-in-time pairs; no chance level"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "wet electrodes, gypsum mask, offline"
+  }
+ },
+ "deciding_priors": [
+  "dtic-ada410037",
+  "isca-manabe03_eurospeech",
+  "ntrs-20030018896 (outside the wiki, target ref. [2])"
+ ],
+ "concurrent": [
+  "ntrs-20050242013",
+  "doi-10.1109-icassp.2006.1660093"
+ ],
+ "sota": {
+  "M03": [
+   "doi-10.5220-0003169702950300",
+   "arxiv-2609.21436"
+  ],
+  "M04": [
+   "arxiv-2010.02960"
+  ]
+ }
+}
