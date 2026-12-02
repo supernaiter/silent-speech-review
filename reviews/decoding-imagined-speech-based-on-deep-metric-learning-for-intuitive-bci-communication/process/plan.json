@@ -1,0 +1,56 @@
+{
+ "target": "doi-10.1109-tnsre.2021.3096874",
+ "first_public": "2021-07",
+ "window": {
+  "prior": "first public before 2021-01",
+  "concurrent": "2021-01 to 2022-01",
+  "later": "after 2022-01"
+ },
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Cued imagined-speech recording protocols of the Coretto and 2020 BCI Competition Track 3 datasets.",
+  "M02": "Class labels only; contrastive pair labels are derived from class labels.",
+  "M04": "Cued imagined words (Coretto) and phrases (Track 3).",
+  "M05": "Dataset montages: 6-channel (Coretto) and 64-channel (Track 3) scalp EEG.",
+  "M07": "Closed label sets, no lexicon or language model.",
+  "M08": "One class label per trial.",
+  "M09": "Offline; none.",
+  "M10": "Offline; none.",
+  "M11": "Cue labels of the datasets.",
+  "M13": "Offline analysis of public datasets."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-metric-learning-encoder",
+   "inclusion_rule": "Decoders that classify imagined, covert or inner speech from scalp EEG into a closed set (words, phrases, syllables, vowels or commands), first public up to the target's concurrent window (2022-01); design compared is the training objective of the feature encoder: pair- or triplet-based metric learning (Siamese contrastive, triplet, prototypical) versus class-prediction training (cross-entropy networks) or hand-crafted features with a shallow classifier. Boundary: intracranial, MEG, fMRI and fNIRS-only studies, perception-only decoding, reviews, datasets without a decoder and non-decoding analyses are excluded; versions count once.",
+   "pattern": "(?is)(?=.*\\b(EEG|electroenceph\\w*))(?=.*(imagin\\w* (speech|speaking|word|syllab|vowel|phonem|phrase|pronunciation)|covert(ly)? (speech|speak\\w*|articulat\\w*|word|vowel)|inner speech|unspoken speech|speech imagery|internal(ly)? speech))",
+   "scope": "fulltext (whole wiki, reference list removed), then each hit triaged by hand",
+   "metric": "closed-set accuracy, same dataset and split where available",
+   "better": "higher"
+  },
+  {
+   "slot": "M03",
+   "topic": "imagined-speech-eeg-new-class-addition",
+   "inclusion_rule": "Same target-time population as the M06 topic; design compared is how a new word class enters a trained subject-specific decoder: retraining from scratch on all classes (default), transfer or fine-tuning of a pretrained model on the new class, or rehearsal-based class-incremental learning. Boundary: cross-subject or cross-session transfer that adds no class, and fixed-class few-shot training, are not class addition; versions count once.",
+   "pattern": "(?is)(?=.*\\b(EEG|electroenceph\\w*))(?=.*(imagin\\w* (speech|speaking|word|syllab|vowel|phonem|phrase|pronunciation)|covert(ly)? (speech|speak\\w*|articulat\\w*|word|vowel)|inner speech|unspoken speech|speech imagery|internal(ly)? speech))",
+   "scope": "fulltext (whole wiki), triaged by hand",
+   "metric": "overall accuracy after adding one class, and accuracy on the added class",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "bci2020-imagined-speech-benchmark",
+   "reuse": "components/M12/bci2020-imagined-speech-benchmark.json",
+   "inclusion_rule": "Published rule kept (2020 International BCI Competition Track 3 studies, classified by the test data scored).",
+   "metric": "five-class accuracy on Track 3",
+   "better": "higher"
+  }
+ ]
+}
