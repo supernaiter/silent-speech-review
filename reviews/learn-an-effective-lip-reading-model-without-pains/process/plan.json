@@ -1,0 +1,71 @@
+{
+ "target": "arxiv-2011.07557",
+ "first_public": "2020-11",
+ "window": {
+  "prior": "before 2020-05",
+  "concurrent": "2020-05 to 2021-05",
+  "later": "after 2021-05"
+ },
+ "changed": [
+  "M03",
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "setting_boundary": "All topics count on the same LRW / LRW-1000 subset; the training-trick novelty check (mixup, label smoothing, SE) is repeated on the whole lip-reading population (610 unique, prior 212) because the target presents the tricks as new to lip reading in general.",
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "word-lipreading-temporal-augmentation",
+   "reused": "components/M03/word-lipreading-temporal-augmentation.json",
+   "inclusion_rule": "Shared population of the published two-stream 3D CNN lipreading review, re-dated to 2020-11: lip-reading, VSR and AVSR decoders named in title or ledger, non-decoder titles removed, versions merged, target excluded; the topic subset is its LRW / LRW-1000 word-level decoders (100 unique; prior 25 before 2020-05, [concurrent] 10, [later] 65). Classified by the training recipe their full text names: mixup, label smoothing, cosine learning-rate schedule, word-boundary indicator input, and multi-factor comparisons of training choices. Boundary: mentions in related work are counted as mentions (upper bound) and the prior hits are classified on reading; self-distillation and time masking are outside this topic.",
+   "pattern": "mixup | label smoothing | cosine schedule | word boundary",
+   "metric": "LRW top-1 accuracy, with and without word boundaries"
+  },
+  {
+   "slot": "M05",
+   "topic": "visual-speech-roi-selection",
+   "reused": "components/M05/visual-speech-roi-selection.json",
+   "inclusion_rule": "Shared population of the published two-stream 3D CNN lipreading review, re-dated to 2020-11: lip-reading, VSR and AVSR decoders named in title or ledger, non-decoder titles removed, versions merged, target excluded; the topic subset is its LRW / LRW-1000 word-level decoders (100 unique; prior 25 before 2020-05, [concurrent] 10, [later] 65). Classified by how the mouth region is prepared before the front end: landmark-based face or mouth alignment (similarity or affine transform, Procrustes) versus a fixed or landmark-centred crop without alignment, and by the temporal window fed for LRW-1000. Boundary: temporal audio-text alignment and reference-list entries do not count; every prior hit is classified on reading.",
+   "pattern": "procrustes | face/mouth/lip ... aligned/alignment",
+   "metric": "LRW top-1 accuracy"
+  },
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-visual-frontend",
+   "reused": "components/M06/word-lipreading-visual-frontend.json",
+   "inclusion_rule": "Shared population of the published two-stream 3D CNN lipreading review, re-dated to 2020-11: lip-reading, VSR and AVSR decoders named in title or ledger, non-decoder titles removed, versions merged, target excluded; the topic subset is its LRW / LRW-1000 word-level decoders (100 unique; prior 25 before 2020-05, [concurrent] 10, [later] 65). Classified by the visual front end their full text names: 3D convolution with a ResNet trunk, and squeeze-and-excitation (SE) blocks. Boundary: SE inside a temporal back end is reported separately; mention counts are upper bounds.",
+   "pattern": "3d conv && resnet | squeeze-and-excitation",
+   "metric": "LRW top-1 accuracy"
+  },
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-temporal-backend",
+   "reused": "components/M06/word-lipreading-temporal-backend.json",
+   "inclusion_rule": "Shared population of the published two-stream 3D CNN lipreading review, re-dated to 2020-11: lip-reading, VSR and AVSR decoders named in title or ledger, non-decoder titles removed, versions merged, target excluded; the topic subset is its LRW / LRW-1000 word-level decoders (100 unique; prior 25 before 2020-05, [concurrent] 10, [later] 65). Classified by the temporal back end their full text names: recurrent (LSTM or GRU), temporal convolution (TCN, MS-TCN), Transformer; matched-recipe comparisons of back ends read. Boundary: temporal-convolution pre-training heads and related-work mentions count as mentions.",
+   "pattern": "gru|lstm | temporal convolution|tcn | transformer",
+   "metric": "LRW top-1 accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrw-word-accuracy",
+   "reused": "components/M12/lrw-word-accuracy.json",
+   "inclusion_rule": "Shared population of the published two-stream 3D CNN lipreading review, re-dated to 2020-11: lip-reading, VSR and AVSR decoders named in title or ledger, non-decoder titles removed, versions merged, target excluded; the topic subset is its LRW / LRW-1000 word-level decoders (100 unique; prior 25 before 2020-05, [concurrent] 10, [later] 65). Classified by whether a run count or dispersion is reported (hits read) and by the best published visual-only LRW and LRW-1000 top-1 accuracy, with and without word-boundary input, each labelled with its condition.",
+   "pattern": "seeds | standard deviation | ± | repeated runs",
+   "metric": "LRW / LRW-1000 top-1 accuracy"
+  }
+ ],
+ "lineage": {
+  "M01": "LRW / LRW-1000 broadcast speech video",
+  "M02": "word-class labels only",
+  "M04": "overt speech, video only at test",
+  "M07": "word-boundary indicator input taken from Stafylakis et al. 2018 (arxiv-1811.01194), no lexicon or LM",
+  "M08": "one word class per clip",
+  "M09": "offline benchmark",
+  "M10": "offline benchmark",
+  "M11": "dataset labels and official splits",
+  "M13": "GPU training, no cost reported"
+ }
+}

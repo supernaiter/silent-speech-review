@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "LRW, LRW-1000 video"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "LRW lineage.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Word labels"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "LRW lineage.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Mixup, label smoothing, cosine schedule"
+  ],
+  "field": "No mixup or label smoothing, prior n=25",
+  "n": 25,
+  "matched": 25,
+  "matched_tier": "pattern match (complement of 0 mixup and 0 label-smoothing hits, unique studies)",
+  "verdict": "standard",
+  "note": "Mixup, label smoothing and SE absent from the 25 prior LRW decoders; each gain is 0.3 to 0.5 points on LRW in single runs and the gains do not add up.",
+  "sota": "[@ma2022training] (2022): 90.4% LRW"
+ },
+ "M04": {
+  "choice": [
+   "Overt speech, video only"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "LRW lineage.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Aligned lip crop; 40-frame LRW-1000 window"
+  ],
+  "field": "Aligned mouth crop, prior n=25",
+  "n": 25,
+  "matched": 5,
+  "matched_tier": "pattern match (used on reading, unique studies)",
+  "verdict": "standard",
+  "note": "Alignment adds 0.5 points on LRW; the LRW-1000 window uses annotated word times on every split and keeps words of at most 40 frames.",
+  "sota": "[@ma2022training] (2022): 90.4% LRW"
+ },
+ "M06": {
+  "choice": [
+   "SE-ResNet-18 + 3-layer GRU"
+  ],
+  "field": "3D conv + ResNet, recurrent, prior n=25",
+  "n": 25,
+  "matched": 21,
+  "matched_tier": "pattern match (mention count, unique studies)",
+  "verdict": "standard",
+  "note": "SE absent from the 25 prior LRW decoders, 0.4 / 0.3 points in single runs; back-end ranking rests on a literature Transformer row and an MS-TCN of unstated regime.",
+  "sota": "[@ahn2024syncvsr] (2024): 93.2% LRW"
+ },
+ "M07": {
+  "choice": [
+   "Boundary indicator (WB rows); no LM"
+  ],
+  "field": "Indicator of Stafylakis et al. (2018)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "Indicator taken from Stafylakis et al.; adds 2.8 points on LRW.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "One word class"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "LRW lineage.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Dataset labels, splits"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "LRW-1000 test words over 40 frames dropped in the released code.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Top-1, single runs"
+  ],
+  "field": "One value, no run count, prior n=25",
+  "n": 25,
+  "matched": 25,
+  "matched_tier": "pattern match (1 hit, 0 on reading; unique studies)",
+  "verdict": "standard",
+  "note": "Protocol matches the field; LRW state-of-the-art margin holds only with word boundaries, 0.32 points over 88.08%.",
+  "sota": "[@ahn2024syncvsr] (2024): 93.2% LRW"
+ },
+ "M13": {
+  "choice": [
+   "No size or FLOPs"
+  ],
+  "field": "Not compared",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "No cost reported.",
+  "sota": "–"
+ }
+}
