@@ -2367,6 +2367,38 @@
    "quote": "Proposed Model 83.34% 36.91%",
    "by": "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
    "timing": "concurrent"
+  },
+  {
+   "pid": "isca-stafylakis17-resnetlstm",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "We use the 34-layer identity- mapping version",
+   "by": "learn-an-effective-lip-reading-model-without-pains",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "role": "prior",
+   "loc": "Sec. V-A",
+   "quote": "which contains a two-layer bi-directional RNN to perform the ﬁnal recognition",
+   "by": "learn-an-effective-lip-reading-model-without-pains",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "role": "prior",
+   "loc": "Sec. II-B",
+   "quote": "generate a pixel-wise attention mask on the original feature maps to select import featrues, inspired by the chanel-wise mask of SENet [10].",
+   "by": "learn-an-effective-lip-reading-model-without-pains",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2009.14233",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "We further utilise the Squeeze-and-Excitation (SE) attention machanism[19] in both DC-TCN variants",
+   "by": "learn-an-effective-lip-reading-model-without-pains",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -2407,6 +2439,7 @@
  "used_by": [
   "combining-residual-networks-with-lstms-for-lipreading",
   "discriminative-multi-modality-speech-recognition",
+  "learn-an-effective-lip-reading-model-without-pains",
   "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading"
  ],
  "tally": {
@@ -2439,7 +2472,9 @@
    "arxiv-1810.06990",
    "arxiv-1903.09616",
    "arxiv-1908.11618",
-   "isca-stafylakis17-resnetlstm"
+   "isca-stafylakis17-resnetlstm",
+   "arxiv-1810.06178",
+   "arxiv-2009.14233"
   ],
   "unread": 193,
   "confirmed_unique": 0,
@@ -2873,5 +2908,297 @@
   "unit": "%",
   "timing": "later"
  },
- "inclusion_rule_learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading": "Published rule kept. For this review: the 10 prior and 9 [concurrent] LRW / LRW-1000 word-level decoders of the shared population, classified by full-text pattern for 3D convolution, ResNet, both, VGG and a named deep 3D network (I3D, inflated 3D, D3D / 3D DenseNet, 3D ResNet, C3D, LRW-paper EF-3 / MT-3); every deep-3D hit read and classified as front end used or mention. Boundary: a front end counts as deep 3D only when all its convolutions are 3D and it has more than three 3D layers; versions once; the target excluded."
+ "inclusion_rule_learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading": "Published rule kept. For this review: the 10 prior and 9 [concurrent] LRW / LRW-1000 word-level decoders of the shared population, classified by full-text pattern for 3D convolution, ResNet, both, VGG and a named deep 3D network (I3D, inflated 3D, D3D / 3D DenseNet, 3D ResNet, C3D, LRW-paper EF-3 / MT-3); every deep-3D hit read and classified as front end used or mention. Boundary: a front end counts as deep 3D only when all its convolutions are 3D and it has more than three 3D layers; versions once; the target excluded.",
+ "dated_pattern_counts_learn-an-effective-lip-reading-model-without-pains": {
+  "cutoffs": "first public relative to the target (2020-11, arXiv:2011.07557v1, 15 Nov 2020): prior before 2020-05, [concurrent] 2020-05 to 2021-05, [later] after 2021-05; month from the arXiv id or the venue (Crossref checked: doi-10.3390-jimaging7050091 2021-05-20 [concurrent]; hal-3326002-frontal deposited 2021-08, ICCVW 2021-10 [later]); one shared population for all topics (tools/pop.py, the population of the published two-stream 3D CNN lipreading review re-dated): lip-reading, VSR and AVSR decoders named in title or ledger, titles naming surveys, datasets, perception, neuroimaging, education, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed, decoder studies with dataset titles added on reading (arxiv-1810.06990), versions merged by ledger key plus a merge list, target excluded; full-text pattern counts are mention counts (upper bounds) over the unique studies of the stated subset; counts after reading are labelled",
+  "shared_population": {
+   "later": 365,
+   "prior": 212,
+   "concurrent": 25,
+   "unresolved": 8
+  },
+  "shared_population_total": 610,
+  "subset": "LRW / LRW-1000 word-level decoders of the shared population (ledger or title names the benchmark)",
+  "subset_regex": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+  "population": 100,
+  "status": {
+   "prior": 25,
+   "concurrent": 10,
+   "later": 65
+  },
+  "design_regex": {
+   "mixup": "\\bmix-?up\\b",
+   "label_smoothing": "label[- ]smooth",
+   "cosine_lr": "cosine[^.]{0,30}(learning[- ]rate|annealing|schedul|decay|lr\\b)|(learning[- ]rate|lr)[^.]{0,30}cosine",
+   "se_block": "squeeze[- ]and[- ]excit|\\bse[- ]?resnet|\\bse[- ](block|module)s?\\b",
+   "face_align": "procrustes|(face|facial|landmark|mouth|lip)s?[^.]{0,40}\\balign(ed|ment)\\b|\\balign(ed|ment)\\b[^.]{0,40}(face|facial|landmark|mouth|lip)",
+   "word_boundary": "word[- ]boundar",
+   "recurrent": "\\bgru|gated recurrent|\\blstm|bi-?lstm",
+   "tcn": "temporal convolution|\\btcn\\b",
+   "transformer": "transformer",
+   "3d_conv_and_resnet": "3d conv|3-d conv|spatio-?temporal conv|\\bc3d\\b|conv3d|3d cnn AND resnet|residual network",
+   "tricks_study": "bag of tricks|training (tricks|tweaks|strateg)|tricks for",
+   "run_variability": "confidence interval|random seeds?|\\bseeds\\b|repeated (runs|experiments)|statistically signi(f|ﬁ)can|standard deviation|\\d ?(±|\\+/-) ?\\d"
+  },
+  "counts": {
+   "prior": {
+    "face_align": 8,
+    "word_boundary": 10,
+    "recurrent": 25,
+    "tricks_study": 6,
+    "tcn": 17,
+    "3d_conv_and_resnet": 21,
+    "run_variability": 1,
+    "transformer": 4,
+    "cosine_lr": 1
+   },
+   "concurrent": {
+    "transformer": 4,
+    "label_smoothing": 3,
+    "cosine_lr": 3,
+    "word_boundary": 3,
+    "recurrent": 9,
+    "tcn": 7,
+    "3d_conv_and_resnet": 8,
+    "run_variability": 2,
+    "mixup": 1,
+    "face_align": 4,
+    "se_block": 2,
+    "tricks_study": 1
+   },
+   "later": {
+    "mixup": 20,
+    "recurrent": 49,
+    "tcn": 49,
+    "transformer": 45,
+    "3d_conv_and_resnet": 46,
+    "label_smoothing": 13,
+    "cosine_lr": 24,
+    "face_align": 34,
+    "word_boundary": 18,
+    "tricks_study": 22,
+    "run_variability": 23,
+    "se_block": 11
+   }
+  },
+  "pids": {
+   "prior": {
+    "face_align": [
+     "arxiv-1611.05358",
+     "arxiv-1703.04105",
+     "arxiv-1811.01194",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "arxiv-2003.03206",
+     "cvf-zhang19-stfcsl",
+     "doi-10.1007-978-3-319-54184-6_6"
+    ],
+    "word_boundary": [
+     "arxiv-1611.05358",
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1811.01194",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "arxiv-2003.06439"
+    ],
+    "recurrent": [
+     "arxiv-1611.05358",
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1805.12371",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990",
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "arxiv-2003.03206",
+     "arxiv-2003.03983",
+     "arxiv-2003.05709",
+     "arxiv-2003.06439",
+     "cvf-zhang19-stfcsl",
+     "doi-10.1007-978-3-319-54184-6_6",
+     "isca-thangthai17-dnnsdt",
+     "w3082193865-hahncnn"
+    ],
+    "tricks_study": [
+     "arxiv-1611.05358",
+     "arxiv-1710.11201",
+     "arxiv-1903.09616",
+     "arxiv-2001.08702",
+     "arxiv-2003.05709",
+     "cvf-zhang19-stfcsl"
+    ],
+    "tcn": [
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990",
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "arxiv-2003.03206",
+     "arxiv-2003.03983",
+     "arxiv-2003.05709",
+     "cvf-zhang19-stfcsl"
+    ],
+    "3d_conv_and_resnet": [
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990",
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "arxiv-2003.03206",
+     "arxiv-2003.03983",
+     "arxiv-2003.05709",
+     "arxiv-2003.06439",
+     "cvf-zhang19-stfcsl",
+     "w3082193865-hahncnn"
+    ],
+    "run_variability": [
+     "arxiv-1802.06424"
+    ],
+    "transformer": [
+     "arxiv-1806.06053",
+     "arxiv-1811.01194",
+     "arxiv-1904.04817",
+     "cvf-zhang19-stfcsl"
+    ],
+    "cosine_lr": [
+     "arxiv-2001.08702"
+    ]
+   },
+   "concurrent": {
+    "transformer": [
+     "arxiv-2005.03846",
+     "arxiv-2005.10903",
+     "arxiv-2102.06657",
+     "cvf-xu20-aemsr"
+    ],
+    "label_smoothing": [
+     "arxiv-2005.10903",
+     "arxiv-2006.08599",
+     "cvf-xu20-aemsr"
+    ],
+    "cosine_lr": [
+     "arxiv-2005.10903",
+     "arxiv-2007.06504",
+     "arxiv-2009.14233"
+    ],
+    "word_boundary": [
+     "arxiv-2005.10903",
+     "arxiv-2006.08599",
+     "arxiv-2012.14360"
+    ],
+    "recurrent": [
+     "arxiv-2005.10903",
+     "arxiv-2006.08599",
+     "arxiv-2007.06504",
+     "arxiv-2009.14233",
+     "arxiv-2012.14360",
+     "arxiv-2102.06657",
+     "arxiv-2104.05418",
+     "cvf-xu20-aemsr",
+     "doi-10.3390-jimaging7050091"
+    ],
+    "tcn": [
+     "arxiv-2005.10903",
+     "arxiv-2007.06504",
+     "arxiv-2009.14233",
+     "arxiv-2012.14360",
+     "arxiv-2102.06657",
+     "cvf-xu20-aemsr",
+     "doi-10.3390-jimaging7050091"
+    ],
+    "3d_conv_and_resnet": [
+     "arxiv-2005.10903",
+     "arxiv-2007.06504",
+     "arxiv-2009.14233",
+     "arxiv-2012.14360",
+     "arxiv-2102.06657",
+     "arxiv-2104.05418",
+     "cvf-xu20-aemsr",
+     "doi-10.3390-jimaging7050091"
+    ],
+    "run_variability": [
+     "arxiv-2005.10903",
+     "arxiv-2102.06657"
+    ],
+    "mixup": [
+     "arxiv-2007.06504"
+    ],
+    "face_align": [
+     "arxiv-2007.06504",
+     "arxiv-2102.06657",
+     "arxiv-2104.05418",
+     "doi-10.3390-jimaging7050091"
+    ],
+    "se_block": [
+     "arxiv-2009.14233",
+     "doi-10.3390-jimaging7050091"
+    ],
+    "tricks_study": [
+     "cvf-xu20-aemsr"
+    ]
+   }
+  },
+  "classified_on_reading": {
+   "prior_lrw_population": 25,
+   "se_block_prior": 0,
+   "se_inspired_attention_prior": "arxiv-1810.06178 (same group, 2018-10: pixel-level attention mask on front-end features inspired by the channel-wise mask of SENet; SENet is named in its body, the phrase squeeze-and-excitation only in its reference list, so the pattern did not count it; read passage)",
+   "se_block_concurrent": "arxiv-2009.14233 (SE in the DC-TCN back end, read passage); isca-koumparoulis20-resource (MobiLipNetV3, squeeze-and-excitation unit in the front end, TCD-TIMIT, outside the LRW subset, read passage); doi-10.3390-jimaging7050091 cites the target",
+   "3d_conv_and_resnet_prior_mentions": 21,
+   "note": "co-mention count, upper bound; the 4 without the co-mention are VGG, autoencoder or DNN front ends (arxiv-1611.05358, doi-10.1007-978-3-319-54184-6_6, arxiv-1805.12371, isca-thangthai17-dnnsdt)"
+  }
+ },
+ "usual_approach_learn-an-effective-lip-reading-model-without-pains": {
+  "design": "3D convolution followed by a ResNet trunk (co-mention), no SE block",
+  "n": 21,
+  "tier": "pattern match",
+  "population_unique": 25,
+  "pids": [
+   "isca-stafylakis17-resnetlstm",
+   "arxiv-1811.01194",
+   "arxiv-1810.06990",
+   "arxiv-2001.08702",
+   "arxiv-2003.03206"
+  ],
+  "note": "Prior LRW / LRW-1000 decoders (before 2020-05): 25 unique; 3D convolution and ResNet co-mentioned in 21 (mention count); SE block 0 of 25 and 0 of 212 lip-reading decoders; SENet-inspired attention mask 1 on reading (arxiv-1810.06178, same group)."
+ },
+ "state_of_the_art_learn-an-effective-lip-reading-model-without-pains": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1 accuracy, visual only at test, trained on LRW video only (157 h) with quantized audio-token targets from vq-wav2vec, no word-boundary input, mean of three seeds (95.0% with word boundaries; CAS-VSR-W1K 58.2%)",
+  "value": 93.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "inclusion_rule_learn-an-effective-lip-reading-model-without-pains": "Shared population of the published two-stream 3D CNN lipreading review, re-dated to 2020-11: lip-reading, VSR and AVSR decoders named in title or ledger, non-decoder titles removed, versions merged, target excluded; the topic subset is its LRW / LRW-1000 word-level decoders (100 unique; prior 25 before 2020-05, [concurrent] 10, [later] 65). Classified by the visual front end their full text names: 3D convolution with a ResNet trunk, and squeeze-and-excitation (SE) blocks. Boundary: SE inside a temporal back end is reported separately; mention counts are upper bounds."
 }
