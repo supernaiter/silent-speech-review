@@ -104,6 +104,18 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | 2022 |  |
 | Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous Spanish | 2023 |  |
 
+## neural-sentence-decoding-use-time-constraint
+
+- Table: [`neural-sentence-decoding-use-time-constraint.csv`](neural-sentence-decoding-use-time-constraint.csv) (119 slot-filled, 929 pattern match, usual design in 2, 4 read in full)
+- Inclusion rule: Brain-signal studies (ECoG, sEEG, intracortical, scalp EEG, MEG, fNIRS) whose ledger text names a sentence, phrase or utterance and decoding, classification or recognition. Included: a decoder whose output is a multi-word utterance (closed-set sentence or phrase identity, or a word or phone sequence decoded from continuous utterances), whether the speech was heard, read or produced. Excluded: isolated-unit decoders (phonemes, vowels, syllables, single words), acoustic reconstruction, attention or partner decoding, studies without a decoder, reviews, non-brain signals. Versions and further reports of one experiment merged. prior = first public before 2017-07; [concurrent] 2017-07 to 2018-07 (target accepted manuscript online 2018-01); later after 2018-07.
+- Used in: [Real-time classification of auditory sentences using evoked cortical activity in humans](../../reviews/real-time-classification-of-auditory-sentences-using-evoked-cortical-activity/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.3389-fnins.2015.00217 |  |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
+
 ## noninvasive-language-decoding-lm-prior
 
 - Table: [`noninvasive-language-decoding-lm-prior.csv`](noninvasive-language-decoding-lm-prior.csv) (119 slot-filled, 335 pattern match, usual design in 112, 4 read in full)

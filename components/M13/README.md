@@ -38,6 +38,18 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that classify imagined, covert or inner speech from scalp EEG (same population as the M06 imagined-speech EEG table); the design compared is whether decoding is run online with feedback (real-time, closed-loop) and its accuracy reported, or offline on recorded trials. Boundary: a mention of real-time use as future work or in related work is a pattern match only, not an online study; reviews excluded as deciding priors; versions count once.
 - Used in: [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../../reviews/eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/), [Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aphasia](../../reviews/lightweight-diffusion-based-framework-for-online-imagined-speech-decoding-in-aphasia/), [Toward Practical BCI: A Real-time Wireless Imagined Speech EEG Decoding System](../../reviews/toward-practical-bci-a-real-time-wireless-imagined-speech-eeg-decoding-system/)
 
+## real-time-neural-speech-decoding
+
+- Table: [`real-time-neural-speech-decoding.csv`](real-time-neural-speech-decoding.csv) (6075 slot-filled, 248 pattern match, usual design in 2, 5 read in full)
+- Inclusion rule: Brain-signal studies (ECoG, sEEG, intracortical, scalp EEG, MEG, fNIRS) whose ledger text names a speech unit and real-time, online or closed-loop operation. Included: a decoder of speech content (speech units, words, sentences, formants, or speech-articulation imagery used as a control signal) that ran online during the experiment, whether the speech was heard, produced, attempted or imagined. Excluded: offline-only decoders, studies without a speech decoder, reviews, attention or P300 selection, non-speech BCIs, simulations, non-brain signals. Versions and further reports of one experiment merged. prior = first public before 2017-07; [concurrent] 2017-07 to 2018-07 (target accepted manuscript online 2018-01); later after 2018-07.
+- Used in: [Real-time classification of auditory sentences using evoked cortical activity in humans](../../reviews/real-time-classification-of-auditory-sentences-using-evoked-cortical-activity/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+
 ## runtime-of-3d-tongue-display-from-measured-data
 
 - Table: [`runtime-of-3d-tongue-display-from-measured-data.csv`](runtime-of-3d-tongue-display-from-measured-data.csv) (7345 slot-filled, 145 pattern match, usual design in 3, 3 read in full)

@@ -420,6 +420,18 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as neural-text-output-unit: neural decoders (ECoG, intracortical, sEEG, EEG, MEG) that output text and report a word, character or phoneme error rate. The design compared is the sequence decoder: an autoregressive encoder-decoder (sequence-to-sequence, attention or Transformer decoder), a CTC-trained network, or HMM/Viterbi decoding. Boundary: a paper is counted under every decoder its full text names (upper bounds, including mentions of other work); reviews count as pattern matches only; versions count once.
 - Used in: [Machine translation of cortical activity to text with an encoder-decoder framework](../../reviews/machine-translation-of-cortical-activity-to-text-with-an-encoder-decoder-framework/)
 
+## neural-sentence-level-decoding
+
+- Table: [`neural-sentence-level-decoding.csv`](neural-sentence-level-decoding.csv) (7345 slot-filled, 929 pattern match, usual design in 2, 5 read in full)
+- Inclusion rule: Brain-signal studies (ECoG, sEEG, intracortical, scalp EEG, MEG, fNIRS) whose ledger text names a sentence, phrase or utterance and decoding, classification or recognition. Included: a decoder whose output is a multi-word utterance (closed-set sentence or phrase identity, or a word or phone sequence decoded from continuous utterances), whether the speech was heard, read or produced. Excluded: isolated-unit decoders (phonemes, vowels, syllables, single words), acoustic reconstruction, attention or partner decoding, studies without a decoder, reviews, non-brain signals. Versions and further reports of one experiment merged. prior = first public before 2017-07; [concurrent] 2017-07 to 2018-07 (target accepted manuscript online 2018-01); later after 2018-07.
+- Used in: [Real-time classification of auditory sentences using evoked cortical activity in humans](../../reviews/real-time-classification-of-auditory-sentences-using-evoked-cortical-activity/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.3389-fnins.2015.00217 |  |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
+
 ## neural-speech-synthesis-decoder
 
 - Table: [`neural-speech-synthesis-decoder.csv`](neural-speech-synthesis-decoder.csv) (7345 slot-filled, 179 pattern match, usual design in 12, 4 read in full)
