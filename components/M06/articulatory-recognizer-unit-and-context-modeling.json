@@ -1983,6 +1983,83 @@
    "role": "sota",
    "loc": "Abstract; Table 3",
    "quote": "the state-of-the-art from 23.3% to 3.7% WER."
+  },
+  {
+   "pid": "isca-walliczek06_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "he trained and recognized eighteen vowels and twenty-three consonant phonemes",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "expanded their earlier isolated word experiments to the recognition of vowels and consonants",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-manabe03_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "We decided to take the latter approach.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "dtic-ada410037",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "was trained on the observation sequence for every word in the vocabulary",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "with 12 Gaussians per state for every word",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-manabe03_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "Measured EMG was changed into RMS (Root Mean Square) values.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-wrench00_icslp",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "evaluated using a speaker dependent phone recognition task",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-wrench00_icslp",
+   "role": "prior",
+   "loc": "Sec. 3.5",
+   "quote": "The best performance for speaker fsew0 is 55% accuracy, achieved using 30 EMA principal components",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "role": "target",
+   "loc": "Sec. 2.3",
+   "quote": "Since the training set is very small, we only trained context-independent acoustic models.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "For vocal EMG recordings, our method improves the state-of-the-art from 23.3% to 3.7% WER.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "MONA LISA 5.7% 2.6% 3.7% 12.2%",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
   }
  ],
  "known_item_recall": {
@@ -2090,7 +2167,11 @@
    "doi-10.5220-0001549601550162",
    "isca-hueber08b_phonerec",
    "isca-jou06_interspeech",
-   "isca-walliczek06_interspeech"
+   "isca-walliczek06_interspeech",
+   "doi-10.1109-asru.2005.1566521",
+   "dtic-ada410037",
+   "isca-manabe03_eurospeech",
+   "isca-wrench00_icslp"
   ],
   "unread": 151,
   "confirmed_unique": 5,
@@ -2106,6 +2187,124 @@
  ],
  "verdict_modeling-coarticulation-in-emg-based-continuous-speech-recognition": "standard: multi-stream bundling transfers acoustic-ASR clustering to EMG; ahead only within non-acoustic recognizers",
  "used_by": [
-  "modeling-coarticulation-in-emg-based-continuous-speech-recognition"
- ]
+  "modeling-coarticulation-in-emg-based-continuous-speech-recognition",
+  "towards-continuous-speech-recognition-using-surface-electromyography"
+ ],
+ "filtered_population_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "cutoff": "prior = first public before 2006-03 (target 2006-09, Interspeech 2006, Pittsburgh, 17-21 September 2006); [concurrent] = 2006-03 to 2007-03; [later] = after 2007-03",
+  "setting": "One setting across slots: speech recognizers from non-acoustic speech-production signals measured on the speaker. Usual approach, behind and the 13-components counts use its surface-EMG subset (the task of the target); novelty is checked against every signal in the setting, lip-video-only recognizers excluded as in the published tables. Same-group papers count as separate prior designs; versions of one study are merged.",
+  "prior_unique": 7,
+  "members": [
+   {
+    "id": "dtic-ada410037",
+    "first_public": "2001-10",
+    "source": "ledger, read (target reference [3], journal version 2002)",
+    "unit_design": "whole-word HMM"
+   },
+   {
+    "id": "ntrs-20030018896",
+    "first_public": "2003-07",
+    "source": "outside the wiki, NTRS copy read for the published M03 table (target reference via Jorgensen line)",
+    "unit_design": "whole-word classes"
+   },
+   {
+    "id": "isca-manabe03_eurospeech",
+    "first_public": "2003-09",
+    "source": "ledger, read (target reference [5], HFCS version)",
+    "unit_design": "isolated phoneme classes (5 static vowels), frame-wise neural network"
+   },
+   {
+    "id": "manabe-zhang-2004-embs",
+    "first_public": "2004-09",
+    "source": "outside the wiki; cited by Maier-Hein 2005",
+    "unit_design": "whole-word classes"
+   },
+   {
+    "id": "jorgensen-binsted-2005-hicss",
+    "first_public": "2005-01",
+    "source": "outside the wiki; cited by Maier-Hein 2005 and Walliczek 2006",
+    "unit_design": "isolated phoneme classes (18 vowels, 23 consonants) besides words"
+   },
+   {
+    "id": "doi-10.1109-asru.2005.1566521",
+    "first_public": "2005-11",
+    "source": "ledger, read (same group; target reference [6])",
+    "unit_design": "whole-word HMM"
+   },
+   {
+    "id": "ntrs-20050242013",
+    "first_public": "2005-11",
+    "source": "outside the wiki, NTRS copy read for the published M03 table (target reference [4], HICSS 2006 version)",
+    "unit_design": "whole-word classes"
+   }
+  ],
+  "counts": {
+   "whole-word classes or HMM": 5,
+   "isolated phoneme classes": 2
+  },
+  "whole_word_units": 5,
+  "isolated_phoneme_classes": 2,
+  "continuous_phone_decoding": 0,
+  "cross_signal_priors": {
+   "isca-wrench00_icslp": "continuous speaker-dependent phone recognition from EMA, EPG and laryngograph data, 55% phone accuracy, two speakers (read)",
+   "pmc-25146-brainwave": "EEG, whole-word"
+  },
+  "concurrent": {
+   "doi-10.1109-icassp.2006.1660093": "same group, same one-speaker one-session data; articulatory-feature classifiers on forced-aligned speech labels with EMG delayed 0.02-0.12 s; target reference [7]",
+   "isca-walliczek06_interspeech": "same group; word, syllable and phone units on non-audible EMG of isolated expressions; target reference [8]"
+  },
+  "design_compared": "phone HMMs decoding continuous sentences",
+  "design_prior_count_semg": 0,
+  "design_prior_count_setting": 1,
+  "design_prior_ids": [
+   "isca-wrench00_icslp"
+  ],
+  "concurrent_setting": {
+   "isca-uraga06_interspeech": "MOCHA articulatory data, monophone and triphone HMMs (2006-09)"
+  }
+ },
+ "usual_approach_at_target_time_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "design": "isolated classification: whole words (5) or isolated phonemes (2); no continuous decoding",
+  "n": 7,
+  "tier": "confirmed (read: 3 here, 2 for the published M03 table; 2 known through citations), unique studies",
+  "population_unique": 7,
+  "pids": [
+   "dtic-ada410037",
+   "ntrs-20030018896",
+   "isca-manabe03_eurospeech",
+   "manabe-zhang-2004-embs",
+   "jorgensen-binsted-2005-hicss",
+   "doi-10.1109-asru.2005.1566521",
+   "ntrs-20050242013"
+  ],
+  "note": "7 of 7 prior sEMG decoders classify isolated items: whole words in 5, isolated phonemes in 2 (Manabe 2003 vowels; Jorgensen and Binsted 2005, 41 phonemes, known through citations); none decodes continuous speech with phone models; in the whole setting Wrench and Richmond 2000 (articulatory data, phone bigram) recognizes phones in continuous speech"
+ },
+ "state_of_the_art_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "pid": "arxiv-2403.05583",
+  "year": 2024,
+  "metric": "WER on the Gaddy 2020 benchmark test set, one speaker, open vocabulary, ensemble of 10 neural EMG models with LLM rescoring (LISA); vocal EMG 3.7, silent EMG 12.2, audio 2.6",
+  "value": 3.7,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "candidate_decisions_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "dtic-ada410037": "prior member: whole-word HMM",
+  "ntrs-20030018896": "prior member: whole-word classes",
+  "isca-manabe03_eurospeech": "prior member: isolated phoneme classes (5 static vowels), frame-wise neural network",
+  "manabe-zhang-2004-embs": "prior member: whole-word classes",
+  "jorgensen-binsted-2005-hicss": "prior member: isolated phoneme classes (18 vowels, 23 consonants) besides words",
+  "doi-10.1109-asru.2005.1566521": "prior member: whole-word HMM",
+  "ntrs-20050242013": "prior member: whole-word classes",
+  "doi-10.1109-icassp.2006.1660093": "concurrent: same group, same one-speaker one-session data; articulatory-feature classifiers on forced-aligned speech labels with EMG delayed 0.02-0.12 s; target reference [7]",
+  "isca-walliczek06_interspeech": "concurrent: same group; word, syllable and phone units on non-audible EMG of isolated expressions; target reference [8]",
+  "nakajima-2003-nam": "excluded: acoustic NAM microphone (target reference [1])",
+  "isca-whispery05": "excluded: throat-microphone whisper, acoustic (target reference [2])",
+  "pmc-25146-brainwave": "outside the sEMG subset: EEG word recognition (1997), whole-word, in the cross-signal check",
+  "isca-wrench00_icslp": "outside the sEMG subset: EMA/EPG/laryngograph phone recognition (2000), cross-signal precedent",
+  "doi-10.1109-icassp.2007.366934": "later (2007-04)",
+  "isca-wand07_interspeech": "later (2007-08)",
+  "isca-jou06_interspeech": "target",
+  "arxiv-2403.05583": "later (2024-03), state of the art"
+ },
+ "verdict_towards-continuous-speech-recognition-using-surface-electromyography": "standard: continuous phone decoding new to sEMG (0 of 7 priors; 2 classify isolated phonemes) but phone recognition from articulatory data predates it (Wrench and Richmond 2000), and the effect is shown on one speaker and one session"
 }

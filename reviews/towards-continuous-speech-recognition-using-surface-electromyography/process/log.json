@@ -1,6 +1,6 @@
 {
  "slug": "towards-continuous-speech-recognition-using-surface-electromyography",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,30 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-02T05:06:51+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-02T05:13:56+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "12 applied, 1 partly applied, 0 rejected, 0 unverified. Verdict changes: none.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-02T05:18:58+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 62 found, 0 missing, 3 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-articulatory-recognizer-unit-and-context-modeling": "ok",
+  "topic counts M06-emg-speech-encoder-input-and-sequence-model": "ok",
+  "topic counts M07-emg-recognition-grammar-and-language-model": "ok",
+  "topic counts M12-emg-decoder-speaker-and-session-count": "ok"
+ },
  "inputs": {
   "notes_sha256": "8725a99df1e6994ee220cce812a5adc91a96a9b8ef7e216140c4cab11e1b5eb9",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +61,6 @@
  },
  "body_chars": {
   "draft": 15568,
-  "final": null
+  "final": 16563
  }
 }
