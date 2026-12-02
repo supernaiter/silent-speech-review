@@ -1,0 +1,56 @@
+{
+ "target": "arxiv-2301.01456",
+ "pids": [
+  "arxiv-2301.01456",
+  "cvf-burchi23-avec"
+ ],
+ "first_public": "2023-01",
+ "window": {
+  "prior": "before 2022-07",
+  "concurrent": "2022-07 to 2023-07",
+  "later": "after 2023-07"
+ },
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "setting_boundary": "All topics count on one shared population of sentence-level lip-reading, VSR and AVSR decoders (404 unique); usual-approach counts use its LRS2/LRS3 subset (47 prior) for M06 and M12, and novelty checks use the whole population (137 prior) because the target claims intermediate CTC as new to visual speech recognition in general.",
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "intermediate-ctc-supervision-avsr",
+   "inclusion_rule": "The shared population of sentence-level lip-reading, VSR and AVSR decoders (404 unique studies; prior 137, [concurrent] 44, [later] 217, date unresolved 6) classified from the full text by whether training adds CTC losses at intermediate encoder layers (intermediate, Inter or self-conditioned CTC) and, separately, by any other loss attached to intermediate layers. Boundary: a loss on the final output only (CTC, attention, hybrid or transducer), an auxiliary CTC decoder on the final output, and CTC alignment paths do not count; every prior and [concurrent] hit is read; versions count once. The setting is lip reading and AVSR because the target claims the first use for visual speech recognition (Sec. 1); the audio-only ASR designs it adopts (Lee and Watanabe 2021; Nozaki and Komatsu 2021) are named as precedents.",
+   "pattern": "see dated_pattern_counts design_regex",
+   "metric": "LRS2 / LRS3 visual-only WER"
+  },
+  {
+   "slot": "M06",
+   "topic": "sentence-lipreading-encoder-architecture",
+   "reused": "components/M06/sentence-lipreading-encoder-architecture.json",
+   "inclusion_rule": "The shared population (404 unique), its LRS2/LRS3 subset (47 prior, 34 [concurrent]) classified by the temporal encoder named in the full text (recurrent, Transformer, temporal convolution, Conformer; mention counts) and the whole population by Efficient Conformer, progressive downsampling, grouped or patch attention; Conformer prior hits read. Boundary: a study counts under every encoder it names; versions once.",
+   "metric": "LRS2 / LRS3 WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reused": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "The LRS2/LRS3 subset of the shared population (47 prior, 34 [concurrent]) classified by SNR tests, babble noise, three or more noise types, and repeated runs (hits read). Boundary: a study counts under every protocol it names; normalisation by standard deviation is not a run statistic.",
+   "metric": "LRS3 AV WER under NoiseX babble at 0 dB"
+  }
+ ],
+ "lineage": {
+  "M01": "LRS2/LRS3 broadcast and TED video, LRW for front-end pretraining",
+  "M03": "LRW pretraining, Noam schedule, SpecAugment, SWA (Ma et al. 2021 lineage)",
+  "M04": "overt speech, offline",
+  "M05": "mouth crop of Ma et al. 2022, 16 kHz audio",
+  "M07": "6-gram beam search plus GPT-style LM rescoring",
+  "M08": "256 BPE tokens",
+  "M09": "offline benchmark",
+  "M10": "offline benchmark",
+  "M11": "LRS2/LRS3 official transcripts and splits",
+  "M13": "FLOPs and CPU inverse RTF reported, no device"
+ }
+}
