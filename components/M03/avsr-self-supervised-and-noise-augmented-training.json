@@ -5354,6 +5354,55 @@
    "timing": "later",
    "note": "50% video dropout",
    "by": "recurrent-neural-network-transducer-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "role": "prior",
+   "loc": "Sec. III-C",
+   "quote": "During training, a patch within the face region is randomly zeroed.",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-2104.09482",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "Data augmentation is also performed for video sequences as in [18]",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "role": "sota",
+   "loc": "Table I",
+   "quote": "A V-RelScore 13.0 21.5 21.5",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-2508.07608",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "AV-RelScore [13] 4.2 4.4 5.2 6.4 11.3 6.3 4.5 4.3 5.1 6.4 11.2 6.3 AD-A VSR (ours) 2.5 3.0 3.7 6.2 9.5 5.0",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-2504.18539",
+   "role": "sota",
+   "loc": "Table 1(b)",
+   "quote": "A V-RelScore 437M 31.7 14.5 5.1 2.7 2.0 11.2 7.7 4.2 2.6 2.2 1.9 3.7 11.2 5.3 3.1 2.1 1.7 4.7 6.1 8.7 1.6",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-1907.04975",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "introducing artiﬁcial occlusions around the mouth region",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-2204.01725",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "random erasing, and",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
   }
  ],
  "known_item_recall": {
@@ -5398,7 +5447,11 @@
    "cvf-xu20-msr",
    "arxiv-1810.00108",
    "arxiv-1811.05250",
-   "isca-chao16-spktarget"
+   "isca-chao16-spktarget",
+   "arxiv-1907.04975",
+   "arxiv-2003.03206",
+   "arxiv-2104.09482",
+   "arxiv-2204.01725"
   ],
   "unread": 499,
   "confirmed_unique": 0,
@@ -5406,7 +5459,8 @@
  },
  "used_by": [
   "recurrent-neural-network-transducer-for-audio-visual-speech-recognition",
-  "robust-self-supervised-audio-visual-speech-recognition"
+  "robust-self-supervised-audio-visual-speech-recognition",
+  "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
  ],
  "counts_recurrent-neural-network-transducer-for-audio-visual-speech-recognition": {
   "regex": {
@@ -5513,5 +5567,41 @@
   "unit": "% WER",
   "timing": "later",
   "confirmed_in_text": true
+ },
+ "design_regex_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "visual_corruption_in_training": "(?:(?:occlu\\w*|blur\\w*|salt[- ](?:and|&)[- ]pepper|visual noise|video noise|image noise|corrupt\\w*|degrad\\w*)[^.]{0,100}(?:during training|in training|for training|training (?:data|set|samples)|data augmentation|augment\\w*))|(?:(?:augment\\w*|during training|train\\w* (?:with|on))[^.]{0,100}(?:occlu\\w*|blur\\w*|salt[- ](?:and|&)[- ]pepper|visual noise|video noise|corrupted (?:video|visual|frames|images)))"
+ },
+ "counts_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "prior_population": 134,
+  "visual_corruption_in_training_pattern_hits": 3,
+  "visual_corruption_in_training_after_hand_check": 0,
+  "hand_check": "arxiv-1911.04890 trains on uncorrupted data; arxiv-2202.07428 masks modalities in time; doi-10.5772-6364 adds audio noise only",
+  "concurrent_population": 40,
+  "concurrent_hits": 5,
+  "concurrent_after_hand_check": 0,
+  "any_signal_counterexample": "arxiv-2003.03206 (lip reading, 2020, Cutout); arxiv-2204.01725 (same group, lip reading, 2022, random erasing); arxiv-2109.06692 (LRWR lip reading, 2021, CutOut); arxiv-2205.02058 (SVTS lip-to-speech, 2022, random erasing); arxiv-1907.04975 (audio-visual speech enhancement, 2019, mouth occlusion in training and test; not cited by the target)"
+ },
+ "population_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Population for this review: the 349 unique AVSR studies of the published table (ledger pattern), deduplicated by key; 22 non-decoders excluded by hand (human perception and cochlear-implant studies, trackers and segmenters, corpora or visual-only benchmarks without an AVSR decoder, reviews); dated by first public month (arXiv id month; ISCA ids by year, Interspeech 2022-2023 as concurrent; Sensors and MDPI papers by publication month): 134 prior (before 2022-09), 40 [concurrent] (2022-09 to 2023-09), 152 [later], target excluded. Deep-era subset (2015 or later) of the prior studies: 69.",
+ "usual_approach_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "design": "training without spatial or pixel corruption of the video; no visual corruption added in training",
+  "n": 134,
+  "tier": "pattern match",
+  "population_unique": 134
+ },
+ "state_of_the_art_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "pid": "arxiv-2504.18539",
+  "year": 2025,
+  "metric": "LRS3 N-WER (mean over four noise types at -10 to 10 dB), hand occlusion unseen in training; 433 h LRS3; no language model",
+  "value": 5.2,
+  "unit": "% N-WER",
+  "timing": "later",
+  "comparison": "re-implemented AV-RelScore 6.1 in the same table (5.9 on seen object occlusion plus noise)"
+ },
+ "inclusion_rule_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Same 349-study AVSR population, classified by whether training adds visual corruption to the video stream (occlusion patches, blur, pixel noise, compression) in addition to or instead of acoustic noise. Boundary: random crop, flip and temporal masking of a whole modality do not count; related-work mentions do not count after hand check; lip-reading-only decoders are outside the population but are searched for counterexamples (any signal); state at the target's time from studies first public before 2022-09.",
+ "known_item_recall_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "seeds_in_wiki": 10,
+  "found": 10,
+  "recall": 1.0,
+  "seeds": "AVSR works cited by the target: arxiv-1809.02108, arxiv-1802.06424, arxiv-2102.06657, arxiv-2207.06020, cvf-xu20-msr, arxiv-1810.00108, arxiv-2001.01656, arxiv-1911.04890, arxiv-1501.05396, doi-10.1109-tcyb.2013.2250954"
  }
 }
