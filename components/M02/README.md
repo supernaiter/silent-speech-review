@@ -66,6 +66,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural-signal decoders (EEG, MEG, intracranial) that start from a checkpoint pretrained on large neural corpora (the 40-study neural foundation-model population) and, during supervised fine-tuning, add a training-only self-supervised loss (signal-transformation prediction, reconstruction, contrastive or pretext targets) to the task loss. Boundary: pretraining objectives used only before fine-tuning are excluded; use-time updates are M03; versions of one study count once; full-text pattern hits are an upper bound.
 - Used in: [NeuroTTT: Bridging Pretrain–Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](../../reviews/neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim/)
 
+## intermediate-ctc-supervision-avsr
+
+- Table: [`intermediate-ctc-supervision-avsr.csv`](intermediate-ctc-supervision-avsr.csv) (31 slot-filled, 404 pattern match, usual design in 137, 5 read in full)
+- Inclusion rule: The shared population of sentence-level lip-reading, VSR and AVSR decoders (404 unique studies; prior 137, [concurrent] 44, [later] 217, date unresolved 6) classified from the full text by whether training adds CTC losses at intermediate encoder layers (intermediate, Inter or self-conditioned CTC) and, separately, by any other loss attached to intermediate layers. Boundary: a loss on the final output only (CTC, attention, hybrid or transducer), an auxiliary CTC decoder on the final output, and CTC alignment paths do not count; every prior and [concurrent] hit is read; versions count once. The setting is lip reading and AVSR because the target claims the first use for visual speech recognition (Sec. 1); the audio-only ASR designs it adopts (Lee and Watanabe 2021; Nozaki and Komatsu 2021) are named as precedents.
+- Used in: [Audio-Visual Efficient Conformer for Robust Speech Recognition](../../reviews/audio-visual-efficient-conformer-for-robust-speech-recognition/)
+
 ## knowledge-distillation-in-speech-decoding
 
 - Table: [`knowledge-distillation-in-speech-decoding.csv`](knowledge-distillation-in-speech-decoding.csv) (31 slot-filled, 22 pattern match, usual design in 46, 1 read in full)
