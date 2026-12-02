@@ -4,31 +4,31 @@ Duraivel, Rahimpour, Chiang, Trumpis, Wang, Barth, Harward, Lad, Friedman, South
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05): 128- or 256-channel micro-ECoG at 1.33–1.72 mm, where 29 of 40 earlier intracranial speech decoders used surface grids at 3 mm or more (pattern match, Appendix). It is standard, not ahead: micro-ECoG production decoding [[2]](#ref-2), [[3]](#ref-3), within-array subsampling in production [[4]](#ref-4) and a subsampled 128-electrode 2-mm thin-film array [[5]](#ref-5) precede it with the same direction of effect. Decoders (M06) and evaluation (M12) are standard. The gain over standard recordings compares separate cohorts with different amplifiers, settings and partly different tokens (Methods), so it does not isolate electrode scale; the resolution claim rests on subsampling in two of four subjects (Results).
+The paper [[1]](#ref-1) changes the sensor (M05): 128- or 256-channel micro-ECoG at 1.33–1.72 mm, where 29 of 40 earlier intracranial speech decoders used surface grids at 3 mm or more (pattern match, Appendix). It is standard, not ahead: micro-ECoG production decoding [[2]](#ref-2), [[3]](#ref-3), within-array subsampling in production [[4]](#ref-4) and a subsampled 2-mm array for heard syllables [[5]](#ref-5) precede it; Milsap, Makin and Muller report the same direction of effect. The gain over standard recordings compares separate cohorts with different amplifiers, settings and partly different tokens (Methods), so it does not isolate electrode scale; the resolution claim rests on subsampling in two of four subjects (Results).
 
 ## Against the field, component by component
 
 ### M05 Sensors: micro-ECoG pitch and coverage
 
-**Usual approach:** surface grids at 3 mm pitch or more in 29 of 40 prior decoders, a micro-scale array in any participant in 3 of 40 (pattern match, Appendix); the target puts 128 or 256 contacts at 1.33–1.72 mm over speech motor cortex in all four subjects.
+**Usual approach:** surface grids at 3 mm or more in 29 of 40 prior decoders, a micro array in any participant in 3 of 40 (pattern match, Appendix).
 
-**State of the art:** Spalding et al. (2026) [later], same group and arrays in eight patients: 9-way phoneme accuracy 0.31 with cross-patient alignment and 0.24 patient-specific (chance 0.11), rising as simulated pitch falls from 10 to 1.5 mm [[6]](#ref-6).
+**State of the art:** Spalding et al. (2026) [later], same group and arrays in eight patients: 9-way phoneme accuracy 0.31 with cross-patient alignment and 0.24 patient-specific (chance 0.11), rising as simulated pitch falls from 10 to 1.5 mm [[6]](#ref-6); both are below the target's 36.6%.
 
-Kellis et al. decoded words from 16-electrode 1-mm grids in one patient [[2]](#ref-2). Milsap et al. put 32 micro-ECoG contacts at 1 mm over vSMC in one participant, found standard density worse, and called full vSMC coverage at 1 mm ideal [[3]](#ref-3). Makin et al. dropped every other channel of 4-mm grids and error rates rose about four times [[4]](#ref-4); the target cites it for the density benefit (Introduction). Muller et al. subsampled a 128-electrode 2-mm thin-film array to 4 and 8 mm and accuracy rose with density in all three patients, for heard syllables [[5]](#ref-5); neither it nor Milsap et al. is cited. The same group had recorded speech-task micro-ECoG with these LCP arrays before [[7]](#ref-7), [[8]](#ref-8). The addition is scale: micro pitch in every subject, subsampled to 10 mm in production. Verdict: standard.
+Kellis et al. decoded words from 1-mm grids in one patient [[2]](#ref-2). Milsap et al. put 32 micro-ECoG contacts at 1 mm over vSMC in one participant, found standard density worse across subjects, and called full vSMC coverage at 1 mm ideal [[3]](#ref-3). Makin et al. dropped every other channel of 4-mm grids and error rates rose about four times [[4]](#ref-4). Muller et al. subsampled a 2-mm array to 4 and 8 mm and accuracy rose with density in three patients, for heard syllables [[5]](#ref-5); neither it nor Milsap et al. is cited, though the target cites the same group's 2016 spatial-resolution analysis (ref. 27). The same group had recorded human micro-ECoG intraoperatively for speech [[7]](#ref-7) and during heard words [[8]](#ref-8), without a decoder. The addition is scale: 128–256 micro contacts in every subject, where three priors had micro arrays. Ahead fails because those priors share the design, and the density effect is shown within-array in two subjects: standard.
 
 ### M06 Decoding: SVD-LDA and seq2seq
 
-**Usual approach:** a trained linear or discriminative decoder; LDA is named in 15 of 40 prior decoders and PCA or SVD in 20 (pattern match, mentions, Appendix). An encoder-decoder is named in 4 of 40, including Makin et al. [[4]](#ref-4), cited for the target's seq2seq (Results).
+**Usual approach:** LDA is named in 15 of 40 prior decoders, PCA or SVD in 20, an encoder-decoder in 4, including Makin et al. [[4]](#ref-4), cited for the target's seq2seq (mentions).
 
-**State of the art:** Spalding et al. (2026) [later]: 9-way phonemes, eight patients: 0.31 aligned cross-patient, 0.24 patient-specific (chance 0.11) [[6]](#ref-6). The target reports 36.6% pooled and 49.9% for position 1 (chance 11.11%, four patients, Fig. 4b); decoders and cohorts differ, so these are not like-for-like (inference).
+**State of the art:** Spalding et al. (2026) [later], as in M05 [[6]](#ref-6). With the same arrays, nine classes and 20-fold cross-validation, the later patient-specific PCA-SVM scores 0.24, below the target's 36.6% (chance 11.11%, Fig. 4b); decoders differ and patient overlap is not stated (inference).
 
-The seq2seq gain (S1 46.4% versus 34.4%) compares one 80/20 split with 5-fold LDA in two subjects (Methods); a later patient-specific CTC-RNN did not beat chance (PER 87.1% versus 88.4%) [[6]](#ref-6). Verdict: standard.
+The seq2seq gain (S1 46.4% versus 34.4%) compares one 80/20 split with 5-fold LDA in two subjects (Methods); a later patient-specific CTC-RNN (PER, seven patients) did not beat chance, which its authors attribute to limited data [[6]](#ref-6). Verdict: standard.
 
 ### M12 Evaluation: cross-cohort comparison
 
-**Usual approach:** k-fold cross-validation over trials, named in 22 of 40 prior decoders; held-out blocks or sessions in 2, held-out subjects in 0, a random seed in 0 (pattern match, Appendix). The target uses stratified 20-fold over trials (code) and compares electrode types across separate cohorts.
+**Usual approach:** k-fold cross-validation over trials, named in 22 of 40 prior decoders; held-out blocks or sessions in 2, held-out subjects in 0, a random seed in 0 (pattern match, Appendix). The target uses stratified 20-fold over trials (code) and compares cohorts.
 
-**State of the art:** leave-one-subject-out synthesis, PCC 0.765 on unseen participants, Chen et al. (2024) [later] [[9]](#ref-9). Verdict: standard.
+**State of the art:** unseen-participant evaluation by 5-fold cross-validation over participants, spectrogram PCC 0.765 for speech synthesis, Chen et al. (2024) [later] [[9]](#ref-9); a protocol yardstick with no number comparable to phoneme accuracy. Verdict: standard.
 
 ## The 13 components
 
@@ -38,41 +38,39 @@ The seq2seq gain (S1 46.4% versus 34.4%) compares one 80/20 split with 5-fold LD
 | M02 Training-only supervision | None; hand-marked labels | None | – | standard |
 | M03 Training and adaptation | Per-subject | Per-subject | – | standard |
 | M04 Use-time action | Overt non-word repetition, intraoperative | Overt speech | – | standard |
-| M05 Sensors | Micro-ECoG, 128/256 ch, 1.33–1.72 mm | Grids 3 mm or more, base 40 (pattern match 29) | [[6]](#ref-6) (2026): 9-way 0.31 (chance 0.11) | standard |
-| M06 Processing and decoding | SVD-LDA; seq2seq RNN | LDA named, base 40 (pattern match 15) | [[6]](#ref-6) (2026): 9-way 0.31 (chance 0.11) | standard |
+| M05 Sensors | Micro-ECoG, 128/256 ch, 1.33–1.72 mm | Grids 3 mm or more, base 40 (pattern match 29) | [[6]](#ref-6) (2026): 9-way 0.24 single-patient, 0.31 aligned (chance 0.11) | standard |
+| M06 Processing and decoding | SVD-LDA; seq2seq RNN | LDA named, base 40 (pattern match 15) | [[6]](#ref-6) (2026): 9-way 0.24 single-patient, 0.31 aligned (chance 0.11) | standard |
 | M07 Lexicon and LM | No LM, 9 phonemes | No LM, closed set | – | standard |
 | M08 Output | Phoneme label, offline | Class label | – | standard |
 | M09 Confirmation | None (offline) | Offline | – | not applicable |
 | M10 Correction | None (offline) | Offline | – | not applicable |
 | M11 Reference construction | Hand-marked onsets | Hand labels | – | standard |
-| M12 Evaluation | 20-fold CV; cross-cohort | k-fold CV, base 40 (pattern match 22) | [[9]](#ref-9) (2024): unseen subjects, PCC 0.765 | standard |
+| M12 Evaluation | 20-fold CV; cross-cohort | k-fold CV, base 40 (pattern match 22) | [[9]](#ref-9) (2024): 5-fold over subjects, PCC 0.765 (synthesis) | standard |
 | M13 Device and cost | Acute intraoperative | Offline clinical | – | standard |
 
 ## Where the claims outrun the evidence
 
-- Cohort confound (M05, M12). The 4-way vowel result (71% against 36.7% ECoG and 36.5% SEEG, chance 25%, Fig. 4c) compares four intraoperative patients (Intan, 20,000 samples/s) with eleven epilepsy-unit patients (Natus, 2,048 samples/s), some of whom "repeated different speech tokens" (Methods). The authors equate phonemes and trials (Methods) and concede no 4-mm HD-ECoG comparison (Discussion).
-- Inconsistencies. Abstract 35%, Results 36%, while the Fig. 4c medians differ by about 34 percentage points (inference). Control mean age: 28.5 (Results), 30 (Methods). S1 phoneme error: 0.91 versus 1.4 bits (Results), 0.99 versus 1.68 (Fig. 6c).
-- Subsampling (M05). "Accurate decoding was dependent on the high-spatial resolution" (Abstract) rests on S1 and S2: medians of 20–35% at 10–4 mm against 55–60% for the full array (Fig. 5a); S3 and S4 are not reported.
-- "Best phoneme decoding scores for surface neural recordings" (M06, Results). Earlier work classified up to 39 phonemes from over about 10 minutes of speech, the target 9 from at most 2.5 minutes (Discussion). Ramsey et al. reached 71.9% on four isolated phonemes (empirical chance 29.4%) with 3–4 mm grids [[10]](#ref-10), level with the target's 71% on four vowels (inference).
-- Token leakage (M12). Each non-word was repeated three times (Fig. 1d) and folds are stratified by phoneme label only (code), so repetitions of one token can sit in training and test (inference).
+- Cohort confound (M05, M12). The 4-way vowel result (71% against 36.7% ECoG, 36.5% SEEG, Fig. 4c) compares four intraoperative patients (mean age 53, DBS or tumour; Intan) with eleven epilepsy patients (mean age 28.5 in Results, 30 in Methods; Natus), some of whom "repeated different speech tokens" (Methods); Fig. 2c pools 60 standard electrodes over eleven patients against 63–149 per micro-ECoG subject. The authors equate phonemes and trials (Methods) and state: "Our work is limited by not providing a direct comparison of decoding performance against high-density ECoG (4-mm inter-electrode spacing)" (Discussion), answered with subsampling.
+- Inconsistencies. Abstract 35%, Results 36%. S1 phoneme error: 0.91 versus 1.4 bits (Results), 0.99 versus 1.68 (Fig. 6c).
+- Subsampling (M05). "Accurate decoding was dependent on the high-spatial resolution" (Abstract) rests on S1 and S2: medians of 20–35% at 10–4 mm against 55–60% for the full array (Fig. 5a), restricted, as the authors state, to S1 and S2 for SNR and data (Results).
+- "Best phoneme decoding scores for surface neural recordings" (M06, Results). Ramsey et al. reached 71.9% on four isolated phonemes (mean of five patients, empirical chance 29.4%) with 3–4 mm grids [[10]](#ref-10), level with the target's 71% on four vowels (inference).
+- Token leakage (M12). In S1–S3 each non-word appears three times (Results, Fig. 1) and folds are stratified by phoneme label only (code), so repetitions of one token can sit in training and test (inference).
 
 ## What the field needs next
 
 - M05: record micro-ECoG and a 4-mm or 10-mm grid in the same patient and session, and subsample in every subject.
-- M12: group folds by token or block, fix seeds, report per-class trials per cohort.
+- M12: group folds by token or block and fix seeds.
 - M06: compare seq2seq and linear decoders on identical partitions with repeated seeds.
-- M04/M13: chronic micro-ECoG with attempted speech.
 
 ## Questions for the authors
 
-- How many trials per vowel entered the 4-way comparison in each cohort, and which control tokens differed?
+- How many trials per vowel entered the 4-way comparison per cohort?
 - How were the 35% and 36% figures computed, and which S1 phoneme errors (Results or Fig. 6c) are correct?
-- Were the ten seq2seq "decoding instances" ten seeds on one 80/20 split, or ten splits?
 
 ## Appendix: literature search
 
 - **Setting (all topics).** Every candidate of the published ledger pattern (intracranial signal and speech unit in the ledger text; 904 folders, 618 unique studies) has a decision. Population: decoders of produced, attempted, mimed or imagined speech content first public before 2021-11 (target first public 2022-05, bioRxiv), versions merged by title: 40 unique studies, including Makin 2020 added from the target's reference list. Excluded: reviews, perception decoders, mapping without a speech-content decoder, non-speech BCIs, scalp EEG. 2021-11 to 2022-11 is [concurrent] (11 studies). Design precedents outside the population count as priors: Muller 2016 [[5]](#ref-5) (perception), same-group device papers [[7]](#ref-7), [[8]](#ref-8).
-- **M05 / intracranial-speech-electrode-scale** (published table, reused). Inclusion rule: setting above; design of interest: electrode scale (micro 2 mm or less, HD 3–5 mm, clinical about 1 cm, intracortical); secondary: within-array subsampling. Counts: slot-filled 7,329; pattern match 618 unique studies; population 40: HD only 14, clinical only 8, mixed 7 (2 with a 1-mm micro array in one participant), micro in all participants 1, intracortical or hybrid 7, sEEG 1, unclassified 2; within-array subsampling in production 1 of 40. Read in full: [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6). Known-item recall 1.0 over 10 target-cited prior decoders (9 of 10 by pattern alone).
+- **M05 / intracranial-speech-electrode-scale** (published table, reused). Inclusion rule: setting above; design of interest: electrode scale (micro 2 mm or less, HD 3–5 mm, clinical about 1 cm, intracortical); secondary: within-array subsampling. Counts: slot-filled 7,329; pattern match 618 unique studies; population 40: HD only 14, clinical only 8, mixed 7 (2 with a 1-mm micro array in one participant), micro in all participants 1, intracortical or hybrid 7, sEEG 1, unclassified 2; within-array subsampling in production 1 of 40. Read in full: [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6). Known-item recall 1.0 over 10 target-cited prior decoders (9 of 10 by pattern alone). Target-cited prior outside the ledger: Jiang 2016 EMBC (target ref. 7), a speech decoder described through the target's citation.
 - **M06 / intracranial-speech-classifier-family** (published table, reused). Inclusion rule: setting above; design of interest: decoder family (LDA on PCA/SVD features, template or nearest centroid, encoder-decoder network). Counts: pattern match 618 unique studies; population 40; mentions: LDA 15, PCA or SVD 20, encoder-decoder 4, LSTM/RNN/GRU 7; template or nearest centroid 2 (read). Read in full: [[4]](#ref-4), [[10]](#ref-10), [[6]](#ref-6). Known-item recall 1.0 (same 10 decoders).
 - **M12 / intracranial-speech-test-partition** (published table, reused). Inclusion rule: setting above; design of interest: test partition and chance; secondary: same-patient versus cross-cohort technology comparison. Counts: pattern match 618 unique studies; population 40; mentions: k-fold 22, leave-one-out 8, held-out block or session 2, held-out subject 0, label permutation 15, random seed 0; cross-cohort density comparison 1 (Milsap 2019). Read in full: [[3]](#ref-3), [[9]](#ref-9).
 
@@ -80,7 +78,7 @@ The seq2seq gain (S1 46.4% versus 34.4%) compares one 80/20 split with 5-fold LD
 
 Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
 
-1. <a id="ref-1"></a>Duraivel, S., Rahimpour, S., Chiang, C., Trumpis, M., Wang, C., Barth, K., et al. “High-resolution neural recordings improve the accuracy of speech decoding.” *Nature Communications*, 2023, 14, 6938. doi:[10.1038/s41467-023-42555-1](https://doi.org/10.1038/s41467-023-42555-1). Target. Read as the published version (PMC10628285, 2023-11-06); first public as bioRxiv 10.1101/2022.05.19.492723 (2022-05-20). Code: Zenodo 10.5281/zenodo.8384194. [wiki: pmc-10628285-uecog](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10628285-uecog/article.md) [wiki: doi-10.1038-s41467-023-42555-1](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41467-023-42555-1/article.md)
+1. <a id="ref-1"></a>Duraivel, S., Rahimpour, S., Chiang, C., Trumpis, M., Wang, C., Barth, K., et al. “High-resolution neural recordings improve the accuracy of speech decoding.” *Nature Communications*, 2023, 14, 6938. doi:[10.1038/s41467-023-42555-1](https://doi.org/10.1038/s41467-023-42555-1). Target. Published version (PMC10628285, 2023-11-06); first public as bioRxiv 10.1101/2022.05.19.492723 (2022-05-20). Code: Zenodo 10.5281/zenodo.8384194. [wiki: pmc-10628285-uecog](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10628285-uecog/article.md) [wiki: doi-10.1038-s41467-023-42555-1](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41467-023-42555-1/article.md)
 2. <a id="ref-2"></a>Kellis, S., Miller, K., Thomson, K., Brown, R., House, P., Greger, B. “Decoding spoken words using local field potentials recorded from the cortical surface.” *Journal of Neural Engineering*, 2010, 7(5), 056007. doi:[10.1088/1741-2560/7/5/056007](https://doi.org/10.1088/1741-2560/7/5/056007). Prior; deciding prior for M05 (16-electrode 1-mm micro-ECoG grids, one patient, spoken words). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/decoding-spoken-words-using-local-field-potentials-recorded-from-the-cortical-surface) [wiki: doi-10.1088-1741-2560-7-5-056007](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2560-7-5-056007/article.md) [wiki: pmc-2970568-lfpwords](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-2970568-lfpwords/article.md)
 3. <a id="ref-3"></a>Milsap, G., Collard, M., Coogan, C., Rabbani, Q., Wang, Y., Crone, N. E. “Keyword Spotting Using Human Electrocorticographic Recordings.” *Frontiers in Neuroscience*, 2019, 13, 60. doi:[10.3389/fnins.2019.00060](https://doi.org/10.3389/fnins.2019.00060). Prior; deciding prior for M05 (1-mm micro-ECoG over vSMC in one participant, overt CV keywords, standard versus HD versus micro coverage). Not cited by the target. [wiki: pmc-6389788-ecogkws](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-6389788-ecogkws/article.md) [wiki: doi-10.3389-fnins.2019.00060](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3389-fnins.2019.00060/article.md)
 4. <a id="ref-4"></a>Makin, J. G., Moses, D. A., Chang, E. F. “Machine translation of cortical activity to text with an encoder-decoder framework.” *Nature Neuroscience*, 2020, 23(4), 575-582. doi:[10.1038/s41593-020-0608-8](https://doi.org/10.1038/s41593-020-0608-8). Prior; deciding prior for M05 (4-mm grid downsampled to 8 mm) and M06 (encoder-decoder RNN); cited by the target as ref. 21. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/machine-translation-of-cortical-activity-to-text-with-an-encoder-decoder-framework) [wiki: doi-10.1038-s41593-020-0608-8](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41593-020-0608-8/article.md) [wiki: pmc-10560395-makin](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10560395-makin/article.md)
