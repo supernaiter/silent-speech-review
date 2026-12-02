@@ -1,0 +1,45 @@
+{
+ "target": "doi-10.1155-2016-2618265",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Prompted imagined-speech EEG lineage (DaSalla 2009, Yoshimura 2016): cued imagery, no user training.",
+  "M02": "Supervised closed-set classification: class labels only.",
+  "M03": "Per-subject calibration lineage; λ by CV on training data (notes t14).",
+  "M04": "Auditory-cued vowel imagery with a no-imagery class, as in Yoshimura 2016 (notes y2).",
+  "M05": "Research-grade 64-channel scalp EEG.",
+  "M07": "Closed set, no lexicon.",
+  "M08": "Binary class label.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Cued class label.",
+  "M13": "Offline laboratory analysis."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "elm-classifier-imagined-speech-eeg",
+   "inclusion_rule": "see audit",
+   "pattern": "imagined/covert/inner speech near EEG in ledger text",
+   "design_regex": [
+    "ELM",
+    "SEGMENT_VOTE",
+    "LASSO_SPARSE",
+    "SVM",
+    "LDA"
+   ],
+   "metric": "closed-set accuracy (%) with class count, chance and split; higher is better"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-chance-reference",
+   "reuse": "components/M12/imagined-speech-eeg-chance-reference.json",
+   "inclusion_rule": "published table, kept; target-time counts added",
+   "metric": "chance reference and test"
+  }
+ ]
+}
