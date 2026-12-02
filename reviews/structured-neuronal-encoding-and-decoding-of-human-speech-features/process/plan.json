@@ -1,0 +1,51 @@
+{
+ "target": [
+  "doi-10.1038-ncomms1995"
+ ],
+ "first_public": "2012-08",
+ "setting": "Human studies decoding produced, attempted or imagined speech from intracranial recordings; one population for M05, M06 and M12 (published intracranial-speech-test-partition pattern, hand-screened decoders). Prior = first public before 2012-02; 2012-02 to 2013-02 is [concurrent].",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Overt production is both training and test action.",
+  "M02": "No training-only signal.",
+  "M03": "One decoder trained on pooled units; no per-patient calibration.",
+  "M04": "Overt isolated vowels and CV syllables after a beep, blocked by instruction.",
+  "M07": "Closed five-vowel set.",
+  "M08": "Vowel label, offline.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Instructed vowel as label.",
+  "M13": "Clinical epilepsy monitoring with depth electrodes."
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "intracranial-speech-recording-site",
+   "reuse": "components/M05/intracranial-speech-recording-site.json",
+   "inclusion_rule": "Setting above; design of interest: site and electrode type the decoder reads.",
+   "metric": "Speech decoding result by site and electrode type."
+  },
+  {
+   "slot": "M06",
+   "topic": "intracranial-speech-classifier-family",
+   "reuse": "components/M06/intracranial-speech-classifier-family.json",
+   "inclusion_rule": "Setting above; design of interest: classifier family and L1 constraint versus unit selection.",
+   "metric": "Isolated speech-unit classification accuracy with class count and chance."
+  },
+  {
+   "slot": "M12",
+   "topic": "intracranial-speech-test-partition",
+   "reuse": "components/M12/intracranial-speech-test-partition.json",
+   "inclusion_rule": "Setting above; design of interest: per-participant decoding versus pooled population, and test hold-out.",
+   "metric": "Per-participant accuracy with chance."
+  }
+ ],
+ "notes": "Published topic tables reused append-only; this review adds <key>_structured-neuronal-encoding-and-decoding-of-human-speech-features keys. No prep directory existed.",
+ "prep_used": "No prep directory existed; plan, notes and slug-keyed audit fields built from scratch on the published M05, M06 and M12 tables."
+}
