@@ -346,6 +346,46 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as M06/non-acoustic-speech-activity-detection; classify the evaluation protocol of the detector: held-out speakers (speaker-independent, leave-one-subject-out), held-out sessions, or a single speaker. Boundary: a pattern hit in a paper that uses VAD only as preprocessing counts toward the upper bound.
 - Used in: [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../../reviews/voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/)
 
+## noninvasive-perceived-word-evaluation
+
+- Table: [`noninvasive-perceived-word-evaluation.csv`](noninvasive-perceived-word-evaluation.csv) (6960 slot-filled, 503 pattern match, usual design in 11, 7 read in full)
+- Inclusion rule: Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening to or reading words, sentences or stories), any decoder type. Boundary: a study that also decodes imagined or spoken items counts when it decodes a perception condition; excluded are production-only tasks (imagined, covert, mimed, spoken, typed), reviews, datasets without a decoder, neurophysiology or clinical studies without a language decoder, acoustic or envelope reconstruction, attention decoding, sub-word units only (phonemes, vowels, letters), selection spellers and other signals (fMRI, fNIRS, intracranial). Versions and further reports of one study are merged. Novelty checks use a whole-wiki full-text scan across all signals. prior = first public before 2024-06; [concurrent] 2024-06 to 2025-06 (target first public 2024-12, arXiv:2412.17829); [later] after 2025-06.
+- Used in: [Towards decoding individual words from non-invasive brain recordings](../../reviews/towards-decoding-individual-words-from-non-invasive-brain-recordings/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| A comparison of oscillatory characteristics in covert speech and speech perception tasks | 2020 |  |
+| Voice of Your Brain: Cognitive Representations of Imagined Speech, Overt Speech, and Speech Perception Based on EEG |  |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| SI-SD: Sleep Interpreter through awake-guided cross-subject Semantic Decoding | 2023 |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data | 2024 |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG |  |  |
+| Speech recognition from MEG data using covariance filters | 2023 |  |
+| Shared and modality-specific brain regions that mediate auditory and visual word comprehension | 2020 |  |
+| Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model | 2021 |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Decoding Semantics from Dynamic Brain Activation Patterns: From Trials to Task in EEG | 2024 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Brain wave recognition of words | 1997 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| How are visual words represented? Insights from EEG-based visual word decoding, feature derivation and image reconstruction | 2019 |  |
+| arxiv-1908.05743-eegasr |  |  |
+| arxiv-2412.06695 |  |  |
+
 ## null-model-construction-neural-decoding
 
 - Table: [`null-model-construction-neural-decoding.csv`](null-model-construction-neural-decoding.csv) (6960 slot-filled, 132 pattern match, usual design in 45, 2 read in full)
