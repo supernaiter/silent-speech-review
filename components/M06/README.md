@@ -540,6 +540,39 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural or articulatory speech decoders that emit phoneme (or character) probabilities with a recurrent or CTC-trained network and convert them to words with an n-gram or neural language model. Included: sEMG, EEG, ECoG and intracortical; online or offline. Excluded: closed-set word classifiers and direct audio synthesis.
 - Used in: [A cross-species neural foundation model for end-to-end speech decoding](../../reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/), [A high-performance neuroprosthesis for speech decoding and avatar control](../../reviews/a-high-performance-neuroprosthesis-for-speech-decoding-and-avatar-control/), [A high-performance speech neuroprosthesis](../../reviews/a-high-performance-speech-neuroprosthesis/), [Brain2Char: a deep architecture for decoding text from brain recordings](../../reviews/brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings/), [High-performance brain-to-text communication via handwriting](../../reviews/high-performance-brain-to-text-communication-via-handwriting/), [iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding](../../reviews/iphoneme-brain-to-text-communication-for-als-using-conformerxl-decoding/)
 
+## pretrained-language-model-brain-text-decoder
+
+- Table: [`pretrained-language-model-brain-text-decoder.csv`](pretrained-language-model-brain-text-decoder.csv) (7345 slot-filled, 688 pattern match, usual design in 16, 8 read in full)
+- Inclusion rule: Brain-signal studies (scalp EEG, MEG, fMRI, fNIRS, ECoG, sEEG, intracortical) whose ledger text names language or text decoding. Included: a decoder whose output is multi-word language (closed-set sentence, phrase or passage identity, or a phone, character, word or token sequence), whether the language was read, heard, produced, attempted or imagined. Excluded: isolated-unit decoders (phonemes, vowels, characters, single words or commands), acoustic reconstruction, selection-based spelling (P300, SSVEP, cursor), attention or perception studies without a language decoder, reviews, datasets, non-brain signals. Versions and further reports of one study merged. Design compared: the decoding search (closed-set classification, phone models with Viterbi search, CTC, attention encoder-decoder trained from scratch, a pretrained language model steered or fine-tuned on brain features). prior = first public before 2021-06; [concurrent] 2021-06 to 2022-06 (target first public 2021-12, arXiv); [later] after 2022-06.
+- Used in: [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../../reviews/open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| Improving EEG based Continuous Speech Recognition | 2019 |  |
+| On Neural Phone Recognition of Mixed-Source ECoG Signals | 2019 |  |
+| Continuous Speech Recognition using EEG and Video |  |  |
+| EEG based Continuous Speech Recognition using Transformers | 2020 |  |
+| Continuous Silent Speech Recognition using EEG |  |  |
+| Improving EEG based continuous speech recognition using GAN | 2020 |  |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| Constrained Variational Autoencoder for improving EEG based Speech Recognition Systems | 2020 |  |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| A dual-channel language decoding from brain activity with progressive transfer training | 2021 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| doi-10.1038-s41593-020-0608-8 |  |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| Real-time classification of auditory sentences using evoked cortical activity in humans | 2018 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| doi-10.3389-fnins.2015.00217 |  |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals | 2020 |  |
+| Towards a Speaker Independent Speech-BCI Using Speaker Adaptation |  |  |
+| Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses | 2014 |  |
+| Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
+| Speech Recognition via fNIRS Based Brain Signals | 2018 |  |
+
 ## radar-ssr-input-representation
 
 - Table: [`radar-ssr-input-representation.csv`](radar-ssr-input-representation.csv) (7345 slot-filled, 32 pattern match, usual design in 21, 5 read in full)
