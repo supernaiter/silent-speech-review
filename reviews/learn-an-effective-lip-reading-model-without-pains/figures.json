@@ -1,0 +1,134 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRW, LRW-1000 video"
+     ],
+     "field": "As in LRW",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRW lineage."
+    },
+    "M02": {
+     "choice": [
+      "Word labels"
+     ],
+     "field": "As in LRW",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRW lineage."
+    },
+    "M03": {
+     "choice": [
+      "Mixup, label smoothing, cosine schedule"
+     ],
+     "field": "No mixup or label smoothing, prior n=25",
+     "n": 25,
+     "matched": 24,
+     "verdict": "standard",
+     "note": "Mixup and SE absent from the 25 prior LRW decoders, label smoothing in 1; each gain is 0.3 to 0.5 points on LRW with no run count, and on LRW the gains do not add up (2.2 against 1.3 points)."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech, video only"
+     ],
+     "field": "As in LRW",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRW lineage."
+    },
+    "M05": {
+     "choice": [
+      "Aligned lip crop; 40-frame LRW-1000 window"
+     ],
+     "field": "Mouth crop without alignment, prior n=25",
+     "n": 25,
+     "matched": 20,
+     "verdict": "standard",
+     "note": "Alignment, used by 5 of 25 prior decoders including the strongest prior recipe, adds 0.5 points on LRW; the LRW-1000 window adds context beyond the official extents and the released code drops words over 40 frames."
+    },
+    "M06": {
+     "choice": [
+      "SE-ResNet-18 + 3-layer GRU"
+     ],
+     "field": "3D conv + ResNet, recurrent, prior n=25",
+     "n": 25,
+     "matched": 21,
+     "verdict": "standard",
+     "note": "SE absent from the 25 prior LRW decoders, 0.4 / 0.3 points with no run count; back-end ranking rests on a literature Transformer row and an MS-TCN of unstated regime."
+    },
+    "M07": {
+     "choice": [
+      "Boundary indicator (WB rows); no LM"
+     ],
+     "field": "Indicator of Stafylakis et al. (2018)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Indicator taken from Stafylakis et al.; adds 2.8 points on LRW."
+    },
+    "M08": {
+     "choice": [
+      "One word class"
+     ],
+     "field": "As in LRW",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRW lineage."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M11": {
+     "choice": [
+      "Dataset labels, splits"
+     ],
+     "field": "As in LRW",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRW-1000 test words over 40 frames dropped in the released code."
+    },
+    "M12": {
+     "choice": [
+      "Top-1, no run count"
+     ],
+     "field": "One value, no run count, prior n=25",
+     "n": 25,
+     "matched": 25,
+     "verdict": "standard",
+     "note": "Protocol matches the field; LRW state-of-the-art margin holds only with word boundaries, 0.32 points over 88.08%."
+    },
+    "M13": {
+     "choice": [
+      "No size or FLOPs"
+     ],
+     "field": "Not compared",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No cost reported."
+    }
+   }
+  }
+ ]
+}
