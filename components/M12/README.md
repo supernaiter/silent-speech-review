@@ -110,7 +110,18 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`imagined-speech-eeg-chance-reference.csv`](imagined-speech-eeg-chance-reference.csv) (6960 slot-filled, 167 pattern match, usual design in 95, 2 read in full)
 - Inclusion rule: Studies that classify imagined, covert or inner speech from scalp EEG (same ledger population as the M13 online-imagined-speech-eeg table); the design compared is whether reported accuracy is referenced against chance: a stated chance level or above-chance test, or an empirical permutation null. Boundary: full-text pattern counts are upper bounds (a chance mention in related work counts); a study whose full text never uses the word 'chance' is counted as giving no chance reference; versions count once.
-- Used in: [A comparison of oscillatory characteristics in covert speech and speech perception](../../reviews/a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/), [Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features](../../reviews/inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features/), [Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aphasia](../../reviews/lightweight-diffusion-based-framework-for-online-imagined-speech-decoding-in-aphasia/), [Towards Neural Decoding of Imagined Speech based on Spoken Speech](../../reviews/towards-neural-decoding-of-imagined-speech-based-on-spoken-speech/)
+- Used in: [A comparison of oscillatory characteristics in covert speech and speech perception](../../reviews/a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/), [Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features](../../reviews/inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features/), [Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aphasia](../../reviews/lightweight-diffusion-based-framework-for-online-imagined-speech-decoding-in-aphasia/), [Towards Neural Decoding of Imagined Speech based on Spoken Speech](../../reviews/towards-neural-decoding-of-imagined-speech-based-on-spoken-speech/), [Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram](../../reviews/vowel-imagery-decoding-toward-silent-speech-bci-using-extreme-learning-machine-with-electroencephalogram/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1088-1741-2560-7-4-046006 |  |  |
+| Brain wave recognition of words | 1997 |  |
+| doi-10.5220-0003769603700373 | 2012 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cor | 2016 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2017 |  |
 
 ## imagined-speech-neural-test-partition-and-artifact-controls
 

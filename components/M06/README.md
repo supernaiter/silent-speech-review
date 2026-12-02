@@ -171,6 +171,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech, tone or articulation decoders that record scalp EEG together with surface EMG and combine the two inside one model; the design value is the fusion form named in the full text (cross-modal or bidirectional attention, feature concatenation, late or decision-level fusion), and studies that record EMG only as an EEG artifact are counted separately. Boundary: non-speech EEG-EMG fusion (limb movement), reviews and datasets without decoding are excluded from the usual-approach reading but stay in the pattern-match population; versions of one study count once.
 - Used in: [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../../reviews/cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/)
 
+## elm-classifier-imagined-speech-eeg
+
+- Table: [`elm-classifier-imagined-speech-eeg.csv`](elm-classifier-imagined-speech-eeg.csv) (7345 slot-filled, 167 pattern match, usual design in 4, 5 read in full)
+- Inclusion rule: Studies that classify imagined, covert, unspoken or inner speech from scalp EEG into a closed set (ledger pattern; the target-time population adds a full-text pattern over the whole wiki, triaged by hand). Design compared: the decoder stack, i.e. the classifier family (ELM and kernel variants against SVM, LDA, sparse logistic regression and others), sub-trial segmentation with a majority vote over segment outputs, and sparse (Lasso or L1) feature selection. Boundary: ECoG, fMRI, perception-only, ERP-only and review papers are excluded; versions count once; works first public from 2016-06 on are [concurrent] or [later], not prior; cited priors absent from the wiki are named, not counted.
+- Used in: [Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram](../../reviews/vowel-imagery-decoding-toward-silent-speech-bci-using-extreme-learning-machine-with-electroencephalogram/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1088-1741-2560-7-4-046006 |  |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2017 |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Brain wave recognition of words | 1997 |  |
+| doi-10.5220-0003769603700373 | 2012 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cor | 2016 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+
 ## emg-speech-encoder-input-and-sequence-model
 
 - Table: [`emg-speech-encoder-input-and-sequence-model.csv`](emg-speech-encoder-input-and-sequence-model.csv) (7345 slot-filled, 83 pattern match, usual design in 18, 3 read in full)
