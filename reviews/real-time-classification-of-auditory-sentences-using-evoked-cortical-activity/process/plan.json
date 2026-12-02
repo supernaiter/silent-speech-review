@@ -1,0 +1,61 @@
+{
+ "target": "pmc-10560396-rtsent",
+ "changed": [
+  "M13",
+  "M06"
+ ],
+ "incidental": [
+  "M07",
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Heard 10 sentences, 30 (A) or 25 (B) times each",
+  "M02": "TIMIT phonetic transcriptions, 37 labels",
+  "M03": "Per subject; direct model retrained every 10 trials online",
+  "M04": "Listening via loudspeakers or headphones; audio played at use",
+  "M05": "2 x 128-channel ECoG, right hemisphere; high gamma; 79/122 channels",
+  "M08": "1 of 10 sentence labels",
+  "M09": "Prediction displayed; thumbs up/down in one block, not analysed",
+  "M10": "None",
+  "M11": "Stimulus identity of 10 TIMIT recordings, 9 speakers"
+ },
+ "setting_boundary": "Speech and language decoding from brain signals (ECoG, sEEG, intracortical, scalp EEG, MEG, fNIRS), heard, produced, attempted or imagined; the M13 novelty question is also checked across all input signals by a whole-wiki full-text scan.",
+ "topics": [
+  {
+   "slot": "M13",
+   "topic": "real-time-neural-speech-decoding",
+   "reuse": null,
+   "inclusion_rule": "see audit",
+   "pattern": "brain signal AND speech unit AND real-time/online/closed-loop (ledger text)",
+   "design_field": "online output type; numeric latency (checked in text)",
+   "metric": "online accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "real-time-intracranial-speech-online-evaluation",
+   "reuse": "components/M12/real-time-intracranial-speech-online-evaluation.json",
+   "inclusion_rule": "published; screened with the M13 include rule",
+   "pattern": "published pattern",
+   "design_field": "online accuracy, offline replay, trivial-cue control",
+   "metric": "online accuracy with chance"
+  },
+  {
+   "slot": "M06",
+   "topic": "neural-sentence-level-decoding",
+   "reuse": null,
+   "inclusion_rule": "see audit",
+   "pattern": "brain signal AND sentence/phrase/utterance AND decod/classif/recogni (ledger text)",
+   "design_field": "utterance scoring: template vs phone models with search",
+   "metric": "closed-set accuracy with set size and chance"
+  },
+  {
+   "slot": "M07",
+   "topic": "neural-sentence-decoding-use-time-constraint",
+   "reuse": null,
+   "inclusion_rule": "same population as M06",
+   "pattern": "as M06",
+   "design_field": "closed set vs open LM at use",
+   "metric": "accuracy with vocabulary size"
+  }
+ ]
+}
