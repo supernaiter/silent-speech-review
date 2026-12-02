@@ -1,0 +1,64 @@
+{
+ "target": [
+  "pmc-10628285-uecog",
+  "doi-10.1038-s41467-023-42555-1"
+ ],
+ "first_public": "2022-05",
+ "setting": "Decoders of produced, attempted, mimed or imagined speech content from intracranial recordings (ECoG, micro-ECoG, sEEG, intracortical). One population for M05, M06 and M12: every candidate of the published intracranial ledger pattern (904 folders, 618 unique studies) decided; prior = first public before 2021-11 (40 unique studies), [concurrent] = 2021-11 to 2022-11 (11). Design precedents outside the population (perception decoders, same-group device papers) are counted as priors for novelty, as in the published reviews.",
+ "changed": [
+  "M05"
+ ],
+ "incidental": [
+  "M06",
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Overt repetition trials serve as both training and test action.",
+  "M02": "No training-only signal; labels are the spoken phonemes with manually marked onsets.",
+  "M03": "Per-subject models; no cross-day or cross-subject training.",
+  "M04": "Intraoperative overt repetition of 52 CVC/VCV non-words (9 phonemes), up to 15 min.",
+  "M07": "No language model; closed 9-phoneme set.",
+  "M08": "Phoneme labels (per position) or phoneme sequences, offline.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Phoneme onsets marked by hand in Audacity.",
+  "M13": "Acute intraoperative recording during DBS or tumour surgery."
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "intracranial-speech-electrode-scale",
+   "reuse": "components/M05/intracranial-speech-electrode-scale.json",
+   "inclusion_rule": "see audit inclusion_rule_high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding",
+   "metric": "accuracy by electrode scale; within-array subsampling to coarser pitch"
+  },
+  {
+   "slot": "M06",
+   "topic": "intracranial-speech-classifier-family",
+   "reuse": "components/M06/intracranial-speech-classifier-family.json",
+   "inclusion_rule": "see audit inclusion_rule_high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding",
+   "metric": "per-position phoneme accuracy (classes, chance)"
+  },
+  {
+   "slot": "M12",
+   "topic": "intracranial-speech-test-partition",
+   "reuse": "components/M12/intracranial-speech-test-partition.json",
+   "inclusion_rule": "see audit inclusion_rule_high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding",
+   "metric": "partition type; cross-cohort comparison"
+  }
+ ],
+ "read": {
+  "prior": [
+   "doi-10.1088-1741-2560-7-5-056007",
+   "pmc-5789448-uecog-gyrus",
+   "pmc-6389788-ecogkws",
+   "doi-10.1038-s41593-020-0608-8",
+   "doi-10.1016-j.neuroimage.2017.10.011"
+  ],
+  "sota": [
+   "pmc-13490415-sharedlat",
+   "doi-10.1101-2024.03.11.584533"
+  ]
+ },
+ "prep_use": "prep/notes.json (16 entries, no prep.done) replaced by a full read of the target; prep plan.draft.json topic menu checked; topics rebuilt on the published tables."
+}

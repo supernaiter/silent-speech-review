@@ -9407,6 +9407,30 @@
    "loc": "Abstract",
    "quote": "A Kalman filter-based decoder translated the neural signals generated during attempted speech into continuous parameters for controlling a synthesizer",
    "by": "structured-neuronal-encoding-and-decoding-of-human-speech-features"
+  },
+  {
+   "pid": "doi-10.1038-s41593-020-0608-8",
+   "role": "prior",
+   "loc": "Results; Fig. 2a",
+   "quote": "trained and tested on simulated lower-density grid (8-mm rather than 4-mm spacing)"
+  },
+  {
+   "pid": "pmc-13490415-sharedlat",
+   "role": "sota",
+   "loc": "Results; Fig. 6a",
+   "quote": "We observed increases in phoneme decoding accuracy as pitch decreased (an increase in spatial sampling) in both patient-specific and aligned cross-patient contexts"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2017.10.011",
+   "role": "prior",
+   "loc": "Table 2; Abstract",
+   "quote": "The high classification scores are likely to be enabled by the use of high density grids, and by the use of discrete phonemes."
+  },
+  {
+   "pid": "pmc-13490415-sharedlat",
+   "role": "sota",
+   "loc": "Results, Fig. 4a",
+   "quote": "aligned cross-patient: mean = 0.31, 95% CI = [0.22, 0.40]"
   }
  ],
  "known_item_recall": {
@@ -9437,6 +9461,7 @@
  },
  "used_by": [
   "decoding-spoken-phonemes-from-sensorimotor-cortex-with-high-density-ecog-grids",
+  "high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding",
   "neural-ensemble-dynamics-in-dorsal-motor-cortex-during-speech-in-people-with-paralysis",
   "structured-neuronal-encoding-and-decoding-of-human-speech-features"
  ],
@@ -9859,5 +9884,79 @@
   "found": 4,
   "recall": 1.0,
   "missed": []
+ },
+ "inclusion_rule_high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding": "Setting and population as in the M05 audit of this review (40 prior decoders, first public before 2021-11); design of interest: the decoder family for speech-unit classification: trained linear discriminant on reduced (PCA/SVD) features versus template or nearest-centroid assignment; secondary: an encoder-decoder (sequence-to-sequence) recurrent network that emits the unit sequence without per-unit onsets. Boundary: full-text pattern counts are mentions (reference lists removed), upper bounds.",
+ "prior_tally_high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding": {
+  "population_unique": 40,
+  "cutoff": "first public before 2021-11",
+  "design_counts": {
+   "LDA named (mention)": 15,
+   "PCA or SVD named (mention)": 20,
+   "encoder-decoder or sequence-to-sequence named (mention)": 4,
+   "LSTM, RNN or GRU named (mention)": 7,
+   "template or nearest centroid (read)": 2
+  },
+  "design_members": {
+   "encoder-decoder or sequence-to-sequence named (mention)": [
+    "P29 Anumanchipalli 2019",
+    "P33 Stavisky 2019",
+    "P36 Sun 2020",
+    "P38 Makin 2020"
+   ],
+   "LDA named (mention)": [
+    "P03",
+    "P10",
+    "P11",
+    "P13",
+    "P15",
+    "P16",
+    "P17",
+    "P18",
+    "P19",
+    "P23",
+    "P25",
+    "P30",
+    "P31",
+    "P35",
+    "P40"
+   ],
+   "template or nearest centroid (read)": [
+    "P02 Kellis 2010",
+    "P20 Ramsey 2018"
+   ]
+  },
+  "tier": "pattern match over 40 full texts",
+  "unclassified": "mentions only; a paper may name LDA as a comparison"
+ },
+ "usual_approach_high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding": {
+  "design": "trained linear or discriminative decoder on HG features (LDA named in 15 of 40, PCA/SVD in 20 of 40)",
+  "n": 15,
+  "tier": "pattern match",
+  "population_unique": 40
+ },
+ "state_of_the_art_high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding": {
+  "pid": "pmc-13490415-sharedlat",
+  "year": 2026,
+  "metric": "9-way phoneme accuracy, all three positions, eight intraoperative micro-ECoG patients, PCA-SVM; aligned cross-patient 0.31 vs patient-specific 0.24 (chance 0.11); patient-specific CTC-RNN PER 87.1% vs chance 88.4%",
+  "value": 0.31,
+  "unit": "accuracy",
+  "timing": "later"
+ },
+ "tally_high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding": {
+  "population_unique": 40,
+  "usual_approach": {
+   "design": "trained linear or discriminative decoder on HG features (LDA named in 15 of 40, PCA/SVD in 20 of 40)",
+   "n": 15,
+   "tier": "pattern match",
+   "population_unique": 40
+  },
+  "state_of_the_art": {
+   "pid": "pmc-13490415-sharedlat",
+   "year": 2026,
+   "metric": "9-way phoneme accuracy, all three positions, eight intraoperative micro-ECoG patients, PCA-SVM; aligned cross-patient 0.31 vs patient-specific 0.24 (chance 0.11); patient-specific CTC-RNN PER 87.1% vs chance 88.4%",
+   "value": 0.31,
+   "unit": "accuracy",
+   "timing": "later"
+  }
  }
 }
