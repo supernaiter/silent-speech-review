@@ -5935,6 +5935,62 @@
    "quote": "Published in Transactions on Machine Learning Research (08 /2022)",
    "by": "audio-visual-efficient-conformer-for-robust-speech-recognition",
    "timing": "concurrent"
+  },
+  {
+   "pid": "doi-10.1109-tcyb.2013.2250954",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The extensive tests include both clean and corrupted utterances with corruption added in either/both the video and audio streams",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-2104.09482",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "we also apply Gaussian blur and salt-and-pepper noise to the visual data for the test set",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "doi-10.3390-s22155501",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "Gaussian blur and salt-and-pepper noise were also applied to the visual data for the test set",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "For reliable experimental results, each experiment is performed in 5 folds with different adaptation samples and the mean performance is reported.",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "role": "sota",
+   "loc": "Sec. IV-A",
+   "quote": "achieves a higher effective SNR gain of 4.0 dB on LRS2 and the lowest of 2.3 dB on LRS3",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "role": "sota",
+   "loc": "Table I",
+   "quote": "A V-RelScore 13.0 21.5 21.5",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "isca-yoshida10-twolayer",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "we generated low resolution visual data whose resolution is one-third",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
+  },
+  {
+   "pid": "isca-seymour05_postfusion",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "in either the audio or video streams",
+   "slug": "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling"
   }
  ],
  "state_of_the_art": {
@@ -5957,6 +6013,7 @@
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
   "recurrent-neural-network-transducer-for-audio-visual-speech-recognition",
   "robust-self-supervised-audio-visual-speech-recognition",
+  "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling",
   "whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr"
  ],
  "tally": {
@@ -6001,7 +6058,13 @@
    "isca-potamianos00c_icslp",
    "isca-potamianos01_eurospeech",
    "openaccess_avsp_talle99",
-   "w2076462394-ngiamavsr"
+   "w2076462394-ngiamavsr",
+   "arxiv-2104.09482",
+   "arxiv-2208.04498",
+   "doi-10.1109-tcyb.2013.2250954",
+   "doi-10.3390-s22155501",
+   "isca-seymour05_postfusion",
+   "isca-yoshida10-twolayer"
   ],
   "unread": 499,
   "confirmed_unique": 0,
@@ -7727,5 +7790,65 @@
   "unit": "% WER",
   "timing": "concurrent"
  },
- "inclusion_rule_audio-visual-efficient-conformer-for-robust-speech-recognition": "The LRS2/LRS3 subset of the shared population (47 prior, 34 [concurrent]) classified by SNR tests, babble noise, three or more noise types, and repeated runs (hits read). Boundary: a study counts under every protocol it names; normalisation by standard deviation is not a run statistic."
+ "inclusion_rule_audio-visual-efficient-conformer-for-robust-speech-recognition": "The LRS2/LRS3 subset of the shared population (47 prior, 34 [concurrent]) classified by SNR tests, babble noise, three or more noise types, and repeated runs (hits read). Boundary: a study counts under every protocol it names; normalisation by standard deviation is not a run statistic.",
+ "design_regex_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "video_degraded_at_test": "occlu\\w*|blur\\w*|salt[- ](?:and|&)[- ]pepper|visual noise|video noise|visual corruption|corrupted (?:video|visual|lip|frames)|visual(?:ly)? degrad\\w*|degraded (?:video|visual|images)|low[- ]resolution video|frame drop\\w*|missing (?:video )?frames",
+  "lip_occlusion": "occlu\\w*"
+ },
+ "counts_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "prior_population": 134,
+  "additive_noise_snr": 78,
+  "variability_estimate": 12,
+  "additive_noise_without_variability": 69,
+  "video_degraded_at_test_pattern_hits": 23,
+  "video_degraded_at_test_after_hand_check": 7,
+  "video_degraded_studies": [
+   "isca-seymour05_postfusion (audio or video corrupted separately)",
+   "isca-seymour07-mwsp",
+   "isca-yoshida10-twolayer (low-resolution video with acoustic noise)",
+   "doi-10.1109-tcyb.2013.2250954 (found through the target reference list)",
+   "arxiv-1912.08639 (adversarial visual perturbation)",
+   "arxiv-2104.09482",
+   "doi-10.3390-s22155501"
+  ],
+  "both_streams_corrupted": 5,
+  "lip_occlusion_hits": 11,
+  "lip_occlusion_tested_after_hand_check": 0,
+  "no_degraded_video_at_test": 127,
+  "concurrent_population": 40,
+  "concurrent_video_degraded": 1,
+  "concurrent_video_degraded_study": "arxiv-2302.10915 (missing video frames)",
+  "both_streams_corrupted_studies": [
+   "isca-seymour07-mwsp",
+   "isca-yoshida10-twolayer",
+   "doi-10.1109-tcyb.2013.2250954",
+   "arxiv-2104.09482",
+   "doi-10.3390-s22155501"
+  ],
+  "lip_occlusion_note": "isca-yoshida10-twolayer shows a face-occlusion robot clip for voice activity detection only; arxiv-1907.04975 (audio-visual enhancement, not a decoder) tests with mouth occlusion",
+  "variability_estimate_tier": "pattern match"
+ },
+ "population_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Population for this review: the 349 unique AVSR studies of the published table (ledger pattern), deduplicated by key; 22 non-decoders excluded by hand (human perception and cochlear-implant studies, trackers and segmenters, corpora or visual-only benchmarks without an AVSR decoder, reviews); dated by first public month (arXiv id month; ISCA ids by year, Interspeech 2022-2023 as concurrent; Sensors and MDPI papers by publication month): 134 prior (before 2022-09), 40 [concurrent] (2022-09 to 2023-09), 152 [later], target excluded. Deep-era subset (2015 or later) of the prior studies: 69.",
+ "usual_approach_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "design": "clean video at test (acoustic noise only, if any)",
+  "n": 127,
+  "tier": "pattern match",
+  "population_unique": 134
+ },
+ "state_of_the_art_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "pid": "arxiv-2412.17129",
+  "year": 2025,
+  "metric": "effective SNR gain against audio-only WER at 0 dB, pink noise, no visual corruption (Sec. IV-A); systems trained on different data",
+  "value": 6.1,
+  "unit": "dB (AVEC, LRS2; 4.4 dB on LRS3)",
+  "timing": "later",
+  "comparison": "AV-RelScore 4.0 dB (LRS2), 2.3 dB (LRS3)"
+ },
+ "inclusion_rule_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Same 349-study AVSR population, classified by the evaluation protocol its full text names: acoustic noise at stated SNRs, degraded video at test (blur, pixel noise, compression, adversarial perturbation, missing frames, occlusion), lip occlusion at test, and a variability estimate (seeds, repeated runs, confidence intervals). Boundary: mentions without a test do not count after hand check; state at the target's time from studies first public before 2022-09.",
+ "known_item_recall_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
+  "seeds_in_wiki": 10,
+  "found": 10,
+  "recall": 1.0,
+  "seeds": "AVSR works cited by the target: arxiv-1809.02108, arxiv-1802.06424, arxiv-2102.06657, arxiv-2207.06020, cvf-xu20-msr, arxiv-1810.00108, arxiv-2001.01656, arxiv-1911.04890, arxiv-1501.05396, doi-10.1109-tcyb.2013.2250954"
+ }
 }
