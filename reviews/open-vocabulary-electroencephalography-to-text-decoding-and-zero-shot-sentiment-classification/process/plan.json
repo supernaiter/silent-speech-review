@@ -1,0 +1,48 @@
+{
+ "target": "arxiv-2112.02690",
+ "first_public": "2021-12",
+ "window": "prior = first public before 2021-06; [concurrent] 2021-06 to 2022-06 (target first public 2021-12, arXiv); [later] after 2022-06",
+ "setting": "One population for all audited slots: brain-signal language decoders, any recording modality; novelty is checked across all brain signals and, for M06, by a whole-wiki full-text scan for pretrained language models near brain-signal terms.",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "ZuCo natural-reading protocol (Hollenstein et al. 2018, 2020); silent reading at the participant own pace.",
+  "M02": "Sentence text as the training target; external Stanford Sentiment Treebank text labels for the classifier.",
+  "M03": "Pooled training across 30 ZuCo subjects and reading tasks, no subject-specific layers; table only.",
+  "M04": "Silent natural reading of sentences on screen (perception), ZuCo.",
+  "M05": "ZuCo EEG band features (105 per band, 8 bands) segmented by eye-tracking fixations.",
+  "M07": "No external language model or lexicon; output is the BART token vocabulary.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "ZuCo sentences and SR sentiment labels.",
+  "M13": "Offline analysis of an existing dataset."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "pretrained-language-model-brain-text-decoder",
+   "inclusion_rule": "Brain-signal studies (scalp EEG, MEG, fMRI, fNIRS, ECoG, sEEG, intracortical) whose ledger text names language or text decoding. Included: a decoder whose output is multi-word language (closed-set sentence, phrase or passage identity, or a phone, character, word or token sequence), whether the language was read, heard, produced, attempted or imagined. Excluded: isolated-unit decoders (phonemes, vowels, characters, single words or commands), acoustic reconstruction, selection-based spelling (P300, SSVEP, cursor), attention or perception studies without a language decoder, reviews, datasets, non-brain signals. Versions and further reports of one study merged. Design compared: the decoding search (closed-set classification, phone models with Viterbi search, CTC, attention encoder-decoder trained from scratch, a pretrained language model steered or fine-tuned on brain features). prior = first public before 2021-06; [concurrent] 2021-06 to 2022-06 (target first public 2021-12, arXiv); [later] after 2022-06.",
+   "pattern": "(?s)^(?=.*\\b(fmri|bold|meg|scalp_eeg|eeg|fnirs|ecog|seeg|intracortical|utah array|microelectrode array|magnetoencephalograph\\w*|electroencephalograph\\w*|electrocorticograph\\w*|stereo-?eeg|intracranial|brain|cortical|cortex|neuroprosthe\\w*)\\b)(?=.*(semantic_or_intent_decoding|spelling_text_entry|\\bto text\\b|machine translation|brain-to-text|eeg-to-text|meg-to-text|fmri-to-text|brain2text|language decod\\w*|text decod\\w*|decod\\w* (of )?(continuous |natural |perceived |the |spoken |attempted |imagined |read )?(language|text|sentences?|phrases?|word sequences?|stories|story|narratives?|semantics?|meaning)|(sentence|phrase|word sequence|text)[- ](level )?(decod\\w*|classif\\w*|recogni\\w*|generation|output)|output_types=text|output_kind=[^|]*text|language reconstruction|reconstruct\\w* (continuous |perceived )?(language|text|sentences)|open-vocabulary|text generation|speech recogni\\w*|word error rate|\\bWER\\b))",
+   "metric": "BLEU-1 and N-way retrieval without teacher forcing (higher is better)"
+  },
+  {
+   "slot": "M08",
+   "topic": "brain-text-output-vocabulary",
+   "inclusion_rule": "Brain-signal studies (scalp EEG, MEG, fMRI, fNIRS, ECoG, sEEG, intracortical) whose ledger text names language or text decoding. Included: a decoder whose output is multi-word language (closed-set sentence, phrase or passage identity, or a phone, character, word or token sequence), whether the language was read, heard, produced, attempted or imagined. Excluded: isolated-unit decoders (phonemes, vowels, characters, single words or commands), acoustic reconstruction, selection-based spelling (P300, SSVEP, cursor), attention or perception studies without a language decoder, reviews, datasets, non-brain signals. Versions and further reports of one study merged. Design compared: the output set the decoder emits (closed utterance set, phones, words from a training lexicon, characters, pretrained-LM subword tokens) and whether it can emit words absent from training. prior = first public before 2021-06; [concurrent] 2021-06 to 2022-06 (target first public 2021-12, arXiv); [later] after 2022-06.",
+   "pattern": "(?s)^(?=.*\\b(fmri|bold|meg|scalp_eeg|eeg|fnirs|ecog|seeg|intracortical|utah array|microelectrode array|magnetoencephalograph\\w*|electroencephalograph\\w*|electrocorticograph\\w*|stereo-?eeg|intracranial|brain|cortical|cortex|neuroprosthe\\w*)\\b)(?=.*(semantic_or_intent_decoding|spelling_text_entry|\\bto text\\b|machine translation|brain-to-text|eeg-to-text|meg-to-text|fmri-to-text|brain2text|language decod\\w*|text decod\\w*|decod\\w* (of )?(continuous |natural |perceived |the |spoken |attempted |imagined |read )?(language|text|sentences?|phrases?|word sequences?|stories|story|narratives?|semantics?|meaning)|(sentence|phrase|word sequence|text)[- ](level )?(decod\\w*|classif\\w*|recogni\\w*|generation|output)|output_types=text|output_kind=[^|]*text|language reconstruction|reconstruct\\w* (continuous |perceived )?(language|text|sentences)|open-vocabulary|text generation|speech recogni\\w*|word error rate|\\bWER\\b))",
+   "metric": "output set size; error rate on words or sentences absent from training"
+  },
+  {
+   "slot": "M12",
+   "topic": "brain-text-generation-test-controls",
+   "inclusion_rule": "Brain-signal studies (scalp EEG, MEG, fMRI, fNIRS, ECoG, sEEG, intracortical) whose ledger text names language or text decoding. Included: a decoder whose output is multi-word language (closed-set sentence, phrase or passage identity, or a phone, character, word or token sequence), whether the language was read, heard, produced, attempted or imagined. Excluded: isolated-unit decoders (phonemes, vowels, characters, single words or commands), acoustic reconstruction, selection-based spelling (P300, SSVEP, cursor), attention or perception studies without a language decoder, reviews, datasets, non-brain signals. Versions and further reports of one study merged. Design compared: how test outputs are produced and controlled (free-running versus teacher-forced generation, noise-input or shuffled-input control, chance level, sentence-disjoint test, repetition across seeds). prior = first public before 2021-06; [concurrent] 2021-06 to 2022-06 (target first public 2021-12, arXiv); [later] after 2022-06.",
+   "pattern": "(?s)^(?=.*\\b(fmri|bold|meg|scalp_eeg|eeg|fnirs|ecog|seeg|intracortical|utah array|microelectrode array|magnetoencephalograph\\w*|electroencephalograph\\w*|electrocorticograph\\w*|stereo-?eeg|intracranial|brain|cortical|cortex|neuroprosthe\\w*)\\b)(?=.*(semantic_or_intent_decoding|spelling_text_entry|\\bto text\\b|machine translation|brain-to-text|eeg-to-text|meg-to-text|fmri-to-text|brain2text|language decod\\w*|text decod\\w*|decod\\w* (of )?(continuous |natural |perceived |the |spoken |attempted |imagined |read )?(language|text|sentences?|phrases?|word sequences?|stories|story|narratives?|semantics?|meaning)|(sentence|phrase|word sequence|text)[- ](level )?(decod\\w*|classif\\w*|recogni\\w*|generation|output)|output_types=text|output_kind=[^|]*text|language reconstruction|reconstruct\\w* (continuous |perceived )?(language|text|sentences)|open-vocabulary|text generation|speech recogni\\w*|word error rate|\\bWER\\b))",
+   "metric": "difference between real-signal and noise-input scores without teacher forcing"
+  }
+ ]
+}
