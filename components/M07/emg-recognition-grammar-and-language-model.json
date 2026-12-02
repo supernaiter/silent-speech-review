@@ -1063,6 +1063,55 @@
    "loc": "Sec. 6",
    "quote": "the 7-session and 15-session SI systems achieve WERs of 67.1% and 62.3%, respectively, which are improved by using unsupervised MLLR to 61.1% resp. 56.3%.",
    "used_by": "session-independent-emg-based-speech-recognition"
+  },
+  {
+   "pid": "isca-wrench00_icslp",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "phone bigram was trained using all 460 sentences",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-walliczek06_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "he trained and recognized eighteen vowels and twenty-three consonant phonemes",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "role": "target",
+   "loc": "Sec. 2.3",
+   "quote": "we restricted the decoding vocabulary to the words appearing in the test set",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "role": "target",
+   "loc": "Sec. 2.3",
+   "quote": "Note that the training vocabulary contains 415 words, 35 of which also exist in the decoding vocabulary.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "For vocal EMG recordings, our method improves the state-of-the-art from 23.3% to 3.7% WER.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "28.8% to 12.2% in the Gaddy (2020) benchmark dataset for silent speech on an open vocabulary.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "MONA LISA 5.7% 2.6% 3.7% 12.2%",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
   }
  ],
  "known_item_recall": {
@@ -1083,7 +1132,8 @@
  },
  "used_by": [
   "development-of-semg-sensors-and-algorithms-for-silent-speech-recognition",
-  "session-independent-emg-based-speech-recognition"
+  "session-independent-emg-based-speech-recognition",
+  "towards-continuous-speech-recognition-using-surface-electromyography"
  ],
  "tally": {
   "slot_filled_unique": 119,
@@ -1108,7 +1158,9 @@
    "isca-deng14b_interspeech",
    "doi-10.1016-j.specom.2009.12.002",
    "doi-10.5220-0002814100220031",
-   "isca-jou06_interspeech"
+   "isca-jou06_interspeech",
+   "isca-walliczek06_interspeech",
+   "isca-wrench00_icslp"
   ],
   "unread": 79,
   "confirmed_unique": 0,
@@ -1278,5 +1330,111 @@
    "metric": "silent EMG, one speaker, Gaddy benchmark, LLM rescoring",
    "timing": "later"
   }
- }
+ },
+ "filtered_population_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "cutoff": "prior = first public before 2006-03 (target 2006-09, Interspeech 2006, Pittsburgh, 17-21 September 2006); [concurrent] = 2006-03 to 2007-03; [later] = after 2007-03",
+  "setting": "One setting across slots: speech recognizers from non-acoustic speech-production signals measured on the speaker. Usual approach, behind and the 13-components counts use its surface-EMG subset (the task of the target); novelty is checked against every signal in the setting, lip-video-only recognizers excluded as in the published tables. Same-group papers count as separate prior designs; versions of one study are merged.",
+  "prior_unique": 7,
+  "members": [
+   {
+    "id": "dtic-ada410037",
+    "first_public": "2001-10",
+    "source": "ledger, read (target reference [3], journal version 2002)",
+    "decoding_vocabulary": "10 digits, no LM"
+   },
+   {
+    "id": "ntrs-20030018896",
+    "first_public": "2003-07",
+    "source": "outside the wiki, NTRS copy read for the published M03 table (target reference via Jorgensen line)",
+    "decoding_vocabulary": "6 words, no LM"
+   },
+   {
+    "id": "isca-manabe03_eurospeech",
+    "first_public": "2003-09",
+    "source": "ledger, read (target reference [5], HFCS version)",
+    "decoding_vocabulary": "5 vowels, no LM"
+   },
+   {
+    "id": "manabe-zhang-2004-embs",
+    "first_public": "2004-09",
+    "source": "outside the wiki; cited by Maier-Hein 2005",
+    "decoding_vocabulary": "10 Japanese digits, no LM"
+   },
+   {
+    "id": "jorgensen-binsted-2005-hicss",
+    "first_public": "2005-01",
+    "source": "outside the wiki; cited by Maier-Hein 2005 and Walliczek 2006",
+    "decoding_vocabulary": "6 words plus 10 digits; 41 isolated phonemes, no LM"
+   },
+   {
+    "id": "doi-10.1109-asru.2005.1566521",
+    "first_public": "2005-11",
+    "source": "ledger, read (same group; target reference [6])",
+    "decoding_vocabulary": "10 digits, no LM"
+   },
+   {
+    "id": "ntrs-20050242013",
+    "first_public": "2005-11",
+    "source": "outside the wiki, NTRS copy read for the published M03 table (target reference [4], HICSS 2006 version)",
+    "decoding_vocabulary": "15 words, no LM"
+   }
+  ],
+  "counts": {
+   "closed set of 5 to 16 words or up to 41 isolated phonemes, no LM": 7,
+   "n-gram LM": 0,
+   "WER-scored": 0
+  },
+  "largest_prior_vocabulary": "16 words; 41 isolated phonemes",
+  "setting_prior_lm": {
+   "isca-wrench00_icslp": "phone bigram (articulatory phone recognition)"
+  },
+  "concurrent": {
+   "doi-10.1109-icassp.2006.1660093": "same group, same one-speaker one-session data; articulatory-feature classifiers on forced-aligned speech labels with EMG delayed 0.02-0.12 s; target reference [7]",
+   "isca-walliczek06_interspeech": "same group; word, syllable and phone units on non-audible EMG of isolated expressions; target reference [8]"
+  },
+  "later_same_design": "the five later WER-scored sEMG decoders up to 2010-01 in the published population (6 with the target) keep a test-word list of 101 or 108 words with an n-gram LM"
+ },
+ "usual_approach_at_target_time_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "design": "closed set of 5 to 16 words or up to 41 isolated phonemes, no language model, accuracy scored",
+  "n": 7,
+  "tier": "confirmed (read: 3 here, 2 for the published tables; 2 known through citations), unique studies",
+  "population_unique": 7,
+  "pids": [
+   "dtic-ada410037",
+   "ntrs-20030018896",
+   "isca-manabe03_eurospeech",
+   "manabe-zhang-2004-embs",
+   "jorgensen-binsted-2005-hicss",
+   "doi-10.1109-asru.2005.1566521",
+   "ntrs-20050242013"
+  ]
+ },
+ "state_of_the_art_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "pid": "arxiv-2403.05583",
+  "year": 2024,
+  "metric": "silent-EMG WER on the Gaddy 2020 benchmark, one speaker, open vocabulary, LLM rescoring (vocal EMG 3.7)",
+  "value": 12.2,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "candidate_decisions_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "dtic-ada410037": "prior member: 10 digits, no LM",
+  "ntrs-20030018896": "prior member: 6 words, no LM",
+  "isca-manabe03_eurospeech": "prior member: 5 vowels, no LM",
+  "manabe-zhang-2004-embs": "prior member: 10 Japanese digits, no LM",
+  "jorgensen-binsted-2005-hicss": "prior member: 6 words plus 10 digits; 41 isolated phonemes, no LM",
+  "doi-10.1109-asru.2005.1566521": "prior member: 10 digits, no LM",
+  "ntrs-20050242013": "prior member: 15 words, no LM",
+  "doi-10.1109-icassp.2006.1660093": "concurrent: same group, same one-speaker one-session data; articulatory-feature classifiers on forced-aligned speech labels with EMG delayed 0.02-0.12 s; target reference [7]",
+  "isca-walliczek06_interspeech": "concurrent: same group; word, syllable and phone units on non-audible EMG of isolated expressions; target reference [8]",
+  "nakajima-2003-nam": "excluded: acoustic NAM microphone (target reference [1])",
+  "isca-whispery05": "excluded: throat-microphone whisper, acoustic (target reference [2])",
+  "pmc-25146-brainwave": "outside the sEMG subset: EEG word recognition (1997), whole-word, in the cross-signal check",
+  "isca-wrench00_icslp": "outside the sEMG subset: EMA/EPG/laryngograph phone recognition (2000), cross-signal precedent",
+  "doi-10.1109-icassp.2007.366934": "later (2007-04)",
+  "isca-wand07_interspeech": "later (2007-08)",
+  "isca-jou06_interspeech": "target",
+  "arxiv-2403.05583": "later (2024-03), state of the art"
+ },
+ "verdict_towards-continuous-speech-recognition-using-surface-electromyography": "standard: first n-gram-decoded sEMG system in the population (0 of 7 priors), shown once; the decoding list is the test-sentence words"
 }

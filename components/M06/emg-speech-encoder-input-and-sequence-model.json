@@ -1348,6 +1348,55 @@
    "loc": "Table 2",
    "quote": "6.37 (2.34)",
    "by": "emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals"
+  },
+  {
+   "pid": "dtic-ada410037",
+   "role": "prior",
+   "loc": "Sec. II",
+   "quote": "the first two autoregressive coefficients, and the integrated absolute value",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-manabe03_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "Measured EMG was changed into RMS (Root Mean Square) values.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "Delta coefﬁcients serve as the ﬁrst 17 coefﬁcients of oij. The 18th coefﬁcient consists of the mean of the time domain values in the given observation window.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "role": "target",
+   "loc": "Sec. 5",
+   "quote": "The WER of the plain spectral-feature system is 86.8% and the WER of the best EMG-feature system drops to 32.0%.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "For vocal EMG recordings, our method improves the state-of-the-art from 23.3% to 3.7% WER.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "28.8% to 12.2% in the Gaddy (2020) benchmark dataset for silent speech on an open vocabulary.",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "MONA LISA 5.7% 2.6% 3.7% 12.2%",
+   "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
   }
  ],
  "known_item_recall": {
@@ -1386,7 +1435,12 @@
   },
   "read": 3,
   "read_prior": [
-   "doi-10.1109-taslp-2017-2738568"
+   "doi-10.1109-taslp-2017-2738568",
+   "arxiv-2411.02591",
+   "doi-10.1109-asru.2005.1566521",
+   "dtic-ada410037",
+   "isca-manabe03_eurospeech",
+   "isca-toth09_interspeech"
   ],
   "unread": 104,
   "confirmed_unique": 0,
@@ -1395,7 +1449,8 @@
  "used_by": [
   "an-improved-model-for-voicing-silent-speech",
   "emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals",
-  "non-invasive-electromyographic-speech-neuroprosthesis-a-geometric-perspective"
+  "non-invasive-electromyographic-speech-neuroprosthesis-a-geometric-perspective",
+  "towards-continuous-speech-recognition-using-surface-electromyography"
  ],
  "known_item_recall_geometric": {
   "seeds_in_wiki": 2,
@@ -1495,5 +1550,106 @@
   "value": 11.89,
   "unit": "%",
   "timing": "later"
- }
+ },
+ "filtered_population_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "cutoff": "prior = first public before 2006-03 (target 2006-09, Interspeech 2006, Pittsburgh, 17-21 September 2006); [concurrent] = 2006-03 to 2007-03; [later] = after 2007-03",
+  "setting": "One setting across slots: speech recognizers from non-acoustic speech-production signals measured on the speaker. Usual approach, behind and the 13-components counts use its surface-EMG subset (the task of the target); novelty is checked against every signal in the setting, lip-video-only recognizers excluded as in the published tables. Same-group papers count as separate prior designs; versions of one study are merged.",
+  "prior_unique": 7,
+  "members": [
+   {
+    "id": "dtic-ada410037",
+    "first_public": "2001-10",
+    "source": "ledger, read (target reference [3], journal version 2002)",
+    "input_features": "time-domain (two AR coefficients and integrated absolute value)"
+   },
+   {
+    "id": "ntrs-20030018896",
+    "first_public": "2003-07",
+    "source": "outside the wiki, NTRS copy read for the published M03 table (target reference via Jorgensen line)",
+    "input_features": "unresolved"
+   },
+   {
+    "id": "isca-manabe03_eurospeech",
+    "first_public": "2003-09",
+    "source": "ledger, read (target reference [5], HFCS version)",
+    "input_features": "time-domain (RMS)"
+   },
+   {
+    "id": "manabe-zhang-2004-embs",
+    "first_public": "2004-09",
+    "source": "outside the wiki; cited by Maier-Hein 2005",
+    "input_features": "unresolved"
+   },
+   {
+    "id": "jorgensen-binsted-2005-hicss",
+    "first_public": "2005-01",
+    "source": "outside the wiki; cited by Maier-Hein 2005 and Walliczek 2006",
+    "input_features": "unresolved"
+   },
+   {
+    "id": "doi-10.1109-asru.2005.1566521",
+    "first_public": "2005-11",
+    "source": "ledger, read (same group; target reference [6])",
+    "input_features": "delta STFT coefficients plus time-domain mean"
+   },
+   {
+    "id": "ntrs-20050242013",
+    "first_public": "2005-11",
+    "source": "outside the wiki, NTRS copy read for the published M03 table (target reference [4], HICSS 2006 version)",
+    "input_features": "unresolved"
+   }
+  ],
+  "counts": {
+   "time-domain features": 2,
+   "spectral plus time-domain mean": 1,
+   "unresolved": 4
+  },
+  "design_compared": "E4: double-averaged low-pass mean and power, rectified high-frequency mean and power, high-frequency zero-crossing rate, stacked over +-5 frames, LDA to 32 dimensions",
+  "design_prior_count": 0,
+  "concurrent": {
+   "doi-10.1109-icassp.2006.1660093": "same group, same one-speaker one-session data; articulatory-feature classifiers on forced-aligned speech labels with EMG delayed 0.02-0.12 s; target reference [7]",
+   "isca-walliczek06_interspeech": "same group; word, syllable and phone units on non-audible EMG of isolated expressions; target reference [8]"
+  },
+  "note": "time-domain features in 2 of 3 read priors (Chan 2001: AR coefficients and integrated absolute value; Manabe 2003: RMS); the group used delta STFT plus time-domain mean (Maier-Hein 2005); no prior stacks a +-5-frame context"
+ },
+ "usual_approach_at_target_time_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "design": "hand-crafted per-frame features, time-domain in 2 of 3 resolved priors; the group: delta STFT plus time-domain mean",
+  "n": 2,
+  "tier": "confirmed (read), unique studies",
+  "population_unique": 7,
+  "resolved": 3,
+  "pids": [
+   "dtic-ada410037",
+   "isca-manabe03_eurospeech",
+   "doi-10.1109-asru.2005.1566521"
+  ]
+ },
+ "state_of_the_art_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "pid": "arxiv-2403.05583",
+  "year": 2024,
+  "metric": "WER on the Gaddy 2020 benchmark test set, one speaker, open vocabulary, ensemble of 10 neural EMG models with LLM rescoring (LISA); vocal EMG 3.7, silent EMG 12.2, audio 2.6",
+  "value": 3.7,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "candidate_decisions_towards-continuous-speech-recognition-using-surface-electromyography": {
+  "dtic-ada410037": "prior member: time-domain (two AR coefficients and integrated absolute value)",
+  "ntrs-20030018896": "prior member: unresolved",
+  "isca-manabe03_eurospeech": "prior member: time-domain (RMS)",
+  "manabe-zhang-2004-embs": "prior member: unresolved",
+  "jorgensen-binsted-2005-hicss": "prior member: unresolved",
+  "doi-10.1109-asru.2005.1566521": "prior member: delta STFT coefficients plus time-domain mean",
+  "ntrs-20050242013": "prior member: unresolved",
+  "doi-10.1109-icassp.2006.1660093": "concurrent: same group, same one-speaker one-session data; articulatory-feature classifiers on forced-aligned speech labels with EMG delayed 0.02-0.12 s; target reference [7]",
+  "isca-walliczek06_interspeech": "concurrent: same group; word, syllable and phone units on non-audible EMG of isolated expressions; target reference [8]",
+  "nakajima-2003-nam": "excluded: acoustic NAM microphone (target reference [1])",
+  "isca-whispery05": "excluded: throat-microphone whisper, acoustic (target reference [2])",
+  "pmc-25146-brainwave": "outside the sEMG subset: EEG word recognition (1997), whole-word, in the cross-signal check",
+  "isca-wrench00_icslp": "outside the sEMG subset: EMA/EPG/laryngograph phone recognition (2000), cross-signal precedent",
+  "doi-10.1109-icassp.2007.366934": "later (2007-04)",
+  "isca-wand07_interspeech": "later (2007-08)",
+  "isca-jou06_interspeech": "target",
+  "arxiv-2403.05583": "later (2024-03), state of the art"
+ },
+ "verdict_towards-continuous-speech-recognition-using-surface-electromyography": "standard: a new hand-crafted feature set, shown once on one speaker and one session, with delay and feature chosen on the test set"
 }

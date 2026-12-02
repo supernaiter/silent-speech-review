@@ -50,6 +50,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: EEG decoding studies that report accuracy on subjects whose data were not used to train the decoder (leave-one-subject-out, a fixed set of held-out subjects, or subject-independent cross-validation). Boundary: within-subject cross-validation only, fine-tuning on the test subject's labeled trials before scoring (counted, but recorded as calibrated transfer), and reviews are excluded; versions of one study count once.
 - Used in: [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../../reviews/cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/), [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../../reviews/do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/), [MultiDiffNet: A Multi-Objective Diffusion Framework for Generalizable Brain Decoding](../../reviews/multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding/), [Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration](../../reviews/subject-independent-imagined-speech-detection-via-cross-subject-generalization-and-calibration/)
 
+## emg-decoder-speaker-and-session-count
+
+- Table: [`emg-decoder-speaker-and-session-count.csv`](emg-decoder-speaker-and-session-count.csv) (6960 slot-filled, 126 pattern match, usual design in 80, 5 read in full)
+- Inclusion rule: Surface-EMG speech decoders (recognition or synthesis), classified by how many speakers are tested and whether a re-attached recording session is held out. Boundary: reviews, non-decoders and acoustic-microphone studies excluded; versions of one study count once; pattern-match counts over the ledger population are upper bounds (a paper can name several counts); the verdict uses the dated sEMG population before 2006-03, classified by reading.
+- Used in: [Towards Continuous Speech Recognition Using Surface Electromyography](../../reviews/towards-continuous-speech-recognition-using-surface-electromyography/)
+
 ## emg-text-unseen-sentence-test
 
 - Table: [`emg-text-unseen-sentence-test.csv`](emg-text-unseen-sentence-test.csv) (6960 slot-filled, 64 pattern match, usual design in 13, 3 read in full)

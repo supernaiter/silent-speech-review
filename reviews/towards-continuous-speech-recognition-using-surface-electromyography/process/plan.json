@@ -1,0 +1,87 @@
+{
+ "target": "isca-jou06_interspeech",
+ "first_public": "2006-09",
+ "setting": "speech recognizers from non-acoustic speech-production signals; usual approach and behind on the surface-EMG subset (7 priors before 2006-03); novelty against all signals",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "audible read speech, group corpus"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "forced-aligned audio labels with EMG delay, Jou et al. ICASSP 2006 [concurrent], same data"
+  },
+  "M03": {
+   "class": "inherited",
+   "lineage": "speaker-dependent, one session"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "audible speech"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "Maier-Hein et al. 2005 electrode set"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "articulatory-recognizer-unit-and-context-modeling",
+     "reuse": "components/M06/articulatory-recognizer-unit-and-context-modeling.json",
+     "inclusion_rule": "recognizers from non-acoustic production signals classified by acoustic-model unit",
+     "metric": "WER"
+    },
+    {
+     "topic": "emg-speech-encoder-input-and-sequence-model",
+     "reuse": "components/M06/emg-speech-encoder-input-and-sequence-model.json",
+     "inclusion_rule": "sEMG speech decoders classified by input representation",
+     "metric": "WER"
+    }
+   ]
+  },
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "emg-recognition-grammar-and-language-model",
+     "reuse": "components/M07/emg-recognition-grammar-and-language-model.json",
+     "inclusion_rule": "sEMG decoders classified by use-time linguistic constraint",
+     "metric": "WER"
+    }
+   ]
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "word output"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "none, offline"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "none, offline"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "read prompts"
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "emg-decoder-speaker-and-session-count",
+     "reuse": null,
+     "inclusion_rule": "sEMG speech decoders classified by number of speakers tested and held-out sessions",
+     "pattern": "(?si)(surface_emg|electromyogra)",
+     "metric": "speakers tested"
+    }
+   ]
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "wired, offline"
+  }
+ }
+}

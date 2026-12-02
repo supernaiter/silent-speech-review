@@ -31,7 +31,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`articulatory-recognizer-unit-and-context-modeling.csv`](articulatory-recognizer-unit-and-context-modeling.csv) (7345 slot-filled, 118 pattern match, usual design in 10, 6 read in full)
 - Inclusion rule: Recognizers of phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (surface EMG, ultrasound, EMA/PMA, EPG, radar, neural recordings), classified by acoustic-model unit design: context-independent phone or word units; context-dependent phone units (triphones, decision-tree clustered); phonetic or articulatory feature (PF/AF) detectors combined with phone models as parallel streams; and data-driven bundling of interdependent PFs into clustered feature models. Boundary: acoustic-input recognizers (the acoustic-ASR AF lineage the target cites), lip-video-only recognizers, AF prediction with no word or phone recognizer, perception studies and reviews are excluded; versions count once. Dated population reused from the published M06/articulatory-signal-speech-recognizer table (12 prior unique studies before 2009-06).
-- Used in: [Modeling Coarticulation in EMG-based Continuous Speech Recognition](../../reviews/modeling-coarticulation-in-emg-based-continuous-speech-recognition/)
+- Used in: [Modeling Coarticulation in EMG-based Continuous Speech Recognition](../../reviews/modeling-coarticulation-in-emg-based-continuous-speech-recognition/), [Towards Continuous Speech Recognition Using Surface Electromyography](../../reviews/towards-continuous-speech-recognition-using-surface-electromyography/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -192,7 +192,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`emg-speech-encoder-input-and-sequence-model.csv`](emg-speech-encoder-input-and-sequence-model.csv) (7345 slot-filled, 83 pattern match, usual design in 18, 3 read in full)
 - Inclusion rule: Surface-EMG speech decoders (synthesis or recognition) classified by input representation (hand-crafted time-domain features vs learned convolution over minimally filtered EMG) and sequence model (feed-forward, recurrent, Transformer or Conformer). Boundary: EMG used only as an auxiliary channel to audio, gesture or non-speech EMG, and reviews are excluded; versions counted once.
-- Used in: [An Improved Model for Voicing Silent Speech](../../reviews/an-improved-model-for-voicing-silent-speech/), [EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals](../../reviews/emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals/), [Non-invasive electromyographic speech neuroprosthesis: a geometric perspective](../../reviews/non-invasive-electromyographic-speech-neuroprosthesis-a-geometric-perspective/)
+- Used in: [An Improved Model for Voicing Silent Speech](../../reviews/an-improved-model-for-voicing-silent-speech/), [EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals](../../reviews/emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals/), [Non-invasive electromyographic speech neuroprosthesis: a geometric perspective](../../reviews/non-invasive-electromyographic-speech-neuroprosthesis-a-geometric-perspective/), [Towards Continuous Speech Recognition Using Surface Electromyography](../../reviews/towards-continuous-speech-recognition-using-surface-electromyography/)
 
 ## emg-to-speech-intermediate-target
 
