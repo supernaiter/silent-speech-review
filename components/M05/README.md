@@ -117,7 +117,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`intracranial-speech-recording-site.csv`](intracranial-speech-recording-site.csv) (7329 slot-filled, 618 pattern match, usual design in 16, 9 read in full)
 - Inclusion rule: Setting above, first public before 2018-06 for the usual approach; design of interest: the cortical site and electrode type that the speech decoder reads: penetrating microelectrodes in dorsal (arm/hand, hand-knob) motor cortex versus ventral sensorimotor or premotor cortex, temporal or medial-frontal sites, or surface grids. Boundary: full-text site patterns count mentions (reference list removed); a dorsal grid electrode excluded from analysis does not count as a dorsal recording; surface microwire grids are not penetrating.
-- Used in: [Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis](../../reviews/neural-ensemble-dynamics-in-dorsal-motor-cortex-during-speech-in-people-with-paralysis/)
+- Used in: [Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis](../../reviews/neural-ensemble-dynamics-in-dorsal-motor-cortex-during-speech-in-people-with-paralysis/), [Structured neuronal encoding and decoding of human speech features](../../reviews/structured-neuronal-encoding-and-decoding-of-human-speech-features/)
 
 ## multi-view-camera-input
 

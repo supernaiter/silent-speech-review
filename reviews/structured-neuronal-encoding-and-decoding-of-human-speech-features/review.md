@@ -4,33 +4,33 @@ Ariel Tankus, Itzhak Fried, Shy Shoham. Nature Communications 3:1015, 2012. [doi
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05: depth-microwire single units in superior temporal gyrus and rostral anterior cingulate / medial orbitofrontal cortex) and uses a sparse linear decoder (M06); both are standard: the site has no precedent among the 5 prior intracranial speech decoders but is decoded once, pooled, and the decoder is in the fitted family 3 of the 5 used (Appendix). Its evaluation (M12) is behind: all 5 prior decoders scored activity recorded simultaneously in one participant (Appendix), whereas the 93% five-vowel accuracy pools 606 units over 11 patients, a population no patient carries. The strongest confound is a pre-beep baseline bin among the decoder inputs in a blocked design (§ Methods), with no baseline-only control. The tongue-height structure claim rests on an ordering selected for band-diagonality with no null, and Brumberg et al. had already tied intracortical phoneme classification to tongue height [[2]](#ref-2). The tuning results stand; the BMI claim for paralysed people (Abstract) rests on overt vowels from patients who speak.
+The paper [[1]](#ref-1) changes the sensor (M05: depth-microwire single units in STG and rostral anterior cingulate / medial orbitofrontal cortex) and uses a sparse linear decoder (M06); both are standard: the site has no precedent among the 5 prior intracranial speech decoders but is decoded once, pooled, and the decoder is in the fitted family 3 of the 5 used (Appendix). Its evaluation (M12) is behind: all 5 prior decoders scored each participant's simultaneously recorded activity (Appendix), whereas the 93% five-vowel accuracy pools 606 units over 11 patients, a population no patient carries. The strongest confound is a pre-beep baseline bin among the inputs in a blocked design (§ Methods), with no baseline-only control. The tongue-height structure claim rests on an ordering selected for band-diagonality with no null; the authors themselves cite Brumberg et al.'s tongue-height effect on per-phoneme accuracy (§ Discussion) [[2]](#ref-2). The tuning results stand; the BMI application the authors propose (Abstract: "could be applied") rests on overt vowels from patients who speak.
 
 ## Against the field, component by component
 
 ### M05 Sensors: recording site and electrode type
 
-**Usual approach:** Before 2012-02, 3 of the 5 intracranial speech decoders read surface grids [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5) and 2 read sorted units from one Neurotrophic Electrode in the left ventral precentral gyrus of one locked-in participant [[6]](#ref-6), [[2]](#ref-2) (pattern match, Appendix). The paper reads microwires on 8–12 depth electrodes per patient, none in primary or premotor cortex (§ Methods).
+**Usual approach:** Before 2012-02, 3 of the 5 intracranial speech decoders read surface grids [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5) and 2 read sorted units from one Neurotrophic Electrode in left ventral precentral gyrus of one locked-in participant [[6]](#ref-6), [[2]](#ref-2) (pattern match, Appendix).
 
-**State of the art:** Khanna et al. (2024) [later] decode the primary cardinal vowels of planned words from Neuropixels single neurons in left prefrontal cortex at ROC-AUC 0.79, using 272 neurons pooled across five participants (phoneme chance AUC 0.48) [[7]](#ref-7). Metric and task differ, so the vowel results cannot be ranked [[7]](#ref-7).
+**State of the art:** Khanna et al. (2024) [later] decode primary cardinal vowels of planned words from Neuropixels single neurons in left prefrontal cortex at ROC-AUC 0.79, using 272 neurons pooled across five participants (phoneme chance AUC 0.48) [[7]](#ref-7). Metric and task differ, so the two cannot be ranked [[7]](#ref-7).
 
-Temporal sites were not new [[3]](#ref-3), [[8]](#ref-8); sorted medial-frontal and temporal units as decoder input were (0 of 5 priors, Appendix). Only 49 of 606 analysed units (8%) were speech-related, and the auditory exclusion kept 32 of 64 STG units (§ Methods). Standard: site and pooling are confounded (Appendix).
+Temporal sites were not new [[3]](#ref-3), [[8]](#ref-8); sorted medial-frontal and temporal units as input were (0 of 5 priors, Appendix). Only 49 of 606 analysed units (8%) were speech-related (§ Results), and the auditory exclusion kept 32 of 64 STG units (§ Methods). Standard: site and pooling are confounded (§ Methods).
 
 ### M06 Decoder: sparse linear classifier
 
 **Usual approach:** A fitted decoder in 3 of 5 priors (Appendix): Kalman regression [[6]](#ref-6), classifiers over 38 phonemes [[2]](#ref-2), per-electrode classifiers [[5]](#ref-5). The paper's basis-pursuit-denoising map, trained on all units without selection (§ Methods), is in that family.
 
-**State of the art:** Willett et al. (2023) [later] classify 39 isolated attempted phonemes at 62% with naive Bayes on 1 s of area-6v array activity in one participant [[9]](#ref-9) (chance about 2.6%, inference). Neither the target's 93% over five vowels (chance 20%) nor the 16–21% over 38 phonemes of Brumberg et al. [[2]](#ref-2) can be ranked against it: class count and chance differ.
+**State of the art:** Willett et al. (2023) [later] classify 39 isolated attempted phonemes at 62% with naive Bayes on 1 s of area-6v array activity in one participant [[9]](#ref-9) (chance about 2.6%, inference). The target's 93% over five vowels (chance 20%) is not comparable (§ Results); Brumberg et al. reach 16–21% over 38 phonemes at the same 2.6% chance, from one electrode in a locked-in participant [[2]](#ref-2).
 
-The sparsity is supported only by the authors' [concurrent] paper [[10]](#ref-10), cited for "superior decoding performance and speed relative to neuron-dropping decoders" (§ Methods); no unregularised or speech-unit-only decoder is run on the same folds. Standard.
+Sparsity is supported only by the authors' [concurrent] paper [[10]](#ref-10), cited for "superior decoding performance and speed relative to neuron-dropping decoders" (§ Methods); no unregularised or speech-unit-only decoder is run. Standard.
 
 ### M12 Evaluation: pooled population and error structure
 
-**Usual approach:** Per-participant decoding of simultaneously recorded activity, 5 of 5 priors (Appendix); Pei et al. scored each of eight subjects separately, averaging 40.7% for four vowels in overt words (chance 25%) [[5]](#ref-5). The paper decodes 606 units from 14 sessions in 11 patients without stating how trials were aligned across patients (§ Methods).
+**Usual approach:** Per-participant decoding of simultaneously recorded activity, 5 of 5 priors (Appendix); Pei et al. scored each of eight subjects separately, 40.7% for four overt-word vowels at the best single electrode (chance 25%) [[5]](#ref-5). The paper decodes 606 units from 14 sessions in 11 patients, second-session units counted as new, without stating how trials were aligned (§ Methods).
 
-**State of the art:** Wandelt et al. (2024) [later] decode eight internally spoken words from supramarginal single neurons per participant, online, 79% and 23% in two participants (chance 12.5%) [[11]](#ref-11). Khanna et al. [later] still pool [[7]](#ref-7), but a BMI claim needs per-participant decoding.
+**State of the art:** Wandelt et al. (2024) [later] decode six words and two pseudowords spoken internally from supramarginal single neurons per participant, online, 79% and 23% in two participants (chance 12.5%) [[11]](#ref-11). Khanna et al. [later] still pool [[7]](#ref-7).
 
-Behind; best comparable work: Pei et al. [[5]](#ref-5). The P < 10^-5 comes from a one-sample t-test over n = 6 cross-validation runs, treating overlapping folds as independent (§ Results). The ordering was "selected" on a matrix computed after dropping 20% of units "to increase the amount of confusions" (§ Methods); five vowels on a cycle have 12 distinct orders, so a random match has probability about 8% (inference), and no null is reported. The authors credit Brumberg et al. with the tongue-height effect (§ Discussion) [[2]](#ref-2).
+Behind: 3 of 5 priors have one participant (Guenther and Brumberg share one); best comparable: Pei et al. [[5]](#ref-5), the only prior scoring several participants separately. The P < 10^-5 comes from a one-sample t-test over n = 6 cross-validation runs, treating folds that share training data as independent (§ Results). The ordering was "selected" on a matrix computed after dropping 20% of units "to increase the amount of confusions" (§ Methods); five vowels on a cycle have 12 distinct orders, so a random match has probability about 8% (inference); the reported consistency across subpopulations (§ Results, Fig. 3b) reuses the same units, and no null is reported.
 
 ## The 13 components
 
@@ -38,7 +38,7 @@ Behind; best comparable work: Pei et al. [[5]](#ref-5). The P < 10^-5 comes from
 |---|---|---|---|---|
 | M01 Training-time action | Same overt task | No separate action | – | standard |
 | M02 Training-only supervision | None | None | – | standard |
-| M03 Training and adaptation | One decoder, pooled units | Per participant | – | standard |
+| M03 Training and adaptation | One decoder, pooled units | Decoder per participant | – | standard |
 | M04 Use-time action | Overt vowels, blocked | Overt or attempted | – | standard |
 | M05 Sensors | Depth microwires, STG, rAC/MOF | Surface grid, 3 of 5 (pattern match 3) | [[7]](#ref-7) (2024): AUC 0.79 | standard |
 | M06 Processing and decoding | L1-sparse linear, all units | Fitted decoder, 3 of 5 (pattern match 3) | [[9]](#ref-9) (2023): 62%, 39 phonemes | standard |
@@ -53,28 +53,27 @@ Behind; best comparable work: Pei et al. [[5]](#ref-5). The P < 10^-5 comes from
 ## Where the claims outrun the evidence
 
 - Baseline bin in a blocked design: each syllable was repeated after one oral instruction and a pre-beep bin is an input (§ Methods), so block-wise drift is decodable.
-- Production or hearing: responses are taken 0–200 ms after speech onset, while patients hear their own vowel, and the exclusion used another speaker (§ Methods). The authors concede the difficulty (§ Results), yet read STG tuning as "a hallmark of motor cortical control" (§ Discussion).
-- Weak tuning criterion: a three-parameter cosine fit to five vowel means at R2 > 0.7 (§ Methods) leaves two degrees of freedom (inference).
-- Labels: trials with "ah" for "a" (Fig. 1) are not stated as excluded.
+- Production or hearing: responses are taken 0–200 ms after speech onset, while patients hear their own vowel, and the exclusion used another speaker (§ Methods). The authors concede "the inherent difficulty to distinguish between auditory- and speech-related neuronal activations" (§ Results), yet infer a motor-control role (§ Discussion).
+- Weak tuning criterion: a three-parameter cosine on five vowel means at R2 > 0.7 (§ Methods) leaves two degrees of freedom (inference).
 
 ## What the field needs next
 
-- M12: per-patient decoding with held-out sessions, plus baseline-only and shuffled-block controls.
-- M05: playback of the patient's own vowels, to separate production from auditory feedback in STG.
+- M12: per-patient decoding on held-out sessions, with baseline-only and shuffled-block controls.
+- M05: playback of the patient's own vowels, to separate production from hearing in STG.
 - M06: the same folds with an unregularised decoder and with the 49 speech-related units.
-- M12: a permutation null over vowel orderings.
+- M12: a permutation null over orderings.
 
 ## Questions for the authors
 
 - How were trials from different patients combined into population vectors, and how many entered each fold?
 - What does each patient reach on his or her own units, and the baseline bin alone?
-- Were vowel blocks interleaved, and mispronounced trials excluded?
+- Were blocks interleaved, and mispronounced trials excluded?
 
 ## Appendix: literature search
 
-Setting (one boundary for all audited slots): human studies that decode produced, attempted or imagined speech from intracranial recordings, taken from the published intracranial test-partition ledger pattern (618 unique studies, all years, pattern match) and hand-screened to decoders; prior = first public before 2012-02, [concurrent] = 2012-02 to 2013-02. Prior decoder population: 5 unique studies (Guenther 2009 with its Interspeech report, Kellis 2010, Leuthardt 2011, Brumberg 2011, Pei 2011). Off-population: reviews, perception studies (Pasley 2012, Formisano 2008), mapping without a decoder. [concurrent]: Matthews 2012 thesis; Tankus et al. 2012 [[10]](#ref-10). Same-group earlier speech decoders: none in the ledger or the target's reference list. Known-item recall: the 4 target-cited intracranial speech decoders with ledger entries all fall in the pattern population (recall 1.0).
+Setting (one boundary for all audited slots): human studies that decode produced, attempted or imagined speech from intracranial recordings, taken from the published intracranial test-partition ledger pattern (618 unique studies, all years, pattern match) and hand-screened to decoders; prior = first public before 2012-02, [concurrent] = 2012-02 to 2013-02. Prior decoder population: 5 unique studies (Guenther 2009 with its Interspeech report, Kellis 2010, Leuthardt 2011, Brumberg 2011, Pei 2011). Off-population: reviews, perception studies (Pasley 2012, Formisano 2008), mapping without a decoder. [concurrent]: Matthews 2012 thesis; Tankus et al. 2012 [[10]](#ref-10). Same-group earlier speech decoders: none in the ledger or the target's reference list. Known-item recall: the 4 target-cited intracranial speech decoders with ledger entries (refs. 22, 23, 26, 27) all fall in the pattern population (recall 1.0). Blakely et al. 2008 (EMBC; four phonemes, as described by Brumberg 2011) is a prior decoder outside the ledger and not cited by the target; it does not change the counts above.
 
-- M05, intracranial-speech-recording-site. Inclusion rule: setting above; design of interest is the site and electrode type the decoder reads (surface grid, penetrating electrode in ventral precentral or premotor cortex, depth microwires with sorted units outside motor cortex); single units without a decoder are site precedents only [[8]](#ref-8). Ledger: 618 unique studies (pattern match). At the target's time: surface grid 3 of 5, ventral precentral penetrating electrode 2 of 5 (one participant), depth microwires outside motor cortex 0 of 5 (pattern match, methods checked). Read in full: [[3]](#ref-3), [[2]](#ref-2), [[7]](#ref-7). Known-item recall 1.0.
+- M05, intracranial-speech-recording-site. Inclusion rule: setting above; design of interest is the site and electrode type the decoder reads (surface grid, penetrating electrode in ventral precentral or premotor cortex, depth microwires with sorted units outside motor cortex); single units without a decoder are site precedents only [[8]](#ref-8). Ledger: 618 unique studies (pattern match). At the target's time: surface grid 3 of 5, ventral precentral penetrating electrode 2 of 5 (one participant), depth microwires outside motor cortex 0 of 5 (pattern match, methods checked). Whole-wiki full-text pattern (microwire, depth electrode, single unit or single neuron within 200 characters of a speech term; reference lists removed): 256 folder hits, 4 prior studies, none a decoder from depth microwires outside motor cortex (one is Brumberg 2011, precentral units). Read in full: [[3]](#ref-3), [[2]](#ref-2), [[7]](#ref-7). Known-item recall 1.0.
 - M06, intracranial-speech-classifier-family. Inclusion rule: setting above; design of interest is the classifier family (fitted decoder, nearest centroid, online power threshold) and whether an L1 constraint replaces unit selection. Ledger: 618 unique studies (pattern match). At the target's time: fitted decoder 3 of 5, nearest centroid 1 of 5, power threshold 1 of 5. Read in full: [[6]](#ref-6), [[2]](#ref-2), [[9]](#ref-9). Known-item recall 1.0.
 - M12, intracranial-speech-test-partition. Inclusion rule: setting above; design of interest is per-participant decoding of simultaneously recorded activity versus a population pooled across participants or sessions, and how test trials are held out. Ledger: 618 unique studies (pattern match). At the target's time: per-participant 5 of 5, pooled 0 of 5; [later] pooled pseudopopulation [[7]](#ref-7). Read in full: [[5]](#ref-5), [[2]](#ref-2), [[11]](#ref-11). Known-item recall 1.0.
 
