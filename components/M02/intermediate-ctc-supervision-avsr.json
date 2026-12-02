@@ -1,0 +1,408 @@
+{
+ "topic": "intermediate-ctc-supervision-avsr",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?i)(?=.*(?:audio[- ]visual speech recognition|AVSR|lip[- ]reading|visual speech recognition|\\bVSR\\b|LRS[23]))(?=.*(?:inter(?:mediate)?[-_ ]?CTC|auxiliary[-_ ]?CTC))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "The shared population of sentence-level lip-reading, VSR and AVSR decoders (404 unique studies; prior 137, [concurrent] 44, [later] 217, date unresolved 6) classified from the full text by whether training adds CTC losses at intermediate encoder layers (intermediate, Inter or self-conditioned CTC) and, separately, by any other loss attached to intermediate layers. Boundary: a loss on the final output only (CTC, attention, hybrid or transducer), an auxiliary CTC decoder on the final output, and CTC alignment paths do not count; every prior and [concurrent] hit is read; versions count once. The setting is lip reading and AVSR because the target claims the first use for visual speech recognition (Sec. 1); the audio-only ASR designs it adopts (Lee and Watanabe 2021; Nozaki and Komatsu 2021) are named as precedents.",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 31,
+  "string_match_unique": 404,
+  "fulltext_only_folders": 0,
+  "note": "slot_filled_unique: M02 slot-filled studies in the wiki; string_match_unique: the shared population (pattern match, unique studies)"
+ },
+ "ledger_tally": {
+  "design_slot": "M02",
+  "design_slot_fill": 0.003,
+  "sparse": true,
+  "design_values": [],
+  "pattern_counts": [
+   {
+    "design": "(?i)(?:training_objective|auxiliary_loss|loss|supervision_kind)",
+    "n": 6,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2606.31225",
+     "arxiv-2301.01456",
+     "arxiv-2312.07254",
+     "arxiv-2401.03424",
+     "arxiv-2403.04245"
+    ]
+   }
+  ],
+  "metric_pattern": "(?i)\\bWER\\b|word error rate",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "WER (%)",
+   "value": 22.0,
+   "unit": "percent",
+   "raw": "22.0",
+   "pid": "arxiv-2606.31225",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2204.01726",
+   "key": "t:liptospeechsynthesiswithvisualcontextattentionalgan",
+   "title": "Lip to Speech Synthesis with Visual Context Attentional GAN",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2204.01726 | title=Lip to Speech Synthesis with Visual Context Attentional GAN | authors=Minsu Kim, Joann"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2301.01456 | title=Audio-Visual Efficient Conformer for Robust Speech Recognition | Study.research_object"
+  },
+  {
+   "pid": "arxiv-2312.07254",
+   "key": "t:theguaspeechsystemdescriptionforcnvsrcchallenge2023",
+   "title": "The GUA-Speech System Description for CNVSRC Challenge 2023",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2312.07254 | title=The GUA-Speech System Description for CNVSRC Challenge 2023 | Study.research_objective"
+  },
+  {
+   "pid": "arxiv-2401.03424",
+   "key": "t:mlcaavsrmultilayercrossattentionfusionbasedaudiovisualspeechrecognition",
+   "title": "MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2401.03424 | title=MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition |"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2403.04245 | title=A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Aud"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "key": "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer",
+   "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2405.12983 | title=Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer | St"
+  },
+  {
+   "pid": "arxiv-2606.31225",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_version=2606.31225v2 | source_url=https://arxiv.org/pdf/2606.31225v2 | title=A First Exploration of Neuromorphic O"
+  },
+  {
+   "pid": "cvf-burchi23-avec",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-burchi23-avec | title=Audio-Visual Efficient Conformer for Robust Speech Recognition | authors=M. Burchi, R"
+  },
+  {
+   "pid": "cvf-dai24-modalbias",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-dai24-modalbias | title=A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for"
+  },
+  {
+   "pid": "cvf-dai24-modalitybias",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-dai24-modalitybias | title=A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames f"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165.v1",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults",
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi/10.21203/rs.3.rs-11207165/v1 | title=The First Character-Level Visual Speech Recognition for Bangla: Task,"
+  }
+ ],
+ "usual_approach": {
+  "design": "loss on the final output only (CTC, attention, hybrid or transducer); no intermediate-layer CTC",
+  "n": 137,
+  "tier": "pattern match",
+  "population_unique": 137,
+  "pids": [
+   "arxiv-1810.00108",
+   "arxiv-2102.06657",
+   "arxiv-2201.10439",
+   "arxiv-2201.01763",
+   "arxiv-2203.07996"
+  ],
+  "note": "Prior decoders (before 2022-07): 137 unique; intermediate-layer CTC 0 on reading (1 hit, CTC alignment paths); other intermediate-layer loss 1 (arxiv-2202.13084); [concurrent] 0 of 44; [later] 5 of 217 adopt it on reading."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2301.01456",
+   "role": "target",
+   "loc": "Sec. 1",
+   "quote": "Moreover, we are\nthe ﬁrst work to apply intermediate CTC losses between\nblocks [27, 33] to improve visual speech recognition perfor-\nmance.",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "role": "target",
+   "loc": "Table 7",
+   "quote": "+ Inter CTC 40.9 33.82 40.63 84.60 5.26",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Sec. 3.7",
+   "quote": "we propose as an auxiliary\ntask the prediction from intermediate layers of audio and\nvisual representations learned by pre-trained ASR and\nVSR models",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Sec. 3.7",
+   "quote": "One solution\nthat has recently been proposed is the use of auxiliary\ntasks in the form of additional losses applied to interme-\ndiate layers of the model [61, 62, 63].",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Sec. 1",
+   "quote": "unlabelled data, yielding WERs of 17.6% (VSR), 0.9% (ASR), and 0.8% (A VSR) on LRS3",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 8",
+   "quote": "USR 2.0 656 2,649 ✗ ✓ 12.6 1.3 1.3",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "The lip-reading WER is further reduced to 26.9% when using all 433 hours of\nlabeled data from LRS3 and combined with self-training.",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "role": "prior",
+   "loc": "Table C.3",
+   "quote": "433 1,759 w/o pre-training 62.3\nSelf-training 51.7\nA V-HuBERT 28.6\nA V-HuBERT + Self-training 26.9",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2302.10915",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "We achieve\na new state-of-the-art of 12.8% WER for visual speech recognition\non the TED LRS3 dataset",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2302.10915",
+   "role": "sota",
+   "loc": "Sec. 3",
+   "quote": "The YT\ndataset contains 100k hours of transcribed video segments",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "role": "target",
+   "loc": "Sec. 2.3",
+   "quote": "Inspired by [27] and [33] who proposed to add interme-\ndiate CTC losses between encoder blocks to improve CTC-\nbased speech recognition performance",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "role": "target",
+   "loc": "References [27]",
+   "quote": "[27] Jaesong Lee and Shinji Watanabe. Intermediate loss regular-\nization for ctc-based speech recognition. In ICASSP 2021-\n2021 IEEE International Conference on Acoustics, Speech\nand Signal Processing (ICASSP) , pages 6224–6228.",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "role": "target",
+   "loc": "References [33]",
+   "quote": "[33] Jumon Nozaki and Tatsuya Komatsu. Relaxing the con-\nditional independence assumption of ctc-based asr by con-\nditioning on intermediate predictions. arXiv preprint\narXiv:2104.02724, 2021.",
+   "by": "audio-visual-efficient-conformer-for-robust-speech-recognition"
+  }
+ ],
+ "counts_ledger_pattern": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 31,
+  "slot_filled_unique": 31,
+  "string_match_folders": 11,
+  "string_match_unique": 8,
+  "fulltext_only_folders": 0
+ },
+ "dated_pattern_counts_audio-visual-efficient-conformer-for-robust-speech-recognition": {
+  "cutoffs": "first public relative to the target (2023-01, arXiv:2301.01456v1, 4 Jan 2023): prior before 2022-07, [concurrent] 2022-07 to 2023-07, [later] after 2023-07, date unresolved when only the year 2022 or 2023 is known; month from the arXiv id, else Crossref or venue month (Crossref published dates (s23042053 2023-02-11, math11071733 2023-04-05, aaai.v38i17.29926 2024-03-24, s41598-022-26155-5 2023-01-17, rs.3.rs-2932736/v1 2023-05-19, info14100575 2023-10-19, s22093597 2022-05-09, s22155501 2022-07-23, s23041834 2023-02-07, s22010072 2021-12-23, isprs 2023-05-12, IberSPEECH.2022-49 2022-11-14); Sensors 22(20) 2022-10; CVPRW 2023-06; Interspeech 2010-09; arxiv-2312.10088 dated by its TMLR publication (08/2022) printed on the paper.)",
+  "population": "one shared population for all topics (tools/pop.py): the 900 candidate folders of the published table M06/sentence-lipreading-sequence-objective (ledger names lip reading, VSR, AVSR or LRS2/LRS3 with sentence-level, continuous or open-vocabulary recognition), versions merged by title plus a merge list, target excluded, non-decoders excluded by title (surveys, datasets and benchmarks, challenges, perception, neuroscience, synthesis, enhancement or separation without recognition, talking heads, forgery, synchronisation, keyword spotting) and by a title-read list; decoders with such words in the title restored on reading; every base group has a decision in tools/pop1.json",
+  "shared_population": {
+   "population_unique": 404,
+   "status": {
+    "later": 217,
+    "concurrent": 44,
+    "prior": 137,
+    "unresolved": 6
+   }
+  },
+  "lrs2_lrs3_subset": {
+   "rule": "studies of the shared population whose full text names LRS2 or LRS3",
+   "population_unique": 227,
+   "status": {
+    "later": 144,
+    "concurrent": 34,
+    "prior": 47,
+    "unresolved": 2
+   }
+  },
+  "design_regex": {
+   "intermediate_ctc": "inter(mediate)? CTC | InterCTC | self-conditioned CTC | CTC loss at intermediate/middle/lower layers or blocks",
+   "intermediate_layer_auxiliary_loss": "loss / supervision / auxiliary task within 60 characters of intermediate layer(s) or block(s)"
+  },
+  "counts": {
+   "prior": {
+    "intermediate_ctc": 1,
+    "intermediate_layer_auxiliary_loss": 1
+   },
+   "concurrent": {
+    "intermediate_ctc": 0,
+    "intermediate_layer_auxiliary_loss": 0
+   },
+   "unresolved": {
+    "intermediate_ctc": 0,
+    "intermediate_layer_auxiliary_loss": 0
+   },
+   "later": {
+    "intermediate_ctc": 7,
+    "intermediate_layer_auxiliary_loss": 0
+   }
+  },
+  "pids": {
+   "prior": {
+    "intermediate_ctc": [
+     "arxiv-2108.13630"
+    ],
+    "intermediate_layer_auxiliary_loss": [
+     "arxiv-2202.13084"
+    ]
+   },
+   "concurrent": {
+    "intermediate_ctc": [],
+    "intermediate_layer_auxiliary_loss": []
+   },
+   "unresolved": {
+    "intermediate_ctc": [],
+    "intermediate_layer_auxiliary_loss": []
+   },
+   "later": {
+    "intermediate_ctc": [
+     "arxiv-2312.07254",
+     "arxiv-2401.03424",
+     "arxiv-2403.04245",
+     "arxiv-2405.12983",
+     "arxiv-2406.12233",
+     "arxiv-2409.00481",
+     "arxiv-2412.17129"
+    ],
+    "intermediate_layer_auxiliary_loss": []
+   }
+  },
+  "classified_on_reading": {
+   "prior_population": 137,
+   "intermediate_ctc_prior": "1 pattern hit of 137 (arxiv-2108.13630, CTC alignment paths, not an intermediate-layer loss); 0 of 137 on reading; 0 unclassified. A wider phrase search (auxiliary CTC, intermediate loss) adds arxiv-2008.02516 (auxiliary CTC decoder on the encoder output), arxiv-2110.07603 (related-work mention of an auxiliary CTC loss) and arxiv-2202.13084 (reference list), none an intermediate-layer CTC loss",
+   "intermediate_layer_auxiliary_loss_prior": "1 of 137: arxiv-2202.13084 (same lineage as the target's Conformer comparator; regression of pretrained ASR and VSR features from one intermediate layer, ten runs; read)",
+   "concurrent": "0 of 44 with either design",
+   "later": "7 intermediate-CTC hits of 217; on reading the passages, 5 train with intermediate CTC (arxiv-2312.07254, arxiv-2401.03424, arxiv-2403.04245, arxiv-2405.12983 following the target, arxiv-2409.00481), arxiv-2412.17129 evaluates the target model, arxiv-2406.12233 names CTC alignment paths",
+   "outside_population": "intermediate CTC for audio-only ASR (Lee and Watanabe, ICASSP 2021; Nozaki and Komatsu, Interspeech 2021) and the first author's audio-only Efficient Conformer (Burchi and Vielzeuf, ASRU 2021) are references 27, 33 and 7 of the target, are not in the wiki, and are counted as audio-ASR precedents through those citations"
+  }
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 visual-only WER, best with public data and no external language model, one model for VSR/ASR/AVSR, 656 h labelled + 2,649 h unlabelled; [concurrent] LP Conformer 12.8% on 100k non-public hours (arxiv-2302.10915); at the target date AV-HuBERT 26.9% with 433 h labelled, 1,759 h unlabelled and self-training (arxiv-2201.02184)",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "used_by": [
+  "audio-visual-efficient-conformer-for-robust-speech-recognition"
+ ],
+ "tally": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 404,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "loss on the final output only (CTC, attention, hybrid or transducer); no intermediate-layer CTC",
+   "n": 137,
+   "tier": "pattern match",
+   "population_unique": 137
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2602.19316",
+   "year": 2026,
+   "metric": "LRS3 visual-only WER, best with public data and no external language model, one model for VSR/ASR/AVSR, 656 h labelled + 2,649 h unlabelled; [concurrent] LP Conformer 12.8% on 100k non-public hours (arxiv-2302.10915); at the target date AV-HuBERT 26.9% with 433 h labelled, 1,759 h unlabelled and self-training (arxiv-2201.02184)",
+   "value": 17.6,
+   "unit": "% WER",
+   "timing": "later"
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2201.02184",
+   "arxiv-2202.13084"
+  ],
+  "unread": 11,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ }
+}
