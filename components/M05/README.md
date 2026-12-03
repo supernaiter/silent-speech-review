@@ -31,7 +31,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`body-conducted-sensor-speech-recognition.csv`](body-conducted-sensor-speech-recognition.csv) (7329 slot-filled, 82 pattern match, usual design in 2, 6 read in full)
 - Inclusion rule: Speech recognizers (text output) whose test input is a skin-, bone- or tissue-conducted acoustic sensor on the talker (throat or contact microphone, bone-conduction microphone, NAM or stethoscopic microphone, accelerometer), in any speaking mode; design compared is the body site of the sensor. Boundary: enhancement or conversion without a recognizer, speaker recognition and reviews are excluded; air-microphone whisper recognizers belong to the M04 topic; multiple reports of one experiment count once; the 2004 Japanese and 2006 English versions of the target are merged.
-- Used in: [Non-Audible Murmur (NAM) Recognition](../../reviews/non-audible-murmur-nam-recognition/)
+- Used in: [Non-Audible Murmur (NAM) Recognition](../../reviews/non-audible-murmur-nam-recognition/), [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](../../reviews/non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/)
 
 ## body-conducted-sensor-with-air-microphone
 

@@ -2052,6 +2052,12 @@
    "role": "sota",
    "loc": "Abstract; Sec. 3",
    "quote": "we achieved a 93.9% word accuracy for a 20k vocabulary"
+  },
+  {
+   "pid": "isca-heracleous04_interspeech",
+   "role": "sota",
+   "loc": "Sec. 2.2",
+   "quote": "using normal-speech initial HMMs we achieved after 6 iterations a 90.3% word accuracy."
   }
  ],
  "known_item_recall": {
@@ -2099,7 +2105,10 @@
   "unclassified_prior": [
    "Itoh, Takeda, Itakura ASRU 2001 (not in wiki)"
   ],
-  "group_unadapted_baseline": "ASRU 2003: unadapted normal-speech PTM models -0.81% on the 72 NAM test utterances; monophone iterative MLLR 71.09% (200 utterances)"
+  "group_unadapted_baseline": "ASRU 2003: unadapted normal-speech PTM models -0.81% on the 72 NAM test utterances; monophone iterative MLLR 71.09% (200 utterances)",
+  "prior_method_not_stated": [
+   "Itoh, Takeda, Itakura ASRU 2001"
+  ]
  },
  "state_of_the_art": {
   "pid": "naist-4824",
@@ -2141,6 +2150,189 @@
   "known_item_recall": 0.83
  },
  "used_by": [
-  "non-audible-murmur-nam-recognition"
- ]
+  "non-audible-murmur-nam-recognition",
+  "non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin"
+ ],
+ "ledger_tally_doi-10.1109-icassp.2003.1200069": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 22,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607-29112-doublehelix",
+     "arxiv-2608.10836",
+     "arxiv-2412.18839",
+     "arxiv-2602.01879",
+     "arxiv-2407.18541"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 20,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607-29112-doublehelix",
+     "arxiv-2609.21436",
+     "arxiv-2412.18839",
+     "arxiv-2407.18541",
+     "doi-10.1145-3526113.3545685"
+    ]
+   },
+   {
+    "design": "adaptation=machine_finetuning",
+    "n": 10,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2607.29112",
+     "arxiv-2608.10836",
+     "arxiv-2412.18839",
+     "doi-10.1145-3526113.3545685",
+     "doi-10.21437-interspeech.2021-23"
+    ]
+   },
+   {
+    "design": "adaptation=user_specific_training",
+    "n": 10,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.21436",
+     "arxiv-2412.18839",
+     "doi-10.1145-3526113.3545685",
+     "naist-tsuruta-nam-intel",
+     "naist-babani-nam-sat"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 8,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.10836",
+     "arxiv-2412.18839",
+     "eurasip2007-heracleous-tissue-conductive",
+     "isca-zhang07d_interspeech",
+     "ieice2006-nakajima-soft-silicone-nam-mic"
+    ]
+   },
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 8,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2412.18839",
+     "arxiv-2602.01879",
+     "ieice2004-nakajima-nam-recognition",
+     "arxiv-2602.06460",
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "adaptation=feature_calibration",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21437-interspeech.2021-23",
+     "naist-babani-nam-sat",
+     "doi-10.1093-ietisy-e89-d.1.1",
+     "naist-4824",
+     "naist-4825"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization={'optimizer': 'adamw'",
+    "n": 6,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.10836",
+     "arxiv-2609.21436",
+     "arxiv-2506.16969",
+     "arxiv-2303.14307",
+     "arxiv-2606.05763"
+    ]
+   },
+   {
+    "design": "supervision_kind=self_supervised",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.10836",
+     "arxiv-2609.21436",
+     "arxiv-2407.18541",
+     "doi-10.1145-3526113.3545685"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=not reported",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2502.01547",
+     "arxiv-2502.01709",
+     "arxiv-2502.10447"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "(?i)word (accuracy|correct)|wacc|word recognition",
+  "better": "higher"
+ },
+ "tally_doi-10.1109-icassp.2003.1200069": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 155,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "start from a normal-speech HMM and re-estimate or adapt it with target-mode data (retraining or iterative MLLR), at the target time (2004-09)",
+   "n": 2,
+   "tier": "pattern match",
+   "population_unique": 3
+  },
+  "state_of_the_art": {
+   "pid": "naist-4824",
+   "year": 2005,
+   "metric": "word accuracy, speaker-dependent 20K-word Japanese NAM dictation, silicone NAM microphone, one male speaker, 350 adaptation and 48 test utterances, clean; first report (repeated in EURASIP 2007); best NAM dictation value among the audited studies",
+   "value": 93.9,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 7,
+  "read_prior": [
+   "asru2003-heracleous-iterative-mllr-nam",
+   "doi-10.1109-icassp.2003.1200069",
+   "isca-jou04_interspeech",
+   "isca-tatara02_icslp"
+  ],
+  "unread": 177,
+  "confirmed_unique": 0,
+  "known_item_recall": 0.83
+ },
+ "dated_counts_non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin": {
+  "cutoff": "prior = first public before 2002-10 (target first public 2003-04, IEEE ICASSP 2003); [concurrent] = 2002-10 to 2003-10; [later] = after 2003-10. The target and the Eurospeech 2003 report of the same experiment (isca-nakajima03_eurospeech) count as one study.",
+  "prior_unique_classified": 1,
+  "prior_pids": [
+   [
+    "isca-tatara02_icslp"
+   ]
+  ],
+  "prior_design": {
+   "target-mode (whisper) model trained from scratch, 4,000 sentences, 80 speakers": 1
+  },
+  "prior_method_not_stated": [
+   "Itoh, Takeda, Itakura ASRU 2001 (transfer method not stated in the citing text)"
+  ],
+  "concurrent_pids": [],
+  "later_pids": [
+   "asru2003-heracleous-iterative-mllr-nam",
+   "isca-heracleous04_interspeech",
+   "isca-jou04_interspeech",
+   "naist-4544",
+   "naist-4824"
+  ],
+  "later_note": "ASRU 2003: unadapted normal-speech PTM models -0.81% on 72 NAM test utterances; iterative MLLR 88.62% (350 utterances). Interspeech 2004: MLLR from normal-speech initial models 90.3% versus 89.7% from NAM-retrained initial models (1,800 NAM utterances).",
+  "tier": "pattern match (ledger) plus known item, checked by reading; unique studies"
+ }
 }

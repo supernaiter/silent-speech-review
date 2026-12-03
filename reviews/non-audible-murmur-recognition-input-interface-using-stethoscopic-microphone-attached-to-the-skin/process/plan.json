@@ -1,0 +1,63 @@
+{
+ "target": "doi-10.1109-icassp.2003.1200069",
+ "changed": [
+  "M03",
+  "M04",
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "ATR's phonetically balanced prompted read-sentence corpus and the conventional HTK/Japanese Dictation Toolkit corpus-training lineage; the 525 sentences read four times provide NAM training data for M03, without a distinct training interaction contribution.",
+  "M02": "HTK/Japanese Dictation Toolkit supervised HMM training with corresponding label files; the paper does not specify label preparation or provenance.",
+  "M06": "Julius and the Japanese Dictation Toolkit HMM-GMM recognition pipeline, including conventional MFCC processing; the NAM acoustic-model update is classified under M03.",
+  "M07": "The Japanese Dictation Toolkit's provided 20K 3-gram language model, retained without changes.",
+  "M08": "The toolkit's recognized-text output; sending text to other terminals is proposed, not a separately evaluated output mechanism.",
+  "M09": "No distinct presentation, confirmation, or commit mechanism beyond the Julius/toolkit recognition interface is reported.",
+  "M10": "No distinct correction or re-entry mechanism beyond the Julius/toolkit recognition pipeline is reported.",
+  "M11": "ATR phonetically balanced read-sentence text and its reference lineage; the exact 24 test prompts and their relation to the training text are not identified.",
+  "M13": "Hand-made stethoscopic skin microphone; cost, wearability, privacy and accessibility are claimed in Sec. 7 and not measured."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "normal-speech-model-transfer-to-unvoiced-or-body-conducted-input",
+   "reuse": "components/M03/normal-speech-model-transfer-to-unvoiced-or-body-conducted-input.json",
+   "inclusion_rule": "Recognizers for whispered, murmured or body-conducted speech that obtain the acoustic model from normal (air-microphone, voiced) speech models by retraining, MAP or MLLR-family adaptation or speaker adaptive training, or that train on the target speaking mode from scratch; design compared is the transfer method and the amount of target-mode data. Boundary: conversion systems without a recognizer, enhancement front ends that leave the model unchanged, and reviews are excluded; multiple reports of one experiment count once.",
+   "pattern": "(?s)\\A(?=.*(whisper(?!-)|murmur|non-?audible|throat[- ]mic|bone[- ]conduct|body[- ]conduct|tissue[- ]conduct|stethoscop|contact_microphone))(?=.*(MLLR|\\bMAP\\b|adapt|retrain|re-estimat|speaker adaptive training|\\bSAT\\b|fine-?tun))(?=.*(recogni|\\bWER\\b|word accuracy|dictation|LVCSR))",
+   "metric_pattern": "(?i)word (accuracy|correct)|wacc|word recognition",
+   "better": "higher"
+  },
+  {
+   "slot": "M04",
+   "topic": "unvoiced-speech-recognition",
+   "reuse": "components/M04/unvoiced-speech-recognition.json",
+   "inclusion_rule": "Recognizers that decode text from speech produced without vocal-fold vibration (whisper, non-audible murmur, mimed or silently articulated speech), from any signal (air or body-conducted microphone, EMG, ultrasound, video, articulography); design compared is the speaking mode and the scale of the recognition task (isolated units versus large-vocabulary continuous dictation). Boundary: imagined or inner speech, voiced-speech recognizers that only mention whisper, whisper-versus-normal classifiers, conversion without a recognizer and reviews are excluded; multiple reports of one experiment count once.",
+   "pattern": "(?s)\\A(?=.*(whisper(?!-)|murmur|non-?audible|\\bmime\\b|silent_articulation|silent speech|silently (mouth|articulat)|mouthed|unvoiced speech|without (generating )?voice))(?=.*(recogni|recognition_to_text|\\bWER\\b|word accuracy|word correct|dictation|LVCSR|\\bCER\\b))",
+   "metric_pattern": "(?i)word (accuracy|correct)|wacc|word recognition|recognition (rate|accuracy)",
+   "better": "higher"
+  },
+  {
+   "slot": "M05",
+   "topic": "body-conducted-sensor-speech-recognition",
+   "reuse": "components/M05/body-conducted-sensor-speech-recognition.json",
+   "inclusion_rule": "Speech recognizers (text output) whose test input is a skin-, bone- or tissue-conducted acoustic sensor on the talker (throat or contact microphone, bone-conduction microphone, NAM or stethoscopic microphone, accelerometer), in any speaking mode; design compared is the body site of the sensor. Boundary: enhancement or conversion without a recognizer, speaker recognition and reviews are excluded; air-microphone whisper recognizers belong to the M04 topic; multiple reports of one experiment count once; the 2004 Japanese and 2006 English versions of the target are merged.",
+   "pattern": "(?s)\\A(?=.*(contact_microphone|vibration_sensor|throat[- ]mic|bone[- ]conduct|body[- ]conduct|tissue[- ]conduct|flesh[- ]conduct|nam microphone|stethoscop))(?=.*(recogni|recognition_to_text|\\bWER\\b|word accuracy|word correct|dictation|LVCSR|\\bCER\\b))",
+   "metric_pattern": "(?i)word (accuracy|correct)|wacc|word recognition",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "body-conducted-sensor-noise-test-protocol",
+   "reuse": "components/M12/body-conducted-sensor-noise-test-protocol.json",
+   "inclusion_rule": "Same population as M05 body-conducted-sensor-with-air-microphone; design compared is whether quantitative noise tests expose the conducted sensor to the noise (noise physically present while recording, or noise recorded through both channels) or add noise digitally to the air channel only. Boundary: a paper naming both protocols is counted under each; qualitative field recordings do not count as a quantitative test.",
+   "pattern": "(?s)\\A(?=.*(contact_microphone|vibration_sensor|throat mic|bone[- ]conduct|body[- ]conduct|tissue[- ]conduct|accelerometer|nam microphone))(?=.*(\\bmicrophone\\b|air[- ]conduct|close[- ]talk))",
+   "metric_pattern": "\\bWER\\b|word error",
+   "better": "lower"
+  }
+ ],
+ "target_first_public": "2003-04",
+ "window": "prior before 2002-10; [concurrent] 2002-10 to 2003-10; [later] after 2003-10",
+ "setting": "Recognizers of speech produced without vocal-fold vibration (whisper, murmur, mimed) from any signal, and of speech picked up by skin-, bone- or tissue-conducted sensors in any speaking mode; same boundary as the published topic tables."
+}

@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **249 silent speech interface (SSI) papers** (2005–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-03.
+Reviews of **250 silent speech interface (SSI) papers** (2003–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-03.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (21) · [Surface EMG](#surface-emg) (30) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (86) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (86) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (11) · [Other sensors](#other-sensors) (1)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (21) · [Surface EMG](#surface-emg) (30) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (86) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (86) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (12) · [Other sensors](#other-sensors) (1)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 225; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 226; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
 - [A cross-species neural foundation model for end-to-end speech decoding](reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
@@ -349,6 +349,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2022 | [EarCommand: "Hearing" Your Silent Speech Commands In Ear](reviews/earcommand-hearing-your-silent-speech-commands-in-ear/) | Silent command recognition | 32 word-level and 25 sentence-level commands | Not stated | Not stated | Not stated | WER 10.02% (word commands), 12.33% (sentence commands) |
 | 2021 | [End-to-End Silent Speech Recognition with Acoustic Sensing](reviews/end-to-end-silent-speech-recognition-with-acoustic-sensing/) | Silent sentence recognition from lip movements (active acoustic sensing) | 54 fixed Standard Chinese sentences built from 29 words | 10 volunteers; random split, leave-one-domain-out (user and position) and leave-one-sentence-out tests | 5 sessions per volunteer on different days; split across sessions not stated | Offline | WER 2.6% (random split), 8.4% (leave-one-domain-out), 8.1% (leave-one-sentence-out); attention beats CTC by 0.7 to 2.1 points. |
 | 2006 | [Non-Audible Murmur (NAM) Recognition](reviews/non-audible-murmur-nam-recognition/) | Large-vocabulary continuous dictation of non-audible murmur (Japanese, 20K words) | 20K words, trigram language model | One male speaker, speaker-dependent | Not stated (training and test sessions not described) | Non-audible murmur (no vocal-fold vibration), body-conducted | 93.3% word accuracy in quiet, 88.4-90.0% in three everyday-noise rooms of unstated level, 24 sentences each (Table 1) |
+| 2003 | [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](reviews/non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/) | Large-vocabulary continuous dictation of non-audible murmur (Japanese, 20K words) | 20K words, trigram language model | One male speaker, speaker-dependent | Test sentences newly recorded apart from the training recordings | Non-audible murmur (no vocal-fold vibration), body-conducted | 93.33% word accuracy in quiet, 90.00% with music and 89.17% with TV news at unstated levels, 24 sentences each (Table 1) |
 
 ## Other sensors
 

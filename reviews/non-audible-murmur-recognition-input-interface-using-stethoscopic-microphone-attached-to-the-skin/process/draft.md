@@ -1,0 +1,110 @@
+# Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin
+
+Yoshitaka Nakajima, Hideki Kashioka, Kiyohiro Shikano, Nick Campbell. Proc. IEEE ICASSP 2003, pp. 708-711, 2003. [doi:10.1109/ICASSP.2003.1200069](https://doi.org/10.1109/ICASSP.2003.1200069)
+
+## Verdict
+
+The paper [[1]](#ref-1) changes the sensor (M05), the speaking mode (M04) and the model transfer (M03); all three are standard, because one male speaker supplied training and test data and nothing is repeated. Before 2002-10 the audit finds no conducted-sensor recognizer and two air-microphone whisper recognizers [[2]](#ref-2), [[3]](#ref-3) (Appendix), neither cited; skin-picked murmur opens a line rather than improving one. The main overreach is noise immunity: the text says music and TV news "did not affect" recognition (§6), while Table 1 shows word error rising from 6.67% to 10.83%, with no noise level and no air-microphone baseline. The 93.33% in quiet is 0.6 points below the best audited murmur dictation result, 93.9% [later] [[4]](#ref-4), which used a sixth of the NAM data and twice the test sentences (inference).
+
+## Against the field, component by component
+
+### M05 Sensors: conducted microphone behind the ear
+
+**Usual approach:** none of 82 conducted-sensor recognizers (pattern match, unique studies) is first public before 2002-10 (Appendix); the [concurrent] Graciarena et al. combined a throat microphone with a standard one [[5]](#ref-5), and multisensor word recognition in high noise dates to 1986 [[6]](#ref-6). The paper uses the conducted channel alone (inference).
+
+**State of the art:** 93.9% word accuracy, speaker-dependent 20K dictation, silicone NAM microphone, one male speaker, 350 adaptation and 48 test utterances, 2005 [[4]](#ref-4); the stethoscopic microphone gave 88.9% under that protocol [later] [[7]](#ref-7).
+
+The site was found by trial and error on vowel and consonant power (§4.4) after a parotid position failed (§4.3); no accuracy per site is reported. The authors note that the best position may vary with head shape (§6). The 5-point gap between microphone builds [[7]](#ref-7) (inference) shows the build matters. Verdict standard: new, but one speaker.
+
+### M04 Use-time action: non-audible murmur
+
+**Usual approach:** whisper through an air microphone, 2 of 2 prior unvoiced-speech recognizers (pattern match, Appendix); the closer one reaches a 74% recognition rate in 20,000-word dictation on 4 test speakers [[3]](#ref-3).
+
+**State of the art:** murmur dictation at 93.9%, speaker-dependent, one speaker, 2005 [[4]](#ref-4).
+
+The 19-point lead over whisper (inference) sets one speaker-dependent speaker against four test speakers, so it says nothing about murmur versus whisper; the authors concede the whisper–NAM boundary is hard to define (§4.1). Verdict standard.
+
+### M03 Training: re-estimating ordinary-speech models
+
+**Usual approach:** the one classified prior study trained a whisper model from scratch on 4,000 sentences from 80 speakers, after a normal-speech model gave 27% [[3]](#ref-3) (pattern match, Appendix); the paper re-estimates male-speech monophones on 2,100 NAM files of one speaker (§4.5).
+
+**State of the art:** iterative MLLR with 350 utterances, 93.9%, 2005 [[4]](#ref-4).
+
+The paper gives no result for the unmodified model on NAM (§6). The [later] ASRU paper of the group does: -0.81% unadapted on 72 NAM utterances, 88.62% after MLLR with 350 utterances [[8]](#ref-8), within 2.2 points of this paper's 90.83% from a sixth of the data (inference). In 2004, MLLR from normal-speech models (90.3%) matched MLLR from NAM-retrained models (89.7%) [later] [[9]](#ref-9). Verdict standard.
+
+### M12 Evaluation: noise without level or baseline
+
+**Usual approach:** no conducted-sensor noise test precedes 2002-10 (Appendix); a throat-microphone study later reported a standard-microphone baseline [later] [[10]](#ref-10). Over all years, 44 of 123 studies name noise physically present, 15 digital (mention counts, pattern match).
+
+**State of the art:** noise played at 50 and 60 dBA during NAM dictation: 83.7% clean, 66.9% and 53.3%, one female speaker, 2007 [[7]](#ref-7).
+
+Levels are not stated (§6). Accuracy falls from 93.33% to 90.00% and 89.17% (Table 1), a 50% and 62% relative rise in word error (inference). A close-talking microphone with audible speech lost 2.7 points under TV news, 94.4% to 91.7% [later] [[11]](#ref-11), less than the 4.2 here (inference), with different speech and models. Verdict standard: noise is present but uncalibrated.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | One speaker, 525 sentences read four times | Read sentences | – | standard |
+| M02 Training-only supervision | Transcript label files | Transcript labels | – | standard |
+| M03 Training and adaptation | Monophones re-estimated on 2,100 NAM files | Model trained from scratch (pattern match 1) | 93.9%, MLLR, 350 utterances, 2005 [[4]](#ref-4) | standard |
+| M04 Use-time action | Non-audible murmur | Whisper, air microphone (pattern match 2) | 93.9%, SD 20K murmur dictation, 2005 [[4]](#ref-4) | standard |
+| M05 Sensors | Stethoscopic microphone behind the ear | None before 2002-10 (0 of 82) | 93.9%, silicone NAM microphone, 2005 [[4]](#ref-4) | standard |
+| M06 Processing and decoding | Monophone HMM, Julius | HMM recognizer | – | standard |
+| M07 Lexicon and LM | Toolkit 20K trigram LM | Toolkit LM | – | standard |
+| M08 Output | Text | Text | – | standard |
+| M09 Confirmation | Offline | None | – | not applicable |
+| M10 Correction | Offline | None | – | not applicable |
+| M11 Reference construction | Read text; test sentences unnamed | Prompt text | – | standard |
+| M12 Evaluation | 3 rooms, no level, no air baseline | Noise present (44 of 123 mentions) | 83.7% to 53.3% at 60 dBA, 2007 [[7]](#ref-7) | standard |
+| M13 Device and cost | Hand-made skin microphone | Skin-contact microphone | – | standard |
+
+## Where the claims outrun the evidence
+
+- "Did not affect the NAM recognition rates" (§6) contradicts Table 1, and the microphone's insensitivity to external noise (§4.3) is not measured; the authors say they are still testing noise types (§6).
+- Parity with voiced speech (§7) cites the toolkit's published accuracy (§6), not a same-speaker voiced test.
+- "Above 90% accuracy" (§6) holds for the 90.83% average; TV news gives 89.17% and sentence error is 50.00% even in quiet (Table 1).
+- The test is open only in recording (§6): same speaker, and the overlap of the 24 sentences with the ATR training list is not given.
+- Low cost, keyboard replacement, privacy and use by vocally handicapped people (§7) are not measured (M13).
+- The [later] journal version gives 10.8% TV-news error [[12]](#ref-12), matching 10.83% here: no new evidence.
+
+## What the field needs next
+
+- M05: accuracy per site (mastoid, parotid, neck), same speakers and sentences.
+- M12: NAM and close-talking channels recorded together at calibrated levels.
+- M03: unadapted, MLLR and re-estimated models at matched data, several speakers.
+- M04: whisper and murmur of the same sentences, same speakers, one sensor.
+
+## Questions for the authors
+
+- What were the music and TV-news levels?
+- Which 24 sentences were tested, and do they overlap the ATR 525 training sentences?
+- Which models were re-estimated, and what did they score on NAM before?
+- What accuracy did the parotid position give?
+
+## Appendix: literature search
+
+Setting: recognizers of whisper, murmur or mimed speech from any signal, and of speech from skin-, bone- or tissue-conducted sensors, as in the published topic tables. Prior = first public before 2002-10 (target 2003-04); [concurrent] = 2002-10 to 2003-10; [later] = after 2003-10. The target and its Eurospeech 2003 report [[13]](#ref-13) are one study. Works described through their citations: [[2]](#ref-2) in [[3]](#ref-3); [[5]](#ref-5) in [[10]](#ref-10); [[6]](#ref-6) by its bibliographic record only, outside the counted population.
+
+- M05 body-conducted-sensor-speech-recognition. Inclusion rule: recognizers whose test input is a skin-, bone- or tissue-conducted sensor, any speaking mode; design = body site. Ledger: slot-filled 7,329; pattern match 82 unique studies. Dated: prior 0; [concurrent] 1 (throat plus standard microphone). Read: [[8]](#ref-8), [[4]](#ref-4), [[7]](#ref-7), [[13]](#ref-13). Known-item recall 1.0.
+- M04 unvoiced-speech-recognition. Inclusion rule: recognizers of whisper, murmur or mimed speech from any signal; design = speaking mode and task scale. Ledger: slot-filled 5,595; pattern match 506 unique studies. Dated: prior 2 (whisper, air microphone); [concurrent] 1 (EMG mimed vowels). Read: [[3]](#ref-3), [[14]](#ref-14), [[11]](#ref-11). Known-item recall 1.0.
+- M03 normal-speech-model-transfer-to-unvoiced-or-body-conducted-input. Inclusion rule: recognizers for whispered, murmured or body-conducted speech that retrain, adapt or train from scratch; design = transfer method and data amount. Ledger: slot-filled 1,526; pattern match 155 unique studies. Dated: prior 1 classified (from scratch); [[2]](#ref-2) unclassified. Read: [[3]](#ref-3), [[8]](#ref-8), [[9]](#ref-9). Known-item recall 0.83.
+- M12 body-conducted-sensor-noise-test-protocol. Inclusion rule: conducted-sensor studies; design = noise physically present or added digitally. Ledger: slot-filled 6,960; pattern match 123 unique studies; mention counts: physically present 44, digital 15. Dated: prior 0. Read: [[10]](#ref-10), [[11]](#ref-11), [[7]](#ref-7), [[12]](#ref-12). Known-item recall 0.75.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin.bib](non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin.bib).
+
+1. <a id="ref-1"></a>Nakajima, Y., Kashioka, H., Shikano, K., Campbell, N. “Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin.” *Proc. IEEE ICASSP 2003*, 2003, 708-711. doi:[10.1109/ICASSP.2003.1200069](https://doi.org/10.1109/ICASSP.2003.1200069). Target. [wiki: doi-10.1109-icassp.2003.1200069](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-icassp.2003.1200069/article.md)
+2. <a id="ref-2"></a>Itoh, T., Takeda, K., Itakura, F. “Acoustic Analysis and Recognition of Whispered Speech.” *Proc. IEEE ASRU 2001*, 2001, 429-432. doi:[10.1109/ASRU.2001.1034676](https://doi.org/10.1109/ASRU.2001.1034676). Prior; whisper recognizer, described through its citation in Tatara et al. 2002.
+3. <a id="ref-3"></a>Tatara, K., Ito, T., Zolfaghari, P., Takeda, K., Itakura, F. “Experiments on Recognition of Lavalier Microphone Speech and Whispered Speech in Real World Environments.” *Proc. ICSLP 2002*, 2002. doi:[10.21437/ICSLP.2002-215](https://doi.org/10.21437/ICSLP.2002-215). Prior; whispered-speech 20K dictation with an air microphone. [wiki: isca-tatara02_icslp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-tatara02_icslp/article.md)
+4. <a id="ref-4"></a>Heracleous, P., Nakajima, Y., Saruwatari, H., Shikano, K. “A Tissue-Conductive Acoustic Sensor Applied in Speech Recognition for Privacy.” *Proc. Joint sOc-EUSAI Conference 2005*, 2005. <https://naist.repo.nii.ac.jp/records/4824> Same group; first report of 93.9%; state of the art for M03, M04 and M05. [later] [wiki: naist-4824](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/naist-4824/article.md)
+5. <a id="ref-5"></a>Graciarena, M., Franco, H., Sonmez, K., Bratt, H. “Combining Standard and Throat Microphones for Robust Speech Recognition.” *IEEE Signal Processing Letters*, 2003, 10(3), 72-74. doi:[10.1109/LSP.2003.808549](https://doi.org/10.1109/LSP.2003.808549). Throat plus standard microphone; described through its citation in the 2004 follow-up. [concurrent]
+6. <a id="ref-6"></a>Roucos, S., Viswanathan, V., Henry, C., Schwartz, R. “Word Recognition Using Multisensor Speech Input in High Ambient Noise.” *Proc. IEEE ICASSP '86*, 1986, 737-740. doi:[10.1109/ICASSP.1986.1169208](https://doi.org/10.1109/ICASSP.1986.1169208). Prior; multisensor word recognition in noise, uncited by the target.
+7. <a id="ref-7"></a>Heracleous, P., Kaino, T., Saruwatari, H., Shikano, K. “Unvoiced Speech Recognition Using Tissue-Conductive Acoustic Sensor.” *EURASIP Journal on Advances in Signal Processing*, 2007, 94068. doi:[10.1155/2007/94068](https://doi.org/10.1155/2007/94068). Same group; stethoscopic versus silicone microphone; noise played at 50 and 60 dBA. [later] [wiki: eurasip2007-heracleous-tissue-conductive](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/eurasip2007-heracleous-tissue-conductive/article.md) [wiki: doi-10.1155-2007-94068](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1155-2007-94068/article.md)
+8. <a id="ref-8"></a>Heracleous, P., Nakajima, Y., Lee, A., Saruwatari, H., Shikano, K. “Accurate Hidden Markov Models for Non-Audible Murmur (NAM) Recognition Based on Iterative Supervised Adaptation.” *Proc. IEEE ASRU 2003*, 2003, 73-76. <https://naist.repo.nii.ac.jp/record/4483/files/ASRU_2003_73.pdf> Same group; unadapted baseline and iterative MLLR on NAM. [later] [wiki: asru2003-heracleous-iterative-mllr-nam](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/asru2003-heracleous-iterative-mllr-nam/article.md)
+9. <a id="ref-9"></a>Heracleous, P., Nakajima, Y., Lee, A., Saruwatari, H., Shikano, K. “Non-Audible Murmur (NAM) Speech Recognition Using a Stethoscopic NAM Microphone.” *Proc. INTERSPEECH 2004 - ICSLP*, 2004. <https://www.isca-archive.org/interspeech_2004/heracleous04_interspeech.html> Same group; MLLR from normal-speech versus NAM-retrained initial models. [later] [wiki: isca-heracleous04_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-heracleous04_interspeech/article.md)
+10. <a id="ref-10"></a>Graciarena, M., Franco, H., Myers, G., Cowan, C., Cesari, F., Abrash, V. “Combination of Standard and Throat Microphones for Robust Speech Recognition in Highly Noisy Environments.” *Proc. INTERSPEECH 2004 - ICSLP*, 2004. doi:[10.21437/Interspeech.2004-302](https://doi.org/10.21437/Interspeech.2004-302). Throat plus standard microphone in noise, with a standard-microphone baseline. [later] [wiki: isca-graciarena04_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-graciarena04_interspeech/article.md)
+11. <a id="ref-11"></a>Heracleous, P., Nakajima, Y., Lee, A., Saruwatari, H., Shikano, K. “Audible (Normal) Speech and Inaudible Murmur Recognition Using NAM Microphone.” *Proc. EUSIPCO 2004*, 2004. <https://naist.repo.nii.ac.jp/records/4544> Same group; close-talking versus NAM microphone for audible speech in noise. [later] [wiki: naist-4544](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/naist-4544/article.md)
+12. <a id="ref-12"></a>Nakajima, Y., Kashioka, H., Campbell, N., Shikano, K. “Non-Audible Murmur (NAM) Recognition.” *IEICE Transactions on Information and Systems*, 2006, E89-D(1), 1-8. doi:[10.1093/ietisy/e89-d.1.1](https://doi.org/10.1093/ietisy/e89-d.1.1). Journal version of the same study (Japanese original 2004-09). [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/non-audible-murmur-nam-recognition) [wiki: doi-10.1093-ietisy-e89-d.1.1](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1093-ietisy-e89-d.1.1/article.md) [wiki: ieice-e89d-nakajima-nam-2006](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/ieice-e89d-nakajima-nam-2006/article.md) [wiki: ieice2004-nakajima-nam-recognition](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/ieice2004-nakajima-nam-recognition/article.md)
+13. <a id="ref-13"></a>Nakajima, Y., Kashioka, H., Shikano, K., Campbell, N. “Non-Audible Murmur Recognition.” *Proc. Eurospeech 2003*, 2003, 2601-2604. doi:[10.21437/Eurospeech.2003-717](https://doi.org/10.21437/Eurospeech.2003-717). Same group; reports the same experiment as the target and counts as one study with it. [concurrent] [wiki: isca-nakajima03_eurospeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-nakajima03_eurospeech/article.md)
+14. <a id="ref-14"></a>Manabe, H., Hiraiwa, A., Sugimura, T. “Speech Recognition Using EMG; Mime Speech Recognition.” *Proc. Eurospeech 2003*, 2003. doi:[10.21437/Eurospeech.2003-524](https://doi.org/10.21437/Eurospeech.2003-524). EMG recognition of mimed vowels. [concurrent] [wiki: isca-manabe03_eurospeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-manabe03_eurospeech/article.md)

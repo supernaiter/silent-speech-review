@@ -230,7 +230,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`normal-speech-model-transfer-to-unvoiced-or-body-conducted-input.csv`](normal-speech-model-transfer-to-unvoiced-or-body-conducted-input.csv) (1526 slot-filled, 155 pattern match, usual design in 2, 6 read in full)
 - Inclusion rule: Recognizers for whispered, murmured or body-conducted speech that obtain the acoustic model from normal (air-microphone, voiced) speech models by retraining, MAP or MLLR-family adaptation or speaker adaptive training, or that train on the target speaking mode from scratch; design compared is the transfer method and the amount of target-mode data. Boundary: conversion systems without a recognizer, enhancement front ends that leave the model unchanged, and reviews are excluded; multiple reports of one experiment count once.
-- Used in: [Non-Audible Murmur (NAM) Recognition](../../reviews/non-audible-murmur-nam-recognition/)
+- Used in: [Non-Audible Murmur (NAM) Recognition](../../reviews/non-audible-murmur-nam-recognition/), [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](../../reviews/non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/)
 
 ## overt-silent-joint-training
 
