@@ -102,7 +102,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`avsr-audio-feature-denoising.csv`](avsr-audio-feature-denoising.csv) (7345 slot-filled, 349 pattern match, usual design in 29, 2 read in full)
 - Inclusion rule: Studies whose ledger names audio-visual speech recognition (AVSR) (the 349-study population of M06/avsr-audio-stream-input-representation), classified by whether their full text names a learned denoiser of the audio features (denoising autoencoder or a neural feature/speech enhancement network), any audio enhancement (spectral subtraction, Wiener filtering, speech or feature enhancement, noise reduction, denoising), and MFCC or filterbank features. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions count once by key; the target is excluded; dated against the target's first public month 2014-12.
-- Used in: [Audio-visual speech recognition using deep learning](../../reviews/audio-visual-speech-recognition-using-deep-learning/), [Discriminative Multi-modality Speech Recognition](../../reviews/discriminative-multi-modality-speech-recognition/)
+- Used in: [Audio-visual speech recognition using deep learning](../../reviews/audio-visual-speech-recognition-using-deep-learning/), [Discriminative Multi-modality Speech Recognition](../../reviews/discriminative-multi-modality-speech-recognition/), [Visual Context-driven Audio Feature Enhancement for Robust End-to-End Audio-Visual Speech Recognition](../../reviews/visual-context-driven-audio-feature-enhancement-for-robust-end-to-end-audio-visual-speech-recognition/)
 
 ## avsr-audio-stream-input-representation
 
