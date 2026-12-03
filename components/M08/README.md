@@ -243,6 +243,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
 | Ultra2Speech -- A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images |  |  |
 
+## viseme-map-recognition-units
+
+- Table: [`viseme-map-recognition-units.csv`](viseme-map-recognition-units.csv) (3268 slot-filled, 139 pattern match, usual design in 14, 7 read in full)
+- Inclusion rule: Lip-reading, VSR or AVSR decoders of the one filtered population (ledger names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by ledger key and real title), classified by the recognition unit their full text names: viseme units (viseme models, classes or recognizers), phoneme units, continuous-speech setting, data-driven viseme derivation (clustering or confusions), and a comparison of two or more viseme sets or unit inventories as recognition units. Boundary: a study counts under every design its text names, related-work mentions included (pattern match, upper bound); perception-only viseme studies and talking-head synthesis are outside the population; versions count once; dated against 2012-02; the same group's EUSIPCO 2011 paper, absent from the ledger, is added by citation tracking from the target's reference list.
+- Used in: [Phoneme-to-Viseme Mapping for Visual Speech Recognition](../../reviews/phoneme-to-viseme-mapping-for-visual-speech-recognition/)
+
 ## vsr-output-token-unit
 
 - Table: [`vsr-output-token-unit.csv`](vsr-output-token-unit.csv) (3268 slot-filled, 633 pattern match, usual design in 120, 5 read in full)
