@@ -1,0 +1,58 @@
+{
+ "target": "doi-10.5220-0003731903220329",
+ "first_public": "2012-02",
+ "window": "prior before 2011-08; [concurrent] 2011-08 to 2012-08; [later] after 2012-08",
+ "changed": [
+  "M08"
+ ],
+ "incidental": [
+  "M03",
+  "M12"
+ ],
+ "inherited": {
+  "M01": "VidTIMIT recording protocol: read TIMIT test-section sentences, voiced; no user training action.",
+  "M02": "Viseme frame labels from forced alignment with monophone HMMs trained on TIMIT audio, as in the same group's EUSIPCO 2011 pipeline.",
+  "M04": "Offline visual-only recognition of voiced-speech video.",
+  "M05": "VidTIMIT camera video (25 fps, 512 x 384 JPEG); nostril-tracked mouth ROI from Cappelletta and Harte 2010.",
+  "M06": "PCA and optical-flow features and left-to-right HTK HMMs from the EUSIPCO 2011 pipeline; DCT added.",
+  "M07": "No language model, as in the 2011 pipeline.",
+  "M09": "Offline; no presentation or confirmation stage.",
+  "M10": "Offline; no correction stage.",
+  "M11": "VidTIMIT sentences; references are forced-aligned viseme transcriptions, map-specific.",
+  "M13": "Offline laboratory experiment; no device constraints."
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "viseme-map-recognition-units",
+   "inclusion_rule": "Lip-reading, VSR or AVSR decoders of one filtered population (camera input; non-decoders removed; versions merged), classified by the recognition unit the full text names: viseme units, phoneme units, continuous-speech setting, data-driven viseme derivation, and comparison of two or more viseme sets as recognition units. Boundary: mention counts (upper bound); perception-only viseme studies and synthesis excluded; dated against 2012-02; the same group's EUSIPCO 2011 paper added by citation tracking.",
+   "pattern": "(?s)^(?=.*modalities=[^|]*optical_camera)(?=.*(lip[- ]?read|visual speech recognition|\\bvsr\\b|\\bavsr\\b|audio[- ]?visual speech recognition|visual[- ]only speech))(?=.*viseme)",
+   "metric": "unit accuracy or word accuracy with the unit inventory and class count stated",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "lipreading-speaker-dependence-protocol",
+   "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+   "inclusion_rule": "Same filtered population, classified by evaluation partition (speaker-independent / speaker-dependent), reported spread or significance test, named selection set, and stated chance or guessing rate; mention counts; dated against 2012-02.",
+   "metric": "viseme accuracy, speaker-independent, with class count",
+   "better": "higher"
+  }
+ ],
+ "deciding_priors": [
+  "eusipco2011-cappelletta-harte (same group, cited by the target)",
+  "isca-xue05_avsp"
+ ],
+ "later_comparators": [
+  "arxiv-1710.01093",
+  "arxiv-1805.02934",
+  "arxiv-1805.02924",
+  "arxiv-1704.08035",
+  "arxiv-2602.19316"
+ ],
+ "prep_topics_dropped": {
+  "M06-homophene-disambiguation-in-lip-reading": "population selected for word-level homophene handling, not unit inventories for continuous HMM recognition",
+  "M11-silent-speech-prompt-text-selection": "slot sparse; prompt text is the inherited VidTIMIT sentence set",
+  "M03-lipreading-hyperparameter-selection-protocol": "pattern matched generic hyperparameter words across modalities; the selection point is carried by the M12 selection-set count"
+ }
+}
