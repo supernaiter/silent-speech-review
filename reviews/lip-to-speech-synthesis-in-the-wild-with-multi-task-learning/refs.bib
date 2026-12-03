@@ -1,4 +1,4 @@
-% Entry order = reference numbers [1]-[12] in lip-to-speech-synthesis-in-the-wild-with-multi-task-learning.md. UTF-8.
+% Entry order = reference numbers [1]-[14] in lip-to-speech-synthesis-in-the-wild-with-multi-task-learning.md. UTF-8.
 
 @inproceedings{kim2023multitask,
   author = {Kim, Minsu and Hong, Joanna and Ro, Yong Man},
@@ -33,7 +33,7 @@
   doi = {10.21437/Interspeech.2019-1445},
   eprint = {1906.06301},
   archivePrefix = {arXiv},
-  note = {Prior; deciding prior for M02 (frozen speech-encoder perceptual loss).}
+  note = {Prior; deciding prior for M02 (perceptual loss through a pretrained self-supervised speech encoder, plus L1 reconstruction).}
 }
 
 @article{mira2021endtoend,
@@ -47,7 +47,7 @@
   doi = {10.1109/TCYB.2022.3162495},
   eprint = {2104.13332},
   archivePrefix = {arXiv},
-  note = {Prior; deciding prior for M02 (frozen PASE perceptual loss, ASR extractors tried).}
+  note = {Prior; deciding prior for M02 (PASE perceptual loss plus L1 losses; ASR extractors tried without gain).}
 }
 
 @inproceedings{choi2023intelligible,
@@ -70,7 +70,7 @@
   eprint = {2306.03258},
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2306.03258},
-  note = {[concurrent]; independent re-test of the target.}
+  note = {[concurrent] (first public 2023-06, ICLR 2024); independent re-test of the target.}
 }
 
 @inproceedings{um2021facetron,
@@ -78,10 +78,11 @@
   title = {{Facetron: A Multi-Speaker Face-to-Speech Model Based on Cross-Modal Latent Representations}},
   booktitle = {2023 31st European Signal Processing Conference (EUSIPCO)},
   year = {2023},
+  pages = {281-285},
   doi = {10.23919/EUSIPCO58844.2023.10290115},
   eprint = {2107.12003},
   archivePrefix = {arXiv},
-  note = {Prior; CTC-trained lip encoder (checked passage).}
+  note = {Prior; lip encoder pretrained with CTC before synthesis.}
 }
 
 @misc{choi2024v2sflow,
@@ -100,32 +101,35 @@
   title = {{SVTS: Scalable Video-to-Speech Synthesis}},
   booktitle = {Proc. Interspeech 2022},
   year = {2022},
+  pages = {1836-1840},
   doi = {10.21437/Interspeech.2022-10770},
   eprint = {2205.02058},
   archivePrefix = {arXiv},
-  note = {Prior; the target's baseline.}
+  note = {Prior; the target's baseline; on LRW takes the speaker embedding from the test clip's own audio.}
 }
 
-@inproceedings{kim2021vcagan,
-  author = {Kim, Minsu and Hong, Joanna and Ro, Yong Man},
-  title = {{Lip to Speech Synthesis with Visual Context Attentional GAN}},
-  booktitle = {35th Conference on Neural Information Processing Systems (NeurIPS 2021)},
-  year = {2021},
-  eprint = {2204.01726},
+@inproceedings{prajwal2020lip2wav,
+  author = {Prajwal, K R and Mukhopadhyay, Rudrabha and Namboodiri, Vinay P. and Jawahar, C. V.},
+  title = {{Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis}},
+  booktitle = {2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2020},
+  pages = {13793-13802},
+  doi = {10.1109/CVPR42600.2020.01381},
+  eprint = {2005.08209},
   archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2204.01726},
-  note = {Prior; same group.}
+  note = {Prior; listener test on unconstrained single-speaker speech.}
 }
 
-@article{hong2021reminiscent,
-  author = {Hong, Joanna and Kim, Minsu and Park, Se Jin and Ro, Yong Man},
-  title = {{Speech Reconstruction With Reminiscent Sound Via Visual Voice Memory}},
-  journal = {IEEE/ACM Transactions on Audio, Speech, and Language Processing},
+@inproceedings{ma2021conformers,
+  author = {Ma, Pingchuan and Petridis, Stavros and Pantic, Maja},
+  title = {{End-To-End Audio-Visual Speech Recognition with Conformers}},
+  booktitle = {ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
   year = {2021},
-  volume = {29},
-  pages = {3654-3667},
-  doi = {10.1109/TASLP.2021.3126925},
-  note = {Prior; same group; the target's reference 17; unclassified.}
+  pages = {7613-7617},
+  doi = {10.1109/ICASSP39728.2021.9414567},
+  eprint = {2102.06657},
+  archivePrefix = {arXiv},
+  note = {Prior; the target's reference 9; LRS2 visual-only WER.}
 }
 
 @inproceedings{hong2022visagesyntalk,
@@ -137,5 +141,27 @@
   doi = {10.1007/978-3-031-20059-5_26},
   eprint = {2206.07458},
   archivePrefix = {arXiv},
-  note = {Prior; same group; unclassified.}
+  note = {Prior; same group; classified from arXiv 2206.07458 (video-derived speaker identity, MOS test, no text loss).}
+}
+
+@article{hong2021reminiscent,
+  author = {Hong, Joanna and Kim, Minsu and Park, Se Jin and Ro, Yong Man},
+  title = {{Speech Reconstruction With Reminiscent Sound Via Visual Voice Memory}},
+  journal = {IEEE/ACM Transactions on Audio, Speech, and Language Processing},
+  year = {2021},
+  volume = {29},
+  pages = {3654-3667},
+  doi = {10.1109/TASLP.2021.3126925},
+  note = {Prior; same group; the target's reference 17; closed access, unclassified.}
+}
+
+@inproceedings{kim2021vcagan,
+  author = {Kim, Minsu and Hong, Joanna and Ro, Yong Man},
+  title = {{Lip to Speech Synthesis with Visual Context Attentional GAN}},
+  booktitle = {35th Conference on Neural Information Processing Systems (NeurIPS 2021)},
+  year = {2021},
+  eprint = {2204.01726},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2204.01726},
+  note = {Prior; same group.}
 }

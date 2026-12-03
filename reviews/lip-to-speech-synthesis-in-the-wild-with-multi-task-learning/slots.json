@@ -13,21 +13,21 @@
  },
  "M02": {
   "choice": [
-   "CTC on visual features + frozen-ASR feature loss"
+   "CTC on visual features + pretrained-ASR feature loss"
   ],
-  "field": "Acoustic targets only (2 text loss, 2 feature loss)",
-  "n": 23,
-  "matched": 19,
+  "field": "Acoustic targets only (2 text loss, 2 SSL feature loss)",
+  "n": 24,
+  "matched": 20,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
   "note": "Both designs prior; one LRS2 test, no spread.",
-  "sota": "[@choi2024v2sflow] (2024): LRS3 WER 28.5% (this paper 65.8%, same ASR)"
+  "sota": "[@choi2024v2sflow] (2024): LRS3 WER 28.5% with AV-HuBERT and HiFi-GAN; speech units 50.2% vs 65.8% here, same ASR"
  },
  "M03": {
   "choice": [
-   "One run per setting; ASR loss switched on late"
+   "Runs not stated; ASR loss switched on late"
   ],
-  "field": "Single training run",
+  "field": "Single training schedule, runs rarely stated",
   "n": null,
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
@@ -73,14 +73,14 @@
  },
  "M07": {
   "choice": [
-   "0.5 s clip of the test utterance itself"
+   "0.5 s clip of the scored utterance itself"
   ],
-  "field": "No use-time speaker input (4 audio reference)",
-  "n": 23,
+  "field": "No use-time speaker input (4 audio, 2 face or video)",
+  "n": 24,
   "matched": 18,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "Reference from the scored utterance (test.py).",
+  "note": "Audio reference has precedent (SVTS on LRW); disclosed as same-speaker clip.",
   "sota": "[@choi2024v2sflow] (2024): SECS 0.851 (none reported here)"
  },
  "M08": {
@@ -135,13 +135,13 @@
   "choice": [
    "STOI, ESTOI, PESQ, WER (unnamed ASR)"
   ],
-  "field": "Listener test (13 of 23 prior)",
-  "n": 23,
-  "matched": 13,
+  "field": "Listener test (14 of 24 prior)",
+  "n": 24,
+  "matched": 14,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "behind",
   "note": "No listener test, no spread, recognizer unnamed.",
-  "sota": "[@yemini2024lipvoicer] (2023): re-test LRS3 WER 57.4%, MOS 2.07"
+  "sota": "[@yemini2024lipvoicer] (2023 preprint): LRS3 WER 57.4% vs SVTS 82.4%; LRS3 MOS 2.21 vs 2.17"
  },
  "M13": {
   "choice": [

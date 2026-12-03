@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Overt read speech video, paired audio"
+     ],
+     "field": "Recorded overt speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRS2, LRS3, LRW recordings."
+    },
+    "M02": {
+     "choice": [
+      "CTC on visual features + pretrained-ASR feature loss"
+     ],
+     "field": "Acoustic targets only (2 text loss, 2 SSL feature loss)",
+     "n": 24,
+     "matched": 20,
+     "verdict": "standard",
+     "note": "Both designs prior; one LRS2 test, no spread."
+    },
+    "M03": {
+     "choice": [
+      "Runs not stated; ASR loss switched on late"
+     ],
+     "field": "Single training schedule, runs rarely stated",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No spread reported; checkpoint by validation STOI in code."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech, audio muted"
+     ],
+     "field": "Overt speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio muted at test."
+    },
+    "M05": {
+     "choice": [
+      "112 x 112 grayscale lip crop"
+     ],
+     "field": "Lip or face crop",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Lip-reading front-end lineage."
+    },
+    "M06": {
+     "choice": [
+      "ResNet18 + conformer, deeper 1D-conv synthesizer"
+     ],
+     "field": "Encoder plus spectrogram decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Synthesizer depth change, 75.32% vs 76.40% WER."
+    },
+    "M07": {
+     "choice": [
+      "0.5 s clip of the scored utterance itself"
+     ],
+     "field": "No use-time speaker input (4 audio, 2 face or video)",
+     "n": 24,
+     "matched": 18,
+     "verdict": "standard",
+     "note": "Audio reference has precedent (SVTS on LRW); disclosed as same-speaker clip."
+    },
+    "M08": {
+     "choice": [
+      "Mel spectrogram, Griffin-Lim"
+     ],
+     "field": "Spectrogram plus vocoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Griffin-Lim waveform."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Corpus transcripts and audio"
+     ],
+     "field": "Corpus references",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRS2 test speaker overlap not stated."
+    },
+    "M12": {
+     "choice": [
+      "STOI, ESTOI, PESQ, WER (unnamed ASR)"
+     ],
+     "field": "Listener test (14 of 24 prior)",
+     "n": 24,
+     "matched": 14,
+     "verdict": "behind",
+     "note": "No listener test, no spread, recognizer unnamed."
+    },
+    "M13": {
+     "choice": [
+      "Offline, no hardware stated"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    }
+   }
+  }
+ ]
+}
