@@ -120,6 +120,52 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading / VSR / AVSR decoders of the shared population that order or stage training samples by a curriculum; design compared: order by utterance length (words or short sentences first) against order by sample difficulty or a model's confidence. Boundary: noise or SNR curricula of enhancement systems, mentions of curricula not used, and the word 'curriculum' in other senses are excluded on reading; versions once.
 - Used in: [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../../reviews/learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/)
 
+## eeg-speech-envelope-decoder-subject-training
+
+- Table: [`eeg-speech-envelope-decoder-subject-training.csv`](eeg-speech-envelope-decoder-subject-training.csv) (1526 slot-filled, 165 pattern match, usual design in 28, 8 read in full)
+- Inclusion rule: Decoders that reconstruct the speech envelope (or relate continuous speech features to EEG) from scalp or ear EEG recorded while participants listen to speech: linear backward (stimulus-reconstruction) decoders and CCA, nonlinear neural-network reconstruction, and neural-network match/mismatch models; attention decoding counts when it works through envelope reconstruction. Boundary: neural networks that classify attention from EEG alone, without a speech input, are excluded; MEG is excluded; also excluded are forward-only (encoding/TRF) neurophysiology without a backward decoder, phase or coherence analyses, reviews, editorials, toolboxes, intracranial or stereotactic recordings, production tasks and isolated-phoneme classification. Versions and further reports of one study are merged. prior = first public before 2022-03; [concurrent] 2022-03 to 2023-03 (target first public 2022-09, bioRxiv 10.1101/2022.09.28.509945); [later] after 2023-03.
+- Used in: [Decoding of the speech envelope from EEG using the VLAAI deep neural network](../../reviews/decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods | 2019 |  |
+| Neurophysiological Indices of Audiovisual Speech Processing Reveal a Hierarchy of Multisensory Integration Effects | 2021 |  |
+| Eye Can Hear Clearly Now: Inverse Effectiveness in Natural Audiovisual Speech Processing Relies on Long-Term Crossmodal Temporal Integration | 2016 |  |
+| Decoding Speech Comprehension from Continuous EEG recordings | 2019 |  |
+| Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: Using convolutional neural network, mutual information-based and backward linear models | 2022 |  |
+| Robust EEG-Based Decoding of Auditory Attention With High-RMS-Level Speech Segments in Noisy Conditions | 2020 |  |
+| A Comparison of Regularization Methods in Forward and Backward Models for Auditory Attention Decoding | 2018 |  |
+| Decoding the Attended Speaker From EEG Using Adaptive Evaluation Intervals Captures Fluctuations in Attentional Listening | 2020 |  |
+| A Speech-Level–Based Segmented Model to Decode the Dynamic Auditory Attention States in the Competing Speaker Scenes | 2021 |  |
+| Ear-EEG Measures of Auditory Attention to Continuous Speech | 2022 |  |
+| Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model | 2021 |  |
+| Relating the Fundamental Frequency of Speech with EEG Using a Dilated Convolutional Network |  |  |
+| EEG-based Short-time Auditory Attention Detection using Multi-task Deep Learning | 2020 |  |
+| Neural Entrainment to Natural Speech Envelope Based on Subject Aligned EEG Signals |  |  |
+| Towards a Greater Understanding of the Neurophysiology of Natural Audiovisual Speech Processing: a System Identification Approach to EEG | 2016 |  |
+| Target speaker detection with concealed EEG around the ear | 2016 |  |
+| Speech Intelligibility Predicted from Neural Entrainment of the Speech Envelope | 2018 |  |
+| Effect of number and placement of EEG electrodes on measurement of neural tracking | 2020 |  |
+| pmc-6756133-taskatt |  |  |
+| pmc-8480853-envelopespeechmusic |  |  |
+| avsp-tan19b-corttrack4yo |  |  |
+| pmc-12956257-avcocktail |  |  |
+| pmc-5938416-bayesatt |  |  |
+| pmc-6636082-thetadelta |  |  |
+| pmc-6657402-selatt |  |  |
+| pmc-7083526-snhl |  |  |
+| pmc-7147120-hearingent |  |  |
+| pmc-7200998-highgamma |  |  |
+| pmc-7828508-onlineaad |  |  |
+| pmc-8032942-hanoisereduction |  |  |
+| pmc-8304083-spatialatt |  |  |
+| pmc-9305413-alpha |  |  |
+| pmc-8333999-cmaatt |  |  |
+| pmc-8365753-dualspk |  |  |
+| pmc-9039340-sungtrack |  |  |
+| pmc-9396306-cientrain |  |  |
+| pmc-9874229-bimodal |  |  |
+
 ## eeg-user-identification
 
 - Table: [`eeg-user-identification.csv`](eeg-user-identification.csv) (1526 slot-filled, 6 pattern match, usual design in 6, 3 read in full)

@@ -1,0 +1,51 @@
+{
+ "target": "pmc-9842721-vlaai",
+ "aliases": [
+  "doi-10.1038-s41598-022-27332-2"
+ ],
+ "first_public": "2022-09",
+ "window": "prior = first public before 2022-03; [concurrent] 2022-03 to 2023-03 (target first public 2022-09, bioRxiv 10.1101/2022.09.28.509945); [later] after 2023-03",
+ "setting": "One population for all audited slots: decoders that reconstruct the speech envelope (or relate continuous speech features to EEG) from scalp or ear EEG during listening, linear or nonlinear, including envelope-based attention decoding and networks taking EEG and speech (match/mismatch or attention); EEG-only attention classifiers, MEG and intracranial recordings excluded. Population: 33 prior and 5 concurrent studies. Novelty of M03 is judged across EEG tasks (2020 transfer-learning review, 2021 covert-speech review, both read).",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Listening to single-speaker stories; same-group corpus also used for the 2023 auditory EEG challenge.",
+  "M02": "Gammatone-filterbank power-law envelope as regression target, same-group lineage (Vanthornhout 2018).",
+  "M04": "Perception only; no production.",
+  "M05": "BioSemi ActiveTwo scalp EEG; DTU recorded with a similar system.",
+  "M07": "No lexicon or language model; continuous regression.",
+  "M08": "Continuous speech envelope.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Stimulus envelope as reference.",
+  "M13": "Laboratory, offline."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-speech-envelope-decoder-architecture",
+   "inclusion_rule": "see audit (shared population)",
+   "design": "linear backward decoder or CCA, neural-network reconstruction, neural-network match/mismatch",
+   "metric": "envelope-reconstruction Pearson r on held-out data"
+  },
+  {
+   "slot": "M03",
+   "topic": "eeg-speech-envelope-decoder-subject-training",
+   "inclusion_rule": "see audit (shared population)",
+   "design": "per-subject decoder, pooled decoder, pooled decoder fine-tuned per subject",
+   "metric": "Pearson r after adaptation, by amount of adaptation data"
+  },
+  {
+   "slot": "M12",
+   "topic": "eeg-speech-envelope-decoder-evaluation",
+   "inclusion_rule": "see audit (shared population)",
+   "design": "held-out segments of training subjects, unseen subjects, second corpus never used in training",
+   "metric": "Pearson r on unseen subjects or corpora"
+  }
+ ]
+}
