@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Overt read speech video, paired audio"
+  ],
+  "field": "Recorded overt speech video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LRS2, LRS3, LRW recordings.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "CTC on visual features + frozen-ASR feature loss"
+  ],
+  "field": "Acoustic targets only (2 text loss, 2 feature loss)",
+  "n": 23,
+  "matched": 19,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Both designs prior; one LRS2 test, no spread.",
+  "sota": "[@choi2024v2sflow] (2024): LRS3 WER 28.5% (this paper 65.8%, same ASR)"
+ },
+ "M03": {
+  "choice": [
+   "One run per setting; ASR loss switched on late"
+  ],
+  "field": "Single training run",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No spread reported; checkpoint by validation STOI in code.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt speech, audio muted"
+  ],
+  "field": "Overt speech video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Audio muted at test.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "112 x 112 grayscale lip crop"
+  ],
+  "field": "Lip or face crop",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Lip-reading front-end lineage.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "ResNet18 + conformer, deeper 1D-conv synthesizer"
+  ],
+  "field": "Encoder plus spectrogram decoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Synthesizer depth change, 75.32% vs 76.40% WER.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "0.5 s clip of the test utterance itself"
+  ],
+  "field": "No use-time speaker input (4 audio reference)",
+  "n": 23,
+  "matched": 18,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Reference from the scored utterance (test.py).",
+  "sota": "[@choi2024v2sflow] (2024): SECS 0.851 (none reported here)"
+ },
+ "M08": {
+  "choice": [
+   "Mel spectrogram, Griffin-Lim"
+  ],
+  "field": "Spectrogram plus vocoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Griffin-Lim waveform.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Corpus transcripts and audio"
+  ],
+  "field": "Corpus references",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LRS2 test speaker overlap not stated.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "STOI, ESTOI, PESQ, WER (unnamed ASR)"
+  ],
+  "field": "Listener test (13 of 23 prior)",
+  "n": 23,
+  "matched": 13,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "behind",
+  "note": "No listener test, no spread, recognizer unnamed.",
+  "sota": "[@yemini2024lipvoicer] (2023): re-test LRS3 WER 57.4%, MOS 2.07"
+ },
+ "M13": {
+  "choice": [
+   "Offline, no hardware stated"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "target": "arxiv-2302.08841",
+ "first_public": "2023-02",
+ "time_window": "prior before 2022-08, [concurrent] 2022-08 to 2023-08, [later] after 2023-08",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M07",
+  "M12"
+ ],
+ "other_slots": {
+  "M01": "Overt read speech video with paired audio (LRS2, LRS3, LRW)",
+  "M03": "One run per setting; output-level loss switched on after the reconstruction loss falls",
+  "M04": "Overt speech, audio muted at test",
+  "M05": "112 x 112 grayscale lip crop, ResNet18 front end",
+  "M06": "SVTS lineage encoder; deeper 1D-conv synthesizer",
+  "M08": "Mel spectrogram, Griffin-Lim",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Corpus transcripts and audio",
+  "M13": "Offline"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "text-supervision-in-video-to-speech-training",
+   "reuse": "components/M02/text-supervision-in-video-to-speech-training.json",
+   "inclusion_rule": "see audit inclusion_rule_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning",
+   "metric": "LRS2/LRS3 WER with a named recognizer"
+  },
+  {
+   "slot": "M07",
+   "topic": "reference-speaker-conditioning-at-inference",
+   "reuse": "components/M07/reference-speaker-conditioning-at-inference.json",
+   "inclusion_rule": "see audit inclusion_rule_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning",
+   "metric": "speaker similarity; WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "video-to-speech-output-evaluation",
+   "reuse": "components/M12/video-to-speech-output-evaluation.json",
+   "inclusion_rule": "see audit inclusion_rule_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning",
+   "metric": "listener test; WER with named recognizer"
+  }
+ ]
+}
