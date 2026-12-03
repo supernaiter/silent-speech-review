@@ -1,0 +1,69 @@
+{
+ "target": [
+  "isca-serdyuk22-videofrontend",
+  "isca-serdyuk22_interspeech",
+  "arxiv-2201.10439"
+ ],
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "articulator-video-spatiotemporal-front-end",
+   "reuse": "components/M06/articulator-video-spatiotemporal-front-end.json",
+   "inclusion_rule": "Include studies that decode text, speech or acoustic features from video of the articulators (lip or face camera, ultrasound tongue imaging) with a trained network, and classify how temporal context enters the image front end: 3D (spatiotemporal) convolution over a frame stack, factorized (2+1)D convolution, a frame-wise 2D CNN followed by a recurrent layer, a temporal convolution network, or ConvLSTM. Boundary: hand-crafted features without a learned front end, audio-only models, contour tracking without speech output and reviews still count as pattern matches (an upper bound); a study can match several designs; versions count once by key.",
+   "added_designs": [
+    "conv3d",
+    "factorized_2plus1d",
+    "transformer_visual_frontend",
+    "tubelet_or_patch_embedding"
+   ],
+   "metric": "LRS3 VSR WER",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "added_designs": [
+    "additive_noise_at_stated_snr",
+    "babble_noise",
+    "run_variability"
+   ],
+   "metric": "LRS3 AVSR WER at 0 dB babble",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs3-visual-only-wer",
+   "reuse": "components/M12/lrs3-visual-only-wer.json",
+   "metric": "LRS3 VSR WER",
+   "better": "lower"
+  }
+ ],
+ "first_public": "2022-01",
+ "window": "concurrent 2021-07 to 2022-07",
+ "dropped_prep_topics": {
+  "M06/sentence-lipreading-encoder-architecture": "encoder not changed by the target",
+  "M12/lipreading-wer-claim-and-comparability": "slot-filled design key=value, replaced by published noise-protocol table",
+  "M13/video-speech-recognition-inference-latency": "no usual approach; M13 judged from the target and the workshop paper",
+  "M02/asr-transcribed-unlabelled-video-training": "slot taken from the baseline lineage"
+ },
+ "lineage": {
+  "M01": "Authors' prior workshop AV-ASR system [14]: the optimizer, batch and training schedule are reported as the training recipe carried over.",
+  "M03": "Authors' prior workshop AV-ASR system [14]: fine-tuning is an experimental protocol, not a new adaptation method.",
+  "M04": "Multi-person attention speaker selection from Braga et al. 2020/2021 (same group).",
+  "M05": "Mouth crops 128x128, 80 log-Mel features, same pipeline as Makino 2019 and the workshop paper.",
+  "M07": "Authors' RNN-T recognition lineage [14]: character-level decoding is used, with no new use-time lexicon or language-model method described.",
+  "M08": "Authors' RNN-T recognition lineage [14]: character-level transcription remains the output.",
+  "M09": "Offline recognition and benchmark lineage [14]: no user-facing presentation, confirmation or commit interaction is introduced.",
+  "M10": "Offline recognition and benchmark lineage [14]: no correction, re-entry or action-adjustment interaction is introduced.",
+  "M11": "YTDEV18 and LRS3-TED benchmark reference lineage: professionally transcribed YTDEV18 videos and the public LRS3-TED evaluation references are used, not newly constructed by this paper.",
+  "M02": "Semi-supervised YouTube mining with ASR-agreeing user captions (Liao 2013; Shillingford 2019; Makino 2019), 90k hours."
+ }
+}
