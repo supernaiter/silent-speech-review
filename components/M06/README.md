@@ -159,6 +159,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that analyse what a trained decoder of speech from a non-acoustic or acoustic signal (neural, EMG, articulatory, video, audio) relies on, by input attribution (saliency, gradients, occlusion, channel importance), probing of hidden layers, or interventions on internal activations (activation patching, unit ablation, causal scrubbing). Boundary: architecture ablations that retrain model variants and brain-mapping studies without a trained decoder are excluded; versions of one study count once; ledger pattern matches are an upper bound.
 - Used in: [Mechanistic Interpretability of Brain-to-Speech Models Across Speech Modes](../../reviews/mechanistic-interpretability-of-brain-to-speech-models-across-speech-modes/)
 
+## deep-bottleneck-visual-features-lipreading
+
+- Table: [`deep-bottleneck-visual-features-lipreading.csv`](deep-bottleneck-visual-features-lipreading.csv) (7345 slot-filled, 975 pattern match, usual design in 96, 7 read in full)
+- Inclusion rule: Lip-reading, VSR or AVSR decoders of the one filtered population (ledger names optical-camera input and lip reading, VSR or AVSR; non-decoders removed), classified by the visual front end their full text names: bottleneck features, deep autoencoder, learned deep features (CNN, DBN, autoencoder, DNN), a neural network on pixel input, hand-crafted features (DCT, PCA, AAM, HOG, LBP), and hand-crafted features injected into a hidden or bottleneck layer during training or trained to be complementary to them. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against 2016-03; bottleneck features computed from PCA, LBP or scattering inputs are not pixel input; priors found by citation tracking outside this population (Sui et al. ICASSP 2015, target ref. [8]; Takashima et al. 2015) are named and read separately.
+- Used in: [Deep Complementary Bottleneck Features for Visual Speech Recognition](../../reviews/deep-complementary-bottleneck-features-for-visual-speech-recognition/)
+
 ## diffusion-model-eeg-decoding
 
 - Table: [`diffusion-model-eeg-decoding.csv`](diffusion-model-eeg-decoding.csv) (7345 slot-filled, 13 pattern match, usual design in 3, 3 read in full)
@@ -428,7 +434,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`lipreading-temporal-model-and-feature-learning.csv`](lipreading-temporal-model-and-feature-learning.csv) (7345 slot-filled, 975 pattern match, usual design in 113, 6 read in full)
 - Inclusion rule: Automatic lip-reading, visual speech recognition or audio-visual speech recognition studies whose ledger names optical-camera input, classified by the visual model their full text names: recurrent network (LSTM, GRU, RNN, Elman/Jordan or stochastic recurrent), time-delay neural network, learned deep features (CNN, DBN, autoencoder, DNN), hand-crafted appearance or shape features (DCT, PCA/eigenlips, AAM, HOG, LBP), HMM or SVM classifier. Boundary: studies whose full text names no automatic recognizer or classifier (human speechreading and perception studies) are excluded; a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against the target's first public month 2016-01.
-- Used in: [Audio-visual speech recognition using deep learning](../../reviews/audio-visual-speech-recognition-using-deep-learning/), [Lipreading using Convolutional Neural Network](../../reviews/lipreading-using-convolutional-neural-network/), [Lipreading with Long Short-Term Memory](../../reviews/lipreading-with-long-short-term-memory/)
+- Used in: [Audio-visual speech recognition using deep learning](../../reviews/audio-visual-speech-recognition-using-deep-learning/), [Deep Complementary Bottleneck Features for Visual Speech Recognition](../../reviews/deep-complementary-bottleneck-features-for-visual-speech-recognition/), [Lipreading using Convolutional Neural Network](../../reviews/lipreading-using-convolutional-neural-network/), [Lipreading with Long Short-Term Memory](../../reviews/lipreading-with-long-short-term-memory/)
 
 ## lrw-audiovisual-word-recognition
 
