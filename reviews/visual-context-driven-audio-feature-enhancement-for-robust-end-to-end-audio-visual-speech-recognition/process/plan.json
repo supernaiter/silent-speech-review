@@ -1,0 +1,46 @@
+{
+ "target": "isca-hong22-viscontext",
+ "aliases": [
+  "arxiv-2207.06020",
+  "isca-hong22_interspeech"
+ ],
+ "first_public": "2022-07",
+ "window": "prior before 2022-01; [concurrent] 2022-01 to 2023-01; [later] after 2023-01",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Voiced LRS2/LRS3 video corpora (Afouras et al. 2018 lineage); no new training-time action.",
+  "M02": "Transcripts with joint CTC/attention loss, as in the Ma et al. 2021 baseline.",
+  "M03": "LRW-initialised visual front end, LRS2+LRS3 pre-train sets, SpecAugment and DEMAND noise at random SNRs (Sec. 3.2); audio front end from the group's CroMM-VSR.",
+  "M04": "Overt speech with lip video at test.",
+  "M05": "16 kHz audio as 80-band log-mel; grey 112x112 lip crops at 25 fps.",
+  "M07": "External two-layer LSTM language model with CTC and LM weights per dataset (Eq. 7), as in end-to-end AVSR practice.",
+  "M08": "Text transcripts with a 4,000-token SentencePiece vocabulary.",
+  "M09": "Offline benchmark: none.",
+  "M10": "Offline benchmark: none.",
+  "M11": "LRS2/LRS3 test transcripts; test partition and size not stated.",
+  "M13": "No parameter count, runtime or hardware reported for the added module."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-audio-feature-denoising",
+   "reuse": "components/M06/avsr-audio-feature-denoising.json",
+   "inclusion_rule": "AVSR decoders of the shared population (254 unique studies: prior 105, [concurrent] 16, [later] 133), classified by full-text mentions (reference lists removed) of any audio enhancement, audio-visual enhancement or separation, learned audio-only denoisers, cross-modal attention, and masks or gates; prior and [concurrent] hits for audio-visual enhancement, cross-modal attention and masks or gates classified on reading for the two design elements of the target: a visually driven mask or gate on the audio stream before or inside the recogniser, and attention from audio queries over video features. Boundary: lip-to-speech and enhancement-only studies stay outside the counts but are searched for counterexamples (any signal), together with the same group's earlier papers; versions once; target excluded.",
+   "metric": "WER (%) under NOISEX babble at stated SNR, LRS2/LRS3, clean video",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "The same 254 AVSR decoders, classified by full-text mentions of stated-SNR tests, babble noise, SNRs at or below -5 dB, test noise held out from training, overlapped speech, and run variability or significance tests; prior and [concurrent] hits for run variability and held-out noise classified on reading. Boundary: a mention without a test does not count on reading; versions once; target excluded.",
+   "metric": "runs per reported WER; noise seen or held out in training",
+   "better": "more runs"
+  }
+ ]
+}
