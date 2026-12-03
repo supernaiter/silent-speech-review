@@ -1903,6 +1903,20 @@
    "role": "sota",
    "loc": "Sec. 5; Table 3",
    "quote": "The F0 RMSE and V/UV errors were 26.7 Hz and 3.6%, respectively."
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2757263",
+   "role": "sota",
+   "loc": "Sec. IV; Table II",
+   "quote": "the intelligibility of signals synthesised with a white-noise excitation (i.e. a whispered voice) are far more intelligible than other types of excitation signal",
+   "by": "a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis"
+  },
+  {
+   "pid": "isca-hofe11_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.2-4",
+   "quote": "simple linear predictors were trained on each set of training data",
+   "by": "a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis"
   }
  ],
  "known_item_recall": {
@@ -1919,6 +1933,7 @@
   "timing": "prior"
  },
  "used_by": [
+  "a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis",
   "autoencoder-based-articulatory-to-acoustic-mapping-for-ultrasound-silent-speech-interfaces",
   "ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder"
  ],
@@ -1944,10 +1959,118 @@
    "doi-10-1109-icassp-2018-8461732",
    "isca-gonzalez17_pmassl",
    "isca-liu16g_interspeech",
-   "isca-taguchi18_interspeech"
+   "isca-taguchi18_interspeech",
+   "isca-hofe11_interspeech"
   ],
   "unread": 158,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "tally_at_target_time_a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis": {
+  "setting": "Setting (one definition for M06, M08 and the M12 listener topic): decoders that synthesize speech audio, or acoustic synthesis parameters, from measured point-tracking articulography (EMA or PMA); reviews, acoustic-to-articulatory inversion, talking heads, recognisers and model-only articulatory synthesizers driven by targets rather than measurements excluded; versions merged by title. Prior = first public before 2015-09 (target first public 2016-03, Crossref record created 2016-03-14); [concurrent] 2015-09 to 2016-09; [later] after 2016-09. The M12 laryngectomy topic uses the wider published setting (non-acoustic decoders of any signal whose text names laryngectomy as the intended use), because the user group, not the sensor, defines that question.",
+  "basis": "dated population of the published table (full-text pattern articulography AND synthesis over wiki papers up to 2017, 168 title-merged keys, filtered to the setting), dated at 2015-09 and classified by title and abstract",
+  "prior_population_unique": 11,
+  "prior_pids": [
+   "isca-kaburagi98_icslp",
+   "isca-engwall05_interspeech",
+   "isca-steiner09_interspeech",
+   "isca-felps10_interspeech",
+   "isca-hofe11_interspeech (also isca-hofe11-mvoca)",
+   "isca-toutios12_interspeech",
+   "isca-toutios13_interspeech",
+   "isca-bocquelet14_interspeech (also doi-10.21437-interspeech.2014-449)",
+   "isca-berry14_interspeech",
+   "isca-tobing14_interspeech",
+   "doi-10.1016-j.csl.2015.02.003 (online 2015-03)"
+  ],
+  "concurrent": {
+   "isca-tobing15_interspeech": "2015-09",
+   "isca-aryal15_interspeech": "2015-09",
+   "isca-bocquelet15_interspeech (also isca-bocquelet15-dnnsynth)": "2015-09",
+   "doi-10.5220-0005754100960105": "2016-02, same group, same MFA mapping",
+   "isca-liu16g_interspeech": "2016-09"
+  },
+  "same_group": {
+   "prior_in_setting": [
+    "isca-hofe11_interspeech"
+   ],
+   "prior_recognisers_outside_setting": [
+    "doi-10.1016-j.medengphy.2007.05.003 (2007-06)",
+    "isca-hofe10_interspeech (2010-09)",
+    "isca-hofe13_interspeech (2013-08)",
+    "isca-gonzalez14_interspeech (2014-09)"
+   ],
+   "concurrent": [
+    "doi-10.5220-0005754100960105"
+   ],
+   "later": [
+    "doi-10.1109-taslp-2017-2757263",
+    "isca-gonzalez17_interspeech",
+    "doi-10.1016-j.rlfa.2018.07.004"
+   ]
+  },
+  "excluded_examples": {
+   "Toda, Black and Tokuda 2008 (doi 10.1016/j.specom.2007.09.001)": "GMM EMA-to-spectrum mapping cited by the target as its baseline; described through the target's citation",
+   "isca-hofe13_interspeech": "recognition",
+   "doi-10.1016-j.csl.2015.09.008": "ultrasound, outside the point-tracking setting"
+  },
+  "design_compared": "source of F0 and voicing in the synthesized output",
+  "counts_prior": {
+   "f0_from_parallel_recording": {
+    "n": 5,
+    "of": 11,
+    "pids": [
+     "isca-engwall05_interspeech",
+     "isca-steiner09_interspeech",
+     "isca-toutios13_interspeech",
+     "isca-tobing14_interspeech",
+     "doi-10.1016-j.csl.2015.02.003"
+    ],
+    "tier": "pattern match, classified by snippet"
+   },
+   "constant_pitch_or_rule_based_source": {
+    "n": 2,
+    "of": 11,
+    "pids": [
+     "isca-bocquelet14_interspeech",
+     "isca-toutios12_interspeech"
+    ],
+    "tier": "pattern match, classified by snippet"
+   },
+   "f0_predicted_from_articulation": {
+    "n": 0,
+    "of": 8,
+    "note": "of 8 classified",
+    "tier": "pattern match, classified by snippet"
+   },
+   "no_waveform_generated": {
+    "n": 1,
+    "of": 11,
+    "pids": [
+     "isca-hofe11_interspeech"
+    ]
+   },
+   "unclassified": {
+    "n": 3,
+    "of": 11,
+    "pids": [
+     "isca-kaburagi98_icslp",
+     "isca-felps10_interspeech",
+     "isca-berry14_interspeech"
+    ]
+   },
+   "concurrent_f0_prediction": [
+    "isca-liu16g_interspeech (EMA, continuous F0 and U/V)"
+   ]
+  },
+  "usual_design_at_target_time": "F0 copied from the parallel audio recording (5 of 11; 3 unclassified); target outputs whispered speech in silent use and tests copied F0 only as an oracle MOS condition"
+ },
+ "state_of_the_art_a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis": {
+  "pid": "doi-10.1109-taslp-2017-2757263",
+  "year": 2017,
+  "metric": "listener words correct, PMA fixed-lag RNN, 6 healthy speakers, Arctic sentences: whispered excitation 74.81% versus excitation from F0 and voicing predicted from PMA 67.69%; difference not statistically significant (Table II)",
+  "value": 74.81,
+  "unit": "% words correct",
+  "timing": "later"
  }
 }
