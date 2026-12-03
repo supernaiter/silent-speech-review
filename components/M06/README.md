@@ -51,7 +51,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`articulography-to-speech-synthesis.csv`](articulography-to-speech-synthesis.csv) (7345 slot-filled, 69 pattern match, usual design in 40, 3 read in full)
 - Inclusion rule: Include studies that synthesize speech audio from measured articulatory kinematics (EMA, PMA or other magnetic tracking) and report how acoustic features are turned into a waveform. Boundary: exclude acoustic-to-articulatory inversion, talking-head animation and articulatory synthesizers driven by model parameters rather than measurements; count versions once.
-- Used in: [EMA2S: An End-to-End Multimodal Articulatory-to-Speech System](../../reviews/ema2s-an-end-to-end-multimodal-articulatory-to-speech-system/), [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../../reviews/real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/)
+- Used in: [A Silent Speech System based on Permanent Magnet Articulography and Direct Synthesis](../../reviews/a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis/), [EMA2S: An End-to-End Multimodal Articulatory-to-Speech System](../../reviews/ema2s-an-end-to-end-multimodal-articulatory-to-speech-system/), [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../../reviews/real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/)
 
 ## attention-seq2seq-decoding
 

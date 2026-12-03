@@ -1047,6 +1047,27 @@
    "loc": "Results; Table 2",
    "quote": "On average, around 75% intelligibility is obtained when considering all subjects in our study, but this value yields 92% for the subject M4.",
    "by": "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.02.003",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.4, 5.1",
+   "quote": "The conventional approach for data-driven articulatory synthesis consists of modeling the joint acoustic-articulatory distribution with a Gaussian mixture model (GMM)",
+   "by": "a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis"
+  },
+  {
+   "pid": "isca-hofe11_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3-4; Table 1",
+   "quote": "This paper presents a feasibility study that investigates whether it is possible to infer speech synthesis parameters from PMA sensor data.",
+   "by": "a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2757263",
+   "role": "sota",
+   "loc": "Sec. III; Table II",
+   "quote": "GMM MLE 67.07±5.25 65.25±5.32",
+   "by": "a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis"
   }
  ],
  "known_item_recall": {
@@ -1085,13 +1106,15 @@
   "read_prior": [
    "isca-taguchi18_interspeech",
    "doi-10.1016-j.csl.2015.02.003",
-   "isca-aryal15_interspeech"
+   "isca-aryal15_interspeech",
+   "isca-hofe11_interspeech"
   ],
   "unread": 76,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
  },
  "used_by": [
+  "a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis",
   "ema2s-an-end-to-end-multimodal-articulatory-to-speech-system",
   "real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces"
  ],
@@ -1165,5 +1188,132 @@
    "metric": "open transcription, about 75% words correct averaged over 6 speaker-dependent PMA systems (92% best), app delay below 50 ms",
    "timing": "later"
   }
+ },
+ "tally_at_target_time_a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis": {
+  "setting": "Setting (one definition for M06, M08 and the M12 listener topic): decoders that synthesize speech audio, or acoustic synthesis parameters, from measured point-tracking articulography (EMA or PMA); reviews, acoustic-to-articulatory inversion, talking heads, recognisers and model-only articulatory synthesizers driven by targets rather than measurements excluded; versions merged by title. Prior = first public before 2015-09 (target first public 2016-03, Crossref record created 2016-03-14); [concurrent] 2015-09 to 2016-09; [later] after 2016-09. The M12 laryngectomy topic uses the wider published setting (non-acoustic decoders of any signal whose text names laryngectomy as the intended use), because the user group, not the sensor, defines that question.",
+  "basis": "dated population of the published table (full-text pattern articulography AND synthesis over wiki papers up to 2017, 168 title-merged keys, filtered to the setting), dated at 2015-09 and classified by title and abstract",
+  "prior_population_unique": 11,
+  "prior_pids": [
+   "isca-kaburagi98_icslp",
+   "isca-engwall05_interspeech",
+   "isca-steiner09_interspeech",
+   "isca-felps10_interspeech",
+   "isca-hofe11_interspeech (also isca-hofe11-mvoca)",
+   "isca-toutios12_interspeech",
+   "isca-toutios13_interspeech",
+   "isca-bocquelet14_interspeech (also doi-10.21437-interspeech.2014-449)",
+   "isca-berry14_interspeech",
+   "isca-tobing14_interspeech",
+   "doi-10.1016-j.csl.2015.02.003 (online 2015-03)"
+  ],
+  "concurrent": {
+   "isca-tobing15_interspeech": "2015-09",
+   "isca-aryal15_interspeech": "2015-09",
+   "isca-bocquelet15_interspeech (also isca-bocquelet15-dnnsynth)": "2015-09",
+   "doi-10.5220-0005754100960105": "2016-02, same group, same MFA mapping",
+   "isca-liu16g_interspeech": "2016-09"
+  },
+  "same_group": {
+   "prior_in_setting": [
+    "isca-hofe11_interspeech",
+    "Gonzalez et al. 2015, UK Speech, shared-GPDM PMA-to-acoustic mapping, described through the target's citation"
+   ],
+   "prior_recognisers_outside_setting": [
+    "doi-10.1016-j.medengphy.2007.05.003 (2007-06)",
+    "isca-hofe10_interspeech (2010-09)",
+    "isca-hofe13_interspeech (2013-08)",
+    "isca-gonzalez14_interspeech (2014-09)"
+   ],
+   "concurrent": [
+    "doi-10.5220-0005754100960105"
+   ],
+   "later": [
+    "doi-10.1109-taslp-2017-2757263",
+    "isca-gonzalez17_interspeech",
+    "doi-10.1016-j.rlfa.2018.07.004"
+   ]
+  },
+  "excluded_examples": {
+   "Toda, Black and Tokuda 2008 (doi 10.1016/j.specom.2007.09.001)": "GMM EMA-to-spectrum mapping cited by the target as its baseline; described through the target's citation",
+   "isca-hofe13_interspeech": "recognition",
+   "doi-10.1016-j.csl.2015.09.008": "ultrasound, outside the point-tracking setting"
+  },
+  "design_compared": "mapping family from articulography to acoustic parameters",
+  "counts_prior": {
+   "stereo_statistical_mapping": {
+    "n": 7,
+    "of": 11,
+    "pids": [
+     "isca-kaburagi98_icslp",
+     "isca-engwall05_interspeech",
+     "isca-felps10_interspeech",
+     "isca-hofe11_interspeech",
+     "isca-bocquelet14_interspeech",
+     "isca-tobing14_interspeech",
+     "doi-10.1016-j.csl.2015.02.003"
+    ],
+    "tier": "pattern match, classified by title and abstract"
+   },
+   "model_based_articulatory_synthesizer": {
+    "n": 4,
+    "of": 11,
+    "pids": [
+     "isca-steiner09_interspeech",
+     "isca-toutios12_interspeech",
+     "isca-toutios13_interspeech",
+     "isca-berry14_interspeech"
+    ],
+    "tier": "pattern match, classified by title and abstract"
+   },
+   "gmm_joint_density_method_or_baseline": {
+    "n": 3,
+    "of": 11,
+    "pids": [
+     "isca-bocquelet14_interspeech",
+     "isca-tobing14_interspeech",
+     "doi-10.1016-j.csl.2015.02.003"
+    ],
+    "tier": "pattern match, classified by snippet",
+    "note": "the target's own baseline, Toda, Black and Tokuda 2008 (EMA, GMM), is a further GMM design described through the target's citation"
+   },
+   "neural_network_mapping": {
+    "n": 3,
+    "of": 11,
+    "pids": [
+     "isca-engwall05_interspeech",
+     "isca-bocquelet14_interspeech",
+     "doi-10.1016-j.csl.2015.02.003"
+    ],
+    "tier": "pattern match, classified by snippet"
+   },
+   "mixture_of_factor_analysers": {
+    "n": 0,
+    "of": 11,
+    "tier": "pattern match",
+    "whole_wiki_text_hits": [
+     "doi-10.1016-j.csl.2016.02.002",
+     "doi-10.5220-0005754100960105 (concurrent, same group)"
+    ],
+    "voice_conversion_precedents": [
+     "Uto et al. 2006, doi:10.21437/Interspeech.2006-585",
+     "Wu et al. 2012, doi:10.1109/LSP.2012.2225615"
+    ]
+   },
+   "unclassified": 0
+  },
+  "usual_design_at_target_time": "stereo statistical mapping from parallel recordings (7 of 11), with GMM joint density named the conventional approach by the best prior; target matches it with an MFA variant",
+  "reference_list_priors": [
+   "Toda, Black and Tokuda 2008 (EMA, GMM)",
+   "Toutios, Ouni and Laprie 2011 (EMA to articulatory-model control parameters)"
+  ]
+ },
+ "state_of_the_art_a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis": {
+  "pid": "doi-10.1109-taslp-2017-2757263",
+  "year": 2017,
+  "metric": "listener words correct, PMA direct synthesis, 6 healthy speakers, speaker-dependent, overt CMU Arctic sentences, 21 listeners: GMM-MLE 67.07%, DNN-MLEGV 69.48%, fixed-lag RNN 67.69% (predicted excitation); differences not statistically significant (Sec. III)",
+  "value": 69.48,
+  "unit": "% words correct",
+  "timing": "later",
+  "sensor_restriction": "same sensor; EMA results (e.g. arxiv-2209.06337, 18.5% WER, one MNGU0 speaker) differ in sensor and metric"
  }
 }
