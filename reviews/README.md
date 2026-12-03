@@ -229,6 +229,7 @@ Each paper judged component by component against the usual approach and the stat
 - [Non-Audible Murmur (NAM) Recognition](non-audible-murmur-nam-recognition/) (2006). Sensor, murmur mode and HMM retraining (M05, M04, M03) are the authors' 2003 design, standard for lack of repetition; noise robustness lacks levels and an air baseline.
 - [Towards Continuous Speech Recognition Using Surface Electromyography](towards-continuous-speech-recognition-using-surface-electromyography/) (2006). Continuous phone HMMs (M06) and a trigram LM (M07) are new to sEMG but standard; one speaker, one session (M12, behind); 86.8% to 32.0% WER mixes features with a test-tuned delay.
 - [Session Independent Non-Audible Speech Recognition Using Surface Electromyography](session-independent-non-audible-speech-recognition-using-surface-electromyography/) (2005). Held-out-session sEMG testing with session pooling and adaptation (M03) is ahead for its time; the audible vs non-audible test (M04) is new but confounded with recording block.
+- [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/) (2003). Skin-contact NAM microphone, murmur mode and HMM re-estimation (M05, M04, M03) are standard: one speaker; the noise-immunity claim contradicts the paper's own Table 1.
 
 ## Itemized summaries
 
