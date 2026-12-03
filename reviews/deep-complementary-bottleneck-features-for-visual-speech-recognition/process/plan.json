@@ -1,0 +1,68 @@
+{
+ "target": "doi-10.1109-icassp.2016.7472088",
+ "target_versions": [
+  "doi-10.1109-icassp.2016.7472088"
+ ],
+ "first_public": "2016-03",
+ "first_public_basis": "ICASSP 2016 (Shanghai, 20-25 March 2016); Crossref issued 2016-03; no earlier preprint found",
+ "time_window": "prior before 2015-09, [concurrent] 2015-09 to 2016-09, [later] after 2016-09",
+ "prep": "prep/plan.draft.json corrected: M03 DCT-complementary topic (pattern hit 1, audit failed) replaced by an M06 front-end topic on the one filtered population; M04 segmentation moved to inherited (point kept as a claims-outrun item); M02 reused ASR-pseudo-label table replaced by a frame-target topic; M06 and M12 published tables reused append-only",
+ "population": "one filtered lip-reading decoder population for every topic (population.py, pop.json): 122 prior, 19 [concurrent], 727 [later], 1 date unresolved",
+ "changed": [
+  "M06",
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Read letters and phrases of AVLetters and OuluVS, ordinary voiced speech.",
+  "M03": "Per-corpus training on the benchmark splits; no adaptation.",
+  "M04": "Pre-segmented utterance clips supplied by the corpora.",
+  "M05": "Camera mouth ROIs (AVLetters supplied 60 x 80, OuluVS tracked 32 x 32).",
+  "M07": "Closed vocabulary, no language model.",
+  "M08": "One letter or phrase class per utterance.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Corpus utterance labels.",
+  "M13": "Offline laboratory study."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "deep-bottleneck-visual-features-lipreading",
+   "new": true,
+   "inclusion_rule": "Lip-reading, VSR or AVSR decoders of the one filtered population (ledger names optical-camera input and lip reading, VSR or AVSR; non-decoders removed), classified by the visual front end their full text names: bottleneck features, deep autoencoder, learned deep features (CNN, DBN, autoencoder, DNN), a neural network on pixel input, hand-crafted features (DCT, PCA, AAM, HOG, LBP), and hand-crafted features injected into a hidden or bottleneck layer during training or trained to be complementary to them. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against 2016-03; bottleneck features computed from PCA, LBP or scattering inputs are not pixel input; priors found by citation tracking outside this population (Sui et al. ICASSP 2015, target ref. [8]; Takashima et al. 2015) are named and read separately.",
+   "design_field": "full-text design regexes (counts.py) over pop.json",
+   "metric": "utterance classification accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M02",
+   "topic": "visual-network-frame-training-targets",
+   "new": true,
+   "inclusion_rule": "The same filtered lip-reading decoder population, classified by the frame-level training target its full text names for a neural network on visual input: phoneme labels from forced alignment, HMM-state targets, viseme class labels, or clustering pseudo-targets (k-means or other clustering of frames used as labels). Boundary: k-means used only for HMM initialisation, lip segmentation or codebooks is not a training target; a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against 2016-03.",
+   "design_field": "full-text design regexes (counts.py) over pop.json",
+   "metric": "utterance classification accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M06",
+   "topic": "lipreading-temporal-model-and-feature-learning",
+   "new": false,
+   "inclusion_rule": "Lip-reading, VSR or AVSR decoders of the one filtered population (non-decoders removed), classified by the temporal model and visual model their full text names: recurrent network (LSTM, GRU, RNN, Elman/Jordan, diffusion network), time-delay network, HMM, SVM, learned deep features, hand-crafted features, majority vote over frame decisions. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against 2016-03.",
+   "design_field": "full-text design regexes (counts.py) over pop.json",
+   "metric": "utterance classification accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "lipreading-speaker-dependence-protocol",
+   "new": false,
+   "inclusion_rule": "The same filtered lip-reading decoder population, classified by the evaluation partition the full text names (speaker-independent or held-out speakers; speaker-dependent or seen speakers), whether it reports a standard deviation, confidence interval or significance test, whether it names a validation or development set for selection, and whether it states chance level. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against 2016-03.",
+   "design_field": "full-text design regexes (counts.py) over pop.json",
+   "metric": "utterance classification accuracy (%)",
+   "better": "higher"
+  }
+ ]
+}

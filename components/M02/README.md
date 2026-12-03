@@ -190,6 +190,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The same 154-study neural text-entry population, classified by how the decoder obtains per-time-step targets for sentence data when the intended output has no observable timing: alignment-free CTC loss, HMM or forced alignment, labels aligned to simultaneously recorded audio or speech onset, time warping, synthetic neural data augmentation, attention sequence-to-sequence. Boundary: a study counts under every design its full text names (upper bound); M03 supervision_kind gives the slot-filled values because M02 is sparse.
 - Used in: [High-performance brain-to-text communication via handwriting](../../reviews/high-performance-brain-to-text-communication-via-handwriting/)
 
+## visual-network-frame-training-targets
+
+- Table: [`visual-network-frame-training-targets.csv`](visual-network-frame-training-targets.csv) (31 slot-filled, 975 pattern match, usual design in 8, 4 read in full)
+- Inclusion rule: The same filtered lip-reading decoder population, classified by the frame-level training target its full text names for a neural network on visual input: phoneme labels from forced alignment, HMM-state targets, viseme class labels, or clustering pseudo-targets (k-means or other clustering of frames used as labels). Boundary: k-means used only for HMM initialisation, lip segmentation or codebooks is not a training target; a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against 2016-03.
+- Used in: [Deep Complementary Bottleneck Features for Visual Speech Recognition](../../reviews/deep-complementary-bottleneck-features-for-visual-speech-recognition/)
+
 ## whisper-to-normal-training-pairing
 
 - Table: [`whisper-to-normal-training-pairing.csv`](whisper-to-normal-training-pairing.csv) (31 slot-filled, 60 pattern match, usual design in 39, 5 read in full)
