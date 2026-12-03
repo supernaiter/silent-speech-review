@@ -2121,6 +2121,24 @@
    "loc": "Sec. 6.4",
    "quote": "feed a speaker embedding as input to our model.",
    "added_by": "vcvts-multi-speaker-video-to-speech-synthesis-via-cross-modal-knowledge-transfer-from-voice-conversion"
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "role": "prior",
+   "loc": "Sec. 2.1; Sec. 3.1",
+   "quote": "video clip, an embedding is extracted from a randomly selected\naudio clip from the same speaker and concatenated with the vi-\nsual features extracted by the visual encoder, which are then fed\ninto the conformer. Note that the speaker encoder is kept frozen"
+  },
+  {
+   "pid": "arxiv-2305.19603",
+   "role": "sota",
+   "loc": "Sec. 3.1",
+   "quote": "There are thousands of speakers but no speaker information is provided."
+  },
+  {
+   "pid": "arxiv-2302.08841",
+   "role": "target",
+   "loc": "Sec. 4.2.2",
+   "quote": "The speaker embedding setting is different from the previous work [18] that utilized all audio frames to extract the speaker embedding by using a pre-trained speaker veriﬁcation model on large-scale extra datasets."
   }
  ],
  "known_item_recall": {
@@ -2168,6 +2186,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "lip-to-speech-synthesis-in-the-wild-with-multi-task-learning",
   "naturall2s-end-to-end-high-quality-multispeaker-lip-to-speech-synthesis-with-differential-digita",
   "resound-speech-reconstruction-from-silent-videos-via-acoustic-semantic-decomposed-modeling",
   "svts-scalable-video-to-speech-synthesis",
@@ -2388,6 +2407,115 @@
    "arxiv-2105.09652-spkdisent",
    "arxiv-2107.12003",
    "arxiv-2202.09081-vcvts",
+   "arxiv-2306.03258",
+   "arxiv-2308.07787-diffv2s",
+   "cvf-prajwal20-lip2wav"
+  ],
+  "unread": 187,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ },
+ "inclusion_rule_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning": "The same population, classified by the speaker information supplied at use time: an embedding from reference audio, an embedding from the face, or none; and, for audio references, whether the clip comes from another utterance or from the test utterance itself. Boundary: speaker embeddings used only for scoring do not count; a related-work mention does not count.",
+ "population_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning": "One filtered video-to-speech population for all topics: 188 candidate folders (the 165-study pattern population of the published video-to-speech tables plus video-to-speech titles from the index), each with an include or exclude decision (population_decisions in M02/text-supervision-in-video-to-speech-training); 79 folders included, merged by ledger key and real title into 54 systems: the target, 23 prior (first public before 2022-08), 11 [concurrent] (2022-08 to 2023-08), 19 [later]; 109 folders excluded (42 face or lip motion generation, 25 audio input at test, 17 other sensors, 12 other tasks, 6 recognition or lip-reading applications, 6 datasets, reviews or perception studies, 1 audio-visual coding). Two same-group earlier systems are added from the target's references and the group's publications: VisageSynTalk 2022 (arXiv 2206.07458, doi:10.1007/978-3-031-20059-5_26), classified from its arXiv text, giving 24 classified prior systems; Hong et al. 2021 (doi:10.1109/TASLP.2021.3126925, the target's ref. 17) is closed access and unclassified, so 24 of 25 prior systems are classified.",
+ "dated_pattern_counts_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning": {
+  "prior": {
+   "population": 24,
+   "unclassified_same_group": 1,
+   "audio_reference_embedding": 4,
+   "audio_reference_pattern_hits_incl_mentions": 7,
+   "face_derived_embedding": 2,
+   "none": 18,
+   "audio_reference_pids": [
+    "arxiv-2005.08209",
+    "arxiv-2105.09652-spkdisent",
+    "arxiv-2202.09081-vcvts",
+    "arxiv-2205.02058"
+   ],
+   "non_designs": {
+    "arxiv-2104.13332": "reports no benefit from a speaker embedding",
+    "arxiv-2107.12003": "face-derived embedding",
+    "arxiv-2204.01726": "related-work mention"
+   },
+   "face_or_video_derived_pids": [
+    "arxiv-2107.12003",
+    "arxiv-2206.07458"
+   ]
+  },
+  "concurrent": {
+   "population": 11,
+   "audio_reference_pattern_hits_incl_mentions": 10
+  },
+  "later": {
+   "population": 19,
+   "audio_reference_pattern_hits_incl_mentions": 13
+  },
+  "tier": "pattern match (unique studies); prior design counts classified in text; [concurrent] and [later] counts include mentions"
+ },
+ "usual_approach_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning": {
+  "design": "no use-time speaker input",
+  "n": 18,
+  "tier": "pattern match",
+  "population_unique": 24,
+  "pids": [
+   "arxiv-2204.01726",
+   "arxiv-2104.13332",
+   "isca-michelsanti20-vid2voc",
+   "isca-vougioukas19_ganv2s",
+   "arxiv-2207.03800"
+  ],
+  "note": "Dated against 2023-02 over 24 prior systems: audio-reference speaker embedding 4 (Lip2Wav, Oneata et al., VCVTS, SVTS), face- or video-derived 2 (Facetron, VisageSynTalk), none 18. SVTS on LRW takes the embedding from the test clip's own audio, consistent with earlier multi-speaker LRW systems."
+ },
+ "state_of_the_art_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning": {
+  "pid": "arxiv-2411.19486",
+  "year": 2024,
+  "metric": "LRS3 speaker-embedding cosine similarity (SECS), SVTS unseen-speaker split, audio-derived speaker embedding (V2SFlow-A); WER 28.5% in the same row; the target reports no speaker-similarity metric",
+  "value": 0.851,
+  "unit": "SECS",
+  "timing": "later"
+ },
+ "deciding_priors_note_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning": "SVTS (2022-05, the target's baseline) takes the embedding from a randomly selected clip of the same speaker with a frozen speaker-verification encoder, and on LRW from the test clip's own audio, 'consistent with previous multi-speaker video-to-speech approaches on LRW' (read).",
+ "known_item_recall_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning": {
+  "seeds": [
+   "isca-vougioukas19_ganv2s",
+   "isca-michelsanti20-vid2voc",
+   "arxiv-2204.01726",
+   "arxiv-2104.13332",
+   "arxiv-1710.09798",
+   "arxiv-2005.08209",
+   "doi-10.1109-taslp.2021.3126925",
+   "arxiv-2205.02058"
+  ],
+  "found": 7,
+  "recall": 0.875,
+  "missed": [
+   "doi-10.1109-taslp.2021.3126925"
+  ],
+  "note": "video-to-speech systems cited by the target (refs. 2, 3, 4, 5, 15, 16, 17, 18); ref. 17 (Hong et al. 2021) is closed access and outside the population"
+ },
+ "tally_lip-to-speech-synthesis-in-the-wild-with-multi-task-learning": {
+  "slot_filled_unique": 119,
+  "string_match_unique": 165,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "audio_reference_speaker_embedding",
+   "n": 21,
+   "tier": "pattern match",
+   "population_unique": 165
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2411.19486",
+   "year": 2024,
+   "metric": "LRS3 SECS on unseen speakers with a video-derived speaker embedding (0.851 with an audio-derived one), WER 28.5% in both cases",
+   "value": 0.664,
+   "unit": "SECS",
+   "timing": "concurrent"
+  },
+  "read": 10,
+  "read_prior": [
+   "arxiv-2105.09652-spkdisent",
+   "arxiv-2107.12003",
+   "arxiv-2202.09081-vcvts",
+   "arxiv-2205.02058",
    "arxiv-2306.03258",
    "arxiv-2308.07787-diffv2s",
    "cvf-prajwal20-lip2wav"

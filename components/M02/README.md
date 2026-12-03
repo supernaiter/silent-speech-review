@@ -182,7 +182,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`text-supervision-in-video-to-speech-training.csv`](text-supervision-in-video-to-speech-training.csv) (31 slot-filled, 165 pattern match, usual design in 31, 4 read in full)
 - Inclusion rule: The same 165-study video-to-speech population, classified by training-only text supervision: a CTC or ASR/text loss on the speech generator or its features, and a recognizer trained on noised or diffusion-time-conditioned spectrograms to act as a guidance classifier. Boundary: text used at inference is M07; a pretrained evaluation ASR is not supervision; full-text pattern counts, upper bound; versions once.
-- Used in: [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../../reviews/lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/)
+- Used in: [Lip-to-Speech Synthesis in the Wild with Multi-task Learning](../../reviews/lip-to-speech-synthesis-in-the-wild-with-multi-task-learning/), [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../../reviews/lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/)
 
 ## unaligned-neural-sentence-label-timing
 
