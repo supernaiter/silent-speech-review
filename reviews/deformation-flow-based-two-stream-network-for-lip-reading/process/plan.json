@@ -1,0 +1,63 @@
+{
+ "target": "arxiv-2003.05709",
+ "slug": "deformation-flow-based-two-stream-network-for-lip-reading",
+ "first_public": "2020-03",
+ "window": "prior before 2019-09; [concurrent] 2019-09 to 2020-09; [later] after 2020-09",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "unchanged": {
+  "M01": "Training-data collection follows the existing LRW and LRW-1000 video-corpus lineages; the paper introduces no participant action during data collection.",
+  "M03": "The lip-reading training procedure uses the three-stage strategy of Stafylakis and Adam with default hyperparameters; the new reconstruction and distillation objectives are training-only supervision in M02.",
+  "M04": "Offline recognition of pre-segmented LRW and LRW-1000 word clips follows those benchmark protocols; probability fusion is model processing in M06, not a new user action.",
+  "M05": "The camera-video input and dataset capture setup are taken from LRW and LRW-1000; no sensor or camera geometry is changed.",
+  "M07": "The fixed word-class recognition task follows the LRW and LRW-1000 benchmark lineage, with no external language model or beam search described.",
+  "M08": "The benchmark task outputs a word-class prediction, taken from the LRW and LRW-1000 classification setup.",
+  "M09": "The LRW and LRW-1000 offline benchmark protocol has no presentation or confirmation workflow; none is added.",
+  "M10": "The LRW and LRW-1000 offline benchmark protocol has no correction or re-entry workflow; none is added.",
+  "M11": "Word-class ground truth is taken from the LRW and LRW-1000 dataset annotation protocols."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "visual-speech-optical-flow-input",
+   "reuse": "components/M06/visual-speech-optical-flow-input.json",
+   "inclusion_rule": "Decoders of the shared population (lip-reading, VSR and AVSR, 610 unique) classified by whether their full text names optical flow; every prior and [concurrent] hit read and classified as optical flow used as (part of) the visual input or as a mention only. Boundary: the population is not restricted to LRW because the claim tested is stated for visual lipreading in general; flow-like learned deformation fields count only if the paper calls them optical flow; reference lists removed.",
+   "inclusion_rule_this_review": "Decoders of the shared lip-reading population (610 unique, re-dated against 2020-03) and its LRW / LRW-1000 subset, classified by whether the full text names optical flow, a deformation field or deformation flow, a warping reconstruction objective, or a two-stream / two-branch design; every prior and [concurrent] optical-flow hit read and classified as flow used as visual input or mention only. Boundary: deformation fields count when a paper derives a motion field from the video, whatever it is called; streams of audio and video count as two-stream only in the mention count.",
+   "metric": "LRW top-1 accuracy (visual only, no word boundaries)",
+   "better": "higher"
+  },
+  {
+   "slot": "M02",
+   "topic": "knowledge-distillation-in-speech-decoding",
+   "reuse": "components/M02/knowledge-distillation-in-speech-decoding.json",
+   "inclusion_rule": "Speech, word or language decoding studies from any non-acoustic or audio-visual signal (EMG, EEG, ECoG, intracortical, lip video, ultrasound, wearable strain or inertial sensors) that train a student model on teacher outputs or representations (knowledge distillation, teacher-student, self-distillation), found by ledger text or full text; design compared: where the teacher comes from (audio/ASR or cross-modal teacher, an ensemble of teachers, a larger same-modality model) and whether distillation is used for model compression. Boundary: full-text counts are pattern matches and include mentions in related work; acoustic-only ASR distillation is out of scope when read; versions count once.",
+   "inclusion_rule_this_review": "The shared lip-reading population re-dated against 2020-03, classified by knowledge distillation or teacher-student training and by mutual / bidirectional / online distillation between jointly trained networks; prior and [concurrent] hits read. Boundary: distillation from an audio or ASR teacher counts as distillation but not as mutual; related-work mentions are mention only.",
+   "metric": "LRW top-1 accuracy",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrw-word-accuracy",
+   "reuse": "components/M12/lrw-word-accuracy.json",
+   "inclusion_rule": "Visual-only word-level lip reading evaluated on the English LRW benchmark (500 words, BBC clips) with top-1 accuracy on its test set. Boundary: LRW-1000 / CAS-VSR-W1k and other-language LRW variants are excluded; audio-visual results count only when a visual-only figure is also reported; results that feed word-boundary indicators to the model are kept but labelled; versions of one study count once.",
+   "inclusion_rule_this_review": "LRW / LRW-1000 word-level decoders of the shared population re-dated against 2020-03, classified by run count or dispersion (hits read) and by the best visual-only LRW and LRW-1000 accuracy without word boundaries.",
+   "metric": "LRW / LRW-1000 top-1 accuracy",
+   "better": "higher"
+  },
+  {
+   "slot": "M13",
+   "topic": "lipreading-compute-cost-reporting",
+   "reuse": "components/M13/lipreading-compute-cost-reporting.json",
+   "inclusion_rule": "Lip-reading decoders of the shared population classified by what their full text reports about inference cost: FLOPs or multiply-adds, parameter counts, latency or run time, and a timing measured on a named device (phone, embedded board, CPU). Boundary: pattern counts include mentions; the prior and concurrent device-timing hits were read and only measurements of a lip-reading model count.",
+   "inclusion_rule_this_review": "The shared lip-reading population re-dated against 2020-03 and its LRW / LRW-1000 subset, classified by FLOPs or multiply-adds, parameter counts, and latency or real-time wording; prior FLOPs hits read.",
+   "metric": "GFLOPs and parameters with LRW accuracy",
+   "better": "lower"
+  }
+ ]
+}
