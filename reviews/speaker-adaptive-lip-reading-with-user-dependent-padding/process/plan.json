@@ -1,0 +1,81 @@
+{
+ "target": [
+  "ecva-kim22-udp",
+  "arxiv-2208.04498"
+ ],
+ "first_public": "2022-08",
+ "window": "prior before 2022-02; [concurrent] 2022-02 to 2023-02; [later] after 2023-02",
+ "population": "one filtered lip-reading decoder population for all topics: 322 prior, 31 [concurrent], 356 [later], 49 date unresolved",
+ "slots": {
+  "M01": {
+   "class": "unchanged",
+   "lineage": "GRID read sentences and LRW broadcast words; pretrained LipNet-style and ResNet-18/MS-TCN recognizers"
+  },
+  "M02": {
+   "class": "unchanged",
+   "lineage": "text labels only; speaker labels used for test-speaker selection, not training"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "visual-speech-speaker-adaptation",
+     "reuse": "components/M03/visual-speech-speaker-adaptation.json",
+     "inclusion_rule": "The same filtered lip-reading decoder population, dated against 2022-08 (prior before 2022-02), classified by the speaker-adaptation design its full text names: feature or speaker mean normalisation, MLLR or MAP, speaker adaptation named, fine-tuning on target-speaker data, speaker-specific input vectors or adaptors (i-vectors, speaker codes, LHUC, user-dependent padding), adversarial speaker removal, learned padding or input prompts, adaptation from unlabelled target data. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); acoustic-only adaptation inside an AVSR system counts as an adaptor hit but not as visual adaptation; versions count once.",
+     "pattern": "full-text design regexes over the population (dated_pattern_counts_speaker-adaptive-lip-reading-with-user-dependent-padding)",
+     "design_field": "full-text pattern counts",
+     "metric": "word accuracy (LRW-ID) or WER (GRID) on unseen speakers at 1, 3, 5 minutes of adaptation"
+    }
+   ]
+  },
+  "M04": {
+   "class": "unchanged",
+   "lineage": "offline isolated-word and sentence clips"
+  },
+  "M05": {
+   "class": "unchanged",
+   "lineage": "mouth crops, grayscale (LRW-ID 112x112, GRID 64x128)"
+  },
+  "M06": {
+   "class": "unchanged",
+   "lineage": "LipNet-style CTC (GRID) and ResNet-18 + MS-TCN (LRW)"
+  },
+  "M07": {
+   "class": "incidental",
+   "note": "beam width 100 on GRID; language-model use not stated; no topic audit"
+  },
+  "M08": {
+   "class": "unchanged",
+   "lineage": "word classes and word sequences"
+  },
+  "M09": {
+   "class": "unchanged",
+   "lineage": "offline"
+  },
+  "M10": {
+   "class": "unchanged",
+   "lineage": "offline"
+  },
+  "M11": {
+   "class": "changed",
+   "note": "LRW speaker identities by face-embedding clustering and manual correction; counted under the M12 topic (clustering labels) rather than a separate audit"
+  },
+  "M12": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "lipreading-speaker-dependence-protocol",
+     "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+     "inclusion_rule": "The same filtered lip-reading decoder population dated against 2022-08, classified by the evaluation protocol its full text names: speaker-independent (unseen or held-out speakers), speaker-dependent, separate adaptation and test sets for a target speaker, speaker labels obtained by face or speaker clustering (or LRW-ID), development or validation speakers, and a standard deviation, interval or significance test. Boundary: a study counts under every protocol its text names, related-work mentions included (upper bound); hits for adaptation/test sets and clustering read in full; versions count once.",
+     "pattern": "full-text protocol regexes over the population (dated_pattern_counts_speaker-adaptive-lip-reading-with-user-dependent-padding)",
+     "design_field": "full-text pattern counts",
+     "metric": "protocol properties: speaker-disjoint split, adaptation/test separation, validation speakers, spread or significance"
+    }
+   ]
+  },
+  "M13": {
+   "class": "unchanged",
+   "lineage": "storage claim (0.15M parameters per speaker) without a device test"
+  }
+ }
+}

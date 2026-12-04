@@ -1238,6 +1238,54 @@
    "quote": "5 87.91 89.99 - 89.96 90.45 17.55 16.72",
    "by": "the-challenge-of-multispeaker-lip-reading",
    "timing": "later"
+  },
+  {
+   "pid": "isca-kandala19_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4; Table 1",
+   "quote": "Baseline + i-vector UBMP H 7.3 4.20",
+   "by": "speaker-adaptive-lip-reading-with-user-dependent-padding",
+   "note": "speaker-specific visual i-vectors fed to the hidden layers in training and test; training-speaker labels needed; GRID speakers 1, 2, 20, 22 held out"
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "role": "prior",
+   "loc": "Abstract; Sec. 5.1; Sec. 5.4",
+   "quote": "speakers 1-9 form the development speakers, used to determine optimal parameters",
+   "by": "speaker-adaptive-lip-reading-with-user-dependent-padding",
+   "note": "domain-adversarial adaptation to an unseen GRID speaker from untranscribed target data, whole network retrained; not cited by the target"
+  },
+  {
+   "pid": "arxiv-2201.05845",
+   "role": "prior",
+   "loc": "Sec. I; Sec. IV; Fig. 3",
+   "quote": "learning hidden unit contributions (LHUC) [41] based speaker\nadaptive training (SAT) were further applied",
+   "by": "speaker-adaptive-lip-reading-with-user-dependent-padding",
+   "note": "speaker-dependent LHUC/HUB parameters in the acoustic DNN of a dysarthric AVSR system; no visual front-end adaptation"
+  },
+  {
+   "pid": "bmvc23-separable-vsr",
+   "role": "sota",
+   "loc": "Table 4; Table 6",
+   "quote": "Proposed Method 0 9.59 1 5.61 3 4.6 5 3.59",
+   "by": "speaker-adaptive-lip-reading-with-user-dependent-padding",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-potamianos01_avsp",
+   "role": "prior",
+   "loc": "Sec. 1; Table 1",
+   "quote": "In this work, we consider both methods, and we demonstrate that their combination outperforms either one.",
+   "by": "speaker-adaptive-lip-reading-with-user-dependent-padding",
+   "note": "MLLR and MAP adaptation of speaker-independent audio-visual HMMs to one subject; separate training, adaptation and test sets"
+  },
+  {
+   "pid": "isca-lucey05_avsp",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "gression (MLLR) adaptation of the HMMs",
+   "by": "speaker-adaptive-lip-reading-with-user-dependent-padding",
+   "note": "speaker-dependent visual digit models by per-speaker MLLR"
   }
  ],
  "known_item_recall": {
@@ -1381,6 +1429,7 @@
   "confirmed_in_text": true
  },
  "used_by": [
+  "speaker-adaptive-lip-reading-with-user-dependent-padding",
   "the-challenge-of-multispeaker-lip-reading"
  ],
  "tally": {
@@ -1405,10 +1454,315 @@
   "read": 3,
   "read_prior": [
    "isca-lucey05_avsp",
-   "isca-potamianos01-impaired"
+   "isca-potamianos01-impaired",
+   "arxiv-1708.01565",
+   "arxiv-2201.05845",
+   "isca-kandala19_interspeech"
   ],
   "unread": 93,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "dated_pattern_counts_speaker-adaptive-lip-reading-with-user-dependent-padding": {
+  "cutoffs": "first public relative to the target (2022-08, arXiv 2208.04498): prior before 2022-02, [concurrent] 2022-02 to 2023-02, [later] after 2023-02; month from the arXiv id or a checked override, else year (2022 or 2023 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: optical-camera input and lip reading, VSR or AVSR named in the ledger text or the title (titles filled from wiki manifests), plus 22 decoders found by a full-text recall check of pre-2010 folders; versions merged by ledger key and by non-empty normalised real title (untitled rows never merged); non-decoders removed by a checked list (perception, neuroimaging, education, speaker identification or verification, synthesis and talking heads, tracking, VAD, corpora, enhancement, separation, toolboxes, surveys) and by a recognizer-term filter; ligatures normalised before matching; target (both versions) excluded; 322 prior, 31 [concurrent], 356 [later], 49 date unresolved",
+  "design_regex": {
+   "feature_normalisation": "(feature|speaker|cepstral) mean (normali[sz]|subtract)|mean[- ]normali[sz]ation|mean[- ]removed|speaker normali[sz]ation|z[- ]?score",
+   "mllr_or_map": "MLLR|maximum likelihood linear regression|MAP adaptation|maximum a posteriori adaptation|MAP\\+MLLR",
+   "speaker_adaptation_named": "speaker[- ]adapt|adapt\\w* (the )?(HMMs?|models?|recogni[sz]ers?|networks?) to (a|the|each|new|unseen|target)",
+   "fine_tuning_on_target_speaker": "fine[- ]?tun\\w*[^.]{0,80}(target|unseen|new|test) (speaker|user)|(target|unseen|new|test) (speaker|user)s?[^.]{0,80}fine[- ]?tun",
+   "speaker_embedding_or_adaptor": "user[- ]dependent padding|speaker (embedding|code|identity vector)|i-?vectors?\\b|hidden unit contributions?|LHUC",
+   "adversarial_speaker_removal": "domain[- ]adversarial|adversarial[^.]{0,40}speaker|speaker[^.]{0,40}adversarial",
+   "learned_padding_or_prompt": "(learn\\w*|trainable|optimi[sz]\\w*) (input )?padding|padding[^.]{0,40}(learnable|trainable|optimi[sz]ed)|visual prompt|prompt[- ]tuning|user[- ]dependent padding",
+   "unlabelled_target_adaptation": "pseudo[- ]?label\\w*[^.]{0,80}(speaker|test|target)|self[- ]training[^.]{0,80}(speaker|target)|untranscribed[^.]{0,60}(target|speaker)|unsupervised (speaker|domain) adaptation"
+  },
+  "false_hits_removed": {},
+  "counts": {
+   "prior": {
+    "population": 322,
+    "feature_normalisation": 49,
+    "mllr_or_map": 22,
+    "speaker_adaptation_named": 40,
+    "fine_tuning_on_target_speaker": 0,
+    "speaker_embedding_or_adaptor": 5,
+    "adversarial_speaker_removal": 9,
+    "learned_padding_or_prompt": 0,
+    "unlabelled_target_adaptation": 2
+   },
+   "concurrent": {
+    "population": 31,
+    "feature_normalisation": 0,
+    "mllr_or_map": 0,
+    "speaker_adaptation_named": 1,
+    "fine_tuning_on_target_speaker": 2,
+    "speaker_embedding_or_adaptor": 3,
+    "adversarial_speaker_removal": 1,
+    "learned_padding_or_prompt": 1,
+    "unlabelled_target_adaptation": 0
+   },
+   "later": {
+    "population": 356,
+    "feature_normalisation": 12,
+    "mllr_or_map": 2,
+    "speaker_adaptation_named": 30,
+    "fine_tuning_on_target_speaker": 5,
+    "speaker_embedding_or_adaptor": 43,
+    "adversarial_speaker_removal": 8,
+    "learned_padding_or_prompt": 27,
+    "unlabelled_target_adaptation": 13
+   },
+   "unresolved": {
+    "population": 49,
+    "feature_normalisation": 3,
+    "mllr_or_map": 1,
+    "speaker_adaptation_named": 8,
+    "fine_tuning_on_target_speaker": 1,
+    "speaker_embedding_or_adaptor": 3,
+    "adversarial_speaker_removal": 2,
+    "learned_padding_or_prompt": 0,
+    "unlabelled_target_adaptation": 0
+   }
+  },
+  "prior_pids": {
+   "feature_normalisation": [
+    "arxiv-1805.05682",
+    "arxiv-2311.12468",
+    "doi-10.1016-j.specom.2017.01.005",
+    "doi-10.1109-access.2020.3040906",
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.1109-taslp-2017-2716178",
+    "doi-10.1109-tsp.2009.2026513",
+    "doi-10.21203-rs.3.rs-177220-v1",
+    "doi-10.3390-s21237890",
+    "doi-10.5281-zenodo.42298",
+    "doi-10.5772-6364",
+    "doi-10.7494-csci.2018.19.1.2398",
+    "iccv15-sui_dboltzmann",
+    "isca-chaloupka08_avsp",
+    "isca-cornu15_avsp",
+    "isca-cox08_avsp",
+    "isca-dean07-fhmm",
+    "isca-dean07-mshmm",
+    "isca-howell13_avsp",
+    "isca-huang03_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-kalantari13_avsp",
+    "isca-kalantari15-xdb",
+    "isca-kalantari15b-std",
+    "isca-karpov10",
+    "isca-lan10_avsp",
+    "isca-lucey02_icslp",
+    "isca-lucey05_avsp",
+    "isca-lucey07-multipose",
+    "isca-lucey07-pose",
+    "isca-lucey08-poseinv",
+    "isca-lucey08_avsp",
+    "isca-marcheret04-interspeech",
+    "isca-navarathna11-dsb",
+    "isca-newman10_avsp",
+    "isca-potamianos00c_icslp",
+    "isca-potamianos01-impaired",
+    "isca-potamianos01_eurospeech",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-sari18-avicar",
+    "isca-thangthai18-largevocab",
+    "isca-vanegas98_icslp",
+    "isca-yoshinaga03_avsp",
+    "oa-W2257285929",
+    "oa-W3099202502",
+    "w2076462394-ngiamavsr",
+    "w2812118123-iasiss"
+   ],
+   "mllr_or_map": [
+    "arxiv-1805.02924",
+    "arxiv-1805.02948",
+    "arxiv-1811.01194",
+    "arxiv-2201.05845",
+    "isca-abdelaziz17-turboav",
+    "isca-abdelaziz17b-ntcdtimit",
+    "isca-cox08_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-huang09b-cdt",
+    "isca-kandala19-vivectors",
+    "isca-lucey05_avsp",
+    "isca-potamianos01-impaired",
+    "isca-sari18-avicar",
+    "isca-seko13_avsp",
+    "isca-tao14-digitlip",
+    "isca-thangthai17-dnnsdt",
+    "isca-thangthai18-largevocab",
+    "isca-vanegas98_icslp",
+    "isca-yoshinaga03_avsp",
+    "oa-W3099202502",
+    "w2812118123-iasiss"
+   ],
+   "speaker_adaptation_named": [
+    "arxiv-1611.01599",
+    "arxiv-1703.04105",
+    "arxiv-1708.01565",
+    "arxiv-1805.02924",
+    "arxiv-1805.02948",
+    "arxiv-1807.05162",
+    "arxiv-1811.01194",
+    "arxiv-1903.09616",
+    "arxiv-1905.02540",
+    "arxiv-2109.04894",
+    "arxiv-2201.05845",
+    "avsp-nakadai03-humanoidavsr",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.3390-s21237890",
+    "isca-abdelaziz17b-ntcdtimit",
+    "isca-chao16-spktarget",
+    "isca-chen21k-hpc",
+    "isca-cox08_avsp",
+    "isca-huang05d_interspeech",
+    "isca-huang05e_interspeech",
+    "isca-huang09b-cdt",
+    "isca-kandala19-vivectors",
+    "isca-koumparoulis19-mobilipnet",
+    "isca-liu19j-bayesianav",
+    "isca-liu20d_interspeech",
+    "isca-lucey05_avsp",
+    "isca-miao16-opendomain",
+    "isca-noda14-cnnlip",
+    "isca-potamianos01-impaired",
+    "isca-potamianos03_avsp",
+    "isca-potamianos03_eurospeech",
+    "isca-sari18-avicar",
+    "isca-seko13_avsp",
+    "isca-tao14-digitlip",
+    "isca-thangthai15b_avsp",
+    "isca-thangthai17-dnnsdt",
+    "isca-thangthai18-largevocab",
+    "isca-vanegas98_icslp",
+    "w2812118123-iasiss"
+   ],
+   "fine_tuning_on_target_speaker": [],
+   "speaker_embedding_or_adaptor": [
+    "arxiv-2201.05845",
+    "isca-chao16-spktarget",
+    "isca-kandala19-vivectors",
+    "isca-liu20d_interspeech",
+    "isca-miao16-opendomain"
+   ],
+   "adversarial_speaker_removal": [
+    "arxiv-1708.01565",
+    "arxiv-1710.11201",
+    "arxiv-1804.11127",
+    "arxiv-1807-08469-zeroshotkws",
+    "arxiv-1807.05162",
+    "arxiv-2003.06439",
+    "arxiv-2112.04748",
+    "arxiv-2201.05845",
+    "isca-wand20-fusionarch"
+   ],
+   "learned_padding_or_prompt": [],
+   "unlabelled_target_adaptation": [
+    "arxiv-1708.01565",
+    "arxiv-2201.05845"
+   ]
+  },
+  "concurrent_pids": {
+   "feature_normalisation": [],
+   "mllr_or_map": [],
+   "speaker_adaptation_named": [
+    "arxiv-2302.08102"
+   ],
+   "fine_tuning_on_target_speaker": [
+    "arxiv-2302.05907",
+    "arxiv-2302.08102"
+   ],
+   "speaker_embedding_or_adaptor": [
+    "arxiv-2205.14295",
+    "arxiv-2209.01768",
+    "arxiv-2302.08102"
+   ],
+   "adversarial_speaker_removal": [
+    "arxiv-2202.13084"
+   ],
+   "learned_padding_or_prompt": [
+    "arxiv-2302.08102"
+   ],
+   "unlabelled_target_adaptation": []
+  },
+  "unresolved_pids": {
+   "feature_normalisation": [
+    "arxiv-2311.12457",
+    "doi-10.1007-s10548-022-00904-1",
+    "doi-10.1044-2021_aja-21-00034"
+   ],
+   "mllr_or_map": [
+    "arxiv-2311.12457"
+   ],
+   "speaker_adaptation_named": [
+    "arxiv-2311.12457",
+    "arxiv-2311.12480",
+    "doi-10.3390-app13116521",
+    "doi-10.3390-s22155501",
+    "doi-10.3390-s23041971",
+    "doi-10.3390-s23042071",
+    "mdpi-app13116521_sa",
+    "mdpi-math11071733"
+   ],
+   "fine_tuning_on_target_speaker": [
+    "doi-10.3390-s23041971"
+   ],
+   "speaker_embedding_or_adaptor": [
+    "arxiv-2311.12480",
+    "doi-10.3390-app13116521",
+    "mdpi-app13116521_sa"
+   ],
+   "adversarial_speaker_removal": [
+    "doi-10.3390-s22155501",
+    "doi-10.3390-s23042071"
+   ],
+   "learned_padding_or_prompt": [],
+   "unlabelled_target_adaptation": []
+  },
+  "note": "full-text pattern matches with reference lists removed; related-work mentions included (upper bounds); mention counts over the stated population"
+ },
+ "inclusion_rule_speaker-adaptive-lip-reading-with-user-dependent-padding": "The same filtered lip-reading decoder population, dated against 2022-08 (prior before 2022-02), classified by the speaker-adaptation design its full text names: feature or speaker mean normalisation (the published regex), MLLR or MAP, speaker adaptation named, fine-tuning on target-speaker data, speaker-specific input vectors or adaptors (i-vectors, speaker codes, LHUC, user-dependent padding), adversarial speaker removal, learned padding or input prompts, adaptation from unlabelled target data. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); acoustic-only adaptation inside an AVSR system counts as an adaptor hit but not as visual adaptation; versions count once.",
+ "usual_approach_speaker-adaptive-lip-reading-with-user-dependent-padding": {
+  "design": "feature or speaker mean normalisation named (mention count)",
+  "n": 49,
+  "tier": "pattern match",
+  "population_unique": 322,
+  "pids": [
+   "arxiv-1805.05682",
+   "arxiv-2311.12468",
+   "doi-10.1016-j.specom.2017.01.005",
+   "doi-10.1109-access.2020.3040906",
+   "doi-10.1109-tasl.2008.2011515"
+  ],
+  "note": "Dated against 2022-08 over 322 prior lip-reading decoders (mention counts, upper bounds): 273 name none of the speaker-adaptation designs below (49 name at least one); feature or speaker mean normalisation 49, speaker adaptation named 40, MLLR or MAP 22, adversarial speaker removal 9, speaker-specific input vectors or adaptors 5, unlabelled target adaptation 2, fine-tuning on target-speaker data 0, learned padding or input prompt 0. The 5 adaptor hits, read: 1 adapts a visual-only lip reader with speaker vectors (isca-kandala19, visual i-vectors given to the hidden layers in training and test); 4 adapt recognizers with acoustic input using i-vectors, identity embeddings or LHUC (isca-miao16-opendomain acoustic DNN; isca-chao16-spktarget identity embedding with audio and mouth pixels in one hybrid DNN; isca-liu20d_interspeech and arxiv-2201.05845 LHUC speaker adaptive training). The 2 unlabelled-target hits, read: arxiv-1708.01565 (domain-adversarial training on untranscribed target-speaker GRID data, development and evaluation speakers separate) and arxiv-2201.05845 (acoustic). [Concurrent] 31: learned padding or prompt 1 (arxiv-2302.08102, same group, prompt and padding tuning), fine-tuning on target speaker 2. [Later] 356: learned padding or prompt 27, adaptors 43, unlabelled target adaptation 13. Named by citation in the target and absent from the population: speaker codes (Abdel-Hamid and Jiang 2013), LHUC (Swietojanski and Renals 2014), speaker-invariant adversarial ASR (Meng et al. 2018), SAT with MLLT for lip reading (Almajai et al. 2016). Whole-wiki full-text check over all signals: 0 of 52 prior studies learn padding or an input prompt (fulltext_check key)."
+ },
+ "state_of_the_art_speaker-adaptive-lip-reading-with-user-dependent-padding": {
+  "pid": "bmvc23-separable-vsr",
+  "year": 2023,
+  "metric": "LRW-ID 500-word visual-only accuracy, the target's 20-speaker division, 5 minutes of adaptation per speaker (87.91% unadapted); GRID 3.59% WER at 5 minutes (9.59% unadapted)",
+  "value": 90.45,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "fulltext_check_speaker-adaptive-lip-reading-with-user-dependent-padding": {
+  "pattern": "(learn\\w*|trainable|optimi[sz]\\w*) (input )?padding|padding[^.]{0,40}(learnable|trainable|optimi[sz]ed)|visual prompt|prompt[- ]tuning|prefix[- ]tuning|reprogramm|learnable (input|prompt)s?|learned prompts?|soft prompts?|speaker codes?",
+  "scope": "every wiki folder with source text, all signals and fields (8,995 folders), reference lists removed, target excluded, dated against 2022-08 as in the population",
+  "hits": {
+   "folders": 161,
+   "prior_folders": 55,
+   "prior_unique": 52,
+   "concurrent_folders": 2,
+   "later_folders": 77,
+   "date_unresolved_folders": 27
+  },
+  "prior_snippets_read": 55,
+  "prior_result": "0 of 52 prior studies learn padding or an input prompt for a fixed network; 46 use 'visual prompt' for an experimental stimulus cue or 'reprogramming' and 'preprogrammed' in unrelated senses; 6 mention speaker codes: citations of ASR speaker codes (isca-chao16, isca-kandala19), speaker codes fed to synthesis or articulatory-to-acoustic networks trained jointly (isca-gully17, doi-10.1609-aaai.v35i16.17693), and a subject label (isca-turrisi21_interspeech)",
+  "concurrent": "arxiv-2302.08102 (same group, prompt tuning for speaker-adaptive VSR); arxiv-2203.17263 (speaker code swapped in a synthesis decoder)",
+  "boundary": "Earlier forms of a learned input to a fixed network in vision, language and speech (adversarial reprogramming 2018, prefix and prompt tuning 2021, acoustic-model reprogramming 2021; [concurrent] visual prompt tuning 2022-03) are not lip reading or speaker adaptation; the verdict is scoped to lip reading."
  }
 }
