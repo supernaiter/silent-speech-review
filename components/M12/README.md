@@ -348,6 +348,49 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The same Mandarin lip-reading decoder population, classified from the full text (reference list removed) by whether an unseen-speaker (speaker-independent) evaluation is named and whether run-to-run variability (standard deviation, confidence interval, repeated runs, significance test) is reported. Boundary: mention counts (pattern match, upper bound); versions once. Population: Mandarin lip-reading decoders: text-output lip-reading, VSR or AVSR systems that take lip or face video at test and report a result on a Mandarin corpus (LRW-1000, CMLR, CAS-VSR, CN-CVS, CNVSRC, MAVD, own corpora). Excluded: perception, neuroimaging and education studies, surveys, dataset or challenge description papers that report no decoder (dataset papers with baseline decoders such as LRW-1000 are included), enhancement, separation, synthesis and talking-face generation, cued speech, keyword spotting, non-visual modalities, non-Mandarin decoders. Versions merged by title (titles filled from manifests). Dated by first public version against 2019-08 (window 2019-02 to 2020-02 = concurrent).
 - Used in: [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../../reviews/a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/)
 
+## neural-speech-channel-selection-validation
+
+- Table: [`neural-speech-channel-selection-validation.csv`](neural-speech-channel-selection-validation.csv) (6960 slot-filled, 37 pattern match, usual design in 5, 7 read in full)
+- Inclusion rule: Decoders of produced, attempted, imagined or covert speech (including speech articulator movements) from EEG, MEG, ECoG or intracortical recordings that decode from a channel subset smaller than the recorded array or rank channels by decoding accuracy. Boundary: perception-only decoding, reviews, analyses with no decoder run on the subset, channel removal for artifacts only, and non-neural sensors (surface EMG, EMA) are excluded; a montage fixed by the hardware is not a subset; versions count once. Design compared: whether channel selection is kept off the data that score the decoder (inside training folds, nested or inner cross-validation, a separate screening run, or no preselection), or the paper does not state it.
+- Used in: [MEG Sensor Selection for Neural Speech Decoding](../../reviews/meg-sensor-selection-for-neural-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG |  |  |
+| Revisiting the Application of Feature Selection Methods to Speech Imagery BCI Datasets | 2020 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity | 2019 |  |
+| Human motor cortex relies on sparse and action-specific activation during laughing, smiling and speech production | 2019 |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| doi-10.5075-epfl-thesis-7740 | 2017 |  |
+| Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
+| Human Sensorimotor Cortex Control of Directly Measured Vocal Tract Movements during Vowel Production | 2018 |  |
+| The influence of prior pronunciations on sensorimotor cortex activity patterns during vowel production | 2018 |  |
+| The influence of prior pronunciations on sensorimotor cortex activity | 2018 |  |
+| Human motor cortex relies on sparse and action-specific activation during laughing, smiling and speech production. | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Deep learning as a tool for neural data analysis: Speech classification | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Se | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity | 2019 |  |
+| Using Coherence-based spectro-spatial filters for stimulus features prediction | 2020 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| Correlation based Multi-phasal models for improved imagined speech EEG recognition |  |  |
+| Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG | 2018 |  |
+| Decoding Imagined Speech using Wavelet Features and Deep Neural Networks |  |  |
+| Joint Spatial-Spectral Feature Space Clustering for Speech Activity Detection from ECoG Signals | 2014 |  |
+| Brain wave recognition of words | 1997 |  |
+| Decoding spoken words using local field potentials recorded from the cortical | 2011 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cor | 2016 |  |
+| doi-10.5220-0003769603700373 | 2012 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+
 ## neural-speech-reconstruction-identification-test
 
 - Table: [`neural-speech-reconstruction-identification-test.csv`](neural-speech-reconstruction-identification-test.csv) (6960 slot-filled, 173 pattern match, usual design in 122, 4 read in full)
