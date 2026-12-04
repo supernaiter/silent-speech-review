@@ -2060,6 +2060,55 @@
    "loc": "Table 3",
    "quote": "MONA LISA 5.7% 2.6% 3.7% 12.2%",
    "used_by": "towards-continuous-speech-recognition-using-surface-electromyography"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.12.002",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "we used a frame size of 27 ms and a frame shift of 10",
+   "used_by": "towards-a-practical-silent-speech-recognition-system"
+  },
+  {
+   "pid": "isca-walliczek06_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4.2.2",
+   "quote": "size from 54 ms to 27 ms, since the shortest phonemes last only about 40 ms",
+   "used_by": "towards-a-practical-silent-speech-recognition-system"
+  },
+  {
+   "pid": "isca-wand07_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "In all experiments, an LDA is applied",
+   "used_by": "towards-a-practical-silent-speech-recognition-system"
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "iments used bundled phonetic features (BDPFs) for",
+   "used_by": "towards-a-practical-silent-speech-recognition-system"
+  },
+  {
+   "pid": "isca-janke10_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "We use bundled phonetic features to opti",
+   "used_by": "towards-a-practical-silent-speech-recognition-system"
+  },
+  {
+   "pid": "isca-deng14b_interspeech",
+   "role": "target",
+   "loc": "Sec. 4.2.3",
+   "quote": "this is an average relative WER reduction of 31.5%.",
+   "used_by": "towards-a-practical-silent-speech-recognition-system"
+  },
+  {
+   "pid": "isca-deng14b_interspeech",
+   "role": "target",
+   "loc": "Sec. 4.2.4",
+   "quote": "The SGMM model achieved relative WER reduction of 18.5% compared to the triphone baseline",
+   "used_by": "towards-a-practical-silent-speech-recognition-system"
   }
  ],
  "known_item_recall": {
@@ -2188,6 +2237,7 @@
  "verdict_modeling-coarticulation-in-emg-based-continuous-speech-recognition": "standard: multi-stream bundling transfers acoustic-ASR clustering to EMG; ahead only within non-acoustic recognizers",
  "used_by": [
   "modeling-coarticulation-in-emg-based-continuous-speech-recognition",
+  "towards-a-practical-silent-speech-recognition-system",
   "towards-continuous-speech-recognition-using-surface-electromyography"
  ],
  "filtered_population_towards-continuous-speech-recognition-using-surface-electromyography": {
@@ -2235,6 +2285,30 @@
     "id": "ntrs-20050242013",
     "first_public": "2005-11",
     "source": "outside the wiki, NTRS copy read for the published M03 table (target reference [4], HICSS 2006 version)",
+    "unit_design": "whole-word classes"
+   },
+   {
+    "id": "ntrs-20030018896",
+    "first_public": "2003-07",
+    "source": "named by citation, NTRS copy read for the published M03 table (target reference via Jorgensen line)",
+    "unit_design": "whole-word classes"
+   },
+   {
+    "id": "manabe-zhang-2004-embs",
+    "first_public": "2004-09",
+    "source": "named by citation; cited by Maier-Hein 2005",
+    "unit_design": "whole-word classes"
+   },
+   {
+    "id": "jorgensen-binsted-2005-hicss",
+    "first_public": "2005-01",
+    "source": "named by citation; cited by Maier-Hein 2005 and Walliczek 2006",
+    "unit_design": "isolated phoneme classes (18 vowels, 23 consonants) besides words"
+   },
+   {
+    "id": "ntrs-20050242013",
+    "first_public": "2005-11",
+    "source": "named by citation, NTRS copy read for the published M03 table (target reference [4], HICSS 2006 version)",
     "unit_design": "whole-word classes"
    }
   ],
@@ -2306,5 +2380,129 @@
   "isca-jou06_interspeech": "target",
   "arxiv-2403.05583": "later (2024-03), state of the art"
  },
- "verdict_towards-continuous-speech-recognition-using-surface-electromyography": "standard: continuous phone decoding new to sEMG (0 of 7 priors; 2 classify isolated phonemes) but phone recognition from articulatory data predates it (Wrench and Richmond 2000), and the effect is shown on one speaker and one session"
+ "verdict_towards-continuous-speech-recognition-using-surface-electromyography": "standard: continuous phone decoding new to sEMG (0 of 7 priors; 2 classify isolated phonemes) but phone recognition from articulatory data predates it (Wrench and Richmond 2000), and the effect is shown on one speaker and one session",
+ "filtered_population_towards-a-practical-silent-speech-recognition-system": {
+  "cutoff": "prior = first public before 2014-03 (target first public 2014-09, Interspeech 2014, 14-18 September 2014); [concurrent] = 2014-03 to 2015-03; [later] = after 2015-03",
+  "setting": "One setting across slots: speech decoders (recognition or synthesis) from non-acoustic speech-production signals measured on the speaker; lip-video-only and acoustic-microphone systems excluded. Usual-approach and behind counts use its surface-EMG subset (the task of the target); novelty is checked across every signal in the setting and against the acoustic-ASR lineage a component came from. Same-group papers count as separate prior designs; versions of one study are merged.",
+  "prior_unique": 10,
+  "members": [
+   {
+    "id": "isca-walliczek06_interspeech",
+    "first_public": "2006-09",
+    "model_design": "context-dependent phone units (triphones)"
+   },
+   {
+    "id": "isca-jou06_interspeech",
+    "first_public": "2006-09",
+    "model_design": "context-independent phones; LDA over 15 stacked frames"
+   },
+   {
+    "id": "doi-10.1109-icassp.2007.366934",
+    "first_public": "2007-04",
+    "model_design": "context-independent phones plus articulatory-feature streams; LDA over stacked frames"
+   },
+   {
+    "id": "isca-wand07_interspeech",
+    "first_public": "2007-08",
+    "model_design": "LDA over stacked frames"
+   },
+   {
+    "id": "doi-10.5220-0001549601550162",
+    "first_public": "2009-01",
+    "model_design": "decision-tree clustered generalized triphones (600); LDA"
+   },
+   {
+    "id": "doi-10.1016-j.specom.2009.12.002",
+    "first_public": "2009-12",
+    "model_design": "decision-tree bundled phonetic features; LDA"
+   },
+   {
+    "id": "doi-10.5220-0002814100220031",
+    "first_public": "2010-01",
+    "model_design": "LDA on TD15 frames; bundled features mentioned, not confirmed as its recognizer"
+   },
+   {
+    "id": "isca-janke10_interspeech",
+    "first_public": "2010-09",
+    "model_design": "bundled phonetic features; LDA over stacked TD15 frames"
+   },
+   {
+    "id": "doi-10.5220-0003169702950300",
+    "first_public": "2011-01",
+    "model_design": "bundled phonetic features (BDPFs); LDA on TD15"
+   },
+   {
+    "id": "isca-wand11_interspeech",
+    "first_public": "2011-08",
+    "model_design": "phonetic decision trees with mode-specific leaves; LDA on TD15"
+   }
+  ],
+  "counts": {
+   "decision-tree or bundled context-dependent units": 6,
+   "LDA over stacked frames": 9,
+   "subspace Gaussian mixture model": 0,
+   "unclassified": 0
+  },
+  "same_group_named_by_citation": [
+   "Meltzner et al. EMBC 2011 (target ref [10], doi:10.1109/IEMBS.2011.6091201)",
+   "Deng et al. MILCOM 2012 (target ref [15], doi:10.1109/MILCOM.2012.6415781)"
+  ],
+  "sgmm_fulltext_pattern": "(?i)subspace gaussian|SGMM over the whole wiki with an EMG/ultrasound/EMA term: target and its version, then [later] isca-liu16g_interspeech (2016), doi-10.1109-taslp.2017.2740000, doi-10.1088-1741-2552-aac965 and three 2025-2026 papers; no prior",
+  "acoustic_asr_lineage": "SGMM (Povey et al. 2011), HLDA (Kumar and Andreou 1998) and MLLT (Gopinath 1998), cited by the target as refs [23]-[25]",
+  "concurrent": {
+   "isca-telaar14_interspeech": "BioKIT decoder (2014-09)",
+   "isca-wand14_interspeech": "KIT, 2,102-word list (2014-09)"
+  }
+ },
+ "usual_approach_at_target_time_towards-a-practical-silent-speech-recognition-system": {
+  "design": "HMM phone recognizer with LDA over stacked frames (9 of 10); decision-tree or bundled context-dependent units in 6",
+  "n": 9,
+  "tier": "pattern match (passages read), unique studies",
+  "population_unique": 10,
+  "pids": [
+   "isca-walliczek06_interspeech",
+   "doi-10.5220-0001549601550162",
+   "doi-10.1016-j.specom.2009.12.002",
+   "isca-wand11_interspeech"
+  ]
+ },
+ "verdict_towards-a-practical-silent-speech-recognition-system": "standard: LDA over stacked frames (9 of 10 priors) and decision-tree or bundled units (6 of 10) predate it in sEMG; SGMM is new to the setting (0 priors) and gains in all six subjects, but it is the acoustic-ASR recipe transferred unchanged, the same yardstick as the published M06 verdicts",
+ "tally_towards-a-practical-silent-speech-recognition-system": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 118,
+  "fulltext_only_folders": 13,
+  "usual_approach": {
+   "design": "phone or word units with no phonetic-feature stream, at the target time (2009-12); feature streams 4 (1 confirmed), bundled 0",
+   "n": 10,
+   "tier": "pattern match",
+   "population_unique": 14
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2403.05583",
+   "year": 2024,
+   "metric": "WER on the single-speaker Gaddy benchmark, open vocabulary, LLM-rescored ensemble of neural EMG models: vocal EMG 3.7, silent EMG 12.2",
+   "value": 3.7,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read": 15,
+  "read_prior": [
+   "doi-10.1016-j.specom.2009.12.002",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.1109-icassp.2007.366934",
+   "doi-10.5220-0001549601550162",
+   "doi-10.5220-0003169702950300",
+   "dtic-ada410037",
+   "isca-hueber08b_phonerec",
+   "isca-janke10_interspeech",
+   "isca-jou06_interspeech",
+   "isca-manabe03_eurospeech",
+   "isca-walliczek06_interspeech",
+   "isca-wand07_interspeech",
+   "isca-wrench00_icslp"
+  ],
+  "unread": 151,
+  "confirmed_unique": 5,
+  "known_item_recall": 0.75
+ }
 }
