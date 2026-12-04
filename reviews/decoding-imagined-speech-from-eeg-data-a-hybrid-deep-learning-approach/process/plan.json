@@ -1,0 +1,68 @@
+{
+ "target": "pmc-11595501-eegdl",
+ "target_pids": [
+  "pmc-11595501-eegdl",
+  "doi-10.3390-life14111501",
+  "pmc-11595501-hybdl-imgspeech",
+  "pmc-11595501-hybriddl"
+ ],
+ "first_public": "2024-11",
+ "window": {
+  "prior": "first public before 2024-05",
+  "concurrent": "2024-05 to 2025-05",
+  "later": "after 2025-05"
+ },
+ "setting": "Closed-set imagined-speech classification from scalp EEG; one setting for M05, M06 and M12 (M12 narrowed to the same dataset, 2020 BCI Competition Track 3, because the comparison is a benchmark protocol).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M05",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Cued silent imagination of five prompted words from the public Track 3 protocol.",
+  "M02": "Class labels only.",
+  "M03": "Adam, learning rate 0.0001, batch 32; epochs, stopping rule and validation data not stated (not reported).",
+  "M04": "Cued imagined words.",
+  "M07": "Closed five-word set; no lexicon or language model.",
+  "M08": "Softmax class probabilities.",
+  "M09": "Offline; none.",
+  "M10": "Offline; none.",
+  "M11": "Cue labels of the dataset.",
+  "M13": "Offline analysis; GPU training time only."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "cnn-recurrent-hybrid-imagined-speech-eeg",
+   "inclusion_rule": "Decoders that classify imagined, covert or inner speech from scalp EEG into a closed set of words, phrases, syllables or commands, first public before the target's concurrent window (2024-05); design compared is the decoder: a CNN feature extractor followed by a recurrent layer (LSTM, GRU, BiLSTM), versus CNN-only, recurrent-only or hand-crafted features with a shallow classifier; and whether the input is a sequence of scalp topographic maps. Boundary: reviews, synthetic data, fMRI-only 3D CNNs and designs named only in related work or the reference list do not count; topographic maps used only for visualization do not count as input; versions once.",
+   "pattern": "imagined/covert/inner speech near EEG (published M06 population)",
+   "design_regex": [
+    "cnn_plus_recurrent",
+    "topographic_map_input",
+    "cnn_3d"
+   ],
+   "metric": "five-class Track 3 accuracy (%), higher is better"
+  },
+  {
+   "slot": "M05",
+   "topic": "imagined-speech-eeg-a-priori-electrode-subset",
+   "inclusion_rule": "Same population as the M06 topic (imagined-speech scalp-EEG closed-set decoders, first public by 2023); design compared is the electrode set fed to the decoder: the full recorded montage, a data-driven channel selection, or an a-priori anatomical subset (for example frontal or language-area electrodes only). Boundary: headsets whose montage is fixed by the device count as full montage of that device; channel subsets used only for plotting do not count; versions once.",
+   "pattern": "same population",
+   "design_regex": [
+    "region_subset",
+    "data_driven_selection",
+    "full_64"
+   ],
+   "metric": "accuracy (%) with and without the subset"
+  },
+  {
+   "slot": "M12",
+   "topic": "bci2020-imagined-speech-benchmark",
+   "reuse": "components/M12/bci2020-imagined-speech-benchmark.json",
+   "inclusion_rule": "published table rule (Track 3 results classified by the test data scored)",
+   "metric": "five-class accuracy (%), chance 20%"
+  }
+ ]
+}

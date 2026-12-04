@@ -95,6 +95,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include silent-speech recognition studies using facial surface EMG that specify or compare electrode, channel, or muscle placement and relate the configuration to word-recognition performance. Boundary: exclude EMG studies without placement or muscle details and studies that change only the decoder or signal-processing method.
 - Used in: [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../../reviews/knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/)
 
+## imagined-speech-eeg-a-priori-electrode-subset
+
+- Table: [`imagined-speech-eeg-a-priori-electrode-subset.csv`](imagined-speech-eeg-a-priori-electrode-subset.csv) (7329 slot-filled, 167 pattern match, usual design in 31, 3 read in full)
+- Inclusion rule: Same population as the M06 topic (imagined-speech scalp-EEG closed-set decoders, first public by 2023); design compared is the electrode set fed to the decoder: the full recorded montage, a data-driven channel selection, or an a-priori anatomical subset (for example frontal or language-area electrodes only). Boundary: headsets whose montage is fixed by the device count as full montage of that device; channel subsets used only for plotting do not count; versions once.
+- Used in: [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../../reviews/decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Voice of Your Brain: Cognitive Representations of Imagined Speech, Overt Speech, and Speech Perception Based on EEG |  |  |
+| EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech |  |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| The LightGBM-based classification algorithm for Chinese characters speech imagery BCI system | 2022 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+
 ## imagined-speech-eeg-consumer-headset
 
 - Table: [`imagined-speech-eeg-consumer-headset.csv`](imagined-speech-eeg-consumer-headset.csv) (7329 slot-filled, 167 pattern match, usual design in 61, 2 read in full)
