@@ -18,7 +18,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`articulatory-intermediate.csv`](articulatory-intermediate.csv) (7345 slot-filled, 12 pattern match, usual design in 2, 44 read in full)
 - Inclusion rule: Include studies with a decoding pathway that first decodes an explicit articulatory representation (measured or estimated movement trajectories of the articulators, articulatory features or phonological categories) from non-acoustic signals (neural activity, EMG, video, ultrasound, etc.) and then converts it in a next stage to acoustic features, speech waveforms or symbol sequences. Boundary: exclude those whose input itself is an articulatory measurement (EMA, PMA, ultrasound) and that do not decode an articulatory representation as an intermediate. Exclude those that estimate articulation from acoustics and then return to speech (acoustic input). Exclude those that use articulation only as an auxiliary loss or regularization without placing it in the middle of the pathway. Exclude those that only decode an articulatory representation with no next stage. Exclude mentions in reviews or citations only. Count different versions of the same study as one item.
-- Used in: [Articulatory Feature Prediction from Surface EMG during Speech Production](../../reviews/articulatory-feature-prediction-from-surface-emg-during-speech-production/), [Speech synthesis from neural decoding of spoken sentences](../../reviews/speech-synthesis-from-neural-decoding-of-spoken-sentences/)
+- Used in: [Articulatory Feature Prediction from Surface EMG during Speech Production](../../reviews/articulatory-feature-prediction-from-surface-emg-during-speech-production/), [SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning](../../reviews/speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning/), [Speech synthesis from neural decoding of spoken sentences](../../reviews/speech-synthesis-from-neural-decoding-of-spoken-sentences/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 | doi-10.1038-s41586-019-1119-1 |  | Abstract, Methods "Neural decoder" |
 | Overt speech decoding from cortical activity: a comparison of different linear methods | 2023 | Abstract（Methods）、§2.6.3 |
 | SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning |  | Abstract |
+| Overt speech decoding from cortical activity: a comparison of different linear methods | 2023 | Abstract (Methods), §2.6.3 |
 
 ## articulatory-recognizer-unit-and-context-modeling
 
@@ -132,7 +133,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`covariance-tangent-space-features-imagined-speech-eeg.csv`](covariance-tangent-space-features-imagined-speech-eeg.csv) (7345 slot-filled, 167 pattern match, usual design in 6, 3 read in full)
 - Inclusion rule: Studies that classify imagined, covert or inner speech from scalp EEG (ledger pattern, same population as the published M06 imagined-speech-eeg-word-classification table). Design compared: trial covariance matrices used as features on the SPD/Riemannian manifold or in tangent space (Riemannian/tangent-space terms in the body text), versus other features; the classifier (RVM) is tallied separately. Boundary: a Riemannian term used only for artifact detection, only in related work, or in a review counts as a pattern match but cannot be a deciding prior; covariance used only inside CSP is CSP, not a covariance feature; versions count once; motor-imagery-only BCI studies are outside the population.
-- Used in: [Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features](../../reviews/inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features/)
+- Used in: [Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features](../../reviews/inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features/), [SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning](../../reviews/speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning/)
 
 ## covert-speech-oscillatory-band-analysis
 
