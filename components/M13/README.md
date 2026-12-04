@@ -32,6 +32,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural speech or communication BCIs evaluated in sustained use outside a single lab session: home use, independent or personal use, or follow-up of three months or more. Included: speech, command and handwriting BCIs used for communication. Excluded: offline re-analysis of archived data without new use; acoustic or optical silent-speech devices.
 - Used in: [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../../reviews/an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/)
 
+## multi-hour-wear-test-of-silent-speech-wearables
+
+- Table: [`multi-hour-wear-test-of-silent-speech-wearables.csv`](multi-hour-wear-test-of-silent-speech-wearables.csv) (6075 slot-filled, 310 pattern match, usual design in 16, 3 read in full)
+- Inclusion rule: Wearable or body-worn non-acoustic speech decoders (any signal) whose full text reports an on-body wear or operating duration of hours or more with signal quality or recognition tracked over that time. Boundary: dataset recording hours, battery-life estimates without on-body tracking, sensor bench endurance and brief recognition sessions count as hits of the pattern but not as wear tests; implants are excluded.
+- Used in: [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../../reviews/all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/)
+
 ## online-imagined-speech-eeg
 
 - Table: [`online-imagined-speech-eeg.csv`](online-imagined-speech-eeg.csv) (6075 slot-filled, 167 pattern match, usual design in 112, 3 read in full)

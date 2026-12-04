@@ -39,6 +39,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech studies that record a skin-, bone- or tissue-conducted sensor (throat or contact microphone, accelerometer, vibration sensor, NAM microphone) from the talker together with an air microphone; design compared is the body site of the conducted sensor and whether whispered or murmured input is used. Boundary: sensors only listed in related work still match the full-text pattern (upper bound); hearing devices that do not pick up the talker are excluded by reading; versions count once.
 - Used in: [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../../reviews/nasovoce/)
 
+## conformal-facial-emg-electrodes-for-silent-speech
+
+- Table: [`conformal-facial-emg-electrodes-for-silent-speech.csv`](conformal-facial-emg-electrodes-for-silent-speech.csv) (7329 slot-filled, 5 pattern match, usual design in 15, 4 read in full)
+- Inclusion rule: Surface-EMG closed-set speech classifiers (isolated words, phrases, syllables or commands; silent or voiced), classified by electrode construction: thin conformal skin patch (tattoo-like, epidermal, ultrathin film or flexible microneedle patch) against conventional gel, bar, disc or grid electrodes. Boundary: continuous recognizers, EMG-to-speech synthesis, non-EMG wearables (strain, triboelectric), non-decoders and reviews are excluded; versions count once.
+- Used in: [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../../reviews/all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/)
+
 ## ecog-speech-decoding
 
 - Table: [`ecog-speech-decoding.csv`](ecog-speech-decoding.csv) (7329 slot-filled, 253 pattern match, usual design in 233, 3 read in full)
