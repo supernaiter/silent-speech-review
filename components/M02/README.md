@@ -66,6 +66,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Neural-signal decoders (EEG, MEG, intracranial) that start from a checkpoint pretrained on large neural corpora (the 40-study neural foundation-model population) and, during supervised fine-tuning, add a training-only self-supervised loss (signal-transformation prediction, reconstruction, contrastive or pretext targets) to the task loss. Boundary: pretraining objectives used only before fine-tuning are excluded; use-time updates are M03; versions of one study count once; full-text pattern hits are an upper bound.
 - Used in: [NeuroTTT: Bridging Pretrain–Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](../../reviews/neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim/)
 
+## avsr-visual-stream-auxiliary-supervision
+
+- Table: [`avsr-visual-stream-auxiliary-supervision.csv`](avsr-visual-stream-auxiliary-supervision.csv) (31 slot-filled, 349 pattern match, usual design in 84, 7 read in full)
+- Inclusion rule: AVSR decoders of the shared population (256 unique studies: prior 86, [concurrent] 9, [later] 161), classified by full-text pattern (mention counts, reference lists removed) for training-only targets attached to the visual stream: facial action units, regression of landmarks or lip shape, any auxiliary or multi-task loss, word-level pre-training of the visual front end, and modality dropout or alternating training; prior and [concurrent] hits read for the design. Boundary: a hybrid CTC/attention objective on the output is not a visual-stream target; landmarks used only to crop the mouth do not count; the whole wiki and the 608-study lip-reading population are searched for action-unit targets as counterexamples; versions once; target excluded.
+- Used in: [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../../reviews/how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/)
+
 ## imagined-speech-eeg-reconstruction-auxiliary-loss
 
 - Table: [`imagined-speech-eeg-reconstruction-auxiliary-loss.csv`](imagined-speech-eeg-reconstruction-auxiliary-loss.csv) (31 slot-filled, 167 pattern match, usual design in 27, 4 read in full)
