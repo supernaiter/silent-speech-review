@@ -1,0 +1,50 @@
+{
+ "target": [
+  "pmc-8541074-silentcnn",
+  "doi-10.3390-s21206744"
+ ],
+ "first_public": "2021-10",
+ "concurrent_window": "2021-04 to 2022-04",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "silent-speech data-collection lineage: participants silently reproduce prompted target words while training data are collected",
+  "M02": "closed 9-word Russian command plus pseudoword vocabulary used as training labels",
+  "M04": "laboratory silent-reproduction use-time action: a target word is presented and silently reproduced",
+  "M05": "40-channel wet EEG at 500 Hz, 10-20 layout with Afz reference, NVX52 amplifier lineage",
+  "M07": "no use-time language model or lexicon; neural Softmax classification only",
+  "M08": "closed-set word class label output via Softmax",
+  "M09": "no participant feedback or confirmation protocol",
+  "M10": "no post-recognition correction or undo mechanism",
+  "M11": "word prompt plus light-sensor presentation mark serve as ground truth/reference",
+  "M13": "healthy-adult lab EEG device; patient deployment and latency/power/wearability proposed, not tested"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "cnn-recurrent-hybrid-imagined-speech-eeg",
+   "reuse": "components/M06/cnn-recurrent-hybrid-imagined-speech-eeg.json",
+   "inclusion_rule": "Scalp-EEG imagined, covert or inner speech decoders into a closed set of words, syllables or commands, first public before 2021-04; design compared is CNN and recurrent layers combined in the decoder versus CNN-only, recurrent-only or hand-crafted features with a shallow classifier. Boundary: reviews, synthetic data, MEG, intracranial recordings and analyses without a decoder excluded; versions once, distinct papers of one group separately.",
+   "metric": "closed-set accuracy with class count, subjects and split"
+  },
+  {
+   "slot": "M03",
+   "topic": "imagined-speech-eeg-cross-subject-calibration",
+   "reuse": "components/M03/imagined-speech-eeg-cross-subject-calibration.json",
+   "inclusion_rule": "Same population as the M06 topic; design compared is per-subject-only training and testing versus pooled training with a held-out-subject test or calibration on the test subject. Boundary: a held-out-subject term anywhere in the body counts (upper bound).",
+   "metric": "accuracy on unseen subjects against chance"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-chance-reference",
+   "reuse": "components/M12/imagined-speech-eeg-chance-reference.json",
+   "inclusion_rule": "Same population as the M06 topic; design compared is a chance term (stated level or above-chance test) and a permutation null. Boundary: mention counts are upper bounds; a term in related work counts.",
+   "metric": "chance level and significance of reported accuracies"
+  }
+ ]
+}
