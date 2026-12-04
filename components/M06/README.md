@@ -133,7 +133,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`cnn-recurrent-hybrid-imagined-speech-eeg.csv`](cnn-recurrent-hybrid-imagined-speech-eeg.csv) (7345 slot-filled, 167 pattern match, usual design in 33, 8 read in full)
 - Inclusion rule: Decoders that classify imagined, covert or inner speech from scalp EEG into a closed set of words, phrases, syllables or commands, first public before the target's concurrent window (2024-05); design compared is the decoder: a CNN feature extractor followed by a recurrent layer (LSTM, GRU, BiLSTM), versus CNN-only, recurrent-only or hand-crafted features with a shallow classifier; and whether the input is a sequence of scalp topographic maps. Boundary: reviews, synthetic data, fMRI-only 3D CNNs and designs named only in related work or the reference list do not count; topographic maps used only for visualization do not count as input; versions once.
-- Used in: [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../../reviews/decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/)
+- Used in: [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../../reviews/decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/), [Silent EEG-Speech Recognition Using Convolutional and Recurrent Neural Network with 85% Accuracy of 9 Words Classification](../../reviews/silent-eeg-speech-recognition-using-convolutional-and-recurrent-neural-network/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
