@@ -1,0 +1,63 @@
+{
+ "target": "pmc-7668411-megsel",
+ "pids": [
+  "pmc-7668411-megsel",
+  "doi-10.1109-access.2020.3028831",
+  "pmc-7668411-meg-sensor-selection"
+ ],
+ "first_public": "2020-10",
+ "window": {
+  "prior_before": "2020-04",
+  "concurrent": "2020-04 to 2021-04"
+ },
+ "changed": [
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Cued reading, 1-s preparation and overt articulation from the group's MEG phrase paradigm.",
+  "M02": "Five phrase class labels.",
+  "M03": "Per-subject training; per-subject sensor ranking from the full-array recording.",
+  "M04": "Prompted imagination then overt speech.",
+  "M07": "Closed set of five phrases, no language model.",
+  "M08": "Phrase class.",
+  "M09": "Offline, open loop.",
+  "M10": "None.",
+  "M11": "Five AAC phrases, cue-timed labels, seven healthy adults.",
+  "M13": "Laboratory SQUID MEG in a shielded room; OPM motivation only.",
+  "M06": "Wavelet RMS features and a polynomial-kernel SVM from the group's line; the stacked sparse autoencoder is a comparison arm."
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "neural-speech-channel-subset-selection",
+   "inclusion_rule": "Decoders of produced, attempted, imagined or covert speech (including speech articulator movements) from EEG, MEG, ECoG or intracortical recordings that decode from a channel subset smaller than the recorded array or rank channels by decoding accuracy. Boundary: perception-only decoding, reviews, analyses without a decoder on the subset, artifact-only channel removal and non-neural sensors are excluded; versions count once.",
+   "pattern": "full-text: neural-recording term + production/imagery term + channel-selection term (two patterns)",
+   "design_field": "design-regex: wrapper search, significance filter, anatomical subset, single-channel ranking, evolutionary search, selection inside CV",
+   "metric": "accuracy (%), higher is better; compared only within matched task and chance level",
+   "scope_note": "Cross-signal neural topic; an MEG-only set is too small for a usual approach. Surface-EMG and EMA precedents are compared separately."
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-speech-channel-selection-validation",
+   "inclusion_rule": "Same population; design compared is whether channel selection is kept off the data that score the decoder.",
+   "pattern": "same as M05",
+   "design_field": "design-regex: selection inside training data, held-out test after selection, permutation null",
+   "metric": "accuracy on data unseen by selection"
+  }
+ ],
+ "same_group_priors": {
+  "prior": [
+   "doi-10.1007-978-3-030-05587-5_16 (2018-12, no sensor subset)",
+   "isca-dash19_interspeech (2019-09, no sensor subset)",
+   "doi-10.18653-v1-w15-5114 (2015, EMA sensor set, senior author)"
+  ],
+  "concurrent": [
+   "doi-10.3389-fnins.2020.00290 (2020-04, all 196 gradiometers)",
+   "doi-10.3390-s20082248 (2020-04, about 200 gradiometers)",
+   "isca-dash20_interspeech (2020-10)"
+  ]
+ }
+}
