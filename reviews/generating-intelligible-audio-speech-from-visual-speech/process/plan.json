@@ -1,0 +1,49 @@
+{
+ "target": "doi-10.1109-taslp.2017.2716178",
+ "first_public": "2017-06",
+ "window": "prior = first public before 2016-12; [concurrent] = 2016-12 to 2017-12; [later] after 2017-12",
+ "setting": "Synthesis of audible speech from non-acoustic speech-production signals measured on the speaker (lip or face video alone, ultrasound, EMA/PMA, surface EMG, articulator imaging, intracortical recordings). One setting for M06, M08 and M12. Field-wide counts for today come from the published 165-study video-to-speech tables.",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "GRID read speech; no user training action.",
+  "M02": "Paired audio features as targets; codebook labels derived from training audio.",
+  "M03": "Per-speaker DNN/BLSTM with random search and early stopping; validation data and seeds unstated.",
+  "M04": "Voiced read speech; video used alone at test.",
+  "M05": "Mouth-region AAM features (13 dimensions) from a frontal camera, as in the 2015 prior.",
+  "M07": "No language model or lexicon at use time.",
+  "M09": "None.",
+  "M10": "None.",
+  "M11": "GRID speakers 3 and 4, random 800/200 sentence split per speaker; closed grammar.",
+  "M13": "Offline; latency estimated from window width, not measured."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "video-to-speech-synthesis",
+   "reuse": "components/M06/video-to-speech-synthesis.json",
+   "inclusion_rule": "Studies in the setting above first public before 2016-12, classified by how the acoustic estimate is formed: continuous regression (GMM, DNN, linear) versus a discrete inventory (codebook, unit selection, database lookup); for the inventory group, whether a trained classifier picks the entry. Boundary: talking-head or audiovisual TTS output, acoustic input (NAM, whisper, noisy audio), recognition-only systems, reviews and perception studies excluded; versions merged by title.",
+   "design_regex": "codebook|vector quanti[sz]|unit selection|corpus-based synthesis|database samples|search in the dictionary/database (each hit classified as design or mention)",
+   "metric": "ASR WER and ESTOI on GRID seen speakers"
+  },
+  {
+   "slot": "M08",
+   "topic": "non-acoustic-signal-to-speech-output-route",
+   "reuse": "components/M08/non-acoustic-signal-to-speech-output-route.json",
+   "inclusion_rule": "The same prior population as M06, classified by the source of the excitation (F0, voicing) in the synthesized output: copied from the test utterance's own recording (audio or EGG), not taken from the test utterance (constant, template, noise, fixed formant source, predicted voicing), or carried by concatenated units or a TTS model. Boundary as for M06; a study's main synthesis condition decides, an oracle reference condition does not.",
+   "metric": "ESTOI with predicted F0 and aperiodicity on GRID"
+  },
+  {
+   "slot": "M12",
+   "topic": "video-to-speech-output-evaluation",
+   "reuse": "components/M12/video-to-speech-output-evaluation.json",
+   "inclusion_rule": "The same prior population, classified by the evaluation of the synthesized speech: human listener test, speaker-independent test, significance test or spread named. Boundary as for M06; full-text pattern counts, related-work mentions included (upper bound).",
+   "metric": "ASR WER on GRID unseen speakers"
+  }
+ ]
+}
