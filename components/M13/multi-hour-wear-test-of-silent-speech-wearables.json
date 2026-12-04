@@ -1,0 +1,161 @@
+{
+ "topic": "multi-hour-wear-test-of-silent-speech-wearables",
+ "slot": "M13",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "ledger modalities in {surface_emg, strain_sensor, accelerometer, triboelectric, piezoelectric, pressure_sensor, imu, magnetic, radar, other} and silent-speech or speech-recognition wording in the first 20,000 characters of the source text",
+ "scope": "fulltext",
+ "fulltext_pattern": "(?is)all[- ]day|\\d+ ?(h|hours?) (of )?(continuous|daily|long[- ]term) (use|wear|wearing|operation)|(wear(ing)?|long[- ]term|continuous(ly)?|worn)[^.]{0,80}\\d+ ?(h|hr|hours?|days?|weeks?)|\\d+ ?(h|hr|hours?|days?|weeks?)[^.]{0,60}(wear(ing)?|worn|long[- ]term)",
+ "inclusion_rule": "Wearable or body-worn non-acoustic speech decoders (any signal) whose full text reports an on-body wear or operating duration of hours or more with signal quality or recognition tracked over that time. Boundary: dataset recording hours, battery-life estimates without on-body tracking, sensor bench endurance and brief recognition sessions count as hits of the pattern but not as wear tests; implants are excluded.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 6721,
+  "slot_filled_unique": 6075,
+  "string_match_folders": 310,
+  "string_match_unique": 310,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M13",
+  "pattern_counts": [
+   {
+    "design": "no wear or operating duration of hours or more in the full text",
+    "n": 306,
+    "tier": "pattern match"
+   },
+   {
+    "design": "duration wording present",
+    "n": 4,
+    "tier": "pattern match"
+   }
+  ]
+ },
+ "pattern_hits_all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics": {
+  "doi-10.1038-s41528-021-00119-7": "target: 10-h forearm noise and impedance test; about 10-h facial test with one phrase classified over time",
+  "arxiv-2603.02847": "[later] 2026: 27.1 h battery life (estimate from measured power), no on-body tracking over that time",
+  "doi-10.1007-s40820-025-01982-z": "[later] 2025: 90-day sensor endurance test, not an on-body wear test",
+  "isca-zhang26y-sonispeech": "[later] 2026: 34 hours of recorded data, not a continuous wear test"
+ },
+ "filtered_population_all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics": {
+  "cutoff": "prior = first public before 2021-02 (target first public 2021-08-13, npj Flexible Electronics 5:20); [concurrent] = 2021-02 to 2022-02; [later] = after 2022-02",
+  "setting": "One setting across slots: surface-EMG closed-set classifiers of isolated words, phrases, syllables or commands (silent or voiced), the task and signal of the target. Continuous recognizers, EMG-to-speech synthesis, non-decoders and reviews are excluded; versions of one study are merged; same-group papers count as separate prior designs. Novelty and absence for the wear test (M13) are checked over every wearable non-acoustic speech study.",
+  "prior_unique": 0,
+  "prior_note": "no study first public before 2021-02 matches; the same-group prior doi-10.1038-s41378-019-0127-5 reports no wear-duration test (read)",
+  "counts": {
+   "prior on-body wear test with tracking": 0,
+   "later on-body wear test with tracking": 0,
+   "later duration wording of other kinds": 3
+  }
+ },
+ "usual_approach": {
+  "design": "no on-body wear test of hours in the dated sEMG population (16 of 16; multi-day re-attached sessions in 1, Maier-Hein 2005)",
+  "n": 16,
+  "tier": "pattern match",
+  "population_unique": 16,
+  "pids": [
+   "doi-10.1038-s41378-019-0127-5",
+   "isca-meltzner08-subvocal",
+   "isca-raugas10",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.3390-brainsci10070442"
+  ]
+ },
+ "wider_boundary_all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics": {
+  "scope": "all years, 310 wearable non-acoustic speech studies (modality filter plus speech wording)",
+  "no_duration_wording": 306,
+  "duration_wording": 4,
+  "tier": "pattern match (mention count, not a design count)",
+  "recall_sample": "all four hits read: target; arxiv-2603.02847 battery estimate; doi-10.1007-s40820-025-01982-z bench endurance; isca-zhang26y-sonispeech dataset hours; none a tracked on-body wear test"
+ },
+ "sota_candidates": [
+  {
+   "pid": "arxiv-2603.02847",
+   "year": 2026,
+   "metric": "battery life estimate with on-device inference (excluded by the inclusion rule: not tracked on the body)",
+   "value": 27.1,
+   "unit": "h"
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1038-s41378-019-0127-5",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "epidermal sEMG tattoo-like patch with the thickness of less than 10 μm",
+   "used_by": "all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics"
+  },
+  {
+   "pid": "doi-10.1038-s41378-019-0127-5",
+   "role": "prior",
+   "loc": "Sec. Experiments (tasks a-c)",
+   "quote": "The tester was asked to speak ﬁve action instructions (Front, Back, Left, Right, and Stop) silently.",
+   "used_by": "all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "Each subject took part in ﬁve recording sessions on four different days",
+   "used_by": "all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics"
+  },
+  {
+   "pid": "doi-10.1038-s41528-021-00119-7",
+   "role": "target",
+   "loc": "Sec. Wearable characterizations of tattoo-like electrodes; Fig. 2g",
+   "quote": "The subject was required to begin to run for half an hour at the eighth hour.",
+   "used_by": "all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics"
+  },
+  {
+   "pid": "doi-10.1038-s41528-021-00119-7",
+   "role": "target",
+   "loc": "Sec. Wearable characterizations of tattoo-like electrodes; Fig. 2g",
+   "quote": "The gel electrodes have robust noise and impedance during the whole measurement while the noise and impedance of tattoo-like electrodes gradually degrade.",
+   "used_by": "all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics"
+  },
+  {
+   "pid": "doi-10.1038-s41528-021-00119-7",
+   "role": "target",
+   "loc": "Sec. Wearable characterizations of tattoo-like electrodes; Fig. 2h",
+   "quote": "and the average classiﬁcation accuracy is 95%.",
+   "used_by": "all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics"
+  },
+  {
+   "pid": "doi-10.1038-s41528-021-00119-7",
+   "role": "target",
+   "loc": "Introduction",
+   "quote": "they are only veriﬁed in the laboratory environment, and their long-term performance is not evaluated",
+   "used_by": "all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics"
+  }
+ ],
+ "used_by": [
+  "all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics"
+ ],
+ "verdict_all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics": "standard (difference not supported well enough to call): 0 of 16 dated priors run an on-body wear test of hours, but the target shows it once, on one person and one phrase, with no repeat on another day or person",
+ "tally": {
+  "slot_filled_unique": 6075,
+  "string_match_unique": 310,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "no on-body wear test of hours in the dated sEMG population (16 of 16; multi-day re-attached sessions in 1, Maier-Hein 2005)",
+   "n": 16,
+   "tier": "pattern match",
+   "population_unique": 16
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2603.02847",
+   "year": 2026,
+   "metric": "battery life estimate with on-device inference (excluded by the inclusion rule: not tracked on the body)",
+   "value": 27.1,
+   "unit": "h",
+   "source": "ledger candidate, not yet confirmed"
+  },
+  "read": 3,
+  "read_prior": [
+   "doi-10.1038-s41378-019-0127-5",
+   "doi-10.1109-asru.2005.1566521"
+  ],
+  "unread": 0,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ }
+}
