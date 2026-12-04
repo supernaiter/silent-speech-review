@@ -1,0 +1,44 @@
+{
+ "target": "arxiv-2003.10433",
+ "target_pids": [
+  "arxiv-2003.10433"
+ ],
+ "first_public": "2019-12",
+ "window": "prior: first public before 2019-06; [concurrent]: 2019-06 to 2020-06; [later]: after 2020-06",
+ "setting": "One setting for M06 and M12: scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2019-06 (14 unique studies). Like-for-like task comparators: all 11 KaraOne prompts.",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "KaraOne cued imagery protocol (Zhao and Rudzicz 2015)",
+  "M02": "prompt labels of the 11 KaraOne classes",
+  "M03": "per-participant supervised training; training details absent",
+  "M04": "cued imagined prompts, offline",
+  "M05": "KaraOne 64-channel cap; fixed 11-electrode subset motivated anatomically and by the CSP analysis the authors cite (Nguyen et al. 2017)",
+  "M07": "closed set, no language model",
+  "M08": "one class label per trial",
+  "M09": "offline, no confirmation",
+  "M10": "offline, no correction",
+  "M11": "KaraOne prompt identity as reference",
+  "M13": "offline analysis"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-word-classification",
+   "reuse": "components/M06/imagined-speech-eeg-word-classification.json",
+   "inclusion_rule": "Scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2019-06; design compared: decoder stack (hand-crafted features with shallow classifier, CNN or recurrent, other) and channel-as-sample classification with a vote. Boundary: reviews, MEG, intracranial, perception-only excluded; versions once.",
+   "metric": "accuracy on all 11 KaraOne prompts; condition: subject split, validation data, seeds"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-chance-reference",
+   "reuse": "components/M12/imagined-speech-eeg-chance-reference.json",
+   "inclusion_rule": "Same population and date cut as the M06 topic; design compared: accuracy referenced to chance (stated level, test, permutation null). Boundary: full-text mention counts are upper bounds.",
+   "metric": "presence of a chance reference and of spread or a test"
+  }
+ ]
+}
