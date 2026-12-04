@@ -1,0 +1,161 @@
+{
+ "M01": {
+  "choice": [
+   "Prompted phrases from 12 healthy speakers, one session each"
+  ],
+  "field": "Prompted read phrases",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Same protocol as the group's 2015 study.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Phone transcripts; triphone senone alignments"
+  ],
+  "field": "Transcript-only supervision",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No audio used in training.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Per-utterance Procrustes (no scaling) + basis fMLLR + 20-dim i-vector"
+  ],
+  "field": "Linear transforms per speaker or session",
+  "n": 4,
+  "matched": 4,
+  "matched_tier": "confirmed (read, unique studies, prior)",
+  "verdict": "standard",
+  "note": "2015 same-group design plus a per-utterance i-vector worth 1.6 PER points on DNN.",
+  "sota": "[@cao2022data] (2022): 53.71% SI PER, no LM (not like-for-like)",
+  "usual": "Linear per-speaker or per-session transforms, of 4 prior normalized recognizers"
+ },
+ "M04": {
+  "choice": [
+   "Prompted phrase articulation at habitual rate"
+  ],
+  "field": "Silent articulation of prompts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Voicing condition not stated in Sec. II-A.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Wave EMA, TT, TB, UL, LL, y/z, 100 Hz"
+  ],
+  "field": "Same group's four-sensor set",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Sensor set from the group's earlier work.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Triphone HMM with 2+2-layer BLSTM emissions"
+  ],
+  "field": "HMM with GMM emissions",
+  "n": 12,
+  "matched": 7,
+  "matched_tier": "pattern match (full text, unique studies, prior)",
+  "verdict": "standard",
+  "note": "First recurrent recognizer on EMA/PMA; BLSTM lipreaders precede it.",
+  "sota": "[@cao2022data] (2022): 53.71% SI PER, CNN-BiGRU-CTC (not like-for-like)",
+  "usual": "HMM, of 12 prior EMA/PMA recognizers"
+ },
+ "M07": {
+  "choice": [
+   "Bigram phone LM; unigram/bigram word LM from training text"
+  ],
+  "field": "Bigram phone LM from training text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Test phrases are in the LM text.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Phone and word sequences"
+  ],
+  "field": "Text output",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "As in acoustic ASR.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Prompt text as reference; lexicon not described"
+  ],
+  "field": "Prompt text as reference",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Transcript provenance not described.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "SI, leave-two-speakers-out; 2 laryngectomy patients test-only"
+  ],
+  "field": "No laryngectomy participant tested",
+  "n": 36,
+  "matched": 35,
+  "matched_tier": "confirmed (participants read, unique studies, prior)",
+  "verdict": "ahead",
+  "note": "Two patients, one session each; phrases shared with the LM text.",
+  "sota": "[@cao2022data] (2022): 84.76% SI PER, one laryngectomee, held-out sentences, no LM",
+  "usual": "No laryngectomy participant, of 36 prior laryngectomy-motivated decoders"
+ },
+ "M13": {
+  "choice": [
+   "Wired lab EMA (Wave)"
+  ],
+  "field": "Wired lab articulograph",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Authors concede EMA is not usable in daily life (Sec. IV-E).",
+  "sota": "–"
+ }
+}

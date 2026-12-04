@@ -1,0 +1,55 @@
+{
+ "target": "doi-10.1109-taslp-2017-2758999",
+ "first_public": "2017-11",
+ "window": "prior before 2017-05; [concurrent] 2017-05 to 2018-05; [later] after 2018-05",
+ "changed": [
+  "M03",
+  "M06",
+  "M12"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "prompted phrases from healthy speakers, group protocol of 2015",
+  "M02": "phone transcripts and senone alignments",
+  "M04": "prompted phrase articulation",
+  "M05": "Wave EMA four-sensor set of the group",
+  "M07": "bigram phone LM and word unigram/bigram LMs from training text",
+  "M08": "phone and word text",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "prompt text as reference",
+  "M13": "wired laboratory EMA"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "articulatory-recognizer-speaker-adaptation",
+   "reuse": "components/M03/articulatory-recognizer-speaker-adaptation.json",
+   "inclusion_rule": "Non-acoustic text decoders with speaker, session or speaking-mode normalization or adaptation and an unadapted comparison; dated population classified by transform (MLLR/fMLLR/SAT, Procrustes, i-vector input).",
+   "metric": "PER/WER, speaker-independent"
+  },
+  {
+   "slot": "M06",
+   "topic": "articulatory-signal-speech-recognizer",
+   "reuse": "components/M06/articulatory-signal-speech-recognizer.json",
+   "inclusion_rule": "Recognizers from non-acoustic speech-production signals; dated EMA/PMA subset classified by recognizer family.",
+   "metric": "PER/WER"
+  },
+  {
+   "slot": "M06",
+   "topic": "recurrent-network-non-acoustic-speech-recognizer",
+   "reuse": null,
+   "inclusion_rule": "Non-acoustic text decoders with an LSTM or GRU recognizer, all signals including lip video; classified by direction and signal.",
+   "pattern": "\\b(B?LSTMs?|BiLSTM|Bi-?GRU|GRU)\\b|long short[- ]term memory|bidirectional (LSTM|GRU|recurrent)",
+   "metric": "PER/WER/accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "laryngectomy-participant-silent-speech-evaluation",
+   "reuse": "components/M12/laryngectomy-participant-silent-speech-evaluation.json",
+   "inclusion_rule": "Laryngectomy-motivated non-acoustic decoders classified by whether people with a laryngectomy are tested and whether the recognizer is speaker-independent.",
+   "metric": "PER/WER on laryngectomy participants"
+  }
+ ],
+ "prior_considered": "isca-wang15g_interspeech and isca-wang14g_interspeech are distinct earlier same-group studies, counted as priors and not merged with the target"
+}
