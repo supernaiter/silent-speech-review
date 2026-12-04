@@ -1,0 +1,54 @@
+{
+ "target": [
+  "arxiv-2503.11315",
+  "acl-2025-mms-llama"
+ ],
+ "first_public": "2025-03",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced speech",
+  "M02": "transcripts and Whisper pseudo-labels (Auto-AVSR lineage)",
+  "M03": "frozen encoders with QLoRA (VSP-LLM lineage)",
+  "M04": "voiced speech, babble at test",
+  "M05": "mouth video plus audio",
+  "M07": "no external LM",
+  "M08": "text",
+  "M09": "not applicable",
+  "M10": "not applicable",
+  "M11": "LRS3 test split",
+  "M13": "FLOPs and GPU memory reported; table row only"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "generative-text-decoder-vsr",
+   "reuse": "components/M06/generative-text-decoder-vsr.json",
+   "inclusion_rule": "The published population (VSR and AVSR systems with a WER, CER or accuracy result; 739 unique studies without the target), classified by how the full text reduces the speech-token sequence given to a text decoder: LLM decoder named, Q-Former, token or sequence-length reduction, duration-scaled query count, token count conditioned on speech or speaking rate, unit deduplication, early AV fusion before the LLM, FLOPs and latency reporting. Boundary: a study counts under every design its text names (related-work mentions included); a hit is a design only after reading; audio-only speech LLMs are outside the population; the ones that decide the novelty boundary (SALMONN, read) are named.",
+   "design_regex": {
+    "llm_decoder": "\\b(LLaMA|Vicuna|Qwen|large language models?)\\b",
+    "q_former": "Q-?Former|querying transformer",
+    "token_rate_reduction": "tokens? per second|(sequence|token) length.{0,40}(reduc|compress|shorten)|(compress|reduc)\\w*.{0,30}(number of|speech|audio|visual|multimodal) tokens",
+    "duration_scaled_queries": "window[- ]level Q-?Former|query allocation|number of quer\\w+.{0,80}(duration|length of the (input|audio|video))",
+    "rate_conditioned_tokens": "(speech|speaking) rate.{0,100}(token|quer|allocat)|(token|quer|allocat)\\w*.{0,100}(speech|speaking) rate",
+    "unit_dedup": "dedup\\w*",
+    "early_av_fusion_before_llm": "early (a ?v|audio[- ]visual)[- ]fusion",
+    "flops": "\\bFLOPs\\b|multiply[- ]add|\\bMACs\\b|\\bGFLOP",
+    "latency": "\\blatency\\b|real[- ]time factor|\\bRTF\\b|inference (time|speed)"
+   },
+   "metric": "LRS3 clean AVSR WER at matched training hours; tokens per second; FLOPs"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "the published rule and regexes over the AVSR population, dated against 2025-03",
+   "metric": "spread reporting; noise source and SNR"
+  }
+ ],
+ "M13": "FLOPs count taken from the M06 population; no separate audit"
+}
