@@ -52,7 +52,7 @@ Confirmed correct (no action): version check (wiki source is the target itself, 
 
 ### 9. minor: the M12 count can disagree with the published topic table, with no data line to reconcile them
 - Location: Appendix M12 ("published table, reused and appended … Decoder-level null 7 of 10").
-- Evidence: the published table's `null_or_chance_reference` is 9 of 13 and lists the target itself (through its listening-test chance threshold) plus [11] and [19] (concurrent). 9 − target − 2 concurrent + Angrick 2020 (added) = 7, so the recut is consistent. The audit note explains only the target's part, though, and a reader of the published table will see the target counted as having a null, which the review denies. The review text has no process note, which is correct.
+- Evidence: the published table's `null_or_chance_reference` is 9 of 13 and lists the target itself (through its listening-test chance threshold) plus [11] and [19] (concurrent). 9 − target − 2 concurrent + Angrick 2020 (added) = 7, so the redrawn is consistent. The audit note explains only the target's part, though, and a reader of the published table will see the target counted as having a null, which the review denies. The review text has no process note, which is correct.
 - Suggested fix: one data clause in the Appendix, for example "The table's broader design (chance, randomized or non-speech null, 9 of 13 all years) counts listener-test chance thresholds, including the target's." Extend the audit note to say the 9 also contains the two [concurrent] works.
 
 ### 10. minor: "the easiest listener test in the population (Appendix)" points to the Appendix, which gives no option counts

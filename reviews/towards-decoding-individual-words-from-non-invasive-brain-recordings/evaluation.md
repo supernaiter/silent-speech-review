@@ -18,7 +18,7 @@ Body is at 6,987 of 7,000 characters. Every fix below is written to cut at least
 - Wang et al. [4]: arXiv 2023-09 and ICASSP 2024. It uses an InfoNCE contrastive loss on continuous GPT (9th-layer) word embeddings, with Armeni et al. data (Sec. 2.1, 3.1, 3.2). It is absent from the target's reference list. It is correctly called an uncited prior.
 - Quotes "consistently increases with the amount of data used for training", "does not consistently vary with the datasets sizes" and "are discarded from the evaluation metrics" are exact. The phrase "state-of-the-art decoding performance" is exact apart from the capital letter.
 - DOIs: 10.1038/s41467-025-65499-0, 10.1038/s42256-023-00714-5, 10.1109/ICASSP48485.2024.10448281, 10.1056/NEJMoa2027540 and 10.1609/aaai.v36i5.20472 resolve to the stated works. Volume and pages for the target (16, 10521) and for [3] (5, 1097–1107) match.
-- No Japanese, no model names, and no "unscreened / recut / triaged / not in the wiki" wording in the .md, verdict, row, extra or refs JSON. The exceptions are in F11 and F14.
+- No Japanese, no model names, and no "unscreened / redrawn / triaged / not in the wiki" wording in the .md, verdict, row, extra or refs JSON. The exceptions are in F11 and F14.
 
 ## Findings
 

@@ -107,7 +107,7 @@ Summary: 3 must-fix, 7 should-fix, 5 minor. The two verdicts (M06 standard, M12 
 
 ### 11. Process wording in JSON and the Appendix
 - **Location:**
-  - slots.json M12 matched_tier "pattern match (published screening, recut)".
+  - slots.json M12 matched_tier "pattern match (published screening, redrawn)".
   - slots.json notes "Inherited." (M01, M03, M04, M08, M11, M13).
   - extra.json tiers "designs from the published screening" and "null design from the published screening".
   - extra.json open_items: "were not available", "Guo and Chen 2022 is cited from its abstract".
