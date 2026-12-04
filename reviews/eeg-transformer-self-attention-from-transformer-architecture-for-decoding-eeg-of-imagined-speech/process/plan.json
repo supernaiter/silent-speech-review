@@ -1,0 +1,51 @@
+{
+ "target": "arxiv-2112.09239",
+ "first_public": "2021-12",
+ "window": "prior before 2021-06; [concurrent] 2021-06 to 2022-06; [later] after",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M05",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Cued imagined and overt speech protocol of the group's 2020 dataset (nine subjects).",
+  "M02": "Class labels only.",
+  "M03": "Training unit (per subject or pooled) not stated; squared hinge loss, 1000 epochs.",
+  "M04": "Imagined or overt word, offline.",
+  "M07": "No language model; closed set.",
+  "M08": "One of 13 classes.",
+  "M09": "Offline; no confirmation.",
+  "M10": "Offline; no correction.",
+  "M11": "Cue-defined labels, 12 words or phrases plus rest; rest-trial source unstated.",
+  "M13": "Offline analysis; practical-use claims without a device test."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-self-attention-decoder",
+   "inclusion_rule": "Scalp-EEG closed-set imagined, covert or inner speech decoders reporting accuracy; design compared: shallow classifier vs convolutional or recurrent network vs a self-attention, multi-head attention or transformer layer. Boundary: related-work mentions do not count; overt-only, perception-only, MEG, intracranial, reviews and datasets without decoding excluded.",
+   "pattern": "imagined/covert/inner speech near EEG in the ledger text",
+   "design_regex": "self-attention | multi-head attention | transformer layer | attention module",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M05",
+   "topic": "imagined-speech-eeg-a-priori-electrode-subset",
+   "reuse": "components/M05/imagined-speech-eeg-a-priori-electrode-subset.json",
+   "inclusion_rule": "Same population; design compared: full montage, data-driven channel selection or an a-priori anatomical subset.",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-chance-reference",
+   "reuse": "components/M12/imagined-speech-eeg-chance-reference.json",
+   "inclusion_rule": "Same population; design compared: whether accuracy is referenced to a chance level consistent with the class count, tested against chance, or a permutation null; with spread and selection data.",
+   "metric": "accuracy (%) against chance",
+   "better": "higher"
+  }
+ ]
+}
