@@ -1,0 +1,63 @@
+{
+ "target": "icassp2017-tatulli-multimodal-cnn-vsr",
+ "slug": "feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition",
+ "first_public": "2017-03",
+ "window": "[concurrent] 2016-09 to 2017-09",
+ "setting": "Ultrasound tongue recognizers with or without lip video that output text units; one population for M06 and M12.",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "ultrasound-tongue-speech-recognition",
+   "reuse": "components/M06/ultrasound-tongue-speech-recognition.json",
+   "inclusion_rule": "Ultrasound tongue recognizers (with or without lip video) that output phones, words or sentences as text and report a recognition score; reviews, synthesis-only, phonetics or clinical studies, classifiers without text output and non-ultrasound studies excluded; versions merged; classified by the image features; dated against 2017-03.",
+   "design": "image features: PCA/DCT vs learned neural features",
+   "metric": "phone accuracy without LM (like-for-like); WER with LM reported but not compared"
+  },
+  {
+   "slot": "M12",
+   "topic": "ultrasound-recognition-test-condition",
+   "reuse": null,
+   "inclusion_rule": "Same population; classified by test articulation (vocalized, silent or both) and speakers per model; dated against 2017-03.",
+   "design": "test articulation and speaker count",
+   "metric": "phone accuracy / PER"
+  }
+ ],
+ "dropped_prep_topics": {
+  "M02-visual-network-frame-training-targets": "lip-only population; setting differs",
+  "M13-vsr-inference-latency-reporting": "usual approach not a design value"
+ },
+ "deciding_priors": [
+  "doi-10.1016-j.csl.2015.09.008",
+  "isca-noda14-cnnlip",
+  "isca-cai11_interspeech",
+  "isca-florescu10_interspeech",
+  "doi-10.1016-j.specom.2009.11.004",
+  "isca-ninomiya15_interspeech",
+  "arxiv-1501.05396",
+  "isca-hueber11-usmapping",
+  "isca-hueber12-trajhmm"
+ ],
+ "sota": [
+  "arxiv-1903.00888",
+  "arxiv-2103.00333"
+ ],
+ "carried_over": {
+  "M01": "Collection/task action is taken over with the reused 488-sentence, single-speaker French corpus cited as [10]; no new data-collection action is described.",
+  "M03": "HTK HMM-GMM calibration follows the prior ultrasound/VSR system [10]; the paper reports stream weights similar to [10].",
+  "M04": "The continuous visual-only recognition setup follows the cited prior database/system [10]; no new use-time action is introduced.",
+  "M05": "The sensors and controlled, head-stabilized recording setup belong to the reused corpus [10], not a new sensor contribution.",
+  "M08": "Phoneme-sequence output and Viterbi decoding follow the taken over HTK HMM-GMM recognition pipeline [10].",
+  "M09": "No presentation or confirmation stage is introduced; the work retains the offline phoneme-output recognizer of the HMM-GMM VSR lineage [10].",
+  "M10": "No correction loop is introduced; output remains the offline HMM-GMM decoding result of the prior VSR lineage [10].",
+  "M11": "The sentence transcripts and corpus reference derive from the reused database [10]; sentence transcriptions were manually post-checked.",
+  "M02": "Frame phone labels from audio forced alignment, as in the HMM training of the lineage [10] and in Noda et al. 2014.",
+  "M07": "No lexicon or language model (phone loop), a deliberate choice (Sec. 3.2).",
+  "M13": "Offline laboratory set-up with helmet; no timing."
+ }
+}
