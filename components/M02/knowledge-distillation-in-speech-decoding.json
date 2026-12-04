@@ -2372,6 +2372,30 @@
    "quote": "The accuracy achieved is 92.8% for a single model and 93.4% for an ensemble.",
    "by": "towards-practical-lipreading-with-distilled-and-efficient-models",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-1905.02540",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "(j) Ours Two-Round 84.11 84.07",
+   "by": "deformation-flow-based-two-stream-network-for-lip-reading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1905.02540",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "but not sharing weights) to extract the features from the optical ﬂow and concatenate with",
+   "by": "deformation-flow-based-two-stream-network-for-lip-reading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Sec. 3",
+   "quote": "metrics were obtained from the average of three random seeds.",
+   "by": "deformation-flow-based-two-stream-network-for-lip-reading",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -2413,7 +2437,8 @@
    "icassp2017-tatulli-multimodal-cnn-vsr",
    "isca-sari18-avicar",
    "arxiv-2003.05709",
-   "isca-koumparoulis19-mobilipnet"
+   "isca-koumparoulis19-mobilipnet",
+   "arxiv-1905.02540"
   ],
   "unread": 188,
   "confirmed_unique": 0,
@@ -2421,6 +2446,7 @@
  },
  "used_by": [
   "asr-is-all-you-need-cross-modal-distillation-for-lip-reading",
+  "deformation-flow-based-two-stream-network-for-lip-reading",
   "hearing-lips-improving-lip-reading-by-distilling-speech-recognizers",
   "knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface",
   "learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading",
@@ -2523,7 +2549,8 @@
    "Kim and Rush 2016",
    "Gupta et al. 2016 (image to depth)",
    "Hou et al. 2019 (driving)"
-  ]
+  ],
+  "li2019_named_by_citation": "doi:10.1109/ICASSP.2019.8682868, Crossref created 2019-04-17: ASR teacher into an audio-visual student (prior, outside the video-only boundary)"
  },
  "usual_approach_hearing-lips-improving-lip-reading-by-distilling-speech-recognizers": {
   "design": "transcript-only supervision; forced-alignment audio targets 12 of 76 (8 visual stream), teacher distillation 0 of 76",
@@ -3596,6 +3623,12 @@
     "Furlanello et al. 2018, Born-again neural networks (ICML)",
     "Yang et al. 2019, Training deep neural networks in generations (AAAI)",
     "Martinez et al. 2020, real-to-binary convolutions (ICLR), sequential teacher-student"
+   ],
+   "named_by_citation_precedents_cited_by_target": [
+    "Bagherinezhad et al. 2018, Label Refinery (arXiv 1805.02641)",
+    "Furlanello et al. 2018, Born-again neural networks (ICML)",
+    "Yang et al. 2019, Training deep neural networks in generations (AAAI)",
+    "Martinez et al. 2020, real-to-binary convolutions (ICLR), sequential teacher-student"
    ]
   }
  },
@@ -3613,5 +3646,539 @@
   "value": 92.8,
   "unit": "%",
   "timing": "later"
- }
+ },
+ "dated_pattern_counts_deformation-flow-based-two-stream-network-for-lip-reading": {
+  "cutoffs": "first public relative to the target (2020-03, arXiv:2003.05709v1; FG 2020): prior before 2019-09, [concurrent] 2019-09 to 2020-09, [later] after 2020-09; month from the arXiv id or the venue (Interspeech ids dated 09 of their year), else year (2019-2020 year-only = date unresolved); one shared population for all topics (tools/pop.py, the population of the published two-stream 3D CNN and training-recipe lipreading reviews re-dated): lip-reading, VSR and AVSR decoders named in title or ledger, titles naming surveys, datasets, perception, neuroimaging, education, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed, decoder studies with dataset titles added on reading (arxiv-1810.06990), versions merged by ledger key plus a merge list, target excluded; full-text pattern counts are mention counts (upper bounds) over the unique studies of the stated subset, reference lists cut; counts after reading are labelled",
+  "shared_population": {
+   "later": 383,
+   "prior": 193,
+   "concurrent": 33,
+   "unresolved": 1
+  },
+  "shared_population_total": 610,
+  "subset": "LRW / LRW-1000 word-level decoders of the shared population (ledger or title names the benchmark); isca-thangthai17 (TCD-TIMIT decoder naming LRW only in a corpus table) removed on reading",
+  "subset_regex": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+  "population": 99,
+  "status": {
+   "prior": 17,
+   "concurrent": 12,
+   "later": 70
+  },
+  "design_regex": {
+   "optical_flow": "optical[- ]?(ﬂ|fl)ow",
+   "two_stream": "two[- ]stream|dual[- ]stream|two[- ]branch|dual[- ]branch",
+   "deformation": "deformation (ﬁ|fi)eld|deformation (ﬂ|fl)ow|deforming autoencoder",
+   "warp_selfsup": "warp(ed|ing)?[^.]{0,80}(reconstruct|l1 loss|photometric)|(reconstruct|photometric)[^.]{0,80}warp",
+   "kd": "knowledge distillation|distill(ed|ing|ation)? (the )?knowledge|teacher[- ]student|student[- ]teacher",
+   "mutual": "mutual learning|bidirectional (knowledge )?distillation|learn from each other|online (knowledge )?distillation|collaborative (learning|distillation)|co-?distillation",
+   "run_variability": "confidence interval|random seeds?|\\bseeds\\b|repeated (runs|experiments)|statistically signi(f|ﬁ)can|standard deviation|\\d ?(±|\\+/-) ?\\d",
+   "cost": "\\bg?flops\\b|number of param|# ?params|million parameters|\\d ?m params",
+   "flops": "\\bg?flops\\b|multiply[- ]adds?|\\bmacs\\b",
+   "latency": "latency|inference time|run[- ]?time|frames per second|\\bfps\\b|real[- ]time"
+  },
+  "counts": {
+   "prior": {
+    "two_stream": 6,
+    "latency": 6,
+    "optical_flow": 7,
+    "cost": 7,
+    "run_variability": 1,
+    "kd": 1,
+    "flops": 1
+   },
+   "concurrent": {
+    "two_stream": 5,
+    "optical_flow": 4,
+    "kd": 2,
+    "run_variability": 1,
+    "cost": 1,
+    "flops": 1
+   },
+   "later": {
+    "two_stream": 32,
+    "deformation": 12,
+    "run_variability": 24,
+    "latency": 42,
+    "kd": 21,
+    "optical_flow": 13,
+    "cost": 22,
+    "flops": 9,
+    "mutual": 7
+   }
+  },
+  "pids": {
+   "prior": {
+    "two_stream": [
+     "arxiv-1611.05358",
+     "arxiv-1802.06424",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1905.02540",
+     "arxiv-1908.11618"
+    ],
+    "latency": [
+     "arxiv-1611.05358",
+     "arxiv-1806.06053",
+     "arxiv-1810.06990",
+     "arxiv-1812.09336",
+     "arxiv-1905.03968",
+     "w3082193865-hahncnn"
+    ],
+    "optical_flow": [
+     "arxiv-1703.04105",
+     "arxiv-1810.06990",
+     "arxiv-1811.01194",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1908.11618"
+    ],
+    "cost": [
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1806.06053",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1905.03968",
+     "doi-10.1007-978-3-319-54184-6_6"
+    ],
+    "run_variability": [
+     "arxiv-1802.06424"
+    ],
+    "kd": [
+     "arxiv-1806.06053"
+    ],
+    "flops": [
+     "arxiv-1905.03968"
+    ]
+   },
+   "concurrent": {
+    "two_stream": [
+     "arxiv-2001.08702",
+     "arxiv-2005.03846",
+     "arxiv-2005.10903",
+     "arxiv-2007.06504",
+     "arxiv-2009.14233"
+    ],
+    "optical_flow": [
+     "arxiv-2003.03206",
+     "arxiv-2003.06439",
+     "arxiv-2005.10903",
+     "arxiv-2009.14233"
+    ],
+    "kd": [
+     "arxiv-2005.03846",
+     "arxiv-2007.06504"
+    ],
+    "run_variability": [
+     "arxiv-2005.10903"
+    ],
+    "cost": [
+     "arxiv-2007.06504"
+    ],
+    "flops": [
+     "arxiv-2007.06504"
+    ]
+   }
+  },
+  "whole_population": {
+   "population": 610,
+   "status": {
+    "later": 383,
+    "prior": 193,
+    "concurrent": 33,
+    "unresolved": 1
+   },
+   "counts": {
+    "later": {
+     "latency": 227,
+     "two_stream": 72,
+     "optical_flow": 32,
+     "kd": 86,
+     "run_variability": 115,
+     "cost": 97,
+     "flops": 28,
+     "deformation": 13,
+     "mutual": 13
+    },
+    "prior": {
+     "latency": 89,
+     "optical_flow": 29,
+     "run_variability": 53,
+     "two_stream": 41,
+     "cost": 21,
+     "flops": 3,
+     "kd": 1
+    },
+    "concurrent": {
+     "run_variability": 6,
+     "cost": 4,
+     "latency": 8,
+     "kd": 5,
+     "optical_flow": 8,
+     "two_stream": 9,
+     "flops": 3
+    },
+    "unresolved": {
+     "cost": 1,
+     "latency": 1
+    }
+   },
+   "pids": {
+    "prior": {
+     "latency": [
+      "arxiv-1301.4558",
+      "arxiv-1409.6689",
+      "arxiv-1411.4114",
+      "arxiv-1501.05396",
+      "arxiv-1601.05861",
+      "arxiv-1601.08188",
+      "arxiv-1609.01932",
+      "arxiv-1611.05358",
+      "arxiv-1704.03152",
+      "arxiv-1704.08028",
+      "arxiv-1704.08035",
+      "arxiv-1708.01565",
+      "arxiv-1710.01073",
+      "arxiv-1710.01084",
+      "arxiv-1710.01288",
+      "arxiv-1710.07161",
+      "arxiv-1710.07168",
+      "arxiv-1806.06053",
+      "arxiv-1807.05162",
+      "arxiv-1809.02108",
+      "arxiv-1810.00108",
+      "arxiv-1810.06990",
+      "arxiv-1812.09336",
+      "arxiv-1904.08248",
+      "arxiv-1905.03968",
+      "arxiv-1906.02112",
+      "conf-icphs2011-cai-visual-speech-recognition",
+      "doi-10.1016-j.imavis.2016.03.003",
+      "doi-10.1016-j.specom.2017.01.005",
+      "doi-10.1109-access.2017.2649838",
+      "doi-10.1109-tasl.2008.2011515",
+      "doi-10.1109-tsp.2009.2026513",
+      "doi-10.1155-2011-294010",
+      "doi-10.3390-app9081599",
+      "doi-10.5220-0003731903220329",
+      "doi-10.5281-zenodo.38970",
+      "doi-10.5281-zenodo.42298",
+      "doi-10.5281-zenodo.43183",
+      "icassp2017-tatulli-multimodal-cnn-vsr",
+      "intech2011_avsr",
+      "isca-chaloupka04-interspeech",
+      "isca-cisar04-interspeech",
+      "isca-cisar07-comb",
+      "isca-daubias01_eurospeech",
+      "isca-daubias02_icslp",
+      "isca-dean07-fhmm",
+      "isca-dean07-mshmm",
+      "isca-gan07-af",
+      "isca-gao00c_icslp",
+      "isca-gurbuz01_eurospeech",
+      "isca-heckmann00_icslp",
+      "isca-heckmann01-annhmm",
+      "isca-heckmann02_icslp",
+      "isca-heckmann03_avsp",
+      "isca-heracleous10_avsp",
+      "isca-howell13_avsp",
+      "isca-huang03_avsp",
+      "isca-huang05d_interspeech",
+      "isca-huang05e_interspeech",
+      "isca-hueber07_interspeech",
+      "isca-karpov10",
+      "isca-kjellstrom07_capt",
+      "isca-kolossa10-manychmm",
+      "isca-lan10_avsp",
+      "isca-lee01b_eurospeech",
+      "isca-liu18h-cuedspeech",
+      "isca-lucey05_avsp",
+      "isca-lucey08_avsp",
+      "isca-marcheret04-interspeech",
+      "isca-martinez04-interspeech",
+      "isca-newman10_avsp",
+      "isca-pachoud09_avsp",
+      "isca-saitoh10_avsp",
+      "isca-saitoh11_avsp",
+      "isca-saitoh13_avsp",
+      "isca-scanlon03_avsp",
+      "isca-shao06_interspeech",
+      "isca-shen10_avsp",
+      "isca-shen13_avsp",
+      "isca-su18b_interspeech",
+      "isca-takashima16-bimodalbnf",
+      "isca-tao14-digitlip",
+      "isca-wand17_interspeech",
+      "isca-wojdel01_eurospeech",
+      "isca-yoshida10_avsp",
+      "oa-W1607796654",
+      "oa-W2257285929",
+      "w2812118123-iasiss",
+      "w3082193865-hahncnn"
+     ],
+     "optical_flow": [
+      "arxiv-1409.6689",
+      "arxiv-1601.05861",
+      "arxiv-1609.01932",
+      "arxiv-1611.01599",
+      "arxiv-1703.04105",
+      "arxiv-1704.08035",
+      "arxiv-1803.04988",
+      "arxiv-1807.05162",
+      "arxiv-1810.06990",
+      "arxiv-1811.01194",
+      "arxiv-1903.09616",
+      "arxiv-1904.04817",
+      "arxiv-1905.02540",
+      "arxiv-1908.11618",
+      "doi-10.14400-jdc.2016.14.8.233",
+      "doi-10.1609-aaai.v33i01.33019211",
+      "doi-10.5220-0003731903220329",
+      "intech2011_avsr",
+      "isca-chetty08-avfusion",
+      "isca-gao00c_icslp",
+      "isca-hueber07_interspeech",
+      "isca-kolossa09_avsp",
+      "isca-martinez04-interspeech",
+      "isca-seko13_avsp",
+      "isca-shen10_avsp",
+      "isca-tamura10c",
+      "isca-tao14-digitlip",
+      "isca-yoshinaga03_avsp",
+      "oa-W2257285929"
+     ],
+     "run_variability": [
+      "arxiv-1409.6689",
+      "arxiv-1601.08188",
+      "arxiv-1609.01932",
+      "arxiv-1611.01599",
+      "arxiv-1701.05847",
+      "arxiv-1704.08028",
+      "arxiv-1704.08035",
+      "arxiv-1708.01565",
+      "arxiv-1709.00443",
+      "arxiv-1710.07161",
+      "arxiv-1802.06399",
+      "arxiv-1802.06424",
+      "arxiv-1803.04988",
+      "arxiv-1804.11127",
+      "arxiv-1805.02934",
+      "arxiv-1807.05162",
+      "arxiv-1810.00108",
+      "arxiv-1904.01954",
+      "doi-10.1007-s10489-014-0629-7",
+      "doi-10.1016-j.imavis.2016.03.003",
+      "doi-10.1109-access.2017.2649838",
+      "doi-10.1109-icassp.2016.7472088",
+      "doi-10.5281-zenodo.42298",
+      "doi-10.5772-6364",
+      "iccv15-sui_dboltzmann",
+      "intech2011_avsr",
+      "isca-abdelaziz13-twinhmm",
+      "isca-abdelaziz14-streamw",
+      "isca-chaloupka04-interspeech",
+      "isca-dean07-mshmm",
+      "isca-gao00c_icslp",
+      "isca-hilder09_avsp",
+      "isca-howell13_avsp",
+      "isca-hueber07_interspeech",
+      "isca-hueber08_interspeech",
+      "isca-hueber08b_interspeech",
+      "isca-kjellstrom07_capt",
+      "isca-koumparoulis17_avsp",
+      "isca-lan09_avsp",
+      "isca-lan10_avsp",
+      "isca-lucey01_eurospeech",
+      "isca-lucey05_avsp",
+      "isca-newman10_avsp",
+      "isca-noda14-cnnlip",
+      "isca-potamianos05-sym",
+      "isca-saitoh13_avsp",
+      "isca-scanlon03_avsp",
+      "isca-seymour05_postfusion",
+      "isca-shdaifat03_avsp",
+      "isca-wand17_interspeech",
+      "oa-W2257285929",
+      "oa-W3099202502",
+      "oa-W650851844"
+     ],
+     "two_stream": [
+      "arxiv-1611.02879",
+      "arxiv-1611.05358",
+      "arxiv-1611.06986",
+      "arxiv-1701.05847",
+      "arxiv-1802.06399",
+      "arxiv-1802.06424",
+      "arxiv-1803.04988",
+      "arxiv-1809.02108",
+      "arxiv-1812.09336",
+      "arxiv-1903.09616",
+      "arxiv-1904.01954",
+      "arxiv-1905.02540",
+      "arxiv-1908.11618",
+      "doi-10.1016-j.specom.2017.01.005",
+      "doi-10.1109-tasl.2008.2011515",
+      "doi-10.1109-tcyb.2013.2250954",
+      "doi-10.1609-aaai.v33i01.33019211",
+      "doi-10.5281-zenodo.43183",
+      "isca-dean07-fhmm",
+      "isca-dean07-mshmm",
+      "isca-heckmann01-annhmm",
+      "isca-heckmann03_avsp",
+      "isca-huang09b-cdt",
+      "isca-hueber08b_interspeech",
+      "isca-karpov10",
+      "isca-kolossa09_avsp",
+      "isca-lucey08_avsp",
+      "isca-marcheret04-interspeech",
+      "isca-ninomiya15-dbnf",
+      "isca-potamianos00c_icslp",
+      "isca-potamianos03_eurospeech",
+      "isca-seymour05_postfusion",
+      "isca-seymour07_mwsp",
+      "isca-shao06_interspeech",
+      "isca-shdaifat05_interspeech",
+      "isca-shen13_avsp",
+      "oa-W1607796654",
+      "oa-W2257285929",
+      "oa-W3099202502",
+      "w2812118123-iasiss",
+      "w2944749979-turkishcnn"
+     ],
+     "cost": [
+      "arxiv-1703.04105",
+      "arxiv-1710.01073",
+      "arxiv-1710.01288",
+      "arxiv-1710.11201",
+      "arxiv-1803.04840",
+      "arxiv-1805.02934",
+      "arxiv-1805.11685",
+      "arxiv-1805.11688",
+      "arxiv-1806.06053",
+      "arxiv-1807.05162",
+      "arxiv-1901.10139",
+      "arxiv-1904.04817",
+      "arxiv-1905.02540",
+      "arxiv-1905.03968",
+      "doi-10.1007-978-3-319-54184-6_6",
+      "doi-10.1109-access.2019.2927166",
+      "intech2011_avsr",
+      "isca-huang05d_interspeech",
+      "isca-lee01b_eurospeech",
+      "oa-W1607796654",
+      "w1502046690-nitech"
+     ],
+     "flops": [
+      "arxiv-1803.04840",
+      "arxiv-1905.03968",
+      "doi-10.1109-access.2019.2927166"
+     ],
+     "kd": [
+      "arxiv-1806.06053"
+     ]
+    },
+    "concurrent": {
+     "run_variability": [
+      "arxiv-1909.07147",
+      "arxiv-1911.04890",
+      "arxiv-2004.08250",
+      "arxiv-2005.09297",
+      "arxiv-2005.10903",
+      "isca-qu19-lipsound"
+     ],
+     "cost": [
+      "arxiv-1909.07147",
+      "arxiv-2007.06504",
+      "isca-koumparoulis19-mobilipnet",
+      "isca-koumparoulis20-resource"
+     ],
+     "latency": [
+      "arxiv-1911.04890",
+      "arxiv-1912.07730",
+      "arxiv-2005.08571",
+      "arxiv-2008.02516",
+      "isca-kandala19-vivectors",
+      "isca-koumparoulis19-mobilipnet",
+      "isca-koumparoulis20-resource",
+      "isca-saitoh19_avsp"
+     ],
+     "kd": [
+      "arxiv-1911.11502",
+      "arxiv-1911.12747",
+      "arxiv-2005.03846",
+      "arxiv-2007.06504",
+      "isca-koumparoulis19-mobilipnet"
+     ],
+     "optical_flow": [
+      "arxiv-1911.12747",
+      "arxiv-1912.07730",
+      "arxiv-2001.01656",
+      "arxiv-2003.03206",
+      "arxiv-2003.06439",
+      "arxiv-2005.10903",
+      "arxiv-2009.14233",
+      "isca-liu20r-lipgraph"
+     ],
+     "two_stream": [
+      "arxiv-2001.08702",
+      "arxiv-2004.08250",
+      "arxiv-2005.03846",
+      "arxiv-2005.09297",
+      "arxiv-2005.10903",
+      "arxiv-2007.06504",
+      "arxiv-2007.14223",
+      "arxiv-2009.14233",
+      "isca-liu20r-lipgraph"
+     ],
+     "flops": [
+      "arxiv-2007.06504",
+      "isca-koumparoulis19-mobilipnet",
+      "isca-koumparoulis20-resource"
+     ]
+    },
+    "unresolved": {
+     "cost": [
+      "doi-10.1109-access.2020.3040906"
+     ],
+     "latency": [
+      "doi-10.1109-access.2020.3040906"
+     ]
+    }
+   }
+  },
+  "classified_on_reading": {
+   "prior_population": 193,
+   "kd_prior": "1 of 193 (arxiv-1806.06053), mention only: related-work description of a teacher-student CTC model in acoustic ASR",
+   "mutual_or_bidirectional_prior": "0 of 193 (pattern match)",
+   "mutual_or_bidirectional_concurrent": "0 of 33 (pattern match)",
+   "kd_concurrent": "5 of 33: used 3 (arxiv-1911.11502 and arxiv-1911.12747 with an ASR teacher; arxiv-2007.06504 born-again self-distillation of a same-architecture video teacher), mention only 2 (arxiv-2005.03846, isca-koumparoulis19-mobilipnet)",
+   "cross_stream_distillation_between_two_visual_inputs": "prior 0, [concurrent] 0 in the lip-reading population; the target frames its loss against two-stream fusion in action recognition (Sec. III-C) and cites no distillation or mutual-learning work",
+   "one_way_variants_target": "Table IV: no distillation 83.03%, deformation-to-grayscale 82.14%, grayscale-to-deformation 82.92%, bidirectional 84.13% (LRW)",
+   "later": "mutual-pattern hits 13 of 383 (mention count)"
+  }
+ },
+ "usual_approach_deformation-flow-based-two-stream-network-for-lip-reading": {
+  "design": "no distillation term",
+  "n": 193,
+  "tier": "pattern match",
+  "population_unique": 193,
+  "pids": [
+   "isca-stafylakis17-resnetlstm",
+   "arxiv-1811.01194",
+   "arxiv-1905.02540",
+   "arxiv-1810.06990",
+   "arxiv-1908.11618"
+  ],
+  "note": "Prior lip-reading decoders (before 2019-09): 193 unique; knowledge distillation 1 hit (mention only, 0 used on reading); mutual or bidirectional distillation 0. [concurrent] 33: distillation used 3 (teacher is ASR or a same-architecture video model), mutual 0."
+ },
+ "state_of_the_art_deformation-flow-based-two-stream-network-for-lip-reading": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1 accuracy, visual only at test, frames only (no optical flow or motion stream), trained on LRW video only (157 h) with quantized audio-token targets from vq-wav2vec, no word-boundary input, mean of three seeds (CAS-VSR-W1K / LRW-1000 58.2%, word boundaries not stated)",
+  "value": 93.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "inclusion_rule_deformation-flow-based-two-stream-network-for-lip-reading": "The shared lip-reading population re-dated against 2020-03, classified by knowledge distillation or teacher-student training and by mutual / bidirectional / online distillation between jointly trained networks; prior and [concurrent] hits read. Boundary: distillation from an audio or ASR teacher counts as distillation but not as mutual; related-work mentions are mention only."
 }
