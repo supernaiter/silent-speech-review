@@ -1,0 +1,71 @@
+{
+ "target": "arxiv-2307.14389",
+ "target_pids": [
+  "arxiv-2307.14389",
+  "arxiv-2307-14389-diffe",
+  "isca-kim23g_interspeech",
+  "isca-kim23g-diffe"
+ ],
+ "first_public": "2023-07",
+ "window": "prior: first public before 2023-01; [concurrent]: 2023-01 to 2024-01; [later]: after 2024-01",
+ "setting": "Field practice (M02, M12): scalp-EEG decoders of imagined, covert or inner speech, first public before 2023-01. Novelty of the diffusion component (M06): every EEG decoder in the wiki, any paradigm, because the component came from generative modelling outside speech.",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued imagined-speech recording protocol of the source dataset (Lee et al. 2020)",
+  "M03": "per-subject training on one session",
+  "M04": "imagining a cued word or phrase",
+  "M05": "64-channel scalp EEG, high-gamma band, 2-s epochs",
+  "M07": "closed-set classification, no language model",
+  "M08": "one of 13 classes",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "cue labels",
+  "M13": "offline laboratory analysis"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "imagined-speech-eeg-reconstruction-auxiliary-loss",
+   "new": true,
+   "inclusion_rule": "Scalp-EEG decoders of imagined, covert or inner speech (ledger pattern), first public before 2023-01 for the at-target-time count; the design compared is a training-only reconstruction objective (autoencoder, VAE or reconstruction loss) beside the class-label loss, against a class-label loss alone. Boundary: full-text pattern counts are upper bounds (a term in related work counts); reviews, datasets without a decoder, intracranial recordings and neural analyses without a decoder are excluded; versions count once.",
+   "pattern": "(?i)((imagined|covert|inner) speech|speech imagery)[^|]{0,120}(EEG|electroenceph)|(EEG|electroenceph)[^|]{0,120}((imagined|covert|inner) speech|speech imagery)",
+   "design_slot": "M03",
+   "design_field": "supervision_kind",
+   "design_regex": [
+    "autoencoder_or_vae=auto-?encoder|variational auto|\\bVAE\\b",
+    "reconstruction_loss=reconstruction (?:loss|error|objective|term)",
+    "denoising_diffusion=denoising diffusion|\\bDDPM"
+   ],
+   "metric": "accuracy, higher is better"
+  },
+  {
+   "slot": "M06",
+   "topic": "diffusion-model-eeg-decoding",
+   "reuse": "components/M06/diffusion-model-eeg-decoding.json",
+   "inclusion_rule": "published (unchanged)",
+   "metric": "accuracy, higher is better",
+   "extra": "full-text scan of every EEG paper with text first public up to 2023 for denoising-diffusion terms, to test the absence claim"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-split-repetition-and-selection",
+   "new": true,
+   "inclusion_rule": "Same population as the M02 topic. The design compared is how test data are reused: k-fold or leave-one-out cross-validation or repeated runs, against one fixed split; and whether selection data (validation set, early stopping) are named apart from the test data. Boundary: full-text pattern counts are upper bounds (cross-validation folds called validation sets count as validation); reviews, datasets without a decoder, intracranial recordings and neural analyses without a decoder are excluded; versions count once.",
+   "pattern": "(?i)((imagined|covert|inner) speech|speech imagery)[^|]{0,120}(EEG|electroenceph)|(EEG|electroenceph)[^|]{0,120}((imagined|covert|inner) speech|speech imagery)",
+   "design_regex": [
+    "kfold_or_cv=\\b(?:\\d+|five|ten|k)[- ]fold|leave-one-(?:out|trial)|cross[- ]validat",
+    "repeated_runs_or_seeds=random seeds|different seeds|\\bseeds\\b|repeated (?:\\w+ ){0,2}(?:times|runs)|independent runs|\\d+ runs\\b",
+    "validation_set=(?<!cross-)(?<!cross )validation (?:set|data|split|subset|fold)|early[- ]stopping|held-out validation",
+    "held_out_subject=leave-one-subject-out|\\bLOSO\\b|subject-independent|cross-subject|inter-subject",
+    "chance_term=\\bchance\\b"
+   ],
+   "metric": "accuracy, higher is better"
+  }
+ ]
+}
