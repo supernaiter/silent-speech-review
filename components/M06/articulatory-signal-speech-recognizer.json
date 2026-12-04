@@ -1781,6 +1781,20 @@
    "role": "prior",
    "loc": "Sec. 4",
    "quote": "We used a three-layer neural network with 3 input layer nodes, 6 hidden layer nodes, and 5 output layer nodes, each of which corresponds to one of the 5 Japanese vowels."
+  },
+  {
+   "pid": "isca-wang15g_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "We used 1 to 6 hidden layers and each layer had 1,024 nodes.",
+   "used_by": "speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm"
+  },
+  {
+   "pid": "isca-cao22b_interspeech",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "CTM 35.57 0.0008 53.71 0.0087",
+   "used_by": "speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm"
   }
  ],
  "known_item_recall": {
@@ -1901,13 +1915,158 @@
    "doi-10.1016-j.specom.2009.12.002",
    "isca-hueber09_cdms",
    "isca-jou06_interspeech",
-   "isca-manabe03_eurospeech"
+   "isca-manabe03_eurospeech",
+   "isca-wang15g_interspeech"
   ],
   "unread": 146,
   "confirmed_unique": 0,
   "known_item_recall": 0.5
  },
  "used_by": [
-  "development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l"
- ]
+  "development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l",
+  "speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm"
+ ],
+ "filtered_population_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": {
+  "cutoff": "prior = first public before 2017-05 (target first public 2017-11, Crossref deposit 23 November 2017); [concurrent] = 2017-05 to 2018-05; [later] = after 2018-05",
+  "setting": "One setting across slots: decoders that output text or classes from non-acoustic speech signals measured on the speaker (flesh-point magnetic sensing, EMG, ultrasound, lip video, neural recordings); systems that need audio at test, body-conducted microphones (NAM) and acoustic-to-articulatory inversion are excluded. Usual approach for M06 uses the flesh-point magnetic-sensing subset (EMA or PMA), the target task; novelty is checked across every signal in the setting. Same-group papers count as separate prior designs; versions of one study are merged.",
+  "prior_unique": 12,
+  "members": [
+   {
+    "id": "isca-wrench00_icslp",
+    "first_public": "2000-10",
+    "signal": "EMA/EPG",
+    "recognizer": "HMM (GMM emissions)"
+   },
+   {
+    "id": "isca-uraga06_interspeech",
+    "first_public": "2006-09",
+    "signal": "EMA/EPG (MOCHA)",
+    "recognizer": "HMM (GMM emissions), articulatory-only condition"
+   },
+   {
+    "id": "isca-hofe10_interspeech",
+    "first_public": "2010-09",
+    "signal": "PMA",
+    "recognizer": "HMM (whole-word, GMM emissions)"
+   },
+   {
+    "id": "isca-wang12e_interspeech",
+    "first_public": "2012-09",
+    "signal": "EMA",
+    "recognizer": "SVM"
+   },
+   {
+    "id": "isca-hofe13_interspeech",
+    "first_public": "2013-08",
+    "signal": "PMA",
+    "recognizer": "HMM (GMM emissions)"
+   },
+   {
+    "id": "doi-10.3115-v1-w14-1906",
+    "first_public": "2014-08",
+    "signal": "EMA",
+    "recognizer": "DTW"
+   },
+   {
+    "id": "isca-wang14g_interspeech",
+    "first_public": "2014-09",
+    "signal": "EMA",
+    "recognizer": "SVM"
+   },
+   {
+    "id": "isca-gonzalez14_interspeech",
+    "first_public": "2014-09",
+    "signal": "PMA",
+    "recognizer": "kernel-density phone discrimination"
+   },
+   {
+    "id": "isca-wang15g_interspeech",
+    "first_public": "2015-09",
+    "signal": "EMA",
+    "recognizer": "HMM (GMM and DNN emissions)"
+   },
+   {
+    "id": "doi-10.18653-v1-w15-5114",
+    "first_public": "2015-09",
+    "signal": "EMA (MOCHA)",
+    "recognizer": "HMM (GMM and DNN emissions)"
+   },
+   {
+    "id": "doi-10.1044-2015_jslhr-s-14-0112",
+    "first_public": "2016-02",
+    "signal": "EMA",
+    "recognizer": "SVM"
+   },
+   {
+    "id": "doi-10.5220-0005824501080116",
+    "first_public": "2016-02",
+    "signal": "intraoral PMA",
+    "recognizer": "HMM (whole-word, GMM emissions); extended version doi-10.1007-978-3-319-54717-6 merged"
+   }
+  ],
+  "counts": {
+   "HMM": 7,
+   "HMM with DNN emissions": 2,
+   "SVM": 3,
+   "DTW": 1,
+   "kernel-density phone discrimination": 1,
+   "recurrent network": 0,
+   "unresolved": 0
+  },
+  "tier": "pattern match on the full text (recognizer family words), checked passage by passage; unique studies",
+  "cited_by_target_not_counted": {
+   "fagan2008-pma": "Fagan et al. 2008, cited by the target as [14] (PMA, recognizer family not resolved from the abstract)"
+  },
+  "excluded_or_merged": {
+   "isca-hofe10": "version of isca-hofe10_interspeech",
+   "isca-hofe10-magsense": "version of isca-hofe10_interspeech",
+   "isca-wang12e-wholeword": "version of isca-wang12e_interspeech",
+   "isca-hofe13-mvocaspeakers": "version of isca-hofe13_interspeech",
+   "isca-wang14g-crossspeaker": "version of isca-wang14g_interspeech",
+   "isca-gonzalez14-pma": "version of isca-gonzalez14_interspeech",
+   "isca-wang15g-spkindep": "version of isca-wang15g_interspeech",
+   "doi-10.1007-978-3-319-54717-6": "extended version of doi-10.5220-0005824501080116",
+   "isca-molina11_interspeech": "excluded: MFCC input combined with articulatory features",
+   "isca-demange11_interspeech": "excluded: acoustic recognizer",
+   "isca-neiberg09_interspeech": "excluded: acoustic input",
+   "isca-canevari13_interspeech": "excluded: articulation estimated from audio",
+   "isca-frankel00_icslp": "excluded: articulation recovered from audio",
+   "isca-toth05_interspeech": "excluded: phonetic feature prediction, no text output",
+   "isca-wang14b_interspeech": "excluded: consonant distinctiveness analysis",
+   "isca-wang11c_interspeech": "excluded: vowel distinctiveness analysis",
+   "doi-10.1016-j.csl.2016.02.002": "excluded: PMA-to-speech synthesis",
+   "doi-10.5220-0005754100960105": "excluded: PMA-to-speech synthesis",
+   "doi-10.1121-1.4978364": "excluded: PMA-to-speech synthesis (LSTM), no text output",
+   "isca-liu16g_interspeech": "excluded: EMA-to-acoustic conversion (LSTM), no text output",
+   "isca-kim17g_interspeech": "[concurrent] (2017-08), same group, GMM-HMM and DNN-HMM",
+   "isca-gonzalez17_interspeech": "[concurrent] (2017-08), PMA recognizer",
+   "doi-10.1109-taslp-2017-2758999": "target"
+  },
+  "design_compared": "hybrid HMM with a 2+2-layer bidirectional LSTM over 773 senones"
+ },
+ "usual_approach_at_target_time_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": {
+  "design": "HMM recognizer with GMM emissions (7 of 12 prior EMA/PMA recognizers use an HMM; 2 of them, both from this group, use DNN emissions)",
+  "n": 7,
+  "tier": "pattern match (full text, passages checked), unique studies",
+  "population_unique": 12,
+  "pids": [
+   "isca-wrench00_icslp",
+   "isca-uraga06_interspeech",
+   "isca-hofe10_interspeech",
+   "isca-hofe13_interspeech",
+   "isca-wang15g_interspeech",
+   "doi-10.18653-v1-w15-5114",
+   "doi-10.5220-0005824501080116"
+  ]
+ },
+ "state_of_the_art_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": {
+  "pid": "isca-cao22b_interspeech",
+  "year": 2022,
+  "metric": "speaker-independent PER, EMA (4 sensors), 8 healthy Haskins speakers, sentences, leave-one-speaker-out, CNN with bidirectional GRUs and CTC, greedy decoding without language model (60.06 without augmentation); different corpus and no LM, not like-for-like with the target",
+  "value": 53.71,
+  "unit": "% PER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "verdict_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": "standard: first recurrent recognizer among 12 prior EMA/PMA recognizers, but bidirectional recurrent lip-video recognizers predate it (4 of 9 prior recurrent recognizers, all lip video); the gain over LSTM holds for 12 of 12 speakers"
 }

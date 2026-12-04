@@ -46,7 +46,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`articulatory-signal-speech-recognizer.csv`](articulatory-signal-speech-recognizer.csv) (7345 slot-filled, 118 pattern match, usual design in 10, 5 read in full)
 - Inclusion rule: Studies that recognize phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (ultrasound, surface or intramuscular EMG, EMA/PMA or magnetic sensing, EPG, radar, ECoG, intracortical, EEG/MEG), classified by full-text pattern (reference list removed) by recognizer family: HMM (with GMM or other emission models), neural network, SVM, DTW. Boundary: exclude studies whose recognizer takes acoustic input at test (AVSR with audio, NAM or whisper microphones, acoustic-to-articulatory inversion), lip-video-only lipreading, perception or neuroscience studies without a recognizer, and reviews; versions of one study count once; earlier versions of the target system are merged with the target.
-- Used in: [Development of a Silent Speech Interface Driven by Ultrasound and Optical Images of the Tongue and Lips](../../reviews/development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l/)
+- Used in: [Development of a Silent Speech Interface Driven by Ultrasound and Optical Images of the Tongue and Lips](../../reviews/development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l/), [Speaker-Independent Silent Speech Recognition From Flesh-Point Articulatory Movements Using an LSTM Neural Network](../../reviews/speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm/)
 
 ## articulography-to-speech-synthesis
 
@@ -684,6 +684,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Table: [`radar-ssr-input-representation.csv`](radar-ssr-input-representation.csv) (7345 slot-filled, 32 pattern match, usual design in 21, 5 read in full)
 - Inclusion rule: Speech or silent-speech recognition studies that classify speech units from radar or RF reflections or transmissions of the articulators (IR-UWB, FMCW, SFCW, CW Doppler, mmWave, Wi-Fi or RFID backscatter); the design compared is the representation fed to the classifier: hand-engineered features (distances, envelopes, velocity or spectral descriptors) versus raw frames or spectrograms fed to a learned network. Boundary: radar used only to recover the acoustic vibration of the throat or vocal folds is excluded; datasets without a recognizer are excluded; versions of one study count once; ledger hits from non-radar papers are inside the pattern-match upper bound.
 - Used in: [IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases](../../reviews/ir-uwb-radar-based-contactless-silent-speech-recognition-of-vowels-consonants-words-and-phrases/), [Movement Detection of Tongue and Related Body Parts Using IR-UWB Radar](../../reviews/movement-detection-of-tongue-and-related-body-parts-using-ir-uwb-radar/)
+
+## recurrent-network-non-acoustic-speech-recognizer
+
+- Table: [`recurrent-network-non-acoustic-speech-recognizer.csv`](recurrent-network-non-acoustic-speech-recognizer.csv) (7345 slot-filled, 437 pattern match, usual design in 9, 3 read in full)
+- Inclusion rule: Decoders that output text or classes (phones, words, phrases, sentences) from non-acoustic speech signals measured on the speaker (flesh-point magnetic sensing, EMG, ultrasound, lip video, neural recordings) with an LSTM or GRU recurrent network as the recognizer, classified by direction (unidirectional or bidirectional) and signal. Boundary: audio-visual systems count only with a reported video-only recognizer; synthesis or conversion without text output, acoustic-to-articulatory inversion, emotion and voice-activity detection, and papers that only mention LSTMs are excluded; versions of one study count once.
+- Used in: [Speaker-Independent Silent Speech Recognition From Flesh-Point Articulatory Movements Using an LSTM Neural Network](../../reviews/speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm/)
 
 ## sentence-lipreading-encoder-architecture
 
