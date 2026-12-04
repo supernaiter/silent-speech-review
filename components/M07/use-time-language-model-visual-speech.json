@@ -9376,6 +9376,57 @@
    "loc": "Table 3",
    "quote": "Ours 3 448 14.6",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-2104.04784",
+   "role": "prior",
+   "loc": "Sec. III-B",
+   "quote": "We used the CMU dictionary to convert the word sequence in the OpenSubtitles data into a phoneme sequence.",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2104.04784",
+   "role": "prior",
+   "loc": "Table III",
+   "quote": "Proposed method 69.5 % 46.1 %",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3040906",
+   "role": "prior",
+   "loc": "Sec. III",
+   "quote": "The Transformer model used for the word detector is the pre-trained Generative Pre-Training (GPT) Transformer",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "USR 2.0 ✓ 17.6 0.9 0.8",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2012.07528",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "using perplexity analysis with a pre-trained autoregressive language model.",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2609.20839",
+   "role": "sota",
+   "timing": "later",
+   "loc": "Abstract",
+   "quote": "ResFiLM from 30.3% to 29.7% on LRS3.",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2507.18863",
+   "role": "prior",
+   "timing": "concurrent",
+   "loc": "Sec. 3",
+   "quote": "To mitigate phoneme errors propagated from Stage 1, we apply phoneme-level data aug",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
   }
  ],
  "known_item_recall": {
@@ -9441,7 +9492,8 @@
   "deep-lip-reading-a-comparison-of-models-and-an-online-application",
   "end-to-end-audio-visual-speech-recognition-with-conformers",
   "large-scale-visual-speech-recognition",
-  "lipnet-end-to-end-sentence-level-lipreading"
+  "lipnet-end-to-end-sentence-level-lipreading",
+  "vallr-visual-asr-language-model-for-lip-reading"
  ],
  "pattern_counts_before_target_end-to-end-audio-visual-speech-recognition-with-conformers": {
   "cutoff": "2021-02",
@@ -9664,5 +9716,105 @@
   "value": 14.6,
   "unit": "% WER",
   "timing": "later"
+ },
+ "dated_pattern_counts_vallr-visual-asr-language-model-for-lip-reading": {
+  "cutoffs": "first public relative to the target (2025-03): prior before 2024-09, [concurrent] 2024-09 to 2025-09, [later] after 2025-09; month from the arXiv id, else year (2024 and 2025 without a month: date unresolved); versions grouped by ledger key; target (both wiki versions) excluded; full-text pattern match, related-work mentions included (upper bounds)",
+  "population": "sentence-level lip-reading / VSR / AVSR population of M06/sentence-lipreading-sequence-objective (632 unique studies without the target)",
+  "bins": {
+   "undated": 94,
+   "later": 101,
+   "prior": 375,
+   "concurrent": 62
+  },
+  "prior": {
+   "neural_lm": 64,
+   "ngram_lm": 29,
+   "wfst": 19,
+   "no_lm": 13,
+   "llm_decoder": 4,
+   "llm_phoneme": 2,
+   "unit_to_word_two_stage": 13
+  },
+  "concurrent": {
+   "neural_lm": 3,
+   "ngram_lm": 1,
+   "wfst": 0,
+   "no_lm": 0,
+   "llm_decoder": 14,
+   "llm_phoneme": 4,
+   "unit_to_word_two_stage": 1
+  },
+  "regex": {
+   "neural_lm": "(transformer|recurrent|rnn|lstm|neural|character-level|word-level) language model|shallow fusion|RNN-LM|external language model/LM",
+   "ngram_lm": "n-gram|[2-5]-gram",
+   "wfst": "WFST|weighted finite-state|FST",
+   "no_lm": "without/no (external) language model/LM"
+  },
+  "prior_pids": {
+   "llm_decoder": [
+    "acl-emnlp24-vspll",
+    "arxiv-2402.05457",
+    "arxiv-2406.10082",
+    "arxiv-2408.00624"
+   ],
+   "llm_phoneme": [
+    "acl-emnlp24-vspll",
+    "doi-10.3390-s21237890"
+   ]
+  },
+  "whole_wiki_llm_on_phoneme_strings": "0 of 4,906 prior unique studies across all signal types; 4 [concurrent] (arxiv-2411.10657 and arxiv-2412.17227 brain-to-text; arxiv-2507.18863 VSR; arxiv-2508.00391 cued speech); a pre-trained GPT scoring viseme-derived word strings is prior (doi-10.1109-access.2020.3040906, arxiv-2012.07528)"
+ },
+ "usual_approach_vallr-visual-asr-language-model-for-lip-reading": {
+  "design": "neural language model at use time (shallow fusion or rescoring), trained on transcripts; n-gram 29 and WFST 19; a separately trained text model mapping phonetic units to words in 7 decoders",
+  "n": 64,
+  "tier": "pattern match",
+  "population_unique": 375,
+  "pids": [
+   "arxiv-1809.02108",
+   "arxiv-1810.00108",
+   "arxiv-2303.14307",
+   "arxiv-2104.04784"
+  ],
+  "note": "prior studies (before 2024-09) of the 632-study sentence-level population; mentions"
+ },
+ "state_of_the_art_vallr-visual-asr-language-model-for-lip-reading": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER, USR 2.0 Huge, no external language model; LRS2+LRS3 labelled, VoxCeleb2+AVSpeech unlabelled, about 2,500 h in total",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "tally_vallr-visual-asr-language-model-for-lip-reading": {
+  "population_unique": 375,
+  "usual_approach": {
+   "design": "neural language model at use time (shallow fusion or rescoring), trained on transcripts; n-gram 29 and WFST 19; a separately trained text model mapping phonetic units to words in 7 decoders",
+   "n": 64,
+   "tier": "pattern match",
+   "population_unique": 375,
+   "pids": [
+    "arxiv-1809.02108",
+    "arxiv-1810.00108",
+    "arxiv-2303.14307",
+    "arxiv-2104.04784"
+   ],
+   "note": "prior studies (before 2024-09) of the 632-study sentence-level population; mentions"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2602.19316",
+   "year": 2026,
+   "metric": "LRS3 VSR WER, USR 2.0 Huge, no external language model; LRS2+LRS3 labelled, VoxCeleb2+AVSpeech unlabelled, about 2,500 h in total",
+   "value": 17.6,
+   "unit": "% WER",
+   "timing": "later"
+  },
+  "read": [
+   "arxiv-2104.04784",
+   "doi-10.1109-access.2020.3040906",
+   "arxiv-2012.07528",
+   "arxiv-2602.19316",
+   "arxiv-2609.20839"
+  ],
+  "known_item_recall": 1.0
  }
 }

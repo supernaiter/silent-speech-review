@@ -4021,6 +4021,26 @@
     "ledger"
    ],
    "snippet": ""
+  },
+  {
+   "pid": "arxiv-2412.18839",
+   "key": "t:advancingnamtospeechconversionwithnovelmethodsandthemultinamdataset",
+   "title": "Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ual_check=Whisper ASR model version and size not reported; split rule and seeds not reported; text overlap between MultiNAM evaluation sentences and LJSpeech training text not checked; WER/CER denominator and normalisation not defined | Study.study_design=system_proposal | Study.research_objective=NAM-to-speec"
+  },
+  {
+   "pid": "arxiv-2609.20839",
+   "key": "t:curriculumbasednoiseadaptationforphonemetotextreconstructioninvisualspeechrecogn",
+   "title": "Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_id=2609.20839v1 | source_url=https://arxiv.org/pdf/2609.20839v1 | abstract=PECT adapts NLLB phoneme-to-text reconstruction in stages: synthetic phoneme errors, multi-domain K-fold pseudo-labels on LRS2 and LRS3, then target-domain pseudo-labels; evaluated with several phoneme-based VSR front ends on LRS2/LRS3, the authors report lower WER than the base NLLB. | tags=visual speech reco"
   }
  ],
  "usual_approach": {
@@ -4123,6 +4143,51 @@
    "loc": "Sec. 5.1",
    "quote": "achieving 12.8% WER, which is a 25% improvement over the previous",
    "by": "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "USR 2.0 ✓ 23.7 2.3 2.2",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "role": "sota",
+   "timing": "concurrent",
+   "loc": "Sec. 5.1",
+   "quote": "we achieve 26.9% WER for VSR",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "VSP-LLM 1,759 30 ✓ ✓ 29.8",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-1807.05162",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "V2P 47.0± 1.6 55.1± 0.9",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "role": "sota",
+   "timing": "concurrent",
+   "loc": "Table 6",
+   "quote": "USR 223 1,759 ✗ ✓ 16.0 2.0 1.9",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "role": "sota",
+   "timing": "concurrent",
+   "loc": "Sec. 4.2",
+   "quote": "the remaining portion of LRS3 (without labels) provides",
+   "by": "vallr-visual-asr-language-model-for-lip-reading"
   }
  ],
  "known_item_recall": {
@@ -4175,6 +4240,7 @@
   "jointly-learning-visual-and-auditory-speech-representations-from-raw-data",
   "learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction",
   "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video",
+  "vallr-visual-asr-language-model-for-lip-reading",
   "visual-speech-recognition-for-multiple-languages-in-the-wild"
  ],
  "state_of_the_art_auto-avsr-audio-visual-speech-recognition-with-automatic-labels": {
@@ -4549,5 +4615,79 @@
   "value": 12.8,
   "unit": "%",
   "timing": "later"
+ },
+ "dated_pattern_counts_vallr-visual-asr-language-model-for-lip-reading": {
+  "cutoffs": "first public relative to the target (2025-03): prior before 2024-09, [concurrent] 2024-09 to 2025-09, [later] after 2025-09; month from the arXiv id, else year (2024 and 2025 without a month: date unresolved); versions grouped by ledger key; target (both wiki versions) excluded; full-text pattern match, related-work mentions included (upper bounds)",
+  "population": "ledger text names LRS3 (257 unique studies without the target)",
+  "bins": {
+   "undated": 25,
+   "prior": 128,
+   "concurrent": 45,
+   "later": 59
+  },
+  "prior": {
+   "labelled_hours_column": 35,
+   "low_resource_30h": 37,
+   "run_spread": 37,
+   "contamination": 4
+  },
+  "concurrent": {
+   "low_resource_30h": 8,
+   "run_spread": 20,
+   "labelled_hours_column": 9,
+   "contamination": 2
+  },
+  "regex": {
+   "low_resource_30h": "low-resource or 30 h with labelled/trainval/fine-tune",
+   "run_spread": "seed(s), standard deviation, ±n, confidence interval, mean over n runs",
+   "labelled_hours_column": "labelled hours / unlabelled hours",
+   "contamination": "contaminat, data leakage, test-set overlap/leak"
+  }
+ },
+ "usual_approach_vallr-visual-asr-language-model-for-lip-reading": {
+  "design": "one WER per system with no spread term",
+  "n": 91,
+  "tier": "pattern match",
+  "population_unique": 128,
+  "pids": [
+   "arxiv-2402.15151"
+  ],
+  "note": "prior LRS3 studies (before 2024-09): a spread term mentioned in at most 37 (upper bound), so at least 91 without; low-resource or 30-hour setting mentioned 37; labelled/unlabelled hours mentioned 35; contamination or test overlap mentioned 4"
+ },
+ "state_of_the_art_vallr-visual-asr-language-model-for-lip-reading": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER at 30 labelled hours, USR 2.0 Large, rest of LRS3 and 1,326 h VoxCeleb2 unlabelled (USR [concurrent] 26.9% in the same setting)",
+  "value": 23.7,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "tally_vallr-visual-asr-language-model-for-lip-reading": {
+  "population_unique": 128,
+  "usual_approach": {
+   "design": "one WER per system with no spread term",
+   "n": 91,
+   "tier": "pattern match",
+   "population_unique": 128,
+   "pids": [
+    "arxiv-2402.15151"
+   ],
+   "note": "prior LRS3 studies (before 2024-09): a spread term mentioned in at most 37 (upper bound), so at least 91 without; low-resource or 30-hour setting mentioned 37; labelled/unlabelled hours mentioned 35; contamination or test overlap mentioned 4"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2602.19316",
+   "year": 2026,
+   "metric": "LRS3 VSR WER at 30 labelled hours, USR 2.0 Large, rest of LRS3 and 1,326 h VoxCeleb2 unlabelled (USR [concurrent] 26.9% in the same setting)",
+   "value": 23.7,
+   "unit": "% WER",
+   "timing": "later"
+  },
+  "read": [
+   "arxiv-2402.15151",
+   "arxiv-2411.02256",
+   "arxiv-2602.19316",
+   "arxiv-1807.05162"
+  ],
+  "known_item_recall": 1.0
  }
 }

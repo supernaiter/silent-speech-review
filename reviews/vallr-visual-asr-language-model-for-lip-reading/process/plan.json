@@ -1,0 +1,93 @@
+{
+ "target": [
+  "arxiv-2503.21408",
+  "iccv25-thomas_vallr"
+ ],
+ "first_public": "2025-03",
+ "window": "prior before 2024-09; [concurrent] 2024-09 to 2025-09; [later] after 2025-09",
+ "setting": "sentence-level lip reading / VSR / AVSR (632 unique studies without the target); LRS3 subset for M12; whole wiki (7,387 unique studies) for the LLM-on-phoneme-strings counterexample search",
+ "slots": {
+  "M06": {
+   "class": "changed",
+   "what": "video-to-phoneme CTC intermediate (39 phonemes plus blank) decoded to sentences by a separate model",
+   "topics": [
+    {
+     "topic": "sentence-lipreading-sequence-objective",
+     "reuse": "components/M06/sentence-lipreading-sequence-objective.json",
+     "inclusion_rule": "published rule (sentence-level lip reading by sequence objective), dated against 2025-03; designs added: phoneme CTC targets, phoneme- or viseme-to-word second stage, LLM decoder, LLM applied to phoneme strings (whole wiki)",
+     "design_regex": [
+      "ctc",
+      "attention_seq2seq",
+      "hmm",
+      "phoneme_ctc",
+      "unit_to_word_two_stage",
+      "llm_decoder",
+      "llm_phoneme"
+     ],
+     "metric": "LRS3 / LRS2 visual-only WER"
+    }
+   ]
+  },
+  "M07": {
+   "class": "changed",
+   "what": "Llama 3.2-3B with LoRA, fine-tuned on WikiText sentences converted to phonemes with the CMU dictionary, reconstructs sentences from the predicted phoneme string",
+   "topics": [
+    {
+     "topic": "use-time-language-model-visual-speech",
+     "reuse": "components/M07/use-time-language-model-visual-speech.json",
+     "inclusion_rule": "published rule (use-time language information in sentence-level lip reading), dated against 2025-03",
+     "design_regex": [
+      "neural_lm",
+      "ngram_lm",
+      "wfst",
+      "no_lm",
+      "llm_decoder",
+      "llm_phoneme"
+     ],
+     "metric": "LRS3 visual-only WER"
+    }
+   ]
+  },
+  "M12": {
+   "class": "incidental",
+   "what": "LRS3/LRS2 WER tables with labelled/unlabelled hours, rows copied from other papers, no spread",
+   "topics": [
+    {
+     "topic": "lrs3-visual-only-wer",
+     "reuse": "components/M12/lrs3-visual-only-wer.json",
+     "inclusion_rule": "published rule (visual-only LRS3 WER), dated against 2025-03; designs: low-resource 30-hour setting, run spread, labelled/unlabelled hours, contamination check",
+     "design_regex": [
+      "low_resource_30h",
+      "run_spread",
+      "labelled_hours_column",
+      "contamination"
+     ],
+     "metric": "LRS3 visual-only WER at 30 labelled hours"
+    }
+   ]
+  }
+ },
+ "unchanged": {
+  "M01": "voiced speech in broadcast and TED video (LRS2/LRS3 lineage)",
+  "M02": "phoneme labels from transcripts via a pronunciation dictionary (CTC phoneme lineage, e.g. arxiv-1807.05162)",
+  "M03": "supervised training on the 28 h / 30 h partitions; ViT initialization not stated",
+  "M04": "voiced speech",
+  "M05": "face crops from RGB video",
+  "M08": "sentence text",
+  "M09": "offline, none",
+  "M10": "offline, none",
+  "M11": "LRS2/LRS3 public test sets; no overlap check against LLM text",
+  "M13": "benchmark only"
+ },
+ "deciding_priors": [
+  "arxiv-1807.05162",
+  "arxiv-2104.04784",
+  "doi-10.1109-access.2020.3040906",
+  "arxiv-2402.15151"
+ ],
+ "sota": [
+  "arxiv-2602.19316",
+  "arxiv-2411.02256",
+  "arxiv-2507.18863"
+ ]
+}
