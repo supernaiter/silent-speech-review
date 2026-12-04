@@ -133,6 +133,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Setting above, first public before 2018-06 for the usual approach; design of interest: the cortical site and electrode type that the speech decoder reads: penetrating microelectrodes in dorsal (arm/hand, hand-knob) motor cortex versus ventral sensorimotor or premotor cortex, temporal or medial-frontal sites, or surface grids. Boundary: full-text site patterns count mentions (reference list removed); a dorsal grid electrode excluded from analysis does not count as a dorsal recording; surface microwire grids are not penetrating.
 - Used in: [Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis](../../reviews/neural-ensemble-dynamics-in-dorsal-motor-cortex-during-speech-in-people-with-paralysis/), [Structured neuronal encoding and decoding of human speech features](../../reviews/structured-neuronal-encoding-and-decoding-of-human-speech-features/)
 
+## intracranial-synthesis-electrode-type
+
+- Table: [`intracranial-synthesis-electrode-type.csv`](intracranial-synthesis-electrode-type.csv) (7329 slot-filled, 180 pattern match, usual design in 10, 6 read in full)
+- Inclusion rule: Human studies that synthesize or reconstruct speech acoustics from intracranial recordings during produced speech, classified by the electrode type feeding one decoder: surface ECoG grid or strip, depth sEEG, intracortical array, or surface and depth together. Boundary: listening-only reconstruction, reviews and non-neural synthesis are excluded (the ledger pattern admits them, so pattern counts are upper bounds); versions of one study count once; prior = first public before 2023-09-14.
+- Used in: [Transformer-based neural speech decoding from surface and depth electrode signals](../../reviews/transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals/)
+
 ## multi-view-camera-input
 
 - Table: [`multi-view-camera-input.csv`](multi-view-camera-input.csv) (7329 slot-filled, 787 pattern match, usual design in 693, 4 read in full)
