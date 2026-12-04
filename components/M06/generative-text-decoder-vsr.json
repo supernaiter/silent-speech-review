@@ -10352,6 +10352,41 @@
    "loc": "Table 1",
    "quote": "Ours – AV-HuBERT Dream-7B 1,759 433 21.9",
    "by": "large-language-models-are-strong-audio-visual-speech-recognition-learners"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "that the sequence length can be reduced by approximately 50% using the proposed deduplication",
+   "by": "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
+  },
+  {
+   "pid": "arxiv-2607.29112",
+   "role": "sota",
+   "loc": "Sec. 4.2",
+   "quote": "Compared to MMS-LLaMA (0.72% with VoxCeleb2), DoubleHelix achieves a 5.6% relative improvement.",
+   "by": "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
+  },
+  {
+   "pid": "arxiv-2503.11315",
+   "role": "target",
+   "loc": "Sec. 3.2",
+   "quote": "By employing a fixed-size window, Tang et al. (2023) demonstrates that the Q-Former effectively compresses audio-based speech tokens into text-level queries.",
+   "by": "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
+  },
+  {
+   "pid": "arxiv-2408.00624",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "We use pre-trained OPT model [35] to initialize our weights",
+   "by": "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
+  },
+  {
+   "pid": "salmonn-arxiv-2310.13289",
+   "role": "prior",
+   "loc": "Sec. 3; Sec. 4",
+   "quote": "The windowlevel Q-Former uses a variable number of textual tokens",
+   "by": "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
   }
  ],
  "known_item_recall": {
@@ -10392,7 +10427,8 @@
    "arxiv-2605.28456",
    "arxiv-2402.15151",
    "arxiv-2408.00624",
-   "arxiv-2409.00986"
+   "arxiv-2409.00986",
+   "salmonn-arxiv-2310.13289"
   ],
   "unread": 988,
   "confirmed_unique": 0,
@@ -10400,7 +10436,8 @@
  },
  "used_by": [
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
-  "lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr"
+  "lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr",
+  "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
  ],
  "dated_pattern_counts_large-language-models-are-strong-audio-visual-speech-recognition-learners": {
   "cutoffs": "first public relative to the target (2024-09): prior before 2024-03, [concurrent] 2024-03 to 2025-03, [later] after 2025-03; month from the arXiv id, else year (2024 and 2025 without a month: date unresolved); versions grouped by ledger key; target (both wiki versions) excluded; full-text pattern match, related-work mentions included (upper bounds)",
@@ -10485,6 +10522,255 @@
   "pid": "arxiv-2607.29112",
   "year": 2026,
   "metric": "LRS3 clean AVSR WER, LLM-based decoder, 1,759 h",
+  "value": 0.68,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "inclusion_rule_mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens": "The published population (VSR and AVSR systems with a WER, CER or accuracy result; 739 unique studies without the target), classified by how the full text reduces the speech-token sequence given to a text decoder: LLM decoder named, Q-Former, token or sequence-length reduction, duration-scaled query count, token count conditioned on speech or speaking rate, unit deduplication, early AV fusion before the LLM, FLOPs and latency reporting. Boundary: a study counts under every design its text names (related-work mentions included); a hit is a design only after reading; audio-only speech LLMs are outside the population; the ones that decide the novelty boundary (SALMONN, read) are named.",
+ "dated_pattern_counts_mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens": {
+  "cutoffs": "first public relative to the target (2025-03): prior before 2024-09, [concurrent] 2024-09 to 2025-09, [later] after 2025-09; month from the arXiv id, else year (2024 and 2025 without a month: date unresolved); versions grouped by ledger key; target (both wiki versions) excluded; full-text pattern match, related-work mentions included (upper bounds)",
+  "population_unique": 739,
+  "bins": {
+   "undated": 147,
+   "later": 105,
+   "prior": 427,
+   "concurrent": 60
+  },
+  "design_regex": {
+   "llm_decoder": "\\b(LLaMA|Vicuna|Qwen|large language models?)\\b",
+   "q_former": "Q-?Former|querying transformer",
+   "token_rate_reduction": "tokens? per second|(sequence|token) length.{0,40}(reduc|compress|shorten)|(compress|reduc)\\w*.{0,30}(number of|speech|audio|visual|multimodal) tokens",
+   "duration_scaled_queries": "window[- ]level Q-?Former|query allocation|number of quer\\w+.{0,80}(duration|length of the (input|audio|video))",
+   "rate_conditioned_tokens": "(speech|speaking) rate.{0,100}(token|quer|allocat)|(token|quer|allocat)\\w*.{0,100}(speech|speaking) rate",
+   "unit_dedup": "dedup\\w*",
+   "early_av_fusion_before_llm": "early (a ?v|audio[- ]visual)[- ]fusion",
+   "flops": "\\bFLOPs\\b|multiply[- ]add|\\bMACs\\b|\\bGFLOP",
+   "latency": "\\blatency\\b|real[- ]time factor|\\bRTF\\b|inference (time|speed)"
+  },
+  "counts": {
+   "prior": {
+    "llm_decoder": 8,
+    "token_rate_reduction": 2,
+    "unit_dedup": 1,
+    "flops": 14,
+    "latency": 64
+   },
+   "concurrent": {
+    "latency": 16,
+    "llm_decoder": 17,
+    "token_rate_reduction": 3,
+    "q_former": 3,
+    "flops": 8,
+    "duration_scaled_queries": 1,
+    "unit_dedup": 2
+   },
+   "later": {
+    "llm_decoder": 55,
+    "q_former": 6,
+    "token_rate_reduction": 3,
+    "rate_conditioned_tokens": 3,
+    "latency": 39,
+    "flops": 11,
+    "early_av_fusion_before_llm": 1
+   },
+   "undated": {
+    "latency": 18,
+    "llm_decoder": 9,
+    "flops": 6,
+    "q_former": 1
+   }
+  },
+  "pids": {
+   "prior": {
+    "llm_decoder": [
+     "acl-emnlp24-vspll",
+     "arxiv-2302.08102",
+     "arxiv-2305.11095",
+     "arxiv-2312.06613",
+     "arxiv-2402.05457",
+     "arxiv-2403.04245",
+     "arxiv-2406.10082",
+     "arxiv-2408.00624"
+    ],
+    "token_rate_reduction": [
+     "acl-emnlp24-vspll",
+     "doi-10.1109-taslp-2017-2716178"
+    ],
+    "unit_dedup": [
+     "acl-emnlp24-vspll"
+    ],
+    "flops": [
+     "acl-emnlp24-vspll",
+     "arxiv-1803.04840",
+     "arxiv-1905.03968",
+     "arxiv-2003.05709",
+     "arxiv-2007.06504",
+     "arxiv-2109.09536",
+     "arxiv-2110.07879",
+     "arxiv-2306.00160",
+     "arxiv-2308.08143",
+     "arxiv-2311.14063",
+     "arxiv-2312.08850",
+     "arxiv-2401.17604",
+     "cvf-burchi23-avec",
+     "doi-10.3390-electronics12051151"
+    ],
+    "latency": [
+     "arxiv-1806.06053",
+     "arxiv-1809.02108",
+     "arxiv-1809.04966",
+     "arxiv-1905.03968",
+     "arxiv-1912.07730",
+     "arxiv-2005.08571",
+     "arxiv-2008.02516",
+     "arxiv-2012.07467",
+     "arxiv-2104.04784",
+     "arxiv-2108.13630",
+     "arxiv-2109.09536",
+     "arxiv-2110.07879",
+     "arxiv-2201.01763",
+     "arxiv-2204.01726",
+     "arxiv-2205.10839",
+     "arxiv-2207.02663",
+     "arxiv-2211.02133",
+     "arxiv-2212.10744",
+     "arxiv-2301.10180",
+     "arxiv-2302.05907",
+     "arxiv-2302.10915",
+     "arxiv-2303.07005",
+     "arxiv-2304.05440",
+     "arxiv-2305.11095",
+     "arxiv-2306.00160",
+     "arxiv-2306.03258",
+     "arxiv-2307.04552",
+     "arxiv-2308.06112",
+     "arxiv-2308.08143",
+     "arxiv-2312.06613",
+     "arxiv-2312.09727",
+     "arxiv-2312.13873",
+     "arxiv-2401.17604",
+     "arxiv-2402.13004",
+     "arxiv-2403.04245",
+     "arxiv-2407.06606",
+     "arxiv-2408.00624",
+     "arxiv-2408.16564",
+     "cvf-burchi23-avec",
+     "cvf23-choi_diffv2s",
+     "doi-10.1016-j.crneur.2022.100059",
+     "doi-10.1109-taslp-2017-2716178",
+     "doi-10.1177-23312165231186040",
+     "doi-10.1371-journal.pone.0080265",
+     "doi-10.1371-journal.pone.0219744",
+     "doi-10.14288-1.0094936",
+     "doi-10.3389-fnhum.2016.00679",
+     "doi-10.3389-fnhum.2020.00025",
+     "doi-10.3389-fpsyg.2015.00878",
+     "doi-10.3390-app13116521",
+     "doi-10.3390-brainsci13071036",
+     "doi-10.3390-info14100575",
+     "hal-4183135-neurolip",
+     "isca-stekelenburg07-n1",
+     "mdpi-app13116521_sa",
+     "oa-W138214614",
+     "oa-W2913918387",
+     "osf-gcxwp-avc",
+     "pmc-3709159-supramodal",
+     "pmc-4900800-lipmeg",
+     "pmc-5609862-ciaudvisual",
+     "pmc2700967_avstats",
+     "pmc7308176",
+     "w7217959857-hspub"
+    ]
+   },
+   "concurrent": {
+    "latency": [
+     "arxiv-2409.07210",
+     "arxiv-2409.10213",
+     "arxiv-2410.21958",
+     "arxiv-2502.04834",
+     "arxiv-2502.10447",
+     "arxiv-2503.06362",
+     "arxiv-2504.07229",
+     "arxiv-2505.04394",
+     "arxiv-2505.22024",
+     "arxiv-2506.02178",
+     "arxiv-2506.16073",
+     "arxiv-2507.21448",
+     "arxiv-2508.07233",
+     "arxiv-2508.17894",
+     "arxiv-2509.00030",
+     "arxiv-2509.22425"
+    ],
+    "llm_decoder": [
+     "arxiv-2409.12319",
+     "arxiv-2411.02256",
+     "arxiv-2412.19005",
+     "arxiv-2501.04038",
+     "arxiv-2502.01709",
+     "arxiv-2502.05766",
+     "arxiv-2502.10447",
+     "arxiv-2503.06273",
+     "arxiv-2503.06362",
+     "arxiv-2503.21408",
+     "arxiv-2503.21785",
+     "arxiv-2505.03186",
+     "arxiv-2505.14336",
+     "arxiv-2506.02012",
+     "arxiv-2507.18863",
+     "arxiv-2508.20476",
+     "arxiv-2509.14880"
+    ],
+    "token_rate_reduction": [
+     "arxiv-2409.12319",
+     "arxiv-2503.06362",
+     "arxiv-2505.14336"
+    ],
+    "q_former": [
+     "arxiv-2501.04038",
+     "arxiv-2503.06273",
+     "arxiv-2503.06362"
+    ],
+    "flops": [
+     "arxiv-2502.04834",
+     "arxiv-2502.10447",
+     "arxiv-2505.04394",
+     "arxiv-2506.16073",
+     "arxiv-2508.07233",
+     "arxiv-2508.07608",
+     "arxiv-2508.17894",
+     "arxiv-2509.22425"
+    ],
+    "duration_scaled_queries": [
+     "arxiv-2503.06273"
+    ],
+    "unit_dedup": [
+     "arxiv-2503.21785",
+     "arxiv-2509.14880"
+    ]
+   }
+  },
+  "read_outcome": {
+   "prior": "LLM decoder 8 hits, 2 LLM-decoded VSR/AVSR systems after reading (VSP-LLM, arxiv-2402.15151 / acl-emnlp24-vspll; SynesLM, arxiv-2408.00624, OPT decoder); token-length reduction 2 hits, 1 a design (VSP-LLM unit deduplication, about 50%); Q-Former 0; duration-scaled queries 0; rate-conditioned token count 0",
+   "concurrent": "token-length reduction 3 (Llama-AVSR stacking K = 4 audio and 2 video; Llama-MTSK; Llama-SMoP); Q-Former 3 (arxiv-2501.04038 windowed Q-Former; arxiv-2503.06273 and arxiv-2503.06362 mentions); rate-conditioned token count 0",
+   "whole_wiki_rate_conditioned": "outside the population, full-text hits for a rate-conditioned token count are perception or speech-science uses of speaking rate, or later works citing the target (arxiv-2607.29112); among audio-only speech LLMs, SALMONN (arXiv 2310.13289, read) has a duration-proportional window-level Q-Former and names speech-recognition-based variable frame-rate reduction"
+  }
+ },
+ "usual_approach_mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens": {
+  "design": "LLM decoder on a fixed-rate projector or deduplicated units; no Q-Former and no rate-conditioned token count",
+  "n": 2,
+  "tier": "pattern match",
+  "population_unique": 427,
+  "pids": [
+   "arxiv-2402.15151",
+   "arxiv-2408.00624"
+  ],
+  "note": "427 prior VSR/AVSR studies: LLM decoder 8 hits, 2 systems after reading (VSP-LLM, SynesLM); token-length reduction 1 (VSP-LLM deduplication); Q-Former 0; rate-conditioned token count 0; FLOPs named in 14. [Concurrent] 60: LLM decoder 17 hits, token-length reduction 3, Q-Former 3, rate-conditioned 0"
+ },
+ "state_of_the_art_mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens": {
+  "pid": "arxiv-2607.29112",
+  "year": 2026,
+  "metric": "LRS3 clean AVSR WER, 1,759 h, Whisper + AV-HuBERT + LLaMA-3.2-3B (matched backbone)",
   "value": 0.68,
   "unit": "% WER",
   "timing": "later",
