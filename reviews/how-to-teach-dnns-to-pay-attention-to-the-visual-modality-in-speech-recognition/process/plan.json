@@ -1,0 +1,69 @@
+{
+ "target": "arxiv-2004.08250",
+ "first_public": "2020-03",
+ "first_public_note": "IEEE early access of DOI 10.1109/TASLP.2020.2980436 (Crossref record created 2020-03-13, Xplore article 9035650); arXiv:2004.08250 v1 (17 Apr 2020) states it is the author's version of the published article; IEEE/ACM TASLP vol. 28, pp. 1052-1064 (2020). Window: prior before 2019-09, [concurrent] 2019-09 to 2020-09, [later] after 2020-09.",
+ "population": "One filtered decoder population for all topics (the shared lip-reading, VSR and AVSR decoder population of the earlier AVSR reviews, re-dated): 605 unique studies (prior 187, [concurrent] 29, date unresolved 2, [later] 387); AVSR subset 256 (prior 85, [concurrent] 7, [later] 164).",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M06",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Ordinary voiced read (TCD-TIMIT) and broadcast (LRS2) speech video.",
+  "M03": "Four-stage Cafeteria-noise curriculum (clean, 10, 0, -5 dB) with parameters copied between stages and no pre-training, as in the group's ICMI 2018 AV Align study.",
+  "M04": "Overt speech with lip video at test, audio corrupted by additive Cafeteria noise.",
+  "M05": "22.05 kHz log-mel (30 bins, 8-frame stacks) and 36x36 RGB lip crops from OpenFace.",
+  "M07": "No external language model; beam width 10 (code default).",
+  "M08": "Character transcripts (a-z, space, apostrophe).",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "TCD-TIMIT speaker-dependent 70/30 split and a new 9-speaker test split; LRS2 test with face-detection failures removed.",
+  "M13": "No runtime, latency or model-size figures."
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "avsr-visual-stream-auxiliary-supervision",
+   "reuse": null,
+   "inclusion_rule": "AVSR decoders of the shared population (256 unique studies: prior 85, [concurrent] 7, [later] 164), classified by full-text pattern (mention counts, reference lists removed) for training-only targets attached to the visual stream: facial action units, regression of landmarks or lip shape, any auxiliary or multi-task loss, word-level pre-training of the visual front end, and modality dropout or alternating training; prior and [concurrent] hits read for the design. Boundary: a hybrid CTC/attention objective on the output is not a visual-stream target; landmarks used only to crop the mouth do not count; the whole wiki and the 605-study lip-reading population are searched for action-unit targets as counterexamples; versions once; target excluded.",
+   "design_regex": [
+    "action_unit",
+    "landmark_or_shape_target",
+    "auxiliary_or_multitask_loss",
+    "visual_word_pretraining",
+    "modality_dropout_or_alternation"
+   ],
+   "metric": "LRS2 or LRS3 audio-visual error rate with stated training data (lower)"
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "Published rule kept. For this review: the 85 prior and 7 [concurrent] AVSR decoders of the shared population, classified by full-text pattern (mention counts) for feature concatenation, dual decoder attention (one attention per modality), cross-modal attention (one stream attends over the other), gating or stream weights, and audio-visual alignment or asynchrony; cross-modal and dual-attention hits read. Boundary: a citation of AV Align is not a use; versions once; target excluded.",
+   "design_regex": [
+    "feature_concatenation",
+    "dual_decoder_attention",
+    "cross_modal_attention",
+    "gating_or_stream_weight",
+    "av_alignment_or_asynchrony"
+   ],
+   "metric": "relative audio-visual gain over audio-only in noise (higher)"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "Published rule kept. For this review: the 85 prior and 7 [concurrent] AVSR decoders of the shared population, classified by full-text pattern (mention counts) for additive noise at stated SNRs, babble noise, test noise held out from training, run variability or significance testing, and language-model statements; run-variability and held-out-noise hits read. Boundary: a mention without a test does not count on reading; versions once; target excluded.",
+   "design_regex": [
+    "additive_noise_stated_snr",
+    "babble",
+    "unseen_test_noise",
+    "run_variability",
+    "lm_statement"
+   ],
+   "metric": "repetitions per reported error rate; noise seen or held out in training"
+  }
+ ]
+}
