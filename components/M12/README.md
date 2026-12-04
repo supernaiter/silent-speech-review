@@ -523,6 +523,53 @@ Topics searched for this component across the whole field, and the confirmed pap
 | LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
 | LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
 
+## ultrasound-recognition-test-condition
+
+- Table: [`ultrasound-recognition-test-condition.csv`](ultrasound-recognition-test-condition.csv) (6960 slot-filled, 38 pattern match, usual design in 7, 8 read in full)
+- Inclusion rule: Ultrasound tongue recognizers (with or without lip video) that output phones, words or sentences as text and report a recognition score; reviews, synthesis studies without a scored recognition or phonetic-decoding step, phonetics or clinical studies, place-of-articulation classifiers without text output and non-ultrasound studies excluded; versions merged by title; dated against the target's first public date 2017-03 (prior before 2016-09, [concurrent] 2016-09 to 2017-09). Classified by the articulation of the test data (vocalized, silent or both), the number of speakers a model is trained and tested on, and the image features.
+- Used in: [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../../reviews/feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Updating the silent speech challenge benchmark with deep learning |  |  |
+| Denoising convolutional autoencoder based B-mode ultrasound tongue image feature extraction |  |  |
+| Silent versus modal multi-speaker speech recognition from ultrasound and video |  |  |
+| Exploiting Cross-domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition |  |  |
+| A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM | 2016 |  |
+| Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
+| Updating the Silent Speech Challenge benchmark with deep learning | 2018 |  |
+| doi-10.1109-ojemb.2024.3374966 | 2024 |  |
+| Silent speech recognition using visual cascading fusion of tongue-lip movements based on pre-trained and fine-tuned model | 2025 |  |
+| Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video |  |  |
+| SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition |  |  |
+| Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video |  |  |
+| Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface | 2011 |  |
+| isca-florescu10 |  |  |
+| Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface | 2010 |  |
+| Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface | 2010 |  |
+| Exploiting Cross-Domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech | 2023 |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Continuous-Speech Phone Recognition   from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface | 2008 |  |
+| isca-hueber08b_interspeech |  |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface | 2008 |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface | 2009 |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface | 2009 |  |
+| isca-hueber09_interspeech |  |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface | 2009 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| End-to-End Deep Learning Speech Recognition Model for Silent Speech Challenge |  |  |
+| Silent versus modal multi-speaker speech recognition from ultrasound and video | 2021 |  |
+| isca-ribeiro21_interspeech |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces |  |  |
+| Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks | 2023 |  |
+| Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Aware and Context-Rich Representations | 2026 |  |
+| Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging | 2011 |  |
+| Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface Employing a Language Model | 2011 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+
 ## ultrasound-to-speech-output-evaluation
 
 - Table: [`ultrasound-to-speech-output-evaluation.csv`](ultrasound-to-speech-output-evaluation.csv) (6960 slot-filled, 51 pattern match, usual design in 21, 3 read in full)
