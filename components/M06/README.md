@@ -129,6 +129,19 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that decode words or utterances from non-acoustic signals (neural, EMG, articulatory, video) by classifying each detected segment into a closed set of at most a few hundred words or utterances, with or without a language-model or context prior over the sequence. Boundary: open-vocabulary phoneme or character decoders are excluded unless they also report a closed-set word test; acoustic-only ASR is excluded.
 - Used in: [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../../reviews/knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/), [Neuroprosthesis for decoding speech in a paralyzed person with anarthria](../../reviews/neuroprosthesis-for-decoding-speech-in-a-paralyzed-person-with-anarthria/), [Real-time decoding of question-and-answer speech dialogue using human cortical activity](../../reviews/real-time-decoding-of-question-and-answer-speech-dialogue-using-human-cortical-activity/), [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../../reviews/ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/), [Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones](../../reviews/wireless-silent-speech-interface-using-multi-channel-textile-emg-sensors-integrated-into-headpho/)
 
+## cnn-recurrent-hybrid-imagined-speech-eeg
+
+- Table: [`cnn-recurrent-hybrid-imagined-speech-eeg.csv`](cnn-recurrent-hybrid-imagined-speech-eeg.csv) (7345 slot-filled, 167 pattern match, usual design in 33, 8 read in full)
+- Inclusion rule: Decoders that classify imagined, covert or inner speech from scalp EEG into a closed set of words, phrases, syllables or commands, first public before the target's concurrent window (2024-05); design compared is the decoder: a CNN feature extractor followed by a recurrent layer (LSTM, GRU, BiLSTM), versus CNN-only, recurrent-only or hand-crafted features with a shallow classifier; and whether the input is a sequence of scalp topographic maps. Boundary: reviews, synthetic data, fMRI-only 3D CNNs and designs named only in related work or the reference list do not count; topographic maps used only for visualization do not count as input; versions once.
+- Used in: [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../../reviews/decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG |  |  |
+| Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts | 2019 |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning | 2019 |  |
+| Analysis of EEG frequency bands for Envisioned Speech Recognition | 2022 |  |
+
 ## covariance-tangent-space-features-imagined-speech-eeg
 
 - Table: [`covariance-tangent-space-features-imagined-speech-eeg.csv`](covariance-tangent-space-features-imagined-speech-eeg.csv) (7345 slot-filled, 167 pattern match, usual design in 6, 3 read in full)
