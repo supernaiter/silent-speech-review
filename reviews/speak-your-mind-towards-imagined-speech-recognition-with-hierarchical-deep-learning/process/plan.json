@@ -1,0 +1,61 @@
+{
+ "target": [
+  "arxiv-1904.05746",
+  "isca-saha19_interspeech"
+ ],
+ "first_public": "2019-04",
+ "window": {
+  "prior_before": "2018-10",
+  "concurrent": "2018-10 to 2019-10"
+ },
+ "setting": "Decoders that classify imagined, covert, inner or internal speech from human electrophysiological recordings (scalp EEG, MEG, ECoG, depth or intracortical); the published M12 imagined-speech-neural-test-partition-and-artifact-controls population, restricted to studies first public before 2018-10. One setting for M06 and M12.",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "KARA ONE prompted imagined-speech recording protocol (Zhao and Rudzicz 2015).",
+  "M02": "Binary phonological-category labels derived from the prompt identity, as in Zhao and Rudzicz 2015 and Sun and Qin 2016; a voiced task is added.",
+  "M03": "Per-network supervised training with development-set grid search; no target-subject calibration.",
+  "M04": "Cued single-trial imagined-speech epochs from KARA ONE, offline.",
+  "M05": "KARA ONE 64-channel scalp EEG; facial and audio streams discarded.",
+  "M07": "Closed 11-token set; no language model or lexicon.",
+  "M08": "Class labels (six binary phonological decisions, 11-way token).",
+  "M09": "None; offline classification.",
+  "M10": "None; offline classification.",
+  "M11": "KARA ONE prompt labels (7 phonemic or syllabic prompts and 4 words).",
+  "M13": "Offline analysis; no device or deployment constraints."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "articulatory-intermediate",
+   "reuse": "components/M06/articulatory-intermediate.json",
+   "inclusion_rule": "Published rule kept: a decoding pathway that first decodes an explicit articulatory representation (trajectories, articulatory features or phonological categories) from non-acoustic signals and then converts it in a next stage to acoustics or symbols. For this review the target-time design count uses the shared setting: prior electrophysiological imagined-speech decoders with a phonological-category term in the body text.",
+   "metric": "11-prompt KARA ONE token accuracy under leave-one-subject-out testing; five binary phonological tasks under LOSO"
+  },
+  {
+   "slot": "M06",
+   "topic": "covariance-tangent-space-features-imagined-speech-eeg",
+   "reuse": "components/M06/covariance-tangent-space-features-imagined-speech-eeg.json",
+   "inclusion_rule": "Published rule kept (scalp-EEG imagined-speech classifiers; covariance matrices used as features). For this review: within the shared setting, a channel-by-channel covariance matrix computed per trial and used as the input or basis of the features (Riemannian or Euclidean); covariance used only inside LDA or CSP does not count.",
+   "metric": "Same as the M06 topic above"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-neural-test-partition-and-artifact-controls",
+   "reuse": "components/M12/imagined-speech-neural-test-partition-and-artifact-controls.json",
+   "inclusion_rule": "Published rule kept: how test data are separated from training data (within-subject k-fold, leave-one-out or random trial split; held-out session; held-out subject). Target-time population restricted to first public before 2018-10.",
+   "metric": "Partition of the headline result"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-chance-reference",
+   "reuse": "components/M12/imagined-speech-eeg-chance-reference.json",
+   "inclusion_rule": "Published rule kept: whether reported accuracy is referenced against chance (stated chance level, above-chance test, permutation null). For this review counted in the shared setting before 2018-10; a chance term in related work counts (upper bound).",
+   "metric": "Chance or majority reference for each reported accuracy"
+  }
+ ]
+}
