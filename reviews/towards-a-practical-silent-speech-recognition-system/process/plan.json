@@ -1,0 +1,68 @@
+{
+ "target": "isca-deng14b_interspeech",
+ "versions": [
+  "isca-deng14b_interspeech",
+  "isca-deng14b-practicalssi"
+ ],
+ "first_public": "2014-09",
+ "window": "prior before 2014-03; [concurrent] 2014-03 to 2015-03; [later] after 2015-03",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M07",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Prompted continuous mouthing of a 1,200-utterance corpus in one two-hour session per speaker, as in the group lineage (Meltzner 2008).",
+  "M02": "Transcript-supervised HMM training; no training-only target.",
+  "M03": "Speaker-dependent training per subject, the sEMG norm at the time; per-speaker window choice is judged under M06.",
+  "M04": "Silent mouthing at test; no vocalized condition in this paper.",
+  "M08": "Word sequence output.",
+  "M09": "Offline evaluation; no presentation or confirmation step.",
+  "M10": "Offline evaluation; no correction loop.",
+  "M11": "Prompt texts as reference; per-task unseen-word counts given (Table 1).",
+  "M13": "Wireless Trigno sensors in the laboratory; patch and portable device named as future work."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "emg-feature-window-parameters",
+   "inclusion_rule": "Surface-EMG speech decoders whose full text states the analysis frame window and shift, classified as one fixed setting, a comparison of settings, or a per-speaker setting chosen on held-out data; non-decoders, audio-side settings, theses and reviews excluded; versions once.",
+   "pattern": "(?si)(surface_emg|electromyogra)",
+   "design_regex": "window_or_frame_comparison, per_speaker_window, long_window_40ms_plus, short_window_20_32ms",
+   "metric": "WER, lower is better",
+   "rebuilt": "prep M03 topic matched 0 papers; rebuilt as an M06 front-end topic"
+  },
+  {
+   "slot": "M06",
+   "topic": "articulatory-recognizer-unit-and-context-modeling",
+   "reuse": "components/M06/articulatory-recognizer-unit-and-context-modeling.json",
+   "inclusion_rule": "as published; dated sEMG population cut at 2014-03",
+   "metric": "WER"
+  },
+  {
+   "slot": "M05",
+   "topic": "emg-speech-electrode-subset",
+   "reuse": "components/M05/emg-speech-electrode-subset.json",
+   "inclusion_rule": "as published; dated population cut at 2014-03",
+   "metric": "WER"
+  },
+  {
+   "slot": "M07",
+   "topic": "emg-recognition-grammar-and-language-model",
+   "reuse": "components/M07/emg-recognition-grammar-and-language-model.json",
+   "inclusion_rule": "as published; 12 WER-scored sEMG recognizers before 2014-03",
+   "metric": "WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "emg-decoder-speaker-and-session-count",
+   "reuse": "components/M12/emg-decoder-speaker-and-session-count.json",
+   "inclusion_rule": "as published; the 12 WER-scored sEMG recognizers before 2014-03 classified by held-out speaker or session",
+   "metric": "WER"
+  }
+ ],
+ "prep_used": "notes.json from prep (reader field removed); plan.draft.json corrected: M03 topic rebuilt under M06, M12 topic switched from unseen-sentence to speaker/session count, prep audits replaced by reuse of published tables with dated populations"
+}
