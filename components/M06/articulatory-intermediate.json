@@ -726,6 +726,21 @@
    "loc": "Sec. 2.1",
    "provenance": "text-verified",
    "reason": "[concurrent] (2024-12). EMG-to-speech through a self-supervised speech-unit intermediate; audio-estimated EMA is a parallel pre-training modality, not an intermediate decoded from EMG. Added by articulatory-feature-prediction-from-surface-emg-during-speech-production."
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1124065",
+   "key": "t:overtspeechdecodingfromcorticalactivityacomparisonofdifferentlinearmethods",
+   "title": "Overt speech decoding from cortical activity: a comparison of different linear methods",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "quote": "indirect decoding of vocoder features through an intermediate articulatory representation chained with a real-time-compatible DNN-based articulatory-to-acoustic synthesizer",
+   "loc": "Abstract (Methods), §2.6.3",
+   "provenance": "text-verified",
+   "reason": "Later (2023). Compares, on the same data, an indirect method that decodes articulatory trajectories from ECoG with a linear method and feeds them to a DNN articulatory-to-acoustic synthesizer, and a direct method"
   }
  ],
  "known_item_recall": {
@@ -767,6 +782,7 @@
  },
  "used_by": [
   "articulatory-feature-prediction-from-surface-emg-during-speech-production",
+  "speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning",
   "speech-synthesis-from-neural-decoding-of-spoken-sentences"
  ],
  "ledger_tally": {
@@ -980,6 +996,13 @@
    "role": "target",
    "loc": "Abstract",
    "quote": "this is the first method to decode speech waveforms from surface EMG via articulatory features"
+  },
+  {
+   "pid": "arxiv-2011.02195",
+   "role": "sota",
+   "loc": "Sec. 5.1; Table 1",
+   "quote": "yielded a leave-one-subject out average accuracy of 35.82%.",
+   "used_by": "speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning"
   }
  ],
  "state_of_the_art": {
@@ -990,5 +1013,58 @@
   "unit": "dB MCD",
   "timing": "prior"
  },
- "deciding_priors_note": "Anumanchipalli 2019 is the deciding prior: same two-stage design with audio-inferred kinematics, plus a direct-decoder control the target lacks. Wu 2024 [concurrent] uses audio-estimated EMA with EMG but not as an intermediate."
+ "deciding_priors_note": "Anumanchipalli 2019 is the deciding prior: same two-stage design with audio-inferred kinematics, plus a direct-decoder control the target lacks. Wu 2024 [concurrent] uses audio-estimated EMA with EMG but not as an intermediate.",
+ "at_target_time_speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning": {
+  "target_first_public": "2019-04",
+  "date_basis": "arXiv 1904.05746v1, 2019-04-08; Interspeech 2019 version 2019-09",
+  "window": "prior before 2018-10; [concurrent] 2018-10 to 2019-10",
+  "setting": "electrophysiological imagined, covert or inner speech decoders (published population of M12 imagined-speech-neural-test-partition-and-artifact-controls), first public before 2018-10",
+  "prior_unique": 14,
+  "prior_pids": [
+   "pmc-25146-brainwave",
+   "doi-10.1088-1741-2560-7-4-046006",
+   "doi-10.5220-0003769603700373",
+   "doi-10.1088-1741-2560-8-3-036004",
+   "pmc-3772685-vowelcons",
+   "doi-10.3389-fneng.2014.00014",
+   "pmc-3945950-covertvowel",
+   "doi-10.1038-srep25803",
+   "pmc-4853397-covertvowel",
+   "doi-10.1155-2016-2618265",
+   "doi-10.1007-s41133-016-0001-z",
+   "pmc-5551297-icaconcept",
+   "doi-10.1088-1741-2552-aa8235",
+   "oa-W3088488915"
+  ],
+  "classified_unique": 14,
+  "unclassified": [],
+  "date_unresolved": [],
+  "concurrent": [
+   "doi-10.1007-s10916-018-1137-9 (Jahangiri and Sepulveda, J Med Syst, online 2018-12-18)",
+   "pmc-6876632-megtrials (Dash et al., Brain Informatics 2018-12)",
+   "arxiv-1904.04352 (Saha and Fels, AAAI-19 abstract; same group)",
+   "arxiv-1904.04358 (Saha, Fels and Abdul-Mageed, ICASSP 2019, arXiv 2019-04-08; same group; extended by the target)"
+  ],
+  "date_notes": "Rezazadeh Sereshkeh 2018 thesis reproduces 2017 journal articles (first public 2017); Torres-Garcia 2012 classified from its published PDF text.",
+  "tier": "pattern match over body text (unique studies)",
+  "design_counts_prior": {
+   "phonological_category_term": 0,
+   "direct_classification_of_target_classes": 14
+  },
+  "note": "No prior study in the setting names phonological categories (0 of 14). In the published topic population the target (isca-saha19_interspeech) is the earliest include; Anumanchipalli 2019 (2019-04) is [concurrent]. Zhao and Rudzicz 2015 (deep belief network, per Carvalho et al. 2024) and Sun and Qin 2016 (neural networks), both cited by the target, predict the same binary phonological categories on KARA ONE without a next stage. The same group's ICASSP 2019 paper [concurrent] already contains the whole phonological phase; the target adds the TCNN, the voiced task and the token stage."
+ },
+ "usual_approach_speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning": {
+  "design": "direct classification of the prompted classes, no phonological intermediate",
+  "n": 14,
+  "tier": "pattern match",
+  "population_unique": 14
+ },
+ "state_of_the_art_speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning": {
+  "pid": "arxiv-2011.02195",
+  "year": 2020,
+  "metric": "KARA ONE 11-prompt accuracy, leave-one-subject-out mean over 14 subjects (imagined-phase EEG at test); spoken-phase EEG as a training-only support view",
+  "value": 35.82,
+  "unit": "% accuracy",
+  "timing": "later"
+ }
 }
