@@ -1,0 +1,65 @@
+{
+ "target": "doi-10.1088-1741-2552-adab21",
+ "target_versions": [
+  "doi-10.1088-1741-2552-adab21",
+  "pmc-11773629-swintw",
+  "pmc-11773629-sdtrans",
+  "doi-10.1101-2024.03.11.584533",
+  "pmc-10980022-satrans-decode",
+  "pmc-10980022-subjagn"
+ ],
+ "first_public": "2024-03 (bioRxiv 10.1101/2024.03.11.584533, journal received 2024-03-11); Version of Record 2025-01",
+ "window": "prior: first public before 2023-09; [concurrent]: 2023-09 to 2024-09; [later]: after 2024-09",
+ "setting": "Human studies that synthesize or reconstruct speech acoustics from intracranial recordings during produced speech; one decoder population (15 unique studies before 2023-09) for M03, M05, M06 and M12. Novelty precedents from any signal via the reused all-signal topic tables (M03, M06).",
+ "changed": [
+  "M03",
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Overt word production, five tasks, 50 words (same-group paradigm)",
+  "M02": "Speech-encoder parameter targets and differentiable synthesizer from the same-group pipeline",
+  "M04": "Overt speech, offline",
+  "M07": "None",
+  "M08": "Differentiable synthesizer spectrogram, waveform",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Participant's own recorded audio",
+  "M13": "Clinical implants, offline; MNI co-registration required"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "cross-subject-pooled-training",
+   "reuse": "components/M03/cross-subject-pooled-training.json",
+   "inclusion_rule": "published rule; added: the intracranial synthesis decoder population before 2023-09 classified by whether the neural-input stage is shared across participants and tested on unseen participants",
+   "metric": "PCC on unseen participants; PER with transfer"
+  },
+  {
+   "slot": "M05",
+   "topic": "intracranial-synthesis-electrode-type",
+   "reuse": null,
+   "inclusion_rule": "intracranial production-speech synthesis classified by electrode type feeding one decoder",
+   "pattern": "published intracranial-synthesis ledger pattern",
+   "design_field": "--design-regex depth_sEEG, surface_ECoG, intracortical_array",
+   "metric": "spectrogram PCC (higher)"
+  },
+  {
+   "slot": "M06",
+   "topic": "heterogeneous-electrode-configuration-input",
+   "reuse": "components/M06/heterogeneous-electrode-configuration-input.json",
+   "inclusion_rule": "published rule; added: decoder population classified by how the input layer encodes electrode layout",
+   "metric": "spectrogram PCC"
+  },
+  {
+   "slot": "M12",
+   "topic": "intracranial-speech-test-partition",
+   "reuse": "components/M12/intracranial-speech-test-partition.json",
+   "inclusion_rule": "published rule; added: held-out participants and held-out words in the decoder population",
+   "metric": "presence of the design"
+  }
+ ]
+}
