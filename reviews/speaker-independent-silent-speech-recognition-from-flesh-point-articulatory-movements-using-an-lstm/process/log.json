@@ -1,6 +1,6 @@
 {
  "slug": "speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,30 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-04T05:15:29+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-04T05:27:27+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "19 applied (L3 and L10 partly), 1 rejected (L7); the Hofe 2013 Speech Communication part of L3 is unverified. Verdict change: M12 ahead -> standard; all three changed slots are now standard.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-04T05:35:05+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 128 found, 0 missing, 14 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-articulatory-recognizer-speaker-adaptation": "ok",
+  "topic counts M06-articulatory-signal-speech-recognizer": "ok",
+  "topic counts M06-recurrent-network-non-acoustic-speech-recognizer": "ok",
+  "topic counts M12-laryngectomy-participant-silent-speech-evaluation": "ok"
+ },
  "inputs": {
   "notes_sha256": "ca7ff3cb96a29237b37d23ce31c406525dba0d45c7f79b3fae19a9f42b8f7f32",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +61,6 @@
  },
  "body_chars": {
   "draft": 42644,
-  "final": null
+  "final": 44360
  }
 }
