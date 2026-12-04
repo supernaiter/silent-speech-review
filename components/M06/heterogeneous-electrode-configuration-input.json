@@ -1432,6 +1432,34 @@
    "role": "prior",
    "loc": "Abstract",
    "quote": "extracts contextual embeddings based on region-level"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "role": "target",
+   "loc": "Sec. 2.2",
+   "quote": "The proposed SwinTW allows the Neural Decoder to take input with any electrode layout as long as we know each electrode",
+   "by": "transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "The brain data is first remapped onto D1 = 270 channels with a spatial attention layer based on the location of the sensors",
+   "by": "transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals"
+  },
+  {
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "role": "prior",
+   "loc": "Sec. III",
+   "quote": "Network architectures were trained for each participant since the number of electrode shafts and their locations",
+   "by": "transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals"
+  },
+  {
+   "pid": "pmc-10589651-ffwd",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "The ECoG decoder is constructed by a three-dimensional ResNet that treats time-varying signals on an ECoG grid array as spatiotemporal three-dimensional tensors",
+   "by": "transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals"
   }
  ],
  "known_item_recall": {
@@ -1481,7 +1509,8 @@
  },
  "used_by": [
   "a-silent-speech-decoding-system-from-eeg-and-emg-with-heterogenous-electrode-configurations",
-  "towards-unified-neural-decoding-with-brain-functional-network-modeling"
+  "towards-unified-neural-decoding-with-brain-functional-network-modeling",
+  "transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals"
  ],
  "sota_candidates_published": [
   {
@@ -1574,5 +1603,209 @@
    "year": 2022,
    "tier": "ledger only"
   }
- ]
+ ],
+ "usual_approach_transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals": {
+  "design": "per-participant input layer bound to one electrode set (no electrode coordinates)",
+  "n": 17,
+  "tier": "pattern match",
+  "population_unique": 17,
+  "basis": "decoder population before 2023-09-14; grid- or shaft-structured layers 3, coordinates encoded 0"
+ },
+ "state_of_the_art_transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals": {
+  "pid": null,
+  "value": null,
+  "note": "0 of 106 later or undated intracranial-synthesis candidates match an electrode-position-coding pattern (pattern match); no like-for-like later result."
+ },
+ "decoder_population_transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals": {
+  "definition": "One decoder population for M03, M05, M06 and M12: human studies that synthesize or reconstruct speech acoustics from intracranial recordings (ECoG, sEEG, intracortical) during produced speech, first public before 2023-09-14 (target first public 2024-03-14, bioRxiv 10.1101/2024.03.11.584533, minus 6 months). Drawn from the 180-study intracranial-synthesis ledger pattern (pattern match) after removing talking-face, lip, ultrasound, articulography, EMG and EEG work, listening-only studies, primate studies and reviews; versions merged. The same-group 2021 preprint is outside the ledger pattern and counted. [concurrent] (2023-09 to 2024-09): the same group's NMI decoder (bioRxiv 2023-09-17).",
+  "cutoff": "2023-09-14",
+  "population_unique": 17,
+  "studies": [
+   {
+    "pid": "doi-10.1371-journal.pone.0008218",
+    "label": "Guenther 2009",
+    "first_public": "2009-12",
+    "electrodes": "intracortical",
+    "training": "single participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ab0c59",
+    "label": "Angrick 2019",
+    "first_public": "2018-11",
+    "electrodes": "surface ECoG",
+    "training": "per participant",
+    "layout": "grid-structured 3D CNN"
+   },
+   {
+    "pid": "doi-10.1038-s41586-019-1119-1",
+    "label": "Anumanchipalli 2019",
+    "first_public": "2018-11",
+    "electrodes": "surface ECoG",
+    "training": "per participant; articulatory-to-acoustic stage transferable",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2019.01267",
+    "label": "Herff 2019",
+    "first_public": "2019",
+    "electrodes": "surface ECoG",
+    "training": "per participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-abbfef",
+    "label": "Wilson 2020",
+    "first_public": "2020",
+    "electrodes": "intracortical",
+    "training": "per participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "pmc-8460739-realtimesynth",
+    "label": "Angrick 2021 (closed loop)",
+    "first_public": "2021",
+    "electrodes": "depth sEEG",
+    "training": "single participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "doi-10.1109-embc46164.2021.9629711",
+    "label": "Angrick 2021 (shaft CNN)",
+    "first_public": "2021",
+    "electrodes": "depth sEEG",
+    "training": "per participant",
+    "layout": "shaft-structured CNN"
+   },
+   {
+    "pid": "arxiv-2111.01457",
+    "label": "Kohler 2021",
+    "first_public": "2021-11",
+    "electrodes": "depth sEEG",
+    "training": "per participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "pmc-10589651-ffwd",
+    "label": "Wang 2021 preprint (PNAS 2023), same group",
+    "first_public": "2021-12",
+    "electrodes": "surface ECoG",
+    "training": "per participant",
+    "layout": "grid-structured 3D ResNet"
+   },
+   {
+    "pid": "doi-10.1109-icassp43922.2022.9747300",
+    "label": "Angrick 2022",
+    "first_public": "2022",
+    "electrodes": "depth sEEG",
+    "training": "per participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "doi-10.1038-s41597-022-01542-9",
+    "label": "Verwoert 2022 (dataset baseline)",
+    "first_public": "2022-04",
+    "electrodes": "depth sEEG",
+    "training": "per participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-ace8be",
+    "label": "Berezutskaya 2023",
+    "first_public": "2022-08",
+    "electrodes": "surface ECoG",
+    "training": "per participant",
+    "layout": "channel vector or CNN, per participant"
+   },
+   {
+    "pid": "doi-10.1126-sciadv.adh0478",
+    "label": "Liu 2023",
+    "first_public": "2023-06",
+    "electrodes": "surface ECoG",
+    "training": "per participant",
+    "layout": "channel vector, selected electrodes"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2023.1124065",
+    "label": "fnhum 2023 linear",
+    "first_public": "2023",
+    "electrodes": "surface ECoG",
+    "training": "per participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "doi-10.1038-s41586-023-06443-4",
+    "label": "Metzger 2023",
+    "first_public": "2023-08",
+    "electrodes": "surface ECoG",
+    "training": "single participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "doi-10.3389-fneng.2014.00014",
+    "label": "Martin 2014",
+    "first_public": "2014-05",
+    "electrodes": "surface ECoG",
+    "training": "per participant",
+    "layout": "channel vector"
+   },
+   {
+    "pid": "pmc-11053081-als-ecog-synth",
+    "label": "Angrick 2023 preprint (Sci Rep 2024), online ALS synthesis",
+    "first_public": "2023-07",
+    "electrodes": "surface ECoG",
+    "training": "single participant",
+    "layout": "channel vector"
+   }
+  ],
+  "design_counts": {
+   "M05": {
+    "surface ECoG": 10,
+    "depth sEEG": 5,
+    "intracortical": 2,
+    "surface and depth in one decoder": 0
+   },
+   "M03": {
+    "per participant or single participant": 17,
+    "one stage transferred across participants": 1,
+    "neural-input stage shared across participants": 0,
+    "tested on unseen participants": 0
+   },
+   "M06": {
+    "electrode coordinates encoded": 0,
+    "grid- or shaft-structured input layers": 3,
+    "per-participant channel vector": 14
+   },
+   "M12": {
+    "offline within-participant split": 14,
+    "online evaluation": 3,
+    "held-out participant": 0,
+    "held-out words or sentences mentioned (pattern match)": 4
+   }
+  },
+  "tier": "design counts (pattern match, unique studies)",
+  "named_by_citation": [
+   {
+    "doi": "10.1109/ICASSP49357.2023.10097004",
+    "label": "Shigemi 2023, ECoG transformer encoder with neural vocoder",
+    "first_public": "2023-06",
+    "note": "cited by the target; not classified"
+   }
+  ]
+ },
+ "deciding_priors_note_transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals": "Sensor-position spatial attention for layouts that differ across subjects predates the target (Defossez et al., arXiv 2022-08, read; it adds a subject layer). In the intracranial synthesis population before 2023-09, 0 of 15 encode electrode coordinates.",
+ "period_split_transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals": {
+  "unique_studies": 98,
+  "indexed_2022_or_earlier": 27,
+  "indexed_2023": 5,
+  "indexed_2024_or_later": 55,
+  "undated": 11
+ },
+ "later_search_transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals": {
+  "scope": "intracranial-synthesis ledger pattern candidates indexed 2024 or later or undated, target versions removed",
+  "scanned_unique": 106,
+  "position_coding_pattern_hits": 0,
+  "held_out_participant_pattern_hits": 12,
+  "held_out_participant_hits_read": "none is an intracranial acoustic decoder tested on unseen participants without their neural data: reviews (3 studies), EEG, MEG or whispered-speech decoders (4), and an acoustic-linguistic ECoG decoder with participant-specific adaptors (eLife 2026)"
+ }
 }
