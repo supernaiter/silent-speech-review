@@ -63,13 +63,13 @@
   "choice": [
    "Frame-wise AV fusion; rate-scaled Q-Former; 3.5 tokens/s"
   ],
-  "field": "LLM decoder with fixed-rate or deduplicated tokens; of 427 prior",
+  "field": "Decoder on full-rate features; LLM decoder in 2 of 427 prior",
   "n": 427,
   "matched": 2,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "Duration-scaled queries in [@tang2023salmonn]; shortening in [@yeo2024vspllm].",
-  "sota": "[@cheng2026doublehelix] 0.68%, same encoders and LLM, 1,759 h [later]"
+  "note": "Rate-conditioned count new; one benchmark, no spread, no token-matched control. Duration-scaled tokens in [@tang2023salmonn].",
+  "sota": "[@cheng2026doublehelix] 0.68%, same encoders and LLM, 1,759 h, no token rate [later]; [@cappellazzo2025mome] one model for several token rates [later]"
  },
  "M07": {
   "choice": [
@@ -121,7 +121,7 @@
  },
  "M11": {
   "choice": [
-   "LRS3 test; size not written"
+   "LRS3 test, 1 h; utterance count not stated"
   ],
   "field": "Public split",
   "n": null,
@@ -133,7 +133,7 @@
  },
  "M12": {
   "choice": [
-   "No spread reported; copied rows"
+   "No spread reported; comparator rows mixed across models"
   ],
   "field": "No spread reported; of 195 prior AVSR",
   "n": 195,
@@ -153,6 +153,6 @@
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
   "note": "Scope of FLOPs not stated.",
-  "sota": "–"
+  "sota": "[@cappellazzo2025mome] latency on an L40 GPU, 23-s input [later]"
  }
 }

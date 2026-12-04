@@ -6072,6 +6072,27 @@
    "loc": "Appendix F, Table 28",
    "quote": "Conformer CAT 0db 1.9 ± 0.36",
    "by": "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "role": "prior",
+   "loc": "Table 3 caption",
+   "quote": "Noisy WER from methods using different noise datasets are not directly comparable.",
+   "by": "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
+  },
+  {
+   "pid": "arxiv-2406.10082",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": ",→ w/ Beam search 15 LRS3 1,759 433 / 1,759 - - 1.5 / 2.0 5.6 / 5.6",
+   "by": "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "App. Table 13",
+   "quote": "Mean and standard deviation over three random seeds are reported for the",
+   "by": "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
   }
  ],
  "state_of_the_art": {
@@ -6092,6 +6113,7 @@
   "end-to-end-audio-visual-speech-recognition-with-conformers",
   "end-to-end-audiovisual-speech-recognition",
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
+  "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens",
   "recurrent-neural-network-transducer-for-audio-visual-speech-recognition",
   "robust-self-supervised-audio-visual-speech-recognition",
   "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video",
@@ -6148,7 +6170,8 @@
    "doi-10.3390-s22155501",
    "isca-seymour05_postfusion",
    "isca-yoshida10-twolayer",
-   "arxiv-2102.06657"
+   "arxiv-2102.06657",
+   "arxiv-2406.10082"
   ],
   "unread": 499,
   "confirmed_unique": 0,
@@ -8501,5 +8524,94 @@
   "value": 1.9,
   "unit": "% WER",
   "timing": "later"
+ },
+ "dated_pattern_counts_mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens": {
+  "cutoffs": "first public relative to the target (2025-03): prior before 2024-09, [concurrent] 2024-09 to 2025-09, [later] after 2025-09; month from the arXiv id, else year (2024 and 2025 without a month: date unresolved); versions grouped by ledger key; target (both wiki versions) excluded; full-text pattern match, related-work mentions included (upper bounds)",
+  "population_unique": 348,
+  "bins": {
+   "undated": 59,
+   "prior": 195,
+   "concurrent": 33,
+   "later": 61
+  },
+  "design_regex": {
+   "run_variability": "standard deviation|confidence interval|random seeds?|repeated (runs|experiments)|\\bseeds\\b|significan(t|ce) test|t-test",
+   "lrs3": "\\bLRS-?3\\b",
+   "babble": "babble|noisex",
+   "lrs3_and_run_variability": "both of the above"
+  },
+  "counts": {
+   "prior": {
+    "lrs3": 61,
+    "babble": 71,
+    "run_variability": 42,
+    "lrs3_and_run_variability": 12
+   },
+   "concurrent": {
+    "lrs3": 27,
+    "babble": 19,
+    "run_variability": 9,
+    "lrs3_and_run_variability": 9
+   },
+   "later": {
+    "lrs3": 48,
+    "babble": 26,
+    "run_variability": 20,
+    "lrs3_and_run_variability": 16
+   },
+   "undated": {
+    "lrs3": 17,
+    "babble": 16,
+    "run_variability": 10,
+    "lrs3_and_run_variability": 2
+   }
+  },
+  "pids": {
+   "prior": {
+    "lrs3_and_run_variability": [
+     "arxiv-2102.06657",
+     "arxiv-2201.03804",
+     "arxiv-2211.02133",
+     "arxiv-2302.10915",
+     "arxiv-2311.14063",
+     "arxiv-2402.05457",
+     "arxiv-2406.10082",
+     "arxiv-2407.01034",
+     "arxiv-2407.06606",
+     "doi-10.3390-s22155501",
+     "doi-10.3390-s23041834",
+     "isca-yang23w-e2eavsr"
+    ]
+   },
+   "concurrent": {
+    "lrs3_and_run_variability": [
+     "arxiv-2409.12319",
+     "arxiv-2411.02256",
+     "arxiv-2502.12002",
+     "arxiv-2503.06362",
+     "arxiv-2504.18539",
+     "arxiv-2505.14336",
+     "arxiv-2505.22024",
+     "arxiv-2508.20476",
+     "arxiv-2509-16023-visemes"
+    ]
+   }
+  }
+ },
+ "usual_approach_mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens": {
+  "design": "WER per cell with no seeds, repeated runs or intervals; babble-noise test",
+  "n": 153,
+  "tier": "pattern match",
+  "population_unique": 195,
+  "note": "195 prior AVSR studies minus 42 with a run-variability pattern hit (upper bound for variability, so 153 is a lower bound for reporting without spread); babble or NOISEX named in 71; LRS3 subset 61, at least 49 without a variability pattern"
+ },
+ "state_of_the_art_mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 low-resource AVSR WER as mean and SD over three random seeds (USR 2.0, Base)",
+  "value": "2.9 ± 0.1",
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
  }
 }
