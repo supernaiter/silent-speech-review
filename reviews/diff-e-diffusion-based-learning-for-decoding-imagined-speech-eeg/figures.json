@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Cued imagined speech, 22 participants"
+     ],
+     "field": "Cued imagined speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Recording protocol of the source dataset (Lee et al. 2020)."
+    },
+    "M02": {
+     "choice": [
+      "L1 reconstruction of the DDPM residual"
+     ],
+     "field": "No reconstruction term",
+     "n": 32,
+     "matched": 27,
+     "verdict": "standard",
+     "note": "Joint reconstruction and classifier predates it [@lee2021dal]; the w/o-DDPM ablation trains separately (Sec. 4.2)."
+    },
+    "M03": {
+     "choice": [
+      "Per-subject, session 1"
+     ],
+     "field": "Per-subject training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No cross-subject transfer."
+    },
+    "M04": {
+     "choice": [
+      "Imagined word or phrase"
+     ],
+     "field": "Imagined speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the source dataset."
+    },
+    "M05": {
+     "choice": [
+      "64-channel EEG, high-gamma"
+     ],
+     "field": "Multichannel scalp EEG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Per-trial z-scoring only in the code."
+    },
+    "M06": {
+     "choice": [
+      "DDPM-conditioned autoencoder; encoder and classifier at test"
+     ],
+     "field": "No diffusion model",
+     "n": 1026,
+     "matched": 1026,
+     "verdict": "standard",
+     "note": "0 of 1,026 EEG studies up to 2023 used diffusion (Appendix); repetition not shown: ± unit unstated, no paired per-subject result, test-set epoch selection in the script."
+    },
+    "M07": {
+     "choice": [
+      "None, closed set"
+     ],
+     "field": "No language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed set of 13 classes."
+    },
+    "M08": {
+     "choice": [
+      "One of 13 classes"
+     ],
+     "field": "Class label",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the source dataset."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Cue labels"
+     ],
+     "field": "Cue-defined classes",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the source dataset."
+    },
+    "M12": {
+     "choice": [
+      "One 80/20 split, seed 42; script keeps best test epoch"
+     ],
+     "field": "Cross-validation or repeated runs",
+     "n": 32,
+     "matched": 24,
+     "verdict": "behind",
+     "note": "Three read same-laboratory priors cross-validate [@lee2021dal; @lee2021dml; @lee2021eegtransformer]; Table 2 AUC row duplicates a Table 1 accuracy."
+    },
+    "M13": {
+     "choice": [
+      "Offline analysis"
+     ],
+     "field": "Offline analysis",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No device, latency or online use."
+    }
+   }
+  }
+ ]
+}

@@ -339,6 +339,20 @@
    "role": "prior",
    "loc": "Sec. II-B",
    "quote": "Only Eϕ and Cρ are employed to classify the"
+  },
+  {
+   "pid": "arxiv-2411.09302",
+   "role": "sota",
+   "loc": "Table II; Sec. III",
+   "quote": "Proposed Method 85.47 ± 4.23 97.85 ± 1.67",
+   "note": "[later] relative to Diff-E; spoken-speech EEG of the same 22 participants"
+  },
+  {
+   "pid": "arxiv-2511.18294",
+   "role": "sota",
+   "loc": "Table 17; Table 13",
+   "quote": "n dp x u deco19.22±2.1314.48±1.4119.20±2.11 74.23±1.24 13.76±1.25",
+   "note": "[later]; DDPM ablation on 11-class imagined speech over seeds"
   }
  ],
  "known_item_recall": {
@@ -384,6 +398,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg",
   "lightweight-diffusion-based-framework-for-online-imagined-speech-decoding-in-aphasia",
   "multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding"
  ],
@@ -488,5 +503,56 @@
   "unread": 17,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "at_target_time_diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg": {
+  "target_first_public": "2023-07",
+  "window": "prior before 2023-01; [concurrent] 2023-01 to 2024-01",
+  "population": "13 unique ledger studies (pattern match) that train a diffusion model inside an EEG decoder",
+  "prior_unique": 0,
+  "concurrent_unique_besides_target": 0,
+  "target_is_earliest": true,
+  "fulltext_scan": {
+   "scope": "every EEG paper with full text first public up to 2023 or with year unknown",
+   "folders": 1118,
+   "unique": 1026,
+   "pattern": "denoising diffusion|DDPM|diffusion probabilistic|score-based (generative|diffusion)|diffusion model",
+   "hits_generative_before_2024": [
+    "arxiv-2307.14389",
+    "arxiv-2307-14389-diffe",
+    "isca-kim23g-diffe",
+    "isca-kim23g_interspeech"
+   ],
+   "hits_non_generative_excluded": [
+    "pmc-6603430-strokenet",
+    "pmc-7595090-audpost",
+    "pmc-8776813-interpdnn",
+    "pmc-9732358-attentionbmi"
+   ]
+  },
+  "usual_decoder_at_target_time": "discriminative classifier trained on class labels alone: 26 of 30 prior scalp-EEG imagined-speech decoders have no autoencoder, VAE or reconstruction term (M02 topic, pattern match)",
+  "concurrent_named": {
+   "arxiv 2306.16934": "DreamDiffusion, EEG-to-image diffusion decoder, first public 2023-06-29 ([concurrent], not in the ledger)",
+   "arxiv 2303.06068": "EEG synthesis with diffusion models, 2023-03, no decoding result ([concurrent])"
+  },
+  "usual_design_count": {
+   "design": "no diffusion model",
+   "n": 1026,
+   "of": 1026,
+   "tier": "pattern match (full-text scan, unique studies)"
+  }
+ },
+ "usual_approach_diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg": {
+  "design": "no diffusion model in any EEG study first public up to 2023 (target versions aside)",
+  "n": 1026,
+  "tier": "pattern match",
+  "population_unique": 1026
+ },
+ "state_of_the_art_diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg": {
+  "pid": "arxiv-2411.09302",
+  "year": 2024,
+  "metric": "13-class spoken-speech EEG accuracy, same 22 participants, 20% test with a fixed seed, multi-kernel DDPM ensemble (68.12% without the DDPMs)",
+  "value": 85.47,
+  "unit": "%",
+  "timing": "later"
  }
 }
