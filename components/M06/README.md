@@ -32,7 +32,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`articulatory-recognizer-unit-and-context-modeling.csv`](articulatory-recognizer-unit-and-context-modeling.csv) (7345 slot-filled, 118 pattern match, usual design in 10, 6 read in full)
 - Inclusion rule: Recognizers of phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (surface EMG, ultrasound, EMA/PMA, EPG, radar, neural recordings), classified by acoustic-model unit design: context-independent phone or word units; context-dependent phone units (triphones, decision-tree clustered); phonetic or articulatory feature (PF/AF) detectors combined with phone models as parallel streams; and data-driven bundling of interdependent PFs into clustered feature models. Boundary: acoustic-input recognizers (the acoustic-ASR AF lineage the target cites), lip-video-only recognizers, AF prediction with no word or phone recognizer, perception studies and reviews are excluded; versions count once. Dated population reused from the published M06/articulatory-signal-speech-recognizer table (12 prior unique studies before 2009-06).
-- Used in: [Modeling Coarticulation in EMG-based Continuous Speech Recognition](../../reviews/modeling-coarticulation-in-emg-based-continuous-speech-recognition/), [Towards Continuous Speech Recognition Using Surface Electromyography](../../reviews/towards-continuous-speech-recognition-using-surface-electromyography/)
+- Used in: [Modeling Coarticulation in EMG-based Continuous Speech Recognition](../../reviews/modeling-coarticulation-in-emg-based-continuous-speech-recognition/), [Towards a Practical Silent Speech Recognition System](../../reviews/towards-a-practical-silent-speech-recognition-system/), [Towards Continuous Speech Recognition Using Surface Electromyography](../../reviews/towards-continuous-speech-recognition-using-surface-electromyography/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -253,6 +253,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | doi-10.5220-0003769603700373 | 2012 |  |
 | Decoding of Covert Vowel Articulation Using Electroencephalography Cor | 2016 |  |
 | Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+
+## emg-feature-window-parameters
+
+- Table: [`emg-feature-window-parameters.csv`](emg-feature-window-parameters.csv) (7345 slot-filled, 126 pattern match, usual design in 16, 7 read in full)
+- Inclusion rule: Surface-EMG speech decoders (recognition or synthesis) whose full text states the analysis frame window and shift, classified by how the setting is chosen: one fixed setting for all speakers (short, 20-32 ms; long, 40 ms or more), a comparison of several settings, or a per-speaker setting chosen on held-out data. Boundary: EMG studies with no speech decoder, ultrasound or video systems whose window applies to the audio target, theses and reviews reporting other studies, and audio-side frame settings are excluded; versions count once.
+- Used in: [Towards a Practical Silent Speech Recognition System](../../reviews/towards-a-practical-silent-speech-recognition-system/)
 
 ## emg-speech-encoder-input-and-sequence-model
 
