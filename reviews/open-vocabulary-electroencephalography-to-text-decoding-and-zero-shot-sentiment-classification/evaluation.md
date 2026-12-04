@@ -142,7 +142,7 @@ Count: 0 critical, 8 major, 13 minor.
 - Brain2Word: GPT-2 frozen and steered by adjusting next-token scores (w1-w3). The wording "re-weighted GPT-2's next-token scores toward decoded fMRI words" is fair, and the claim that none of the 22 priors fine-tunes a pretrained language model as its decoder holds in the population. A title and ledger search of the wiki up to 2021 found no counterexample (Gauthier and Levy 2019 and Sun et al. 2020 are not in the wiki and decode to embeddings, not text). M06 "standard" for a new design whose benefit is shown only under teacher forcing fits the rule ("difference not supported well enough").
 - Target quotes t3, t5, t9, t12, t15-t28: present (line breaks aside). Table 6 (55.6, 15.4, 77.4) and Table 7 (19.3/54.4/26.3; 37.5/30.0/32.5) match. The seed is 312 (Appendix A). Test subjects appear in training (Sec. 4.1, Table 2 caption).
 - DOIs and arXiv ids for references 1-10 resolve to the stated works. arXiv 2112.02690 v1 is dated 2021-12-05, so a first public date of 2021-12 is correct.
-- No Japanese and no model names in the md or JSON files. "inherited" appears only as a key in plan.json, which is not published. No "unscreened" or "recut" wording.
+- No Japanese and no model names in the md or JSON files. "inherited" appears only as a key in plan.json, which is not published. No "unscreened" or "redrawn" wording.
 
 ## Length budget (body 6,977 of 7,000)
 

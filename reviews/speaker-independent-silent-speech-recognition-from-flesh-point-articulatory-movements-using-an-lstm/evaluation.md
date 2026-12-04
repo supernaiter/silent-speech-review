@@ -17,7 +17,7 @@ Severity counts: High 3, Medium 7, Low 10 (20 findings).
 - Kim et al. 2017: test perplexities 10.0 (bigram) and 3.2 (trigram) (Sec. 3.2). Values correct (see L2 for wording).
 - Denby et al. 2011: one speaker with total laryngectomy (1998, TES), 60-phrase phrasebook, DTW against the speaker's own training pass, 50 of 60. Correct.
 - M12 "35 read": each of the 35 has a participant-passage quote in read_fulltext (from the published table); the target itself is not in the 36. Verified, but see H2.
-- No Japanese/Chinese, no model names, no "unscreened/inherited/recut/triaged/not read/hits checked/left unclassified/without a folder/reference-list residue/audited" in any file. The "outside the index/wiki" family is present (H1).
+- No Japanese/Chinese, no model names, no "unscreened/inherited/redrawn/triaged/not read/hits checked/left unclassified/without a folder/reference-list residue/audited" in any file. The "outside the index/wiki" family is present (H1).
 
 ## Findings
 

@@ -101,7 +101,7 @@ Totals: 3 major, 6 moderate, 9 minor (18 findings).
   - Each audit contains the Chinese candidate title "基于言语想象的脑机交互关键技术". It is carried over from published component tables, but it is non-English text in files that get published.
   - notes.json has `reader_model` with a model name (see F1).
   - plan.json uses the key "inherited". That is the procedure's own classification term in an unpublished file, so it is not a defect.
-  - The review .md, the row JSON, slots.json, verdict.json, refs.json and the .bib contain no model names, no Japanese, and no "unscreened", "inherited" or "recut" wording.
+  - The review .md, the row JSON, slots.json, verdict.json, refs.json and the .bib contain no model names, no Japanese, and no "unscreened", "inherited" or "redrawn" wording.
 - **Fix:** Drop `reader_model`. Transliterate or translate the candidate title in the audits when they are next appended.
 
 ## F18. Length budget (cuts that pay for F2–F6, F10–F12, F15)

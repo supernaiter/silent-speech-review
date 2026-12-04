@@ -163,7 +163,7 @@ Findings: 3 High, 8 Medium, 9 Low.
 
 - **Location:** <slug>.audit/M05 line 1047; M06-articulatory lines 2236, 2248, 2254, 2266; M07 lines 1524, 1536, 1542, 1554, 1735; M12 lines 2004, 2016, 2022, 2034 (`source` and `grammar_from_test_sentences` fields).
 - **Evidence:** Every occurrence is already in the published tables in REVIEWS/components (for example the M05 table, line 1011). None was appended by this review, and the appended `filtered_population_`, `usual_approach_`, `verdict_` and `tally_` entries are clean.
-  - The other banned phrases (unscreened, inherited, recut, not in the wiki, index, triaged, not read, hits checked, left unclassified, without a folder, reference-list residue, audited, named only through, single run, by hand, hand-decided) do not occur in any file in the work directory except notes.orig.json.
+  - The other banned phrases (unscreened, inherited, redrawn, not in the wiki, index, triaged, not read, hits checked, left unclassified, without a folder, reference-list residue, audited, named only through, single run, by hand, hand-decided) do not occur in any file in the work directory except notes.orig.json.
   - "free model" and "free reader model" occur in no file, including extra.json `verification_status`, plan.json, claims.md, compact.md and every audit.
   - No Japanese, Chinese or Korean text occurs in any file except notes.orig.json, and there are no model names.
 - **Fix:** No change is needed for this review. If the published tables are cleaned later, use "known through citation" in place of "outside the wiki". Make sure the writer's report and open items do not carry the phrase "free reader model".
