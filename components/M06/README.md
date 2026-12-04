@@ -352,6 +352,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech | 2021 |  |
 | EEG-Based Multiword Imagined Speech Classification for Persian Words | 2022 |  |
 
+## imagined-speech-eeg-self-attention-decoder
+
+- Table: [`imagined-speech-eeg-self-attention-decoder.csv`](imagined-speech-eeg-self-attention-decoder.csv) (7345 slot-filled, 167 pattern match, usual design in 22, 5 read in full)
+- Inclusion rule: Scalp-EEG decoders that classify imagined, covert or inner speech into a closed set of words, syllables or commands and report accuracy; the design compared is the decoder family: hand-crafted features with a shallow classifier, a convolutional or recurrent network, or a network with a self-attention, multi-head attention or transformer layer. Boundary: an attention or transformer term in related work or the reference list does not count; overt-only, perception-only, MEG and intracranial studies, reviews and datasets without a decoding result are excluded; versions count once. Counterexamples outside the population (EEG speech decoders of spoken or heard speech) are searched separately and named.
+- Used in: [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../../reviews/eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/)
+
 ## imagined-speech-eeg-word-classification
 
 - Table: [`imagined-speech-eeg-word-classification.csv`](imagined-speech-eeg-word-classification.csv) (7345 slot-filled, 167 pattern match, usual design in 48, 2 read in full)
