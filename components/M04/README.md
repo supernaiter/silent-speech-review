@@ -14,6 +14,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Ledger pattern: imagined, covert, inner or silent speech within 120 characters of EEG or MEG in the ledger text (202 unique studies, all years). Population: the 30 non-invasive covert-speech studies first public before 2020-03 (setting in prior_tally). Design of interest: a listening condition recorded and analysed against covert speech in the same participants, and whether the heard items are the items produced covertly. Boundary: listening that only serves as a cue and is not analysed does not count; versions count once.
 - Used in: [A comparison of oscillatory characteristics in covert speech and speech perception](../../reviews/a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/)
 
+## imagined-speech-eeg-sessions-and-paired-overt-condition
+
+- Table: [`imagined-speech-eeg-sessions-and-paired-overt-condition.csv`](imagined-speech-eeg-sessions-and-paired-overt-condition.csv) (5595 slot-filled, 167 pattern match, usual design in 100, 5 read in full)
+- Inclusion rule: Scalp-EEG imagined, covert or inner-speech classifiers and corpora with a decoder (ledger pattern of the M06 imagined-speech-eeg-word-classification table), first public before 2026-06. Design compared: whether the recording pairs the imagined condition with an overt (articulated, pronounced) condition on the same items, and whether one participant is recorded over several sessions or days. Boundary: pattern counts are upper bounds (an overt-speech or session term in related work counts); reviews, surveys and intracranial studies excluded; versions once.
+- Used in: [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../../reviews/darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/)
+
 ## imagined-speech-test-trial-averaging
 
 - Table: [`imagined-speech-test-trial-averaging.csv`](imagined-speech-test-trial-averaging.csv) (5595 slot-filled, 68 pattern match, usual design in 9, 1 read in full)

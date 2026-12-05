@@ -2846,6 +2846,24 @@
    "loc": "Sec. 4.1; Table 1",
    "quote": "Each dataset is split into train, val, and two test sets",
    "used_by": "decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks"
+  },
+  {
+   "pid": "arxiv-2511.18294",
+   "role": "sota",
+   "loc": "Sec. 4",
+   "quote": "Even in the low-SNR regime of Imagined Speech,MultiDiffNetimproves cross-subject accuracy from 10.61% (EEGNet) to 12.12%"
+  },
+  {
+   "pid": "arxiv-2511.18294",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "MultiDiffNet + Mixup14 1117.57±1.16 *** 12.12±0.38"
+  },
+  {
+   "pid": "arxiv-2607.27268",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We compare two foundation models (LaBraM"
   }
  ],
  "known_item_recall": {
@@ -2895,6 +2913,7 @@
  },
  "used_by": [
   "a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception",
+  "darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben",
   "decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks",
   "do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding",
   "eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture",
@@ -4391,5 +4410,46 @@
   "value": 17.57,
   "unit": "% accuracy",
   "timing": "later"
+ },
+ "at_target_time_darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben": {
+  "window": "target first public 2026-12 (arXiv:2612.06184v1, 2026-12-03); prior before 2026-06; [concurrent] 2026-06 to 2027-06",
+  "population_note": "Target-time population: scalp-EEG imagined, covert or inner-speech classifiers (ledger pattern of the published M06 imagined-speech-eeg-word-classification table, 256 folders, 167 unique titles); 13 excluded by title (reviews, surveys, competition reports, intracranial); 154 included: 114 prior, 11 [concurrent], 29 with 2026 month unresolved (counted apart, not as prior). Design counts are full-text pattern matches over the body text (reference list removed), unique studies, upper bounds.",
+  "prior_unique": 114,
+  "design_counts_prior": {
+   "riemannian_tangent_space": 25,
+   "eegnet": 38,
+   "shallow_or_deep_convnet": 13,
+   "xdawn": 1,
+   "foundation_or_pretrained_transformer": 11
+  },
+  "regex": {
+   "riemannian_tangent_space": "riemann|tangent space",
+   "eegnet": "EEGNet",
+   "shallow_or_deep_convnet": "ShallowConvNet|Shallow ?ConvNet|DeepConvNet|Deep ?ConvNet",
+   "xdawn": "xDAWN",
+   "foundation_or_pretrained_transformer": "foundation model|LaBraM|BENDR|large brain model"
+  },
+  "same_group": "arxiv-2607.27268 (Khanday et al. 2026-07, [concurrent]: LaBraM and EEGMamba fine-tuned on overt and imagined speech EEG)"
+ },
+ "usual_approach_darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben": {
+  "design": "compact CNN of the EEGNet family (most frequent named architecture); Riemannian tangent-space features second",
+  "n": 38,
+  "tier": "pattern match",
+  "population_unique": 114,
+  "pids": [
+   "arxiv-1705.07771",
+   "arxiv-2105.14787",
+   "arxiv-2107-07064-dal",
+   "arxiv-2112.09239",
+   "arxiv-2210.06472"
+  ]
+ },
+ "state_of_the_art_darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben": {
+  "pid": "arxiv-2511.18294",
+  "year": 2025,
+  "metric": "imagined-speech EEG, 11 classes, unseen-subject split (two of 14 subjects held out, per its published review); MultiDiffNet + Mixup, base model 11.62%, EEGNet 10.61%; unseen-subject normalization from the scored subjects own trials; chance 9.1% (inference)",
+  "value": 12.12,
+  "unit": "% accuracy (unseen subjects)",
+  "timing": "prior"
  }
 }
