@@ -1,0 +1,56 @@
+{
+ "target": "doi-10.3389-fnins.2016.00175",
+ "same_study": [
+  "pmc-4853397-covertvowel"
+ ],
+ "first_public": "2016-05",
+ "window": "prior before 2015-11; [concurrent] 2015-11 to 2016-11; [later] after",
+ "setting": "Electrophysiological decoders of imagined, covert or inner speech (scalp EEG, MEG, ECoG, depth, intracortical) for M03 and M12, the population of the published M12 test-partition table. M06 widens to scalp-EEG and MEG decoders of any speech task, because an inverse model applies only to extracranial recordings and source-space speech decoders could come from perception work.",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Cued trials; no user training phase described.",
+  "M02": "Class labels only.",
+  "M04": "Cued covert /a/, /i/ after a heard vowel, plus a no-imagery control; offline.",
+  "M05": "32 active scalp EEG channels; fMRI and structural MRI recorded on a separate day.",
+  "M07": "None; closed set of three classes.",
+  "M08": "One of three class labels.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Cue-defined class labels.",
+  "M13": "Offline; deployment would need per-user structural MRI and, for individual priors, fMRI."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "noninvasive-speech-decoding-source-space-features",
+   "inclusion_rule": "Scalp-EEG or MEG decoders of speech units (any speech task); design compared: anatomical source-space features (inverse solution on a head model) versus sensor-space features (channels or statistical components). Boundary: ECoG and intracortical excluded; encoding-only analyses, ERP studies without a classifier, reviews and toolboxes excluded; related-work mentions do not count; versions once.",
+   "pattern": "EEG or MEG term, a speech-unit term and a decoding or classification term in the ledger text",
+   "design_regex": "source-space terms (source space or level, source reconstruction or localization, cortical current, inverse solution, minimum norm, sLORETA, beamformer, VBMEG, dSPM); fMRI-informed source prior; sensor-space terms",
+   "metric": "accuracy (%) against chance",
+   "better": "higher"
+  },
+  {
+   "slot": "M03",
+   "topic": "imagined-speech-decoder-neuroimaging-prior-calibration",
+   "inclusion_rule": "Electrophysiological imagined-speech decoders (published M12 population); design compared: per-participant calibration from labelled trials alone versus a neuroimaging prior (fMRI prior, group or other-participant prior). Boundary: imaging used only to localise implanted electrodes is not a decoder prior.",
+   "pattern": "electrophysiology term and imagined, covert, inner or internal speech term in the ledger text",
+   "design_regex": "fMRI prior; individual head model; group or other-participant prior",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-neural-test-partition-and-artifact-controls",
+   "reuse": "components/M12/imagined-speech-neural-test-partition-and-artifact-controls.json",
+   "inclusion_rule": "Same population; design compared: test partition (random trial split, held-out session, held-out participant), EMG during the covert task, and the accuracy null (stated chance, test, permutation null).",
+   "metric": "accuracy (%) against chance",
+   "better": "higher"
+  }
+ ]
+}
