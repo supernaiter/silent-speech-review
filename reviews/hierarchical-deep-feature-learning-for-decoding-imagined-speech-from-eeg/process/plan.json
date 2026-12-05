@@ -1,0 +1,56 @@
+{
+ "target": "arxiv-1904.04352",
+ "slug": "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg",
+ "first_public": "2019-01",
+ "window": "prior before 2018-07; [concurrent] 2018-07 to 2019-07",
+ "setting": "electrophysiological imagined, covert or inner speech decoders (published population of M12 imagined-speech-neural-test-partition-and-artifact-controls), first public before 2018-10",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Cued imagery protocol of the Nguyen et al. 2017 dataset",
+  "M02": "Class labels; reconstruction-only autoencoder stage",
+  "M03": "Training scope (per subject or pooled) not stated",
+  "M04": "Cued imagined-speech trials, offline",
+  "M05": "Scalp EEG of the Nguyen et al. 2017 dataset; 64x64 covariance input (Fig. 1)",
+  "M07": "None, closed set",
+  "M08": "Class label",
+  "M09": "None",
+  "M10": "None",
+  "M11": "Prompt identity of the dataset",
+  "M13": "Offline analysis"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "cnn-recurrent-hybrid-imagined-speech-eeg",
+   "reuse": "components/M06/cnn-recurrent-hybrid-imagined-speech-eeg.json",
+   "inclusion_rule": "Shared setting; design compared: a deep network decoder (CNN, recurrent, autoencoder or deep belief network) in the study's own pipeline, and a CNN combined with a recurrent network, against hand-crafted features with a shallow classifier. Boundary: a term only in related work or future work does not count; versions once.",
+   "metric": "accuracy or kappa on the Nguyen et al. dataset"
+  },
+  {
+   "slot": "M06",
+   "topic": "covariance-tangent-space-features-imagined-speech-eeg",
+   "reuse": "components/M06/covariance-tangent-space-features-imagined-speech-eeg.json",
+   "inclusion_rule": "Shared setting; design compared: a per-trial channel covariance matrix used as the decoder input or feature descriptor; covariance only inside CSP, LDA or a PCA projection excluded.",
+   "metric": "accuracy or kappa on the Nguyen et al. dataset"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-split-repetition-and-selection",
+   "reuse": "components/M12/imagined-speech-eeg-split-repetition-and-selection.json",
+   "inclusion_rule": "Shared setting; design compared: repeated partitions (k-fold or leave-one-out cross-validation, repeated runs) with a spread, against one fixed split; selection data named apart from test data. Boundary: pattern counts are upper bounds; a term in related work counts.",
+   "metric": "protocol"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-chance-reference",
+   "reuse": "components/M12/imagined-speech-eeg-chance-reference.json",
+   "inclusion_rule": "Shared setting; design compared: accuracy referenced against chance (stated level, above-chance test, kappa or permutation null).",
+   "metric": "protocol"
+  }
+ ]
+}
