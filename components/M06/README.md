@@ -1057,6 +1057,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger names the English LRW benchmark or the Mandarin LRW-1000 / CAS-VSR-W1K benchmark (word-level lip reading), classified by the temporal back end their full text names: recurrent (LSTM or GRU), temporal convolution (TCN, MS-TCN, DC-TCN or a temporal-convolution back end), Transformer, Conformer. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); audio-visual studies stay in; versions count once by key; dated split by first public month (prior before 2019-07, [concurrent] 2019-07 to 2020-07, [later] after).
 - Used in: [Combining Residual Networks with LSTMs for Lipreading](../../reviews/combining-residual-networks-with-lstms-for-lipreading/), [Learn an Effective Lip Reading Model without Pains](../../reviews/learn-an-effective-lip-reading-model-without-pains/), [Lipreading using Temporal Convolutional Networks](../../reviews/lipreading-using-temporal-convolutional-networks/)
 
+## word-lipreading-temporal-frame-weighting
+
+- Table: [`word-lipreading-temporal-frame-weighting.csv`](word-lipreading-temporal-frame-weighting.csv) (7345 slot-filled, 156 pattern match, usual design in 13, 5 read in full)
+- Inclusion rule: The LRW / LRW-1000 subset of the shared population (99 unique, dated against 2020-03), classified by whether the full text names temporal attention, attention pooling, frame weighting, key frames or self-attention, and on reading of the prior and [concurrent] hits by whether the decoder learns weights over time steps or only mentions it. Boundary: attention decoders of sentence-level models count as used when the decoder is evaluated on LRW; mentions in related work count as mention only; versions merged; target excluded.
+- Used in: [Mutual Information Maximization for Effective Lip Reading](../../reviews/mutual-information-maximization-for-effective-lip-reading/)
+
 ## word-lipreading-visual-frontend
 
 - Table: [`word-lipreading-visual-frontend.csv`](word-lipreading-visual-frontend.csv) (7345 slot-filled, 156 pattern match, usual design in 106, 6 read in full)

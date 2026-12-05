@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "LRW, LRW-1000 video"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "LRW and LRW-1000 lineage.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Label-conditioned MI discriminators on front-end patches (LMIM) and pooled sequence (GMIM)"
+  ],
+  "field": "Word-label cross-entropy only, no MI term, prior LRW n=17",
+  "n": 17,
+  "matched": 17,
+  "matched_tier": "pattern match (MI named 0 of 17; unique studies)",
+  "verdict": "standard",
+  "note": "No prior decoder trains a neural MI estimator against the word label (0 of 193; whole wiki 0 of 31 hits); label MI used in 5 prior decoders; LMIM is the Deep InfoMax local objective with the label; +1.19 LRW and +0.34 LRW-1000 points, no spread reported.",
+  "sota": "[@ahn2024syncvsr] (2024): 93.2% LRW, audio-token training targets"
+ },
+ "M03": {
+  "choice": [
+   "End-to-end Adam; GMIM stage with front end fixed, then joint"
+  ],
+  "field": "As in [@petridis2018endtoend]",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "Global average pooling removes separate front-end and back-end stages.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Pre-segmented word clips, no boundary input"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "LRW lineage.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "88x88 mouth crop (LRW) or resized mouth region (LRW-1000)"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "LRW lineage; colour handling and normalization not stated.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "ResNet-18 + 3-layer Bi-GRU; LSTM frame weights kept at test"
+  ],
+  "field": "No learned frame weighting, prior LRW n=17",
+  "n": 17,
+  "matched": 13,
+  "matched_tier": "pattern match (learned weighting used 4 of 17 on reading; unique studies)",
+  "verdict": "standard",
+  "note": "Learned frame weights already used on LRW (Wang 2019; Chung et al. 2017); GMIM +1.08 LRW and +0.10 LRW-1000 points, confounded with the added LSTM and extra stage.",
+  "sota": "[@ahn2024syncvsr] (2024): 93.2% LRW without, 95.0% with word boundaries"
+ },
+ "M07": {
+  "choice": [
+   "None (closed word classes)"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "No language model.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "One word class per clip"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "LRW lineage.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Not applicable (offline)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Not applicable (offline)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRW and LRW-1000 labels and splits"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "Speaker overlap not stated.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One top-1 value per benchmark, no run count"
+  ],
+  "field": "One top-1 value, no run count, prior LRW n=17",
+  "n": 17,
+  "matched": 17,
+  "matched_tier": "pattern match (run variability 0 on reading; unique studies)",
+  "verdict": "standard",
+  "note": "LRW margin 0.08 points over a cited but untabulated prior 84.33%; baseline 82.14% (ResNet-18) below the prior 83.0% (ResNet-34).",
+  "sota": "[@ahn2024syncvsr] (2024): 93.2% LRW; [@park2025swinlip] (2025): 48.09% LRW-1000 without, 59.41% with word boundaries"
+ },
+ "M13": {
+  "choice": [
+   "No cost or latency; weighting LSTM added at test"
+  ],
+  "field": "As in LRW",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted)",
+  "verdict": "standard",
+  "note": "Cost of the added LSTM not reported.",
+  "sota": "–"
+ }
+}
