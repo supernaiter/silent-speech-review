@@ -646,6 +646,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech or language decoding studies from scalp EEG or MEG (perceived, imagined, attempted or overt). The design compared is the training objective of the decoder: contrastive alignment to a speech or text embedding with ranking of candidates, regression of an acoustic or feature target, or classification into fixed classes. Boundary: EEG/MEG used only as an auxiliary channel to another sensor still counts; reviews are excluded; versions count once.
 - Used in: [Decoding speech perception from non-invasive brain recordings](../../reviews/decoding-speech-perception-from-non-invasive-brain-recordings/), [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../../reviews/eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/)
 
+## noninvasive-speech-decoding-source-space-features
+
+- Table: [`noninvasive-speech-decoding-source-space-features.csv`](noninvasive-speech-decoding-source-space-features.csv) (7345 slot-filled, 655 pattern match, usual design in 8, 6 read in full)
+- Inclusion rule: Decoders that classify or reconstruct speech units (imagined, covert, overt or perceived speech) from scalp EEG or MEG, whose ledger names the signal, a speech unit and decoding or classification. Design compared: features computed in an anatomical source space (inverse solution on a head model: cortical currents, minimum-norm, sLORETA, beamformer, VBMEG) versus sensor-space features (channels, or statistical components such as ICA or SOBI without a head model). Boundary: ECoG and intracortical recordings are outside this topic because they need no inverse model; encoding-only analyses, ERP studies without a classifier, reviews, toolboxes and surveys are excluded; a source term used only in related work does not count; versions count once. target first public 2016-05 (Frontiers in Neuroscience, online 2016-05-03); prior before 2015-11; [concurrent] 2015-11 to 2016-11; [later] after 2016-11.
+- Used in: [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../../reviews/decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Kernel convolution model for decoding sounds from time-varying neural responses | 2015 |  |
+| doi-10.1088-1741-2560-7-4-046006 |  |  |
+| doi-10.5220-0003769603700373 | 2012 |  |
+| Temporal dynamics of the speech readiness potential, and its use in a neural decoder of speech-related movements | 2015 |  |
+| Temporal dynamics of the speech readiness potential, and its use in a neural decoder of speech-motor intention | 2015 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Brain wave recognition of words | 1997 |  |
+| Decoding Speech Perception by Native and Non-Native Speakers Using | 2013 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+
 ## perception-imagery-cross-condition-model
 
 - Table: [`perception-imagery-cross-condition-model.csv`](perception-imagery-cross-condition-model.csv) (7345 slot-filled, 112 pattern match, usual design in 8, 5 read in full)
