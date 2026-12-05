@@ -1,0 +1,61 @@
+{
+ "target": "isca-jou04_interspeech",
+ "first_public": "2004-10",
+ "window": "prior before 2004-04; [concurrent] 2004-04 to 2005-04; [later] after 2005-04",
+ "changed": [
+  "M02",
+  "M03"
+ ],
+ "incidental": [
+  "M04",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Broadcast News training corpus (66.48 h, 6,466 speakers) and read prompts in normal speech and soft whisper per speaker.",
+  "M05": "Commercial piezoelectric neck-worn throat microphone with a close-talking reference, two channels recorded together.",
+  "M06": "JRTk HMM recognizer: MFCC with VTLN and CMN, LDA over 15 frames, quintphones.",
+  "M07": "40k-word lexicon and trigram language model.",
+  "M08": "Word transcript.",
+  "M09": "Offline evaluation; not applicable.",
+  "M10": "Offline evaluation; not applicable.",
+  "M11": "Read prompt text; 12 news sentences per speaker for testing, 38 phonetically balanced for adaptation.",
+  "M13": "Laboratory, quiet room, offline; mobile use is motivation only."
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "paired-channel-training-data-for-unvoiced-or-body-conducted-recognition",
+   "inclusion_rule": "Recognizers of whispered, murmured or body-conducted speech that train or adapt an acoustic model (the population of the M03 table normal-speech-model-transfer-to-unvoiced-or-body-conducted-input), plus conducted-sensor recognizers that feed a recognizer through a feature mapping learned from paired channels; design compared is the training-only supervision: transcribed target-mode utterances only, or simultaneously recorded air and conducted channels used to learn a channel mapping or to simulate target-channel training data. Boundary: a test-time mapping that needs both microphones counts as paired-channel data but not as simulated training data; conversion without a recognizer and reviews are excluded; versions of one study count once.",
+   "pattern": "ledger: whispered, murmured or conducted-sensor recognizers that adapt or train an acoustic model; full text: stereo, parallel or simultaneous recordings of throat, bone, body-conducted, NAM or whispered speech near recognition terms",
+   "design_regex": [
+    "paired channel recordings",
+    "channel mapping or simulated training data"
+   ],
+   "metric": "WER or CER, lower is better"
+  },
+  {
+   "slot": "M03",
+   "topic": "normal-speech-model-transfer-to-unvoiced-or-body-conducted-input",
+   "reuse": "components/M03/normal-speech-model-transfer-to-unvoiced-or-body-conducted-input.json",
+   "metric": "WER or word accuracy",
+   "note": "Itoh, Takeda, Itakura, ASRU 2001 counted as prior with design not reported"
+  },
+  {
+   "slot": "M04",
+   "topic": "unvoiced-speech-recognition",
+   "reuse": "components/M04/unvoiced-speech-recognition.json",
+   "metric": "WER or word accuracy",
+   "note": "Itoh, Takeda, Itakura, ASRU 2001 counted as prior with design not reported"
+  },
+  {
+   "slot": "M12",
+   "topic": "body-conducted-sensor-noise-test-protocol",
+   "reuse": "components/M12/body-conducted-sensor-noise-test-protocol.json",
+   "metric": "noise exposure of the conducted sensor",
+   "note": "prior population widened to conducted-sensor recognizers cited in the field outside the ledger: Zheng et al. ASRU 2003, Graciarena et al. IEEE SPL 2003, Strand et al. ASRU 2003"
+  }
+ ],
+ "dropped_topics": {
+  "M13 mobile-deployment-evidence-in-whisper-recognition": "motivation only in the target; no deployment evidence to compare"
+ }
+}
