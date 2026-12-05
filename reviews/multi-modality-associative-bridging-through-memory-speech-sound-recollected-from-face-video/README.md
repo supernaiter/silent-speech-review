@@ -17,18 +17,18 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | No user training action; broadcast word clips and GRID read sentences | Recorded speech corpora | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Audio features stored in a value memory, recalled from video | Knowledge distillation (40) | 54 of 8,995 | ▲ Ahead (No prior memory recall among 54; gains on LRW and LRW-1000; +0.91 points over distillation, one run.) |
-| M03 Train / calibrate | Joint end-to-end training per dataset | Per-corpus training | 1,608 of 8,995 | ● Standard (Inherited.) |
-| M04 Use-time act | Voiced speech, video alone at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 2D video: lip crop (LRW, LRW-1000), face crop (GRID) | Mouth or face crop from video | 8,898 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | No user training action; broadcast word clips and GRID read sentences | Recorded speech corpora | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Audio features stored in a value memory, recalled from video | Knowledge distillation (40) | 54 of 8,995 | ▲ Ahead (No prior memory recall among 54; gains on LRW and LRW-1000; +0.91 points over distillation, no spread.) |
+| M03 Train / calibrate | Joint end-to-end training per dataset | Per-corpus training | 1,608 of 8,995 | ● Standard (Unchanged.) |
+| M04 Use-time act | Voiced speech, video alone at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 2D video: lip crop (LRW, LRW-1000), face crop (GRID) | Mouth or face crop from video | 8,898 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Recall concatenated before Bi-GRU or Tacotron2 decoder; Griffin-Lim | Neural vocoder (49) | 165 of 8,995 | ● Standard (STOI 0.738 against 0.731 for Lip2Wav; no WER; Griffin-Lim from Lip2Wav.) |
-| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | Word class; waveform in seen or unseen GRID voices | Text or synthesized audio | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | Word class; waveform in seen or unseen GRID voices | Text or synthesized audio | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | LRW and LRW-1000 splits; GRID 4 seen speakers and 15/5/5 unseen split | Benchmark splits | 239 of 8,995 | ● Standard (Face Cutout comparison crosses LRW-1000 versions.) |
-| M12 Evaluation | Word accuracy; STOI, ESTOI, PESQ; MOS from 25 raters | Accuracy or objective scores, single run | 8,381 of 8,995 | ● Standard (Best memory size, one run; no WER.) |
+| M12 Evaluation | Word accuracy; STOI, ESTOI, PESQ; MOS from 25 raters | Accuracy or objective scores, no spread | 8,381 of 8,995 | ● Standard (Best memory size, no spread; no WER.) |
 | M13 Hardware & limits | Offline, no latency or compute | Laboratory or benchmark only | 6,721 of 8,995 | ✕ Not reported (No latency or memory cost.) |
 
 </details>
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) stores audio features in a memory during training and re
 
 **State of the art:** At publication the best single LRW model reached 87.9% by self-distillation without audio (2020, [[2]](#ref-2)), 2.5 points above the paper's 85.41% (inference). Today a single model reaches 93.5% with word-boundary input and extra pre-training data, and 90.4% with neither [[6]](#ref-6) [later]: gaps of 8.1 and 5.0 points (inference). On public LRW-1000 the best earlier model without boundaries gives 48.0% [[3]](#ref-3); the same group's [concurrent] memory successor reaches 53.82% with a temporal-convolution backend [[7]](#ref-7).
 
-None of the 12 memory-recall hits in the Appendix count is first public before the paper ([[7]](#ref-7) is [concurrent]), nor is the authors' journal memory [[8]](#ref-8), which is [concurrent]. Over its Bi-GRU baseline the memory adds 1.27 points on LRW (84.14% to 85.41%) and 5.89 points on LRW-1000; relative error falls 8% and 11% (inference). Against the authors' distillation build on the same baseline the gain is 0.91 points (84.50% to 85.41%, Table 5), one run, LRW only. Verdict: ahead as a design gaining on two datasets; an edge over distillation is not shown.
+None of the 12 memory-recall hits in the Appendix count is first public before the paper ([[7]](#ref-7) is [concurrent]), nor is the authors' journal memory [[8]](#ref-8), which is [concurrent]. Over its Bi-GRU baseline the memory adds 1.27 points on LRW (84.14% to 85.41%) and 5.89 points on LRW-1000; relative error falls 8% and 11% (inference). Against the authors' distillation build on the same baseline the gain is 0.91 points (84.50% to 85.41%, Table 5), no spread, LRW only. Verdict: ahead as a design gaining on two datasets; an edge over distillation is not shown.
 
 ### M06 Processing: memory placement and waveform route
 
@@ -53,7 +53,7 @@ None of the 12 memory-recall hits in the Appendix count is first public before t
 
 **State of the art:** On the four seen GRID speakers the lowest ASR WER in a 2023 comparison is 4.07%, from an end-to-end WGAN, below that work's own best of 4.54% [[9]](#ref-9) [later]. The paper's STOI 0.738 is a 1% relative gain over Lip2Wav's 0.731 (inference), with no WER. It re-scored released samples of the journal memory system [[8]](#ref-8) at STOI 0.643 and WER 6.08% [[9]](#ref-9), a different system, so this flags scorer effects only.
 
-Table 3 makes the vocoder the dominant factor: naturalness is 2.93 against Lip2Wav's 2.83, while WaveNet lifts the same model to 4.37, a 14-fold larger step (inference). Verdict: standard: Griffin-Lim is inherited from Lip2Wav, and a 0.007 STOI gain is too small to call.
+Table 3 makes the vocoder the dominant factor: naturalness is 2.93 against Lip2Wav's 2.83, while WaveNet lifts the same model to 4.37, a 14-fold larger step (inference). Verdict: standard: Griffin-Lim is taken from Lip2Wav, and a 0.007 STOI gain is too small to call.
 
 ## The 13 components
 
@@ -70,7 +70,7 @@ Table 3 makes the vocoder the dominant factor: naturalness is 2.93 against Lip2W
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | LRW and LRW-1000 splits; GRID 4 seen speakers and 15/5/5 unseen split | Benchmark splits (slot-filled 239) | – | standard |
-| M12 Evaluation | Word accuracy; STOI, ESTOI, PESQ; MOS from 25 raters | Accuracy or objective scores, single run (slot-filled 8,381) | – | standard |
+| M12 Evaluation | Word accuracy; STOI, ESTOI, PESQ; MOS from 25 raters | Accuracy or objective scores, a lone run (slot-filled 8,381) | – | standard |
 | M13 Device and cost | Offline, no latency or compute | Laboratory or benchmark only (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
@@ -133,7 +133,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master (M02) is new for lip reading but shown on one LRS2 run; confidence curriculum (M03) adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
 - [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention (M06), sync and GAN losses (M02) and evaluation (M12) are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
 - [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training (M02, M03) is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
-- [Speaker disentanglement in video-to-speech conversion](../speaker-disentanglement-in-video-to-speech-conversion/) (2021). Speaker-conditioned video-to-speech with adversarial identity removal: both standard (gradient reversal on GRID lips dates from 2017); EER uses the training embedding network; one run.
+- [Speaker disentanglement in video-to-speech conversion](../speaker-disentanglement-in-video-to-speech-conversion/) (2021). Speaker-conditioned video-to-speech with adversarial identity removal: both standard (gradient reversal on GRID lips dates from 2017); EER uses the training embedding network; no spread.
 - [Towards Practical Lipreading with Distilled and Efficient Models](../towards-practical-lipreading-with-distilled-and-efficient-models/) (2021). Self-distillation (M02) is ahead for lip reading on two datasets but lacks seeds and an epoch-matched teacher; the efficient network (M06) and FLOPs-only cost budget (M13) are standard.
 
 ---

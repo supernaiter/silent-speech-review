@@ -17,8 +17,8 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Passive story listening, 16 h per subject | Task-evoked recordings |  | ● Standard (Inherited.) |
-| M02 Teacher signal | None beyond transcripts | None |  | ● Standard (Inherited.) |
+| M01 Training-time act | Passive story listening, 16 h per subject | Task-evoked recordings |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | None beyond transcripts | None |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per-subject ridge encoding model | Per-subject models |  | ● Standard (Seed only in code.) |
 | M04 Use-time act | Imagined speech and silent film, listening-trained | Same-condition test |  | ● Standard (Precedent within production: overt-to-covert ECoG.) |
 | M05 Sensing | 3T BOLD fMRI | fMRI |  | ● Standard (fNIRS only simulated.) |

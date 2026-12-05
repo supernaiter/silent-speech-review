@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRS3 overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | LRS3 overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Codec latents; WavLM, HuBERT losses | Paired-audio targets | 31 of 8,995 | ● Standard (SLM loss trades quality for content (Table 3).) |
-| M03 Train / calibrate | One run; selection unstated | Training records | 1,526 of 8,995 | ● Standard (No seeds or selection rule.) |
-| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Mouth crop, AV-HuBERT | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M03 Train / calibrate | No spread; selection unstated | Training records | 1,526 of 8,995 | ● Standard (No seeds or selection rule.) |
+| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Mouth crop, AV-HuBERT | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Flow matching to codec latents | Adversarial training | 54 of 8,995 | ● Standard (Continuous codec latent 1 of 165; effect not isolated.) |
 | M07 Runtime aids | Reference-audio speaker embedding | Lexicon or LM | 119 of 8,995 | ● Standard (Audio-reference speaker embedding named in 21 of 165 video-to-speech studies (pattern match); three of five baselines lack it.) |
 | M08 Output | X-Codec decoder | Waveform or text | 3,268 of 8,995 | ● Standard (See M06.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | LRS3, LRS2 references | Corpus references | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | LRS3, LRS2 references | Corpus references | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | 15 listeners, ASR WER | Listener test | 83 of 8,995 | ● Standard (Unseen speakers not stated.) |
 | M13 Hardware & limits | Training compute; no runtime | Hardware and cost | 6,075 of 8,995 | ✕ Not reported (Efficiency claimed without inference runtime.) |
 
@@ -61,7 +61,7 @@ The target's V2SFlow row (SECS 0.851) is the audio-reference variant, and its ow
 |---|---|---|---|---|
 | M01 Training-time action | LRS3 overt speech | Recorded speech video (slot-filled 3,882) | – | standard |
 | M02 Training-only supervision | Codec latents; WavLM, HuBERT losses | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | One run; selection unstated | Training records (slot-filled 1,526) | – | standard |
+| M03 Training and adaptation | No spread; selection unstated | Training records (slot-filled 1,526) | – | standard |
 | M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
 | M05 Sensors | Mouth crop, AV-HuBERT | Camera video (slot-filled 7,329) | – | standard |
 | M06 Processing and decoding | Flow matching to codec latents | Adversarial training (pattern match 54) | [[5]](#ref-5) (2025): UTMOS 4.031, 10 steps | standard |

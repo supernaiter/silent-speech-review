@@ -36,17 +36,17 @@ LRW splits by broadcast date, not speaker [[2]](#ref-2), so the missing speaker 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRW broadcast speech video | Inherited LRW lineage | – | standard |
-| M02 Training-only supervision | Word-class labels only | Inherited LRW lineage | – | standard |
+| M01 Training-time action | LRW broadcast speech video | LRW lineage | – | standard |
+| M02 Training-only supervision | Word-class labels only | LRW lineage | – | standard |
 | M03 Training and adaptation | Three stages; per-step word loss; crop and flip | Word-boundary indicators, LRW keys n=156 (pattern match 40) | [[5]](#ref-5) (2022): 92.8% LRW (WB) | standard |
-| M04 Use-time action | Overt speech, audio unused | Inherited LRW lineage | – | standard |
-| M05 Sensors | Grayscale 112x112 mouth crop | Inherited LRW lineage | – | standard |
+| M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
+| M05 Sensors | Grayscale 112x112 mouth crop | LRW lineage | – | standard |
 | M06 Processing and decoding | 3D conv + ResNet-34 + two-layer Bi-LSTM | 3D conv + ResNet (descends from this paper), LRW keys n=156 (pattern match 106) | [[4]](#ref-4) (2024): 93.2% LRW (audio-token targets) | standard |
-| M07 Lexicon and LM | None (500-class softmax) | Inherited LRW lineage | – | standard |
-| M08 Output | One word class per clip | Inherited LRW lineage | – | standard |
+| M07 Lexicon and LM | None (500-class softmax) | LRW lineage | – | standard |
+| M08 Output | One word class per clip | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
-| M11 Reference construction | LRW labels, date-based splits | Inherited LRW lineage | – | standard |
+| M11 Reference construction | LRW labels, date-based splits | LRW lineage | – | standard |
 | M12 Evaluation | LRW top-1; run count not reported | Single top-1 figure, no repeated runs, LRW keys n=155 (pattern match 145) | [[4]](#ref-4) (2024): 93.2% LRW (audio-token targets) | standard |
 | M13 Device and cost | One 12 GB GPU | Not compared | – | standard |
 

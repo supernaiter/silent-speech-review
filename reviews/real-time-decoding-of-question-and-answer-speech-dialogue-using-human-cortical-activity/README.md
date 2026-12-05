@@ -17,11 +17,11 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | 10 repetitions per item | Recorded overt speech |  | ● Standard (Inherited; per participant.) |
-| M02 Teacher signal | Aligned phone labels | Forced-aligned labels |  | ● Standard (Inherited from the same group's perception decoders.) |
+| M01 Training-time act | 10 repetitions per item | Recorded overt speech |  | ● Standard (Unchanged; per participant.) |
+| M02 Teacher signal | Aligned phone labels | Forced-aligned labels |  | ● Standard (Taken from the same group's perception decoders.) |
 | M03 Train / calibrate | Per-participant; block-wise tuning | Per-subject training |  | ● Standard (Block counts and seeds not stated.) |
 | M04 Use-time act | Heard questions, overt answers | Overt speech |  | ● Standard (Both directions decoded; no attempted or imagined speech.) |
-| M05 Sensing | Clinical ECoG, high gamma, 3 patients | ECoG |  | ● Standard (Inherited clinical grids.) |
+| M05 Sensing | Clinical ECoG, high gamma, 3 patients | ECoG |  | ● Standard (Unchanged clinical grids.) |
 | M06 Decoding | Neural event detection + phone-HMM Viterbi | Family 'other', of 142 recorded | 82 of 142 | ● Standard (Same-group HMM lineage extended to produced speech.) |
 | M07 Runtime aids | Answer prior from decoded question | Language model | 341 of 1,280 | ▲ Ahead (No earlier study in the 36 dialogue-context matches; gain in 3 of 3 participants.) |
 | M08 Output | 1 of 9 questions, 1 of 24 answers | Closed-set labels |  | ● Standard (Closed set.) |
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes two components. Its use-time context (M07), a so
 
 **State of the art:** Card et al. (2024) [[6]](#ref-6) [later] reach 90.2% word accuracy with a 125,000-word vocabulary on day 2. The nearest design, Meunier et al. (2024) [[7]](#ref-7) [later], feeds the partner's question as context but transcribes it from audio instead of decoding it from the brain.
 
-All 36 dialogue-context matches were inspected as snippets; those before July 2019 use the words in unrelated senses (Appendix). Full-system answer accuracy rises with context in all three participants (p = 1.9×10⁻³, 7.9×10⁻⁵ and 0.029, §Results). Verdict: ahead on the design, not on the size of the gain: restricting answers by the predicted question gave no improvement, and the true question improved classification in only one of three participants (§Discussion).
+All 36 dialogue-context matches were inspected in context; those before July 2019 use the words in unrelated senses (Appendix). Full-system answer accuracy rises with context in all three participants (p = 1.9×10⁻³, 7.9×10⁻⁵ and 0.029, §Results). Verdict: ahead on the design, not on the size of the gain: restricting answers by the predicted question gave no improvement, and the true question improved classification in only one of three participants (§Discussion).
 
 ### M06 Processing and decoding: event detection plus phone-HMM utterance scoring
 
@@ -53,7 +53,7 @@ All 36 dialogue-context matches were inspected as snippets; those before July 20
 
 **State of the art:** Card et al. (2024) [[6]](#ref-6) [later] reach 99.6% accuracy on 50 words on the first day of use; the paper's best is 61% over 24 answers, under a different signal, population and task (inference).
 
-Phone-HMM scoring is inherited from [[4]](#ref-4) and the per-sentence HMMs of [[2]](#ref-2); new are a neural event detector, replacing the 2018 audio onset trigger, and produced speech. Phone accuracy is 25.12% over 37 phones against 2.70% chance (pooled, §Results), so utterance accuracy rests on a small closed set. The [later] same-group system replaced phone HMMs with word classifiers [[8]](#ref-8). Verdict: standard.
+Phone-HMM scoring is taken from [[4]](#ref-4) and the per-sentence HMMs of [[2]](#ref-2); new are a neural event detector, replacing the 2018 audio onset trigger, and produced speech. Phone accuracy is 25.12% over 37 phones against 2.70% chance (pooled, §Results), so utterance accuracy rests on a small closed set. The [later] same-group system replaced phone HMMs with word classifiers [[8]](#ref-8). Verdict: standard.
 
 ### M12 Evaluation: what a real-time claim reports
 

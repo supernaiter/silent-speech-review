@@ -4,7 +4,7 @@ Joanna Hong, Minsu Kim, Daehun Yoo, Yong Man Ro. Interspeech 2022. [doi:10.21437
 
 ## Verdict
 
-V-CAFE [[1]](#ref-1) changes processing (M06): audio frames attend over lip features, and the context drives a sigmoid mask on the audio features, added back before fusion. Each element came earlier: a visual sigmoid gate on audio features inside one recogniser [[2]](#ref-2), a visually generated mask [[3]](#ref-3) and audio-queried attention over video [[4]](#ref-4), [[5]](#ref-5); the combination is standard. The gain over the reproduced baseline is large only at -5 dB babble, 2.79 and 3.32 points (11.1% and 11.7% relative), elsewhere at most 1.42 points, one run each (inference). No ablation separates attention, mask and residual sum, so visual context is not shown to cause the gain. Holding the test babble out of training (§4.1) is the strongest protocol choice; the group's later re-implementation puts V-CAFE behind the plain Conformer on clean LRS3, 3.4% against 3.2% [[6]](#ref-6).
+V-CAFE [[1]](#ref-1) changes processing (M06): audio frames attend over lip features, and the context drives a sigmoid mask on the audio features, added back before fusion. Each element came earlier: a visual sigmoid gate on audio features inside one recogniser [[2]](#ref-2), a visually generated mask [[3]](#ref-3) and audio-queried attention over video [[4]](#ref-4), [[5]](#ref-5); the combination is standard. The gain over the reproduced baseline is large only at -5 dB babble, 2.79 and 3.32 points (11.1% and 11.7% relative), elsewhere at most 1.42 points, a lone run each (inference). No ablation separates attention, mask and residual sum, so visual context is not shown to cause the gain. Holding the test babble out of training (§4.1) is the strongest protocol choice; the group's later re-implementation puts V-CAFE behind the plain Conformer on clean LRS3, 3.4% against 3.2% [[6]](#ref-6).
 
 ## Against the field, component by component
 
@@ -16,7 +16,7 @@ V-CAFE [[1]](#ref-1) changes processing (M06): audio frames attend over lip feat
 
 Yu and colleagues multiply audio hidden states by a sigmoid of the visual stream inside one recogniser [[2]](#ref-2); Eqs. 3-4 do so from an attention context. Calling such work "a simple fusion of audio and visual modalities" (§1) undersells that gate. The attention matches AV Align, where each acoustic state "is correlated with all the entries" of the visual sequence [[4]](#ref-4), and the group's VCA-GAN, "based on the scaled dot product attention" with speech queries [[5]](#ref-5), which the authors credit (§1). No variant with a frame-aligned gate, no residual or matched parameters is run (§4). Training on the test noise type moves AVEC from 25% to 9.7% at -5 dB on LRS2 [[8]](#ref-8), 15.3 points against V-CAFE's 2.79 (inference); the Auto-AVSR authors credit "the overlapping noise type in the training and testing phases" for their low babble WER [[9]](#ref-9). Verdict: standard.
 
-### M12 Evaluation: held-out babble, one run, mixed baselines
+### M12 Evaluation: held-out babble, no spread, mixed baselines
 
 **Usual approach:** Of the 105 prior AVSR decoders, 63 name stated-SNR tests and 38 babble (pattern match, Appendix); 8 report variability or significance on reading, 1 with repeated training on a large-vocabulary corpus, five runs on LRS2 [[4]](#ref-4). The baseline's authors train with NOISEX babble [[7]](#ref-7); V-CAFE holds it out (§4.1) but gives one WER per system.
 
@@ -39,7 +39,7 @@ The text overstates Table 1: "improved for all SNR levels" (§4.1), yet LRS2 at 
 | M09 Confirmation | None | Offline | – | not applicable |
 | M10 Correction | None | Offline | – | not applicable |
 | M11 Reference construction | Test partition and size not stated | Benchmark splits | – | not reported |
-| M12 Evaluation | One run; held-out babble; mixed baselines | Stated SNR, one run; mentions in 105 prior AVSR (pattern match 63) | [[10]](#ref-10) (2026): five runs | standard |
+| M12 Evaluation | No spread; held-out babble; mixed baselines | Stated SNR, no spread; mentions in 105 prior AVSR (pattern match 63) | [[10]](#ref-10) (2026): five runs | standard |
 | M13 Device and cost | No parameter count or runtime | Training cost only | – | not reported |
 
 ## Where the claims outrun the evidence
@@ -47,7 +47,7 @@ The text overstates Table 1: "improved for all SNR levels" (§4.1), yet LRS2 at 
 - "Better performs in noisy conditions" than two-stage systems (§4.2): V-CAFE trails Discriminative at 10 dB on LRS2 (5.52% against 5.29%) and at 10 and 15 dB on LRS3 (4.09% and 3.37% against 3.92% and 3.28%, Table 2), whose training is not stated; Xu and colleagues report 31.1% at -5 dB on LRS3 with other babble [[3]](#ref-3), not 27.27%, so it was re-trained (inference).
 - "Considering the visual context can further boost" robustness (§4.1): Fig. 3 has no audio-visual model without V-CAFE.
 - The video drives the mask, yet all tests use clean video; the authors' [later] paper finds V-CAFE "shows the worst performance than Conformer" when both streams are corrupted [[6]](#ref-6).
-- Clean gains of 0.30 and 0.22 points (Table 1) come from one run (inference); the group's re-implementation under its later recipe has 4.5% and 3.4% against 4.7% and 3.2% for the Conformer [[6]](#ref-6), reversing the LRS3 order.
+- Clean gains of 0.30 and 0.22 points (Table 1) come from a lone run (inference); the group's re-implementation under its later recipe has 4.5% and 3.4% against 4.7% and 3.2% for the Conformer [[6]](#ref-6), reversing the LRS3 order.
 - The released code trains with a babble file (src/data/dataset.py:31, github.com/ms-dot-k/AVSR), not the DEMAND noise of §3.2.
 
 ## What the field needs next

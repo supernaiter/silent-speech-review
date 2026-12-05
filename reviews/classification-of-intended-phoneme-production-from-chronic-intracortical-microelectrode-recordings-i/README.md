@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued attempt after a listen cue | Cued attempt (same participant, 2009) |  | ● Standard (Inherited from Guenther et al. 2009.) |
-| M02 Teacher signal | None; cued stimulus as label | No training-only signal |  | ● Standard (Inherited.) |
+| M01 Training-time act | Cued attempt after a listen cue | Cued attempt (same participant, 2009) |  | ● Standard (Taken from Guenther et al. 2009.) |
+| M02 Teacher signal | None; cued stimulus as label | No training-only signal |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Supervised fit on five pooled sessions | Per-subject training |  | ● Standard (SVM cost and gamma fixed; selection not stated.) |
-| M04 Use-time act | Attempted isolated phonemes, locked-in | Attempted speech, same participant |  | ● Standard (Inherited from Guenther et al. 2009.) |
-| M05 Sensing | Neurotrophic Electrode, 2 channels, 31 clusters | Same implant as 2009 study |  | ● Standard (Inherited; sorting parameters reused across sessions, single and multi-unit pooled.) |
+| M04 Use-time act | Attempted isolated phonemes, locked-in | Attempted speech, same participant |  | ● Standard (Taken from Guenther et al. 2009.) |
+| M05 Sensing | Neurotrophic Electrode, 2 channels, 31 clusters | Same implant as 2009 study |  | ● Standard (Unchanged; sorting parameters reused across sessions, single and multi-unit pooled.) |
 | M06 Decoding | 38-phoneme classification, LDA, SVM, FDA, 300-ms bins | Continuous formant decoding, base 1 prior intracranial decoding design | 1 of 1 | ● Standard (Prior discrete intracranial sets: four phonemes (Blakely 2008, via target), ten words (Kellis 2010); isolated-phoneme EMG classification prior (Jorgensen 2005 via Walliczek); one participant.) |
-| M07 Runtime aids | None; closed isolated-phoneme set | No LM, closed set |  | ● Standard (Inherited.) |
-| M08 Output | Phoneme class label | Class label |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None; closed isolated-phoneme set | No LM, closed set |  | ● Standard (Unchanged.) |
+| M08 Output | Phoneme class label | Class label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Offline study |  | – Not applicable (Offline.) |
 | M10 Correction | None (offline) | Offline study |  | – Not applicable (Offline.) |
-| M11 Eval reference | Cued stimulus plus post-trial denial check | Cue or overt-production labels |  | ● Standard (Inherited; no attempt onset; rejected-trial counts not reported.) |
+| M11 Eval reference | Cued stimulus plus post-trial denial check | Cue or overt-production labels |  | ● Standard (Unchanged; no attempt onset; rejected-trial counts not reported.) |
 | M12 Evaluation | 10-fold CV over random 300-ms bins, 5 pooled sessions | Trial-level or online test, base 2 prior decoding designs | 2 of 2 | ● Standard (Bin-level split (inference from fold counts); 2 earlier trial-level designs, below the behind threshold of 3.) |
 | M13 Hardware & limits | Chronic wireless implant, offline, no code | Offline analysis of implant data |  | ● Standard (Kennedy (98%) and Andreasen (2%) own Neural Signals Inc. (Conflict of Interest Statement).) |
 

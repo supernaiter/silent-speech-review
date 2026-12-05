@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Prompted silent repetitions | Prompted recording | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Text labels, CTC + CE | Text or phoneme labels | 31 of 8,995 | ● Standard (Inherited CTC-text design.) |
+| M01 Training-time act | Prompted silent repetitions | Prompted recording | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Text labels, CTC + CE | Text or phoneme labels | 31 of 8,995 | ● Standard (Unchanged CTC-text design.) |
 | M03 Train / calibrate | Word concatenation, noise | Time masking or warping | 17 of 8,995 | ● Standard (Concatenation predates it.) |
-| M04 Use-time act | Silent articulation | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Silent articulation | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | 6 IMUs, accel + gyro | Sensor-count comparison | 14 of 8,995 | ● Standard (Gyroscope result new, small n.) |
 | M06 Decoding | Conformer + CTC | HMM decoding | 30 of 8,995 | ● Standard (CTC sentence decoding predates it.) |
 | M07 Runtime aids | Not stated | Lexicon or LM | 119 of 8,995 | ✕ Not reported (CTC search and LM unstated.) |
-| M08 Output | Word-sequence text | Text or labels | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Word-sequence text | Text or labels | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Fixed prompt list | Prompt text | 234 of 8,995 | ● Standard (Sessions not stated.) |
@@ -159,7 +159,7 @@ Data behind this review. Full texts of the papers are not included.
 
 - [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](../poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/) (2025). Sensing, shared model and joint word-plus-identity output are each standard; whisper adds nothing over the 91.4% ultrasonic-only baseline, and impostors are training participants (M12 behind).
 - [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../nasovoce/) (2026). Nose-pad mic plus vibration sensor (M05) and dual-input fusion (M06) are standard; noise is added to the mic only, so the robustness claim is untested in real noise (M12, behind).
-- [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](../sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/) (2026). Open-vocabulary acoustic sensing on glasses (M05) and a one-speaker paired corpus (M11) are standard; voiced-data gains follow 2020 EMG work; one-speaker, one-run tests lag the field (M12).
+- [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](../sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/) (2026). Open-vocabulary acoustic sensing on glasses (M05) and a one-speaker paired corpus (M11) are standard; voiced-data gains follow 2020 EMG work; one-speaker tests without spread lag the field (M12).
 - [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor (M05) and decoder (M06): one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
 - [Unvoiced: Designing an LLM-assisted Unvoiced User Interface using Earables](../unvoiced-designing-an-llm-assisted-unvoiced-user-interface-using-earables/) (2024). Twin-IMU earable captures jaw motion during unvoiced speech; spectrograms are transcribed by Whisper and gaps filled by GPT-4, giving 93-99% task completion and 0.07-0.14 WER across 19 users.
 - [EchoSpeech: Continuous Silent Speech Recognition on Minimally-obtrusive Eyewear Powered by Acoustic Sensing](../echospeech-continuous-silent-speech-recognition-on-minimally-obtrusive-eyewear-powered-by-acoustic/) (2023). Glasses-mounted inaudible FMCW sonar recognizes silent speech from facial skin echoes: 4.5% WER on 31 commands and 6.1% on connected digits in 12 users, with walking/noise tests and a 73.3 mW demo.

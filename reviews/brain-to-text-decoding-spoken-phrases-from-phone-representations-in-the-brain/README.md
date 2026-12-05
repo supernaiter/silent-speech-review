@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt read-aloud, 7 epilepsy patients | Recorded speech task | 3,882 of 8,995 | ● Standard (Inherited (clinical ECoG).) |
-| M02 Teacher signal | Phone labels by audio forced alignment | Paired-audio targets | 31 of 8,995 | ● Standard (Inherited (EMG-ASR lineage); needs overt audio.) |
+| M01 Training-time act | Overt read-aloud, 7 epilepsy patients | Recorded speech task | 3,882 of 8,995 | ● Standard (Unchanged (clinical ECoG).) |
+| M02 Teacher signal | Phone labels by audio forced alignment | Paired-audio targets | 31 of 8,995 | ● Standard (Unchanged (EMG-ASR lineage); needs overt audio.) |
 | M03 Train / calibrate | Per-session; KL selection, LDA in fold | Training records | 1,526 of 8,995 | ● Standard (No seeds or normalisation stated.) |
-| M04 Use-time act | Overt prompted speech | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | ECoG grids, 70-170 Hz log power | Sensor and features | 7,329 of 8,995 | ● Standard (Inherited (ECoG high gamma).) |
+| M04 Use-time act | Overt prompted speech | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | ECoG grids, 70-170 Hz log power | Sensor and features | 7,329 of 8,995 | ● Standard (Unchanged (ECoG high gamma).) |
 | M06 Decoding | Gaussian phones, dictionary, bigram | HMM decoder | 47 of 8,995 | ● Standard (EMG recognizer chain on ECoG) |
 | M07 Runtime aids | Per-phrase dictionary, read-text bigrams | n-gram LM (plurality) | 134 of 8,995 | ● Standard (Test words always in dictionary) |
-| M08 Output | Word sequence | Text or audio | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Word sequence | Text or audio | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | Forced-aligned audio phones | Corpus references | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Forced-aligned audio phones | Corpus references | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Leave-one-phrase-out; time-shift null | Sentence-disjoint test | 21 of 8,995 | ● Standard (No cross-session test) |
 | M13 Hardware & limits | Implanted grids; real time only proposed | Hardware and cost | 6,075 of 8,995 | ● Standard (Real-time use not shown.) |
 

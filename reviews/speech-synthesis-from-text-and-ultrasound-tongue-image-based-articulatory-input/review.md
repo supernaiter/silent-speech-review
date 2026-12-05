@@ -18,7 +18,7 @@ The paper's EMA predecessors used articulatory data as input, target or internal
 
 ### M05 Sensor: probe position (incidental)
 
-**Usual approach:** Inherited: midsagittal Micro ultrasound at 81.5 fps from UltraSuite-TaL80 (Sec. 2.1), the same system the group used at 81.67 fps [[6]](#ref-6).
+**Usual approach:** Unchanged: midsagittal Micro ultrasound at 81.5 fps from UltraSuite-TaL80 (Sec. 2.1), the same system the group used at 81.67 fps [[6]](#ref-6).
 
 **State of the art:** The misalignment measure, MSE between per-utterance mean images, comes from 2020 work that used it to flag recordings corrupted by misalignment or lack of gel [[7]](#ref-7); this paper relates it to synthesis error.
 

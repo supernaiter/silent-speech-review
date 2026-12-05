@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Open-loop vowel screening | Per-subject screening |  | ● Standard (Inherited.) |
+| M01 Training-time act | Open-loop vowel screening | Per-subject screening |  | ● Standard (Unchanged.) |
 | M02 Teacher signal | None | None |  | – Not applicable (–) |
 | M03 Train / calibrate | Per-patient r2 features, 1-min normaliser | Per-subject calibration |  | ● Standard (Selection on evidence data.) |
 | M04 Use-time act | Vowel pair (overt) or vowel vs rest (imagined) | Task-vs-rest band-power cursor (cited ECoG priors); 1 closed-loop speech study |  | ● Standard (Imagined pair untested.) |
 | M05 Sensing | 10-mm grids; one 1-mm microgrid | 10-mm clinical grids (Sec. 4) |  | ● Standard (n = 1 microgrid.) |
-| M06 Decoding | Weighted band power to velocity | Linear band-power cursor |  | ● Standard (Inherited.) |
+| M06 Decoding | Weighted band power to velocity | Linear band-power cursor |  | ● Standard (Unchanged.) |
 | M07 Runtime aids | None | None |  | – Not applicable (–) |
-| M08 Output | 1-D cursor, 2 targets | Cursor |  | ● Standard (Inherited.) |
+| M08 Output | 1-D cursor, 2 targets | Cursor |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (selection by target hit) | None |  | – Not applicable (–) |
 | M10 Correction | None | None |  | – Not applicable (–) |
 | M11 Eval reference | Cued side | Cue labels |  | ● Standard (Imagined trials unchecked.) |
@@ -106,7 +106,7 @@ White noise lacks ECoG's temporal structure; a constant cursor bias would score 
 
 Target first public 2011-04 (online 7 April 2011). Prior = first public before 2010-10; [concurrent] = 2010-10 to 2011-10. One setting for all topics: human closed-loop or intracranial speech work in any signal; reviews, perception-only and non-decoding studies excluded; reports of one experiment counted once.
 
-- **M04 / speech-task-closed-loop-bci-control** (new). Inclusion rule: studies that close a loop from recorded activity to a device with feedback in a speech context; design of interest: a speech task (overt, attempted or imagined) as the control action. Ledger counts: slot-filled 5,595; pattern match 171 unique studies (all years: speech-task control 31, limb motor control 28, evoked-potential selection 62, pattern match). Prior population 1 unique study (Guenther 2009 and its Interspeech report), too few for a usual design. Same-group priors outside the wiki, described through the target's citations: [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5) (ECoG cursor tasks including single-word articulation, Sec. 4), [[12]](#ref-12) (multimodal BCI, Sec. 4), and a 2007 Society for Neuroscience abstract (Schalk et al. 2007a) on phonemes separable during actual speech (Sec. 1); other prior outside the wiki: [[6]](#ref-6). Read in full: [[2]](#ref-2) (prior), [[7]](#ref-7) (state of the art). Known-item recall 0.75 (one later speech-cortex cursor study missed by the ledger pattern).
+- **M04 / speech-task-closed-loop-bci-control** (new). Inclusion rule: studies that close a loop from recorded activity to a device with feedback in a speech context; design of interest: a speech task (overt, attempted or imagined) as the control action. Ledger counts: slot-filled 5,595; pattern match 171 unique studies (all years: speech-task control 31, limb motor control 28, evoked-potential selection 62, pattern match). Prior population 1 unique study (Guenther 2009 and its Interspeech report), too few for a usual design. Same-group priors named by citations: [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5) (ECoG cursor tasks including single-word articulation, Sec. 4), [[12]](#ref-12) (multimodal BCI, Sec. 4), and a 2007 Society for Neuroscience abstract (Schalk et al. 2007a) on phonemes separable during actual speech (Sec. 1); other prior named by citation: [[6]](#ref-6). Read in full: [[2]](#ref-2) (prior), [[7]](#ref-7) (state of the art). Known-item recall 0.75 (one later speech-cortex cursor study missed by the ledger pattern).
 - **M05 / intracranial-speech-electrode-scale** (published table, reused). Inclusion rule: electrode type and scale used to record speech-related activity in intracranial speech decoding. Ledger counts: slot-filled 7,329; pattern match 618 unique studies. Prior decoders before 2010-10: 2 (penetrating intracortical 1, closed loop; 1-mm micro-ECoG 1, offline; micro-ECoG device control 0). Read in full: [[2]](#ref-2), [[10]](#ref-10) (prior), [[11]](#ref-11) (state of the art). Known-item recall 1.0.
 - **M12 / real-time-intracranial-speech-online-evaluation** (published table, reused). Inclusion rule: intracranial speech studies with real-time, online or closed-loop operation; design of interest: the online accuracy figure and how its chance floor is built. Ledger counts: slot-filled 6,960; pattern match 134 unique studies; online accuracy reported 18 (published tally); in this review's full-text pattern, empirical chance or permutation 65 (all years, pattern match, upper bound). Prior population 1 unique study, which reports online hit rate. Read in full: [[2]](#ref-2) (prior), [[7]](#ref-7) (state of the art). Known-item recall 1.0.
 

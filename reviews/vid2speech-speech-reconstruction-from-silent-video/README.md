@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | None; voiced speech | Speech corpora | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Paired voiced audio (LSP target) | Paired audio | 31 of 8,995 | ● Standard (Inherited from Le Cornu and Milner.) |
+| M01 Training-time act | None; voiced speech | Speech corpora | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Paired voiced audio (LSP target) | Paired audio | 31 of 8,995 | ● Standard (Taken from Le Cornu and Milner.) |
 | M03 Train / calibrate | Per-speaker; normalization, validation, seeds unstated | Per-corpus training | 1,608 of 8,995 | ✕ Not reported (Normalization and validation sources not stated.) |
-| M04 Use-time act | Voiced speech, video at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Voiced speech, video at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Full-face grayscale crop, K = 9 stacked frames | Mouth or lip crop (76) | 165 of 8,995 | ● Standard (Face 40% lower error, one figure, no protocol.) |
 | M06 Decoding | CNN on raw pixels to LSP (LPC-8), unvoiced excitation | Neural vocoder (49) | 165 of 8,995 | ● Standard (82.6% vs 40.0% over GMM on AAM.) |
-| M07 Runtime aids | No language model | No language model | 120 of 8,995 | ● Standard (Inherited; listeners given the GRID vocabulary (M12).) |
+| M07 Runtime aids | No language model | No language model | 120 of 8,995 | ● Standard (Unchanged; listeners given the GRID vocabulary (M12).) |
 | M08 Output | 8 kHz unvoiced LSP waveform | Synthesized audio | 3,760 of 8,995 | ● Standard (Folded into M06.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | GRID S4 80/20; five digit hold-outs | Within-corpus splits | 239 of 8,995 | ● Standard (Comparator protocol.) |
 | M12 Evaluation | 23 MTurk workers, forced choice | Listener test (83) | 165 of 8,995 | ● Standard (Response format differs from comparator.) |
-| M13 Hardware & limits | Offline, speaker-dependent | Laboratory recording | 6,721 of 8,995 | ● Standard (Inherited.) |
+| M13 Hardware & limits | Offline, speaker-dependent | Laboratory recording | 6,721 of 8,995 | ● Standard (Unchanged.) |
 
 </details>
 

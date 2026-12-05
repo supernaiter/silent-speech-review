@@ -17,7 +17,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Vocalized TaL80 prompts | Overt speech | 3,882 of 8,995 | ● Standard (Inherited from the TaL corpus.) |
+| M01 Training-time act | Vocalized TaL80 prompts | Overt speech | 3,882 of 8,995 | ● Standard (Taken from the TaL corpus.) |
 | M02 Teacher signal | Parallel audio mel targets | Paired audio | 31 of 8,995 | ● Standard (Frame-aligned regression.) |
 | M03 Train / calibrate | Ultrasound x-vector input | Audio-derived embedding | 20 of 8,995 | ● Standard (Signal-derived vectors since 2019 [@kandala2019speaker].) |
 | M04 Use-time act | Vocalized reading | Overt speech | 5,595 of 8,995 | ● Standard (No silent test.) |
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) trains an x-vector extractor on ultrasound (M06) and fee
 
 **State of the art:** in 2025, V2SFlow (video-to-speech, not ultrasound) predicts the speaker embedding from silent video and is scored on unseen LRS3 speakers; in one ablation table, dropping it lowers speaker similarity from 0.664 to 0.587 SECS while WER moves from 28.5% to 28.7% [[5]](#ref-5) [later].
 
-Signal-derived vectors appear in 8 of the 42 studies (pattern match; Appendix). The deciding prior [[2]](#ref-2) estimates i-vectors from lip-video features, feeds them to hidden layers, and reports 15% and 10% relative WER gains on unseen GRID speakers. The target's gain is smaller and rests on one run with the same 31 speakers in training and test (Sec. 5.3): MSE 0.603 to 0.589 (development) and 0.669 to 0.653 (test). The x-vector model starts from the transfer-learned multi-speaker weights (Sec. 5.3), so extra training is not separated from speaker information (inference). MSE is a weak yardstick: in [[5]](#ref-5) [later] speaker conditioning moves speaker similarity, not content, and the target reports neither similarity nor unseen-speaker synthesis. Verdict: standard.
+Signal-derived vectors appear in 8 of the 42 studies (pattern match; Appendix). The deciding prior [[2]](#ref-2) estimates i-vectors from lip-video features, feeds them to hidden layers, and reports 15% and 10% relative WER gains on unseen GRID speakers. The target's gain is smaller and rests on a lone run with the same 31 speakers in training and test (Sec. 5.3): MSE 0.603 to 0.589 (development) and 0.669 to 0.653 (test). The x-vector model starts from the transfer-learned multi-speaker weights (Sec. 5.3), so extra training is not separated from speaker information (inference). MSE is a weak yardstick: in [[5]](#ref-5) [later] speaker conditioning moves speaker similarity, not content, and the target reports neither similarity nor unseen-speaker synthesis. Verdict: standard.
 
 ### M06 Processing: speaker recognition from ultrasound
 
@@ -77,7 +77,7 @@ Three earlier works separate speaker from session: [[7]](#ref-7) (NAM), [[8]](#r
 
 - "Generalize nicely to unseen speakers" (Abstract) rests on leave-one-out over pooled development and test segments (Sec. 5.2), and the embedding layer was chosen on that same pool (Sec. 5.2, Table 2): 0.70% is not an untouched test result.
 - "Below 3%" (Abstract) is a development-set figure, 1.96% to 3.16% (Table 1); the 1,145 test blocks of the 50-speaker set (Sec. 4) are never scored. Neither recognition table gives a chance level or repeated runs.
-- The authors call the gain consistent for both development and test, but marginal (Sec. 5.3); one run per configuration cannot show consistency.
+- The authors call the gain consistent for both development and test, but marginal (Sec. 5.3); a lone run per configuration cannot show consistency.
 - The single-speaker MSE of about 0.26 is attributed to Fig. 3, a histogram; the values are in Table 3 (Sec. 5.3).
 - Test MSE rises 2.5-fold from the single-speaker TaL1 system to the 31-speaker system (Table 3) (inference), on different test speakers; no multi-speaker system gets an MCD or listening score.
 
@@ -129,10 +129,10 @@ Data behind this review. Full texts of the papers are not included.
 
 - [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound (M08) is new but unproven: the random frame split shares children between training and validation (M12), so speaker identity can explain the gain.
 - [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss (M02): it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation (M12): no listening test.
-- [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on single runs.
+- [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on lone runs.
 - [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS (M06) is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
 - [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/) (2021). Frame-wise ultrasound CNN VAD (M06) and audio-VAD labels (M02) are standard; one-speaker file-split test (M12) is behind held-out-speaker VAD work; 85% is 11 points over majority.
-- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, one run; later work dropped it. No MCD or listener test (M12 behind).
+- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (M12 behind).
 
 ---
 

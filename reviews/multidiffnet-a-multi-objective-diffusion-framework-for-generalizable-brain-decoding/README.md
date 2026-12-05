@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Tasks of four public EEG corpora | Corpus task | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Class labels only | Class labels | 31 of 8,995 | ● Standard (Inherited; no training-only signal.) |
+| M01 Training-time act | Tasks of four public EEG corpora | Corpus task | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Class labels only | Class labels | 31 of 8,995 | ● Standard (Unchanged; no training-only signal.) |
 | M03 Train / calibrate | Pooled subjects; unseen latent normalized on scored trials | Per-subject model (90) | 370 of 8,995 | ✕ Not reported (Calibration count and exclusion from scoring not stated.) |
-| M04 Use-time act | Imagined speech prompts | Instructed imagery | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Scalp EEG of source corpora | Scalp EEG | 8,898 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Imagined speech prompts | Instructed imagery | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Scalp EEG of source corpora | Scalp EEG | 8,898 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | DDPM + autoencoder + supervised contrastive; latent classifier | No majority; Diff-E line (3) | 13 of 8,995 | ● Standard (Own ablation: no-DDPM rows within SD of the full model.) |
 | M07 Runtime aids | None | No language model | 120 of 8,995 | – Not applicable (Closed-set classifier.) |
-| M08 Output | Class label (11 classes) | Class labels | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Class label (11 classes) | Class labels | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | Corpus labels; own seen/unseen split | Corpus labels | 239 of 8,995 | ● Standard (Inherited labels.) |
+| M11 Eval reference | Corpus labels; own seen/unseen split | Corpus labels | 239 of 8,995 | ● Standard (Unchanged labels.) |
 | M12 Evaluation | 2 to 5 held-out subjects per task; 3 seeds | LOSO (46) | 153 of 8,995 | ● Standard (Fixed held-out sets are common (41); unseen sets are tiny.) |
 | M13 Hardware & limits | Laboratory, offline | Laboratory recording | 6,721 of 8,995 | – Not applicable (Offline study.) |
 

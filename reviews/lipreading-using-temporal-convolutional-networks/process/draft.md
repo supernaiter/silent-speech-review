@@ -4,7 +4,7 @@ Brais Martinez, Pingchuan Ma, Stavros Petridis, Maja Pantic. arXiv preprint, 202
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the temporal back end (M06), a multi-scale dilated TCN in place of a BGRU, and the training recipe (M03), single-stage cosine training with variable-length temporal cropping. Both are standard. The multi-scale TCN has no prior pattern hit among 26 prior LRW studies (Appendix), but its gain over a BGRU is one run on one dataset: 85.30% against 84.60% for the fixed-length BGRU (Table 2), and a [later] matched-recipe test from the same group gives 90.0% against 89.7% [[2]](#ref-2). Frame-drop robustness comes from the cropping, not the TCN: trained the same way, both heads lose about the same share of accuracy with five frames removed (Table 2). The 1.2-point LRW and 3.2-point LRW-1000 gains are single runs against literature numbers from other recipes. Today it sits 7.9 points below the best LRW-only system [[3]](#ref-3) (inference); its lasting value is adoption as a default back end, not a shown advantage.
+The paper [[1]](#ref-1) changes the temporal back end (M06), a multi-scale dilated TCN in place of a BGRU, and the training recipe (M03), single-stage cosine training with variable-length temporal cropping. Both are standard. The multi-scale TCN has no prior pattern hit among 26 prior LRW studies (Appendix), but its gain over a BGRU is a lone run on one dataset: 85.30% against 84.60% for the fixed-length BGRU (Table 2), and a [later] matched-recipe test from the same group gives 90.0% against 89.7% [[2]](#ref-2). Frame-drop robustness comes from the cropping, not the TCN: trained the same way, both heads lose about the same share of accuracy with five frames removed (Table 2). The 1.2-point LRW and 3.2-point LRW-1000 gains are lone runs against literature numbers from other recipes. Today it sits 7.9 points below the best LRW-only system [[3]](#ref-3) (inference); its lasting value is adoption as a default back end, not a shown advantage.
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes the temporal back end (M06), a multi-scale dilat
 
 **State of the art:** at the time, 84.1% on LRW from a Kinetics-pretrained two-stream I3D with a Bi-LSTM [[5]](#ref-5), 1.2 points below the paper. Today, SyncVSR [[3]](#ref-3) [later] (2024) reaches 93.2% on LRW without word boundaries (mean of three runs) and 58.2% on CAS-VSR-W1K, against 85.3% and 41.4% here.
 
-Temporal convolution on LRW is not new: 6 prior studies name it (pattern match, Appendix), and the read priors found it weaker than a Bi-LSTM: a shallow two-layer stage (74.6%, N2) used to initialise the Bi-LSTM system (83.0%, N7) [[6]](#ref-6), and 22.51% error for TConv against 17.01% for two BiLSTM layers [[7]](#ref-7). New are depth, dilation and multi-scale branches: 0 prior hits, 2 [concurrent] (with [[8]](#ref-8)) and 38 [later] (Appendix). The evidence that it beats a recurrent head is thin: against the stronger fixed-length BGRU the gap is 0.7 points, a 4.5% relative error reduction (inference), from single runs. Under one matched recipe the group later measured MS-TCN 90.0%, BGRU 89.7%, DC-TCN 92.1% [[2]](#ref-2) [later]. Verdict: standard.
+Temporal convolution on LRW is not new: 6 prior studies name it (pattern match, Appendix), and the read priors found it weaker than a Bi-LSTM: a shallow two-layer stage (74.6%, N2) used to initialise the Bi-LSTM system (83.0%, N7) [[6]](#ref-6), and 22.51% error for TConv against 17.01% for two BiLSTM layers [[7]](#ref-7). New are depth, dilation and multi-scale branches: 0 prior hits, 2 [concurrent] (with [[8]](#ref-8)) and 38 [later] (Appendix). The evidence that it beats a recurrent head is thin: against the stronger fixed-length BGRU the gap is 0.7 points, a 4.5% relative error reduction (inference), from lone runs. Under one matched recipe the group later measured MS-TCN 90.0%, BGRU 89.7%, DC-TCN 92.1% [[2]](#ref-2) [later]. Verdict: standard.
 
 ### M03 Training: single-stage schedule and variable-length cropping
 
@@ -22,7 +22,7 @@ Temporal convolution on LRW is not new: 6 prior studies name it (pattern match, 
 
 **State of the art:** the [later] matched recipe of [[2]](#ref-2) (2022) reaches 92.1% from scratch on LRW with crop, flip, mixup, time masking and word-boundary indicators (Table 1), against 85.3% here without boundaries or mixup.
 
-No prior study names variable-length cropping (0 prior, 2 [concurrent], 7 [later], pattern match, Appendix); the closest prior removes frames outside known word boundaries [[7]](#ref-7). With five frames removed, the fixed-length BGRU falls from 84.60% to 32.94% and the variable-length one from 82.40% to 68.74% (Table 2), at a full-clip cost the authors concede (§5.3). One dataset, one self-designed perturbation and one run do not meet the repetition rule for ahead (Table 2). The "from scratch" framing (§4.2) also clashes with the adopted 50-hardest-word pretraining. Verdict: standard.
+No prior study names variable-length cropping (0 prior, 2 [concurrent], 7 [later], pattern match, Appendix); the closest prior removes frames outside known word boundaries [[7]](#ref-7). With five frames removed, the fixed-length BGRU falls from 84.60% to 32.94% and the variable-length one from 82.40% to 68.74% (Table 2), at a full-clip cost the authors concede (§5.3). One dataset, one self-designed perturbation and a lone run do not meet the repetition rule for ahead (Table 2). The "from scratch" framing (§4.2) also clashes with the adopted 50-hardest-word pretraining. Verdict: standard.
 
 ### M12 Evaluation: LRW top-1 accuracy
 
@@ -47,7 +47,7 @@ With no seeds, run count or dispersion (§5.1), the 1.2-point margin over [[5]](
 | M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
 | M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
 | M11 Reference construction | LRW, LRW-1000 labels | Not counted (slot-filled 234) | – | standard |
-| M12 Evaluation | LRW, LRW-1000 top-1, one run | LRW test top-1 (pattern match 90) | [[3]](#ref-3) (2024): 95.0% LRW | standard |
+| M12 Evaluation | LRW, LRW-1000 top-1, no spread | LRW test top-1 (pattern match 90) | [[3]](#ref-3) (2024): 95.0% LRW | standard |
 | M13 Device and cost | 3 to 1 GPU-weeks; no size | Compute stated (slot-filled 6,075) | – | standard |
 
 ## Where the claims outrun the evidence
@@ -59,7 +59,7 @@ With no seeds, run count or dispersion (§5.1), the 1.2-point margin over [[5]](
 
 ## What the field needs next
 
-- M06: compare temporal heads under one recipe with at least three seeds on LRW and LRW-1000, as [[2]](#ref-2) began with single runs.
+- M06: compare temporal heads under one recipe with at least three seeds on LRW and LRW-1000, as [[2]](#ref-2) began with lone runs.
 - M03: test variable-length cropping against time masking and word-boundary indicators on naturally segmented speech.
 - M12: report run-to-run spread, as [[3]](#ref-3) does.
 

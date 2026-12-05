@@ -17,18 +17,18 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced YouTube speech | Voiced speech recorded for training |  | ● Standard (Inherited.) |
+| M01 Training-time act | Voiced YouTube speech | Voiced speech recorded for training |  | ● Standard (Unchanged.) |
 | M02 Teacher signal | 3,886 h mined YouTube, forced-aligned phonemes | Corpora of about 7-246 h; none of 1,000 h or more (59 before 2018-01) |  | ● Standard (Table 1 holds data fixed; data effect not measured.) |
-| M03 Train / calibrate | From scratch; duration curriculum | Supervised training on transcribed data |  | ● Standard (Inherited; one training run, no seeds.) |
-| M04 Use-time act | Voiced speech at test | Voiced speech at use time |  | ● Standard (Inherited.) |
-| M05 Sensing | Mouth-region video, faces within 30 degrees | Camera mouth region |  | ● Standard (Inherited face-angle filter (Chung et al. 2017).) |
+| M03 Train / calibrate | From scratch; duration curriculum | Supervised training on transcribed data |  | ● Standard (Unchanged; one training run, no seeds.) |
+| M04 Use-time act | Voiced speech at test | Voiced speech at use time |  | ● Standard (Unchanged.) |
+| M05 Sensing | Mouth-region video, faces within 30 degrees | Camera mouth region |  | ● Standard (Unchanged face-angle filter (Chung et al. 2017).) |
 | M06 Decoding | CTC over 41 phonemes, lexicon and 5-gram WFSTs | HMMs mentioned by most of 59 before 2018-01 |  | ● Standard (Decoder had priors; visual-only CTC phonemes new.) |
 | M07 Runtime aids | Katz 5-gram, about 1M words; unigram-dictionary ablation | Grammar, lexicon or dictionary mentioned by most of 59 before 2018-01 |  | ● Standard (LM text not named.) |
-| M08 Output | Words via phonemes | Text output |  | ● Standard (Inherited.) |
+| M08 Output | Words via phonemes | Text output |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark.) |
 | M10 Correction | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark.) |
 | M11 Eval reference | Held-out test, about 37 min; split not stated | Stated benchmark partition |  | ✕ Not reported (Split construction and speaker or video overlap with training not given (Sec. 5).) |
-| M12 Evaluation | Professional readers; bootstrap; zero-shot LRS3 | Human-reader result rare (at least 6 of 59 before 2018-01) |  | ● Standard (Human subsets differ from model test; one run.) |
+| M12 Evaluation | Professional readers; bootstrap; zero-shot LRS3 | Human-reader result rare (at least 6 of 59 before 2018-01) |  | ● Standard (Human subsets differ from model test; no spread.) |
 | M13 Hardware & limits | Offline benchmark | Offline GPU training |  | – Not applicable (Medical use described as potential (Appendix A of the paper).) |
 
 </details>
@@ -155,12 +155,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, one run: standard.
+- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
 - [Deep Audio-Visual Speech Recognition](../deep-audio-visual-speech-recognition/) (2018). LRS2-BBC outlasts the models: the CTC vs seq2seq comparison is confounded, the 22-point gain is not attributable to the new architecture, and test speaker overlap is unreported.
 - [Deep Lip Reading: a comparison of models and an online application](../deep-lip-reading-a-comparison-of-models-and-an-online-application/) (2018). Standard: first CTC and Transformer lip readers side by side on LRS2, but objective and architecture are confounded and runs single; online decoding lacks partial-hypothesis accuracy and ms delay.
 - [End-to-End Audiovisual Speech Recognition](../end-to-end-audiovisual-speech-recognition/) (2018). Raw-waveform front end and BGRU fusion (M06) depart from the usual approach but are standard: they tie MFCC in clean LRW audio (97.7%); noise gains lack repeated runs and use matched babble.
 - [Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed](../harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed/) (2018). Multi-view input (M05) is new for video-to-speech but standard on its evidence: 2 speakers, gains overstated (11.4% in Table 1, 26% in text); PESQ only, no listener test (M12).
-- [LCANet: End-to-End Lipreading with Cascaded Attention-CTC](../lcanet-end-to-end-lipreading-with-cascaded-attention-ctc/) (2018). New attention-before-CTC decoder for lip reading, but one corpus, one run and no in-house CTC-only or attention-only baseline make it standard; against LRSW it is a tie.
+- [LCANet: End-to-End Lipreading with Cascaded Attention-CTC](../lcanet-end-to-end-lipreading-with-cascaded-attention-ctc/) (2018). New attention-before-CTC decoder for lip reading, but one corpus, a lone run and no in-house CTC-only or attention-only baseline make it standard; against LRSW it is a tie.
 
 ---
 

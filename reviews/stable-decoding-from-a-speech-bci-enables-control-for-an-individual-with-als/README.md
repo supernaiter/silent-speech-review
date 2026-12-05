@@ -17,16 +17,16 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued reading of six command words | Cued overt or attempted speech |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Cued word identity as label | Cued class labels |  | ● Standard (Inherited.) |
+| M01 Training-time act | Cued reading of six command words | Cued overt or attempted speech |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Cued word identity as label | Cued class labels |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Trained once, frozen, Day-95 normalization | Trained or refit in the session or on the day of use, 5 of 8 prior | 5 of 8 | ● Standard (Moses 2021: accumulating data, no daily recalibration, offline; one participant.) |
 | M04 Use-time act | Self-paced uncued overt commands | Every trial cued, 7 of 8 prior | 7 of 8 | ● Standard (Mimed commands still cued; one participant.) |
-| M05 Sensing | ECoG grid, 60 electrodes, high gamma | Clinical or research ECoG grids |  | ● Standard (Inherited.) |
-| M06 Decoding | High-gamma peak detection, CNN classifier | Detect-then-classify decoders |  | ● Standard (Inherited.) |
+| M05 Sensing | ECoG grid, 60 electrodes, high gamma | Clinical or research ECoG grids |  | ● Standard (Unchanged.) |
+| M06 Decoding | High-gamma peak detection, CNN classifier | Detect-then-classify decoders |  | ● Standard (Unchanged.) |
 | M07 Runtime aids | No LM; after enter only back is valid | No lexicon for small command sets |  | ● Standard (Interface rule enters the accuracy (§5).) |
-| M08 Output | Six commands to navigation and devices | Text or audio output |  | ● Standard (Inherited.) |
-| M09 Confirmation | Enter selects; triple enter activates functional control | Confirmation step |  | ● Standard (Inherited.) |
-| M10 Correction | Back command unselects | Correction command |  | ● Standard (Inherited.) |
+| M08 Output | Six commands to navigation and devices | Text or audio output |  | ● Standard (Unchanged.) |
+| M09 Confirmation | Enter selects; triple enter activates functional control | Confirmation step |  | ● Standard (Unchanged.) |
+| M10 Correction | Back command unselects | Correction command |  | ● Standard (Unchanged.) |
 | M11 Eval reference | Transcribed audio or lip movements | Transcribed own speech |  | ● Standard (Dysarthric speech transcribed by the team.) |
 | M12 Evaluation | Accuracy on issued commands; detection errors per min | Chance level 7 of 8; detection errors 2 of 8 (both pattern match) |  | ● Standard (Accuracy excludes detection errors.) |
 | M13 Hardware & limits | Chronic ECoG, ALS, laboratory sessions | Chronic implant in a speech-impaired user |  | ● Standard (Home use claimed, not tested.) |

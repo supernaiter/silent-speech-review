@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRS3 overt speech; LibriSpeech audio | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | LRS3 overt speech; LibriSpeech audio | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Audio-only pretraining; enhanced targets | Audio-only pretraining named | 9 of 8,995 | ● Standard (No ablation in the target.) |
-| M03 Train / calibrate | One run; selection unstated | Training records | 1,526 of 8,995 | ✕ Not reported (No seeds or selection rule.) |
-| M04 Use-time act | Overt speech, audio replaced | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 88x88 mouth crop, BRAVEn | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M03 Train / calibrate | No spread; selection unstated | Training records | 1,526 of 8,995 | ✕ Not reported (No seeds or selection rule.) |
+| M04 Use-time act | Overt speech, audio replaced | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 88x88 mouth crop, BRAVEn | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | MP-ADM diffusion, per-frame MP-FiLM | Adversarial training | 54 of 8,995 | ● Standard (FiLM 1 of 165; not ablated.) |
 | M07 Runtime aids | Enrollment speaker embedding | Use-time auxiliary information | 119 of 8,995 | ● Standard (From the clean reference (M12).) |
-| M08 Output | Mel to HiFi-GAN waveform | Waveform or text | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Mel to HiFi-GAN waveform | Waveform or text | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | LRS3 plus CHiME3 noise | Corpus references | 234 of 8,995 | ● Standard (Matters only for enhancement baselines.) |
@@ -69,7 +69,7 @@ SpkSim is the cosine between enrollment and output embeddings (Sec. 4.3); LipDif
 |---|---|---|---|---|
 | M01 Training-time action | LRS3 overt speech; LibriSpeech audio | Recorded speech video (slot-filled 3,882) | – | standard |
 | M02 Training-only supervision | Audio-only pretraining; enhanced targets | Audio-only pretraining named (pattern match 9) | [[2]](#ref-2) (2023): GRID unseen 18.57% WER | standard |
-| M03 Training and adaptation | One run; selection unstated | Training records (slot-filled 1,526) | – | not reported |
+| M03 Training and adaptation | No spread; selection unstated | Training records (slot-filled 1,526) | – | not reported |
 | M04 Use-time action | Overt speech, audio replaced | Silent or overt (slot-filled 5,595) | – | standard |
 | M05 Sensors | 88x88 mouth crop, BRAVEn | Camera video (slot-filled 7,329) | – | standard |
 | M06 Processing and decoding | MP-ADM diffusion, per-frame MP-FiLM | Adversarial training (pattern match 54) | [[5]](#ref-5) (2025): 30.45% WER (Whisper Medium), 10 steps | standard |

@@ -4,7 +4,7 @@ Umberto Cappellazzo, Minsu Kim, Honglie Chen, Pingchuan Ma, Stavros Petridis, Da
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components, both standard. M06 replaces the field's trained CTC or attention decoders with a frozen Llama3.1-8B fed by projected, pooled tokens; the authors name VSP-LLM [[2]](#ref-2), seven months earlier, as the one prior LLM-based method (§III-B, Appendix). M03, training only projectors and LoRA (Table I), is VSP-LLM's regime too; new is one frozen LLM for audio, video and both. The clearest overreach: Table I omits VSP-LLM(FT), the closest configuration, against which the 433-hour VSR gain is 0.1 points (25.3% against 25.4%). The 0.77% AVSR result led when posted and still beats the later noise-trained Whisper-Flamingo row (0.86%) [[3]](#ref-3), but each cell is one run and the margins are under 0.1 points (Table I).
+The paper [[1]](#ref-1) changes two components, both standard. M06 replaces the field's trained CTC or attention decoders with a frozen Llama3.1-8B fed by projected, pooled tokens; the authors name VSP-LLM [[2]](#ref-2), seven months earlier, as the one prior LLM-based method (§III-B, Appendix). M03, training only projectors and LoRA (Table I), is VSP-LLM's regime too; new is one frozen LLM for audio, video and both. The clearest overreach: Table I omits VSP-LLM(FT), the closest configuration, against which the 433-hour VSR gain is 0.1 points (25.3% against 25.4%). The 0.77% AVSR result led when posted and still beats the later noise-trained Whisper-Flamingo row (0.86%) [[3]](#ref-3), but each cell is a lone run and the margins are under 0.1 points (Table I).
 
 ## Against the field, component by component
 
@@ -24,7 +24,7 @@ The authors build on LLM-based ASR (Sec. I) and VSP-LLM. In the [concurrent] win
 
 Table I's "Labeled Hours" gives 433 for a model whose audio encoder saw 680k weakly supervised hours [[3]](#ref-3) (Sec. 1; target ref. 39), more than LP Conformer's 100K (Table I); the 42M trainable parameters exclude the frozen 8B decoder. The 2.3% full fine-tuning row is Whisper-Large with noise and beam 15 (Table 3), close to Llama-AVSR's setup (Sec. III-A); rows added in November 2024 give 1.1% and 0.85% (433 and 1,759 hours) with greedy decoding, against 1.1% and 0.79% here (Table I). Verdict: standard.
 
-### M12 Evaluation: single-run SOTA claims on LRS3
+### M12 Evaluation: unrepeated SOTA claims on LRS3
 
 **Usual approach:** Of 182 AVSR studies before 2024-03, at least 143 report no seeds, repeated runs or intervals, on LRS3 at least 42 of 51 (pattern match, Appendix). Llama-AVSR reports one WER per cell and copies other rows from their papers (Table I).
 
@@ -47,7 +47,7 @@ Verdict: standard, but margins are small: as the authors note, video moves 0.79%
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3 test; size not written | Public split | – | standard |
-| M12 Evaluation | One run per cell; copied rows | Single run; of 182 prior AVSR (pattern match 143) | [[9]](#ref-9) mean ± SD over three seeds [later] | standard |
+| M12 Evaluation | A lone run per cell; copied rows | No spread; of 182 prior AVSR (pattern match 143) | [[9]](#ref-9) mean ± SD over three seeds [later] | standard |
 | M13 Device and cost | Trainable parameters only | Cost often reported | – | not reported |
 
 ## Where the claims outrun the evidence

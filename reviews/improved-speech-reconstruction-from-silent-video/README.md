@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | None; voiced speech | Speech corpora | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Paired voiced audio | Paired audio | 31 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | None; voiced speech | Speech corpora | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Paired voiced audio | Paired audio | 31 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per-speaker training; validation data, seeds unstated | Per-corpus training | 1,608 of 8,995 | ✕ Not reported (Validation data, seeds not stated.) |
-| M04 Use-time act | Voiced speech, video at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Voiced speech, video at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Full face plus optical flow | Mouth or lip crop (76) | 165 of 8,995 | ● Standard (Flow: STOI 0.670 to 0.665.) |
 | M06 Decoding | Mel, linear post-net, Griffin-Lim | Neural vocoder (49) | 165 of 8,995 | ● Standard (Post-net row mixes synthesis paths.) |
-| M07 Runtime aids | No language model | No language model | 120 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | Griffin-Lim or exemplar | Synthesized audio | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | No language model | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | Griffin-Lim or exemplar | Synthesized audio | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Random 80/20, 90/10 splits; seeds, repeats unstated | Within-corpus splits | 239 of 8,995 | ✕ Not reported (Unseen-word share not stated.) |

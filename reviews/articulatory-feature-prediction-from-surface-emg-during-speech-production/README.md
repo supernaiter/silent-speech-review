@@ -17,9 +17,9 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Vocalized read sentences, one speaker | Cued or read speech | 3,882 of 8,995 | ● Standard (Inherited corpus.) |
+| M01 Training-time act | Vocalized read sentences, one speaker | Cued or read speech | 3,882 of 8,995 | ● Standard (Unchanged corpus.) |
 | M02 Teacher signal | Paired audio inverted to pseudo-EMA, pitch, loudness | Paired audio supervision | 31 of 8,995 | ● Standard (Audio-inferred kinematics as in [@anumanchipalli2019].) |
-| M03 Train / calibrate | Single-speaker training, Gaddy split | Per-subject model | 1,526 of 8,995 | ● Standard (Inherited encoder and split.) |
+| M03 Train / calibrate | Single-speaker training, Gaddy split | Per-subject model | 1,526 of 8,995 | ● Standard (Unchanged encoder and split.) |
 | M04 Use-time act | Vocalized speech only | Silent or attempted speech | 5,595 of 8,995 | ● Standard (Silent subset unused.) |
 | M05 Sensing | 8 face and neck electrodes; 4-, 3-, 2-electrode subsets | Subset by exhaustive or greedy search (10 of 42) | 42 of 8,995 | ● Standard (No equal-size comparison.) |
 | M06 Decoding | Conv + Transformer to pseudo-EMA, pitch, loudness | Spectral acoustic target (37 of 54) | 54 of 8,995 | ● Standard (Route exists for ECoG since 2019.) |
@@ -134,7 +134,7 @@ Data behind this review. Full texts of the papers are not included.
 - [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/) (2025). Cross-attention EEG-EMG fusion is new among EEG-EMG decoders but rests on a five-fold ablation with no seed count; no EEG-only result, and the subject adversary adds 0.41 points.
 - [Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling](../confidence-based-self-training-for-emg-to-speech-leveraging-synthetic-emg-for-robust-modeling/) (2025). Synthetic EMG with confidence filtering (M03, standard) gives a small real-EMG gain, 23.30% to 21.87% WER on one speaker; large gains appear only on synthetic test EMG.
 - [emg2speech: Synthesizing speech from electromyography using self-supervised speech models](../emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models/) (2025). Ports a 2023 ECoG recipe (text-to-speech HuBERT units, CTC) to EMG; phoneme guidance (M02) and covariance input (M06) are standard. Table 6 mixes listener and decoder scoring, so it ranks no route.
-- [From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach](../from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach/) (2025). GPT-2 correction of one ASR transcript is neither first nor near the field: LLM correction of silent-EMG hypotheses already reached 12.2% WER on this benchmark; here 30% on ~100 utterances, one run.
+- [From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach](../from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach/) (2025). GPT-2 correction of one ASR transcript is neither first nor near the field: LLM correction of silent-EMG hypotheses already reached 12.2% WER on this benchmark; here 30% on ~100 utterances, no spread.
 
 ---
 

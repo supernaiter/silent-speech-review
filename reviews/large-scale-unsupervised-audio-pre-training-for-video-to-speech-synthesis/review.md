@@ -4,7 +4,7 @@ Triantafyllos Kefalas, Yannis Panagakis, Maja Pantic. arXiv preprint (cs.SD), 20
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training (M03): it pre-trains the speech decoder on 3,572 hours of audio alone and transfers it to video-to-speech models. The design is standard: transferring a decoder trained without the input signal is used at least since 2021 [[2]](#ref-2), and the paper's departure is dropping the transcripts a text-to-speech decoder needs. The transfer does not reliably help: it lowers WER against the same model trained from scratch in 7 of 16 model and split pairs and raises it in 9 (inference; pairs in the Appendix). Earlier systems keep lower WER on all four splits [[3]](#ref-3), [[4]](#ref-4). The strongest confound is unequal training, since only pre-trained variants inherit a fully trained audio model, and every row is a single run with no listener test, so the claim that audio pre-training improves video-to-speech is not supported.
+The paper [[1]](#ref-1) changes training (M03): it pre-trains the speech decoder on 3,572 hours of audio alone and transfers it to video-to-speech models. The design is standard: transferring a decoder trained without the input signal is used at least since 2021 [[2]](#ref-2), and the paper's departure is dropping the transcripts a text-to-speech decoder needs. The transfer does not reliably help: it lowers WER against the same model trained from scratch in 7 of 16 model and split pairs and raises it in 9 (inference; pairs in the Appendix). Earlier systems keep lower WER on all four splits [[3]](#ref-3), [[4]](#ref-4). The strongest confound is unequal training, since only pre-trained variants carry over a fully trained audio model, and every row is a lone run with no listener test, so the claim that audio pre-training improves video-to-speech is not supported.
 
 ## Against the field, component by component
 
@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) changes training (M03): it pre-trains the speech decoder
 | M09 Confirmation | Offline study | Absent (slot-filled 82) | – | not applicable |
 | M10 Correction | Offline study | Absent (slot-filled 82) | – | not applicable |
 | M11 Reference construction | GRID, TCD-TIMIT, LRW | Standard corpora (slot-filled 239) | – | standard |
-| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; single runs | Listener test (pattern match 83) | Listeners by 2015 [[10]](#ref-10); 85% word accuracy [[8]](#ref-8) | behind |
+| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; no spread | Listener test (pattern match 83) | Listeners by 2015 [[10]](#ref-10); 85% word accuracy [[8]](#ref-8) | behind |
 | M13 Device and cost | Not evaluated | Not reported (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence

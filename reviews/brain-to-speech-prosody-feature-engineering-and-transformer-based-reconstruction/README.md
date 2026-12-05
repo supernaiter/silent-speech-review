@@ -17,13 +17,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt reading of Dutch words | Reading tasks | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Mel-spectrogram regression | Direct spectral regression | 31 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Overt reading of Dutch words | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Mel-spectrogram regression | Direct spectral regression | 31 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Tenfold CV; grouping unstated | Per-dataset training | 1,608 of 8,995 | ✕ Not reported (Fold unit and z-score fitting not stated.) |
-| M04 Use-time act | Overt speech | Voiced articulation | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Clinical sEEG depth electrodes, 1024 Hz | Intracranial electrodes | 8,898 of 8,995 | ● Standard (Inherited; audio source misdescribed.) |
+| M04 Use-time act | Overt speech | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Clinical sEEG depth electrodes, 1024 Hz | Intracranial electrodes | 8,898 of 8,995 | ● Standard (Unchanged; audio source misdescribed.) |
 | M06 Decoding | Wavelet, PAC, prosodic features; Transformer | High-gamma envelope (62) | 180 of 8,995 | ● Standard (Same three parts as MiSTR; no ablation.) |
-| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
 | M08 Output | IHPR iterative harmonic phase reconstruction | Neural vocoder (51) | 180 of 8,995 | ● Standard (Griffin-Lim family (inference); vocoder not isolated.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |

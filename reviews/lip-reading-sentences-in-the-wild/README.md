@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Ordinary voiced speech BBC broadcast | Voiced speech recorded for training | 3,882 of 8,995 | ● Standard (Inherited from the LRW pipeline; broadcast voiced speech is the field default.) |
-| M02 Teacher signal | Subtitles force-aligned Filtered by IBM Watson ASR | Paired transcripts as labels | 31 of 8,995 | ● Standard (Automatic subtitle-aligned labels inherited from LRW; standard for broadcast data.) |
-| M03 Train / calibrate | Word-to-sentence length curriculum Scheduled sampling to 0.25 Uniform modality selection | Length curriculum for sequence decoders | 18 of 8,995 | ● Standard (First length curriculum in the wiki and widely copied, but the 76.5 to 61.1% WER gain is one run and was later attributed to sub-sequence augmentation, so not ahead.) |
-| M04 Use-time act | Ordinary voiced speech TV video at test | Voiced speech at use time | 5,595 of 8,995 | ● Standard (Inherited; voiced speech at use time is the field default.) |
-| M05 Sensing | Mouth crop 120 px grey, 25 Hz 5-frame early fusion 13-dim MFCC | Camera mouth ROI plus microphone | 7,329 of 8,995 | ● Standard (Inherited from LRW; camera mouth ROI plus microphone is the field default.) |
+| M01 Training-time act | Ordinary voiced speech BBC broadcast | Voiced speech recorded for training | 3,882 of 8,995 | ● Standard (Taken from the LRW pipeline; broadcast voiced speech is the field default.) |
+| M02 Teacher signal | Subtitles force-aligned Filtered by IBM Watson ASR | Paired transcripts as labels | 31 of 8,995 | ● Standard (Automatic subtitle-aligned labels taken from LRW; standard for broadcast data.) |
+| M03 Train / calibrate | Word-to-sentence length curriculum Scheduled sampling to 0.25 Uniform modality selection | Length curriculum for sequence decoders | 18 of 8,995 | ● Standard (First length curriculum in the wiki and widely copied, but the 76.5 to 61.1% WER gain is a lone run and was later attributed to sub-sequence augmentation, so not ahead.) |
+| M04 Use-time act | Ordinary voiced speech TV video at test | Voiced speech at use time | 5,595 of 8,995 | ● Standard (Unchanged; voiced speech at use time is the field default.) |
+| M05 Sensing | Mouth crop 120 px grey, 25 Hz 5-frame early fusion 13-dim MFCC | Camera mouth ROI plus microphone | 7,329 of 8,995 | ● Standard (Taken from LRW; camera mouth ROI plus microphone is the field default.) |
 | M06 Decoding | LSTM encoders x2 Dual attention char decoder Beam 4 | Attention seq2seq decoding from non-audio signals | 36 of 8,995 | ● Standard (LAS imported from audio ASR; no decoder comparison on LRS and LRW/GRID results are fine-tunes of the LRS model, so method and data scale are confounded and it is not ahead.) |
 | M07 Runtime aids | No external LM Decoder-internal LM Beam width 4 | External LM in beam search | 745 of 8,995 | ● Standard (No external LM with beam 4 is ordinary practice for attention decoders.) |
 | M08 Output | Characters (45 symbols) Text | Text output | 3,268 of 8,995 | ● Standard (Character output is standard.) |
 | M09 Confirmation | None | Confirmation in online systems only | 82 of 8,995 | – Not applicable (Offline benchmark study; confirmation does not apply.) |
 | M10 Correction | None | Correction in online systems only | 82 of 8,995 | – Not applicable (Offline benchmark study; correction does not apply.) |
 | M11 Eval reference | LRS (BBC, 118k sentences) Split by broadcast date Speaker overlap unstated | In-the-wild sentence test sets; speaker-disjoint only in some | 5 of 8,995 | ✕ Not reported (LRS made in-the-wild sentence lipreading measurable, but train/test speaker overlap is not reported and BBC presenters recur across broadcasts.) |
-| M12 Evaluation | CER, WER, unigram BLEU; one run Professional lipreader on 200 clips Machine subset unstated | Machine vs human lipreader on the same material | 7 of 8,995 | ✕ Not reported (The machine beats the lipreader in direction, but whether 50.2% was scored on the same 200 clips and run-to-run variance are not reported.) |
+| M12 Evaluation | CER, WER, unigram BLEU; no spread Professional lipreader on 200 clips Machine subset unstated | Machine vs human lipreader on the same material | 7 of 8,995 | ✕ Not reported (The machine beats the lipreader in direction, but whether 50.2% was scored on the same 200 clips and run-to-run variance are not reported.) |
 | M13 Hardware & limits | 1 Titan X GPU, ~10 days Release promised in arXiv v2 only; never released | Compute and data availability reported | 6,075 of 8,995 | ● Standard (Compute is reported; the dataset release promised in arXiv v2 was dropped from the CVF version and LRS stayed unreleased.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) changed three components: a dual-attention character decoder (M06), a word-to-sentence length curriculum (M03) and an automatically built BBC sentence benchmark (M11). M11 is its lasting contribution: its pipeline became LRS2-BBC and LRS3-TED [[2]](#ref-2), although LRS itself was never released [[3]](#ref-3). The decoder is standard: LAS carried over from ASR. On LSVSR data a phoneme-CTC system with an external language model later reached 40.9% against 76.8% WER for an attention model [[4]](#ref-4), but units, front end and decoding differ, so the decoder's share is unknown. The curriculum is standard: its 76.5% to 61.1% WER gain is one run, later attributed to sub-sequence augmentation [[5]](#ref-5). "Better than a professional lipreader" holds in direction (50.2% against 73.8% WER), but the conditions are unequal, the machine is not shown to have read the same 200 clips, and speaker independence is asserted, not shown.
+The paper [[1]](#ref-1) changed three components: a dual-attention character decoder (M06), a word-to-sentence length curriculum (M03) and an automatically built BBC sentence benchmark (M11). M11 is its lasting contribution: its pipeline became LRS2-BBC and LRS3-TED [[2]](#ref-2), although LRS itself was never released [[3]](#ref-3). The decoder is standard: LAS carried over from ASR. On LSVSR data a phoneme-CTC system with an external language model later reached 40.9% against 76.8% WER for an attention model [[4]](#ref-4), but units, front end and decoding differ, so the decoder's share is unknown. The curriculum is standard: its 76.5% to 61.1% WER gain is a lone run, later attributed to sub-sequence augmentation [[5]](#ref-5). "Better than a professional lipreader" holds in direction (50.2% against 73.8% WER), but the conditions are unequal, the machine is not shown to have read the same 200 clips, and speaker independence is asserted, not shown.
 
 ## Against the field, component by component
 
@@ -69,7 +69,7 @@ LRS splits by broadcast date, but LRW §2 [[13]](#ref-13) says BBC presenters re
 
 **State of the art:** Jain and Harte [[18]](#ref-18) (2026) score models and humans on identical material (65% against 83% WER) and ask whether the errors are human-like; LSVSR [[4]](#ref-4) reported professionals at 86.4% and 92.9%.
 
-Not reported: the paper does not say whether 50.2% was scored on the lipreader's 200 clips; every number is one run.
+Not reported: the paper does not say whether 50.2% was scored on the lipreader's 200 clips; every number is a lone run.
 
 ## The 13 components
 

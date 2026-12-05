@@ -36,17 +36,17 @@ With no seeds, run count or dispersion (§5.1), the 1.2-point margin over [[5]](
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRW, LRW-1000 broadcast speech | Inherited LRW lineage | – | standard |
-| M02 Training-only supervision | Word-class labels only | Inherited LRW lineage | – | standard |
+| M01 Training-time action | LRW, LRW-1000 broadcast speech | LRW lineage | – | standard |
+| M02 Training-only supervision | Word-class labels only | LRW lineage | – | standard |
 | M03 Training and adaptation | 50-word warm-up, then cosine; variable-length crop | Word-boundary indicators, LRW n=156 (pattern match 40) | [[2]](#ref-2) (2022): 92.8% LRW (WB) | standard |
-| M04 Use-time action | Overt speech, audio unused | Inherited LRW lineage | – | standard |
-| M05 Sensors | Grayscale 88x88 mouth crop | Inherited ResNet lineage | – | standard |
+| M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
+| M05 Sensors | Grayscale 88x88 mouth crop | ResNet lineage | – | standard |
 | M06 Processing and decoding | Multi-scale dilated TCN | Recurrent back end, LRW n=156 (pattern match 115) | [[3]](#ref-3) (2024): 93.2% LRW | standard |
-| M07 Lexicon and LM | None (closed softmax) | Inherited LRW lineage | – | standard |
-| M08 Output | One word class | Inherited LRW lineage | – | standard |
+| M07 Lexicon and LM | None (closed softmax) | LRW lineage | – | standard |
+| M08 Output | One word class | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
-| M11 Reference construction | LRW, LRW-1000 labels | Inherited LRW lineage | – | standard |
+| M11 Reference construction | LRW, LRW-1000 labels | LRW lineage | – | standard |
 | M12 Evaluation | LRW, LRW-1000 top-1; runs not reported | ResNet-18 front end, LRW n=155 (pattern match 90) | [[3]](#ref-3) (2024): 95.0% LRW (WB) | standard |
 | M13 Device and cost | 3 to 1 GPU-weeks; no size | Not compared | – | standard |
 

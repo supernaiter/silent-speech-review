@@ -17,7 +17,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | L i s t e n ,   i m a g i n e   h e a r i n g ,   r e p e a t   a l o u d | Cued word or vowel repetition |  | ● Standard (Inherited from the Pei 2011 / Martin 2014 covert repetition lineage.) |
+| M01 Training-time act | L i s t e n ,   i m a g i n e   h e a r i n g ,   r e p e a t   a l o u d | Cued word or vowel repetition |  | ● Standard (Taken from the Pei 2011 / Martin 2014 covert repetition lineage.) |
 | M02 Teacher signal | I n s t r u c t e d   w o r d   l a b e l s | Item labels |  | ● Standard (No training-only signal.) |
 | M03 Train / calibrate | P e r - s u b j e c t   o f f l i n e   t r a i n i n g ,   i n n e r   L O O   g r i d   s e a r c h | Per-participant offline |  | ● Standard (Weights and parameters from training folds.) |
 | M04 Use-time act | I m a g i n e   h e a r i n g   t h e   j u s t - h e a r d   w o r d | Cued imagery with paired overt condition |  | ● Standard (No same-delay no-imagery control.) |

@@ -14,11 +14,11 @@ The paper [[1]](#ref-1) changes training-only supervision (M02): HuBERT features
 
 **State of the art:** At 30 h labelled LRS3 (Large), the paper's 29.1% led AV-HuBERT [[6]](#ref-6) (2022) and RAVEn [[7]](#ref-7) (2023), both at 32.5%, by 3.4 points (inference). In 2026 pseudo-labelling without an audio memory reaches 23.7% in that setting (Large, 30 h labelled, LRS3+VoxCeleb2 unlabelled) [[8]](#ref-8) [later], 5.4 points lower (inference); its teacher sees audio in training.
 
-The gain over the no-memory baseline holds: 46.1% to 41.6% on LRS3 (Table III), 32.2% to 28.7% on LRS2 at 28 h (Table II), 59.9% to 54.5% with TM-seq2seq (Table VI). Against distillation on the same student the gain is 43.6% to 41.6% (Table IV), 4.6% relative, one run (inference). The memory's training data alone moves WER from 44.7% (LRS2, 223 h) to 43.3% (LRS3, 433 h) and 41.5% (both, 656 h) (Table IX), a spread larger than that edge, and the larger sets add in-domain LRS3 audio. Verdict: standard; quantization is not shown to beat distillation with matched labels and repetition.
+The gain over the no-memory baseline holds: 46.1% to 41.6% on LRS3 (Table III), 32.2% to 28.7% on LRS2 at 28 h (Table II), 59.9% to 54.5% with TM-seq2seq (Table VI). Against distillation on the same student the gain is 43.6% to 41.6% (Table IV), 4.6% relative, a lone run (inference). The memory's training data alone moves WER from 44.7% (LRS2, 223 h) to 43.3% (LRS3, 433 h) and 41.5% (both, 656 h) (Table IX), a spread larger than that edge, and the larger sets add in-domain LRS3 audio. Verdict: standard; quantization is not shown to beat distillation with matched labels and repetition.
 
 ### M12 Evaluation: LRS3 visual-only WER
 
-**Usual approach:** The 258 unique studies on the topic (pattern match, Appendix) report LRS3 visual-only test WER; 141 have the training slot recorded (slot-filled), mostly without a supervision kind (text 18, paired audio 17, self-supervised 6). The paper reports single runs without seeds (Tables I to IX).
+**Usual approach:** The 258 unique studies on the topic (pattern match, Appendix) report LRS3 visual-only test WER; 141 have the training slot recorded (slot-filled), mostly without a supervision kind (text 18, paired audio 17, self-supervised 6). The paper reports lone runs without seeds (Tables I to IX).
 
 **State of the art:** At release (2023) the paper's 23.6% (433 h plus 1,326 h pseudo-labelled) trailed SynthVSR Large at 18.2% without a language model on 3,068 h plus 3,652 h synthetic [[4]](#ref-4) [concurrent], and Auto-AVSR at 19.1% with a language model on 3,448 h [[9]](#ref-9) [concurrent]. Both lead with more data. On public data the best today is 16.9% with a language model [[4]](#ref-4); USR 2.0 Huge reaches 17.6%, its decoding naming no language model [[8]](#ref-8) [later]. Verdict: standard.
 
@@ -37,12 +37,12 @@ The gain over the no-memory baseline holds: 46.1% to 41.6% on LRS3 (Table III), 
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | LRS3 30/433 h and LRS2 28/223 h settings; test partition not named | Benchmark splits (slot-filled 239) | – | standard |
-| M12 Evaluation | LRS3 and LRS2 WER, single run, no seeds | Visual-only LRS3 WER (pattern match 258) | LRS3, public data: 16.9% WER with LM, 18.2% without [[4]](#ref-4) | standard |
+| M12 Evaluation | LRS3 and LRS2 WER, no spread, no seeds | Visual-only LRS3 WER (pattern match 258) | LRS3, public data: 16.9% WER with LM, 18.2% without [[4]](#ref-4) | standard |
 | M13 Device and cost | Offline; about 5M added parameters; no latency or compute | Laboratory or benchmark only (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "New state-of-the-art performances" on LRS3 (Abstract): Table I lists only the Base rows of [[4]](#ref-4) (27.9% at 433 h), not its Large row. The lead over RAVEn's 24.4% is 0.8 points from one run (inference).
+- "New state-of-the-art performances" on LRS3 (Abstract): Table I lists only the Base rows of [[4]](#ref-4) (27.9% at 433 h), not its Large row. The lead over RAVEn's 24.4% is 0.8 points from a lone run (inference).
 - The 656 h memory is "applied to the VSR model in other experiments" (§V-H), so the 30 h and 28 h rows use transcripts the AV-HuBERT and RAVEn rows lack.
 - Comparator rows use no language model (§V-A); the proposed rows do not say.
 - The memory is said to serve "any VSR model" (§II); two backbones are tested.

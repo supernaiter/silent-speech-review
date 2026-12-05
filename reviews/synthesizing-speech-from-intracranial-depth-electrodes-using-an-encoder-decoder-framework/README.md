@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt reading, Dutch | Overt speech |  | ● Standard (Inherited.) |
+| M01 Training-time act | Overt reading, Dutch | Overt speech |  | ● Standard (Unchanged.) |
 | M02 Teacher signal | 80-bin mel | Paired-audio target |  | ● Standard (Tacotron-2 recipe.) |
 | M03 Train / calibrate | Per participant, five seeds | Per participant |  | ● Standard (Learning rate tuned on P3.) |
 | M04 Use-time act | Overt, offline | Overt speech |  | ● Standard (Authors concede overt only.) |
-| M05 Sensing | sEEG, 70-170 Hz | ECoG (intracranial priors) |  | ● Standard (Inherited from the group.) |
+| M05 Sensing | sEEG, 70-170 Hz | ECoG (intracranial priors) |  | ● Standard (Taken from the group.) |
 | M06 Decoding | Attention encoder-decoder | Frame by frame (of 11 prior) | 6 of 11 | ● Standard (Design prior in EEG and video; gain not isolated.) |
 | M07 Runtime aids | None | None |  | – Not applicable (Direct spectrogram regression.) |
 | M08 Output | Pretrained WaveGlow | Mixed (WaveNet, Griffin-Lim, unit concatenation) |  | ● Standard (Own-voice claim unmeasured.) |
 | M09 Confirmation | Offline | Offline |  | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Simultaneous audio | Recorded audio |  | ● Standard (Inherited.) |
+| M11 Eval reference | Simultaneous audio | Recorded audio |  | ● Standard (Unchanged.) |
 | M12 Evaluation | MSE, r, 2-option test; no null | Null (of 11 prior) | 7 of 11 | ▼ Behind (No null for r or MSE.) |
 | M13 Hardware & limits | Offline | Offline |  | ● Standard (Authors concede not real time.) |
 

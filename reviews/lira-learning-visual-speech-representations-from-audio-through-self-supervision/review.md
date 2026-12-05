@@ -4,7 +4,7 @@ Pingchuan Ma, Rodrigo Mira, Stavros Petridis, Björn W. Schuller, Maja Pantic. I
 
 ## Verdict
 
-LiRA [[1]](#ref-1) changes the training-only supervision (M02), regressing frozen PASE+ features instead of distilling a recognizer, and the pre-training objective (M03), regression instead of contrastive learning; both stay standard. Pre-training helps strongly at 1% of LRW labels (24.5% against 3.6%, Sec. 4.1), but with all labels adds 0.7 points on LRW (Table 1) and 0.3 on LRS2 (Table 2), one run each. The same encoder from scratch already beats every other self-supervised method in Table 1, and the LRS2 state-of-the-art claim holds only under the authors' "no external labelled datasets" qualifier: their [concurrent] Conformer paper reaches 37.9% with an LRW-initialised front end [[2]](#ref-2), below LiRA's 38.8%, and Table 2 omits that row. LipSound [[3]](#ref-3), which regressed mel spectrograms from lip video in 2019, is not cited.
+LiRA [[1]](#ref-1) changes the training-only supervision (M02), regressing frozen PASE+ features instead of distilling a recognizer, and the pre-training objective (M03), regression instead of contrastive learning; both stay standard. Pre-training helps strongly at 1% of LRW labels (24.5% against 3.6%, Sec. 4.1), but with all labels adds 0.7 points on LRW (Table 1) and 0.3 on LRS2 (Table 2), no spread. The same encoder from scratch already beats every other self-supervised method in Table 1, and the LRS2 state-of-the-art claim holds only under the authors' "no external labelled datasets" qualifier: their [concurrent] Conformer paper reaches 37.9% with an LRW-initialised front end [[2]](#ref-2), below LiRA's 38.8%, and Table 2 omits that row. LipSound [[3]](#ref-3), which regressed mel spectrograms from lip video in 2019, is not cited.
 
 ## Against the field, component by component
 
@@ -22,9 +22,9 @@ The authors credit Afouras et al. and name what they avoid, an ASR "trained on l
 
 **State of the art:** RAVEn Base (2023) [[10]](#ref-10) [later] reaches 32.1% LRS2 WER with the same 433 h unlabelled and 223 h labelled, no LM, 6.7 points below LiRA's 38.8% with an LM (inference); Large with 1,759 h reaches 23.2%.
 
-LiRA-Supervised, with no pre-training, reaches 87.4%, above AV-PPC's 84.8% [concurrent], the best other self-supervised row (Table 1), so "significantly outperforms other self-supervised methods" holds for the system, not the objective. LiRA-Frozen's 83.1% is the best of the layers in Fig. 3, with no stated selection split. The authors call the LRS2 gain over curriculum learning "a small improvement" (Sec. 4.2), and the 9.5 points over TM-seq2seq repeat the 9.2 (48.3% to 39.1%) of the followed recipe [[2]](#ref-2) (inference). The authors state the benefit is greatest for small labelled sets (Sec. 1). Under a stronger later recipe the full-label gain is 0.2 points (inference), 92.1% to 92.3% with word boundaries as listed in [[6]](#ref-6). Standard: confounded by the backbone, one run per point.
+LiRA-Supervised, with no pre-training, reaches 87.4%, above AV-PPC's 84.8% [concurrent], the best other self-supervised row (Table 1), so "significantly outperforms other self-supervised methods" holds for the system, not the objective. LiRA-Frozen's 83.1% is the best of the layers in Fig. 3, with no stated selection split. The authors call the LRS2 gain over curriculum learning "a small improvement" (Sec. 4.2), and the 9.5 points over TM-seq2seq repeat the 9.2 (48.3% to 39.1%) of the followed recipe [[2]](#ref-2) (inference). The authors state the benefit is greatest for small labelled sets (Sec. 1). Under a stronger later recipe the full-label gain is 0.2 points (inference), 92.1% to 92.3% with word boundaries as listed in [[6]](#ref-6). Standard: confounded by the backbone, a lone run per point.
 
-### M12 Evaluation: single-run benchmark claims
+### M12 Evaluation: unrepeated benchmark claims
 
 **Usual approach:** None of the 30 prior LRW systems with full text reports a run spread (pattern match, 8 hits inspected, Appendix); LiRA follows this.
 
@@ -47,7 +47,7 @@ The 0.7-point LRW gain, a 5.6% relative error reduction (inference), has no seed
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Public LRW and LRS2 test sets | Public benchmark split | – | standard |
-| M12 Evaluation | LRW accuracy and LRS2 WER, one run per point, no seeds | No run spread (30 of 30 prior LRW systems) (pattern match 30) | [[6]](#ref-6) LRW 93.2% ± 0.1 (three seeds) | standard |
+| M12 Evaluation | LRW accuracy and LRS2 WER, a lone run per point, no seeds | No run spread (30 of 30 prior LRW systems) (pattern match 30) | [[6]](#ref-6) LRW 93.2% ± 0.1 (three seeds) | standard |
 | M13 Device and cost | Offline GPU training | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence

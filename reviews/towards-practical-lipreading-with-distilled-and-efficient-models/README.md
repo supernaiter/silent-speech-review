@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRW, LRW-1000 video | Inherited LRW lineage |  | ● Standard (Inherited.) |
+| M01 Training-time act | LRW, LRW-1000 video | LRW lineage |  | ● Standard (Unchanged.) |
 | M02 Teacher signal | Self-distillation; KD for small students | No distillation, prior n=156 | 154 of 156 | ▲ Ahead (0 prior; 2 datasets, no seeds.) |
-| M03 Train / calibrate | MS-TCN recipe, AdamW, mixup | Inherited [@martinez2020tcn] |  | ● Standard (Inherited.) |
-| M04 Use-time act | Overt speech, audio unused | Inherited LRW lineage |  | ● Standard (Inherited.) |
-| M05 Sensing | Grayscale 88x88 mouth crop | Inherited LRW lineage |  | ● Standard (Inherited.) |
+| M03 Train / calibrate | MS-TCN recipe, AdamW, mixup | Unchanged [@martinez2020tcn] |  | ● Standard (Unchanged.) |
+| M04 Use-time act | Overt speech, audio unused | LRW lineage |  | ● Standard (Unchanged.) |
+| M05 Sensing | Grayscale 88x88 mouth crop | LRW lineage |  | ● Standard (Unchanged.) |
 | M06 Decoding | ShuffleNet v2 + separable TCN | Full-size front end, prior n=156 | 154 of 156 | ● Standard (2 prior mobile designs.) |
-| M07 Runtime aids | None (closed softmax) | Inherited LRW lineage |  | ● Standard (No language model.) |
-| M08 Output | One word class | Inherited LRW lineage |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None (closed softmax) | LRW lineage |  | ● Standard (No language model.) |
+| M08 Output | One word class | LRW lineage |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Not applicable (offline) |  | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Not applicable (offline) |  | – Not applicable (Offline study.) |
-| M11 Eval reference | LRW, LRW-1000 labels | Inherited LRW lineage |  | ● Standard (Splits as distributed.) |
-| M12 Evaluation | Top-1, single runs | Single LRW value, prior n=29 | 29 of 29 | ● Standard (No seeds or spread.) |
+| M11 Eval reference | LRW, LRW-1000 labels | LRW lineage |  | ● Standard (Splits as distributed.) |
+| M12 Evaluation | Top-1, no spread | Single LRW value, prior n=29 | 29 of 29 | ● Standard (No seeds or spread.) |
 | M13 Hardware & limits | FLOPs and parameters; no latency | No FLOPs, prior n=156; parameters in 25 (mentions) | 153 of 156 | ● Standard (No device timing.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training targets (M02), network (M06) and cost budget (M13). Self-distillation is ahead: none of the 156 prior lip-reading decoders uses it (Appendix), and all students beat the original teacher on LRW and LRW-1000 (Tables 1-2), in single runs and, on LRW-1000, by about the gap between two teacher runs. The efficient network is standard: depthwise-separable lip readers predate it [[2]](#ref-2), [[3]](#ref-3), and its separable head is tested differently on each dataset. The cost budget is standard: FLOPs and parameters, no device timing. That intermediate teachers beat the best model (§1, §4) has no reported number. Today it trails work without word boundaries or outside data by 2.5 points on LRW [[4]](#ref-4) (inference).
+The paper [[1]](#ref-1) changes training targets (M02), network (M06) and cost budget (M13). Self-distillation is ahead: none of the 156 prior lip-reading decoders uses it (Appendix), and all students beat the original teacher on LRW and LRW-1000 (Tables 1-2), in lone runs and, on LRW-1000, by about the gap between two teacher runs. The efficient network is standard: depthwise-separable lip readers predate it [[2]](#ref-2), [[3]](#ref-3), and its separable head is tested differently on each dataset. The cost budget is standard: FLOPs and parameters, no device timing. That intermediate teachers beat the best model (§1, §4) has no reported number. Today it trails work without word boundaries or outside data by 2.5 points on LRW [[4]](#ref-4) (inference).
 
 ## Against the field, component by component
 
@@ -63,7 +63,7 @@ Channel shuffling was in MobiVSR, spatio-temporal depthwise convolution in MobiL
 
 No hardware timing is added (§1-§5). Verdict: standard.
 
-### M12 Evaluation: single runs on LRW
+### M12 Evaluation: lone runs on LRW
 
 **Usual approach:** 0 of 29 prior LRW decoders report a run spread (pattern match, Appendix).
 
@@ -75,18 +75,18 @@ Verdict: standard.
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRW, LRW-1000 video | Inherited LRW lineage | – | standard |
+| M01 Training-time action | LRW, LRW-1000 video | LRW lineage | – | standard |
 | M02 Training-only supervision | Self-distillation; KD for small students | No distillation, prior n=156 (pattern match 154) | [[4]](#ref-4) (2022): 92.8% LRW (WB) | ahead |
-| M03 Training and adaptation | MS-TCN recipe, AdamW, mixup | Inherited [[14]](#ref-14) | – | standard |
-| M04 Use-time action | Overt speech, audio unused | Inherited LRW lineage | – | standard |
-| M05 Sensors | Grayscale 88x88 mouth crop | Inherited LRW lineage | – | standard |
+| M03 Training and adaptation | MS-TCN recipe, AdamW, mixup | Unchanged [[14]](#ref-14) | – | standard |
+| M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
+| M05 Sensors | Grayscale 88x88 mouth crop | LRW lineage | – | standard |
 | M06 Processing and decoding | ShuffleNet v2 + separable TCN | Full-size front end, prior n=156 (pattern match 154) | [[11]](#ref-11) (2025): 88.1% LRW, 14.0 M params | standard |
-| M07 Lexicon and LM | None (closed softmax) | Inherited LRW lineage | – | standard |
-| M08 Output | One word class | Inherited LRW lineage | – | standard |
+| M07 Lexicon and LM | None (closed softmax) | LRW lineage | – | standard |
+| M08 Output | One word class | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
-| M11 Reference construction | LRW, LRW-1000 labels | Inherited LRW lineage | – | standard |
-| M12 Evaluation | Top-1, single runs | Single LRW value, prior n=29 (pattern match 29) | [[16]](#ref-16) (2024): mean ± SD over 3 seeds | standard |
+| M11 Reference construction | LRW, LRW-1000 labels | LRW lineage | – | standard |
+| M12 Evaluation | Top-1, no spread | Single LRW value, prior n=29 (pattern match 29) | [[16]](#ref-16) (2024): mean ± SD over 3 seeds | standard |
 | M13 Device and cost | FLOPs and parameters; no latency | No FLOPs, prior n=156; parameters in 25 (mentions) (pattern match 153) | [[15]](#ref-15) (2025): >40 FPS on Jetson Xavier NX | standard |
 
 ## Where the claims outrun the evidence
@@ -170,8 +170,8 @@ Data behind this review. Full texts of the papers are not included.
 - [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master (M02) is new for lip reading but shown on one LRS2 run; confidence curriculum (M03) adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
 - [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention (M06), sync and GAN losses (M02) and evaluation (M12) are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
 - [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training (M02, M03) is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
-- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is one run, and GRID gains are small.
-- [Speaker disentanglement in video-to-speech conversion](../speaker-disentanglement-in-video-to-speech-conversion/) (2021). Speaker-conditioned video-to-speech with adversarial identity removal: both standard (gradient reversal on GRID lips dates from 2017); EER uses the training embedding network; one run.
+- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is a lone run, and GRID gains are small.
+- [Speaker disentanglement in video-to-speech conversion](../speaker-disentanglement-in-video-to-speech-conversion/) (2021). Speaker-conditioned video-to-speech with adversarial identity removal: both standard (gradient reversal on GRID lips dates from 2017); EER uses the training embedding network; no spread.
 
 ---
 

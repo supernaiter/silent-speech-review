@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced TED/YouTube speech | Voiced speech recorded for training | 4,015 of 8,995 | ● Standard (Inherited from the LRS3 / VoxCeleb2 pipeline.) |
+| M01 Training-time act | Voiced TED/YouTube speech | Voiced speech recorded for training | 4,015 of 8,995 | ● Standard (Taken from the LRS3 / VoxCeleb2 pipeline.) |
 | M02 Teacher signal | Audio as training-only target and input Video-only test | Paired audio as training-only supervision | 258 of 8,995 | ● Standard (Audio-as-teacher is common) |
 | M03 Train / calibrate | Masked prediction of refined audio-visual clusters | Transcribed-video training; self-supervised in 6 of 141 LRS3 papers | 6 of 8,995 | ● Standard (Large single-dataset gain over scratch and over the read priors, but one test set and no repeated runs) |
-| M04 Use-time act | Voiced speech video at test | Voiced speech at use time | 6,538 of 8,995 | ● Standard (Inherited) |
-| M05 Sensing | Mouth ROI 96x96, 25 Hz; filterbank audio | Camera mouth ROI plus microphone | 8,898 of 8,995 | ● Standard (Inherited LRS3 preprocessing.) |
-| M06 Decoding | ResNet-18 + Transformer; CTC or S2S | CNN front end + sequence model | 8,925 of 8,995 | ● Standard (Inherited front end) |
+| M04 Use-time act | Voiced speech video at test | Voiced speech at use time | 6,538 of 8,995 | ● Standard (Unchanged) |
+| M05 Sensing | Mouth ROI 96x96, 25 Hz; filterbank audio | Camera mouth ROI plus microphone | 8,898 of 8,995 | ● Standard (Unchanged LRS3 preprocessing.) |
+| M06 Decoding | ResNet-18 + Transformer; CTC or S2S | CNN front end + sequence model | 8,925 of 8,995 | ● Standard (Unchanged front end) |
 | M07 Runtime aids | 4-gram LM (CTC); none (S2S) | LM in decoding (sparse slot) | 120 of 8,995 | ● Standard (Decoder trained on LRS3 transcripts still learns in-domain text.) |
-| M08 Output | Text | Text output | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Text | Text output | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Mostly absent | 82 of 8,995 | – Not applicable (Offline benchmark.) |
 | M10 Correction | None (offline) | Mostly absent | 82 of 8,995 | – Not applicable (Offline benchmark.) |
-| M11 Eval reference | LRS3 open-speaker test | Public benchmark split | 239 of 8,995 | ● Standard (Inherited LRS3 split) |
+| M11 Eval reference | LRS3 open-speaker test | Public benchmark split | 239 of 8,995 | ● Standard (Unchanged LRS3 split) |
 | M12 Evaluation | LRS3 test WER, no repeated runs | LRS3 visual-only WER | 258 of 8,995 | ● Standard (Usual metric, but the headline SOTA claim compares across label regimes and Sec. C.2 cites an open-speaker value absent from Table 1.) |
 | M13 Hardware & limits | 32-64 V100 GPUs | Offline GPU training | 6,721 of 8,995 | ● Standard (Inference cost not reported) |
 

@@ -14,7 +14,7 @@ VCA-GAN [[1]](#ref-1) changes the generator (M06), attention from three mel reso
 
 **State of the art:** Scoring each system's samples with one GRID recognizer (0.1% WER on real audio), Kefalas et al. (2024) [later] list Mira et al.'s journal version at 4.07% WER on four seen speakers against 5.62% for VCA-GAN (Table IV) [[3]](#ref-3); on LRW the same work puts SVTS [[5]](#ref-5) [concurrent] at 12.90% against 37.07% (Table VIII).
 
-"The first work to explicitly model the local and global lip movements" (§1) describes the 11-of-14 default (Appendix); only where context enters is new, backed by one run on 33-speaker GRID, WER 5.43% to 5.02% (Table 1). Under one recognizer it trails the prior GAN at 33 speakers (5.10% against 4.59%; SVTS-S [concurrent] 2.37%) but leads it on LRW (37.07% against 42.38%) [[3]](#ref-3). Verdict: standard.
+"The first work to explicitly model the local and global lip movements" (§1) describes the 11-of-14 default (Appendix); only where context enters is new, backed by lone runs on 33-speaker GRID, WER 5.43% to 5.02% (Table 1). Under one recognizer it trails the prior GAN at 33 speakers (5.10% against 4.59%; SVTS-S [concurrent] 2.37%) but leads it on LRW (37.07% against 42.38%) [[3]](#ref-3). Verdict: standard.
 
 ### M02 Training-only supervision: adversarial and synchronization losses
 
@@ -22,7 +22,7 @@ VCA-GAN [[1]](#ref-1) changes the generator (M06), attention from three mel reso
 
 **State of the art:** SLTS (2023) [later] corrects the audio-video offset during training and reaches 2.92% k-WER (a Kaldi recognizer trained on four GRID speakers) against 8.50% for VCA-GAN retrained by the same authors under a 70k-iteration cap; time-aligned ESTOI 0.592 against 0.552 (Table 2) [[7]](#ref-7).
 
-The synchronization loss lowers WER from 5.02% to 4.91% in one run (Table 1). Niu and Mak [[7]](#ref-7) [later] report GRID offsets within one video frame, so a sync-loss gain on GRID is small (inference). Multi-discriminators remove 0.11 WER points (4.91% to 4.80%, inference); the GAN loss itself is never ablated (Table 1). Verdict: standard for both.
+The synchronization loss lowers WER from 5.02% to 4.91% in lone runs (Table 1). Niu and Mak [[7]](#ref-7) [later] report GRID offsets within one video frame, so a sync-loss gain on GRID is small (inference). Multi-discriminators remove 0.11 WER points (4.91% to 4.80%, inference); the GAN loss itself is never ablated (Table 1). Verdict: standard for both.
 
 ### M12 Evaluation: recognizers and baselines
 
@@ -38,7 +38,7 @@ Table 2 claims Google-API WERs "for fair comparison" (§4.3.2), yet it copies fo
 |---|---|---|---|---|
 | M01 Training-time action | GRID, TCD-TIMIT, LRW | Speech video | – | standard |
 | M02 Training-only supervision | GAN losses; contrastive sync loss | Regression only, no sync loss (pattern match 12) | [[7]](#ref-7) (2023): GRID k-WER 2.92% | standard |
-| M03 Training and adaptation | One run per setting | Multi-speaker training | – | standard |
+| M03 Training and adaptation | Lone runs per setting | Multi-speaker training | – | standard |
 | M04 Use-time action | Overt speech, audio muted | Overt speech | – | standard |
 | M05 Sensors | Lip crop, ResNet-18 | Camera video | – | standard |
 | M06 Processing and decoding | Attention to bi-GRU context, 2D GAN | Recurrent context, non-AR decoder (pattern match 11) | [[3]](#ref-3) (2024): GRID WER 4.07% | standard |

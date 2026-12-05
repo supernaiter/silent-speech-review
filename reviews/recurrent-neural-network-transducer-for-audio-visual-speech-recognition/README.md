@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced speech in public YouTube videos | Voiced speech recorded for training |  | ● Standard (Inherited.) |
+| M01 Training-time act | Voiced speech in public YouTube videos | Voiced speech recorded for training |  | ● Standard (Unchanged.) |
 | M02 Teacher signal | 31k h YouTube video, ASR-checked captions | No single corpus of 1,000 h or more; of 361 before 2019-11 | 360 of 361 | ● Standard (Scale-up of the V2P pipeline (3,886 h) [@shillingford2018v2p]; corpus not released.) |
-| M03 Train / calibrate | Audio dropout; competing speech in 10% of training | No noise, competing speech or modality dropout; of 107 before 2019-11 | 80 of 107 | ● Standard (Competing-speaker training predates it on GRID [@chao2016speaker]; modality dropout credited to the authors' ref. [32]; one run, one test set.) |
-| M04 Use-time act | Voiced speech; noise added at test | Voiced speech at use time |  | ● Standard (Inherited.) |
-| M05 Sensing | Mouth crops, 23 to 30 fps; 16 kHz audio | Camera mouth region plus microphone |  | ● Standard (Inherited from the V2P front end.) |
+| M03 Train / calibrate | Audio dropout; competing speech in 10% of training | No noise, competing speech or modality dropout; of 107 before 2019-11 | 80 of 107 | ● Standard (Competing-speaker training predates it on GRID [@chao2016speaker]; modality dropout credited to the authors' ref. [32]; no spread, one test set.) |
+| M04 Use-time act | Voiced speech; noise added at test | Voiced speech at use time |  | ● Standard (Unchanged.) |
+| M05 Sensing | Mouth crops, 23 to 30 fps; 16 kHz audio | Camera mouth region plus microphone |  | ● Standard (Taken from the V2P front end.) |
 | M06 Decoding | RNN-T; audio shift tied to video frame rate | CTC or attention decoders (neural systems, 2018) |  | ● Standard (No earlier neural transducer in the ledger (Appendix), but no comparison with CTC or attention on the same data.) |
 | M07 Runtime aids | External LM not stated; characters, no lexicon; beam 4 | LM in decoding varies |  | ✕ Not reported (Character outputs and beam width are reported; external LM use is not (Sec. 1, Sec. 4).) |
-| M08 Output | Characters (75 symbols) | Text output |  | ● Standard (Inherited.) |
+| M08 Output | Characters (75 symbols) | Text output |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Mostly absent |  | – Not applicable (Offline study.) |
 | M10 Correction | None (offline) | Mostly absent |  | – Not applicable (Offline study.) |
 | M11 Eval reference | Non-public YTD EV18; LRS3-TED test | Public benchmark split |  | ● Standard (Video-ID exclusion only; speakers not reported.) |
-| M12 Evaluation | Babble, competing speech, 95% CIs; one run | Largest group: noise at stated SNRs, no variability estimate; of 107 before 2019-11 | 50 of 107 | ● Standard (Test-set intervals are rare before 2019-11 (Appendix); no seeds or repeated runs.) |
-| M13 Hardware & limits | 128 TPU cores; data and models restricted | Offline GPU or TPU training |  | ● Standard (Inherited.) |
+| M12 Evaluation | Babble, competing speech, 95% CIs; no spread | Largest group: noise at stated SNRs, no variability estimate; of 107 before 2019-11 | 50 of 107 | ● Standard (Test-set intervals are rare before 2019-11 (Appendix); no seeds or repeated runs.) |
+| M13 Hardware & limits | 128 TPU cores; data and models restricted | Offline GPU or TPU training |  | ● Standard (Unchanged.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes three components, all standard. M06: the first neural transducer for visual or audio-visual speech in the ledger (0 of 123 earlier sentence-level studies, Appendix), a design still at 0.9% LRS3 AVSR WER [[2]](#ref-2) [later]; but no CTC or attention baseline on the same data, as [[3]](#ref-3) ran. M02 scales the V2P caption-mining pipeline [[4]](#ref-4) to 31k hours. M03 mixes competing speech into 10% of training utterances, a step from GRID-scale work [[5]](#ref-5) to large-vocabulary training, on one run and one test set. The LRS3 claim (Abstract) sets 31k hours against 1.4k and 4k hours (Table 7), confounding data and decoder, as the authors say (Sec. 4.5).
+The paper [[1]](#ref-1) changes three components, all standard. M06: the first neural transducer for visual or audio-visual speech in the ledger (0 of 123 earlier sentence-level studies, Appendix), a design still at 0.9% LRS3 AVSR WER [[2]](#ref-2) [later]; but no CTC or attention baseline on the same data, as [[3]](#ref-3) ran. M02 scales the V2P caption-mining pipeline [[4]](#ref-4) to 31k hours. M03 mixes competing speech into 10% of training utterances, a step from GRID-scale work [[5]](#ref-5) to large-vocabulary training, on a lone run and one test set. The LRS3 claim (Abstract) sets 31k hours against 1.4k and 4k hours (Table 7), confounding data and decoder, as the authors say (Sec. 4.5).
 
 ## Against the field, component by component
 
@@ -84,7 +84,7 @@ Overlap mixing cuts A/V WER on competing speech from 37.4% to 25.6% (Tables 5, 6
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Non-public YTD EV18; LRS3-TED test | Public benchmark split | – | standard |
-| M12 Evaluation | Babble, competing speech, 95% CIs; one run | Largest group: noise at stated SNRs, no variability estimate; of 107 before 2019-11 (pattern match 50) | [[2]](#ref-2) 1.9% at 0 dB babble | standard |
+| M12 Evaluation | Babble, competing speech, 95% CIs; no spread | Largest group: noise at stated SNRs, no variability estimate; of 107 before 2019-11 (pattern match 50) | [[2]](#ref-2) 1.9% at 0 dB babble | standard |
 | M13 Device and cost | 128 TPU cores; data and models restricted | Offline GPU or TPU training | – | standard |
 
 ## Where the claims outrun the evidence

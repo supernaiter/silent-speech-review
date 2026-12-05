@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced LRS3 and English VoxCeleb2 video | Voiced speech recorded for training |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Subword transcripts, 30 h or 433 h of LRS3 | Text labels |  | ● Standard (Inherited; audio is a use-time input, not training-only supervision.) |
+| M01 Training-time act | Voiced LRS3 and English VoxCeleb2 video | Voiced speech recorded for training |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Subword transcripts, 30 h or 433 h of LRS3 | Text labels |  | ● Standard (Unchanged; audio is a use-time input, not training-only supervision.) |
 | M03 Train / calibrate | AV-HuBERT pre-training; noise in pre-training and fine-tuning; no run count | No self-supervised pre-training; of 143 AVSR studies before 2022-01 | 141 of 143 | ● Standard (New design (0 of 143 earlier AVSR studies); one test set, no seeds or run count, so not ahead.) |
-| M04 Use-time act | Voiced speech video with added noise at test | Voiced speech at use time |  | ● Standard (Inherited.) |
-| M05 Sensing | Lip video and one microphone; MUSAN and LRS3 noise | Camera mouth region plus microphone |  | ● Standard (Inherited from AV-HuBERT preprocessing.) |
-| M06 Decoding | AV-HuBERT LARGE encoder, 9-layer Transformer decoder | CNN front end plus sequence model |  | ● Standard (Inherited (AV-HuBERT lineage).) |
+| M04 Use-time act | Voiced speech video with added noise at test | Voiced speech at use time |  | ● Standard (Unchanged.) |
+| M05 Sensing | Lip video and one microphone; MUSAN and LRS3 noise | Camera mouth region plus microphone |  | ● Standard (Taken from AV-HuBERT preprocessing.) |
+| M06 Decoding | AV-HuBERT LARGE encoder, 9-layer Transformer decoder | CNN front end plus sequence model |  | ● Standard (Unchanged (AV-HuBERT lineage).) |
 | M07 Runtime aids | No external LM (released config; paper silent) | LM in decoding varies |  | ● Standard (Paper does not state it; code sets LM weight 0.) |
-| M08 Output | Text (subwords) | Text output |  | ● Standard (Inherited.) |
+| M08 Output | Text (subwords) | Text output |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark.) |
 | M10 Correction | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark.) |
 | M11 Eval reference | LRS3 test set; MUSAN and LRS3 noise pools | Public benchmark split |  | ● Standard (Validation and test babble share one file in the released code.) |
 | M12 Evaluation | Four noise types, five SNRs; no interval or run count | Additive noise at stated SNRs, no variability estimate; of 143 AVSR studies before 2022-01 | 69 of 143 | ● Standard (Matches the field; a test-set interval as in Makino et al. 2019 was available.) |
-| M13 Hardware & limits | 64 V100 GPUs; no runtime | Offline GPU training |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | 64 V100 GPUs; no runtime | Offline GPU training |  | ● Standard (Unchanged.) |
 
 </details>
 

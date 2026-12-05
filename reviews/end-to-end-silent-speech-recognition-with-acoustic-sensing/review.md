@@ -22,7 +22,7 @@ None of the 28 studies in the Appendix uses carrier phase apart from the target;
 
 **State of the art:** Auto-AVSR (2023) trains with joint CTC/attention and reaches 14.6% visual-only WER on LRS2 [[7]](#ref-7) [later]. The closest controlled comparison of the pure forms is from 2018: Transformer 50.0% against 55.0% WER for the best CTC model (Table 1) on a shared front end, 9% relative (inference), attributed to the attention model learning the corpus [[3]](#ref-3).
 
-The target's gaps are 3.7 against 2.6%, 10.5 against 8.4% and 8.8 against 8.1% (bar labels, Fig. 4(c)), 30%, 20% and 8% relative (inference), one run each. Direction and explanation repeat [[3]](#ref-3); 3 studies make this comparison (confirmed; Appendix). Verdict: standard.
+The target's gaps are 3.7 against 2.6%, 10.5 against 8.4% and 8.8 against 8.1% (bar labels, Fig. 4(c)), 30%, 20% and 8% relative (inference), no spread. Direction and explanation repeat [[3]](#ref-3); 3 studies make this comparison (confirmed; Appendix). Verdict: standard.
 
 ### M12 Evaluation: how test data are separated
 

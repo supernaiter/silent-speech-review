@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced LRS3 / VoxCeleb2 talking-face video | Voiced speech recorded for training |  | ● Standard (Inherited from the LRS3 / VoxCeleb2 pipeline.) |
+| M01 Training-time act | Voiced LRS3 / VoxCeleb2 talking-face video | Voiced speech recorded for training |  | ● Standard (Taken from the LRS3 / VoxCeleb2 pipeline.) |
 | M02 Teacher signal | Joint audio-teacher latents; ASR pseudo-labels in self-training | Distillation from an audio or speech model (5 of 9 prior) | 5 of 9 | ● Standard (Same audio pseudo-labelling route as AV-HuBERT on the same data: 7.7 against 3.9 points; pseudo-label decoding not stated.) |
 | M03 Train / calibrate | Asymmetric cross-modal prediction of momentum-teacher latents | Contrastive objectives (3 of 7 prior); none with a momentum teacher | 3 of 7 | ● Standard (Cross-modal asymmetric use of data2vec-style momentum teachers; ties AV-HuBERT at Large, 30 h (32.5%); ablations Base only, no repeat runs.) |
-| M04 Use-time act | Voiced speech video at test | Voiced speech at use time |  | ● Standard (Inherited.) |
-| M05 Sensing | Grayscale mouth ROI, 25 fps; raw 16 kHz audio | Camera mouth ROI plus microphone |  | ● Standard (Inherited; raw waveform instead of filterbanks is a minor departure.) |
-| M06 Decoding | ResNet-18 + Transformer; hybrid CTC/attention | CNN front end + sequence model |  | ● Standard (Inherited from the ESPnet / Ma et al. lineage.) |
-| M07 Runtime aids | Transformer LM, shallow fusion, beam 40 | LM in decoding |  | ● Standard (Inherited; selected weight not stated in the paper (public script: 0.3).) |
-| M08 Output | Text | Text output |  | ● Standard (Inherited.) |
+| M04 Use-time act | Voiced speech video at test | Voiced speech at use time |  | ● Standard (Unchanged.) |
+| M05 Sensing | Grayscale mouth ROI, 25 fps; raw 16 kHz audio | Camera mouth ROI plus microphone |  | ● Standard (Unchanged; raw waveform instead of filterbanks is a minor departure.) |
+| M06 Decoding | ResNet-18 + Transformer; hybrid CTC/attention | CNN front end + sequence model |  | ● Standard (Taken from the ESPnet / Ma et al. lineage.) |
+| M07 Runtime aids | Transformer LM, shallow fusion, beam 40 | LM in decoding |  | ● Standard (Unchanged; selected weight not stated in the paper (public script: 0.3).) |
+| M08 Output | Text | Text output |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark study.) |
 | M10 Correction | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark study.) |
 | M11 Eval reference | LRS3 and LRS2 public test sets | Public benchmark split |  | ● Standard (VoxCeleb2 speaker overlap with the LRS3 test set not discussed.) |
-| M12 Evaluation | LRS3 test WER, single runs, no seeds | No run spread (15 of 20 prior LRS3 systems) | 15 of 20 | ● Standard (Typical of the field; the same group reported ten-run spread earlier; abstract picks 25.9% over the 19.3% in its own table.) |
-| M13 Hardware & limits | 32 / 128 A100 GPUs for pre-training | Offline GPU training |  | ● Standard (Inherited.) |
+| M12 Evaluation | LRS3 test WER, no spread, no seeds | No run spread (15 of 20 prior LRS3 systems) | 15 of 20 | ● Standard (Typical of the field; the same group reported ten-run spread earlier; abstract picks 25.9% over the 19.3% in its own table.) |
+| M13 Hardware & limits | 32 / 128 A100 GPUs for pre-training | Offline GPU training |  | ● Standard (Unchanged.) |
 
 </details>
 
@@ -78,7 +78,7 @@ The 90,000-hour claim survives without the LM (24.8% against 25.9%, Table 1), bu
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3 and LRS2 public test sets | Public benchmark split | – | standard |
-| M12 Evaluation | LRS3 test WER, single runs, no seeds | No run spread (15 of 20 prior LRS3 systems) (pattern match 15) | [[9]](#ref-9) 12.8% (100k h non-public); 17.6% public [[4]](#ref-4) | standard |
+| M12 Evaluation | LRS3 test WER, no spread, no seeds | No run spread (15 of 20 prior LRS3 systems) (pattern match 15) | [[9]](#ref-9) 12.8% (100k h non-public); 17.6% public [[4]](#ref-4) | standard |
 | M13 Device and cost | 32 / 128 A100 GPUs for pre-training | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence
@@ -103,7 +103,7 @@ The 90,000-hour claim survives without the LM (24.8% against 25.9%, Table 1), bu
 
 ## Appendix: literature search
 
-- M03, self-supervised-pretraining. Inclusion rule: self-supervised or teacher-generated pre-training on unlabelled non-audio-only input before supervised fine-tuning for speech or text decoding; audio-only self-supervised ASR and checkpoint reuse excluded. Ledger counts: 1,526 unique studies slot-filled for M03; 123 unique studies pattern match (all years). Prior means first public before 2022-06, [concurrent] 2022-06 to 2023-06. After screening against the rule (separation, enhancement, deepfake, synchronisation, speaker-embedding, pre-2015 and checkpoint-reuse papers removed): 7 prior studies (contrastive 3, audio-target regression 2, masked cluster prediction 2, momentum teacher 0) and 3 [concurrent] (momentum teacher 1). Full-text pattern for momentum or EMA teachers near visual speech: 9 unique studies besides the target, none earlier. Priors from the target's reference list outside the wiki: data2vec and BYOL (Sec. 2). Read in full: [[2]](#ref-2) (prior), [[3]](#ref-3) (prior), [[4]](#ref-4) (state of the art). Known-item recall 1.0.
+- M03, self-supervised-pretraining. Inclusion rule: self-supervised or teacher-generated pre-training on unlabelled non-audio-only input before supervised fine-tuning for speech or text decoding; audio-only self-supervised ASR and checkpoint reuse excluded. Ledger counts: 1,526 unique studies slot-filled for M03; 123 unique studies pattern match (all years). Prior means first public before 2022-06, [concurrent] 2022-06 to 2023-06. After screening against the rule (separation, enhancement, deepfake, synchronisation, speaker-embedding, pre-2015 and checkpoint-reuse papers removed): 7 prior studies (contrastive 3, audio-target regression 2, masked cluster prediction 2, momentum teacher 0) and 3 [concurrent] (momentum teacher 1). Full-text pattern for momentum or EMA teachers near visual speech: 9 unique studies besides the target, none earlier. Priors from the target's reference list named by citation: data2vec and BYOL (Sec. 2). Read in full: [[2]](#ref-2) (prior), [[3]](#ref-3) (prior), [[4]](#ref-4) (state of the art). Known-item recall 1.0.
 - M02, audio-knowledge-transfer-to-video. Inclusion rule: lip-reading and video-to-speech studies with video-only input at test that use paired audio or a speech model in training (distillation, audio-feature regression, audio memory); audio-visual models needing audio at test excluded. Ledger counts: 31 unique studies slot-filled for M02; 54 unique studies pattern match (all years). After screening (mentions only, self-distillation without audio, AVSR without transfer removed): 9 prior studies, 7 with full text; distillation from an audio or speech model 5 (2 by title), audio memory 2, audio-target regression 2; 2 [concurrent]. Read in full: [[7]](#ref-7) (prior), [[3]](#ref-3) (prior), [[2]](#ref-2) (prior, self-training), [[4]](#ref-4) (state of the art). Known-item recall 1.0 on the published seed set; 0.5 on this review's seeds (LiRA missed by the pattern).
 - M12, lrs3-visual-only-wer. Inclusion rule: visual-only WER on the LRS3 test set, any training regime; audio-only and audio-visual rows excluded. Ledger counts: 6,960 unique studies slot-filled for M12; 258 unique studies pattern match (all years). Prior systems after screening (keyword spotting, synchronisation, separation, surveys and LRS2-only papers removed): 20; run-spread pattern hits 5, of which [[8]](#ref-8) reports ten training runs. Read in full: [[8]](#ref-8) (prior), [[9]](#ref-9) (state of the art, non-public data), [[4]](#ref-4) (state of the art, public data). Known-item recall 1.0.
 
@@ -149,7 +149,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 - [Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning](../improving-the-gap-in-visual-speech-recognition-between-normal-and-silent-speech-based-on-metric-learning/) (2023). Joint normal-silent training does most of the gap closing; the viseme KL terms add 0.93 WER points with no run count reported, so the metric-learning gain is not established.
-- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, single runs.
+- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, no spread.
 
 ---
 

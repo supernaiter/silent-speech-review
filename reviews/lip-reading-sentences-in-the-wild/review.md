@@ -4,7 +4,7 @@ Joon Son Chung, Andrew Senior, Oriol Vinyals, Andrew Zisserman. CVPR 2017. doi:[
 
 ## Verdict
 
-The paper [[1]](#ref-1) changed three components: a dual-attention character decoder (M06), a word-to-sentence length curriculum (M03) and an automatically built BBC sentence benchmark (M11). M11 is its lasting contribution: its pipeline became LRS2-BBC and LRS3-TED [[2]](#ref-2), although LRS itself was never released [[3]](#ref-3). The decoder is standard: LAS carried over from ASR. On LSVSR data a phoneme-CTC system with an external language model later reached 40.9% against 76.8% WER for an attention model [[4]](#ref-4), but units, front end and decoding differ, so the decoder's share is unknown. The curriculum is standard: its 76.5% to 61.1% WER gain is one run, later attributed to sub-sequence augmentation [[5]](#ref-5). "Better than a professional lipreader" holds in direction (50.2% against 73.8% WER), but the conditions are unequal, the machine is not shown to have read the same 200 clips, and speaker independence is asserted, not shown.
+The paper [[1]](#ref-1) changed three components: a dual-attention character decoder (M06), a word-to-sentence length curriculum (M03) and an automatically built BBC sentence benchmark (M11). M11 is its lasting contribution: its pipeline became LRS2-BBC and LRS3-TED [[2]](#ref-2), although LRS itself was never released [[3]](#ref-3). The decoder is standard: LAS carried over from ASR. On LSVSR data a phoneme-CTC system with an external language model later reached 40.9% against 76.8% WER for an attention model [[4]](#ref-4), but units, front end and decoding differ, so the decoder's share is unknown. The curriculum is standard: its 76.5% to 61.1% WER gain is a lone run, later attributed to sub-sequence augmentation [[5]](#ref-5). "Better than a professional lipreader" holds in direction (50.2% against 73.8% WER), but the conditions are unequal, the machine is not shown to have read the same 200 clips, and speaker independence is asserted, not shown.
 
 ## Against the field, component by component
 
@@ -38,7 +38,7 @@ LRS splits by broadcast date, but LRW §2 [[13]](#ref-13) says BBC presenters re
 
 **State of the art:** Jain and Harte [[18]](#ref-18) (2026) score models and humans on identical material (65% against 83% WER) and ask whether the errors are human-like; LSVSR [[4]](#ref-4) reported professionals at 86.4% and 92.9%.
 
-Not reported: the paper does not say whether 50.2% was scored on the lipreader's 200 clips; every number is one run.
+Not reported: the paper does not say whether 50.2% was scored on the lipreader's 200 clips; every number is a lone run.
 
 ## The 13 components
 

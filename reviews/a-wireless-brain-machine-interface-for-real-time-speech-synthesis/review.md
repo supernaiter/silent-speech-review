@@ -18,7 +18,7 @@ The decoder is refit each session on one minute of mimicking four heard vowels, 
 
 ### M08 Output: two formants of a Klatt synthesizer
 
-**Usual approach:** Of 180 intracranial speech-synthesis studies (pattern match, unique studies, one run; Appendix), 54 name a neural vocoder and 9 a formant synthesizer; in the ledger the formant designs driven by brain signals are this paper and same-group work (Appendix). The paper steers 2 of 63 synthesizer parameters, F1 and F2 (Methods).
+**Usual approach:** Of 180 intracranial speech-synthesis studies (pattern match, unique studies; Appendix), 54 name a neural vocoder and 9 a formant synthesizer; in the ledger the formant designs driven by brain signals are this paper and same-group work (Appendix). The paper steers 2 of 63 synthesizer parameters, F1 and F2 (Methods).
 
 **State of the art:** 5.24% listener WER from continuous and tokenized acoustic features (2026, [later], offline) [[4]](#ref-4).
 

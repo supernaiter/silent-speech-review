@@ -28,7 +28,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M09 Confirmation | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Own ten-word set, cued labels | Own recorded corpus | 239 of 8,995 | ● Standard (Per-subject counts unclear (Sec. III.A).) |
-| M12 Evaluation | Random 80/20 sample split, single run | Speaker-disjoint most frequent, no majority | 65 of 8,995 | ✕ Not reported (Speaker or session separation, seeds and chance level not stated.) |
+| M12 Evaluation | Random 80/20 sample split, no spread | Speaker-disjoint most frequent, no majority | 65 of 8,995 | ✕ Not reported (Speaker or session separation, seeds and chance level not stated.) |
 | M13 Hardware & limits | External PC or phone; FLOPs-based latency | Device constraints reported | 6,721 of 8,995 | ✕ Not reported (Measured latency and power not reported; latency is a FLOPs estimate.) |
 
 </details>
@@ -78,7 +78,7 @@ Whether a subject or session sits on both sides of the split is not stated (Sec.
 | M09 Confirmation | None | Mostly absent (slot-filled 82) | – | not applicable |
 | M10 Correction | None | Mostly absent (slot-filled 82) | – | not applicable |
 | M11 Reference construction | Own ten-word set, cued labels | Own recorded corpus (slot-filled 239) | – | standard |
-| M12 Evaluation | Random 80/20 sample split, single run | Speaker-disjoint most frequent, no majority (pattern match 65) | [[5]](#ref-5) [later]: 85.8%, 26 words, subject-independent | not reported |
+| M12 Evaluation | Random 80/20 sample split, no spread | Speaker-disjoint most frequent, no majority (pattern match 65) | [[5]](#ref-5) [later]: 85.8%, 26 words, subject-independent | not reported |
 | M13 Device and cost | External PC or phone; FLOPs-based latency | Device constraints reported (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence

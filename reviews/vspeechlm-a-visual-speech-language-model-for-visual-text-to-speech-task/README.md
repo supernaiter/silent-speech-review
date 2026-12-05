@@ -17,13 +17,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Recorded voiced speech (Chem, GRID, LRS2) | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | MFA phoneme durations as aligner labels | Paired-audio targets | 31 of 8,995 | ● Standard (Inherited from duration-based dubbing.) |
+| M01 Training-time act | Recorded voiced speech (Chem, GRID, LRS2) | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | MFA phoneme durations as aligner labels | Paired-audio targets | 31 of 8,995 | ● Standard (Taken from duration-based dubbing.) |
 | M03 Train / calibrate | ESPnet SpeechLM init, joint fine-tuning | Pretrain then adapt | 1,526 of 8,995 | ● Standard (Pretraining corpus not named; WER 151% without it.) |
-| M04 Use-time act | Script, lip video, reference voice | Visual TTS task | 5,595 of 8,995 | ● Standard (Inherited task definition.) |
-| M05 Sensing | AV-HuBERT lip features, 25 fps | Camera video | 7,329 of 8,995 | ● Standard (Inherited front end.) |
+| M04 Use-time act | Script, lip video, reference voice | Visual TTS task | 5,595 of 8,995 | ● Standard (Unchanged task definition.) |
+| M05 Sensing | AV-HuBERT lip features, 25 fps | Camera video | 7,329 of 8,995 | ● Standard (Unchanged front end.) |
 | M06 Decoding | Per-frame phoneme argmax into codec LM | Lip-derived timing, diffusion/flow/mel decoder | 5 of 8,995 | ● Standard (Lip-set durations predate it; no monotonic constraint.) |
-| M07 Runtime aids | Reference speech prompt | Reference voice | 119 of 8,995 | ● Standard (Inherited; test-time reference utterance not stated.) |
+| M07 Runtime aids | Reference speech prompt | Reference voice | 119 of 8,995 | ● Standard (Unchanged; test-time reference utterance not stated.) |
 | M08 Output | EnCodec 8 codebooks, 16 kHz | Waveform | 3,268 of 8,995 | ● Standard (Codec caps UTMOS (3.77 resynthesis vs 4.19 GT, Chem).) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline synthesis.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline synthesis.) |

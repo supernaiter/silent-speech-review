@@ -22,7 +22,7 @@ LSVSR is 15.8 times LRS but 8.2 times the [concurrent] LRS3 [[6]](#ref-6) at abo
 
 **State of the art:** Sub-word outputs without a lexicon lead today: 12.8% LRS3 WER [[5]](#ref-5) [later] (2024), 17.6% on public data [[8]](#ref-8) [later] (2026).
 
-Both halves preceded the target: [[2]](#ref-2) (prior) decodes visual-only DNN-HMM phoneme models through a Kaldi WFST with a pronunciation dictionary and word bigram (its Sec. 5); [[3]](#ref-3) (prior) decodes CTC phoneme or viseme posteriors through Eesen WFSTs, scoring video-only output in visemes (its Table 2). The authors credit Eesen and deep-network/HMM hybrids (Sec. 2), not these two. A recall check over 2,209 wiki studies finds no earlier visual-only CTC phoneme model decoded to words by WFST (Appendix). The measured phoneme gain is 3.2 WER points in the LipNet pair, 89.8% against 93.0% (Table 1), on one test set and one run. Standard.
+Both halves preceded the target: [[2]](#ref-2) (prior) decodes visual-only DNN-HMM phoneme models through a Kaldi WFST with a pronunciation dictionary and word bigram (its Sec. 5); [[3]](#ref-3) (prior) decodes CTC phoneme or viseme posteriors through Eesen WFSTs, scoring video-only output in visemes (its Table 2). The authors credit Eesen and deep-network/HMM hybrids (Sec. 2), not these two. A recall check over 2,209 wiki studies finds no earlier visual-only CTC phoneme model decoded to words by WFST (Appendix). The measured phoneme gain is 3.2 WER points in the LipNet pair, 89.8% against 93.0% (Table 1), on one test set and a lone run. Standard.
 
 ### M07 Lexicon and LM: word 5-gram
 

@@ -16,14 +16,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | ~500 voiced commands per speaker | Paired voiced recordings |  | ● Standard (Inherited.) |
-| M02 Teacher signal | 64-band mel from paired audio | Paired-audio targets |  | ● Standard (Inherited.) |
+| M01 Training-time act | ~500 voiced commands per speaker | Paired voiced recordings |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | 64-band mel from paired audio | Paired-audio targets |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per-speaker training | Speaker-dependent, validation split |  | ✕ Not reported (No validation set or seeds.) |
 | M04 Use-time act | Voiced-trained, used silently; qualitative | Silent drop reported as a number | 6 of 6 | ▼ Behind (Drop already measured (2016).) |
 | M05 Sensing | Ultrasound only | Ultrasound plus lip video | 7 of 10 | ● Standard (3 priors ultrasound-only.) |
 | M06 Decoding | 2D CNN to mel + 1D refinement | MLP or fully connected DNN | 5 of 10 | ● Standard (Video-to-speech precedent; no DNN baseline.) |
-| M07 Runtime aids | None | None (direct synthesis) |  | ● Standard (Inherited.) |
-| M08 Output | Griffin-Lim waveform | Vocoder or inversion |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None | None (direct synthesis) |  | ● Standard (Unchanged.) |
+| M08 Output | Griffin-Lim waveform | Vocoder or inversion |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Audio played into unmodified smart speaker | No decoded audio into a device | 43 of 43 | ▲ Ahead (Route new (0 of 43); voiced input only.) |
 | M10 Correction | Informal practice after listening | No correction step |  | ✕ Not reported (No measure.) |
 | M11 Eval reference | Mel round trip as ceiling | Resynthesized reference |  | ● Standard (Ceiling 90.0%.) |
@@ -179,9 +179,9 @@ Data behind this review. Full texts of the papers are not included.
 - [Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces](../autoencoder-based-articulatory-to-acoustic-mapping-for-ultrasound-silent-speech-interfaces/) (2019). Standard on the encoder: autoencoder features predate it and it is never compared with PCA or DCT; behind on F0, which is copied from the recording, so the listening test is not of a silent system.
 - [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/) (2019). Convolutional denoising AE features (M06) are standard: denoising and CNN features predate it; DCT margin 0.21-0.41 points (2-4 of 1023 words), one speaker, runs unstated.
 - [Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder](../ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder/) (2019). Continuous F0 targets from articulation were prior work; MVF carrying voicing instead of a flag is new but unproven: the F0 RMSE gain uses different reference contours and naturalness is not better.
-- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end (M06) is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, one run; MSE-only evaluation (M12 behind).
+- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end (M06) is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (M12 behind).
 - [Ultra2Speech - A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images](../ultra2speech-a-deep-learning-framework-for-formant-frequency-estimation-and-tracking-from-ultrasound-tongue-images/) (2020). Formant target and hybrid front end (M06) are standard; evaluation (M12) is behind: random one-second clip split of one speaker, where earlier ultrasound work held out whole utterances.
-- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (M06, M12: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, single runs.
+- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (M06, M12: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, no spread.
 
 ---
 

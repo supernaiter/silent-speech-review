@@ -28,14 +28,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline corpus study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline corpus study.) |
 | M11 Eval reference | Prompt text, matched across modes | Prompt or transcript text | 239 of 8,995 | ● Standard (Same sentences read silently and aloud.) |
-| M12 Evaluation | WER on seen speakers; single runs | WER | 8,381 of 8,995 | ● Standard (No speaker held out and no seeds or tests; [@wang2015speaker] held speakers out.) |
+| M12 Evaluation | WER on seen speakers; no spread | WER | 8,381 of 8,995 | ● Standard (No speaker held out and no seeds or tests; [@wang2015speaker] held speakers out.) |
 | M13 Hardware & limits | Offline, laboratory probe | Laboratory setup | 6,721 of 8,995 | – Not applicable (No deployment claim.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) tests an ultrasound-plus-lip recognizer trained on modal speech on silent speech (M04) across 82 speakers, and applies fMLLR and unsupervised test-set adaptation to the mismatch (M03). Both are standard: ultrasound modal-to-silent degradation dates from 2010 [[2]](#ref-2), and fMLLR/SAT is the most frequent adaptation for non-acoustic recognizers (Appendix). The durable result is the size of the gap: with fMLLR, silent WER on TaL80 is 30.42 points (76%) above modal; a later system on the same corpus cuts the gap to 20.28 points but leaves the ratio near 1.75 (inference) [[3]](#ref-3). The adaptation claim rests on single runs, silent gains of 0.37 to 3.36 points against modal losses up to 2.42 points, adaptation on the scored test set, and no significance test. Every test speaker is in training, so nothing is shown for new users.
+The paper [[1]](#ref-1) tests an ultrasound-plus-lip recognizer trained on modal speech on silent speech (M04) across 82 speakers, and applies fMLLR and unsupervised test-set adaptation to the mismatch (M03). Both are standard: ultrasound modal-to-silent degradation dates from 2010 [[2]](#ref-2), and fMLLR/SAT is the most frequent adaptation for non-acoustic recognizers (Appendix). The durable result is the size of the gap: with fMLLR, silent WER on TaL80 is 30.42 points (76%) above modal; a later system on the same corpus cuts the gap to 20.28 points but leaves the ratio near 1.75 (inference) [[3]](#ref-3). The adaptation claim rests on lone runs, silent gains of 0.37 to 3.36 points against modal losses up to 2.42 points, adaptation on the scored test set, and no significance test. Every test speaker is in training, so nothing is shown for new users.
 
 ## Against the field, component by component
 
@@ -76,13 +76,13 @@ Unsupervised adaptation is prior work: Wand and Schultz [[5]](#ref-5) weighted a
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | Prompt text, matched across modes | Prompt or transcript text (slot-filled 239) | – | standard |
-| M12 Evaluation | WER on seen speakers; single runs | WER (slot-filled 8,381) | – | standard |
+| M12 Evaluation | WER on seen speakers; no spread | WER (slot-filled 8,381) | – | standard |
 | M13 Device and cost | Offline, laboratory probe | Laboratory setup (slot-filled 6,721) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - Training uses all 82 speakers (Sec. 3.1), every test speaker included; the closing remark on speaker-independent recognition (Sec. 4) has no experiment behind it.
-- The abstract credits unsupervised adaptation for silent gains of 0.37 to 3.36 points (Table 1): single runs, no seeds or test, TaL1 sets of 106 utterances. Both techniques raise modal WER in the same table (fMLLR 39.34 to 39.79; adaptation +2.42, +1.58 on TaL80), as the authors concede (Sec. 3.3).
+- The abstract credits unsupervised adaptation for silent gains of 0.37 to 3.36 points (Table 1): no spread, no seeds or test, TaL1 sets of 106 utterances. Both techniques raise modal WER in the same table (fMLLR 39.34 to 39.79; adaptation +2.42, +1.58 on TaL80), as the authors concede (Sec. 3.3).
 - The bigram LM uses a superset of the corpus prompts (Sec. 3.3); only acoustic training is said to exclude test prompts.
 - "Do not directly correlate with WER" rests on r = -0.009 and r = -0.1682 across 81 speakers (Fig. 5) without intervals; [[3]](#ref-3) [later] finds trajectory distance explains R² 0.060 of per-utterance WER difference, r about 0.24 (inference): equally weak, it fits the authors' missed-target idea (Sec. 4) without confirming it.
 
@@ -138,7 +138,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces](../neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces/) (2021). Standard on embedding conditioning (2.4% relative MSE gain on seen speakers); behind on speaker recognition, which never separates speaker from recording session.
 - [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS (M06) is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
 - [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/) (2021). Frame-wise ultrasound CNN VAD (M06) and audio-VAD labels (M02) are standard; one-speaker file-split test (M12) is behind held-out-speaker VAD work; 85% is 11 points over majority.
-- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, one run; later work dropped it. No MCD or listener test (M12 behind).
+- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (M12 behind).
 
 ---
 

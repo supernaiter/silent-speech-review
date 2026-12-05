@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Prompted silent mouthing of 26 NATO words | Recorded or prompted production | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Prompted silent mouthing of 26 NATO words | Recorded or prompted production | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Soft targets from a 6-ResNet1D ensemble, KL + CE | Audio or ASR teacher | 46 of 8,995 | ● Standard (Ensemble teacher new; one split.) |
 | M03 Train / calibrate | Offline pooled training, no calibration | Training records | 1,526 of 8,995 | ● Standard (No seeds; voting weights not given.) |
-| M04 Use-time act | Paced mouthing, 2 s per word | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Paced mouthing, 2 s per word | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | 3 BITalino sEMG channels (LAO, DAO, ZM) | No dominant count (8 or 4) | 2 of 8,995 | ● Standard (Placement not compared.) |
 | M06 Decoding | Soft-voting ResNet1D ensemble, then one student | CNN or HMM classifier | 35 of 8,995 | ● Standard (One unrepeated split.) |
 | M07 Runtime aids | None | No lexicon for isolated words | 119 of 8,995 | ● Standard (Spelling prior not used.) |
 | M08 Output | One of 26 class labels | Class label or text | 3,268 of 8,995 | ● Standard (Spelling not evaluated.) |
 | M09 Confirmation | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None (fuzzy matching proposed) | Mostly absent | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | Prompt identity as label, new dataset | Prompt labels | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Prompt identity as label, new dataset | Prompt labels | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | 4:1:1 split of pooled samples, unit unstated | Speaker-disjoint split | 65 of 8,995 | ✕ Not reported (Split unit and seeds not stated.) |
 | M13 Hardware & limits | GPU time 0.12 ms, 21.1 MB | Off-body, no latency or power | 24 of 8,995 | ● Standard (No device measurement.) |
 

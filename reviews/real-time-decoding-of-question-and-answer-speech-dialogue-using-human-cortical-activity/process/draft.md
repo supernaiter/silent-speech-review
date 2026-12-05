@@ -22,7 +22,7 @@ All 36 dialogue-context matches were inspected; those before July 2019 use the w
 
 **State of the art:** Card et al. (2024) [[5]](#ref-5) [later] reach 99.6% accuracy on 50 words on the first day of use; the paper's best is 61% over 24 answers, under a different signal, population and task (inference).
 
-Phone-HMM scoring is inherited from [[4]](#ref-4) and the per-sentence HMMs of [[2]](#ref-2); new are a neural event detector, replacing the 2018 audio onset trigger, and produced speech. Phone accuracy is 25.12% over 37 phones against 2.70% chance (pooled, §Results), so utterance accuracy rests on the redundancy of a small closed set. The [later] same-group system replaced phone HMMs with word classifiers [[7]](#ref-7). Verdict: standard.
+Phone-HMM scoring is taken from [[4]](#ref-4) and the per-sentence HMMs of [[2]](#ref-2); new are a neural event detector, replacing the 2018 audio onset trigger, and produced speech. Phone accuracy is 25.12% over 37 phones against 2.70% chance (pooled, §Results), so utterance accuracy rests on the redundancy of a small closed set. The [later] same-group system replaced phone HMMs with word classifiers [[7]](#ref-7). Verdict: standard.
 
 ### M12 Evaluation: what a real-time claim reports
 

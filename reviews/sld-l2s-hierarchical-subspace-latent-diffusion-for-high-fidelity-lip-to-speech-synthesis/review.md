@@ -30,7 +30,7 @@ The target's V2SFlow row (SECS 0.851) is the audio-reference variant, and its ow
 |---|---|---|---|---|
 | M01 Training-time action | LRS3 overt speech | Recorded speech video (slot-filled 3,882) | – | standard |
 | M02 Training-only supervision | Codec latents; WavLM, HuBERT losses | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | One run; selection unstated | Training records (slot-filled 1,526) | – | standard |
+| M03 Training and adaptation | No spread; selection unstated | Training records (slot-filled 1,526) | – | standard |
 | M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
 | M05 Sensors | Mouth crop, AV-HuBERT | Camera video (slot-filled 7,329) | – | standard |
 | M06 Processing and decoding | Flow matching to codec latents | Adversarial training (pattern match 54) | [[5]](#ref-5) (2025): UTMOS 4.031, 10 steps | standard |

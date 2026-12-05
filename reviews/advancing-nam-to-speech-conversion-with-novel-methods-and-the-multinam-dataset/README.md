@@ -18,11 +18,11 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Two healthy speakers, read sentences | Read sentences |  | ● Standard (Training speaker = test speaker.) |
-| M02 Teacher signal | Video-derived target (Diff-NAM); inherited MFA-TTS | Recorded, time-aligned target | 16 of 23 | ● Standard (Diff-NAM new (0 of 23 earlier) but beaten by the inherited pooled MFA-TTS.) |
+| M02 Teacher signal | Video-derived target (Diff-NAM); unchanged MFA-TTS | Recorded, time-aligned target | 16 of 23 | ● Standard (Diff-NAM new (0 of 23 earlier) but beaten by the unchanged pooled MFA-TTS.) |
 | M03 Train / calibrate | Per-speaker or pooled; LRS3-pretrained simulators | Per-speaker training |  | ● Standard (Synthetic-NAM step follows the group's augmentation [@shah2024towards].) |
 | M04 Use-time act | Murmur with soft whisper | Murmur or whisper |  | ● Standard (Healthy speakers only.) |
 | M05 Sensing | Stethoscope; NAM, whisper, video, text; 7.96 h | Air microphone, no video | 21 of 23 | ● Standard (Video with NAM since 2008 [@tran2008improvement].) |
-| M06 Decoding | NAR Seq2Seq to HuBERT space, CTC head | Spectral mapping |  | ● Standard (Inherited from [@shah2024towards].) |
+| M06 Decoding | NAR Seq2Seq to HuBERT space, CTC head | Spectral mapping |  | ● Standard (Taken from [@shah2024towards].) |
 | M07 Runtime aids | None at use time | None |  | ● Standard (Ground-truth text only builds targets.) |
 | M08 Output | Speech, one voice | Speech audio |  | ● Standard (–) |
 | M09 Confirmation | Offline | None |  | – Not applicable (Offline study.) |
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes the training target (M02) by building it from vi
 
 **State of the art:** The group's [later] model (2025) builds targets by TTS from text without alignment and reaches 17.85% WER on MultiNAM S1 and 40.10% on S2, trained on 83.52 h of pairs from both corpora including synthetic ones (whisper-medium, 5% test split) [[4]](#ref-4). Not comparable with Table II: pooled StethoSpeech scores 75.89% and 135.30% there, 26.38% and 32.61% here.
 
-The cited prior Mspec-Net aligns studio speech by DTW [[8]](#ref-8). The video route loses on its own step to the pooled NAM-plus-text target, simulated WER 17.24% against 12.37% (S1) and 21.73% against 19.64% (S2) (Table II). The authors limit the claim to "lip-to-speech methods" (§IV-B); their [later] paper reports "generalization and intelligibility issues" [[4]](#ref-4). A new design without a gain over the inherited target: standard.
+The cited prior Mspec-Net aligns studio speech by DTW [[8]](#ref-8). The video route loses on its own step to the pooled NAM-plus-text target, simulated WER 17.24% against 12.37% (S1) and 21.73% against 19.64% (S2) (Table II). The authors limit the claim to "lip-to-speech methods" (§IV-B); their [later] paper reports "generalization and intelligibility issues" [[4]](#ref-4). A new design without a gain over the unchanged target: standard.
 
 ### M05 Sensors: corpus channels
 
@@ -68,7 +68,7 @@ No split, seeds or overlap rule is given (§II–IV), yet AV-HuBERT is fine-tune
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Two healthy speakers, read sentences | Read sentences | – | standard |
-| M02 Training-only supervision | Video-derived target (Diff-NAM); inherited MFA-TTS | Recorded, time-aligned target (pattern match 16) | 17.85% WER S1, other training data, 2025 [[4]](#ref-4) | standard |
+| M02 Training-only supervision | Video-derived target (Diff-NAM); unchanged MFA-TTS | Recorded, time-aligned target (pattern match 16) | 17.85% WER S1, other training data, 2025 [[4]](#ref-4) | standard |
 | M03 Training and adaptation | Per-speaker or pooled; LRS3-pretrained simulators | Per-speaker training | – | standard |
 | M04 Use-time action | Murmur with soft whisper | Murmur or whisper | – | standard |
 | M05 Sensors | Stethoscope; NAM, whisper, video, text; 7.96 h | Air microphone, no video (pattern match 21) | StethoText, 12 speakers [[3]](#ref-3) | standard |

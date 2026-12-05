@@ -18,12 +18,12 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Prompted sentences aloud, then silently | Prompted read sentences | 4,015 of 8,995 | ● Standard (Fixed phonated-then-silent order (§3.2).) |
-| M02 Teacher signal | None; prompted or annotated affect labels | No training-only supervision | 31 of 8,995 | ● Standard (Inherited.) |
-| M03 Train / calibrate | Per-subject SVM or probe; leave-one-subject-out | Per-subject training | 1,608 of 8,995 | ● Standard (Inherited.) |
+| M02 Teacher signal | None; prompted or annotated affect labels | No training-only supervision | 31 of 8,995 | ● Standard (Unchanged.) |
+| M03 Train / calibrate | Per-subject SVM or probe; leave-one-subject-out | Per-subject training | 1,608 of 8,995 | ● Standard (Unchanged.) |
 | M04 Use-time act | Phonated and silent; cross-mode test | Overt-trained, silent-tested, degradation (pattern match 33) | 23 of 8,995 | ● Standard (BioCodec loses 3.7% (inference).) |
 | M05 Sensing | Eight bipolar facial and neck sEMG channels | Facial sEMG, Schultz-lab placement | 8,898 of 8,995 | ● Standard (Brow site E6 most prominent (§6.1).) |
-| M06 Decoding | TD-0, structural, zero-shot BioCodec; SVM or probe | Time-domain EMG features | 8,925 of 8,995 | ● Standard (Inherited.) |
-| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Inherited.) |
+| M06 Decoding | TD-0, structural, zero-shot BioCodec; SVM or probe | Time-domain EMG features | 8,925 of 8,995 | ● Standard (Unchanged.) |
+| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
 | M08 Output | Polite vs frustrated label | Synthesized audio (12); class label (5) | 99 of 8,995 | ▲ Ahead (No prior affect label from silent articulation (Appendix).) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes one component, the output (M08): an affect label
 
 **State of the art:** The best earlier affect decoding in a silent-speech system (2024) reaches 83.2% three-class accuracy from carotid pulse, not from the speech-muscle channel [[4]](#ref-4). The best earlier paralinguistic decoding from speech EMG is speaker identification on held-out sessions (2020): 73% UAR against 12.5% chance [[2]](#ref-2).
 
-The effect repeats within subject over 12 speakers (§3.4) and two recording blocks (Tables 5 and 8); across speakers EMG AUC is 0.567 to 0.574 (Table 5). Verdict: ahead, for the output only; features and classifiers are inherited.
+The effect repeats within subject over 12 speakers (§3.4) and two recording blocks (Tables 5 and 8); across speakers EMG AUC is 0.567 to 0.574 (Table 5). Verdict: ahead, for the output only; features and classifiers are carried over.
 
 ### M04 Use-time action: phonated-to-silent transfer
 

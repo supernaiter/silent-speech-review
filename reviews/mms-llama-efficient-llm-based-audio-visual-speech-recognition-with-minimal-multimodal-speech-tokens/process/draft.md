@@ -18,7 +18,7 @@ The efficiency gain is mostly the fusion, not the Q-Former. On the 433-hour abla
 
 Window-level Q-Formers already gave audio LLMs duration-proportional query counts [[2]](#ref-2) (prior, named by citation; Sec. 3.2). The rate-conditioned allocation has no counterpart among 427 prior or 60 [concurrent] VSR/AVSR studies (pattern match, Appendix). Its evidence is thin: at query frequency 3 it adds 0.7 tokens per second and moves WER from 0.95% to 0.90% (Table 2), while frequency 4 without the predictor gives 0.91% clean (Table 5); no token-matched comparison is reported. MoME [[7]](#ref-7) [later] adds that the model must be retrained for each token rate (Sec. 2). Verdict: standard.
 
-### M12 Evaluation: single-run SOTA claims and mismatched noisy rows
+### M12 Evaluation: unrepeated SOTA claims and mismatched noisy rows
 
 **Usual approach:** Of 195 prior AVSR studies, at least 153 report no seeds, repeated runs or intervals, and on LRS3 at least 49 of 61 (pattern match, Appendix). MMS-LLaMA reports one WER per cell.
 

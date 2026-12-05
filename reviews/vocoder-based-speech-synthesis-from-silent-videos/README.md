@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | No user training action; GRID read sentences | Reading tasks | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | CTC character head trained jointly with the vocoder-feature decoders | Acoustic targets only; text loss in 10 synthesis studies | 34 of 8,995 | ● Standard (Multi-task idea of a 2018 ultrasound system (HMM states); ESTOI +0.007 to +0.013, one run each.) |
-| M03 Train / calibrate | Joint end-to-end training per split; best validation PESQ checkpoint | Per-corpus training | 1,608 of 8,995 | ● Standard (Inherited; no seeds or repeated runs.) |
-| M04 Use-time act | Voiced read speech, video alone at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | No user training action; GRID read sentences | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | CTC character head trained jointly with the vocoder-feature decoders | Acoustic targets only; text loss in 10 synthesis studies | 34 of 8,995 | ● Standard (Multi-task idea of a 2018 ultrasound system (HMM states); ESTOI +0.007 to +0.013, no spread.) |
+| M03 Train / calibrate | Joint end-to-end training per split; best validation PESQ checkpoint | Per-corpus training | 1,608 of 8,995 | ● Standard (Unchanged; no seeds or repeated runs.) |
+| M04 Use-time act | Voiced read speech, video alone at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Frontal video, aligned face (128x96) or its lower half, 7 frames | Mouth or face crop from video | 8,898 of 8,995 | ● Standard (Mouth suffices on seen speakers.) |
 | M06 Decoding | WORLD features: spectral envelope, aperiodicity, F0, voicing | Neural vocoder (49) | 165 of 8,995 | ● Standard (ESTOI 0.455 against 0.329 for the 2019 GAN on seen speakers; unseen: PESQ tie, higher ESTOI.) |
-| M07 Runtime aids | None; best-path CTC decoding | No language model | 120 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | None; best-path CTC decoding | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
 | M08 Output | Waveform in the seen speakers' voices plus character text | Synthesized audio | 3,760 of 8,995 | ● Standard (Text output is a by-product of the PESQ-selected model.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | GRID: four seen speakers pooled 90/5/5; 15/7/10 unseen-speaker split | Within-corpus splits | 239 of 8,995 | ● Standard (Utterance split and seed not stated.) |
-| M12 Evaluation | PESQ, ESTOI; WER of the CTC head, not of the speech | Objective scores, single run | 8,381 of 8,995 | ● Standard (No ASR on synthesized speech, no chance level, one run.) |
+| M12 Evaluation | PESQ, ESTOI; WER of the CTC head, not of the speech | Objective scores, no spread | 8,381 of 8,995 | ● Standard (No ASR on synthesized speech, no chance level, no spread.) |
 | M13 Hardware & limits | Real time claimed; no latency or hardware | Laboratory or benchmark only | 6,721 of 8,995 | ✕ Not reported (Real-time claim unquantified.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: a CTC character head trained jointly with the acoustic decoders (M02), and WORLD vocoder features as the acoustic route (M06). Both are standard. The text loss follows the multi-task idea of a 2018 ultrasound system [[2]](#ref-2) (HMM states there, CTC characters here) and moves ESTOI by 0.007 to 0.013 in one run per configuration, too little to credit. The WORLD route beats the 2019 GAN on seen GRID speakers (ESTOI 0.455 against 0.329), and a later scoring of the released samples keeps that order [[3]](#ref-3); on unseen speakers PESQ ties and ESTOI is higher (0.227 against 0.198). The weakest claim is joint recognition: the 15.1% and 51.6% WER come from the CTC head of a PESQ-selected model, not from the speech. Today raw-waveform systems reach 4.07% ASR WER on seen speakers against 9.29% for this one [[3]](#ref-3).
+The paper [[1]](#ref-1) changes two components: a CTC character head trained jointly with the acoustic decoders (M02), and WORLD vocoder features as the acoustic route (M06). Both are standard. The text loss follows the multi-task idea of a 2018 ultrasound system [[2]](#ref-2) (HMM states there, CTC characters here) and moves ESTOI by 0.007 to 0.013 in a lone run per configuration, too little to credit. The WORLD route beats the 2019 GAN on seen GRID speakers (ESTOI 0.455 against 0.329), and a later scoring of the released samples keeps that order [[3]](#ref-3); on unseen speakers PESQ ties and ESTOI is higher (0.227 against 0.198). The weakest claim is joint recognition: the 15.1% and 51.6% WER come from the CTC head of a PESQ-selected model, not from the speech. Today raw-waveform systems reach 4.07% ASR WER on seen speakers against 9.29% for this one [[3]](#ref-3).
 
 ## Against the field, component by component
 
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes two components: a CTC character head trained joi
 
 **State of the art:** In a 2023 lip-to-speech system, removing the feature-level CTC loss, with ASR-based output supervision kept, raises ASR WER on LRS2 from 60.54% to 84.27% (Table 1 of [[4]](#ref-4)) [later]: a 28% relative reduction from that one text term, measured on the synthesized speech (inference).
 
-Here the text head adds 0.01 and 0.03 PESQ and 0.007 and 0.008 ESTOI on seen speakers (Table 3), 1.6% and 1.8% relative, and 0.03 and 0.06 PESQ and 0.013 and 0.008 ESTOI on unseen speakers, 6.1% and 4.0% relative ESTOI (inference). All eight signs agree, but each is one run, checkpoint chosen by validation PESQ (Table 1). Verdict: standard.
+Here the text head adds 0.01 and 0.03 PESQ and 0.007 and 0.008 ESTOI on seen speakers (Table 3), 1.6% and 1.8% relative, and 0.03 and 0.06 PESQ and 0.013 and 0.008 ESTOI on unseen speakers, 6.1% and 4.0% relative ESTOI (inference). All eight signs agree, but each is a lone run, checkpoint chosen by validation PESQ (Table 1). Verdict: standard.
 
 ### M06 Processing: WORLD vocoder features as the acoustic route
 
@@ -70,14 +70,14 @@ Against its prior the route holds: seen-speaker ESTOI 0.455 against 0.329 for th
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | GRID: four seen speakers pooled 90/5/5; 15/7/10 unseen-speaker split | Within-corpus splits (slot-filled 239) | – | standard |
-| M12 Evaluation | PESQ, ESTOI; WER of the CTC head, not of the speech | Objective scores, single run (slot-filled 8,381) | – | standard |
+| M12 Evaluation | PESQ, ESTOI; WER of the CTC head, not of the speech | Objective scores, a lone run (slot-filled 8,381) | – | standard |
 | M13 Device and cost | Real time claimed; no latency or hardware | Laboratory or benchmark only (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - "Simultaneously reconstruct and recognise" (Abstract): the WER values (Table 3) come from best-path CTC decoding of the text head (Sec. 2.4), not from ASR on the synthesized audio, unlike the 26.6% ASR WER of the comparison system [[5]](#ref-5).
 - The checkpoint is chosen by validation PESQ (Table 1); the authors concede this favours reconstruction over recognition on unseen speakers, where the face model reaches 69.3% WER against 51.6% (Sec. 3.2).
-- "Improvement over existing video-to-speech approaches" (Abstract) holds clearly for seen speakers; on unseen speakers only ESTOI improves, in single runs (Table 3, Sec. 3.2).
+- "Improvement over existing video-to-speech approaches" (Abstract) holds clearly for seen speakers; on unseen speakers only ESTOI improves, in lone runs (Table 3, Sec. 3.2).
 - "Real time" (Abstract) rests on no latency or hardware figure in Sec. 2 or Sec. 3.
 - No WER chance level is given for the six-word grammar (Sec. 2.1), so 51.6% on unseen speakers has no floor.
 

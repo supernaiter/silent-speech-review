@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Subject-dependent training, 2-3 h | Training action | 3,882 of 8,995 | ● Standard (Inherited (BAE/Delsys lineage).) |
-| M02 Teacher signal | Prompted text only | Training supervision | 31 of 8,995 | ● Standard (Inherited; no acoustic target.) |
+| M01 Training-time act | Subject-dependent training, 2-3 h | Training action | 3,882 of 8,995 | ● Standard (Unchanged (BAE/Delsys lineage).) |
+| M02 Teacher signal | Prompted text only | Training supervision | 31 of 8,995 | ● Standard (Unchanged; no acoustic target.) |
 | M03 Train / calibrate | No calibration stated | Training and calibration | 1,526 of 8,995 | ✕ Not reported (Only online detector adaptation described.) |
-| M04 Use-time act | Silently mouthed speech | Use-time action | 5,595 of 8,995 | ● Standard (Inherited; Corpus 1 also vocalized.) |
+| M04 Use-time act | Silently mouthed speech | Use-time action | 5,595 of 8,995 | ● Standard (Unchanged; Corpus 1 also vocalized.) |
 | M05 Sensing | 11 sites; 2,047-subset search | Search over trained models (one of four designs) | 10 of 8,995 | ● Standard (Design predates it (MI ranking 2010; 11-to-8 cut reported 2014).) |
 | M06 Decoding | Kaldi triphone HMM + SGMM | HMM decoding | 30 of 8,995 | ● Standard (Same pipeline reported in 2014.) |
 | M07 Runtime aids | NL class grammar; Corpus 3 build unstated | n-gram LM, most named | 21 of 8,995 | ● Standard (Grammar established but rare (4 of 64).) |
-| M08 Output | Word sequence text | Output | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Word sequence text | Output | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Confirmation | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Correction | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Prompted transcripts, TIMIT sets | References | 234 of 8,995 | ✕ Not reported (Prompt verification not described.) |
@@ -147,7 +147,7 @@ Data behind this review. Full texts of the papers are not included.
 - [EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals](../emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals/) (2017). Only new mapping work (M06) is a BLSTM and a 4-way ranking, standard; direct route (M08) unchanged; no silent test (M04) or listener transcription (M12), behind; identity/mood retention unmeasured.
 - [Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy](../silent-speech-recognition-as-an-alternative-communication-device-for-persons-with-laryngectomy/) (2017). Tests seven laryngectomees where 0 of 35 earlier laryngectomy-motivated decoders did (M12, ahead); subset search standard (M05); 10.3% WER rests on a test-sentence grammar (M07, behind).
 - [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer (M02) extends a 2016 DTW recipe; the open corpus scored by WER (M12) became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
-- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. Single runs; ablations explain 16.3 of 25.8 points.
+- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
 - [Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language](../sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language/) (2022). Duration-regulated seq2seq with toneme loss voices silent Mandarin EMG; gains rest on the auxiliary loss, not the architecture, and prompt grouping in the utterance split is unreported.
 
 ---

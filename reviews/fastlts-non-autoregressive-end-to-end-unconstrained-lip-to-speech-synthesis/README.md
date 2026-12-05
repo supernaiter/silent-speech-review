@@ -17,13 +17,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Lecture video, GRID read speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited (Lip2Wav, GRID).) |
-| M02 Teacher signal | Mel, then waveform GAN losses | Paired-audio targets | 31 of 8,995 | ● Standard (Inherited HiFi-GAN losses.) |
+| M01 Training-time act | Lecture video, GRID read speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged (Lip2Wav, GRID).) |
+| M02 Teacher signal | Mel, then waveform GAN losses | Paired-audio targets | 31 of 8,995 | ● Standard (Unchanged HiFi-GAN losses.) |
 | M03 Train / calibrate | Two stages; upstream frozen on Lip2Wav | Training records | 1,526 of 8,995 | ● Standard (Regime differs by corpus; no seeds.) |
-| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | S3FD face crop, 96x96 | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | S3FD face crop, 96x96 | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Parallel decoder, GAN generator, transformer front end | Vocoder on features | 49 of 8,995 | ● Standard (End-to-end and transformer front ends predate it.) |
-| M07 Runtime aids | None | None | 119 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | None | None | 119 of 8,995 | ● Standard (Unchanged.) |
 | M08 Output | 16 kHz waveform | Waveform or text | 3,268 of 8,995 | ● Standard (Folded into M06.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |

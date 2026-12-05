@@ -84,7 +84,7 @@ Accuracy degrades without user-specific fine-tuning (about 40% WER) and when gla
 - **Technical:** Performance degrades when glasses are pushed or slip, especially for smaller faces; single speaker-microphone path doubles WER (5.8% to 12.0%).
 - **Evaluation:** Small closed vocabularies (31 commands, digits); 12+12 participants, mostly non-native speakers; lab settings only; end-to-end latency not reported.
 - **Deployment:** Requires 6-30 min user-specific data for best accuracy; no activation detection; estimated ear-canal SPL 78.6 dB at 100% amplitude (62.2 dB at 20%).
-- **Scope of this review:** Read the author-hosted CHI '23 PDF via automated extraction (about the last 6% of text, likely references, not read); figures not visually inspected. Full-text alternative to an abstract-based EchoSpeech record.
+- **Scope of this review:** Read the author-hosted CHI '23 PDF via automated extraction (statements rest on the text before the last 6%, likely references); figures not visually inspected. Full-text alternative to an abstract-based EchoSpeech record.
 
 ### Evidence
 

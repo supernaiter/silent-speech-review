@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt words, 5 tasks | Overt production |  | ● Standard (Inherited from the same-group paradigm.) |
+| M01 Training-time act | Overt words, 5 tasks | Overt production |  | ● Standard (Taken from the same-group paradigm.) |
 | M02 Teacher signal | Speech-autoencoder targets, Praat labels | Paired-audio targets, of 10 | 10 of 10 | ● Standard (Same-group 2021 prior; Lip2AudSpec 2017; Praat supervision new.) |
 | M03 Train / calibrate | Per-participant | Per-participant training |  | ● Standard (Loss-weight tuning split unstated.) |
-| M04 Use-time act | Overt speech, offline | Overt, offline |  | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech, offline | Overt, offline |  | ● Standard (Unchanged.) |
 | M05 Sensing | Clinical ECoG, 43 LD and 5 HB grids | Clinical ECoG grids |  | ● Standard (Low-density grids and right hemisphere new against the same-group prior.) |
 | M06 Decoding | 18 parameters, differentiable synthesizer | Spectrogram regression, of 10 | 4 of 10 | ● Standard (Same-group 2021 preprint has the design.) |
 | M07 Runtime aids | None | None at use time |  | ● Standard (No language model.) |
 | M08 Output | Griffin-Lim waveform | Neural vocoder or units (3 each), of 10 |  | ● Standard (Griffin-Lim used by 2 of 10; no listener test.) |
 | M09 Confirmation | Offline | Offline |  | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Own recorded audio | Recorded audio |  | ● Standard (Inherited.) |
+| M11 Eval reference | Own recorded audio | Recorded audio |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Trial split; held-out words | k-fold (mentions), of 10 | 8 of 10 | ● Standard (Test words recur in training; no chance level.) |
 | M13 Hardware & limits | Offline; 43.99 ms GPU | Offline |  | ● Standard (Swin exceeds 50 ms.) |
 
@@ -114,7 +114,7 @@ Verdict: standard. Each word occurs eight times (§ Methods), so test trials rep
 ## Appendix: literature search
 
 - Decoder population (M02, M06, M08, M12). Inclusion rule: human studies that synthesize speech acoustics from intracranial recordings during produced or imagined speech, first public before 2023-03-17, drawn from the 180 unique studies (pattern match) of the published intracranial-synthesis ledger pattern after removing talking-face, lip, ultrasound, articulography, EMG and EEG work, perception, primate, review, dataset and ethics papers; versions merged: 10 unique studies (Guenther 2009, Angrick 2019, Anumanchipalli 2019, Herff 2019, Wilson 2020, Angrick 2021, two sEEG studies of 2021-2022, Kohler 2022, one 2022 vocoder-parameter study). Four 2023 decoders are [concurrent]. The same-group 2021 preprint is outside the ledger pattern and counted separately.
-- M06 intracranial-synthesis-intermediate-representation. Inclusion rule: the decoder population classified by intermediate representation, designs checked in method passages: spectrogram 4, unit selection 3, vocoder or formant parameters 2, articulatory 1, differentiable synthesizer 0. Whole-wiki full-text search for differentiable synthesis or DDSP: 15 unique studies, all snippets read; none in neural decoding before 2021-12. Unfiltered ledger pattern (mention counts): 63 rows indexed 2022 or earlier. Read in full: [[2]](#ref-2), [[9]](#ref-9), [[5]](#ref-5), [[3]](#ref-3), [[6]](#ref-6). Known-item recall 0.6.
+- M06 intracranial-synthesis-intermediate-representation. Inclusion rule: the decoder population classified by intermediate representation, designs checked in method passages: spectrogram 4, unit selection 3, vocoder or formant parameters 2, articulatory 1, differentiable synthesizer 0. Whole-wiki full-text search for differentiable synthesis or DDSP: 15 unique studies, all snippets read; none in neural decoding before 2021-12. Unfiltered ledger pattern (mention counts): 63 rows with ledger year 2022 or earlier. Read in full: [[2]](#ref-2), [[9]](#ref-9), [[5]](#ref-5), [[3]](#ref-3), [[6]](#ref-6). Known-item recall 0.6.
 - M02 speech-latent-target (published table, reused). Inclusion rule: non-acoustic-to-speech synthesis supervised with paired speech, by direct spectral regression or by matching a speech-autoencoder latent not used at test time. Published table: 40 unique studies (pattern match, all signals). In the decoder population: autoencoder latent 0 of 10. Read in full: [[7]](#ref-7), [[2]](#ref-2). Known-item recall 0.2.
 - M08 intracranial-synthesis-waveform-generation (published table, reused). Inclusion rule: intracranial production-speech reconstruction classified by how acoustic features become a waveform. Published table: 180 unique studies (pattern match). In the decoder population, designs checked: neural vocoder 3, unit concatenation 3, Griffin-Lim 2, formant synthesizer 1, parametric vocoder 1. Read in full: [[5]](#ref-5), [[3]](#ref-3), [[4]](#ref-4). Known-item recall 0.6.
 - M12 intracranial-speech-test-partition (published table, reused). Inclusion rule: intracranial speech decoding studies classified by how test data are separated from training data. Published table: 618 unique studies (pattern match). In the decoder population, mention counts: k-fold 8, random trial split 4, held-out session or day 3, held-out subject 0, chance or shuffled control 7; held-out content tested in 1 (novel sentences, [[3]](#ref-3)). Read in full: [[6]](#ref-6), [[2]](#ref-2), [[5]](#ref-5). Known-item recall 0.8.

@@ -17,11 +17,11 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt, covert, imagined words | Speech production tasks | 4,015 of 8,995 | ● Standard (Inherited corpora.) |
+| M01 Training-time act | Overt, covert, imagined words | Speech production tasks | 4,015 of 8,995 | ● Standard (Unchanged corpora.) |
 | M02 Teacher signal | Class labels only | Paired audio or text labels | 31 of 8,995 | ● Standard (None beyond labels.) |
 | M03 Train / calibrate | Public LaBraM-Base and EEGMamba, fully fine-tuned | General neural checkpoint | 28 of 8,995 | ● Standard (Earlier LaBraM results repeated [@zhou2025lblm; @wang2025neurottt].) |
 | M04 Use-time act | Offline fixed epochs | Overt or silent production | 6,538 of 8,995 | ● Standard (No online use.) |
-| M05 Sensing | Existing 64-channel scalp EEG | Scalp EEG | 8,898 of 8,995 | ● Standard (Inherited corpora.) |
+| M05 Sensing | Existing 64-channel scalp EEG | Scalp EEG | 8,898 of 8,995 | ● Standard (Unchanged corpora.) |
 | M06 Decoding | 4 CNN/hybrid baselines (3 on BCIC), 2 foundation models | Model family other (48); CNN (37) | 48 of 8,995 | ▼ Behind (Best within-subject 30.2% vs 48.10% [@lee2021dml].) |
 | M07 Runtime aids | None | None | 120 of 8,995 | – Not applicable (Closed-set.) |
 | M08 Output | Class logits | Class labels | 3,760 of 8,995 | ● Standard (No text or speech.) |

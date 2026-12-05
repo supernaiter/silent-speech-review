@@ -18,18 +18,18 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Cued inner speech plus earlier attempted speech | Cued imagined trials |  | ● Standard (Pooled; no inner-only control.) |
-| M02 Teacher signal | Cued text as CTC phoneme targets | Cued labels |  | ● Standard (Inherited.) |
+| M02 Teacher signal | Cued text as CTC phoneme targets | Cued labels |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Inner speech labelled as silence | Imagery-naive (authors) |  | ▲ Ahead (Offline; silence label 0 of 80 prior.) |
 | M04 Use-time act | Inner-speech sentences online, 50 and 125k words | Closed-set classification, 69 of 125 | 69 of 125 | ▲ Ahead (Online sentences 0 of 125; 125k: two participants.) |
-| M05 Sensing | Utah arrays, precentral gyrus | Arrays over speech motor cortex |  | ● Standard (Inherited.) |
-| M06 Decoding | GRU RNN with CTC | RNN-CTC decoders |  | ● Standard (Inherited.) |
+| M05 Sensing | Utah arrays, precentral gyrus | Arrays over speech motor cortex |  | ● Standard (Unchanged.) |
+| M06 Decoding | GRU RNN with CTC | RNN-CTC decoders |  | ● Standard (Unchanged.) |
 | M07 Runtime aids | n-gram WFST; rescoring for T15 only | n-gram LM |  | ● Standard (Differs across participants.) |
-| M08 Output | Text | Text |  | ● Standard (Inherited.) |
+| M08 Output | Text | Text |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Inner-speech keyword unlock | Attempt detection, 9 of 79 | 9 of 79 | ● Standard (One participant, one session.) |
 | M10 Correction | None | None in cued tests |  | – Not applicable (Cued evaluation.) |
-| M11 Eval reference | Cued sentence text | Cued prompt |  | ● Standard (Inherited.) |
+| M11 Eval reference | Cued sentence text | Cued prompt |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Aggregate WER, bootstrap CI, shuffled chance | Online WER with chance |  | ● Standard (T15 retrained during evaluation.) |
-| M13 Hardware & limits | Percutaneous BrainGate2 | Percutaneous systems |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Percutaneous BrainGate2 | Percutaneous systems |  | ● Standard (Unchanged.) |
 
 </details>
 

@@ -17,11 +17,11 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Listening, 3 epilepsy patients | Speech task |  | ● Standard (Inherited (perceived-speech ECoG lineage of the same group).) |
-| M02 Teacher signal | Aligned phoneme labels, 39 classes | Stimulus labels |  | ● Standard (Inherited; stimulus timing gives labels for heard speech.) |
+| M01 Training-time act | Listening, 3 epilepsy patients | Speech task |  | ● Standard (Unchanged (perceived-speech ECoG lineage of the same group).) |
+| M02 Teacher signal | Aligned phoneme labels, 39 classes | Stimulus labels |  | ● Standard (Unchanged; stimulus timing gives labels for heard speech.) |
 | M03 Train / calibrate | Per-subject LDA; pooled upper bound | Per-subject |  | ● Standard (Pooling is offline only (§4).) |
-| M04 Use-time act | Heard speech | Production or perception |  | ● Standard (Inherited (perception task).) |
-| M05 Sensing | 256-electrode ECoG, 70-150 Hz | High-gamma ECoG |  | ● Standard (Inherited (clinical high-density grids).) |
+| M04 Use-time act | Heard speech | Production or perception |  | ● Standard (Unchanged (perception task).) |
+| M05 Sensing | 256-electrode ECoG, 70-150 Hz | High-gamma ECoG |  | ● Standard (Unchanged (clinical high-density grids).) |
 | M06 Decoding | LDA, HMM/Viterbi, multi-lag windows | Closed-set classification (of 12 routes) | 8 of 20 | ● Standard (Same chain on ECoG in 1 prior experiment; 8 of 12 recorded routes) |
 | M07 Runtime aids | Phoneme 4-gram, exact Gump sequences excluded | No LM | 18 of 20 | ● Standard (LM effect not isolated from HMM smoothing) |
 | M08 Output | Phoneme sequence | Label or acoustics |  | ● Standard (No words; word-level LM proposed (§4).) |
@@ -29,7 +29,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M10 Correction | Offline | Offline |  | – Not applicable (Offline study.) |
 | M11 Eval reference | TIMIT; Gump, two speakers | Corpora |  | ● Standard (Two test speakers only.) |
 | M12 Evaluation | 10 stimulus folds; cross-speaker test; electrodes chosen on Gump | k-fold CV | 11 of 20 | ● Standard (Selection on evaluation data) |
-| M13 Hardware & limits | Clinical grids | Implanted arrays |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Clinical grids | Implanted arrays |  | ● Standard (Unchanged.) |
 
 </details>
 

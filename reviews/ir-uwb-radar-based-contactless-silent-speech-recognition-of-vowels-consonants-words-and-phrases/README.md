@@ -17,7 +17,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | 20 prompted silent repetitions | Prompted repetition; slot total | 3,882 of 8,995 | ● Standard (Inherited protocol [@shin2016contactless].) |
+| M01 Training-time act | 20 prompted silent repetitions | Prompted repetition; slot total | 3,882 of 8,995 | ● Standard (Unchanged protocol [@shin2016contactless].) |
 | M02 Teacher signal | Prompt labels, no audio | Prompt labels; slot total | 31 of 8,995 | ● Standard (No training-only supervision.) |
 | M03 Train / calibrate | Per-participant models | Speaker-dependent training; slot total | 1,526 of 8,995 | ● Standard (No pooling or adaptation across speakers.) |
 | M04 Use-time act | Silent, fixed head | Silent articulation; slot total | 5,595 of 8,995 | ● Standard (Single-radar position aid tested on one participant.) |

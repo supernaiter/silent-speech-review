@@ -4,7 +4,7 @@ Minsu Kim, Jeong Hun Yeo, Yong Man Ro. AAAI 2022 (arXiv April 2022). [arXiv:2204
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training-only supervision (M02), recalling stored audio features from video, and processing (M06), addressing that memory with eight key heads at four depths. Both are standard. The audio memory is the authors' own [concurrent] design [[2]](#ref-2), their single-memory baseline (Table 1). The homophene-specific part, multiple heads, adds 0.3 LRW points in one run, while four depths add 1.3. The LRW state-of-the-art claim rests on a 0.1-point single-run margin over DC-TCN, the 3-point LRW-1000 gain over the earlier memory also swaps Bi-GRU for MS-TCN, and the homophene evidence is twelve words without sample counts.
+The paper [[1]](#ref-1) changes training-only supervision (M02), recalling stored audio features from video, and processing (M06), addressing that memory with eight key heads at four depths. Both are standard. The audio memory is the authors' own [concurrent] design [[2]](#ref-2), their single-memory baseline (Table 1). The homophene-specific part, multiple heads, adds 0.3 LRW points in a lone run, while four depths add 1.3. The LRW state-of-the-art claim rests on a 0.1-point unrepeated margin over DC-TCN, the 3-point LRW-1000 gain over the earlier memory also swaps Bi-GRU for MS-TCN, and the homophene evidence is twelve words without sample counts.
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes training-only supervision (M02), recalling store
 
 **State of the art:** At the time LiRA (2021) reached 88.1% on LRW [[4]](#ref-4), 0.4 points below the paper's 88.5% (inference). Today SyncVSR (2024) [[5]](#ref-5) [later], supervising frames with quantized audio tokens, reaches 93.2% on LRW without word boundaries, LRW video only, mean of three runs: 4.7 points higher, 41% less error (inference). On LRS2 without a language model it gives 22.0% WER from 661 h of video, against the paper's 44.5% from 818 h [[5]](#ref-5).
 
-The memory's LRW effect is real: 86.1% without memory to 88.5% (Table 1), a 17% relative error cut (inference). Verdict: standard; recall from an audio memory is inherited from [[2]](#ref-2), and the new value-memory contrastive loss (Sec. 3.2) has no ablation.
+The memory's LRW effect is real: 86.1% without memory to 88.5% (Table 1), a 17% relative error cut (inference). Verdict: standard; recall from an audio memory is taken from [[2]](#ref-2), and the new value-memory contrastive loss (Sec. 3.2) has no ablation.
 
 ### M06 Processing: multi-head keys and multi-depth memory for homophenes
 
@@ -26,7 +26,7 @@ The paper's numbers place the gain away from the heads: in Table 1 heads add 0.3
 
 ### M12 Evaluation: LRW and LRW-1000 claims
 
-**Usual approach:** single-run LRW top-1 test accuracy, the paper's protocol throughout (Tables 1-6).
+**Usual approach:** unrepeated LRW top-1 test accuracy, the paper's protocol throughout (Tables 1-6).
 
 **State of the art:** At the time the best single LRW model was DC-TCN at 88.4% (Table 3); a self-distilled ensemble had reached 88.5% (2020) [[7]](#ref-7), and word-boundary input gave 55.7% on LRW-1000 (2020) [[8]](#ref-8), above the paper's 53.82%. Today the best like-for-like LRW figure is 93.2% (2024) [[5]](#ref-5). Verdict: standard.
 
@@ -45,12 +45,12 @@ The paper's numbers place the gain away from the heads: in Table 1 heads add 0.3
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Benchmark splits; six homophene pairs from a viseme map | Benchmark splits | – | standard |
-| M12 Evaluation | Top-1 accuracy, WER; single run, no seeds | Single-run LRW top-1 accuracy | LRW 93.2%, no word boundaries, three runs [[5]](#ref-5) | standard |
+| M12 Evaluation | Top-1 accuracy, WER; no spread, no seeds | Unrepeated LRW top-1 accuracy | LRW 93.2%, no word boundaries, three runs [[5]](#ref-5) | standard |
 | M13 Device and cost | Offline; no latency or memory cost | Benchmark only | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "Sets a new state-of-the-art" (Sec. 4.2) rests on 88.5% against 88.4% for DC-TCN (Table 3), 0.9% less error, one run, no seeds (inference); Table 3 lists that self-distillation work's single model (87.9%, not its 88.5% ensemble), but Table 4 its LRW-1000 ensemble (46.60%, single 45.3%) [[7]](#ref-7).
+- "Sets a new state-of-the-art" (Sec. 4.2) rests on 88.5% against 88.4% for DC-TCN (Table 3), 0.9% less error, no spread, no seeds (inference); Table 3 lists that self-distillation work's single model (87.9%, not its 88.5% ensemble), but Table 4 its LRW-1000 ensemble (46.60%, single 45.3%) [[7]](#ref-7).
 - The 3% LRW-1000 lead over [[2]](#ref-2) (Sec. 4.2) compares an MS-TCN model with a Bi-GRU one, whose memory added 5.89 points over its own baseline [[2]](#ref-2); the paper has no LRW-1000 baseline without memory, and omits [[8]](#ref-8) at 55.7% with word boundaries.
 - The LRS2 gain of 5.3% WER (Table 5) is against a 2018 baseline; a prior conformer gives 42.4% with an RNN language model and 37.9% with a Transformer one [[9]](#ref-9), and the paper has no language-model row.
 - Table 6 gives 12 words without denominators (Sec. 4.3); all values are even, consistent with 50 test clips per word, so +2% is one clip (inference), and two words gain 0 points (Table 6).

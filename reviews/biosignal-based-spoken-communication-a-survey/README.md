@@ -74,7 +74,7 @@ Not assessable from the abstract alone
 ### Limits
 
 - **Technical:** Survey; contributes no new system.
-- **Evaluation:** Not verifiable from the abstract; any cross-study comparison inherits the heterogeneity of the underlying literature.
+- **Evaluation:** Not verifiable from the abstract; any cross-study comparison carries over the heterogeneity of the underlying literature.
 - **Deployment:** Not addressed in the abstract.
 - **Scope of this review:** Survey of speech biosignals up to 2017.
 

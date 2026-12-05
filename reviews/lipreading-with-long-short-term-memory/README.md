@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | GRID read sentences | Read speech |  | ● Standard (Inherited.) |
-| M02 Teacher signal | GRID labels, alignments | Corpus labels |  | ● Standard (Inherited.) |
+| M01 Training-time act | GRID read sentences | Read speech |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | GRID labels, alignments | Corpus labels |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per-speaker training | Per-speaker training |  | ● Standard (No seeds stated.) |
 | M04 Use-time act | Word clips cut from corpus alignments | Both common: continuous decoding named | 65 of 159 | ● Standard (Isolated input named in 41 of 159 (mentions).) |
-| M05 Sensing | 40 x 40 gray mouth crop | Camera video |  | ● Standard (Inherited.) |
+| M05 Sensing | 40 x 40 gray mouth crop | Camera video |  | ● Standard (Unchanged.) |
 | M06 Decoding | FF + 2 LSTM layers, joint training | HMM named (mentions included) | 113 of 159 | ▲ Ahead (Joint recurrent + pixel front end not in read priors; pixel-input MS-TDNN 1994.) |
 | M07 Runtime aids | None, 51-way softmax | No LM |  | ● Standard (No grammar at test.) |
-| M08 Output | 51 word classes | Word classes |  | ● Standard (Inherited.) |
+| M08 Output | 51 word classes | Word classes |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline |  | – Not applicable (Offline.) |
 | M10 Correction | Offline | Offline |  | – Not applicable (Offline.) |
-| M11 Eval reference | GRID labels | Corpus references |  | ● Standard (Inherited.) |
+| M11 Eval reference | GRID labels | Corpus references |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Per-speaker split, SDs, t-test | Both common: speaker-independent named | 52 of 159 | ● Standard (Speaker-dependent named in 37 of 159 (mentions).) |
 | M13 Hardware & limits | Offline lab study | Offline |  | – Not applicable (Offline.) |
 
@@ -152,7 +152,7 @@ Data behind this review. Full texts of the papers are not included.
 
 - [A Silent Speech System based on Permanent Magnet Articulography and Direct Synthesis](../a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis/) (2016). MFA mapping (M06) and whispered direct-synthesis output (M08) are standard; tested only on overt speech of non-impaired speakers, one speaker for intelligibility (M12).
 - [Deep Complementary Bottleneck Features for Visual Speech Recognition](../deep-complementary-bottleneck-features-for-visual-speech-recognition/) (2016). Pixel bottleneck features predate it (Takashima 2015); DCT injection (M06) is new, but its 2-3 point gain has no spread reported and a size tuned on test; 58.1% matches 2009 AVLetters work.
-- [LipNet: End-to-End Sentence-level Lipreading](../lipnet-end-to-end-sentence-level-lipreading/) (2016). A new CTC sentence decoder, but one corpus and one run make it standard; the comparisons break: an 86.4% word-level HMM baseline, a 10-minute panel, silent dictation untested.
+- [LipNet: End-to-End Sentence-level Lipreading](../lipnet-end-to-end-sentence-level-lipreading/) (2016). A new CTC sentence decoder, but one corpus and a lone run make it standard; the comparisons break: an 86.4% word-level HMM baseline, a 10-minute panel, silent dictation untested.
 - [Combining Residual Networks with LSTMs for Lipreading](../combining-residual-networks-with-lstms-for-lipreading/) (2017). 3D-conv + ResNet + Bi-LSTM (M06), which became the field default, and per-step training (M03) are standard only for lack of run counts; 83.0% trails audio-supervised 93.2% today.
 - [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features (M06) are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
 - [Generating Intelligible Audio Speech From Visual Speech](../generating-intelligible-audio-speech-from-visual-speech/) (2017). Codebook classification (M06) and training-mean excitation (M08) are standard; the controlled gain over windowed regression is 7.2 points, untested, on two speaker-dependent GRID speakers.

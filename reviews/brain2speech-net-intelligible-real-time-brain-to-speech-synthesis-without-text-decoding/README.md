@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued attempted sentences | Cued speech | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Cued attempted sentences | Cued speech | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | VITS targets; CTC | TTS or reference speech | 56 of 8,995 | ● Standard (As prior work.) |
 | M03 Train / calibrate | Two phases; session embedding | Training | 1,526 of 8,995 | ● Standard (No seeds.) |
-| M04 Use-time act | Attempted speech | Attempted | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 256 area-6v features | Intracortical | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Attempted speech | Attempted | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 256 area-6v features | Intracortical | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Phoneme bottleneck, deep-HMM | Frame-level generation | 24 of 8,995 | ▼ Behind (Acausal.) |
 | M07 Runtime aids | No LM | None | 119 of 8,995 | ● Standard (By design.) |
-| M08 Output | VITS decoder | Neural vocoder | 180 of 8,995 | ● Standard (One run.) |
+| M08 Output | VITS decoder | Neural vocoder | 180 of 8,995 | ● Standard (No spread.) |
 | M09 Confirmation | None | Confirmation | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | None | Correction | 82 of 8,995 | – Not applicable (Offline.) |
 | M11 Eval reference | VITS references | References | 234 of 8,995 | ● Standard (VITS only.) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: a phoneme-logit bottleneck with deep-HMM alignment into a TTS latent space (M06), and a pretrained VITS decoder driven by those latents (M08). M08 is standard, resting on one participant and one run. The authors' "real time" is throughput (RTF 0.532, Table 1); judged on causality, M06 is behind the field: the alignment uses evidence from the end of the utterance (Sec. 4), whereas causal intracortical synthesis already played audio within 10 ms [[2]](#ref-2). On unseen sentences the WER is 2.3 times that of the 5-gram plus LLM cascade (0.472 against 0.206, Table 1; inference). Intelligibility rests on a 1–5 rating and Whisper ASR, not the listener transcription used by 29 text-verified synthesis studies (M12, Appendix).
+The paper [[1]](#ref-1) changes two components: a phoneme-logit bottleneck with deep-HMM alignment into a TTS latent space (M06), and a pretrained VITS decoder driven by those latents (M08). M08 is standard, resting on one participant and a lone run. The authors' "real time" is throughput (RTF 0.532, Table 1); judged on causality, M06 is behind the field: the alignment uses evidence from the end of the utterance (Sec. 4), whereas causal intracortical synthesis already played audio within 10 ms [[2]](#ref-2). On unseen sentences the WER is 2.3 times that of the 5-gram plus LLM cascade (0.472 against 0.206, Table 1; inference). Intelligibility rests on a 1–5 rating and Whisper ASR, not the listener transcription used by 29 text-verified synthesis studies (M12, Appendix).
 
 ## Against the field, component by component
 
@@ -90,7 +90,7 @@ MOS 3.34 is read as "intelligible" (Sec. 6), but a rating counts no words, and a
 ## Where the claims outrun the evidence
 
 - "Faster than real time" (Abstract) rests on RTF without hardware (Sec. 6); with acausal alignment, first audio waits for the end of the attempt (inference).
-- Held-out WER is seven times the seen-set WER (0.472 against 0.068), against about fourfold for the 5-gram cascade (0.059 to 0.229, Sec. 6; inference); "generalization, not capacity" (Sec. 6) rests on one run.
+- Held-out WER is seven times the seen-set WER (0.472 against 0.068), against about fourfold for the 5-gram cascade (0.059 to 0.229, Sec. 6; inference); "generalization, not capacity" (Sec. 6) rests on a lone run.
 - The released Phase 1 configuration selects the checkpoint on the official test split by default (configs/phase1_content_encoder.yaml, "val: data/test.npz", "best-checkpoint selection"); the README says so; the paper does not say what selected the Table 1 model.
 - λCTC is 0.1 in Sec. 5 and 0.3 in the released configuration, whose comment notes that the paper states 0.1; data are 5.71 h in Sec. 3 and 5.2 h in Sec. 6.
 
@@ -119,7 +119,7 @@ Ledger at wiki commit 730b0b4: 7,388 unique studies.
 
 **M12, listener-intelligibility-test.** Inclusion rule: studies that evaluate speech synthesized from non-acoustic signals with human listeners transcribing it or identifying words or sentences; rating-only (MOS, naturalness, preference) and ASR-only evaluations are excluded. Ledger counts: 6,960 slot-filled unique studies; 37 pattern match plus 66 full-text-only folders; 79 candidate studies, 29 text-verified includes. Usual design: crowd workers 15 of 79 (pattern match). Read in full: [[2]](#ref-2) (state of the art), [[8]](#ref-8) (prior). Known-item recall: 1.0.
 
-**Inherited slots (M01, M03–M05, M07, M09–M11, M13).** Table counts are slot-filled ledger values at the same commit.
+**Unchanged slots (M01, M03–M05, M07, M09–M11, M13).** Table counts are slot-filled ledger values at the same commit.
 
 ## References
 

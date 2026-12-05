@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRW broadcast speech video | Inherited LRW lineage |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Word-class labels only | Inherited LRW lineage |  | ● Standard (Inherited; viseme labels proposed, not tested (Sec. 1).) |
+| M01 Training-time act | LRW broadcast speech video | LRW lineage |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Word-class labels only | LRW lineage |  | ● Standard (Unchanged; viseme labels proposed, not tested (Sec. 1).) |
 | M03 Train / calibrate | Three stages; per-step word loss; crop and flip | Word-boundary indicators, LRW keys n=156 | 40 of 156 | ● Standard (No prior LRW study; per-step loss gain (about 3 points) has no table row or run count.) |
-| M04 Use-time act | Overt speech, audio unused | Inherited LRW lineage |  | ● Standard (Inherited.) |
-| M05 Sensing | Grayscale 112x112 mouth crop | Inherited LRW lineage |  | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech, audio unused | LRW lineage |  | ● Standard (Unchanged.) |
+| M05 Sensing | Grayscale 112x112 mouth crop | LRW lineage |  | ● Standard (Unchanged.) |
 | M06 Decoding | 3D conv + ResNet-34 + two-layer Bi-LSTM | 3D conv + ResNet (descends from this paper), LRW keys n=156 | 106 of 156 | ● Standard (0 of 4 [concurrent] keys had it; standard only because no run count or dispersion is reported.) |
-| M07 Runtime aids | None (500-class softmax) | Inherited LRW lineage |  | ● Standard (Inherited.) |
-| M08 Output | One word class per clip | Inherited LRW lineage |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None (500-class softmax) | LRW lineage |  | ● Standard (Unchanged.) |
+| M08 Output | One word class per clip | LRW lineage |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Not applicable (offline) |  | – Not applicable (Offline benchmark.) |
 | M10 Correction | Offline | Not applicable (offline) |  | – Not applicable (Offline benchmark.) |
-| M11 Eval reference | LRW labels, date-based splits | Inherited LRW lineage |  | ● Standard (Inherited.) |
+| M11 Eval reference | LRW labels, date-based splits | LRW lineage |  | ● Standard (Unchanged.) |
 | M12 Evaluation | LRW top-1; run count not reported | Single top-1 figure, no repeated runs, LRW keys n=155 | 145 of 155 | ● Standard (No run count or dispersion reported; matches the field's protocol.) |
 | M13 Hardware & limits | One 12 GB GPU | Not compared |  | ● Standard (No latency reported.) |
 
@@ -67,17 +67,17 @@ LRW splits by broadcast date, not speaker [[2]](#ref-2), so the missing speaker 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRW broadcast speech video | Inherited LRW lineage | – | standard |
-| M02 Training-only supervision | Word-class labels only | Inherited LRW lineage | – | standard |
+| M01 Training-time action | LRW broadcast speech video | LRW lineage | – | standard |
+| M02 Training-only supervision | Word-class labels only | LRW lineage | – | standard |
 | M03 Training and adaptation | Three stages; per-step word loss; crop and flip | Word-boundary indicators, LRW keys n=156 (pattern match 40) | [[5]](#ref-5) (2022): 92.8% LRW (WB) | standard |
-| M04 Use-time action | Overt speech, audio unused | Inherited LRW lineage | – | standard |
-| M05 Sensors | Grayscale 112x112 mouth crop | Inherited LRW lineage | – | standard |
+| M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
+| M05 Sensors | Grayscale 112x112 mouth crop | LRW lineage | – | standard |
 | M06 Processing and decoding | 3D conv + ResNet-34 + two-layer Bi-LSTM | 3D conv + ResNet (descends from this paper), LRW keys n=156 (pattern match 106) | [[4]](#ref-4) (2024): 93.2% LRW (audio-token targets) | standard |
-| M07 Lexicon and LM | None (500-class softmax) | Inherited LRW lineage | – | standard |
-| M08 Output | One word class per clip | Inherited LRW lineage | – | standard |
+| M07 Lexicon and LM | None (500-class softmax) | LRW lineage | – | standard |
+| M08 Output | One word class per clip | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
-| M11 Reference construction | LRW labels, date-based splits | Inherited LRW lineage | – | standard |
+| M11 Reference construction | LRW labels, date-based splits | LRW lineage | – | standard |
 | M12 Evaluation | LRW top-1; run count not reported | Single top-1 figure, no repeated runs, LRW keys n=155 (pattern match 145) | [[4]](#ref-4) (2024): 93.2% LRW (audio-token targets) | standard |
 | M13 Device and cost | One 12 GB GPU | Not compared | – | standard |
 

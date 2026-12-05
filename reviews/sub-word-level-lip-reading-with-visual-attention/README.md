@@ -20,7 +20,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M01 Training-time act | Voiced speech in broadcast/TED video | Same as use time | 3,882 of 8,995 | ● Standard (LRS lineage.) |
 | M02 Teacher signal | Word-aligned transcripts; ASR captions (TEDxext) | Paired transcripts | 31 of 8,995 | ● Standard (ASR labels, as later [@ma2023autoavsr].) |
 | M03 Train / calibrate | Two stages; all n-grams >= 2 words | Length curriculum | 1,526 of 8,995 | ● Standard (Equals curriculum (30.92 vs 30.91).) |
-| M04 Use-time act | Video only (audio unused) of voiced speech | Overt speech video | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Video only (audio unused) of voiced speech | Overt speech video | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Face track, 96x96 crop, 25 fps | Mouth or face crop | 7,329 of 8,995 | ● Standard (LRS preprocessing.) |
 | M06 Decoding | Attention pooling of a 24x24 map (VTP) | ResNet + average pooling (254) | 1,116 of 8,995 | ▲ Ahead (Not adopted by later best systems.) |
 | M07 Runtime aids | GPT-2 rescoring of beams | External LM | 119 of 8,995 | ● Standard (Weight differs paper vs code.) |
@@ -55,7 +55,7 @@ Earlier lip-reading uses of spatial attention fuse two streams for word classifi
 
 Not new, hence standard (not ahead): FastLR split LRS2 words into a 1k byte-pair vocabulary and found BPE helped, to 75.7% WER [[3]](#ref-3) (Appendix). The paper adds the clean autoregressive ablation: 41.0 to 37.2% on LRS2, 3.8 points or 9% relative (inference). Its vocabulary size is untested: BPE "performed worse" with no number or vocabulary size given (Sec. 4.2), while the [later] systems cited use 1,000 [[5]](#ref-5) and 5,000 units [[6]](#ref-6).
 
-Inherited components are standard: GPT-2 rescoring (M07) adds 1.1 points; all-n-gram training (M03) equals a curriculum, 30.92 against 30.91% (Sec. 4.4); TEDxext uses YouTube ASR captions (M02), the route [later] work scaled [[6]](#ref-6).
+Unchanged components are standard: GPT-2 rescoring (M07) adds 1.1 points; all-n-gram training (M03) equals a curriculum, 30.92 against 30.91% (Sec. 4.4); TEDxext uses YouTube ASR captions (M02), the route [later] work scaled [[6]](#ref-6).
 
 ## The 13 components
 

@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes EEG-EMG fusion (M06), EEG channel selection (M05
 
 **State of the art:** Pooled EEG+EMG pretraining reaches 95.3% on 64 silent words, within-participant session split (2025) [[2]](#ref-2) [concurrent]; a different task.
 
-Li et al. compared fusion forms with single modalities: sEMG alone 10.52% CER, EEG alone 38.85%, feature concatenation 13.14% [[3]](#ref-3). The paper has no single-modality model (Tables 1-6, C1-C3). Removing cross-attention gives 77.63% precision, removing the BiLSTM 78.42% (Table 6), while DeepConvNet on concatenated inputs reaches 86.56% average (Table 3). Against that baseline the gain is 1.52 points, 1.8% relative (inference), from one run. Verdict: standard; no repetition.
+Li et al. compared fusion forms with single modalities: sEMG alone 10.52% CER, EEG alone 38.85%, feature concatenation 13.14% [[3]](#ref-3). The paper has no single-modality model (Tables 1-6, C1-C3). Removing cross-attention gives 77.63% precision, removing the BiLSTM 78.42% (Table 6), while DeepConvNet on concatenated inputs reaches 86.56% average (Table 3). Against that baseline the gain is 1.52 points, 1.8% relative (inference), from a lone run. Verdict: standard; no repetition.
 
 ### M05 Sensors: EEG channel subset
 
@@ -30,7 +30,7 @@ Cutting the full EEG set (88.45%) to 20 channels costs 0.37 points (inference); 
 
 **State of the art:** An intracortical decoder ablates its session adversary over 4 seeds: validation phoneme error rises from 26.30% to 31.95% (2026) [[7]](#ref-7) [concurrent].
 
-Here the discriminator moves leave-one-subject-out accuracy from 84.69% to 85.10%, 0.5% relative (inference), in single runs (Table 5); the authors call the gain slight. Verdict: standard.
+Here the discriminator moves leave-one-subject-out accuracy from 84.69% to 85.10%, 0.5% relative (inference), in lone runs (Table 5); the authors call the gain slight. Verdict: standard.
 
 ### M12 Evaluation: held-out subjects
 

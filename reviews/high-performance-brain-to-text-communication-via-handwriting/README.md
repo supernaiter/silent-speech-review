@@ -17,15 +17,15 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | T5 prompted sentences | Prompted sentences | 3,882 of 8,995 | ● Standard (Inherited (BrainGate data collection).) |
+| M01 Training-time act | T5 prompted sentences | Prompted sentences | 3,882 of 8,995 | ● Standard (Unchanged (BrainGate data collection).) |
 | M02 Teacher signal | HMM labels from neural data | Alignment-free CTC | 64 of 8,995 | ● Standard (HMM labels from neural data alone; not compared with CTC.) |
 | M03 Train / calibrate | Daily recalibration, 50 sentences | Daily supervised recalibration | 1,526 of 8,995 | ● Standard (Reduced and unsupervised calibration offline only.) |
 | M04 Use-time act | Attempted handwriting, 31 characters | Imagined or inner speech | 68 of 8,995 | ● Standard (New design, one participant; no wiki study to 2020 decodes handwriting.) |
-| M05 Sensing | Two microelectrode arrays, hand knob | Implanted arrays | 7,329 of 8,995 | ● Standard (Inherited (BrainGate).) |
+| M05 Sensing | Two microelectrode arrays, hand knob | Implanted arrays | 7,329 of 8,995 | ● Standard (Unchanged (BrainGate).) |
 | M06 Decoding | Causal character RNN | RNN or CTC decoder + LM | 61 of 8,995 | ● Standard (No online LM; raw WER 25.1%; not compared with other decoders.) |
 | M07 Runtime aids | Offline 50,000-word bigram only | n-gram LM in the loop | 134 of 8,995 | ● Standard (LM never in the real-time loop.) |
 | M08 Output | Characters, 31-symbol set | Phonemes | 63 of 8,995 | ● Standard (Characters suit handwriting; published table neural-text-output-unit.) |
-| M09 Confirmation | Characters shown as detected | No confirmation step | 82 of 8,995 | ● Standard (Inherited.) |
+| M09 Confirmation | Characters shown as detected | No confirmation step | 82 of 8,995 | ● Standard (Unchanged.) |
 | M10 Correction | No backspace | No correction step | 82 of 8,995 | ● Standard (Prior keyboard had backspace [@pandarinath2017communication].) |
 | M11 Eval reference | Prompted text; free typing unstated | Prompted text | 234 of 8,995 | ● Standard (Free-typing reference not described.) |
 | M12 Evaluation | Held-out sentences, one participant | Sentence-disjoint test | 21 of 8,995 | ● Standard (Split sound; one participant.) |

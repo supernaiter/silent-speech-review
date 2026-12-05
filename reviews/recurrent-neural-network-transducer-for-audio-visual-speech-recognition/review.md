@@ -4,7 +4,7 @@ Takaki Makino, Hank Liao, Yannis Assael, Brendan Shillingford, Basilio Garcia, O
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes three components, all standard. M06: the first neural transducer for visual or audio-visual speech in the ledger (0 of 123 earlier sentence-level studies, Appendix), a design still at 0.9% LRS3 AVSR WER [[2]](#ref-2) [later]; but no CTC or attention baseline on the same data, as [[3]](#ref-3) ran. M02 scales the V2P caption-mining pipeline [[4]](#ref-4) to 31k hours. M03 mixes competing speech into 10% of training utterances, a step from GRID-scale work [[5]](#ref-5) to large-vocabulary training, on one run and one test set. The LRS3 claim (Abstract) sets 31k hours against 1.4k and 4k hours (Table 7), confounding data and decoder, as the authors say (Sec. 4.5).
+The paper [[1]](#ref-1) changes three components, all standard. M06: the first neural transducer for visual or audio-visual speech in the ledger (0 of 123 earlier sentence-level studies, Appendix), a design still at 0.9% LRS3 AVSR WER [[2]](#ref-2) [later]; but no CTC or attention baseline on the same data, as [[3]](#ref-3) ran. M02 scales the V2P caption-mining pipeline [[4]](#ref-4) to 31k hours. M03 mixes competing speech into 10% of training utterances, a step from GRID-scale work [[5]](#ref-5) to large-vocabulary training, on a lone run and one test set. The LRS3 claim (Abstract) sets 31k hours against 1.4k and 4k hours (Table 7), confounding data and decoder, as the authors say (Sec. 4.5).
 
 ## Against the field, component by component
 
@@ -53,7 +53,7 @@ Overlap mixing cuts A/V WER on competing speech from 37.4% to 25.6% (Tables 5, 6
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Non-public YTD EV18; LRS3-TED test | Public benchmark split | – | standard |
-| M12 Evaluation | Babble, competing speech, 95% CIs; one run | Largest group: noise at stated SNRs, no variability estimate; of 107 before 2019-11 (pattern match 50) | [[2]](#ref-2) 1.9% at 0 dB babble | standard |
+| M12 Evaluation | Babble, competing speech, 95% CIs; no spread | Largest group: noise at stated SNRs, no variability estimate; of 107 before 2019-11 (pattern match 50) | [[2]](#ref-2) 1.9% at 0 dB babble | standard |
 | M13 Device and cost | 128 TPU cores; data and models restricted | Offline GPU or TPU training | – | standard |
 
 ## Where the claims outrun the evidence

@@ -47,7 +47,7 @@ Table 1 lists [[4]](#ref-4) at 78.77%, the authors' re-implementation; footnote 
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
 | M11 Reference construction | LRW labels and splits | As in LRW | – | standard |
-| M12 Evaluation | LRW top-1, one run; baseline re-implemented | One top-1 value, no run count, prior LRW n=10 (pattern match 10) | [[5]](#ref-5) (2024): 93.2% LRW | standard |
+| M12 Evaluation | LRW top-1, no spread; baseline re-implemented | One top-1 value, no run count, prior LRW n=10 (pattern match 10) | [[5]](#ref-5) (2024): 93.2% LRW | standard |
 | M13 Device and cost | No parameter count or FLOPs | Not compared | – | standard |
 
 ## Where the claims outrun the evidence

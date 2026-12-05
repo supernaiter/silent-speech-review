@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | None; voiced GRID and Lip2Wav speech | Recorded speech corpora | 4,015 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | None; voiced GRID and Lip2Wav speech | Recorded speech corpora | 4,015 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | HuBERT units, pYIN pitch, mel energy | Units beside mel (53 and 36) | 54 of 8,995 | ● Standard (Units as in ReVISE (2022), unit-plus-pitch as in VCVTS (2022); neither cited.) |
 | M03 Train / calibrate | Per-dataset training | Per-corpus training | 1,608 of 8,995 | ✕ Not reported (Seeds and checkpoint selection not stated.) |
 | M04 Use-time act | Voiced speech; speaker from embedding table | Voiced articulation | 6,538 of 8,995 | ● Standard (Training speakers only.) |
-| M05 Sensing | 112x112 grayscale lip crop | Mouth or face crop from video | 8,898 of 8,995 | ● Standard (Inherited.) |
+| M05 Sensing | 112x112 grayscale lip crop | Mouth or face crop from video | 8,898 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Variance predictors, flow post-net | Discriminator training (54) | 165 of 8,995 | ● Standard (Pitch predictor and flow decoder predate it.) |
-| M07 Runtime aids | No language model | No language model | 120 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | Waveform via pretrained Fre-GAN | Synthesized audio | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | No language model | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | Waveform via pretrained Fre-GAN | Synthesized audio | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | GRID all 33 speakers; Lip2Wav 2 speakers | Within-corpus splits | 239 of 8,995 | ✕ Not reported (Split unit not stated.) |
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes the training targets (M02: 200 HuBERT units, pit
 
 **State of the art:** In 2023 the [concurrent] Choi et al. predicted 200 HuBERT units beside mel [[7]](#ref-7), listed at 29.8% LRS3 WER by V2SFlow [later], which reaches 28.5% and scores this system at 79.7% [[5]](#ref-5), 51.2 points behind (inference).
 
-ReVISE (2022) predicts 2000 HuBERT units from video [[2]](#ref-2); VCVTS (2022) predicts 200 VQ units and infers F0 with a two-layer convolutional predictor [[3]](#ref-3). The paper repeats this with HuBERT units and cites neither. Removing the units raises Lip2Wav WER from 34.71% to 42.51%, but removing the speaker embedding gives 42.33% and removing energy 40.58% (Table 5), single runs. Verdict: standard; the units are one of five similar contributions.
+ReVISE (2022) predicts 2000 HuBERT units from video [[2]](#ref-2); VCVTS (2022) predicts 200 VQ units and infers F0 with a two-layer convolutional predictor [[3]](#ref-3). The paper repeats this with HuBERT units and cites neither. Removing the units raises Lip2Wav WER from 34.71% to 42.51%, but removing the speaker embedding gives 42.33% and removing energy 40.58% (Table 5), no spread. Verdict: standard; the units are one of five similar contributions.
 
 ### M06 Processing: variance predictors and flow post-net
 
@@ -107,7 +107,7 @@ VCA-GAN reports a GRID unseen-speaker split (15, 8 and 10 subjects) beside the a
 
 - M02 ssl-speech-unit-target (published topic table, appended). Inclusion rule: studies that synthesize speech from a non-acoustic speech signal and train the encoder to predict self-supervised speech representations (HuBERT units, soft units, ContentVec, wav2vec features) from paired or aligned audio, instead of or besides spectral targets; recognition-only studies, self-generated targets and acoustic-input conversion excluded; versions counted once. Slot-filled 31 unique studies; pattern match 54 unique studies. Usual design: supervision_kind=paired_audio, 11 of the 22 topic studies with that M03 field filled (slot-filled); design counts ssl_units 53, mel_target 36 (pattern match). Read in full: [[3]](#ref-3), [[2]](#ref-2), [[5]](#ref-5) [later], [[7]](#ref-7) [concurrent], target. Known-item recall 1.0.
 - M06 video-to-speech-one-to-many-decoder (new topic table). Inclusion rule: the video-to-speech population of the M06 video-to-speech-synthesis table, classified from full text with the reference list removed by how the decoder handles the one-to-many mapping (pitch or energy predictors, flow, diffusion, discriminator, speech-unit conditioning); a study counts under every design its text names (upper bound); enhancement with noisy audio, talking-head generation and video-to-text-to-speech pipelines excluded; versions counted once. Slot-filled 7,345 unique studies; pattern match 165 unique studies. Usual design: discriminator training, 54 (pattern match). Design counts: discriminator 54, speech-unit conditioning 44, diffusion 22, flow 19, pitch or energy predictor 9 (earliest VCVTS, 2022). Read in full: [[6]](#ref-6) [later], [[5]](#ref-5) [later], [[3]](#ref-3), target. Known-item recall 1.0.
-- M12 video-to-speech-speaker-held-out-test (new topic table). Inclusion rule: the same 165-study population, counted by evaluation protocol named in full text with references removed (held-out speakers, listener test, ASR WER on the output, repeated runs over seeds); a study counts under every protocol its text names (upper bound); versions counted once. Slot-filled 6,960 unique studies; pattern match 165 unique studies. Usual design: listener or opinion-score test, 78 (pattern match). Design counts: listener test 78, ASR WER 65, unseen-speaker test 52 (14 with an index year of 2022 or earlier), repeated runs 2. Read in full: [[4]](#ref-4), [[3]](#ref-3), [[8]](#ref-8), [[5]](#ref-5) [later], [[6]](#ref-6) [later], target. Known-item recall 1.0.
+- M12 video-to-speech-speaker-held-out-test (new topic table). Inclusion rule: the same 165-study population, counted by evaluation protocol named in full text with references removed (held-out speakers, listener test, ASR WER on the output, repeated runs over seeds); a study counts under every protocol its text names (upper bound); versions counted once. Slot-filled 6,960 unique studies; pattern match 165 unique studies. Usual design: listener or opinion-score test, 78 (pattern match). Design counts: listener test 78, ASR WER 65, unseen-speaker test 52 (14 with a ledger year of 2022 or earlier), repeated runs 2. Read in full: [[4]](#ref-4), [[3]](#ref-3), [[8]](#ref-8), [[5]](#ref-5) [later], [[6]](#ref-6) [later], target. Known-item recall 1.0.
 
 ## References
 

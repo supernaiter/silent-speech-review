@@ -17,18 +17,18 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced speech on video; audio muted at test | Ordinary voiced speech | 4,015 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Voiced speech on video; audio muted at test | Ordinary voiced speech | 4,015 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Ground-truth audio target; GAN, STFT, MFCC losses | Paired audio targets | 31 of 8,995 | ● Standard (End-to-end WGAN lineage.) |
 | M03 Train / calibrate | Modality dropout, optionally with ground-truth audio | Recognition or pre-training use | 38 of 8,995 | ● Standard (No variant best everywhere; Tables III, VI, VII.) |
-| M04 Use-time act | Offline synthesis from silent video | Offline decoding | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | One frontal camera, mouth crop | Single camera | 8,898 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Offline synthesis from silent video | Offline decoding | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | One frontal camera, mouth crop | Single camera | 8,898 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Second pass on first-pass speech plus video | Neural vocoder | 49 of 8,995 | ● Standard (Gains inconsistent.) |
-| M07 Runtime aids | None; ASR only as evaluator | None | 120 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | Raw waveform or mel plus HiFi-GAN | Waveform via vocoder | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | None; ASR only as evaluator | None | 120 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | Raw waveform or mel plus HiFi-GAN | Waveform via vocoder | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline study | Absent | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | Offline study | Absent | 82 of 8,995 | – Not applicable (Offline.) |
-| M11 Eval reference | GRID, TCD-TIMIT, LRW | Standard corpora | 239 of 8,995 | ● Standard (Inherited.) |
-| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; single runs | Listener test | 83 of 8,995 | ▼ Behind (No listener test, no seeds.) |
+| M11 Eval reference | GRID, TCD-TIMIT, LRW | Standard corpora | 239 of 8,995 | ● Standard (Unchanged.) |
+| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; no spread | Listener test | 83 of 8,995 | ▼ Behind (No listener test, no seeds.) |
 | M13 Hardware & limits | Not evaluated | Not reported | 6,721 of 8,995 | ✕ Not reported (No latency or compute.) |
 
 </details>
@@ -74,7 +74,7 @@ The second pass alone does not help: LRW raw-waveform WER rises from 29.79% to 3
 | M09 Confirmation | Offline study | Absent (slot-filled 82) | – | not applicable |
 | M10 Correction | Offline study | Absent (slot-filled 82) | – | not applicable |
 | M11 Reference construction | GRID, TCD-TIMIT, LRW | Standard corpora (slot-filled 239) | – | standard |
-| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; single runs | Listener test (pattern match 83) | Listener word accuracy 85% [[9]](#ref-9) | behind |
+| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; no spread | Listener test (pattern match 83) | Listener word accuracy 85% [[9]](#ref-9) | behind |
 | M13 Device and cost | Not evaluated | Not reported (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
@@ -82,7 +82,7 @@ The second pass alone does not help: LRW raw-waveform WER rises from 29.79% to 3
 - §I says no earlier method used audio inputs at inference, yet it describes the teacher-forced decoder of LipSound2 [[2]](#ref-2), which feeds its own predicted frames back at inference.
 - The training-set audio comes from a base model fitted to that same set (§V-C), so the second pass trains on better audio than it sees at test (inference); the gap is not measured.
 - Without an equal-training base, extra fine-tuning explains the gains as well as the audio input does (§V-C3).
-- STOI gains such as 0.690 to 0.698 (GRID four speakers, Table III) are single runs with no seeds reported (§V-C2). The authors note that WER fluctuates (§VI-A) and that the decoder may suffer from fine-tuning twice (§VI); the text is honest, but "outperforms" overstates Tables IV–VII.
+- STOI gains such as 0.690 to 0.698 (GRID four speakers, Table III) are lone runs with no seeds reported (§V-C2). The authors note that WER fluctuates (§VI-A) and that the decoder may suffer from fine-tuning twice (§VI); the text is honest, but "outperforms" overstates Tables IV–VII.
 - On TCD-TIMIT, a 2021 system's STOI of 0.595 [[6]](#ref-6) beats every proposed model, the best of which reaches 0.569 (Table V).
 
 ## What the field needs next
@@ -142,7 +142,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 - [Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning](../improving-the-gap-in-visual-speech-recognition-between-normal-and-silent-speech-based-on-metric-learning/) (2023). Joint normal-silent training does most of the gap closing; the viseme KL terms add 0.93 WER points with no run count reported, so the metric-learning gain is not established.
-- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, single runs.
+- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, no spread.
 - [Jointly Learning Visual and Auditory Speech Representations from Raw Data](../jointly-learning-visual-and-auditory-speech-representations-from-raw-data/) (2023). RAVEn's asymmetric momentum-teacher objective (M03) ties AV-HuBERT at Large with 30 h (32.5%); its lead comes with self-training (M02), whose pseudo-label decoding is not stated.
 
 ---

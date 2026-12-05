@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced speech on video; audio muted at test | Ordinary voiced speech | 4,015 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Voiced speech on video; audio muted at test | Ordinary voiced speech | 4,015 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Ground-truth audio target; GAN and spectral losses | Paired audio targets | 31 of 8,995 | ● Standard (End-to-end WGAN lineage.) |
 | M03 Train / calibrate | Decoder pre-trained on 3,572 h of audio alone, then transferred | Pretrained vocoder only | 9 of 8,995 | ● Standard (Helps WER in 7 of 16 pairs (inference).) |
-| M04 Use-time act | Offline synthesis from silent video | Offline decoding | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | One frontal camera, mouth crop | Single camera | 8,898 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Offline synthesis from silent video | Offline decoding | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | One frontal camera, mouth crop | Single camera | 8,898 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Raw-waveform generator or mel plus vocoder | Neural vocoder | 49 of 8,995 | ● Standard (WER behind on all four splits; TCD-TIMIT STOI, ESTOI behind.) |
-| M07 Runtime aids | Speaker d-vector or face embedding; no language model | None | 120 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | Raw 24 kHz waveform or mel with HiFi-GAN | Waveform via vocoder | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | Speaker d-vector or face embedding; no language model | None | 120 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | Raw 24 kHz waveform or mel with HiFi-GAN | Waveform via vocoder | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline study | Absent | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | Offline study | Absent | 82 of 8,995 | – Not applicable (Offline.) |
-| M11 Eval reference | GRID, TCD-TIMIT, LRW | Standard corpora | 239 of 8,995 | ● Standard (Inherited.) |
-| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; single runs | Listener test | 83 of 8,995 | ▼ Behind (No listener test, no seeds.) |
+| M11 Eval reference | GRID, TCD-TIMIT, LRW | Standard corpora | 239 of 8,995 | ● Standard (Unchanged.) |
+| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; no spread | Listener test | 83 of 8,995 | ▼ Behind (No listener test, no seeds.) |
 | M13 Hardware & limits | Not evaluated | Not reported | 6,721 of 8,995 | ✕ Not reported (No latency or compute.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training (M03): it pre-trains the speech decoder on 3,572 hours of audio alone and transfers it to video-to-speech models. The design is standard: transferring a decoder trained without the input signal is used at least since 2021 [[2]](#ref-2), and the paper's departure is dropping the transcripts a text-to-speech decoder needs. The transfer does not reliably help: it lowers WER against the same model trained from scratch in 7 of 16 model and split pairs and raises it in 9 (inference; pairs in the Appendix). Earlier systems keep lower WER on all four splits [[3]](#ref-3), [[4]](#ref-4). The strongest confound is unequal training, since only pre-trained variants inherit a fully trained audio model, and every row is a single run with no listener test, so the claim that audio pre-training improves video-to-speech is not supported.
+The paper [[1]](#ref-1) changes training (M03): it pre-trains the speech decoder on 3,572 hours of audio alone and transfers it to video-to-speech models. The design is standard: transferring a decoder trained without the input signal is used at least since 2021 [[2]](#ref-2), and the paper's departure is dropping the transcripts a text-to-speech decoder needs. The transfer does not reliably help: it lowers WER against the same model trained from scratch in 7 of 16 model and split pairs and raises it in 9 (inference; pairs in the Appendix). Earlier systems keep lower WER on all four splits [[3]](#ref-3), [[4]](#ref-4). The strongest confound is unequal training, since only pre-trained variants carry over a fully trained audio model, and every row is a lone run with no listener test, so the claim that audio pre-training improves video-to-speech is not supported.
 
 ## Against the field, component by component
 
@@ -72,7 +72,7 @@ The paper [[1]](#ref-1) changes training (M03): it pre-trains the speech decoder
 | M09 Confirmation | Offline study | Absent (slot-filled 82) | – | not applicable |
 | M10 Correction | Offline study | Absent (slot-filled 82) | – | not applicable |
 | M11 Reference construction | GRID, TCD-TIMIT, LRW | Standard corpora (slot-filled 239) | – | standard |
-| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; single runs | Listener test (pattern match 83) | Listeners by 2015 [[10]](#ref-10); 85% word accuracy [[8]](#ref-8) | behind |
+| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; no spread | Listener test (pattern match 83) | Listeners by 2015 [[10]](#ref-10); 85% word accuracy [[8]](#ref-8) | behind |
 | M13 Device and cost | Not evaluated | Not reported (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
@@ -138,7 +138,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 - [Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning](../improving-the-gap-in-visual-speech-recognition-between-normal-and-silent-speech-based-on-metric-learning/) (2023). Joint normal-silent training does most of the gap closing; the viseme KL terms add 0.93 WER points with no run count reported, so the metric-learning gain is not established.
-- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, single runs.
+- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, no spread.
 
 ---
 

@@ -17,7 +17,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRW / LRW-ID; one-third per-identity subset | Corpus training | 3,882 of 8,995 | ● Standard (Inherited corpus; sampling seed and subset not reported.) |
+| M01 Training-time act | LRW / LRW-ID; one-third per-identity subset | Corpus training | 3,882 of 8,995 | ● Standard (Unchanged corpus; sampling seed and subset not reported.) |
 | M02 Teacher signal | None | No auxiliary target | 31 of 8,995 | – Not applicable (No audio or text-derived auxiliary target.) |
 | M03 Train / calibrate | Cross-entropy, label smoothing 0.1; no adaptation | Supervised training | 1,526 of 8,995 | ● Standard (DC-TCN training recipe of [@ma2022training] without mixup.) |
 | M04 Use-time act | Voiced broadcast speech | Overt speech video | 5,595 of 8,995 | ● Standard (No silent articulation.) |
@@ -28,14 +28,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M09 Confirmation | None | Offline | 82 of 8,995 | – Not applicable (Offline benchmark.) |
 | M10 Correction | None | Offline | 82 of 8,995 | – Not applicable (Offline benchmark.) |
 | M11 Eval reference | LRW labels; LRW-ID 20 held-out speakers | Benchmark labels | 234 of 8,995 | ● Standard (Validation and test share the 20 held-out speakers, as the authors state (Sec. 4.1) following earlier LRW-ID settings.) |
-| M12 Evaluation | Acc / mAcc, one run; word boundary in code only | ResNet-18, LRW top-1 | 90 of 8,995 | ✕ Not reported (No seeds, perturbation magnitudes or word-boundary condition stated.) |
+| M12 Evaluation | Acc / mAcc, no spread; word boundary in code only | ResNet-18, LRW top-1 | 90 of 8,995 | ✕ Not reported (No seeds, perturbation magnitudes or word-boundary condition stated.) |
 | M13 Hardware & limits | 62.48M parameters, 11.09G FLOPs | Offline compute report | 6,075 of 8,995 | ● Standard (Parameters up from 52.55M; no latency or device test; authors concede edge-deployment cost.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the visual processing (M06), by fusing a graph stream over 20 lip landmarks into a pixel ResNet-18 and DC-TCN word classifier; the design is standard, because a 2020 model already fused a graph over 20 lip key points with an image branch on LRW [[2]](#ref-2). The central claim, better accuracy with one third of the training data, rests on a 0.90-point gain on LRW-ID from a single run with no seeds, so the reliability of the gain is unknown. The robustness claim is weaker still: corrupting the landmarks costs the model 0.20 points (inference) under perturbations of unstated size, and no test drops the landmark stream, so robustness cannot be told apart from low reliance on that stream. On LRW the reported 91.69% stays below the best earlier result trained on LRW clips alone, 95.0% with word boundaries [[3]](#ref-3), and the released test script defaults to word-boundary input that the paper never mentions. Evaluation (M12) is not reported to the standard the comparison needs: no seeds, no perturbation magnitudes, no boundary condition.
+The paper [[1]](#ref-1) changes one component, the visual processing (M06), by fusing a graph stream over 20 lip landmarks into a pixel ResNet-18 and DC-TCN word classifier; the design is standard, because a 2020 model already fused a graph over 20 lip key points with an image branch on LRW [[2]](#ref-2). The central claim, better accuracy with one third of the training data, rests on a 0.90-point gain on LRW-ID from a lone run with no seeds, so the reliability of the gain is unknown. The robustness claim is weaker still: corrupting the landmarks costs the model 0.20 points (inference) under perturbations of unstated size, and no test drops the landmark stream, so robustness cannot be told apart from low reliance on that stream. On LRW the reported 91.69% stays below the best earlier result trained on LRW clips alone, 95.0% with word boundaries [[3]](#ref-3), and the released test script defaults to word-boundary input that the paper never mentions. Evaluation (M12) is not reported to the standard the comparison needs: no seeds, no perturbation magnitudes, no boundary condition.
 
 ## Against the field, component by component
 
@@ -70,12 +70,12 @@ The paper's LRW reference, DC-TCN at 91.00% "without mixup" (Table 4), matches t
 | M09 Confirmation | None | Offline (slot-filled 82) | – | not applicable |
 | M10 Correction | None | Offline (slot-filled 82) | – | not applicable |
 | M11 Reference construction | LRW labels; LRW-ID 20 held-out speakers | Benchmark labels (slot-filled 234) | – | standard |
-| M12 Evaluation | Acc / mAcc, one run; word boundary in code only | ResNet-18, LRW top-1 (pattern match 90) | [[3]](#ref-3) 93.2% / 95.0% (boundary) | not reported |
+| M12 Evaluation | Acc / mAcc, no spread; word boundary in code only | ResNet-18, LRW top-1 (pattern match 90) | [[3]](#ref-3) 93.2% / 95.0% (boundary) | not reported |
 | M13 Device and cost | 62.48M parameters, 11.09G FLOPs | Offline compute report (slot-filled 6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The unseen-speaker claim (Sec. 5) rests on +0.90 Acc and +0.84 mAcc (inference) from one run (Table 3) with no seeds, intervals or significance test.
+- The unseen-speaker claim (Sec. 5) rests on +0.90 Acc and +0.84 mAcc (inference) from a lone run (Table 3) with no seeds, intervals or significance test.
 - Robustness (Table 5): landmark perturbation alone lowers accuracy from 86.65% to 86.45%, and combined corruption costs 0.85 points against 0.96 for DC-TCN (inference); noise and offset sizes are not given, and no run drops the landmark stream.
 - The released test script defaults to word-boundary input, which the text never mentions (Sec. 4.2), and Table 4 does not say whether competitor rows share that condition.
 

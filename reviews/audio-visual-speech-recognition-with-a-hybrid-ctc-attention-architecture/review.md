@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes one component, M06, and it is standard: none of 
 
 **State of the art:** The same objective with a Conformer encoder and 3,448 hours gives 1.5% LRS2 AVSR WER and 14.6% visual-only (2023) [[6]](#ref-6) [later], against 7.0% and 63.5% here (Table 2), 79% and 77% lower (inference); its audio-only is also 1.5% (Table 3), so the clean audio-visual gain vanishes there.
 
-At the same 380 hours, CM-seq2seq [[7]](#ref-7) [later], same objective, gives 3.9% (Table 3 of [[6]](#ref-6)), 44% below 7.0%: later gains came from encoder and data (inference). LCANet's multi-task AH-CTC-CE baseline (Table II, Sec. 4.C) [[2]](#ref-2) [concurrent] already trained CTC and attention losses jointly on GRID; the authors cite it and the acoustic origin of the objective (Sec. 1). The novelty claim holds for audio-visual recognition (0 of 32, Appendix). Standard: one dataset, one run, no ablation crediting the objective.
+At the same 380 hours, CM-seq2seq [[7]](#ref-7) [later], same objective, gives 3.9% (Table 3 of [[6]](#ref-6)), 44% below 7.0%: later gains came from encoder and data (inference). LCANet's multi-task AH-CTC-CE baseline (Table II, Sec. 4.C) [[2]](#ref-2) [concurrent] already trained CTC and attention losses jointly on GRID; the authors cite it and the acoustic origin of the objective (Sec. 1). The novelty claim holds for audio-visual recognition (0 of 32, Appendix). Standard: one dataset, no spread, no ablation crediting the objective.
 
 ### M07 Lexicon and LM: external-text RNN language model
 
@@ -26,7 +26,7 @@ With no LM-free LRS2 number (Table 2), the LM and its out-of-domain text cannot 
 
 ### M12 Evaluation: noise sweep and run variability
 
-**Usual approach:** 22 of the 32 earlier sentence-level AVSR studies test additive noise at stated SNRs, and 21 of them give no variability estimate (pattern match, Appendix); the one with an estimate dates from 1999. The paper reports one run and no seeds (Sec. 5.2). Its strength: the eight test noise types (Sec. 6) differ from the training babble (Sec. 5.2).
+**Usual approach:** 22 of the 32 earlier sentence-level AVSR studies test additive noise at stated SNRs, and 21 of them give no variability estimate (pattern match, Appendix); the one with an estimate dates from 1999. The paper reports lone runs, no seeds (Sec. 5.2). Its strength: the eight test noise types (Sec. 6) differ from the training babble (Sec. 5.2).
 
 **State of the art:** [[8]](#ref-8) [later] (2022) reports LRS2 WER as mean and standard deviation over ten runs: 29.5 ± 0.4% visual-only on LRW and LRS2, 380 hours (Table 1), where it lists this paper at 63.5%. For noise, [[6]](#ref-6) (2023) attributes its low babble test WER mainly to babble also used in training (Sec. 4.4).
 
@@ -47,14 +47,14 @@ Neither the partition behind Table 2 and Fig. 3 (test is implied, Sec. 4.2, infe
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS2 public partitions; result partition not written | Public benchmark split | – | standard |
-| M12 Evaluation | Eight noise types other than training babble, -5 to 20 dB; one run | Noise at stated SNRs, no variability estimate; of 22 noise studies before 2018-09 (pattern match 21) | [[8]](#ref-8) mean and std over ten runs | standard |
+| M12 Evaluation | Eight noise types other than training babble, -5 to 20 dB; no spread | Noise at stated SNRs, no variability estimate; of 22 noise studies before 2018-09 (pattern match 21) | [[8]](#ref-8) mean and std over ten runs | standard |
 | M13 Device and cost | Offline benchmark; hardware and latency not stated | Offline GPU training | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - The authors separate their public training data from the comparator's non-public pretraining (Table 2 caption). But the visual-only result is called state of the art "without using any external databases" (Sec. 6) while the ResNet is pretrained on LRW (Sec. 5.1), and [[8]](#ref-8) lists the system under LRW plus LRS2 (Table 1). The audio-only and audio-visual results use LibriSpeech LM text (Sec. 5.3); their 7.0% against 8.2% for [[5]](#ref-5) (Table 2) mixes objective, front end, LM text and fusion.
-- The clean audio-visual gain, 8.3% to 7.0% WER (Table 2), 16% relative (inference), comes from one run with no seeds (Sec. 5.2).
-- "Late fusion performs worse than early fusion" (Sec. 6) rests on clean audio, one weight of 0.85 (Sec. 5.4) and one run; the noise sweep uses early fusion only (Sec. 6).
+- The clean audio-visual gain, 8.3% to 7.0% WER (Table 2), 16% relative (inference), comes from a lone run, no seeds (Sec. 5.2).
+- "Late fusion performs worse than early fusion" (Sec. 6) rests on clean audio, one weight of 0.85 (Sec. 5.4) and lone runs; the noise sweep uses early fusion only (Sec. 6).
 - Sec. 1 says "high SNR levels" for the 32.9-point gain where Sec. 6 and Sec. 7 mean high noise, a one-line slip.
 
 ## What the field needs next

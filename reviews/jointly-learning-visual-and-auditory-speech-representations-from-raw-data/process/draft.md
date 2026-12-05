@@ -4,7 +4,7 @@ Alexandros Haliassos, Pingchuan Ma, Rodrigo Mira, Stavros Petridis, Maja Pantic.
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the pre-training objective (M03), asymmetric cross-modal prediction of momentum-teacher latents, and training-only audio supervision (M02); both stay standard. At Large with 1,759 h unlabelled and 30 h labelled, without self-training or LM, its 32.5% VSR WER equals AV-HuBERT's 32.5% [[2]](#ref-2) (Table 1), so "surpasses all self-supervised methods on VSR" rests on Base (4.8 and 5.9 points), 27.8% against 28.6% with 433 h labelled, and self-training, all single runs. The largest VSR gain after pre-training, 32.5% to 24.8% (7.7 points), comes from the fine-tuned audio encoder's pseudo-labels (Sec. 3.2), the usual audio-teacher route. The 90,000-hour comparison is made against 25.9% while the same Table 1 lists 19.3%. USR 2.0 now reaches 23.7% at the same budget [[3]](#ref-3) [later].
+The paper [[1]](#ref-1) changes the pre-training objective (M03), asymmetric cross-modal prediction of momentum-teacher latents, and training-only audio supervision (M02); both stay standard. At Large with 1,759 h unlabelled and 30 h labelled, without self-training or LM, its 32.5% VSR WER equals AV-HuBERT's 32.5% [[2]](#ref-2) (Table 1), so "surpasses all self-supervised methods on VSR" rests on Base (4.8 and 5.9 points), 27.8% against 28.6% with 433 h labelled, and self-training, all lone runs. The largest VSR gain after pre-training, 32.5% to 24.8% (7.7 points), comes from the fine-tuned audio encoder's pseudo-labels (Sec. 3.2), the usual audio-teacher route. The 90,000-hour comparison is made against 25.9% while the same Table 1 lists 19.3%. USR 2.0 now reaches 23.7% at the same budget [[3]](#ref-3) [later].
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes the pre-training objective (M03), asymmetric cro
 
 **State of the art:** USR 2.0 (2026) reaches 23.7% VSR WER at the same Large, 30 h budget [[3]](#ref-3) [later], 27% relative below the 32.5% here and 1.1 points below the self-trained 24.8% (inference).
 
-The design is new against its priors: of 13 full-text hits for momentum or EMA teachers near visual speech (Appendix), none predates the target, and the one hit among the 24 studies to 2022 is AV2vec [[5]](#ref-5) [concurrent]. The asymmetry matters inside the paper (symmetric variant 49.0% against 32.9%, Table 3), but every ablation is Base, validation set, one run (Sec. 4.4). At Large there is no VSR gain over AV-HuBERT (32.5% for both, Table 1 and [[3]](#ref-3)), and AV-data2vec reaches 30.8% there [[6]](#ref-6) [concurrent]. Base margins come with a decoder (hybrid CTC/attention, Sec. 3.2) not stated to match the comparators'. Standard.
+The design is new against its priors: of 13 full-text hits for momentum or EMA teachers near visual speech (Appendix), none predates the target, and the one hit among the 24 studies to 2022 is AV2vec [[5]](#ref-5) [concurrent]. The asymmetry matters inside the paper (symmetric variant 49.0% against 32.9%, Table 3), but every ablation is Base, validation set, a lone run (Sec. 4.4). At Large there is no VSR gain over AV-HuBERT (32.5% for both, Table 1 and [[3]](#ref-3)), and AV-data2vec reaches 30.8% there [[6]](#ref-6) [concurrent]. Base margins come with a decoder (hybrid CTC/attention, Sec. 3.2) not stated to match the comparators'. Standard.
 
 ### M02 Training-only supervision: audio teacher for the video model
 
@@ -24,7 +24,7 @@ The design is new against its priors: of 13 full-text hits for momentum or EMA t
 
 Pseudo-labelling, the usual distillation route, carries the final gain: 32.5% to 24.8%, 24% relative (inference), against no gap to AV-HuBERT from pre-training. Self-trained, 24.8% and 24.4% sit below AV-HuBERT's 28.6% and 26.9% (Tables 1 and 2), but round count and LM use in pseudo-labelling are not stated, so the rows are not like-for-like. As the authors state, no extra data is needed (Sec. 4.3). Standard.
 
-### M12 Evaluation: LRS3 WER from single runs
+### M12 Evaluation: LRS3 WER from lone runs
 
 **Usual approach:** 37 of 49 LRS3 system papers dated 2022 or earlier show no run-spread pattern (pattern match, unique studies, Appendix); so does this paper.
 
@@ -47,7 +47,7 @@ The headline 23.8% uses an LM; the 25.9% it is set against does not, and is call
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3 and LRS2 public test sets | Public benchmark split | – | standard |
-| M12 Evaluation | LRS3 test WER, single runs, no seeds | No run spread (37 of 49 LRS3 systems, to 2022) (pattern match 37) | [[3]](#ref-3) 17.6% (Huge, LRS2+LRS3 labelled) | standard |
+| M12 Evaluation | LRS3 test WER, no spread, no seeds | No run spread (37 of 49 LRS3 systems, to 2022) (pattern match 37) | [[3]](#ref-3) 17.6% (Huge, LRS2+LRS3 labelled) | standard |
 | M13 Device and cost | 32 / 128 A100 GPUs for pre-training | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence

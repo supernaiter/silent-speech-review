@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced and silent reading, one speaker | Reading tasks | 4,015 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Voiced and silent reading, one speaker | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | ContentVec of pitch-flattened speech | Mel targets (36) | 54 of 8,995 | ● Standard (Gain within seed noise; no repeated runs.) |
-| M03 Train / calibrate | Per-speaker EMG encoder | Per-speaker training | 1,608 of 8,995 | ● Standard (Inherited.) |
-| M04 Use-time act | Silent articulation, DTW targets | Silent with voiced targets | 6,538 of 8,995 | ● Standard (Inherited.) |
+| M03 Train / calibrate | Per-speaker EMG encoder | Per-speaker training | 1,608 of 8,995 | ● Standard (Unchanged.) |
+| M04 Use-time act | Silent articulation, DTW targets | Silent with voiced targets | 6,538 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Surface EMG plus face image | Surface EMG | 8,898 of 8,995 | ● Standard (Face for voice only.) |
-| M06 Decoding | EMG to ContentVec, decoder | Encoder plus vocoder | 8,925 of 8,995 | ● Standard (Inherited.) |
-| M07 Runtime aids | No language model | No language model | 120 of 8,995 | ● Standard (Inherited.) |
+| M06 Decoding | EMG to ContentVec, decoder | Encoder plus vocoder | 8,925 of 8,995 | ● Standard (Unchanged.) |
+| M07 Runtime aids | No language model | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
 | M08 Output | Voice and pitch from a face image | Speaker label (48) | 93 of 8,995 | ● Standard (Precedents: TTS 2020, lip-to-speech 2023.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | Gaddy split | Within-corpus splits | 239 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Gaddy split | Within-corpus splits | 239 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Base vs Flatten, Whisper | Whisper WER (9) | 16 of 8,995 | ▼ Behind (No external baseline.) |
 | M13 Hardware & limits | Laboratory, offline | Laboratory | 6,721 of 8,995 | – Not applicable (Offline study.) |
 

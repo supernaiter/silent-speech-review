@@ -74,7 +74,7 @@ patient-scale data, robust public datasets, and clinically viable deployment rem
 
 ### Limits
 
-- **Technical:** It is a review and therefore inherits the uneven quality and comparability of the literature it summarizes.
+- **Technical:** It is a review and therefore carries over the uneven quality and comparability of the literature it summarizes.
 - **Evaluation:** The paper synthesizes prior results rather than running a unified benchmark.
 - **Deployment:** It identifies many deployment obstacles but does not itself resolve them.
 - **Scope of this review:** Speech-restoration SSI review, not a new system.

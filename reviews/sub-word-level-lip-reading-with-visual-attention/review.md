@@ -24,7 +24,7 @@ Earlier lip-reading uses of spatial attention fuse two streams for word classifi
 
 Not new, hence standard (not ahead): FastLR split LRS2 words into a 1k byte-pair vocabulary and found BPE helped, to 75.7% WER [[3]](#ref-3) (Appendix). The paper adds the clean autoregressive ablation: 41.0 to 37.2% on LRS2, 3.8 points or 9% relative (inference). Its vocabulary size is untested: BPE "performed worse" with no number or vocabulary size given (Sec. 4.2), while the [later] systems cited use 1,000 [[5]](#ref-5) and 5,000 units [[6]](#ref-6).
 
-Inherited components are standard: GPT-2 rescoring (M07) adds 1.1 points; all-n-gram training (M03) equals a curriculum, 30.92 against 30.91% (Sec. 4.4); TEDxext uses YouTube ASR captions (M02), the route [later] work scaled [[6]](#ref-6).
+Unchanged components are standard: GPT-2 rescoring (M07) adds 1.1 points; all-n-gram training (M03) equals a curriculum, 30.92 against 30.91% (Sec. 4.4); TEDxext uses YouTube ASR captions (M02), the route [later] work scaled [[6]](#ref-6).
 
 ## The 13 components
 

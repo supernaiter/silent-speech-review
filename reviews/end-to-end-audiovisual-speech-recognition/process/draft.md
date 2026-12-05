@@ -4,7 +4,7 @@ Petridis, S., Stafylakis, T., Ma, P., Cai, F., Tzimiropoulos, G., Pantic, M. · 
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes processing (M06): an 18-layer 1D ResNet on the raw waveform replaces spectral audio features, joined to a raw-pixel visual ResNet by concatenation and a two-layer BGRU, trained jointly. This is standard: raw waveform is the minority audio input among LRW audio-visual studies (18 against 29 with spectral features, pattern match, Appendix), and the best LRW audio-visual result, 98.76% [[2]](#ref-2), uses log-Mel input. The raw front end ties a 2-layer MFCC BGRU in clean audio (97.7% each, Table 1), and its noise margin is measured against a baseline with no convolutional front end, so representation and depth change together. The audio-visual gain under noise holds in direction, but rests on one run, the same babble noise type and SNR range in training and test (§4.3, §5) and no fusion alternative; "significantly outperforms" (Abstract) has no test behind it. Evaluation (M12) is standard for AVSR.
+The paper [[1]](#ref-1) changes processing (M06): an 18-layer 1D ResNet on the raw waveform replaces spectral audio features, joined to a raw-pixel visual ResNet by concatenation and a two-layer BGRU, trained jointly. This is standard: raw waveform is the minority audio input among LRW audio-visual studies (18 against 29 with spectral features, pattern match, Appendix), and the best LRW audio-visual result, 98.76% [[2]](#ref-2), uses log-Mel input. The raw front end ties a 2-layer MFCC BGRU in clean audio (97.7% each, Table 1), and its noise margin is measured against a baseline with no convolutional front end, so representation and depth change together. The audio-visual gain under noise holds in direction, but rests on a lone run, the same babble noise type and SNR range in training and test (§4.3, §5) and no fusion alternative; "significantly outperforms" (Abstract) has no test behind it. Evaluation (M12) is standard for AVSR.
 
 ## Against the field, component by component
 
@@ -18,7 +18,7 @@ The raw front end is not what separates the 2023 system: its log-Mel audio-only 
 
 ### M12 Evaluation: babble-noise sweep and run variability
 
-**Usual approach:** Of 349 AVSR studies (pattern match, Appendix), 183 test additive noise at stated SNRs, 128 name babble and 33 report run-to-run variability. The paper follows the majority: NOISEX babble at -5 to 20 dB (§5), one run, no variance.
+**Usual approach:** Of 349 AVSR studies (pattern match, Appendix), 183 test additive noise at stated SNRs, 128 name babble and 33 report run-to-run variability. The paper follows the majority: NOISEX babble at -5 to 20 dB (§5), no spread, no variance.
 
 **State of the art:** Stafylakis et al. ([later], 2018) train on 4 of 6 DEMAND noise categories, test on all 6 and score every network on fixed noisy files [[5]](#ref-5); Makino et al. ([later], 2019) give 95% confidence intervals [[6]](#ref-6).
 
@@ -39,7 +39,7 @@ Training adds babble at -5 to 20 dB or keeps clean audio (§4.3), and the test u
 | M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
 | M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
 | M11 Reference construction | LRW partition | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Babble -5 to 20 dB; one run | Noise at stated SNRs (pattern match 183) | [[5]](#ref-5) (2018): 4 of 6 noise types trained | standard |
+| M12 Evaluation | Babble -5 to 20 dB; no spread | Noise at stated SNRs (pattern match 183) | [[5]](#ref-5) (2018): 4 of 6 noise types trained | standard |
 | M13 Device and cost | Not reported | Hardware and cost (slot-filled 6,075) | – | not reported |
 
 ## Where the claims outrun the evidence

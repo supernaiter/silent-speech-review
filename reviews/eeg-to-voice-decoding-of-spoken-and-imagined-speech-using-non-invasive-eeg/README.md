@@ -18,7 +18,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Cued overt and imagined items | Prompted tasks | 3,882 of 8,995 | ● Standard (NeuroTalk-style paradigm.) |
-| M02 Teacher signal | Spoken audio as imagined target; ASR-CTC text | Paired audio | 31 of 8,995 | ● Standard (Inherited from NeuroTalk [@lee2023neurotalk].) |
+| M02 Teacher signal | Spoken audio as imagined target; ASR-CTC text | Paired audio | 31 of 8,995 | ● Standard (Taken from NeuroTalk [@lee2023neurotalk].) |
 | M03 Train / calibrate | Per subject; imagined model from spoken | Within-subject | 1,526 of 8,995 | ● Standard (Spoken-to-imagined transfer as in NeuroTalk.) |
 | M04 Use-time act | Imagined speech timed to spoken trial | Cued production | 5,595 of 8,995 | ● Standard (Timing fixed by protocol.) |
 | M05 Sensing | 130-channel wet EEG | Scalp EEG | 7,329 of 8,995 | ● Standard (Lab acquisition.) |

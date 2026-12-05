@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt speech video with paired audio | Recorded speech video |  | ● Standard (Inherited.) |
+| M01 Training-time act | Overt speech video with paired audio | Recorded speech video |  | ● Standard (Unchanged.) |
 | M02 Teacher signal | ASR-teacher transcripts + frame-wise KD, untranscribed VoxCeleb2 | No ASR labels or distillation (absence count) | 77 of 77 | ● Standard (Departs from transcribed-data forced-alignment targets (Sari 2018); effect inconsistent across LRS2/LRS3, one WER each, distillation not isolated.) |
-| M03 Train / calibrate | Two ASR-based filters on VoxCeleb2; GT fine-tuning; no run count | – |  | ● Standard (Inherited; not audited.) |
-| M04 Use-time act | Overt speech; video only at test | Overt speech video |  | ● Standard (Inherited.) |
-| M05 Sensing | Face video via public lip-reading front end | Camera video |  | ● Standard (Inherited.) |
-| M06 Decoding | Jasper-lip convolutional CTC student | CTC or seq2seq on visual features |  | ● Standard (Inherited (Jasper ASR lineage).) |
+| M03 Train / calibrate | Two ASR-based filters on VoxCeleb2; GT fine-tuning; no run count | – |  | ● Standard (Unchanged; unchecked.) |
+| M04 Use-time act | Overt speech; video only at test | Overt speech video |  | ● Standard (Unchanged.) |
+| M05 Sensing | Face video via public lip-reading front end | Camera video |  | ● Standard (Unchanged.) |
+| M06 Decoding | Jasper-lip convolutional CTC student | CTC or seq2seq on visual features |  | ● Standard (Unchanged (Jasper ASR lineage).) |
 | M07 Runtime aids | 8192-width beam, 6-gram Librispeech LM | External LM at decoding |  | ● Standard (Comparator LMs not stated.) |
-| M08 Output | English graphemes | Characters or words |  | ● Standard (Inherited.) |
+| M08 Output | English graphemes | Characters or words |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline study | Offline |  | – Not applicable (Offline study.) |
 | M10 Correction | Offline study | Offline |  | – Not applicable (Offline study.) |
 | M11 Eval reference | LRS2/LRS3 test transcripts; no overlap statement | Corpus transcripts |  | ● Standard (VoxCeleb2 overlap with test sets not stated.) |

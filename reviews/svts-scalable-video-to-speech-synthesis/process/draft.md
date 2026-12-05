@@ -4,7 +4,7 @@ Mira, R., Haliassos, A., Petridis, S., Schuller, B. W., Pantic, M. · arXiv prep
 
 ## Verdict
 
-SVTS [[1]](#ref-1) changes the synthesis path (M06), a conformer mel predictor before a frozen LibriTTS Parallel WaveGAN, and the training scale (M03), up to 1,556 hours of LRS3 plus VoxCeleb2. Both are standard: a neural vocoder on predicted features is the most common design (49 of 165 studies, pattern match, Appendix), the [concurrent] VCVTS uses the same vocoder [[2]](#ref-2), and the [concurrent] LipSound2 had pre-trained on about 2400 hours of VoxCeleb2 [[3]](#ref-3). The GRID-seen and LRW gains hold in a [later] table from the same lab (2.37% and 12.90% WER) [[4]](#ref-4). The LRS3 claim does not: the paper gives no LRS3 WER and no listener test, and on SVTS's own unseen-speaker split the [later] V2SFlow measures SVTS at 78.0% WER against 28.5% for V2SFlow-A [[5]](#ref-5). Evaluation (M12) is behind earlier formal listener tests [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8). Crediting the gains to scalability is unsupported: model size, data and an audio speaker embedding change together, in single runs.
+SVTS [[1]](#ref-1) changes the synthesis path (M06), a conformer mel predictor before a frozen LibriTTS Parallel WaveGAN, and the training scale (M03), up to 1,556 hours of LRS3 plus VoxCeleb2. Both are standard: a neural vocoder on predicted features is the most common design (49 of 165 studies, pattern match, Appendix), the [concurrent] VCVTS uses the same vocoder [[2]](#ref-2), and the [concurrent] LipSound2 had pre-trained on about 2400 hours of VoxCeleb2 [[3]](#ref-3). The GRID-seen and LRW gains hold in a [later] table from the same lab (2.37% and 12.90% WER) [[4]](#ref-4). The LRS3 claim does not: the paper gives no LRS3 WER and no listener test, and on SVTS's own unseen-speaker split the [later] V2SFlow measures SVTS at 78.0% WER against 28.5% for V2SFlow-A [[5]](#ref-5). Evaluation (M12) is behind earlier formal listener tests [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8). Crediting the gains to scalability is unsupported: model size, data and an audio speaker embedding change together, in lone runs.
 
 ## Against the field, component by component
 
@@ -22,7 +22,7 @@ On small corpora the predictor holds: GRID-seen WER 2.36% against 4.60% for the 
 
 **State of the art:** V2SFlow (2024), trained on LRS3-TED alone, reaches 28.5% WER on the SVTS split [[5]](#ref-5), without added video.
 
-The [concurrent] LipSound2 had pre-trained on VoxCeleb2 [[3]](#ref-3). The added data moves STOI from 0.507 to 0.530 (+4.5%), ESTOI from 0.271 to 0.313 (+15.5%) and PESQ from 1.25 to 1.26 (+0.8%) (Table 2) (inference), called "the significant boost on all metrics" (§4.1) from one run. Verdict: standard.
+The [concurrent] LipSound2 had pre-trained on VoxCeleb2 [[3]](#ref-3). The added data moves STOI from 0.507 to 0.530 (+4.5%), ESTOI from 0.271 to 0.313 (+15.5%) and PESQ from 1.25 to 1.26 (+0.8%) (Table 2) (inference), called "the significant boost on all metrics" (§4.1) from a lone run. Verdict: standard.
 
 ### M07 Use-time speaker embedding from audio
 

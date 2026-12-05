@@ -21,13 +21,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M02 Teacher signal | Cue labels only | Training-only targets | 31 of 8,995 | – Not applicable (Closed-set classification with cue labels.) |
 | M03 Train / calibrate | Per subject; recurrent layers frozen, output layer re-trained on 15-30% covert | Per-participant training | 1,608 of 8,995 | ● Standard (Fine-tuning after plain transfer was named as the next step by Lee et al.; from-scratch data amount not stated.) |
 | M04 Use-time act | Covert commands, overt-pretrained model | Overt-trained decoder, no retraining | 23 of 8,995 | ✕ Not reported (No overt-only condition, which prior studies and [@rekrut2022improving] report; novelty claim contradicted by both [@lee2023spoken] and [@rekrut2022improving].) |
-| M05 Sensing | 64-channel scalp EEG, 500 Hz | Scalp EEG | 8,898 of 8,995 | ● Standard (Inherited from the dataset of [@rekrut2022improving].) |
+| M05 Sensing | 64-channel scalp EEG, 500 Hz | Scalp EEG | 8,898 of 8,995 | ● Standard (Taken from the dataset of [@rekrut2022improving].) |
 | M06 Decoding | Envelope + fine structure, BiLSTM | Model family other 48, CNN 37 (slot-filled, of 165) | 167 of 8,995 | ● Standard (Recurrent model on hand-made features; no feature ablation.) |
 | M07 Runtime aids | None | None | 120 of 8,995 | – Not applicable (Closed five-class task.) |
 | M08 Output | One of five commands | Closed-set labels | 3,760 of 8,995 | ● Standard (Typical of imagined-speech EEG.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | Cue labels, 15 participants, alternating sessions | Cue-defined labels | 239 of 8,995 | ● Standard (Covert execution is not verified; inherited protocol.) |
+| M11 Eval reference | Cue labels, 15 participants, alternating sessions | Cue-defined labels | 239 of 8,995 | ● Standard (Covert execution is not verified; unchanged protocol.) |
 | M12 Evaluation | Per-subject accuracy; fraction and split behind 79.82% not stated | Subject-specific accuracy | 8,381 of 8,995 | ✕ Not reported (Printed means differ from row means; no seeds or chance level.) |
 | M13 Hardware & limits | Offline laboratory | Laboratory only | 6,721 of 8,995 | ● Standard (No online or cross-day test.) |
 

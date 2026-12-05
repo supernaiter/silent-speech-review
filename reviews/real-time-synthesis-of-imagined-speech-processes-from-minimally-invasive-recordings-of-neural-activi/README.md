@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Audible word reading | Cued overt speech |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Own audio, quantized bins | Paired own audio |  | ● Standard (Inherited.) |
-| M03 Train / calibrate | One audible run | Per-participant |  | ● Standard (Inherited.) |
+| M01 Training-time act | Audible word reading | Cued overt speech |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Own audio, quantized bins | Paired own audio |  | ● Standard (Unchanged.) |
+| M03 Train / calibrate | One audible run | Per-participant |  | ● Standard (Unchanged.) |
 | M04 Use-time act | Audible-trained, imagined online | Overt-trained decoder on silent/covert, of 21 | 8 of 21 | ● Standard (Martin 2014 transfer design, online.) |
-| M05 Sensing | sEEG, 119 contacts | Clinical intracranial |  | ● Standard (Inherited.) |
+| M05 Sensing | sEEG, 119 contacts | Clinical intracranial |  | ● Standard (Unchanged.) |
 | M06 Decoding | 40 LDA bin classifiers, closed loop | Online or causal synthesis, of 44 | 5 of 44 | ● Standard (4 closed loops, 2 neural (vowels); no repetition.) |
-| M07 Runtime aids | None | No lexicon |  | ● Standard (Inherited.) |
-| M08 Output | Griffin-Lim | Inversion or vocoder |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None | No lexicon |  | ● Standard (Unchanged.) |
+| M08 Output | Griffin-Lim | Inversion or vocoder |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Continuous audio | None |  | ● Standard (Not studied.) |
 | M10 Correction | None | None |  | ● Standard (Not studied.) |
-| M11 Eval reference | Audible word, DTW | Overt reference |  | ● Standard (Inherited.) |
+| M11 Eval reference | Audible word, DTW | Overt reference |  | ● Standard (Unchanged.) |
 | M12 Evaluation | DTW correlation, non-speech null | No identification or listener test, of 7 | 4 of 7 | ▼ Behind (Martin 2014 ranked covert output; best comparable.) |
-| M13 Hardware & limits | Clinical sEEG | Clinical monitoring |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Clinical sEEG | Clinical monitoring |  | ● Standard (Unchanged.) |
 
 </details>
 

@@ -4,7 +4,7 @@ Pingchuan Ma, Brais Martinez, Stavros Petridis, Maja Pantic. ICASSP 2021. [doi:1
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training targets (M02), network (M06) and cost budget (M13). Self-distillation is ahead: none of the 156 prior lip-reading decoders uses it (Appendix), and all students beat the original teacher on LRW and LRW-1000 (Tables 1-2), in single runs and, on LRW-1000, by about the gap between two teacher runs. The efficient network is standard: depthwise-separable lip readers predate it [[2]](#ref-2), [[3]](#ref-3), and its separable head is tested differently on each dataset. The cost budget is standard: FLOPs and parameters, no device timing. That intermediate teachers beat the best model (§1, §4) has no reported number. Today it trails work without word boundaries or outside data by 2.5 points on LRW [[4]](#ref-4) (inference).
+The paper [[1]](#ref-1) changes training targets (M02), network (M06) and cost budget (M13). Self-distillation is ahead: none of the 156 prior lip-reading decoders uses it (Appendix), and all students beat the original teacher on LRW and LRW-1000 (Tables 1-2), in lone runs and, on LRW-1000, by about the gap between two teacher runs. The efficient network is standard: depthwise-separable lip readers predate it [[2]](#ref-2), [[3]](#ref-3), and its separable head is tested differently on each dataset. The cost budget is standard: FLOPs and parameters, no device timing. That intermediate teachers beat the best model (§1, §4) has no reported number. Today it trails work without word boundaries or outside data by 2.5 points on LRW [[4]](#ref-4) (inference).
 
 ## Against the field, component by component
 
@@ -32,7 +32,7 @@ Channel shuffling was in MobiVSR, spatio-temporal depthwise convolution in MobiL
 
 No hardware timing is added (§1-§5). Verdict: standard.
 
-### M12 Evaluation: single runs on LRW
+### M12 Evaluation: lone runs on LRW
 
 **Usual approach:** 0 of 29 prior LRW decoders report a run spread (pattern match, Appendix).
 
@@ -44,18 +44,18 @@ Verdict: standard.
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRW, LRW-1000 video | Inherited LRW lineage | – | standard |
+| M01 Training-time action | LRW, LRW-1000 video | LRW lineage | – | standard |
 | M02 Training-only supervision | Self-distillation; KD for small students | No distillation, prior n=156 (pattern match 154) | [[4]](#ref-4) (2022): 92.8% LRW (WB) | ahead |
-| M03 Training and adaptation | MS-TCN recipe, AdamW, mixup | Inherited [[14]](#ref-14) | – | standard |
-| M04 Use-time action | Overt speech, audio unused | Inherited LRW lineage | – | standard |
-| M05 Sensors | Grayscale 88x88 mouth crop | Inherited LRW lineage | – | standard |
+| M03 Training and adaptation | MS-TCN recipe, AdamW, mixup | Unchanged [[14]](#ref-14) | – | standard |
+| M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
+| M05 Sensors | Grayscale 88x88 mouth crop | LRW lineage | – | standard |
 | M06 Processing and decoding | ShuffleNet v2 + separable TCN | Full-size front end, prior n=156 (pattern match 154) | [[11]](#ref-11) (2025): 88.1% LRW, 14.0 M params | standard |
-| M07 Lexicon and LM | None (closed softmax) | Inherited LRW lineage | – | standard |
-| M08 Output | One word class | Inherited LRW lineage | – | standard |
+| M07 Lexicon and LM | None (closed softmax) | LRW lineage | – | standard |
+| M08 Output | One word class | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
-| M11 Reference construction | LRW, LRW-1000 labels | Inherited LRW lineage | – | standard |
-| M12 Evaluation | Top-1, single runs | Single LRW value, prior n=29 (pattern match 29) | [[16]](#ref-16) (2024): mean ± SD over 3 seeds | standard |
+| M11 Reference construction | LRW, LRW-1000 labels | LRW lineage | – | standard |
+| M12 Evaluation | Top-1, no spread | Single LRW value, prior n=29 (pattern match 29) | [[16]](#ref-16) (2024): mean ± SD over 3 seeds | standard |
 | M13 Device and cost | FLOPs and parameters; no latency | No FLOPs, prior n=156; parameters in 25 (mentions) (pattern match 153) | [[15]](#ref-15) (2025): >40 FPS on Jetson Xavier NX | standard |
 
 ## Where the claims outrun the evidence

@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced video; time masking | Overt speech | 4,015 of 8,995 | ● Standard (Inherited recipe.) |
+| M01 Training-time act | Voiced video; time masking | Overt speech | 4,015 of 8,995 | ● Standard (Unchanged recipe.) |
 | M02 Teacher signal | Joint pretrained-representation prediction | Cross-modal distillation | 20 of 8,995 | ● Standard (Gain 1.5-2.0 LRS3 points.) |
 | M03 Train / calibrate | Supervised init; tuned recipe | Self-supervised | 31 of 8,995 | ● Standard (Tuning gives 5.8 points.) |
-| M04 Use-time act | Overt speech video | Overt speech video | 6,538 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech video | Overt speech video | 6,538 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | 96x96 mouth ROI, 25 fps | Mouth crop | 8,898 of 8,995 | ● Standard (Code differs.) |
-| M06 Decoding | Conformer, CTC/attention | Hybrid CTC/attention | 8,925 of 8,995 | ● Standard (Inherited.) |
-| M07 Runtime aids | Character LM, beam search | LM with beam search | 120 of 8,995 | ● Standard (Inherited.) |
+| M06 Decoding | Conformer, CTC/attention | Hybrid CTC/attention | 8,925 of 8,995 | ● Standard (Unchanged.) |
+| M07 Runtime aids | Character LM, beam search | LM with beam search | 120 of 8,995 | ● Standard (Unchanged.) |
 | M08 Output | Characters; token set unstated | Text output | 3,760 of 8,995 | ✕ Not reported (Characters given; token set and OOV policy not reported.) |
 | M09 Confirmation | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline.) |
 | M11 Eval reference | Benchmark splits; speaker overlap unstated | Benchmark partitions | 239 of 8,995 | ✕ Not reported (Splits given; speaker overlap not reported.) |
 | M12 Evaluation | Ten-run mean and best | Transcribed video | 18 of 8,995 | ● Standard (Best-run selection unstated.) |
-| M13 Hardware & limits | Offline; ethics note | Offline benchmark | 6,721 of 8,995 | ● Standard (Inherited.) |
+| M13 Hardware & limits | Offline; ethics note | Offline benchmark | 6,721 of 8,995 | ● Standard (Unchanged.) |
 
 </details>
 
@@ -61,7 +61,7 @@ Tuning and an improved language model move LRS3 mean WER from 44.9 to 39.1 (Tabl
 
 **State of the art:** 16.9% (2023) with public data only [[5]](#ref-5); 17.0% (2022) with 90,000 h of non-public video [[7]](#ref-7) [concurrent]. The paper is 14.6 and 14.5 points behind (inference).
 
-At matched 595 h its best run (35.1%) beats the inherited Conformer system [[8]](#ref-8) (43.3%) by 8.2 points (Table 2; Sec. 1.5). Its 1,459 h model (31.5%) beats a 31,000-hour RNN-T at 33.6% [[9]](#ref-9) by 2.1 points. The abstract's "up to 21 times more data" leaves out the 90,000-hour system that beats the paper (disclosed in Sec. 1.5). Verdict: standard, the field's usual supervised design scaled to public data.
+At matched 595 h its best run (35.1%) beats the unchanged Conformer system [[8]](#ref-8) (43.3%) by 8.2 points (Table 2; Sec. 1.5). Its 1,459 h model (31.5%) beats a 31,000-hour RNN-T at 33.6% [[9]](#ref-9) by 2.1 points. The abstract's "up to 21 times more data" leaves out the 90,000-hour system that beats the paper (disclosed in Sec. 1.5). Verdict: standard, the field's usual supervised design scaled to public data.
 
 ## The 13 components
 

@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Same prompted word runs as test | No separate training-time action |  | ● Standard (Inherited.) |
-| M02 Teacher signal | None; labels from words via CMU dictionary | No training-only signal |  | ● Standard (Inherited.) |
+| M01 Training-time act | Same prompted word runs as test | No separate training-time action |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | None; labels from words via CMU dictionary | No training-only signal |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | ANOVA ranking, 140 features, peak tuning | Per-subject training |  | ● Standard (Peak configuration (electrodes, feature count, time bins) tuned on CV accuracy; nesting not stated (Sec. 2.5).) |
-| M04 Use-time act | Overt reading of 320 monosyllabic words | Overt word production |  | ● Standard (Inherited.) |
-| M05 Sensing | Clinical ECoG grids, high-gamma, mu, beta, LMP | Clinical ECoG grids |  | ● Standard (Inherited; coverage set by clinical need.) |
+| M04 Use-time act | Overt reading of 320 monosyllabic words | Overt word production |  | ● Standard (Unchanged.) |
+| M05 Sensing | Clinical ECoG grids, high-gamma, mu, beta, LMP | Clinical ECoG grids |  | ● Standard (Unchanged; coverage set by clinical need.) |
 | M06 Decoding | Phoneme-onset events in words, full inventory, LDA | Trial or word-onset windows, base 51 prior studies | 27 of 51 | ▲ Ahead (Ahead as protocol (0 of 51 phoneme-onset); full inventory predates it (Brumberg 2011).) |
-| M07 Runtime aids | None; optional stimulus-list constraint | No LM, closed set |  | ● Standard (Inherited.) |
-| M08 Output | Phoneme class label | Class label |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None; optional stimulus-list constraint | No LM, closed set |  | ● Standard (Unchanged.) |
+| M08 Output | Phoneme class label | Class label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Offline study |  | – Not applicable (Offline.) |
 | M10 Correction | None (offline) | Offline study |  | – Not applicable (Offline.) |
 | M11 Eval reference | Hand-labelled onsets from microphone | Hand or prompt labels |  | ● Standard (Onsets used for test trials too (Sec. 2.4).) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the decoder (M06), and it is ahead as a protocol: it classifies each phoneme as an event at its own onset inside spoken words, which none of 51 earlier intracranial speech studies does (pattern match, Appendix) and none of the read deciding priors does [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5), confirming the authors' second "first" claim (Sec. 4), with above-chance results in four subjects. The full-inventory part is not new: Brumberg et al. classified 38 attempted isolated phonemes at 16–21% against 2.6% chance, which the authors cite (Sec. 1), so their ECoG-scoped "first" is the accurate one. The headline overreaches: "up to 36% accuracy when classifying all phonemes" (Abstract) is subject NU2's consonant accuracy (36.1%, Sec. 3.1). The strongest confound is the labels: every analysed phoneme, test trials included, sits on an onset placed by hand from the microphone (Sec. 2.4), and Wilson et al. [later] measured that audio-derived onsets and microphonic contamination both inflate overt-speech phoneme accuracy, modestly [[6]](#ref-6). On a matched protocol, later intracortical arrays only nearly matched it [[6]](#ref-6); today's decoders need no per-phoneme onsets [[7]](#ref-7).
+The paper [[1]](#ref-1) changes one component, the decoder (M06), and it is ahead as a protocol: it classifies each phoneme as an event at its own onset inside spoken words, which none of 51 earlier intracranial speech studies does (pattern match, Appendix) and none of the read deciding priors does [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5), confirming the authors' second "first" claim (Sec. 4), with above-chance results in four subjects. The full-inventory part is not new: Brumberg et al. classified 38 attempted isolated phonemes at 16–21% against 2.6% chance, which the authors cite (Sec. 1), so their ECoG-scoped "first" is the accurate one. The headline overreaches: "up to 36% accuracy when classifying all phonemes" (Abstract) is subject NU2's consonant accuracy (36.1%, Sec. 3.1). The strongest confound is the labels: every analysed phoneme, test trials included, sits on an onset placed manually from the microphone (Sec. 2.4), and Wilson et al. [later] measured that audio-derived onsets and microphonic contamination both inflate overt-speech phoneme accuracy, modestly [[6]](#ref-6). On a matched protocol, later intracortical arrays only nearly matched it [[6]](#ref-6); today's decoders need no per-phoneme onsets [[7]](#ref-7).
 
 ## Against the field, component by component
 

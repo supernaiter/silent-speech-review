@@ -4,7 +4,7 @@ Li, H., Lin, H., Wang, Y., Wang, H., Zhang, M., Gao, H., Ai, Q., Luo, Z., Li, G.
 
 ## Verdict
 
-The paper changes two components of silent-EMG voicing: the timing map from EMG frames to audio frames (M06), now a duration predictor with a length regulator, and training-only supervision (M02), extended from phonemes to Mandarin tonemes [[1]](#ref-1). Both are standard against the field: the duration-regulated model is rare but fails without the auxiliary loss, and auxiliary phonetic losses predate it [[2]](#ref-2). The headline result, 21.99% objective CER and a gain stated as 24.63% over the baseline (§IV-B.1), is confounded because the baseline [[3]](#ref-3) has no auxiliary loss. Tone itself changes CER by +6.51 in a single run (§IV-C.3), and no CER change in the paper says whether it is absolute or relative. The largest unaddressed risk is the split: five silent repetitions per prompt are divided 8:1:1 by utterance with no stated prompt grouping, so test sentences can occur in training. The results show in-speaker Mandarin voicing on read prompts, not tone-preserving silent speech in general.
+The paper changes two components of silent-EMG voicing: the timing map from EMG frames to audio frames (M06), now a duration predictor with a length regulator, and training-only supervision (M02), extended from phonemes to Mandarin tonemes [[1]](#ref-1). Both are standard against the field: the duration-regulated model is rare but fails without the auxiliary loss, and auxiliary phonetic losses predate it [[2]](#ref-2). The headline result, 21.99% objective CER and a gain stated as 24.63% over the baseline (§IV-B.1), is confounded because the baseline [[3]](#ref-3) has no auxiliary loss. Tone itself changes CER by +6.51 in a lone run (§IV-C.3), and no CER change in the paper says whether it is absolute or relative. The largest unaddressed risk is the split: five silent repetitions per prompt are divided 8:1:1 by utterance with no stated prompt grouping, so test sentences can occur in training. The results show in-speaker Mandarin voicing on read prompts, not tone-preserving silent speech in general.
 
 ## Against the field, component by component
 
@@ -22,7 +22,7 @@ Only 3 of the 76 studies mention a duration predictor or length regulator (patte
 
 **State of the art:** 25.14 ± 0.90% WER, mean over 10 seeds, with a training-only alignment loss on the English benchmark (2026) [[7]](#ref-7) [later]. The lower 11.89% of [[5]](#ref-5) uses recognition guidance at inference, not training only.
 
-Multi-task synthesis with recognition targets is prior work: ultrasound-to-speech with HMM-state targets gained about 7% relative [[2]](#ref-2). The new element is tone: toneless phonemes change CER by +6.51 (Table VI), one run each. Phonetic supervision is essential here; tone adds a modest gain. Verdict standard.
+Multi-task synthesis with recognition targets is prior work: ultrasound-to-speech with HMM-state targets gained about 7% relative [[2]](#ref-2). The new element is tone: toneless phonemes change CER by +6.51 (Table VI), no spread. Phonetic supervision is essential here; tone adds a modest gain. Verdict standard.
 
 ### M12 Evaluation: listener transcription
 
@@ -54,8 +54,8 @@ Listener CER (6.41%) is below the MASR CER of ground-truth audio (11.30%): eithe
 
 - Seq2Seq against baseline (§IV-B.1): the baseline [[3]](#ref-3) has no auxiliary loss, which alone is worth 42.2% against 51.7% in the [concurrent] model [[6]](#ref-6). The 24.63% gain is not the sequence-to-sequence design's.
 - Data split (§II-B): splitting by silent utterance with five repetitions per prompt lets test sentences appear in training; the grouping of repetitions is not reported.
-- Alignment ablation (§IV-C.4): Table VI lists +81.18 as a CER change, the prose calls it a relative reduction "of over 81.18%"; no Table VI change has a stated unit. The predicted-audio alignment term is inherited: [[3]](#ref-3) reported 76.5% WER without it and 68.0% with it.
-- Tone claim (§IV-C.3): "needs tone information" rests on one single-run change of +6.51.
+- Alignment ablation (§IV-C.4): Table VI lists +81.18 as a CER change, the prose calls it a relative reduction "of over 81.18%"; no Table VI change has a stated unit. The predicted-audio alignment term is carried over: [[3]](#ref-3) reported 76.5% WER without it and 68.0% with it.
+- Tone claim (§IV-C.3): "needs tone information" rests on one unrepeated change of +6.51.
 
 ## What the field needs next
 

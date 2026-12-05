@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Covert trials, per participant | Prompted covert trials |  | ● Standard (Inherited; passive-perception training proposed, not tested.) |
-| M02 Teacher signal | Condition labels only | None |  | ● Standard (Inherited.) |
-| M03 Train / calibrate | Per participant, two sessions pooled | Per-participant calibration |  | ● Standard (Inherited (Sereshkeh 2018 lineage).) |
+| M01 Training-time act | Covert trials, per participant | Prompted covert trials |  | ● Standard (Unchanged; passive-perception training proposed, not tested.) |
+| M02 Teacher signal | Condition labels only | None |  | ● Standard (Unchanged.) |
+| M03 Train / calibrate | Per participant, two sessions pooled | Per-participant calibration |  | ● Standard (Unchanged (Sereshkeh 2018 lineage).) |
 | M04 Use-time act | Hear word, then covert rehearsal; rest | No analysed listening condition | 23 of 30 | ● Standard (Jenson 2014 and Tian 2010 paired heard and covert syllables.) |
-| M05 Sensing | 64-ch wet EEG, 58 analysed | Lab EEG cap |  | ● Standard (Inherited.) |
+| M05 Sensing | 64-ch wet EEG, 58 analysed | Lab EEG cap |  | ● Standard (Unchanged.) |
 | M06 Decoding | t-CWT + mRmR + RBF SVM; band counts; pseudo-PAC | Wavelet features, shallow classifier | 12 of 21 | ● Standard (Within-covert coupling has an intracranial precedent (Hermes 2014); coupling not repeated per participant.) |
 | M07 Runtime aids | None | None |  | – Not applicable (Closed binary set.) |
-| M08 Output | Binary class labels | Class labels |  | ● Standard (Inherited.) |
+| M08 Output | Binary class labels | Class labels |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline |  | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Prompted condition labels | Prompted labels |  | ● Standard (Inherited.) |
+| M11 Eval reference | Prompted condition labels | Prompted labels |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Selection on all trials; no chance level | Stated chance level or test | 13 of 21 | ▼ Behind (Behind Sereshkeh 2018 (same group) on the chance reference.) |
-| M13 Hardware & limits | Lab, 10 healthy adults | Laboratory study |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Lab, 10 healthy adults | Laboratory study |  | ● Standard (Unchanged.) |
 
 </details>
 
@@ -153,7 +153,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
 - [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs (M06) and ImageNet weights (M03) were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
 - [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays (M06) and overt-speech confound controls (M12) are standard: both have read priors, T5 alone carries them, and folds share words.
-- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but one run, a clean-trained AV baseline and copied baselines.
+- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
 - [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss (M02) is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
 
 ---

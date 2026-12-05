@@ -17,11 +17,11 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRS2, LRS3 overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | HuBERT units, F0, mel targets | Paired-audio targets | 31 of 8,995 | ● Standard (Inherited (Lip2Speech Unit lineage).) |
+| M01 Training-time act | LRS2, LRS3 overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | HuBERT units, F0, mel targets | Paired-audio targets | 31 of 8,995 | ● Standard (Unchanged (Lip2Speech Unit lineage).) |
 | M03 Train / calibrate | Runs not stated; GT F0 in training | Training records | 1,526 of 8,995 | ● Standard (No seeds; F0 train-test gap unmeasured.) |
-| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Mouth crop, frozen AV-HuBERT | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Mouth crop, frozen AV-HuBERT | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | DDSP prior, joint HiFi-GAN | Vocoder on features | 49 of 8,995 | ● Standard (Joint waveform training predates it.) |
 | M07 Runtime aids | No speaker input | Audio-reference embedding | 21 of 8,995 | ● Standard (Reference-free use predates it.) |
 | M08 Output | 16 kHz waveform | Waveform or text | 3,268 of 8,995 | ● Standard (Folded into M06.) |

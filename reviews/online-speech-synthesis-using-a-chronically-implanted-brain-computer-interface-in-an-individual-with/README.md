@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued overt keyword reading | Cued overt or attempted speech |  | ● Standard (Inherited.) |
+| M01 Training-time act | Cued overt keyword reading | Cued overt or attempted speech |  | ● Standard (Unchanged.) |
 | M02 Teacher signal | Own overt audio, LPCNet features | Paired own audio |  | ● Standard (Needs vocalization (authors, §Discussion).) |
 | M03 Train / calibrate | Trained once; per-day normalization | Supervised training, per-session normalization |  | ● Standard (No retraining for 5.5 months; seeds unstated.) |
-| M04 Use-time act | Overt self-paced words, dysarthric | Overt speech by intact speakers |  | ● Standard (Inherited.) |
-| M05 Sensing | 2 ECoG grids, 64 selected channels | Clinical ECoG grids |  | ● Standard (Inherited.) |
+| M04 Use-time act | Overt self-paced words, dysarthric | Overt speech by intact speakers |  | ● Standard (Unchanged.) |
+| M05 Sensing | 2 ECoG grids, 64 selected channels | Clinical ECoG grids |  | ● Standard (Unchanged.) |
 | M06 Decoding | Bidirectional decoding, played after each word | Offline; closed loop in 2 of 11 prior intracranial | 2 of 11 | ● Standard (Look-ahead and closed vocabulary; one participant.) |
 | M07 Runtime aids | None | No lexicon in synthesis |  | ● Standard (Closed six-word task.) |
-| M08 Output | LPCNet, own voice | Vocoder from decoded acoustic features |  | ● Standard (Inherited.) |
+| M08 Output | LPCNet, own voice | Vocoder from decoded acoustic features |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None | Confirmation step |  | – Not applicable (No commit step.) |
 | M10 Correction | None | Correction loop |  | – Not applicable (No correction step.) |
-| M11 Eval reference | Own overt speech | Own overt speech |  | ● Standard (Inherited.) |
+| M11 Eval reference | Own overt speech | Own overt speech |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Six-choice word identification, 21 listeners | Closed-set identification, 3 of 3 prior intracranial listener tests | 3 of 3 | ● Standard (Exclusions uncounted; no per-session values.) |
 | M13 Hardware & limits | Chronic ECoG, ALS, 5.5 months after training | Acute, intact speech: 9 of 11 prior | 9 of 11 | ● Standard (One participant; no pre-gap measure.) |
 

@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Read speech, TaL1 recordings | Recorded speech sessions | 3,882 of 8,995 | ● Standard (Inherited (TaL corpus).) |
+| M01 Training-time act | Read speech, TaL1 recordings | Recorded speech sessions | 3,882 of 8,995 | ● Standard (Unchanged (TaL corpus).) |
 | M02 Teacher signal | WebRTC VAD on parallel audio | Audio-derived labels (alignment 17, VAD 6) | 23 of 8,995 | ● Standard (Audio-derived labels predate it.) |
 | M03 Train / calibrate | Single speaker; seeds not stated | Training records | 1,526 of 8,995 | ● Standard (No seeds or repeated runs.) |
-| M04 Use-time act | Overt read speech | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Ultrasound tongue images, 82 fps | Sensor recorded | 7,329 of 8,995 | ● Standard (Inherited (TaL1).) |
+| M04 Use-time act | Overt read speech | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Ultrasound tongue images, 82 fps | Sensor recorded | 7,329 of 8,995 | ● Standard (Unchanged (TaL1).) |
 | M06 Decoding | Single-frame 2D CNN, no smoothing | Classical SVM/GMM/HMM | 74 of 8,995 | ● Standard (Frame-wise CNN VAD predates it.) |
 | M07 Runtime aids | None | None recorded | 119 of 8,995 | – Not applicable (No lexicon in VAD or synthesis.) |
-| M08 Output | Speech/silence label; mel to WaveGlow | Output types | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Speech/silence label; mel to WaveGlow | Output types | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | WebRTC labels as reference | Reference construction | 234 of 8,995 | ✕ Not reported (No hand-checked frames.) |
+| M11 Eval reference | WebRTC labels as reference | Reference construction | 234 of 8,995 | ✕ Not reported (No manually checked frames.) |
 | M12 Evaluation | One speaker, file split | Held-out speakers | 46 of 8,995 | ▼ Behind (Four checked prior held-out-speaker studies.) |
 | M13 Hardware & limits | Energy saving claimed, not measured | Device constraints | 6,075 of 8,995 | ✕ Not reported (No latency or energy measured.) |
 
@@ -53,7 +53,7 @@ The design predates the paper: a single-frame CNN on mouth pixels gave 96.99% sp
 
 **State of the art:** Labels from GRID alignment files (2019) [[4]](#ref-4), as in [[2]](#ref-2).
 
-Verdict: standard, since audio-derived labels are the common route. With no hand-checked frames and the VAD mode unstated (Sec. 5.1), 0.852 measures agreement with WebRTC, not with speech.
+Verdict: standard, since audio-derived labels are the common route. With no manually checked frames and the VAD mode unstated (Sec. 5.1), 0.852 measures agreement with WebRTC, not with speech.
 
 ### M12 Evaluation: protocol for the detector
 
@@ -156,9 +156,9 @@ Data behind this review. Full texts of the papers are not included.
 - [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound (M08) is new but unproven: the random frame split shares children between training and validation (M12), so speaker identity can explain the gain.
 - [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss (M02): it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation (M12): no listening test.
 - [Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces](../neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces/) (2021). Standard on embedding conditioning (2.4% relative MSE gain on seen speakers); behind on speaker recognition, which never separates speaker from recording session.
-- [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on single runs.
+- [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on lone runs.
 - [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS (M06) is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
-- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, one run; later work dropped it. No MCD or listener test (M12 behind).
+- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (M12 behind).
 
 ---
 

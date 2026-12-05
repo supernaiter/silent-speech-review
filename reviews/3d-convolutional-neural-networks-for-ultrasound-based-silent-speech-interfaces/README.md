@@ -17,12 +17,12 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Read Hungarian sentences, one speaker | Reading tasks | 4,015 of 8,995 | ● Standard (Inherited corpus design [@csapo2017dnn].) |
-| M02 Teacher signal | 13 standardized vocoder targets from parallel audio | Paired audio | 31 of 8,995 | ● Standard (Inherited from the group's earlier work.) |
+| M01 Training-time act | Read Hungarian sentences, one speaker | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged corpus design [@csapo2017dnn].) |
+| M02 Teacher signal | 13 standardized vocoder targets from parallel audio | Paired audio | 31 of 8,995 | ● Standard (Taken from the group's earlier work.) |
 | M03 Train / calibrate | Speaker-dependent training | Speaker-dependent training | 1,608 of 8,995 | ● Standard (No adaptation or held-out speaker.) |
 | M04 Use-time act | Voiced read speech | Overt or silent | 6,538 of 8,995 | ● Standard (No silent articulation tested.) |
-| M05 Sensing | Micro ultrasound, 64 elements, 82 frames/s | Ultrasound imaging | 8,898 of 8,995 | ● Standard (Inherited hardware.) |
-| M06 Decoding | (2+1)D CNN over 5 frames, stride 6 (25-frame span) | Frame-wise DNN or CNN; 3D convolution most common in lip reading | 51 of 8,995 | ● Standard (Lip-reading front end, credited by the authors to action recognition; [concurrent] ultrasound 3D CNN; one speaker, one run.) |
+| M05 Sensing | Micro ultrasound, 64 elements, 82 frames/s | Ultrasound imaging | 8,898 of 8,995 | ● Standard (Unchanged hardware.) |
+| M06 Decoding | (2+1)D CNN over 5 frames, stride 6 (25-frame span) | Frame-wise DNN or CNN; 3D convolution most common in lip reading | 51 of 8,995 | ● Standard (Lip-reading front end, credited by the authors to action recognition; [concurrent] ultrasound 3D CNN; one speaker, no spread.) |
 | M07 Runtime aids | None | None | 120 of 8,995 | – Not applicable (Direct parameter regression.) |
 | M08 Output | 12 MGC-LSP plus gain, no F0 | Vocoder features | 3,760 of 8,995 | ● Standard (No waveform evaluated.) |
 | M09 Confirmation | Offline | None | 82 of 8,995 | – Not applicable (Offline study.) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the image front end (M06): a (2+1)D convolution over five ultrasound frames sampled with stride 6, a 25-frame span that the authors put at about 300 ms. The authors credit video action recognition and earlier 3D CNNs (Sec. 1–2). M06 is standard, not ahead: spatiotemporal convolution was established in lip reading by 2017 [[2]](#ref-2), [[3]](#ref-3), and a [concurrent] ultrasound-to-formant network split part of its 3D convolution into parallel 2D spatial and 1D temporal branches [[4]](#ref-4). The headline win over CNN+LSTM is small and unrepeated: test MSE 0.336 to 0.315, 6.3% relative (inference), one speaker, one run, against a baseline the authors retrained with changed input and output sizes. The original CNN+LSTM took 32-frame chunks (Sec. 5), so context width confounds only the gains over the one-frame FCN and 2D CNN (Sec. 4). Evaluation (M12) is behind the best comparable work: MSE and R² of 13 vocoder parameters only, while the group's own earlier studies of the same speaker ran MUSHRA listening tests [[5]](#ref-5), [[6]](#ref-6).
+The paper [[1]](#ref-1) changes the image front end (M06): a (2+1)D convolution over five ultrasound frames sampled with stride 6, a 25-frame span that the authors put at about 300 ms. The authors credit video action recognition and earlier 3D CNNs (Sec. 1–2). M06 is standard, not ahead: spatiotemporal convolution was established in lip reading by 2017 [[2]](#ref-2), [[3]](#ref-3), and a [concurrent] ultrasound-to-formant network split part of its 3D convolution into parallel 2D spatial and 1D temporal branches [[4]](#ref-4). The headline win over CNN+LSTM is small and unrepeated: test MSE 0.336 to 0.315, 6.3% relative (inference), one speaker, no spread, against a baseline the authors retrained with changed input and output sizes. The original CNN+LSTM took 32-frame chunks (Sec. 5), so context width confounds only the gains over the one-frame FCN and 2D CNN (Sec. 4). Evaluation (M12) is behind the best comparable work: MSE and R² of 13 vocoder parameters only, while the group's own earlier studies of the same speaker ran MUSHRA listening tests [[5]](#ref-5), [[6]](#ref-6).
 
 ## Against the field, component by component
 
@@ -75,7 +75,7 @@ The target omits F0 (Sec. 3) and plays nothing to listeners, conceding that its 
 
 ## Where the claims outrun the evidence
 
-- Abstract, "outperforms the CNN+LSTM model": test MSE 0.336 against 0.315 and R² 0.661 against 0.683 (Table 2), single runs without variance; the CNN+LSTM was retrained with changed input and output sizes and an unstated span, and its original study reported no MSE (Sec. 5). The conclusion (Sec. 6) concedes that superiority needs more thorough comparison; the abstract does not.
+- Abstract, "outperforms the CNN+LSTM model": test MSE 0.336 against 0.315 and R² 0.661 against 0.683 (Table 2), lone runs without variance; the CNN+LSTM was retrained with changed input and output sizes and an unstated span, and its original study reported no MSE (Sec. 5). The conclusion (Sec. 6) concedes that superiority needs more thorough comparison; the abstract does not.
 - "14% absolute" R² gain (Sec. 5): Table 2 gives +0.085 (0.598 to 0.683), about 14% relative (inference). The "about 21%" MSE reduction (Sec. 5) is against the FCN; against the 2D CNN it is 13.9% (inference).
 - Repetition: no seeds, run counts or checkpoint selection appear anywhere in the paper; the stride was chosen on 41 development sentences (Sec. 5).
 - "Smaller and faster to train" (Sec. 6): no training or inference time is reported (M13).
@@ -134,7 +134,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound (M08) is new but unproven: the random frame split shares children between training and validation (M12), so speaker identity can explain the gain.
 - [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss (M02): it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation (M12): no listening test.
 - [Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces](../neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces/) (2021). Standard on embedding conditioning (2.4% relative MSE gain on seen speakers); behind on speaker recognition, which never separates speaker from recording session.
-- [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on single runs.
+- [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on lone runs.
 - [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS (M06) is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
 
 ---

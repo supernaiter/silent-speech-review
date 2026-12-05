@@ -17,11 +17,11 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt single-word reading | Recorded overt speech |  | ● Standard (Inherited.) |
-| M02 Teacher signal | 40-bin logMel of paired audio | Paired-audio targets |  | ● Standard (Inherited.) |
+| M01 Training-time act | Overt single-word reading | Recorded overt speech |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | 40-bin logMel of paired audio | Paired-audio targets |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per participant, 8.5-12.7 min | Per-participant training |  | ● Standard (No seeds or repeated runs.) |
 | M04 Use-time act | Overt reading | Overt speech |  | ● Standard (Same as training.) |
-| M05 Sensing | 64-ch 8x8 ECoG, 4 mm | ECoG grid over speech cortex |  | ● Standard (Inherited.) |
+| M05 Sensing | 64-ch 8x8 ECoG, 4 mm | ECoG grid over speech cortex |  | ● Standard (Unchanged.) |
 | M06 Decoding | 3D DenseNet over grid x time | Recurrent model | 79 of 180 | ● Standard (No baseline regressor in the paper.) |
 | M07 Runtime aids | None | None |  | – Not applicable (Direct acoustic regression.) |
 | M08 Output | WaveNet on LJ-Speech | Neural vocoder | 51 of 180 | ● Standard (Voice not the participant's.) |

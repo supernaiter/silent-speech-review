@@ -4,7 +4,7 @@ Pingchuan Ma, Rodrigo Mira, Stavros Petridis, Björn W. Schuller, Maja Pantic. I
 
 ## Verdict
 
-LiRA [[1]](#ref-1) changes the training-only supervision (M02), regressing frozen PASE+ features instead of distilling a recognizer, and the pre-training objective (M03), regression instead of contrastive learning; both stay standard. Pre-training helps strongly at 1% of LRW labels (24.5% against 3.6%, Sec. 4.1), but with all labels adds 0.7 points on LRW (88.1% against 87.4%, Table 1) and 0.3 on LRS2 (38.8% against 39.1%, Table 2), one run each. The same encoder from scratch already beats every self-supervised row in Table 1, and most of the 9.5-point LRS2 gain over TM-seq2seq was reported by the authors' [concurrent] Conformer paper [[2]](#ref-2). PASE+ is preferred on an MFCC remark without numbers (Sec. 2.1), and LipSound [[3]](#ref-3), which regressed mel spectrograms from lip video in 2019, is not cited.
+LiRA [[1]](#ref-1) changes the training-only supervision (M02), regressing frozen PASE+ features instead of distilling a recognizer, and the pre-training objective (M03), regression instead of contrastive learning; both stay standard. Pre-training helps strongly at 1% of LRW labels (24.5% against 3.6%, Sec. 4.1), but with all labels adds 0.7 points on LRW (88.1% against 87.4%, Table 1) and 0.3 on LRS2 (38.8% against 39.1%, Table 2), no spread. The same encoder from scratch already beats every self-supervised row in Table 1, and most of the 9.5-point LRS2 gain over TM-seq2seq was reported by the authors' [concurrent] Conformer paper [[2]](#ref-2). PASE+ is preferred on an MFCC remark without numbers (Sec. 2.1), and LipSound [[3]](#ref-3), which regressed mel spectrograms from lip video in 2019, is not cited.
 
 ## Against the field, component by component
 
@@ -12,7 +12,7 @@ LiRA [[1]](#ref-1) changes the training-only supervision (M02), regressing froze
 
 **Usual approach:** 2 of the 3 prior studies that feed audio into a video-only lip reader (pattern match, screened, Appendix) distil a supervised recognizer: LIBS [[4]](#ref-4), with ground-truth sentences in the loop, and Afouras et al. [[5]](#ref-5), on unlabelled VoxCeleb2. LipSound [[3]](#ref-3) regresses mel spectrograms without transcripts. LiRA's teacher is a self-supervised acoustic encoder, so no labelled audio enters pre-training.
 
-**State of the art:** SyncVSR (2024) [[6]](#ref-6) [later] predicts audio tokens from video and reaches 93.2% on LRW (no word boundary, LRW data only, three seeds), 5.1 points above LiRA's single-run 88.1% (inference).
+**State of the art:** SyncVSR (2024) [[6]](#ref-6) [later] predicts audio tokens from video and reaches 93.2% on LRW (no word boundary, LRW data only, three seeds), 5.1 points above LiRA's unrepeated 88.1% (inference).
 
 The authors credit Afouras et al. and name what they avoid, an ASR "trained on large amounts of labelled data" (Sec. 1). The effect of that departure is not measured: no row compares PASE+ with recognizer or spectrogram targets on one encoder (Sec. 2.1, Tables 1 to 2). KD-seq2seq's 51.3% [[5]](#ref-5) uses a Jasper-style network, a word-level-pretrained front end and a 6-gram LM, so it is no yardstick for LiRA's Conformer, hybrid CTC/attention and Transformer LM (Sec. 3.5). LipSound's GRID results are speaker-dependent, but the design predates LiRA. Of 3 [concurrent] studies, 2 distil and LipSound2 [[7]](#ref-7) pre-trains video-to-mel on about 2,400 h. Standard: the target is new among the 3 priors (Appendix), but nothing separates it from the backbone.
 
@@ -22,9 +22,9 @@ The authors credit Afouras et al. and name what they avoid, an ASR "trained on l
 
 **State of the art:** RAVEn (2023) [[10]](#ref-10) [later] reaches 23.2% LRS2 WER (1,759 h unlabelled, 223 h labelled, no LM), 15.6 points below LiRA's 38.8% with an LM (inference).
 
-LiRA-Supervised, with no pre-training, reaches 87.4%, 2.6 points above AV-PPC's 84.8%, the best other self-supervised row (inference); LiRA-Frozen, the row that tests the representation, gives 83.1%. "Significantly outperforms other self-supervised methods" thus holds for the system, not the objective. On LRS2 the authors call the gain over curriculum learning "a small improvement" (Sec. 4.2), 0.8% relative (inference), and the 9.5 points over TM-seq2seq repeat the 9.2 (48.3% to 39.1%) of the followed recipe [[2]](#ref-2) (inference). Label efficiency is the real result: a 20.9-point gap at 1% of LRW labels (inference). Standard: confounded by the backbone, one run per point.
+LiRA-Supervised, with no pre-training, reaches 87.4%, 2.6 points above AV-PPC's 84.8%, the best other self-supervised row (inference); LiRA-Frozen, the row that tests the representation, gives 83.1%. "Significantly outperforms other self-supervised methods" thus holds for the system, not the objective. On LRS2 the authors call the gain over curriculum learning "a small improvement" (Sec. 4.2), 0.8% relative (inference), and the 9.5 points over TM-seq2seq repeat the 9.2 (48.3% to 39.1%) of the followed recipe [[2]](#ref-2) (inference). Label efficiency is the real result: a 20.9-point gap at 1% of LRW labels (inference). Standard: confounded by the backbone, a lone run per point.
 
-### M12 Evaluation: single-run benchmark claims
+### M12 Evaluation: unrepeated benchmark claims
 
 **Usual approach:** None of the 30 prior LRW systems with full text reports a run spread (pattern match, 8 hits inspected, Appendix); LiRA follows this.
 
@@ -47,7 +47,7 @@ The 0.7-point LRW gain, a 5.6% relative error reduction (inference), has no seed
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Public LRW and LRS2 test sets | Public benchmark split | – | standard |
-| M12 Evaluation | LRW accuracy and LRS2 WER, one run per point, no seeds | No run spread (30 of 30 prior LRW systems) (pattern match 30) | [[6]](#ref-6) LRW 93.2% ± 0.1 (three seeds) | standard |
+| M12 Evaluation | LRW accuracy and LRS2 WER, a lone run per point, no seeds | No run spread (30 of 30 prior LRW systems) (pattern match 30) | [[6]](#ref-6) LRW 93.2% ± 0.1 (three seeds) | standard |
 | M13 Device and cost | Offline GPU training | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence

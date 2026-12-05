@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | GRID read speech | Recorded speech | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Paired-audio spectra | Paired audio | 31 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | GRID read speech | Recorded speech | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Paired-audio spectra | Paired audio | 31 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | VAE prior; speech-taught face encoder | Gradient reversal or split | 6 of 8,995 | ● Standard (Predated (2017, 2021).) |
-| M04 Use-time act | Overt speech | Overt speech | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Lip crop, face frame | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech | Overt speech | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Lip crop, face frame | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Griffin-Lim | Neural vocoder | 49 of 8,995 | ● Standard (GT PESQ 3.293 ceiling.) |
 | M07 Runtime aids | Face embedding | Audio reference | 21 of 8,995 | ● Standard (Facetron 2021 first.) |
-| M08 Output | Waveform | Waveform | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Waveform | Waveform | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | GRID, 13 unseen | Corpus | 234 of 8,995 | ● Standard (Pretraining overlap unstated.) |
@@ -162,7 +162,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 - [Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning](../improving-the-gap-in-visual-speech-recognition-between-normal-and-silent-speech-based-on-metric-learning/) (2023). Joint normal-silent training does most of the gap closing; the viseme KL terms add 0.93 WER points with no run count reported, so the metric-learning gain is not established.
-- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, single runs.
+- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, no spread.
 
 ---
 

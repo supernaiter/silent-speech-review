@@ -64,7 +64,7 @@ Kellis et al. used 1-mm micro-ECoG [[4]](#ref-4); the authors cite Blakely 2008 
 ## Questions for the authors
 
 - Were run-wise z-score statistics (Sec. 2.3) computed over the whole run, including the held-out trial?
-- How many runs per participant, and were trials of one run split across folds?
+- How many runs per participant, and were trials of a lone run split across folds?
 - What is the cue-to-VOT latency per phoneme?
 - Which seeds drew the shuffles and random subsets?
 

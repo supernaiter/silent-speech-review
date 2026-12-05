@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued sentence reading | Cued speech | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Phoneme CTC labels | Text-derived labels | 31 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Cued sentence reading | Cued speech | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Phoneme CTC labels | Text-derived labels | 31 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | One participant; session z-scoring | Per-participant training | 1,526 of 8,995 | ● Standard (Normalization scope unstated.) |
 | M04 Use-time act | Attempted overt speech | Cued attempted speech | 5,595 of 8,995 | ● Standard (Not silent speech.) |
 | M05 Sensing | Four Utah arrays, 256 channels | Intracortical arrays | 7,329 of 8,995 | ● Standard (Paper calls it ECoG.) |
 | M06 Decoding | Conformer-CTC, phoneme WFST | Separate decode step (61 of 96) | 97 of 8,995 | ▼ Behind (26.61% WER.) |
 | M07 Runtime aids | Phoneme 6-gram; LLM to words | Word n-gram, LLM rescoring | 1,162 of 8,995 | ● Standard (LLM share untested.) |
-| M08 Output | Phonemes, then text | Text output | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Phonemes, then text | Text output | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Gaze plus phoneme trigger | Confirmation step | 82 of 8,995 | ✕ Not reported (Proposed; no user evaluation.) |
 | M10 Correction | None | Correction loop | 82 of 8,995 | – Not applicable (Offline.) |
-| M11 Eval reference | T15 sentence labels | Cued sentence text | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | T15 sentence labels | Cued sentence text | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Split unnamed | Sentence-disjoint (21) | 145 of 8,995 | ✕ Not reported (No labelled test.) |
 | M13 Hardware & limits | CPU, 180 ms claimed | Laboratory | 6,075 of 8,995 | ✕ Not reported (180 ms claimed; no timing protocol.) |
 
@@ -113,7 +113,7 @@ Ledger at wiki commit 730b0b4: 7,388 unique studies.
 
 **M12, neural-text-unseen-sentence-test.** Inclusion rule: neural text decoders; the design compared is whether WER is measured on sentences absent from training (sentence-disjoint) or on repeats of training sentences; a paper counts under each protocol its text names. Ledger counts: 6,960 slot-filled unique studies; 145 pattern match (unique studies). Usual design: sentence-disjoint test 21, repeated training sentences 10, neither named in the rest (pattern match). Read in full: [[4]](#ref-4) (state of the art), [[2]](#ref-2) ([concurrent]). Known-item recall: 0.8 (4 of 5 seeds).
 
-**Inherited slots (M01–M05, M08–M11, M13).** Table counts are slot-filled ledger values at the same commit.
+**Unchanged slots (M01–M05, M08–M11, M13).** Table counts are slot-filled ledger values at the same commit.
 
 ## References
 

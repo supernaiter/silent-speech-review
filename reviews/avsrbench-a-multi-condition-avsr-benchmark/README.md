@@ -18,7 +18,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Checkpoints' voiced training corpora | Voiced speech | 3,882 of 8,995 | ● Standard (Nothing trained in this study.) |
-| M02 Teacher signal | Inherited text and pseudo-labels | Text labels | 31 of 8,995 | ● Standard (Inherited from Auto-AVSR, AV-HuBERT and Llama-AVSR.) |
+| M02 Teacher signal | Unchanged text and pseudo-labels | Text labels | 31 of 8,995 | ● Standard (Taken from Auto-AVSR, AV-HuBERT and Llama-AVSR.) |
 | M03 Train / calibrate | Released checkpoints, no adaptation | Supervised training | 1,526 of 8,995 | ● Standard (Auto-AVSR at 3,448 h and 1,759 h compared for scale.) |
 | M04 Use-time act | Voiced speech, five styles | Produced speech | 5,595 of 8,995 | ● Standard (Voiced speech only.) |
 | M05 Sensing | Face video and microphone, 0-90 degree views | Camera and microphone | 7,329 of 8,995 | ● Standard (Profile penalty similar to in-domain training [@ma2019lombard].) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the evaluation (M12), testing three released AVSR checkpoints zero-shot in three input modes on six datasets, and the reference (M11), an Easy/Hard RoomReader video-call set. Both are standard: testing publicly released checkpoints outside LRS3 was already done in WildVSR [[2]](#ref-2), and concurrent work tests the same checkpoints on conversational video [[3]](#ref-3) [concurrent] and on an LRS3-matched unseen set over five runs [[4]](#ref-4) [concurrent], which shares the target's senior author. The main claim, that broadcast WER overstates generalization, holds, but each condition shifts speaking style, vocabulary, transmission, pose and preprocessing at once, and the design does not separate them. Auto-AVSR visual-only WER on RoomReader-AV exceeds 100% even on Easy clips (Table X), so the collapse lies mainly in the video channel, not only in short turns; Hard clips add 21.6 points (inference). The authors' blame on the LLM decoder for the Llama-AVSR failure (§IV-E, §V) rests on one run per condition, without variance.
+The paper [[1]](#ref-1) changes the evaluation (M12), testing three released AVSR checkpoints zero-shot in three input modes on six datasets, and the reference (M11), an Easy/Hard RoomReader video-call set. Both are standard: testing publicly released checkpoints outside LRS3 was already done in WildVSR [[2]](#ref-2), and concurrent work tests the same checkpoints on conversational video [[3]](#ref-3) [concurrent] and on an LRS3-matched unseen set over five runs [[4]](#ref-4) [concurrent], which shares the target's senior author. The main claim, that broadcast WER overstates generalization, holds, but each condition shifts speaking style, vocabulary, transmission, pose and preprocessing at once, and the design does not separate them. Auto-AVSR visual-only WER on RoomReader-AV exceeds 100% even on Easy clips (Table X), so the collapse lies mainly in the video channel, not only in short turns; Hard clips add 21.6 points (inference). The authors' blame on the LLM decoder for the Llama-AVSR failure (§IV-E, §V) rests on a lone run per condition, without variance.
 
 ## Against the field, component by component
 
@@ -60,7 +60,7 @@ There, audio-visual beats audio-only by 2.12 points, 16.1% relative (inference);
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Checkpoints' voiced training corpora | Voiced speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Inherited text and pseudo-labels | Text labels (slot-filled 31) | – | standard |
+| M02 Training-only supervision | Unchanged text and pseudo-labels | Text labels (slot-filled 31) | – | standard |
 | M03 Training and adaptation | Released checkpoints, no adaptation | Supervised training (slot-filled 1,526) | – | standard |
 | M04 Use-time action | Voiced speech, five styles | Produced speech (slot-filled 5,595) | – | standard |
 | M05 Sensors | Face video and microphone, 0-90 degree views | Camera and microphone (slot-filled 7,329) | – | standard |

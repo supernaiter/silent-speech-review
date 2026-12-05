@@ -4,7 +4,7 @@ Ribeiro, M. S., Eshky, A., Richmond, K., Renals, S. · Interspeech 2021 · 2021 
 
 ## Verdict
 
-The paper [[1]](#ref-1) tests an ultrasound-plus-lip recognizer trained on modal speech on silent speech (M04) across 82 speakers, and applies fMLLR and unsupervised test-set adaptation to the mismatch (M03). Both are standard: ultrasound modal-to-silent degradation dates from 2010 [[2]](#ref-2), and fMLLR/SAT is the most frequent adaptation for non-acoustic recognizers (Appendix). The durable result is the size of the gap: with fMLLR, silent WER on TaL80 is 30.42 points (76%) above modal; a later system on the same corpus cuts the gap to 20.28 points but leaves the ratio near 1.75 (inference) [[3]](#ref-3). The adaptation claim rests on single runs, silent gains of 0.37 to 3.36 points against modal losses up to 2.42 points, adaptation on the scored test set, and no significance test. Every test speaker is in training, so nothing is shown for new users.
+The paper [[1]](#ref-1) tests an ultrasound-plus-lip recognizer trained on modal speech on silent speech (M04) across 82 speakers, and applies fMLLR and unsupervised test-set adaptation to the mismatch (M03). Both are standard: ultrasound modal-to-silent degradation dates from 2010 [[2]](#ref-2), and fMLLR/SAT is the most frequent adaptation for non-acoustic recognizers (Appendix). The durable result is the size of the gap: with fMLLR, silent WER on TaL80 is 30.42 points (76%) above modal; a later system on the same corpus cuts the gap to 20.28 points but leaves the ratio near 1.75 (inference) [[3]](#ref-3). The adaptation claim rests on lone runs, silent gains of 0.37 to 3.36 points against modal losses up to 2.42 points, adaptation on the scored test set, and no significance test. Every test speaker is in training, so nothing is shown for new users.
 
 ## Against the field, component by component
 
@@ -45,13 +45,13 @@ Unsupervised adaptation is prior work: Wand and Schultz [[5]](#ref-5) weighted a
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | Prompt text, matched across modes | Prompt or transcript text (slot-filled 239) | – | standard |
-| M12 Evaluation | WER on seen speakers; single runs | WER (slot-filled 8,381) | – | standard |
+| M12 Evaluation | WER on seen speakers; no spread | WER (slot-filled 8,381) | – | standard |
 | M13 Device and cost | Offline, laboratory probe | Laboratory setup (slot-filled 6,721) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - Training uses all 82 speakers (Sec. 3.1), every test speaker included; the closing remark on speaker-independent recognition (Sec. 4) has no experiment behind it.
-- The abstract credits unsupervised adaptation for silent gains of 0.37 to 3.36 points (Table 1): single runs, no seeds or test, TaL1 sets of 106 utterances. Both techniques raise modal WER in the same table (fMLLR 39.34 to 39.79; adaptation +2.42, +1.58 on TaL80), as the authors concede (Sec. 3.3).
+- The abstract credits unsupervised adaptation for silent gains of 0.37 to 3.36 points (Table 1): no spread, no seeds or test, TaL1 sets of 106 utterances. Both techniques raise modal WER in the same table (fMLLR 39.34 to 39.79; adaptation +2.42, +1.58 on TaL80), as the authors concede (Sec. 3.3).
 - The bigram LM uses a superset of the corpus prompts (Sec. 3.3); only acoustic training is said to exclude test prompts.
 - "Do not directly correlate with WER" rests on r = -0.009 and r = -0.1682 across 81 speakers (Fig. 5) without intervals; [[3]](#ref-3) [later] finds trajectory distance explains R² 0.060 of per-utterance WER difference, r about 0.24 (inference): equally weak, it fits the authors' missed-target idea (Sec. 4) without confirming it.
 

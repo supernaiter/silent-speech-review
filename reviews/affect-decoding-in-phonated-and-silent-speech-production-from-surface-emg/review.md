@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes one component, the output (M08): an affect label
 
 **State of the art:** The best earlier affect decoding in a silent-speech system (2024) reaches 83.2% three-class accuracy from carotid pulse, not from the speech-muscle channel [[4]](#ref-4). The best earlier paralinguistic decoding from speech EMG is speaker identification on held-out sessions (2020): 73% UAR against 12.5% chance [[2]](#ref-2).
 
-The effect repeats within subject over 12 speakers (§3.4) and two recording blocks (Tables 5 and 8); across speakers EMG AUC is 0.567 to 0.574 (Table 5). Verdict: ahead, for the output only; features and classifiers are inherited.
+The effect repeats within subject over 12 speakers (§3.4) and two recording blocks (Tables 5 and 8); across speakers EMG AUC is 0.567 to 0.574 (Table 5). Verdict: ahead, for the output only; features and classifiers are carried over.
 
 ### M04 Use-time action: phonated-to-silent transfer
 

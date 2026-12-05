@@ -4,7 +4,7 @@ Takaki Makino, Hank Liao, Yannis Assael, Brendan Shillingford, Basilio Garcia, O
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes three components, all standard. M06: it is the first neural transducer for visual or audio-visual speech in the ledger (0 of 123 earlier sentence-level studies, Appendix), and the RNN-T decoder reached 0.9% LRS3 AVSR WER in 2023 [[2]](#ref-2) [later]; but the paper never trains CTC or attention on its own data, as [[3]](#ref-3) did. M02 scales the V2P caption-mining pipeline [[4]](#ref-4) to 31k hours. M03 adds overlapping-speech mixing in training, new among 107 earlier AVSR studies (Appendix), on one run and one test set. The LRS3 claim (Abstract) sets 31k hours against 1.4k and 4k hours (Table 7), so it measures data and decoder together, as the authors say (Sec. 4.5).
+The paper [[1]](#ref-1) changes three components, all standard. M06: it is the first neural transducer for visual or audio-visual speech in the ledger (0 of 123 earlier sentence-level studies, Appendix), and the RNN-T decoder reached 0.9% LRS3 AVSR WER in 2023 [[2]](#ref-2) [later]; but the paper never trains CTC or attention on its own data, as [[3]](#ref-3) did. M02 scales the V2P caption-mining pipeline [[4]](#ref-4) to 31k hours. M03 adds overlapping-speech mixing in training, new among 107 earlier AVSR studies (Appendix), on a lone run and one test set. The LRS3 claim (Abstract) sets 31k hours against 1.4k and 4k hours (Table 7), so it measures data and decoder together, as the authors say (Sec. 4.5).
 
 ## Against the field, component by component
 
@@ -26,7 +26,7 @@ Sec. 2 calls the corpus 5 times the V2P and 10 times the TM-seq2seq data; Table 
 
 ### M03 Training: modality dropout and overlapping-speech augmentation
 
-**Usual approach:** Of 107 AVSR studies dated before the target, 100 name neither noise in training nor modality dropout, and none mixes interfering speech into training audio (pattern match, Appendix); [[3]](#ref-3) adds babble at 0 dB with probability 0.25. The authors credit modality dropout to their reference 32 (Sec. 4.2), outside the wiki.
+**Usual approach:** Of 107 AVSR studies dated before the target, 100 name neither noise in training nor modality dropout, and none mixes interfering speech into training audio (pattern match, Appendix); [[3]](#ref-3) adds babble at 0 dB with probability 0.25. The authors credit modality dropout to their reference 32 (Sec. 4.2), named by citation.
 
 **State of the art:** In 2023 [[2]](#ref-2) [later] reports 0.9% AVSR WER within a missing-video robustness study (Sec. 5.3).
 
@@ -53,7 +53,7 @@ Overlap mixing cuts A/V WER on competing speech from 37.4% to 25.6% (Tables 5, 6
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Non-public YTD EV18; LRS3-TED test | Public benchmark split | – | standard |
-| M12 Evaluation | Babble, competing speech, 95% CIs; one run | Noise at stated SNRs, no variability estimate; of 107 AVSR studies before 2019-11 (pattern match 50) | [[7]](#ref-7) 0.76% LRS3 AVSR WER | standard |
+| M12 Evaluation | Babble, competing speech, 95% CIs; no spread | Noise at stated SNRs, no variability estimate; of 107 AVSR studies before 2019-11 (pattern match 50) | [[7]](#ref-7) 0.76% LRS3 AVSR WER | standard |
 | M13 Device and cost | 128 TPU cores; data and models restricted | Offline GPU or TPU training | – | standard |
 
 ## Where the claims outrun the evidence

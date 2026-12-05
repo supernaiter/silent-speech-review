@@ -24,7 +24,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M05 Sensing | 31 face and neck sites, 5 kHz | Multi-site surface EMG | 7,329 of 8,995 | ● Standard (No channel-count analysis.) |
 | M06 Decoding | SPD covariance, GRU, CTC | Time-domain features, FF or recurrent (18) | 83 of 8,995 | ● Standard (Same group's [concurrent] SPD work; one near-chance baseline.) |
 | M07 Runtime aids | Lexicon, 4-gram LM, beam 50 | n-gram LM with lexicon | 119 of 8,995 | ● Standard (LM-test sentence overlap not stated.) |
-| M08 Output | Phonemes, then words | Text | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Phonemes, then words | Text | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | One participant, about 8 h | Prompted text labels | 234 of 8,995 | ● Standard (Released corpus; split by corpus order.) |

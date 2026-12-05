@@ -17,15 +17,15 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Attempted speech, cued sentences | Attempted or overt cued speech | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Attempted speech, cued sentences | Attempted or overt cued speech | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Phonemes from text (g2p) | Text-derived labels | 31 of 8,995 | ● Standard (No audio; CTC aligns.) |
 | M03 Train / calibrate | Daily recalibration, 260–480 sentences | Daily supervised recalibration | 1,526 of 8,995 | ● Standard (About 140 min per day.) |
-| M04 Use-time act | Attempted speech, vocal or mouthed | Cued attempted speech | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Attempted speech, vocal or mouthed | Cued attempted speech | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Two arrays in 6v, two in area 44 | Intracortical microelectrodes (67) | 75 of 8,995 | ● Standard (0.57x WER per electrode doubling.) |
 | M06 Decoding | 5-layer GRU, CTC phonemes | CTC (79), recurrent (76) | 97 of 8,995 | ● Standard (Handwriting-BCI design.) |
 | M07 Runtime aids | 125,000-word trigram; 50-word LM | n-gram (146), neural rescoring (152) | 1,162 of 8,995 | ● Standard (Better LM: 23.8 to 17.4% offline.) |
 | M08 Output | Text, 62 words/min | Text output | 3,268 of 8,995 | ● Standard (Latency not reported.) |
-| M09 Confirmation | Button press to finalize | Confirmation step | 82 of 8,995 | ● Standard (Inherited.) |
+| M09 Confirmation | Button press to finalize | Confirmation step | 82 of 8,995 | ● Standard (Unchanged.) |
 | M10 Correction | None | Correction loop | 82 of 8,995 | ✕ Not reported (No edit rate.) |
 | M11 Eval reference | Cued Switchboard and 50-word sentences | Cued sentence text | 234 of 8,995 | ● Standard (Per-day test counts not stated.) |
 | M12 Evaluation | Online WER, one participant | WER on held-out sentences | 6,960 of 8,995 | ✕ Not reported (No seeds or selection data.) |

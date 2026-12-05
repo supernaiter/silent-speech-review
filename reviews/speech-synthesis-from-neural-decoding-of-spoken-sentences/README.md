@@ -17,8 +17,8 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt reading aloud MOCHA-TIMIT sentences and stories | Voiced speech recorded for training | 3,882 of 8,995 | ● Standard (Overt reading inherited from the Chang-lab ECoG paradigm; nothing new here.) |
-| M02 Teacher signal | Inferred articulatory kinematics Speaker-independent acoustic-to-articulatory inversion | Training-only targets | 31 of 8,995 | ● Standard (Inferred articulation inherited from Chartier et al. 2018, and it smuggles phoneme-label supervision into the stage-1 target.) |
+| M01 Training-time act | Overt reading aloud MOCHA-TIMIT sentences and stories | Voiced speech recorded for training | 3,882 of 8,995 | ● Standard (Overt reading taken from the Chang-lab ECoG paradigm; nothing new here.) |
+| M02 Teacher signal | Inferred articulatory kinematics Speaker-independent acoustic-to-articulatory inversion | Training-only targets | 31 of 8,995 | ● Standard (Inferred articulation taken from Chartier et al. 2018, and it smuggles phoneme-label supervision into the stage-1 target.) |
 | M03 Train / calibrate | Per-participant training Early stopping | Subject-specific training | 1,526 of 8,995 | ● Standard (Per-participant training with early stopping is ordinary for invasive decoding.) |
 | M04 Use-time act | Audible-trained decoder Applied to 58 mimed trials of 10 sentences (P1) | Overt-to-silent transfer | 23 of 8,995 | ● Standard (Same audible-to-silent design as Martin et al. 2014, with mimed values only in figures and conflicting n, so the transfer is shown against chance but not quantified.) |
 | M05 Sensing | High-density ECoG High gamma 70-200 Hz + 1-30 Hz | Invasive cortical recording | 7,329 of 8,995 | ● Standard (Standard clinical high-density ECoG features of the lineage.) |

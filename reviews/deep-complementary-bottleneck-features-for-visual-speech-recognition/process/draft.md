@@ -4,7 +4,7 @@ Petridis, S., Pantic, M. · ICASSP 2016 · 2016 · [DOI:10.1109/ICASSP.2016.7472
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the visual front end (M06) and its training targets (M02); both are standard. Its priority claim fails: in July 2015 Takashima et al. took 30-unit bottleneck features from a network fed 12 × 24 lip-image pixels [[2]](#ref-2), and DCT concatenated with bottleneck features at use time is the design of Sui et al. [[3]](#ref-3). What is new is injecting DCT into the bottleneck during fine-tuning (0 of 122 prior lip-reading decoders, pattern match, Appendix), but its gain over plain concatenation, 2.0 points on OuluVS and 2.7 on AVLetters from one run each (Table 1), is the size of the single-run spread on the same AVLetters protocol, SD 1.2 to 2.0 [[4]](#ref-4), [[5]](#ref-5) (inference). On that protocol the best result, 58.1%, is 6.3 points below a 2011 autoencoder (inference), and the authors' own [later] end-to-end model reaches 66.3% mean over ten runs [[5]](#ref-5). The k-means targets (M02) and the LSTM (M06) have no comparison with forced-alignment labels or an HMM (Table 1).
+The paper [[1]](#ref-1) changes the visual front end (M06) and its training targets (M02); both are standard. Its priority claim fails: in July 2015 Takashima et al. took 30-unit bottleneck features from a network fed 12 × 24 lip-image pixels [[2]](#ref-2), and DCT concatenated with bottleneck features at use time is the design of Sui et al. [[3]](#ref-3). What is new is injecting DCT into the bottleneck during fine-tuning (0 of 122 prior lip-reading decoders, pattern match, Appendix), but its gain over plain concatenation, 2.0 points on OuluVS and 2.7 on AVLetters from a lone run each (Table 1), is the size of the run-to-run spread on the same AVLetters protocol, SD 1.2 to 2.0 [[4]](#ref-4), [[5]](#ref-5) (inference). On that protocol the best result, 58.1%, is 6.3 points below a 2011 autoencoder (inference), and the authors' own [later] end-to-end model reaches 66.3% mean over ten runs [[5]](#ref-5). The k-means targets (M02) and the LSTM (M06) have no comparison with forced-alignment labels or an HMM (Table 1).
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes the visual front end (M06) and its training targ
 
 **State of the art:** On the same AVLetters split (26 letters, chance 3.8%) (inference), the group's [later] end-to-end model (2019) reaches 66.3% mean (SD 2.0) over ten runs, maximum 69.2% [[5]](#ref-5), against the paper's 58.1% (Table 1).
 
-The authors' three named priors do start from PCA or LBP (Sec. 1): Ngiam et al. whiten each ROI to 32 PCA dimensions [[4]](#ref-4); the [concurrent] Ninomiya et al. use eigenface scores [[6]](#ref-6). Noda et al. had trained a CNN on raw mouth images [[7]](#ref-7). The decisive prior is uncited: Takashima et al. fed 12 × 24 luminance lip images to a convolutive bottleneck network and reached 50.9% visual-only word recognition with its 30-unit bottleneck [[2]](#ref-2). Use-time DCT concatenation is Sui et al.'s: in the [concurrent] [[8]](#ref-8) Table 4 their bottleneck feature goes from 57.3% to 67.8% with DCT. DCT injection during fine-tuning has no prior among the 122 (Appendix), but with ±2.4 (2 s.d.) initialisation noise on AVLetters [[4]](#ref-4), two single runs differ by about 1.7 points SD (inference), so one run per dataset cannot establish 2.0–2.7 points. The LSTM, the only classifier (Table 1), is untested against the usual HMM and the recurrent priors [[9]](#ref-9), [[10]](#ref-10). Verdict: standard.
+The authors' three named priors do start from PCA or LBP (Sec. 1): Ngiam et al. whiten each ROI to 32 PCA dimensions [[4]](#ref-4); the [concurrent] Ninomiya et al. use eigenface scores [[6]](#ref-6). Noda et al. had trained a CNN on raw mouth images [[7]](#ref-7). The decisive prior is uncited: Takashima et al. fed 12 × 24 luminance lip images to a convolutive bottleneck network and reached 50.9% visual-only word recognition with its 30-unit bottleneck [[2]](#ref-2). Use-time DCT concatenation is Sui et al.'s: in the [concurrent] [[8]](#ref-8) Table 4 their bottleneck feature goes from 57.3% to 67.8% with DCT. DCT injection during fine-tuning has no prior among the 122 (Appendix), but with ±2.4 (2 s.d.) initialisation noise on AVLetters [[4]](#ref-4), two lone runs differ by about 1.7 points SD (inference), so a lone run per dataset cannot establish 2.0–2.7 points. The LSTM, the only classifier (Table 1), is untested against the usual HMM and the recurrent priors [[9]](#ref-9), [[10]](#ref-10). Verdict: standard.
 
 ### M02 Training targets: k-means image clusters
 
@@ -24,7 +24,7 @@ The authors' three named priors do start from PCA or LBP (Sec. 1): Ngiam et al. 
 
 Clustering needs no audio or transcripts, a real difference from forced alignment. With no bottleneck features reported before fine-tuning (Table 1), the targets have no measured effect, and 15 clusters chosen as "the usual number of visemes" (Sec. 3) are not shown to be visemes. Verdict: standard.
 
-### M12 Evaluation: repetition splits, one run, size chosen on test
+### M12 Evaluation: repetition splits, no spread, size chosen on test
 
 **Usual approach:** Of the 122 prior decoders (pattern match, mention counts, Appendix), 50 name speaker-independent and 37 speaker-dependent evaluation, 34 a standard deviation or significance test, 8 a validation set and 6 chance level. Both splits hold out repetitions of seen speakers (Sec. 4.1).
 
@@ -47,13 +47,13 @@ Clustering needs no audio or transcripts, a real difference from forced alignmen
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Corpus utterance labels | Corpus references | – | standard |
-| M12 Evaluation | Repetition splits, one run | Both splits common: speaker-independent named (pattern match 50) | [[5]](#ref-5) (2019): ten runs, 66.3% (SD 2.0) | standard |
+| M12 Evaluation | Repetition splits, no spread | Both splits common: speaker-independent named (pattern match 50) | [[5]](#ref-5) (2019): ten runs, 66.3% (SD 2.0) | standard |
 | M13 Device and cost | Offline laboratory study | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - **Priority.** The claim to be "the first work that extracts DBNFs for visual speech recognition directly from pixels" (Abstract) is contradicted by [[2]](#ref-2) (Appendix), which "only three works" (Sec. 1) omits.
-- **Complementarity.** "Clearly shows" (Sec. 4.4) rests on 7 of 260 AVLetters and 8 of 400 OuluVS test utterances (inference), one run, size picked on test.
+- **Complementarity.** "Clearly shows" (Sec. 4.4) rests on 7 of 260 AVLetters and 8 of 400 OuluVS test utterances (inference), no spread, size picked on test.
 - **Internal inconsistency.** At size 50, Sec. 4.3 gives DBNF-C 50.8% on AVLetters, Table 1 48.5%; on OuluVS DBNF-C peaks at size 60 (Sec. 4.3).
 - **Segmentation.** Both corpora supply one clip per utterance (Sec. 2) and the label is a majority vote over it (Sec. 4.2), which contradicts modelling "without explicit knowledge of the beginning and end" (Sec. 4.4).
 - **Baselines.** The authors discount Ngiam et al.'s result for extra unlabelled data (Sec. 4.4); Bakry and Elgammal's 65.3% on the same split [[5]](#ref-5) goes unmentioned.

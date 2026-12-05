@@ -24,7 +24,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M05 Sensing | 35-channel arrays; 6 electrodes | Multi-channel facial EMG |  | ● Standard (Array from the group's earlier work.) |
 | M06 Decoding | TD15/LDA; GMM, Unit Selection, DNN, BLSTM | HMM/GMM, mostly recognizers; 29 prior | 21 of 29 | ● Standard (21 of 29 prior EMG decoders (Appendix); new: BLSTM and the four-way comparison.) |
 | M07 Runtime aids | No LM | No LM |  | ● Standard (Trigram LM only inside the ASR evaluation.) |
-| M08 Output | Direct mapping, MLSA | Direct mapping; 14 prior | 13 of 14 | ● Standard (13 of 14 indexed prior synthesis studies; route inherited from the group.) |
+| M08 Output | Direct mapping, MLSA | Direct mapping; 14 prior | 13 of 14 | ● Standard (13 of 14 ledger-listed prior synthesis studies; route taken from the group.) |
 | M09 Confirmation | Offline | – |  | – Not applicable (No interaction.) |
 | M10 Correction | Offline | – |  | – Not applicable (No interaction.) |
 | M11 Eval reference | Six audible sessions, 83 test utterances | Per-speaker audible corpus |  | ● Standard (Evaluation sets of 10 to 20 utterances.) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the mapping model (M06), only by adding a BLSTM and ranking four mappings, three of them the group's earlier work, on 83 evaluation utterances and single runs (Table I). Its direct route (M08) is inherited: 13 of 14 indexed prior synthesis studies mapped directly (Appendix); the design argued against, EMG recognition to text, was the majority output and had not been paired with synthesis from EMG. Two incidental components are behind on the best comparable work: no silent articulation is tested (M04), as six prior studies did, including the group's own [[2]](#ref-2), and no listener transcription is run (M12), a minority practice (5 of 14) that no prior EMG study used. The strongest overreach is the Abstract's claim that speaker identity and mood are retained, which no experiment measures (Abstract; §VI; Table III). The label-free claim (§I) fails for the LDA-based GMM and LSTM, not the DNN (§III-A).
+The paper [[1]](#ref-1) changes one component, the mapping model (M06), only by adding a BLSTM and ranking four mappings, three of them the group's earlier work, on 83 evaluation utterances and lone runs (Table I). Its direct route (M08) is unchanged: 13 of 14 listed prior synthesis studies mapped directly (Appendix); the design argued against, EMG recognition to text, was the majority output and had not been paired with synthesis from EMG. Two incidental components are behind on the best comparable work: no silent articulation is tested (M04), as six prior studies did, including the group's own [[2]](#ref-2), and no listener transcription is run (M12), a minority practice (5 of 14) that no prior EMG study used. The strongest overreach is the Abstract's claim that speaker identity and mood are retained, which no experiment measures (Abstract; §VI; Table III). The label-free claim (§I) fails for the LDA-based GMM and LSTM, not the DNN (§III-A).
 
 ## Against the field, component by component
 
@@ -49,7 +49,7 @@ The DNN's mean MCD of 5.21 against 5.42, 5.46 and 5.69 (§V-B) rests on 10 to 20
 
 ### M08 Output: direct mapping and vocoder
 
-**Usual approach:** direct mapping in 13 of 14 indexed prior synthesis studies, recognition then synthesis in one [[6]](#ref-6) (pattern match, Appendix); the article itself cites further direct work, Lam et al. 2006, Tsuji et al. 2008 and Toda et al. (§I).
+**Usual approach:** direct mapping in 13 of 14 listed prior synthesis studies, recognition then synthesis in one [[6]](#ref-6) (pattern match, Appendix); the article itself cites further direct work, Lam et al. 2006, Tsuji et al. 2008 and Toda et al. (§I).
 
 **State of the art:** Tongue2Speech (2026) [[7]](#ref-7) [later], ultrasound to mel with a neural vocoder, 15.93% WER (single TaL speaker, Whisper Medium); the best EMG system adds recognition-derived guidance to direct synthesis [[5]](#ref-5).
 
@@ -63,7 +63,7 @@ The claimed vocabulary freedom (§VI) is scored by an ASR with a trigram LM and 
 
 ### M12 Evaluation: intelligibility of the output
 
-**Usual approach:** 9 of 14 indexed prior synthesis studies ran no listener transcription; 5 did, none from EMG (confirmed, Appendix). Behind holds on the best-comparable yardstick: five earlier studies meet it, the best read being Hueber and Bailly (EMA), ten naive listeners, 60.4% word accuracy [[8]](#ref-8). The paper has 10 listeners rank 10 utterances (§V-E).
+**Usual approach:** 9 of 14 listed prior synthesis studies ran no listener transcription; 5 did, none from EMG (confirmed, Appendix). Behind holds on the best-comparable yardstick: five earlier studies meet it, the best read being Hueber and Bailly (EMA), ten naive listeners, 60.4% word accuracy [[8]](#ref-8). The paper has 10 listeners rank 10 utterances (§V-E).
 
 **State of the art:** Wairagkar et al. (2025) [[9]](#ref-9) [later], 43.75% median open-transcription WER (intracortical, one participant, naive listeners).
 
@@ -113,9 +113,9 @@ The authors find intelligibility too low for transcription (§V-E); a low score 
 Setting for every count: speech decoding or synthesis from non-acoustic speech-production signals measured on the speaker; lip-video-only systems excluded; M06 uses its surface-EMG subset. Prior = first public before 2017-05, [concurrent] = 2017-05 to 2018-05. The group's earlier papers [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4) count as prior designs.
 
 - M06, emg-speech-encoder-input-and-sequence-model. Inclusion rule: surface-EMG speech decoders (synthesis or recognition) classified by input representation and sequence model; auxiliary-EMG, non-speech EMG and reviews excluded; versions once. Ledger counts (published table): slot-filled 7,345, pattern match 83 unique studies. At the target's time: 29 prior unique studies; full-text pattern counts HMM or GMM 21 (mostly recognizers), TD or E4 features 14, neural-network mention 9 (upper bound). Read in full: [[2]](#ref-2). Known-item recall (published table): 0.5.
-- M08, non-acoustic-signal-to-speech-output-route. Inclusion rule: studies producing audible speech from non-acoustic production signals, classified as direct mapping or recognition then synthesis; face animation, acoustic input and reviews excluded. Ledger counts (published table): slot-filled 3,268, pattern match 144 unique studies. At the target's time: 14 prior unique indexed studies, direct mapping 13, recognition then synthesis 1 [[6]](#ref-6); pattern match checked by title and ledger text. Cited by the article and not indexed, all direct: Lam 2006, Tsuji 2008, Toda 2004/2008, Janke 2012, Diener 2015 (IJCNN), Diener 2016 (EMBC). Read in full also: [[4]](#ref-4). Read in full: [[2]](#ref-2), [[7]](#ref-7). Known-item recall (published table): 0.17.
+- M08, non-acoustic-signal-to-speech-output-route. Inclusion rule: studies producing audible speech from non-acoustic production signals, classified as direct mapping or recognition then synthesis; face animation, acoustic input and reviews excluded. Ledger counts (published table): slot-filled 3,268, pattern match 144 unique studies. At the target's time: 14 prior unique indexed studies, direct mapping 13, recognition then synthesis 1 [[6]](#ref-6); pattern match checked by title and ledger text. Cited by the article and named by citation, all direct: Lam 2006, Tsuji 2008, Toda 2004/2008, Janke 2012, Diener 2015 (IJCNN), Diener 2016 (EMBC). Read in full also: [[4]](#ref-4). Read in full: [[2]](#ref-2), [[7]](#ref-7). Known-item recall (published table): 0.17.
 - M04, overt-to-silent-transfer. Inclusion rule: a decoder trained on overt speech applied to silent or covert speech without retraining, results reported; any signal; versions once. Published table: 33 unique candidates. At the target's time: 6 prior unique studies (confirmed), including two read additions [[2]](#ref-2), [[8]](#ref-8) (Toth et al. EMG synthesis; Hueber and Bailly EMA); the TASLP article does not meet the rule. Read in full: [[2]](#ref-2), [[8]](#ref-8), [[5]](#ref-5). Known-item recall (published table): 1.0.
-- M12, listener-intelligibility-test. Inclusion rule: synthesized speech from non-acoustic signals evaluated by listeners who transcribe or identify words or sentences; naturalness, preference or MOS only excluded. Ledger counts (published table): slot-filled 6,960, pattern match 37 unique studies. At the target's time: 5 of the 14 indexed prior synthesis studies of the M08 count (numerator confirmed, denominator pattern match), none from EMG; the target does not meet the rule. Read in full: [[8]](#ref-8), [[9]](#ref-9). Known-item recall (published table): 1.0.
+- M12, listener-intelligibility-test. Inclusion rule: synthesized speech from non-acoustic signals evaluated by listeners who transcribe or identify words or sentences; naturalness, preference or MOS only excluded. Ledger counts (published table): slot-filled 6,960, pattern match 37 unique studies. At the target's time: 5 of the 14 listed prior synthesis studies of the M08 count (numerator confirmed, denominator pattern match), none from EMG; the target does not meet the rule. Read in full: [[8]](#ref-8), [[9]](#ref-9). Known-item recall (published table): 1.0.
 
 ## References
 
@@ -160,7 +160,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Development of sEMG sensors and algorithms for silent speech recognition](../development-of-semg-sensors-and-algorithms-for-silent-speech-recognition/) (2018). Sensors, HMM decoder and class grammar are standard; the 8.9% WER is five of six subjects of the authors' uncited 2014 table (six-subject mean 11.2%).
 - [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer (M02) extends a 2016 DTW recipe; the open corpus scored by WER (M12) became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
 - [Towards a Practical Silent Speech Recognition System](../towards-a-practical-silent-speech-recognition-system/) (2014). Window and sensor-subset changes are standard (M05, M06); per-speaker window gain conflicts with Table 2; one session per speaker (M12, behind); no stated LM (M07).
-- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. Single runs; ablations explain 16.3 of 25.8 points.
+- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
 
 ---
 

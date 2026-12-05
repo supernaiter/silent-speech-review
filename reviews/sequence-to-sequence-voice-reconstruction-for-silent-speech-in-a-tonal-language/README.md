@@ -18,10 +18,10 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Silent and vocal reading, six speakers | Reading tasks | 4,015 of 8,995 | ● Standard (Five silent repetitions per prompt.) |
-| M02 Teacher signal | Aux toneme and vocal-EMG losses | Acoustic targets only | 34 of 8,995 | ● Standard (Phonetic aux loss is prior [@toth2018multitask]; tone changes CER by +6.51, one run.) |
-| M03 Train / calibrate | Per-speaker; DTW durations | Per-speaker, DTW target transfer | 1,608 of 8,995 | ● Standard (Alignment cost inherited from [@gaddy2020digital].) |
-| M04 Use-time act | Silent articulation at test | Silent or covert test | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 5-channel facial sEMG, TD+STFT | Surface EMG | 8,898 of 8,995 | ● Standard (Inherited.) |
+| M02 Teacher signal | Aux toneme and vocal-EMG losses | Acoustic targets only | 34 of 8,995 | ● Standard (Phonetic aux loss is prior [@toth2018multitask]; tone changes CER by +6.51, no spread.) |
+| M03 Train / calibrate | Per-speaker; DTW durations | Per-speaker, DTW target transfer | 1,608 of 8,995 | ● Standard (Alignment cost taken from [@gaddy2020digital].) |
+| M04 Use-time act | Silent articulation at test | Silent or covert test | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 5-channel facial sEMG, TD+STFT | Surface EMG | 8,898 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Duration predictor and length regulator | DTW-aligned frame regression (28) | 76 of 8,995 | ● Standard (Length regulator never ablated; fails without toneme loss.) |
 | M07 Runtime aids | No language model | No language model | 120 of 8,995 | – Not applicable (Synthesis uses no lexicon.) |
 | M08 Output | Mel to Parallel WaveGAN | Audio output | 3,760 of 8,995 | ● Standard (Vocoder schedule inconsistent (Table IV vs Sec. IV-A).) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper changes two components of silent-EMG voicing: the timing map from EMG frames to audio frames (M06), now a duration predictor with a length regulator, and training-only supervision (M02), extended from phonemes to Mandarin tonemes [[1]](#ref-1). Both are standard against the field: the duration-regulated model is rare but fails without the auxiliary loss, and auxiliary phonetic losses predate it [[2]](#ref-2). The headline result, 21.99% objective CER and a gain stated as 24.63% over the baseline (§IV-B.1), is confounded because the baseline [[3]](#ref-3) has no auxiliary loss. Tone itself changes CER by +6.51 in a single run (§IV-C.3), and no CER change in the paper says whether it is absolute or relative. The largest unaddressed risk is the split: five silent repetitions per prompt are divided 8:1:1 by utterance with no stated prompt grouping, so test sentences can occur in training. The results show in-speaker Mandarin voicing on read prompts, not tone-preserving silent speech in general.
+The paper changes two components of silent-EMG voicing: the timing map from EMG frames to audio frames (M06), now a duration predictor with a length regulator, and training-only supervision (M02), extended from phonemes to Mandarin tonemes [[1]](#ref-1). Both are standard against the field: the duration-regulated model is rare but fails without the auxiliary loss, and auxiliary phonetic losses predate it [[2]](#ref-2). The headline result, 21.99% objective CER and a gain stated as 24.63% over the baseline (§IV-B.1), is confounded because the baseline [[3]](#ref-3) has no auxiliary loss. Tone itself changes CER by +6.51 in a lone run (§IV-C.3), and no CER change in the paper says whether it is absolute or relative. The largest unaddressed risk is the split: five silent repetitions per prompt are divided 8:1:1 by utterance with no stated prompt grouping, so test sentences can occur in training. The results show in-speaker Mandarin voicing on read prompts, not tone-preserving silent speech in general.
 
 ## Against the field, component by component
 
@@ -53,7 +53,7 @@ Only 3 of the 76 studies mention a duration predictor or length regulator (patte
 
 **State of the art:** 25.14 ± 0.90% WER, mean over 10 seeds, with a training-only alignment loss on the English benchmark (2026) [[7]](#ref-7) [later]. The lower 11.89% of [[5]](#ref-5) uses recognition guidance at inference, not training only.
 
-Multi-task synthesis with recognition targets is prior work: ultrasound-to-speech with HMM-state targets gained about 7% relative [[2]](#ref-2). The new element is tone: toneless phonemes change CER by +6.51 (Table VI), one run each. Phonetic supervision is essential here; tone adds a modest gain. Verdict standard.
+Multi-task synthesis with recognition targets is prior work: ultrasound-to-speech with HMM-state targets gained about 7% relative [[2]](#ref-2). The new element is tone: toneless phonemes change CER by +6.51 (Table VI), no spread. Phonetic supervision is essential here; tone adds a modest gain. Verdict standard.
 
 ### M12 Evaluation: listener transcription
 
@@ -85,8 +85,8 @@ Listener CER (6.41%) is below the MASR CER of ground-truth audio (11.30%): eithe
 
 - Seq2Seq against baseline (§IV-B.1): the baseline [[3]](#ref-3) has no auxiliary loss, which alone is worth 42.2% against 51.7% in the [concurrent] model [[6]](#ref-6). The 24.63% gain is not the sequence-to-sequence design's.
 - Data split (§II-B): splitting by silent utterance with five repetitions per prompt lets test sentences appear in training; the grouping of repetitions is not reported.
-- Alignment ablation (§IV-C.4): Table VI lists +81.18 as a CER change, the prose calls it a relative reduction "of over 81.18%"; no Table VI change has a stated unit. The predicted-audio alignment term is inherited: [[3]](#ref-3) reported 76.5% WER without it and 68.0% with it.
-- Tone claim (§IV-C.3): "needs tone information" rests on one single-run change of +6.51.
+- Alignment ablation (§IV-C.4): Table VI lists +81.18 as a CER change, the prose calls it a relative reduction "of over 81.18%"; no Table VI change has a stated unit. The predicted-audio alignment term is carried over: [[3]](#ref-3) reported 76.5% WER without it and 68.0% with it.
+- Tone claim (§IV-C.3): "needs tone information" rests on one unrepeated change of +6.51.
 
 ## What the field needs next
 
@@ -139,7 +139,7 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Surface EMG
 
 - [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/) (2023). Ensemble-to-student distillation (M02, M06, M13) is standard: same-modality distillation predates it; 85.9% is one unseeded split of unstated unit, and 7x smaller is against six models.
-- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. Single runs; ablations explain 16.3 of 25.8 points.
+- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
 - [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer (M02) extends a 2016 DTW recipe; the open corpus scored by WER (M12) became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
 - [A Parallel Ultra-Low Power Silent Speech Interface based on a Wearable, Fully-dry EMG Neckband](../a-parallel-ultra-low-power-silent-speech-interface-based-on-a-wearable-fully-dry-emg-neckband/) (2025). A fully dry wearable EMG neckband with ultra-low-power BioGAP-Ultra classifies 8 silently articulated words for one healthy user at 68% accuracy, dropping to 54% on an unseen re-wearing session; acquisition plus BLE uses 22.2 mW.
 - [A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations](../a-silent-speech-decoding-system-from-eeg-and-emg-with-heterogenous-electrode-configurations/) (2025). Pooled EEG/EMG pretraining lifts 64-word accuracy, but each test subject's training sessions, the patient's included, are in pretraining; the coordinate kernel is neither new nor best.

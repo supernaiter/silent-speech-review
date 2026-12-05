@@ -11,7 +11,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 ## audio-visual-speech-translation-output
 
 - Table: [`audio-visual-speech-translation-output.csv`](audio-visual-speech-translation-output.csv) (3268 slot-filled, 1049 pattern match, usual design in 552, 3 read in full)
-- Inclusion rule: VSR/AVSR studies (lip-reading, visual or audio-visual speech recognition pattern in the ledger; 1,049 unique) whose full text names speech-to-text translation output (speech translation, AVST, VST) or BLEU; among prior and [concurrent] hits, classified by hand into systems that output a translation from lip or audio-visual input versus BLEU used as a transcription metric or named in related work. Boundary: speech-to-speech translation and sign-language translation are out; versions count once by key; target excluded.
+- Inclusion rule: VSR/AVSR studies (lip-reading, visual or audio-visual speech recognition pattern in the ledger; 1,049 unique) whose full text names speech-to-text translation output (speech translation, AVST, VST) or BLEU; among prior and [concurrent] hits, classified on reading into systems that output a translation from lip or audio-visual input versus BLEU used as a transcription metric or named in related work. Boundary: speech-to-speech translation and sign-language translation are out; versions count once by key; target excluded.
 - Used in: [Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation](../../reviews/whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr/)
 
 ## biosignal-to-speech-voice-control
@@ -66,7 +66,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 ## intracranial-imagined-speech-output-unit
 
 - Table: [`intracranial-imagined-speech-output-unit.csv`](intracranial-imagined-speech-output-unit.csv) (3268 slot-filled, 89 pattern match, usual design in 3, 6 read in full)
-- Inclusion rule: Same intracranial imagined-speech decoder population. Design of interest: the decoded output unit of imagined trials: task versus rest, phoneme or vowel class, consonant class, whole-word identity, continuous acoustic features, sentence text. Boundary: word stimuli whose sub-word units are classified (Pei 2011) count as sub-word output. Population: human intracranial (ECoG, sEEG, depth, intracortical) decoders of imagined, covert or inner speech; excluded are attempted speech decoded from unit firing (Guenther 2009, Brumberg 2011), scalp EEG/MEG, listening-only reconstruction, overt-only studies, analyses without a decoder and reviews; versions count once. Priors: first public before 2015-11; [concurrent] 2015-11 to 2016-11. Pattern-match studies first public up to 2015 (Leuthardt 2011 undated in the index, resolved from its text): 8 unique; excluded listening-only (Pasley 2012, Yang 2015), no decoder (Leuthardt 2012 gamma time course), overt-only (Lotte 2015), leaving 4 decoders.
+- Inclusion rule: Same intracranial imagined-speech decoder population. Design of interest: the decoded output unit of imagined trials: task versus rest, phoneme or vowel class, consonant class, whole-word identity, continuous acoustic features, sentence text. Boundary: word stimuli whose sub-word units are classified (Pei 2011) count as sub-word output. Population: human intracranial (ECoG, sEEG, depth, intracortical) decoders of imagined, covert or inner speech; excluded are attempted speech decoded from unit firing (Guenther 2009, Brumberg 2011), scalp EEG/MEG, listening-only reconstruction, overt-only studies, analyses without a decoder and reviews; versions count once. Priors: first public before 2015-11; [concurrent] 2015-11 to 2016-11. Pattern-match studies first public up to 2015 (Leuthardt 2011 undated in the ledger, resolved from its text): 8 unique; excluded listening-only (Pasley 2012, Yang 2015), no decoder (Leuthardt 2012 gamma time course), overt-only (Lotte 2015), leaving 4 decoders.
 - Used in: [Word pair classification during imagined speech using direct brain recordings](../../reviews/word-pair-classification-during-imagined-speech-using-direct-brain-recordings/)
 
 ## intracranial-synthesis-waveform-generation
@@ -98,15 +98,15 @@ Topics searched for this component across the whole field, and the confirmed pap
 | doi-10.1038-s41586-025-09127-3 |  | Ledger (study aim) |
 | Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks |  | Title, Abstract |
 | Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network Approach | 2021 | Ledger (study aim) |
-| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 | Introduction、Methods |
-| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 | Introduction、Methods |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 | Introduction, Methods |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 | Introduction, Methods |
 | Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 | Methods |
 | MiSTR: Multi-Modal iEEG-to-Speech Synthesis with Transformer-Based Prosody Prediction and Neural Phase Reconstruction | 2025 | Ledger (study aim) |
 | Online speech synthesis using a chronically implanted brain-computer interface | 2024 | Ledger (study aim) |
 | A neural speech decoding framework leveraging deep learning and speech | 2025 | Main text (matched passage) |
-| A wireless brain-machine interface for real-time speech synthesis | 2009 | Introduction、Methods |
-| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 | Introduction、Methods |
-| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 | Introduction、Methods |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 | Introduction, Methods |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 | Introduction, Methods |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 | Introduction, Methods |
 | Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks | 2019 | Title, Abstract |
 | Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 | Methods |
 | Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 | Methods |

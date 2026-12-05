@@ -17,13 +17,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | No user training action; GRID read sentences | Reading tasks | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Perceptual loss on a pretrained speech encoder, plus waveform L1 and TV | Direct spectral regression (10) | 40 of 8,995 | ● Standard (Without it WER 83.3% against 26.6% (Table 3), one run.) |
-| M03 Train / calibrate | Joint WGAN-GP training per split; early stop on validation MCD | Per-corpus training | 1,608 of 8,995 | ● Standard (Inherited; no seeds or repeated runs.) |
-| M04 Use-time act | Voiced read speech, video alone at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | No user training action; GRID read sentences | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Perceptual loss on a pretrained speech encoder, plus waveform L1 and TV | Direct spectral regression (10) | 40 of 8,995 | ● Standard (Without it WER 83.3% against 26.6% (Table 3), no spread.) |
+| M03 Train / calibrate | Joint WGAN-GP training per split; early stop on validation MCD | Per-corpus training | 1,608 of 8,995 | ● Standard (Unchanged; no seeds or repeated runs.) |
+| M04 Use-time act | Voiced read speech, video alone at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Aligned frontal face, bottom half 128x96, 7 frames | Mouth or face crop from video | 8,898 of 8,995 | ● Standard (Frontal faces only (Sec. 5).) |
-| M06 Decoding | 50 kHz waveform straight from a GAN generator | Neural vocoder (49) | 165 of 8,995 | ● Standard (Beats Lip2AudSpec on WER and STOI, loses on PESQ; single run.) |
-| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Inherited.) |
+| M06 Decoding | 50 kHz waveform straight from a GAN generator | Neural vocoder (49) | 165 of 8,995 | ● Standard (Beats Lip2AudSpec on WER and STOI, loses on PESQ; no spread.) |
+| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
 | M08 Output | Waveform in the training speakers' voices | Synthesized audio | 3,760 of 8,995 | ● Standard (Wrong-gender and morphing voices on unseen speakers (Sec. 4.2).) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes two components, both standard on its evidence: w
 
 **State of the art:** On four seen GRID speakers, a 2023 scoring of released samples with one ASR lists this system at 19.94% WER and its raw-waveform successor [[6]](#ref-6) at 4.07% [[7]](#ref-7) [later], 80% lower (inference); a mel-spectrogram system there scores 5.62%.
 
-Against Lip2AudSpec the paper reports 18% lower WER and 16% higher STOI but 6% lower PESQ (Table 2) (inference) in one run, with network, losses and output rate all different (Sec. 4.1). A WORLD-vocoder system on the same four speakers reached ESTOI 0.455 against 0.329 for this GAN, and 0.227 against 0.198 on unseen speakers [[2]](#ref-2) [later], 38% and 15% higher (inference). The successor also added waveform and power critics and new losses [[6]](#ref-6), so its gain is not one of output type. The other 4 of 5 Wasserstein-GAN studies in the set are from 2021 on (pattern match, Appendix). Verdict: standard.
+Against Lip2AudSpec the paper reports 18% lower WER and 16% higher STOI but 6% lower PESQ (Table 2) (inference) in a lone run, with network, losses and output rate all different (Sec. 4.1). A WORLD-vocoder system on the same four speakers reached ESTOI 0.455 against 0.329 for this GAN, and 0.227 against 0.198 on unseen speakers [[2]](#ref-2) [later], 38% and 15% higher (inference). The successor also added waveform and power critics and new losses [[6]](#ref-6), so its gain is not one of output type. The other 4 of 5 Wasserstein-GAN studies in the set are from 2021 on (pattern match, Appendix). Verdict: standard.
 
 ### M02 Training-only supervision: speech-encoder perceptual loss
 
@@ -53,7 +53,7 @@ Against Lip2AudSpec the paper reports 18% lower WER and 16% higher STOI but 6% l
 
 **State of the art:** Speech-unit targets cut LRS3 ASR WER from 72.5% to 50.7% (2023) [[8]](#ref-8) [later], 30% relative (inference).
 
-Without the perceptual loss seen-speaker WER rises from 26.6% to 83.3% (Table 3): 68% lower with it (inference). Without the adversarial loss the output is noise (Sec. 4.1). GRID's six-slot grammar and open LRS3 start from different points, so the gains are not comparable (inference). The other 6 of 7 video-to-speech studies naming a perceptual or deep-feature loss are from 2021 on (pattern match, Appendix). One run, no seeds. Verdict: standard.
+Without the perceptual loss seen-speaker WER rises from 26.6% to 83.3% (Table 3): 68% lower with it (inference). Without the adversarial loss the output is noise (Sec. 4.1). GRID's six-slot grammar and open LRS3 start from different points, so the gains are not comparable (inference). The other 6 of 7 video-to-speech studies naming a perceptual or deep-feature loss are from 2021 on (pattern match, Appendix). No spread, no seeds. Verdict: standard.
 
 ### M12 Evaluation: listeners and unseen speakers
 
@@ -142,7 +142,7 @@ Data behind this review. Full texts of the papers are not included.
 - [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/) (2019). Explicit tone stage (M06) is new in Mandarin lip reading but standard: no repeated runs, and its 1.59-point CER margin bundles tone with video attention; tone without video is worse (42.23%).
 - [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new (M06); Kinetics pre-training (M03) is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
 - [Lipper: Synthesizing Thy Speech using Multi-View Lipreading](../lipper-synthesizing-thy-speech-using-multi-view-lipreading/) (2019). Multi-view input (M05) and LPC/LSP regression (M06) are standard; the view gain shrinks to +2-6% on two held-out speakers. Evaluation (M12) lacks STOI/ESTOI, ASR WER and transcription.
-- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech in the ledger, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; one run, one test set: all changes standard.
+- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech in the ledger, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; no spread, one test set: all changes standard.
 - [Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading](../spatio-temporal-fusion-based-convolutional-sequence-learning-for-lip-reading/) (2019). STFM and the convolutional encoder-decoder (M06) are standard: layout-keeping reduction predates it, baselines are weakened; LRW SOTA claim fails; LM use never stated (M07).
 - [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels (M02) replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.
 

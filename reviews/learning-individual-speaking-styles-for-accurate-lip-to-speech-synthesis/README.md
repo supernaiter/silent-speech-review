@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced face video | Voiced speech |  | ● Standard (Inherited from public audio-visual corpora.) |
+| M01 Training-time act | Voiced face video | Voiced speech |  | ● Standard (Taken from public audio-visual corpora.) |
 | M02 Teacher signal | Paired mel target, no text | Paired audio target |  | ● Standard (As in every prior synthesizer listed in the Appendix.) |
 | M03 Train / calibrate | One model per speaker, about 20 h of natural video, 5 speakers | GRID, about 0.8 h/speaker (7 of 10 prior) | 7 of 10 | ▲ Ahead (0 of 10 priors over about 1 h per speaker or unconstrained; 5 speakers; hours not ablated.) |
 | M04 Use-time act | Silent face video | Voiced video, audio removed |  | ● Standard (Offline synthesis over 3-s windows with small overlap.) |
 | M05 Sensing | Face crop 48x48 | Face or mouth crop |  | ● Standard (Full-face input as in Vid2Speech and Ephrat et al.) |
-| M06 Decoding | 3D-CNN + attention mel decoder, 3-s windows | Non-autoregressive regression (9 of 10 prior) | 9 of 10 | ● Standard (LipSound (2019) already used an attention mel decoder on whole 3-s clips; ablations one speaker, one run.) |
+| M06 Decoding | 3D-CNN + attention mel decoder, 3-s windows | Non-autoregressive regression (9 of 10 prior) | 9 of 10 | ● Standard (LipSound (2019) already used an attention mel decoder on whole 3-s clips; ablations one speaker, no spread.) |
 | M07 Runtime aids | None | None |  | ● Standard (No lexicon or language model at use time.) |
 | M08 Output | Mel, Griffin-Lim | Spectral features + vocoder |  | ● Standard (Authors report neural vocoders performed poorly on their mels (Sec. 5.3).) |
 | M09 Confirmation | None (offline) | Mostly absent |  | – Not applicable (Offline study.) |
 | M10 Correction | None (offline) | Mostly absent |  | – Not applicable (Offline study.) |
 | M11 Eval reference | Video-disjoint splits | Held-out utterances |  | ● Standard (No WER on Lip2Wav; later work uses Whisper transcripts.) |
-| M12 Evaluation | Objective metrics, ASR WER, MOS; one run | Listener test, no spread (6 of 10 prior) | 6 of 10 | ● Standard (Two Table 2 WERs match a GRID-trained ASR's values; multi-speaker priors denied.) |
+| M12 Evaluation | Objective metrics, ASR WER, MOS; no spread | Listener test, no spread (6 of 10 prior) | 6 of 10 | ● Standard (Two Table 2 WERs match a GRID-trained ASR's values; multi-speaker priors denied.) |
 | M13 Hardware & limits | Offline GPU | Offline GPU |  | ● Standard (No latency or deployment figures.) |
 
 </details>
 
 ## Verdict
 
-Lip2Wav [[1]](#ref-1) changes the training corpus (M03) and the decoder (M06). The corpus is ahead: 0 of 10 prior synthesizers trained on unconstrained speech or over about 1 h per speaker (Appendix); its speakers, above all Chemistry Lectures, became a single-speaker benchmark. The decoder is standard: LipSound [[2]](#ref-2) had an attention mel decoder on whole 3-s clips, and the paper cites it only as lip-to-text work (§2.2). The evaluation (M12) is standard; two GRID WERs in Table 2 match, to one decimal, values from another recognizer [[3]](#ref-3). Baselines share the splits, so gains confound decoder, encoder and context, not data; each ablation is one speaker, one run.
+Lip2Wav [[1]](#ref-1) changes the training corpus (M03) and the decoder (M06). The corpus is ahead: 0 of 10 prior synthesizers trained on unconstrained speech or over about 1 h per speaker (Appendix); its speakers, above all Chemistry Lectures, became a single-speaker benchmark. The decoder is standard: LipSound [[2]](#ref-2) had an attention mel decoder on whole 3-s clips, and the paper cites it only as lip-to-text work (§2.2). The evaluation (M12) is standard; two GRID WERs in Table 2 match, to one decimal, values from another recognizer [[3]](#ref-3). Baselines share the splits, so gains confound decoder, encoder and context, not data; each ablation is one speaker, no spread.
 
 ## Against the field, component by component
 
@@ -53,9 +53,9 @@ Ahead under the rule: 0 of 10 priors share the design, each checked at its corpu
 
 **State of the art:** RobustL2S (2023) [[4]](#ref-4) [later] isolates the step: a non-autoregressive mapping of self-supervised features raises Chemistry Lectures STOI from 0.50 to 0.583 (Table I).
 
-The authors say Ephrat et al. and the GAN-based work lack sequence-to-sequence models (§2.1), true of those two. LipSound did: Tacotron2-style, whole 3-s GRID clips, teacher forcing, Griffin-Lim, but no STOI, PESQ or listener score. The "0.3 -0.5 seconds of context" of previous works (§7.1) fits frame windows and Lip2AudSpec's 200-ms slices [[6]](#ref-6), not LipSound or the GRU over the clip in Vougioukas et al. Lip2Wav adds teacher-forcing decay (Table 9: STOI 0.221 forced, 0.446 decayed); 3D-CNN encoders were already used [[3]](#ref-3). LipSound2 [[7]](#ref-7) [later] adds about 2,400 h of pre-training to the attention decoder: GRID ESTOI 0.592 against 0.535 (Table III). The context ablation (Table 8: 0.264 at 0.5 s, 0.446 at 3 s) is one speaker, one run. The authors credit homophenes as the main error (§6.3.1). Standard.
+The authors say Ephrat et al. and the GAN-based work lack sequence-to-sequence models (§2.1), true of those two. LipSound did: Tacotron2-style, whole 3-s GRID clips, teacher forcing, Griffin-Lim, but no STOI, PESQ or listener score. The "0.3 -0.5 seconds of context" of previous works (§7.1) fits frame windows and Lip2AudSpec's 200-ms slices [[6]](#ref-6), not LipSound or the GRU over the clip in Vougioukas et al. Lip2Wav adds teacher-forcing decay (Table 9: STOI 0.221 forced, 0.446 decayed); 3D-CNN encoders were already used [[3]](#ref-3). LipSound2 [[7]](#ref-7) [later] adds about 2,400 h of pre-training to the attention decoder: GRID ESTOI 0.592 against 0.535 (Table III). The context ablation (Table 8: 0.264 at 0.5 s, 0.446 at 3 s) is one speaker, no spread. The authors credit homophenes as the main error (§6.3.1). Standard.
 
-### M12 Evaluation: baseline rows and single runs
+### M12 Evaluation: baseline rows and lone runs
 
 **Usual approach:** 6 of the 10 prior synthesizers run a human listener test and 0 of 10 report a run or seed spread (pattern match, hits inspected, Appendix).
 
@@ -78,7 +78,7 @@ Table 2's GAN-based and Lip2AudSpec WERs (26.64%, 32.51%) match those of Vougiou
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Video-disjoint splits | Held-out utterances | – | standard |
-| M12 Evaluation | Objective metrics, ASR WER, MOS; one run | Listener test, no spread (6 of 10 prior) (pattern match 6) | [[8]](#ref-8) VCA-GAN 0.543 to 0.659 a-STOI | standard |
+| M12 Evaluation | Objective metrics, ASR WER, MOS; no spread | Listener test, no spread (6 of 10 prior) (pattern match 6) | [[8]](#ref-8) VCA-GAN 0.543 to 0.659 a-STOI | standard |
 | M13 Device and cost | Offline GPU | Offline GPU | – | standard |
 
 ## Where the claims outrun the evidence
@@ -104,7 +104,7 @@ Table 2's GAN-based and Lip2AudSpec WERs (26.64%, 32.51%) match those of Vougiou
 
 ## Appendix: literature search
 
-Population for all three topics: video-only talking-face or lip video to speech waveform synthesizers, screened from the 165-study ledger pattern of the published M06 video-to-speech table by title and full text; reviews, datasets, enhancement and separation with audio at test, tongue-ultrasound, talking-head and off-task papers removed; versions once. Prior means first public before 2019-11, [concurrent] 2019-11 to 2020-11. Prior synthesizers: 10 (Le Cornu and Milner 2015 and 2017, Vid2Speech, Ephrat et al. 2017, Lip2AudSpec, Kumar et al. 2018, Lipper, Vougioukas et al. 2019, Hush-Hush Speak, LipSound); [concurrent]: 1 (Michelsanti et al. 2020, non-autoregressive). Full-text step (lip-to-speech or video-to-speech wording, reference lists removed, index year 2020 or earlier): 21 folders, 0 new synthesizers. Same-group earlier lip-to-speech systems: 0. The boundary is talking-face video because the claim (§2.1) is about it: tongue-ultrasound corpora use another sensor, and the single-speaker EMG corpus of Gaddy and Klein (2020-10) is [concurrent]. The target cites LipSound only among lip-to-text works and does not cite Le Cornu and Milner 2015, Kumar et al. 2018 or Hush-Hush Speak.
+Population for all three topics: video-only talking-face or lip video to speech waveform synthesizers, screened from the 165-study ledger pattern of the published M06 video-to-speech table by title and full text; reviews, datasets, enhancement and separation with audio at test, tongue-ultrasound, talking-head and off-task papers removed; versions once. Prior means first public before 2019-11, [concurrent] 2019-11 to 2020-11. Prior synthesizers: 10 (Le Cornu and Milner 2015 and 2017, Vid2Speech, Ephrat et al. 2017, Lip2AudSpec, Kumar et al. 2018, Lipper, Vougioukas et al. 2019, Hush-Hush Speak, LipSound); [concurrent]: 1 (Michelsanti et al. 2020, non-autoregressive). Full-text step (lip-to-speech or video-to-speech wording, reference lists removed, ledger year 2020 or earlier): 21 folders, 0 new synthesizers. Same-group earlier lip-to-speech systems: 0. The boundary is talking-face video because the claim (§2.1) is about it: tongue-ultrasound corpora use another sensor, and the single-speaker EMG corpus of Gaddy and Klein (2020-10) is [concurrent]. The target cites LipSound only among lip-to-text works and does not cite Le Cornu and Milner 2015, Kumar et al. 2018 or Hush-Hush Speak.
 
 - M03, training-data-scale-video-to-speech. Inclusion rule: the 165-study video-to-speech population classified by the training corpora and scale it names (published rule kept), screened as above. Ledger counts: 1,526 unique studies slot-filled for M03; 165 unique studies pattern match (all years). Prior designs: GRID 7, OuluVS2 3, TCD-TIMIT 1, unconstrained corpus 0, more than about 1 h per speaker 0. Later studies reusing the Lip2Wav speakers: 5. Read in full: [[2]](#ref-2), [[3]](#ref-3), [[6]](#ref-6), [[5]](#ref-5) (prior), [[4]](#ref-4) (state of the art); corpus sections checked: [[11]](#ref-11) (§3, 800 training sentences), [[12]](#ref-12) (§IV, 800), [[13]](#ref-13) (§3, OuluVS2), [[9]](#ref-9) (§1, OuluVS2) and [[10]](#ref-10) (§2.1, OuluVS2); GRID for the rest. Known-item recall 1.0.
 - M06, video-to-speech-synthesis. Inclusion rule: studies that synthesize a speech waveform from talking-face or lip video and report the acoustic representation and waveform generation (published rule kept), screened as above and classified by decoder. Ledger counts: 7,345 unique studies slot-filled for M06; 165 unique studies pattern match (all years). Prior designs: non-autoregressive regression 9, autoregressive attention decoder 1 [[2]](#ref-2); whole 3-s clip input 1, 200-ms slices 1 [[6]](#ref-6). Read in full: [[2]](#ref-2), [[3]](#ref-3), [[5]](#ref-5), [[6]](#ref-6), [[14]](#ref-14) (prior), [[4]](#ref-4) (state of the art), [[7]](#ref-7) (later). Known-item recall 1.0.

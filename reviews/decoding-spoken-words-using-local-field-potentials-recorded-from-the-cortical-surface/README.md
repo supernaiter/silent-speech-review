@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Same runs as test | No separate action |  | ● Standard (Inherited.) |
-| M02 Teacher signal | None | None |  | ● Standard (Inherited.) |
+| M01 Training-time act | Same runs as test | No separate action |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | None | None |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per-patient PCA, 15 trials/word | Per-subject training |  | ● Standard (Electrode selection not separated from decode trials (Sec. 3.3).) |
 | M04 Use-time act | Overt repetition, 10 words | Attempted speech, one prior system |  | ● Standard (Overt speech only; no attempted or imagined condition.) |
 | M05 Sensing | Micro-ECoG, 2×16, 1 mm | Clinical grid or depth, 2 of 3 prior | 2 of 3 | ● Standard (Departs from macro-ECoG; one patient; no macro baseline.) |
 | M06 Decoding | PCA + nearest centroid, word set | Formant regression (1 prior experiment) |  | ● Standard (Departs from the only prior system; one patient, one split, selection on test data.) |
-| M07 Runtime aids | Closed word set | No LM |  | ● Standard (Inherited.) |
+| M07 Runtime aids | Closed word set | No LM |  | ● Standard (Unchanged.) |
 | M08 Output | Word label, offline | Formants with feedback, one prior system |  | ● Standard (Offline only.) |
 | M09 Confirmation | None (offline) | Offline study |  | – Not applicable (Offline study.) |
 | M10 Correction | None (offline) | Offline study |  | – Not applicable (Offline study.) |
 | M11 Eval reference | Prompted word, curated trials | Prompt labels |  | ● Standard (Curation criteria not operationalised (Sec. 2.2).) |
 | M12 Evaluation | One adjacent 15/15 split | Online closed-loop (1 prior experiment) |  | ● Standard (Prior online test is a different task; no yardstick.) |
-| M13 Hardware & limits | Bedside, wired, offline | Implanted wireless, one prior system |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Bedside, wired, offline | Implanted wireless, one prior system |  | ● Standard (Unchanged.) |
 
 </details>
 

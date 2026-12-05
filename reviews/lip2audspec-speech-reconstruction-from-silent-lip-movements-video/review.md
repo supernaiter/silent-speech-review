@@ -4,7 +4,7 @@ Hassan Akbari, Himani Arora, Liangliang Cao, Nima Mesgarani. ICASSP 2018 (arXiv 
 
 ## Verdict
 
-Lip2AudSpec [[1]](#ref-1) changes the training target, a noisy 32-unit autoencoder bottleneck (M02), and the acoustic route, an 8 kHz auditory spectrogram with iterative inversion (M06). Both are standard. The bottleneck gain rests on one speaker and one run, and four of the five bottleneck settings tried score lower PESQ than direct spectrogram regression. Gender and naturalness gains are not credited to the auditory spectrogram: the baseline is a re-implementation with an unreported protocol, and no ablation swaps the representation. The result holds only for four seen GRID speakers and a vocabulary-cued listening test; on those speakers later work raised STOI from 0.446 to 0.731 [[2]](#ref-2), [[3]](#ref-3), and on unseen speakers the method produced no intelligible speech [[2]](#ref-2).
+Lip2AudSpec [[1]](#ref-1) changes the training target, a noisy 32-unit autoencoder bottleneck (M02), and the acoustic route, an 8 kHz auditory spectrogram with iterative inversion (M06). Both are standard. The bottleneck gain rests on one speaker and a lone run, and four of the five bottleneck settings tried score lower PESQ than direct spectrogram regression. Gender and naturalness gains are not credited to the auditory spectrogram: the baseline is a re-implementation with an unreported protocol, and no ablation swaps the representation. The result holds only for four seen GRID speakers and a vocabulary-cued listening test; on those speakers later work raised STOI from 0.446 to 0.731 [[2]](#ref-2), [[3]](#ref-3), and on unseen speakers the method produced no intelligible speech [[2]](#ref-2).
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ Lip2AudSpec [[1]](#ref-1) changes the training target, a noisy 32-unit autoencod
 
 **State of the art:** In video-to-speech the latent target returned as self-supervised speech units predicted beside the mel-spectrogram; adding them cut LRS3 ASR WER from 72.5% to 50.7% (2023, [[5]](#ref-5) [later]). On the four GRID speakers, Kefalas et al. initialize the audio decoder by audio-only pre-training, reusing a speech decoder as Lip2AudSpec does, at 4.54% ASR WER [[3]](#ref-3) [later].
 
-The only support is a single-run ablation on speaker S29, chosen for its wide frequency range (Sec. 4.3.5). The bottleneck gives PESQ 1.76 against 1.69 for the best direct-spectrogram run, with equal Corr2D of 0.89 (Table 7): a 4% PESQ gain on one speaker (inference). Table 8 gives PESQ 1.09 without bottleneck noise (Corr2D 0.46), 1.19 and 1.26 with 16 or 64 units and 1.29 with dropout, all below 1.69. The working ingredient is noise on a 32-unit code, tuned on the evaluated speaker. Verdict: standard.
+The only support is an unrepeated ablation on speaker S29, chosen for its wide frequency range (Sec. 4.3.5). The bottleneck gives PESQ 1.76 against 1.69 for the best direct-spectrogram run, with equal Corr2D of 0.89 (Table 7): a 4% PESQ gain on one speaker (inference). Table 8 gives PESQ 1.09 without bottleneck noise (Corr2D 0.46), 1.19 and 1.26 with 16 or 64 units and 1.29 with dropout, all below 1.69. The working ingredient is noise on a 32-unit code, tuned on the evaluated speaker. Verdict: standard.
 
 ### M06 Processing: acoustic representation and waveform generation
 

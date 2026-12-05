@@ -18,7 +18,7 @@ Afouras et al. trained with "CTC loss on the ASR-generated transcripts" of VoxCe
 
 ### M12 Evaluation: LRS3 WER without repetition
 
-**Usual approach:** Of 258 LRS3 visual-only studies (pattern match, Appendix), 141 record a supervision kind and 18 of them text labels (slot-filled). Auto-AVSR reports every row from a single run with no seeds (§3.3).
+**Usual approach:** Of 258 LRS3 visual-only studies (pattern match, Appendix), 141 record a supervision kind and 18 of them text labels (slot-filled). Auto-AVSR reports every row from a lone run with no seeds (§3.3).
 
 **State of the art:** LP Conformer (2023, [concurrent]) reports 12.8% VSR and 0.9% AVSR with 100k h of mined YouTube video [[5]](#ref-5); with public data, USR 2.0 (2026, [later]) reports 17.6% and 0.8% [[4]](#ref-4). Auto-AVSR's 0.9% AVSR equals the best concurrent figure and trails today's public-data best by 0.1 point (inference); its 19.1% VSR trails both.
 
@@ -30,7 +30,7 @@ The group's prior paper gave ten-run means with ± 0.3 on LRS3 [[3]](#ref-3). Th
 |---|---|---|---|---|
 | M01 Training-time action | Overt broadcast/YouTube speech video | Recorded speech video (slot-filled 3,882) | – | standard |
 | M02 Training-only supervision | 2,630 h ASR-transcribed AVSpeech/VoxCeleb2 | Human transcripts only (slot-filled 45) | [[4]](#ref-4) (2026): LRS3 VSR 17.6%, self-training | standard |
-| M03 Training and adaptation | LRW init; single runs, no seeds | Training records (slot-filled 1,526) | – | standard |
+| M03 Training and adaptation | LRW init; no spread, no seeds | Training records (slot-filled 1,526) | – | standard |
 | M04 Use-time action | Overt speech; A, V or AV at test | Silent or overt (slot-filled 5,595) | – | standard |
 | M05 Sensors | Mouth ROI video and raw audio | Camera video (slot-filled 7,329) | – | standard |
 | M06 Processing and decoding | ResNet-18+Conformer, MLP fusion, CTC/attention | Encoder-decoder (slot-filled 7,345) | – | standard |
@@ -39,7 +39,7 @@ The group's prior paper gave ten-run means with ± 0.3 on LRS3 [[3]](#ref-3). Th
 | M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
 | M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
 | M11 Reference construction | Original LRS2/LRS3 splits | Corpus transcripts (slot-filled 234) | – | standard |
-| M12 Evaluation | LRS2/LRS3 WER, single runs, noise test | LRS3 VSR WER, text labels (slot-filled 18) | [[5]](#ref-5) (2023): VSR 12.8%, AV 0.9%; [[4]](#ref-4) (2026): AV 0.8% | standard |
+| M12 Evaluation | LRS2/LRS3 WER, no spread, noise test | LRS3 VSR WER, text labels (slot-filled 18) | [[5]](#ref-5) (2023): VSR 12.8%, AV 0.9%; [[4]](#ref-4) (2026): AV 0.8% | standard |
 | M13 Device and cost | Public data, code and models | Device and cost (slot-filled 6,075) | – | standard |
 
 ## Where the claims outrun the evidence

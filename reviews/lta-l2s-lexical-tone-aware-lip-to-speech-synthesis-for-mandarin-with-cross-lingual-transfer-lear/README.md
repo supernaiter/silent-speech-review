@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | CN-CVS speech video | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | CN-CVS speech video | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | ASR-fine-tuned w2v2 units, F0 | HuBERT units | 23 of 8,995 | ● Standard (1 of 54 uses it; no repeats.) |
 | M03 Train / calibrate | English AV-HuBERT init | AV-HuBERT encoder | 43 of 8,995 | ● Standard (Multilingual start untested.) |
-| M04 Use-time act | Overt, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 96x96 lip crop | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Overt, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 96x96 lip crop | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Flow F0, flow postnet | Adversarial training | 54 of 8,995 | ● Standard (Pitch removal leaves TER.) |
 | M07 Runtime aids | Speaker embedding | Lexicon or LM | 119 of 8,995 | ● Standard (Test audio unstated.) |
-| M08 Output | HiFi-GAN | Waveform or text | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | HiFi-GAN | Waveform or text | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline.) |
 | M11 Eval reference | FunASR test labels | Real-audio error | 20 of 8,995 | ▼ Behind (No real-audio error.) |

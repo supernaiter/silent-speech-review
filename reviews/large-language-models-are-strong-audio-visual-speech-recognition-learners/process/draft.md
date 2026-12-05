@@ -4,7 +4,7 @@ Umberto Cappellazzo, Minsu Kim, Honglie Chen, Pingchuan Ma, Stavros Petridis, Da
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components, both standard. M06, a frozen Llama3.1-8B decoder fed by projected, pooled encoder tokens, departs from the field's hybrid CTC/attention decoder, but VSP-LLM [[2]](#ref-2) already decoded LRS3 lip video with a LoRA-tuned LLaMA2-7B behind a linear projector and token reduction, seven months earlier (Appendix); M03, training only projectors and LoRA (Table I), is VSP-LLM's regime too. The strongest overreach is the comparison set in Table I: against the matched VSP-LLM configuration the visual-only gain is 0.1 points (25.3% against 25.4%, Table I; [[2]](#ref-2) Table 1), and the "new SOTA" AVSR figure of 0.77% sits 0.01 points from the 0.76% of the [concurrent] Whisper-Flamingo [[3]](#ref-3) (inference), from one run per cell. The paper shows a frozen LLM decoder reaching the LRS3 AVSR frontier with few trainable parameters; that it beats a trained decoder on the same frozen features is untested.
+The paper [[1]](#ref-1) changes two components, both standard. M06, a frozen Llama3.1-8B decoder fed by projected, pooled encoder tokens, departs from the field's hybrid CTC/attention decoder, but VSP-LLM [[2]](#ref-2) already decoded LRS3 lip video with a LoRA-tuned LLaMA2-7B behind a linear projector and token reduction, seven months earlier (Appendix); M03, training only projectors and LoRA (Table I), is VSP-LLM's regime too. The strongest overreach is the comparison set in Table I: against the matched VSP-LLM configuration the visual-only gain is 0.1 points (25.3% against 25.4%, Table I; [[2]](#ref-2) Table 1), and the "new SOTA" AVSR figure of 0.77% sits 0.01 points from the 0.76% of the [concurrent] Whisper-Flamingo [[3]](#ref-3) (inference), from a lone run per cell. The paper shows a frozen LLM decoder reaching the LRS3 AVSR frontier with few trainable parameters; that it beats a trained decoder on the same frozen features is untested.
 
 ## Against the field, component by component
 
@@ -24,7 +24,7 @@ VSP-LLM uses "a single linear layer" (Sec. 4.2) and shortens the visual sequence
 
 Table I's "Labeled Hours" counts 433 hours for a model whose audio encoder saw 680k hours of speech [[3]](#ref-3) (Sec. 1) and whose video encoder was pre-trained on LRS3 and VoxCeleb2 (Sec. III-A), and the 42M trainable parameters (Table I) exclude the frozen 8B decoder run at test time. The 2.3% full fine-tuning row is Whisper-Large trained with noise and beam 15 [[3]](#ref-3) (Table 3), matching Llama-AVSR's own setup (Sec. III-A); trained without noise and decoded greedily it gives 1.0% at 433 hours and 0.68% at 1,759 hours, below the 1.1% and 0.79% here. Verdict: standard.
 
-### M12 Evaluation: single-run SOTA claims on LRS3
+### M12 Evaluation: unrepeated SOTA claims on LRS3
 
 **Usual approach:** Of 182 AVSR studies before 2024-03, at least 143 report no seeds, repeated runs or intervals (pattern match, Appendix). Llama-AVSR reports one WER per cell and copies other rows from their papers (Table I).
 
@@ -47,7 +47,7 @@ Verdict: standard; it matters here because the gains are small: adding video at 
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3 test; size not written | Public split | – | standard |
-| M12 Evaluation | One run per cell; copied rows | Single run; of 182 prior AVSR (pattern match 143) | [[4]](#ref-4) 0.68% AVSR [later] | standard |
+| M12 Evaluation | A lone run per cell; copied rows | No spread; of 182 prior AVSR (pattern match 143) | [[4]](#ref-4) 0.68% AVSR [later] | standard |
 | M13 Device and cost | Trainable parameters only | Cost often reported | – | not reported |
 
 ## Where the claims outrun the evidence

@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued silent attempts; 10-model ensemble | Cued attempted production |  | ● Standard (Inherited (Moses 2021 lineage).) |
-| M02 Teacher signal | Cued labels; four detector classes | Cued labels |  | ● Standard (Inherited.) |
+| M01 Training-time act | Cued silent attempts; 10-model ensemble | Cued attempted production |  | ● Standard (Unchanged (Moses 2021 lineage).) |
+| M02 Teacher signal | Cued labels; four detector classes | Cued labels |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Prior-session data, no day-of recalibration | Accumulated-session training |  | ● Standard (Zero-error sentence trials added to training.) |
 | M04 Use-time act | Silent NATO code words, 2.5 s per letter | Evoked-potential speller |  | ● Standard (No prior code-word letter code; one participant.) |
-| M05 Sensing | 128-channel ECoG, HGA + LFS | Implanted electrodes |  | ● Standard (Inherited.) |
-| M06 Decoding | Detector + GRU code-word classifier | Detector + closed-set classifier |  | ● Standard (Inherited (Moses 2021 lineage).) |
+| M05 Sensing | 128-channel ECoG, HGA + LFS | Implanted electrodes |  | ● Standard (Unchanged.) |
+| M06 Decoding | Detector + GRU code-word classifier | Detector + closed-set classifier |  | ● Standard (Unchanged (Moses 2021 lineage).) |
 | M07 Runtime aids | Beam search, 1,152 words, trigram + DistilGPT-2 | Language model |  | ● Standard (Closed lexicon; >9,000 words offline only.) |
-| M08 Output | 26 letters, auto spaces | Characters |  | ● Standard (Inherited.) |
+| M08 Output | 26 letters, auto spaces | Characters |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Hand squeeze ends sentence | End-of-sentence command or click |  | ● Standard (Hand command 98.43%; no stop rule compared.) |
 | M10 Correction | No user editing | No correction step |  | ● Standard (No backspace or edit command.) |
 | M11 Eval reference | Prompted text; nod or AAC entry | Prompted text |  | ● Standard (Self-reported reference for conversation.) |
