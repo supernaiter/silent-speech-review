@@ -10387,6 +10387,48 @@
    "loc": "Sec. 3; Sec. 4",
    "quote": "The windowlevel Q-Former uses a variable number of textual tokens",
    "by": "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
+  },
+  {
+   "pid": "arxiv-2512.20032",
+   "role": "sota",
+   "loc": "Table II",
+   "quote": "+ Pinyin-Guided Refinement 7.89",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2512.20032",
+   "role": "sota",
+   "loc": "Sec. IV-C",
+   "quote": "by integrating the Paraformer structure into the CNVSRC",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2512.20032",
+   "role": "sota",
+   "loc": "Sec. IV-D",
+   "quote": "dual-decoding structure and two-stage LLM Refinement into",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2512.20032",
+   "role": "prior",
+   "loc": "Sec. III-A",
+   "quote": "based on the Paraformer architecture",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "acl-2025-mms-llama",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "speech Q-Former that dynamically allocates",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2008.02516",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "integrate-and-fire (I&F) module to model the correspondence",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
   }
  ],
  "known_item_recall": {
@@ -10435,6 +10477,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition",
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
   "lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr",
   "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
@@ -10775,5 +10818,105 @@
   "unit": "% WER",
   "timing": "later",
   "confirmed_in_text": true
+ },
+ "inclusion_rule_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": "Published rule (VSR/AVSR studies with text output and their decoders), dated against 2026-11. Within it, the studies whose full text names a pretrained LLM or speech-recognition decoder are classified by the named interface between visual features and that decoder: a projector or adapter, learnable queries or a Q-Former, speech-unit deduplication, rate compression (downsampling, stacking, pooling or merging to a stated rate), or continuous integrate-and-fire (CIF). Boundary: a study counts under every interface its text names (upper bound, related-work mentions included); spiking-network 'integrate-and-fire' neurons are not CIF; versions count once by ledger key.",
+ "dated_pattern_counts_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2026-11): prior before 2026-05, [concurrent] 2026-05 to 2027-05; month from the arXiv id, else year (2026 without a month: date unresolved); versions grouped by ledger key; full-text pattern match, related-work mentions included (upper bounds)",
+  "population": "VSR/AVSR population of this table (740 unique studies)",
+  "bins": {
+   "prior": 599,
+   "undated": 107,
+   "concurrent": 34
+  },
+  "prior": {
+   "pretrained_lm_decoder": 72,
+   "projector": 93,
+   "rate_compression": 80,
+   "query_former": 11,
+   "unit_dedup": 11,
+   "hybrid_ctc_att": 92,
+   "cif_real": 3
+  },
+  "concurrent": {
+   "pretrained_lm_decoder": 25,
+   "projector": 14,
+   "rate_compression": 6,
+   "query_former": 2,
+   "hybrid_ctc_att": 12
+  },
+  "prior_within_pretrained_decoder_subset": {
+   "pretrained_lm_decoder": 72,
+   "projector": 36,
+   "rate_compression": 14,
+   "query_former": 9,
+   "unit_dedup": 5,
+   "hybrid_ctc_att": 23,
+   "cif_real": 0
+  },
+  "regex": {
+   "pretrained_lm_decoder": "large language model, LLM, LLaMA, Vicuna, Qwen, Whisper decoder or Whisper-Flamingo, pretrained ASR decoder, ASR Pre-train, off-the-shelf ASR",
+   "hybrid_ctc_att": "hybrid/joint CTC/attention, CTC and attention",
+   "projector": "projector, projection layer, linear projection, MLP adapter, modality adapter",
+   "rate_compression": "downsampling/compression/stacking/pooling/merging within 40 characters of rate, ratio, factor or tokens",
+   "query_former": "Q-Former, learnable queries, query tokens",
+   "unit_dedup": "deduplication, visual speech units",
+   "cif_real": "continuous integrate-and-fire, integrate-and-fire (I&F), CIF"
+  },
+  "design_checks": "cif_real prior hits: FastLR (arxiv-2008.02516, CIF length prediction in a non-autoregressive lip reader), a Paraformer AVSR back end (isca-luo25b-mispavsr) and one related-work mention (arxiv-2108.13630); none uses CIF outputs as queries into a separate pretrained decoder. The same group VALLR-Pin (arxiv-2512.20032), inside the 72-study subset, pairs a Paraformer-based lip reader with a LoRA-tuned LLM through N-best text and pinyin; its text does not name CIF. query_former in the pretrained-decoder subset includes MMS-LLaMA, whose speech-rate predictor sets an input-dependent query count."
+ },
+ "usual_approach_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "design": "a projector or adapter between the visual encoder and the pretrained decoder, the most frequently named interface (36 of 72 prior studies that name a pretrained LLM or ASR decoder); learnable queries or a Q-Former 9 (MMS-LLaMA with a rate-predicted query count), speech-unit deduplication 5, rate compression 14, CIF 0; across all 599 prior VSR/AVSR studies the most frequently named text decoder is hybrid CTC/attention (92)",
+  "n": 36,
+  "tier": "pattern match",
+  "population_unique": 72,
+  "pids": [
+   "acl-2025-mms-llama",
+   "acl-emnlp24-vspll",
+   "arxiv-2409.12319",
+   "arxiv-2510.22961"
+  ],
+  "note": "prior studies (before 2026-05); mentions included (upper bound)"
+ },
+ "state_of_the_art_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "pid": "arxiv-2512.20032",
+  "year": 2025,
+  "metric": "CMLR test CER, dual decoder and pinyin-guided N-best refinement by a LoRA-tuned Qwen3-4B added to the Ma et al. CMLR model (9.10%) (VALLR-Pin, same authors); best CMLR value with audio-visual pretraining: 8.00%, best of ten runs (mean 8.1±0.05, Ma et al.)",
+  "value": 7.89,
+  "unit": "% CER",
+  "timing": "prior"
+ },
+ "tally_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 740,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "a projector or adapter between the visual encoder and the pretrained decoder, the most frequently named interface (36 of 72 prior studies that name a pretrained LLM or ASR decoder); learnable queries or a Q-Former 9 (MMS-LLaMA with a rate-predicted query count), speech-unit deduplication 5, rate compression 14, CIF 0; across all 599 prior VSR/AVSR studies the most frequently named text decoder is hybrid CTC/attention (92)",
+   "n": 36,
+   "tier": "pattern match",
+   "population_unique": 72
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2512.20032",
+   "year": 2025,
+   "metric": "CMLR test CER, dual decoder and pinyin-guided N-best refinement by a LoRA-tuned Qwen3-4B added to the Ma et al. CMLR model (9.10%) (VALLR-Pin, same authors); best CMLR value with audio-visual pretraining: 8.00%, best of ten runs (mean 8.1±0.05, Ma et al.)",
+   "value": 7.89,
+   "unit": "% CER",
+   "timing": "prior"
+  },
+  "read": 11,
+  "read_prior": [
+   "acl-2025-mms-llama",
+   "arxiv-2008.02516",
+   "arxiv-2303.17200",
+   "arxiv-2402.15151",
+   "arxiv-2408.00624",
+   "arxiv-2409.00986",
+   "arxiv-2512.20032",
+   "arxiv-2605.28456",
+   "salmonn-arxiv-2310.13289"
+  ],
+  "unread": 988,
+  "confirmed_unique": 0,
+  "known_item_recall": null
  }
 }

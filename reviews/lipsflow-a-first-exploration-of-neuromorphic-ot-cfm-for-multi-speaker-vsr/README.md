@@ -139,11 +139,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [AVSRBench: A Multi-Condition AVSR Benchmark](../avsrbench-a-multi-condition-avsr-benchmark/) (2026). Zero-shot cross-corpus AVSR testing (M12) and a video-call test set (M11) are standard after WildVSR; each condition mixes several shifts, without repeated runs.
+- [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge (M06) and ASR-decoder transfer (M03) are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
 - [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion (M06) is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
 - [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context (M07) and transcript-conditioned AV regeneration (M06) are standard; the context's increment is never measured and no LRS3 number places it.
 - [SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis](../sld-l2s-hierarchical-subspace-latent-diffusion-for-high-fidelity-lip-to-speech-synthesis/) (2026). Codec-latent flow decoder (M06) is standard: quality lead rests on predictors that rate output above ground truth; WER trails V2SFlow; speaker similarity uses reference audio.
 - [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (M02, new) and a NAM-video corpus (M05) are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
-- [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) (2025). Lip-landmark graph plus pixel fusion is a standard design (2020 precedent); the 0.90-point low-data gain comes from one unseeded run, and LRW 91.69% stays below 95.0%.
 
 ---
 

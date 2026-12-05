@@ -10258,6 +10258,55 @@
    "quote": "The ASR models remain frozen, so the training is limited to optimize the fusion module with 13 M parameters",
    "by": "whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr",
    "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2512.20032",
+   "role": "sota",
+   "loc": "Sec. IV-C",
+   "quote": "we fine-tune a large language model, Qwen3-4B-Instruct-2507",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2512.20032",
+   "role": "sota",
+   "loc": "Table II",
+   "quote": "+ Pinyin-Guided Refinement 7.89",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "text using an off-the-shelf Audio Speech Recognition (ASR)",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "and ASR models are kept frozen when performing the",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "the decoder is attached to the pre-trained visual encoder",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "SFMs to unified visual speech recognition (VSR), automatic",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2403.18843",
+   "role": "prior",
+   "loc": "Sec. I",
+   "quote": "of a pretrained ASR model to function as a teacher network,",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
   }
  ],
  "known_item_recall": {
@@ -10318,6 +10367,7 @@
   "timing": "later"
  },
  "used_by": [
+  "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition",
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
   "whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr"
  ],
@@ -10428,5 +10478,93 @@
   "unit": "% WER",
   "timing": "later",
   "confirmed_in_text": true
+ },
+ "inclusion_rule_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": "Published rule (the VSR/AVSR population classified by the training regime its full text names), dated against 2026-11; adds the reuse of a pretrained speech-recognition model or decoder for video-only recognition (off-the-shelf ASR decoding of mapped visual features, ASR-pretrained decoder initialization, frozen speech foundation models). Boundary: a study counts under every regime its text names (upper bound); distillation from an ASR teacher without reusing its weights belongs to M02; versions once by ledger key.",
+ "dated_pattern_counts_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2026-11): prior before 2026-05, [concurrent] 2026-05 to 2027-05; month from the arXiv id, else year (2026 without a month: date unresolved); versions grouped by ledger key; full-text pattern match, related-work mentions included (upper bounds)",
+  "population": "VSR/AVSR population of this table (740 unique studies)",
+  "bins": {
+   "prior": 599,
+   "undated": 107,
+   "concurrent": 34
+  },
+  "prior": {
+   "lora": 34,
+   "staged_training": 20,
+   "asr_stack_reuse": 15,
+   "frozen_decoder": 18
+  },
+  "concurrent": {
+   "lora": 15,
+   "staged_training": 4,
+   "asr_stack_reuse": 6,
+   "frozen_decoder": 4
+  },
+  "prior_within_pretrained_decoder_subset": {
+   "lora": 33,
+   "staged_training": 5,
+   "asr_stack_reuse": 14,
+   "frozen_decoder": 14
+  },
+  "regex": {
+   "lora": "LoRA, QLoRA",
+   "frozen_decoder": "frozen LLM/language model/decoder/Whisper/ASR, or the LLM/decoder/Whisper kept frozen",
+   "asr_stack_reuse": "Lip2Vec, off-the-shelf ASR, initialized from a pretrained ASR or speech recognition model, ASR Pre-train, speech foundation model",
+   "staged_training": "two-stage, three-stage, multi-stage or stage-wise training"
+  },
+  "design_checks": "asr_stack_reuse prior hits read as designs that reuse pretrained speech-recognition weights for video-only recognition: Lip2Vec (arxiv-2308.06112, frozen off-the-shelf ASR decodes mapped visual latents), Kim et al. (arxiv-2308.09311, ASR-pretrained decoder attached to a visual encoder), UASR-LLM (arxiv-2510.22961, frozen speech foundation models adapted to VSR); the other hits are citations, ASR-teacher distillation or audio-visual training."
+ },
+ "usual_approach_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "design": "LoRA on the pretrained decoder, the most frequently named regime among the 72 prior studies that name a pretrained LLM or ASR decoder (33); frozen decoder named in 14; staged training in 5; reuse of pretrained speech-recognition weights for video-only recognition in 15 prior pattern matches, 3 designs read (Lip2Vec, Kim et al. as a baseline, UASR-LLM); same-group prior: JEP-KD distils a pretrained ASR encoder into the VSR encoder",
+  "n": 33,
+  "tier": "pattern match",
+  "population_unique": 72,
+  "pids": [
+   "arxiv-2308.06112",
+   "arxiv-2308.09311",
+   "arxiv-2510.22961",
+   "acl-emnlp24-vspll"
+  ],
+  "note": "prior studies (before 2026-05); mentions included (upper bound)"
+ },
+ "state_of_the_art_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "pid": "arxiv-2512.20032",
+  "year": 2025,
+  "metric": "CMLR test CER, dual decoder and pinyin-guided N-best refinement by a LoRA-tuned Qwen3-4B added to the Ma et al. CMLR model (9.10%) (VALLR-Pin, same authors); best CMLR value with audio-visual pretraining: 8.00%, best of ten runs (mean 8.1±0.05, Ma et al.)",
+  "value": 7.89,
+  "unit": "% CER",
+  "timing": "prior"
+ },
+ "tally_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 740,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "LoRA on the pretrained decoder, the most frequently named regime among the 72 prior studies that name a pretrained LLM or ASR decoder (33); frozen decoder named in 14; staged training in 5; reuse of pretrained speech-recognition weights for video-only recognition in 15 prior pattern matches, 3 designs read (Lip2Vec, Kim et al. as a baseline, UASR-LLM); same-group prior: JEP-KD distils a pretrained ASR encoder into the VSR encoder",
+   "n": 33,
+   "tier": "pattern match",
+   "population_unique": 72
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2512.20032",
+   "year": 2025,
+   "metric": "CMLR test CER, dual decoder and pinyin-guided N-best refinement by a LoRA-tuned Qwen3-4B added to the Ma et al. CMLR model (9.10%) (VALLR-Pin, same authors); best CMLR value with audio-visual pretraining: 8.00%, best of ten runs (mean 8.1±0.05, Ma et al.)",
+   "value": 7.89,
+   "unit": "% CER",
+   "timing": "prior"
+  },
+  "read": 10,
+  "read_prior": [
+   "arxiv-2308.06112",
+   "arxiv-2308.09311",
+   "arxiv-2312.13873",
+   "arxiv-2402.15151",
+   "arxiv-2403.18843",
+   "arxiv-2510.22961",
+   "cvf-seo23-avformer"
+  ],
+  "unread": 988,
+  "confirmed_unique": 0,
+  "known_item_recall": null
  }
 }
