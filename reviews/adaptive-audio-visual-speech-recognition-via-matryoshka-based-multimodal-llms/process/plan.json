@@ -1,0 +1,49 @@
+{
+ "target": "arxiv-2503.06362",
+ "first_public": "2025-03",
+ "window": "prior before 2024-09; [concurrent] 2024-09 to 2025-09; [later] after 2025-09; the same group's Llama-AVSR (2024-09) is tallied under [concurrent]",
+ "setting": "sentence-level VSR/AVSR with text output (LRS2/LRS3), one boundary for all slots",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "unchanged": {
+  "M01": "voiced LRS2/LRS3 speech (Llama-AVSR lineage)",
+  "M02": "transcripts with a task prompt",
+  "M04": "voiced speech; babble noise added in training",
+  "M05": "mouth-ROI video plus audio, frozen Whisper and AV-HuBERT",
+  "M07": "no external LM; beam search",
+  "M08": "text",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS2/LRS3 test sets"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "llm-avsr-token-rate-elasticity",
+   "inclusion_rule": "VSR/AVSR systems with WER/CER/accuracy, classified by how the full text sets the decoder's token or frame sequence length: LLM decoder, compression rate on tokens or frames, one model serving several token or frame rates (Matryoshka, elastic inference, multi-rate or decimation-factor wording), LoRA, FLOPs and latency. Boundary: mentions count (upper bound); prior and [concurrent] matches count as designs only after their full-text passage is read; vision-language Matryoshka models are outside the population; the target cites them.",
+   "pattern": "VSR/AVSR population pattern of M06/generative-text-decoder-vsr",
+   "metric": "WER (%) at each audio/video rate pair; lower is better"
+  },
+  {
+   "slot": "M03",
+   "topic": "frozen-encoder-parameter-efficient-training-vsr",
+   "reuse": "components/M03/frozen-encoder-parameter-efficient-training-vsr.json",
+   "inclusion_rule": "published rule, dated against 2025-03, plus a loss averaged over several token scales and scale-specific LoRA",
+   "metric": "WER (%) per rate pair"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "published rule (AVSR population; run variability, babble, LRS3/LRS2), dated against 2025-03",
+   "metric": "spread reporting"
+  }
+ ],
+ "m13": "counts from the M06 population (FLOPs, latency patterns); no topic table of its own; matched null"
+}
