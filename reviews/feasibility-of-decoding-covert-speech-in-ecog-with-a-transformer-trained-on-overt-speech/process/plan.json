@@ -1,0 +1,48 @@
+{
+ "target": "pmc-11106343-coverttransf",
+ "first_public": "2024-02",
+ "window": "prior = first public before 2023-08; [concurrent] 2023-08 to 2024-08; [later] after 2024-08",
+ "setting": "decoders of imagined, covert or inner speech from human neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical); M12 narrows the same setting to intracranial recordings, the access the target's test protocol is compared against",
+ "changed": [
+  "M03",
+  "M04"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "overt reading aloud and covert silent reading of cued sentences in epilepsy-monitoring participants, as in Martin et al. 2014",
+  "M02": "MFCC auxiliary encoder target from the seq2seq lineage of Makin et al. 2020 and Komeiji et al. 2022; for the covert model the target comes from perception-task audio of the same sentence, and js1-js3 use js4 audio",
+  "M05": "clinical subdural ECoG, 24-72 valid electrodes, high-gamma 70-150 Hz features",
+  "M06": "Transformer seq2seq of Komeiji et al. 2022 with a BLSTM seq2seq baseline after Makin et al. 2020",
+  "M07": "no lexicon or language model; greedy decoding over an 8-ID token inventory",
+  "M08": "three phrase tokens per sentence from a fixed 2x2x2 set",
+  "M09": "offline study, no presentation step",
+  "M10": "offline study, no correction step",
+  "M11": "the prompted sentence is the reference; covert labels and timing come from the cue and trigger, not from behaviour",
+  "M13": "offline analysis of epilepsy-monitoring recordings; no online use or latency"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "overt-to-imagined-neural-transfer",
+   "reuse": "components/M03/overt-to-imagined-neural-transfer.json",
+   "inclusion_rule": "Decoders of imagined, covert or inner speech from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) in studies that also record an overt condition; design compared: how overt data enter the imagined decoder (none; an overt-trained model applied to imagined trials; overt data used in imagined training). Boundary: reviews, theses, datasets without a decoder, perception-only and speaker-identification studies excluded; attempted speech by paralysed users is not overt speech; versions once; prior = first public before 2023-08.",
+   "metric": "accuracy or error on imagined test trials, with chance"
+  },
+  {
+   "slot": "M04",
+   "topic": "inner-speech-sentence-decoding",
+   "reuse": "components/M04/inner-speech-sentence-decoding.json",
+   "inclusion_rule": "Decoders of imagined, covert or inner speech from neural recordings; design compared: the use-time output from inner speech (closed-set classification of words, syllables, vowels or phrases; speech synthesis or reconstruction; decoding of imagined sentences to text; word or token error rate). Boundary: full-text pattern counts with the reference list removed are upper bounds; reviews, theses and dataset papers removed by title; versions once; prior = first public before 2023-08.",
+   "metric": "output type and vocabulary size"
+  },
+  {
+   "slot": "M12",
+   "topic": "intracranial-imagined-speech-test-partition",
+   "reuse": "components/M12/intracranial-imagined-speech-test-partition.json",
+   "inclusion_rule": "Human intracranial (ECoG, sEEG, intracortical) decoders of imagined, covert or inner speech, from the same setting as M03 and M04; design compared: test partition (within-participant cross-validation over trials of one recording; held-out session or day; held-out participant; online closed-loop test) and the chance reference. Boundary: attempted speech by paralysed users, overt-only decoders, reviews and theses excluded; versions once; prior = first public before 2023-08.",
+   "metric": "margin over chance on covert test trials"
+  }
+ ]
+}
