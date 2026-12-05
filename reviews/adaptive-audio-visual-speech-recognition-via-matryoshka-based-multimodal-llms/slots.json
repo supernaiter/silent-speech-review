@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced LRS2 and LRS3 speech"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Llama-AVSR data lineage.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts; task prompt"
+  ],
+  "field": "Text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No pseudo-labels or extra corpora.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Loss over all scales; MS, SS or MSS LoRA; frozen encoders and LLM"
+  ],
+  "field": "End-to-end or full fine-tuning",
+  "n": 445,
+  "matched": 219,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Frozen-encoder LoRA recipe; sampled multi-rate training in [@koumparoulis2020mre]; authors concede no best layout (Sec. III-C).",
+  "sota": "[@cappellazzo2025mome] 4.3% against 6.4% on LRS2 at (16,5) [later]"
+ },
+ "M04": {
+  "choice": [
+   "Voiced; babble in training"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Test-time noise condition not stated.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth video plus audio"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Llama-AVSR encoders.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "One LLM for four token-rate pairs"
+  ],
+  "field": "Fixed rate per model; one prior multi-rate VSR model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Multi-rate one-model VSR in [@koumparoulis2020mre]; new here: LLM decoder, joint audio-video rates, per-rate projectors and LoRA.",
+  "sota": "[@cappellazzo2025mome] 2.9% against 3.6% at (16,5), same backbone [later]"
+ },
+ "M07": {
+  "choice": [
+   "No external LM"
+  ],
+  "field": "No external LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline recognition.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline recognition.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS2/LRS3 test; partition unnamed"
+  ],
+  "field": "Public split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "–",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "No spread; Sec. III-B contradicts Tables I and II"
+  ],
+  "field": "No spread reported (at least 153 of 195)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "LRS3 margins of one or two tenths without seeds.",
+  "sota": "[@haliassos2026usr2] three seeds, low-resource ablation [later]"
+ },
+ "M13": {
+  "choice": [
+   "TFLOPs from an assumed input; no latency"
+  ],
+  "field": "FLOPs rarely reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Encoder share of TFLOPs not stated.",
+  "sota": "[@cappellazzo2025mome] measured latency, L40 GPU [later]"
+ }
+}

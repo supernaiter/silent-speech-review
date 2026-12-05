@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced LRS2 and LRS3 speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Llama-AVSR data lineage."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts; task prompt"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No pseudo-labels or extra corpora."
+    },
+    "M03": {
+     "choice": [
+      "Loss over all scales; MS, SS or MSS LoRA; frozen encoders and LLM"
+     ],
+     "field": "End-to-end or full fine-tuning",
+     "n": 445,
+     "matched": 219,
+     "verdict": "standard",
+     "note": "Frozen-encoder LoRA recipe; sampled multi-rate training in [@koumparoulis2020mre]; authors concede no best layout (Sec. III-C)."
+    },
+    "M04": {
+     "choice": [
+      "Voiced; babble in training"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Test-time noise condition not stated."
+    },
+    "M05": {
+     "choice": [
+      "Mouth video plus audio"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Llama-AVSR encoders."
+    },
+    "M06": {
+     "choice": [
+      "One LLM for four token-rate pairs"
+     ],
+     "field": "Fixed rate per model; one prior multi-rate VSR model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Multi-rate one-model VSR in [@koumparoulis2020mre]; new here: LLM decoder, joint audio-video rates, per-rate projectors and LoRA."
+    },
+    "M07": {
+     "choice": [
+      "No external LM"
+     ],
+     "field": "No external LM",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M08": {
+     "choice": [
+      "Text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline recognition."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline recognition."
+    },
+    "M11": {
+     "choice": [
+      "LRS2/LRS3 test; partition unnamed"
+     ],
+     "field": "Public split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M12": {
+     "choice": [
+      "No spread; Sec. III-B contradicts Tables I and II"
+     ],
+     "field": "No spread reported (at least 153 of 195)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRS3 margins of one or two tenths without seeds."
+    },
+    "M13": {
+     "choice": [
+      "TFLOPs from an assumed input; no latency"
+     ],
+     "field": "FLOPs rarely reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Encoder share of TFLOPs not stated."
+    }
+   }
+  }
+ ]
+}
