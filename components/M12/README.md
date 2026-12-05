@@ -635,7 +635,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`text-and-video-to-speech-evaluation.csv`](text-and-video-to-speech-evaluation.csv) (6960 slot-filled, 9 pattern match, usual design in 6, 4 read in full)
 - Inclusion rule: Same population as M06 text-and-video-to-speech-decoder; classify from the full text how synthesized speech is evaluated: SyncNet lip-sync scores (LSE-C/LSE-D), length-weighted mel-cepstral distortion (MCD-DTW-SL), listener or opinion tests, ASR WER and speaker similarity. Boundary: a study counts under every protocol its text names (upper bound); versions once.
-- Used in: [VSpeechLM: A Visual Speech Language Model for Visual Text-to-Speech Task](../../reviews/vspeechlm-a-visual-speech-language-model-for-visual-text-to-speech-task/)
+- Used in: [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../../reviews/read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/), [VSpeechLM: A Visual Speech Language Model for Visual Text-to-Speech Task](../../reviews/vspeechlm-a-visual-speech-language-model-for-visual-text-to-speech-task/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "In-the-wild talking-face video"
+     ],
+     "field": "Voiced speech corpora",
+     "matched": null,
+     "verdict": "na",
+     "note": "No participant action at training time."
+    },
+    "M02": {
+     "choice": [
+      "Reference transcripts and clean audio"
+     ],
+     "field": "Text labels and paired audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Training only."
+    },
+    "M03": {
+     "choice": [
+      "LoRA on pretrained LLM and generator, about 12 h"
+     ],
+     "field": "Supervised fine-tuning",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Lip readers frozen."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "RGB video plus one audio track"
+     ],
+     "field": "RGB face video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Diffusion regeneration conditioned on a transcript; six-way vote"
+     ],
+     "field": "Mask or filter most named; of 84 prior",
+     "n": 84,
+     "matched": 54,
+     "verdict": "standard",
+     "note": "Span regeneration from a transcript predates it [@choi2025aligndit]."
+    },
+    "M07": {
+     "choice": [
+      "LLM edits a 10-best lip-reading list using audible context"
+     ],
+     "field": "Neural LM most named; of 539 prior",
+     "n": 539,
+     "matched": 70,
+     "verdict": "standard",
+     "note": "Priors [@kim2025dualhyp] [@ghosh2024lipger]."
+    },
+    "M08": {
+     "choice": [
+      "Restored speech plus transcript"
+     ],
+     "field": "Text or speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Output marked as a reconstruction by the authors."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M11": {
+     "choice": [
+      "WhisperX references; Whisper-verified cuts"
+     ],
+     "field": "No field count",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Whisper builds the context."
+    },
+    "M12": {
+     "choice": [
+      "Whisper-scored recovery and WER; bootstrap intervals; listeners"
+     ],
+     "field": "ASR WER; of 5 prior",
+     "n": 5,
+     "matched": 5,
+     "verdict": "standard",
+     "note": "No LRS2/LRS3; no spread over generator seeds."
+    },
+    "M13": {
+     "choice": [
+      "Six passes of about 11 s per window on one H100"
+     ],
+     "field": "Cost often reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Offline, as the authors state."
+    }
+   }
+  }
+ ]
+}

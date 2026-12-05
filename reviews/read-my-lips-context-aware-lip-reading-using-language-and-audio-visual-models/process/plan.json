@@ -1,0 +1,82 @@
+{
+ "target": "arxiv-2611.33117",
+ "first_public": "2026-11",
+ "window": "prior before 2026-05; [concurrent] 2026-05 to 2027-05",
+ "setting": "audio-visual speech recovery from talking-face video with damaged audio (silenced spans or interference), output speech and transcript; lip-reading comparisons use the sentence-level lip-reading population",
+ "slots": {
+  "M01": {
+   "class": "unchanged",
+   "note": "in-the-wild video corpora; no participant training-time action"
+  },
+  "M02": {
+   "class": "unchanged",
+   "note": "reference transcripts and clean audio supervise the language model and generator during training only"
+  },
+  "M03": {
+   "class": "unchanged",
+   "note": "LoRA adaptation of a pretrained LLM and a pretrained audio-video generator on about 12 h of TalkVid; frozen lip readers"
+  },
+  "M04": {
+   "class": "unchanged",
+   "note": "voiced in-the-wild speech"
+  },
+  "M05": {
+   "class": "unchanged",
+   "note": "RGB video plus one audio track"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "audio-visual-speech-restoration",
+     "inclusion_rule": "Studies that restore a target speaker's speech from talking-face or lip video together with damaged input audio; designs: mask/filter, generative resynthesis, gap inpainting, transcript conditioning. Boundary: video-to-speech without input audio, text-only AVSR and talking-head generation excluded; versions once.",
+     "pattern": "inpaint|audio-visual enhancement/separation|visually guided enhancement/separation|lip-guided enhancement/separation|AVSE",
+     "design_field": "full-text design regex",
+     "metric": "PESQ (field); exact span recovery and WER (target)"
+    }
+   ]
+  },
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "use-time-language-model-visual-speech",
+     "reuse": "components/M07/use-time-language-model-visual-speech.json",
+     "inclusion_rule": "published rule (sentence-level lip-reading population, classified by use-time language information), dated against 2026-11",
+     "metric": "LRS3 VSR WER (field); exact span recovery (target)"
+    }
+   ]
+  },
+  "M08": {
+   "class": "unchanged",
+   "note": "restored speech waveform plus transcript"
+  },
+  "M09": {
+   "class": "unchanged",
+   "note": "offline; no presentation or confirmation"
+  },
+  "M10": {
+   "class": "unchanged",
+   "note": "offline; no correction loop"
+  },
+  "M11": {
+   "class": "incidental",
+   "note": "references from WhisperX for TalkVid and a Whisper verification filter on the scored cuts; Whisper also produces the audible context and the selection evidence"
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "text-and-video-to-speech-evaluation",
+     "reuse": "components/M12/text-and-video-to-speech-evaluation.json",
+     "inclusion_rule": "published rule, dated against 2026-11",
+     "metric": "protocol counts"
+    }
+   ]
+  },
+  "M13": {
+   "class": "unchanged",
+   "note": "six generator passes of about 11 s per 4.8 s window on one H100; offline"
+  }
+ }
+}
