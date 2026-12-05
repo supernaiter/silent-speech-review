@@ -1,0 +1,49 @@
+{
+ "target": "arxiv-2003.06439",
+ "slug": "mutual-information-maximization-for-effective-lip-reading",
+ "first_public": "2020-03",
+ "window": "prior before 2019-09; [concurrent] 2019-09 to 2020-09; [later] after 2020-09",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Training data are the LRW and LRW-1000 broadcast-video corpora; no participant action is added.",
+  "M03": "End-to-end training with Adam from the Petridis et al. (2018) ResNet and Bi-GRU lineage; the added global average pooling removes separate front-end and back-end stages; GMIM is trained in an extra stage with the front end fixed, then jointly (see M06).",
+  "M04": "Offline recognition of pre-segmented LRW and LRW-1000 word clips; no word-boundary input.",
+  "M05": "Camera video from the benchmarks, 88x88 mouth crops (LRW) or resized mouth regions (LRW-1000); colour handling not stated.",
+  "M07": "Closed word-class softmax; no language model or lexicon search.",
+  "M08": "One word class per clip.",
+  "M09": "Offline benchmark; no presentation or confirmation.",
+  "M10": "Offline benchmark; no correction.",
+  "M11": "LRW and LRW-1000 labels and splits; speaker overlap not stated.",
+  "M13": "No cost, parameter or latency figures; the weighting LSTM added at test is not costed."
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "word-lipreading-mutual-information-training-objectives",
+   "inclusion_rule": "Lip-reading, VSR and AVSR decoders of the shared population (610 unique, dated against 2020-03) and its LRW / LRW-1000 subset (99 unique), classified by whether the full text names mutual information, and on reading of the prior and [concurrent] hits by whether MI with the class or word labels is used in training or feature selection, MI is used otherwise (between modalities, between frames, as a feature), or MI is only mentioned. Boundary: MMI sequence-discriminative training counts as a label-MI training criterion; MI used only as an analysis measure does not; reference lists cut; versions merged; target excluded. Full-text step over the whole wiki (all signal types): an MI-objective pattern over 7,388 unique studies, every prior or date-unresolved hit read and classified.",
+   "pattern": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+   "metric": "LRW and LRW-1000 top-1 word accuracy, higher is better"
+  },
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-temporal-frame-weighting",
+   "inclusion_rule": "The LRW / LRW-1000 subset of the shared population (99 unique, dated against 2020-03), classified by whether the full text names temporal attention, attention pooling, frame weighting, key frames or self-attention, and on reading of the prior and [concurrent] hits by whether the decoder learns weights over time steps or only mentions it. Boundary: attention decoders of sentence-level models count as used when the decoder is evaluated on LRW; mentions in related work count as mention only; versions merged; target excluded.",
+   "pattern": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+   "metric": "LRW and LRW-1000 top-1 word accuracy, higher is better"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrw-word-accuracy",
+   "reuse": "components/M12/lrw-word-accuracy.json",
+   "inclusion_rule": "Visual-only word-level lip reading evaluated on the English LRW benchmark with top-1 accuracy on its test set (published table).",
+   "inclusion_rule_this_review": "The LRW / LRW-1000 subset of the shared population (99 unique, dated against 2020-03), classified by run count or dispersion (hits read) and by the best visual-only accuracy without word-boundary input, prior and [concurrent] values read in their sources.",
+   "metric": "LRW and LRW-1000 top-1 word accuracy, higher is better"
+  }
+ ]
+}
