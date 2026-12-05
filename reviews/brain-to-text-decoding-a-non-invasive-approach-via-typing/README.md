@@ -17,7 +17,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Typing memorized sentences | Same as use time | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Typing memorized sentences | Same as use time | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Intended key + keystroke time | Paired labels | 31 of 8,995 | ● Standard (Labels need typing.) |
 | M03 Train / calibrate | Pooled, subject layer [@defossez2023] | Per-subject models | 1,526 of 8,995 | ● Standard (Lineage of [@defossez2023].) |
 | M04 Use-time act | Executed typing | Perception (784) | 1,477 of 8,995 | ▲ Ahead (Healthy typists only.) |

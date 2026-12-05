@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Read sentences, TaL80 | Recorded read or overt speech | 3,882 of 8,995 | ● Standard (Inherited (UltraSuite-TaL80).) |
-| M02 Teacher signal | WORLD features of paired audio | Paired-audio targets | 31 of 8,995 | ● Standard (Inherited (Merlin recipe).) |
+| M01 Training-time act | Read sentences, TaL80 | Recorded read or overt speech | 3,882 of 8,995 | ● Standard (Unchanged (UltraSuite-TaL80).) |
+| M02 Teacher signal | WORLD features of paired audio | Paired-audio targets | 31 of 8,995 | ● Standard (Unchanged (Merlin recipe).) |
 | M03 Train / calibrate | Per-speaker DNN, runs not stated | Training records | 1,526 of 8,995 | ● Standard (Seeds and repetitions not stated.) |
-| M04 Use-time act | Audible reading, text supplied | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited; articulation of the scored utterance.) |
+| M04 Use-time act | Audible reading, text supplied | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged; articulation of the scored utterance.) |
 | M05 Sensing | Micro probe, 81.5 fps, PCA 128 | Midsagittal ultrasound | 7,329 of 8,995 | ● Standard (Misalignment link only visual.) |
 | M06 Decoding | Text + 1 UTI frame, 6x1024 MLP | Frame-wise DNN or CNN (ultrasound-only set) | 37 of 8,995 | ● Standard (Network usual; EMA input prior (Sec. 5).) |
 | M07 Runtime aids | Merlin text front end | No use-time aid | 119 of 8,995 | – Not applicable (Synthesis, no decoding.) |
-| M08 Output | WORLD waveform | Waveform | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | WORLD waveform | Waveform | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | Synchronous TaL80 audio | Parallel recordings | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Synchronous TaL80 audio | Parallel recordings | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | MCD, BAP, F0 errors only | MCD 21; MUSHRA 14 | 21 of 8,995 | ● Standard (No listener test; naturalness claim unsupported.) |
 | M13 Hardware & limits | Needs text and ultrasound | Operating constraints | 6,075 of 8,995 | – Not applicable (Authors concede no TTS or SSI use.) |
 
@@ -49,7 +49,7 @@ The paper's EMA predecessors used articulatory data as input, target or internal
 
 ### M05 Sensor: probe position (incidental)
 
-**Usual approach:** Inherited: midsagittal Micro ultrasound at 81.5 fps from UltraSuite-TaL80 (Sec. 2.1), the same system the group used at 81.67 fps [[6]](#ref-6).
+**Usual approach:** Unchanged: midsagittal Micro ultrasound at 81.5 fps from UltraSuite-TaL80 (Sec. 2.1), the same system the group used at 81.67 fps [[6]](#ref-6).
 
 **State of the art:** The misalignment measure, MSE between per-utterance mean images, comes from 2020 work that used it to flag recordings corrupted by misalignment or lack of gel [[7]](#ref-7); this paper relates it to synthesis error.
 
@@ -145,9 +145,9 @@ Data behind this review. Full texts of the papers are not included.
 - [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound (M08) is new but unproven: the random frame split shares children between training and validation (M12), so speaker identity can explain the gain.
 - [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss (M02): it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation (M12): no listening test.
 - [Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces](../neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces/) (2021). Standard on embedding conditioning (2.4% relative MSE gain on seen speakers); behind on speaker recognition, which never separates speaker from recording session.
-- [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on single runs.
+- [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on lone runs.
 - [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/) (2021). Frame-wise ultrasound CNN VAD (M06) and audio-VAD labels (M02) are standard; one-speaker file-split test (M12) is behind held-out-speaker VAD work; 85% is 11 points over majority.
-- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, one run; later work dropped it. No MCD or listener test (M12 behind).
+- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (M12 behind).
 
 ---
 

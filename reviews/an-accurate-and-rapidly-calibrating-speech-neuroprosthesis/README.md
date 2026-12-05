@@ -18,13 +18,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Copy Task and home conversation | Cued attempted speech | 3,882 of 8,995 | ● Standard (Adds Conversation Mode.) |
-| M02 Teacher signal | Phonemes from prompts | Text-derived labels | 31 of 8,995 | ● Standard (Inherited.) |
+| M02 Teacher signal | Phonemes from prompts | Text-derived labels | 31 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | 30 min, then +1.4 h | Supervised, same participant | 51 of 8,995 | ● Standard (Cross-study gain.) |
 | M04 Use-time act | Attempted speech, onset detection | Cued attempted speech | 5,595 of 8,995 | ● Standard (False onsets under 1%.) |
 | M05 Sensing | 4 arrays, 256 electrodes, precentral | Intracortical (67) | 75 of 8,995 | ● Standard (Placement untested.) |
-| M06 Decoding | RNN phonemes, 80 ms | CTC (79), recurrent (76) | 97 of 8,995 | ● Standard (Inherited.) |
+| M06 Decoding | RNN phonemes, 80 ms | CTC (79), recurrent (76) | 97 of 8,995 | ● Standard (Unchanged.) |
 | M07 Runtime aids | n-gram plus two LMs | n-gram (146), rescoring (152) | 1,162 of 8,995 | ● Standard (LMs unnamed.) |
-| M08 Output | Text and TTS | Text output | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Text and TTS | Text output | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Eye-tracker rating | Confirmation step | 82 of 8,995 | ● Standard (Self-reported.) |
 | M10 Correction | Spelling mode | Correction loop | 82 of 8,995 | ● Standard (Use rate missing.) |
 | M11 Eval reference | One participant, ALS | Cued sentence text | 234 of 8,995 | ● Standard (n = 1.) |

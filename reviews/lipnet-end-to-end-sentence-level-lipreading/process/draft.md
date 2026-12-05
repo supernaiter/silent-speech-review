@@ -14,7 +14,7 @@ LipNet [[1]](#ref-1) changes one component, the decoder (M06): spatiotemporal co
 
 **State of the art:** visual-only LRS3 WER 17.6% with hybrid CTC/attention over subword units, and 0.99% WER on GRID against 4.8% here overlapped (2026, [later]) [[6]](#ref-6), [[2]](#ref-2).
 
-The comparators classify words: Wand et al. cut single words from the GRID alignments [[5]](#ref-5), and the only [concurrent] study with a spatiotemporal front end classifies 500 clips and concludes "the 2D convolutions are superior to their 3D counterparts" [[7]](#ref-7). The 3D choice ran against that evidence and the gain sits there: 2D convolutions instead of the STCNN cost 11.6% against 4.8% WER overlapped and 26.7% against 11.4% unseen (Table 2); the character 5-gram is worth about 1.2× (§4.3). That CTC was the decisive half is not shown: a [concurrent] attention model reached 3.0% GRID WER under this protocol without it [[8]](#ref-8). Verdict: ahead, on one corpus and one run.
+The comparators classify words: Wand et al. cut single words from the GRID alignments [[5]](#ref-5), and the only [concurrent] study with a spatiotemporal front end classifies 500 clips and concludes "the 2D convolutions are superior to their 3D counterparts" [[7]](#ref-7). The 3D choice ran against that evidence and the gain sits there: 2D convolutions instead of the STCNN cost 11.6% against 4.8% WER overlapped and 26.7% against 11.4% unseen (Table 2); the character 5-gram is worth about 1.2× (§4.3). That CTC was the decisive half is not shown: a [concurrent] attention model reached 3.0% GRID WER under this protocol without it [[8]](#ref-8). Verdict: ahead, on one corpus and a lone run.
 
 ### M04 Use-time action: overt speech standing in for silent dictation
 

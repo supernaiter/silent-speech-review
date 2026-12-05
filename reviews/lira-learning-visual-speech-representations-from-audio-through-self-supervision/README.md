@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced LRS3 (pre-training), LRW and LRS2 talking-face video | Voiced speech recorded for training |  | ● Standard (Inherited from public broadcast and TED corpora.) |
+| M01 Training-time act | Voiced LRS3 (pre-training), LRW and LRS2 talking-face video | Voiced speech recorded for training |  | ● Standard (Taken from public broadcast and TED corpora.) |
 | M02 Teacher signal | Frozen PASE+ acoustic features as L1 regression target | Distillation from a supervised speech recognizer (2 of 3 prior) | 2 of 3 | ● Standard (No transcripts in pre-training; target type not compared in the paper; LipSound (2019) uncited.) |
 | M03 Train / calibrate | Audio-feature regression pre-training on LRS3, then frozen or fine-tuned encoder | Cross-modal contrastive or synchronisation pre-training (2 of 3 prior) | 2 of 3 | ● Standard (+0.7 LRW and +0.3 LRS2 over the same encoder from scratch; LRW-initialised 37.9% (concurrent, own) omitted from Table 2.) |
-| M04 Use-time act | Voiced speech video at test | Voiced speech at use time |  | ● Standard (Inherited.) |
-| M05 Sensing | dlib-landmark mouth ROI, 96x96, 88x88 crop, 25 fps | Camera mouth ROI |  | ● Standard (Inherited from the authors' LRW pipeline.) |
+| M04 Use-time act | Voiced speech video at test | Voiced speech at use time |  | ● Standard (Unchanged.) |
+| M05 Sensing | dlib-landmark mouth ROI, 96x96, 88x88 crop, 25 fps | Camera mouth ROI |  | ● Standard (Taken from the authors' LRW pipeline.) |
 | M06 Decoding | 3D conv + ResNet-18 + Conformer; MS-TCN (LRW) or hybrid CTC/attention (LRS2) | CNN front end + sequence model |  | ● Standard (Follows the authors' Conformer recipe.) |
 | M07 Runtime aids | Transformer LM (LRS2, LRS3, LibriSpeech text), beam 20 | LM in sentence decoding |  | ● Standard (LM weights and text partitions not stated.) |
-| M08 Output | Word class (LRW) or text (LRS2) | Word class or text |  | ● Standard (Inherited.) |
+| M08 Output | Word class (LRW) or text (LRS2) | Word class or text |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark study.) |
 | M10 Correction | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark study.) |
 | M11 Eval reference | Public LRW and LRS2 test sets | Public benchmark split |  | ● Standard (LRS3 pre-training partitions not stated.) |
-| M12 Evaluation | LRW accuracy and LRS2 WER, one run per point, no seeds | No run spread (30 of 30 prior LRW systems) | 30 of 30 | ● Standard (Prose gain 0.8 points against 0.7 in Table 1; no test behind 'significantly'.) |
-| M13 Hardware & limits | Offline GPU training | Offline GPU training |  | ● Standard (Inherited.) |
+| M12 Evaluation | LRW accuracy and LRS2 WER, a lone run per point, no seeds | No run spread (30 of 30 prior LRW systems) | 30 of 30 | ● Standard (Prose gain 0.8 points against 0.7 in Table 1; no test behind 'significantly'.) |
+| M13 Hardware & limits | Offline GPU training | Offline GPU training |  | ● Standard (Unchanged.) |
 
 </details>
 
 ## Verdict
 
-LiRA [[1]](#ref-1) changes the training-only supervision (M02), regressing frozen PASE+ features instead of distilling a recognizer, and the pre-training objective (M03), regression instead of contrastive learning; both stay standard. Pre-training helps strongly at 1% of LRW labels (24.5% against 3.6%, Sec. 4.1), but with all labels adds 0.7 points on LRW (Table 1) and 0.3 on LRS2 (Table 2), one run each. The same encoder from scratch already beats every other self-supervised method in Table 1, and the LRS2 state-of-the-art claim holds only under the authors' "no external labelled datasets" qualifier: their [concurrent] Conformer paper reaches 37.9% with an LRW-initialised front end [[2]](#ref-2), below LiRA's 38.8%, and Table 2 omits that row. LipSound [[3]](#ref-3), which regressed mel spectrograms from lip video in 2019, is not cited.
+LiRA [[1]](#ref-1) changes the training-only supervision (M02), regressing frozen PASE+ features instead of distilling a recognizer, and the pre-training objective (M03), regression instead of contrastive learning; both stay standard. Pre-training helps strongly at 1% of LRW labels (24.5% against 3.6%, Sec. 4.1), but with all labels adds 0.7 points on LRW (Table 1) and 0.3 on LRS2 (Table 2), no spread. The same encoder from scratch already beats every other self-supervised method in Table 1, and the LRS2 state-of-the-art claim holds only under the authors' "no external labelled datasets" qualifier: their [concurrent] Conformer paper reaches 37.9% with an LRW-initialised front end [[2]](#ref-2), below LiRA's 38.8%, and Table 2 omits that row. LipSound [[3]](#ref-3), which regressed mel spectrograms from lip video in 2019, is not cited.
 
 ## Against the field, component by component
 
@@ -53,9 +53,9 @@ The authors credit Afouras et al. and name what they avoid, an ASR "trained on l
 
 **State of the art:** RAVEn Base (2023) [[10]](#ref-10) [later] reaches 32.1% LRS2 WER with the same 433 h unlabelled and 223 h labelled, no LM, 6.7 points below LiRA's 38.8% with an LM (inference); Large with 1,759 h reaches 23.2%.
 
-LiRA-Supervised, with no pre-training, reaches 87.4%, above AV-PPC's 84.8% [concurrent], the best other self-supervised row (Table 1), so "significantly outperforms other self-supervised methods" holds for the system, not the objective. LiRA-Frozen's 83.1% is the best of the layers in Fig. 3, with no stated selection split. The authors call the LRS2 gain over curriculum learning "a small improvement" (Sec. 4.2), and the 9.5 points over TM-seq2seq repeat the 9.2 (48.3% to 39.1%) of the followed recipe [[2]](#ref-2) (inference). The authors state the benefit is greatest for small labelled sets (Sec. 1). Under a stronger later recipe the full-label gain is 0.2 points (inference), 92.1% to 92.3% with word boundaries as listed in [[6]](#ref-6). Standard: confounded by the backbone, one run per point.
+LiRA-Supervised, with no pre-training, reaches 87.4%, above AV-PPC's 84.8% [concurrent], the best other self-supervised row (Table 1), so "significantly outperforms other self-supervised methods" holds for the system, not the objective. LiRA-Frozen's 83.1% is the best of the layers in Fig. 3, with no stated selection split. The authors call the LRS2 gain over curriculum learning "a small improvement" (Sec. 4.2), and the 9.5 points over TM-seq2seq repeat the 9.2 (48.3% to 39.1%) of the followed recipe [[2]](#ref-2) (inference). The authors state the benefit is greatest for small labelled sets (Sec. 1). Under a stronger later recipe the full-label gain is 0.2 points (inference), 92.1% to 92.3% with word boundaries as listed in [[6]](#ref-6). Standard: confounded by the backbone, a lone run per point.
 
-### M12 Evaluation: single-run benchmark claims
+### M12 Evaluation: unrepeated benchmark claims
 
 **Usual approach:** None of the 30 prior LRW systems with full text reports a run spread (pattern match, 8 hits inspected, Appendix); LiRA follows this.
 
@@ -78,7 +78,7 @@ The 0.7-point LRW gain, a 5.6% relative error reduction (inference), has no seed
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Public LRW and LRS2 test sets | Public benchmark split | – | standard |
-| M12 Evaluation | LRW accuracy and LRS2 WER, one run per point, no seeds | No run spread (30 of 30 prior LRW systems) (pattern match 30) | [[6]](#ref-6) LRW 93.2% ± 0.1 (three seeds) | standard |
+| M12 Evaluation | LRW accuracy and LRS2 WER, a lone run per point, no seeds | No run spread (30 of 30 prior LRW systems) (pattern match 30) | [[6]](#ref-6) LRW 93.2% ± 0.1 (three seeds) | standard |
 | M13 Device and cost | Offline GPU training | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence
@@ -146,8 +146,8 @@ Data behind this review. Full texts of the papers are not included.
 - [End-to-End Audio-Visual Speech Recognition with Conformers](../end-to-end-audio-visual-speech-recognition-with-conformers/) (2021). Conformer back-end on raw inputs (M06) and Transformer LM (M07) are standard: raw-input AVSR predates it, and the Conformer gain is one unrepeated step confounded with a decoder swap.
 - [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master (M02) is new for lip reading but shown on one LRS2 run; confidence curriculum (M03) adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
 - [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention (M06), sync and GAN losses (M02) and evaluation (M12) are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
-- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is one run, and GRID gains are small.
-- [Speaker disentanglement in video-to-speech conversion](../speaker-disentanglement-in-video-to-speech-conversion/) (2021). Speaker-conditioned video-to-speech with adversarial identity removal: both standard (gradient reversal on GRID lips dates from 2017); EER uses the training embedding network; one run.
+- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is a lone run, and GRID gains are small.
+- [Speaker disentanglement in video-to-speech conversion](../speaker-disentanglement-in-video-to-speech-conversion/) (2021). Speaker-conditioned video-to-speech with adversarial identity removal: both standard (gradient reversal on GRID lips dates from 2017); EER uses the training embedding network; no spread.
 - [Towards Practical Lipreading with Distilled and Efficient Models](../towards-practical-lipreading-with-distilled-and-efficient-models/) (2021). Self-distillation (M02) is ahead for lip reading on two datasets but lacks seeds and an epoch-matched teacher; the efficient network (M06) and FLOPs-only cost budget (M13) are standard.
 
 ---

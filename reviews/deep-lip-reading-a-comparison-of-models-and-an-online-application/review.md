@@ -13,7 +13,7 @@ The paper [[1]](#ref-1) changes the sequence back end (M06, standard) and adds o
 **Usual approach:** All 49 earlier decoders mention HMMs (pattern match, Appendix); the neural ones use CTC over recurrent layers (LipNet [[3]](#ref-3), which BL follows, Sec. 2.2) or LSTM attention (WLAS [[4]](#ref-4), and its multi-view MV-WAS, the paper's ref. 15, absent from the ledger). The paper adds a Transformer and a depthwise temporal-convolution CTC model on the front end of [[5]](#ref-5), whose back end is a word-level temporal convolution (Sec. 3.2); none of the 49 mentions a Transformer (Appendix).
 **State of the art:** Auto-AVSR (2023) [[6]](#ref-6) reaches 14.6% LRS2 visual-only WER with joint CTC/attention, a Conformer, subword units, 3,448 partly pseudo-labelled hours and an LM; with 818 hours it scores 27.9%, and the best LRS2-only system it lists 32.9% (its Table 3). None is like-for-like: the gap to 50.0% is 35.4 points, its own 818-to-3,448-hour step 13.3 (inference).
 
-The authors' "for the first time" (Sec. 1) concerns adapting MT and ASR architectures; no earlier CTC-versus-attention comparison on one front end is the ledger's finding (Appendix). Objective and architecture are confounded: in the group's [concurrent] paper [[7]](#ref-7), one Transformer encoder scores 54.7% with CTC and 48.3% with attention, both with an LM (its Table 2). TM leads FC-15 by 6.8 WER points greedy and 5.0 with T2, at beam width 15 against 100 (inference), but by CER FC-15 is level (33.9% vs 34.0%) and ahead greedy (35.3% vs 38.6%, Table 1). The authors suspect CTC's local nature partly explains why BL, despite full context, trails FC-10 (Sec. 3.3), untested by an attention-decoded BL. Standard: one run, one test set (Sec. 3.1).
+The authors' "for the first time" (Sec. 1) concerns adapting MT and ASR architectures; no earlier CTC-versus-attention comparison on one front end is the ledger's finding (Appendix). Objective and architecture are confounded: in the group's [concurrent] paper [[7]](#ref-7), one Transformer encoder scores 54.7% with CTC and 48.3% with attention, both with an LM (its Table 2). TM leads FC-15 by 6.8 WER points greedy and 5.0 with T2, at beam width 15 against 100 (inference), but by CER FC-15 is level (33.9% vs 34.0%) and ahead greedy (35.3% vs 38.6%, Table 1). The authors suspect CTC's local nature partly explains why BL, despite full context, trails FC-10 (Sec. 3.3), untested by an attention-decoded BL. Standard: no spread, one test set (Sec. 3.1).
 
 ### M13 Operation: online decoding
 
@@ -27,7 +27,7 @@ At the group's stated 25 frames per second for LRS2 [[7]](#ref-7), that is 0.88 
 **Usual approach:** Of the 49, 27 mention a grammar, lexicon or dictionary, 7 an n-gram LM and none a neural LM (pattern match, Appendix); LipNet uses a character 5-gram [[3]](#ref-3). The paper shallow-fuses a character LSTM trained on T1 (2M words) or the non-public T2 (26M; arXiv Table 3).
 **State of the art:** Auto-AVSR (2023) [[6]](#ref-6) decodes its 14.6% with a Transformer LM on 166 million characters (its Sec. 3).
 
-T2 gains 0.7–1.3 points (Sec. 3.3), single runs; TM's T1 column has no external LM (arXiv App. A.3), so its 1.2 is LM against none. Algorithm 1 takes a word dictionary (arXiv App. A.4) without saying what it constrains; a lexicon on CTC alone would bias M06. Standard.
+T2 gains 0.7–1.3 points (Sec. 3.3), no spread; TM's T1 column has no external LM (arXiv App. A.3), so its 1.2 is LM against none. Algorithm 1 takes a word dictionary (arXiv App. A.4) without saying what it constrains; a lexicon on CTC alone would bias M06. Standard.
 
 ### M12 Evaluation: the LRS2 claim
 
@@ -51,7 +51,7 @@ Table 1 credits 70.4% to MV-WAS, Sec. 3.3 to WLAS, which reports 50.2% on the un
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS2 test | Benchmark partition | – | standard |
-| M12 Evaluation | One run; 70.4% baseline | No LRS2 in 49 (mentions) | [[6]](#ref-6) one value | not reported |
+| M12 Evaluation | No spread; 70.4% baseline | No LRS2 in 49 (mentions) | [[6]](#ref-6) one value | not reported |
 | M13 Device and cost | Online FC, 22/32-frame lag | Delay or RTF, prior decoders (pattern match 2) | [[8]](#ref-8) 580 ms, 50.6% | not reported |
 
 ## Where the claims outrun the evidence

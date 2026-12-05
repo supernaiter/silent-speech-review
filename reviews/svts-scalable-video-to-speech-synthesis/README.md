@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | GRID, LRW, LRS3 overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Real-audio log-mel targets, no text | Paired-audio targets | 31 of 8,995 | ● Standard (Inherited.) |
-| M03 Train / calibrate | LRS3 + VoxCeleb2, 1,556 h | One benchmark corpus (GRID) | 59 of 8,995 | ● Standard (VoxCeleb2 in LipSound2 [concurrent]; one run.) |
-| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 96x96 mouth crop, 20 fps | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | GRID, LRW, LRS3 overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Real-audio log-mel targets, no text | Paired-audio targets | 31 of 8,995 | ● Standard (Unchanged.) |
+| M03 Train / calibrate | LRS3 + VoxCeleb2, 1,556 h | One benchmark corpus (GRID) | 59 of 8,995 | ● Standard (VoxCeleb2 in LipSound2 [concurrent]; no spread.) |
+| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 96x96 mouth crop, 20 fps | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Conformer mel, frozen Parallel WaveGAN | Neural vocoder on features | 49 of 8,995 | ● Standard (Same vocoder in VCVTS [concurrent].) |
 | M07 Runtime aids | Audio embedding; LRW uses own clip | Reference-audio embedding | 21 of 8,995 | ● Standard (LRW embedding from the test audio.) |
-| M08 Output | Waveform via vocoder | Speech output | 3,760 of 8,995 | ● Standard (Inherited (folded into M06).) |
+| M08 Output | Waveform via vocoder | Speech output | 3,760 of 8,995 | ● Standard (Unchanged (folded into M06).) |
 | M09 Confirmation | None (offline) | Presentation step | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None (offline) | Correction step | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Real-audio ASR transcript as reference | Real-audio ASR error reported | 20 of 8,995 | ● Standard (No LRS3 recognizer.) |
 | M12 Evaluation | Objective metrics; no listener test | Listener test | 83 of 8,995 | ● Standard (No LRS3 WER; earlier listener tests GRID or single-speaker only.) |
-| M13 Hardware & limits | Vocoder speed on one RTX 2080 Ti | Device constraints | 6,721 of 8,995 | ● Standard (Inherited.) |
+| M13 Hardware & limits | Vocoder speed on one RTX 2080 Ti | Device constraints | 6,721 of 8,995 | ● Standard (Unchanged.) |
 
 </details>
 
@@ -53,7 +53,7 @@ On small corpora the predictor holds: GRID-seen WER 2.36% against 4.60% for the 
 
 **State of the art:** V2SFlow (2024), trained on LRS3-TED alone, reaches 28.5% WER on the SVTS split [[6]](#ref-6), without added video.
 
-The [concurrent] LipSound2 had pre-trained on VoxCeleb2 [[3]](#ref-3). The added data moves STOI from 0.507 to 0.530 (+4.5%), ESTOI from 0.271 to 0.313 (+15.5%) and PESQ from 1.25 to 1.26 (+0.8%) (Table 2) (inference), called "the significant boost on all metrics" (§4.1) from one run. Verdict: standard.
+The [concurrent] LipSound2 had pre-trained on VoxCeleb2 [[3]](#ref-3). The added data moves STOI from 0.507 to 0.530 (+4.5%), ESTOI from 0.271 to 0.313 (+15.5%) and PESQ from 1.25 to 1.26 (+0.8%) (Table 2) (inference), called "the significant boost on all metrics" (§4.1) from a lone run. Verdict: standard.
 
 ### M07 Use-time speaker embedding from audio
 

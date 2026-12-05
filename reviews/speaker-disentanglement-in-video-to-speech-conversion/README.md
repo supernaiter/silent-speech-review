@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced GRID read speech | Recorded speech | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Paired-audio Mel regression | Paired audio | 258 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Voiced GRID read speech | Recorded speech | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Paired-audio Mel regression | Paired audio | 258 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Identity vector or frozen audio embedding Adversarial speaker removal | Audio embedding (20); gradient reversal (6 of 18) | 42 of 8,995 | ● Standard (Removal device from 2017 lipreading.) |
-| M04 Use-time act | Voiced speech | Voiced speech | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Mouth crop, 3D conv + ResNet | Mouth or face crop | 8,898 of 8,995 | ● Standard (Inherited.) |
-| M06 Decoding | Tacotron2-style decoder, Griffin-Lim | Mel regression and vocoder | 8,925 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Voiced speech | Voiced speech | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Mouth crop, 3D conv + ResNet | Mouth or face crop | 8,898 of 8,995 | ● Standard (Unchanged.) |
+| M06 Decoding | Tacotron2-style decoder, Griffin-Lim | Mel regression and vocoder | 8,925 of 8,995 | ● Standard (Unchanged.) |
 | M07 Runtime aids | None | None | 120 of 8,995 | ● Standard (Grammar only in the scoring ASR.) |
 | M08 Output | Seen identity or audio embedding | Label or audio (48) | 93 of 8,995 | ● Standard (Seen voice on unseen video.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline.) |
 | M11 Eval reference | GRID; Table II split unstated | Public corpus | 239 of 8,995 | ✕ Not reported (Table II speaker list not stated.) |
-| M12 Evaluation | Seen and unseen GRID, one run | Listener test (78) | 165 of 8,995 | ● Standard (EER on training network; Lip2Wav omitted.) |
-| M13 Hardware & limits | Offline research system | Offline | 6,721 of 8,995 | ● Standard (Inherited.) |
+| M12 Evaluation | Seen and unseen GRID, no spread | Listener test (78) | 165 of 8,995 | ● Standard (EER on training network; Lip2Wav omitted.) |
+| M13 Hardware & limits | Offline research system | Offline | 6,721 of 8,995 | ● Standard (Unchanged.) |
 
 </details>
 
@@ -84,7 +84,7 @@ Table I omits Lip2Wav, below B-spk's 17.8% WER though scored by a cloud ASR, not
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | GRID; Table II split unstated | Public corpus (slot-filled 239) | – | not reported |
-| M12 Evaluation | Seen and unseen GRID, one run | Listener test (78) (pattern match 165) | 28.5% WER, LRS3 [[6]](#ref-6) | standard |
+| M12 Evaluation | Seen and unseen GRID, no spread | Listener test (78) (pattern match 165) | 28.5% WER, LRS3 [[6]](#ref-6) | standard |
 | M13 Device and cost | Offline research system | Offline (slot-filled 6,721) | – | standard |
 
 ## Where the claims outrun the evidence
@@ -149,7 +149,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master (M02) is new for lip reading but shown on one LRS2 run; confidence curriculum (M03) adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
 - [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention (M06), sync and GAN losses (M02) and evaluation (M12) are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
 - [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training (M02, M03) is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
-- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is one run, and GRID gains are small.
+- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is a lone run, and GRID gains are small.
 - [Towards Practical Lipreading with Distilled and Efficient Models](../towards-practical-lipreading-with-distilled-and-efficient-models/) (2021). Self-distillation (M02) is ahead for lip reading on two datasets but lacks seeds and an epoch-matched teacher; the efficient network (M06) and FLOPs-only cost budget (M13) are standard.
 
 ---

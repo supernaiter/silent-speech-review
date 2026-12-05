@@ -4,7 +4,7 @@ Themos Stafylakis, Georgios Tzimiropoulos. Proc. Interspeech 2017, 2017. [doi:10
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the processing chain (M06), one 3D convolution layer, a per-frame ResNet-34 and a two-layer Bi-LSTM, and the training recipe (M03), three stages with the word loss at every time step. Both are standard: the LRW benchmark [[2]](#ref-2) is [concurrent] and the ledger holds 0 prior LRW studies (Appendix), so nothing can be behind, and every ablation is one run on one test set, so nothing qualifies as ahead. The design is now the field's default: 106 of 156 LRW / LRW-1000 ledger keys name 3D convolution and a ResNet together, and 115 a recurrent back end (pattern match, Appendix). The main overreach is the Abstract's 6.8-point state-of-the-art margin: the comparator [[3]](#ref-3) [concurrent] was pretrained on extra BBC sentence data, which §2 concedes and the Abstract omits, and §5.1 gives it as 74.2% where §2 and §6 give 76.2%. Today 83.0% sits 10.2 points below SyncVSR [[4]](#ref-4) [later] without word boundaries (inference).
+The paper [[1]](#ref-1) changes the processing chain (M06), one 3D convolution layer, a per-frame ResNet-34 and a two-layer Bi-LSTM, and the training recipe (M03), three stages with the word loss at every time step. Both are standard: the LRW benchmark [[2]](#ref-2) is [concurrent] and the ledger holds 0 prior LRW studies (Appendix), so nothing can be behind, and every ablation is a lone run on one test set, so nothing qualifies as ahead. The design is now the field's default: 106 of 156 LRW / LRW-1000 ledger keys name 3D convolution and a ResNet together, and 115 a recurrent back end (pattern match, Appendix). The main overreach is the Abstract's 6.8-point state-of-the-art margin: the comparator [[3]](#ref-3) [concurrent] was pretrained on extra BBC sentence data, which §2 concedes and the Abstract omits, and §5.1 gives it as 74.2% where §2 and §6 give 76.2%. Today 83.0% sits 10.2 points below SyncVSR [[4]](#ref-4) [later] without word boundaries (inference).
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes the processing chain (M06), one 3D convolution l
 
 **State of the art:** at the time, WAS [[3]](#ref-3) [concurrent], 23.8% word error on LRW (76.2% accuracy) after pretraining on BBC sentences, 6.8 points below the paper's 83.0%. Today SyncVSR [[4]](#ref-4) [later] (2024), 93.2% without word boundaries, mean of three seeds on LRW video only, 10.2 points above (inference); the 2022 recipe [[5]](#ref-5) [later] keeps the 3D convolution plus ResNet encoder.
 
-The parts predate the combination: a prior GRID lipreader chained a feed-forward layer and two LSTM layers on raw mouth images [[6]](#ref-6), and LipNet [[7]](#ref-7) [concurrent] put spatiotemporal convolutions before a bidirectional GRU. The paper adds the ResNet and a 500-word broadcast test. Its 2D-to-3D step (69.6% to 74.6%, +5.0 points, Table 2) runs against the benchmark paper, where whole-network 3D ConvNets trail 2D ones by about 14 points [[2]](#ref-2) [concurrent]; here the 3D layer is one layer in front of a 2D trunk (inference). The ResNet beats a parameter-matched DNN by 4.9 points and the Bi-LSTM beats temporal convolution by 3.8 points (78.4% vs 74.6%, Table 3), but N4 and N5 keep N2's front end frozen (§5.2), so the back-end gain is conditional on it. Verdict: standard; each step is one run with no dispersion.
+The parts predate the combination: a prior GRID lipreader chained a feed-forward layer and two LSTM layers on raw mouth images [[6]](#ref-6), and LipNet [[7]](#ref-7) [concurrent] put spatiotemporal convolutions before a bidirectional GRU. The paper adds the ResNet and a 500-word broadcast test. Its 2D-to-3D step (69.6% to 74.6%, +5.0 points, Table 2) runs against the benchmark paper, where whole-network 3D ConvNets trail 2D ones by about 14 points [[2]](#ref-2) [concurrent]; here the 3D layer is one layer in front of a 2D trunk (inference). The ResNet beats a parameter-matched DNN by 4.9 points and the Bi-LSTM beats temporal convolution by 3.8 points (78.4% vs 74.6%, Table 3), but N4 and N5 keep N2's front end frozen (§5.2), so the back-end gain is conditional on it. Verdict: standard; each step is a lone run with no dispersion.
 
 ### M03 Training: three-stage recipe and per-time-step word loss
 
@@ -26,7 +26,7 @@ The paper leaves out temporal augmentation, although the [concurrent] benchmark 
 
 ### M12 Evaluation: LRW top-1 accuracy
 
-**Usual approach:** top-1 accuracy on the 25,000-clip LRW test set; 90 of 155 LRW keys name a ResNet-18 front end with a temporal model (pattern match). The paper reports one run.
+**Usual approach:** top-1 accuracy on the 25,000-clip LRW test set; 90 of 155 LRW keys name a ResNet-18 front end with a temporal model (pattern match). The paper reports a lone run.
 
 **State of the art:** SyncVSR [[4]](#ref-4) [later] (2024), 93.2% without and 95.0% with word boundaries, each a mean of three seeds.
 
@@ -36,25 +36,25 @@ LRW splits by broadcast date, not speaker [[2]](#ref-2), so the missing speaker 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRW broadcast speech video | Inherited LRW lineage | – | standard |
-| M02 Training-only supervision | Word-class labels only | Inherited LRW lineage | – | standard |
+| M01 Training-time action | LRW broadcast speech video | LRW lineage | – | standard |
+| M02 Training-only supervision | Word-class labels only | LRW lineage | – | standard |
 | M03 Training and adaptation | Three stages; per-step word loss; crop and flip | Word-boundary indicators, LRW n=156 (pattern match 40) | [[5]](#ref-5) (2022): 92.8% LRW (WB) | standard |
-| M04 Use-time action | Overt speech, audio unused | Inherited LRW lineage | – | standard |
-| M05 Sensors | Grayscale 112x112 mouth crop | Inherited LRW lineage | – | standard |
+| M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
+| M05 Sensors | Grayscale 112x112 mouth crop | LRW lineage | – | standard |
 | M06 Processing and decoding | 3D conv + ResNet-34 + two-layer Bi-LSTM | 3D conv + ResNet front end, LRW n=156 (pattern match 106) | [[4]](#ref-4) (2024): 93.2% LRW | standard |
-| M07 Lexicon and LM | None (500-class softmax) | Inherited LRW lineage | – | standard |
-| M08 Output | One word class per clip | Inherited LRW lineage | – | standard |
+| M07 Lexicon and LM | None (500-class softmax) | LRW lineage | – | standard |
+| M08 Output | One word class per clip | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
-| M11 Reference construction | LRW labels, date-based splits | Inherited LRW lineage | – | standard |
-| M12 Evaluation | LRW top-1, one run | ResNet-18 front end, LRW n=155 (pattern match 90) | [[4]](#ref-4) (2024): 93.2% LRW (no WB) | standard |
+| M11 Reference construction | LRW labels, date-based splits | LRW lineage | – | standard |
+| M12 Evaluation | LRW top-1, no spread | ResNet-18 front end, LRW n=155 (pattern match 90) | [[4]](#ref-4) (2024): 93.2% LRW (no WB) | standard |
 | M13 Device and cost | One 12 GB GPU | Not compared | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The comparator is 74.2% in §5.1 but 76.2% in §2 and §6 (arXiv v4 gives 76.2% in §5.1). WAS reached 23.8% word error after sentence pretraining and one epoch of LRW fine-tuning [[3]](#ref-3); §2 concedes the extra training resources, the Abstract does not.
 - The per-time-step loss gain (about 3 points) has no table or run count (§4.4).
-- Concatenation over addition (83.0% vs 81.5%, Table 4) is a 1.5-point single-run difference (inference).
+- Concatenation over addition (83.0% vs 81.5%, Table 4) is a 1.5-point unrepeated difference (inference).
 
 ## What the field needs next
 

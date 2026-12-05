@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt broadcast/YouTube speech video | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Overt broadcast/YouTube speech video | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | 2,630 h ASR-transcribed AVSpeech/VoxCeleb2 | Text transcripts | 45 of 8,995 | ● Standard (ASR transcripts as labels predate it (Afouras 2020, Ma 2022).) |
 | M03 Train / calibrate | LRW init; no run count or seeds | Training records | 1,526 of 8,995 | ● Standard (No run count, seeds or spread.) |
-| M04 Use-time act | Overt speech; A, V or AV at test | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Mouth ROI video and raw audio | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
-| M06 Decoding | ResNet-18+Conformer, MLP fusion, CTC/attention | Encoder-decoder | 7,345 of 8,995 | ● Standard (Inherited (Ma et al. 2021 lineage).) |
-| M07 Runtime aids | LM for VSR only | LM or lexicon | 119 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | English text, 5,000 subwords | Text | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech; A, V or AV at test | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Mouth ROI video and raw audio | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
+| M06 Decoding | ResNet-18+Conformer, MLP fusion, CTC/attention | Encoder-decoder | 7,345 of 8,995 | ● Standard (Unchanged (Ma et al. 2021 lineage).) |
+| M07 Runtime aids | LM for VSR only | LM or lexicon | 119 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | English text, 5,000 subwords | Text | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Original LRS2/LRS3 splits | Corpus transcripts | 234 of 8,995 | ● Standard (Speaker overlap with added data not stated.) |
@@ -139,7 +139,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech (M06) and modality dropout (M03) are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 - [Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning](../improving-the-gap-in-visual-speech-recognition-between-normal-and-silent-speech-based-on-metric-learning/) (2023). Joint normal-silent training does most of the gap closing; the viseme KL terms add 0.93 WER points with no run count reported, so the metric-learning gain is not established.
-- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, single runs.
+- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, no spread.
 - [Jointly Learning Visual and Auditory Speech Representations from Raw Data](../jointly-learning-visual-and-auditory-speech-representations-from-raw-data/) (2023). RAVEn's asymmetric momentum-teacher objective (M03) ties AV-HuBERT at Large with 30 h (32.5%); its lead comes with self-training (M02), whose pseudo-label decoding is not stated.
 
 ---

@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Whispered or dysphonic speech | Reading tasks | 4,015 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Whispered or dysphonic speech | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | No pairs; real and LPC-synthetic whisper | DTW pairs (39) | 60 of 8,995 | ▲ Ahead (Earliest pair-free converter in the population; deciding priors all pair.) |
 | M03 Train / calibrate | 26 h decoder training time per target voice | Per-pair training | 1,608 of 8,995 | ● Standard (Zero-shot for the input speaker only.) |
-| M04 Use-time act | Whisper or hoarse voice | Overt speech | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Air microphones | Air or body mic | 8,898 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Whisper or hoarse voice | Overt speech | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Air microphones | Air or body mic | 8,898 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | 100 SSL units, FastSpeech2-style decoder | Spectral mapping (50) | 60 of 8,995 | ● Standard (Departs from spectral mapping; never compared with a conversion baseline.) |
-| M07 Runtime aids | None; cloud ASR downstream | None | 120 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | One target voice | Fixed voice | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | None; cloud ASR downstream | None | 120 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | One target voice | Fixed voice | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Utterance playback | Rarely reported | 82 of 8,995 | ✕ Not reported (Push-to-talk playback described (§4); its use is never evaluated.) |
 | M10 Correction | None | Absent | 82 of 8,995 | – Not applicable (No correction loop.) |
-| M11 Eval reference | Corpus transcripts | Paired references | 239 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Corpus transcripts | Paired references | 239 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | One-sentence ratings; unstated ASR split | Listener ratings (26) | 60 of 8,995 | ✕ Not reported (Split, utterance count and ASR setup missing.) |
 | M13 Hardware & limits | 1/20 GPU, 1/10 CPU of duration | Offline | 6,721 of 8,995 | ✕ Not reported (No latency measured.) |
 

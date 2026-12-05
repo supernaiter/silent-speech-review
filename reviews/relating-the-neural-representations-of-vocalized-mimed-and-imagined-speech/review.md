@@ -81,7 +81,7 @@ Ledger at wiki commit 730b0b4: 7,388 unique studies.
 
 **M12, null-model-construction-neural-decoding** (published topic table, reused). Inclusion rule: neural decoding studies that test against an empirical null built by shuffling or permuting labels, trials, time or channels; theoretical chance only is excluded. Ledger counts: M12 slot filled in 6,960 unique studies; 132 pattern match (unique studies). Usual design: label or trial permutation, 45 (pattern match). Read in full: [[2]](#ref-2) (prior), [[6]](#ref-6) (state of the art).
 
-**Inherited slots (M01-M03, M05-M11, M13).** Table counts are slot-filled ledger values at the same commit.
+**Unchanged slots (M01-M03, M05-M11, M13).** Table counts are slot-filled ledger values at the same commit.
 
 ## References
 

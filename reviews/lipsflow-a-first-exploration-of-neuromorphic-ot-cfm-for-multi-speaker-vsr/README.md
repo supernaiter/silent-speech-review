@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Freeze then fine-tune, augmentation | Corpus training | 3,882 of 8,995 | ● Standard (Inherited; one run, no seeds (Sec. 5.1).) |
+| M01 Training-time act | Freeze then fine-tune, augmentation | Corpus training | 3,882 of 8,995 | ● Standard (Unchanged; no spread, no seeds (Sec. 5.1).) |
 | M02 Teacher signal | Transcripts; audio only for AVA labels | Paired supervision | 31 of 8,995 | ● Standard (No acoustic input at test.) |
 | M03 Train / calibrate | Pooled speakers; no selection rule | Corpus training | 1,526 of 8,995 | ✕ Not reported (Selection data not stated.) |
 | M04 Use-time act | Voiced speech on video | Overt speech | 5,595 of 8,995 | ● Standard (Scenes cut into single-speaker clips by tracking (Abstract).) |
 | M05 Sensing | DVS-Lip events; RGB-converted events (AVA) | DVS-Lip camera events (7) | 11 of 8,995 | ● Standard (AVA robustness rests on converted, not sensed, events.) |
-| M06 Decoding | OT-CFM, 2 ODE steps | Hybrid CTC/attention (131) | 740 of 8,995 | ● Standard (Gain over the diffusion variant is 0.2 WER points, one run, no seeds.) |
+| M06 Decoding | OT-CFM, 2 ODE steps | Hybrid CTC/attention (131) | 740 of 8,995 | ● Standard (Gain over the diffusion variant is 0.2 WER points, no spread, no seeds.) |
 | M07 Runtime aids | BERT tying, Sentence-BERT loss | LM in decoding | 119 of 8,995 | ● Standard (Homophene claim not measured.) |
-| M08 Output | Text | Text output | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Text | Text output | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline benchmark study.) |
 | M10 Correction | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline benchmark study.) |
 | M11 Eval reference | Corpus labels; vocabulary not stated | Corpus labels | 234 of 8,995 | ✕ Not reported (AVA subset construction not given.) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: event-stream input (M05, standard: DVS-Lip already supplies camera events) and a two-step OT-CFM text decoder (M06, standard: 0.2 WER points over its own diffusion variant, one run). Its evaluation (M12) is behind the field: DVS-Lip is a 100-word isolated-word set with one speaker per clip, scored by word accuracy on a speaker-disjoint split [[2]](#ref-2); the paper cites that protocol (Sec. 5.1) but calls the set multi-speaker and reports WER and VER with no split details, seeds or intervals. The baseline tables do not hold together: Table 2 sets AVA "Clean" equal to the Table 1 DVS-Lip results for six methods, MSTP is listed 2.6 WER points worse than its published accuracy implies (inference), and the SynthVSR row carries the timing of the authors' own 50-step diffusion decoder, so the headline speed claim compares the paper with its own ablation. The low-light claim rests on events converted from the same RGB frames and shows no event-sensor advantage.
+The paper [[1]](#ref-1) changes two components: event-stream input (M05, standard: DVS-Lip already supplies camera events) and a two-step OT-CFM text decoder (M06, standard: 0.2 WER points over its own diffusion variant, no spread). Its evaluation (M12) is behind the field: DVS-Lip is a 100-word isolated-word set with one speaker per clip, scored by word accuracy on a speaker-disjoint split [[2]](#ref-2); the paper cites that protocol (Sec. 5.1) but calls the set multi-speaker and reports WER and VER with no split details, seeds or intervals. The baseline tables do not hold together: Table 2 sets AVA "Clean" equal to the Table 1 DVS-Lip results for six methods, MSTP is listed 2.6 WER points worse than its published accuracy implies (inference), and the SynthVSR row carries the timing of the authors' own 50-step diffusion decoder, so the headline speed claim compares the paper with its own ablation. The low-light claim rests on events converted from the same RGB frames and shows no event-sensor advantage.
 
 ## Against the field, component by component
 
@@ -53,7 +53,7 @@ The low-light result (Table 2: +0.6 WER, 2.7% relative, against +23.7, 83% relat
 
 **State of the art:** among generative text decoders, DLLM-VSR [concurrent] (masked denoising) reaches 19.4% visual-only WER on LRS3 (2026); the paper has no LRS3 result.
 
-OT-CFM at two steps gives 22.3 WER against 22.5 for 50-step diffusion and 24.5 for the autoregressive decoder (Tables 3–4): 0.2 and 2.2 points, 0.9% and 9.0% relative (inference). Each is one run with no seeds or intervals (Sec. 5.1), so the 0.2-point gap is not shown to exceed run-to-run variation; the speed gain holds inside the paper. Verdict: standard.
+OT-CFM at two steps gives 22.3 WER against 22.5 for 50-step diffusion and 24.5 for the autoregressive decoder (Tables 3–4): 0.2 and 2.2 points, 0.9% and 9.0% relative (inference). Each is a lone run with no seeds or intervals (Sec. 5.1), so the 0.2-point gap is not shown to exceed run-to-run variation; the speed gain holds inside the paper. Verdict: standard.
 
 ### M12 Evaluation: DVS-Lip protocol
 

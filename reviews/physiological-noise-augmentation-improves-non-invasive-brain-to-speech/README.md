@@ -21,8 +21,8 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M02 Teacher signal | Digit labels only | Class labels | 31 of 8,995 | ● Standard (No auxiliary target.) |
 | M03 Train / calibrate | ICA artifact components remixed from donor trials | Masking or channel dropout (12) | 45 of 8,995 | ● Standard (Reference-artifact mixing is prior [@sato2024scaling]; edge over generic augmentation small.) |
 | M04 Use-time act | 10 imaginings averaged per decision | Single-trial decoding (9) | 68 of 8,995 | ▼ Behind (No PNA gain at single trial (Table 1).) |
-| M05 Sensing | Whole-head MEG with EOG and ECG references | Per-study sensor | 8,898 of 8,995 | ● Standard (Inherited from MegNIST.) |
-| M06 Decoding | MLP and EEGNet classifiers | Raw time-series CNN | 8,925 of 8,995 | ● Standard (Inherited.) |
+| M05 Sensing | Whole-head MEG with EOG and ECG references | Per-study sensor | 8,898 of 8,995 | ● Standard (Taken from MegNIST.) |
+| M06 Decoding | MLP and EEGNet classifiers | Raw time-series CNN | 8,925 of 8,995 | ● Standard (Unchanged.) |
 | M07 Runtime aids | None (ten-digit closed set) | Not recorded | 120 of 8,995 | – Not applicable (Closed-set classification.) |
 | M08 Output | Digit class probabilities | Class label | 3,760 of 8,995 | ● Standard (Not speech output.) |
 | M09 Confirmation | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline study.) |

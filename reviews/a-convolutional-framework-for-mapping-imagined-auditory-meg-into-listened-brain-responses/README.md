@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Listen and imagine four memorized stimuli | Cued task | 4,015 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Listen and imagine four memorized stimuli | Cued task | 4,015 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Listened MEG of the same stimulus | Paired-condition target | 31 of 8,995 | ✕ Not reported (Which listened repeat is each imagined trial's target is unstated (Sec. V-A).) |
 | M03 Train / calibrate | Pooled backbone + per-subject 1x1 calibration | Per-subject model (90) | 379 of 8,995 | ● Standard (Subject layer of [@defossez2023decoding]; calibration size unstated.) |
-| M04 Use-time act | Silent imagery with visual metronome | Imagined production | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | KIT MEG, 157 gradiometers | Per-study sensor | 8,898 of 8,995 | ● Standard (Inherited; 155 channels in CNN, removal count unstated.) |
+| M04 Use-time act | Silent imagery with visual metronome | Imagined production | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | KIT MEG, 157 gradiometers | Per-study sensor | 8,898 of 8,995 | ● Standard (Unchanged; 155 channels in CNN, removal count unstated.) |
 | M06 Decoding | CNN mapping imagined to listened MEG | Cross-condition transfer (8) | 112 of 8,995 | ▲ Ahead (No prior mapping (Appendix).) |
 | M07 Runtime aids | None | No language model | 120 of 8,995 | – Not applicable (Neural output.) |
-| M08 Output | Estimated listened MEG | Text, audio or label | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Estimated listened MEG | Text, audio or label | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | MEG, 11 musicians, 4 stimuli | Speech imagery (83) | 112 of 8,995 | ● Standard (Music 9, MEG 26 (pattern match).) |

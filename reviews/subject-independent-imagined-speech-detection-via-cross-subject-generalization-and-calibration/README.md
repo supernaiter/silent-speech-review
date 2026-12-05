@@ -17,12 +17,12 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Imagined speech and idle trials, 6 subjects | Recorded task trials | 3,882 of 8,995 | ● Standard (Inherited dataset [18].) |
-| M02 Teacher signal | Binary idle/speech window labels | Class labels | 31 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Imagined speech and idle trials, 6 subjects | Recorded task trials | 3,882 of 8,995 | ● Standard (Unchanged dataset [18].) |
+| M02 Teacher signal | Binary idle/speech window labels | Class labels | 31 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Subject-cyclic schedule; 2-epoch fine-tune on 5–15% target samples | Held-out-subject testing; target fine-tuning | 61 of 8,995 | ● Standard (Cycling unsupported by one config pair; calibration predates it.) |
-| M04 Use-time act | Imagined speech | Imagined or overt speech | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Imagined speech | Imagined or overt speech | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Scalp EEG, CAR, 0.5–125 Hz | Scalp EEG | 7,329 of 8,995 | ● Standard (Channel count not stated.) |
-| M06 Decoding | MRF-EEGNet (CNN + LSTM) | CNN classifier | 7,345 of 8,995 | ● Standard (Inherited unchanged [18].) |
+| M06 Decoding | MRF-EEGNet (CNN + LSTM) | CNN classifier | 7,345 of 8,995 | ● Standard (Unchanged unchanged [18].) |
 | M07 Runtime aids | None | None | 119 of 8,995 | – Not applicable (No text output.) |
 | M08 Output | Speech/idle state per 500-ms window | Class label | 3,268 of 8,995 | ● Standard (EEG speech-state detection predates it.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |

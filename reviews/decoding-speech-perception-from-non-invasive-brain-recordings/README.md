@@ -17,7 +17,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Passive listening | Listening datasets | 4,015 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Passive listening | Listening datasets | 4,015 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | wav2vec 2.0 features | Audio-encoder targets (lip reading) | 104 of 8,995 | ● Standard (Small gain on Brennan EEG.) |
 | M03 Train / calibrate | Pooled, subject layer | Per-subject models (90) | 370 of 8,995 | ▲ Ahead (No new-user test.) |
 | M04 Use-time act | Perception only | Production | 6,538 of 8,995 | ● Standard (Conceded.) |

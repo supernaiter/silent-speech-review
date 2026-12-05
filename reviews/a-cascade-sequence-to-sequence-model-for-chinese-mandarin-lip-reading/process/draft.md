@@ -4,7 +4,7 @@ Zhao, Y., Xu, R., Song, M. · ACM Multimedia Asia (MMAsia '19) · 2019 · [doi:1
 
 ## Verdict
 
-CSSMCM [[1]](#ref-1) changes the intermediate representation (M06), adding an explicit tone stage between pinyin syllables and characters, and the evaluation reference (M11), the CMLR corpus labelled by an ASR system. The tone stage has no precedent among the 2 prior Mandarin lip-reading decoders (Appendix), but it is standard by our rules: its support is one 1.59-point CER margin over the authors' re-implementation of LipCH-Net [[2]](#ref-2), from one run on one random split (Table 3). The strongest confound is that split: all 11 hosts appear in training and test, and on unseen hosts CSSMCM rises to 50.08% CER [[3]](#ref-3). CMLR's labels are unchecked ASR output (§3). The abstract's state-of-the-art claim rests on re-implemented baselines, and the same group's [concurrent] LIBS reaches 31.27% on CMLR without a tone stage [[4]](#ref-4).
+CSSMCM [[1]](#ref-1) changes the intermediate representation (M06), adding an explicit tone stage between pinyin syllables and characters, and the evaluation reference (M11), the CMLR corpus labelled by an ASR system. The tone stage has no precedent among the 2 prior Mandarin lip-reading decoders (Appendix), but it is standard by our rules: its support is one 1.59-point CER margin over the authors' re-implementation of LipCH-Net [[2]](#ref-2), from a lone run on one random split (Table 3). The strongest confound is that split: all 11 hosts appear in training and test, and on unseen hosts CSSMCM rises to 50.08% CER [[3]](#ref-3). CMLR's labels are unchecked ASR output (§3). The abstract's state-of-the-art claim rests on re-implemented baselines, and the same group's [concurrent] LIBS reaches 31.27% on CMLR without a tone stage [[4]](#ref-4).
 
 ## Against the field, component by component
 
@@ -24,7 +24,7 @@ LipCH-Net names intonation marks only within pinyin; the visual tone correlates 
 
 The 102,076-sentence corpus (Table 2) is the paper's lasting contribution, but without a transcript-error rate every CER since, including 7.89%, has an unknown label-noise floor. Verdict: standard; with one prior corpus the behind rule (3 studies) is not met.
 
-### M12 Evaluation: shared hosts, one run, re-implemented baselines
+### M12 Evaluation: shared hosts, no spread, re-implemented baselines
 
 **Usual approach:** LipCH-Net also splits 7:1:2 with every speaker in each partition [[2]](#ref-2); 0 of the 2 prior studies report run-to-run variability (pattern match, Appendix). CSSMCM follows this and does not name the partition behind Table 3.
 
@@ -47,12 +47,12 @@ LipFormer's re-run puts CSSMCM at 32.48% on overlapping and 50.08% on unseen hos
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | iFLYTEK ASR transcripts, unchecked | Checked broadcast manuscripts (pattern match 1) | CMLR references reused unchanged by [[7]](#ref-7) (2022) | standard |
-| M12 Evaluation | Random 7:1:2, hosts shared, one run | No run-to-run variability (pattern match 2) | [[3]](#ref-3) (2023): unseen-speaker CMLR CER 43.18% | standard |
+| M12 Evaluation | Random 7:1:2, hosts shared, no spread | No run-to-run variability (pattern match 2) | [[3]](#ref-3) (2023): unseen-speaker CMLR CER 43.18% | standard |
 | M13 Device and cost | No runtime or size report | Not reported | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- "Surpasses the performance of state-of-the-art lip reading frameworks" (Abstract) rests on one run per model against WAS without audio and a LipCH-Net whose CTC loss the authors replaced (§4.2); Ma et al. list that re-implementation's 34.0 as LipCH-Net [[7]](#ref-7).
+- "Surpasses the performance of state-of-the-art lip reading frameworks" (Abstract) rests on a lone run per model against WAS without audio and a LipCH-Net whose CTC loss the authors replaced (§4.2); Ma et al. list that re-implementation's 34.0 as LipCH-Net [[7]](#ref-7).
 - The claim that Table 3 "verifies the conjecture" on head motion and tone (§4.3) rests on a 0.85-point tone-error difference (inference) between two sub-networks; the paragraph also says VP2T predicts "the pinyin sequence".
 - Table 3 does not say whether the sub-network rows (VPT2C 3.90%) take reference inputs, and the overall PER, 36.22%, exceeds the 27.96% of the V2P row it starts from.
 - Tone attention "serves as the language model" (§4.4) is read off one attention map.

@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Benchmark task recordings | Recorded task protocol | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Benchmark task recordings | Recorded task protocol | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Band-stop and task SSL losses in fine-tuning | Task-label loss only | 37 of 8,995 | ● Standard (Not isolated (Fig. 3).) |
 | M03 Train / calibrate | SSL test-time step per sample, or Tent | Pseudo-label self-training | 11 of 8,995 | ● Standard (Tent at least as good.) |
-| M04 Use-time act | Offline benchmark trials | Overt or silent production | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Existing scalp EEG | Scalp EEG | 7,329 of 8,995 | ● Standard (Inherited.) |
-| M06 Decoding | CBraMod, LaBraM-Base, linear/MLP head | Model per task | 7,345 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Offline benchmark trials | Overt or silent production | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Existing scalp EEG | Scalp EEG | 7,329 of 8,995 | ● Standard (Unchanged.) |
+| M06 Decoding | CBraMod, LaBraM-Base, linear/MLP head | Model per task | 7,345 of 8,995 | ● Standard (Unchanged.) |
 | M07 Runtime aids | None | None | 119 of 8,995 | – Not applicable (Closed set.) |
-| M08 Output | Class labels | Class labels | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Class labels | Class labels | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | None | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | Offline | None | 82 of 8,995 | – Not applicable (Offline.) |
-| M11 Eval reference | Corpus labels and splits | Corpus labels | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Corpus labels and splits | Corpus labels | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Within-subject speech; 2-4 test subjects | Subject-independent terms | 10 of 8,995 | ● Standard (No external baseline.) |
 | M13 Hardware & limits | Not reported | Memory or FLOPs reported | 22 of 8,995 | ✕ Not reported (No TTT cost.) |
 

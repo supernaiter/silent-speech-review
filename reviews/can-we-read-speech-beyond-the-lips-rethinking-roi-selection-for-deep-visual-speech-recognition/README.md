@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRW, LRW-1000, GRID video | Recorded speech video |  | ● Standard (Inherited; no new recording.) |
-| M02 Teacher signal | Word labels, GRID transcripts | Text labels only |  | ● Standard (Inherited.) |
+| M01 Training-time act | LRW, LRW-1000, GRID video | Recorded speech video |  | ● Standard (Unchanged; no new recording.) |
+| M02 Teacher signal | Word labels, GRID transcripts | Text labels only |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Face Cutout | No input masking, of 172 prior | 172 of 172 | ▲ Ahead (LRW-1000 from LRW; no mouth+Cutout.) |
-| M04 Use-time act | Voiced speech, video only | Voiced speech video |  | ● Standard (Inherited.) |
+| M04 Use-time act | Voiced speech, video only | Voiced speech video |  | ● Standard (Unchanged.) |
 | M05 Sensing | Aligned face; upper face, cheeks | Mouth or lip RoI (mentions), of 172 prior | 133 of 172 | ● Standard (Face vs mouth tested before.) |
-| M06 Decoding | 3D-ResNet18 + Bi-GRU; LipNet | 3D conv + ResNet trunk |  | ● Standard (Inherited.) |
-| M07 Runtime aids | GRID: character 5-gram LM | LipNet decoding |  | ● Standard (Inherited; beam and LM weights not given.) |
-| M08 Output | Word class; GRID sentence | Word class or text |  | ● Standard (Inherited.) |
+| M06 Decoding | 3D-ResNet18 + Bi-GRU; LipNet | 3D conv + ResNet trunk |  | ● Standard (Unchanged.) |
+| M07 Runtime aids | GRID: character 5-gram LM | LipNet decoding |  | ● Standard (Unchanged; beam and LM weights not given.) |
+| M08 Output | Word class; GRID sentence | Word class or text |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline |  | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline |  | – Not applicable (Offline study.) |
 | M11 Eval reference | Dataset labels, official splits | Corpus labels |  | ● Standard (Chance level not stated.) |
-| M12 Evaluation | Single runs | No run spread, of 26 prior | 26 of 26 | ● Standard (GRID claim uses an LM.) |
+| M12 Evaluation | No spread | No run spread, of 26 prior | 26 of 26 | ● Standard (GRID claim uses an LM.) |
 | M13 Hardware & limits | 2-3 GPUs, offline | Offline benchmark |  | – Not applicable (No device evaluation claimed.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the input region (M05) and the training augmentation (M03). Face Cutout is ahead: none of 172 prior decoders masks input patches (Appendix), and it helps on LRW and GRID, plus LRW-1000, initialised from LRW. The face RoI is standard: full-face and mouth features had been compared in lip reading before, with the mouth winning [[2]](#ref-2), [[3]](#ref-3), and the paper's reversal holds on LRW-1000 and GRID but not on LRW when aligned (one run). The strongest confound is that Cutout is applied only to faces (Tables I–III), so the headline gains (LRW 85.02% against 83.30%, LRW-1000 45.24% against 38.64%) are not tied to extraoral cues. The GRID state-of-the-art claim fails as worded: 2.9% WER uses a 5-gram character LM, while the uncompared LCANet reports 2.9% (3.0% in its abstract) with no LM stated [[4]](#ref-4).
+The paper [[1]](#ref-1) changes the input region (M05) and the training augmentation (M03). Face Cutout is ahead: none of 172 prior decoders masks input patches (Appendix), and it helps on LRW and GRID, plus LRW-1000, initialised from LRW. The face RoI is standard: full-face and mouth features had been compared in lip reading before, with the mouth winning [[2]](#ref-2), [[3]](#ref-3), and the paper's reversal holds on LRW-1000 and GRID but not on LRW when aligned (no spread). The strongest confound is that Cutout is applied only to faces (Tables I–III), so the headline gains (LRW 85.02% against 83.30%, LRW-1000 45.24% against 38.64%) are not tied to extraoral cues. The GRID state-of-the-art claim fails as worded: 2.9% WER uses a 5-gram character LM, while the uncompared LCANet reports 2.9% (3.0% in its abstract) with no LM stated [[4]](#ref-4).
 
 ## Against the field, component by component
 
@@ -53,15 +53,15 @@ All three prior region-coverage comparisons (Appendix) favoured the mouth: full-
 
 **State of the art:** not kept. The best [later] LRW single model of an augmentation study (2022), without word boundaries or self-distillation, reaches 90.4% with crop, flip, mixup and time masking on a mouth RoI, listing the paper as the Cutout entry [[9]](#ref-9); the same group's [later] recipe (2020) returned to aligned lip crops without Cutout, 85.0% on LRW and 48.0% on LRW-1000 [[10]](#ref-10).
 
-On the aligned face, Cutout adds 1.92 points on LRW, 3.53 on LRW-1000 and 0.2 points WER on GRID with the LM (inference); the authors note a slight loss on the hardest pose subset (§IV-D). Verdict: ahead, a first use in lip reading, repeated on two independent datasets with one run each. The authors read it as curbing overfitting (Fig. 3); without mouth-plus-Cutout the extraoral mechanism is untested.
+On the aligned face, Cutout adds 1.92 points on LRW, 3.53 on LRW-1000 and 0.2 points WER on GRID with the LM (inference); the authors note a slight loss on the hardest pose subset (§IV-D). Verdict: ahead, a first use in lip reading, repeated on two independent datasets with a lone run each. The authors read it as curbing overfitting (Fig. 3); without mouth-plus-Cutout the extraoral mechanism is untested.
 
 ### M12 Evaluation: run repetition
 
-**Usual approach:** one LRW figure per system; none of 26 prior LRW decoders reports a spread over training runs (pattern match, hand-checked, Appendix), and the paper follows this.
+**Usual approach:** one LRW figure per system; none of 26 prior LRW decoders reports a spread over training runs (pattern match, checked, Appendix), and the paper follows this.
 
 **State of the art:** a 2024 model with audio-token targets from a pretrained vq-wav2vec averages three seeds on LRW, standard deviation 0.1 points [[11]](#ref-11).
 
-At a similar spread the single-run LRW face-versus-mouth differences (+0.16 and −0.2 points) would lie within about two seed standard deviations (inference). Verdict: standard.
+At a similar spread the unrepeated LRW face-versus-mouth differences (+0.16 and −0.2 points) would lie within about two seed standard deviations (inference). Verdict: standard.
 
 ## The 13 components
 
@@ -78,7 +78,7 @@ At a similar spread the single-run LRW face-versus-mouth differences (+0.16 and 
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Dataset labels, official splits | Corpus labels | – | standard |
-| M12 Evaluation | Single runs | No run spread, of 26 prior (pattern match 26) | [[11]](#ref-11) (2024): 3 seeds, ±0.1 | standard |
+| M12 Evaluation | No spread | No run spread, of 26 prior (pattern match 26) | [[11]](#ref-11) (2024): 3 seeds, ±0.1 | standard |
 | M13 Device and cost | 2-3 GPUs, offline | Offline benchmark | – | not applicable |
 
 ## Where the claims outrun the evidence
@@ -105,9 +105,9 @@ At a similar spread the single-run LRW face-versus-mouth differences (+0.16 and 
 
 Population (all topics): wiki studies whose ledger or title names lip reading, visual speech recognition or AVSR with camera input and a word, sentence, phoneme or command recognition task; dataset-resource and meta-analysis designs, surveys, book chapters, enhancement and separation, video-to-speech synthesis, talking-face generation, synchronisation, keyword-spotting-only, speaker embedding, human perception, neuroimaging and education studies removed; versions merged by ledger key and title, titles missing from the ledger filled from the source. 517 unique decoder studies besides the target: 172 prior (first public before 2019-09), 26 [concurrent] (2019-09 to 2020-09), 317 [later], 2 date unresolved.
 
-- M05 / visual-speech-roi-selection. Inclusion rule: decoders of the population classified by the facial region their own method feeds the front end (mouth or lip RoI, lower face with jaw and cheeks, whole face, isolated extraoral regions) and whether they compare regions; full-face tracking followed by a mouth crop counts as a mouth RoI; mentions and citations are not designs; video-to-speech is outside the population and named as a cross-task prior. Ledger counts: slot-filled 7,329 unique; ledger pattern match 1,108 unique; filtered population as above. Usual design: mouth or lip RoI named by 133 of 172 prior (pattern match, mention count; 23 of 26 [concurrent], 214 of 317 [later]). Whole face as decoder input: 2 of 172 prior, both AAM features (26 mentions read) [[2]](#ref-2), [[3]](#ref-3); lower-face RoI with jaw or cheeks: 4; isolated extraoral input: 0; region-coverage comparison: 3 [[2]](#ref-2), [[3]](#ref-3), [[7]](#ref-7). [concurrent]: no face-input design (3 mentions read). Whole-wiki full-text pattern: 49 further papers, read as snippets; prior same-design hits only in video-to-speech [[8]](#ref-8). Same-group prior: the LRW-1000 benchmark uses a mouth RoI [[14]](#ref-14). Cited by the target, outside the population: Chung and Zisserman, profile lip reading with a whole-face bounding box, and Shiraishi and Saitoh, optical-flow features in non-rectangular lower-face RoIs (target §II-A, references 10 and 24). Read in full: [[2]](#ref-2), [[3]](#ref-3), [[7]](#ref-7), [[8]](#ref-8), [[5]](#ref-5), [[6]](#ref-6), [[10]](#ref-10), [[11]](#ref-11). Known-item recall 1.0 (4 of 4).
-- M03 / spatial-occlusion-augmentation-lip-reading. Inclusion rule: the same population, classified by whether training masks or erases spatial patches of the input frames; spatial dropout, time masking, mixup and crop or flip do not count; citations of the target are not designs. Ledger counts: slot-filled 1,526 unique; ledger pattern match 1,108 unique. Usual design: no spatial occlusion of the input, 172 of 172 prior (pattern match, hand-checked; 1 hit read: spatial dropout); crop and flip named by 11 of 172 (mention count). Spatial occlusion of the input: 0 of 26 [concurrent] (3 hits read: two citations of the target, one spatial dropout), 21 [later] mentions. Whole-wiki full-text pattern: 5 further papers, none prior. Read in full: [[5]](#ref-5), [[7]](#ref-7), [[9]](#ref-9), [[10]](#ref-10), [[11]](#ref-11). Known-item recall 1.0 (2 of 2).
-- M12 / lrw-word-accuracy (published table reused, counts appended). Inclusion rule: visual-only LRW top-1 accuracy; appended here, the LRW decoders of the population dated against 2020-03. Ledger counts: slot-filled 6,960 unique; pattern match 155 unique (published). LRW decoders of the population: 26 prior, 14 [concurrent], 127 [later]. Spread over training runs: 0 of 26 prior and 0 of 14 [concurrent] after hand check (the two regex hits time inference); 10 of 127 [later] mentions. Significance test named: 2 of 26 prior. Read in full: [[4]](#ref-4), [[15]](#ref-15), [[14]](#ref-14), [[5]](#ref-5), [[12]](#ref-12), [[13]](#ref-13), [[11]](#ref-11). Known-item recall 0.75 (published).
+- M05 / visual-speech-roi-selection. Inclusion rule: decoders of the population classified by the facial region their own method feeds the front end (mouth or lip RoI, lower face with jaw and cheeks, whole face, isolated extraoral regions) and whether they compare regions; full-face tracking followed by a mouth crop counts as a mouth RoI; mentions and citations are not designs; video-to-speech is outside the population and named as a cross-task prior. Ledger counts: slot-filled 7,329 unique; ledger pattern match 1,108 unique; filtered population as above. Usual design: mouth or lip RoI named by 133 of 172 prior (pattern match, mention count; 23 of 26 [concurrent], 214 of 317 [later]). Whole face as decoder input: 2 of 172 prior, both AAM features (26 mentions read) [[2]](#ref-2), [[3]](#ref-3); lower-face RoI with jaw or cheeks: 4; isolated extraoral input: 0; region-coverage comparison: 3 [[2]](#ref-2), [[3]](#ref-3), [[7]](#ref-7). [concurrent]: no face-input design (3 mentions read). Whole-wiki full-text pattern: 49 further papers, read in context; prior same-design hits only in video-to-speech [[8]](#ref-8). Same-group prior: the LRW-1000 benchmark uses a mouth RoI [[14]](#ref-14). Cited by the target, outside the population: Chung and Zisserman, profile lip reading with a whole-face bounding box, and Shiraishi and Saitoh, optical-flow features in non-rectangular lower-face RoIs (target §II-A, references 10 and 24). Read in full: [[2]](#ref-2), [[3]](#ref-3), [[7]](#ref-7), [[8]](#ref-8), [[5]](#ref-5), [[6]](#ref-6), [[10]](#ref-10), [[11]](#ref-11). Known-item recall 1.0 (4 of 4).
+- M03 / spatial-occlusion-augmentation-lip-reading. Inclusion rule: the same population, classified by whether training masks or erases spatial patches of the input frames; spatial dropout, time masking, mixup and crop or flip do not count; citations of the target are not designs. Ledger counts: slot-filled 1,526 unique; ledger pattern match 1,108 unique. Usual design: no spatial occlusion of the input, 172 of 172 prior (pattern match, checked; 1 hit read: spatial dropout); crop and flip named by 11 of 172 (mention count). Spatial occlusion of the input: 0 of 26 [concurrent] (3 hits read: two citations of the target, one spatial dropout), 21 [later] mentions. Whole-wiki full-text pattern: 5 further papers, none prior. Read in full: [[5]](#ref-5), [[7]](#ref-7), [[9]](#ref-9), [[10]](#ref-10), [[11]](#ref-11). Known-item recall 1.0 (2 of 2).
+- M12 / lrw-word-accuracy (published table reused, counts appended). Inclusion rule: visual-only LRW top-1 accuracy; appended here, the LRW decoders of the population dated against 2020-03. Ledger counts: slot-filled 6,960 unique; pattern match 155 unique (published). LRW decoders of the population: 26 prior, 14 [concurrent], 127 [later]. Spread over training runs: 0 of 26 prior and 0 of 14 [concurrent] after checking (the two regex hits time inference); 10 of 127 [later] mentions. Significance test named: 2 of 26 prior. Read in full: [[4]](#ref-4), [[15]](#ref-15), [[14]](#ref-14), [[5]](#ref-5), [[12]](#ref-12), [[13]](#ref-13), [[11]](#ref-11). Known-item recall 0.75 (published).
 
 ## References
 

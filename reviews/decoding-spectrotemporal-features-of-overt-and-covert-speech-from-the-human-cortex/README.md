@@ -17,12 +17,12 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt and covert reading | Overt speech production |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Own overt audio features as targets | Paired audio targets |  | ● Standard (Inherited (Pasley lineage).) |
+| M01 Training-time act | Overt and covert reading | Overt speech production |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Own overt audio features as targets | Paired audio targets |  | ● Standard (Unchanged (Pasley lineage).) |
 | M03 Train / calibrate | Per-subject linear fit | Per-subject fitting |  | ● Standard (No seeds or split repeats.) |
 | M04 Use-time act | Overt-trained, covert test | EMG/ultrasound transfer, mouthed (prior) | 3 of 3 | ● Standard (No neural prior; neural covert decoders trained within condition.) |
-| M05 Sensing | Clinical ECoG, high gamma | Clinical ECoG |  | ● Standard (Inherited.) |
-| M06 Decoding | Lagged linear map | Linear decoder |  | ● Standard (Inherited (Pasley lineage).) |
+| M05 Sensing | Clinical ECoG, high gamma | Clinical ECoG |  | ● Standard (Unchanged.) |
+| M06 Decoding | Lagged linear map | Linear decoder |  | ● Standard (Unchanged (Pasley lineage).) |
 | M07 Runtime aids | None | None |  | – Not applicable (Feature reconstruction, no LM.) |
 | M08 Output | Spectrogram, modulation | Formant audio, real time (prior) | 1 of 1 | ● Standard (Richer features, no audio.) |
 | M09 Confirmation | Offline | Offline |  | – Not applicable (Offline study.) |

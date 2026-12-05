@@ -32,7 +32,7 @@ Channel shuffling with depthwise-separable 3D convolution was already in MobiVSR
 
 No hardware timing is added (§1-§5). Verdict: standard.
 
-### M12 Evaluation: single runs on LRW
+### M12 Evaluation: lone runs on LRW
 
 **Usual approach:** one value per system; 0 of 29 prior LRW decoders report a run spread (pattern match, Appendix).
 
@@ -44,18 +44,18 @@ Verdict: standard.
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRW, LRW-1000 broadcast video | Inherited LRW lineage | – | standard |
+| M01 Training-time action | LRW, LRW-1000 broadcast video | LRW lineage | – | standard |
 | M02 Training-only supervision | Self-distillation in generations; KD for small students | No distillation, prior n=156 (pattern match 154) | [[4]](#ref-4) (2022): 92.8% LRW (WB) | ahead |
-| M03 Training and adaptation | MS-TCN recipe, AdamW, mixup | Inherited [[11]](#ref-11) | – | standard |
-| M04 Use-time action | Overt speech, audio unused | Inherited LRW lineage | – | standard |
-| M05 Sensors | Grayscale 88x88 mouth crop | Inherited LRW lineage | – | standard |
+| M03 Training and adaptation | MS-TCN recipe, AdamW, mixup | Unchanged [[11]](#ref-11) | – | standard |
+| M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
+| M05 Sensors | Grayscale 88x88 mouth crop | LRW lineage | – | standard |
 | M06 Processing and decoding | ShuffleNet v2 + depthwise-separable TCN | Full-size front end, prior n=156 (pattern match 154) | [[9]](#ref-9) (2025): 88.1% LRW, 2.0 GFLOPs | standard |
-| M07 Lexicon and LM | None (closed softmax) | Inherited LRW lineage | – | standard |
-| M08 Output | One word class | Inherited LRW lineage | – | standard |
+| M07 Lexicon and LM | None (closed softmax) | LRW lineage | – | standard |
+| M08 Output | One word class | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
-| M11 Reference construction | LRW, LRW-1000 labels | Inherited LRW lineage | – | standard |
-| M12 Evaluation | LRW, LRW-1000 top-1; single runs | Single LRW value, prior n=29 (pattern match 29) | [[4]](#ref-4) (2022): 91.6% LRW (no WB) | standard |
+| M11 Reference construction | LRW, LRW-1000 labels | LRW lineage | – | standard |
+| M12 Evaluation | LRW, LRW-1000 top-1; no spread | Single LRW value, prior n=29 (pattern match 29) | [[4]](#ref-4) (2022): 91.6% LRW (no WB) | standard |
 | M13 Device and cost | FLOPs and parameters; no latency | No cost reported, prior n=156 (pattern match 153) | [[9]](#ref-9) (2025): FLOPs and parameters | standard |
 
 ## Where the claims outrun the evidence

@@ -18,13 +18,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Voiced read speech with EMG; silent data excluded | Prompted read sentences | 4,015 of 8,995 | ● Standard (Silent EMG excluded (§IV).) |
-| M02 Teacher signal | Real speech, MFCCs, phonemes as pseudo-labels for generated EMG | Paired audio targets | 31 of 8,995 | ● Standard (Inherited from the generator lineage.) |
+| M02 Teacher signal | Real speech, MFCCs, phonemes as pseudo-labels for generated EMG | Paired audio targets | 31 of 8,995 | ● Standard (Taken from the generator lineage.) |
 | M03 Train / calibrate | STE-GAN synthetic EMG, phoneme-loss filter, 1:1 real mix by utterance count | Speech-driven generator (8 of 13) | 13 of 8,995 | ● Standard (Real-test gain 6.1% relative (inference).) |
 | M04 Use-time act | Offline EMG-to-MFCC transduction | Offline decoding | 6,538 of 8,995 | ● Standard (Filtering is training-time only.) |
 | M05 Sensing | Eight-channel facial and neck sEMG | Facial sEMG array | 8,898 of 8,995 | ● Standard (Gaddy and Klein setup.) |
-| M06 Decoding | 3 conv blocks, 6 transformer layers, MFCC target | Gaddy-Klein transduction model | 8,925 of 8,995 | ● Standard (Inherited.) |
-| M07 Runtime aids | None in synthesis; DeepSpeech scorer only for evaluation | No language model | 120 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | Audio via frozen HiFi-GAN | Synthesized audio | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M06 Decoding | 3 conv blocks, 6 transformer layers, MFCC target | Gaddy-Klein transduction model | 8,925 of 8,995 | ● Standard (Unchanged.) |
+| M07 Runtime aids | None in synthesis; DeepSpeech scorer only for evaluation | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | Audio via frozen HiFi-GAN | Synthesized audio | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Libri-EMG: 8.3 h synthetic EMG, 1,532 source voices | Recorded EMG corpora | 239 of 8,995 | ● Standard (Synthetic corpus counted under M03; real EMG from one speaker.) |
@@ -131,7 +131,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Articulatory Feature Prediction from Surface EMG during Speech Production](../articulatory-feature-prediction-from-surface-emg-during-speech-production/) (2025). Articulatory route works on vocalized EMG but trails the mel baseline on WER; it exists for ECoG since 2019, and the electrode subset is never tested against equal-size alternatives.
 - [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/) (2025). Cross-attention EEG-EMG fusion is new among EEG-EMG decoders but rests on a five-fold ablation with no seed count; no EEG-only result, and the subject adversary adds 0.41 points.
 - [emg2speech: Synthesizing speech from electromyography using self-supervised speech models](../emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models/) (2025). Ports a 2023 ECoG recipe (text-to-speech HuBERT units, CTC) to EMG; phoneme guidance (M02) and covariance input (M06) are standard. Table 6 mixes listener and decoder scoring, so it ranks no route.
-- [From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach](../from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach/) (2025). GPT-2 correction of one ASR transcript is neither first nor near the field: LLM correction of silent-EMG hypotheses already reached 12.2% WER on this benchmark; here 30% on ~100 utterances, one run.
+- [From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach](../from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach/) (2025). GPT-2 correction of one ASR transcript is neither first nor near the field: LLM correction of silent-EMG hypotheses already reached 12.2% WER on this benchmark; here 30% on ~100 utterances, no spread.
 
 ---
 

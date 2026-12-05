@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued imagined speech, 400 trials | Recorded training action | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Cue class labels | Mostly not recorded | 31 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Cued imagined speech, 400 trials | Recorded training action | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Cue class labels | Mostly not recorded | 31 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per-subject fit, about 20 s | Per-subject calibration | 1,526 of 8,995 | ● Standard (Heuristic stop rule.) |
-| M04 Use-time act | Imagined speech | Recorded use-time action | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 64-channel scalp EEG, 500 Hz | Recorded sensor | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Imagined speech | Recorded use-time action | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 64-channel scalp EEG, 500 Hz | Recorded sensor | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | U-Net diffusion encoder, one pass | Diff-E lineage | 3 of 8,995 | ● Standard (14.11 M parameters; no ablation.) |
 | M07 Runtime aids | No language model | Mostly not recorded | 119 of 8,995 | ● Standard (Closed four-class set.) |
-| M08 Output | Ranked four-class label | Recorded output | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Ranked four-class label | Recorded output | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Confidence-scaled feedback | Mostly not recorded | 82 of 8,995 | ● Standard (No usability measure.) |
 | M10 Correction | Not described | Mostly not recorded | 82 of 8,995 | ✕ Not reported (Online use, no correction step.) |
-| M11 Eval reference | Cue-defined classes | Recorded reference | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Cue-defined classes | Recorded reference | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Top-1/top-2, 20 trials, no class counts | No chance term | 95 of 8,995 | ✕ Not reported (All row of Table I inconsistent.) |
 | M13 Hardware & limits | Online, clinic, Titan XP | Offline analysis | 112 of 8,995 | ● Standard (One participant, one session.) |
 
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes the decoder (M06) and runs it online with one pe
 
 **State of the art:** Diff-E (2023) reports 60.63% on 13 imagined-speech classes, 22 healthy participants, within-subject [[2]](#ref-2); the target's 65% top-1 (4 classes, one participant, 20 online trials) is not comparable.
 
-Skipping reverse sampling at test time is inherited: the lineage already classifies without it [[2]](#ref-2), [[4]](#ref-4), [[3]](#ref-3). Diff-E has about 300,000 plus 400,000 parameters [[2]](#ref-2); 14.11 M is about 20 times more (inference). Two of the three lineage studies ablated the diffusion model: Diff-E fell from 60.63% to 46.59% [[2]](#ref-2), the ensemble from 85.47% to 68.12% on spoken-speech EEG [[3]](#ref-3); the viseme decoder compares only with non-diffusion networks such as EEGNet [[4]](#ref-4). The target reports neither an ablation nor a baseline (Table I). Verdict: standard.
+Skipping reverse sampling at test time is carried over: the lineage already classifies without it [[2]](#ref-2), [[4]](#ref-4), [[3]](#ref-3). Diff-E has about 300,000 plus 400,000 parameters [[2]](#ref-2); 14.11 M is about 20 times more (inference). Two of the three lineage studies ablated the diffusion model: Diff-E fell from 60.63% to 46.59% [[2]](#ref-2), the ensemble from 85.47% to 68.12% on spoken-speech EEG [[3]](#ref-3); the viseme decoder compares only with non-diffusion networks such as EEGNet [[4]](#ref-4). The target reports neither an ablation nor a baseline (Table I). Verdict: standard.
 
 ### M13 Operation: online closed-loop decoding
 

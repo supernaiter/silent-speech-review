@@ -4,7 +4,7 @@ Noda, K., Yamaguchi, Y., Nakadai, K., Okuno, H. G., Ogata, T. · Applied Intelli
 
 ## Verdict
 
-The paper changes decoding (M06): a denoising autoencoder cleans 11-frame MFCC windows, a per-speaker CNN turns mouth crops into phoneme posteriors, and a multi-stream HMM fuses both with hand-set weights [[1]](#ref-1). The audio denoiser is new to AVSR (0 of 65 prior AVSR studies name a learned denoiser, pattern match, Appendix), but it is shown on one corpus of six male speakers with no per-speaker breakdown or repeated runs, so M06 is standard. The CNN is the authors' own uncited Interspeech 2014 design, three months older [[2]](#ref-2), and multi-stream HMM fusion was the usual design (29 of 65, Appendix). Evaluation (M12) is behind: stream weights and autoencoder depth are chosen on the test words, whereas read priors tuned weights on held-out data and tested unseen speakers [[3]](#ref-3), [[4]](#ref-4). The "additional 10 %" gain at 0 dB (Sec. 6.5) is a best-of-11 upper bound from one run.
+The paper changes decoding (M06): a denoising autoencoder cleans 11-frame MFCC windows, a per-speaker CNN turns mouth crops into phoneme posteriors, and a multi-stream HMM fuses both with hand-set weights [[1]](#ref-1). The audio denoiser is new to AVSR (0 of 65 prior AVSR studies name a learned denoiser, pattern match, Appendix), but it is shown on one corpus of six male speakers with no per-speaker breakdown or repeated runs, so M06 is standard. The CNN is the authors' own uncited Interspeech 2014 design, three months older [[2]](#ref-2), and multi-stream HMM fusion was the usual design (29 of 65, Appendix). Evaluation (M12) is behind: stream weights and autoencoder depth are chosen on the test words, whereas read priors tuned weights on held-out data and tested unseen speakers [[3]](#ref-3), [[4]](#ref-4). The "additional 10 %" gain at 0 dB (Sec. 6.5) is a best-of-11 upper bound from a lone run.
 
 ## Against the field, component by component
 
@@ -34,7 +34,7 @@ The sweep is the group's: Yoshida and Nakadai swept from 0 to 1 at 0.1 intervals
 
 ### M12 Evaluation: test-set selection, seen speakers, Gaussian noise
 
-**Usual approach:** Of 65 prior AVSR studies (pattern match, Appendix), 46 test noise at stated SNRs, 23 babble or recorded noise, 24 white or Gaussian noise, 11 report run variability and 9 name a held-out set. The paper uses Gaussian noise, the training speakers ("closed-speaker", Sec. 6.1) and one run.
+**Usual approach:** Of 65 prior AVSR studies (pattern match, Appendix), 46 test noise at stated SNRs, 23 babble or recorded noise, 24 white or Gaussian noise, 11 report run variability and 9 name a held-out set. The paper uses Gaussian noise, the training speakers ("closed-speaker", Sec. 6.1) and a lone run.
 
 **State of the art:** USR 2.0 (2026) reports AVSR WER as mean and SD over three random seeds [[9]](#ref-9) [later].
 

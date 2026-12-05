@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | TaL silent and aloud takes | Recorded production | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | TaL silent and aloud takes | Recorded production | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Encoder-space DTW targets, cost filter | Paired-take target transfer | 15 of 8,995 | ● Standard (Predated in EMG.) |
 | M03 Train / calibrate | Joint training, mode discriminator | Paired-audio supervision | 31 of 8,995 | ● Standard (Ablation confounded.) |
-| M04 Use-time act | Silent input, no fine-tuning | Production condition | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Ultrasound plus lip video | Ultrasound studies | 144 of 8,995 | ● Standard (Inherited.) |
-| M06 Decoding | TaLNet encoder-decoder | Encoder-decoder | 7,345 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Silent input, no fine-tuning | Production condition | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Ultrasound plus lip video | Ultrasound studies | 144 of 8,995 | ● Standard (Unchanged.) |
+| M06 Decoding | TaLNet encoder-decoder | Encoder-decoder | 7,345 of 8,995 | ● Standard (Unchanged.) |
 | M07 Runtime aids | None | Lexicon or LM | 119 of 8,995 | – Not applicable (No lexicon.) |
-| M08 Output | Mel to PWG waveform | Waveform | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Mel to PWG waveform | Waveform | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | None | Mostly absent | 82 of 8,995 | – Not applicable (Offline.) |
 | M11 Eval reference | Vocoded pseudo targets | Transcript (no topic tally) | 234 of 8,995 | ● Standard (Self-made reference.) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the silent training target (M02) and adds joint silent-vocalized training with a speaking-mode discriminator (M03); both are standard. DTW transfer of vocalized targets to silent articulation was established for silent EMG [[2]](#ref-2), with realignment by the partially trained model [[3]](#ref-3); neither is cited. The read priors aim domain-adversarial training at speakers or sessions [[4]](#ref-4), [[5]](#ref-5), so the speaking-mode label is new, but its single-run ablation drops the vocalized loss with the discriminator. Silent MCD and STOI are scored against the method's own vocoded pseudo targets, and 18 of 81 speakers were dropped from the silent test by the same DTW cost (Sec. 4.2). The silent WER gain (59.960% to 43.114%, Table 1) is relatively smaller than the vocalized gain (28% against 36%); the absolute silent-vocalized gap narrows by 7.3 points, but the ratio widens from 2.2 to 2.5 (inference).
+The paper [[1]](#ref-1) changes the silent training target (M02) and adds joint silent-vocalized training with a speaking-mode discriminator (M03); both are standard. DTW transfer of vocalized targets to silent articulation was established for silent EMG [[2]](#ref-2), with realignment by the partially trained model [[3]](#ref-3); neither is cited. The read priors aim domain-adversarial training at speakers or sessions [[4]](#ref-4), [[5]](#ref-5), so the speaking-mode label is new, but its unrepeated ablation drops the vocalized loss with the discriminator. Silent MCD and STOI are scored against the method's own vocoded pseudo targets, and 18 of 81 speakers were dropped from the silent test by the same DTW cost (Sec. 4.2). The silent WER gain (59.960% to 43.114%, Table 1) is relatively smaller than the vocalized gain (28% against 36%); the absolute silent-vocalized gap narrows by 7.3 points, but the ratio widens from 2.2 to 2.5 (inference).
 
 ## Against the field, component by component
 
@@ -152,7 +152,7 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Ultrasound & tongue imaging
 
 - [Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks](../adaptation-of-tongue-ultrasound-based-silent-speech-interfaces-using-spatial-transformer-networks/) (2023). STN-only adaptation (M03) closes 75-76% of the retraining gap, not the 88% the abstract states; untested against lower-layer adaptation; dev-set MSE only (M12 behind).
-- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, one run; later work dropped it. No MCD or listener test (M12 behind).
+- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (M12 behind).
 - [Conformer-based Ultrasound-to-Speech Conversion](../conformer-based-ultrasound-to-speech-conversion/) (2025). Behind on M06: the Conformer reads beam lines of one frame, missing the multi-frame context mappers have used since 2020, with no objective gain; a small naturalness gain, no intelligibility test.
 - [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound (M08) is new but unproven: the random frame split shares children between training and validation (M12), so speaker identity can explain the gain.
 - [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss (M02): it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation (M12): no listening test.

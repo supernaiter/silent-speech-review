@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued attempted and imagined speech | Cued speech | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Cued attempted and imagined speech | Cued speech | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Phoneme CTC; contrastive loss | Text-derived labels | 31 of 8,995 | ● Standard (See M06.) |
 | M03 Train / calibrate | Cross-species SSL, 366.8 h | Per-subject model (90) | 370 of 8,995 | ● Standard (Monkey gain small, no seeds.) |
-| M04 Use-time act | Attempted, imagined | Cued attempted speech | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Utah arrays, 128/256 electrodes | Intracortical (67) | 75 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Attempted, imagined | Cued attempted speech | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Utah arrays, 128/256 electrodes | Intracortical (67) | 75 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Audio-LLM end-to-end path | Separate decode step (61 of 96) | 97 of 8,995 | ▼ Behind (15.67% vs 9.76% RNN.) |
 | M07 Runtime aids | 5-gram + OPT; LLM merger | LLM rescoring (152) | 1,162 of 8,995 | ● Standard (Ensembles LLM-merged.) |
-| M08 Output | Sentence text | Text output | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Sentence text | Text output | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | Confirmation step | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | None | Correction loop | 82 of 8,995 | – Not applicable (Offline.) |
 | M11 Eval reference | Benchmark labels; 50 words | Cued sentence text | 234 of 8,995 | ● Standard (Test counts missing.) |
@@ -118,7 +118,7 @@ Ledger at wiki commit 730b0b4: 7,388 unique studies.
 
 **M12, neural-text-unseen-sentence-test.** Inclusion rule: neural text decoders; the design compared is whether WER is measured on sentences absent from training (sentence-disjoint) or on repeats of training sentences; a paper counts under each protocol its text names. Ledger counts: 6,960 slot-filled unique studies; 145 pattern match (unique studies). Usual design: sentence-disjoint test 21, repeated training sentences 10 (pattern match). Read in full: [[3]](#ref-3) (state of the art). Known-item recall: 0.8 (4 of 5 seeds).
 
-**Inherited slots (M01, M02, M04, M05, M08–M11, M13).** Table counts are slot-filled ledger values at the same commit; M05 uses the intracortical-speech-decoding topic table (75 pattern match, unique studies; intracortical in 67, slot-filled). The paper's arrays: 128 electrodes for T12 and 256 for T15 (Sec. 3.1).
+**Unchanged slots (M01, M02, M04, M05, M08–M11, M13).** Table counts are slot-filled ledger values at the same commit; M05 uses the intracortical-speech-decoding topic table (75 pattern match, unique studies; intracortical in 67, slot-filled). The paper's arrays: 128 electrodes for T12 and 256 for T15 (Sec. 3.1).
 
 ## References
 

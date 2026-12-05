@@ -22,7 +22,7 @@ The design predates the paper: a single-frame CNN on raw mouth pixels gave 96.99
 
 **State of the art:** The strongest prior system (2019) trains on labels from GRID alignment files [[4]](#ref-4), as did [[2]](#ref-2).
 
-Verdict: standard. With no hand-checked frames and the VAD mode unstated (Sec. 5.1), 0.852 measures agreement with WebRTC, not with speech.
+Verdict: standard. With no manually checked frames and the VAD mode unstated (Sec. 5.1), 0.852 measures agreement with WebRTC, not with speech.
 
 ### M12 Evaluation: protocol for the detector
 

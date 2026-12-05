@@ -4,17 +4,17 @@ Zhang, R., Liu, J., Guimbretière, F., Zhang, C. · arXiv preprint · 2026 · [a
 
 ## Verdict
 
-The paper [[1]](#ref-1) moves eyewear acoustic sensing (M05) from command sets to open-vocabulary sentences and releases a one-speaker paired voiced and silent corpus (M11). Both are standard: open vocabulary is new for acoustic sensing (closest earlier system: 54 sentences [[2]](#ref-2)), but one speaker and one run cannot support an ahead verdict, and the 9,000 silent utterances are 1.2 times SSR7000 [[3]](#ref-3). Its two findings, poor voiced-to-silent transfer (M04) and lower silent WER when voiced data are added (M03), follow the direction silent EMG showed in 2020 [[4]](#ref-4). The evaluation (M12) is behind: one speaker, held-out sessions and one run, where earlier acoustic-sensing work held users out [[5]](#ref-5), [[2]](#ref-2), [[6]](#ref-6). The 26.3% silent WER is a floor for this corpus, not evidence beyond this speaker.
+The paper [[1]](#ref-1) moves eyewear acoustic sensing (M05) from command sets to open-vocabulary sentences and releases a one-speaker paired voiced and silent corpus (M11). Both are standard: open vocabulary is new for acoustic sensing (closest earlier system: 54 sentences [[2]](#ref-2)), but one speaker and lone runs cannot support an ahead verdict, and the 9,000 silent utterances are 1.2 times SSR7000 [[3]](#ref-3). Its two findings, poor voiced-to-silent transfer (M04) and lower silent WER when voiced data are added (M03), follow the direction silent EMG showed in 2020 [[4]](#ref-4). The evaluation (M12) is behind: one speaker, held-out sessions and lone runs, where earlier acoustic-sensing work held users out [[5]](#ref-5), [[2]](#ref-2), [[6]](#ref-6). The 26.3% silent WER is a floor for this corpus, not evidence beyond this speaker.
 
 ## Against the field, component by component
 
 ### M05 Sensors: acoustic sensing at open vocabulary
 
-**Usual approach:** Of 28 unique studies decoding speech from an emitted acoustic signal (topic population: pattern plus full-text match, Appendix), 16 use Doppler features and 12 FMCW or echo profiles. The paper inherits FMCW echo profiles from EchoSpeech, a 31-command eyewear system (Table 1, §3.5); its departure is open sentences.
+**Usual approach:** Of 28 unique studies decoding speech from an emitted acoustic signal (topic population: pattern plus full-text match, Appendix), 16 use Doppler features and 12 FMCW or echo profiles. The paper takes FMCW echo profiles from EchoSpeech, a 31-command eyewear system (Table 1, §3.5); its departure is open sentences.
 
 **State of the art:** The paper's 26.3% silent WER over 5,356 word types (Table 2, Table 3) sets the open-vocabulary reference for acoustic sensing (2026). Earlier, 54 sentences reached 8.4% WER on held-out users and environments (2020) [[2]](#ref-2), and cross-user FMCW sensing 14.22–19.05% WER over 41 words after fine-tuning on 10 words per new user (2025) [[6]](#ref-6).
 
-Those test unseen users on closed sets, this one speaker on open vocabulary; the WERs are not comparable. An ahead verdict needs a repeated effect; here one speaker gives one run per condition (Table 3). Verdict: standard.
+Those test unseen users on closed sets, this one speaker on open vocabulary; the WERs are not comparable. An ahead verdict needs a repeated effect; here one speaker gives lone runs per condition (Table 3). Verdict: standard.
 
 ### M11 Corpus: one-speaker paired voiced and silent sentences
 
@@ -55,7 +55,7 @@ The three prior acoustic-sensing works cited hold users out: voiced digits from 
 | M09 Confirmation | Not described | None (slot-filled 82) | – | not applicable |
 | M10 Correction | Not described | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | One-speaker paired corpus | Surface EMG corpus (pattern match 62) | 12.2% WER [[7]](#ref-7) | standard |
-| M12 Evaluation | Held-out sessions, one run | User-held-out test (pattern match 7) | 14.22–19.05% cross-user [[6]](#ref-6) | behind |
+| M12 Evaluation | Held-out sessions, no spread | User-held-out test (pattern match 7) | 14.22–19.05% cross-user [[6]](#ref-6) | behind |
 | M13 Device and cost | Glasses tethered to laptop | Wearable prototype (slot-filled 6,075) | – | not reported |
 
 ## Where the claims outrun the evidence

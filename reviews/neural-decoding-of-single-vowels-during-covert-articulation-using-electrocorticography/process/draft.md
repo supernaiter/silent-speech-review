@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) uses decoding to map cortex. Its use-time action (M04), 
 
 **State of the art:** Zhao et al. (2026) [later] decode imagined syllables from high-density ECoG in nine participants with checks of silence, median 80.4% against 16.7% chance [[4]](#ref-4); the target's best electrode reaches 46.7% against 33.3% (Table 3).
 
-The authors credit EEG vowel imagery [[5]](#ref-5) (via the target's citation) and claim only localization (Sec. 1). What it adds, cross-validated classification among covert isolated vowels (0 of 7 priors, Appendix), comes without a control condition, as the authors concede (Sec. 5); Leuthardt's group recorded rest, Zhao's verified silence. Cue letters differ per class and decoding starts 300 ms after a 200 ms cue (Sec. 2.2, 2.4); a window free of visual information is an assumption, as the authors say (Sec. 5). Repetition: four subjects, one run each. Verdict: standard.
+The authors credit EEG vowel imagery [[5]](#ref-5) (via the target's citation) and claim only localization (Sec. 1). What it adds, cross-validated classification among covert isolated vowels (0 of 7 priors, Appendix), comes without a control condition, as the authors concede (Sec. 5); Leuthardt's group recorded rest, Zhao's verified silence. Cue letters differ per class and decoding starts 300 ms after a 200 ms cue (Sec. 2.2, 2.4); a window free of visual information is an assumption, as the authors say (Sec. 5). Repetition: four subjects, no spread. Verdict: standard.
 
 ### M06 Decoding: one linear SVM per electrode and band
 

@@ -17,13 +17,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | USC-TIMIT read speech | Recorded speech | 3,882 of 8,995 | ● Standard (Inherited corpus; mirroring as augmentation.) |
-| M02 Teacher signal | CTC on transcripts | Transcripts | 31 of 8,995 | ● Standard (Inherited CTC lineage.) |
+| M01 Training-time act | USC-TIMIT read speech | Recorded speech | 3,882 of 8,995 | ● Standard (Unchanged corpus; mirroring as augmentation.) |
+| M02 Teacher signal | CTC on transcripts | Transcripts | 31 of 8,995 | ● Standard (CTC lineage.) |
 | M03 Train / calibrate | Tuning split not named | Training records | 1,526 of 8,995 | ✕ Not reported (Selection data, epochs and seeds not stated (§4.2).) |
 | M04 Use-time act | Audible speech | Silent or overt | 5,595 of 8,995 | ● Standard (No silent condition despite the title.) |
 | M05 Sensing | rtMRI 23.18 fps; NEDM | Emotional speech named | 14 of 8,995 | ● Standard (NEDM follows Kim et al. 2014 methodology; two words, no test.) |
 | M06 Decoding | STCNN, Bi-GRU, CTC | 3D conv front end | 380 of 8,995 | ● Standard (Architecture taken over from LipNet.) |
-| M07 Runtime aids | Character LM, beam 4 | LM in beam search | 119 of 8,995 | ● Standard (Inherited from LipNet; LM described two ways.) |
+| M07 Runtime aids | Character LM, beam 4 | LM in beam search | 119 of 8,995 | ● Standard (Taken from LipNet; LM described two ways.) |
 | M08 Output | Sentence text | Descriptive report | 16 of 8,995 | ● Standard (New among 88 vocal-tract MRI studies; ahead rule unmet (one split).) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |

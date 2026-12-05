@@ -4,7 +4,7 @@ Jeongsoo Choi, Minsu Kim, Yong Man Ro. Interspeech 2023 (arXiv preprint May 2023
 
 ## Verdict
 
-The paper [[1]](#ref-1) adds 200 HuBERT units as a target beside the mel-spectrogram (M02) and feeds them to the vocoder (M06); both are standard. The units carry the gain, LRS3 ASR WER 72.5% to 50.7% in one run; vocoder and mel augmentation move WER by 0.3 and 0.2 points (Table 3) (inference). The headline 29.8% rests on a pretrained AV-HuBERT encoder, a step of 20.4 points (41% relative) against 21.8 points (30%) for the units, with no unit ablation on that encoder (inference). The [concurrent] ReVISE also predicts HuBERT units from an AV-HuBERT-initialised encoder [[2]](#ref-2); the [later] V2SFlow, same first author, is 1.3 points lower under the same ASR model, and its listeners rate the target 2.46 of 5 for naturalness against 4.40 in the paper's own test of the non-AV-HuBERT variant (Sec. 4.3) [[3]](#ref-3). It also needs a speaker embedding from unstated speech (Sec. 2.2), and nothing is repeated over seeds.
+The paper [[1]](#ref-1) adds 200 HuBERT units as a target beside the mel-spectrogram (M02) and feeds them to the vocoder (M06); both are standard. The units carry the gain, LRS3 ASR WER 72.5% to 50.7% in a lone run; vocoder and mel augmentation move WER by 0.3 and 0.2 points (Table 3) (inference). The headline 29.8% rests on a pretrained AV-HuBERT encoder, a step of 20.4 points (41% relative) against 21.8 points (30%) for the units, with no unit ablation on that encoder (inference). The [concurrent] ReVISE also predicts HuBERT units from an AV-HuBERT-initialised encoder [[2]](#ref-2); the [later] V2SFlow, same first author, is 1.3 points lower under the same ASR model, and its listeners rate the target 2.46 of 5 for naturalness against 4.40 in the paper's own test of the non-AV-HuBERT variant (Sec. 4.3) [[3]](#ref-3). It also needs a speaker embedding from unstated speech (Sec. 2.2), and nothing is repeated over seeds.
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) adds 200 HuBERT units as a target beside the mel-spectro
 
 **State of the art:** In 2023 the paper's 29.8% was the lowest LRS3 WER without text labels among the systems compared here; the [concurrent] ReVISE gives 33.9% from units alone, its scorer at 5.6% on real audio against 2.5% here [[2]](#ref-2), and DiffV2S 39.2% in V2SFlow's table. In 2024 V2SFlow [later], predicting content and pitch tokens and a speaker embedding, reaches 28.5% with the same ASR model, 4% relative lower [[3]](#ref-3) (inference).
 
-The unit gain is one run with a ResNet-18 encoder. AV-HuBERT is itself pretrained to predict audio-visual clusters, so on it the units may add far less (inference). In silent EMG, means over 10 seeds give 26.55% WER with a soft-unit target against 25.14% with mel, seed spread about 1% [[5]](#ref-5) [later]; if LRS3 spread is similar, the gain is far beyond it (inference). Verdict: standard; ReVISE [concurrent] shares the unit target but not the mel target, and the gain is one run on one dataset.
+The unit gain is a lone run with a ResNet-18 encoder. AV-HuBERT is itself pretrained to predict audio-visual clusters, so on it the units may add far less (inference). In silent EMG, means over 10 seeds give 26.55% WER with a soft-unit target against 25.14% with mel, seed spread about 1% [[5]](#ref-5) [later]; if LRS3 spread is similar, the gain is far beyond it (inference). Verdict: standard; ReVISE [concurrent] shares the unit target but not the mel target, and the gain is a lone run on one dataset.
 
 ### M06 Processing: unit-conditioned vocoder
 
@@ -22,7 +22,7 @@ The unit gain is one run with a ResNet-18 encoder. AV-HuBERT is itself pretraine
 
 **State of the art:** In 2024 V2SFlow [later] replaces mel regression with a rectified-flow decoder: UTMOS 3.624 against 2.657 for the target, 36% higher, at a WER 1.3 points lower [[3]](#ref-3) (inference). The [concurrent] LipVoicer reaches 21.4% LRS3 WER with lip-reader text at inference, under a scorer at 1.0% on real audio, and 86.2% without it [[6]](#ref-6).
 
-The vocoder takes WER from 50.7% to 50.4% and STOI from 0.542 to 0.552; augmentation then gives 50.2% but STOI 0.543 (Table 3), each under 1% relative WER in single runs (inference), with drops on the other metrics the authors concede (Sec. 4.2). Verdict: standard; naturalness has since moved to generative decoders.
+The vocoder takes WER from 50.7% to 50.4% and STOI from 0.542 to 0.552; augmentation then gives 50.2% but STOI 0.543 (Table 3), each under 1% relative WER in lone runs (inference), with drops on the other metrics the authors concede (Sec. 4.2). Verdict: standard; naturalness has since moved to generative decoders.
 
 ## The 13 components
 
@@ -44,7 +44,7 @@ The vocoder takes WER from 50.7% to 50.4% and STOI from 0.542 to 0.552; augmenta
 
 ## Where the claims outrun the evidence
 
-- "Exceeds text-supervised Multi-Task" (Sec. 4.1): 50.2% against 65.8% on LRS3 and 44.8% against 57.8% on LRS2 (Table 1, Table 2), 24% and 22% relative (inference), each a single run. Retrained and rescored by LipVoicer, the [concurrent] comparator [[7]](#ref-7) gives 57.4% on LRS3 [[6]](#ref-6): its figure moves 8.4 points with who trains and scores it (inference).
+- "Exceeds text-supervised Multi-Task" (Sec. 4.1): 50.2% against 65.8% on LRS3 and 44.8% against 57.8% on LRS2 (Table 1, Table 2), 24% and 22% relative (inference), each a lone run. Retrained and rescored by LipVoicer, the [concurrent] comparator [[7]](#ref-7) gives 57.4% on LRS3 [[6]](#ref-6): its figure moves 8.4 points with who trains and scores it (inference).
 - The modified baseline scores 72.5% against 78.0% for published SVTS (Table 1, Table 3), 5.5 points before any unit (inference).
 - MOS 4.40 for naturalness against 4.98 for real speech (Table 4) rests on 15 raters, 20 clips, an undefined ± and prior-system samples from their authors (Sec. 4.3). V2SFlow's listeners gave the target 2.46 against 4.42 for real speech [[3]](#ref-3), 56% against 88% of ground truth (inference); V2SFlow does not name the variant it rated, so it does not confirm the paper's score.
 - V2SFlow groups the target with audio-embedding systems; its video-derived embedding keeps WER at 28.5% but speaker similarity falls from 0.851 to 0.664 [[3]](#ref-3). If the target behaves like V2SFlow, its WER would survive a video-derived embedding and its speaker similarity would not (inference).

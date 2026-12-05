@@ -46,6 +46,6 @@ confirmed absence of overt movement during SI. | OK |
 | 34 | Appendix: literature search | Read in full: [5], [4], [2]. | [5] Kellis, S., Miller, K., Thomson, K., Brown, R., House, P., Greger, B. “Decoding spoken wor; [4] Guenther, F. H., Brumberg, J. S., Wright, E. J., Nieto-Castanon, A., Tourville, J. A., Pan; [2] Zhao, Z., Wang, Z., Liu, Y., Qian, Y., Yin, Y., Gao, X., et al. “A neural architecture for |  | audit |  | OK |
 | 35 | Appendix: literature search | Known-item recall 0.33. |  |  | audit |  | OK |
 | 36 | Appendix: literature search | Ledger counts: slot-filled 6,960; pattern match 618 unique studies; k-fold 132, held-out subject 28. |  |  | audit |  | OK |
-| 37 | Appendix: literature search | Before 2011: 13 studies (two index-misdated 2012 papers and one duplicate folder removed), k-fold 3, held-out session or subject 0 (pattern match). |  |  | audit |  | M12 audit prior_tally correction_triage. |
+| 37 | Appendix: literature search | Before 2011: 13 studies (two ledger-misdated 2012 papers and one duplicate folder removed), k-fold 3, held-out session or subject 0 (pattern match). |  |  | audit |  | M12 audit prior_tally correction_triage. |
 | 38 | Appendix: literature search | Read in full: [8]. | [8] Chen, J., Chen, X., Wang, R., Le, C., Khalilian-Gourtani, A., Jensen, E., et al. “Subject- |  | audit |  | OK |
 | 39 | Appendix: literature search | Known-item recall 1.0. |  |  | audit |  | OK |

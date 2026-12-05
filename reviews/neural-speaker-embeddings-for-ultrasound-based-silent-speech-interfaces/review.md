@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) trains an x-vector extractor on ultrasound (M06) and fee
 
 **State of the art:** in 2025, V2SFlow (video-to-speech, not ultrasound) predicts the speaker embedding from silent video and is scored on unseen LRS3 speakers; in one ablation table, dropping it lowers speaker similarity from 0.664 to 0.587 SECS while WER moves from 28.5% to 28.7% [[5]](#ref-5) [later].
 
-Signal-derived vectors appear in 8 of the 42 studies (pattern match; Appendix). The deciding prior [[2]](#ref-2) estimates i-vectors from lip-video features, feeds them to hidden layers, and reports 15% and 10% relative WER gains on unseen GRID speakers. The target's gain is smaller and rests on one run with the same 31 speakers in training and test (Sec. 5.3): MSE 0.603 to 0.589 (development) and 0.669 to 0.653 (test). The x-vector model starts from the transfer-learned multi-speaker weights (Sec. 5.3), so extra training is not separated from speaker information (inference). MSE is a weak yardstick: in [[5]](#ref-5) [later] speaker conditioning moves speaker similarity, not content, and the target reports neither similarity nor unseen-speaker synthesis. Verdict: standard.
+Signal-derived vectors appear in 8 of the 42 studies (pattern match; Appendix). The deciding prior [[2]](#ref-2) estimates i-vectors from lip-video features, feeds them to hidden layers, and reports 15% and 10% relative WER gains on unseen GRID speakers. The target's gain is smaller and rests on a lone run with the same 31 speakers in training and test (Sec. 5.3): MSE 0.603 to 0.589 (development) and 0.669 to 0.653 (test). The x-vector model starts from the transfer-learned multi-speaker weights (Sec. 5.3), so extra training is not separated from speaker information (inference). MSE is a weak yardstick: in [[5]](#ref-5) [later] speaker conditioning moves speaker similarity, not content, and the target reports neither similarity nor unseen-speaker synthesis. Verdict: standard.
 
 ### M06 Processing: speaker recognition from ultrasound
 
@@ -46,7 +46,7 @@ Three earlier works separate speaker from session: [[7]](#ref-7) (NAM), [[8]](#r
 
 - "Generalize nicely to unseen speakers" (Abstract) rests on leave-one-out over pooled development and test segments (Sec. 5.2), and the embedding layer was chosen on that same pool (Sec. 5.2, Table 2): 0.70% is not an untouched test result.
 - "Below 3%" (Abstract) is a development-set figure, 1.96% to 3.16% (Table 1); the 1,145 test blocks of the 50-speaker set (Sec. 4) are never scored. Neither recognition table gives a chance level or repeated runs.
-- The authors call the gain consistent for both development and test, but marginal (Sec. 5.3); one run per configuration cannot show consistency.
+- The authors call the gain consistent for both development and test, but marginal (Sec. 5.3); a lone run per configuration cannot show consistency.
 - The single-speaker MSE of about 0.26 is attributed to Fig. 3, a histogram; the values are in Table 3 (Sec. 5.3).
 - Test MSE rises 2.5-fold from the single-speaker TaL1 system to the 31-speaker system (Table 3) (inference), on different test speakers; no multi-speaker system gets an MCD or listening score.
 

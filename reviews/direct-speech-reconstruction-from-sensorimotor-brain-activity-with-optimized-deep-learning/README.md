@@ -19,15 +19,15 @@ Verdicts compare the paper's choice for each component with common practice acro
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Overt reading, 12 Dutch words | Overt speech |  | ● Standard (Ten repetitions per word.) |
 | M02 Teacher signal | Mel of raw or denoised audio | Paired-audio target |  | ● Standard (Audio type searched.) |
-| M03 Train / calibrate | Per subject, one run per setting | Per participant |  | ● Standard (No seeds reported.) |
-| M04 Use-time act | Overt, offline | Overt speech |  | ● Standard (Inherited.) |
-| M05 Sensing | HD ECoG, 128 contacts, HFB | ECoG (intracranial priors) |  | ● Standard (Inherited from the group.) |
+| M03 Train / calibrate | Per subject, a lone run per setting | Per participant |  | ● Standard (No seeds reported.) |
+| M04 Use-time act | Overt, offline | Overt speech |  | ● Standard (Unchanged.) |
+| M05 Sensing | HD ECoG, 128 contacts, HFB | ECoG (intracranial priors) |  | ● Standard (Taken from the group.) |
 | M06 Decoding | Per-subject search; MLP, DN, S2S | Fixed or hand-set (of 13 prior) | 12 of 13 | ● Standard (Prior in video-to-speech.) |
 | M07 Runtime aids | None | None |  | – Not applicable (Direct spectrogram regression.) |
 | M08 Output | Pretrained Parallel WaveGAN | Mixed vocoders |  | ● Standard (English-trained vocoder.) |
 | M09 Confirmation | Offline | Offline |  | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Simultaneous audio, hand-denoised | Recorded audio |  | ● Standard (Inherited.) |
+| M11 Eval reference | Simultaneous audio, hand-denoised | Recorded audio |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Shift and word nulls; 2-option tests | Decoder-level null (of 13 prior) | 8 of 13 | ● Standard (Word-ID code scores targets.) |
 | M13 Hardware & limits | Offline | Offline |  | ● Standard (One subject in awake surgery.) |
 
@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) changes how the decoder is chosen (M06): a 100-trial per
 
 ### M06 Processing and decoding: per-subject search over pipeline and architecture
 
-**Usual approach:** Of 13 acoustic decoders from neural recordings first public before 2022-02, 12 fix their settings from earlier work, set them by hand or do not say, one grid-searches only the learning rate on one participant [[5]](#ref-5), and none searches preprocessing, target and architecture per participant (pattern match, designs checked in text, Appendix).
+**Usual approach:** Of 13 acoustic decoders from neural recordings first public before 2022-02, 12 fix their settings from earlier work, set them manually or do not say, one grid-searches only the learning rate on one participant [[5]](#ref-5), and none searches preprocessing, target and architecture per participant (pattern match, designs checked in text, Appendix).
 
 **State of the art:** Chen et al. (2024) [later] reach a mean spectrogram PCC of 0.806 with a non-causal ResNet over 48 ECoG participants, per-participant models, 50 overt words, 350 training and 50 test trials each, against 0.745 for an LSTM in the same pipeline [[6]](#ref-6). The target states no r; its Fig. 4b median near 0.6 (optimized DenseNet, 12 words) is lower, with less data (inference).
 
@@ -63,7 +63,7 @@ Speech-only scoring (Sec. 5.2.1) is a strength. Word identification is not: in t
 |---|---|---|---|---|
 | M01 Training-time action | Overt reading, 12 Dutch words | Overt speech | – | standard |
 | M02 Training-only supervision | Mel of raw or denoised audio | Paired-audio target | – | standard |
-| M03 Training and adaptation | Per subject, one run per setting | Per participant | – | standard |
+| M03 Training and adaptation | Per subject, a lone run per setting | Per participant | – | standard |
 | M04 Use-time action | Overt, offline | Overt speech | – | standard |
 | M05 Sensors | HD ECoG, 128 contacts, HFB | ECoG (intracranial priors) | – | standard |
 | M06 Processing and decoding | Per-subject search; MLP, DN, S2S | Fixed or hand-set (of 13 prior) (pattern match 12) | [[6]](#ref-6) (2024): PCC 0.806, 48 participants, 50 words | standard |

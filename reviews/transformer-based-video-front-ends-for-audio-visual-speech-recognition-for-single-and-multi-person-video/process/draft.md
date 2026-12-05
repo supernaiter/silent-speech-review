@@ -18,7 +18,7 @@ None of the 600 prior studies (pattern match, Appendix) applies a transformer to
 
 ### M12 Evaluation: noise tests and run spread
 
-**Usual approach:** Prior AVSR studies add noise at stated SNRs (55 of 106; babble 40) and rarely report run spread (5 of 106; pattern match, Appendix). The paper follows this: babble at 20/10/0 dB plus overlap, one run per cell.
+**Usual approach:** Prior AVSR studies add noise at stated SNRs (55 of 106; babble 40) and rarely report run spread (5 of 106; pattern match, Appendix). The paper follows this: babble at 20/10/0 dB plus overlap, a lone run per cell.
 
 **State of the art:** On LRS3 with NoiseX babble at 0 dB, the group's later Conformer system (2023) gives 0.9% clean and 1.9% noisy audio-visual WER (100k h) against 1.6% and 2.9% here (90k h), as tabulated by [[10]](#ref-10) (2024); its 0.76% clean best uses other noise files when noisy (Table 3 caption).
 
@@ -45,7 +45,7 @@ Behind, against the best comparable work: four earlier AVSR systems in the table
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | YTDEV18 (professional transcripts); LRS3-TED | Corpus references | – | standard |
-| M12 Evaluation | Babble 20/10/0 dB and overlap; one run | Stated-SNR noise, no run spread (pattern match 55) | [[10]](#ref-10) (2024): 0.9% clean, 1.9% at 0 dB babble (LP Conformer) | behind |
+| M12 Evaluation | Babble 20/10/0 dB and overlap; no spread | Stated-SNR noise, no run spread (pattern match 55) | [[10]](#ref-10) (2024): 0.9% clean, 1.9% at 0 dB babble (LP Conformer) | behind |
 | M13 Device and cost | Size and FLOPs not reported | Size and latency reported | – | not reported |
 
 ## Where the claims outrun the evidence

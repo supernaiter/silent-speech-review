@@ -20,14 +20,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M01 Training-time act | Read isolated Japanese ATR words | Read speech |  | ● Standard (Ordinary voiced speech, six male speakers.) |
 | M02 Teacher signal | Phoneme labels by audio forced alignment (HTK) | Aligned phonetic labels |  | ● Standard (As in [@heckmann2001hybrid].) |
 | M03 Train / calibrate | Six speaker-specific CNNs; no adaptation | Per-speaker or pooled training |  | ● Standard (No validation set or seeds reported.) |
-| M04 Use-time act | Pre-segmented isolated words, offline | Isolated or continuous input |  | ● Standard (Inherited.) |
+| M04 Use-time act | Pre-segmented isolated words, offline | Isolated or continuous input |  | ● Standard (Unchanged.) |
 | M05 Sensing | One frontal 100 Hz monochrome camera; manual mouth crop | Camera, automatic or manual ROI |  | ● Standard (Crop is manual (Sec. 4).) |
 | M06 Decoding | CNN phoneme posteriors into a GMM-HMM | HMM with hand-crafted features | 80 of 110 | ● Standard (CNN 0 of 110 prior; spatial convolution new; gain not repeated.) |
 | M07 Runtime aids | Closed 84-word lexicon implied; no LM | Word HMMs, no LM |  | ● Standard (Chance about 1.2% (inference).) |
-| M08 Output | Isolated word; 40 phoneme posteriors as features | Word classes |  | ● Standard (Inherited.) |
+| M08 Output | Isolated word; 40 phoneme posteriors as features | Word classes |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline |  | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Corpus word labels | Corpus references |  | ● Standard (Inherited.) |
+| M11 Eval reference | Corpus word labels | Corpus references |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Test-word frames in CNN training | Speaker-independent test named (mention count) | 46 of 110 | ▼ Behind (Frame-level split 0 of 110 prior; seen speakers typical then.) |
 | M13 Hardware & limits | Offline laboratory study, one GPU | Offline |  | – Not applicable (No deployment claim.) |
 
@@ -77,7 +77,7 @@ The best comparable prior is Duchnowski et al.: one speaker, as in the target's 
 
 - **Exposure plus supervision.** Only the CNN saw labels and test-word frames (Sec. 4, Sec. 5); PCA and 6 × 6 did not (Sec. 6.3).
 - **"Significantly outperform"** (Abstract; Sec. 7) has no test, interval or repeat (Fig. 5).
-- **Untested claims.** Shift- and rotation-resistance (Sec. 1) is untested; mouths are still cropped by hand (Sec. 4).
+- **Untested claims.** Shift- and rotation-resistance (Sec. 1) is untested; mouths are still cropped manually (Sec. 4).
 - **"Reliable information source"** (Sec. 6.3) rests on about 37% words, test words inside CNN training.
 - The authors themselves trace weak consonants to labels (Sec. 6.1) and the weaker all-speaker CNN to limited image variation (Sec. 5, footnote 1).
 
@@ -96,7 +96,7 @@ The best comparable prior is Duchnowski et al.: one speaker, as in the target's 
 
 ## Appendix: literature search
 
-Population (one for both topics): lip-reading, VSR or AVSR decoders whose ledger names optical-camera input and whose ledger text or title names the task; versions merged by ledger key and by real title (empty index titles filled from wiki manifests); 95 non-decoders removed by a checked list (perception, neuroimaging, speaker identification, synthesis, tracking, segmentation, voice activity detection, corpora, enhancement, separation, toolboxes, surveys) and 368 by a recognizer-term filter, hand-checked for prior and [concurrent] studies; the same group's journal paper [[7]](#ref-7) added; the target (two wiki folders) excluded. Dating against 2014-09: prior before 2014-03, [concurrent] 2014-03 to 2015-03, [later] after; months from arXiv ids, ICASSP (May) and ISCA venues (September). Result: 110 prior, 11 [concurrent], 756 [later], 3 date unresolved. Design counts are full-text pattern matches with ligatures normalised and reference lists removed; related-work mentions count (upper bounds). Same-group prior on the 216 ATR word corpus line: [[11]](#ref-11).
+Population (one for both topics): lip-reading, VSR or AVSR decoders whose ledger names optical-camera input and whose ledger text or title names the task; versions merged by ledger key and by real title (empty ledger titles filled from wiki manifests); 95 non-decoders removed by a checked list (perception, neuroimaging, speaker identification, synthesis, tracking, segmentation, voice activity detection, corpora, enhancement, separation, toolboxes, surveys) and 368 by a recognizer-term filter, checked for prior and [concurrent] studies; the same group's journal paper [[7]](#ref-7) added; the target (two wiki folders) excluded. Dating against 2014-09: prior before 2014-03, [concurrent] 2014-03 to 2015-03, [later] after; months from arXiv ids, ICASSP (May) and ISCA venues (September). Result: 110 prior, 11 [concurrent], 756 [later], 3 date unresolved. Design counts are full-text pattern matches with ligatures normalised and reference lists removed; related-work mentions count (upper bounds). Same-group prior on the 216 ATR word corpus line: [[11]](#ref-11).
 
 **M06, lipreading-temporal-model-and-feature-learning** (published table, appended). Inclusion rule: decoders of the population classified by the visual model their full text names: CNN on mouth images, learned deep features, neural network with phonetic or viseme units (TDNN, ANN/HMM), phoneme a posteriori features, hand-crafted features, HMM. Ledger: slot-filled M06 7,345 unique studies; pattern match 975 unique studies. Prior (110): HMM 101, hand-crafted 86, both 80, neural network with phonetic or viseme units 20, learned deep features 1, phoneme a posteriori features 1 [[3]](#ref-3), CNN 0 (one false hit, the CNN news network, removed). [Concurrent] (11): CNN 1 [[7]](#ref-7). [Later] (756): CNN 457, learned deep features 529. Usual design at the time: HMM with hand-crafted features, 80 of 110 (pattern match). Whole-wiki check (743 folders dated 2014 or earlier with lip-reading terms): CNN, only the target. Read: [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), [[7]](#ref-7); state of the art [[6]](#ref-6). Known-item recall 1.0 (published table).
 
@@ -144,7 +144,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Deep Multi-Modal Learning for Audio-Visual Speech Recognition](../deep-multimodal-learning-for-audio-visual-speech-recognition/) (2015). Bilinear softmax is new for AVSR (0 of 70 prior decoders) but loses alone; hidden-layer fusion repeats 1990s MLP work (M06 standard); no decoding, unlike earlier IBM work (M12 behind).
 - [A Silent Speech System based on Permanent Magnet Articulography and Direct Synthesis](../a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis/) (2016). MFA mapping (M06) and whispered direct-synthesis output (M08) are standard; tested only on overt speech of non-impaired speakers, one speaker for intelligibility (M12).
 - [Deep Complementary Bottleneck Features for Visual Speech Recognition](../deep-complementary-bottleneck-features-for-visual-speech-recognition/) (2016). Pixel bottleneck features predate it (Takashima 2015); DCT injection (M06) is new, but its 2-3 point gain has no spread reported and a size tuned on test; 58.1% matches 2009 AVLetters work.
-- [LipNet: End-to-End Sentence-level Lipreading](../lipnet-end-to-end-sentence-level-lipreading/) (2016). A new CTC sentence decoder, but one corpus and one run make it standard; the comparisons break: an 86.4% word-level HMM baseline, a 10-minute panel, silent dictation untested.
+- [LipNet: End-to-End Sentence-level Lipreading](../lipnet-end-to-end-sentence-level-lipreading/) (2016). A new CTC sentence decoder, but one corpus and a lone run make it standard; the comparisons break: an 86.4% word-level HMM baseline, a 10-minute panel, silent dictation untested.
 - [Lipreading with Long Short-Term Memory](../lipreading-with-long-short-term-memory/) (2016). Joint LSTM + pixel front end (M06) is ahead of 2015 lipreading, but pixel-input and recurrent word models predate it, and the 8.3-point gain is over linear SVMs, not HMMs.
 
 ---

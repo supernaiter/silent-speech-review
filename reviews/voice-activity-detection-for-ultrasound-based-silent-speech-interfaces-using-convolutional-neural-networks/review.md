@@ -22,7 +22,7 @@ The design predates the paper: a single-frame CNN on mouth pixels gave 96.99% sp
 
 **State of the art:** Labels from GRID alignment files (2019) [[4]](#ref-4), as in [[2]](#ref-2).
 
-Verdict: standard, since audio-derived labels are the common route. With no hand-checked frames and the VAD mode unstated (Sec. 5.1), 0.852 measures agreement with WebRTC, not with speech.
+Verdict: standard, since audio-derived labels are the common route. With no manually checked frames and the VAD mode unstated (Sec. 5.1), 0.852 measures agreement with WebRTC, not with speech.
 
 ### M12 Evaluation: protocol for the detector
 

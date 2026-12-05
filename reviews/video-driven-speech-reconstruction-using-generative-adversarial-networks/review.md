@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes two components, both standard on its evidence: w
 
 **State of the art:** On four seen GRID speakers, a 2023 scoring of released samples with one ASR lists this system at 19.94% WER and its raw-waveform successor [[6]](#ref-6) at 4.07% [[7]](#ref-7) [later], 80% lower (inference); a mel-spectrogram system there scores 5.62%.
 
-Against Lip2AudSpec the paper reports 18% lower WER and 16% higher STOI but 6% lower PESQ (Table 2) (inference) in one run, with network, losses and output rate all different (Sec. 4.1). A WORLD-vocoder system on the same four speakers reached ESTOI 0.455 against 0.329 for this GAN, and 0.227 against 0.198 on unseen speakers [[2]](#ref-2) [later], 38% and 15% higher (inference). The successor also added waveform and power critics and new losses [[6]](#ref-6), so its gain is not one of output type. The other 4 of 5 Wasserstein-GAN studies in the set are from 2021 on (pattern match, Appendix). Verdict: standard.
+Against Lip2AudSpec the paper reports 18% lower WER and 16% higher STOI but 6% lower PESQ (Table 2) (inference) in a lone run, with network, losses and output rate all different (Sec. 4.1). A WORLD-vocoder system on the same four speakers reached ESTOI 0.455 against 0.329 for this GAN, and 0.227 against 0.198 on unseen speakers [[2]](#ref-2) [later], 38% and 15% higher (inference). The successor also added waveform and power critics and new losses [[6]](#ref-6), so its gain is not one of output type. The other 4 of 5 Wasserstein-GAN studies in the set are from 2021 on (pattern match, Appendix). Verdict: standard.
 
 ### M02 Training-only supervision: speech-encoder perceptual loss
 
@@ -22,7 +22,7 @@ Against Lip2AudSpec the paper reports 18% lower WER and 16% higher STOI but 6% l
 
 **State of the art:** Speech-unit targets cut LRS3 ASR WER from 72.5% to 50.7% (2023) [[8]](#ref-8) [later], 30% relative (inference).
 
-Without the perceptual loss seen-speaker WER rises from 26.6% to 83.3% (Table 3): 68% lower with it (inference). Without the adversarial loss the output is noise (Sec. 4.1). GRID's six-slot grammar and open LRS3 start from different points, so the gains are not comparable (inference). The other 6 of 7 video-to-speech studies naming a perceptual or deep-feature loss are from 2021 on (pattern match, Appendix). One run, no seeds. Verdict: standard.
+Without the perceptual loss seen-speaker WER rises from 26.6% to 83.3% (Table 3): 68% lower with it (inference). Without the adversarial loss the output is noise (Sec. 4.1). GRID's six-slot grammar and open LRS3 start from different points, so the gains are not comparable (inference). The other 6 of 7 video-to-speech studies naming a perceptual or deep-feature loss are from 2021 on (pattern match, Appendix). No spread, no seeds. Verdict: standard.
 
 ### M12 Evaluation: listeners and unseen speakers
 

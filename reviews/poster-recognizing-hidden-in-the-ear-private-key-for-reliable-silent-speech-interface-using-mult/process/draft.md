@@ -22,7 +22,7 @@ Ultrasound cut audio digit WER by 24–29% relative [[2]](#ref-2); a headset fus
 
 **State of the art:** Okamoto et al. [[4]](#ref-4) (2007): EER 0.2% from non-audible murmur, impostors disjoint from customers, held-out session; 5.5% (male) under impersonation. HEar-ID names EER but reports none (§4.1.2).
 
-The threshold is fixed with Youden's J on unnamed data (§3.4), and one run without seeds (§4.1.1) cannot separate the shared encoder from a cascade. Verdict: standard.
+The threshold is fixed with Youden's J on unnamed data (§3.4), and a lone run without seeds (§4.1.1) cannot separate the shared encoder from a cascade. Verdict: standard.
 
 ### M03 Training: enrollment and impostor data
 

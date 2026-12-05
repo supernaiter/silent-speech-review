@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Prompted overt repetition | Prompted overt speech |  | ● Standard (Inherited.) |
-| M02 Teacher signal | None | None |  | ● Standard (Inherited.) |
-| M03 Train / calibrate | Per-participant SVM fit | Per-participant fit |  | ● Standard (Inherited.) |
-| M04 Use-time act | Overt speech | Overt speech |  | ● Standard (Inherited; attempted speech untested.) |
+| M01 Training-time act | Prompted overt repetition | Prompted overt speech |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | None | None |  | ● Standard (Unchanged.) |
+| M03 Train / calibrate | Per-participant SVM fit | Per-participant fit |  | ● Standard (Unchanged.) |
+| M04 Use-time act | Overt speech | Overt speech |  | ● Standard (Unchanged; attempted speech untested.) |
 | M05 Sensing | Two Utah arrays, dorsal hand knob | Surface ECoG (of 21 decoders) | 16 of 21 | ▲ Ahead (No prior decoder reads penetrating dorsal arm/hand arrays; two participants.) |
 | M06 Decoding | Linear SVM, 10-11 classes | Linear SVM/LDA (SVM mentions, of 21) | 9 of 21 | ● Standard (Same family as the field.) |
-| M07 Runtime aids | None, closed set | None, closed set |  | ● Standard (Inherited.) |
-| M08 Output | Class label | Class label |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None, closed set | None, closed set |  | ● Standard (Unchanged.) |
+| M08 Output | Class label | Class label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Offline |  | – Not applicable (Offline.) |
 | M10 Correction | None (offline) | Offline |  | – Not applicable (Offline.) |
 | M11 Eval reference | Hand-marked acoustic onsets | Acoustic onsets |  | ● Standard (No annotation reliability given.) |
 | M12 Evaluation | Leave-one-trial-out, one session | k-fold in one dataset (mentions, of 21) | 11 of 21 | ● Standard (No held-out block or session.) |
-| M13 Hardware & limits | Chronic arrays, offline | Offline implant data |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Chronic arrays, offline | Offline implant data |  | ● Standard (Unchanged.) |
 
 </details>
 

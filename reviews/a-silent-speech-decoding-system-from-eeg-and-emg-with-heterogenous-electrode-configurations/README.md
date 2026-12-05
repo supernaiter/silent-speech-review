@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Prompted Japanese reading, vocalized and silent | Cued speech | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Audio-latent MSE, CTC moras, word labels | Paired audio supervision | 31 of 8,995 | ● Standard (Inherited lineage.) |
+| M01 Training-time act | Prompted Japanese reading, vocalized and silent | Cued speech | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Audio-latent MSE, CTC moras, word labels | Paired audio supervision | 31 of 8,995 | ● Standard (Unchanged lineage.) |
 | M03 Train / calibrate | 220 h pooled over subjects, devices, tasks; per-subject layers | Per-subject model (90) | 379 of 8,995 | ● Standard (Test subjects' training sessions in pretraining.) |
-| M04 Use-time act | Silent mouthed speech | Silent or attempted speech | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Silent mouthed speech | Silent or attempted speech | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | 63-ch EEG plus 5 bipolar facial EMG; no EEG-only or EMG-only result | EEG or EMG sensors | 7,329 of 8,995 | ✕ Not reported (No single-modality result.) |
 | M06 Decoding | Four tokenizers incl. coordinate kernel; per-subject layer best | Sensor-position spatial attention (25 of 98) | 98 of 8,995 | ● Standard (Coordinate mapping predates it.) |
 | M07 Runtime aids | No lexicon or LM | None in word classification | 119 of 8,995 | ● Standard (Closed 64-word set.) |
-| M08 Output | 64-word label; English phonemes | Class label or text | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | 64-word label; English phonemes | Class label or text | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | Confirmation step | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | None | Correction loop | 82 of 8,995 | – Not applicable (Offline.) |
 | M11 Eval reference | Prompted text labels | References | 234 of 8,995 | ● Standard (Prompt labels.) |
@@ -131,7 +131,7 @@ Data behind this review. Full texts of the papers are not included.
 - [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/) (2025). Cross-attention EEG-EMG fusion is new among EEG-EMG decoders but rests on a five-fold ablation with no seed count; no EEG-only result, and the subject adversary adds 0.41 points.
 - [Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling](../confidence-based-self-training-for-emg-to-speech-leveraging-synthetic-emg-for-robust-modeling/) (2025). Synthetic EMG with confidence filtering (M03, standard) gives a small real-EMG gain, 23.30% to 21.87% WER on one speaker; large gains appear only on synthetic test EMG.
 - [emg2speech: Synthesizing speech from electromyography using self-supervised speech models](../emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models/) (2025). Ports a 2023 ECoG recipe (text-to-speech HuBERT units, CTC) to EMG; phoneme guidance (M02) and covariance input (M06) are standard. Table 6 mixes listener and decoder scoring, so it ranks no route.
-- [From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach](../from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach/) (2025). GPT-2 correction of one ASR transcript is neither first nor near the field: LLM correction of silent-EMG hypotheses already reached 12.2% WER on this benchmark; here 30% on ~100 utterances, one run.
+- [From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach](../from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach/) (2025). GPT-2 correction of one ASR transcript is neither first nor near the field: LLM correction of silent-EMG hypotheses already reached 12.2% WER on this benchmark; here 30% on ~100 utterances, no spread.
 
 ---
 

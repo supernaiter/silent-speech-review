@@ -4,7 +4,7 @@ Gaddy D, Klein D. ACL-IJCNLP 2021. [doi:10.18653/v1/2021.acl-short.23](https://d
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components of the 2020 EMG voicing system [[2]](#ref-2): a learned convolution-plus-Transformer encoder over minimally filtered EMG (M06) and an auxiliary phoneme loss (M02). M06 departs from the feature-plus-recurrent designs of its time but is standard, not ahead, as every comparison is a single run; it lasted: the 2026 state of the art [later] initializes its encoder from it [[3]](#ref-3). M02 is standard: phone-state multi-task training for synthesis was already shown on ultrasound [[4]](#ref-4) (credited in §1), though here it gives the largest ablation effect (51.7% against 42.2%, Table 1). Crediting the drop from 68.0% to 42.2% to the three changes outruns the evidence: if their effects add, the ablations account for 16.3 of the 25.8 points (inference), and a modified alignment and a new batching regularizer are never ablated (§2.3). A later Whisper rerun scores 25.74% [[3]](#ref-3): recognizer and run move the score more than any ablation (inference).
+The paper [[1]](#ref-1) changes two components of the 2020 EMG voicing system [[2]](#ref-2): a learned convolution-plus-Transformer encoder over minimally filtered EMG (M06) and an auxiliary phoneme loss (M02). M06 departs from the feature-plus-recurrent designs of its time but is standard, not ahead, as every comparison is a lone run; it lasted: the 2026 state of the art [later] initializes its encoder from it [[3]](#ref-3). M02 is standard: phone-state multi-task training for synthesis was already shown on ultrasound [[4]](#ref-4) (credited in §1), though here it gives the largest ablation effect (51.7% against 42.2%, Table 1). Crediting the drop from 68.0% to 42.2% to the three changes outruns the evidence: if their effects add, the ablations account for 16.3 of the 25.8 points (inference), and a modified alignment and a new batching regularizer are never ablated (§2.3). A later Whisper rerun scores 25.74% [[3]](#ref-3): recognizer and run move the score more than any ablation (inference).
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes two components of the 2020 EMG voicing system [[
 
 **State of the art:** GETS (2026) reaches 11.89% WER with Whisper and 21.32% with DeepSpeech on the same test split, against 42.2% here, with an encoder initialized from this model [[3]](#ref-3). The gap rests on use-time text guidance (an 8.93%-WER recognizer refined by GPT-4, Sec. 3): without it GETS scores 32.78% (Table 4), worse than this model's 25.74%.
 
-Against the ablated models, hand-designed features cost 3.0 points (45.2%, 7% relative) and the LSTM 3.8 (46.0%, 8%), one run each (inference). Ablated model sizes are not given. Verdict: standard (not ahead: single runs, capacity unmatched).
+Against the ablated models, hand-designed features cost 3.0 points (45.2%, 7% relative) and the LSTM 3.8 (46.0%, 8%), a lone run each (inference). Ablated model sizes are not given. Verdict: standard (not ahead: no spread, capacity unmatched).
 
 ### M02 Training-only supervision: auxiliary phoneme loss
 
@@ -56,7 +56,7 @@ Later reruns score 25.74% [[3]](#ref-3) and 26.75 ± 0.99 over 10 seeds [[6]](#r
 - Repetition: no seed or rerun is reported (Appendix D). The only seed spread, 0.99 points SD under Whisper [[6]](#ref-6), is on another scale than the DeepSpeech ablations, so it cannot show that the 3.0-point effect exceeds run noise.
 - Model selection: hyperparameters were tuned on validation WER (Appendix D); the reported model is the last epoch, as the code overwrites and reloads model.pt (transduction_model.py:258-262).
 - Human evaluation: 32.3% is read as confirmation (§3.1) but averages two transcribers at 36.1% and 28.5%, 7.6 points apart (inference), as the authors concede.
-- Split: the test split, inherited from [[2]](#ref-2), selects sentences across all sessions (read_emg.py:172-205); the session embeddings (§2.1) are never tested on new sessions.
+- Split: the test split, taken from [[2]](#ref-2), selects sentences across all sessions (read_emg.py:172-205); the session embeddings (§2.1) are never tested on new sessions.
 
 ## What the field needs next
 

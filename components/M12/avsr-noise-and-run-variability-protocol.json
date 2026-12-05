@@ -6231,7 +6231,7 @@
    "babble_noise": "babble",
    "interfering_speech_noise": "(interfering|competing|overlapping) (speech|speaker|talker)s?|cocktail[- ]party|speech noise"
   },
-  "date_rule": "year from the index, month from the arXiv id, year from ISCA ids; versions merged by key",
+  "date_rule": "year from the ledger, month from the arXiv id, year from ISCA ids; versions merged by key",
   "tier": "pattern match (unique studies, upper bound)",
   "all_dates": {
    "population": 349,
@@ -6282,7 +6282,7 @@
  },
  "counts_recurrent-neural-network-transducer-for-audio-visual-speech-recognition": {
   "regex": "the published regexes in counts_robust-self-supervised-audio-visual-speech-recognition",
-  "date_rule": "first-public month from the arXiv id, year from the index or the ISCA id; a study dated only to 2019 is checked separately; versions merged by key; full text with the reference list removed",
+  "date_rule": "first-public month from the arXiv id, year from the ledger or the ISCA id; a study dated only to 2019 is checked separately; versions merged by key; full text with the reference list removed",
   "tier": "pattern match (unique studies, upper bound)",
   "cutoff": "2019-11",
   "before_2019_11": {
@@ -6351,7 +6351,7 @@
    "variability_estimate": "random seeds|different seeds|random initiali[sz]ations|\\b(\\d+|three|five|ten) (independent |different |random )?(runs|repetitions|trials|seeds)\\b|repeated (runs|experiments|trials)|repeat(ed)? (each|the) experiment|con(fi|ﬁ)dence ?int",
    "babble_noise": "babble"
   },
-  "date_rule": "first-public month from the arXiv id, year from the index or the ISCA id; studies dated only to 2018 are excluded from the before-target count (Interspeech 2018 falls in the concurrent window); versions merged by key; full text with the reference list removed where detected (reference-list mentions can remain)",
+  "date_rule": "first-public month from the arXiv id, year from the ledger or the ISCA id; studies dated only to 2018 are excluded from the before-target count (Interspeech 2018 falls in the concurrent window); versions merged by key; full text with the reference list removed where detected (reference-list mentions can remain)",
   "tier": "pattern match (unique studies, upper bound; mentions included)",
   "cutoff": "2018-09",
   "before_2018_09": {
@@ -6391,7 +6391,7 @@
    ],
    "variability_estimate_after_reading": 1,
    "additive_noise_without_variability_after_reading": 21,
-   "triage_note": "Triage 2026-11-26: isca-potamianos01_eurospeech matches on repetitions in a human-listener test, not run variability; only openaccess_avsp_talle99 (1999, 95% confidence intervals) gives one. Absence of a variability match does not show a single run."
+   "triage_note": "Triage 2026-11-26: isca-potamianos01_eurospeech matches on repetitions in a human-listener test, not run variability; only openaccess_avsp_talle99 (1999, 95% confidence intervals) gives one. Absence of a variability match does not show that no spread was reported."
   },
   "note": "both variability matches before 2018-09 date from 1999 and 2001 (HMM systems); isca-potamianos01_eurospeech matches on repetitions in a human listening test"
  },
@@ -6681,11 +6681,11 @@
   }
  },
  "usual_approach_large-language-models-are-strong-audio-visual-speech-recognition-learners": {
-  "design": "single-run WER per cell with no seeds, repeated runs or confidence intervals",
+  "design": "unrepeated WER per cell with no seeds, repeated runs or confidence intervals",
   "n": 143,
   "tier": "pattern match",
   "population_unique": 182,
-  "note": "182 prior AVSR studies minus 39 with a run-variability pattern hit (upper bound for variability, so 143 is a lower bound for single-run reporting); LRS3 subset: 51 prior studies, at least 42 without a variability pattern"
+  "note": "182 prior AVSR studies minus 39 with a run-variability pattern hit (upper bound for variability, so 143 is a lower bound for unrepeated reporting); LRS3 subset: 51 prior studies, at least 42 without a variability pattern"
  },
  "state_of_the_art_large-language-models-are-strong-audio-visual-speech-recognition-learners": {
   "pid": "arxiv-2602.19316",
@@ -6699,7 +6699,7 @@
  "state_of_the_art_accuracy_large-language-models-are-strong-audio-visual-speech-recognition-learners": {
   "pid": "arxiv-2607.29112",
   "year": 2026,
-  "metric": "LRS3 clean AVSR WER, single run",
+  "metric": "LRS3 clean AVSR WER, no spread",
   "value": 0.68,
   "unit": "% WER",
   "timing": "later"
@@ -6745,11 +6745,11 @@
   }
  },
  "usual_approach_whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr": {
-  "design": "single-run WER per cell with no seeds, repeated runs or confidence intervals",
+  "design": "unrepeated WER per cell with no seeds, repeated runs or confidence intervals",
   "n": 125,
   "tier": "pattern match",
   "population_unique": 159,
-  "note": "159 prior AVSR studies minus 34 with a run-variability pattern hit (upper bound for variability, so 125 is a lower bound for single-run reporting); babble 54, LRS3 38"
+  "note": "159 prior AVSR studies minus 34 with a run-variability pattern hit (upper bound for variability, so 125 is a lower bound for unrepeated reporting); babble 54, LRS3 38"
  },
  "state_of_the_art_whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr": {
   "pid": "arxiv-2602.19316",
@@ -6999,7 +6999,7 @@
   }
  },
  "usual_approach_discriminative-multi-modality-speech-recognition": {
-  "design": "additive noise at stated SNRs, one run per system, no variability or significance",
+  "design": "additive noise at stated SNRs, a lone run per system, no variability or significance",
   "n": 50,
   "tier": "pattern match",
   "population_unique": 86,
@@ -7376,7 +7376,7 @@
   }
  },
  "usual_approach_audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset": {
-  "design": "additive noise at stated SNRs, one run per system, no variability or significance",
+  "design": "additive noise at stated SNRs, a lone run per system, no variability or significance",
   "n": 54,
   "tier": "pattern match",
   "population_unique": 89,
@@ -7945,7 +7945,7 @@
   "variability_estimate": 12,
   "additive_noise_without_variability": 69,
   "video_degraded_at_test_pattern_hits": 23,
-  "video_degraded_at_test_after_hand_check": 7,
+  "video_degraded_at_test_after_check_on_reading": 7,
   "video_degraded_studies": [
    "isca-seymour05_postfusion (audio or video corrupted separately)",
    "isca-seymour07-mwsp",
@@ -7957,7 +7957,7 @@
   ],
   "both_streams_corrupted": 5,
   "lip_occlusion_hits": 11,
-  "lip_occlusion_tested_after_hand_check": 0,
+  "lip_occlusion_tested_after_check_on_reading": 0,
   "no_degraded_video_at_test": 127,
   "concurrent_population": 40,
   "concurrent_video_degraded": 1,
@@ -7972,7 +7972,7 @@
   "lip_occlusion_note": "isca-yoshida10-twolayer shows a face-occlusion robot clip for voice activity detection only; arxiv-1907.04975 (audio-visual enhancement, not a decoder) tests with mouth occlusion",
   "variability_estimate_tier": "pattern match"
  },
- "population_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Population for this review: the 349 unique AVSR studies of the published table (ledger pattern), deduplicated by key; 22 non-decoders excluded by hand (human perception and cochlear-implant studies, trackers and segmenters, corpora or visual-only benchmarks without an AVSR decoder, reviews); dated by first public month (arXiv id month; ISCA ids by year, Interspeech 2022-2023 as concurrent; Sensors and MDPI papers by publication month): 134 prior (before 2022-09), 40 [concurrent] (2022-09 to 2023-09), 152 [later], target excluded. Deep-era subset (2015 or later) of the prior studies: 69.",
+ "population_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Population for this review: the 349 unique AVSR studies of the published table (ledger pattern), deduplicated by key; 22 non-decoders excluded on reading (human perception and cochlear-implant studies, trackers and segmenters, corpora or visual-only benchmarks without an AVSR decoder, reviews); dated by first public month (arXiv id month; ISCA ids by year, Interspeech 2022-2023 as concurrent; Sensors and MDPI papers by publication month): 134 prior (before 2022-09), 40 [concurrent] (2022-09 to 2023-09), 152 [later], target excluded. Deep-era subset (2015 or later) of the prior studies: 69.",
  "usual_approach_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
   "design": "clean video at test (acoustic noise only, if any)",
   "n": 127,
@@ -7988,7 +7988,7 @@
   "timing": "later",
   "comparison": "AV-RelScore 4.0 dB (LRS2), 2.3 dB (LRS3)"
  },
- "inclusion_rule_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Same 349-study AVSR population, classified by the evaluation protocol its full text names: acoustic noise at stated SNRs, degraded video at test (blur, pixel noise, compression, adversarial perturbation, missing frames, occlusion), lip occlusion at test, and a variability estimate (seeds, repeated runs, confidence intervals). Boundary: mentions without a test do not count after hand check; state at the target's time from studies first public before 2022-09.",
+ "inclusion_rule_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Same 349-study AVSR population, classified by the evaluation protocol its full text names: acoustic noise at stated SNRs, degraded video at test (blur, pixel noise, compression, adversarial perturbation, missing frames, occlusion), lip occlusion at test, and a variability estimate (seeds, repeated runs, confidence intervals). Boundary: mentions without a test do not count after checking; state at the target's time from studies first public before 2022-09.",
  "known_item_recall_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
   "seeds_in_wiki": 10,
   "found": 10,

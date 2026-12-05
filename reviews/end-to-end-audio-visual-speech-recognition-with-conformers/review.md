@@ -38,7 +38,7 @@ The RNN-T rows sit in the LRS3 v0.4 table (Table 4), yet RNN-T was scored on an 
 |---|---|---|---|---|
 | M01 Training-time action | LRS2, LRS3 overt speech; noise and crop augmentation | Recorded speech video (slot-filled 3,882) | – | standard |
 | M02 Training-only supervision | Character transcripts | Text labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | One run per row; optional LRW init; alpha not given | Training records (slot-filled 1,526) | – | standard |
+| M03 Training and adaptation | A lone run per row; optional LRW init; alpha not given | Training records (slot-filled 1,526) | – | standard |
 | M04 Use-time action | Overt speech, clean or babble noise | Overt speech (slot-filled 5,595) | – | standard |
 | M05 Sensors | 88x88 grayscale mouth crop; raw 16 kHz waveform | Camera video and microphone (slot-filled 7,329) | – | standard |
 | M06 Processing and decoding | ResNet-18 front-ends, Conformer encoders, MLP fusion, end-to-end | Recurrent encoder (pattern match 233) | [[5]](#ref-5) (2024): LRS3 VSR WER 12.8% | standard |
@@ -47,7 +47,7 @@ The RNN-T rows sit in the LRS3 v0.4 table (Table 4), yet RNN-T was scored on an 
 | M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
 | M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
 | M11 Reference construction | LRS2; LRS3 v0.4 and v0.0 | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Single-run WER; LRS2 babble sweep in a figure | Noise test at stated SNRs (pattern match 183) | [[6]](#ref-6) (2024): LRS3 AVSR WER 0.76% | standard |
+| M12 Evaluation | Unrepeated WER; LRS2 babble sweep in a figure | Noise test at stated SNRs (pattern match 183) | [[6]](#ref-6) (2024): LRS3 AVSR WER 0.76% | standard |
 | M13 Device and cost | Front-end parameter counts; no runtime | Hardware and cost (slot-filled 6,075) | – | standard |
 
 ## Where the claims outrun the evidence

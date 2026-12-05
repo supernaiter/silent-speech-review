@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Gaddy EMG-to-mel Transformer transducer, session embeddings | Gaddy lineage | 3,882 of 8,995 | ● Standard (Inherited; Fig. 2 and Sec. 2.3 disagree on a convolutional front end.) |
-| M02 Teacher signal | Audio target transfer: DTW/CCA-aligned vocalized audio | Paired audio supervision | 31 of 8,995 | ● Standard (Inherited from [@gaddy2020digital].) |
+| M01 Training-time act | Gaddy EMG-to-mel Transformer transducer, session embeddings | Gaddy lineage | 3,882 of 8,995 | ● Standard (Unchanged; Fig. 2 and Sec. 2.3 disagree on a convolutional front end.) |
+| M02 Teacher signal | Audio target transfer: DTW/CCA-aligned vocalized audio | Paired audio supervision | 31 of 8,995 | ● Standard (Taken from [@gaddy2020digital].) |
 | M03 Train / calibrate | Gaddy corpus; no selection data for checkpoints or the 0.7 threshold | Corpus training | 1,526 of 8,995 | ✕ Not reported (No selection data for checkpoints or the 0.7 threshold.) |
-| M04 Use-time act | Silent articulation of read sentences | Silent or attempted speech | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Silent articulation of read sentences | Silent or attempted speech | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | 8-channel facial sEMG | Surface EMG | 7,329 of 8,995 | ● Standard (1000 Hz (Sec. 2.2) vs 16 kHz (Sec. 3) unexplained.) |
 | M06 Decoding | Transformer ASR on synthesized audio, replacing DeepSpeech | Whisper (9) or DeepSpeech (7) scoring | 16 of 8,995 | ● Standard (Scorer swap; same audio, different recognizer.) |
 | M07 Runtime aids | GPT-2 rewrite of the single ASR transcript, threshold 0.7 | n-gram LM (78); LLM rescoring or correction (50) | 382 of 8,995 | ▼ Behind (Earlier work passes several hypotheses to the LLM.) |
 | M08 Output | Text via synthesized speech | Text output | 3,268 of 8,995 | ● Standard (Synthesized audio itself not evaluated.) |
 | M09 Confirmation | None (offline) | Mostly absent | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Automatic LLM edit, no user correction | Mostly absent | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | Gaddy corpus transcripts | Read-prompt transcripts | 234 of 8,995 | ● Standard (Inherited corpus references.) |
-| M12 Evaluation | WER on about 100 test utterances, one run; split, seeds and intervals not stated | Whisper-scored WER (9) | 16 of 8,995 | ✕ Not reported (Test split not identified; exact n, seeds and uncertainty not stated.) |
+| M11 Eval reference | Gaddy corpus transcripts | Read-prompt transcripts | 234 of 8,995 | ● Standard (Unchanged corpus references.) |
+| M12 Evaluation | WER on about 100 test utterances, no spread; split, seeds and intervals not stated | Whisper-scored WER (9) | 16 of 8,995 | ✕ Not reported (Test split not identified; exact n, seeds and uncertainty not stated.) |
 | M13 Hardware & limits | Offline GPU, 0.78 s per utterance; timing endpoints not stated | Offline lab system | 6,075 of 8,995 | ✕ Not reported (Timing endpoints undefined.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) keeps the Gaddy EMG-to-speech pipeline [[2]](#ref-2) and changes two later stages: the recognizer that transcribes the synthesized audio (M06, standard) and a GPT-2 correction of that transcript (M07, behind). Its claim to be the first LLM correction stage for silent speech (Sec. 1) does not hold: an earlier study passed beam lists and model ensembles from silent EMG on the same benchmark to an LLM and reached 12.2% test WER [[3]](#ref-3), against 30% here (Table 1). The recognizer gain, 36% to 32.5%, swaps the scoring ASR on the same synthesized audio, not the silent-speech system. The final 30% does not beat the 28.8% test WER of Gaddy's 2022 direct EMG-to-text decoder on this benchmark, as tabulated in [[3]](#ref-3) (Table 3). All numbers come from one run on about 100 test utterances whose split is not identified, with no seeds or uncertainty (Sec. 3).
+The paper [[1]](#ref-1) keeps the Gaddy EMG-to-speech pipeline [[2]](#ref-2) and changes two later stages: the recognizer that transcribes the synthesized audio (M06, standard) and a GPT-2 correction of that transcript (M07, behind). Its claim to be the first LLM correction stage for silent speech (Sec. 1) does not hold: an earlier study passed beam lists and model ensembles from silent EMG on the same benchmark to an LLM and reached 12.2% test WER [[3]](#ref-3), against 30% here (Table 1). The recognizer gain, 36% to 32.5%, swaps the scoring ASR on the same synthesized audio, not the silent-speech system. The final 30% does not beat the 28.8% test WER of Gaddy's 2022 direct EMG-to-text decoder on this benchmark, as tabulated in [[3]](#ref-3) (Table 3). All numbers come from lone runs on about 100 test utterances whose split is not identified, with no seeds or uncertainty (Sec. 3).
 
 ## Against the field, component by component
 
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) keeps the Gaddy EMG-to-speech pipeline [[2]](#ref-2) and
 
 **State of the art:** On the same silent-EMG benchmark, Benster et al. (2024) reach 12.2% test WER with an LLM over a 10-model ensemble [[3]](#ref-3); the paper's 30% trails it by 17.8 points (inference).
 
-The LLM's added effect about equals the earlier one in absolute terms and is smaller in relative terms: 32.5% to 30%, 2.5 points or 7.7% relative (inference), against 20.6% to 18.0%, 2.6 points or 12.6% relative (inference), for LLM rescoring of top-10 beams on validation data in [[3]](#ref-3), from a stronger starting point. The earlier study averaged 5 seeds and chose its test models on validation WER before the first test evaluation [[3]](#ref-3); the paper reports one run and states a 0.7 confidence threshold and edit filters without their selection data, checkpoint or prompt (Sec. 2.5). Verdict: behind, against the best comparable work.
+The LLM's added effect about equals the earlier one in absolute terms and is smaller in relative terms: 32.5% to 30%, 2.5 points or 7.7% relative (inference), against 20.6% to 18.0%, 2.6 points or 12.6% relative (inference), for LLM rescoring of top-10 beams on validation data in [[3]](#ref-3), from a stronger starting point. The earlier study averaged 5 seeds and chose its test models on validation WER before the first test evaluation [[3]](#ref-3); the paper reports lone runs and states a 0.7 confidence threshold and edit filters without their selection data, checkpoint or prompt (Sec. 2.5). Verdict: behind, against the best comparable work.
 
 ### M06 Processing: recognizer of the synthesized speech
 
@@ -70,7 +70,7 @@ That 9.4-point difference from the scorer alone (inference) is larger than the p
 | M09 Confirmation | None (offline) | Mostly absent (slot-filled 82) | – | not applicable |
 | M10 Correction | Automatic LLM edit, no user correction | Mostly absent (slot-filled 82) | – | not applicable |
 | M11 Reference construction | Gaddy corpus transcripts | Read-prompt transcripts (slot-filled 234) | – | standard |
-| M12 Evaluation | WER on about 100 test utterances, one run; split, seeds and intervals not stated | Whisper-scored WER (9) (pattern match 16) | 11.89% WER [[6]](#ref-6) | not reported |
+| M12 Evaluation | WER on about 100 test utterances, no spread; split, seeds and intervals not stated | Whisper-scored WER (9) (pattern match 16) | 11.89% WER [[6]](#ref-6) | not reported |
 | M13 Device and cost | Offline GPU, 0.78 s per utterance; timing endpoints not stated | Offline lab system (slot-filled 6,075) | – | not reported |
 
 ## Where the claims outrun the evidence

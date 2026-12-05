@@ -26,7 +26,7 @@ The authors report significant Broca's-area electrodes in alpha and beta, includ
 
 ### M12 Evaluation: per-electrode tests without correction
 
-**Usual approach:** an uncorrected per-site or best-site threshold, 4 of 7 priors and all three ECoG priors, by hand classification (Appendix), as in Pei's bootstrap at the best location [[3]](#ref-3). The target tests each of 170 electrodes (Fig. 1) at p<0.05 in four bands (Sec. 2.5).
+**Usual approach:** an uncorrected per-site or best-site threshold, 4 of 7 priors and all three ECoG priors, classification on reading (Appendix), as in Pei's bootstrap at the best location [[3]](#ref-3). The target tests each of 170 electrodes (Fig. 1) at p<0.05 in four bands (Sec. 2.5).
 
 **State of the art:** Zhao et al. (2026) [later] select electrodes with Benjamini–Hochberg correction and set chance with shuffled-label models [[4]](#ref-4).
 

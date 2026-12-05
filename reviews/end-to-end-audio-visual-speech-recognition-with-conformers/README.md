@@ -17,18 +17,18 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRS2, LRS3 overt speech; noise and crop augmentation | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Character transcripts | Text labels | 31 of 8,995 | ● Standard (Inherited (hybrid CTC/attention lineage).) |
-| M03 Train / calibrate | One run per row; optional LRW init; alpha not given | Training records | 1,526 of 8,995 | ● Standard (No seeds; CTC weight alpha unstated.) |
-| M04 Use-time act | Overt speech, clean or babble noise | Overt speech | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 88x88 grayscale mouth crop; raw 16 kHz waveform | Camera video and microphone | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | LRS2, LRS3 overt speech; noise and crop augmentation | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Character transcripts | Text labels | 31 of 8,995 | ● Standard (Unchanged (hybrid CTC/attention lineage).) |
+| M03 Train / calibrate | A lone run per row; optional LRW init; alpha not given | Training records | 1,526 of 8,995 | ● Standard (No seeds; CTC weight alpha unstated.) |
+| M04 Use-time act | Overt speech, clean or babble noise | Overt speech | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 88x88 grayscale mouth crop; raw 16 kHz waveform | Camera video and microphone | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | ResNet-18 front-ends, Conformer encoders, MLP fusion, end-to-end | Recurrent encoder | 233 of 8,995 | ● Standard (No dated Conformer prior in the ledger; effect shown once, confounded with the decoder swap.) |
 | M07 Runtime aids | Transformer LM, shallow fusion | Neural LM or LLM rescoring | 143 of 8,995 | ● Standard (Recurrent LMs in the deciding priors; gain measured on one visual-only row.) |
-| M08 Output | Characters | Text output | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Characters | Text output | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | LRS2; LRS3 v0.4 and v0.0 | Corpus references | 234 of 8,995 | ● Standard (v0.0 speaker overlap conceded by the authors.) |
-| M12 Evaluation | Single-run WER; LRS2 babble sweep in a figure | Noise test at stated SNRs | 183 of 8,995 | ● Standard (Comparison rows mix data budgets and LRS3 test versions.) |
+| M12 Evaluation | Unrepeated WER; LRS2 babble sweep in a figure | Noise test at stated SNRs | 183 of 8,995 | ● Standard (Comparison rows mix data budgets and LRS3 test versions.) |
 | M13 Hardware & limits | Front-end parameter counts; no runtime | Hardware and cost | 6,075 of 8,995 | ● Standard (Offline benchmark study.) |
 
 </details>
@@ -69,7 +69,7 @@ The RNN-T rows sit in the LRS3 v0.4 table (Table 4), yet RNN-T was scored on an 
 |---|---|---|---|---|
 | M01 Training-time action | LRS2, LRS3 overt speech; noise and crop augmentation | Recorded speech video (slot-filled 3,882) | – | standard |
 | M02 Training-only supervision | Character transcripts | Text labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | One run per row; optional LRW init; alpha not given | Training records (slot-filled 1,526) | – | standard |
+| M03 Training and adaptation | A lone run per row; optional LRW init; alpha not given | Training records (slot-filled 1,526) | – | standard |
 | M04 Use-time action | Overt speech, clean or babble noise | Overt speech (slot-filled 5,595) | – | standard |
 | M05 Sensors | 88x88 grayscale mouth crop; raw 16 kHz waveform | Camera video and microphone (slot-filled 7,329) | – | standard |
 | M06 Processing and decoding | ResNet-18 front-ends, Conformer encoders, MLP fusion, end-to-end | Recurrent encoder (pattern match 233) | [[5]](#ref-5) (2024): LRS3 VSR WER 12.8% | standard |
@@ -78,7 +78,7 @@ The RNN-T rows sit in the LRS3 v0.4 table (Table 4), yet RNN-T was scored on an 
 | M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
 | M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
 | M11 Reference construction | LRS2; LRS3 v0.4 and v0.0 | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Single-run WER; LRS2 babble sweep in a figure | Noise test at stated SNRs (pattern match 183) | [[6]](#ref-6) (2024): LRS3 AVSR WER 0.76% | standard |
+| M12 Evaluation | Unrepeated WER; LRS2 babble sweep in a figure | Noise test at stated SNRs (pattern match 183) | [[6]](#ref-6) (2024): LRS3 AVSR WER 0.76% | standard |
 | M13 Device and cost | Front-end parameter counts; no runtime | Hardware and cost (slot-filled 6,075) | – | standard |
 
 ## Where the claims outrun the evidence
@@ -149,8 +149,8 @@ Data behind this review. Full texts of the papers are not included.
 - [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master (M02) is new for lip reading but shown on one LRS2 run; confidence curriculum (M03) adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
 - [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention (M06), sync and GAN losses (M02) and evaluation (M12) are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
 - [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training (M02, M03) is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
-- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is one run, and GRID gains are small.
-- [Speaker disentanglement in video-to-speech conversion](../speaker-disentanglement-in-video-to-speech-conversion/) (2021). Speaker-conditioned video-to-speech with adversarial identity removal: both standard (gradient reversal on GRID lips dates from 2017); EER uses the training embedding network; one run.
+- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is a lone run, and GRID gains are small.
+- [Speaker disentanglement in video-to-speech conversion](../speaker-disentanglement-in-video-to-speech-conversion/) (2021). Speaker-conditioned video-to-speech with adversarial identity removal: both standard (gradient reversal on GRID lips dates from 2017); EER uses the training embedding network; no spread.
 - [Towards Practical Lipreading with Distilled and Efficient Models](../towards-practical-lipreading-with-distilled-and-efficient-models/) (2021). Self-distillation (M02) is ahead for lip reading on two datasets but lacks seeds and an epoch-matched teacher; the efficient network (M06) and FLOPs-only cost budget (M13) are standard.
 
 ---

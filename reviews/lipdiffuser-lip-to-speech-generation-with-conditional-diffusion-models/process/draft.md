@@ -38,7 +38,7 @@ SpkSim is the cosine between enrollment and output embeddings (Sec. 4.3); LipDif
 |---|---|---|---|---|
 | M01 Training-time action | LRS3 overt speech; LibriSpeech audio | Recorded speech video (slot-filled 3,882) | – | standard |
 | M02 Training-only supervision | Audio-only pretraining; enhanced targets | Audio-only pretraining named (pattern match 9) | [[2]](#ref-2) (2023): GRID unseen 18.57% WER | standard |
-| M03 Training and adaptation | One run; selection unstated | Training records (slot-filled 1,526) | – | not reported |
+| M03 Training and adaptation | No spread; selection unstated | Training records (slot-filled 1,526) | – | not reported |
 | M04 Use-time action | Overt speech, audio replaced | Silent or overt (slot-filled 5,595) | – | standard |
 | M05 Sensors | 88x88 mouth crop, BRAVEn | Camera video (slot-filled 7,329) | – | standard |
 | M06 Processing and decoding | MP-ADM diffusion, per-frame MP-FiLM | Adversarial training (pattern match 54) | [[5]](#ref-5) (2025): 30.45% WER, 10 steps | standard |

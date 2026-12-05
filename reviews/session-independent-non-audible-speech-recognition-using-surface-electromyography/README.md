@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Non-audible; audible in Sec. 4.3 | Silent-mode training |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Prompted word labels | No training-only signal |  | ● Standard (Inherited.) |
+| M01 Training-time act | Non-audible; audible in Sec. 4.3 | Silent-mode training |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Prompted word labels | No training-only signal |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Pooled sessions, VN, FSA | Session-dependent evaluation | 3 of 5 | ▲ Ahead (None of 3 read priors held out a session.) |
 | M04 Use-time act | Cross-mode test, pooling | One mode per study | 3 of 5 | ● Standard (Mode confounded with block.) |
-| M05 Sensing | 7 wet pairs, 600 Hz | Chan et al. muscle set |  | ● Standard (Inherited.) |
-| M06 Decoding | Per-word HMM | Per-word HMM |  | ● Standard (Inherited.) |
+| M05 Sensing | 7 wet pairs, 600 Hz | Chan et al. muscle set |  | ● Standard (Unchanged.) |
+| M06 Decoding | Per-word HMM | Per-word HMM |  | ● Standard (Unchanged.) |
 | M07 Runtime aids | None | None |  | – Not applicable (Closed set of ten digits.) |
-| M08 Output | Word label | Word label |  | ● Standard (Inherited.) |
+| M08 Output | Word label | Word label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None |  | – Not applicable (Offline study.) |
 | M10 Correction | None | None |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Prompted words | Prompted words |  | ● Standard (Inherited.) |
+| M11 Eval reference | Prompted words | Prompted words |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Within-session; all pairs | Within-recording accuracy |  | ● Standard (Backward pairs averaged.) |
-| M13 Hardware & limits | Wet electrodes, offline | Wet electrodes, offline |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Wet electrodes, offline | Wet electrodes, offline |  | ● Standard (Unchanged.) |
 
 </details>
 

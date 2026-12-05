@@ -4,7 +4,7 @@ Bowen Shi, Wei-Ning Hsu, Abdelrahman Mohamed. Interspeech 2022. [doi:10.21437/In
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training (M03): self-supervised audio-visual pre-training with noise mixed into pre-training and fine-tuning. The design was new for AVSR: none of the 143 AVSR ledger studies dated before it pre-trains self-supervised or adds noise in pre-training (pattern match, Appendix). M03 is still standard, not ahead: every result is one run on one test set (Sec. 3.1), and the new part, noise in pre-training, buys 1.5 and 1.1 WER points (Table 3). M12 is behind the best comparable work: earlier AVSR studies reported 95% confidence intervals or repeated runs [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4); this paper reports neither. The headline 49.6% babble reduction over [[5]](#ref-5) sets 30 h of labels plus unlabelled pre-training and a LARGE model against a 433 h supervised system: it measures the whole recipe.
+The paper [[1]](#ref-1) changes training (M03): self-supervised audio-visual pre-training with noise mixed into pre-training and fine-tuning. The design was new for AVSR: none of the 143 AVSR ledger studies dated before it pre-trains self-supervised or adds noise in pre-training (pattern match, Appendix). M03 is still standard, not ahead: every result is a lone run on one test set (Sec. 3.1), and the new part, noise in pre-training, buys 1.5 and 1.1 WER points (Table 3). M12 is behind the best comparable work: earlier AVSR studies reported 95% confidence intervals or repeated runs [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4); this paper reports neither. The headline 49.6% babble reduction over [[5]](#ref-5) sets 30 h of labels plus unlabelled pre-training and a LARGE model against a 433 h supervised system: it measures the whole recipe.
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes training (M03): self-supervised audio-visual pre
 
 **State of the art:** In 2026, at the same budget (Large model, LRS3 and VoxCeleb2 unlabelled, 30 h of labels), pseudo-labelling reaches 2.2% clean AVSR WER against 3.3% for AV-HuBERT, a third lower (inference) [[9]](#ref-9) [later]. In NOISEX babble at 10 to -5 dB (Base, 30 h, no noise augmentation for any model) it averages 14.1% against 24.4%, 42% lower (inference).
 
-Pre-training carries most of the gain: noisy WER falls from 42.9% from scratch to 9.3% with clean pre-training at 30 h (Table 3). The scratch baseline is weak: 3.5% clean AV WER at 433 h (Table 3) against 2.3% for the supervised Conformer of [[7]](#ref-7) at 595 h (Table 2). Noise in pre-training moves average noisy WER from 9.3% to 7.8% at 30 h and from 6.9% to 5.8% at 433 h (16.1% and 15.9% relative, Table 3), one run per cell. Two label budgets repeat the direction, not the measurement: standard. Later gains came without noise augmentation [[9]](#ref-9) (inference).
+Pre-training carries most of the gain: noisy WER falls from 42.9% from scratch to 9.3% with clean pre-training at 30 h (Table 3). The scratch baseline is weak: 3.5% clean AV WER at 433 h (Table 3) against 2.3% for the supervised Conformer of [[7]](#ref-7) at 595 h (Table 2). Noise in pre-training moves average noisy WER from 9.3% to 7.8% at 30 h and from 6.9% to 5.8% at 433 h (16.1% and 15.9% relative, Table 3), a lone run per cell. Two label budgets repeat the direction, not the measurement: standard. Later gains came without noise augmentation [[9]](#ref-9) (inference).
 
 ### M12 Evaluation: noise categories and run variability
 

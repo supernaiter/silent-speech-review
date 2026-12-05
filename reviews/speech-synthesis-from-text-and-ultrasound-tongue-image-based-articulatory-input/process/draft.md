@@ -4,7 +4,7 @@ Csapó, T. G., Tóth, L., Gosztolya, G., Markó, A. · arXiv preprint · 2021 ·
 
 ## Verdict
 
-The paper changes one component: the acoustic model of a Merlin DNN-TTS receives 128 PCA coefficients of the ultrasound tongue image next to the linguistic features (M06) [[1]](#ref-1). The network is the field's usual frame-wise fully connected regression, so M06 is standard; the pairing is new only in its sensor, as the paper's own Sec. 1.3 scopes it after EMA-based articulatory TTS. Test MCD falls for all 8 speakers, but by 0.015 to 0.229 dB, about 2% on average, from one run per speaker on roughly 10 test sentences (Table 1, Sec. 2.1; inference). On the test set BAP error rises for 6 of 8 speakers and voicing error for all 8 (Tables 2, 5; inference), so the excitation claim fails. Naturalness is claimed (Abstract, Sec. 5) without the listening test the same group ran in at least 4 earlier ultrasound-to-speech studies (M12, behind). The ultrasound input is a recording of the very utterance being scored, and the system needs text and articulation together, which the authors concede rules out TTS or silent-speech use (Sec. 5).
+The paper changes one component: the acoustic model of a Merlin DNN-TTS receives 128 PCA coefficients of the ultrasound tongue image next to the linguistic features (M06) [[1]](#ref-1). The network is the field's usual frame-wise fully connected regression, so M06 is standard; the pairing is new only in its sensor, as the paper's own Sec. 1.3 scopes it after EMA-based articulatory TTS. Test MCD falls for all 8 speakers, but by 0.015 to 0.229 dB, about 2% on average, from a lone run per speaker on roughly 10 test sentences (Table 1, Sec. 2.1; inference). On the test set BAP error rises for 6 of 8 speakers and voicing error for all 8 (Tables 2, 5; inference), so the excitation claim fails. Naturalness is claimed (Abstract, Sec. 5) without the listening test the same group ran in at least 4 earlier ultrasound-to-speech studies (M12, behind). The ultrasound input is a recording of the very utterance being scored, and the system needs text and articulation together, which the authors concede rules out TTS or silent-speech use (Sec. 5).
 
 ## Against the field, component by component
 
@@ -18,7 +18,7 @@ Multi-frame input was already established: the group's 2017 DNN took 5 images [[
 
 ### M05 Sensor: probe position (incidental)
 
-**Usual approach:** Inherited: midsagittal Micro ultrasound at 81.5 fps from UltraSuite-TaL80 (Sec. 2.1), as in the group's earlier data at 81.67 fps [[6]](#ref-6).
+**Usual approach:** Unchanged: midsagittal Micro ultrasound at 81.5 fps from UltraSuite-TaL80 (Sec. 2.1), as in the group's earlier data at 81.67 fps [[6]](#ref-6).
 
 **State of the art:** The misalignment measure, MSE between per-utterance mean images, comes from 2020 work that tied it to no recognition or synthesis outcome [[7]](#ref-7); this paper adds a qualitative link to synthesis error.
 
@@ -38,7 +38,7 @@ Against the best comparable work, the authors' own, it is behind: listening test
 |---|---|---|---|---|
 | M01 Training-time action | Read sentences, TaL80 | Recorded read or overt speech (slot-filled 3,882) | – | standard |
 | M02 Training-only supervision | WORLD features of paired audio | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-speaker DNN, one run | Training records (slot-filled 1,526) | – | standard |
+| M03 Training and adaptation | Per-speaker DNN, no spread | Training records (slot-filled 1,526) | – | standard |
 | M04 Use-time action | Audible reading, text supplied | Silent or overt (slot-filled 5,595) | – | standard |
 | M05 Sensors | Micro probe, 81.5 fps, PCA 128 | Midsagittal ultrasound (slot-filled 7,329) | – | standard |
 | M06 Processing and decoding | Text + 1 UTI frame, 6x1024 MLP | Frame-wise DNN or CNN (pattern match 37) | [[4]](#ref-4) (2026): WER 15.93% TaL1 | standard |

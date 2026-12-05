@@ -17,11 +17,11 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Joint fine-tuning of three stages | Joint optimization of cascade stages |  | ● Standard (Inherited from LipCH-Net joint optimization.) |
+| M01 Training-time act | Joint fine-tuning of three stages | Joint optimization of cascade stages |  | ● Standard (Taken from LipCH-Net joint optimization.) |
 | M02 Teacher signal | Pinyin and tone labels from ASR text | Derived phonetic labels |  | ● Standard (Derivation of pinyin and tone labels not stated.) |
 | M03 Train / calibrate | Length curriculum, scheduled sampling | WAS training recipe |  | ● Standard (No repeated runs reported.) |
-| M04 Use-time act | Overt broadcast speech, audio removed | Overt speech video |  | ● Standard (Inherited.) |
-| M05 Sensing | 64x128 grayscale lip crops, VGG | Lip crops from video |  | ● Standard (Inherited.) |
+| M04 Use-time act | Overt broadcast speech, audio removed | Overt speech video |  | ● Standard (Unchanged.) |
+| M05 Sensing | 64x128 grayscale lip crops, VGG | Lip crops from video |  | ● Standard (Unchanged.) |
 | M06 Decoding | Pinyin, tone, then characters | Pinyin cascade, no tone stage | 1 of 3 | ● Standard (No prior lip-reading tone stage; no repeated runs reported.) |
 | M07 Runtime aids | Greedy decoding, no LM | No external LM |  | ● Standard (Tone attention called LM-like without test.) |
 | M08 Output | Chinese characters (1,779) | Characters |  | ● Standard (Authors suggest word units (Sec. 5).) |
@@ -151,7 +151,7 @@ Data behind this review. Full texts of the papers are not included.
 
 - [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new (M06); Kinetics pre-training (M03) is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
 - [Lipper: Synthesizing Thy Speech using Multi-View Lipreading](../lipper-synthesizing-thy-speech-using-multi-view-lipreading/) (2019). Multi-view input (M05) and LPC/LSP regression (M06) are standard; the view gain shrinks to +2-6% on two held-out speakers. Evaluation (M12) lacks STOI/ESTOI, ASR WER and transcription.
-- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech in the ledger, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; one run, one test set: all changes standard.
+- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech in the ledger, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; no spread, one test set: all changes standard.
 - [Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading](../spatio-temporal-fusion-based-convolutional-sequence-learning-for-lip-reading/) (2019). STFM and the convolutional encoder-decoder (M06) are standard: layout-keeping reduction predates it, baselines are weakened; LRW SOTA claim fails; LM use never stated (M07).
 - [Video-Driven Speech Reconstruction using Generative Adversarial Networks](../video-driven-speech-reconstruction-using-generative-adversarial-networks/) (2019). Direct-waveform GAN (M06) and speech-encoder perceptual loss (M02) are early but standard; the perceptual loss carries the words. Unseen-speaker WER 40.5% (successor 16%); no listener test.
 - [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels (M02) replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.

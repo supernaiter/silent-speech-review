@@ -5162,7 +5162,7 @@
    "isca-yoshida10-twolayer",
    "isca-dean07-mshmm"
   ],
-  "note": "Dated against 2014-12, deduplicated, non-recognizer studies excluded: prior 55 AVSR studies, multi-stream or coupled HMM 26, feature concatenation 22, automatic or trained weights 9, deep multimodal fusion 0 (outside the population: w2076462394-ngiamavsr; Huang and Kingsbury 2013, target ref 19, not in the wiki); [concurrent] 4; [later] 256."
+  "note": "Dated against 2014-12, deduplicated, non-recognizer studies excluded: prior 55 AVSR studies, multi-stream or coupled HMM 26, feature concatenation 22, automatic or trained weights 9, deep multimodal fusion 0 (outside the population: w2076462394-ngiamavsr; Huang and Kingsbury 2013, target ref 19, named by citation); [concurrent] 4; [later] 256."
  },
  "read_fulltext": [
   {
@@ -5952,7 +5952,7 @@
    "isca-liu20r-lipgraph": "reference to whispered speech",
    "oa-W2257285929": "phone label"
   },
-  "note": "No prior or [concurrent] AVSR study in the population names gated cross-attention; 12 [later] studies do. Decoder-side cross-modal attention trained from scratch is prior (TM-seq2seq, arxiv-1809.02108, read). Visual injection into a frozen pretrained recognizer is prior outside the population pattern (AVFormer, cvf-seo23-avformer, full frames, read); Whisper with visual prompts is prior (arxiv-2305.11095, read). FAVA (May et al., ASRU 2023, target ref. [6]) is not in the wiki and is described through the target. [Concurrent] Adaptive AV (arxiv-2312.13873, read) freezes Whisper and trains a cross-modal attention fusion module that enhances the input from lip and audio features."
+  "note": "No prior or [concurrent] AVSR study in the population names gated cross-attention; 12 [later] studies do. Decoder-side cross-modal attention trained from scratch is prior (TM-seq2seq, arxiv-1809.02108, read). Visual injection into a frozen pretrained recognizer is prior outside the population pattern (AVFormer, cvf-seo23-avformer, full frames, read); Whisper with visual prompts is prior (arxiv-2305.11095, read). FAVA (May et al., ASRU 2023, target ref. [6]) is named by citation. [Concurrent] Adaptive AV (arxiv-2312.13873, read) freezes Whisper and trains a cross-modal attention fusion module that enhances the input from lip and audio features."
  },
  "usual_approach_whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr": {
   "design": "feature concatenation of audio and visual streams in a recognizer trained on audio-visual data (cross-modal attention named in 14, gated cross-attention in 0)",
@@ -5969,7 +5969,7 @@
  "state_of_the_art_whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr": {
   "pid": "arxiv-2607.29112",
   "year": 2026,
-  "metric": "LRS3 AVSR WER at 0 dB babble, DoubleHelix (LLaMA-3.2-3B with LoRA on frozen Whisper-medium and AV-HuBERT, 1,759 h, babble file unspecified, single run); AVGER 3.7% in the same table; 0.68% clean",
+  "metric": "LRS3 AVSR WER at 0 dB babble, DoubleHelix (LLaMA-3.2-3B with LoRA on frozen Whisper-medium and AV-HuBERT, 1,759 h, babble file unspecified, no spread); AVGER 3.7% in the same table; 0.68% clean",
   "value": 3.8,
   "unit": "% WER",
   "timing": "later",
@@ -6320,7 +6320,7 @@
    "gated_fusion_prior": [
     "arxiv-1704.03152 (multimodal GRU with gating units; not tested on mixtures)"
    ],
-   "cited_by_target_not_in_wiki": [
+   "cited_by_target_named_by_citation": [
     "Tao and Busso 2018, Gating neural network for large vocabulary audiovisual speech recognition (target ref [27], doi 10.1109/TASLP.2018.2815268)"
    ],
    "concurrent": {
@@ -6765,10 +6765,10 @@
     "bilinear": 0,
     "hidden_layer_fusion": 0
    },
-   "uncited_prior_not_in_wiki": [
+   "uncited_prior_not_in_ledger": [
     "Huang and Kingsbury, ICASSP 2013, doi 10.1109/ICASSP.2013.6639140 (closed access): a DBN combining mid-level features of single-modality DBNs (isca-ninomiya15-dbnf), 21% relative WER over HMM models on 5.3 h of in-house audio-visual data (isca-liu19j-bayesianav; arxiv-1703.04105); not in the target reference list"
    ],
-   "target_cited_not_in_wiki": [
+   "target_cited_named_by_citation": [
     "Yuhas, Goldstein and Sejnowski 1989 [YGS89]",
     "Meier, Hurst and Duchnowski 1996 [MHD96]",
     "Pitsikalis et al. 2006 [PKPM06]",
@@ -6911,7 +6911,7 @@
   "concatenation_named_deep_era": 55,
   "reliability_or_stream_weight_named": 70,
   "learned_reliability_deep_hits": 23,
-  "learned_time_variant_weighting_designs_after_hand_check": 5,
+  "learned_time_variant_weighting_designs_after_check_on_reading": 5,
   "designs": [
    "arxiv-1811.05250 modality attention (2018)",
    "arxiv-2001.01656 modality fusion gates (2020)",
@@ -6920,9 +6920,9 @@
    "doi-10.3390-s22155501 reliability-based DFN, hybrid and E2E (2022)"
   ],
   "cross_modal_attention_named": 10,
-  "count_type": "concatenation, reliability and attention counts are mention counts (upper bound); the 5 learned weighting designs are hand-checked design counts"
+  "count_type": "concatenation, reliability and attention counts are mention counts (upper bound); the 5 learned weighting designs are checked design counts"
  },
- "population_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Population for this review: the 349 unique AVSR studies of the published table (ledger pattern), deduplicated by key; 22 non-decoders excluded by hand (human perception and cochlear-implant studies, trackers and segmenters, corpora or visual-only benchmarks without an AVSR decoder, reviews); dated by first public month (arXiv id month; ISCA ids by year, Interspeech 2022-2023 as concurrent; Sensors and MDPI papers by publication month): 134 prior (before 2022-09), 40 [concurrent] (2022-09 to 2023-09), 152 [later], target excluded. Deep-era subset (2015 or later) of the prior studies: 69.",
+ "population_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Population for this review: the 349 unique AVSR studies of the published table (ledger pattern), deduplicated by key; 22 non-decoders excluded on reading (human perception and cochlear-implant studies, trackers and segmenters, corpora or visual-only benchmarks without an AVSR decoder, reviews); dated by first public month (arXiv id month; ISCA ids by year, Interspeech 2022-2023 as concurrent; Sensors and MDPI papers by publication month): 134 prior (before 2022-09), 40 [concurrent] (2022-09 to 2023-09), 152 [later], target excluded. Deep-era subset (2015 or later) of the prior studies: 69.",
  "usual_approach_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
   "design": "feature concatenation of audio and visual encodings (mention count)",
   "n": 55,
@@ -6938,7 +6938,7 @@
   "timing": "later",
   "comparison": "AV-RelScore re-trained under the same recipe 10.8 (11.3 as published) in the same table"
  },
- "inclusion_rule_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Same 349-study AVSR population, classified by the fusion design its full text names: feature concatenation, reliability or stream weighting, learned time-variant weighting in a neural decoder (modality attention, gates, reliability-informed fusion nets), cross-modal attention. Boundary: concatenation, reliability and attention are mention counts (upper bound); learned time-variant weighting is counted only after hand check; state at the target's time from studies first public before 2022-09; deep-era subset from 2015.",
+ "inclusion_rule_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Same 349-study AVSR population, classified by the fusion design its full text names: feature concatenation, reliability or stream weighting, learned time-variant weighting in a neural decoder (modality attention, gates, reliability-informed fusion nets), cross-modal attention. Boundary: concatenation, reliability and attention are mention counts (upper bound); learned time-variant weighting is counted only after checking; state at the target's time from studies first public before 2022-09; deep-era subset from 2015.",
  "known_item_recall_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
   "seeds_in_wiki": 10,
   "found": 10,

@@ -46,4 +46,4 @@
 | 44 | Appendix: literature search | At target time in the setting: listener test 10 of 16, VCV or CV items 6 of 16, forced-choice identification 4 of 16 (pattern match). |  |  | tally |  |
 | 45 | Appendix: literature search | Read in full: [2], [7]. | [2] Bocquelet, F., Hueber, T., Girin, L., Savariaux, C., Yvert, B. “Real-time Control of a DNN; [7] Aryal, S., Gutierrez-Osuna, R. “Articulatory-based conversion of foreign accents with deep |  | tally |  |
 | 46 | Appendix: literature search | Known-item recall 1.0 (published table). |  |  | tally |  |
-| 47 | Appendix: literature search | Cited by the target and outside the wiki: Toda, Black and Tokuda 2008, the GMM articulatory-to-acoustic mapping the paper names as the prior state of the art (reference 34 of the paper). |  |  | tally |  |
+| 47 | Appendix: literature search | Cited by the target and named by citation: Toda, Black and Tokuda 2008, the GMM articulatory-to-acoustic mapping the paper names as the prior state of the art (reference 34 of the paper). |  |  | tally |  |

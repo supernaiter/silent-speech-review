@@ -22,7 +22,7 @@ Convolution is what moves WER: the fully connected Deep AE gives 7.37% and the C
 
 **State of the art:** 6.17% (2019), the paper's own value, 0.28 points below the 6.45% reference (inference). The two [later] studies recognizing the SSC sentences change the language model (2020) [[6]](#ref-6) or re-record the sentences (2022) [[7]](#ref-7) (Appendix), so no later study tests the closed-bigram number under its own condition.
 
-Ji et al. report 6 insertions, 8 deletions and 52 substitutions over 1023 words for 6.45% (Table 2) [[3]](#ref-3). The target's length-30 DCT (6.45%) and Deep AE (7.72%) equal Ji et al.'s values, but its new values, such as 6.17%, 6.22% and 6.58%, are not whole error counts over 1023 words (inference): averages over runs or another test set, neither stated. Reconstruction test frames (30,000) are drawn at random from the single-speaker SSC archive (§3.2), so they neighbour training frames of the same utterances (inference). Verdict: standard, with the same single-run reporting as Ji et al.
+Ji et al. report 6 insertions, 8 deletions and 52 substitutions over 1023 words for 6.45% (Table 2) [[3]](#ref-3). The target's length-30 DCT (6.45%) and Deep AE (7.72%) equal Ji et al.'s values, but its new values, such as 6.17%, 6.22% and 6.58%, are not whole error counts over 1023 words (inference): averages over runs or another test set, neither stated. Reconstruction test frames (30,000) are drawn at random from the single-speaker SSC archive (§3.2), so they neighbour training frames of the same utterances (inference). Verdict: standard, with the same unrepeated reporting as Ji et al.
 
 ## The 13 components
 
@@ -39,7 +39,7 @@ Ji et al. report 6 insertions, 8 deletions and 52 substitutions over 1023 words 
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | SSC split for WER; random frames for reconstruction | SSC split (slot-filled 239) | – | standard |
-| M12 Evaluation | WER, 1023 words, single runs; MSE, CW-SSIM | SSC WER, closed bigram (pattern match 3) | 6.17% WER [[1]](#ref-1) | standard |
+| M12 Evaluation | WER, 1023 words, no spread; MSE, CW-SSIM | SSC WER, closed bigram (pattern match 3) | 6.17% WER [[1]](#ref-1) | standard |
 | M13 Device and cost | Offline helmet; no runtime | Laboratory prototype (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence

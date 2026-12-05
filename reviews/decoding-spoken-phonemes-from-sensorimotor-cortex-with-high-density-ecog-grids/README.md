@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Same cued runs as test | No separate action |  | ● Standard (Inherited.) |
-| M02 Teacher signal | None; acoustically verified cue labels | None |  | ● Standard (Inherited.) |
-| M03 Train / calibrate | Per-participant templates | Per-subject training |  | ● Standard (Inherited.) |
+| M01 Training-time act | Same cued runs as test | No separate action |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | None; acoustically verified cue labels | None |  | ● Standard (Unchanged.) |
+| M03 Train / calibrate | Per-participant templates | Per-subject training |  | ● Standard (Unchanged.) |
 | M04 Use-time act | Overt isolated phonemes or rest | Overt speech |  | ● Standard (No attempted or silent condition.) |
 | M05 Sensing | HD-ECoG, 3–4 mm, 32–72 electrodes | Clinical grid, base 16 prior studies | 10 of 16 | ● Standard (Departs; density gain not supported (no density test).) |
 | M06 Decoding | Spatiotemporal template correlation | Trained decoder, base 16 prior studies | 14 of 16 | ● Standard (Departs; same as group gesture method; SVM equal.) |
-| M07 Runtime aids | Closed set, no LM | No LM, closed set |  | ● Standard (Inherited.) |
-| M08 Output | Class label, offline | Class label |  | ● Standard (Inherited.) |
+| M07 Runtime aids | Closed set, no LM | No LM, closed set |  | ● Standard (Unchanged.) |
+| M08 Output | Class label, offline | Class label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Offline study |  | – Not applicable (Offline study.) |
 | M10 Correction | None (offline) | Offline study |  | – Not applicable (Offline study.) |
 | M11 Eval reference | Cued label; VOT from audio; rest at midpoint | Prompt or hand labels |  | ● Standard (Onset and rest anchoring; see claims.) |
 | M12 Evaluation | Leave-one-trial-out, permutation chance | k-fold CV, base 16 prior studies | 11 of 16 | ● Standard (No run-held-out test.) |
-| M13 Hardware & limits | Clinical monitoring, offline | Offline clinical recording |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Clinical monitoring, offline | Offline clinical recording |  | ● Standard (Unchanged.) |
 
 </details>
 
@@ -95,7 +95,7 @@ Kellis et al. used 1-mm micro-ECoG [[4]](#ref-4); the authors cite Blakely 2008 
 ## Questions for the authors
 
 - Were run-wise z-score statistics (Sec. 2.3) computed over the whole run, including the held-out trial?
-- How many runs per participant, and were trials of one run split across folds?
+- How many runs per participant, and were trials of a lone run split across folds?
 - What is the cue-to-VOT latency per phoneme?
 - Which seeds drew the shuffles and random subsets?
 

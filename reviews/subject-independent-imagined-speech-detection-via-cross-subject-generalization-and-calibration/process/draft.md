@@ -4,7 +4,7 @@ Ko, B.-K., Kim, S., Lee, S.-H. · arXiv preprint · 2025 · [arXiv:2511.13739](h
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes only the training regime (M03) of an inherited EEG speech-versus-idle detector: a subject-cyclic schedule and fine-tuning on 5–15% of the held-out subject's samples. Both are standard. The cyclic schedule has no counterpart among 141 EEG imagined-speech studies (pattern match, Appendix), but rests on one comparison of two settings, with no pooled baseline and no seeds. Target-subject calibration after source-subject training was described by 2021 [[2]](#ref-2). Without calibration the detector barely separates the classes (MCC 0.044 and 0.123, Table I), so "subject-independent" holds only with the target's labelled data. Every label is a surrogate timed from overt speech [[3]](#ref-3), so detection of imagery itself is not shown.
+The paper [[1]](#ref-1) changes only the training regime (M03) of a carried-over EEG speech-versus-idle detector: a subject-cyclic schedule and fine-tuning on 5–15% of the held-out subject's samples. Both are standard. The cyclic schedule has no counterpart among 141 EEG imagined-speech studies (pattern match, Appendix), but rests on one comparison of two settings, with no pooled baseline and no seeds. Target-subject calibration after source-subject training was described by 2021 [[2]](#ref-2). Without calibration the detector barely separates the classes (MCC 0.044 and 0.123, Table I), so "subject-independent" holds only with the target's labelled data. Every label is a surrogate timed from overt speech [[3]](#ref-3), so detection of imagery itself is not shown.
 
 ## Against the field, component by component
 

@@ -65,7 +65,7 @@ Kellis et al. used 1-mm micro-ECoG for words [[4]](#ref-4). "The high classifica
 ## Questions for the authors
 
 - Were templates and run-wise z-scores computed without the held-out trial?
-- How many runs per participant, and were trials of one run split across training and test?
+- How many runs per participant, and were trials of a lone run split across training and test?
 - What is the mean cue-to-VOT latency per phoneme, and does STMF accuracy survive alignment on the HFB response?
 - Which seeds drew the shuffles and random subsets?
 

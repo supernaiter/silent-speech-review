@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Read-aloud sentences, voiced | Reading tasks | 4,015 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Read-aloud sentences, voiced | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Match a spectral encoder's embedding | Direct spectral regression (10) | 40 of 8,995 | ● Standard (2017 precedent [@akbari2018lip2audspec]; mixed.) |
-| M03 Train / calibrate | Pooled speakers; JNAS vocoder | Per-corpus training | 1,608 of 8,995 | ● Standard (Inherited.) |
-| M04 Use-time act | Voiced speech with EMA | Voiced articulation | 6,538 of 8,995 | ● Standard (Inherited.) |
+| M03 Train / calibrate | Pooled speakers; JNAS vocoder | Per-corpus training | 1,608 of 8,995 | ● Standard (Unchanged.) |
+| M04 Use-time act | Voiced speech with EMA | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Nine EMA coils; four-coil subset | EMA coils on lips, jaw, tongue | 8,898 of 8,995 | ● Standard (Subset as Fig. 5 bars only.) |
 | M06 Decoding | EMA to spectrogram, Parallel WaveGAN | Parametric vocoder features (40) | 69 of 8,995 | ● Standard (Spectrogram-only system loses to WORLD.) |
-| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | Waveform in the recorded voice | Synthesized audio | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | Waveform in the recorded voice | Synthesized audio | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Same-speaker 304/50 split | Within-corpus splits | 239 of 8,995 | ● Standard (No reference row.) |
@@ -84,7 +84,7 @@ EMA2S offers only an A/B choice against the baseline (10 listeners, 15 pairs eac
 ## Where the claims outrun the evidence
 
 - The preference result, 83% vs 17% (§IV-C.3), has no chance level, test or interval.
-- "Multimodal jointly training" as the source of improvement (§IV-C.2) rests on single runs without variance (Table I), so 2-3% increments over S II cannot be separated from run-to-run variation (inference).
+- "Multimodal jointly training" as the source of improvement (§IV-C.2) rests on lone runs without variance (Table I), so 2-3% increments over S II cannot be separated from run-to-run variation (inference).
 - S III adds both a pre-trained spectral encoder and the deep feature loss to S I (§IV-C.2), so its gains cannot be attributed to the loss.
 - The four-sensor result is shown only as bars (§IV-C.4, Fig. 5).
 - The same three speakers appear in training and test (304/50 utterances each), sessions and sentence overlap unstated (§IV-A).

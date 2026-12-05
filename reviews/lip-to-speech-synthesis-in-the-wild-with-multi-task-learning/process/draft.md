@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes training-only supervision (M02), adding a CTC te
 
 ### M02 Training-only supervision: CTC on visual features and frozen-ASR feature matching
 
-**Usual approach:** Of 23 prior video-to-speech systems (pattern match, hits checked; 2 same-group systems unclassified, Appendix), 19 train on acoustic targets alone, 2 add a text loss on the visual features [[2]](#ref-2), [[7]](#ref-7), 2 a feature loss through a frozen pretrained speech network [[3]](#ref-3), [[4]](#ref-4), and 0 both. The paper combines a CTC loss on the conformer output with an MSE between frozen-ASR features of generated and real speech (Sec. 3.1, 3.2).
+**Usual approach:** Of 23 prior video-to-speech systems (pattern match, classified; 2 same-group systems unclassified, Appendix), 19 train on acoustic targets alone, 2 add a text loss on the visual features [[2]](#ref-2), [[7]](#ref-7), 2 a feature loss through a frozen pretrained speech network [[3]](#ref-3), [[4]](#ref-4), and 0 both. The paper combines a CTC loss on the conformer output with an MSE between frozen-ASR features of generated and real speech (Sec. 3.1, 3.2).
 
 **State of the art:** V2SFlow-A reaches 28.5% LRS3 WER (2024, [later]; SVTS unseen-speaker split, ASR of Ma et al. 2021, audio-derived speaker embedding) [[8]](#ref-8); this paper scores 65.8% under the same recognizer [[5]](#ref-5).
 
@@ -18,7 +18,7 @@ In vid2voc the CTC loss raised GRID ESTOI only from 0.448 to 0.455 (Table 3) [[2
 
 ### M07 Lexicon and auxiliary information: speaker embedding from the test utterance
 
-**Usual approach:** Of the 23 prior systems (pattern match, hits checked), 18 use no speaker input at use time, 1 a face-derived embedding and 4 an embedding from reference audio, SVTS from another clip of the same speaker [[9]](#ref-9). The paper trains a three-layer encoder jointly on a 0.5 s clip (Sec. 3.3, 4.2.2).
+**Usual approach:** Of the 23 prior systems (pattern match, classified), 18 use no speaker input at use time, 1 a face-derived embedding and 4 an embedding from reference audio, SVTS from another clip of the same speaker [[9]](#ref-9). The paper trains a three-layer encoder jointly on a 0.5 s clip (Sec. 3.3, 4.2.2).
 
 **State of the art:** V2SFlow-A reports 0.851 speaker-embedding cosine similarity on LRS3 unseen speakers (2024, [later]) [[8]](#ref-8); this paper reports no speaker-similarity measure.
 
@@ -26,7 +26,7 @@ The text says "random short audio clip of the same speaker" (Sec. 4.2.2), but te
 
 ### M12 Evaluation: unnamed WER recognizer, no listener test
 
-**Usual approach:** Of the 23 prior systems (pattern match, Appendix), 13 run a listener test (hits checked), among them the group's VCA-GAN with 12 participants [[10]](#ref-10); 11 report ASR WER (mentions included); 0 report repeated runs. The paper reports STOI, ESTOI, PESQ and WER from a recognizer described only as different from the training ASR (Sec. 4.2.4), with no listener test.
+**Usual approach:** Of the 23 prior systems (pattern match, Appendix), 13 run a listener test (classified), among them the group's VCA-GAN with 12 participants [[10]](#ref-10); 11 report ASR WER (mentions included); 0 report repeated runs. The paper reports STOI, ESTOI, PESQ and WER from a recognizer described only as different from the training ASR (Sec. 4.2.4), with no listener test.
 
 **State of the art:** LipVoicer (2023, [concurrent]) re-tested this paper with a public ASR (1.0% WER on real LRS3): 57.4% against SVTS 82.4%, and an LRS2 intelligibility score of 2.07 against 4.33 for ground truth [[6]](#ref-6).
 
@@ -38,7 +38,7 @@ The authors retrained both baselines (Sec. 4.4) and the released test script sco
 |---|---|---|---|---|
 | M01 Training-time action | Overt read speech video, paired audio | Recorded overt speech video | – | standard |
 | M02 Training-only supervision | CTC on visual features + frozen-ASR feature loss | Acoustic targets only (2 text loss, 2 feature loss) (pattern match 19) | [[8]](#ref-8) (2024): LRS3 WER 28.5% (this paper 65.8%, same ASR) | standard |
-| M03 Training and adaptation | One run per setting; ASR loss switched on late | Single training run | – | standard |
+| M03 Training and adaptation | A lone run per setting; ASR loss switched on late | Single training run | – | standard |
 | M04 Use-time action | Overt speech, audio muted | Overt speech video | – | standard |
 | M05 Sensors | 112 x 112 grayscale lip crop | Lip or face crop | – | standard |
 | M06 Processing and decoding | ResNet18 + conformer, deeper 1D-conv synthesizer | Encoder plus spectrogram decoder | – | standard |
@@ -71,7 +71,7 @@ The authors retrained both baselines (Sec. 4.4) and the released test script sco
 
 ## Appendix: literature search
 
-Population for every topic: 188 candidate folders (the 165-study pattern population of the published video-to-speech tables, plus video-to-speech titles from the index), each with an include or exclude decision; 79 folders included and merged by ledger key and real title into 54 systems: the target, 23 prior (first public before 2022-08), 11 [concurrent] (2022-08 to 2023-08) and 19 [later]; 109 folders excluded (42 face or lip motion generation, 25 audio input at test, 17 other sensors, 12 other tasks, 7 recognition or lip-reading applications, 7 datasets, reviews or perception studies, 1 audio-visual coding). Dated against the target's first public month, 2023-02 (arXiv v1). Two same-group earlier systems are unclassified: Hong et al. 2021, the target's reference 17 [[11]](#ref-11), and VisageSynTalk 2022 [[12]](#ref-12); the group's VCA-GAN [[10]](#ref-10) and memory-bridging system are among the 23. Counts are full-text pattern matches with reference lists removed; prior hits are checked in text, [concurrent] and [later] counts include mentions. Known-item recall 1.0 (7 of 7: the video-to-speech systems the target cites).
+Population for every topic: 188 candidate folders (the 165-study pattern population of the published video-to-speech tables, plus video-to-speech titles from the ledger), each with an include or exclude decision; 79 folders included and merged by ledger key and real title into 54 systems: the target, 23 prior (first public before 2022-08), 11 [concurrent] (2022-08 to 2023-08) and 19 [later]; 109 folders excluded (42 face or lip motion generation, 25 audio input at test, 17 other sensors, 12 other tasks, 7 recognition or lip-reading applications, 7 datasets, reviews or perception studies, 1 audio-visual coding). Dated against the target's first public month, 2023-02 (arXiv v1). Two same-group earlier systems are unclassified: Hong et al. 2021, the target's reference 17 [[11]](#ref-11), and VisageSynTalk 2022 [[12]](#ref-12); the group's VCA-GAN [[10]](#ref-10) and memory-bridging system are among the 23. Counts are full-text pattern matches with reference lists removed; prior hits are checked in text, [concurrent] and [later] counts include mentions. Known-item recall 1.0 (7 of 7: the video-to-speech systems the target cites).
 
 **M02, text-supervision-in-video-to-speech-training.** Inclusion rule: training-only content supervision beyond the acoustic target, either a text loss on the visual encoder or shared features, or a loss matching generated and real speech in a frozen pretrained speech network; recognizers used only for scoring, cascaded lip-reading back-ends and text at inference do not count. Known-item recall 1.0. Slot-filled M02: 31 unique studies; pattern match 165 unique studies. Prior (23): text loss 2 (7 hits, 5 mentions or other uses), frozen-network feature loss 2 (3 hits), both 0, neither 19. [Concurrent] (11): text-loss pattern 5, feature-loss pattern 4. [Later] (19): 5 and 4. Read in full: [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4); checked passage [[7]](#ref-7); state of the art [[8]](#ref-8), [[5]](#ref-5).
 

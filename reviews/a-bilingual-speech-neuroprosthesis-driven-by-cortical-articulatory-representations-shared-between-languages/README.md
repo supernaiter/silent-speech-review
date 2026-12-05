@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued attempted words | Cued production |  | ● Standard (Inherited (Moses 2021 lineage).) |
-| M02 Teacher signal | Cued labels | Cued labels |  | ● Standard (Inherited.) |
+| M01 Training-time act | Cued attempted words | Cued production |  | ● Standard (Unchanged (Moses 2021 lineage).) |
+| M02 Teacher signal | Cued labels | Cued labels |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Joint vocabulary; cross-language pretraining | Pretrain, then fine-tune, of 24 prior | 12 of 24 | ● Standard (Usual design; equal-data pretraining in both languages.) |
-| M04 Use-time act | One word per cued window | Word-by-word |  | ● Standard (Inherited.) |
-| M05 Sensing | 128-channel ECoG | Implanted electrodes |  | ● Standard (Inherited; same implant as Moses 2021.) |
-| M06 Decoding | Detector + GRU ensemble | Recurrent classifier |  | ● Standard (Inherited.) |
+| M04 Use-time act | One word per cued window | Word-by-word |  | ● Standard (Unchanged.) |
+| M05 Sensing | 128-channel ECoG | Implanted electrodes |  | ● Standard (Unchanged; same implant as Moses 2021.) |
+| M06 Decoding | Detector + GRU ensemble | Recurrent classifier |  | ● Standard (Unchanged.) |
 | M07 Runtime aids | Parallel beams; LM score sets language | Language given, of 24 prior | 16 of 24 | ● Standard (Score competition 0 of 24 prior here (PPRLM in acoustic LID); one participant, 21 blocks, in-corpus phrases.) |
 | M08 Output | Words | Words |  | ● Standard (178 words from 104 classes.) |
-| M09 Confirmation | Detector-gated | Detector-gated |  | ● Standard (Inherited.) |
-| M10 Correction | None | None |  | ● Standard (Inherited.) |
+| M09 Confirmation | Detector-gated | Detector-gated |  | ● Standard (Unchanged.) |
+| M10 Correction | None | None |  | ● Standard (Unchanged.) |
 | M11 Eval reference | Prompted corpus phrases | Prompted phrases |  | ● Standard (Test phrases taken from the language-model corpus.) |
 | M12 Evaluation | WER, language accuracy | WER |  | ● Standard (Test phrases in the language-model corpus.) |
-| M13 Hardware & limits | One participant | Single participant |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | One participant | Single participant |  | ● Standard (Unchanged.) |
 
 </details>
 

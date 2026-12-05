@@ -20,7 +20,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M01 Training-time act | Cued imagined words (5) | Instructed content | 22 of 8,995 | ● Standard (Public Track 3 protocol [@jeong2022bci].) |
 | M02 Teacher signal | Class labels | Class labels | 3 of 8,995 | ● Standard (Supervised cross-entropy only.) |
 | M03 Train / calibrate | Subject-dependent (term only) | Subject-dependent | 30 of 8,995 | ✕ Not reported (Term stated (Sec. IV); per-subject or pooled model not stated.) |
-| M04 Use-time act | Imagined speech | Imagined speech | 89 of 8,995 | ● Standard (Inherited dataset task.) |
+| M04 Use-time act | Imagined speech | Imagined speech | 89 of 8,995 | ● Standard (Unchanged dataset task.) |
 | M05 Sensing | 64-channel EEG, 256 Hz | Scalp EEG | 146 of 8,995 | ● Standard (Public dataset; 64 channels in 29 studies (pattern match).) |
 | M06 Decoding | CNN, then 2 LIF layers | CNN | 37 of 8,995 | ● Standard (Prior SNN-CNN inner-speech decoder [@sun2024smallworld]; no dense-head ablation.) |
 | M07 Runtime aids | None | None | 167 of 8,995 | – Not applicable (Five-way classification; no ledger LM mention among 167 studies.) |
@@ -28,7 +28,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M09 Confirmation | Offline | None | 5 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | None | 5 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Track 3; validation as test | Track 3 data | 16 of 8,995 | ● Standard (Competition test trials not used (Sec. III-A).) |
-| M12 Evaluation | Accuracy, F1; one run | Subject-independent term | 10 of 8,995 | ● Standard (Validation-as-test also in [@lee2020lengthwise]; no chance level, ablation or spread.) |
+| M12 Evaluation | Accuracy, F1; no spread | Subject-independent term | 10 of 8,995 | ● Standard (Validation-as-test also in [@lee2020lengthwise]; no chance level, ablation or spread.) |
 | M13 Hardware & limits | Offline; GPU timing | Offline | 112 of 8,995 | ● Standard (No energy or neuromorphic measurement.) |
 
 </details>
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes the decoder (M06): a temporal CNN feeds two leak
 
 **State of the art:** The best imagined-speech EEG classification in the Appendix table is 96.4% on four classes (2018) [[4]](#ref-4), with each recording run holding one class, so class and run coincide. The nearest spiking prior reached 27.66% on four words (2024; 10 participants, 128 channels, chance 25%, inference) [[2]](#ref-2); spiking networks have also decoded non-speech scalp EEG, e.g. limb kinematics (2021) [[5]](#ref-5). The paper's 80.13% on five classes comes from another dataset and split, so neither gap isolates the design.
 
-The real difference from the 2024 prior is order and training: there a spiking layer encodes and a CNN classifies; here a CNN encodes and a surrogate-gradient LIF network classifies (Sec. III-C). The prior is uncited. One run without seeds (Sec. IV), no dense-head control and an unstated spike-encoding rule (Sec. III-C.2) leave the difference untested. Verdict: standard.
+The real difference from the 2024 prior is order and training: there a spiking layer encodes and a CNN classifies; here a CNN encodes and a surrogate-gradient LIF network classifies (Sec. III-C). The prior is uncited. A lone run without seeds (Sec. IV), no dense-head control and an unstated spike-encoding rule (Sec. III-C.2) leave the difference untested. Verdict: standard.
 
 ### M12 Evaluation: the 2020 BCI Competition Track 3 data
 
@@ -74,7 +74,7 @@ The real difference from the 2024 prior is order and training: there a spiking l
 | M09 Confirmation | Offline | None (slot-filled 5) | – | not applicable |
 | M10 Correction | Offline | None (slot-filled 5) | – | not applicable |
 | M11 Reference construction | Track 3; validation as test | Track 3 data (pattern match 16) | – | standard |
-| M12 Evaluation | Accuracy, F1; one run | Subject-independent term (pattern match 10) | 82.6%, test trials (2022) [[3]](#ref-3) | standard |
+| M12 Evaluation | Accuracy, F1; no spread | Subject-independent term (pattern match 10) | 82.6%, test trials (2022) [[3]](#ref-3) | standard |
 | M13 Device and cost | Offline; GPU timing | Offline (pattern match 112) | 55.7% online (2024) [[7]](#ref-7) | standard |
 
 ## Where the claims outrun the evidence

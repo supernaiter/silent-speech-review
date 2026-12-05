@@ -53,7 +53,7 @@ Table I omits Lip2Wav, below B-spk's 17.8% WER though scored by a cloud ASR, not
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | GRID; Table II split unstated | Public corpus (slot-filled 239) | – | not reported |
-| M12 Evaluation | Seen and unseen GRID, one run | Listener test (78) (pattern match 165) | 28.5% WER, LRS3 [[6]](#ref-6) | standard |
+| M12 Evaluation | Seen and unseen GRID, no spread | Listener test (78) (pattern match 165) | 28.5% WER, LRS3 [[6]](#ref-6) | standard |
 | M13 Device and cost | Offline research system | Offline (slot-filled 6,721) | – | standard |
 
 ## Where the claims outrun the evidence

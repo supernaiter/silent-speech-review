@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Same prompted runs as test | No separate training-time action |  | ● Standard (Inherited.) |
-| M02 Teacher signal | None; labels from displayed word | No training-only signal |  | ● Standard (Inherited.) |
+| M01 Training-time act | Same prompted runs as test | No separate training-time action |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | None; labels from displayed word | No training-only signal |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per-patient MRMR, fixed feature counts | Per-subject training |  | ● Standard (Per-patient training reported; fold nesting of MRMR not stated (Sec. 2.5).) |
 | M04 Use-time act | Covert word repetition, paired overt runs, same 36 words | EEG imagined-speech decoding without overt condition |  | ▲ Ahead (Ahead as protocol; corrected repetition 2/6, 1/6 (inference).) |
-| M05 Sensing | Clinical grids, 48 or 64 contacts | Clinical ECoG grids |  | ● Standard (Inherited (BCI2000 ECoG lineage).) |
+| M05 Sensing | Clinical grids, 48 or 64 contacts | Clinical ECoG grids |  | ● Standard (Unchanged (BCI2000 ECoG lineage).) |
 | M06 Decoding | Per-electrode MRMR + Naive Bayes, best location | Joint multi-electrode decoding, base 3 prior studies | 2 of 3 | ● Standard (Single electrode caps accuracy; authors propose combining (Sec. 4).) |
-| M07 Runtime aids | None | No LM, closed set |  | ● Standard (Inherited.) |
-| M08 Output | Vowel or consonant-pair class | Class label |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None | No LM, closed set |  | ● Standard (Unchanged.) |
+| M08 Output | Vowel or consonant-pair class | Class label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Offline study |  | – Not applicable (Offline.) |
 | M10 Correction | None (offline) | Offline study |  | – Not applicable (Offline.) |
 | M11 Eval reference | Prompted word, no silence check | Prompt-defined labels |  | ● Standard (No silence or movement check; later work uses EMG and video.) |
@@ -102,7 +102,7 @@ Two works are [concurrent]: Leuthardt et al. (online 7 April 2011, target 13 Jul
 
 - **M04 / covert-speech-decoding-with-paired-overt-condition.** Inclusion rule: ledger text names decoding, classification or recognition together with imagined, covert, inner or unspoken speech, any signal; design of interest: covert-trial decoding with an overt condition on the same items in the same participants from intracranial electrodes; attempted speech is a different action; versions count once. Ledger counts: slot-filled 5,595; pattern match 777 unique studies, plus 88 full-text-only folders. First public before 2011: 39 pattern-match hits (88 undated excluded), mostly audiovisual and lip-reading papers; full-text term counts EEG 10, intracranial 6, ECoG 3 (none decodes imagined speech), paired overt/covert wording 1 (fMRI, no decoder). Imagined-speech decoders among them: 1 (Deng 2010, EEG). All years: paired wording 277, intracranial 433. A recall sample of 30 full-text snippets was read. Read in full: [[4]](#ref-4), [[3]](#ref-3), [[5]](#ref-5), [[6]](#ref-6) [concurrent], [[7]](#ref-7) [concurrent], [[2]](#ref-2). Known-item recall 0.5.
 - **M06 / intracranial-speech-unit-classification.** Inclusion rule: ledger text names ECoG, sEEG or intracortical recording with phonemes, vowels, consonants or syllables; design of interest: single-electrode versus joint multi-electrode decoding; word-level decoders only as read priors. Ledger counts: slot-filled 7,345; pattern match 101 unique studies. Before 2011: 3 studies, multi-electrode 2. All years: 96 dated studies, multi-electrode 78, single-electrode 19 (pattern match). Read in full: [[5]](#ref-5), [[4]](#ref-4), [[2]](#ref-2). Known-item recall 0.33.
-- **M12 / intracranial-speech-test-partition** (published table, reused). Inclusion rule: intracranial speech decoding studies; design of interest: how test data are separated from training data. Ledger counts: slot-filled 6,960; pattern match 618 unique studies; k-fold 132, held-out subject 28. Before 2011: 13 studies (two index-misdated 2012 papers and one duplicate folder removed), k-fold 3, held-out session or subject 0 (pattern match). Read in full: [[8]](#ref-8). Known-item recall 1.0.
+- **M12 / intracranial-speech-test-partition** (published table, reused). Inclusion rule: intracranial speech decoding studies; design of interest: how test data are separated from training data. Ledger counts: slot-filled 6,960; pattern match 618 unique studies; k-fold 132, held-out subject 28. Before 2011: 13 studies (two ledger-misdated 2012 papers and one duplicate folder removed), k-fold 3, held-out session or subject 0 (pattern match). Read in full: [[8]](#ref-8). Known-item recall 1.0.
 
 ## References
 

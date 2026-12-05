@@ -5,7 +5,7 @@
  "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
  "scope": "ledger",
  "fulltext_pattern": null,
- "inclusion_rule": "Studies whose ledger names audio-visual speech recognition (AVSR) (the 349-study population of M06/avsr-audio-stream-input-representation), classified by the training regime their full text names: self-supervised pre-training (masked prediction, HuBERT/wav2vec-type, contrastive, unlabelled audio-visual data), noise added during training, and noise added during pre-training. Boundary: a study counts under every regime its text names (upper bound, related-work mentions included); for the state at the target's time only studies dated before 2022-01 count (year from the index, month from the arXiv id; ISCA ids give the year); visual-only lip reading without an audio stream is out; versions count once by key.",
+ "inclusion_rule": "Studies whose ledger names audio-visual speech recognition (AVSR) (the 349-study population of M06/avsr-audio-stream-input-representation), classified by the training regime their full text names: self-supervised pre-training (masked prediction, HuBERT/wav2vec-type, contrastive, unlabelled audio-visual data), noise added during training, and noise added during pre-training. Boundary: a study counts under every regime its text names (upper bound, related-work mentions included); for the state at the target's time only studies dated before 2022-01 count (year from the ledger, month from the arXiv id; ISCA ids give the year); visual-only lip reading without an audio stream is out; versions count once by key.",
  "counts": {
   "scanned_folders": 8995,
   "scanned_unique": 7388,
@@ -5468,7 +5468,7 @@
    "noise_in_training": "(add|mix|corrupt|augment|contaminat)\\w*[^.]{0,100}(noise|babble)[^.]{0,100}(train|during training)|(train\\w*)[^.]{0,80}(noise|babble)[^.]{0,40}(added|augment|mixed|corrupt)|multi[- ]?(condition|style) training|noise augmentation|augment\\w*[^.]{0,60}noise",
    "interfering_speech_in_training": "(mix|add|overlap)\\w*[^.]{0,80}(another|second|competing|interfering|random(ly selected)?) (training )?(utterance|speaker|talker|speech)[^.]{0,160}train|train\\w*[^.]{0,160}(mix|add|overlap)\\w*[^.]{0,80}(another|second|competing|interfering|random(ly selected)?) (training )?(utterance|speaker|talker|speech)"
   },
-  "date_rule": "first-public month from the arXiv id, year from the index or the ISCA id; a study dated only to 2019 is checked separately; versions merged by key; full text with the reference list removed",
+  "date_rule": "first-public month from the arXiv id, year from the ledger or the ISCA id; a study dated only to 2019 is checked separately; versions merged by key; full text with the reference list removed",
   "tier": "pattern match (unique studies, upper bound)",
   "cutoff": "2019-11",
   "before_2019_11": {
@@ -5498,7 +5498,7 @@
    "scanned": 2671,
    "modality_dropout_hits": 0
   },
-  "note": "The target adopts sentence-level modality dropout \"as in\" its reference [32] (Zhang et al., ICASSP 2019, bimodal DFSMN), which is not in the wiki; the design is credited to [32].",
+  "note": "The target adopts sentence-level modality dropout \"as in\" its reference [32] (Zhang et al., ICASSP 2019, bimodal DFSMN), which is named by citation; the design is credited to [32].",
   "triage_2026_11_26": {
    "regex_broadened": {
     "noise_in_training_broad": "see tools/count_before.py run m03_before_v2",
@@ -5574,14 +5574,14 @@
  "counts_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
   "prior_population": 134,
   "visual_corruption_in_training_pattern_hits": 3,
-  "visual_corruption_in_training_after_hand_check": 0,
-  "hand_check": "arxiv-1911.04890 trains on uncorrupted data; arxiv-2202.07428 masks modalities in time; doi-10.5772-6364 adds audio noise only",
+  "visual_corruption_in_training_after_check_on_reading": 0,
+  "check_on_reading": "arxiv-1911.04890 trains on uncorrupted data; arxiv-2202.07428 masks modalities in time; doi-10.5772-6364 adds audio noise only",
   "concurrent_population": 40,
   "concurrent_hits": 5,
-  "concurrent_after_hand_check": 0,
+  "concurrent_after_check_on_reading": 0,
   "any_signal_counterexample": "arxiv-2003.03206 (lip reading, 2020, Cutout); arxiv-2204.01725 (same group, lip reading, 2022, random erasing); arxiv-2109.06692 (LRWR lip reading, 2021, CutOut); arxiv-2205.02058 (SVTS lip-to-speech, 2022, random erasing); arxiv-1907.04975 (audio-visual speech enhancement, 2019, mouth occlusion in training and test; not cited by the target)"
  },
- "population_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Population for this review: the 349 unique AVSR studies of the published table (ledger pattern), deduplicated by key; 22 non-decoders excluded by hand (human perception and cochlear-implant studies, trackers and segmenters, corpora or visual-only benchmarks without an AVSR decoder, reviews); dated by first public month (arXiv id month; ISCA ids by year, Interspeech 2022-2023 as concurrent; Sensors and MDPI papers by publication month): 134 prior (before 2022-09), 40 [concurrent] (2022-09 to 2023-09), 152 [later], target excluded. Deep-era subset (2015 or later) of the prior studies: 69.",
+ "population_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Population for this review: the 349 unique AVSR studies of the published table (ledger pattern), deduplicated by key; 22 non-decoders excluded on reading (human perception and cochlear-implant studies, trackers and segmenters, corpora or visual-only benchmarks without an AVSR decoder, reviews); dated by first public month (arXiv id month; ISCA ids by year, Interspeech 2022-2023 as concurrent; Sensors and MDPI papers by publication month): 134 prior (before 2022-09), 40 [concurrent] (2022-09 to 2023-09), 152 [later], target excluded. Deep-era subset (2015 or later) of the prior studies: 69.",
  "usual_approach_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
   "design": "training without spatial or pixel corruption of the video; no visual corruption added in training",
   "n": 134,
@@ -5597,7 +5597,7 @@
   "timing": "later",
   "comparison": "re-implemented AV-RelScore 6.1 in the same table (5.9 on seen object occlusion plus noise)"
  },
- "inclusion_rule_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Same 349-study AVSR population, classified by whether training adds visual corruption to the video stream (occlusion patches, blur, pixel noise, compression) in addition to or instead of acoustic noise. Boundary: random crop, flip and temporal masking of a whole modality do not count; related-work mentions do not count after hand check; lip-reading-only decoders are outside the population but are searched for counterexamples (any signal); state at the target's time from studies first public before 2022-09.",
+ "inclusion_rule_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": "Same 349-study AVSR population, classified by whether training adds visual corruption to the video stream (occlusion patches, blur, pixel noise, compression) in addition to or instead of acoustic noise. Boundary: random crop, flip and temporal masking of a whole modality do not count; related-work mentions do not count after checking; lip-reading-only decoders are outside the population but are searched for counterexamples (any signal); state at the target's time from studies first public before 2022-09.",
  "known_item_recall_watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling": {
   "seeds_in_wiki": 10,
   "found": 10,

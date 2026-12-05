@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Silent articulation, Mandarin | Silent task |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Sentence labels | Class labels |  | ● Standard (Inherited.) |
+| M01 Training-time act | Silent articulation, Mandarin | Silent task |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Sentence labels | Class labels |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Own plus other users' sessions, MCRP | Own earlier sessions only | 24 of 26 | ● Standard (Departs from own-user design; pooling has priors.) |
-| M04 Use-time act | Silent, 3 s window | Silent articulation |  | ● Standard (Inherited.) |
-| M05 Sensing | cEEGrid, 18 channels | Around-ear arrays |  | ● Standard (Inherited; sources not separated.) |
+| M04 Use-time act | Silent, 3 s window | Silent articulation |  | ● Standard (Unchanged.) |
+| M05 Sensing | cEEGrid, 18 channels | Around-ear arrays |  | ● Standard (Unchanged; sources not separated.) |
 | M06 Decoding | Four-branch classifier, 25 sentences | HMM named (30 of 54 mentions) |  | ● Standard (Departs from HMM; branches add at most 0.58 points.) |
 | M07 Runtime aids | None | None |  | – Not applicable (Closed set.) |
-| M08 Output | Sentence label | Class label |  | ● Standard (Inherited.) |
+| M08 Output | Sentence label | Class label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | Space bar, 1/0 key | Keyboard |  | ● Standard (Authors name the gap.) |
 | M10 Correction | None | None |  | ● Standard (Authors name the gap.) |
 | M11 Eval reference | RANDOM.ORG targets, video | Cued targets |  | ● Standard (Independent targets.) |
 | M12 Evaluation | Holdout plus live test, 21+ days | Offline later session (non-invasive) | 16 of 17 | ● Standard (Departs from offline testing; live reuse has 9 priors.) |
-| M13 Hardware & limits | CPU 31.70 ms | Latency |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | CPU 31.70 ms | Latency |  | ● Standard (Unchanged.) |
 
 </details>
 

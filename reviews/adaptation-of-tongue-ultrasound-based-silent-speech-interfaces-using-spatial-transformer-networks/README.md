@@ -17,11 +17,11 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Read Hungarian sentences | Reading tasks | 4,015 of 8,995 | ● Standard (Inherited corpus design.) |
-| M02 Teacher signal | Mel targets from parallel audio | Paired audio | 31 of 8,995 | ● Standard (Inherited from earlier work of the group.) |
+| M01 Training-time act | Read Hungarian sentences | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged corpus design.) |
+| M02 Teacher signal | Mel targets from parallel audio | Paired audio | 31 of 8,995 | ● Standard (Taken from earlier work of the group.) |
 | M03 Train / calibrate | Retrain STN localizer (~10% of weights), optionally output layer | Weight or feature-space adaptation [@gosztolya2020applying] | 93 of 8,995 | ● Standard (New design; STN-only closes 75-76% of the gap; not compared with lower-layer adaptation; adaptation data per run not stated.) |
 | M04 Use-time act | Voiced read speech | Overt or silent | 6,538 of 8,995 | ● Standard (No silent articulation tested.) |
-| M05 Sensing | Midsagittal Micro ultrasound, headset | Ultrasound imaging | 8,898 of 8,995 | ● Standard (Inherited hardware; remounting is the adaptation target.) |
+| M05 Sensing | Midsagittal Micro ultrasound, headset | Ultrasound imaging | 8,898 of 8,995 | ● Standard (Unchanged hardware; remounting is the adaptation target.) |
 | M06 Decoding | STN before frame-wise 2D or 3D CNN | Frame-wise DNN or CNN | 51 of 8,995 | ● Standard (STN changes matched-condition MSE by at most 0.021 (inference).) |
 | M07 Runtime aids | None | None | 120 of 8,995 | – Not applicable (Direct spectral regression.) |
 | M08 Output | 80-band mel spectrogram | Vocoder features | 3,760 of 8,995 | ● Standard (No waveform evaluated.) |
@@ -140,7 +140,7 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Ultrasound & tongue imaging
 
 - [Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training](../speech-reconstruction-from-silent-tongue-and-lip-articulation-by-pseudo-target-generation-and-domain-adversarial-training/) (2023). DTW pseudo targets (M02) follow prior EMG target transfer; the mode discriminator (M03) is untested by its ablation; silent MCD/STOI use self-made references and 18 speakers are dropped.
-- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, one run; later work dropped it. No MCD or listener test (M12 behind).
+- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (M12 behind).
 - [Conformer-based Ultrasound-to-Speech Conversion](../conformer-based-ultrasound-to-speech-conversion/) (2025). Behind on M06: the Conformer reads beam lines of one frame, missing the multi-frame context mappers have used since 2020, with no objective gain; a small naturalness gain, no intelligibility test.
 - [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound (M08) is new but unproven: the random frame split shares children between training and validation (M12), so speaker identity can explain the gain.
 - [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss (M02): it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation (M12): no listening test.

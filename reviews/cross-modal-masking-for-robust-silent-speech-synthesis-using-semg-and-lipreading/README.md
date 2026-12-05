@@ -20,9 +20,9 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M01 Training-time act | Paired audible and silent sentences | Recorded articulation | 3,882 of 8,995 | ● Standard (ReSSInt.) |
 | M02 Teacher signal | DTW-transferred Mel targets, phone loss | Paired-audio targets | 31 of 8,995 | ● Standard (Gaddy lineage.) |
 | M03 Train / calibrate | Span masking per stream | Modality dropout | 38 of 8,995 | ● Standard (Not compared with two-stream dropout.) |
-| M04 Use-time act | Silent articulation | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Silent articulation | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | 8-channel sEMG plus lip video | Fusion for classification | 2 of 8,995 | ▲ Ahead (Synthesis new to the ledger.) |
-| M06 Decoding | Branchformer, additive fusion | Encoder plus regression | 7,345 of 8,995 | ● Standard (Inherited.) |
+| M06 Decoding | Branchformer, additive fusion | Encoder plus regression | 7,345 of 8,995 | ● Standard (Unchanged.) |
 | M07 Runtime aids | None | Lexicon or LM | 119 of 8,995 | – Not applicable (Whisper scores only.) |
 | M08 Output | Mel spectrogram, HiFTNet | Waveform or text | 3,268 of 8,995 | ● Standard (Surrogate voice.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline.) |
@@ -104,7 +104,7 @@ Its only cross-speaker step is fine-tuning to three laryngectomized speakers (§
 
 ## Appendix: literature search
 
-- M05, emg-lip-video-fusion. Inclusion rule: decoders that take surface EMG together with lip or face video as joint inputs and report a fused result; separate per-modality decoders, face images used only for voice identity, video used as a prediction target, acquisition-only studies and reviews are excluded; versions count once. Ledger: 7,329 unique studies slot-filled for M05; 20 unique studies pattern match (24 folders); 23 full-text-only folders read as snippets, none fusing the two. Usual design: feature-level fusion for classification, 2 prior studies (confirmed) [[2]](#ref-2), [[3]](#ref-3), plus the target. Read in full: [[2]](#ref-2), [[3]](#ref-3). Known-item recall 1.0 (2 of 2 seeds).
+- M05, emg-lip-video-fusion. Inclusion rule: decoders that take surface EMG together with lip or face video as joint inputs and report a fused result; separate per-modality decoders, face images used only for voice identity, video used as a prediction target, acquisition-only studies and reviews are excluded; versions count once. Ledger: 7,329 unique studies slot-filled for M05; 20 unique studies pattern match (24 folders); 23 full-text-only folders read in context, none fusing the two. Usual design: feature-level fusion for classification, 2 prior studies (confirmed) [[2]](#ref-2), [[3]](#ref-3), plus the target. Read in full: [[2]](#ref-2), [[3]](#ref-3). Known-item recall 1.0 (2 of 2 seeds).
 - M03, modality-dropout-training (published table, reused). Inclusion rule: multimodal speech models trained while randomly withholding one input modality for whole examples or sequences; frame-level masking inside one modality and ordinary feature dropout excluded. Ledger: 1,526 unique studies slot-filled for M03; 21 unique studies pattern match in ledger text; 44 unique studies in the full-text population. Usual design: modality dropout in recognition, lip reading or audio-visual pre-training, 38 (pattern match); speech-generation output 9. Read in full: [[5]](#ref-5).
 - M12, video-to-speech-speaker-held-out-test (published table, reused). Inclusion rule: video-to-speech synthesis studies, counting the evaluation protocols their full text names; audio-visual enhancement and video-to-text-to-speech pipelines excluded. Ledger: 6,960 unique studies slot-filled for M12; 165 unique studies pattern match. Protocols: listener or opinion test 78, ASR WER on output 65, held-out speakers 52, repeated runs 2 (pattern match). Read in full: [[6]](#ref-6), [[7]](#ref-7). Known-item recall 1.0.
 

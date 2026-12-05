@@ -17,11 +17,11 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Listen and imagine 4 memorized stimuli | Cued task | 4,015 of 8,995 | ● Standard (Inherited from the 2025 paradigm.) |
+| M01 Training-time act | Listen and imagine 4 memorized stimuli | Cued task | 4,015 of 8,995 | ● Standard (Taken from the 2025 paradigm.) |
 | M02 Teacher signal | Listened MEG as target | Paired-condition target | 31 of 8,995 | ● Standard (Other subjects' imagined MEG trains the mapping (Fig. 1).) |
 | M03 Train / calibrate | Other subjects only, no calibration | Per-subject model (90) | 379 of 8,995 | ● Standard (LOSO without calibration exists since 2018 [@halme2018across].) |
-| M04 Use-time act | Silent imagery with visual metronome | Imagined production | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | KIT MEG, 157 gradiometers | Per-study sensor | 8,898 of 8,995 | ● Standard (Inherited; target normalization unstated.) |
+| M04 Use-time act | Silent imagery with visual metronome | Imagined production | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | KIT MEG, 157 gradiometers | Per-study sensor | 8,898 of 8,995 | ● Standard (Unchanged; target normalization unstated.) |
 | M06 Decoding | 6 mappings + listened decoder | Cross-condition transfer (8) | 112 of 8,995 | ● Standard (New only as a pipeline; no word-level control without the mapping.) |
 | M07 Runtime aids | 76 words, frozen embeddings | No language model | 120 of 8,995 | ● Standard (Contrastive retrieval of [@defossez2023decoding]; encoders tie in the pipeline.) |
 | M08 Output | Ranked list over 76 words | Text, audio or label | 3,760 of 8,995 | ● Standard (Closed set.) |

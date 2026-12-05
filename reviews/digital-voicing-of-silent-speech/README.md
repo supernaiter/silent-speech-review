@@ -18,13 +18,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Silent and vocalized reading, one speaker | Reading tasks | 4,015 of 8,995 | ● Standard (EMG-UKA style parallel recording.) |
-| M02 Teacher signal | DTW-transferred audio targets, CCA, predicted-audio realignment | Two prior target transfers | 52 of 8,995 | ● Standard (Prior recipe; CCA gain from one run.) |
+| M02 Teacher signal | DTW-transferred audio targets, CCA, predicted-audio realignment | Two prior target transfers | 52 of 8,995 | ● Standard (Prior recipe; CCA gain from a lone run.) |
 | M03 Train / calibrate | Single-speaker training | Per-speaker training | 1,608 of 8,995 | ● Standard (Normalizer fit data not stated.) |
 | M04 Use-time act | Silent; direct-transfer baseline | Overt-trained, tested silent | 33 of 8,995 | ● Standard (Baseline sensitive to one electrode.) |
-| M05 Sensing | 8-channel surface EMG | Surface EMG | 8,898 of 8,995 | ● Standard (Electrode ranking from single runs.) |
-| M06 Decoding | BiLSTM to MFCC, WaveNet | Encoder plus vocoder | 8,925 of 8,995 | ● Standard (Inherited.) |
+| M05 Sensing | 8-channel surface EMG | Surface EMG | 8,898 of 8,995 | ● Standard (Electrode ranking from lone runs.) |
+| M06 Decoding | BiLSTM to MFCC, WaveNet | Encoder plus vocoder | 8,925 of 8,995 | ● Standard (Unchanged.) |
 | M07 Runtime aids | No language model | No language model | 120 of 8,995 | – Not applicable (Synthesis uses no lexicon.) |
-| M08 Output | Speaker's own voice | Audio output | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Speaker's own voice | Audio output | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Read prompts; 100-utterance test | Within-corpus splits | 239 of 8,995 | ● Standard (Released split drawn from one book.) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: silent EMG learns audio targets transferred from a vocalized repetition (M02), and silent-EMG voicing gets an open 18.6-hour corpus scored by word error rate (M12). M02 is standard: Janke's 2016 dissertation already trained EMG-to-speech on silent EMG with DTW-transferred acoustic targets from audible recordings of the same sentences (§6.3.1) [[2]](#ref-2), so the claim to be first to train on silent EMG fails (Appendix, M02). M12 is standard: ASR scoring of EMG-to-speech output predates it [[2]](#ref-2), and its 68.0% WER fell to 42.2% a year later on the same split and recognizer [[3]](#ref-3) and to 11.89% with Whisper by 2026 [[4]](#ref-4). The headline 94% reduction is a 67-word task with 20 clips per system and one evaluator (§4.1); open-vocabulary human WER falls 21% relative (95.1% to 74.8%; inference). CCA and the electrode ranking are single runs with no reported seed spread, and all 100 released test utterances come from one book.
+The paper [[1]](#ref-1) changes two components: silent EMG learns audio targets transferred from a vocalized repetition (M02), and silent-EMG voicing gets an open 18.6-hour corpus scored by word error rate (M12). M02 is standard: Janke's 2016 dissertation already trained EMG-to-speech on silent EMG with DTW-transferred acoustic targets from audible recordings of the same sentences (§6.3.1) [[2]](#ref-2), so the claim to be first to train on silent EMG fails (Appendix, M02). M12 is standard: ASR scoring of EMG-to-speech output predates it [[2]](#ref-2), and its 68.0% WER fell to 42.2% a year later on the same split and recognizer [[3]](#ref-3) and to 11.89% with Whisper by 2026 [[4]](#ref-4). The headline 94% reduction is a 67-word task with 20 clips per system and one evaluator (§4.1); open-vocabulary human WER falls 21% relative (95.1% to 74.8%; inference). CCA and the electrode ranking are lone runs with no reported seed spread, and all 100 released test utterances come from one book.
 
 ## Against the field, component by component
 
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes two components: silent EMG learns audio targets 
 
 **State of the art:** The best reaches 11.89% WER with Whisper (2026) [[4]](#ref-4). A 2026 alignment loss gives 25.14 ± 0.90 against 26.75 ± 0.99 Whisper-medium WER for the 2021 Gaddy model (98 test utterances, 10 seeds) [[6]](#ref-6).
 
-The difference is evidence, not design. With 5.5 to 8.9 minutes of silent training data per session (Table 4.1), Janke's silent training lowered mel-cepstral distortion from 6.81 to 6.35 (Gaussian mapping, §6.3.1) and 7.14 to 6.65 (LSTM, §8.3.2), but feed-forward DNNs stayed worse than direct transfer (6.81 against 6.6, §8.3.1) [[2]](#ref-2). The target has 3.6 hours of parallel silent data (Table 2). Removing CCA costs 1.8 points (inference) in one run (69.8% against 68.0%, Table 5), with no seed spread reported; [[6]](#ref-6) measured about 1 point SD for the 2021 model under another recognizer. Predicted-audio realignment (76.5% without) carries the gain. Verdict: standard.
+The difference is evidence, not design. With 5.5 to 8.9 minutes of silent training data per session (Table 4.1), Janke's silent training lowered mel-cepstral distortion from 6.81 to 6.35 (Gaussian mapping, §6.3.1) and 7.14 to 6.65 (LSTM, §8.3.2), but feed-forward DNNs stayed worse than direct transfer (6.81 against 6.6, §8.3.1) [[2]](#ref-2). The target has 3.6 hours of parallel silent data (Table 2). Removing CCA costs 1.8 points (inference) in a lone run (69.8% against 68.0%, Table 5), with no seed spread reported; [[6]](#ref-6) measured about 1 point SD for the 2021 model under another recognizer. Predicted-audio realignment (76.5% without) carries the gain. Verdict: standard.
 
 ### M12 Evaluation: open corpus and automatic transcription
 
@@ -85,9 +85,9 @@ The gap: 88.0% (no-throat direct transfer, the strongest baseline) against 68.0%
 
 - Priority (Abstract): contradicted by [[2]](#ref-2) (§6.3.1; Appendix, M02).
 - The 94% reduction (§4.1) uses 370 training utterances after open-vocabulary pretraining (Table 1) and clips with no stated selection.
-- No seeds or repeated runs are reported (App. D). The electrode study trains 10 of 70 four-electrode removals once each (§4.3.2); the authors note that removing only 5, 7 and 8 gives 75.3%, so the single-run ranking is not established.
+- No seeds or repeated runs are reported (App. D). The electrode study trains 10 of 70 four-electrode removals once each (§4.3.2); the authors note that removing only 5, 7 and 8 gives 75.3%, so the unrepeated ranking is not established.
 - §2.2 draws the 100 test utterances at random from the silent parallel data; the released testset.json takes all of them from one book (War of the Worlds), unstated in the paper.
-- "No apparent plateau" beyond 15 hours (Fig. 4) rests on one run per data size.
+- "No apparent plateau" beyond 15 hours (Fig. 4) rests on a lone run per data size.
 
 ## What the field needs next
 
@@ -104,7 +104,7 @@ The gap: 88.0% (no-throat direct transfer, the strongest baseline) against 68.0%
 
 ## Appendix: literature search
 
-- M02 silent-target-transfer. Inclusion rule: studies that train a decoder or synthesizer on silently articulated non-acoustic signals with acoustic or label targets transferred from a separate vocalized recording of the same utterance by time alignment; any signal; training on vocalized data only, alignment used only for scoring, whisper or NAM conversion and imagined speech excluded; versions counted once. Ledger counts: slot-filled 31 unique studies (M02); pattern match 52 unique studies; include decisions 15 unique studies (2 prior, the target, the rest [later]). Read in full: [[5]](#ref-5) (prior, §4.1), [[2]](#ref-2) (prior), [[4]](#ref-4), [[6]](#ref-6). Known-item recall 0.67 (the 2021 Gaddy model was missed by the pattern and added by hand).
+- M02 silent-target-transfer. Inclusion rule: studies that train a decoder or synthesizer on silently articulated non-acoustic signals with acoustic or label targets transferred from a separate vocalized recording of the same utterance by time alignment; any signal; training on vocalized data only, alignment used only for scoring, whisper or NAM conversion and imagined speech excluded; versions counted once. Ledger counts: slot-filled 31 unique studies (M02); pattern match 52 unique studies; include decisions 15 unique studies (2 prior, the target, the rest [later]). Read in full: [[5]](#ref-5) (prior, §4.1), [[2]](#ref-2) (prior), [[4]](#ref-4), [[6]](#ref-6). Known-item recall 0.67 (the 2021 Gaddy model was missed by the pattern and added).
 - M04 overt-to-silent-transfer (published table, reused). Inclusion rule: decoders trained only on overt speech applied to silent, mouthed, inner or imagined speech without retraining; studies that also train on silent data count only if they report an overt-only baseline. Ledger counts: slot-filled 5,595 unique studies; pattern match 33 unique studies; confirmed 23 unique studies, 7 prior. Read in full: [[2]](#ref-2). Known-item recall 1.0.
 - M12 silent-emg-voicing-benchmark (published table, reused). Inclusion rule: speech synthesized from silently articulated surface EMG on the Gaddy open-vocabulary corpus, scored by ASR or listener transcription; recognition-only studies, other corpora and voiced-only results excluded; versions counted once. Ledger counts: slot-filled 6,960 unique studies; pattern match 16 unique studies; design counts (pattern match, full text; a study can use more than one): Whisper 9, DeepSpeech 7, listener transcription 3. Read in full: [[3]](#ref-3), [[4]](#ref-4). Known-item recall 1.0.
 
@@ -136,7 +136,7 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Surface EMG
 
-- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. Single runs; ablations explain 16.3 of 25.8 points.
+- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
 - [Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language](../sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language/) (2022). Duration-regulated seq2seq with toneme loss voices silent Mandarin EMG; gains rest on the auxiliary loss, not the architecture, and prompt grouping in the utterance split is unreported.
 - [AlterEgo: A Personalized Wearable Silent Speech Interface](../alterego-a-personalized-wearable-silent-speech-interface/) (2018). Wearable headset that recognizes silently articulated words from face and jaw neuromuscular signals and answers through bone-conduction audio; abstract reports 92% median word accuracy in user studies.
 - [Development of sEMG sensors and algorithms for silent speech recognition](../development-of-semg-sensors-and-algorithms-for-silent-speech-recognition/) (2018). Sensors, HMM decoder and class grammar are standard; the 8.9% WER is five of six subjects of the authors' uncited 2014 table (six-subject mean 11.2%).

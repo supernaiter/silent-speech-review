@@ -108,7 +108,7 @@ New users fall within about 4 points of the overall 85.61% (inference), the best
 - M05 rf-articulator-sensing-placement. Inclusion rule: speech or silent-speech recognition studies that sense the articulators with radar or other radio-frequency signals; the design compared is the front end and where it sits. Ledger counts: 7,329 slot-filled (M05); 33 pattern match (unique studies). Usual design: radar, 21 (slot-filled). Read in full: [[2]](#ref-2). Known-item recall: 0.75 (the missed id is a duplicate version of [[2]](#ref-2)).
 - M08 rf-ssr-output-granularity. Inclusion rule: the same radio-frequency population; the design compared is a class label from a closed list versus a variable-length token sequence scored by WER. Ledger counts: 3,268 slot-filled (M08); 33 pattern match (unique studies), 19 with a recorded output. Usual design: class label, 5 (slot-filled); full-text pattern counts: sequence decoding 12, closed-set classification 11 (pattern match, upper bounds). Read in full: [[5]](#ref-5), [[4]](#ref-4), [[2]](#ref-2). Known-item recall: 0.75.
 - M12 radar-ssr-speaker-split (published topic table, appended). Inclusion rule: radar or radio-frequency recognition studies; the design compared is whether test speakers are held out. Ledger counts: 6,960 slot-filled (M12); 32 pattern match (unique studies). Usual design: speaker-dependent, 22 (pattern match). Read in full: [[3]](#ref-3). Known-item recall: 1.0.
-- Inherited slots, lineage examples: M02 cluster pseudo-label pre-training [[6]](#ref-6); M07 sub-word token inventories [[7]](#ref-7).
+- Unchanged slots, lineage examples: M02 cluster pseudo-label pre-training [[6]](#ref-6); M07 sub-word token inventories [[7]](#ref-7).
 
 ## References
 

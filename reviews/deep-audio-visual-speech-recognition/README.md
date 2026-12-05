@@ -17,10 +17,10 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Ordinary voiced speech BBC broadcast | Voiced speech recorded for training | 3,882 of 8,995 | ● Standard (Inherited from the WLAS/LRS lineage; nothing to compare.) |
+| M01 Training-time act | Ordinary voiced speech BBC broadcast | Voiced speech recorded for training | 3,882 of 8,995 | ● Standard (Taken from the WLAS/LRS lineage; nothing to compare.) |
 | M02 Teacher signal | Subtitles force-aligned Filtered by IBM Watson ASR | Paired transcripts as labels | 31 of 8,995 | ● Standard (Automatic subtitle labels as in LRS; standard for broadcast-derived data.) |
-| M03 Train / calibrate | MV-LRS pretraining (non-public) Word-to-sentence curriculum 0 dB babble noise p=0.25 | Pretraining and noise augmentation are common | 687 of 8,995 | ● Standard (The curriculum is inherited from WLAS in near-identical wording, and the non-public MV-LRS pretraining is an uncontrolled part of the reported gain.) |
-| M04 Use-time act | Ordinary voiced speech TV video at test | Voiced speech at use time | 5,595 of 8,995 | ● Standard (Inherited; ordinary voiced broadcast speech at test.) |
+| M03 Train / calibrate | MV-LRS pretraining (non-public) Word-to-sentence curriculum 0 dB babble noise p=0.25 | Pretraining and noise augmentation are common | 687 of 8,995 | ● Standard (The curriculum is taken from WLAS in near-identical wording, and the non-public MV-LRS pretraining is an uncontrolled part of the reported gain.) |
+| M04 Use-time act | Ordinary voiced speech TV video at test | Voiced speech at use time | 5,595 of 8,995 | ● Standard (Unchanged; ordinary voiced broadcast speech at test.) |
 | M05 Sensing | Face video 25 fps Mouth crop 112 px 16 kHz audio | Camera mouth ROI plus microphone | 7,329 of 8,995 | ● Standard (Standard audio-visual input.) |
 | M06 Decoding | Shared Transformer encoder CTC vs seq2seq head-to-head Separate AV attention | One loss per system; joint CTC/attention in current work | 3 of 8,995 | ● Standard (Standard: a concurrent same-group paper already compared CTC with a Transformer, this comparison confounds loss with beam, LM weight and fusion, and joint CTC/attention has since made the either/or question moot.) |
 | M07 Runtime aids | Char LSTM LM 4x1024 Shallow fusion Beam 35 / 100 | External LM in beam search | 670 of 8,995 | ● Standard (Standard external character LM with shallow fusion; it closes most of the CTC vs seq2seq gap.) |
@@ -28,7 +28,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M09 Confirmation | None | Confirmation in online systems only | 82 of 8,995 | – Not applicable (Offline benchmark study; no confirmation step.) |
 | M10 Correction | None | Correction in online systems only | 82 of 8,995 | – Not applicable (Offline benchmark study; no correction step.) |
 | M11 Eval reference | LRS2-BBC public set Split by broadcast date Speaker overlap unstated | In-the-wild sentence test sets; speaker-disjoint only in some | 5 of 8,995 | ✕ Not reported (Not reported: speaker count and train/test overlap are absent, so LRS2-BBC results do not establish unseen-speaker performance.) |
-| M12 Evaluation | WER, one run No seeds or CI Fig. 7 on test set | Repeated runs or variance where differences are small | 572 of 8,995 | ✕ Not reported (Not reported: single runs, and the 8.2% vs 8.5% clean audio-visual gap is within about 0.34 pt binomial error.) |
+| M12 Evaluation | WER, no spread No seeds or CI Fig. 7 on test set | Repeated runs or variance where differences are small | 572 of 8,995 | ✕ Not reported (Not reported: no spread, and the 8.2% vs 8.5% clean audio-visual gap is within about 0.34 pt binomial error.) |
 | M13 Hardware & limits | 1 GPU, 5-8 days Non-public pretraining data | Compute and data availability reported | 6,075 of 8,995 | ● Standard (Compute is reported but inconsistently (GPU model differs between sections), and the numbers depend on non-public MV-LRS.) |
 
 </details>
@@ -53,14 +53,14 @@ TM-seq2seq is the concurrent paper's Transformer configuration [[2]](#ref-2); ne
 
 Position: **not reported**. WLAS at least claimed "thousands of different speakers" [[5]](#ref-5); here the Table 1 speaker column is "-", so LRS2-BBC numbers do not establish unseen-speaker performance.
 
-### M12 Evaluation: single run
+### M12 Evaluation: no spread
 
-**Usual approach:** one run; only 572 of 7,388 ledgers mention seeds, SD or CI.
-**State of the art:** single runs remain the norm: the concurrent LSVSR (2018) is an early exception with bootstrap SDs on every WER [[13]](#ref-13); Auto-AVSR reports single values [[8]](#ref-8).
+**Usual approach:** a lone run; only 572 of 7,388 ledgers mention seeds, SD or CI.
+**State of the art:** lone runs remain the norm: the concurrent LSVSR (2018) is an early exception with bootstrap SDs on every WER [[13]](#ref-13); Auto-AVSR reports single values [[8]](#ref-8).
 
 Position: **not reported**. Under a binomial approximation over 6,663 words (ignoring utterance clustering and pairing), one SE near 8.5% is about 0.34 points (inference); the 0.3-point gap is below it, so the clean AV CTC vs seq2seq ordering is unresolved.
 
-**Inherited:** others follow WLAS/LRS; the front-end is from [[14]](#ref-14). The curriculum (§5.2), called "a new strategy", repeats the authors' own WLAS curriculum (§3.1 of [[5]](#ref-5)).
+**Unchanged:** others follow WLAS/LRS; the front-end is from [[14]](#ref-14). The curriculum (§5.2), called "a new strategy", repeats the authors' own WLAS curriculum (§3.1 of [[5]](#ref-5)).
 
 ## The 13 components
 
@@ -77,7 +77,7 @@ Position: **not reported**. Under a binomial approximation over 6,663 words (ign
 | M09 Confirmation | None (offline) | slot-filled 82 | online only | not applicable |
 | M10 Correction | None (offline) | slot-filled 82 | online only | not applicable |
 | M11 Evaluation ground truth | LRS2-BBC, date split, speaker overlap unstated | date/source split; confirmed 5 | low-overlap split [[3]](#ref-3) | not reported |
-| M12 Evaluation | WER, single run, no seeds | single run; seeds/SD/CI pattern match 572 | single runs; bootstrap SDs in [[13]](#ref-13) | not reported |
+| M12 Evaluation | WER, no spread, no seeds | no spread; seeds/SD/CI pattern match 572 | no spread; bootstrap SDs in [[13]](#ref-13) | not reported |
 | M13 Hardware/operation | One GPU, 5–8 days, non-public pretraining | slot-filled 6,075 | same | standard |
 
 ## Where the claims outrun the evidence
@@ -151,12 +151,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, one run: standard.
+- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
 - [Deep Lip Reading: a comparison of models and an online application](../deep-lip-reading-a-comparison-of-models-and-an-online-application/) (2018). Standard: first CTC and Transformer lip readers side by side on LRS2, but objective and architecture are confounded and runs single; online decoding lacks partial-hypothesis accuracy and ms delay.
 - [End-to-End Audiovisual Speech Recognition](../end-to-end-audiovisual-speech-recognition/) (2018). Raw-waveform front end and BGRU fusion (M06) depart from the usual approach but are standard: they tie MFCC in clean LRW audio (97.7%); noise gains lack repeated runs and use matched babble.
 - [Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed](../harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed/) (2018). Multi-view input (M05) is new for video-to-speech but standard on its evidence: 2 speakers, gains overstated (11.4% in Table 1, 26% in text); PESQ only, no listener test (M12).
 - [Large-Scale Visual Speech Recognition](../large-scale-visual-speech-recognition/) (2018). Its YouTube mining scaled on in later work, but Table 1 holds data fixed; the phoneme+WFST decoder had 2016-17 priors; zero-shot LRS3 changes everything at once: standard.
-- [LCANet: End-to-End Lipreading with Cascaded Attention-CTC](../lcanet-end-to-end-lipreading-with-cascaded-attention-ctc/) (2018). New attention-before-CTC decoder for lip reading, but one corpus, one run and no in-house CTC-only or attention-only baseline make it standard; against LRSW it is a tie.
+- [LCANet: End-to-End Lipreading with Cascaded Attention-CTC](../lcanet-end-to-end-lipreading-with-cascaded-attention-ctc/) (2018). New attention-before-CTC decoder for lip reading, but one corpus, a lone run and no in-house CTC-only or attention-only baseline make it standard; against LRSW it is a tie.
 
 ---
 

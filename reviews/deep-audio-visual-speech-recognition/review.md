@@ -22,14 +22,14 @@ TM-seq2seq is the concurrent paper's Transformer configuration [[2]](#ref-2); ne
 
 Position: **not reported**. WLAS at least claimed "thousands of different speakers" [[5]](#ref-5); here the Table 1 speaker column is "-", so LRS2-BBC numbers do not establish unseen-speaker performance.
 
-### M12 Evaluation: single run
+### M12 Evaluation: no spread
 
-**Usual approach:** one run; only 572 of 7,388 ledgers mention seeds, SD or CI.
-**State of the art:** single runs remain the norm: the concurrent LSVSR (2018) is an early exception with bootstrap SDs on every WER [[13]](#ref-13); Auto-AVSR reports single values [[8]](#ref-8).
+**Usual approach:** a lone run; only 572 of 7,388 ledgers mention seeds, SD or CI.
+**State of the art:** lone runs remain the norm: the concurrent LSVSR (2018) is an early exception with bootstrap SDs on every WER [[13]](#ref-13); Auto-AVSR reports single values [[8]](#ref-8).
 
 Position: **not reported**. Under a binomial approximation over 6,663 words (ignoring utterance clustering and pairing), one SE near 8.5% is about 0.34 points (inference); the 0.3-point gap is below it, so the clean AV CTC vs seq2seq ordering is unresolved.
 
-**Inherited:** others follow WLAS/LRS; the front-end is from [[14]](#ref-14). The curriculum (§5.2), called "a new strategy", repeats the authors' own WLAS curriculum (§3.1 of [[5]](#ref-5)).
+**Unchanged:** others follow WLAS/LRS; the front-end is from [[14]](#ref-14). The curriculum (§5.2), called "a new strategy", repeats the authors' own WLAS curriculum (§3.1 of [[5]](#ref-5)).
 
 ## The 13 components
 
@@ -46,7 +46,7 @@ Position: **not reported**. Under a binomial approximation over 6,663 words (ign
 | M09 Confirmation | None (offline) | slot-filled 82 | online only | not applicable |
 | M10 Correction | None (offline) | slot-filled 82 | online only | not applicable |
 | M11 Evaluation ground truth | LRS2-BBC, date split, speaker overlap unstated | date/source split; confirmed 5 | low-overlap split [[3]](#ref-3) | not reported |
-| M12 Evaluation | WER, single run, no seeds | single run; seeds/SD/CI pattern match 572 | single runs; bootstrap SDs in [[13]](#ref-13) | not reported |
+| M12 Evaluation | WER, no spread, no seeds | no spread; seeds/SD/CI pattern match 572 | no spread; bootstrap SDs in [[13]](#ref-13) | not reported |
 | M13 Hardware/operation | One GPU, 5–8 days, non-public pretraining | slot-filled 6,075 | same | standard |
 
 ## Where the claims outrun the evidence

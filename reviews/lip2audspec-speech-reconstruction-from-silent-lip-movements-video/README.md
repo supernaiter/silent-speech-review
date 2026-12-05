@@ -17,13 +17,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | No user training action; read GRID sentences | Reading tasks | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Noisy 32-unit autoencoder bottleneck as target | Direct spectral regression (10) | 40 of 8,995 | ● Standard (Gain on one speaker, one run; 4 of 5 settings lower PESQ.) |
-| M03 Train / calibrate | Pooled training on four GRID speakers | Per-corpus training | 1,608 of 8,995 | ● Standard (Inherited.) |
-| M04 Use-time act | Voiced read speech, video used alone | Voiced articulation | 6,538 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Frontal camera, 128x128 face crop, 5 frames | Mouth or face crop from video | 8,898 of 8,995 | ● Standard (Inherited from Vid2Speech.) |
+| M01 Training-time act | No user training action; read GRID sentences | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Noisy 32-unit autoencoder bottleneck as target | Direct spectral regression (10) | 40 of 8,995 | ● Standard (Gain on one speaker, no spread; 4 of 5 settings lower PESQ.) |
+| M03 Train / calibrate | Pooled training on four GRID speakers | Per-corpus training | 1,608 of 8,995 | ● Standard (Unchanged.) |
+| M04 Use-time act | Voiced read speech, video used alone | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Frontal camera, 128x128 face crop, 5 frames | Mouth or face crop from video | 8,898 of 8,995 | ● Standard (Taken from Vid2Speech.) |
 | M06 Decoding | 8 kHz auditory spectrogram, iterative inversion | Neural vocoder (49) | 165 of 8,995 | ● Standard (STOI 0.446, ASR WER 32.5% when re-trained [@vougioukas2019video].) |
-| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
 | M08 Output | Waveform in the seen speakers' voices | Synthesized audio | 3,760 of 8,995 | ● Standard (No unseen-speaker voice.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-Lip2AudSpec [[1]](#ref-1) changes the training target, a noisy 32-unit autoencoder bottleneck (M02), and the acoustic route, an 8 kHz auditory spectrogram with iterative inversion (M06). Both are standard. The bottleneck gain rests on one speaker and one run, and four of the five bottleneck settings tried score lower PESQ than direct spectrogram regression. Gender and naturalness gains are not credited to the auditory spectrogram: the baseline is a re-implementation with an unreported protocol, and no ablation swaps the representation. The result holds only for four seen GRID speakers and a vocabulary-cued listening test; on those speakers later work raised STOI from 0.446 to 0.731 [[2]](#ref-2), [[3]](#ref-3), and on unseen speakers the method produced no intelligible speech [[2]](#ref-2).
+Lip2AudSpec [[1]](#ref-1) changes the training target, a noisy 32-unit autoencoder bottleneck (M02), and the acoustic route, an 8 kHz auditory spectrogram with iterative inversion (M06). Both are standard. The bottleneck gain rests on one speaker and a lone run, and four of the five bottleneck settings tried score lower PESQ than direct spectrogram regression. Gender and naturalness gains are not credited to the auditory spectrogram: the baseline is a re-implementation with an unreported protocol, and no ablation swaps the representation. The result holds only for four seen GRID speakers and a vocabulary-cued listening test; on those speakers later work raised STOI from 0.446 to 0.731 [[2]](#ref-2), [[3]](#ref-3), and on unseen speakers the method produced no intelligible speech [[2]](#ref-2).
 
 ## Against the field, component by component
 
@@ -45,7 +45,7 @@ Lip2AudSpec [[1]](#ref-1) changes the training target, a noisy 32-unit autoencod
 
 **State of the art:** In video-to-speech the latent target returned as self-supervised speech units predicted beside the mel-spectrogram; adding them cut LRS3 ASR WER from 72.5% to 50.7% (2023, [[5]](#ref-5) [later]). On the four GRID speakers, Kefalas et al. initialize the audio decoder by audio-only pre-training, reusing a speech decoder as Lip2AudSpec does, at 4.54% ASR WER [[3]](#ref-3) [later].
 
-The only support is a single-run ablation on speaker S29, chosen for its wide frequency range (Sec. 4.3.5). The bottleneck gives PESQ 1.76 against 1.69 for the best direct-spectrogram run, with equal Corr2D of 0.89 (Table 7): a 4% PESQ gain on one speaker (inference). Table 8 gives PESQ 1.09 without bottleneck noise (Corr2D 0.46), 1.19 and 1.26 with 16 or 64 units and 1.29 with dropout, all below 1.69. The working ingredient is noise on a 32-unit code, tuned on the evaluated speaker. Verdict: standard.
+The only support is an unrepeated ablation on speaker S29, chosen for its wide frequency range (Sec. 4.3.5). The bottleneck gives PESQ 1.76 against 1.69 for the best direct-spectrogram run, with equal Corr2D of 0.89 (Table 7): a 4% PESQ gain on one speaker (inference). Table 8 gives PESQ 1.09 without bottleneck noise (Corr2D 0.46), 1.19 and 1.26 with 16 or 64 units and 1.29 with dropout, all below 1.69. The working ingredient is noise on a 32-unit code, tuned on the evaluated speaker. Verdict: standard.
 
 ### M06 Processing: acoustic representation and waveform generation
 
@@ -126,7 +126,7 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, one run: standard.
+- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
 - [Deep Audio-Visual Speech Recognition](../deep-audio-visual-speech-recognition/) (2018). LRS2-BBC outlasts the models: the CTC vs seq2seq comparison is confounded, the 22-point gain is not attributable to the new architecture, and test speaker overlap is unreported.
 - [Deep Lip Reading: a comparison of models and an online application](../deep-lip-reading-a-comparison-of-models-and-an-online-application/) (2018). Standard: first CTC and Transformer lip readers side by side on LRS2, but objective and architecture are confounded and runs single; online decoding lacks partial-hypothesis accuracy and ms delay.
 - [End-to-End Audiovisual Speech Recognition](../end-to-end-audiovisual-speech-recognition/) (2018). Raw-waveform front end and BGRU fusion (M06) depart from the usual approach but are standard: they tie MFCC in clean LRW audio (97.7%); noise gains lack repeated runs and use matched babble.

@@ -4,7 +4,7 @@ Afouras, T., Chung, J. S., Zisserman, A. · ICASSP 2020 · 2020 · [arXiv:1911.1
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the training labels (M02): an audio-only ASR teacher supplies transcripts and posteriors for unlabelled video. This departed from lip-reading practice, where none of the 77 earlier studies used ASR-generated labels, distillation or unlabelled video (pattern match, Appendix). The verdict is standard: the authors name cross-modal ASR distillation for audio-visual recognition as the closest work (§1.1), and no Table 3 row trains CTC on ASR transcripts without distillation, so the distillation term is untested in WER. The "no human labels" LRS2 result is a 0.3-point single-run difference, below V2P's 0.9-point bootstrap error on LRS3 [[2]](#ref-2) (inference); the 3.9-point LRS3 gain from an ASR-filtered VoxCeleb2 subset is the better-supported finding (inference). The public-data state-of-the-art claim (M12) rests on 0.3- and 0.4-point margins over the [concurrent] Conv-seq2seq (inference).
+The paper [[1]](#ref-1) changes the training labels (M02): an audio-only ASR teacher supplies transcripts and posteriors for unlabelled video. This departed from lip-reading practice, where none of the 77 earlier studies used ASR-generated labels, distillation or unlabelled video (pattern match, Appendix). The verdict is standard: the authors name cross-modal ASR distillation for audio-visual recognition as the closest work (§1.1), and no Table 3 row trains CTC on ASR transcripts without distillation, so the distillation term is untested in WER. The "no human labels" LRS2 result is a 0.3-point unrepeated difference, below V2P's 0.9-point bootstrap error on LRS3 [[2]](#ref-2) (inference); the 3.9-point LRS3 gain from an ASR-filtered VoxCeleb2 subset is the better-supported finding (inference). The public-data state-of-the-art claim (M12) rests on 0.3- and 0.4-point margins over the [concurrent] Conv-seq2seq (inference).
 
 ## Against the field, component by component
 
@@ -18,13 +18,13 @@ Across signal types, no wiki study before 2019-05 (2,648 with full text) distils
 
 Without human transcripts the student reaches 58.2% (LRS2) and 65.6% (LRS3) against 58.5% and 68.8% for CTC on ground truth (Table 3), 0.3 points (0.5% relative) and 3.2 points (4.7% relative) better (inference). The arms differ in labels and loss; CTC on ASR transcripts (§1) has no WER. Clean VoxCeleb2 lowers LRS3 WER from 65.6% to 61.7%, 5.9% relative (inference); the LRS2 drop to 54.2% also adds ASR-labelled LRS3 (Table 3). Verdict: standard; the closest prior the authors name uses the same mechanism, and the distillation term lacks WER evidence.
 
-### M12 Evaluation: public-data claim from single runs
+### M12 Evaluation: public-data claim from lone runs
 
-**Usual approach:** Of 2 earlier LRS3 visual-only studies (corpus paper excluded; pattern match, Appendix), neither reports seeds or repeated runs; V2P gives bootstrap test errors [[2]](#ref-2). The paper reports single-run WERs and no comparator decoders (Table 3).
+**Usual approach:** Of 2 earlier LRS3 visual-only studies (corpus paper excluded; pattern match, Appendix), neither reports seeds or repeated runs; V2P gives bootstrap test errors [[2]](#ref-2). The paper reports unrepeated WERs and no comparator decoders (Table 3).
 
 **State of the art:** USR 2.0 (2026) [[4]](#ref-4) [later] reaches 17.6% on public data and LP Conformer (2023) [[8]](#ref-8) [later] 12.8% with 100k h of non-public video, 42.2 and 47.0 points below the paper's 59.8% (inference).
 
-The authors claim: "we obtain state-of-the-art results on the challenging LRS2 and LRS3 datasets for training only on publicly available data" (Abstract); they concede that proprietary-data systems remain better and that Conv-seq2seq obtains results "very close to ours" (§6). The margins over Conv-seq2seq, 0.4 points on LRS2 (51.3% against 51.7%) and 0.3 on LRS3 (59.8% against 60.1%), are each below V2P's 0.9-point bootstrap error on the full LRS3 test set (55.1% ± 0.9) [[2]](#ref-2) (inference). The paper's 59.8% with a 6-gram LM sits between TM-seq2seq without (59.9%) and with (58.9%) its external LM [[3]](#ref-3). Verdict: standard; single runs matched both earlier studies.
+The authors claim: "we obtain state-of-the-art results on the challenging LRS2 and LRS3 datasets for training only on publicly available data" (Abstract); they concede that proprietary-data systems remain better and that Conv-seq2seq obtains results "very close to ours" (§6). The margins over Conv-seq2seq, 0.4 points on LRS2 (51.3% against 51.7%) and 0.3 on LRS3 (59.8% against 60.1%), are each below V2P's 0.9-point bootstrap error on the full LRS3 test set (55.1% ± 0.9) [[2]](#ref-2) (inference). The paper's 59.8% with a 6-gram LM sits between TM-seq2seq without (59.9%) and with (58.9%) its external LM [[3]](#ref-3). Verdict: standard; lone runs matched both earlier studies.
 
 ## The 13 components
 
@@ -32,7 +32,7 @@ The authors claim: "we obtain state-of-the-art results on the challenging LRS2 a
 |---|---|---|---|---|
 | M01 Training-time action | Overt speech video with paired audio | Recorded speech video | – | standard |
 | M02 Training-only supervision | ASR-teacher transcripts + frame-wise KD, unlabelled VoxCeleb2 | Human or caption transcripts (pattern match 77) | [[4]](#ref-4) (2026): LRS3 VSR 17.6%, own pseudo-labels | standard |
-| M03 Training and adaptation | ASR-agreement filter; optional GT fine-tuning; one run | Pretraining then fine-tuning | – | standard |
+| M03 Training and adaptation | ASR-agreement filter; optional GT fine-tuning; no spread | Pretraining then fine-tuning | – | standard |
 | M04 Use-time action | Overt speech; video only at test | Overt speech video | – | standard |
 | M05 Sensors | Face video via public lip-reading front end | Camera video | – | standard |
 | M06 Processing and decoding | Jasper-lip convolutional CTC student | CTC or seq2seq on visual features | – | standard |
@@ -41,7 +41,7 @@ The authors claim: "we obtain state-of-the-art results on the challenging LRS2 a
 | M09 Confirmation | Offline study | Offline | – | not applicable |
 | M10 Correction | Offline study | Offline | – | not applicable |
 | M11 Reference construction | LRS2/LRS3 test transcripts; no overlap statement | Corpus transcripts | – | standard |
-| M12 Evaluation | LRS2/LRS3 WER, one run, no spread | One run, no seeds or repeated runs (pattern match 2) | [[4]](#ref-4) (2026): 17.6% public; [[8]](#ref-8) (2023): 12.8% non-public | standard |
+| M12 Evaluation | LRS2/LRS3 WER, no spread, no spread | No spread, no seeds or repeated runs (pattern match 2) | [[4]](#ref-4) (2026): 17.6% public; [[8]](#ref-8) (2023): 12.8% non-public | standard |
 | M13 Device and cost | Public data; four 11 GB GPUs | Device and cost | – | standard |
 
 ## Where the claims outrun the evidence

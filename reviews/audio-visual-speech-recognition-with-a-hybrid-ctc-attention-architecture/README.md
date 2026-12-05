@@ -17,18 +17,18 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced broadcast speech (LRS2; LRW for pre-training) | Voiced speech recorded for training |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Text labels; LRW words and LRS2 word boundaries for front-end pre-training | Text labels |  | ● Standard (Inherited.) |
-| M03 Train / calibrate | LRW-pretrained ResNet; babble noise in training | Supervised training on transcribed data |  | ● Standard (Inherited.) |
-| M04 Use-time act | Voiced speech; noise added at test | Voiced speech at use time |  | ● Standard (Inherited.) |
-| M05 Sensing | Mouth ROI video and 83 audio features; early or late fusion | Camera mouth region plus microphone |  | ● Standard (Inherited.) |
+| M01 Training-time act | Voiced broadcast speech (LRS2; LRW for pre-training) | Voiced speech recorded for training |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Text labels; LRW words and LRS2 word boundaries for front-end pre-training | Text labels |  | ● Standard (Unchanged.) |
+| M03 Train / calibrate | LRW-pretrained ResNet; babble noise in training | Supervised training on transcribed data |  | ● Standard (Unchanged.) |
+| M04 Use-time act | Voiced speech; noise added at test | Voiced speech at use time |  | ● Standard (Unchanged.) |
+| M05 Sensing | Mouth ROI video and 83 audio features; early or late fusion | Camera mouth region plus microphone |  | ● Standard (Unchanged.) |
 | M06 Decoding | Hybrid CTC/attention, BLSTM encoder, joint beam search | HMM-based, non-neural; of 32 before 2018-09 | 28 of 32 | ● Standard (No hybrid objective in the 32 earlier sentence-level AVSR studies (Appendix); no CTC-only or attention-only result reported.) |
 | M07 Runtime aids | Character RNN-LM, LibriSpeech and LRS2 text, shallow fusion | No neural LM named; n-gram LM or grammar where used |  | ● Standard (Neural LM with external text; no LM-free result.) |
-| M08 Output | Characters | Text output |  | ● Standard (Inherited.) |
+| M08 Output | Characters | Text output |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark.) |
 | M10 Correction | None (offline) | Mostly absent |  | – Not applicable (Offline benchmark.) |
-| M11 Eval reference | LRS2 public partitions; result partition not written | Public benchmark split |  | ● Standard (Inherited.) |
-| M12 Evaluation | Eight noise types other than training babble, -5 to 20 dB; one run | Noise at stated SNRs, no variability estimate; of 22 noise studies before 2018-09 | 21 of 22 | ● Standard (Unseen test noise types; one run, split unnamed.) |
+| M11 Eval reference | LRS2 public partitions; result partition not written | Public benchmark split |  | ● Standard (Unchanged.) |
+| M12 Evaluation | Eight noise types other than training babble, -5 to 20 dB; no spread | Noise at stated SNRs, no variability estimate; of 22 noise studies before 2018-09 | 21 of 22 | ● Standard (Unseen test noise types; no spread, split unnamed.) |
 | M13 Hardware & limits | Offline benchmark; hardware and latency not stated | Offline GPU training |  | – Not applicable (No device or latency claim.) |
 
 </details>
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes one component, M06, and it is standard: none of 
 
 **State of the art:** The same objective with a Conformer encoder and 3,448 hours gives 1.5% LRS2 AVSR WER and 14.6% visual-only (2023) [[6]](#ref-6) [later], against 7.0% and 63.5% here (Table 2), 79% and 77% lower (inference); its audio-only is also 1.5% (Table 3), so the clean audio-visual gain vanishes there.
 
-At the same 380 hours, CM-seq2seq [[7]](#ref-7) [later], same objective, gives 3.9% (Table 3 of [[6]](#ref-6)), 44% below 7.0%: later gains came from encoder and data (inference). LCANet's multi-task AH-CTC-CE baseline (Table II, Sec. 4.C) [[2]](#ref-2) [concurrent] already trained CTC and attention losses jointly on GRID; the authors cite it and the acoustic origin of the objective (Sec. 1). The novelty claim holds for audio-visual recognition (0 of 32, Appendix). Standard: one dataset, one run, no ablation crediting the objective.
+At the same 380 hours, CM-seq2seq [[7]](#ref-7) [later], same objective, gives 3.9% (Table 3 of [[6]](#ref-6)), 44% below 7.0%: later gains came from encoder and data (inference). LCANet's multi-task AH-CTC-CE baseline (Table II, Sec. 4.C) [[2]](#ref-2) [concurrent] already trained CTC and attention losses jointly on GRID; the authors cite it and the acoustic origin of the objective (Sec. 1). The novelty claim holds for audio-visual recognition (0 of 32, Appendix). Standard: one dataset, no spread, no ablation crediting the objective.
 
 ### M07 Lexicon and LM: external-text RNN language model
 
@@ -57,7 +57,7 @@ With no LM-free LRS2 number (Table 2), the LM and its out-of-domain text cannot 
 
 ### M12 Evaluation: noise sweep and run variability
 
-**Usual approach:** 22 of the 32 earlier sentence-level AVSR studies test additive noise at stated SNRs, and 21 of them give no variability estimate (pattern match, Appendix); the one with an estimate dates from 1999. The paper reports one run and no seeds (Sec. 5.2). Its strength: the eight test noise types (Sec. 6) differ from the training babble (Sec. 5.2).
+**Usual approach:** 22 of the 32 earlier sentence-level AVSR studies test additive noise at stated SNRs, and 21 of them give no variability estimate (pattern match, Appendix); the one with an estimate dates from 1999. The paper reports lone runs, no seeds (Sec. 5.2). Its strength: the eight test noise types (Sec. 6) differ from the training babble (Sec. 5.2).
 
 **State of the art:** [[8]](#ref-8) [later] (2022) reports LRS2 WER as mean and standard deviation over ten runs: 29.5 ± 0.4% visual-only on LRW and LRS2, 380 hours (Table 1), where it lists this paper at 63.5%. For noise, [[6]](#ref-6) (2023) attributes its low babble test WER mainly to babble also used in training (Sec. 4.4).
 
@@ -78,14 +78,14 @@ Neither the partition behind Table 2 and Fig. 3 (test is implied, Sec. 4.2, infe
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS2 public partitions; result partition not written | Public benchmark split | – | standard |
-| M12 Evaluation | Eight noise types other than training babble, -5 to 20 dB; one run | Noise at stated SNRs, no variability estimate; of 22 noise studies before 2018-09 (pattern match 21) | [[8]](#ref-8) mean and std over ten runs | standard |
+| M12 Evaluation | Eight noise types other than training babble, -5 to 20 dB; no spread | Noise at stated SNRs, no variability estimate; of 22 noise studies before 2018-09 (pattern match 21) | [[8]](#ref-8) mean and std over ten runs | standard |
 | M13 Device and cost | Offline benchmark; hardware and latency not stated | Offline GPU training | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - The authors separate their public training data from the comparator's non-public pretraining (Table 2 caption). But the visual-only result is called state of the art "without using any external databases" (Sec. 6) while the ResNet is pretrained on LRW (Sec. 5.1), and [[8]](#ref-8) lists the system under LRW plus LRS2 (Table 1). The audio-only and audio-visual results use LibriSpeech LM text (Sec. 5.3); their 7.0% against 8.2% for [[5]](#ref-5) (Table 2) mixes objective, front end, LM text and fusion.
-- The clean audio-visual gain, 8.3% to 7.0% WER (Table 2), 16% relative (inference), comes from one run with no seeds (Sec. 5.2).
-- "Late fusion performs worse than early fusion" (Sec. 6) rests on clean audio, one weight of 0.85 (Sec. 5.4) and one run; the noise sweep uses early fusion only (Sec. 6).
+- The clean audio-visual gain, 8.3% to 7.0% WER (Table 2), 16% relative (inference), comes from a lone run, no seeds (Sec. 5.2).
+- "Late fusion performs worse than early fusion" (Sec. 6) rests on clean audio, one weight of 0.85 (Sec. 5.4) and lone runs; the noise sweep uses early fusion only (Sec. 6).
 - Sec. 1 says "high SNR levels" for the 32.9-point gain where Sec. 6 and Sec. 7 mean high noise, a one-line slip.
 
 ## What the field needs next
@@ -148,7 +148,7 @@ Data behind this review. Full texts of the papers are not included.
 - [End-to-End Audiovisual Speech Recognition](../end-to-end-audiovisual-speech-recognition/) (2018). Raw-waveform front end and BGRU fusion (M06) depart from the usual approach but are standard: they tie MFCC in clean LRW audio (97.7%); noise gains lack repeated runs and use matched babble.
 - [Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed](../harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed/) (2018). Multi-view input (M05) is new for video-to-speech but standard on its evidence: 2 speakers, gains overstated (11.4% in Table 1, 26% in text); PESQ only, no listener test (M12).
 - [Large-Scale Visual Speech Recognition](../large-scale-visual-speech-recognition/) (2018). Its YouTube mining scaled on in later work, but Table 1 holds data fixed; the phoneme+WFST decoder had 2016-17 priors; zero-shot LRS3 changes everything at once: standard.
-- [LCANet: End-to-End Lipreading with Cascaded Attention-CTC](../lcanet-end-to-end-lipreading-with-cascaded-attention-ctc/) (2018). New attention-before-CTC decoder for lip reading, but one corpus, one run and no in-house CTC-only or attention-only baseline make it standard; against LRSW it is a tie.
+- [LCANet: End-to-End Lipreading with Cascaded Attention-CTC](../lcanet-end-to-end-lipreading-with-cascaded-attention-ctc/) (2018). New attention-before-CTC decoder for lip reading, but one corpus, a lone run and no in-house CTC-only or attention-only baseline make it standard; against LRSW it is a tie.
 
 ---
 

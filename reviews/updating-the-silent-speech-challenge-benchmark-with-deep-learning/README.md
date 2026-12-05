@@ -28,14 +28,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | TIMIT train, 100 WSJ0 test, same speaker | SSC split | 239 of 8,995 | ● Standard (Sessions not stated.) |
-| M12 Evaluation | WER, 1023 words, single runs | SSC WER, closed bigram | 8 of 8,995 | ● Standard (No seeds or tests.) |
+| M12 Evaluation | WER, 1023 words, no spread | SSC WER, closed bigram | 8 of 8,995 | ● Standard (No seeds or tests.) |
 | M13 Hardware & limits | Offline helmet | Laboratory prototype | 6,721 of 8,995 | ✕ Not reported (No real-time factor, unlike the benchmark.) |
 
 </details>
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the recognizer (M06), a Kaldi DNN-HMM plus deep-autoencoder (DAE) features, and resets the Silent Speech Challenge (SSC) reference number (M12). Both are standard: the same group had already run a DNN-HMM on the SSC (38% WER, §1.2), and a multimodal DAE on tongue and lip images predates it [[2]](#ref-2). The drop from 17.4% to 6.45% WER holds, but with the same WSJ bigram the paper's own LDA+MLLT triphone GMM reaches 12.71% (Table 3), so against its best GMM the DNN halves the WER rather than cutting it by "almost a factor of 3" (inference). The number is tied to one speaker, 1023 test words, single runs and a closed 5,000-word bigram; an end-to-end model with a 65,000-word language model reached 20.5% on the same test [[3]](#ref-3). The DAE's advantage at 5 dimensions rests on DCT systems that fail outright (98.24% to 100% WER), a collapse the paper leaves unexplained, so it does not show the DAE keeps information DCT loses.
+The paper [[1]](#ref-1) changes the recognizer (M06), a Kaldi DNN-HMM plus deep-autoencoder (DAE) features, and resets the Silent Speech Challenge (SSC) reference number (M12). Both are standard: the same group had already run a DNN-HMM on the SSC (38% WER, §1.2), and a multimodal DAE on tongue and lip images predates it [[2]](#ref-2). The drop from 17.4% to 6.45% WER holds, but with the same WSJ bigram the paper's own LDA+MLLT triphone GMM reaches 12.71% (Table 3), so against its best GMM the DNN halves the WER rather than cutting it by "almost a factor of 3" (inference). The number is tied to one speaker, 1023 test words, lone runs and a closed 5,000-word bigram; an end-to-end model with a 65,000-word language model reached 20.5% on the same test [[3]](#ref-3). The DAE's advantage at 5 dimensions rests on DCT systems that fail outright (98.24% to 100% WER), a collapse the paper leaves unexplained, so it does not show the DAE keeps information DCT loses.
 
 ## Against the field, component by component
 
@@ -70,7 +70,7 @@ Holding features and decoding fixed is the paper's strength: later SSC work repr
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | TIMIT train, 100 WSJ0 test, same speaker | SSC split (slot-filled 239) | – | standard |
-| M12 Evaluation | WER, 1023 words, single runs | SSC WER, closed bigram (pattern match 8) | 6.17% WER [[5]](#ref-5) | standard |
+| M12 Evaluation | WER, 1023 words, no spread | SSC WER, closed bigram (pattern match 8) | 6.17% WER [[5]](#ref-5) | standard |
 | M13 Device and cost | Offline helmet | Laboratory prototype (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
@@ -99,7 +99,7 @@ Holding features and decoding fixed is the paper's strength: later SSC work repr
 
 ## Appendix: literature search
 
-- M06 ultrasound-tongue-speech-recognition. Inclusion rule: studies that recognize phones, words or sentences as text from ultrasound tongue images, with or without lip video, silent or vocalized, and report a recognition error or accuracy; synthesis-only studies, contour tracking, lip-only recognition and reviews excluded; versions counted once. Ledger counts: slot-filled 7,345 unique studies (M06); pattern match 38 unique studies. Usual design (pattern match, full text; a study can match several): GMM-HMM 15, CNN 15, CTC/attention 13, DNN-HMM 8, none of the DNN-HMM studies prior to the target; the target's 2016 predecessor (§1.2) is not in the ledger. Read in full: [[4]](#ref-4) (prior), [[5]](#ref-5), [[3]](#ref-3), [[7]](#ref-7), [[6]](#ref-6). Known-item recall 0.67 (two benchmark versions missed by the pattern and added by hand).
+- M06 ultrasound-tongue-speech-recognition. Inclusion rule: studies that recognize phones, words or sentences as text from ultrasound tongue images, with or without lip video, silent or vocalized, and report a recognition error or accuracy; synthesis-only studies, contour tracking, lip-only recognition and reviews excluded; versions counted once. Ledger counts: slot-filled 7,345 unique studies (M06); pattern match 38 unique studies. Usual design (pattern match, full text; a study can match several): GMM-HMM 15, CNN 15, CTC/attention 13, DNN-HMM 8, none of the DNN-HMM studies prior to the target; the target's 2016 predecessor (§1.2) is not in the ledger. Read in full: [[4]](#ref-4) (prior), [[5]](#ref-5), [[3]](#ref-3), [[7]](#ref-7), [[6]](#ref-6). Known-item recall 0.67 (two benchmark versions missed by the pattern and added).
 - M06 ultrasound-tongue-image-features. Inclusion rule: studies that compress ultrasound tongue images, with or without lip images, into feature vectors by DCT, PCA/EigenTongues, autoencoders or CNN encoders for recognition, synthesis or mapping; contour-only tracking, raw end-to-end models without a feature stage and reviews excluded; versions counted once. Ledger counts: slot-filled 7,345 unique studies (M06); pattern match 39 unique studies. Usual design (pattern match, full text): PCA/EigenTongue 32, DCT 13, autoencoder 13, raw-image CNN 2. Read in full: [[4]](#ref-4) (prior), [[2]](#ref-2) (prior), [[5]](#ref-5). Known-item recall 0.75.
 - M12 silent-speech-challenge-benchmark. Inclusion rule: studies reporting results on the SSC archive or on the same 100 SSC test sentences re-recorded; mere citations and other ultrasound corpora excluded; surveys kept in the pattern count only; versions counted once. Ledger counts: slot-filled 6,960 unique studies (M12); pattern match 8 unique studies, of which 5 recognize the SSC test sentences and 3 decode with the closed WSJ0 5k bigram. Read in full: [[4]](#ref-4) (prior), [[5]](#ref-5), [[3]](#ref-3), [[6]](#ref-6). Known-item recall 1.0.
 
@@ -137,7 +137,7 @@ Data behind this review. Full texts of the papers are not included.
 - [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker (M09) is ahead; CNN mapping (M06) and ultrasound-only input (M05) are standard; silent use (M04) and the unreported held-out split (M12) are behind.
 - [Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder](../ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder/) (2019). Continuous F0 targets from articulation were prior work; MVF carrying voicing instead of a flag is new but unproven: the F0 RMSE gain uses different reference contours and naturalness is not better.
 - [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/) (2017). M06 standard: deep regression departs from GMM/HMM mapping, but MLP, deep vowel mapping and EMA DNN came first; M05, M08 behind (lips unused, recorded F0); M12 behind (no held-out test).
-- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end (M06) is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, one run; MSE-only evaluation (M12 behind).
+- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end (M06) is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (M12 behind).
 
 ---
 

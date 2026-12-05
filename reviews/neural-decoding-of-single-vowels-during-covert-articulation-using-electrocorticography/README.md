@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Same cued covert run as test | No separate training-time action |  | ● Standard (Inherited.) |
-| M02 Teacher signal | None; labels from displayed vowel | No training-only signal |  | ● Standard (Inherited.) |
+| M01 Training-time act | Same cued covert run as test | No separate training-time action |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | None; labels from displayed vowel | No training-only signal |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per-subject SVM; z-scores from training trials | Per-subject training |  | ● Standard (Normalization kept inside training folds (Sec. 2.4).) |
 | M04 Use-time act | One covert vowel per trial, 3 vowels, no rest or overt trials | Overt or attempted production; covert in 2 of 7 | 5 of 7 | ● Standard (Covert isolated vowels screened before on ECoG [@leuthardt2011using]; no control condition (Sec. 5).) |
-| M05 Sensing | Clinical grids, 10 mm, 170 electrodes, 4 patients | Clinical ECoG grids |  | ● Standard (Inherited; electrode count only in Fig. 1.) |
+| M05 Sensing | Clinical grids, 10 mm, 170 electrodes, 4 patients | Clinical ECoG grids |  | ● Standard (Unchanged; electrode count only in Fig. 1.) |
 | M06 Decoding | Linear SVM per electrode and band, FFT power | Per-electrode decoding, best location (covert priors) | 2 of 2 | ● Standard (Mapping design of Pei 2011; no joint decoder.) |
-| M07 Runtime aids | None; closed three-class set | No LM, closed set |  | ● Standard (Inherited.) |
-| M08 Output | Vowel class /a/, /i/, /u/ | Class label |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None; closed three-class set | No LM, closed set |  | ● Standard (Unchanged.) |
+| M08 Output | Vowel class /a/, /i/, /u/ | Class label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | Offline study |  | – Not applicable (Offline mapping study.) |
 | M10 Correction | None (offline) | Offline study |  | – Not applicable (Offline mapping study.) |
 | M11 Eval reference | Displayed letter as label; no EMG or timing check | Prompt-defined labels |  | ● Standard (Covert articulation not verified (Sec. 2.2).) |
 | M12 Evaluation | 15-fold CV, p<0.05 per electrode, uncorrected over 170 electrodes and 4 bands | Uncorrected per-site threshold | 4 of 7 | ● Standard (Usual approach (4 of 7, all ECoG priors); 22 hits vs 34 expected; one Broca beta result survives correction (inference).) |
-| M13 Hardware & limits | Bedside clinical ECoG, offline, no code | Offline clinical recording |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Bedside clinical ECoG, offline, no code | Offline clinical recording |  | ● Standard (Unchanged.) |
 
 </details>
 
@@ -57,7 +57,7 @@ The authors report significant Broca's-area electrodes in alpha and beta, includ
 
 ### M12 Evaluation: per-electrode tests without correction
 
-**Usual approach:** an uncorrected per-site or best-site threshold, 4 of 7 priors and all three ECoG priors, by hand classification (Appendix), as in Pei's bootstrap at the best location [[3]](#ref-3). The target tests each of 170 electrodes (Fig. 1) at p<0.05 in four bands (Sec. 2.5).
+**Usual approach:** an uncorrected per-site or best-site threshold, 4 of 7 priors and all three ECoG priors, classification on reading (Appendix), as in Pei's bootstrap at the best location [[3]](#ref-3). The target tests each of 170 electrodes (Fig. 1) at p<0.05 in four bands (Sec. 2.5).
 
 **State of the art:** Zhao et al. (2026) [later] select electrodes with Benjamini–Hochberg correction and set chance with shuffled-label models [[4]](#ref-4).
 

@@ -4,7 +4,7 @@ Yu, J., Zhang, S.-X., Wu, J., Ghorbani, S., Wu, B., Kang, S., Liu, S., Liu, X., 
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes processing (M06) twice: a gated audio-visual front end inside one LF-MMI recogniser for two-talker mixtures, and a hybrid LF-MMI back end on LRS2; both are standard. Audio-visual fusion weights for a competing talker [[2]](#ref-2) and recognition straight from the mixture with lip features [[3]](#ref-3) came first. Gating beats concatenation, 15.20% to 10.31% average WER (Table 3), but in one run per system, with deeper gated networks (Fig. 2, inference) and no clean row. The lip-reading state-of-the-art claim fails: Table 1 lists Afouras et al. without their language model (49.8%), while with it they report 48.3% [[4]](#ref-4) against 48.86% here. The test-mixture recipe is unstated, unlike three earlier mixture studies (M12, behind); [later] work reaches 6.4% WER at -5 dB on LRS2 [[5]](#ref-5) against 14.22% here.
+The paper [[1]](#ref-1) changes processing (M06) twice: a gated audio-visual front end inside one LF-MMI recogniser for two-talker mixtures, and a hybrid LF-MMI back end on LRS2; both are standard. Audio-visual fusion weights for a competing talker [[2]](#ref-2) and recognition straight from the mixture with lip features [[3]](#ref-3) came first. Gating beats concatenation, 15.20% to 10.31% average WER (Table 3), but in a lone run per system, with deeper gated networks (Fig. 2, inference) and no clean row. The lip-reading state-of-the-art claim fails: Table 1 lists Afouras et al. without their language model (49.8%), while with it they report 48.3% [[4]](#ref-4) against 48.86% here. The test-mixture recipe is unstated, unlike three earlier mixture studies (M12, behind); [later] work reaches 6.4% WER at -5 dB on LRS2 [[5]](#ref-5) against 14.22% here.
 
 ## Against the field, component by component
 
@@ -22,7 +22,7 @@ The first-gated-network claim (§1) holds only for neural gates: 0 of 89 prior A
 
 **State of the art:** [Later] (2025) Auto-AVSR scores 1.7% WER on clean LRS2 test, trained on LRS2, VoxCeleb2, LRS3 and AVSpeech [[5]](#ref-5), against 5.93% here (Table 1).
 
-Table 1 takes the no-LM TM-seq2seq row (49.8, 10.5, 9.4); with the LM it gives 48.3%, 9.7% and 8.5% (V, A, A+V) [[4]](#ref-4). So 48.86% lip reading is not ahead, while audio (6.71%) and audio-visual (5.93%) beat those values and 7.0% from hybrid CTC/attention with an RNN-LM [[10]](#ref-10) (15% relative, inference), in one run. The authors credit sequence training (CE TDNN 8.95%, §4.2), the only controlled contrast. Verdict: standard.
+Table 1 takes the no-LM TM-seq2seq row (49.8, 10.5, 9.4); with the LM it gives 48.3%, 9.7% and 8.5% (V, A, A+V) [[4]](#ref-4). So 48.86% lip reading is not ahead, while audio (6.71%) and audio-visual (5.93%) beat those values and 7.0% from hybrid CTC/attention with an RNN-LM [[10]](#ref-10) (15% relative, inference), in a lone run. The authors credit sequence training (CE TDNN 8.95%, §4.2), the only controlled contrast. Verdict: standard.
 
 ### M12 Evaluation: simulated two-talker test protocol
 
@@ -47,13 +47,13 @@ Every test SNR is a training level (§4.1), each system runs once and Tables 2�
 | M09 Confirmation | None | Offline | – | not applicable |
 | M10 Correction | None | Offline | – | not applicable |
 | M11 Reference construction | LRS2 splits; test pairing not stated | Benchmark splits | – | not reported |
-| M12 Evaluation | Simulated mixtures, one run, no clean row | Stated SNR, mentions in 89 prior AVSR (pattern match 54) | [[5]](#ref-5) (2025): clean plus 1-2 interferers | behind |
+| M12 Evaluation | Simulated mixtures, no spread, no clean row | Stated SNR, mentions in 89 prior AVSR (pattern match 54) | [[5]](#ref-5) (2025): clean plus 1-2 interferers | behind |
 | M13 Device and cost | No size, compute or latency | Not reported | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - Pipelines are said to need impractical parallel clean targets (§1), yet the integrated system trains on alignments of "the corresponding clean target speech" (§4.1).
-- Gating "significantly" outperforms concatenation (§4.4) on single runs with unmatched depth.
+- Gating "significantly" outperforms concatenation (§4.4) on lone runs with unmatched depth.
 - "Comparable to a more complex pipelined system" (Abstract; Table 2, Table 3) has no parameter count, compute or latency (M13).
 
 ## What the field needs next

@@ -18,7 +18,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
 | M01 Training-time act | Voiced one-shot enrollment | Target transfer | 27 of 8,995 | ● Standard (Overt-only at one shot; 5.6-point silent loss.) |
-| M02 Teacher signal | LRW labels form contrastive pairs | Label supervision | 31 of 8,995 | ● Standard (Inherited from LRW word classification [@feng2020learn].) |
+| M02 Teacher signal | LRW labels form contrastive pairs | Label supervision | 31 of 8,995 | ● Standard (Taken from LRW word classification [@feng2020learn].) |
 | M03 Train / calibrate | Frozen encoder, per-user linear head | Prototype matching | 7 of 8,995 | ● Standard (Only frozen-encoder linear head among 30; no head or encoder ablation.) |
 | M04 Use-time act | Silent mouthing | Silent or overt | 5,595 of 8,995 | ● Standard (–) |
 | M05 Sensing | Phone camera | Camera | 7,329 of 8,995 | ● Standard (–) |
@@ -29,7 +29,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M10 Correction | User relabels | Mostly absent | 82 of 8,995 | ● Standard (On-demand correction mode.) |
 | M11 Eval reference | Prompted labels | Corpus labels | 234 of 8,995 | ● Standard (LRW overlap of speakers and words not stated.) |
 | M12 Evaluation | Within-speaker, cross-condition | Speaker-disjoint | 163 of 8,995 | ● Standard (From-scratch counterpart; no chance level.) |
-| M13 Hardware & limits | On-phone, about 422 ms | Desktop | 6,075 of 8,995 | ● Standard (Inherited deployment; local update 2,217 ms.) |
+| M13 Hardware & limits | On-phone, about 422 ms | Desktop | 6,075 of 8,995 | ● Standard (Unchanged deployment; local update 2,217 ms.) |
 
 </details>
 
@@ -158,7 +158,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 - [Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning](../improving-the-gap-in-visual-speech-recognition-between-normal-and-silent-speech-based-on-metric-learning/) (2023). Joint normal-silent training does most of the gap closing; the viseme KL terms add 0.93 WER points with no run count reported, so the metric-learning gain is not established.
-- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, single runs.
+- [Intelligible Lip-to-Speech Synthesis with Speech Units](../intelligible-lip-to-speech-synthesis-with-speech-units/) (2023). Unit target (M02) and unit-conditioned vocoder (M06) are standard; units cut LRS3 WER 21.8 points, AV-HuBERT 20.4 more, the vocoder 0.3; unit gain untested on AV-HuBERT, no spread.
 
 ---
 

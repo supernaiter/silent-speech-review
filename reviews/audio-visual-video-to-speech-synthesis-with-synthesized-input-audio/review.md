@@ -43,7 +43,7 @@ The second pass alone does not help: LRW raw-waveform WER rises from 29.79% to 3
 | M09 Confirmation | Offline study | Absent (slot-filled 82) | – | not applicable |
 | M10 Correction | Offline study | Absent (slot-filled 82) | – | not applicable |
 | M11 Reference construction | GRID, TCD-TIMIT, LRW | Standard corpora (slot-filled 239) | – | standard |
-| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; single runs | Listener test (pattern match 83) | Listener word accuracy 85% [[9]](#ref-9) | behind |
+| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; no spread | Listener test (pattern match 83) | Listener word accuracy 85% [[9]](#ref-9) | behind |
 | M13 Device and cost | Not evaluated | Not reported (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
@@ -51,7 +51,7 @@ The second pass alone does not help: LRW raw-waveform WER rises from 29.79% to 3
 - §I says no earlier method used audio inputs at inference, yet it describes the teacher-forced decoder of LipSound2 [[2]](#ref-2), which feeds its own predicted frames back at inference.
 - The training-set audio comes from a base model fitted to that same set (§V-C), so the second pass trains on better audio than it sees at test (inference); the gap is not measured.
 - Without an equal-training base, extra fine-tuning explains the gains as well as the audio input does (§V-C3).
-- STOI gains such as 0.690 to 0.698 (GRID four speakers, Table III) are single runs with no seeds reported (§V-C2). The authors note that WER fluctuates (§VI-A) and that the decoder may suffer from fine-tuning twice (§VI); the text is honest, but "outperforms" overstates Tables IV–VII.
+- STOI gains such as 0.690 to 0.698 (GRID four speakers, Table III) are lone runs with no seeds reported (§V-C2). The authors note that WER fluctuates (§VI-A) and that the decoder may suffer from fine-tuning twice (§VI); the text is honest, but "outperforms" overstates Tables IV–VII.
 - On TCD-TIMIT, a 2021 system's STOI of 0.595 [[6]](#ref-6) beats every proposed model, the best of which reaches 0.569 (Table V).
 
 ## What the field needs next

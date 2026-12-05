@@ -328,7 +328,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
-| Vid2speech: Speech Reconstruction from Silent Video (CVPR 2017) |  | §（Human listening study） |
+| Vid2speech: Speech Reconstruction from Silent Video (CVPR 2017) |  | § (Human listening study) |
 | Lip2AudSpec: Speech reconstruction from silent lip movements video |  | §4.3.4 |
 | Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis |  | Abstract |
 | Digital Voicing of Silent Speech |  | §1 |
@@ -339,9 +339,9 @@ Topics searched for this component across the whole field, and the confirmed pap
 | emg2speech: synthesizing speech from electromyography using self-supervised speech models | 2026 | § (matched passage) |
 | Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis | 2020 | Abstract |
 | Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 | Methods (matched passage) |
-| Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM | 2016 | §（Perceptual evaluation） |
+| Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM | 2016 | § (Perceptual evaluation) |
 | A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy | 2018 | § (matched passage) |
-| doi-10.1038-s41586-019-1119-1 |  | Results「Synthesis performance」、Methods「Intelligibility Assessment」 |
+| doi-10.1038-s41586-019-1119-1 |  | Results「Synthesis performance」, Methods「Intelligibility Assessment」 |
 | doi-10.1038-s41586-025-09127-3 |  | Methods (matched passage) |
 | A neural architecture for imagined and overt speech motor dynamics | 2026 | Methods (matched passage) |
 | Towards reconstructing intelligible speech from the human auditory cortex | 2019 | Caption of the subjective-evaluation figure |
@@ -359,8 +359,8 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Reconstructing intelligible audio speech from visual speech features | 2015 | §1 |
 | Reconstructing intelligible audio speech from visual speech features | 2015 | §1 |
 | isca-taguchi18_interspeech |  | Ledger |
-| Hush-Hush Speak: Speech Reconstruction Using Silent Videos | 2019 | §（Human evaluation） |
-| Hush-Hush Speak: Speech Reconstruction Using Silent Videos |  | §（Human evaluation） |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos | 2019 | § (Human evaluation) |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos |  | § (Human evaluation) |
 | A neural architecture for imagined and overt speech motor dynamics | 2026 | Methods (matched passage) |
 | A neural architecture for imagined and overt speech motor dynamics | 2026 | Methods (matched passage) |
 | Decoding and synthesizing tonal language speech from brain activity | 2023 | Ledger |
@@ -597,7 +597,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 ## spelling-rate-and-error-metrics
 
 - Table: [`spelling-rate-and-error-metrics.csv`](spelling-rate-and-error-metrics.csv) (6960 slot-filled, 0 pattern match, usual design in 7, 2 read in full)
-- Inclusion rule: Setting (one definition for all four topics): text entry by spelling, in any signal type in the wiki (neural, EMG, EOG, EPG, video, ultrasound and others): studies whose full text, reference list removed, names a speller, letter-by-letter entry, or spelling out words, letters or sentences. Boundary: acoustic-only systems are outside the wiki; mentions in related work, reviews and unrelated uses of 'spelling' enter, so every count is an upper bound (pattern match); versions are counted once; the target's three versions are excluded; the usual approach is counted at the target's time (index year 2022 or earlier, target first public 2022-11). Design compared: the metric reported for the speller: information transfer rate or bits per minute, characters per minute, words per minute, character error rate, word error rate. A study counts under every metric its text names.
+- Inclusion rule: Setting (one definition for all four topics): text entry by spelling, in any signal type in the wiki (neural, EMG, EOG, EPG, video, ultrasound and others): studies whose full text, reference list removed, names a speller, letter-by-letter entry, or spelling out words, letters or sentences. Boundary: acoustic-only systems are out of scope; mentions in related work, reviews and unrelated uses of 'spelling' enter, so every count is an upper bound (pattern match); versions are counted once; the target's three versions are excluded; the usual approach is counted at the target's time (ledger year 2022 or earlier, target first public 2022-11). Design compared: the metric reported for the speller: information transfer rate or bits per minute, characters per minute, words per minute, character error rate, word error rate. A study counts under every metric its text names.
 - Used in: [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../../reviews/generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/)
 
 ## text-and-video-to-speech-evaluation

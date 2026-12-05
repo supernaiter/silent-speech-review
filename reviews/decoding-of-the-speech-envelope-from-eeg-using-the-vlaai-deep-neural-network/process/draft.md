@@ -52,7 +52,7 @@ Testing 26 held-out subjects and Danish DTU listeners without retraining exceeds
 
 ## Where the claims outrun the evidence
 
-- "New state-of-the-art" (Conclusion) rests on one corpus and one run per model with no seeds reported, and a [later] retraining reversed the VLAAI-CNN order [[2]](#ref-2).
+- "New state-of-the-art" (Conclusion) rests on one corpus and a lone run per model with no seeds reported, and a [later] retraining reversed the VLAAI-CNN order [[2]](#ref-2).
 - The subject-specific linear decoders use 250 ms on broadband EEG (§Linear decoder), not the delta band the same group chose in 2018 [[3]](#ref-3); the 55% fine-tuned gain (§Finetuning) is measured against them.
 - Unfine-tuned VLAAI scores 0.18 against 0.16 in Results (Fig. 7) but 0.19 against 0.16 in the Discussion; the DTU gain is 61% in Results and 62% in the Fig. 5 legend.
 - The 3200-subject extrapolation to r = 0.30 (Fig. 6) is a fitted curve the authors call "merely indicative".

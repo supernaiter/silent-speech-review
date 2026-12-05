@@ -82,7 +82,7 @@ Ledger at wiki commit 730b0b4: 7,388 unique studies.
 
 **M12, neural-text-unseen-sentence-test.** Inclusion rule: neural text decoders; the design compared is whether WER is measured on sentences absent from training (sentence-disjoint) or on repeats of training sentences; a paper counts under each protocol its text names. Ledger counts: 6,960 slot-filled unique studies; 145 pattern match (unique studies). Usual design: sentence-disjoint test 21, repeated training sentences 10, neither named in the rest (pattern match). Read in full: [[4]](#ref-4) (state of the art), [[2]](#ref-2) ([concurrent]). Known-item recall: 0.8 (4 of 5 seeds).
 
-**Inherited slots (M01–M05, M08–M11, M13).** Table counts are slot-filled ledger values at the same commit.
+**Unchanged slots (M01–M05, M08–M11, M13).** Table counts are slot-filled ledger values at the same commit.
 
 ## References
 

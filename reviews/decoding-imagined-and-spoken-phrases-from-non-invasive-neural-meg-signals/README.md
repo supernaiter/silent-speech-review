@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued reading, 1-s covert preparation, then overt articulation | Prompted imagery or overt speech |  | ● Standard (Inherited from the group's MEG paradigm.) |
-| M02 Teacher signal | Five phrase class labels | Class-label supervision |  | ● Standard (Inherited.) |
+| M01 Training-time act | Cued reading, 1-s covert preparation, then overt articulation | Prompted imagery or overt speech |  | ● Standard (Taken from the group's MEG paradigm.) |
+| M02 Teacher signal | Five phrase class labels | Class-label supervision |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | ImageNet-pretrained AlexNet, ResNet101, Inception-ResNet-v2; no from-scratch control | No ImageNet initialisation, 16 of 16 prior | 0 of 16 | ● Standard (New at the time; effect of pretraining untested.) |
 | M04 Use-time act | 1-s preparation interval between text and speech | Cued imagined speech |  | ● Standard (Imagery not separated from preparation (Sec. 5.3).) |
-| M05 Sensing | 196 of 204 gradiometers, Elekta MEG, 1 kHz | MEG or EEG |  | ● Standard (Inherited.) |
+| M05 Sensing | 196 of 204 gradiometers, Elekta MEG, 1 kHz | MEG or EEG |  | ● Standard (Unchanged.) |
 | M06 Decoding | Morlet scalograms per sensor or as 14 × 14 mosaic into CNNs; RMS-feature ANN baseline | Hand-crafted features + shallow classifier, 13 of 16 prior | 13 of 16 | ● Standard (Time-frequency image CNN in 0 of 16 priors; representation and classifier change together (authors, Sec. 5.1); mosaic not better for imagination.) |
 | M07 Runtime aids | None (closed set) | No lexicon |  | – Not applicable (Closed five-class task.) |
-| M08 Output | Phrase class | Class label |  | ● Standard (Inherited.) |
+| M08 Output | Phrase class | Class label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | None |  | – Not applicable (Offline study.) |
 | M10 Correction | None (offline) | None |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Cue-timed segments, 8 healthy adults | Cue labels |  | ● Standard (Inherited.) |
+| M11 Eval reference | Cue-timed segments, 8 healthy adults | Cue labels |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Three random 70/15/15 trial splits within subject; pre-stimulus above chance | Within-subject trial split, 14 of 16 prior | 14 of 16 | ● Standard (Matches usual practice; pre-stimulus 43.77% (AlexNet, Table 1) vs 20% theoretical chance, reported by the authors.) |
 | M13 Hardware & limits | Laboratory MEG, offline | Laboratory |  | ● Standard (Authors call MEG unsuitable for deployment (Sec. 5.4).) |
 
@@ -104,7 +104,7 @@ The pre-stimulus control is to the authors' credit. The group's 2018 study saw p
 
 ## Appendix: literature search
 
-Target-time population for all three topics: imagined, covert, inner or internal speech decoders (or an imagination stage) from scalp EEG, MEG, ECoG, depth or intracortical recordings first public before 2019-01, found by a full-text pattern over the whole wiki and triaged by hand; fMRI, fNIRS, reviews, synthetic data, implanted unit recordings of attempted or inner speech, listening-only, overt-only and analyses without a decoder excluded; versions once. Target time 2019-07, the date of the same group's EMBC 2019 conference paper on CNN transfer learning for MEG speech decoding (doi:10.1109/EMBC.2019.8857874); journal received 2019-08 and published 2020-04. 16 prior unique studies (one EEG and MEG, one MEG, five intracranial, nine EEG), 8 [concurrent] (2019-01 to 2020-01).
+Target-time population for all three topics: imagined, covert, inner or internal speech decoders (or an imagination stage) from scalp EEG, MEG, ECoG, depth or intracortical recordings first public before 2019-01, found by a full-text pattern over the whole wiki and classified; fMRI, fNIRS, reviews, synthetic data, implanted unit recordings of attempted or inner speech, listening-only, overt-only and analyses without a decoder excluded; versions once. Target time 2019-07, the date of the same group's EMBC 2019 conference paper on CNN transfer learning for MEG speech decoding (doi:10.1109/EMBC.2019.8857874); journal received 2019-08 and published 2020-04. 16 prior unique studies (one EEG and MEG, one MEG, five intracranial, nine EEG), 8 [concurrent] (2019-01 to 2020-01).
 
 - M06 imagined-speech-neural-time-frequency-image-cnn (new). Inclusion rule: decoders of imagined, covert or inner speech from electrophysiological recordings; design compared is decoder input and classifier; related-work mentions do not count. Ledger counts: slot-filled 7,345 unique studies (M06); pattern match 309 unique studies, all years. Among the 16 prior: shallow classifier 13 (pattern match); any CNN 1 (pattern match), 0 (design-confirmed); time-frequency image with CNN 0; ImageNet-pretrained 0 (pattern match). Among the 8 [concurrent]: any CNN 6, time-frequency image with CNN 0 (pattern match). Whole-wiki recall check (any electrophysiological speech decoder up to 2019, overt included): 2 hits, both off-design. Read: [[2]](#ref-2) (prior), [[3]](#ref-3) ([later] comparator). Known-item recall 1.0 (3 seeds).
 - M03 imagenet-pretrained-vision-backbone-neural-speech (published table, reused). Inclusion rule: speech or language decoders from EEG, MEG or intracranial recordings that initialise a vision backbone pretrained on natural images. Ledger counts: slot-filled 1,526 unique studies (M03); pattern match 8 unique studies, all years, none earlier than the target. At target time: 0 of 16 prior, 0 of 8 [concurrent] (pattern match). Read: [[4]](#ref-4) (state of the art). Known-item recall 1.0 (2 seeds).
@@ -148,7 +148,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Brain2Char: a deep architecture for decoding text from brain recordings](../brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings/) (2020). Character CTC decoding from ECoG; all changes are standard. The 7.0-10.6% WER relies on repeated sentences, as the authors concede, and unseen sentences average 80% WER.
 - [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
 - [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays (M06) and overt-speech confound controls (M12) are standard: both have read priors, T5 alone carries them, and folds share words.
-- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but one run, a clean-trained AV baseline and copied baselines.
+- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
 - [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss (M02) is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
 
 ---

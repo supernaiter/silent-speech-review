@@ -17,25 +17,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt GRID sentences | Overt speech |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Character transcripts; augmentation | Transcript labels |  | ● Standard (Inherited from LipNet.) |
-| M03 Train / calibrate | Scratch on GRID; one run | Supervised training |  | ● Standard (No seeds; selection split unstated.) |
-| M04 Use-time act | Overt speech video | Overt speech video |  | ● Standard (Inherited.) |
-| M05 Sensing | RGB camera, 100x50 mouth crop | Mouth crop |  | ● Standard (Inherited from LipNet.) |
-| M06 Decoding | 3D-CNN, highway, Bi-GRU; attention cascaded into CTC | CTC in 4 of 5 end-to-end sequence decoders (57 studies before 2018-03) | 4 of 5 | ● Standard (New in lip reading; one corpus, one run; no in-house CTC-only baseline.) |
+| M01 Training-time act | Overt GRID sentences | Overt speech |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Character transcripts; augmentation | Transcript labels |  | ● Standard (Taken from LipNet.) |
+| M03 Train / calibrate | Scratch on GRID; no spread | Supervised training |  | ● Standard (No seeds; selection split unstated.) |
+| M04 Use-time act | Overt speech video | Overt speech video |  | ● Standard (Unchanged.) |
+| M05 Sensing | RGB camera, 100x50 mouth crop | Mouth crop |  | ● Standard (Taken from LipNet.) |
+| M06 Decoding | 3D-CNN, highway, Bi-GRU; attention cascaded into CTC | CTC in 4 of 5 end-to-end sequence decoders (57 studies before 2018-03) | 4 of 5 | ● Standard (New in lip reading; one corpus, no spread; no in-house CTC-only baseline.) |
 | M07 Runtime aids | Not stated | Grammar, lexicon or LM |  | ✕ Not reported (No LM condition given against an LM comparator.) |
-| M08 Output | Character transcript | Text |  | ● Standard (Inherited.) |
+| M08 Output | Character transcript | Text |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None | Mostly absent |  | – Not applicable (Offline.) |
 | M10 Correction | None | Mostly absent |  | – Not applicable (Offline.) |
 | M11 Eval reference | GRID prompts; own random draw | Benchmark splits |  | ● Standard (No item list released.) |
-| M12 Evaluation | CER/WER/BLEU; overlapped speakers; one run | Overlapped split named in 8 of 14 GRID decoders before 2018-03 (mentions) | 8 of 14 | ● Standard (No unseen-speaker result, no seeds.) |
+| M12 Evaluation | CER/WER/BLEU; overlapped speakers; no spread | Overlapped split named in 8 of 14 GRID decoders before 2018-03 (mentions) | 8 of 14 | ● Standard (No unseen-speaker result, no seeds.) |
 | M13 Hardware & limits | Offline GPU; no latency | Offline benchmark |  | – Not applicable (Offline study.) |
 
 </details>
 
 ## Verdict
 
-LCANet [[1]](#ref-1) changes one component, the decoder (M06): an attention layer placed before a single CTC loss, plus highway layers in the encoder. The design is new in lip reading (Appendix: no cascade or hybrid among 57 sentence-level decoder studies before 2018-03, none wiki-wide before 2018-09), but it is standard, not ahead: one corpus, one run, no seeds (Sec. 4.C), and no in-house CTC-only or attention-only baseline (Table II). The gain over LipNet holds on GRID with overlapping speakers, 2.9% against 4.8% WER (Table III), and more clearly against LipNet without its language model, 5.6% [[2]](#ref-2). Against LRSW it does not: that system reports only a GRID WER, 3.0% [[3]](#ref-3), so "better CER" has no comparator and 2.9% against 3.0% from single runs is a tie (inference). The multi-task baseline ranked last (4.9%) is the design of the best later result under this protocol [[4]](#ref-4).
+LCANet [[1]](#ref-1) changes one component, the decoder (M06): an attention layer placed before a single CTC loss, plus highway layers in the encoder. The design is new in lip reading (Appendix: no cascade or hybrid among 57 sentence-level decoder studies before 2018-03, none wiki-wide before 2018-09), but it is standard, not ahead: one corpus, no spread, no seeds (Sec. 4.C), and no in-house CTC-only or attention-only baseline (Table II). The gain over LipNet holds on GRID with overlapping speakers, 2.9% against 4.8% WER (Table III), and more clearly against LipNet without its language model, 5.6% [[2]](#ref-2). Against LRSW it does not: that system reports only a GRID WER, 3.0% [[3]](#ref-3), so "better CER" has no comparator and 2.9% against 3.0% from lone runs is a tie (inference). The multi-task baseline ranked last (4.9%) is the design of the best later result under this protocol [[4]](#ref-4).
 
 ## Against the field, component by component
 
@@ -45,9 +45,9 @@ LCANet [[1]](#ref-1) changes one component, the decoder (M06): an attention laye
 
 **State of the art:** on the target's GRID protocol (255 test sentences per speaker, no external language model), 1.83% WER from a hybrid CTC/attention model with the joint loss LCANet ranked last (2024, [later]) [[4]](#ref-4), 37% below LCANet's 2.9% (inference).
 
-The ablation does not test attention without CTC. A-CTC, called "the attention-only model" (Sec. 4.D), still trains on CTC alone (Table II). Attention lowers WER from 4.3% (H-CTC) to 2.9% (Table III), 33% relative (inference), one run each. The joint-loss AH-CTC-CE (4.9%), which follows [[5]](#ref-5) (Sec. 4.C), is worse than the CTC-only H-CTC (4.3%), although the joint training it builds on outperformed both CTC and attention, best at λ = 0.2 [[7]](#ref-7); the λ chosen and its selection data are not stated (Sec. 4.C). The [concurrent] [[8]](#ref-8) trains CTC and Transformer back ends separately; the [concurrent] [[9]](#ref-9) trains the joint loss. Verdict: standard; new, but one corpus and one run.
+The ablation does not test attention without CTC. A-CTC, called "the attention-only model" (Sec. 4.D), still trains on CTC alone (Table II). Attention lowers WER from 4.3% (H-CTC) to 2.9% (Table III), 33% relative (inference), no spread. The joint-loss AH-CTC-CE (4.9%), which follows [[5]](#ref-5) (Sec. 4.C), is worse than the CTC-only H-CTC (4.3%), although the joint training it builds on outperformed both CTC and attention, best at λ = 0.2 [[7]](#ref-7); the λ chosen and its selection data are not stated (Sec. 4.C). The [concurrent] [[8]](#ref-8) trains CTC and Transformer back ends separately; the [concurrent] [[9]](#ref-9) trains the joint loss. Verdict: standard; new, but one corpus and a lone run.
 
-### M12 Evaluation: GRID with overlapping speakers, one run
+### M12 Evaluation: GRID with overlapping speakers, no spread
 
 **Usual approach:** Of 14 GRID decoder studies before 2018-03, 8 name an overlapped-speaker and 7 an unseen-speaker split, 6 name a variability or significance measure, and none names seeds or repeated runs (pattern match, mentions, Appendix). LCANet uses its comparators' random 255-per-speaker split (Sec. 4.A) [[2]](#ref-2), [[3]](#ref-3).
 
@@ -61,7 +61,7 @@ The like-for-like comparator is LipNet's overlapped row, 4.8% with a 5-gram mode
 |---|---|---|---|---|
 | M01 Training action | Overt GRID sentences | Overt speech | – | standard |
 | M02 Supervision | Character transcripts; augmentation | Transcript labels | – | standard |
-| M03 Training/adaptation | Scratch on GRID; one run | Supervised training | – | standard |
+| M03 Training/adaptation | Scratch on GRID; no spread | Supervised training | – | standard |
 | M04 Use-time action | Overt speech video | Overt speech video | – | standard |
 | M05 Sensors | RGB camera, 100x50 mouth crop | Mouth crop | – | standard |
 | M06 Decoding | 3D-CNN, highway, Bi-GRU; attention cascaded into CTC | CTC: 4 of 5 end-to-end sequence decoders among 57 studies before 2018-03 (pattern match 4) | [[4]](#ref-4) 1.83% GRID WER, 255 per speaker, no LM, joint loss | standard |
@@ -70,12 +70,12 @@ The like-for-like comparator is LipNet's overlapped row, 4.8% with a 5-gram mode
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference | GRID prompts; own random draw | Benchmark splits | – | standard |
-| M12 Evaluation | CER/WER/BLEU; overlapped speakers; one run | Overlapped split named: 8 of 14 GRID decoders before 2018-03 (pattern match 8) | [[4]](#ref-4) 1.83% (255 per speaker); [[10]](#ref-10) 0.99% (24,750/8,250 split) | standard |
+| M12 Evaluation | CER/WER/BLEU; overlapped speakers; no spread | Overlapped split named: 8 of 14 GRID decoders before 2018-03 (pattern match 8) | [[4]](#ref-4) 1.83% (255 per speaker); [[10]](#ref-10) 0.99% (24,750/8,250 split) | standard |
 | M13 Device/cost | Offline GPU; no latency | Offline benchmark | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- "Our method still achieves better CER and WER" than LRSW (Sec. 4.D), which the authors note is pretrained on LRS; its source gives only a GRID WER, 3.0% after one epoch of fine-tuning [[3]](#ref-3), so the CER claim has no comparator and the WER claim rests on 2.9% against 3.0%, one run each.
+- "Our method still achieves better CER and WER" than LRSW (Sec. 4.D), which the authors note is pretrained on LRS; its source gives only a GRID WER, 3.0% after one epoch of fine-tuning [[3]](#ref-3), so the CER claim has no comparator and the WER claim rests on 2.9% against 3.0%, no spread.
 - Table III gives 2.9% WER, the abstract 3.0%; the stated 37.5% gain over LipNet and 1.1-point highway gain (Sec. 4.D) both follow from 3.0, so 2.9 is the outlier (inference). The 12.3% gain over "the state-of-the-art methods" names no metric or comparator (Abstract).
 - The LipNet row (Table III) carries LipNet's published LM-decoded figures plus a BLEU of 96.0 that the LipNet paper does not report, while Fig. 6 shows LipNet curves from the authors' own training (inference); no plain CTC model shares LCANet's pipeline.
 - The explanation for the weak multi-task variant, "only the shared encoder is jointly updated" (Sec. 4.D), is untested.
@@ -97,7 +97,7 @@ The like-for-like comparator is LipNet's overlapped row, 4.8% with a 5-gram mode
 ## Appendix: literature search
 
 - Setting, the same for both topics: sentence-level lip reading, visual or audio-visual (the 633-study population of the published M06 table), and its GRID subset (the 93-study population of the published M12 table), dated at the target's arXiv v1, 2018-03; [concurrent] 2017-09 to 2018-09. Counts are full-text pattern matches, mentions included, unless marked read.
-- M06, sentence-lipreading-sequence-objective (published table, appended). Inclusion rule: the published rule (sentence-level or open-vocabulary speech from lip or face video, classified by the sequence objective the full text names). Ledger counts: 7,345 unique studies slot-filled for M06; 633 unique studies pattern match. Before 2018-03: 89 unique studies, minus 29 perception or neuroscience studies, 1 review, 1 enhancement study and 1 version duplicate, gives 57 decoder studies. Mentions among the 57: HMM 56, CTC 6, attention or sequence-to-sequence 2, hybrid or joint CTC/attention 0, highway network 0. Designs after reading the snippets: CTC 4 (arxiv-1611.01599, arxiv-1611.02879, arxiv-1611.06986, arxiv-1802.05521 [concurrent]), attention 1 ([[3]](#ref-3)); one CTC hit is a reference-list mention in a DNN-HMM system. Recall check over 2,615 wiki studies with text first public before 2018-09: 6 hits, the target, the [concurrent] [[8]](#ref-8) (separate CTC and Transformer back ends), and 4 mentions or citations; 0 other cascade designs. In 2018-09 itself the wiki holds [[9]](#ref-9) (joint loss, [concurrent] by month) and a study with separate CTC and seq2seq models (arxiv-1809.02108). Read: [[2]](#ref-2), [[3]](#ref-3) (prior); [[7]](#ref-7), [[5]](#ref-5) (prior, audio ASR, outside the wiki); [[6]](#ref-6) ([concurrent], audio ASR, outside the wiki); [[8]](#ref-8), [[9]](#ref-9) ([concurrent]); [[4]](#ref-4) (state of the art). Known-item recall 1.0 (published table).
+- M06, sentence-lipreading-sequence-objective (published table, appended). Inclusion rule: the published rule (sentence-level or open-vocabulary speech from lip or face video, classified by the sequence objective the full text names). Ledger counts: 7,345 unique studies slot-filled for M06; 633 unique studies pattern match. Before 2018-03: 89 unique studies, minus 29 perception or neuroscience studies, 1 review, 1 enhancement study and 1 version duplicate, gives 57 decoder studies. Mentions among the 57: HMM 56, CTC 6, attention or sequence-to-sequence 2, hybrid or joint CTC/attention 0, highway network 0. Designs after reading the snippets: CTC 4 (arxiv-1611.01599, arxiv-1611.02879, arxiv-1611.06986, arxiv-1802.05521 [concurrent]), attention 1 ([[3]](#ref-3)); one CTC hit is a reference-list mention in a DNN-HMM system. Recall check over 2,615 wiki studies with text first public before 2018-09: 6 hits, the target, the [concurrent] [[8]](#ref-8) (separate CTC and Transformer back ends), and 4 mentions or citations; 0 other cascade designs. In 2018-09 itself the wiki holds [[9]](#ref-9) (joint loss, [concurrent] by month) and a study with separate CTC and seq2seq models (arxiv-1809.02108). Read: [[2]](#ref-2), [[3]](#ref-3) (prior); [[7]](#ref-7), [[5]](#ref-5) (prior, audio ASR, named by citation); [[6]](#ref-6) ([concurrent], audio ASR, named by citation); [[8]](#ref-8), [[9]](#ref-9) ([concurrent]); [[4]](#ref-4) (state of the art). Known-item recall 1.0 (published table).
 - M12, grid-sentence-lipreading-protocol (published table, appended). Inclusion rule: the published rule (GRID lip-reading or VSR decoders classified by the evaluation partition the full text names, with a variability or significance regex), plus a seeds or repeated-runs regex. Ledger counts: 6,960 unique studies slot-filled for M12; 93 unique studies pattern match. Before 2018-03: 24 unique keys, minus 2 LRW-only, 2 enhancement and 1 statistics study and 5 version duplicates, gives 14 decoder studies, all prior. Mentions among the 14: overlapped-speaker split 8, unseen-speaker split 7, variability or significance 6, seeds or repeated runs 0. Later studies stating the same 255-per-speaker protocol: 4, including [[4]](#ref-4). Read: [[2]](#ref-2), [[3]](#ref-3) (prior); [[4]](#ref-4), [[10]](#ref-10) (state of the art). Known-item recall 1.0 (published table).
 
 ## References
@@ -137,7 +137,7 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, one run: standard.
+- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
 - [Deep Audio-Visual Speech Recognition](../deep-audio-visual-speech-recognition/) (2018). LRS2-BBC outlasts the models: the CTC vs seq2seq comparison is confounded, the 22-point gain is not attributable to the new architecture, and test speaker overlap is unreported.
 - [Deep Lip Reading: a comparison of models and an online application](../deep-lip-reading-a-comparison-of-models-and-an-online-application/) (2018). Standard: first CTC and Transformer lip readers side by side on LRS2, but objective and architecture are confounded and runs single; online decoding lacks partial-hypothesis accuracy and ms delay.
 - [End-to-End Audiovisual Speech Recognition](../end-to-end-audiovisual-speech-recognition/) (2018). Raw-waveform front end and BGRU fusion (M06) depart from the usual approach but are standard: they tie MFCC in clean LRW audio (97.7%); noise gains lack repeated runs and use matched babble.

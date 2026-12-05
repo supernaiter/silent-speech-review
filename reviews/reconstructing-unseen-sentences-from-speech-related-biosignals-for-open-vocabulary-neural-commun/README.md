@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Read English sentences cued as text | Cued reading | 4,015 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Read English sentences cued as text | Cued reading | 4,015 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Overt audio via phoneme-weighted DTW | DTW target transfer (15) | 52 of 8,995 | ● Standard (Recipe of [@gaddy2021improved].) |
-| M03 Train / calibrate | Per-subject models, AdamW, early stopping | Per-subject training | 1,608 of 8,995 | ● Standard (Inherited; no seeds.) |
+| M03 Train / calibrate | Per-subject models, AdamW, early stopping | Per-subject training | 1,608 of 8,995 | ● Standard (Unchanged; no seeds.) |
 | M04 Use-time act | Overt, whispered, imagined; fixed order | Overt or attempted speech | 6,538 of 8,995 | ● Standard (Order not counterbalanced.) |
 | M05 Sensing | 128-ch EEG + 10-ch face/neck EMG | EMG as artifact source (11) vs fusion (10) | 30 of 8,995 | ● Standard (Prior fusion uncited; no EMG-only arm.) |
-| M06 Decoding | Conv + BiGRU to MFCC and phonemes | Neural sequence model | 7,345 of 8,995 | ● Standard (Inherited from EMG voicing.) |
-| M07 Runtime aids | None in decoder; DeepSpeech to score | No language model | 120 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | MFCC voiced by HiFi-GAN; phonemes | Synthesized audio | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M06 Decoding | Conv + BiGRU to MFCC and phonemes | Neural sequence model | 7,345 of 8,995 | ● Standard (Taken from EMG voicing.) |
+| M07 Runtime aids | None in decoder; DeepSpeech to score | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | MFCC voiced by HiFi-GAN; phonemes | Synthesized audio | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Own 474 sentences, 444/30 per subject | Within-corpus splits | 239 of 8,995 | ● Standard (One patient, 145/10.) |
 | M12 Evaluation | Phoneme accuracy, DTW-aligned MCD; 2-sentence CER | Sentence-disjoint test (21) | 145 of 8,995 | ▼ Behind (No cohort WER or CER; behind best comparable work.) |
-| M13 Hardware & limits | Laboratory gel EEG and EMG, offline | Laboratory, offline | 6,721 of 8,995 | ● Standard (Inherited.) |
+| M13 Hardware & limits | Laboratory gel EEG and EMG, offline | Laboratory, offline | 6,721 of 8,995 | ● Standard (Unchanged.) |
 
 </details>
 

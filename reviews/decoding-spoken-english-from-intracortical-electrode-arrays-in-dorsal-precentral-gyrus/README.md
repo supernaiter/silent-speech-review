@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Prompted overt words | Prompted overt speech (same group, 2019) |  | ● Standard (Inherited from Stavisky et al. 2019.) |
-| M02 Teacher signal | None; audio-derived phoneme labels | No training-only signal |  | ● Standard (Inherited.) |
+| M01 Training-time act | Prompted overt words | Prompted overt speech (same group, 2019) |  | ● Standard (Taken from Stavisky et al. 2019.) |
+| M02 Teacher signal | None; audio-derived phoneme labels | No training-only signal |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Per-participant fit | Per-participant supervised training |  | ● Standard (LRR hyperparameters tuned manually; tuning data not stated.) |
-| M04 Use-time act | Overt speech | Overt speech, same participant (2019) |  | ● Standard (Inherited; no attempted or silent condition.) |
-| M05 Sensing | Two 96-electrode Utah arrays, hand knob | Same arrays as 2019 study |  | ● Standard (Inherited from the same group.) |
+| M04 Use-time act | Overt speech | Overt speech, same participant (2019) |  | ● Standard (Unchanged; no attempted or silent condition.) |
+| M05 Sensing | Two 96-electrode Utah arrays, hand knob | Same arrays as 2019 study |  | ● Standard (Taken from the same group.) |
 | M06 Decoding | 39-phoneme classification in words; logistic regression and RNN | Small subsets typical (12 of 20 mention); full inventory 8 of 20 mention, 2 read |  | ● Standard (Full inventory and deep classifiers both precede it; matched test lands at the ECoG level.) |
-| M07 Runtime aids | None; 420-word prompt set | No LM, closed set |  | ● Standard (Inherited.) |
-| M08 Output | Phoneme label; unit-selection synthesis | Herff et al. 2019 method |  | ● Standard (Inherited; most synthesized trials unintelligible (Sec. 3.7).) |
+| M07 Runtime aids | None; 420-word prompt set | No LM, closed set |  | ● Standard (Unchanged.) |
+| M08 Output | Phoneme label; unit-selection synthesis | Herff et al. 2019 method |  | ● Standard (Unchanged; most synthesized trials unintelligible (Sec. 3.7).) |
 | M09 Confirmation | None (offline) | Offline study |  | – Not applicable (Offline study.) |
 | M10 Correction | None (offline) | Offline study |  | – Not applicable (Offline study.) |
 | M11 Eval reference | Audio-derived onsets | Acoustic onset labels |  | ● Standard (Realignment limited to first phonemes.) |
 | M12 Evaluation | LRR, pre-voice window, neural onsets (T5) | Contamination test or removal: 0 of 20 mention; mimed control read |  | ● Standard (Contamination step follows Roussel et al.; other controls preceded it; all in T5.) |
-| M13 Hardware & limits | Chronic arrays, offline, no code | Offline analysis of implant data |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Chronic arrays, offline, no code | Offline analysis of implant data |  | ● Standard (Unchanged.) |
 
 </details>
 
@@ -141,7 +141,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Brain2Char: a deep architecture for decoding text from brain recordings](../brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings/) (2020). Character CTC decoding from ECoG; all changes are standard. The 7.0-10.6% WER relies on repeated sentences, as the authors concede, and unseen sentences average 80% WER.
 - [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
 - [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs (M06) and ImageNet weights (M03) were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
-- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but one run, a clean-trained AV baseline and copied baselines.
+- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
 - [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss (M02) is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
 
 ---

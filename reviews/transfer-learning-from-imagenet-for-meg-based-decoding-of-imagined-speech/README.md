@@ -21,7 +21,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M02 Teacher signal | Condition and vowel labels only | Paired audio or text labels | 31 of 8,995 | ● Standard (None beyond labels.) |
 | M03 Train / calibrate | ImageNet ResNet-18 / ViT-Tiny, last block tuned | ImageNet CNN on time-frequency images | 5 of 8,995 | ● Standard (Design prior; ablation new.) |
 | M04 Use-time act | Offline imagined-speech epochs | Overt or silent production | 6,538 of 8,995 | ● Standard (No online use.) |
-| M05 Sensing | 248-magnetometer MEG, 1 kHz | MEG or EEG | 8,898 of 8,995 | ● Standard (Inherited laboratory MEG.) |
+| M05 Sensing | 248-magnetometer MEG, 1 kHz | MEG or EEG | 8,898 of 8,995 | ● Standard (Unchanged laboratory MEG.) |
 | M06 Decoding | Scalograms, learned 3-map projection | Raw time-series CNN | 8 of 8,995 | ● Standard (No mosaic comparison.) |
 | M07 Runtime aids | None | None | 120 of 8,995 | – Not applicable (Closed-set.) |
 | M08 Output | Condition or vowel labels | Class labels | 3,760 of 8,995 | ● Standard (No text or speech.) |

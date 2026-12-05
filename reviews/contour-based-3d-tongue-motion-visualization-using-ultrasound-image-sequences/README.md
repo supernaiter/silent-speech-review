@@ -21,10 +21,10 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M02 Teacher signal | No supervision | – |  | – Not applicable (No learned mapping.) |
 | M03 Train / calibrate | Not stated | – |  | ✕ Not reported (Image-to-model scaling not stated.) |
 | M04 Use-time act | Speech, speakers unstated | – |  | ✕ Not reported (Speakers and utterances not given.) |
-| M05 Sensing | Midsagittal B-mode ultrasound | Midsagittal ultrasound |  | ● Standard (Inherited.) |
+| M05 Sensing | Midsagittal B-mode ultrasound | Midsagittal ultrasound |  | ● Standard (Unchanged.) |
 | M06 Decoding | Snake contour, 1000-shape search | Direct node constraints | 5 of 7 | ● Standard (Codebook lookup; no error reported.) |
 | M07 Runtime aids | None | – |  | – Not applicable (Visualization only.) |
-| M08 Output | 3D FE tongue per frame | 3D tongue display |  | ● Standard (Inherited from [@xu2014tongue].) |
+| M08 Output | 3D FE tongue per frame | 3D tongue display |  | ● Standard (Taken from [@xu2014tongue].) |
 | M09 Confirmation | None | – |  | – Not applicable (No interaction.) |
 | M10 Correction | None | – |  | – Not applicable (No correction.) |
 | M11 Eval reference | No reference | MRI, EMA or calibration reference | 3 of 7 | ▼ Behind (Best comparable: [@fabre2014automatic].) |
@@ -155,7 +155,7 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Ultrasound & tongue imaging
 
 - [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/) (2017). M06 standard: deep regression departs from GMM/HMM mapping, but MLP, deep vowel mapping and EMA DNN came first; M05, M08 behind (lips unused, recorded F0); M12 behind (no held-out test).
-- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (M06, M12: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, single runs.
+- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (M06, M12: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, no spread.
 - [Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces](../autoencoder-based-articulatory-to-acoustic-mapping-for-ultrasound-silent-speech-interfaces/) (2019). Standard on the encoder: autoencoder features predate it and it is never compared with PCA or DCT; behind on F0, which is copied from the recording, so the listening test is not of a silent system.
 - [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/) (2019). Convolutional denoising AE features (M06) are standard: denoising and CNN features predate it; DCT margin 0.21-0.41 points (2-4 of 1023 words), one speaker, runs unstated.
 - [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker (M09) is ahead; CNN mapping (M06) and ultrasound-only input (M05) are standard; silent use (M04) and the unreported held-out split (M12) are behind.

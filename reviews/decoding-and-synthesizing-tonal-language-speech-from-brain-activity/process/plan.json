@@ -8,14 +8,14 @@
  "first_public": "2023-06",
  "prep": "no prep/ directory for this slug",
  "chronology": "prior = first public before 2022-12-09; [concurrent] 2022-12-09 to 2023-12-09; [later] after 2023-12-09 (target published online 2023-06-09)",
- "setting": "One setting for every audited topic: decoders or synthesizers of speech from non-acoustic speech-production signals (neural, EMG, ultrasound, lip or face video, articulography) during overt, mouthed, attempted or imagined speech; perception (listened-speech) decoders, acoustic-only systems, reviews and datasets without a decoder are outside. The tone topic is the tonal-language subset of this setting from any signal; the two synthesis topics are its intracranial acoustic-synthesis subset (the target's own signal), because the comparison there is the representation and the null used for intracranial synthesis.",
+ "setting": "One setting for every checked topic: decoders or synthesizers of speech from non-acoustic speech-production signals (neural, EMG, ultrasound, lip or face video, articulography) during overt, mouthed, attempted or imagined speech; perception (listened-speech) decoders, acoustic-only systems, reviews and datasets without a decoder are outside. The tone topic is the tonal-language subset of this setting from any signal; the two synthesis topics are its intracranial acoustic-synthesis subset (the target's own signal), because the comparison there is the representation and the null used for intracranial synthesis.",
  "changed": [
   "M06"
  ],
  "incidental": [
   "M12"
  ],
- "inherited": {
+ "unchanged": {
   "M01": "Cued overt production of eight tonal syllables (audio cue, three repetitions per trial)",
   "M02": "Praat syllable-level labels; tone target as five-level Chao contour vector; Mel spectrogram target from the participant's audio",
   "M03": "Per-participant training from scratch, early stopping on validation loss",
@@ -32,7 +32,7 @@
   {
    "slot": "M06",
    "topic": "lexical-tone-decoding",
-   "inclusion_rule": "Studies in the setting whose own decoder addresses lexical tone of a tonal language (Mandarin, Cantonese, Thai, Vietnamese and others): the tone term appears in title or abstract or at least three times outside the reference list, and the full text shows a decoder (classifier, recognizer or synthesizer) run on speech-production signals. Boundary: perception and neuroscience studies without a decoder, acoustic-only tone recognition, intonation or pitch-accent work, pure-tone or animal auditory studies, reviews and datasets are excluded; studies naming tone at most twice outside title and abstract are mentions and excluded, decoder-like titles screened by snippet; versions merged by title; target versions excluded. Design compared: how tone enters the decoder: a separate tone stream or model combined with segmental decoding; tone-only classification; tone folded into joint tonal units (toneme or tonal-syllable classes); tone left implicit in the output. A study counts under every design it uses.",
+   "inclusion_rule": "Studies in the setting whose own decoder addresses lexical tone of a tonal language (Mandarin, Cantonese, Thai, Vietnamese and others): the tone term appears in title or abstract or at least three times outside the reference list, and the full text shows a decoder (classifier, recognizer or synthesizer) run on speech-production signals. Boundary: perception and neuroscience studies without a decoder, acoustic-only tone recognition, intonation or pitch-accent work, pure-tone or animal auditory studies, reviews and datasets are excluded; studies naming tone at most twice outside title and abstract are mentions and excluded, decoder-like titles screened in context; versions merged by title; target versions excluded. Design compared: how tone enters the decoder: a separate tone stream or model combined with segmental decoding; tone-only classification; tone folded into joint tonal units (toneme or tonal-syllable classes); tone left implicit in the output. A study counts under every design it uses.",
    "pattern": "full-text tone pattern (scripts/pop_scan.py)",
    "design_field": "curated classes",
    "metric": "tone classification accuracy (4 tones, chance 25%)"
@@ -40,7 +40,7 @@
   {
    "slot": "M06",
    "topic": "intracranial-synthesis-intermediate-representation",
-   "inclusion_rule": "Published table reused (append only). Recut at the target date over one intracranial synthesis population: human studies that synthesize or reconstruct speech acoustics from ECoG, sEEG or intracortical recordings during produced speech, first public before 2022-12-09, merged from the screened populations of the published M06 and M12 synthesis tables (versions merged). Design compared: the intermediate between neural features and sound, including decoded discrete labels as synthesizer input.",
+   "inclusion_rule": "Published table reused (append only). Redrawn at the target date over one intracranial synthesis population: human studies that synthesize or reconstruct speech acoustics from ECoG, sEEG or intracortical recordings during produced speech, first public before 2022-12-09, merged from the screened populations of the published M06 and M12 synthesis tables (versions merged). Design compared: the intermediate between neural features and sound, including decoded discrete labels as synthesizer input.",
    "pattern": "published table pattern",
    "design_field": "published decoder-population classes",
    "metric": "none comparable (target reports MCD, tone IA, MOS)"
@@ -48,7 +48,7 @@
   {
    "slot": "M12",
    "topic": "neural-speech-synthesis-null-reference",
-   "inclusion_rule": "Published table reused (append only). Recut at the target date over the same intracranial synthesis population as the M06 synthesis topic. Design compared: whether reconstructed or synthesized speech is scored against a decoder-level null (shuffled electrodes, broken alignment, randomized reconstruction, chance) rather than a fixed threshold.",
+   "inclusion_rule": "Published table reused (append only). Redrawn at the target date over the same intracranial synthesis population as the M06 synthesis topic. Design compared: whether reconstructed or synthesized speech is scored against a decoder-level null (shuffled electrodes, broken alignment, randomized reconstruction, chance) rather than a fixed threshold.",
    "pattern": "published table pattern",
    "design_field": "published screening",
    "metric": "null construction"

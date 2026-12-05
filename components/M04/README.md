@@ -87,7 +87,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech | 2024 | Abstract (matched passage) |
 | Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework | 2026 | Ledger |
 | Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video |  | Main text (matched passage) |
-| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 | Introduction、Methods（Dynamic time warping） |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 | Introduction, Methods (Dynamic time warping) |
 | A Spectral Mapping Method for EMG-based Recognition of Silent Speech | 2010 | Abstract |
 | Session-Independent EMG-Based Speech Recognition | 2011 | § (Cross-Modal Testing section) |
 | Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video | 2023 | Main text (matched passage) |
@@ -99,7 +99,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects | 2024 | Ledger |
 | Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects | 2024 | Ledger |
 | From pronounced to imagined: improving speech decoding with multi-condition EEG data | 2025 | Methods |
-| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 | Introduction、Methods（Dynamic time warping） |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 | Introduction, Methods (Dynamic time warping) |
 | Silent versus modal multi-speaker speech recognition from ultrasound and video | 2021 | Sec. 3.3 |
 | Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning | 2023 | Sec. 4.4 |
 | Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning | 2023 | Sec. 4.4 |
@@ -118,7 +118,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 ## speech-or-motor-spelling-action
 
 - Table: [`speech-or-motor-spelling-action.csv`](speech-or-motor-spelling-action.csv) (5595 slot-filled, 0 pattern match, usual design in 8, 7 read in full)
-- Inclusion rule: Setting (one definition for all four topics): text entry by spelling, in any signal type in the wiki (neural, EMG, EOG, EPG, video, ultrasound and others): studies whose full text, reference list removed, names a speller, letter-by-letter entry, or spelling out words, letters or sentences. Boundary: acoustic-only systems are outside the wiki; mentions in related work, reviews and unrelated uses of 'spelling' enter, so every count is an upper bound (pattern match); versions are counted once; the target's three versions are excluded; the usual approach is counted at the target's time (index year 2022 or earlier, target first public 2022-11). Design compared: the user action that selects each letter: evoked-potential speller (P300, SSVEP, RSVP), motor or cursor selection (point-and-click, virtual keyboard, motor imagery), attempted handwriting, NATO or radio-alphabet code words, other speech production of letters. A study counts under every action its text names.
+- Inclusion rule: Setting (one definition for all four topics): text entry by spelling, in any signal type in the wiki (neural, EMG, EOG, EPG, video, ultrasound and others): studies whose full text, reference list removed, names a speller, letter-by-letter entry, or spelling out words, letters or sentences. Boundary: acoustic-only systems are out of scope; mentions in related work, reviews and unrelated uses of 'spelling' enter, so every count is an upper bound (pattern match); versions are counted once; the target's three versions are excluded; the usual approach is counted at the target's time (ledger year 2022 or earlier, target first public 2022-11). Design compared: the user action that selects each letter: evoked-potential speller (P300, SSVEP, RSVP), motor or cursor selection (point-and-click, virtual keyboard, motor imagery), attempted handwriting, NATO or radio-alphabet code words, other speech production of letters. A study counts under every action its text names.
 - Used in: [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../../reviews/generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/)
 
 ## speech-task-closed-loop-bci-control

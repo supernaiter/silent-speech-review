@@ -4,7 +4,7 @@ Yang, K., Liang, Y., Liu, F., Xie, Z., Zheng, C. · arXiv preprint · 2025 · [a
 
 ## Verdict
 
-LTA-L2S [[1]](#ref-1) changes the encoder initialization (M03), unit target (M02) and F0 decoder (M06) of Mandarin lip-to-speech; all three are standard. Its lowest CER (61.2%) and TER (40.9%) on CN-CVS unseen speakers hold against five baselines (Table 1), but random initialization alone returns CER to 74.6%, near Intelligible (74.9%), while tone-specific variants move CER 0.3 to 3.2 points in single runs (Tables 3-4, inference). Removing the pitch predictor leaves TER at 40.9% (Table 3), so its own tone metric does not support the tone-aware label. The closest design, V2SFlow [[2]](#ref-2), is not compared, and FA-GAN [[3]](#ref-3), the other CN-CVS study, is not cited. Test labels are FunASR transcripts with no real-audio error reported (M11, behind).
+LTA-L2S [[1]](#ref-1) changes the encoder initialization (M03), unit target (M02) and F0 decoder (M06) of Mandarin lip-to-speech; all three are standard. Its lowest CER (61.2%) and TER (40.9%) on CN-CVS unseen speakers hold against five baselines (Table 1), but random initialization alone returns CER to 74.6%, near Intelligible (74.9%), while tone-specific variants move CER 0.3 to 3.2 points in lone runs (Tables 3-4, inference). Removing the pitch predictor leaves TER at 40.9% (Table 3), so its own tone metric does not support the tone-aware label. The closest design, V2SFlow [[2]](#ref-2), is not compared, and FA-GAN [[3]](#ref-3), the other CN-CVS study, is not cited. Test labels are FunASR transcripts with no real-audio error reported (M11, behind).
 
 ## Against the field, component by component
 

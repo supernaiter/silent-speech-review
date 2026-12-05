@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued word or syllable repetition | Cued tasks |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Instructed item labels | Item labels |  | ● Standard (Inherited.) |
-| M03 Train / calibrate | Per-participant offline training | Per-participant |  | ● Standard (Inherited.) |
-| M04 Use-time act | Imagine hearing or saying | Cued imagery |  | ● Standard (Inherited.) |
-| M05 Sensing | Clinical ECoG, 13 patients | Clinical ECoG |  | ● Standard (Inherited.) |
+| M01 Training-time act | Cued word or syllable repetition | Cued tasks |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Instructed item labels | Item labels |  | ● Standard (Unchanged.) |
+| M03 Train / calibrate | Per-participant offline training | Per-participant |  | ● Standard (Unchanged.) |
+| M04 Use-time act | Imagine hearing or saying | Cued imagery |  | ● Standard (Unchanged.) |
+| M05 Sensing | Clinical ECoG, 13 patients | Clinical ECoG |  | ● Standard (Unchanged.) |
 | M06 Decoding | Low-frequency power and phase-amplitude CFC beside BHA | Neural input feature | 5 of 5 | ● Standard (Low-frequency power has precedent; CFC input new, not shown beyond uncorrected tests.) |
-| M07 Runtime aids | None | None |  | ● Standard (Inherited.) |
-| M08 Output | Binary class | Item class |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None | None |  | ● Standard (Unchanged.) |
+| M08 Output | Binary class | Item class |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None |  | – Not applicable (Offline study.) |
 | M10 Correction | None | None |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Instructed item identity | Instructed labels |  | ● Standard (Inherited.) |
+| M11 Eval reference | Instructed item identity | Instructed labels |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Within-participant 10-fold CV | Test partition | 3 of 5 | ● Standard (Code z-scores CFC before folds.) |
-| M13 Hardware & limits | Clinical implants, offline | Clinical implants |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Clinical implants, offline | Clinical implants |  | ● Standard (Unchanged.) |
 
 </details>
 

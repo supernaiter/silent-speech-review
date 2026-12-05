@@ -635,7 +635,7 @@
    ],
    "snippet": "licitation=instructed_content | production_labels=ordinary_voiced_speech, silent_articulation | representation_kind=raw EMG: 60Hz-harmonics band-stop + 2Hz HP, resample 1000->800Hz, scale /10 -> 3 residual 1-D conv blocks (x2 downsample each, 768ch) -> 100Hz + 32-d session emb; output: 26 MFCC | model_family=transformer, other | technical_essence=raw EMG -> conv stack -> 6 Transformer layers (8 heads, d=768, FFN 3072, rel-pos k=100 -> 1s context each way, dropout .1) -> linear 26-MFCC; DTW loss on predicted-vs-vocalized MFCC distance + lambda=.1 phoneme NLL (MFA labels); concat-batch l=1600, NS<=204800; 80 epochs AdamW lr1e-3 warm 500, halve/5ep, wd1e-7; RTX 6000 ~12h; WaveNet vocode | vocabulary_regime=open_vocabulary | content_novelty=new_sentences_seen_words | validation_state=demonstrated_test | WER",
    "decision": "include",
-   "reason": "Open-vocabulary silent-EMG test of the backbone the target inherits.",
+   "reason": "Open-vocabulary silent-EMG test of the backbone the target carries over.",
    "loc": "Sec. 1",
    "quote": "state of the art, from 68.0% to 42.2%, as measured by automatic transcription."
   },

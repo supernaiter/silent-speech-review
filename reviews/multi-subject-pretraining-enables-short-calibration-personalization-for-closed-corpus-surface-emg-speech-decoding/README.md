@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Aloud and mimed sentences | Recorded articulation | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Aloud and mimed sentences | Recorded articulation | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Character transcripts (CTC) | Text or paired-audio targets | 31 of 8,995 | ● Standard (Gaddy lineage.) |
 | M03 Train / calibrate | Pretrain on 26, calibrate 1-13 min | Held-out-speaker test of pooled model | 40 of 8,995 | ● Standard (Recipe used in sEMG since 2008.) |
 | M04 Use-time act | Aloud and mimed | Silent or overt | 5,595 of 8,995 | ● Standard (Subvocal unused.) |
 | M05 Sensing | 8-channel face and neck sEMG | Sensor montage | 7,329 of 8,995 | ● Standard (One montage, no re-donning.) |
 | M06 Decoding | Conv-transformer, CTC, checkpoint | Encoder plus CTC | 7,345 of 8,995 | ● Standard (Adapter gives no gain.) |
 | M07 Runtime aids | External KenLM, beam 100 | Lexicon or LM | 119 of 8,995 | ● Standard (Not refit to 50 sentences.) |
-| M08 Output | Character text | Text or waveform | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Character text | Text or waveform | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline.) |
 | M11 Eval reference | 50 TIMIT sentences, 45/5 split | Corpus references | 234 of 8,995 | ✕ Not reported (Selection of the 5 test sentences not stated.) |

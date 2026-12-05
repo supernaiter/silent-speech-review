@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued vocalized and silent commands | Recorded articulation | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Cued vocalized and silent commands | Recorded articulation | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Cue-derived class labels | Text or paired-audio targets | 31 of 8,995 | ● Standard (No audio or text supervision.) |
 | M03 Train / calibrate | Fine-tune on labeled new-session data | Label-free adaptation | 11 of 8,995 | ● Standard (Supervised recovery known since 2005.) |
-| M04 Use-time act | Vocalized or silent, 8 commands | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Vocalized or silent, 8 commands | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Dry textile neckband, 14 channels | Adhesive or tattoo-like patches | 16 of 8,995 | ● Standard (Hardware of the 2025 version.) |
 | M06 Decoding | 15k-parameter CNN; Random Forest baseline | Classifier over fixed windows | 7,345 of 8,995 | ● Standard (Beats the paper's Random Forest.) |
 | M07 Runtime aids | None (closed 9-class decision) | Lexicon or LM | 119 of 8,995 | ● Standard (Closed command set.) |
-| M08 Output | Command or rest label | Class label | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Command or rest label | Class label | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Confirmation step | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Correction step | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Cue-trigger labels | Cue or transcript references | 234 of 8,995 | ● Standard (Onset misalignment conceded (Sec. V).) |

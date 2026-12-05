@@ -4,7 +4,7 @@ Afouras, Chung, Zisserman. Proc. Interspeech 2018, pp. 3514–3518. [doi:10.2143
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sequence back end (M06, standard) and adds online decoding (M13, not reported). Its Transformer and convolutional CTC readers have no counterpart among the 49 earlier sentence-level decoders (pattern match, Appendix), but one run per model settles only the family gaps of 5 points or more, not the 0.7–2.1-point FC-10/FC-15 and T1/T2 orderings. The LRS2 claim holds without the non-public T2 LM, yet "over 20" points needs T2, the 70.4% baseline is credited to two papers with no conditions, and training data differ. "Low latency" rests on a 22- or 32-frame lag and unscored examples, while real-time factors were measured for articulator video in 2011 [[2]](#ref-2) and later streaming work reports delay and error [[3]](#ref-3).
+The paper [[1]](#ref-1) changes the sequence back end (M06, standard) and adds online decoding (M13, not reported). Its Transformer and convolutional CTC readers have no counterpart among the 49 earlier sentence-level decoders (pattern match, Appendix), but a lone run per model settles only the family gaps of 5 points or more, not the 0.7–2.1-point FC-10/FC-15 and T1/T2 orderings. The LRS2 claim holds without the non-public T2 LM, yet "over 20" points needs T2, the 70.4% baseline is credited to two papers with no conditions, and training data differ. "Low latency" rests on a 22- or 32-frame lag and unscored examples, while real-time factors were measured for articulator video in 2011 [[2]](#ref-2) and later streaming work reports delay and error [[3]](#ref-3).
 
 ## Against the field, component by component
 
@@ -13,7 +13,7 @@ The paper [[1]](#ref-1) changes the sequence back end (M06, standard) and adds o
 **Usual approach:** All 49 earlier sentence-level decoders mention HMMs (pattern match, Appendix); the neural ones use CTC over recurrent layers (LipNet [[4]](#ref-4), which BL follows, Sec. 2.2) or LSTM attention (WLAS [[5]](#ref-5)). The paper adds a Transformer and a depthwise temporal-convolution CTC model on the front end of [[6]](#ref-6); none of the 49 mentions a Transformer and neither temporal-convolution hit is a back end (Appendix).
 **State of the art:** Auto-AVSR (2023) [[7]](#ref-7) reaches 14.6% LRS2 visual-only WER with joint CTC/attention, 3,448 hours and an LM; with 818 hours it scores 27.9%, and the best LRS2-only system it lists scores 32.9% (its Table 3). The gap to 50.0% here is 35.4 points; Auto-AVSR's own 818-to-3,448-hour step is worth 13.3 (inference).
 
-The authors claim the precedent, "for the first time" (Sec. 1); the Appendix agrees: no confirmed earlier study compares CTC and attention on one front end. The group's [concurrent] TM-seq2seq paper [[8]](#ref-8) reuses this Transformer (48.3% with LM, its Table 2); LRS3 [[9]](#ref-9) followed. Greedy TM leads FC-15 by 6.8 points and by 5.0 after beam search and the T2 LM, with beam width 15 against 100 (inference). The authors blame BL's deficit on CTC (Sec. 3.3), but FC-10 uses CTC and beats BL by 5.1 points (inference). Standard: one run on one dataset (Sec. 3.1) gives no repetition.
+The authors claim the precedent, "for the first time" (Sec. 1); the Appendix agrees: no confirmed earlier study compares CTC and attention on one front end. The group's [concurrent] TM-seq2seq paper [[8]](#ref-8) reuses this Transformer (48.3% with LM, its Table 2); LRS3 [[9]](#ref-9) followed. Greedy TM leads FC-15 by 6.8 points and by 5.0 after beam search and the T2 LM, with beam width 15 against 100 (inference). The authors blame BL's deficit on CTC (Sec. 3.3), but FC-10 uses CTC and beats BL by 5.1 points (inference). Standard: a lone run on one dataset (Sec. 3.1) gives no repetition.
 
 ### M13 Operation: online decoding and latency
 
@@ -27,7 +27,7 @@ At 25 frames per second, unstated in the paper, the lag is 0.88 s or 1.28 s (inf
 **Usual approach:** Of the 49, 27 mention a grammar, lexicon or dictionary, 7 an n-gram LM and none a neural LM (pattern match, Appendix); LipNet uses a character 5-gram [[4]](#ref-4). The paper shallow-fuses a character LSTM trained on T1 (2M words) or the non-public T2 (26M; Table 3).
 **State of the art:** Auto-AVSR (2023) [[7]](#ref-7) decodes its 14.6% with a Transformer LM on 166 million characters (its Sec. 3).
 
-T2 gains 0.7–1.3 points (Sec. 3.3), single runs. Algorithm 1 takes a word dictionary (App. A.4) without saying what it constrains; a lexicon on CTC alone would bias M06. Standard.
+T2 gains 0.7–1.3 points (Sec. 3.3), no spread. Algorithm 1 takes a word dictionary (App. A.4) without saying what it constrains; a lexicon on CTC alone would bias M06. Standard.
 
 ### M12 Evaluation: the LRS2 claim
 
@@ -51,7 +51,7 @@ Table 1 credits 70.4% to MV-WAS (the paper's ref. 15), Sec. 3.3 to WLAS, which r
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS2 test | Benchmark partition | – | standard |
-| M12 Evaluation | One run; 70.4% baseline | No LRS2 in 49 (mentions) | [[7]](#ref-7) one value | not reported |
+| M12 Evaluation | No spread; 70.4% baseline | No LRS2 in 49 (mentions) | [[7]](#ref-7) one value | not reported |
 | M13 Device and cost | Online FC, 22/32-frame lag | Measured delay, 12 online decoders (pattern match 5) | [[3]](#ref-3) 580 ms, 50.6% | not reported |
 
 ## Where the claims outrun the evidence

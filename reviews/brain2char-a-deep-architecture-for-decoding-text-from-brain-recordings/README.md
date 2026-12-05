@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt reading | Cued or overt speech | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Overt reading | Cued or overt speech | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | MFCC + articulatory regression | Paired audio (5 of 11) | 16 of 8,995 | ● Standard (As [concurrent] [@makin2020].) |
 | M03 Train / calibrate | Per participant, 120–200 min | Per-participant training | 1,526 of 8,995 | ● Standard (Fig. 3a caption conflict.) |
 | M04 Use-time act | Overt; silent unmapped | Cued or overt speech | 5,595 of 8,995 | ✕ Not reported (No silent trials identified.) |
-| M05 Sensing | Clinical ECoG grids | ECoG (233 of 246) | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M05 Sensing | Clinical ECoG grids | ECoG (233 of 246) | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | CTC + 4-gram beam | RNN/CTC + LM (97) | 97 of 8,995 | ● Standard (No seeds; LM confound.) |
 | M07 Runtime aids | Task-corpus 4-gram | n-gram or neural LM | 119 of 8,995 | ● Standard (Test exclusion unstated.) |
 | M08 Output | Characters | Phonemes 63 of 145 | 145 of 8,995 | ● Standard (No unit comparison.) |
 | M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline.) |
-| M11 Eval reference | Prompt text | Prompt text | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Prompt text | Prompt text | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Partition unstated | Disjoint 21 of 145 | 145 of 8,995 | ✕ Not reported (80% WER unseen.) |
 | M13 Hardware & limits | Offline, 850 ms context latency | Offline laboratory | 6,075 of 8,995 | ● Standard (Not causal.) |
 
@@ -150,7 +150,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
 - [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs (M06) and ImageNet weights (M03) were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
 - [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays (M06) and overt-speech confound controls (M12) are standard: both have read priors, T5 alone carries them, and folds share words.
-- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but one run, a clean-trained AV baseline and copied baselines.
+- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
 - [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss (M02) is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
 
 ---

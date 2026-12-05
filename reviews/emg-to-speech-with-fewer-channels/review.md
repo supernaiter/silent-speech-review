@@ -55,7 +55,7 @@ Same-pipeline baselines: 25.12% [[5]](#ref-5), 26.75 ± 0.99% [[6]](#ref-6), 25.
 ## Where the claims outrun the evidence
 
 - **Dropout.** §1 ("yields additional performance gains") and §6 ("consistently improved") versus Fig. 3: p>0 beats p=0 only at 5 electrodes (38.1% vs 39.5%); at 4, p=0.25 is ~1.9 points worse. The abstract and §5.4 are accurate; the gains are initialization's.
-- **Ranking and the 5-vs-6 reversal (§5.4).** The top 10 span 2.4 points (one point ≈ 16 words on ~100 utterances, [[18]](#ref-18) Table 2); 43.4% vs 42.9% from scratch and 38.1% vs 39.2% fine-tuned sit inside SVRA's ~1-point seed SD [[6]](#ref-6), so the "interaction" claim rests on single runs.
+- **Ranking and the 5-vs-6 reversal (§5.4).** The top 10 span 2.4 points (one point ≈ 16 words on ~100 utterances, [[18]](#ref-18) Table 2); 43.4% vs 42.9% from scratch and 38.1% vs 39.2% fine-tuned sit inside SVRA's ~1-point seed SD [[6]](#ref-6), so the "interaction" claim rests on lone runs.
 - **Inconsistencies.** §5.2 ranks "3, 2, 5, 1, …" but Table 2 (ch1 52.6%, ch5 52.8%) gives 3, 2, 1, 5; submental ch3 is put "near the sternohyoid", an infrahyoid muscle (genioglossus in [[25]](#ref-25) §4.2).
 - **Table 3 "PER".** 16.0% overall, below vowels (22.6%) and consonants (20.9%), is a frame average with silence, which alone moves frame accuracy 84.68% → 52.74% on this corpus [[30]](#ref-30) [later]. A 16.0% → 17.1% rise (ch8), unrepeated, does not make channels 7 and 8 "key".
 - **Silent vs voiced.** The throat electrode leads voiced pitch and loudness [[25]](#ref-25), dropping it improved voiced-to-silent transfer (human WER 88.8% → 64.6% [[18]](#ref-18)), and silent speech loses less to missing channels [[20]](#ref-20): ch4's rank depends on the unstated test mode.

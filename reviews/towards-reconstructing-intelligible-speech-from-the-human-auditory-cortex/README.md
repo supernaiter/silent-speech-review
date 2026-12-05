@@ -17,10 +17,10 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Passive listening to 30 min of stories | Passive listening in clinical sessions |  | ● Standard (Inherited.) |
+| M01 Training-time act | Passive listening to 30 min of stories | Passive listening in clinical sessions |  | ● Standard (Unchanged.) |
 | M02 Teacher signal | Heard stimulus as target; autoencoder trained on 80 h of external speech | Paired stimulus target |  | ● Standard (External corpus shapes the target.) |
 | M03 Train / calibrate | Per-patient fit; duration sweep 10–30 min | Per-subject training |  | ● Standard (Duration sweep uses 128 electrodes pooled across patients.) |
-| M04 Use-time act | Listening to stories, sentences and digits | Listening to presented speech |  | ● Standard (Inherited.) |
+| M04 Use-time act | Listening to stories, sentences and digits | Listening to presented speech |  | ● Standard (Unchanged.) |
 | M05 Sensing | ECoG grids and depth electrodes; low-frequency plus high-gamma input | Clinical ECoG, high gamma |  | ● Standard (Both bands for all models; band gain shown for one model (Fig. 5A).) |
 | M06 Decoding | Network to pretrained autoencoder code of WORLD parameters | Spectrogram target | 5 of 5 | ▲ Ahead (New for heard speech; gain isolates the coding step.) |
 | M07 Runtime aids | None; closed set of 10 digits | No language model |  | ● Standard (Closed set serves M12 only.) |
@@ -29,7 +29,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M10 Correction | None (offline) | Offline study |  | – Not applicable (Offline study.) |
 | M11 Eval reference | Presented stimulus; responses averaged over repeats | Presented stimulus |  | ● Standard (Six or eight repeats, text inconsistent.) |
 | M12 Evaluation | ESTOI; 11 listeners, 10 digits, MOS | Correlation | 10 of 10 | ● Standard (Departs, but unrepeated across patients.) |
-| M13 Hardware & limits | Offline clinical recording | Offline clinical recording |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Offline clinical recording | Offline clinical recording |  | ● Standard (Unchanged.) |
 
 </details>
 
@@ -99,7 +99,7 @@ The design departs from the field, but a difference not supported well enough st
 
 ## Appendix: literature search
 
-- **M06 / heard-speech-reconstruction-target-representation** (published table, reused and appended). Inclusion rule: studies whose ledger text names intracranial or auditory-cortex recordings, a listening or perception condition, an acoustic representation and reconstruction, decoding or synthesis; design of interest: the representation the decoder reconstructs; versions count once. Ledger counts: slot-filled 7,345 unique studies; pattern match 64 unique studies (72 folders), plus 5 full-text-only folders. First public 2017 or earlier: 11 matches, 4 heard-speech intracranial reconstruction studies, 7 off-population, plus [[5]](#ref-5) (undated in the index); among the 5: spectrogram target 5, modulation energy 1, linear regression 4, deep regression 1, vocoder or synthesizer target 0, compressed latent 0 (pattern match). Whole-wiki full-text check to 2018 for synthesizer-like parameters near a neural-recording term: 18 keys, versions not merged; neural decoders first public before 2018-06: 5, all production (Guenther lineage 4, [[3]](#ref-3) 1); Brumberg 2018 (EEG imagery) [concurrent]; the rest reviews, mentions or non-neural. Autoencoder or bottleneck target to 2018: 0. Read in full: [[6]](#ref-6), [[2]](#ref-2), [[3]](#ref-3), [[5]](#ref-5), [[9]](#ref-9), [[7]](#ref-7); read for the published table: [[4]](#ref-4), [[11]](#ref-11). Known-item recall 1.0 (3 seeds).
+- **M06 / heard-speech-reconstruction-target-representation** (published table, reused and appended). Inclusion rule: studies whose ledger text names intracranial or auditory-cortex recordings, a listening or perception condition, an acoustic representation and reconstruction, decoding or synthesis; design of interest: the representation the decoder reconstructs; versions count once. Ledger counts: slot-filled 7,345 unique studies; pattern match 64 unique studies (72 folders), plus 5 full-text-only folders. First public 2017 or earlier: 11 matches, 4 heard-speech intracranial reconstruction studies, 7 off-population, plus [[5]](#ref-5) (undated in the ledger); among the 5: spectrogram target 5, modulation energy 1, linear regression 4, deep regression 1, vocoder or synthesizer target 0, compressed latent 0 (pattern match). Whole-wiki full-text check to 2018 for synthesizer-like parameters near a neural-recording term: 18 keys, versions not merged; neural decoders first public before 2018-06: 5, all production (Guenther lineage 4, [[3]](#ref-3) 1); Brumberg 2018 (EEG imagery) [concurrent]; the rest reviews, mentions or non-neural. Autoencoder or bottleneck target to 2018: 0. Read in full: [[6]](#ref-6), [[2]](#ref-2), [[3]](#ref-3), [[5]](#ref-5), [[9]](#ref-9), [[7]](#ref-7); read for the published table: [[4]](#ref-4), [[11]](#ref-11). Known-item recall 1.0 (3 seeds).
 - **M12 / neural-speech-reconstruction-identification-test** (published table, reused and appended). Inclusion rule: studies that reconstruct a continuous acoustic speech representation from neural recordings and evaluate it; attention decoding that selects a talker is excluded; versions count once. Ledger counts: pattern match 173 unique studies (221 folders). First public 2017 or earlier: 19 matches, 9 reconstruction evaluations plus [[5]](#ref-5), 10 excluded (reviews, classifiers, attention decoding, encoding or entrainment; ids in the audit); correlation 10 of 10, listener rating of decoded audio 0 of 10 (whole-wiki sentence-level check: 6 hits, none rating neural reconstructions). Read: [[8]](#ref-8), [[7]](#ref-7), [[10]](#ref-10). Known-item recall 0.67.
 
 ## References

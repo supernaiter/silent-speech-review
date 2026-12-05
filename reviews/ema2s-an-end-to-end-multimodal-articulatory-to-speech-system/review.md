@@ -53,7 +53,7 @@ EMA2S offers only an A/B choice against the baseline (10 listeners, 15 pairs eac
 ## Where the claims outrun the evidence
 
 - The preference result, 83% vs 17% (§IV-C.3), has no chance level, test or interval.
-- "Multimodal jointly training" as the source of improvement (§IV-C.2) rests on single runs without variance (Table I), so 2-3% increments over S II cannot be separated from run-to-run variation (inference).
+- "Multimodal jointly training" as the source of improvement (§IV-C.2) rests on lone runs without variance (Table I), so 2-3% increments over S II cannot be separated from run-to-run variation (inference).
 - S III adds both a pre-trained spectral encoder and the deep feature loss to S I (§IV-C.2), so its gains cannot be attributed to the loss.
 - The four-sensor result is shown only as bars (§IV-C.4, Fig. 5).
 - The same three speakers appear in training and test (304/50 utterances each), sessions and sentence overlap unstated (§IV-A).

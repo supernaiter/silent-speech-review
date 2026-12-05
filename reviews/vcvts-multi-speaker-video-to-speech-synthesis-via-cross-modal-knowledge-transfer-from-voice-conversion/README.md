@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | GRID, LRW overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | GRID, LRW overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | VQCPC unit indices (200) | Discrete-unit targets | 27 of 8,995 | ● Standard (Earliest video unit target; not ablated.) |
 | M03 Train / calibrate | Speech-only VC, decoder reused | Off-the-shelf vocoder only | 9 of 8,995 | ● Standard (TaLNet transfer predates it.) |
-| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 96x96 lip crop, 80-bin mel | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 96x96 lip crop, 80-bin mel | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Conformer VC decoder, F0 predictor | Adversarial training | 54 of 8,995 | ● Standard (Separate F0 module; vid2voc decoded F0 earlier.) |
 | M07 Runtime aids | Reference-utterance embedding | Audio-reference embedding | 21 of 8,995 | ● Standard (Usual design; MOS-SS only.) |
-| M08 Output | Griffin-Lim or Parallel WaveGAN | Waveform or text | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Griffin-Lim or Parallel WaveGAN | Waveform or text | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | GRID 4 held-out speakers; LRW splits | Corpus references | 234 of 8,995 | ● Standard (LRW speaker disjointness assumed.) |

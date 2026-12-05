@@ -17,7 +17,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued attempted sentences | Attempted or overt cued speech | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Cued attempted sentences | Attempted or overt cued speech | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | TTS targets, neural alignment | TTS-generated targets (15 of 56) | 56 of 8,995 | ● Standard (No alignment ablation.) |
 | M03 Train / calibrate | Cumulative multi-session training | Supervised training on accumulated sessions | 1,526 of 8,995 | ● Standard (Matches usual; seeds and selection data unstated.) |
 | M04 Use-time act | Attempted vocalized; mimed | Cued attempted speech | 5,595 of 8,995 | ● Standard (Mimed scored by r only.) |
@@ -29,7 +29,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 | M10 Correction | None | Correction loop | 82 of 8,995 | – Not applicable (No correction step.) |
 | M11 Eval reference | Cued text; TTS proxy audio | Recorded or cued reference | 239 of 8,995 | ● Standard (Proxy shapes r.) |
 | M12 Evaluation | r, six-choice, open transcription | Crowd-worker listeners (15 of 79) | 37 of 8,995 | ● Standard (No chance levels.) |
-| M13 Hardware & limits | Percutaneous, lab, one participant | Lab sessions, single participant | 6,721 of 8,995 | ● Standard (Inherited.) |
+| M13 Hardware & limits | Percutaneous, lab, one participant | Lab sessions, single participant | 6,721 of 8,995 | ● Standard (Unchanged.) |
 
 </details>
 

@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Attempted hand movement | Attempted movement calibration (BrainGate lineage) |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Cued targets and click periods | Cued calibration targets |  | ● Standard (Inherited.) |
+| M01 Training-time act | Attempted hand movement | Attempted movement calibration (BrainGate lineage) |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Cued targets and click periods | Cued calibration targets |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Same-session recalibration | Session calibration (ReFIT lineage) |  | ● Standard (No frozen-decoder test.) |
 | M04 Use-time act | Attempted hand movement to cursor | EEG P300 selection | 9 of 12 | ● Standard (Same action as intracortical priors.) |
-| M05 Sensing | 96-ch arrays; spikes, HF-LFP (T6) | Intracortical arrays (BrainGate lineage) |  | ● Standard (Inherited.) |
+| M05 Sensing | 96-ch arrays; spikes, HF-LFP (T6) | Intracortical arrays (BrainGate lineage) |  | ● Standard (Unchanged.) |
 | M06 Decoding | ReFIT-KF + HMM click; T7 dwell | EEG P300; intracortical LDA | 9 of 12 | ● Standard (LDA to HMM swap unmeasured.) |
 | M07 Runtime aids | None (excluded) | No prediction or completion | 10 of 12 | ● Standard (Matches priors.) |
-| M08 Output | Keyboard characters | On-screen keyboard text |  | ● Standard (Inherited.) |
-| M09 Confirmation | HMM click or dwell | Dwell or click selection |  | ● Standard (Inherited.) |
+| M08 Output | Keyboard characters | On-screen keyboard text |  | ● Standard (Unchanged.) |
+| M09 Confirmation | HMM click or dwell | Dwell or click selection |  | ● Standard (Unchanged.) |
 | M10 Correction | Delete key | Delete-based correction |  | ● Standard (Uncorrected errors count.) |
-| M11 Eval reference | Prompted sentences; cued grids | Prompted copy typing and cued grid |  | ● Standard (Inherited.) |
+| M11 Eval reference | Prompted sentences; cued grids | Prompted copy typing and cued grid |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Peak ccpm and bitrate | ITR | 8 of 12 | ● Standard (Cross-study gains.) |
-| M13 Hardware & limits | BrainGate2, home sessions | Investigational implanted system |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | BrainGate2, home sessions | Investigational implanted system |  | ● Standard (Unchanged.) |
 
 </details>
 
@@ -114,7 +114,7 @@ Reason for standard: matches its priors. The claim that completion "should only 
 
 - Prior-period basis for M04, M06, M07 and M12: the 12 prior studies in the target's Table 1 (people with motor impairment). Control modality: EEG P300 9, intracortical with LDA classifier 2, subdural ECoG 1. Metrics: ITR 8, ccpm 4, achieved bitrate 2. Rates without word prediction or completion: 10. Designs of Kim et al. 2011, Bacher et al. 2015 and Kao et al. 2016 are taken from the target's own text. Known-item recall in every topic, for the target's one in-wiki citation (an ECoG study): 0.0 (0 of 1).
 - M04, neural-text-entry-action. Inclusion rule: neural BCI studies (intracortical, ECoG, sEEG, EEG, MEG) whose ledger names the recording modality with a text output, text error rate or text-entry rate; design = user action that drives text at use time; a study counts under every action its full text names (upper bound); versions counted once. Ledger counts: slot-filled 5,595 unique studies; pattern match 154 unique studies. Usual design: imagined or inner speech 68 (pattern match); attempted speech 56; cursor or keyboard typing 37. Known-item recall: 0.0 for this review's basis; 1.0 for the published table's seeds. Papers read: [[4]](#ref-4), [[2]](#ref-2), [[3]](#ref-3).
-- M06, intracortical-cursor-click-communication-decoder. Inclusion rule: ledger records naming an intracortical recording with cursor, point-and-click, keyboard, typing, text entry, characters per minute, ccpm or grid task; design = decoder that turns neural activity into selections; full-text pattern counts, reference list removed (upper bound). Ledger counts: slot-filled 7,345 unique studies; pattern match 33 unique studies, of which 17 primary intracortical studies after excluding 11 reviews or commentaries, 1 dissertation, 1 noninvasive study, 1 speech-synthesizer study and the target. Usual design over the 17: click decoder 10 (pattern match); recurrent network 8; Kalman-family 8; dwell 7. The 3 records with index year 2016 or earlier are a speech-synthesizer BCI, a monkey cursor study and the [concurrent] click-calibration study; none is a prior human text-entry study. Known-item recall: 0.0. Papers read: [[6]](#ref-6), [[7]](#ref-7), [[5]](#ref-5), [[4]](#ref-4).
+- M06, intracortical-cursor-click-communication-decoder. Inclusion rule: ledger records naming an intracortical recording with cursor, point-and-click, keyboard, typing, text entry, characters per minute, ccpm or grid task; design = decoder that turns neural activity into selections; full-text pattern counts, reference list removed (upper bound). Ledger counts: slot-filled 7,345 unique studies; pattern match 33 unique studies, of which 17 primary intracortical studies after excluding 11 reviews or commentaries, 1 dissertation, 1 noninvasive study, 1 speech-synthesizer study and the target. Usual design over the 17: click decoder 10 (pattern match); recurrent network 8; Kalman-family 8; dwell 7. The 3 records with ledger year 2016 or earlier are a speech-synthesizer BCI, a monkey cursor study and the [concurrent] click-calibration study; none is a prior human text-entry study. Known-item recall: 0.0. Papers read: [[6]](#ref-6), [[7]](#ref-7), [[5]](#ref-5), [[4]](#ref-4).
 - M07, intracortical-communication-language-assistance. Inclusion rule: the M06 population; design = use-time language model, or word prediction or completion (upper bound). Ledger counts: slot-filled 119 unique studies; pattern match 33 unique studies, 17 primary. Usual design over the 17: language model 6 (pattern match); word prediction or completion 2. Known-item recall: 0.0. Papers read: [[8]](#ref-8), [[4]](#ref-4).
 - M12, intracortical-communication-rate-benchmark. Inclusion rule: the M06 population; design = rate metric reported (achieved bitrate, ITR, ccpm, words per minute, word error rate beside the rate). Ledger counts: slot-filled 6,960 unique studies; pattern match 33 unique studies, 17 primary. Usual design over the 17: ccpm 5 and words per minute 5 (pattern match); word error rate 3; achieved bitrate 2; ITR 1. Known-item recall: 0.0. Papers read: [[6]](#ref-6), [[4]](#ref-4).
 

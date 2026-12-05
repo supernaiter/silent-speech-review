@@ -14,7 +14,7 @@ NaturalL2S [[1]](#ref-1) changes the waveform generator (M06), a DDSP harmonic-a
 
 **State of the art:** LipVoicer (ICLR 2024): LRS3 WER 21.4%, STOI-Net 0.92, DNSMOS 3.11 (Table 4) [[6]](#ref-6). NaturalL2S is 0.02 STOI-Net and 0.12 DNS-MOS higher and 9.0 WER points (42% relative) worse (inference); a [later] one-ASR table keeps the order, 30.37% against 20.62% [[5]](#ref-5).
 
-Mira et al. already generate waveforms end-to-end on LRW, with hundreds of speakers [[2]](#ref-2), and Facetron trains a face-to-waveform GAN end-to-end on 33 GRID speakers [[3]](#ref-3). The DDSP prior is new to video-to-speech; the only other DDSP study among the 165 is [concurrent] (Appendix). The single-run LRS2 ablations (§V-C) do not separate the two: wo-e2e also drops DDSP and uses a vanilla HiFi-GAN trained on LRS3; DNS-MOS falls from 2.95 to 2.39 at equal WER (36.3% against 36.5%); wo-DDSP keeps joint training and scores 2.89 DNS-MOS and 37.0% WER (Table IV). Verdict: standard.
+Mira et al. already generate waveforms end-to-end on LRW, with hundreds of speakers [[2]](#ref-2), and Facetron trains a face-to-waveform GAN end-to-end on 33 GRID speakers [[3]](#ref-3). The DDSP prior is new to video-to-speech; the only other DDSP study among the 165 is [concurrent] (Appendix). The unrepeated LRS2 ablations (§V-C) do not separate the two: wo-e2e also drops DDSP and uses a vanilla HiFi-GAN trained on LRS3; DNS-MOS falls from 2.95 to 2.39 at equal WER (36.3% against 36.5%); wo-DDSP keeps joint training and scores 2.89 DNS-MOS and 37.0% WER (Table IV). Verdict: standard.
 
 ### M07 Use-time speaker information: none
 
@@ -38,7 +38,7 @@ LipVoicer is set aside for relying on text (§I), yet its text comes from a lip 
 |---|---|---|---|---|
 | M01 Training-time action | LRS2, LRS3 overt speech | Recorded speech video (slot-filled 3,882) | – | standard |
 | M02 Training-only supervision | HuBERT units, F0, mel targets | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | One run; GT F0 in training | Training records (slot-filled 1,526) | – | standard |
+| M03 Training and adaptation | No spread; GT F0 in training | Training records (slot-filled 1,526) | – | standard |
 | M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
 | M05 Sensors | Mouth crop, frozen AV-HuBERT | Camera video (slot-filled 7,329) | – | standard |
 | M06 Processing and decoding | DDSP prior, joint HiFi-GAN | Vocoder on features (pattern match 49) | [[6]](#ref-6) (2024): WER 21.4% | standard |

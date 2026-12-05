@@ -17,18 +17,18 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced TED speech | Voiced speech |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Transcripts, translations | Text labels |  | ● Standard (Inherited.) |
+| M01 Training-time act | Voiced TED speech | Voiced speech |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Transcripts, translations | Text labels |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Whisper fine-tuned, then frozen; new layers trained | End-to-end or full fine-tuning; of 359 prior | 166 of 359 | ● Standard (As [@seo2023avformer]; [@simic2024adaptiveav] [concurrent].) |
-| M04 Use-time act | Voiced speech, added noise | Voiced speech |  | ● Standard (Inherited.) |
-| M05 Sensing | Mouth crops; log-Mel audio | Camera plus microphone |  | ● Standard (Inherited.) |
-| M06 Decoding | Gated cross-attention in Whisper decoder | Concatenation; of 159 prior | 97 of 159 | ● Standard (Fusion vs freezing confounded; one run.) |
-| M07 Runtime aids | No external LM; beam 15 | Neural LM or none |  | ● Standard (Inherited.) |
+| M04 Use-time act | Voiced speech, added noise | Voiced speech |  | ● Standard (Unchanged.) |
+| M05 Sensing | Mouth crops; log-Mel audio | Camera plus microphone |  | ● Standard (Unchanged.) |
+| M06 Decoding | Gated cross-attention in Whisper decoder | Concatenation; of 159 prior | 97 of 159 | ● Standard (Fusion vs freezing confounded; no spread.) |
+| M07 Runtime aids | No external LM; beam 15 | Neural LM or none |  | ● Standard (Unchanged.) |
 | M08 Output | One model: transcript and six En-X | No translation named; of 570 prior | 552 of 570 | ● Standard (Per-pair prior [@anwar2023muavic].) |
 | M09 Confirmation | None | Mostly absent |  | – Not applicable (Offline.) |
 | M10 Correction | None | Mostly absent |  | – Not applicable (Offline.) |
-| M11 Eval reference | LRS3, MuAViC test splits | Public split |  | ● Standard (Inherited.) |
-| M12 Evaluation | Single runs; recreated noise | Single run; of 159 prior | 125 of 159 | ● Standard (Clean gain depends on beam.) |
+| M11 Eval reference | LRS3, MuAViC test splits | Public split |  | ● Standard (Unchanged.) |
+| M12 Evaluation | No spread; recreated noise | No spread; of 159 prior | 125 of 159 | ● Standard (Clean gain depends on beam.) |
 | M13 Hardware & limits | 2.5B parameters, GPUs; no latency | Cost often reported |  | ● Standard (No inference latency.) |
 
 </details>
@@ -43,7 +43,7 @@ The paper [[1]](#ref-1) changes three components, all standard. M06, gated cross
 
 **Usual approach:** Of 159 prior AVSR studies, 97 name concatenation, 14 cross-modal attention, none gated cross-attention (pattern match, Appendix), the common design per the authors (Sec. 2). Whisper-Flamingo adds zero-initialised tanh-gated attention to lip features in each decoder block of a frozen Whisper (Sec. 2).
 
-**State of the art:** DoubleHelix (2026) [later] reports 3.8% WER at 0 dB babble on LRS3 (3B LLM over frozen encoders, 1,759 h, unspecified babble file, single runs), AVGER 3.7% in the same table [[5]](#ref-5); Whisper-Flamingo gives 5.6% at 433 h and 1,759 h (arXiv v3), on another noise file.
+**State of the art:** DoubleHelix (2026) [later] reports 3.8% WER at 0 dB babble on LRS3 (3B LLM over frozen encoders, 1,759 h, unspecified babble file, no spread), AVGER 3.7% in the same table [[5]](#ref-5); Whisper-Flamingo gives 5.6% at 433 h and 1,759 h (arXiv v3), on another noise file.
 
 TM-seq2seq attended separately to audio and video in each decoder layer [[6]](#ref-6) (Sec. 3.4); AVFormer fed full-frame tokens to a frozen recognizer [[2]](#ref-2); Adaptive AV fuses lips and audio in front of a frozen Whisper [[3]](#ref-3). New is the place: gated attention inside the frozen decoder; 12 [later] AVSR studies name gated cross-attention (Appendix). At 0 dB, early fusion scores 10.0% and gated cross-attention 7.0%, one Medium run each (Table 2), design and freezing confounded; encoder insertion is only "significantly worse" (Sec. 2). The gain over audio-only repeats across sizes and datasets (Tables 2 to 4); over other fusions it does not. Verdict: standard.
 
@@ -63,7 +63,7 @@ AVFormer froze the speech model and trained adapters and a projection [[2]](#ref
 
 [Concurrent] VSP-LLM, XLAVS-R and SynesLM translate too (Appendix). Video lifts noisy average BLEU from 18.6 to 20.5 (Table 4). The clean lead over bilingual AV-HuBERT, 22.9 against 21.9, the authors trace to Whisper, 22.7 audio-only (Sec. 3.4). Verdict: standard.
 
-### M12 Evaluation: noise files, beam size, single runs (incidental)
+### M12 Evaluation: noise files, beam size, lone runs (incidental)
 
 **Usual approach:** 125 of 159 prior AVSR studies show no run-variability pattern (pattern match, lower bound, Appendix); so does this paper; its code fixes seed 3407.
 
@@ -84,7 +84,7 @@ AVFormer froze the speech model and trained adapters and a projection [[2]](#ref
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3, MuAViC test splits | Public split | – | standard |
-| M12 Evaluation | Single runs; recreated noise | Single run; of 159 prior (pattern match 125) | [[9]](#ref-9) three seeds, Base [later] | standard |
+| M12 Evaluation | No spread; recreated noise | No spread; of 159 prior (pattern match 125) | [[9]](#ref-9) three seeds, Base [later] | standard |
 | M13 Device and cost | 2.5B parameters, GPUs; no latency | Cost often reported | – | standard |
 
 ## Where the claims outrun the evidence
@@ -111,7 +111,7 @@ AVFormer froze the speech model and trained adapters and a projection [[2]](#ref
 - Setting: sentence-level AVSR on LRS3 and audio-visual En-X translation on MuAViC. Dated against 2024-06 at month level: prior before 2023-12, [concurrent] 2023-12 to 2024-12, [later] after 2024-12. Counts are full-text pattern matches with related-work mentions; positive counts are upper bounds, complements (552, 125) lower bounds; versions once by key, target excluded.
 - M06, avsr-stream-fusion-and-weighting (published table, appended). Inclusion rule: the published rule (AVSR studies classified by fusion design). Ledger counts: 7,345 unique studies slot-filled for M06; 349 unique studies pattern match (348 without the target). Prior 159: concatenation 97, cross-modal attention 14, gated cross-attention 0, Whisper, USM or BEST-RQ named 5. [Concurrent] 29: gated cross-attention 0. [Later] 100: gated cross-attention 12. Read: [[6]](#ref-6), [[2]](#ref-2), [[10]](#ref-10) (prior); [[3]](#ref-3) ([concurrent]); [[5]](#ref-5) (state of the art). Known-item recall 1.0.
 - M03, frozen-encoder-parameter-efficient-training-vsr (published table, appended). Inclusion rule: the published rule (VSR/AVSR studies classified by training regime). Ledger counts: 1,526 unique studies slot-filled for M03; 740 unique studies pattern match (739 without the target). Prior 359: end-to-end or full fine-tuning 166, frozen encoder 15, adapters or prompt tuning 9, LoRA 1. Read: [[2]](#ref-2) (prior); [[3]](#ref-3) ([concurrent]); [[5]](#ref-5) (state of the art). Known-item recall 1.0.
-- M08, audio-visual-speech-translation-output (new). Inclusion rule: VSR/AVSR studies whose full text names speech-to-text translation or BLEU, classified by hand into translation systems from lip or audio-visual input versus BLEU as a transcription metric or a mention; speech-to-speech and sign-language translation are out. Ledger counts: 3,268 unique studies slot-filled for M08; 1,049 unique studies pattern match. Prior 570: translation pattern 18, translation systems 2. [Concurrent] 53: translation pattern 7, including VSP-LLM, XLAVS-R and SynesLM. Read: [[4]](#ref-4), [[7]](#ref-7) (prior); [[8]](#ref-8) (state of the art). Known-item recall 1.0.
+- M08, audio-visual-speech-translation-output (new). Inclusion rule: VSR/AVSR studies whose full text names speech-to-text translation or BLEU, classified on reading into translation systems from lip or audio-visual input versus BLEU as a transcription metric or a mention; speech-to-speech and sign-language translation are out. Ledger counts: 3,268 unique studies slot-filled for M08; 1,049 unique studies pattern match. Prior 570: translation pattern 18, translation systems 2. [Concurrent] 53: translation pattern 7, including VSP-LLM, XLAVS-R and SynesLM. Read: [[4]](#ref-4), [[7]](#ref-7) (prior); [[8]](#ref-8) (state of the art). Known-item recall 1.0.
 - M12, avsr-noise-and-run-variability-protocol (published table, appended). Inclusion rule: the published rule and regexes over the AVSR population. Ledger counts: 6,960 unique studies slot-filled for M12; 349 unique studies pattern match. Prior 159: run-variability pattern 34, babble 54, LRS3 38. Read: [[9]](#ref-9) (state of the art). Known-item recall 1.0.
 
 ## References

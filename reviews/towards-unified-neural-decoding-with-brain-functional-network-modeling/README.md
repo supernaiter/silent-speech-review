@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued character reading | Cued reading or speaking tasks | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Stimulus labels | Training-only targets (sparse slot) | 31 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Cued character reading | Cued reading or speaking tasks | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Stimulus labels | Training-only targets (sparse slot) | 31 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Pooled training, cohort pretraining | Per-subject model | 90 of 8,995 | ● Standard (Both designs predate it.) |
-| M04 Use-time act | Audible and mouthed | Overt or attempted speech | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Clinical sEEG | Intracranial or scalp recordings | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Audible and mouthed | Overt or attempted speech | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Clinical sEEG | Intracranial or scalp recordings | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Region tokens, imputation | Sensor-position spatial attention | 25 of 8,995 | ● Standard (Voting for unseen subjects.) |
 | M07 Runtime aids | None | None or LM | 119 of 8,995 | – Not applicable (Closed set.) |
-| M08 Output | 23 classes | Units, words or sentences | 3,268 of 8,995 | ● Standard (Inherited.) |
-| M09 Confirmation | Correct or top-3 | Mostly absent | 82 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | 23 classes | Units, words or sentences | 3,268 of 8,995 | ● Standard (Unchanged.) |
+| M09 Confirmation | Correct or top-3 | Mostly absent | 82 of 8,995 | ● Standard (Unchanged.) |
 | M10 Correction | None | Mostly absent | 82 of 8,995 | – Not applicable (None.) |
-| M11 Eval reference | Stimulus labels | Stimulus-defined labels | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Stimulus labels | Stimulus-defined labels | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Hold-out, LOSO, online n=2 | k-fold cross-validation | 132 of 8,995 | ● Standard (No absolute accuracy.) |
 | M13 Hardware & limits | Bedside sEEG, GPU | Device and latency reports | 6,075 of 8,995 | ✕ Not reported (No latency.) |
 

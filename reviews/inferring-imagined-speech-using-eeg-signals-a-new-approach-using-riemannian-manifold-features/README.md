@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued covert pronunciation, no user training | Prompted imagery |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Class labels only | Class-label supervision |  | ● Standard (Inherited.) |
+| M01 Training-time act | Cued covert pronunciation, no user training | Prompted imagery |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Class labels only | Class-label supervision |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | CSP variant, features and kernels chosen from observed CV accuracy; no held-out selection set | Per-subject calibration; nested selection 1 of 7 prior |  | ● Standard (Nested selection only in one prior (Yoshimura 2016); fewer than 3 for behind.) |
-| M04 Use-time act | Covert vowels and words; cue in analysed interval | Cued imagined speech |  | ● Standard (Inherited; authors analyse the visual-cue window to avoid auditory responses (§4.1).) |
-| M05 Sensing | 64-channel scalp EEG, 256 Hz, 8–70 Hz | Scalp EEG |  | ● Standard (Inherited.) |
+| M04 Use-time act | Covert vowels and words; cue in analysed interval | Cued imagined speech |  | ● Standard (Unchanged; authors analyse the visual-cue window to avoid auditory responses (§4.1).) |
+| M05 Sensing | 64-channel scalp EEG, 256 Hz, 8–70 Hz | Scalp EEG |  | ● Standard (Unchanged.) |
 | M06 Decoding | CSP + covariance tangent vectors + multiclass RVM | Hand-crafted features + shallow classifier, of 7 prior | 6 of 7 | ● Standard (Absent in 0 of 7 priors; gains over at-chance baselines, uncorrected tests, accuracy-based tuning.) |
-| M07 Runtime aids | None (closed set) | No lexicon |  | ● Standard (Inherited.) |
-| M08 Output | Class label with confidence | Class label |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None (closed set) | No lexicon |  | ● Standard (Unchanged.) |
+| M08 Output | Class label with confidence | Class label |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | None |  | – Not applicable (Offline study.) |
 | M10 Correction | None (offline) | None |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Cued class label | Cue as reference |  | ● Standard (Inherited.) |
+| M11 Eval reference | Cued class label | Cue as reference |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Within-subject random 10-fold CV over whole trials; chance stated, not tested | Accuracy tested against chance, of 7 prior | 3 of 7 | ▼ Behind (Chance stated, not tested; 3 priors test it [@deng2010eeg].) |
-| M13 Hardware & limits | Offline laboratory analysis | Offline |  | ● Standard (Inherited; no online test.) |
+| M13 Hardware & limits | Offline laboratory analysis | Offline |  | ● Standard (Unchanged; no online test.) |
 
 </details>
 
@@ -96,7 +96,7 @@ The 0.89 comes from the re-analysis's own 1.4 s segments at 0.1 s stride, not fr
 
 ## Appendix: literature search
 
-Target-time population for both topics: imagined, covert, unspoken or internal speech decoders from scalp EEG (one EEG and MEG study) first public before 2017-06, found by a full-text pattern over the whole wiki and triaged by hand; ECoG, fMRI, perception, ERP-only and review papers excluded; versions once. 7 prior unique studies, 1 [concurrent]. Target date: published 2017-12 (accepted 2017-07); with a 2017-07 date one prior becomes [concurrent] and no verdict changes. Known-item recall below measures the ledger-pattern population, not this hand-triaged one.
+Target-time population for both topics: imagined, covert, unspoken or internal speech decoders from scalp EEG (one EEG and MEG study) first public before 2017-06, found by a full-text pattern over the whole wiki and classified; ECoG, fMRI, perception, ERP-only and review papers excluded; versions once. 7 prior unique studies, 1 [concurrent]. Target date: published 2017-12 (accepted 2017-07); with a 2017-07 date one prior becomes [concurrent] and no verdict changes. Known-item recall below measures the ledger-pattern population, not this classified one.
 
 M06, covariance-tangent-space-features-imagined-speech-eeg. Inclusion rule: studies that classify imagined, covert or inner speech from scalp EEG; design compared is covariance matrices used as features on the SPD manifold or in tangent space, with the RVM classifier tallied separately; Riemannian terms used only for artifact detection, in related work or in reviews are not deciding priors; covariance inside CSP counts as CSP; versions once; motor-imagery-only studies are outside the population. Ledger population: 167 unique studies (pattern match, all years), 3 dated 2017 or earlier. Usual design among the 7 prior (pattern match, checked in body text): hand-crafted features with a shallow classifier 6; SVM, LDA or ELM 4; CSP with a recurrent CNN 1; Riemannian or tangent-space features 0; RVM 0. Whole-wiki recall check (Riemannian or tangent-space term with imagined, covert or inner speech): one earlier hit, a 2017 BCI-meeting workshop report naming Riemannian geometry for artifact detection, excluded as off-population. Read: [[5]](#ref-5) (prior), [[3]](#ref-3) (state of the art, [later]), [[4]](#ref-4) ([later]). Known-item recall 0.25.
 

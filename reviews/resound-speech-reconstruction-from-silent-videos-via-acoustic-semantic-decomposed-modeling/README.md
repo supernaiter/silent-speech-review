@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRS2, LRS3 overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | HuBERT units, Praat F0, energy | Paired-audio targets | 31 of 8,995 | ● Standard (Inherited (Intelligible L2S, FastSpeech 2).) |
+| M01 Training-time act | LRS2, LRS3 overt speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | HuBERT units, Praat F0, energy | Paired-audio targets | 31 of 8,995 | ● Standard (Unchanged (Intelligible L2S, FastSpeech 2).) |
 | M03 Train / calibrate | AV-HuBERT frozen (LRS3), tuned (LRS2) | Training records | 1,526 of 8,995 | ● Standard (No seeds in the paper.) |
-| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | Mouth crop 96x96 | Camera video | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | Mouth crop 96x96 | Camera video | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Excitation and formant generators | Adversarial training | 54 of 8,995 | ● Standard (Source-filter and pitch predictors predate it.) |
 | M07 Runtime aids | Lip-reader text, 0.5 s audio prompt | Audio-reference embedding | 21 of 8,995 | ● Standard (Prompt source at test not stated.) |
-| M08 Output | Waveform via multi-input vocoder | Waveform or text | 3,268 of 8,995 | ● Standard (Inherited (Intelligible L2S).) |
+| M08 Output | Waveform via multi-input vocoder | Waveform or text | 3,268 of 8,995 | ● Standard (Unchanged (Intelligible L2S).) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | LRS2, LRS3 references | Corpus references | 234 of 8,995 | ● Standard (Speaker overlap not stated.) |

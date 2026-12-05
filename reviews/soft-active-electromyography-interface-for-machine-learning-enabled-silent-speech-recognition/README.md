@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued silent words | Recorded articulation | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Cued silent words | Recorded articulation | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Cue-derived word labels | Text or paired-audio targets | 31 of 8,995 | ● Standard (No audio or text supervision.) |
 | M03 Train / calibrate | Per-participant training; pooled model | Training recorded in ledger | 1,526 of 8,995 | ● Standard (Calibration advised, unspecified.) |
-| M04 Use-time act | Silent, fingertips on face | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Silent, fingertips on face | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Hand-worn fingertip dry electrodes | Adhesive or tattoo-like patches | 16 of 8,995 | ● Standard (Benefits argued, not measured.) |
 | M06 Decoding | Per-channel MFCC into a DNN | Classifier over fixed windows | 7,345 of 8,995 | ● Standard (Conformer not tuning-matched.) |
 | M07 Runtime aids | None (closed 30-class decision) | Lexicon or LM | 119 of 8,995 | ● Standard (Closed vocabulary.) |
-| M08 Output | Word label; 4 drone commands | Class label | 3,268 of 8,995 | ● Standard (Inherited.) |
-| M09 Confirmation | None; direct command execution | Confirmation step | 82 of 8,995 | ● Standard (Inherited.) |
-| M10 Correction | None | Correction step | 82 of 8,995 | ● Standard (Inherited.) |
-| M11 Eval reference | Prompt-derived labels | Cue or transcript references | 234 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Word label; 4 drone commands | Class label | 3,268 of 8,995 | ● Standard (Unchanged.) |
+| M09 Confirmation | None; direct command execution | Confirmation step | 82 of 8,995 | ● Standard (Unchanged.) |
+| M10 Correction | None | Correction step | 82 of 8,995 | ● Standard (Unchanged.) |
+| M11 Eval reference | Prompt-derived labels | Cue or transcript references | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Random split per participant | Speaker-disjoint test (no majority) | 65 of 8,995 | ▼ Behind (Behind best comparable work.) |
 | M13 Hardware & limits | PC decoding, no latency or power | Off-body, no power figure | 24 of 8,995 | ● Standard (Drone demo unquantified.) |
 

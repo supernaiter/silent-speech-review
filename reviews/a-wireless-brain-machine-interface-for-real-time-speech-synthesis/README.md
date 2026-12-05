@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued attempted vowels | Cued attempted or overt speech |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Heard stimulus formants | Paired audio or stimulus targets |  | ● Standard (Inherited; participant is mute.) |
+| M01 Training-time act | Cued attempted vowels | Cued attempted or overt speech |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Heard stimulus formants | Paired audio or stimulus targets |  | ● Standard (Unchanged; participant is mute.) |
 | M03 Train / calibrate | Per-session Kalman fit | Supervised per-user training |  | ● Standard (Units kept per session not stated.) |
-| M04 Use-time act | Attempted vowel | Cued attempted speech |  | ● Standard (Inherited.) |
-| M05 Sensing | 2-channel Neurotrophic Electrode | Intracortical arrays |  | ● Standard (Inherited (Kennedy lineage).) |
+| M04 Use-time act | Attempted vowel | Cued attempted speech |  | ● Standard (Unchanged.) |
+| M05 Sensing | 2-channel Neurotrophic Electrode | Intracortical arrays |  | ● Standard (Unchanged (Kennedy lineage).) |
 | M06 Decoding | Closed-loop Kalman decoding | Closed-loop audio feedback, of 87 | 50 of 87 | ● Standard (Earliest in ledger; one participant.) |
-| M07 Runtime aids | None | No lexicon |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None | No lexicon |  | ● Standard (Unchanged.) |
 | M08 Output | F1/F2 of a Klatt synthesizer | Neural vocoder, of 180 | 54 of 180 | ● Standard (Vowels only.) |
 | M09 Confirmation | Continuous audio | No confirmation |  | ● Standard (Online; no confirmation step.) |
 | M10 Correction | No correction step | No correction loop |  | ● Standard (Online; steering within a 6 s trial only.) |
-| M11 Eval reference | Vowel targets | Cued stimulus as reference |  | ● Standard (Inherited.) |
+| M11 Eval reference | Vowel targets | Cued stimulus as reference |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Hit rate, endpoint error | Task accuracy |  | ● Standard (No chance level or listener test.) |
 | M13 Hardware & limits | FM telemetry, skin closed | Mixed: 35/52/51 of 382 (upper bounds) |  | ● Standard (Skin closed; priority over refs. 32, 33 unresolved; one participant.) |
 
@@ -49,7 +49,7 @@ The decoder is refit each session on one minute of mimicking four heard vowels, 
 
 ### M08 Output: two formants of a Klatt synthesizer
 
-**Usual approach:** Of 180 intracranial speech-synthesis studies (pattern match, unique studies, one run; Appendix), 54 name a neural vocoder and 9 a formant synthesizer; in the ledger the formant designs driven by brain signals are this paper and same-group work (Appendix). The paper steers 2 of 63 synthesizer parameters, F1 and F2 (Methods).
+**Usual approach:** Of 180 intracranial speech-synthesis studies (pattern match, unique studies; Appendix), 54 name a neural vocoder and 9 a formant synthesizer; in the ledger the formant designs driven by brain signals are this paper and same-group work (Appendix). The paper steers 2 of 63 synthesizer parameters, F1 and F2 (Methods).
 
 **State of the art:** 5.24% listener WER from continuous and tokenized acoustic features (2026, [later], offline) [[4]](#ref-4).
 

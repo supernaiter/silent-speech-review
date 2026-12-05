@@ -17,18 +17,18 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Voiced LRS2 speech | Voiced speech video |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Clean-target alignments; LipNet pre-training | Audio-derived alignments |  | ● Standard (Inherited (Chao et al. 2016 also train on GMM-HMM alignments); needs the clean target audio.) |
+| M01 Training-time act | Voiced LRS2 speech | Voiced speech video |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Clean-target alignments; LipNet pre-training | Audio-derived alignments |  | ● Standard (Unchanged (Chao et al. 2016 also train on GMM-HMM alignments); needs the clean target audio.) |
 | M03 Train / calibrate | Clean plus mixtures, 15 to -5 dB | Multi-condition training |  | ● Standard (No selection or validation data stated.) |
-| M04 Use-time act | Two-talker mixture, target lips | Overt speech plus video |  | ● Standard (Inherited.) |
-| M05 Sensing | 16 kHz mic; 112x112 mouth, 100 fps | Mic plus camera |  | ● Standard (Inherited; feature normalisation not stated.) |
+| M04 Use-time act | Two-talker mixture, target lips | Overt speech plus video |  | ● Standard (Unchanged.) |
+| M05 Sensing | 16 kHz mic; 112x112 mouth, 100 fps | Mic plus camera |  | ● Standard (Unchanged; feature normalisation not stated.) |
 | M06 Decoding | Gated AV fusion in one LF-MMI TDNN | AVSR fusion on mixed audio | 60 of 89 | ● Standard (AV-likelihood stream weights for a competing talker (2006) and mixture recognition with lips (2016) predate it; no seeds; 24 vs 15 layers (inference).) |
 | M07 Runtime aids | 4-gram LM, LRS2 text | External LM |  | ● Standard (Table 1 sets it against no-LM rows of Afouras et al.) |
-| M08 Output | Grapheme-state units | Characters or subwords |  | ● Standard (Inherited.) |
+| M08 Output | Grapheme-state units | Characters or subwords |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None | Offline |  | – Not applicable (Offline study.) |
 | M10 Correction | None | Offline |  | – Not applicable (Offline study.) |
 | M11 Eval reference | LRS2 splits as released | Benchmark splits |  | ● Standard (Test-mixture pairing is judged under M12; LRS2 has no speaker labels (§4.1).) |
-| M12 Evaluation | Interferer source and count unstated; no seeds | Stated-SNR test, one run | 54 of 89 | ▼ Behind (Barker and Shao 2007, Shao and Barker 2006 and Chao et al. 2016 state interferer source and test size; this paper states references, truncation and SNRs only.) |
+| M12 Evaluation | Interferer source and count unstated; no seeds | Stated-SNR test, no spread | 54 of 89 | ▼ Behind (Barker and Shao 2007, Shao and Barker 2006 and Chao et al. 2016 state interferer source and test size; this paper states references, truncation and SNRs only.) |
 | M13 Hardware & limits | No size, compute or latency | Not reported |  | ✕ Not reported (The integrated model is called compact against a more complex pipeline without figures.) |
 
 </details>

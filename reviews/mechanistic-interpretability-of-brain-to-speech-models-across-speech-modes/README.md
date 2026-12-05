@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued sentences in three modes | Cued speech | 3,882 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Paired mel targets | Paired audio | 31 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Cued sentences in three modes | Cued speech | 3,882 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Paired mel targets | Paired audio | 31 of 8,995 | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Training not reported | Training | 1,526 of 8,995 | ✕ Not reported (No recipe or seeds.) |
 | M04 Use-time act | Donor activation patching | Overt-trained decoder on covert input | 23 of 8,995 | ✕ Not reported (No overt-trained test.) |
-| M05 Sensing | sEEG, one participant | Intracranial or scalp | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M05 Sensing | sEEG, one participant | Intracranial or scalp | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Activation patching, scrubbing | Input attribution | 32 of 8,995 | ● Standard (No repetition.) |
 | M07 Runtime aids | No LM | None | 119 of 8,995 | – Not applicable (Acoustic output.) |
-| M08 Output | Mel, HiFi-GAN | Neural vocoder | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Mel, HiFi-GAN | Neural vocoder | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None | Confirmation | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | None | Correction | 82 of 8,995 | – Not applicable (Offline.) |
-| M11 Eval reference | Vocalized audio | Paired speech | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Vocalized audio | Paired speech | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | PCC, MCD; random blocks | Label or trial permutation | 45 of 8,995 | ✕ Not reported (No null or held-out split.) |
 | M13 Hardware & limits | Offline analysis | Device constraints | 6,075 of 8,995 | – Not applicable (Offline.) |
 
@@ -111,7 +111,7 @@ Ledger at wiki commit 730b0b4: 7,388 unique studies.
 
 **M12, null-model-construction-neural-decoding** (published topic table, reused). Inclusion rule: neural decoding studies that test against an empirical null built by shuffling or permuting labels, trials, time or channels; theoretical chance only is excluded. Ledger counts: M12 slot filled in 6,960 unique studies; 132 pattern match (unique studies). Usual design: label or trial permutation, 45 (pattern match). Read: [[7]](#ref-7) (state of the art).
 
-**Inherited slots (M01-M03, M05, M07-M11, M13).** Table counts are slot-filled ledger values at the same commit.
+**Unchanged slots (M01-M03, M05, M07-M11, M13).** Table counts are slot-filled ledger values at the same commit.
 
 ## References
 

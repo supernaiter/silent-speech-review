@@ -22,7 +22,7 @@ Read precedents: AVCDCN with audio-only and audio-visual decoding on connected d
 
 **State of the art:** [Later] SyncVSR (2024) reaches 93.2% LRW top-1 without word boundaries (95.0% with), LRW data only, mean of three runs [[11]](#ref-11); AE-MSR's 84.8% (Table 1) is 8.4 points lower (inference).
 
-Table 1 cites 83.0% from 2017 as the state of the art (§5.1), yet 84.07% [[6]](#ref-6) and a boundary-free 15.67% misclassification rate [[12]](#ref-12) came earlier. AE-MSR does not state word-boundary use; 84.8% clears the best boundary-free prior by about half a point in one run (inference). No ablation swaps P3D (§5.1). The EleAtt-GRU claim (§3.2) sets EG-seq2seq (P3D, LRS3 only) against TM-seq2seq values pre-trained on MV-LRS, LRS2 and LRS3 [[5]](#ref-5); the visual-only gap (59.9% to 57.8%, Table 2) mixes front-end, data and decoder. Verdict: standard.
+Table 1 cites 83.0% from 2017 as the state of the art (§5.1), yet 84.07% [[6]](#ref-6) and a boundary-free 15.67% misclassification rate [[12]](#ref-12) came earlier. AE-MSR does not state word-boundary use; 84.8% clears the best boundary-free prior by about half a point in a lone run (inference). No ablation swaps P3D (§5.1). The EleAtt-GRU claim (§3.2) sets EG-seq2seq (P3D, LRS3 only) against TM-seq2seq values pre-trained on MV-LRS, LRS2 and LRS3 [[5]](#ref-5); the visual-only gap (59.9% to 57.8%, Table 2) mixes front-end, data and decoder. Verdict: standard.
 
 ### M12 Evaluation: noisy-test protocol and baselines
 
@@ -47,7 +47,7 @@ Seven baseline cells in Tables 2–3 (TM-seq2seq 9.0%, 59.9%, 8.0%, 60.5%, 44.3%
 | M09 Confirmation | None | Offline | – | not applicable |
 | M10 Correction | None | Offline | – | not applicable |
 | M11 Reference construction | LRS3, LRW splits; test partition not stated | Benchmark splits | – | not reported |
-| M12 Evaluation | One run, six conditions; copied baseline cells | Stated-SNR test, mentions of 84 prior AVSR (pattern match 49) | [[13]](#ref-13) (2026): three seeds | standard |
+| M12 Evaluation | No spread, six conditions; copied baseline cells | Stated-SNR test, mentions of 84 prior AVSR (pattern match 49) | [[13]](#ref-13) (2026): three seeds | standard |
 | M13 Device and cost | 1 GPU, 15 days; no inference cost | Training cost only | – | standard |
 
 ## Where the claims outrun the evidence

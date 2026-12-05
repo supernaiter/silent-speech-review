@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) stores audio features in a memory during training and re
 
 **State of the art:** At publication the best single LRW model reached 87.9% by self-distillation without audio (2020, [[2]](#ref-2)), 2.5 points above the paper's 85.41% (inference). Today a single model reaches 93.5% with word-boundary input and extra pre-training data, and 90.4% with neither [[6]](#ref-6) [later]: gaps of 8.1 and 5.0 points (inference). On public LRW-1000 the best earlier model without boundaries gives 48.0% [[3]](#ref-3); the same group's [concurrent] memory successor reaches 53.82% with a temporal-convolution backend [[7]](#ref-7).
 
-None of the 12 memory-recall hits in the Appendix count is first public before the paper ([[7]](#ref-7) is [concurrent]), nor is the authors' journal memory [[8]](#ref-8), which is [concurrent]. Over its Bi-GRU baseline the memory adds 1.27 points on LRW (84.14% to 85.41%) and 5.89 points on LRW-1000; relative error falls 8% and 11% (inference). Against the authors' distillation build on the same baseline the gain is 0.91 points (84.50% to 85.41%, Table 5), one run, LRW only. Verdict: ahead as a design gaining on two datasets; an edge over distillation is not shown.
+None of the 12 memory-recall hits in the Appendix count is first public before the paper ([[7]](#ref-7) is [concurrent]), nor is the authors' journal memory [[8]](#ref-8), which is [concurrent]. Over its Bi-GRU baseline the memory adds 1.27 points on LRW (84.14% to 85.41%) and 5.89 points on LRW-1000; relative error falls 8% and 11% (inference). Against the authors' distillation build on the same baseline the gain is 0.91 points (84.50% to 85.41%, Table 5), no spread, LRW only. Verdict: ahead as a design gaining on two datasets; an edge over distillation is not shown.
 
 ### M06 Processing: memory placement and waveform route
 
@@ -22,7 +22,7 @@ None of the 12 memory-recall hits in the Appendix count is first public before t
 
 **State of the art:** On the four seen GRID speakers the lowest ASR WER in a 2023 comparison is 4.07%, from an end-to-end WGAN, below that work's own best of 4.54% [[9]](#ref-9) [later]. The paper's STOI 0.738 is a 1% relative gain over Lip2Wav's 0.731 (inference), with no WER. It re-scored released samples of the journal memory system [[8]](#ref-8) at STOI 0.643 and WER 6.08% [[9]](#ref-9), a different system, so this flags scorer effects only.
 
-Table 3 makes the vocoder the dominant factor: naturalness is 2.93 against Lip2Wav's 2.83, while WaveNet lifts the same model to 4.37, a 14-fold larger step (inference). Verdict: standard: Griffin-Lim is inherited from Lip2Wav, and a 0.007 STOI gain is too small to call.
+Table 3 makes the vocoder the dominant factor: naturalness is 2.93 against Lip2Wav's 2.83, while WaveNet lifts the same model to 4.37, a 14-fold larger step (inference). Verdict: standard: Griffin-Lim is taken from Lip2Wav, and a 0.007 STOI gain is too small to call.
 
 ## The 13 components
 
@@ -39,7 +39,7 @@ Table 3 makes the vocoder the dominant factor: naturalness is 2.93 against Lip2W
 | M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
 | M10 Correction | None | None (slot-filled 82) | – | not applicable |
 | M11 Reference construction | LRW and LRW-1000 splits; GRID 4 seen speakers and 15/5/5 unseen split | Benchmark splits (slot-filled 239) | – | standard |
-| M12 Evaluation | Word accuracy; STOI, ESTOI, PESQ; MOS from 25 raters | Accuracy or objective scores, single run (slot-filled 8,381) | – | standard |
+| M12 Evaluation | Word accuracy; STOI, ESTOI, PESQ; MOS from 25 raters | Accuracy or objective scores, a lone run (slot-filled 8,381) | – | standard |
 | M13 Device and cost | Offline, no latency or compute | Laboratory or benchmark only (slot-filled 6,721) | – | not reported |
 
 ## Where the claims outrun the evidence

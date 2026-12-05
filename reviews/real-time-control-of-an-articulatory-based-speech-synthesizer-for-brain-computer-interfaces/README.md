@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Overt read speech, one speaker | Speaker-specific recordings |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Paired-audio regression | Paired-audio regression |  | ● Standard (Inherited.) |
+| M01 Training-time act | Overt read speech, one speaker | Speaker-specific recordings |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Paired-audio regression | Paired-audio regression |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Linear map, 40 shadowed sentences | No calibration step | 13 of 16 | ● Standard (Calibration set as in the 2015 pilot [@bocquelet2015pilot], applied across speakers; no unadapted control.) |
-| M04 Use-time act | Silent articulation, live feedback | Overt articulation |  | ● Standard (Inherited from the 2015 pilot.) |
-| M05 Sensing | EMA, 9 coils; 6 in real time | EMA coils |  | ● Standard (Inherited.) |
+| M04 Use-time act | Silent articulation, live feedback | Overt articulation |  | ● Standard (Taken from the 2015 pilot.) |
+| M05 Sensing | EMA, 9 coils; 6 in real time | EMA coils |  | ● Standard (Unchanged.) |
 | M06 Decoding | Causal DNN to mel-cepstra, MLSA | Parametric vocoder features | 14 of 16 | ● Standard (Closed loop already in [@bocquelet2015pilot] and [@berry2014virtual].) |
-| M07 Runtime aids | None | None |  | ● Standard (Inherited.) |
+| M07 Runtime aids | None | None |  | ● Standard (Unchanged.) |
 | M08 Output | Fixed-pitch voiced excitation | Vocoder output |  | ● Standard (Unvoiced and nasal phones excluded.) |
-| M09 Confirmation | Live playback | Playback |  | ● Standard (Inherited.) |
+| M09 Confirmation | Live playback | Playback |  | ● Standard (Unchanged.) |
 | M10 Correction | None | None |  | – Not applicable (No text output.) |
-| M11 Eval reference | Intended item | Intended item |  | ● Standard (Inherited.) |
+| M11 Eval reference | Intended item | Intended item |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Forced choice, 12 listeners | Listener test | 10 of 16 | ● Standard (No open transcription of closed-loop output.) |
 | M13 Hardware & limits | Lab EMA, audio under 30 ms | Lab articulography |  | ● Standard (Total latency not reported.) |
 
@@ -112,7 +112,7 @@ Setting for all topics: decoders that synthesize speech audio from measured poin
 - **M03 / articulatory-speech-model-speaker-session-adaptation.** Inclusion rule: published table rule (adaptation of a non-acoustic speech model to a new speaker or session with an unadapted or retraining comparison). Ledger counts: 93 unique studies pattern match. Usual design all years: linear transforms or weight updates, 17 of 93 (pattern match). At target time in the setting: calibration before the synthesizer 3 of 16, no calibration step 13 of 16. Read in full: [[3]](#ref-3), [[8]](#ref-8), [[2]](#ref-2). Known-item recall 1.0 (published table).
 - **M12 / listener-intelligibility-test.** Inclusion rule: published table rule (human listeners transcribe or identify speech synthesized from non-acoustic signals). Ledger counts: 37 unique studies pattern match, 79 in the topic population. Usual design all years: crowd workers, 15 of 79 (pattern match). At target time in the setting: listener test 10 of 16, VCV or CV items 6 of 16, forced-choice identification 4 of 16 (pattern match). Read in full: [[2]](#ref-2), [[8]](#ref-8). Known-item recall 1.0 (published table).
 - Priority claim, in full (§Discussion): "To our knowledge these results are the first indication that an intelligible articulatory-based speech synthesizer can be controlled in real-time by different speakers to produce not only vowels, but also intelligible consonants and some sentences." Prior closed loops cover two vowels across 8 speakers [[3]](#ref-3), vowels in one participant [[6]](#ref-6) and one speaker [[2]](#ref-2).
-- Cited by the target and outside the wiki: Toda, Black and Tokuda 2008, the GMM articulatory-to-acoustic mapping the paper names as the prior state of the art (reference 34 of the paper); Cler, Nieto-Castanon, Guenther and Stepp 2014, surface-EMG real-time control of a speech synthesizer, a closed loop (reference 62); Kello and Plaut 2004, a neural-network articulatory-to-acoustic forward mapping trained on recorded articulatory parameters (reference 32). Each is described through the target's citation only.
+- Cited by the target and named by citation: Toda, Black and Tokuda 2008, the GMM articulatory-to-acoustic mapping the paper names as the prior state of the art (reference 34 of the paper); Cler, Nieto-Castanon, Guenther and Stepp 2014, surface-EMG real-time control of a speech synthesizer, a closed loop (reference 62); Kello and Plaut 2004, a neural-network articulatory-to-acoustic forward mapping trained on recorded articulatory parameters (reference 32). Each is described through the target's citation only.
 
 ## References
 

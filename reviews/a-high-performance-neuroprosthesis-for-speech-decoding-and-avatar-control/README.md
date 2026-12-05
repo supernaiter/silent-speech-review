@@ -17,15 +17,15 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Cued attempted silent speech, 13 days | Attempted or overt cued speech | 3,882 of 8,995 | ● Standard (Inherited from the prior system.) |
+| M01 Training-time act | Cued attempted silent speech, 13 days | Attempted or overt cued speech | 3,882 of 8,995 | ● Standard (Taken from the prior system.) |
 | M02 Teacher signal | g2p phones; HuBERT units of a reference voice; gesture codes | Text-derived labels | 31 of 8,995 | ● Standard (No participant audio; targets from another voice.) |
 | M03 Train / calibrate | Cumulative training, 95/5 development split | Supervised training on accumulated sessions | 1,526 of 8,995 | ✕ Not reported (Selection data and search space not stated.) |
-| M04 Use-time act | Silent attempted speech with pauses | Cued attempted speech | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Silent attempted speech with pauses | Cued attempted speech | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | 253-electrode high-density ECoG | ECoG (233 of 246) | 253 of 8,995 | ● Standard (Density tested offline in one participant.) |
 | M06 Decoding | CTC RNNs for phones, HuBERT units, gestures | Phone RNN/CTC with LM (decode step 61) | 97 of 8,995 | ● Standard (No ablation of the shared recipe.) |
 | M07 Runtime aids | 5-gram LM, 1,024 words | n-gram (134), LLM rescoring (14) | 1,162 of 8,995 | ● Standard (LM pool contains the test sentences.) |
 | M08 Output | Text, synthesized voice, avatar | Audio output (11 of 22) | 35 of 8,995 | ● Standard (Avatar driven by decoded audio in real time.) |
-| M09 Confirmation | None; finalized text shown | Confirmation step | 82 of 8,995 | ● Standard (Inherited.) |
+| M09 Confirmation | None; finalized text shown | Confirmation step | 82 of 8,995 | ● Standard (Unchanged.) |
 | M10 Correction | None | Correction loop | 82 of 8,995 | – Not applicable (Closed-loop feedback named as future work.) |
 | M11 Eval reference | Cued Twitter and film sentences | Cued sentence text | 234 of 8,995 | ● Standard (Set size stated two ways (9,655 vs 13,463).) |
 | M12 Evaluation | Median over pseudo-blocks; crowd transcription | Crowd listeners (15 of 37) | 37 of 8,995 | ✕ Not reported (No seeds, chance values or listener criteria.) |

@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Vocalized and silent | Recorded articulation | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | Vocalized and silent | Recorded articulation | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | TTS units; phoneme CTC | Acoustic targets only; phoneme loss in 10 | 10 of 8,995 | ● Standard (Metzger 2023 recipe.) |
-| M03 Train / calibrate | Per participant | Per-participant training | 1,526 of 8,995 | ● Standard (Inherited.) |
-| M04 Use-time act | Vocalized and silent | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
-| M05 Sensing | 31-site face and neck sEMG | Sensor montage | 7,329 of 8,995 | ● Standard (Inherited.) |
+| M03 Train / calibrate | Per participant | Per-participant training | 1,526 of 8,995 | ● Standard (Unchanged.) |
+| M04 Use-time act | Vocalized and silent | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
+| M05 Sensing | 31-site face and neck sEMG | Sensor montage | 7,329 of 8,995 | ● Standard (Unchanged.) |
 | M06 Decoding | Covariance input, HuBERT units | Spectral acoustic target | 37 of 8,995 | ● Standard (Units untested vs mel.) |
-| M07 Runtime aids | None in synthesis | Lexicon or LM | 119 of 8,995 | ● Standard (Inherited.) |
-| M08 Output | Pretrained Tacotron (unit vocoder) | Text or waveform | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M07 Runtime aids | None in synthesis | Lexicon or LM | 119 of 8,995 | ● Standard (Unchanged.) |
+| M08 Output | Pretrained Tacotron (unit vocoder) | Text or waveform | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline.) |
-| M11 Eval reference | Sentence transcripts | Reference transcripts | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | Sentence transcripts | Reference transcripts | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Sentence-disjoint, 3 listeners | Sentence-disjoint (13) over closed (9) | 13 of 8,995 | ● Standard (One participant per corpus.) |
 | M13 Hardware & limits | Lab; 1 ALS participant, 1 h | Offline lab study | 6,075 of 8,995 | ● Standard (No session or day test.) |
 
@@ -149,7 +149,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Articulatory Feature Prediction from Surface EMG during Speech Production](../articulatory-feature-prediction-from-surface-emg-during-speech-production/) (2025). Articulatory route works on vocalized EMG but trails the mel baseline on WER; it exists for ECoG since 2019, and the electrode subset is never tested against equal-size alternatives.
 - [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/) (2025). Cross-attention EEG-EMG fusion is new among EEG-EMG decoders but rests on a five-fold ablation with no seed count; no EEG-only result, and the subject adversary adds 0.41 points.
 - [Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling](../confidence-based-self-training-for-emg-to-speech-leveraging-synthetic-emg-for-robust-modeling/) (2025). Synthetic EMG with confidence filtering (M03, standard) gives a small real-EMG gain, 23.30% to 21.87% WER on one speaker; large gains appear only on synthetic test EMG.
-- [From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach](../from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach/) (2025). GPT-2 correction of one ASR transcript is neither first nor near the field: LLM correction of silent-EMG hypotheses already reached 12.2% WER on this benchmark; here 30% on ~100 utterances, one run.
+- [From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach](../from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach/) (2025). GPT-2 correction of one ASR transcript is neither first nor near the field: LLM correction of silent-EMG hypotheses already reached 12.2% WER on this benchmark; here 30% on ~100 utterances, no spread.
 
 ---
 

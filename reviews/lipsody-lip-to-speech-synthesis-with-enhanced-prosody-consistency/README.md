@@ -17,17 +17,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | LRS3 overt TED speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Inherited.) |
+| M01 Training-time act | LRS3 overt TED speech | Recorded speech video | 3,882 of 8,995 | ● Standard (Unchanged.) |
 | M02 Teacher signal | Mel plus audio pitch and energy | Paired-audio targets | 31 of 8,995 | ● Standard (Variance-adaptor lineage.) |
 | M03 Train / calibrate | Speaker-wise peak normalization | Training records | 1,526 of 8,995 | ● Standard (No normalization-only control.) |
-| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Overt speech, audio muted | Silent or overt | 5,595 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Mouth crop, face frame, emotion embedding | Camera video | 7,329 of 8,995 | ● Standard (Cues as in [@kim2025faces].) |
 | M06 Decoding | Pitch and energy predictors into diffusion | Adversarial training | 54 of 8,995 | ● Standard (8 prior predictor studies.) |
 | M07 Runtime aids | Lip-reader text, ASR guidance | Lexicon or LM | 119 of 8,995 | ● Standard (LipVoicer lineage.) |
-| M08 Output | Mel spectrogram, HiFi-GAN | Waveform or text | 3,268 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Mel spectrogram, HiFi-GAN | Waveform or text | 3,268 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | Offline | Offline | 82 of 8,995 | – Not applicable (Offline.) |
 | M10 Correction | Offline | Offline | 82 of 8,995 | – Not applicable (Offline.) |
-| M11 Eval reference | LRS3 reference audio and text | Corpus references | 234 of 8,995 | ● Standard (Inherited.) |
+| M11 Eval reference | LRS3 reference audio and text | Corpus references | 234 of 8,995 | ● Standard (Unchanged.) |
 | M12 Evaluation | Unseen LRS3 speakers, listeners, ASR WER, F0 error | Listener test | 78 of 8,995 | ● Standard (No repeated runs.) |
 | M13 Hardware & limits | Not reported | Hardware and cost | 6,075 of 8,995 | ✕ Not reported (No runtime for 400-step diffusion.) |
 

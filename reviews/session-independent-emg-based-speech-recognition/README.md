@@ -17,19 +17,19 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Audible read sentences | Audible training (group lineage) |  | ● Standard (Inherited.) |
-| M02 Teacher signal | Sentence transcripts | Transcript labels |  | ● Standard (Inherited.) |
+| M01 Training-time act | Audible read sentences | Audible training (group lineage) |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Sentence transcripts | Transcript labels |  | ● Standard (Unchanged.) |
 | M03 Train / calibrate | Pooled sessions, MLLR | Within one recording | 10 of 18 | ● Standard (Design of the 2005 prior.) |
 | M04 Use-time act | Cross-modal testing | One speaking mode, no cross-modal test | 15 of 18 | ● Standard (Cross-modal precedent 3 of 18; size and sessions collinear.) |
-| M05 Sensing | 5 channels, 600 Hz | 2005 electrode positions |  | ● Standard (Inherited; no placement aid stated.) |
-| M06 Decoding | TD15, LDA, BDPF HMM | Group recognizer |  | ● Standard (Inherited.) |
+| M05 Sensing | 5 channels, 600 Hz | 2005 electrode positions |  | ● Standard (Unchanged; no placement aid stated.) |
+| M06 Decoding | TD15, LDA, BDPF HMM | Group recognizer |  | ● Standard (Unchanged.) |
 | M07 Runtime aids | 108 and 2102 words | Test-word list, n-gram LM | 6 of 6 | ● Standard (Closed list, no OOV words.) |
-| M08 Output | Word sequence | Word sequence |  | ● Standard (Inherited.) |
+| M08 Output | Word sequence | Word sequence |  | ● Standard (Unchanged.) |
 | M09 Confirmation | None | None |  | – Not applicable (Offline study.) |
 | M10 Correction | None | None |  | – Not applicable (Offline study.) |
-| M11 Eval reference | Read prompts | Read prompts |  | ● Standard (Inherited.) |
+| M11 Eval reference | Read prompts | Read prompts |  | ● Standard (Unchanged.) |
 | M12 Evaluation | Session-averaged WER | Offline WER on BASE |  | ● Standard (Speaker 1 dominates.) |
-| M13 Hardware & limits | Wired, offline | Wired, offline |  | ● Standard (Inherited.) |
+| M13 Hardware & limits | Wired, offline | Wired, offline |  | ● Standard (Unchanged.) |
 
 </details>
 

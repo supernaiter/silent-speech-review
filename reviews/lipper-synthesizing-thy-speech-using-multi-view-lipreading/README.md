@@ -17,14 +17,14 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | None; voiced OuluVS2 speech | Voiced speech corpora | 4,015 of 8,995 | ● Standard (Inherited.) |
-| M02 Teacher signal | Paired voiced audio (LPC/LSP targets) | Paired audio | 31 of 8,995 | ● Standard (Inherited (Vid2speech lineage).) |
+| M01 Training-time act | None; voiced OuluVS2 speech | Voiced speech corpora | 4,015 of 8,995 | ● Standard (Unchanged.) |
+| M02 Teacher signal | Paired voiced audio (LPC/LSP targets) | Paired audio | 31 of 8,995 | ● Standard (Unchanged (Vid2speech lineage).) |
 | M03 Train / calibrate | Per-speaker training (2 train, 1 test phrase); 2 held-out speakers | Per-corpus training | 1,608 of 8,995 | ● Standard (No validation set or seeds stated.) |
-| M04 Use-time act | Voiced speech, video alone at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Inherited.) |
+| M04 Use-time act | Voiced speech, video alone at test | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
 | M05 Sensing | Up to five OuluVS2 views, pose classifier picks the combination | One camera view (693 of 787) | 787 of 8,995 | ● Standard (Same design in [@kumar2018harnessing] [concurrent]; gain without repeats, not clearly best on held-out speakers.) |
 | M06 Decoding | STCNN+BiGRU to LPC (order 24)/LSP features | Neural vocoder (49); parametric vocoder 41 | 165 of 8,995 | ● Standard (Parametric route of Vid2speech.) |
 | M07 Runtime aids | No lexicon or language model | No language model | 120 of 8,995 | – Not applicable (Audio output; language independence shown only by demos.) |
-| M08 Output | Waveform from LPC/LSP; ancillary 10-class text | Speech waveform | 3,760 of 8,995 | ● Standard (Inherited.) |
+| M08 Output | Waveform from LPC/LSP; ancillary 10-class text | Speech waveform | 3,760 of 8,995 | ● Standard (Unchanged.) |
 | M09 Confirmation | None (offline) | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M10 Correction | None (offline) | None | 82 of 8,995 | – Not applicable (Offline study.) |
 | M11 Eval reference | Recorded OuluVS2 audio as PESQ reference | Original audio as reference | 239 of 8,995 | ● Standard (Pairing not spelled out.) |
@@ -145,7 +145,7 @@ Data behind this review. Full texts of the papers are not included.
 
 - [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/) (2019). Explicit tone stage (M06) is new in Mandarin lip reading but standard: no repeated runs, and its 1.59-point CER margin bundles tone with video attention; tone without video is worse (42.23%).
 - [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new (M06); Kinetics pre-training (M03) is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
-- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech in the ledger, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; one run, one test set: all changes standard.
+- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech in the ledger, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; no spread, one test set: all changes standard.
 - [Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading](../spatio-temporal-fusion-based-convolutional-sequence-learning-for-lip-reading/) (2019). STFM and the convolutional encoder-decoder (M06) are standard: layout-keeping reduction predates it, baselines are weakened; LRW SOTA claim fails; LM use never stated (M07).
 - [Video-Driven Speech Reconstruction using Generative Adversarial Networks](../video-driven-speech-reconstruction-using-generative-adversarial-networks/) (2019). Direct-waveform GAN (M06) and speech-encoder perceptual loss (M02) are early but standard; the perceptual loss carries the words. Unseen-speaker WER 40.5% (successor 16%); no listener test.
 - [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels (M02) replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.
