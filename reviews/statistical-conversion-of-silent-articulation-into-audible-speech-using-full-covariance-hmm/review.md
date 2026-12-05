@@ -4,33 +4,33 @@ Hueber T, Bailly G. Computer Speech and Language 36, 274–293, 2016 (online 201
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the mapping (M06), full-covariance HMM generation after phone decoding (HMM+dyn) against GMM mapping with dynamic features (GMM+dyn), and the use-time condition (M04), silent articulation converted by modal-trained models. M06 is standard: 5 of 6 earlier ultrasound-to-speech studies decoded phones first, and the same design appeared in 2012 from the same group [[2]](#ref-2), uncited (Appendix). M04 is standard: all 6 earlier overt-to-silent studies did the same, including an uncited ultrasound study co-authored by Hueber [[3]](#ref-3) (Appendix). HMM+dyn wins on spectral distortion and silent consonants only; modal listeners preferred GMM+dyn in 69% of XAB trials (Sec. 4.1.3). The consonant gain is confounded with the phonetic decoder only HMM+dyn has, and all listener tests use one speaker (Sec. 4.1.3). The listener evaluation (M12) is the broadest of its time, but standard.
+The paper [[1]](#ref-1) changes the mapping (M06), full-covariance HMM generation after phone decoding (HMM+dyn) against GMM mapping with dynamic features (GMM+dyn), and the use-time condition (M04), silent articulation converted by modal-trained models. M06 is standard: 5 of 6 earlier ultrasound-to-speech studies decoded phones first, and the same design appeared in 2012 from the same group [[2]](#ref-2), uncited (Appendix). M04 is standard: 6 earlier studies tested overt-trained decoders on silent or covert data, including an uncited ultrasound study co-authored by Hueber [[3]](#ref-3) (Appendix). HMM+dyn wins on spectral distortion and silent consonants only; modal listeners preferred GMM+dyn in 69% of XAB trials, as the authors report (Abstract). The consonant gain is confounded with the phonetic decoder only HMM+dyn has, and listener tests use speaker A, chosen by the authors as the best case (Sec. 4.1.3). The listener evaluation (M12) adds segment identification and silent input, in 0 of 6 prior studies (Appendix), but on one speaker, so standard.
 
 ## Against the field, component by component
 
 ### M06 Processing: phone-HMM decoding and joint full-covariance mapping
 
-**Usual approach:** Of the 6 ultrasound-to-speech studies before 2014-10, 5 decode phones with HMMs before synthesis (confirmed, Appendix): 3 then select units [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6), 1 generates from a diagonal HMM [[7]](#ref-7), and 1 from joint full-covariance HMMs conditioned on the articulatory frame [[2]](#ref-2), the design called HMM+dyn here. Frame-wise mapping meant an MLP [[8]](#ref-8) or a GMM without dynamic features [[7]](#ref-7); GMM+dyn is new to the population (0 of 6, Appendix).
+**Usual approach:** Of the 6 ultrasound-to-speech studies before 2014-10, 5 decode phones with HMMs before synthesis (confirmed, Appendix): 3 then select units [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6), 1 generates from a diagonal HMM [[7]](#ref-7), and 1 from joint full-covariance HMMs conditioned on the articulatory frame [[2]](#ref-2), the design called HMM+dyn here. Frame-wise mapping meant an MLP [[8]](#ref-8) or a GMM without dynamic features [[7]](#ref-7).
 
-**State of the art:** Tongue2Speech (2026, [later]) reaches 15.93% Whisper WER for one English speaker [[9]](#ref-9); the paper reports listener word accuracy on French, so neither ranks the other.
+**State of the art:** Tongue2Speech (2026, [later]) reaches 15.93% Whisper WER for one English speaker, vocalized, ultrasound only [[9]](#ref-9); the paper reports listener word accuracy on French, so neither ranks the other.
 
-The 2012 paper used the same recipe, preferred over the diagonal HMM in 80% of XAB trials [[2]](#ref-2); the target calls HMM+dyn "in line with our previous work" (Sec. 1) without citing it. New is the GMM+dyn baseline. MCD drops from 5.56 to 5.21 dB (speaker A) and 6.57 to 5.74 dB (speaker B, p<0.005, Table 2), 6.3% and 12.6% lower (inference), but listeners preferred GMM+dyn in 69% of XAB trials and the WAcc gap, 60.4% against 54%, was not significant (Sec. 4.1.3). The phonetic bigram moved phone accuracy only from 77.6% to 77.9% (speaker A; Table 1, Sec. 4.1.2). Verdict: standard, the 2012 design, whose listener advantage did not carry over.
+The 2012 paper used the same recipe [[2]](#ref-2); Sec. 2.3, on related HMM-based mapping, omits it. New on ultrasound is the GMM+dyn baseline, taken from voice conversion as the authors state (Sec. 2.1). MCD drops from 5.56 to 5.21 dB (speaker A) and 6.57 to 5.74 dB (speaker B; p<0.005 for both, Table 2), but listeners preferred GMM+dyn in 69% of XAB trials and the WAcc gap, 60.4% against 54%, was not significant (Sec. 4.1.3); the authors trace the fluctuation to decoding errors. Verdict: standard, the 2012 design; its 80% XAB preference was over a diagonal HMM with original excitation [[2]](#ref-2), whereas here it loses to GMM+dyn.
 
 ### M04 Use-time action: silent articulation with modal-trained models
 
-**Usual approach:** All 6 earlier overt-to-silent studies (confirmed; EMG 4, ultrasound with lip video 1, ECoG 1; Appendix) apply an overt-trained decoder to silent or covert data and report a degradation. The ultrasound one, co-authored by Hueber, recognized 75.3% of words vocalized, 45.7% silent with vocalized training and 64.5% with silent training [[3]](#ref-3) (Table 2). None of the 6 converted silent ultrasound to audio (Appendix).
+**Usual approach:** 6 earlier studies tested overt-trained decoders on silent or covert data (confirmed; EMG 4, ultrasound with lip video 1, ECoG 1; Appendix), each reporting a degradation. The ultrasound one (50 isolated words, DTW, portable system) recognized 75.3% of words vocalized, 45.7% silent with vocalized training and 64.5% with silent training [[3]](#ref-3) (Table 2). None of the 6 converted silent ultrasound to audio (Appendix).
 
-**State of the art:** Zheng et al. (2023, [later]) add silent pseudo targets and domain adversarial training, lowering ASR WER on speech from silent tongue and lip articulation from 59.960% (TaLNet) to 43.114% [[10]](#ref-10) (Table 1); not comparable with the paper's 31% listener WAcc.
+**State of the art:** Zheng et al. (2023, [later]) add silent pseudo targets and domain adversarial training, lowering ASR WER on speech from silent tongue and lip articulation from 59.960% (TaLNet) to 43.114% [[10]](#ref-10) (Table 1), with test speakers seen in training; not comparable with listener WAcc.
 
-Phone accuracy falls from 59.3% to 44.3% (Table 3) and WAcc from about 60% to 31% (Sec. 4.2.2.1), relative losses of 25% and about half, against 39% in [[3]](#ref-3) (inference). The authors cite EMA and EMG evidence instead (Sec. 4.2.1). Verdict: standard.
+Phone accuracy falls from 59.3% to 44.3% (Table 3); WAcc falls from 54% to 31% for HMM+dyn and from 60.4% to 29.5% for GMM+dyn (Sec. 4.2.2.1), about 43% and 51% relative (inference). Verdict: standard.
 
 ### M12 Evaluation: listener tests on synthesized speech
 
-**Usual approach:** Of the 6 earlier studies, 2 ran listener tests on image-driven synthesis, a transcription of 15 sentences by 3 listeners [[7]](#ref-7) and an XAB test [[2]](#ref-2); 1 transcribed speech from correct phone labels [[6]](#ref-6); segment identification and silent input appear in 0 (Appendix). The paper adds both, with ten listeners.
+**Usual approach:** Of the 6 earlier studies, 2 ran listener tests on image-driven synthesis, a transcription of 15 sentences by 3 listeners [[7]](#ref-7) and an XAB test [[2]](#ref-2); 1 transcribed speech from correct phone labels [[6]](#ref-6); segment identification and silent input appear in 0 (Appendix).
 
-**State of the art:** Later work scores intelligibility by ASR, 15.93% WER for one speaker and 31.64% with 81 speakers pooled (2026) [[9]](#ref-9), not comparable with listener WAcc.
+**State of the art:** Later work scores intelligibility by ASR, 15.93% WER for one speaker and 31.64% with 81 speakers pooled (2026), vocalized [[9]](#ref-9), not comparable with listener WAcc.
 
-"The very first perceptual evaluation of the entire conversion process" (Sec. 4.1.3) overlooks the 2011 transcription test of open GMM mapping from ultrasound and video [[7]](#ref-7), which its authors called preliminary. All listener tests use speaker A (Sec. 4.1.3). Verdict: standard; broader than any prior, on one speaker.
+The claim of "the very first perceptual evaluation of the entire conversion process" without vocabulary limit (Sec. 4.1.3) overlooks the unscored 2011 transcription test of open-vocabulary GMM mapping [[7]](#ref-7). Verdict: standard; no repetition across speakers.
 
 ## The 13 components
 
@@ -39,39 +39,38 @@ Phone accuracy falls from 59.3% to 44.3% (Table 3) and WAcc from about 60% to 31
 | M01 Training-time action | Modal and silent reading, two speakers | Read sentences | – | standard |
 | M02 Training-only supervision | Modal audio; aligned phone labels | Paired audio | – | standard |
 | M03 Training and adaptation | Speaker-dependent; 8-fold CV | Per-speaker training | – | standard |
-| M04 Use-time action | Silent input, modal-trained models | Overt-trained decoder on silent data, of 6 prior (confirmed 6) | 43.114% ASR WER, silent [[10]](#ref-10) | standard |
+| M04 Use-time action | Silent input, modal-trained models | Overt-trained decoder tested on silent data (6 prior studies) | 43.114% ASR WER, silent, speakers seen in training [[10]](#ref-10) | standard |
 | M05 Sensors | Ultrasound and lip video | Ultrasound with lip video | – | standard |
-| M06 Processing and decoding | Phone-HMM decoding, full-covariance HMM generation | Phone-HMM decoding first, of 6 prior (confirmed 5) | 15.93% Whisper WER, one speaker [[9]](#ref-9) | standard |
+| M06 Processing and decoding | Phone-HMM decoding, full-covariance HMM generation | Phone-HMM decoding first, of 6 prior (confirmed 5) | 15.93% Whisper WER, one speaker, vocalized [[9]](#ref-9) | standard |
 | M07 Lexicon and LM | Phonetic bigram; carrier grammar | Phone loop or word list | – | standard |
 | M08 Output | MLSA, white-noise excitation | No test-utterance excitation | – | standard |
 | M09 Confirmation | None (offline) | – | – | not applicable |
 | M10 Correction | None (offline) | – | – | not applicable |
 | M11 Reference construction | Prompts; aligned phone labels | Paired audio and prompts | – | standard |
-| M12 Evaluation | MCD; listener tests on speaker A | Listener test on image-driven synthesis, of 6 prior (confirmed 2) | Whisper WER 15.93% (one speaker) [[9]](#ref-9) | standard |
+| M12 Evaluation | MCD; listener tests on speaker A | No single usual design; listener test in 2 of 6 prior | Whisper WER 15.93% (one speaker, vocalized) [[9]](#ref-9) | standard |
 | M13 Device and cost | Laboratory, offline | Laboratory setup | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The silent consonant gain, 61.5% against 44.5%, is credited to timing modeling (Sec. 4.2.2.2; Sec. 5). Only HMM+dyn passes through a phone decoder, constrained to the carrier template in Sec. 4.2.1 and unstated for these stimuli, so timing and phonetic prior are confounded (inference).
 - Sec. 4.2.1 cites "688 sentences in the previous experiment"; Sec. 4.1.1 describes 488 modal sentences, 427 per training fold.
-- "8% higher than in our previous work on English" (Sec. 4.1.2) compares corpora, languages and speakers.
+- "8% higher than in our previous work on English" (Sec. 4.1.2), credited by the authors to the acquisition system, also excludes voicing confusions that the English score counted [[6]](#ref-6).
 
 ## What the field needs next
 
 - M06: HMM+dyn against GMM+dyn with an open phone loop, on both speakers, to isolate timing from the phonetic prior.
 - M04: adaptation with silent articulatory data, proposed by the authors (Sec. 5), scored by listeners.
-- M12: listener tests on more than one speaker, with correction for post-hoc contrasts.
+- M12: listener tests on several speakers, with correction for post-hoc contrasts.
 
 ## Questions for the authors
 
 1. Which decoding graph did HMM+dyn use for the silent identification stimuli?
 2. Which speaker or speakers does Table 3 report?
 3. Which training set does the figure of 688 sentences refer to?
-4. Were the EigenTongue and EigenLips bases refit inside each fold?
 
 ## Appendix: literature search
 
-**Population (M06, M12).** Systems that generate speech, or spectral or vocoder features for synthesis, from ultrasound tongue images with or without lip video, by direct mapping or recognition followed by synthesis; recognition-only, inversion, contour tracking, perception studies and reviews excluded; versions merged by title. Include decisions reused from the published ultrasound-to-speech tables: 171 title groups screened, 35 unique studies; 6 first public before 2014-10, none in the [concurrent] window 2014-10 to 2015-10. All 6 prior studies have Hueber or Denby among the authors; the target cites 3 of them. Cross-signal mapping named by the target's citations (Hiroya and Honda 2004; Toda et al. 2007, 2008; Zen et al. 2011) is not counted.
+**Population (M06, M12).** Systems that generate speech, or spectral or vocoder features for synthesis, from ultrasound tongue images with or without lip video, by direct mapping or recognition followed by synthesis; recognition-only, inversion, contour tracking, perception studies and reviews excluded; versions merged by title. Include decisions reused from the published ultrasound-to-speech tables: 35 unique studies; 6 first public before 2014-10, none in the [concurrent] window 2014-10 to 2015-10. All 6 prior studies have Hueber or Denby among the authors; the target cites 3 of them. Also cited by the target, not counted: Denby et al. 2006, "our approach" in the target (Sec. 1), and Denby and Stone 2004, both frame-wise neural mapping; with them the phone-first share is 5 of 8. The 2008 and 2010 unit-selection reports share one system and corpus (2010 adds a speaker); merged, the share is 4 of 5. Cross-signal mapping named by the target's citations (Hiroya and Honda 2004; Toda et al. 2007, 2008; Zen et al. 2011) is not counted.
 
 **M06, ultrasound-to-speech-network-architecture** (published table, reused). Inclusion rule: population studies classified by mapping model. Ledger counts: 7345 slot-filled unique studies; 51 pattern-match unique studies. Among the 6 prior studies (confirmed): phone-HMM decoding then unit selection 3, then diagonal-HMM generation 1, then joint full-covariance generation 1; GMM without dynamic features 1; GMM+dyn 0; MLP per spectral parameter 1. Known-item recall 1.0.
 

@@ -1818,6 +1818,7 @@
   "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video",
   "sottovoce",
   "speech-synthesis-from-neural-decoding-of-spoken-sentences",
+  "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm",
   "towards-neural-decoding-of-imagined-speech-based-on-spoken-speech",
   "transfer-learning-for-covert-speech-classification-using-eeg-hilbert-envelope-and-temporal-fine-",
   "visual-only-recognition-of-normal-whispered-and-silent-speech"
@@ -2511,6 +2512,20 @@
    "loc": "Sec. 2",
    "quote": "Training is performed on audible utterances with associated EMG signals, but testing can be performed on audible or silent utterances with associated EMG signals.",
    "used_by": "session-independent-emg-based-speech-recognition"
+  },
+  {
+   "pid": "isca-florescu10_interspeech",
+   "role": "prior",
+   "loc": "Table 2; Sec. 6",
+   "quote": "One approach could then be to initially train models on vocalized speech, and then use model adaptation techniques to obtain a model specialized on silent speech.",
+   "added_by": "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm"
+  },
+  {
+   "pid": "arxiv-2304.05574",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "S TaLNet 4.423 0.432 59.960 2.990±0.123 Ours 3.935 0.517 43.114 3.330±0.120",
+   "added_by": "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm"
   }
  ],
  "tally_by": {
@@ -3157,5 +3172,89 @@
   "unit": "% WER",
   "metric": "silent-EMG WER (human transcription of synthesized speech), 67-word closed vocabulary set, single speaker: vocalized-only training vs transfer of audio targets to silent EMG",
   "timing": "later"
+ },
+ "usual_approach_at_target_time_statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm": {
+  "target_first_public": "2015-04",
+  "prior_before": "2014-10",
+  "concurrent_window": "2014-10 to 2015-10",
+  "design": "decoder trained on overt (vocalized) speech applied to silent or covert speech without retraining, reported as a degradation (lineage count; the inclusion rule fixes the design, so no share is given)",
+  "n": 6,
+  "tier": "confirmed",
+  "pids": [
+   "doi-10.1109-asru.2005.1566521",
+   "isca-toth09_interspeech",
+   "doi-10.5220-0002814100220031",
+   "isca-florescu10-silentvocal",
+   "doi-10.5220-0003169702950300",
+   "doi-10.3389-fneng.2014.00014"
+  ],
+  "by_signal": {
+   "surface EMG": 4,
+   "ultrasound with lip video": 1,
+   "ECoG": 1
+  },
+  "speech_or_spectral_output": {
+   "n": 2,
+   "pids": [
+    "isca-toth09_interspeech",
+    "doi-10.3389-fneng.2014.00014"
+   ]
+  },
+  "ultrasound_speech_output": 0,
+  "concurrent_unique": 0,
+  "basis": "confirmed includes of this table first public before 2014-10, plus Toth 2009 from this table's read entries (audible-trained EMG-to-speech tested on silent EMG); versions of Florescu 2010 merged; the target is counted in no prior set",
+  "cited_by_target": {
+   "isca-florescu10-silentvocal": false
+  }
+ },
+ "state_of_the_art_statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm": {
+  "pid": "arxiv-2304.05574",
+  "year": 2023,
+  "metric": "ASR WER on speech recovered from silent tongue and lip articulation, TaL80 silent test utterances; silent pseudo targets and domain adversarial training (TaLNet baseline 59.960%)",
+  "value": 43.114,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm": {
+  "slot_filled_unique": 5595,
+  "string_match_unique": 33,
+  "fulltext_only_folders": 62,
+  "usual_approach": {
+   "design": "decoder trained on overt (vocalized) speech applied to silent or covert speech without retraining, reported as a degradation",
+   "n": 23,
+   "tier": "confirmed",
+   "population_unique": 33
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2304.05574",
+   "year": 2023,
+   "metric": "ASR WER on speech recovered from silent tongue and lip articulation, TaL80 silent test utterances; silent pseudo targets and domain adversarial training (TaLNet baseline 59.960%)",
+   "value": 43.114,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 26,
+  "read_prior": [
+   "arxiv-1802.06399",
+   "arxiv-2212.02047",
+   "doi-10.1016-j.csl.2015.09.008",
+   "doi-10.1038-s41586-019-1119-1",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.1109-taslp-2017-2738568",
+   "doi-10.3389-fneng.2014.00014",
+   "doi-10.5220-0002814100220031",
+   "dtic-ada410037",
+   "isca-florescu10",
+   "isca-florescu10_interspeech",
+   "isca-manabe03_eurospeech",
+   "isca-tao14_interspeech",
+   "isca-toth09_interspeech",
+   "pmc-4034498-overtcovert"
+  ],
+  "unread": 0,
+  "confirmed_unique": 28,
+  "known_item_recall": 1.0
  }
 }

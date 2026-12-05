@@ -3005,6 +3005,27 @@
    "loc": "Abstract",
    "quote": "3D spatio-temporal encoding with a multi-layer Transformer",
    "added_by": "dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2012-225",
+   "role": "prior",
+   "loc": "Sec. 2.2; Sec. 3.3; Sec. 4",
+   "quote": "sequences of articulatory and spectral features are modeled jointly, for each phonetic class, by a single-stream",
+   "added_by": "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2011-239",
+   "role": "prior",
+   "loc": "Sec. 4.2; Sec. 5",
+   "quote": "3 native speakers of American English were asked to transcribe the synthetic speech signals corresponding to 15 sentences randomly extracted from the test set.",
+   "added_by": "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm"
+  },
+  {
+   "pid": "icphs2007-hueber-ouisper",
+   "role": "prior",
+   "loc": "Sec. 5.1-5.2",
+   "quote": "selecting phonetic units in the audiovisual corpus.",
+   "added_by": "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm"
   }
  ],
  "known_item_recall": {
@@ -3064,7 +3085,8 @@
   "dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface",
   "improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks",
   "sottovoce",
-  "speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input"
+  "speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input",
+  "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm"
  ],
  "tally_improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks": {
   "slot_filled_unique": 7345,
@@ -3389,5 +3411,142 @@
    "isca-canevari15_interspeech (EMA dataset, excluded)"
   ],
   "result": "no ultrasound-to-speech study first public before 2017-08 outside the population; correlation-ranked selection hits before the target: isca-jaumardhakoun16_interspeech only (ultrasound and lips), plus isca-freitas14-featselect (multimodal word classification, cross-signal)"
+ },
+ "usual_approach_at_target_time_statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm": {
+  "target_first_public": "2015-04",
+  "prior_before": "2014-10",
+  "concurrent_window": "2014-10 to 2015-10",
+  "population_rule": "systems that generate speech, or spectral/vocoder features for synthesis, from ultrasound tongue images with or without lip video (direct mapping or recognition followed by synthesis); recognition-only, inversion, contour tracking, phonetic and clinical studies, perception or neuroscience studies, non-imaging ultrasound, reviews and theses excluded; versions merged by title; the population and include decisions of the published ultrasound-to-speech tables (35 unique studies) are reused",
+  "population_unique": 35,
+  "prior_unique": 6,
+  "concurrent_unique": 0,
+  "prior_pids": [
+   "icassp2007-hueber-eigentongue-ssi",
+   "icphs2007-hueber-ouisper",
+   "isca-hueber08_segvocoder",
+   "doi-10.1016-j.specom.2009.11.004",
+   "doi-10.21437-interspeech.2011-239",
+   "doi-10.21437-interspeech.2012-225"
+  ],
+  "lineage": "all 6 prior studies have Hueber or Denby among the authors",
+  "tier": "confirmed (include decisions on content; designs from the full text of the studies read, otherwise from the published include reasons)",
+  "design": "phone-HMM decoding of the ultrasound and lip features as an intermediate step before synthesis (unit selection or HMM-based parameter generation)",
+  "n": 5,
+  "denominator": 6,
+  "design_counts": [
+   {
+    "design": "phone-HMM decoding then unit-selection synthesis",
+    "n": 3,
+    "pids": [
+     "icphs2007-hueber-ouisper",
+     "isca-hueber08_segvocoder",
+     "doi-10.1016-j.specom.2009.11.004"
+    ]
+   },
+   {
+    "design": "phone-HMM decoding then HMM parameter generation (diagonal multistream HMM)",
+    "n": 1,
+    "pids": [
+     "doi-10.21437-interspeech.2011-239"
+    ]
+   },
+   {
+    "design": "phone-HMM decoding then conditional generation from a joint full-covariance HMM (the HMM+dyn design)",
+    "n": 1,
+    "pids": [
+     "doi-10.21437-interspeech.2012-225"
+    ]
+   },
+   {
+    "design": "frame-wise GMM joint-density mapping without dynamic features",
+    "n": 1,
+    "pids": [
+     "doi-10.21437-interspeech.2011-239"
+    ]
+   },
+   {
+    "design": "frame-wise GMM mapping with dynamic features and trajectory generation (GMM+dyn)",
+    "n": 0,
+    "pids": []
+   },
+   {
+    "design": "MLP regression, one network per LSF",
+    "n": 1,
+    "pids": [
+     "icassp2007-hueber-eigentongue-ssi"
+    ]
+   }
+  ],
+  "cited_by_target": {
+   "doi-10.21437-interspeech.2011-239": true,
+   "doi-10.1016-j.specom.2009.11.004": true,
+   "icassp2007-hueber-eigentongue-ssi": true,
+   "doi-10.21437-interspeech.2012-225": false,
+   "icphs2007-hueber-ouisper": false,
+   "isca-hueber08_segvocoder": false
+  },
+  "named_by_citation_outside_population": [
+   "Denby, Oussar, Dreyfus and Stone, ICASSP 2006, named by the target as 'our approach' (Sec. 1): frame-wise neural mapping from tongue data to spectral parameters",
+   "Denby and Stone, ICASSP 2004: frame-wise neural mapping from ultrasound tongue data to spectral parameters"
+  ],
+  "share_with_named_by_citation": "phone-HMM decoding first in 5 of 8",
+  "same_system_reports": "isca-hueber08_segvocoder and doi-10.1016-j.specom.2009.11.004 report one unit-selection system on the CMU Arctic corpus (2010 adds a second speaker); merged, phone-HMM decoding first in 4 of 5",
+  "cross_signal_named_by_citation": [
+   "Hiroya and Honda 2004 (HMM-based inversion with dynamic features)",
+   "Zen et al. 2011 (trajectory HMM mapping)",
+   "Ling et al. 2009, 2010",
+   "Toda et al. 2007, 2008 (GMM with dynamic features)"
+  ]
+ },
+ "state_of_the_art_statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm": {
+  "pid": "isca-sonkar26_interspeech",
+  "year": 2026,
+  "metric": "Whisper-Medium WER of ASR on synthesized speech, TaL1 single English speaker, vocalized speech (31.64% TaL80 multi-speaker); 3D CNN + Transformer, mel + HiFi-GAN",
+  "value": 15.93,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 51,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "frame-wise neural regression from ultrasound frames to vocoder or mel features: fully connected DNN (37) or CNN (31), mostly single-frame; multi-frame 3D CNN or CNN+LSTM from 2019-2021 on",
+   "n": 37,
+   "tier": "pattern match",
+   "population_unique": 51
+  },
+  "state_of_the_art": {
+   "pid": "isca-sonkar26_interspeech",
+   "year": 2026,
+   "metric": "overall single-speaker TaL1 WER of ASR on synthesized speech; 3D spatio-temporal CNN front end + multi-layer Transformer, mel + HiFi-GAN; re-implemented Conformer-U2S 99.26 on the same setup",
+   "value": 15.93,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 20,
+  "read_prior": [
+   "arxiv-1708.01204",
+   "arxiv-2006.16367",
+   "arxiv-2104.11532",
+   "arxiv-2305.19130",
+   "doi-10.1016-j.csl.2015.09.008",
+   "doi-10.1016-j.specom.2009.11.004",
+   "doi-10.21437-interspeech.2011-239",
+   "doi-10.21437-interspeech.2012-225",
+   "icassp2007-hueber-eigentongue-ssi",
+   "icassp2017-tatulli-multimodal-cnn-vsr",
+   "icphs2007-hueber-ouisper",
+   "isca-bocquelet14_interspeech",
+   "isca-csapo17-us2speech",
+   "isca-csapo19-usvocoder",
+   "isca-hueber11_interspeech",
+   "isca-jaumardhakoun16_interspeech"
+  ],
+  "unread": 70,
+  "confirmed_unique": 38,
+  "known_item_recall": 1.0
  }
 }
