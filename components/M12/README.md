@@ -264,7 +264,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`imagined-speech-neural-test-partition-and-artifact-controls.csv`](imagined-speech-neural-test-partition-and-artifact-controls.csv) (6960 slot-filled, 309 pattern match, usual design in 14, 5 read in full)
 - Inclusion rule: Same population as the M06 topic. Design compared: how test data are separated from training data (within-subject k-fold, leave-one-out or random trial split; held-out session or day; held-out subject) and whether imagery is separated from movement (EMG recorded during the covert condition). Boundary: a term used only in related work, or EMG mentioned only as an artifact-removal step or as another modality, does not count as the design; versions once.
-- Used in: [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../../reviews/decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/), [SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning](../../reviews/speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning/)
+- Used in: [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../../reviews/decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/), [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../../reviews/decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/), [SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning](../../reviews/speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning/)
 
 ## implanted-communication-bci-chance-and-false-positives
 

@@ -209,6 +209,25 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech or language decoders from EEG, MEG or intracranial recordings that initialize a vision backbone pretrained on natural images (ImageNet CNN or ViT) and fine-tune it, or train a head on it, using time-frequency or other image-like neural inputs. Boundary: decoding of images viewed during EEG (ImageNet as stimulus set) is excluded; non-speech imagery (e.g. visual arrows) and reviews remain as pattern matches (upper bound); versions of one study count once.
 - Used in: [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../../reviews/decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/), [Transfer Learning from ImageNet for MEG-Based Decoding of Imagined Speech](../../reviews/transfer-learning-from-imagenet-for-meg-based-decoding-of-imagined-speech/)
 
+## imagined-speech-decoder-neuroimaging-prior-calibration
+
+- Table: [`imagined-speech-decoder-neuroimaging-prior-calibration.csv`](imagined-speech-decoder-neuroimaging-prior-calibration.csv) (1526 slot-filled, 309 pattern match, usual design in 7, 4 read in full)
+- Inclusion rule: Decoders that classify imagined, covert, inner or internal speech from human electrophysiological recordings (scalp EEG, MEG, ECoG, depth or intracortical); the same ledger population as the published M12 imagined-speech-neural-test-partition-and-artifact-controls table. Design compared: how the decoder is calibrated for a user: from that user's labelled trials alone, or with a neuroimaging prior (an fMRI activation prior for source estimation, or a group or other-participant prior). Boundary: MRI or CT used only to localise implanted electrodes is not a decoder prior; reviews, datasets without a decoder and perception-only decoding are excluded; versions count once. target first public 2016-05 (Frontiers in Neuroscience, online 2016-05-03); prior before 2015-11; [concurrent] 2015-11 to 2016-11; [later] after 2016-11.
+- Used in: [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../../reviews/decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1088-1741-2560-7-4-046006 |  |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| doi-10.1088-1741-2560-8-4-046028 |  |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| doi-10.3389-fnhum.2014.00125 |  |  |
+| doi-10.5220-0003769603700373 | 2012 |  |
+| Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic | 2013 |  |
+| Neural decoding of single vowels during covert articulation using | 2014 |  |
+| Neural decoding of single vowels during covert articulation using elec | 2014 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+
 ## imagined-speech-eeg-cross-subject-calibration
 
 - Table: [`imagined-speech-eeg-cross-subject-calibration.csv`](imagined-speech-eeg-cross-subject-calibration.csv) (1526 slot-filled, 141 pattern match, usual design in 61, 3 read in full)
