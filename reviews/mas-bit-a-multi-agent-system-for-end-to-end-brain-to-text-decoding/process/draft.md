@@ -1,0 +1,94 @@
+# MAS-BIT: A Multi-Agent System for End-to-End BraIn-to-Text Decoding
+
+Zhang, He, Zhang, Ma, Mesgarani. arXiv preprint, 2026. [arXiv:2611.29457](https://arxiv.org/abs/2611.29457)
+
+## Verdict
+
+The paper [[1]](#ref-1) changes the decoder (M06), with neural and phonetic specialists and an arbiter exchanging probability-weighted token embeddings on one frozen language model, and drops the external language model (M07). M06 is ahead: no decoder among 25 Brain-to-Text studies trains specialists and an arbiter jointly (Appendix), and one agent given the same inputs is 2.52 to 3.06 points worse on both participants (Table 16). M07 is standard: end-to-end single models predate it [[2]](#ref-2), [[3]](#ref-3); MAS-BIT is the best of them but stays 1.5 to 1.9 points above the best LLM-merged cascade on every split [[4]](#ref-4) (inference). M12 is behind: one training seed (App. A.4), so latent-message effects of 0.06 to 0.58 points are not separated from seed noise. About two thirds of the gain over BIT's end-to-end decoder appears already in a single-agent control (Table 16) (inference).
+
+## Against the field, component by component
+
+### M06 Decoding: jointly trained specialists and arbiter
+
+**Usual approach:** a phoneme CTC encoder with n-gram or WFST decoding, named in 14 of the 16 prior Brain-to-Text studies, followed by external LLM rescoring or merging in 10 (pattern match) [[5]](#ref-5). MAS-BIT uses three adapters on one frozen language model, trained through the arbiter's loss.
+**State of the art:** 5.01% WER on T12 and 2.36% / 2.08% on T15 private / public, mean of 10 seeds, from a cascade whose seed-level hypotheses a fine-tuned LLM merges (2026) [[4]](#ref-4); BIT's merged cascade reaches 1.76% on T15 public [[3]](#ref-3). MAS-BIT (6.929%, 3.892%, 3.606%) is 1.9, 1.5 and 1.5 points higher (inference), yet the best end-to-end decoder (BIT's end-to-end ensemble: 10.22% / 7.76%, Table 1).
+
+Merging specialist outputs with a language model is prior work: the top three Brain-to-Text '24 entries merged separately trained decoders with a fine-tuned LLM, the winner also feeding it phonemes [[5]](#ref-5), as LISA does [[6]](#ref-6); Cued-Agent combines hand and lip agents without training [[7]](#ref-7), and a "multi-agent" AVSR system picks noise-specific adapters [[8]](#ref-8). All pass text or select models. Joint training through differentiable messages, with an arbiter that also reads the neural input, appears in 0 of 25 benchmark studies (Appendix). The effect repeats on two participants, not seeds: a single agent with both views scores 9.988% / 6.121% / 6.669%, and neither a rank-24 adapter nor a 4B backbone closes the gap (Table 16). Verdict: ahead among end-to-end decoders.
+
+### M07 Language model: no external model at use time
+
+**Usual approach:** an external n-gram or WFST model with a lexicon in 14 of 16 prior benchmark studies, LLM rescoring or merging in 10 (pattern match) [[9]](#ref-9). MAS-BIT uses none (Sec. 4.2).
+**State of the art:** the merged cascade above, 5.01% / 2.36% / 2.08% (2026) [[4]](#ref-4); among single models the BIT cascade, 6.35% (T12) and 4.06% (T15 public) [[3]](#ref-3), is 0.58 points better on T12 and 0.454 points worse on T15 public (Sec. 5.2).
+
+End-to-end decoders without an external model precede this paper [[2]](#ref-2), [[3]](#ref-3), [[10]](#ref-10), so the design is standard; the gain is accuracy and cost: the reproduced cascade needs 10.8 to 25.4 times the host RAM (Table 2), and a cascade on MAS-BIT's own encoder trails it by 0.37, 1.09 and 0.74 points (Sec. 5.2). The leading cascades also merge seed ensembles, so the gap mixes language model and ensembling. Verdict: standard.
+
+### M12 Evaluation: one seed on hidden holdouts
+
+**Usual approach:** 9 of the 16 prior benchmark studies report spread over training seeds (pattern match): 10 seeds with paired tests [[9]](#ref-9), [[4]](#ref-4), 5 [[11]](#ref-11), 3 per ablation [[5]](#ref-5). MAS-BIT trains every system with seed 42 (App. A.4), one value per cell (Table 16).
+**State of the art:** mean ± SEM over 10 seeds with paired t-tests on both holdouts (2026) [[4]](#ref-4).
+
+Selection on the validation sets (Sec. 4.1) is sound, but on the same holdouts a causal Transformer shows SEMs of 0.12 to 0.26 points over 10 seeds [[4]](#ref-4), a seed SD near 0.4 to 0.8 points (inference), and MoDAl reports 18.8 ± 0.5 over five seeds (Table 1). The hard-text (0.23 / 0.58 / 0.52), detached-message (0.42 / 0.06 / 0.42) and two-neural-expert (0.12 / 0.30 / 0.05) gaps fall in that range (Sec. 5.4). MAS-BIT starts from BIT encoders whose label-free pretraining can include holdout recordings [[3]](#ref-3). Verdict: behind the best comparable work [[4]](#ref-4); four earlier studies read report seed spread (Appendix).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Cued attempted sentences | Cued attempted speech | – | standard |
+| M02 Training-only supervision | Phoneme CTC; sentence loss | Phoneme CTC labels | – | standard |
+| M03 Training and adaptation | Joint T12+T15 model | Per-participant model | – | standard |
+| M04 Use-time action | Attempted speech | Attempted speech | – | standard |
+| M05 Sensors | Utah arrays | Intracortical arrays | – | standard |
+| M06 Processing and decoding | Two experts + arbiter | n-gram/WFST cascade, 16 prior (pattern match 14) | 5.01% T12, merged cascade [[4]](#ref-4) | ahead |
+| M07 Lexicon and LM | No external LM | External n-gram/WFST, 16 prior (pattern match 14) | 5.01% T12, merged cascade [[4]](#ref-4) | standard |
+| M08 Output | Sentence text | Text output | – | standard |
+| M09 Confirmation | None (offline) | Confirmation step | – | not applicable |
+| M10 Correction | None (offline) | Correction loop | – | not applicable |
+| M11 Reference construction | Benchmark labels | Cued sentence text | – | standard |
+| M12 Evaluation | One seed, hidden holdouts | Seed spread reported, 16 prior (pattern match 9) | 10-seed mean ± SEM [[4]](#ref-4) | behind |
+| M13 Device and cost | Offline; one GPU | Laboratory | – | standard |
+
+## Where the claims outrun the evidence
+
+- "State of the art" holds for end-to-end decoders only: Table 14 omits BIT's merged cascade (5.10%, 1.76%) [[3]](#ref-3) and LightBeam's (5.01% / 2.36% / 2.08%) [[4]](#ref-4), both lower on every split.
+- The single-agent control already cuts T12 WER from 15.67% to 9.988%, 65% of the 8.74-point drop from BIT's end-to-end model, 66% on T15 public (Table 16) (inference); BIT also sampled where MAS-BIT decodes greedily (Appendix D).
+- The authors concede that the hard-text control changes both token content and gradient path (App. A.6); the gradient-only control moves T15 public by 0.06 points (Sec. 5.4).
+- Arbiter recoveries are counted on the checkpoint-selection validation sets (Sec. 4.1; App. B).
+
+## What the field needs next
+
+1. M12: MAS-BIT and its message controls over five or more seeds with paired tests [[4]](#ref-4).
+2. M07: seed-ensemble LLM merging of MAS-BIT outputs, to separate the language model from ensembling [[3]](#ref-3).
+3. M06: a causal encoder with streaming arbitration (Sec. 6), run online against a single-model cascade.
+
+## Questions for the authors
+
+- How were holdout scores obtained, and how many holdout evaluations preceded the reported configuration?
+- Did the released BIT checkpoints see the T12 or T15 holdout recordings in pretraining?
+
+## Appendix: literature search
+
+Ledger at wiki commit 730b0b4: 7,388 unique studies. One population serves all three topics: text decoders from the Brain-to-Text benchmark recordings (T12, '24 data; T15, '25 data). Prior means first public before 2026-05; [concurrent] means 2026-05 to 2027-05.
+
+**M06, brain-to-text-benchmark-decoder.** Inclusion rule: sentence-output decoders from intracortical attempted-speech recordings of participants T12 or T15, any decoder design, online or offline; voice synthesis and cursor control from the same recordings, reviews and full-text-only matches are excluded; versions of one study count once. Ledger counts: 7,345 slot-filled unique studies; 19 pattern match (unique studies), 2 excluded (voice synthesis, cursor control), 8 known items added; 25 included, 16 prior, 7 [concurrent], 2 date unresolved. Usual design among the 16 prior: n-gram or WFST decoding 14, external LLM rescoring or merging 10, end-to-end text decoder named 5 (pattern match). Jointly trained specialists with an arbiter: 0 of 25. Full-text pattern for multi-agent, arbiter or latent-message decoding over all wiki texts, any signal: 25 folders outside the population, two of them speech recognizers with several agents [[7]](#ref-7), [[8]](#ref-8). Read in full: [[4]](#ref-4) (state of the art); [[5]](#ref-5), [[3]](#ref-3), [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8) (prior). Known-item recall of the ledger pattern: 0.88 (7 of 8 seeds).
+
+**M07, brain-to-text-benchmark-use-time-language-model.** Inclusion rule: the same population; design compared: language information applied at use time outside the neural decoder (n-gram or WFST graph with a lexicon, external LLM rescoring or merging, or none); a study counts under every design its text names. Ledger counts: 119 slot-filled unique studies (sparse slot); 19 pattern match (unique studies); 25 included, 16 prior. Usual design among the 16 prior: external n-gram or WFST 14, external LLM rescoring or merging 10 (pattern match). Read in full: [[4]](#ref-4) (state of the art); [[5]](#ref-5), [[3]](#ref-3) (prior). Known-item recall: 0.88.
+
+**M12, brain-to-text-benchmark-seed-spread.** Inclusion rule: the same population; design compared: WER reported with a spread over training seeds (SD, SEM or confidence interval) or one value per condition; seeds used only to build an ensemble do not count. Ledger counts: 6,960 slot-filled unique studies; 19 pattern match (unique studies); 25 included, 16 prior. Usual design: seed spread named in 9 of the 16 prior (pattern match); read and confirmed in 4: [[4]](#ref-4) (10 seeds; state of the art), [[9]](#ref-9) (10 seeds), [[11]](#ref-11) (5 seeds), [[5]](#ref-5) (3 seeds per ablation); [[3]](#ref-3) read for its pretraining data (prior).
+
+**Unchanged slots.** M01 to M05, M08 to M11 and M13 carry no audit; their table rows give no count.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding.bib](mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding.bib).
+
+1. <a id="ref-1"></a>Zhang, X., He, L., Zhang, Y., Ma, Y., Mesgarani, N. “MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding.” *arXiv preprint*, 2026. arXiv:[2611.29457](https://arxiv.org/abs/2611.29457). arXiv v1
+2. <a id="ref-2"></a>Feng, S., Liu, H., Wang, Y., Wang, Y. “Towards an end-to-end framework for invasive brain signal decoding with large language models.” *Interspeech 2024*, 2024, 1495-1499. doi:[10.21437/Interspeech.2024-382](https://doi.org/10.21437/Interspeech.2024-382). arXiv:[2406.11568](https://arxiv.org/abs/2406.11568). [wiki: arxiv-2406.11568](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2406.11568/article.md) [wiki: isca-feng24-invasive](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-feng24-invasive/article.md) [wiki: isca-feng24-ibrainllm](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-feng24-ibrainllm/article.md)
+3. <a id="ref-3"></a>Zhang, Y., He, L., Fan, C., Liu, T., Yu, H., Le, T., et al. “A cross-species neural foundation model for end-to-end speech decoding.” *International Conference on Learning Representations (ICLR 2026)*, 2026. arXiv:[2511.21740](https://arxiv.org/abs/2511.21740). arXiv v5 [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding) [wiki: arxiv-2511.21740](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2511.21740/article.md)
+4. <a id="ref-4"></a>Feghhi, E., Hu, J., Hadidi, N., Kao, J. C. “LightBeam: An accurate and memory-efficient CTC decoder for speech neuroprostheses.” *Interspeech 2026*, 2026. doi:[10.21437/Interspeech.2026-2947](https://doi.org/10.21437/Interspeech.2026-2947). arXiv:[2603.14002](https://arxiv.org/abs/2603.14002). [wiki: arxiv-2603.14002](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2603.14002/article.md) [wiki: arxiv-2603.14002-lightbeam](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2603.14002-lightbeam/article.md) [wiki: isca-feghhi26_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-feghhi26_interspeech/article.md)
+5. <a id="ref-5"></a>Willett, F. R., Li, J., Le, T., Fan, C., Chen, M., Shlizerman, E., et al. “Brain-to-Text Benchmark '24: Lessons learned.” *arXiv preprint*, 2024. arXiv:[2412.17227](https://arxiv.org/abs/2412.17227). [wiki: arxiv-2412.17227](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2412.17227/article.md)
+6. <a id="ref-6"></a>Benster, T., Wilson, G., Elisha, R., Willett, F. R., Druckmann, S. “A cross-modal approach to silent speech with LLM-enhanced recognition.” *arXiv preprint*, 2024. arXiv:[2403.05583](https://arxiv.org/abs/2403.05583). [wiki: arxiv-2403.05583](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2403.05583/article.md)
+7. <a id="ref-7"></a>Huang, G., Tsang, D. H. K., Yang, S., Lei, G., Liu, L. “Cued-Agent: A collaborative multi-agent system for automatic cued speech recognition.” *arXiv preprint*, 2025. arXiv:[2508.00391](https://arxiv.org/abs/2508.00391). [wiki: arxiv-2508.00391](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2508.00391/article.md)
+8. <a id="ref-8"></a>Simic, C., Riedhammer, K., Bocklet, T. “Adapter-based multi-agent AVSR extension for pre-trained ASR models.” *arXiv preprint*, 2025. arXiv:[2502.01709](https://arxiv.org/abs/2502.01709). [wiki: arxiv-2502.01709](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2502.01709/article.md)
+9. <a id="ref-9"></a>Feghhi, E., Kaasyap, S., Hadidi, N., Kao, J. C. “Time-masked transformers with lightweight test-time adaptation for neural speech decoding.” *arXiv preprint*, 2025. arXiv:[2507.02800](https://arxiv.org/abs/2507.02800). [wiki: arxiv-2507.02800](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2507.02800/article.md)
+10. <a id="ref-10"></a>Boccato, T., Olak, M., Ferrante, M. “BrainWhisperer: Leveraging large-scale ASR models for neural speech decoding.” *arXiv*, 2026. arXiv:[2603.13321](https://arxiv.org/abs/2603.13321). [wiki: arxiv-2603.13321](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2603.13321/article.md)
+11. <a id="ref-11"></a>Zhang, Z., Li, S., Sabatini, B. L., Aoi, M., Mishne, G. “ALIGN: Adversarial learning for generalizable speech neuroprosthesis.” *arXiv preprint*, 2026. doi:[10.48550/arXiv.2603.18299](https://doi.org/10.48550/arXiv.2603.18299). arXiv:[2603.18299](https://arxiv.org/abs/2603.18299). [wiki: arxiv-2603.18299](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2603.18299/article.md) [wiki: arxiv-2603-18299-align](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2603-18299-align/article.md)
