@@ -2150,6 +2150,7 @@
   "known_item_recall": 0.83
  },
  "used_by": [
+  "adaptation-for-soft-whisper-recognition-using-a-throat-microphone",
   "non-audible-murmur-nam-recognition",
   "non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin"
  ],
@@ -2334,5 +2335,94 @@
   ],
   "later_note": "ASRU 2003: unadapted normal-speech PTM models -0.81% on 72 NAM test utterances; iterative MLLR 88.62% (350 utterances). Interspeech 2004: MLLR from normal-speech initial models 90.3% versus 89.7% from NAM-retrained initial models (1,800 NAM utterances).",
   "tier": "pattern match (ledger) plus known item, checked by reading; unique studies"
+ },
+ "inclusion_rule_adaptation-for-soft-whisper-recognition-using-a-throat-microphone": "Published rule kept; dated against the target first public 2004-10: prior before 2004-04, [concurrent] 2004-04 to 2005-04, [later] after 2005-04.",
+ "dated_counts_adaptation-for-soft-whisper-recognition-using-a-throat-microphone": {
+  "window": "dated against the target first public 2004-10: prior before 2004-04, [concurrent] 2004-04 to 2005-04, [later] after 2005-04",
+  "prior_unique": 4,
+  "prior_pids": [
+   [
+    "doi-10.1109-icassp.2003.1200069",
+    "isca-nakajima03_eurospeech"
+   ],
+   [
+    "asru2003-heracleous-iterative-mllr-nam"
+   ],
+   [
+    "isca-tatara02_icslp"
+   ]
+  ],
+  "prior_design": {
+   "retraining of a normal-speech HMM with target-mode data": 1,
+   "iterative supervised MLLR of a normal-speech HMM": 1,
+   "target-mode model from scratch": 1
+  },
+  "prior_speakers": "the two normal-speech transfer studies adapt to one speaker each; Tatara 2002 trains on 80 speakers",
+  "concurrent_pids": [
+   "isca-graciarena04_interspeech",
+   "isca-heracleous04_interspeech",
+   "naist-4544",
+   "ieice2004-nakajima-nam-recognition",
+   "isca-whispery05",
+   "naist-msc2005-takenae-nam-noise",
+   "naist-phd2005-nakajima-nam-interface"
+  ],
+  "concurrent_unique": 7,
+  "target_design": "normal-speech (Broadcast News) HMM; MLLR, FSA, FSA-SAT, group MLLR and FSA pooled over the four test speakers, then 50 supervised MLLR iterations; 38 adaptation sentences per speaker",
+  "tier": "pattern match, unique studies",
+  "prior_design_not_reported": [
+   "Itoh, Takeda, Itakura, ASRU 2001, doi:10.1109/ASRU.2001.1034676 (whisper recognizer; transfer method not reported)"
+  ],
+  "prior_unique_known_design": 3
+ },
+ "usual_approach_adaptation-for-soft-whisper-recognition-using-a-throat-microphone": {
+  "design": "start from a normal-speech HMM and re-estimate or adapt it with target-mode data (retraining or iterative MLLR), at the target time (2004-10)",
+  "n": 2,
+  "tier": "pattern match",
+  "population_unique": 3,
+  "pids": [
+   "doi-10.1109-icassp.2003.1200069",
+   "asru2003-heracleous-iterative-mllr-nam"
+  ],
+  "note": "2 of 3 prior studies with a known design; Itoh 2001 does not report its transfer method."
+ },
+ "read_fulltext_adaptation-for-soft-whisper-recognition-using-a-throat-microphone": [
+  {
+   "pid": "arxiv-2407.21211",
+   "role": "sota",
+   "loc": "Abstract; Table III",
+   "quote": "achieving a WER of 9.22% and a"
+  },
+  {
+   "pid": "isca-whispery05",
+   "role": "concurrent",
+   "loc": "Abstract; Sec. 5.2, footnotes 3 and 5",
+   "quote": "LMR-MFCC +FSA +FSA-SAT +Group FSA/MLLR +50-iter"
+  }
+ ],
+ "state_of_the_art_adaptation-for-soft-whisper-recognition-using-a-throat-microphone": {
+  "pid": "arxiv-2407.21211",
+  "year": 2024,
+  "metric": "WER on CHAINS whispered Irish-English read speech, air microphone, 33 whispered utterances per speaker, after fine-tuning a normal-speech self-supervised model (WavLM Base+) on 17 hours of wTIMIT whispered and normal speech plus 3 hours of CHAINS normal speech of the same texts",
+  "value": 9.22,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_adaptation-for-soft-whisper-recognition-using-a-throat-microphone": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 155,
+  "usual_approach": {
+   "design": "start from a normal-speech HMM and re-estimate or adapt it with target-mode data, at the target time (2004-10)",
+   "n": 2,
+   "tier": "pattern match",
+   "population_unique": 3
+  },
+  "read_prior": [
+   "asru2003-heracleous-iterative-mllr-nam",
+   "doi-10.1109-icassp.2003.1200069",
+   "isca-tatara02_icslp"
+  ],
+  "known_item_recall": 0.83
  }
 }

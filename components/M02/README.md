@@ -176,6 +176,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | arxiv-1908.05743-eegasr |  |  |
 | arxiv-2412.06695 |  |  |
 
+## paired-channel-training-data-for-unvoiced-or-body-conducted-recognition
+
+- Table: [`paired-channel-training-data-for-unvoiced-or-body-conducted-recognition.csv`](paired-channel-training-data-for-unvoiced-or-body-conducted-recognition.csv) (31 slot-filled, 155 pattern match, usual design in 3, 5 read in full)
+- Inclusion rule: Recognizers of whispered, murmured or body-conducted speech that train or adapt an acoustic model (the population of the M03 table normal-speech-model-transfer-to-unvoiced-or-body-conducted-input), plus conducted-sensor recognizers that feed a recognizer through a feature mapping learned from paired channels; design compared is the training-only supervision: transcribed target-mode utterances only, or simultaneously recorded air and conducted channels used to learn a channel mapping or to simulate target-channel training data. Boundary: a test-time mapping that needs both microphones counts as paired-channel data but not as simulated training data; conversion without a recognizer and reviews are excluded; versions of one study count once.
+- Used in: [Adaptation for Soft Whisper Recognition Using a Throat Microphone](../../reviews/adaptation-for-soft-whisper-recognition-using-a-throat-microphone/)
+
 ## silent-articulation-text-label-supervision
 
 - Table: [`silent-articulation-text-label-supervision.csv`](silent-articulation-text-label-supervision.csv) (31 slot-filled, 195 pattern match, usual design in 46, 3 read in full)
