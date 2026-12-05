@@ -99,6 +99,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition | 2022 | Ledger M06 |
 | Reliability-Based Large-Vocabulary Audio-Visual Speech Recognition | 2022 | §3 |
 
+## audio-visual-speech-restoration
+
+- Table: [`audio-visual-speech-restoration.csv`](audio-visual-speech-restoration.csv) (7345 slot-filled, 92 pattern match, usual design in 54, 2 read in full)
+- Inclusion rule: Studies that restore a target speaker's speech from talking-face or lip video together with damaged input audio (additive noise, competing talkers, or missing segments): audio-visual speech enhancement, separation, inpainting or resynthesis. The design compared is how the restored speech is produced: a mask or filter applied to the noisy mixture, generative resynthesis (vocoder, diffusion, flow matching), inpainting of gaps from the audio context and the video, and conditioning on a transcript or predicted text. Boundary: video-to-speech without input audio, text-only audio-visual recognition and talking-head generation are excluded; a study counts under every design its full text names (upper bound, related-work mentions included); versions count once by ledger key.
+- Used in: [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../../reviews/read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/)
+
 ## avsr-audio-feature-denoising
 
 - Table: [`avsr-audio-feature-denoising.csv`](avsr-audio-feature-denoising.csv) (7345 slot-filled, 349 pattern match, usual design in 29, 2 read in full)

@@ -9427,6 +9427,62 @@
    "loc": "Sec. 3",
    "quote": "To mitigate phoneme errors propagated from Stage 1, we apply phoneme-level data aug",
    "by": "vallr-visual-asr-language-model-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2510.13281",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "empowers a large language model (LLM) to compose independent N-best hypotheses from separate automatic speech recognition (ASR) and visual speech recognition (VSR) models",
+   "by": "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models"
+  },
+  {
+   "pid": "arxiv-2510.13281",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "our framework attains up to 57.7% error rate gain on the LRS2 benchmark over standard ASR baseline",
+   "by": "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models"
+  },
+  {
+   "pid": "isca-ghosh24b-lipger",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we instruct an LLM to predict the transcription from the N-best hypotheses",
+   "by": "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Sec. 1",
+   "quote": "yielding WERs of 17.6% (VSR), 0.9% (ASR), and 0.8% (A VSR) on LRS3",
+   "by": "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "USR 2.0 656 2,649 ✗ ✓ 17.6 0.9 0.8",
+   "by": "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "LP Conf 100,000 -✗ ✗12.8- 0.9",
+   "by": "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "language model trained on a corpus of 166 million characters",
+   "by": "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models"
+  },
+  {
+   "pid": "arxiv-2303.14307",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "V 33.0 26.6 23.6 21.9 20.0 19.1",
+   "by": "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models"
   }
  ],
  "known_item_recall": {
@@ -9493,6 +9549,7 @@
   "end-to-end-audio-visual-speech-recognition-with-conformers",
   "large-scale-visual-speech-recognition",
   "lipnet-end-to-end-sentence-level-lipreading",
+  "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models",
   "vallr-visual-asr-language-model-for-lip-reading"
  ],
  "pattern_counts_before_target_end-to-end-audio-visual-speech-recognition-with-conformers": {
@@ -9816,5 +9873,59 @@
    "arxiv-2609.20839"
   ],
   "known_item_recall": 1.0
+ },
+ "dated_pattern_counts_read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models": {
+  "cutoffs": "first public relative to the target (2026-11): prior before 2026-05, [concurrent] 2026-05 to 2027-05; month from the arXiv id, else year (2026 without a month: date unresolved); versions grouped by ledger key; full-text pattern match, related-work mentions included (upper bounds)",
+  "population": "sentence-level lip-reading / VSR / AVSR population of this table (633 unique studies)",
+  "bins": {
+   "prior": 539,
+   "undated": 60,
+   "concurrent": 34
+  },
+  "prior": {
+   "llm_any": 69,
+   "ngram_lm": 35,
+   "neural_lm": 70,
+   "audio_visual_hypotheses": 8,
+   "llm_error_correction": 10
+  },
+  "concurrent": {
+   "llm_any": 24,
+   "neural_lm": 4,
+   "ngram_lm": 2,
+   "llm_error_correction": 2,
+   "audio_visual_hypotheses": 1
+  },
+  "regex": {
+   "neural_lm": "(transformer|recurrent|rnn|lstm|neural|character-level|word-level) language model|shallow fusion|RNN-LM|external language model/LM",
+   "ngram_lm": "n-gram|[2-5]-gram",
+   "llm_any": "large language model, LLM, LLaMA, Vicuna, Qwen, Gemma",
+   "llm_error_correction": "generative error correction, GER (case-sensitive), or N-best within 120 characters of LLM / large language model",
+   "audio_visual_hypotheses": "ASR/audio and VSR/visual/lip within 60 characters, followed by N-best/hypotheses",
+   "surrounding_audible_context": "surrounding/audible/neighbouring speech, audio, context or words within 80 characters of missing/gap/silenced/masked"
+  },
+  "design_checks": "llm_error_correction prior hits read: LLM correction of N-best hypotheses in arxiv-2402.05457, arxiv-2501.04038, arxiv-2510-13281-twoheads (DualHyp), arxiv-2512-20032-vallrpin, arxiv-2512.14083, arxiv-2603.03811 and arxiv-2603-03811-sparseavsr (one study, two ledger keys), in24-lipger (LipGER): 7 unique studies; arxiv-2301.10180 and doi-10.9766-kimst.2024.27.2.167 match the case-sensitive GER as a language label or grapheme error rate. surrounding_audible_context: 0 prior studies."
+ },
+ "usual_approach_read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models": {
+  "design": "neural language model at use time, the most frequently named design (70 of 539 prior studies), or an LLM named in the text (69); LLM correction of recognizer N-best lists in 7 unique prior studies, including audio-plus-visual hypothesis lists (DualHyp) and lip-conditioned correction (LipGER); none fills a silenced span from the audible context",
+  "n": 70,
+  "tier": "pattern match",
+  "population_unique": 539,
+  "pids": [
+   "arxiv-2510.13281",
+   "isca-ghosh24b-lipger",
+   "arxiv-2501.04038",
+   "arxiv-2402.05457",
+   "arxiv-2303.14307"
+  ],
+  "note": "prior studies (before 2026-05) of the 633-study sentence-level population; mentions included (upper bound)"
+ },
+ "state_of_the_art_read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "best LRS3 VSR WER from public data: USR 2.0 Huge, no external language model, 656 h labelled (LRS2+LRS3) and 2,649 h unlabelled (VoxCeleb2+AVSpeech); the same table lists 12.8% for LP Conformer with 100,000 h of non-public data; Auto-AVSR 19.1% (3,448 h) decodes with an external language model",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "prior"
  }
 }
