@@ -1,0 +1,49 @@
+{
+ "target": "doi-10.1016-j.csl.2015.09.008",
+ "first_public": "2015-04",
+ "prior_before": "2014-10",
+ "concurrent_window": "2014-10 to 2015-10",
+ "setting": "One population for M06 and M12: systems that generate speech, or spectral/vocoder features used to synthesize it, from ultrasound tongue images with or without lip video (direct mapping or recognition followed by synthesis), versions merged by title. M04 uses the published overt-to-silent transfer population across signals. Cross-signal mapping methods named by the target's citations are named by citation and not counted.",
+ "changed": [
+  "M04",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Read sentences per speaker (Hueber/Denby ultrasound lineage)",
+  "M02": "Paired modal audio and aligned phone labels",
+  "M03": "Speaker-dependent training",
+  "M05": "Ultrasound and lip video with EigenTongue/EigenLips (Hueber 2007, 2010)",
+  "M07": "Phonetic bigram tested; no significant gain",
+  "M08": "MLSA with white-noise excitation",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Prompted text and aligned phone labels",
+  "M13": "Laboratory setup; real-time left to future work"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "ultrasound-to-speech-network-architecture",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Studies in the population above, classified by the mapping model from ultrasound (and lip) features to speech: recognition followed by unit selection, HMM-based parameter generation (diagonal or joint full-covariance), GMM joint-density mapping with or without dynamic features, MLP regression, deep networks. Boundary: recognition-only, inversion, contour tracking, reviews excluded; versions merged by title.",
+   "metric": "listener word accuracy and MCD within one corpus; ASR WER for later work (not comparable across metrics)"
+  },
+  {
+   "slot": "M04",
+   "topic": "overt-to-silent-transfer",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Decoders trained only on overt speech applied to silent, mouthed, inner or imagined speech without retraining, any signal, reporting the result; versions once.",
+   "metric": "relative degradation from overt to silent test"
+  },
+  {
+   "slot": "M12",
+   "topic": "ultrasound-to-speech-output-evaluation",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Studies in the population above, classified by how the output is evaluated: spectral distance, listener transcription, preference, segment identification, ASR on output, silent input.",
+   "metric": "listener test design"
+  }
+ ]
+}
