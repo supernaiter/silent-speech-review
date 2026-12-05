@@ -123,6 +123,53 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The same 349-study AVSR population, classified by the fusion design its full text names: multi-stream or coupled HMMs with stream weights, automatic, adaptive or discriminatively trained stream weights, feature-level concatenation, and deep multimodal (bimodal network) fusion. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions count once by key; the target is excluded; dated against 2014-12.
 - Used in: [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../../reviews/audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/), [Audio-visual speech recognition using deep learning](../../reviews/audio-visual-speech-recognition-using-deep-learning/), [Deep Multi-Modal Learning for Audio-Visual Speech Recognition](../../reviews/deep-multimodal-learning-for-audio-visual-speech-recognition/), [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../../reviews/how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/), [Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring](../../reviews/watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling/), [Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation](../../reviews/whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr/)
 
+## brain-to-text-benchmark-decoder
+
+- Table: [`brain-to-text-benchmark-decoder.csv`](brain-to-text-benchmark-decoder.csv) (7345 slot-filled, 19 pattern match, usual design in 15, 7 read in full)
+- Inclusion rule: Text decoders (sentence output) from intracortical attempted-speech recordings of the Brain-to-Text benchmark participants: the '24 T12 data (Willett 2023) and the '25 T15 data (Card 2024), any decoder design, online or offline. Excluded: voice synthesis and cursor control from the same recordings, reviews, and studies matched only by full text that do not use the benchmark recordings. Versions of one study count once. Timing by first-public month against the target (2026-11): prior before 2026-05, [concurrent] 2026-05 to 2027-05. Design compared: how the decoder turns neural features into text: phoneme CTC encoder with n-gram or WFST decoding (usually followed by external LLM rescoring or merging), a single end-to-end language-model decoder, or several specialist decoders combined by an arbiter. Novelty check: full-text pattern for multi-agent, arbiter or latent-message decoding, any signal.
+- Used in: [MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding](../../reviews/mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text |  |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring | 2026 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Long-term independent use of an intracortical brain–computer interface for speech and cursor control | 2026 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces | 2023 |  |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces | 2023 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| On Creating A Brain-To-Text Decoder | 2025 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting decoders |  |  |
+| Teaching Wav2Vec2 the language of the brain | 2025 |  |
+
 ## causal-closed-loop-speech-synthesis
 
 - Table: [`causal-closed-loop-speech-synthesis.csv`](causal-closed-loop-speech-synthesis.csv) (7345 slot-filled, 87 pattern match, usual design in 24, 3 read in full)
