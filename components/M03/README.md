@@ -390,7 +390,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`visual-speech-speaker-adaptation.csv`](visual-speech-speaker-adaptation.csv) (1526 slot-filled, 76 pattern match, usual design in 19, 3 read in full)
 - Inclusion rule: Lip-reading decoders in the filtered population, classified by how they adapt or normalise a visual recognizer to a speaker: model adaptation (MLLR, MAP), feature or speaker mean normalisation, fine-tuning on target-speaker data, speaker embeddings or adaptors (i-vectors, user-dependent padding, LHUC), adversarial speaker removal. Boundary: a study counts under every design its full text names, related-work mentions included (upper bound); acoustic-only adaptation without a visual stream is excluded; versions count once; dated against 2008-09.
-- Used in: [Speaker-adaptive Lip Reading with User-dependent Padding](../../reviews/speaker-adaptive-lip-reading-with-user-dependent-padding/), [The challenge of multispeaker lip-reading](../../reviews/the-challenge-of-multispeaker-lip-reading/)
+- Used in: [Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech](../../reviews/lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech/), [Speaker-adaptive Lip Reading with User-dependent Padding](../../reviews/speaker-adaptive-lip-reading-with-user-dependent-padding/), [The challenge of multispeaker lip-reading](../../reviews/the-challenge-of-multispeaker-lip-reading/)
 
 ## word-concatenation-sentence-training-data
 
