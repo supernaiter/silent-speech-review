@@ -1,0 +1,66 @@
+{
+ "target": "arxiv-2401.03424",
+ "first_public": "2024-01",
+ "window": {
+  "prior": "before 2023-07",
+  "concurrent": "2023-07 to 2024-07",
+  "later": "after 2024-07"
+ },
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M02",
+  "M07",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "MISP2022-AVSR recordings: Mandarin conversations in 34 home TV rooms; no new participant action.",
+  "M03": "SLCA lineage: WPE+GSS enhancement, speed perturbation, MUSAN and simulated RIRs (about 1300 h); encoders initialised from trained ASR and VSR models.",
+  "M04": "Voiced far-field conversation at use time, offline.",
+  "M05": "Far-field microphone array and far camera; 112x112 lip crops.",
+  "M08": "Mandarin character sequence.",
+  "M09": "Offline benchmark; no presentation or confirmation stage.",
+  "M10": "Offline benchmark; no correction stage.",
+  "M11": "MISP2022 transcripts; oracle segmentation for Dev/Eval and a diarization model (9.43% DER on Dev) for Devsd/Evalsd.",
+  "M13": "No device, latency or cost constraint beyond parameter counts."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR decoders of the shared lip-reading population, classified by feature concatenation, cross-attention and fusion inside the encoder layers; in-encoder hits count as designs only after reading; target citations do not count; multi-talker AVSR decoders are in the subset; target-cited keyword-spotting designs read as deciding priors.",
+   "pattern": "AVSR subset of the shared lip-reading population (title or ledger names audio-visual speech recognition, AVSR or multi-modality speech recognition); concatenation | cross-attention | fusion inside encoder layers",
+   "metric": "MISP2022 Eval CER (oracle segmentation) and Evalsd cpCER; lower is better",
+   "better": "lower"
+  },
+  {
+   "slot": "M02",
+   "topic": "intermediate-ctc-supervision-avsr",
+   "reuse": "components/M02/intermediate-ctc-supervision-avsr.json",
+   "inclusion_rule": "AVSR decoders of the shared population, classified by intermediate or Inter CTC losses; hits read; a final-output CTC loss does not count.",
+   "pattern": "inter(mediate)?[-_ ]?CTC",
+   "metric": "cpCER",
+   "better": "lower"
+  },
+  {
+   "slot": "M07",
+   "topic": "avsr-rover-system-combination",
+   "reuse": null,
+   "inclusion_rule": "AVSR decoders of the shared population, classified by ROVER or recogniser output voting at use time; hits read as used or mentioned; single-system and combined scores kept apart.",
+   "pattern": "\\bROVER\\b|recogni[sz]er output voting",
+   "metric": "cpCER after system combination",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "AVSR decoders of the shared population, classified by run-to-run variability, MISP and cpCER; MISP2022 results compared only at the same segmentation and combination state.",
+   "pattern": "run variability | MISP | cpCER",
+   "metric": "Evalsd cpCER",
+   "better": "lower"
+  }
+ ]
+}

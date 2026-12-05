@@ -273,6 +273,20 @@
    "loc": "References [33]",
    "quote": "[33] Jumon Nozaki and Tatsuya Komatsu. Relaxing the con-\nditional independence assumption of ctc-based asr by con-\nditioning on intermediate predictions. arXiv preprint\narXiv:2104.02724, 2021.",
    "by": "audio-visual-efficient-conformer-for-robust-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "the ﬁrst work to apply intermediate CTC losses between blocks [27, 33] to improve visual speech recognition",
+   "by": "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "role": "sota",
+   "loc": "Sec. 7.4",
+   "quote": "We secure a ROVER cpCER score of 28.06% and obtain the best system score with a cpCER of 28.55%.",
+   "by": "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition"
   }
  ],
  "counts_ledger_pattern": {
@@ -376,7 +390,8 @@
   "timing": "later"
  },
  "used_by": [
-  "audio-visual-efficient-conformer-for-robust-speech-recognition"
+  "audio-visual-efficient-conformer-for-robust-speech-recognition",
+  "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition"
  ],
  "tally": {
   "slot_filled_unique": 31,
@@ -400,6 +415,109 @@
   "read_prior": [
    "arxiv-2201.02184",
    "arxiv-2202.13084"
+  ],
+  "unread": 11,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ },
+ "inclusion_rule_mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition": "AVSR decoders of the shared lip-reading population (257 unique AVSR studies, target excluded), classified by whether the full text names intermediate or Inter CTC losses; prior and [concurrent] hits read and classified as used or mentioned. Boundary: a CTC loss on the final encoder output only does not count; versions once.",
+ "dated_pattern_counts_mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2024-01, arXiv:2401.03424): prior before 2023-07, [concurrent] 2023-07 to 2024-07, [later] after 2024-07; month from the earlier of arXiv id and venue, else year (2023 or 2024 without a month: date unresolved); one shared population of lip-reading, VSR and AVSR decoders named in title or ledger (surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis and keyword spotting removed when the title or text shows it; challenge system descriptions with a recogniser kept), AVSR subset by ledger or title; versions merged by ledger key plus a merge list; target excluded; full-text pattern match with reference lists removed, related-work mentions included (upper bounds) until read",
+  "population_unique": 257,
+  "bins": {
+   "unresolved": 13,
+   "later": 86,
+   "prior": 135,
+   "concurrent": 23
+  },
+  "design_regex": {
+   "inter_ctc": "inter(mediate)?[-_ ]?CTC"
+  },
+  "counts": {
+   "prior": {
+    "inter_ctc": 1
+   },
+   "concurrent": {
+    "inter_ctc": 2
+   },
+   "later": {
+    "inter_ctc": 2
+   },
+   "unresolved": {
+    "inter_ctc": 0
+   }
+  },
+  "pids": {
+   "prior": {
+    "inter_ctc": [
+     "arxiv-2301.01456"
+    ]
+   },
+   "concurrent": {
+    "inter_ctc": [
+     "arxiv-2403.04245",
+     "arxiv-2405.12983"
+    ]
+   },
+   "later": {
+    "inter_ctc": [
+     "arxiv-2409.00481",
+     "arxiv-2412.17129"
+    ]
+   },
+   "unresolved": {
+    "inter_ctc": []
+   }
+  },
+  "read_outcome": {
+   "prior": "135 prior AVSR decoders: 1 hit, used (AVEC, arxiv-2301.01456, intermediate CTC between encoder blocks, WACV 2023)",
+   "concurrent": "23 [concurrent]: 2 hits; used in arxiv-2403.04245 (layers 3, 6, 9, 12); arxiv-2405.12983 mentions AVEC",
+   "named_by_citation": "XMU MISP2022 system listed with InterCTC by arxiv-2403.04245 Table 4"
+  }
+ },
+ "usual_approach_mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition": {
+  "design": "no intermediate-CTC match (complement of the pattern; other intermediate losses not searched)",
+  "n": null,
+  "tier": "pattern match",
+  "population_unique": 134,
+  "pids": [
+   "arxiv-2102.06657",
+   "arxiv-2303.06341"
+  ],
+  "note": "1 of 135 prior AVSR decoders matches and uses intermediate CTC (AVEC); 134 have no intermediate-CTC match; [concurrent] 1 of 23 uses it"
+ },
+ "state_of_the_art_mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition": {
+  "pid": "arxiv-2403.04245",
+  "year": 2024,
+  "timing": "concurrent",
+  "confirmed_in_text": true,
+  "metric": "MISP2022 session-level AVSR cpCER, best single system, own diarization, far-field, 1000 h, dual-branch encoder with N cross-attention fusion layers after the CMFE recipe, intermediate CTC; 28.06% with ROVER; none of the 9 [later] MISP pattern matches reports a MISP2022 result (MISP2021, MISP-Meeting or citation only)",
+  "value": 28.55,
+  "unit": "% cpCER"
+ },
+ "tally_mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 404,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "loss on the final output only (CTC, attention, hybrid or transducer); no intermediate-layer CTC",
+   "n": 137,
+   "tier": "pattern match",
+   "population_unique": 137
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2602.19316",
+   "year": 2026,
+   "metric": "LRS3 visual-only WER, best with public data and no external language model, one model for VSR/ASR/AVSR, 656 h labelled + 2,649 h unlabelled; [concurrent] LP Conformer 12.8% on 100k non-public hours (arxiv-2302.10915); at the target date AV-HuBERT 26.9% with 433 h labelled, 1,759 h unlabelled and self-training (arxiv-2201.02184)",
+   "value": 17.6,
+   "unit": "% WER",
+   "timing": "later"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-2201.02184",
+   "arxiv-2202.13084",
+   "arxiv-2301.01456"
   ],
   "unread": 11,
   "confirmed_unique": 0,
