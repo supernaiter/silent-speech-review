@@ -1,0 +1,81 @@
+{
+ "target": "cvf-kim23-lowresource-lipread",
+ "first_public": "2023-08",
+ "window": "prior before 2023-02; [concurrent] 2023-02 to 2024-02; [later] after 2024-02",
+ "setting": "video-only sentence-level lip reading with text output in a language other than English, built with help from another language (transfer or multilingual training); like-for-like results on the mTEDx Spanish, French, Italian and Portuguese tests. M02 counts audio-to-video transfer in lip reading of any language, because an audio memory or teacher does not depend on the language; M03 and M12 use the multilingual population.",
+ "slots": {
+  "M01": {
+   "class": "unchanged",
+   "note": "public corpora; no participant action at training time"
+  },
+  "M02": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "audio-knowledge-transfer-to-video",
+     "reuse": "components/M02/audio-knowledge-transfer-to-video.json",
+     "inclusion_rule": "published rule, dated against 2023-08 from the table's earlier in-scope list, plus Ma et al. 2022 and LiRA; one design per study",
+     "metric": "mTEDx WER"
+    }
+   ]
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "cross-language-decoder-training",
+     "reuse": "components/M03/cross-language-decoder-training.json",
+     "inclusion_rule": "published rule, dated against 2023-08, narrowed to video-input lip-reading decoders with text output, plus one Spanish transfer study",
+     "metric": "mTEDx WER"
+    }
+   ]
+  },
+  "M04": {
+   "class": "unchanged",
+   "note": "voiced speech; video only at test"
+  },
+  "M05": {
+   "class": "unchanged",
+   "note": "96x96 lip crops, grayscale, random 88x88 crops"
+  },
+  "M06": {
+   "class": "changed",
+   "note": "memory-augmented decoder; judged with the M02 topic (same-group memory designs)"
+  },
+  "M07": {
+   "class": "unchanged",
+   "note": "no external language model; judged in M03"
+  },
+  "M08": {
+   "class": "unchanged",
+   "note": "SentencePiece subwords, 1,000 entries"
+  },
+  "M09": {
+   "class": "unchanged",
+   "note": "offline"
+  },
+  "M10": {
+   "class": "unchanged",
+   "note": "offline"
+  },
+  "M11": {
+   "class": "unchanged",
+   "note": "corpus transcripts of mTEDx, LRS2, MLS"
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "multilingual-lipreading-run-spread-and-baselines",
+     "reuse": null,
+     "inclusion_rule": "the 7 prior studies of the M03 population and two [concurrent] mTEDx studies; classified from the full text by run spread or confidence interval",
+     "metric": "run spread; published comparator values"
+    }
+   ]
+  },
+  "M13": {
+   "class": "unchanged",
+   "note": "benchmark study; no device or latency figures"
+  }
+ }
+}
