@@ -1,0 +1,45 @@
+{
+ "target": "doi-10.18653-v1-2022.acl-long.308",
+ "versions": [
+  "doi-10.18653-v1-2022.acl-long.308",
+  "arxiv-2203.07996"
+ ],
+ "first_public": "2022-03",
+ "window": "prior before 2021-09; [concurrent] 2021-09 to 2022-09; [later] after 2022-09",
+ "prep": "plan.draft.json corrected: M02 and M06 moved to unchanged (LRW word-level pre-training and the TM-CTC back-end, concatenation fusion and hybrid CTC/attention decoder follow Afouras et al. 2018 and Petridis et al. 2018); the M02, M12 and M13 draft topics dropped (key=value regexes, no usual approach); M03 and M12 use the published topic tables with counts appended for 2022-03",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Voiced BBC speech video of LRS2 and LRW; no new data collection",
+  "M02": "Character transcripts; LRW word labels to adapt the visual front end (Petridis et al. 2018 and Stafylakis and Tzimiropoulos 2017 lineage)",
+  "M04": "Voiced speech, clean or with babble or speech noise at test",
+  "M05": "Raw 16 kHz waveform and a 112 x 112 grayscale mouth crop at 25 fps",
+  "M06": "wav2vec 2.0 encoder and a ResNet-50 with a 3-D stem as front ends; TM-CTC back-ends and concatenation fusion with a 6-layer Transformer; hybrid CTC/attention decoder (Afouras et al. 2018, Petridis et al. 2018)",
+  "M07": "No external language model",
+  "M08": "Characters (40 classes)",
+  "M09": "Offline benchmark",
+  "M10": "Offline benchmark",
+  "M11": "LRS2 test set and transcripts; babble built from 20 LRS2 samples",
+  "M13": "Four A100 GPUs for one week; 315.0M-parameter audio front end"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "avsr-self-supervised-and-noise-augmented-training",
+   "reuse": "components/M03/avsr-self-supervised-and-noise-augmented-training.json",
+   "inclusion_rule": "AVSR decoders of the shared lip-reading population (256 unique, target excluded), and for visual front ends the whole population (605), classified by self-supervised pre-training, image-style contrastive pre-training and ImageNet in the full text; prior and [concurrent] hits read and classified as used or mentioned; joint audio-visual self-supervision kept apart from transfer of separately pre-trained unimodal front ends.",
+   "metric": "LRS2 audio-visual and visual-only WER (%), lower is better, with labelled and unlabelled hours and LM condition"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "The 256 AVSR decoders of the shared population dated against 2022-03, classified by additive noise, babble, LRS2 evaluation and run-to-run variability; LRS2 run-variability hits read and kept only when spread over the study's own runs is reported.",
+   "metric": "Run spread reporting; LRS2 WER under babble"
+  }
+ ]
+}
