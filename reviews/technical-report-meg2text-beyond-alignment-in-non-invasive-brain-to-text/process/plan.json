@@ -1,0 +1,36 @@
+{
+ "target": "arxiv-2611.34686",
+ "first_public": "2026-11",
+ "window": "prior before 2026-05; concurrent 2026-05 to 2027-05",
+ "changed": {
+  "M06": {
+   "what": "class-weighted cross-entropy linear readout on frozen MEG-XL features replacing cosine-similarity scoring, plus a brain-conditioned T5 decoder branch fused by a fitted weight",
+   "topic": "noninvasive-perceived-word-decoder-architecture",
+   "reuse": "components/M06/noninvasive-perceived-word-decoder-architecture.json (append)",
+   "design_compared": "word-scoring rule: fitted classifier over closed classes vs similarity to fixed pretrained embeddings vs text generation vs match/mismatch",
+   "metric": "Top-10 balanced accuracy, 50 words"
+  }
+ },
+ "incidental": {
+  "M12": {
+   "what": "one subject, one seed, test-informed selection among 20 variants, overlapping windows without a no-brain control",
+   "topic": "noninvasive-perceived-word-evaluation",
+   "reuse": "components/M12/noninvasive-perceived-word-evaluation.json (append)",
+   "design_compared": "no-brain, noise or shuffled-input control"
+  }
+ },
+ "unchanged": {
+  "M01": "listening (LibriBrain100)",
+  "M02": "MEG-XL lineage: SigLIP alignment to frozen T5 word vectors",
+  "M03": "MEG-XL fine-tuning with two code repairs",
+  "M04": "perception only",
+  "M05": "306-channel MEG",
+  "M07": "fixed 50-word candidate set",
+  "M08": "ranked candidates",
+  "M09": "none",
+  "M10": "none",
+  "M11": "benchmark word labels and onsets",
+  "M13": "laboratory MEG"
+ },
+ "inclusion_rule": "Decoders of words, speech segments or sentences from scalp EEG or MEG during language perception (listening or reading); production-only tasks, reviews, datasets without a decoder, neurophysiology, acoustic reconstruction, sub-word units, visual-image captioning, spellers and other signals excluded; versions merged."
+}
