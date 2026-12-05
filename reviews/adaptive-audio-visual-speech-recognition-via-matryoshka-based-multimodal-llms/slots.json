@@ -28,12 +28,12 @@
    "Loss over all scales; MS, SS or MSS LoRA; frozen encoders and LLM"
   ],
   "field": "End-to-end or full fine-tuning",
-  "n": 427,
-  "matched": 209,
+  "n": 445,
+  "matched": 219,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "No layout best everywhere (Sec. III-C); multi-scale loss and scale-specific LoRA absent before (Appendix).",
-  "sota": "[@cappellazzo2025mome] experts, lower at every rate pair [later]"
+  "note": "Frozen-encoder LoRA recipe; sampled multi-rate training in [@koumparoulis2020mre]; authors concede no best layout (Sec. III-C).",
+  "sota": "[@cappellazzo2025mome] 4.3% against 6.4% on LRS2 at (16,5) [later]"
  },
  "M04": {
   "choice": [
@@ -63,12 +63,12 @@
   "choice": [
    "One LLM for four token-rate pairs"
   ],
-  "field": "One model per token rate",
-  "n": 427,
-  "matched": 427,
+  "field": "Fixed rate per model; one prior multi-rate VSR model",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
-  "verdict": "ahead",
-  "note": "Transferred from vision-language Matryoshka models [@cai2024m3]; SS carries the claim, MS trails on LRS2.",
+  "verdict": "standard",
+  "note": "Multi-rate one-model VSR in [@koumparoulis2020mre]; new here: LLM decoder, joint audio-video rates, per-rate projectors and LoRA.",
   "sota": "[@cappellazzo2025mome] 2.9% against 3.6% at (16,5), same backbone [later]"
  },
  "M07": {
@@ -133,15 +133,15 @@
  },
  "M12": {
   "choice": [
-   "No spread; LRS2 text contradicts tables"
+   "No spread; Sec. III-B contradicts Tables I and II"
   ],
-  "field": "No spread reported",
-  "n": 195,
-  "matched": 153,
+  "field": "No spread reported (at least 153 of 195)",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
   "note": "LRS3 margins of one or two tenths without seeds.",
-  "sota": "[@haliassos2026usr2] three seeds [later]"
+  "sota": "[@haliassos2026usr2] three seeds, low-resource ablation [later]"
  },
  "M13": {
   "choice": [
