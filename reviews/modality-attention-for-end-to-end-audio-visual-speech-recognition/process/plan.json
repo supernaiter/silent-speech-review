@@ -1,0 +1,40 @@
+{
+ "target": "arxiv-1811.05250",
+ "first_public": "2018-11",
+ "window": "prior before 2018-05; [concurrent] 2018-05 to 2019-05; [later] after 2019-05",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Voiced broadcast-news speech with video, as in the LAS/WLAS lineage.",
+  "M02": "Character transcripts as the only training target (LAS/WLAS lineage).",
+  "M03": "Supervised training per SNR condition plus one multi-condition model; staged WLAS training for the baseline.",
+  "M04": "Voiced speech with lip video at use time, offline.",
+  "M05": "71-dimensional filterbanks and 64x80 RGB mouth crops at 25 fps.",
+  "M07": "Beam search (width 5) without an external language model.",
+  "M08": "Chinese and English characters (6,812 stated units).",
+  "M09": "No confirmation step (offline recognition).",
+  "M10": "No correction step (offline recognition).",
+  "M11": "Private broadcast-news transcripts; split and speaker overlap not stated.",
+  "M13": "No runtime or hardware figures; an asymptotic cost argument only."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR decoders of the shared lip-reading population (257 unique AVSR studies, target excluded), classified by the fusion design the full text names: feature concatenation, one decoder attention per modality, cross-modal attention, stream weights or reliability weighting, gating, and learned weights over the modalities. Boundary: mention counts until read; stream-weight hits classified on reading as fixed or dynamic; citations of the target do not count; same-mechanism designs outside AVSR are deciding priors.",
+   "metric": "Relative CER or WER change from adding the visual stream under acoustic noise; LRS3 0 dB babble WER for today's best."
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "The same AVSR population, classified by test protocol: additive noise at stated SNRs, babble, white or Gaussian noise, run-to-run variability or significance testing, and tests with degraded video. Boundary: mention counts; significance across speakers counts as variability; degraded-video hits counted as designs only on reading.",
+   "metric": "Protocol yardstick: noise types, degraded video, spread over seeds or speakers."
+  }
+ ]
+}
