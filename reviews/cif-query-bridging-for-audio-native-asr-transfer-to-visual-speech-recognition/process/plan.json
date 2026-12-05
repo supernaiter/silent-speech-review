@@ -1,0 +1,81 @@
+{
+ "target": "arxiv-2611.32697",
+ "first_public": "2026-11",
+ "window": "prior before 2026-05; [concurrent] 2026-05 to 2027-05",
+ "setting": "video-only sentence-level visual speech recognition with a pretrained language or speech-recognition decoder; like-for-like results on the CMLR official split (Mandarin, 61 h, 11 speakers)",
+ "slots": {
+  "M01": {
+   "class": "unchanged",
+   "note": "broadcast news video; no participant action at training time"
+  },
+  "M02": {
+   "class": "unchanged",
+   "note": "transcripts; auxiliary CTC in Stage 3; no audio used in training"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "frozen-encoder-parameter-efficient-training-vsr",
+     "reuse": "components/M03/frozen-encoder-parameter-efficient-training-vsr.json",
+     "inclusion_rule": "published rule, dated against 2026-11, plus reuse of pretrained speech-recognition weights for video-only recognition",
+     "metric": "CMLR CER"
+    }
+   ]
+  },
+  "M04": {
+   "class": "unchanged",
+   "note": "voiced speech; video only at test"
+  },
+  "M05": {
+   "class": "unchanged",
+   "note": "grayscale 88x88 mouth crops"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "generative-text-decoder-vsr",
+     "reuse": "components/M06/generative-text-decoder-vsr.json",
+     "inclusion_rule": "published rule, dated against 2026-11; the studies naming a pretrained LLM or ASR decoder are classified by the named visual-to-decoder interface",
+     "metric": "CMLR CER"
+    }
+   ]
+  },
+  "M07": {
+   "class": "unchanged",
+   "note": "beam 8 without external language model; the decoder's own prior"
+  },
+  "M08": {
+   "class": "unchanged",
+   "note": "Mandarin characters"
+  },
+  "M09": {
+   "class": "unchanged",
+   "note": "offline"
+  },
+  "M10": {
+   "class": "unchanged",
+   "note": "offline"
+  },
+  "M11": {
+   "class": "unchanged",
+   "note": "official CMLR transcripts, M2MeT-style normalization"
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "mandarin-lipreading-speaker-split-and-variability",
+     "reuse": "components/M12/mandarin-lipreading-speaker-split-and-variability.json",
+     "inclusion_rule": "published rule, dated against 2026-11, narrowed to CMLR studies",
+     "metric": "unseen-speaker CER, run spread"
+    }
+   ]
+  },
+  "M13": {
+   "class": "incidental",
+   "note": "bridge called lightweight; no parameter, compute or latency figure"
+  }
+ }
+}
