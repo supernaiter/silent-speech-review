@@ -1,0 +1,48 @@
+{
+ "target": "arxiv-2611.29457",
+ "first_public": "2026-11",
+ "window": "prior before 2026-05; [concurrent] 2026-05 to 2027-05",
+ "changed": [
+  "M06",
+  "M07"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued attempted sentence speech (Willett 2023 / Card 2024 benchmark data)",
+  "M02": "phoneme CTC auxiliary losses and sentence cross-entropy, as in the BIT lineage",
+  "M03": "joint T12+T15 model with participant-specific input projections, initialized from released BIT encoders; reported in the table only",
+  "M04": "attempted speech",
+  "M05": "Utah arrays, benchmark recordings",
+  "M08": "sentence text",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "benchmark sentence labels; hidden holdout labels",
+  "M13": "offline; memory and decoding time measured on one GPU"
+ },
+ "setting": "one population for all topics: text decoders from the Brain-to-Text benchmark recordings (T12 '24, T15 '25)",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "brain-to-text-benchmark-decoder",
+   "design_compared": "cascade (n-gram/WFST, LLM rescoring or merging) vs single end-to-end LM decoder vs jointly trained specialists with arbiter",
+   "metric": "corpus WER on hidden holdouts",
+   "better": "lower"
+  },
+  {
+   "slot": "M07",
+   "topic": "brain-to-text-benchmark-use-time-language-model",
+   "design_compared": "external n-gram/WFST LM, external LLM rescoring or merging, or none",
+   "metric": "corpus WER on hidden holdouts",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "brain-to-text-benchmark-seed-spread",
+   "design_compared": "seed spread reported vs one value per condition",
+   "metric": "WER with spread",
+   "better": "lower"
+  }
+ ]
+}
