@@ -1,0 +1,61 @@
+{
+ "target": "arxiv-2612.06184",
+ "first_public": "2026-12",
+ "window": "prior before 2026-06; [concurrent] 2026-06 to 2027-06; [later] after",
+ "setting": "Scalp-EEG imagined, covert or inner-speech classifiers and corpora with a decoder (population of the published M06 imagined-speech-eeg-word-classification table), one setting for M04, M05, M06 and M12.",
+ "changed": [
+  "M04",
+  "M12"
+ ],
+ "incidental": [
+  "M05",
+  "M06"
+ ],
+ "unchanged": {
+  "M01": "Cued production; no training phase for the participant.",
+  "M02": "Word labels only.",
+  "M03": "Per-participant training on seven sessions; optional unsupervised per-session recentring or Euclidean alignment.",
+  "M07": "None; closed set of fifteen words.",
+  "M08": "One of fifteen word labels.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Cue-defined labels; audio documents articulation.",
+  "M13": "Offline; 64-channel gel cap, about 1.5 h per session."
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "imagined-speech-eeg-sessions-and-paired-overt-condition",
+   "inclusion_rule": "Scalp-EEG imagined-speech classifiers and corpora with a decoder; design compared: paired overt condition on the same items, and one participant recorded over several sessions or days. Pattern counts are upper bounds.",
+   "pattern": "ledger pattern of the M06 imagined-speech-eeg-word-classification table",
+   "design_regex": "overt-condition terms; held-out-session or multi-day terms",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M05",
+   "topic": "imagined-speech-eeg-emg-derivation",
+   "inclusion_rule": "Same population; design compared: a dedicated EMG derivation recorded with the EEG during the speech conditions versus EEG alone.",
+   "pattern": "same as M04",
+   "design_regex": "EMG or electromyography term",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-word-classification",
+   "reuse": "components/M06/imagined-speech-eeg-word-classification.json",
+   "inclusion_rule": "Published rule kept; design terms counted at target time: Riemannian tangent space, EEGNet, ShallowConvNet or DeepConvNet, xDAWN, foundation or pretrained models.",
+   "metric": "accuracy (%) on held-out data",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-neural-test-partition-and-artifact-controls",
+   "reuse": "components/M12/imagined-speech-neural-test-partition-and-artifact-controls.json",
+   "inclusion_rule": "Scalp-EEG population at target time; design compared: random or k-fold trial split versus held-out session or subject, nested selection, permutation null or detectability bound.",
+   "metric": "balanced accuracy (%) against chance",
+   "better": "higher"
+  }
+ ]
+}
