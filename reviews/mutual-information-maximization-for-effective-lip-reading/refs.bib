@@ -1,4 +1,4 @@
-% Entry order = reference numbers [1]-[15] in mutual-information-maximization-for-effective-lip-reading.md. UTF-8.
+% Entry order = reference numbers [1]-[20] in mutual-information-maximization-for-effective-lip-reading.md. UTF-8.
 
 @inproceedings{zhao2020mutual,
   author = {Zhao, Xing and Yang, Shuang and Shan, Shiguang and Chen, Xilin},
@@ -20,7 +20,7 @@
   doi = {10.48550/arXiv.1808.06670},
   eprint = {1808.06670},
   archivePrefix = {arXiv},
-  note = {Prior, named by citation (the target's ref. [9]); Deep InfoMax, the source of the Jensen-Shannon MI estimator; unsupervised MI between input and encoder output.}
+  note = {Prior, named by citation (the target's ref. [9]); Deep InfoMax: local objective maximizing MI between a representation and every feature-map patch, Jensen-Shannon estimator after f-GAN.}
 }
 
 @inproceedings{thangthai2017dnn,
@@ -28,6 +28,7 @@
   title = {{Improving Computer Lipreading via DNN Sequence Discriminative Training Techniques}},
   booktitle = {Interspeech},
   year = {2017},
+  pages = {3657-3661},
   doi = {10.21437/Interspeech.2017-106},
   note = {Prior; visual DNN lip reader trained with the MMI sequence criterion (mutual information between observations and word sequences); not cited by the target.}
 }
@@ -77,7 +78,7 @@
   doi = {10.21437/Interspeech.2017-85},
   eprint = {1703.04105},
   archivePrefix = {arXiv},
-  note = {Prior; ResNet and Bi-LSTM trained with the word label at every time step, 83.0% on LRW; cited by the target as [20].}
+  note = {Prior; ResNet-34 and Bi-LSTM on 112x112 crops, word label at every time step, 83.0% on LRW; cited by the target as [20].}
 }
 
 @inproceedings{scanlon2004mutual,
@@ -90,11 +91,25 @@
   note = {Prior; visual features selected by their mutual information with the speech classes, HMM recognizer; not cited by the target.}
 }
 
+@inproceedings{chung2017lip,
+  author = {Chung, Joon Son and Senior, Andrew and Vinyals, Oriol and Zisserman, Andrew},
+  title = {{Lip Reading Sentences in the Wild}},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2017},
+  pages = {3444-3453},
+  doi = {10.1109/CVPR.2017.367},
+  eprint = {1611.05358},
+  archivePrefix = {arXiv},
+  note = {Prior; attention vectors select the relevant period of the visual sequence, evaluated on LRW; cited by the target as [5].}
+}
+
 @article{park2025swinlip,
   author = {Park, Young-Hu and Park, Rae-Hong and Park, Hyung-Min},
   title = {{SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer}},
   journal = {Neurocomputing},
   year = {2025},
+  volume = {639},
+  pages = {130289},
   doi = {10.1016/j.neucom.2025.130289},
   eprint = {2505.04394},
   archivePrefix = {arXiv},
@@ -109,7 +124,7 @@
   doi = {10.48550/arXiv.1905.02540},
   eprint = {1905.02540},
   archivePrefix = {arXiv},
-  note = {Prior; two-stream I3D with optical flow and ImageNet and Kinetics pre-training, 84.07% on LRW; not in the target tables.}
+  note = {Prior; two-stream I3D with optical flow and ImageNet and Kinetics pre-training, 84.07% on LRW; outside the target's no-pre-training comparison condition.}
 }
 
 @inproceedings{yang2019lrw1000,
@@ -145,7 +160,7 @@
   doi = {10.1109/FG47880.2020.00134},
   eprint = {2003.03206},
   archivePrefix = {arXiv},
-  note = {Same group; face crop with Cutout 85.02% on LRW and 45.24% on LRW-1000.}
+  note = {Same group; mouth crop 88x88 83.30% on LRW and 38.64% on LRW-1000 (face with Cutout 85.02% and 45.24%).}
 }
 
 @inproceedings{xiao2020deformation,
@@ -160,13 +175,59 @@
   note = {Same group; deformation-flow two-stream model, 84.13% on LRW and 41.93% on LRW-1000.}
 }
 
+@inproceedings{luo2020pcpg,
+  author = {Luo, Mingshuang and Yang, Shuang and Shan, Shiguang and Chen, Xilin},
+  title = {{Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading}},
+  booktitle = {2020 15th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2020)},
+  year = {2020},
+  eprint = {2003.03983},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2003.03983},
+  note = {Same group; 83.5% on LRW and 38.7% on LRW-1000.}
+}
+
 @inproceedings{petridis2018endtoend,
   author = {Petridis, Stavros and Stafylakis, Themos and Ma, Pingchuan and Cai, Feipeng and Tzimiropoulos, Georgios and Pantic, Maja},
   title = {{End-to-End Audiovisual Speech Recognition}},
   booktitle = {Proc. IEEE ICASSP 2018},
   year = {2018},
+  pages = {6548-6552},
   doi = {10.1109/ICASSP.2018.8461326},
   eprint = {1802.06424},
   archivePrefix = {arXiv},
   note = {Prior; visual-only 82.0% on LRW; the target's base architecture [16].}
+}
+
+@misc{xiao2018fpa,
+  author = {Xiao, Jingyun},
+  title = {{3D Feature Pyramid Attention Module for Robust Visual Speech Recognition}},
+  howpublished = {arXiv preprint},
+  year = {2018},
+  doi = {10.48550/arXiv.1810.06178},
+  eprint = {1810.06178},
+  archivePrefix = {arXiv},
+  note = {Prior, same institute; soft attention mask on front-end features, LRW.}
+}
+
+@inproceedings{nowozin2016fgan,
+  author = {Nowozin, Sebastian and Cseke, Botond and Tomioka, Ryota},
+  title = {{f-GAN: Training Generative Neural Samplers using Variational Divergence Minimization}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2016},
+  pages = {271-279},
+  doi = {10.48550/arXiv.1606.00709},
+  eprint = {1606.00709},
+  archivePrefix = {arXiv},
+  note = {Prior, named by citation (the target's ref. [14]); source of the Jensen-Shannon divergence estimator form.}
+}
+
+@misc{zhu2018talking,
+  author = {Zhu, Hao and Zheng, Aihua and Huang, Huaibo and He, Ran},
+  title = {{High-Resolution Talking Face Generation via Mutual Information Approximation}},
+  howpublished = {arXiv preprint},
+  year = {2018},
+  doi = {10.48550/arXiv.1812.06589},
+  eprint = {1812.06589},
+  archivePrefix = {arXiv},
+  note = {Prior, named by citation (the target's ref. [27]); maximizes MI between word and face or audio distributions in talking-face generation.}
 }
