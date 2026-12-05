@@ -1620,6 +1620,13 @@
    "role": "sota",
    "loc": "Results, Figure 3",
    "quote": "For an initial feasibility test using a limited 50-word vocabulary, we achieved word error rates (WERs) of 24% (95% CI: [18.5%, 28.0%]), 14% ([9.9%, 20.2%]), and 33% ([21.8%, 41.1%]) for T12, T15, and T16, respectively ( Figure 3D , light blue)."
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "role": "prior",
+   "loc": "Results, Closed-loop synthesis",
+   "quote": "In this study with one participant (20 years old, female), we recorded intracranial neural activity during speech processes using stereotactic electroencephalography (sEEG) electrodes.",
+   "used_by": "feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech"
   }
  ],
  "known_item_recall": {
@@ -1711,6 +1718,7 @@
   "timing": "later"
  },
  "used_by": [
+  "feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech",
   "imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features",
   "word-pair-classification-during-imagined-speech-using-direct-brain-recordings"
  ],
@@ -1757,5 +1765,501 @@
     "pids": []
    }
   ]
- }
+ },
+ "inclusion_rule_feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech": "Human intracranial (ECoG, sEEG, intracortical) decoders of imagined, covert or inner speech, from the same setting as M03 and M04; design compared: test partition (within-participant cross-validation over trials of one recording; held-out session or day; held-out participant; online closed-loop test) and the chance reference. Boundary: attempted speech by paralysed users, overt-only decoders, reviews and theses excluded; versions once; prior = first public before 2023-08.",
+ "at_target_time_feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech": {
+  "cutoff": "prior = first public before 2023-08 (target bioRxiv preprint 2024-02); [concurrent] 2023-08 to 2024-08",
+  "population_unique": 9,
+  "population": [
+   {
+    "pid": "pmc-3772685-vowelcons",
+    "design": "within_participant_cv",
+    "note": "ECoG, Pei 2011 (versions: doi-10.1088-1741-2560-8-4-046028)"
+   },
+   {
+    "pid": "doi-10.1088-1741-2560-8-3-036004",
+    "design": "online_closed_loop",
+    "note": "ECoG, covert phoneme cursor control, Leuthardt 2011 (versions: pmc-3701859-ecognetwork, author manuscript)"
+   },
+   {
+    "pid": "doi-10.3389-fneng.2014.00014",
+    "design": "overt_trained_model_tested_on_covert_trials_same_session",
+    "note": "ECoG, overt-trained model applied to covert reading of the same session, rest control, Martin 2014"
+   },
+   {
+    "pid": "pmc-3945950-covertvowel",
+    "design": "within_participant_cv",
+    "note": "ECoG covert vowels, Ikeda 2014 (versions: doi-10.3389-fnhum.2014.00125)"
+   },
+   {
+    "pid": "doi-10.1038-srep25803",
+    "design": "within_participant_cv",
+    "note": "ECoG imagined word pairs, leave-one-out, Martin 2016"
+   },
+   {
+    "pid": "doi-10.1038-s42003-021-02578-0",
+    "design": "online_closed_loop",
+    "note": "sEEG real-time imagined synthesis, one participant, Angrick 2021"
+   },
+   {
+    "pid": "doi-10.1038-s41467-021-27725-3",
+    "design": "within_participant_cv",
+    "note": "ECoG, rotating 10-fold, Proix (bioRxiv 2021-01)"
+   },
+   {
+    "pid": "doi-10.1101-2022.08.04.502829",
+    "design": "within_participant_cv",
+    "note": "sEEG, overt/mouthed/imagined, cross-mode tests, Soroush 2022"
+   },
+   {
+    "pid": "doi-10.1038-s41562-024-01867-y",
+    "design": "online_closed_loop",
+    "note": "intracortical SMG internal speech, offline leave-one-out and online; first public as a medRxiv preprint 2022-11"
+   }
+  ],
+  "design_counts": [
+   {
+    "design": "within_participant_cv",
+    "n": 5,
+    "tier": "pattern match",
+    "pids": [
+     "pmc-3772685-vowelcons",
+     "pmc-3945950-covertvowel",
+     "doi-10.1038-srep25803",
+     "doi-10.1038-s41467-021-27725-3",
+     "doi-10.1101-2022.08.04.502829"
+    ]
+   },
+   {
+    "design": "overt_trained_model_tested_on_covert_trials_same_session",
+    "n": 1,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.3389-fneng.2014.00014"
+    ],
+    "note": "published category of this table; the target Overt-to-Covert test has this design"
+   },
+   {
+    "design": "online_closed_loop",
+    "n": 3,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1088-1741-2560-8-3-036004",
+     "doi-10.1038-s42003-021-02578-0",
+     "doi-10.1038-s41562-024-01867-y"
+    ]
+   },
+   {
+    "design": "held_out_session_or_day_offline",
+    "n": 0,
+    "tier": "pattern match",
+    "pids": []
+   },
+   {
+    "design": "held_out_participant",
+    "n": 0,
+    "tier": "pattern match",
+    "pids": []
+   }
+  ],
+  "excluded": [
+   {
+    "pid": "arxiv-1705.07771",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "arxiv-2002.03851",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "arxiv-2009.02816",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "arxiv-2010.03360",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "arxiv-2112.02690",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "arxiv-2204-07362-langspec",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "biorxiv-2021.04.19.440473",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "biorxiv-2022.05.24.492109",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1007-s10916-018-1137-9",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1007-s11571-019-09558-5",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1007-s11948-020-00218-0",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1007-s13311-018-00692-2",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1007-s13311-022-01190-2",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1007-s13534-020-00152-x",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1016-j.isci.2018.09.016",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1016-j.jphysparis.2017.07.002",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1016-j.neubiorev.2022.104783",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1016-j.specom.2009.08.002",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1093-cercor-bhac034",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1093-jmp-jhac011",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1101-2021.01.26.428315",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1101-2022.03.22.485286",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1101-2022.05.30.494046",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1101-2022.06.07.495084",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1101-2022.11.13.516334",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1101-2023.06.22.546174-megcov",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1109-access.2020.3028831",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1109-taslp.2017.2752365",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1109-tnsre.2022.3207624",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1155-2016-2618265",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1371-journal.pone.0166872",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.1586-erd.10.34",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.21203-rs.3.rs-1196637-v1",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.21203-rs.3.rs-2287259-v1",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.25777-he41-jj63",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.31258-jamt.2.2.74-84",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2015.00097",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2020.00290",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2022.867281",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2022.898300",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnhum.2023.1163578",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2016.00175",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2016.00429",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2018.00422",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2019.00060",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2020.00290",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-fnins.2021.642251",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3389-frsip.2022.760643",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.3390-s22186975",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.5075-epfl-thesis-7740",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "doi-10.7507-1001-5515.202107018",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "hal-3769268-intimag",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "oa-W2778189107",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "oa-W2975100131",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "oa-W3088488915",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "oa-W7132988407",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "osf-jfuws",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-3945950-covertvowl",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-4097188-mugler",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-4424044-cogmotor",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-4464168-brain2text",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-4912924-alpha-ecog-scale",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-5031534-nsr",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-5580037-neuralact",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-5895763-hybridvsmc",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-6433278-hdecog",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-6805153-meg-inner-counting",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-6954053-dorsalmcx",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-7283463-eegbcirev",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-7824107-bci50y",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-8844234-thinkingout",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-9268757-eeg-cnn-imagined",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "pmc-9530138-straingauges",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "rs-31374711-coverteegltj",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   },
+   {
+    "pid": "rs-36086641-langspec",
+    "decision": "exclude",
+    "reason": "scalp EEG, MEG, fNIRS or EMG (intracranial term only mentioned), overt or attempted speech only, review, thesis, dataset, or no imagined-speech decoder"
+   }
+  ],
+  "screened_candidates": 75,
+  "included_from_screen": 8,
+  "added_from_published_tables": [
+   "doi-10.1038-s41562-024-01867-y (Wandelt et al., medRxiv 2022-11)"
+  ],
+  "merged": [
+   "pmc-3701859-ecognetwork is the author manuscript of doi-10.1088-1741-2560-8-3-036004 (Leuthardt et al. 2011)"
+  ]
+ },
+ "usual_approach_feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech": {
+  "design": "within-participant cross-validation over covert trials of the same recording",
+  "n": 5,
+  "tier": "pattern match",
+  "population_unique": 9
+ },
+ "state_of_the_art_feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech": {
+  "pid": "doi-10.1016-j.cell.2025.06.015",
+  "year": 2025,
+  "metric": "real-time closed-loop inner-speech sentence decoding, evaluation sentences absent from the training blocks of the same sessions, intracortical arrays, participants with paralysis, n-gram language model, 3 participants, 50-word vocabulary",
+  "value": "14-33% WER (50 words)",
+  "timing": "later"
+ },
+ "prior_online_design_feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech": "doi-10.1038-s41562-024-01867-y: online internal-speech classification of 8 items, stated 12.5% chance; prior by the medRxiv preprint (2022-11, one participant); two-participant figures are from the [concurrent] 2024 journal version"
 }
