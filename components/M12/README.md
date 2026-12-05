@@ -447,6 +447,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The same Mandarin lip-reading decoder population, classified from the full text (reference list removed) by whether an unseen-speaker (speaker-independent) evaluation is named and whether run-to-run variability (standard deviation, confidence interval, repeated runs, significance test) is reported. Boundary: mention counts (pattern match, upper bound); versions once. Population: Mandarin lip-reading decoders: text-output lip-reading, VSR or AVSR systems that take lip or face video at test and report a result on a Mandarin corpus (LRW-1000, CMLR, CAS-VSR, CN-CVS, CNVSRC, MAVD, own corpora). Excluded: perception, neuroimaging and education studies, surveys, dataset or challenge description papers that report no decoder (dataset papers with baseline decoders such as LRW-1000 are included), enhancement, separation, synthesis and talking-face generation, cued speech, keyword spotting, non-visual modalities, non-Mandarin decoders. Versions merged by title (titles filled from manifests). Dated by first public version against 2019-08 (window 2019-02 to 2020-02 = concurrent).
 - Used in: [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../../reviews/a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/), [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../../reviews/cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/)
 
+## multilingual-lipreading-run-spread-and-baselines
+
+- Table: [`multilingual-lipreading-run-spread-and-baselines.csv`](multilingual-lipreading-run-spread-and-baselines.csv) (6960 slot-filled, 9 pattern match, usual design in 5, 1 read in full)
+- Inclusion rule: Video-input lip-reading decoders with text output whose own experiments use two or more languages or transfer across languages: the 7 prior studies of this review's M03 population, the two [concurrent] mTEDx studies read, and the target (excluded from counts). Each is classified from its full text by the uncertainty it reports: run-to-run spread (mean and standard deviation over runs or seeds) or a confidence interval on the test WER. Boundary: a spread across test subsets is not counted; versions counted once.
+- Used in: [Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge](../../reviews/lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Synchronous Bidirectional Learning for Multilingual Lip Reading |  |  |
+| Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | 2022 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning |  |  |
+| Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper |  |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish |  |  |
+| Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation |  |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish | 2022 |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | 2022 |  |
+
 ## neural-speech-channel-selection-validation
 
 - Table: [`neural-speech-channel-selection-validation.csv`](neural-speech-channel-selection-validation.csv) (6960 slot-filled, 37 pattern match, usual design in 5, 7 read in full)

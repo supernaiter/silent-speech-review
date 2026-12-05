@@ -17701,6 +17701,43 @@
    "role": "sota",
    "loc": "Sec. 3.4",
    "quote": "ings from a single English speaker during silent and vocalized"
+  },
+  {
+   "pid": "doi-10.1038-s42256-022-00550-z",
+   "role": "prior",
+   "loc": "Table S13",
+   "quote": "Ours\nLRW+LRS2+LRS3\nMTit\n864\n58.7±0.3\n58.2"
+  },
+  {
+   "pid": "doi-10.1038-s42256-022-00550-z",
+   "role": "prior",
+   "loc": "Suppl. S5",
+   "quote": "We train six monolingual transformer-based language model"
+  },
+  {
+   "pid": "doi-10.1109-tnnls.2022.3191677",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we train the cascaded lip reading (video-to-text) system by ﬁne-tuning the generated audios on a pre-trained speech recognition system"
+  },
+  {
+   "pid": "arxiv-2005.03846",
+   "role": "prior",
+   "loc": "Fig. 1",
+   "quote": "Common phonemes shared  among English and Chinese"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "role": "target",
+   "loc": "Table 14",
+   "quote": "Proposed Method 294h 47h (+3448h) 59.74%"
+  },
+  {
+   "pid": "arxiv-2401.09802",
+   "role": "sota",
+   "loc": "Table 7",
+   "quote": "Proposed Method 5,512 152 ✓ 49.7",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -17808,6 +17845,122 @@
   "known_item_recall": 1.0
  },
  "used_by": [
-  "a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages"
- ]
+  "a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages",
+  "lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua"
+ ],
+ "inclusion_rule_lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua": "Published setting (decoders whose own experiments decode two or more languages or transfer a decoder across languages), dated against 2023-08 and narrowed to video-input lip-reading decoders with text output. Excluded from the published include set for this review: video-to-speech synthesis (Hush-Hush), visual language identification (Afouras 2020), cued-speech hand-shape recognition, lip passwords, audio-visual recognition needing audio at test (Cantonese in-car commands), non-video decoders (EMG, ultrasound, MEG), and the LLEER project description (no decoder run). Versions counted once.",
+ "dated_population_lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua": {
+  "cutoffs": "prior before 2023-02, [concurrent] 2023-02 to 2024-02; month from arXiv id or venue",
+  "prior": [
+   "arxiv-2005.03846",
+   "arxiv-2110.06507",
+   "arxiv-2112.04748",
+   "arxiv-2201.02184",
+   "arxiv-2202.13084",
+   "arxiv-2202.13403",
+   "ib22-vsr-sat"
+  ],
+  "prior_unique": 7,
+  "designs_prior": {
+   "pretraining_in_another_or_several_languages_then_transfer": {
+    "n": 4,
+    "pids": [
+     "arxiv-2112.04748",
+     "arxiv-2202.13084",
+     "arxiv-2202.13403",
+     "ib22-vsr-sat"
+    ]
+   },
+   "joint_bilingual_training": {
+    "n": 2,
+    "pids": [
+     "arxiv-2005.03846",
+     "arxiv-2110.06507"
+    ]
+   },
+   "multilingual_self_supervised_pretraining_english_test": {
+    "n": 1,
+    "pids": [
+     "arxiv-2201.02184"
+    ]
+   },
+   "target_language_audio_text_trains_the_recogniser": {
+    "n": 1,
+    "pids": [
+     "arxiv-2112.04748"
+    ]
+   },
+   "target_language_text_language_model_at_decoding": {
+    "n": 1,
+    "pids": [
+     "arxiv-2202.13084"
+    ]
+   },
+   "shared_phoneme_units_across_languages": {
+    "n": 1,
+    "pids": [
+     "arxiv-2005.03846"
+    ]
+   },
+   "mtedx_results": {
+    "n": 1,
+    "pids": [
+     "arxiv-2202.13084"
+    ]
+   }
+  },
+  "versions_merged": {
+   "arxiv-2112.04748": [
+    "doi-10.1109-tnnls.2022.3191677"
+   ],
+   "arxiv-2202.13084": [
+    "doi-10.1038-s42256-022-00550-z",
+    "doi-10.21203-rs.3.rs-1386805-v1"
+   ],
+   "arxiv-2202.13403": [
+    "lrec22-glips"
+   ],
+   "ib22-vsr-sat": [
+    "arxiv-2311.12480"
+   ]
+  },
+  "added_for_this_review": {
+   "ib22-vsr-sat": "Spanish VSR fine-tuned from an English-pretrained model (Sec. 6.4); the published table keeps it excluded as a mention"
+  },
+  "concurrent": {
+   "n": 8,
+   "pids": [
+    "arxiv-2303.05309",
+    "arxiv-2303.09455",
+    "mdpi-app13116521_sa",
+    "arxiv-2309.08535",
+    "arxiv-2310.04858",
+    "arxiv-2401.09802",
+    "arxiv-2402.13004",
+    "arxiv-2402.15151"
+   ],
+   "note": "video lip-reading decoders with two or more languages in the published include set, not classified by design; MuAViC, Hong 2023 and AV2AV excluded (audio at test or speech output)"
+  }
+ },
+ "usual_approach_lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua": {
+  "design": "pretraining in another language or on multilingual data, then transfer to the target language",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 7,
+  "pids": [
+   "arxiv-2202.13084",
+   "arxiv-2112.04748",
+   "arxiv-2202.13403",
+   "ib22-vsr-sat"
+  ],
+  "note": "prior video lip-reading decoders with two or more languages (before 2023-02): transfer 4, joint bilingual training 2, multilingual self-supervised pretraining with English test 1; target-language audio-text recogniser 1 (LipSound2); target-language text language model at decoding 1 (Ma et al.); mTEDx results 1 (Ma et al.); [concurrent] 8"
+ },
+ "state_of_the_art_lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua": {
+  "pid": "arxiv-2401.09802",
+  "year": 2024,
+  "metric": "mTEDx-IT VSR WER, one model for five languages, 5,512 h multilingual audio-visual pretraining, fine-tuned on 4,545 h of multilingual video-text incl. 152 h Italian with automatic labels",
+  "value": 49.7,
+  "unit": "% WER",
+  "timing": "concurrent"
+ }
 }

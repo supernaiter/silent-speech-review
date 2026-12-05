@@ -958,6 +958,31 @@
    "loc": "Table 1",
    "quote": "86.1",
    "by": "distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading"
+  },
+  {
+   "pid": "arxiv-2204.01725",
+   "role": "prior",
+   "loc": "Fig. 1 caption",
+   "quote": "During training, audio information is saved into the proposed memory and the learned knowledge is utilized at the inference"
+  },
+  {
+   "pid": "cvf-kim21-mabm",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "it can obtain both audio and visual contexts during inference even when the uni-modal input is provided only"
+  },
+  {
+   "pid": "doi-10.1109-tnnls.2022.3191677",
+   "role": "prior",
+   "loc": "Sec. IV",
+   "quote": "on 960h LibriSpeech and 1000h AISHELL-2 corpora"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "Proposed Method IT MT IT + VCIT + A VIT 3,448 152 - 51.79 29.83",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -1014,6 +1039,7 @@
   "akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model",
   "distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading",
   "jointly-learning-visual-and-auditory-speech-representations-from-raw-data",
+  "lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua",
   "lira-learning-visual-speech-representations-from-audio-through-self-supervision",
   "multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video"
  ],
@@ -1404,5 +1430,82 @@
   "value": 93.2,
   "unit": "%",
   "timing": "later"
+ },
+ "inclusion_rule_lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua": "Published rule kept (lip-reading and video-to-speech studies that take only lip or face video at test and use paired audio or a speech model in training to enrich the visual model). For this review dated against 2023-08, starting from the table's earlier in-scope list (prior before 2022-06) and extending it to 2023-02. Excluded: SimulLR (distillation only in related work, as in that list), self-distillation between video models, AVSR needing audio at test, video-to-speech without transfer; AV-HuBERT is excluded because its audio-visual cluster targets are self-supervised pretraining, counted in the M03 topic; target versions excluded. Added: Ma et al. 2022 (prediction of pretrained ASR features, which the target re-implements as distillation) and LiRA (audio-feature regression, outside the ledger pattern). Each study is counted under one design.",
+ "dated_pattern_counts_lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua": {
+  "cutoffs": "prior before 2023-02, [concurrent] 2023-02 to 2024-02, [later] after 2024-02; month from the arXiv id or venue",
+  "prior_unique": 12,
+  "designs_prior_exclusive": {
+   "distillation_from_audio_or_asr_model": {
+    "n": 7,
+    "pids": [
+     "arxiv-1911.11502",
+     "arxiv-1911.12747",
+     "arxiv-2108.03543",
+     "cvf-ren21-master-kd",
+     "arxiv-2202.09081-vcvts",
+     "arxiv-2207.05692",
+     "arxiv-2202.13084"
+    ]
+   },
+   "audio_memory_recall": {
+    "n": 2,
+    "pids": [
+     "arxiv-2204.01265",
+     "arxiv-2204.01725"
+    ],
+    "note": "both same group; both also mention distillation"
+   },
+   "audio_feature_regression_or_latent_prediction": {
+    "n": 3,
+    "pids": [
+     "isca-ma21c-lira",
+     "arxiv-2112.04748",
+     "arxiv-2212.02782"
+    ]
+   }
+  },
+  "excluded": {
+   "arxiv-2108.13630": "distillation only in related work",
+   "arxiv-2201.02184": "self-supervised audio-visual cluster targets (M03 topic)"
+  },
+  "concurrent_pattern_match": {
+   "population": 8,
+   "memory_recall": 3,
+   "memory_recall_pids": [
+    "acl-2023-848-univpm",
+    "arxiv-2305.04542",
+    "arxiv-2308.07593"
+   ]
+  },
+  "same_group_memory_cited_by_target_not_in_ledger": [
+   "CroMM-VSR (IEEE TMM 2021, target ref. [19])",
+   "visual voice memory (IEEE/ACM TASLP 2021, target ref. [35])"
+  ],
+  "same_group_memory_concurrent": [
+   "arxiv-2308.07593 (AKVSR, target ref. [52])",
+   "arxiv-2305.04542 (multi-temporal lip-audio memory, target ref. [51])"
+  ]
+ },
+ "usual_approach_lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua": {
+  "design": "distillation from an audio or ASR model",
+  "n": 7,
+  "tier": "pattern match",
+  "population_unique": 12,
+  "pids": [
+   "arxiv-1911.11502",
+   "arxiv-1911.12747",
+   "cvf-ren21-master-kd",
+   "arxiv-2202.13084"
+  ],
+  "note": "prior studies before 2023-02, one design each: distillation 7, audio memory recall 2 (MABM, MVM; same group), audio-feature regression or latent prediction 3"
+ },
+ "state_of_the_art_lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua": {
+  "pid": "arxiv-2309.08535",
+  "year": 2024,
+  "metric": "mTEDx-IT VSR WER without external LM: 152 h Italian video (46 h human-labelled, rest Whisper-labelled VoxCeleb2 and AVSpeech), 3,448 h pretrained model; 60.40% with the 46 h human labels only",
+  "value": 51.79,
+  "unit": "% WER",
+  "timing": "concurrent"
  }
 }

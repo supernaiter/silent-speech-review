@@ -1,0 +1,514 @@
+{
+ "topic": "multilingual-lipreading-run-spread-and-baselines",
+ "slot": "M12",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "title=(Synchronous Bidirectional Learning for Multilingual Lip Reading|Perception Point: Identifying Critical Learning Periods|LipSound2: Self-Supervised Pre-Training|Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction|Visual Speech Recognition for Multiple Languages in the Wild|A Multimodal German Dataset for Automatic Lip Reading|Lip Reading for Low-resource Languages by Learning|Visual Speech Recognition for Languages with Limited Labeled Data|Efficient Training for Multilingual Visual Speech Recognition)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Video-input lip-reading decoders with text output whose own experiments use two or more languages or transfer across languages: the 7 prior studies of this review's M03 population, the two [concurrent] mTEDx studies read, and the target (excluded from counts). Each is classified from its full text by the uncertainty it reports: run-to-run spread (mean and standard deviation over runs or seeds) or a confidence interval on the test WER. Boundary: a spread across test subsets is not counted; versions counted once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8381,
+  "slot_filled_unique": 6960,
+  "string_match_folders": 16,
+  "string_match_unique": 9,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M12",
+  "design_slot_fill": 0.932,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "metric_value=2",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s42256-022-00550-z",
+     "doi-10.1109-tnnls.2022.3191677",
+     "lrec22-glips",
+     "arxiv-2005.03846"
+    ]
+   },
+   {
+    "design": "metric_value=0.5",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2005.03846",
+     "arxiv-2110.06507",
+     "arxiv-2202.13084",
+     "arxiv-2308.09311"
+    ]
+   },
+   {
+    "design": "metric_value=10",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2110.06507",
+     "arxiv-2202.13084",
+     "arxiv-2308.09311",
+     "arxiv-2401.09802"
+    ]
+   },
+   {
+    "design": "evaluation_mode=offline",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1109-iccv51070.2023.01409",
+     "arxiv-2201.02184",
+     "doi-10.1038-s42256-022-00550-z",
+     "doi-10.1109-tnnls.2022.3191677"
+    ]
+   },
+   {
+    "design": "metric_value=3",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "cvf-kim23-lowresource-lipread",
+     "doi-10.1038-s42256-022-00550-z",
+     "doi-10.1109-tnnls.2022.3191677",
+     "arxiv-2401.09802"
+    ]
+   },
+   {
+    "design": "metric_value=5",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2110.06507",
+     "arxiv-2308.09311",
+     "arxiv-2401.09802"
+    ]
+   },
+   {
+    "design": "metric_value=0.3",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2112.04748",
+     "arxiv-2202.13084",
+     "arxiv-2308.09311"
+    ]
+   },
+   {
+    "design": "metric_value=1000",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2112.04748",
+     "arxiv-2202.13403",
+     "arxiv-2401.09802"
+    ]
+   },
+   {
+    "design": "EvaluationRun.execution_stage=executed",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "cvf-kim23-lowresource-lipread",
+     "arxiv-2201.02184",
+     "lrec22-glips"
+    ]
+   },
+   {
+    "design": "metric_value=1459",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2202.13084",
+     "arxiv-2309.08535",
+     "arxiv-2401.09802"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "unseen_speaker",
+    "n": 6,
+    "tier": "pattern match",
+    "pids": [
+     "cvf-kim23-lowresource-lipread",
+     "arxiv-2201.02184",
+     "doi-10.21203-rs.3.rs-1386805-v1",
+     "arxiv-2112.04748",
+     "arxiv-2202.13403"
+    ]
+   },
+   {
+    "design": "run_spread",
+    "n": 2,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2201.02184",
+     "arxiv-2202.13084"
+    ]
+   }
+  ],
+  "metric_pattern": "WER|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "t6 ft gd",
+   "value": 0.15,
+   "unit": "wer",
+   "raw": "0.15",
+   "pid": "arxiv-2112.04748",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t1 ours-l3 mean sd",
+   "value": 0.2,
+   "unit": "wer",
+   "raw": "±0.2",
+   "pid": "arxiv-2202.13084",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS3 ASR WER % (A-HuBERT LARGE, AV clusters, 433h/1759h)",
+   "value": 1.3,
+   "unit": "percent",
+   "raw": "ASR WER %, audio-HuBERT LARGE w/ AV clusters, 433h lab + 1759h",
+   "pid": "arxiv-2201.02184",
+   "year": 2022,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 it labeling wer",
+   "value": 7.55,
+   "unit": "percent",
+   "raw": "7.55",
+   "pid": "arxiv-2309.08535",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t7 en-auto wer",
+   "value": 20.5,
+   "unit": "percent",
+   "raw": "20.5",
+   "pid": "arxiv-2401.09802",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS2 WER 23.8",
+   "value": 23.8,
+   "unit": "wer_pct",
+   "raw": "new SOTA LRS2 WER (vs AV-HuBERT 25.5, VATLM 24.3)",
+   "pid": "cvf23-kim_lowres",
+   "year": 2023,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2005.03846",
+   "key": "t:synchronousbidirectionallearningformultilinguallipreading",
+   "title": "Synchronous Bidirectional Learning for Multilingual Lip Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2005.03846 | title=Synchronous Bidirectional Learning for Multilingual Lip Reading | Study.research_objective=Multilingual (EN+CN) word lipreading: phonemes as shared modeling units; SBL blocks unify L2",
+   "decision": "include",
+   "reason": "no run spread",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2110.06507",
+   "key": "t:perceptionpointidentifyingcriticallearningperiodsinspeechforbilingualnetworks",
+   "title": "Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2110.06507 | title=Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks | Study.research_objective=Viseme-classification over LRW (English) + LRW-1000 (Mandar",
+   "decision": "include",
+   "reason": "no run spread",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2112.04748",
+   "key": "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading",
+   "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2112.04748 | title=LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | Study.research_objective=LipSound2: self-supervised PT on VoxCeleb2",
+   "decision": "include",
+   "reason": "no run spread",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "key": "t:learningaudiovisualspeechrepresentationbymaskedmultimodalclusterprediction",
+   "title": "Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2201.02184 | title=Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | authors=Bowen Shi, Wei-Ning Hsu, Kushal Lakhotia, Abdelrahman Mohamed | venue=ICLR 2022 (arXiv:2201.02184) | Study.re",
+   "decision": "include",
+   "reason": "no run spread; spread over five seen-speaker test subsets",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2202.13084 | title=Visual Speech Recognition for Multiple Languages in the Wild | Study.research_objective=VSR with prediction-based auxiliary audio+visual tasks; WER/CER on LRS2/LRS3 (English), CMLR",
+   "decision": "include",
+   "reason": "run spread: ten runs, mean and standard deviation",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2202.13403",
+   "key": "t:amultimodalgermandatasetforautomaticlipreadingsystemsandtransferlearning",
+   "title": "A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2202.13403 | title=A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | Study.research_objective=introduce GLips: 250k German word-level lip videos from Hessia",
+   "decision": "include",
+   "reason": "no run spread",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2308.09311 | title=Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | Study.research_objective=Low-resource VSR: AV-",
+   "decision": "exclude",
+   "reason": "target version",
+   "timing": "target"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "key": "t:visualspeechrecognitionforlanguageswithlimitedlabeleddatausingautomaticlabelsfro",
+   "title": "Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2309.08535 | title=Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper | Study.research_objective=Whisper LID+ASR auto-labels VoxCeleb2+AVSpeech (~4,500h",
+   "decision": "include",
+   "reason": "no run spread",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2311.12480",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": null,
+   "via": [
+    "added"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "version of ib22-vsr-sat",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2401.09802",
+   "key": "t:efficienttrainingformultilingualvisualspeechrecognitionpretrainingwithdiscretize",
+   "title": "Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2401.09802 | title=Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation | Study.research_objective=mAV-HuBERT (5512h AV pretrain, 9",
+   "decision": "include",
+   "reason": "no run spread",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "cvf-kim23-lowresource-lipread",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-kim23-lowresource-lipread | title=Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | authors=M. Kim, J. H. Yeo, J. Choi, Y. M. Ro |",
+   "decision": "exclude",
+   "reason": "target version",
+   "timing": "target"
+  },
+  {
+   "pid": "cvf23-kim_lowres",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf23-kim_lowres | title=Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | authors=Minsu Kim, Jeong Hun Yeo, Jeongsoo Cho",
+   "decision": "exclude",
+   "reason": "target version",
+   "timing": "target"
+  },
+  {
+   "pid": "doi-10.1038-s42256-022-00550-z",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Visual Speech Recognition for Multiple Languages in the Wild | authors=P. Ma; S. Petridis; M. Pantic | venue=Nature Machine Intelligence 4 | Study.research_objective=model design +",
+   "decision": "include",
+   "reason": "run spread (version of arxiv-2202.13084)",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.1109-iccv51070.2023.01409",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledgeand",
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | authors=Minsu Kim; Jeong Hun Yeo; Jeongsoo Cho",
+   "decision": "exclude",
+   "reason": "target version",
+   "timing": "target"
+  },
+  {
+   "pid": "doi-10.1109-tnnls.2022.3191677",
+   "key": "t:lipsound2selfsupervisedpretrainingforliptospeechreconstructionandlipreading",
+   "title": "LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | authors=L. Qu; C. Weber; S. Wermter | Study.research_objective=cross",
+   "decision": "include",
+   "reason": "no run spread (version of arxiv-2112.04748)",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-1386805-v1",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild",
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-1386805-v1 | title=Visual Speech Recognition for Multiple Languages in the Wild | authors=Pingchuan Ma, Stavros Petridis, Maja Pantic | venue=Research Square (preprint) | review_state=source_checked",
+   "decision": "include",
+   "reason": "run spread (version of arxiv-2202.13084)",
+   "timing": "prior"
+  },
+  {
+   "pid": "ib22-vsr-sat",
+   "key": "t:speakeradaptedendtoendvisualspeechrecognitionforcontinuousspanish",
+   "title": "Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish",
+   "year": 2022,
+   "via": [
+    "added"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "95% bootstrap confidence intervals on test WER (no run spread)",
+   "timing": "prior"
+  },
+  {
+   "pid": "lrec22-glips",
+   "key": "t:amultimodalgermandatasetforautomaticlipreadingsystemsandtransferlearning",
+   "title": "A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=lrec22-glips | title=A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | authors=Schwiebert Gerald, Weber Cornelius, Qu Leyuan, Siqueira Henrique, Wermter Stefa",
+   "decision": "include",
+   "reason": "no run spread (version of arxiv-2202.13403)",
+   "timing": "prior"
+  }
+ ],
+ "usual_approach": {
+  "design": "no run spread and no confidence interval reported",
+  "n": 5,
+  "tier": "confirmed",
+  "population_unique": 7,
+  "pids": [
+   "arxiv-2005.03846",
+   "arxiv-2110.06507",
+   "arxiv-2112.04748",
+   "arxiv-2201.02184",
+   "arxiv-2202.13403"
+  ],
+  "note": "prior: ten-run spread 1 (Ma et al.), bootstrap 95% confidence intervals 1 (Gimeno-Gomez and Martinez-Hinarejos 2022); AV-HuBERT's spread is over five test subsets; [concurrent] Yeo et al. and Kim et al. 2024: 0 of 2"
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1038-s42256-022-00550-z",
+   "role": "sota",
+   "loc": "Sec. 1.1",
+   "quote": "we train ten models for each experiment and report the mean and standard deviation of the WER over the ten runs"
+  },
+  {
+   "pid": "doi-10.1038-s42256-022-00550-z",
+   "role": "prior",
+   "loc": "Sec. 1.1",
+   "quote": "we train ten models for each experiment and report the mean and standard deviation of the WER over the ten runs"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "doi-10.1038-s42256-022-00550-z",
+  "year": 2022,
+  "metric": "ten-run mean and standard deviation of WER on the same mTEDx tests (mTEDx-IT 58.7±0.3)",
+  "value": 58.7,
+  "unit": "% WER",
+  "timing": "prior"
+ },
+ "used_by": [
+  "lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua"
+ ],
+ "tally": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 9,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "no run spread and no confidence interval reported",
+   "n": 5,
+   "tier": "confirmed",
+   "population_unique": 7
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1038-s42256-022-00550-z",
+   "year": 2022,
+   "metric": "ten-run mean and standard deviation of WER on the same mTEDx tests (mTEDx-IT 58.7±0.3)",
+   "value": 58.7,
+   "unit": "% WER",
+   "timing": "prior"
+  },
+  "read": 1,
+  "read_prior": [
+   "doi-10.1038-s42256-022-00550-z"
+  ],
+  "unread": 0,
+  "confirmed_unique": 9,
+  "known_item_recall": null
+ }
+}
