@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Broadcast news video"
+     ],
+     "field": "Voiced speech corpora",
+     "matched": null,
+     "verdict": "na",
+     "note": "No participant action at training time."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts; auxiliary CTC in Stage 3"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No audio in training."
+    },
+    "M03": {
+     "choice": [
+      "Qwen3-ASR-1.7B decoder, rank-16 LoRA, three stages"
+     ],
+     "field": "LoRA on a pretrained decoder; of 72 prior",
+     "n": 72,
+     "matched": 33,
+     "verdict": "standard",
+     "note": "Speech-recognition weight reuse predates it [@djilali2023lip2vec]; same-group JEP-KD [@sun2024jepkd]."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; video only at test"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Grayscale 88x88 mouth crops"
+     ],
+     "field": "Mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "CIF outputs as queries; 2 cross-attention layers; linear adapter"
+     ],
+     "field": "Projector or adapter; of 72 prior",
+     "n": 72,
+     "matched": 36,
+     "verdict": "standard",
+     "note": "Rate-set queries in [@yeo2025mmsllama]; depth interval includes zero."
+    },
+    "M07": {
+     "choice": [
+      "Beam 8, no external LM"
+     ],
+     "field": "Neural LM or none",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Decoder prior only."
+    },
+    "M08": {
+     "choice": [
+      "Mandarin characters"
+     ],
+     "field": "Characters",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M11": {
+     "choice": [
+      "Official CMLR transcripts, normalized"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "References normalized, hypotheses not (Sec. 3.1)."
+    },
+    "M12": {
+     "choice": [
+      "Official split, 11 shared speakers; one seed; bootstrap intervals"
+     ],
+     "field": "Seen-speaker split only; of 14 prior CMLR",
+     "n": 14,
+     "matched": 8,
+     "verdict": "behind",
+     "note": "Unseen speakers tested in 3 read priors [@xue2023lipformer]; bootstrap intervals, one seed."
+    },
+    "M13": {
+     "choice": [
+      "No parameter count, GPU time or latency"
+     ],
+     "field": "Mixed",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Called lightweight without figures."
+    }
+   }
+  }
+ ]
+}

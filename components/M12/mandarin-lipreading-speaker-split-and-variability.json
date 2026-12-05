@@ -1270,6 +1270,55 @@
    "loc": "Table IV",
    "quote": "Proposed 20.38 38.23",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SIFLip 20.55 32.16 0.79 6.23",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "role": "prior",
+   "loc": "Sec. IV-A",
+   "quote": "Note the speakers are non-overlap",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "role": "prior",
+   "loc": "Table II",
+   "quote": "Test 11 20418",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2603-21808-mandarin",
+   "role": "prior",
+   "loc": "Sec. IV",
+   "quote": "the utterances from s2 and s6 are used for testing",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": "Ours - CMLR 61 9.1±0.05 9.1",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": "Ours LRW+LRS2+LRS3+AVSpeech CMLR 1 520 8.1±0.05 8.0",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-1908.04917",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "randomly divided into training set, validation set, and test set in a ratio of 7:1:2",
+   "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
   }
  ],
  "state_of_the_art": {
@@ -1282,7 +1331,8 @@
   "confirmed_in_text": true
  },
  "used_by": [
-  "a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading"
+  "a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading",
+  "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
  ],
  "tally": {
   "slot_filled_unique": 6960,
@@ -1306,6 +1356,88 @@
   "read": 5,
   "read_prior": [
    "arxiv-1810.06990",
+   "doi-10.1609-aaai.v33i01.33019211"
+  ],
+  "unread": 104,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ },
+ "inclusion_rule_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": "Published rule (Mandarin lip-reading decoders, classified by unseen-speaker evaluation and run-to-run variability), dated against 2026-11 and narrowed to the studies whose full text names CMLR, the target's corpus. Boundary: mention counts (pattern match, upper bound); versions once (two MA-LipNet ledger keys merged).",
+ "dated_pattern_counts_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2026-11): prior before 2026-05, [concurrent] 2026-05 to 2027-05; month from the arXiv id, else year (2026 without a month: date unresolved); versions grouped by ledger key; full-text pattern match, related-work mentions included (upper bounds)",
+  "population": "Mandarin lip-reading population of this table (62 ledger keys)",
+  "bins": {
+   "undated": 4,
+   "prior": 56,
+   "concurrent": 2
+  },
+  "prior": {
+   "cmlr": 15,
+   "variability": 14,
+   "unseen_speaker": 16,
+   "seeds_multi": 2
+  },
+  "concurrent": {
+   "cmlr": 1
+  },
+  "cmlr_prior_unique": 14,
+  "cmlr_prior_unseen_speaker_unique": 6,
+  "cmlr_prior_variability_unique": 4,
+  "cmlr_prior_multi_seed": 0,
+  "regex": {
+   "unseen_speaker": "unseen speaker(s), speaker-independent, held-out speaker(s), speaker-disjoint",
+   "variability": "standard deviation, confidence interval, std, plus-minus sign, random/multiple seeds, significance test, bootstrap",
+   "seeds_multi": "three/five/multiple/several/different (random) seeds, averaged over N runs",
+   "cmlr": "CMLR"
+  },
+  "design_checks": "Unseen-speaker CMLR tests confirmed in the text: LipFormer (arxiv-2302.02141, 9 training and 2 test speakers), SIFLip (arxiv-2506.07572, seen and unseen CER), Cascade-free (arxiv-2603.21808, speakers s2 and s6 held out, named an unseen scenario). Run spread confirmed: Ma et al. (arxiv-2202.13084, mean and standard deviation over ten runs, 9.1±0.05 on CMLR)."
+ },
+ "usual_approach_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "design": "official random CMLR split, whose 11 test speakers are all training speakers, with no unseen-speaker test: 8 of 14 prior CMLR studies (pattern match); unseen-speaker test named in 6, 3 confirmed in the text read (LipFormer, SIFLip, Cascade-free); no variability term in 10 of 14; ten-run spread in Ma et al.",
+  "n": 8,
+  "tier": "pattern match",
+  "population_unique": 14,
+  "pids": [
+   "arxiv-2302.02141",
+   "arxiv-2506.07572",
+   "arxiv-2603.21808",
+   "arxiv-2202.13084"
+  ],
+  "note": "prior CMLR studies (before 2026-05); mentions included (upper bound)"
+ },
+ "state_of_the_art_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "pid": "arxiv-2506.07572",
+  "year": 2025,
+  "metric": "CMLR unseen-speaker CER (SIFLip, LipFormer split; 20.55% with seen speakers); also prior: Cascade-free 38.23% with s2 and s6 held out (2026-03, different held-out speakers)",
+  "value": 32.16,
+  "unit": "% CER",
+  "timing": "prior"
+ },
+ "tally_cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 62,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "official random CMLR split, whose 11 test speakers are all training speakers, with no unseen-speaker test: 8 of 14 prior CMLR studies (pattern match); unseen-speaker test named in 6, 3 confirmed in the text read (LipFormer, SIFLip, Cascade-free); no variability term in 10 of 14; ten-run spread in Ma et al.",
+   "n": 8,
+   "tier": "pattern match",
+   "population_unique": 14
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2506.07572",
+   "year": 2025,
+   "metric": "CMLR unseen-speaker CER (SIFLip, LipFormer split; 20.55% with seen speakers); also prior: Cascade-free 38.23% with s2 and s6 held out (2026-03, different held-out speakers)",
+   "value": 32.16,
+   "unit": "% CER",
+   "timing": "prior"
+  },
+  "read": 8,
+  "read_prior": [
+   "arxiv-1810.06990",
+   "arxiv-1908.04917",
+   "arxiv-2202.13084",
+   "arxiv-2302.02141",
+   "arxiv-2603-21808-mandarin",
    "doi-10.1609-aaai.v33i01.33019211"
   ],
   "unread": 104,
