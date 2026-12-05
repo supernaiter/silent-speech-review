@@ -1,0 +1,237 @@
+{
+ "topic": "avsr-rover-system-combination",
+ "slot": "M07",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?=.*(?:\\bAVSR\\b|audio[- ]visual.{0,30}speech recognition|MISP[- ]?2022[- ]?A.{0,10}VSR))(?=.*(?:\\bROVER\\b|recognizer output voting error reduction|system combination))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "AVSR decoders of the shared lip-reading population (257 unique AVSR studies, target excluded), classified by whether the full text names ROVER (recogniser output voting) to combine the outputs of several recognisers at use time; prior and [concurrent] hits read and classified as used or mentioned. Boundary: single-system and combined scores are kept apart; system membership not stated is recorded as not stated; related-work mentions alone do not count as use.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 120,
+  "slot_filled_unique": 119,
+  "string_match_folders": 6,
+  "string_match_unique": 5,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M07",
+  "design_slot_fill": 0.013,
+  "sparse": true,
+  "design_values": [],
+  "pattern_counts": [
+   {
+    "design": "ROVER or system combination named in a ledger decoding or combination field (target included)",
+    "n": 5,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2303.06341",
+     "arxiv-2401.03424",
+     "arxiv-2403.04245",
+     "arxiv-2506.02010",
+     "arxiv-2603.01415"
+    ]
+   }
+  ],
+  "metric_pattern": "\\b(?:cpCER|CER)\\b|character error rate",
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2303.06341",
+   "key": "t:thenpuaslpsystemforaudiovisualspeechrecognitioninmisp2022challenge",
+   "title": "The NPU-ASLP System for Audio-Visual Speech Recognition in MISP 2022 Challenge",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2303.06341 | title=The NPU-ASLP System for Audio-Visual Speech Recognition in MISP 2022 Challenge | Study"
+  },
+  {
+   "pid": "arxiv-2401.03424",
+   "key": "t:mlcaavsrmultilayercrossattentionfusionbasedaudiovisualspeechrecognition",
+   "title": "MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2401.03424 | title=MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition |"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2403.04245 | title=A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Aud"
+  },
+  {
+   "pid": "arxiv-2506.02010",
+   "key": "t:cnvsrc2024thesecondchinesecontinuousvisualspeechrecognitionchallenge",
+   "title": "CNVSRC 2024: The Second Chinese Continuous Visual Speech Recognition Challenge",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2506.02010 | title=CNVSRC 2024: The Second Chinese Continuous Visual Speech Recognition Challenge | Study"
+  },
+  {
+   "pid": "arxiv-2603.01415",
+   "key": "t:theustcnercslipsystemsforthechime9mcorecchallenge",
+   "title": "The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.01415 | title=The USTC-NERCSLIP Systems for the CHiME-9 MCoRec Challenge | venue=CHiME-9 challenge s"
+  },
+  {
+   "pid": "cvf-dai24-modalbias",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiovisual",
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=cvf-dai24-modalbias | title=A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for"
+  }
+ ],
+ "usual_approach": {
+  "design": "no ROVER match (complement of the pattern; other use-time combination not searched)",
+  "n": null,
+  "tier": "pattern match",
+  "population_unique": 135,
+  "pids": [
+   "arxiv-2102.06657",
+   "arxiv-2312.08850"
+  ],
+  "note": "ROVER named in 3 of 135 prior AVSR decoders (2 used), 132 with no ROVER match; on MISP2022 Eval comparisons ROVER is used by the rank-2 and rank-3 challenge systems (target Table 4)"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2303.06341",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "After fusing systems of M1, M3, M4, M5 and M6, we obtain a cpCER of 28.13% and 31.21% on the Dev and Eval set",
+   "by": "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "role": "sota",
+   "loc": "Sec. 7.4",
+   "quote": "We secure a ROVER cpCER score of 28.06% and obtain the best system score with a cpCER of 28.55%.",
+   "by": "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": [
+   "arxiv-2303.06341"
+  ],
+  "matched": [
+   "arxiv-2303.06341"
+  ],
+  "recall": 1.0,
+  "note": "target-cited ROVER user"
+ },
+ "dated_pattern_counts": {
+  "cutoffs": "first public relative to the target (2024-01, arXiv:2401.03424): prior before 2023-07, [concurrent] 2023-07 to 2024-07, [later] after 2024-07; month from the earlier of arXiv id and venue, else year (2023 or 2024 without a month: date unresolved); one shared population of lip-reading, VSR and AVSR decoders named in title or ledger (surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis and keyword spotting removed when the title or text shows it; challenge system descriptions with a recogniser kept), AVSR subset by ledger or title; versions merged by ledger key plus a merge list; target excluded; full-text pattern match with reference lists removed, related-work mentions included (upper bounds) until read",
+  "population_unique": 257,
+  "bins": {
+   "unresolved": 13,
+   "later": 86,
+   "prior": 135,
+   "concurrent": 23
+  },
+  "design_regex": {
+   "rover": "\\bROVER\\b|recogni[sz]er output voting"
+  },
+  "counts": {
+   "prior": {
+    "rover": 3
+   },
+   "concurrent": {
+    "rover": 2
+   },
+   "later": {
+    "rover": 3
+   },
+   "unresolved": {
+    "rover": 0
+   }
+  },
+  "pids": {
+   "prior": {
+    "rover": [
+     "arxiv-2303.06341",
+     "isca-abdelaziz17-turboav",
+     "isca-yoshida10_avsp"
+    ]
+   },
+   "concurrent": {
+    "rover": [
+     "arxiv-2308.08488",
+     "arxiv-2403.04245"
+    ]
+   },
+   "later": {
+    "rover": [
+     "arxiv-2606-05763-m2savsr",
+     "arxiv-2606.05763-m2savsr",
+     "arxiv-2608.08510"
+    ]
+   },
+   "unresolved": {
+    "rover": []
+   }
+  },
+  "read_outcome": {
+   "prior": "135 prior AVSR decoders: 3 hits; used in 2: arxiv-2303.06341 (SLCA, five systems, three of them audio-only) and isca-abdelaziz17-turboav (audio-only and video-only recognisers combined as a fusion baseline); isca-yoshida10_avsp mentions it",
+   "concurrent": "23 [concurrent]: 2 hits, both used (arxiv-2308.08488 on MISP2021; arxiv-2403.04245 on MISP2021 and MISP2022, members named)"
+  }
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2403.04245",
+  "year": 2024,
+  "timing": "concurrent",
+  "confirmed_in_text": true,
+  "metric": "MISP2022 session-level AVSR cpCER after ROVER over three named systems, one of them audio-only (A0), own diarization",
+  "value": 28.06,
+  "unit": "% cpCER"
+ },
+ "used_by": [
+  "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition"
+ ],
+ "tally": {
+  "slot_filled_unique": 119,
+  "string_match_unique": 5,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "no ROVER match (complement of the pattern; other use-time combination not searched)",
+   "n": null,
+   "tier": "pattern match",
+   "population_unique": 135
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2403.04245",
+   "year": 2024,
+   "timing": "concurrent",
+   "confirmed_in_text": true,
+   "metric": "MISP2022 session-level AVSR cpCER after ROVER over three named systems, one of them audio-only (A0), own diarization",
+   "value": 28.06,
+   "unit": "% cpCER"
+  },
+  "read": 2,
+  "read_prior": [
+   "arxiv-2303.06341"
+  ],
+  "unread": 6,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ }
+}
