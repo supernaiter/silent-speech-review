@@ -1,0 +1,58 @@
+{
+ "target": "isca-tao14-digitlip",
+ "versions": [
+  "isca-tao14-digitlip",
+  "isca-tao14_interspeech"
+ ],
+ "first_public": "2014-09",
+ "window": "prior before 2014-03; [concurrent] 2014-03 to 2015-03; [later] after 2015-03",
+ "changed": [
+  "M04",
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Read digits in neutral or whispered mode per training set; the training-mode choice is analysed with M04.",
+  "M02": "Digit class labels only.",
+  "M05": "Frontal HD camera of the AVW recording set-up (Tran et al. 2013, same group).",
+  "M07": "Closed 11-digit vocabulary, no language model.",
+  "M08": "One of 11 digit labels.",
+  "M09": "Offline; none.",
+  "M10": "Offline; none.",
+  "M11": "AVW corpus (same group, 2013): prompted labels, forced alignment with manual fixes.",
+  "M13": "Laboratory, offline; no cost or device measurement."
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "unvoiced-speech-recognition",
+   "reuse": "components/M04/unvoiced-speech-recognition.json",
+   "inclusion_rule": "Published rule kept: recognizers that decode text from speech produced without vocal-fold vibration (whisper, non-audible murmur, mimed or silently articulated speech), from any signal; this review dates the population against 2014-09 and classifies it by speaking mode, by a visual stream, by task scale and by a normal-trained model tested on the unvoiced mode. Boundary: imagined or inner speech, voiced-only recognizers that mention whisper, mode classifiers, conversion without a recognizer and reviews are excluded; versions count once.",
+   "metric": "accuracy drop from matched to mismatched speaking mode, absolute and relative"
+  },
+  {
+   "slot": "M03",
+   "topic": "visual-speech-speaker-adaptation",
+   "reuse": "components/M03/visual-speech-speaker-adaptation.json",
+   "inclusion_rule": "Published rule kept; the one filtered lip-reading decoder population dated against 2014-09 and classified by the speaker adaptation or normalisation its full text names (mention counts, upper bounds), plus whether the amount of adaptation data is varied.",
+   "metric": "accuracy of speaker-independent, adapted and speaker-dependent models"
+  },
+  {
+   "slot": "M06",
+   "topic": "lip-landmark-geometric-stream",
+   "reuse": "components/M06/lip-landmark-geometric-stream.json",
+   "inclusion_rule": "Published rule kept; the one filtered lip-reading decoder population dated against 2014-09 and classified by decoder (HMM, neural network) and visual feature family (DCT, PCA or eigenlips, geometric or shape, geometric combined with appearance), mention counts.",
+   "metric": "accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "lipreading-speaker-dependence-protocol",
+   "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+   "inclusion_rule": "Published rule kept; the one filtered lip-reading decoder population dated against 2014-09 and classified by the evaluation partition its full text names (speaker-independent, speaker-dependent, both), by variability or significance reporting, and by any speaking-mode condition (whisper, Lombard, silent).",
+   "metric": "accuracy with spread"
+  }
+ ]
+}

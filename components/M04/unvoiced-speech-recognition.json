@@ -7469,6 +7469,55 @@
    "role": "sota",
    "loc": "Sec. 2",
    "quote": "93.8% word accuracy"
+  },
+  {
+   "pid": "isca-heracleous10_avsp",
+   "role": "prior",
+   "loc": "Sec. 3.2; Sec. 4",
+   "quote": "Using the test Lombard speech of 80-dBA SPL, the phoneme accuracy was only 38.94%.",
+   "by": "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech"
+  },
+  {
+   "pid": "isca-florescu10_interspeech",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "Lips only. Reference Vocalized speech Silent speech",
+   "by": "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech"
+  },
+  {
+   "pid": "isca-ru08_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3.3; Table 2",
+   "quote": "whispered speech 90.91 83.71 67.05 48.23 normal speech 32.95 31.81 95.45 94.97",
+   "by": "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech"
+  },
+  {
+   "pid": "oa-W1607796654",
+   "role": "prior",
+   "loc": "Sec. 6.3.3; Sec. 7.1",
+   "quote": "with all normal, slow and whispered sentences present in this set",
+   "by": "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech"
+  },
+  {
+   "pid": "doi-10.1587-elex.6.77",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4",
+   "quote": "visual information extracted from the talker's facial movements is fused with NAM speech",
+   "by": "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "role": "sota",
+   "loc": "Table 1; Sec. 2; Sec. 4.3",
+   "quote": "Normal 68.0 (2.1) 64.7 (1.3) 59.7 (1.0)",
+   "by": "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech"
+  },
+  {
+   "pid": "isca-potamianos01_avsp",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "of the speech impaired data using unadapted HMMs (trained in normal speech)",
+   "by": "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech"
   }
  ],
  "known_item_recall": {
@@ -7563,6 +7612,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech",
   "non-audible-murmur-nam-recognition",
   "non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin"
  ],
@@ -7755,5 +7805,232 @@
   ],
   "recall_sample_check": "30 full-text recall-sample snippets read for the 2004-03 cutoff; none reports an unvoiced-speech recognizer earlier than the ones counted.",
   "tier": "pattern match (ledger and full text), checked by reading; unique studies"
+ },
+ "inclusion_rule_lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech": "Published rule kept: recognizers that decode text from speech produced without vocal-fold vibration (whisper, non-audible murmur, mimed or silently articulated speech), from any signal; this review dates the population against 2014-09 and classifies it by speaking mode, by a visual stream, by task scale and by a normal-trained model tested on the unvoiced mode. Boundary: imagined or inner speech, voiced-only recognizers that mention whisper, mode classifiers, conversion without a recognizer and reviews are excluded; versions count once.",
+ "dated_pattern_counts_lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech": {
+  "cutoffs": "first public relative to the target (2014-09, Interspeech 2014): prior before 2014-03, [concurrent] 2014-03 to 2015-03, [later] after 2015-03; month from the arXiv id or ISCA venue (September), else year (2014 or 2015 without a month: date unresolved)",
+  "population": "candidates of this table with source text and a recognizer term in the full text, any signal, versions merged by ledger key, target excluded; 99 prior, 8 [concurrent], 370 [later], 24 date unresolved (pattern match, upper bounds; the prior list includes analysis, conversion and verification studies that name a recognizer)",
+  "design_regex": {
+   "whisper": "whisper(ed|ing)? (speech|mode|utterance|condition|data|digit)",
+   "murmur": "murmur|NAM",
+   "silent": "silent(ly)? (speech|articulat|mouth)|mouthed|mime",
+   "video": "lip (read|movement|feature|image|video|shape)|mouth (image|video|region)|visual (feature|speech|information|stream)|optical (camera|image)|video",
+   "isolated": "isolated (word|digit)|digits?",
+   "lvcsr": "LVCSR|large-vocabulary|dictation|continuous speech",
+   "mismatch": "normal-, neutral-, voiced- or vocalized-trained model tested or applied on whisper, murmur, silent or mouthed speech; cross recognition"
+  },
+  "counts": {
+   "prior": {
+    "population": 99,
+    "whisper": 36,
+    "murmur": 59,
+    "silent": 51,
+    "video": 38,
+    "isolated": 29,
+    "lvcsr": 51,
+    "mismatch": 7
+   },
+   "concurrent": {
+    "population": 8,
+    "whisper": 4,
+    "murmur": 1,
+    "silent": 6,
+    "video": 2,
+    "isolated": 4,
+    "lvcsr": 4,
+    "mismatch": 2
+   },
+   "later": {
+    "population": 370,
+    "whisper": 91,
+    "murmur": 43,
+    "silent": 201,
+    "video": 254,
+    "isolated": 87,
+    "lvcsr": 100,
+    "mismatch": 23
+   },
+   "unresolved": {
+    "population": 24,
+    "whisper": 6,
+    "murmur": 8,
+    "silent": 21,
+    "video": 12,
+    "isolated": 7,
+    "lvcsr": 7,
+    "mismatch": 0
+   }
+  },
+  "prior_pids": {
+   "whisper": [
+    "doi-10.1016-j.specom.2009.08.002",
+    "doi-10.1016-j.specom.2009.11.005",
+    "doi-10.1093-ietisy-e89-d.1.1",
+    "doi-10.1109-asru.2005.1566521",
+    "doi-10.1109-icassp.2003.1200069",
+    "doi-10.1109-icassp.2007.366934",
+    "doi-10.1109-iscslp.2012.6423522",
+    "doi-10.1145-1107548.1107577",
+    "doi-10.1145-3519391.3519399",
+    "doi-10.1155-2007-94068",
+    "doi-10.1587-elex.6.77",
+    "doi-10.21437-interspeech.2005-215",
+    "doi-10.21437-interspeech.2009-230",
+    "doi-10.21437-speechprosody.2008-25",
+    "doi-10.5220-0001549601550162",
+    "doi-10.5220-0002814100220031",
+    "doi-10.5220-0003169702950300",
+    "doi-10.7488-ds-2994",
+    "isca-fan08_interspeech",
+    "isca-fan11_interspeech",
+    "isca-florescu10_interspeech",
+    "isca-heracleous05b_interspeech",
+    "isca-hueber08b-usphone",
+    "isca-janke10-emgfeedback",
+    "isca-jou04-interspeech",
+    "isca-jou04_interspeech",
+    "isca-jou06_interspeech",
+    "isca-ru08_interspeech",
+    "isca-tatara02_icslp",
+    "isca-turan13_interspeech",
+    "isca-wand11_interspeech",
+    "isca-wenndt02_icslp",
+    "isca-whispery05",
+    "isca-zhang07d_interspeech",
+    "naist-phd2005-nakajima-nam-interface",
+    "w-2246823171"
+   ],
+   "video": [
+    "conf-icphs2011-cai-visual-speech-recognition",
+    "doi-10.1016-j.specom.2009.08.002",
+    "doi-10.1016-j.specom.2009.11.004",
+    "doi-10.1016-j.specom.2009.11.005",
+    "doi-10.1016-j.specom.2010.09.003",
+    "doi-10.1109-icassp.2006.1660093",
+    "doi-10.1145-3519391.3519399",
+    "doi-10.14483-udistrital.jour.tecnura.2013.3.a12",
+    "doi-10.1587-elex.6.77",
+    "doi-10.21437-interspeech.2009-230",
+    "doi-10.21437-speechprosody.2008-25",
+    "doi-10.3115-v1-w14-1906",
+    "doi-10.3390-s22010299",
+    "doi-10.3766-jaaa.21.3.4",
+    "doi-10.5220-0003786100910100",
+    "doi-10.5772-16622",
+    "icassp2007-hueber-eigentongue-ssi",
+    "icphs2007-hueber-ouisper",
+    "isca-auerjr07-speechread",
+    "isca-cai11-lightssi",
+    "isca-florescu10_interspeech",
+    "isca-heracleous09_cuedrecog",
+    "isca-heracleous10-nam",
+    "isca-heracleous10_avsp",
+    "isca-hueber07-uscont",
+    "isca-hueber08_segvocoder",
+    "isca-hueber08b-usphone",
+    "isca-hueber09_interspeech",
+    "isca-hueber11_interspeech",
+    "isca-hueber12_interspeech",
+    "isca-janke10-emgfeedback",
+    "isca-manabe03_eurospeech",
+    "isca-ru08_interspeech",
+    "isca-wang12e-wholeword",
+    "isca-wojdel02_icslp",
+    "issp2011-denby-portable-ssi",
+    "oa-W1607796654",
+    "w-2246823171"
+   ],
+   "mismatch": [
+    "doi-10.1016-j.specom.2010.09.003",
+    "doi-10.1093-ietisy-e89-d.1.1",
+    "doi-10.5772-16622",
+    "isca-florescu10_interspeech",
+    "isca-ru08_interspeech",
+    "isca-tatara02_icslp",
+    "w-2246823171"
+   ]
+  },
+  "concurrent_pids": {
+   "whisper": [
+    "isca-freitas14-featselect",
+    "isca-ghaffarzadegan14-whisperasr",
+    "isca-lee14b-whisperedmandarin",
+    "isca-wand14b_interspeech"
+   ],
+   "video": [
+    "isca-freitas14-featselect",
+    "isca-wang14g-crossspeaker"
+   ],
+   "mismatch": [
+    "isca-ghaffarzadegan14-whisperasr",
+    "isca-lee14b-whisperedmandarin"
+   ]
+  },
+  "note": "full-text pattern matches with reference lists removed; related-work mentions included (upper bounds)",
+  "classification": {
+   "normal_trained_tested_on_unvoiced_mode": "7 prior pattern hits; 4 report such a result: isca-tatara02_icslp (acoustic whisper LVCSR), isca-ru08_interspeech (acoustic whisper digits), doi-10.1093-ietisy-e89-d.1.1 (murmur, normal-speech model retrained or MLLR-adapted), isca-florescu10_interspeech (ultrasound and lips, silent words); 3 do not: w-2246823171 (whisper-to-clear conversion), doi-10.5772-16622 (thesis chapter), doi-10.1016-j.specom.2010.09.003 (lexical modelling of speechreading)",
+   "emg_audible_to_silent_prior": "3 studies in this population, confirmed in the published overt-to-silent table: doi-10.1109-asru.2005.1566521 (2005), doi-10.5220-0002814100220031 (2010), doi-10.5220-0003169702950300 (2011)",
+   "visual_stream_on_unvoiced_prior": "doi-10.1587-elex.6.77 and isca-heracleous10-nam (audio-visual murmur phoneme recognition); isca-florescu10_interspeech, isca-hueber07-uscont, isca-hueber08b-usphone, conf-icphs2011-cai-visual-speech-recognition, isca-cai11-lightssi (ultrasound plus lip video, silent speech); oa-W1607796654 (Dutch lipreading, whispered sentences scored pooled with normal and slow ones)",
+   "boundary_voiced_conditions": "isca-potamianos01_avsp (normal-trained visual HMMs tested on one speech-impaired subject, 2001); isca-heracleous10_avsp (visual-only recognition under Lombard speech, 2010)",
+   "visual_only_whisper_scored_separately_multi_speaker_prior": 0,
+   "same_group_prior": "Fan, Busso and Hansen, EUSIPCO 2011 (target ref. 2): audio-visual isolated digits, lip features, neutral training and whisper test, one speaker; Tran, Mariooryad and Busso, ICASSP 2013 (target ref. 7): the AVW corpus and a feature analysis"
+  }
+ },
+ "usual_approach_lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech": {
+  "design": "a recognizer trained on normal speech and tested on the unvoiced mode, reported as a drop (acoustic, murmur, ultrasound-plus-lip); 3 further surface-EMG audible-to-silent studies in the population",
+  "n": 4,
+  "tier": "pattern match",
+  "population_unique": 99,
+  "pids": [
+   "isca-tatara02_icslp",
+   "isca-ru08_interspeech",
+   "doi-10.1093-ietisy-e89-d.1.1",
+   "isca-florescu10_interspeech"
+  ],
+  "n_emg_confirmed": 3,
+  "pids_emg": [
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0002814100220031",
+   "doi-10.5220-0003169702950300"
+  ]
+ },
+ "state_of_the_art_lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech": {
+  "pid": "arxiv-1802.06399",
+  "year": 2018,
+  "metric": "visual-only 10-digit classification rate, trained on normal speech, tested on whispered speech; 30 training, 10 validation and 13 test speakers; SD over 10 initialisations; 68.0% on normal test",
+  "value": 64.7,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech": {
+  "slot_filled_unique": 5595,
+  "string_match_unique": 506,
+  "dated_against": "2014-09",
+  "usual_approach": {
+   "design": "a recognizer trained on normal speech and tested on the unvoiced mode, reported as a drop (acoustic, murmur, ultrasound-plus-lip); 3 further surface-EMG audible-to-silent studies in the population",
+   "n": 4,
+   "tier": "pattern match",
+   "population_unique": 99
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-1802.06399",
+   "year": 2018,
+   "metric": "visual-only 10-digit classification rate, trained on normal speech, tested on whispered speech; 30 training, 10 validation and 13 test speakers; SD over 10 initialisations; 68.0% on normal test",
+   "value": 64.7,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": [
+   "arxiv-1802.06399",
+   "doi-10.1587-elex.6.77",
+   "isca-florescu10_interspeech",
+   "isca-heracleous10_avsp",
+   "isca-potamianos01_avsp",
+   "isca-ru08_interspeech",
+   "oa-W1607796654"
+  ],
+  "known_item_recall": 1.0
  }
 }
