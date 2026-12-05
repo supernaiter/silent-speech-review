@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **287 silent speech interface (SSI) papers** (2003–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-05.
+Reviews of **288 silent speech interface (SSI) papers** (2003–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-05.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (22) · [Surface EMG](#surface-emg) (32) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (104) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (102) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (12) · [Other sensors](#other-sensors) (1)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (22) · [Surface EMG](#surface-emg) (32) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (105) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (102) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (12) · [Other sensors](#other-sensors) (1)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 263; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 264; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
 - [A cross-species neural foundation model for end-to-end speech decoding](reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
@@ -254,6 +254,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2009 | [A Wireless Brain-Machine Interface for Real-Time Speech Synthesis](reviews/a-wireless-brain-machine-interface-for-real-time-speech-synthesis/) | Real-time formant (F1/F2) synthesis of vowels in a center-out task | Three target vowels (IY, A, OO); four vowels in decoder training | Speaker-dependent | Cross-session | Online | Hit rate 45% to 70% and endpoint error 435 Hz to 233 Hz from first to last block, averaged across 25 sessions |
 | 2006 | [Towards Continuous Speech Recognition Using Surface Electromyography](reviews/towards-continuous-speech-recognition-using-surface-electromyography/) | Continuous read-sentence recognition from facial surface EMG of audible speech | 108-word decoding list (the words of the test sentences) with a trigram Broadcast News LM | Speaker-dependent, one male speaker | One recording session; 380 training and 120 test utterances (12 sentences read 10 times) | Audible speech with parallel close-talking audio used for forced alignment | WER 86.8% (plain spectral features, 0-ms delay, read from Fig. 2) to 32.0% (E4 features, 50-ms EMG delay) |
 | 2005 | [Session Independent Non-Audible Speech Recognition Using Surface Electromyography](reviews/session-independent-non-audible-speech-recognition-using-surface-electromyography/) | Isolated-word recognition of the ten English digits from facial and submental surface EMG | 10 digits (plus silence recorded) | Speaker-dependent, 3 speakers | Within-session and across-session (electrodes re-attached with a gypsum mask), 4 non-audible sessions per speaker | Non-audible (silently mouthed) and audible speech | 97.3% within-session; 76.2% across sessions without adaptation; 84.1% with pooled sessions; 87.1% with test-session variance normalization; audible-trained models on non-audible speech 73.8% |
+| 2004 | [Adaptation for Soft Whisper Recognition Using a Throat Microphone](reviews/adaptation-for-soft-whisper-recognition-using-a-throat-microphone/) | Large-vocabulary recognition of soft whispered English read news | 40k-word lexicon, trigram LM | Four speakers, adaptation and test on the same speakers | One quiet-room session per speaker | Soft whisper and normal speech | WER 99.3% to 32.9% on soft whisper through the throat microphone |
 
 ## Radar, RF & Wi-Fi
 
