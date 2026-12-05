@@ -3448,6 +3448,27 @@
    "role": "prior",
    "loc": "Sec. II-D; Sec. III-B",
    "quote": "We evaluated the performance on each subject using 5-fold cross-validation"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-aa8235",
+   "role": "prior",
+   "loc": "Sec. 5.2",
+   "quote": "To evaluate the proposed method, we performed a 10-fold \ncross-validation procedure.",
+   "used_by": "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg"
+  },
+  {
+   "pid": "doi-10.1155-2016-2618265",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "we applied 10-fold cross-validation",
+   "used_by": "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3116196",
+   "role": "sota",
+   "loc": "Sec. IV",
+   "quote": "During each cross-validation step, 85% of the training data is used for training the classiﬁer and the remaining 15%, for validation.",
+   "used_by": "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg"
   }
  ],
  "known_item_recall": {
@@ -3533,6 +3554,69 @@
   "known_item_recall": 0.67
  },
  "used_by": [
-  "diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg"
- ]
+  "diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg",
+  "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg"
+ ],
+ "inclusion_rule_hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg": "Shared setting; design compared: repeated partitions (k-fold or leave-one-out cross-validation, repeated runs) with a spread, against one fixed split; selection data named apart from test data. Boundary: pattern counts are upper bounds; a term in related work counts.",
+ "at_target_time_hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg": {
+  "target_first_public": "2019-01",
+  "date_basis": "AAAI-19 presentation 2019-01; arXiv 1904.04352v1 2019-04-08; Crossref issued 2019-07-17",
+  "window": "prior before 2018-07; [concurrent] 2018-07 to 2019-07",
+  "setting": "electrophysiological imagined, covert or inner speech decoders (published population of M12 imagined-speech-neural-test-partition-and-artifact-controls), first public before 2018-07",
+  "prior_unique": 14,
+  "prior_pids": [
+   "pmc-25146-brainwave",
+   "doi-10.1088-1741-2560-7-4-046006",
+   "doi-10.5220-0003769603700373",
+   "doi-10.1088-1741-2560-8-3-036004",
+   "pmc-3772685-vowelcons",
+   "doi-10.3389-fneng.2014.00014",
+   "pmc-3945950-covertvowel",
+   "doi-10.1038-srep25803",
+   "pmc-4853397-covertvowel",
+   "doi-10.1155-2016-2618265",
+   "doi-10.1007-s41133-016-0001-z",
+   "pmc-5551297-icaconcept",
+   "doi-10.1088-1741-2552-aa8235",
+   "oa-W3088488915"
+  ],
+  "classified_unique": 14,
+  "unclassified": [],
+  "date_unresolved": [],
+  "concurrent": [
+   "doi-10.1007-s10916-018-1137-9 (Jahangiri and Sepulveda, J Med Syst, online 2018-12-18)",
+   "pmc-6876632-megtrials (Dash et al., Brain Informatics 2018-12)",
+   "arxiv-1904.04358 (Saha, Fels and Abdul-Mageed, ICASSP 2019, arXiv 2019-04-08; same group)",
+   "arxiv-1904.05746 (Saha, Abdul-Mageed and Fels, Interspeech 2019, arXiv 2019-04; same group)"
+  ],
+  "same_group_prior": "none in the setting; the group's ICASSP 2019 and Interspeech 2019 papers are [concurrent]",
+  "tier": "pattern match over body text (unique studies)",
+  "design_counts_prior": {
+   "cross_validation_or_leave_one_out_term": 10,
+   "spread_term": 10,
+   "validation_set_or_early_stopping_term": 3
+  },
+  "note": "Body-text counts over the 14 prior studies, reference lists removed (any mention, upper bounds): cross-validation, k-fold or leave-one-out 10; standard deviation or plus-minus 10; validation set, validation data or early stopping 3. Read: Nguyen et al. 2017 (10-fold random partition, mean ± std per subject, same dataset) and Min et al. 2016 (10-fold cross-validation).",
+  "date_notes": "Rezazadeh Sereshkeh 2018 thesis counts as prior because it reproduces 2017 journal articles; the counts equal those with a 2018-10 cut.",
+  "boundary_note": "Scalp EEG and intracranial, as in the published review of the Interspeech 2019 paper; 9 of the 14 priors are scalp EEG.",
+  "design_counts_scalp_eeg": {
+   "cross_validation_or_leave_one_out_term": 7,
+   "spread_term": 7,
+   "population": 9
+  }
+ },
+ "usual_approach_hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg": {
+  "design": "k-fold or leave-one-out cross-validation",
+  "n": 10,
+  "tier": "pattern match",
+  "population_unique": 14
+ },
+ "state_of_the_art_hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg": {
+  "pid": "doi-10.1109-access.2021.3116196",
+  "year": 2021,
+  "timing": "later",
+  "metric": "same dataset, per-subject 10-fold CV with a 15% validation split inside each training fold, mean ± std and kappa",
+  "value": 0.78,
+  "unit": "kappa (long words)"
+ }
 }

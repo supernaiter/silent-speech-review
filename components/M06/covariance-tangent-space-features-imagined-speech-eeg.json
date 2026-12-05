@@ -2897,6 +2897,13 @@
    "loc": "Table 1",
    "quote": "BP(EA) 14 75.64 76.5 89.39 82.58 80.30",
    "used_by": "speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3116196",
+   "role": "sota",
+   "loc": "Sec. IV",
+   "quote": "The mean values of κ for long words, short words, vowels, and short-long words for the proposed method are 0.78 ± 0.01, 0.75 ± 0.05, 0.78 ± 0.06 and 0.87 ± 0.02, respectively.",
+   "used_by": "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg"
   }
  ],
  "known_item_recall": {
@@ -2944,6 +2951,7 @@
   "timing": "later"
  },
  "used_by": [
+  "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg",
   "inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features",
   "speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning"
  ],
@@ -3030,5 +3038,65 @@
   "value": "75.64-89.39",
   "unit": "% accuracy",
   "timing": "later"
+ },
+ "inclusion_rule_hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg": "Shared setting; design compared: a per-trial channel covariance matrix used as the decoder input or feature descriptor; covariance only inside CSP, LDA or a PCA projection excluded.",
+ "at_target_time_hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg": {
+  "target_first_public": "2019-01",
+  "date_basis": "AAAI-19 presentation 2019-01; arXiv 1904.04352v1 2019-04-08; Crossref issued 2019-07-17",
+  "window": "prior before 2018-07; [concurrent] 2018-07 to 2019-07",
+  "setting": "electrophysiological imagined, covert or inner speech decoders (published population of M12 imagined-speech-neural-test-partition-and-artifact-controls), first public before 2018-07",
+  "prior_unique": 14,
+  "prior_pids": [
+   "pmc-25146-brainwave",
+   "doi-10.1088-1741-2560-7-4-046006",
+   "doi-10.5220-0003769603700373",
+   "doi-10.1088-1741-2560-8-3-036004",
+   "pmc-3772685-vowelcons",
+   "doi-10.3389-fneng.2014.00014",
+   "pmc-3945950-covertvowel",
+   "doi-10.1038-srep25803",
+   "pmc-4853397-covertvowel",
+   "doi-10.1155-2016-2618265",
+   "doi-10.1007-s41133-016-0001-z",
+   "pmc-5551297-icaconcept",
+   "doi-10.1088-1741-2552-aa8235",
+   "oa-W3088488915"
+  ],
+  "classified_unique": 14,
+  "unclassified": [],
+  "date_unresolved": [],
+  "concurrent": [
+   "doi-10.1007-s10916-018-1137-9 (Jahangiri and Sepulveda, J Med Syst, online 2018-12-18)",
+   "pmc-6876632-megtrials (Dash et al., Brain Informatics 2018-12)",
+   "arxiv-1904.04358 (Saha, Fels and Abdul-Mageed, ICASSP 2019, arXiv 2019-04-08; same group)",
+   "arxiv-1904.05746 (Saha, Abdul-Mageed and Fels, Interspeech 2019, arXiv 2019-04; same group)"
+  ],
+  "same_group_prior": "none in the setting; the group's ICASSP 2019 and Interspeech 2019 papers are [concurrent]",
+  "tier": "pattern match over body text (unique studies)",
+  "design_counts_prior": {
+   "covariance_descriptor_features": 1,
+   "covariance_based_pca_projection": 1
+  },
+  "note": "Channel covariance as feature descriptor in 1 of 14 (Nguyen et al. 2017, Riemannian tangent space with RVM), the dataset and comparator the target uses; Mohanchandra and Saha 2016 use the covariance for a principal-component projection. Same-group [concurrent]: ICASSP 2019 feeds a 2-D cross-covariance matrix and describes the target as using per-channel 1-D covariance.",
+  "date_notes": "Rezazadeh Sereshkeh 2018 thesis counts as prior because it reproduces 2017 journal articles; the counts equal those with a 2018-10 cut.",
+  "boundary_note": "Scalp EEG and intracranial, as in the published review of the Interspeech 2019 paper; 9 of the 14 priors are scalp EEG.",
+  "design_counts_scalp_eeg": {
+   "covariance_descriptor_features": 1,
+   "population": 9
+  }
+ },
+ "usual_approach_hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg": {
+  "design": "per-channel features without a covariance descriptor",
+  "n": 13,
+  "tier": "pattern match",
+  "population_unique": 14
+ },
+ "state_of_the_art_hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg": {
+  "pid": "doi-10.1109-access.2021.3116196",
+  "year": 2021,
+  "timing": "later",
+  "metric": "same dataset, per-subject 10-fold CV, mean kappa long words 0.78 ± 0.01, vowels 0.78 ± 0.06",
+  "value": 0.78,
+  "unit": "kappa (long words)"
  }
 }
