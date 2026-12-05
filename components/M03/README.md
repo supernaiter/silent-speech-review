@@ -288,7 +288,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`overt-to-imagined-neural-transfer.csv`](overt-to-imagined-neural-transfer.csv) (1526 slot-filled, 328 pattern match, usual design in 13, 4 read in full)
 - Inclusion rule: Decoders (classification or reconstruction) of imagined, covert or inner speech from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical) in studies that also record an overt condition. Design compared: how overt data enter the imagined decoder: none (imagined trials only, overt analysed separately), an overt-trained model applied to imagined trials, or overt data used in training (shared features, transfer, fine-tuning, domain adaptation). Boundary: reviews, perception studies, speaker identification and studies without an overt condition are excluded; versions once; prior = first public before 2022-07.
-- Used in: [Towards Voice Reconstruction from EEG during Imagined Speech](../../reviews/towards-voice-reconstruction-from-eeg-during-imagined-speech/)
+- Used in: [Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech](../../reviews/feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech/), [Towards Voice Reconstruction from EEG during Imagined Speech](../../reviews/towards-voice-reconstruction-from-eeg-during-imagined-speech/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

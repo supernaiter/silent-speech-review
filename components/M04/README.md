@@ -24,7 +24,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`inner-speech-sentence-decoding.csv`](inner-speech-sentence-decoding.csv) (5595 slot-filled, 1053 pattern match, usual design in 69, 6 read in full)
 - Inclusion rule: Decoders of any signal whose ledger names imagined, inner, covert, internal or unspoken speech (or speech imagery) as a condition; the design compared is the use-time output from inner speech: closed-set classification of words, syllables or vowels, audio synthesis, offline sentence or language decoding, or online sentence decoding to text with a vocabulary and language model. Boundary: attempted or mouthed speech by paralysed users is not inner speech; full-text mentions in related work and reviews enter the pattern counts (upper bounds); versions once; usual approach judged on studies first public before 2024-04.
-- Used in: [Inner speech in motor cortex and implications for speech neuroprostheses](../../reviews/inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/)
+- Used in: [Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech](../../reviews/feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech/), [Inner speech in motor cortex and implications for speech neuroprostheses](../../reviews/inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/)
 
 ## intracranial-covert-isolated-vowel-task
 
