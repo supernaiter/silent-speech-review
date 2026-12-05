@@ -241,7 +241,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`elm-classifier-imagined-speech-eeg.csv`](elm-classifier-imagined-speech-eeg.csv) (7345 slot-filled, 167 pattern match, usual design in 4, 5 read in full)
 - Inclusion rule: Studies that classify imagined, covert, unspoken or inner speech from scalp EEG into a closed set (ledger pattern; the target-time population adds a full-text pattern over the whole wiki, classified). Design compared: the decoder stack, i.e. the classifier family (ELM and kernel variants against SVM, LDA, sparse logistic regression and others), sub-trial segmentation with a majority vote over segment outputs, and sparse (Lasso or L1) feature selection. Boundary: ECoG, fMRI, perception-only, ERP-only and review papers are excluded; versions count once; works first public from 2016-06 on are [concurrent] or [later], not prior; cited priors absent from the wiki are named, not counted.
-- Used in: [Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram](../../reviews/vowel-imagery-decoding-toward-silent-speech-bci-using-extreme-learning-machine-with-electroencephalogram/)
+- Used in: [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../../reviews/a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/), [Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram](../../reviews/vowel-imagery-decoding-toward-silent-speech-bci-using-extreme-learning-machine-with-electroencephalogram/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
