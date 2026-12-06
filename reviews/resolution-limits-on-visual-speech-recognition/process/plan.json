@@ -1,0 +1,55 @@
+{
+ "target": "doi-10.1109-icip.2014.7025274",
+ "first_public": "2014-10",
+ "window": "prior before 2014-04; [concurrent] 2014-04 to 2015-04; [later] after 2015-04",
+ "population": "One filtered lip-reading decoder population for both topics: camera-input decoders with lip reading, VSR or AVSR as task or title, non-decoders removed, versions merged, target and its 2017 re-posting excluded; 134 prior, 13 [concurrent], 719 [later], 1 date unresolved.",
+ "changed": [
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Recorded recitations of one poem by two talkers (Rosetta Raven), voiced speech on 1440x1080 60 fps video",
+  "M02": "Viseme labels from a word transcript via the CMU dictionary and a fixed phoneme-to-viseme map, force-aligned",
+  "M03": "Talker-dependent AAMs from 10 or 11 hand-labelled frames; talker-dependent HMMs trained per fold",
+  "M04": "Voiced recitation, video only at test",
+  "M06": "AAM shape and appearance features, HTK viseme HMMs (group lineage)",
+  "M07": "Unigram or bigram word network built with HTK",
+  "M08": "Viseme strings scored by HTK accuracy",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Transcripts made by listening to each recitation",
+  "M13": "Offline, studio-quality camera"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "visual-speech-roi-selection",
+   "reuse": "components/M05/visual-speech-roi-selection.json",
+   "inclusion_rule": "Decoders of the population classified by whether they vary the spatial resolution of the same visual input as an experimental variable (graded sweep, or two or more input or pixel-block sizes on one task), by whether they degrade video quality in other ways, and by whether they state resolution as pixels across the lips; one input size throughout, DCT block sizes over one window, or corpora of different resolution compared across studies are not designs; mentions are not designs.",
+   "design_regex": [
+    "mouth_roi",
+    "input_resolution_comparison",
+    "lip_pixel_measure",
+    "high_definition_capture",
+    "image_quality_degradation"
+   ],
+   "metric": "visual-only recognition against input resolution; for deep front ends, WER against crop size"
+  },
+  {
+   "slot": "M12",
+   "topic": "lipreading-speaker-dependence-protocol",
+   "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+   "inclusion_rule": "Decoders of the same population classified by the evaluation partition named (speaker-independent, speaker- or talker-dependent, multi-speaker), by spread or significance reporting incl. error bars, and by named cross-validation folds; mentions count (upper bound).",
+   "design_regex": [
+    "speaker_independent",
+    "speaker_dependent",
+    "multi_speaker",
+    "variability_or_significance",
+    "cross_validation"
+   ],
+   "metric": "partition and spread reporting"
+  }
+ ]
+}
