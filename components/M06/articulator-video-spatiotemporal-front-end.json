@@ -18477,6 +18477,42 @@
    "loc": "Sec. 1",
    "quote": "We design a model that uses an off-the-shelf transformer for the video encoding.",
    "by": "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video"
+  },
+  {
+   "pid": "pmc-8747278-multicnn",
+   "role": "target",
+   "by": "lipreading-architecture-based-on-multiple-convolutional-neural-networks",
+   "loc": "Sec. 3.3; Table A1",
+   "quote": "consists of a 3D convolutional layer with 64 3D kernels of size 3 × 5 × 5 on a 3D densely connected convolution layer output feature"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "role": "prior",
+   "loc": "Sec. IV; Table III",
+   "quote": "We named this model as D3D (DenseNet in 3D version)",
+   "by": "lipreading-architecture-based-on-multiple-convolutional-neural-networks"
+  },
+  {
+   "pid": "arxiv-1908.11618",
+   "role": "prior",
+   "loc": "Sec. 3; Table 1",
+   "quote": "The front-end network uses a spatio-temporal ConvNet and a spatial-only ConvNet in parallel",
+   "by": "lipreading-architecture-based-on-multiple-convolutional-neural-networks"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "role": "prior",
+   "loc": "Abstract; Sec. III",
+   "quote": "Then high-level features are upsampled and combined with low-level features",
+   "by": "lipreading-architecture-based-on-multiple-convolutional-neural-networks"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "sota",
+   "loc": "Sec. 4.1.1; Table 1",
+   "quote": "SIFLip 20.55 32.16 0.79 6.23",
+   "timing": "later",
+   "by": "lipreading-architecture-based-on-multiple-convolutional-neural-networks"
   }
  ],
  "known_item_recall": {
@@ -18528,6 +18564,7 @@
  "used_by": [
   "3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces",
   "fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis",
+  "lipreading-architecture-based-on-multiple-convolutional-neural-networks",
   "silent-speech-and-emotion-recognition-from-vocal-tract-shape-dynamics-in-real-time-mri",
   "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video"
  ],
@@ -18866,5 +18903,63 @@
    "quote": "we propose to replace the 3D convolutional visual front-end with a video transformer front-end",
    "by": "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video"
   }
- ]
+ ],
+ "counts_lipreading-architecture-based-on-multiple-convolutional-neural-networks": {
+  "subset": "the 29 prior GRID decoders of the M12 GRID protocol table, with the same exclusions",
+  "cutoff": "2021-06",
+  "decoder_studies_before_cutoff": 29,
+  "mention_counts_before_cutoff": {
+   "3D_convolution": 14,
+   "deep_3D_network": 1,
+   "parallel_or_multi_stream": 9
+  },
+  "on_reading_before_cutoff": {
+   "deep_3D_front_end_on_GRID": 0,
+   "parallel_visual_CNN_branches": 0,
+   "multi_scale_attention_on_GRID": {
+    "n": 1,
+    "pid": "arxiv-1810.06178",
+    "note": "pyramid levels combined into an attention mask inside LipNet; not concatenated CNN branches; cited by the target as reference 15"
+   },
+   "note": "the 1 deep-3D hit (arxiv-2003.03206) is a 3D-ResNet18 used for its LRW experiments, with LipNet on GRID; the 9 parallel or multi-stream hits are audio-visual stream fusion, HMM stream weighting, a patch-ensemble mention or citations"
+  },
+  "regexes": {
+   "3D_convolution": "3D[- ]?conv|spatio-?temporal conv|STCNN|3D[- ]?CNN",
+   "deep_3D_network": "3D[- ]?DenseNet|DenseNet[- ]?3D|3D[- ]?ResNet|ResNet[- ]?3D|D3D|I3D|densely connected 3D|3D densely",
+   "parallel_or_multi_stream": "two-stream|dual-stream|multi-stream|multi-branch|multi-grained|multi-path|multi-scale feature fusion|multi-layer feature fusion|ensemble"
+  },
+  "word_level_priors_read": {
+   "arxiv-1810.06990": "2018-10, D3D: 3D convolution then 3D DenseNet, two-layer bidirectional recurrent back end; 78.0% LRW",
+   "arxiv-1908.11618": "2019-08, 52-layer 3D-DenseNet and ResNet-34 in parallel, fused; 82.98% LRW against 81.70% per single branch"
+  },
+  "cited_by_target": {
+   "arxiv-1810.06990": false,
+   "arxiv-1908.11618": false,
+   "arxiv-1810.06178": true
+  }
+ },
+ "usual_approach_lipreading-architecture-based-on-multiple-convolutional-neural-networks": {
+  "design": "shallow 3D-convolution front end (LipNet lineage) with a recurrent back end",
+  "n": 14,
+  "tier": "pattern match",
+  "population_unique": 29,
+  "pids": [
+   "arxiv-1611.01599",
+   "arxiv-1803.04988",
+   "arxiv-1810.06178",
+   "arxiv-2008.02516",
+   "isca-qu19_interspeech"
+  ],
+  "note": "GRID decoder studies first public before 2021-06 naming 3D convolution (mention count); deep 3D front end on GRID 0 and parallel visual CNN branches 0 on reading"
+ },
+ "state_of_the_art_lipreading-architecture-based-on-multiple-convolutional-neural-networks": {
+  "pid": "arxiv-2506.07572",
+  "year": 2025,
+  "metric": "GRID LipNet division, visual only, no target-speaker data: unseen speakers 6.23, seen speakers 0.79 (column labelled CER, text names WER)",
+  "value": 6.23,
+  "unit": "% (unseen)",
+  "timing": "later",
+  "confirmed_in_text": true,
+  "condition": "also arxiv-2310.05058: 9.59% WER unseen without adaptation"
+ }
 }
