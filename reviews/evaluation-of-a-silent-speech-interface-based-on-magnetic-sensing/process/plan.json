@@ -1,0 +1,48 @@
+{
+ "target": "isca-hofe10_interspeech",
+ "first_public": "2010-09",
+ "window": "prior before 2010-03; [concurrent] 2010-03 to 2011-03; [later] after 2011-03",
+ "setting": "Recognizers that output phones or words as text from measured articulator point tracking (EMA coils, or magnets sensed by magnetometers as in PMA); one definition for M05 and M06; the M12 laryngectomy topic uses the published cross-signal setting because the user group defines it.",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "overt read words with parallel audio, as in articulography corpora",
+  "M02": "word labels from prompts, corrected from audio",
+  "M03": "speaker-dependent training",
+  "M04": "overt articulation with auditory feedback",
+  "M07": "closed 57-word forced choice, no language model",
+  "M08": "word labels",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "prompt labels corrected from audio",
+  "M13": "glued pellets, laboratory recording"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "articulography-recognizer-sensing",
+   "inclusion_rule": "Recognizers of phones or words from measured articulator point tracking (EMA coils or magnets sensed by magnetometers); acoustic input at test, inversion, synthesis, displays, tools and reviews excluded; classified by sensing principle.",
+   "pattern": "entry names magnetic tracking, articulography, EMA, permanent magnets or magnetic pellets, and recognition",
+   "metric": "word accuracy, same-sensor and magnetometer-based silent speech recognition"
+  },
+  {
+   "slot": "M06",
+   "topic": "articulatory-signal-speech-recognizer",
+   "reuse": "components/M06/articulatory-signal-speech-recognizer.json",
+   "inclusion_rule": "same inclusion rule as the existing topic; dated tally at 2010-03 within the setting, classified by recognizer family and feature design (positions, positions plus derivatives, derivatives alone, raw sensor values)",
+   "metric": "word accuracy and phone error rate, PMA like-for-like"
+  },
+  {
+   "slot": "M12",
+   "topic": "laryngectomy-participant-silent-speech-evaluation",
+   "reuse": "components/M12/laryngectomy-participant-silent-speech-evaluation.json",
+   "inclusion_rule": "same inclusion rule as the existing topic; dated tally at 2010-03",
+   "metric": "whether people with a laryngectomy are tested"
+  }
+ ]
+}
