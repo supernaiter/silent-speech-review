@@ -1795,6 +1795,55 @@
    "loc": "Table 2",
    "quote": "CTM 35.57 0.0008 53.71 0.0087",
    "used_by": "speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm"
+  },
+  {
+   "pid": "isca-hofe10_interspeech",
+   "role": "target",
+   "loc": "Sec. 2",
+   "quote": "replacing the usual acoustic features by vectors of measured magnetic ﬁeld components.",
+   "used_by": "evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing"
+  },
+  {
+   "pid": "isca-wrench00_icslp",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "Then, the velocities and accelerations associated with these displacements were added to make a 42 dimensional vector.",
+   "used_by": "evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing"
+  },
+  {
+   "pid": "isca-uraga06_interspeech",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "includes ﬁrst and second order derivatives for all static features.",
+   "used_by": "evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing"
+  },
+  {
+   "pid": "isca-frankel00_icslp",
+   "role": "prior",
+   "loc": "Sec. 1.1",
+   "quote": "Their position in the midsagittal plane was recorded 500 times per second",
+   "used_by": "evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing"
+  },
+  {
+   "pid": "isca-hofe13_interspeech",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "M1 90.97% 86.76%",
+   "used_by": "evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing"
+  },
+  {
+   "pid": "isca-gonzalez17_interspeech",
+   "role": "sota",
+   "loc": "Sec. 4",
+   "quote": "the average phone error rate (PER) across all subjects is 32.68% for the audio and 43.95% for PMA.",
+   "used_by": "evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing"
+  },
+  {
+   "pid": "isca-gonzalez14_interspeech",
+   "role": "sota",
+   "loc": "Sec. 1",
+   "quote": "word accuracy results to recognition using audio (98.80 % vs.",
+   "used_by": "evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing"
   }
  ],
  "known_item_recall": {
@@ -1924,6 +1973,7 @@
  },
  "used_by": [
   "development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l",
+  "evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing",
   "speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm"
  ],
  "filtered_population_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": {
@@ -2068,5 +2118,58 @@
   "timing": "later",
   "confirmed_in_text": true
  },
- "verdict_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": "standard: first recurrent recognizer among 12 prior EMA/PMA recognizers, but bidirectional recurrent lip-video recognizers predate it (4 of 9 prior recurrent recognizers, all lip video); the gain over LSTM holds for 12 of 12 speakers"
+ "verdict_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": "standard: first recurrent recognizer among 12 prior EMA/PMA recognizers, but bidirectional recurrent lip-video recognizers predate it (4 of 9 prior recurrent recognizers, all lip video); the gain over LSTM holds for 12 of 12 speakers",
+ "tally_at_target_time_evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing": {
+  "setting": "Recognizers that output phones or words as text from measured articulator point tracking; prior = first public before 2010-03 (target first public 2010-09); [concurrent] 2010-03 to 2011-03; [later] after 2011-03",
+  "prior_unique": 6,
+  "classified": 4,
+  "recognizer_family": {
+   "HMM": 3,
+   "linear dynamic models": 1,
+   "unresolved": 2
+  },
+  "feature_design": {
+   "positions plus derivatives": 3,
+   "positions only": 1,
+   "derivatives without positions": 0,
+   "unresolved": 2
+  },
+  "pids": {
+   "positions plus derivatives": [
+    "zlokarnik1995",
+    "isca-wrench00_icslp",
+    "isca-uraga06_interspeech"
+   ],
+   "positions only": [
+    "isca-frankel00_icslp"
+   ],
+   "unresolved": [
+    "fagan2008",
+    "frankel2001"
+   ]
+  },
+  "tier": "confirmed for the 4 classified",
+  "all_nonacoustic_at_2010_03": {
+   "prior_unique": 16,
+   "HMM": 14,
+   "tier": "pattern match",
+   "added_since_2009_05": [
+    "doi-10.1016-j.specom.2009.11.004",
+    "doi-10.1016-j.specom.2009.12.002",
+    "doi-10.5220-0002814100220031",
+    "isca-hueber09_cdms"
+   ],
+   "note": "the 12 prior studies dated at 2009-05 (HMM 10) plus 4 studies first public 2009-05 to 2010-03, each an HMM recognizer"
+  }
+ },
+ "state_of_the_art_evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing": {
+  "pid": "isca-gonzalez14_interspeech",
+  "year": 2014,
+  "metric": "57-word isolated words, PMA 98.80% vs audio 99.70%, reported in Sec. 1 for the journal version of the target (Hofe et al. 2013, Speech Communication 55: 22-32)",
+  "value": 98.8,
+  "unit": "% word accuracy",
+  "timing": "later",
+  "multi_speaker": "isca-hofe13_interspeech: 71 words, 3 speakers, WordRec 82.72-90.97%",
+  "phone_level": "isca-gonzalez17_interspeech: frame-wise phone classification, 6 speakers, Arctic sentences, PER 43.95% PMA vs 32.68% audio"
+ }
 }
