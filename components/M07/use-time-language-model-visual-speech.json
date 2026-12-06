@@ -9483,6 +9483,37 @@
    "loc": "Table 2",
    "quote": "V 33.0 26.6 23.6 21.9 20.0 19.1",
    "by": "read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models"
+  },
+  {
+   "pid": "doi-10.1016-j.imavis.2016.03.003",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "We built word, viseme and phoneme bigram language models (as required for a particular experiment) from the transcriptions of the 5000 RM sentences not used to make the RM-3000 dataset.",
+   "by": "comparing-phonemes-and-visemes-with-dnn-based-lipreading"
+  },
+  {
+   "pid": "isca-thangthai18_lipread",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "trigram LM 67.69 2.03",
+   "by": "comparing-phonemes-and-visemes-with-dnn-based-lipreading",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-thangthai18_lipread",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "uniform prior LM 6.24 1.63",
+   "by": "comparing-phonemes-and-visemes-with-dnn-based-lipreading",
+   "timing": "later"
+  },
+  {
+   "pid": "isca-thangthai18_lipread",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "4gram LM 68.45 2.02",
+   "by": "comparing-phonemes-and-visemes-with-dnn-based-lipreading",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -9545,6 +9576,7 @@
  },
  "used_by": [
   "audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture",
+  "comparing-phonemes-and-visemes-with-dnn-based-lipreading",
   "deep-lip-reading-a-comparison-of-models-and-an-online-application",
   "end-to-end-audio-visual-speech-recognition-with-conformers",
   "large-scale-visual-speech-recognition",
@@ -9927,5 +9959,204 @@
   "value": 17.6,
   "unit": "% WER",
   "timing": "prior"
+ },
+ "dated_pattern_counts_comparing-phonemes-and-visemes-with-dnn-based-lipreading": {
+  "cutoffs": "first public relative to the target (2017-09, BMVC 2017 Deep Learning for Machine Lip Reading workshop): prior before 2017-03, [concurrent] 2017-03 to 2018-03, [later] after 2018-03; month from the arXiv id, ICASSP month by year, ISCA venues by event month where checked, else September, checked overrides for journal and conference items and for arXiv postings of earlier papers, else year (2017 and 2018 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: ledger names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; versions merged by ledger key, by real title and by a checked pair list; non-decoders removed by a checked list (perception, neuroimaging, synthesis, voice-activity detection, enhancement, surveys) and by a recognizer-term filter; target excluded; 162 prior, 33 [concurrent], 659 [later], 13 date unresolved",
+  "design_regex": {
+   "ngram_lm": "n-gram|[2-5]-gram|bigram|trigram",
+   "word_bigram_lm": "(word|word-level) bigram|bigram (word )?(language model|LM)",
+   "pronunciation_lexicon": "pronunciation (dictionary|lexicon)|\\blexicon\\b|phonetic dictionary",
+   "wfst": "\\bWFSTs?\\b|weighted finite[- ]state",
+   "neural_lm": "(transformer|recurrent|rnn|lstm|neural|character-level) language model|shallow fusion|RNN-LM|external language model",
+   "no_lm": "(without|no) (an? )?(external )?(language model|LM)\\b",
+   "lm_scale_tuned": "(grammar|language model|LM)[- ](scale|scaling|weight)",
+   "lm_ablation": "(uniform|no|without|zero(gram)?|unigram)[^.]{0,40}(language model|LM)[^.]{0,80}(word (accuracy|error|correct)|WER)"
+  },
+  "false_hits_removed": {},
+  "counts": {
+   "prior": {
+    "population": 162,
+    "ngram_lm": 15,
+    "word_bigram_lm": 6,
+    "pronunciation_lexicon": 22,
+    "wfst": 8,
+    "neural_lm": 1,
+    "no_lm": 3,
+    "lm_scale_tuned": 10,
+    "lm_ablation": 0
+   },
+   "concurrent": {
+    "population": 33,
+    "ngram_lm": 3,
+    "word_bigram_lm": 2,
+    "pronunciation_lexicon": 4,
+    "wfst": 2,
+    "neural_lm": 1,
+    "no_lm": 1,
+    "lm_scale_tuned": 1,
+    "lm_ablation": 0
+   },
+   "later": {
+    "population": 659,
+    "ngram_lm": 45,
+    "word_bigram_lm": 6,
+    "pronunciation_lexicon": 61,
+    "wfst": 17,
+    "neural_lm": 77,
+    "no_lm": 17,
+    "lm_scale_tuned": 16,
+    "lm_ablation": 15
+   },
+   "unresolved": {
+    "population": 13,
+    "ngram_lm": 1,
+    "word_bigram_lm": 1,
+    "pronunciation_lexicon": 5,
+    "wfst": 0,
+    "neural_lm": 1,
+    "no_lm": 0,
+    "lm_scale_tuned": 1,
+    "lm_ablation": 0
+   }
+  },
+  "prior_pids": {
+   "ngram_lm": [
+    "arxiv-1409.6689",
+    "arxiv-1611.05358",
+    "arxiv-1611.06986",
+    "arxiv-1710.01142",
+    "arxiv-1710.01169",
+    "arxiv-1710.01288",
+    "conf-icphs2011-cai-visual-speech-recognition",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "isca-bear15_avsp",
+    "isca-howell13_avsp",
+    "isca-kalantari15b-std",
+    "isca-lan10_avsp",
+    "isca-miao16-opendomain",
+    "isca-thangthai15b_avsp",
+    "isca-wiggers02_icslp"
+   ],
+   "word_bigram_lm": [
+    "arxiv-1710.01169",
+    "conf-icphs2011-cai-visual-speech-recognition",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "isca-howell13_avsp",
+    "isca-lan10_avsp",
+    "isca-wiggers02_icslp"
+   ],
+   "pronunciation_lexicon": [
+    "arxiv-1611.05358",
+    "arxiv-1710.01073",
+    "arxiv-1710.01084",
+    "arxiv-1710.01142",
+    "arxiv-1710.01288",
+    "conf-icphs2011-cai-visual-speech-recognition",
+    "doi-10.1007-978-3-319-54184-6_6",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "doi-10.1109-icip.2014.7025274",
+    "isca-bear15_avsp",
+    "isca-cornu15_avsp",
+    "isca-daubias02_icslp",
+    "isca-hueber07_interspeech",
+    "isca-kalantari15-xdb",
+    "isca-kalantari15b-std",
+    "isca-karpov14-assistliving",
+    "isca-lan10_avsp",
+    "isca-niyogi99_avsp",
+    "isca-shdaifat03_avsp",
+    "isca-thangthai15b_avsp",
+    "oa-W2257285929",
+    "oa-W3099202502"
+   ],
+   "wfst": [
+    "arxiv-1611.02879",
+    "arxiv-1611.06986",
+    "arxiv-1710.01288",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "isca-howell13_avsp",
+    "isca-kolossa10-manychmm",
+    "isca-miao16-opendomain",
+    "isca-thangthai15b_avsp"
+   ],
+   "neural_lm": [
+    "arxiv-1501.05396"
+   ],
+   "no_lm": [
+    "arxiv-1409.6689",
+    "doi-10.5220-0003731903220329",
+    "oa-W3099202502"
+   ],
+   "lm_scale_tuned": [
+    "arxiv-1710.01142",
+    "arxiv-1710.01169",
+    "arxiv-1710.01288",
+    "doi-10.1016-j.imavis.2016.03.003",
+    "isca-bear15_avsp",
+    "isca-kalantari15-xdb",
+    "isca-kalantari15b-std",
+    "isca-lan10_avsp",
+    "isca-newman10_avsp",
+    "isca-thangthai15b_avsp"
+   ],
+   "lm_ablation": []
+  },
+  "concurrent_pids": {
+   "ngram_lm": [
+    "arxiv-1710.01297",
+    "arxiv-1805.11688",
+    "isca-thangthai17-dnnsdt"
+   ],
+   "word_bigram_lm": [
+    "arxiv-1805.11688",
+    "isca-thangthai17-dnnsdt"
+   ],
+   "pronunciation_lexicon": [
+    "arxiv-1710.01297",
+    "arxiv-1805.02934",
+    "icassp2017-tatulli-multimodal-cnn-vsr",
+    "isca-thangthai17-dnnsdt"
+   ],
+   "wfst": [
+    "isca-abdelaziz17b-ntcdtimit",
+    "isca-thangthai17-dnnsdt"
+   ],
+   "neural_lm": [
+    "arxiv-1710.11201"
+   ],
+   "no_lm": [
+    "arxiv-1805.11688"
+   ],
+   "lm_scale_tuned": [
+    "isca-thangthai17-dnnsdt"
+   ],
+   "lm_ablation": []
+  },
+  "note": "full-text pattern matches with reference lists removed and ligatures normalised; related-work mentions included, so counts are mention counts and upper bounds over the stated population; a study counts under every design its text names"
+ },
+ "inclusion_rule_comparing-phonemes-and-visemes-with-dnn-based-lipreading": "The one filtered lip-reading decoder population (ledger names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by ledger key and real title; target excluded), dated against 2017-09 (BMVC 2017 workshop): 162 prior (before 2017-03), 33 [concurrent] (2017-03 to 2018-03), 659 [later], 13 date unresolved, classified by the use-time language information its full text names: n-gram or word bigram LM, pronunciation lexicon, WFST, neural LM, no LM, tuned LM scale, and an LM ablation reported with word accuracy or WER. Boundary: a study counts under every design its text names, related-work mentions included (pattern match, upper bound).",
+ "usual_approach_comparing-phonemes-and-visemes-with-dnn-based-lipreading": {
+  "design": "pronunciation lexicon with an n-gram LM and a tuned LM scale; no LM ablation",
+  "n": 22,
+  "tier": "pattern match",
+  "population_unique": 162,
+  "pids": [
+   "doi-10.1016-j.imavis.2016.03.003",
+   "isca-thangthai15b_avsp",
+   "arxiv-1710.01169",
+   "isca-lan10_avsp",
+   "isca-howell13_avsp"
+  ],
+  "note": "162 prior decoders: pronunciation lexicon 22, n-gram LM 15, word bigram 6, WFST 8, tuned LM scale 10, neural LM 1, no LM 3, LM ablation with word accuracy 0. [Concurrent] 33: LM ablation 0. [Later] 659: LM ablation 15, neural LM 77. Howell et al. (prior) vary the grammar scale factor from zero on synthetic features (Sec. 4.1.1); the pattern does not match that wording."
+ },
+ "state_of_the_art_comparing-phonemes-and-visemes-with-dnn-based-lipreading": {
+  "pid": "isca-thangthai18_lipread",
+  "year": 2018,
+  "metric": "TCD-TIMIT speaker-independent, same phoneme DNN-HMM decoded with LMs learnt from training text: uniform 6.24, unigram 10.69, bigram 53.83, trigram 67.69, 4-gram 68.45; random-noise input about 2 under every LM",
+  "value": 68.45,
+  "unit": "% word accuracy",
+  "timing": "later",
+  "confirmed_in_text": true
  }
 }
