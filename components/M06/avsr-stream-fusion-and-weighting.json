@@ -5872,6 +5872,43 @@
    "loc": "Sec. 2",
    "quote": "The missing-data technique [17] employs HMMs trained on clean speech, but uses an adapted likelihood compu- tation",
    "by": "adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn"
+  },
+  {
+   "pid": "doi-10.1007-s10489-014-0629-7",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "Finally, a multi-stream HMM (MSHMM) is applied",
+   "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "doi-10.1007-s10489-014-0629-7",
+   "role": "prior",
+   "loc": "Sec. 7.3",
+   "quote": "we adopted a rather simple tandem approach, a connectionist-HMM [16].",
+   "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "isca-dean07-mshmm",
+   "role": "prior",
+   "loc": "Abstract | Sec. 3.2",
+   "quote": "the best average speech recognition performance occurs with the streams weighted at around 80% audio and 20% video.",
+   "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2201.10439",
+   "role": "sota",
+   "loc": "Sec. 4.2",
+   "quote": "In comparison, the A V models score 3.1% and 2.9% for the VGG and ViT front-ends.",
+   "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2201.10439",
+   "role": "sota",
+   "loc": "Sec. 4.1",
+   "quote": "The resulting dataset contains about 90k hours of transcribed video",
+   "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -6046,6 +6083,7 @@
   "audio-visual-speech-recognition-using-deep-learning",
   "deep-multimodal-learning-for-audio-visual-speech-recognition",
   "how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition",
+  "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
   "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition",
   "modality-attention-for-end-to-end-audio-visual-speech-recognition",
   "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling",
@@ -8377,6 +8415,326 @@
   ],
   "unread": 499,
   "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ },
+ "inclusion_rule_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": "AVSR decoders of one filtered population (lip-reading, VSR and AVSR decoders, AVSR subset by title or ledger slots; surveys, datasets, perception and non-decoders removed; versions merged; target excluded), classified by the fusion design their full text names: multi-stream or coupled HMMs with stream weights, automatic or adaptive weights, reliability- or SNR-driven weights, feature concatenation, deep multimodal networks, and learned deep features fed to a multi-stream HMM. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); dated against 2015-09.",
+ "dated_pattern_counts_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2015-09, Interspeech 2015, 6-10 September 2015): prior before 2015-03, [concurrent] 2015-03 to 2016-03, [later] after 2016-03; month from the arXiv id, ISCA venues September, ICASSP by year, checked journal and conference months (doi-10.1007-s10489-014-0629-7 2014-12, iccv15-sui_dboltzmann 2015-12), else year (2015 or 2016 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: optical-camera input and lip reading, VSR or AVSR named in the title or the ledger slots, plus decoders added on reading (isca-ukai15_avsp among them); surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis and keyword spotting removed; versions merged by record key plus a checked pair list; target excluded; AVSR subset by title or ledger slots",
+  "population_unique": 273,
+  "bins": {
+   "prior": 82,
+   "concurrent": 2,
+   "later": 189,
+   "unresolved": 0
+  },
+  "design_regex": {
+   "multistream_hmm": "multi-?stream (hmm|hidden markov)|\\bMSHMMs?\\b|stream weights?|coupled hmm|\\bCHMMs?\\b|product hmm",
+   "automatic_stream_weighting": "(dynamic|adaptive|automatic|estimat\\w*|optimi[sz]\\w*|discriminative\\w*|learn\\w*)[^.]{0,30}(stream|modality) weight|(stream|modality) weights?[^.]{0,40}(estimat|optimi[sz]|adapt|learn|reliabilit|dynamic)",
+   "reliability_or_snr_weighting": "reliability[- ](measure|estimate|based|weight)|confidence measure|stream confidence|weights?[^.]{0,60}(snr|signal[- ]to[- ]noise|noise level)|(snr|noise level)[^.]{0,60}weight",
+   "feature_concatenation": "feature[- ](level )?fusion|early (integration|fusion)|concatenat\\w*[^.]{0,40}(audio|acoustic|visual) features?",
+   "deep_multimodal_fusion": "bimodal (deep )?(auto-?encoder|network|DBN)|multi-?modal deep|deep multi-?modal|multi-?modal (auto-?encoder|DBN|deep belief|RBM)|shared representation",
+   "learned_deep_features": "convolutional neural net|\\bCNNs?\\b|deep belief|\\bDBNs?\\b|auto-?encoder|deep neural net|\\bDNNs?\\b|restricted boltzmann",
+   "deep_features_in_multistream": "multi-?stream (hmm|hidden markov)|\\bMSHMMs?\\b|stream weights? AND convolutional neural net|\\bCNNs?\\b|deep belief|\\bDBNs?\\b|auto-?encoder|deep neural net|\\bDNNs?\\b|bottle-?neck"
+  },
+  "counts": {
+   "prior": {
+    "multistream_hmm": 42,
+    "automatic_stream_weighting": 19,
+    "reliability_or_snr_weighting": 25,
+    "feature_concatenation": 37,
+    "deep_multimodal_fusion": 1,
+    "learned_deep_features": 5,
+    "deep_features_in_multistream": 3
+   },
+   "concurrent": {
+    "multistream_hmm": 2,
+    "automatic_stream_weighting": 2,
+    "reliability_or_snr_weighting": 1,
+    "feature_concatenation": 1,
+    "deep_multimodal_fusion": 1,
+    "learned_deep_features": 1,
+    "deep_features_in_multistream": 1
+   },
+   "later": {
+    "multistream_hmm": 19,
+    "automatic_stream_weighting": 13,
+    "reliability_or_snr_weighting": 19,
+    "feature_concatenation": 72,
+    "deep_multimodal_fusion": 33,
+    "learned_deep_features": 126,
+    "deep_features_in_multistream": 16
+   },
+   "unresolved": {
+    "multistream_hmm": 0,
+    "automatic_stream_weighting": 0,
+    "reliability_or_snr_weighting": 0,
+    "feature_concatenation": 0,
+    "deep_multimodal_fusion": 0,
+    "learned_deep_features": 0,
+    "deep_features_in_multistream": 0
+   }
+  },
+  "pids": {
+   "prior": {
+    "multistream_hmm": [
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-tasl.2008.2011515",
+     "doi-10.1109-tcyb.2013.2250954",
+     "doi-10.1109-tsp.2009.2026513",
+     "doi-10.1155-2011-294010",
+     "doi-10.21437-icslp.2000-468",
+     "doi-10.5281-zenodo.42298",
+     "doi-10.5281-zenodo.43183",
+     "isca-abdelaziz13-twinhmm",
+     "isca-abdelaziz14-streamw",
+     "isca-barker07-avsfd",
+     "isca-chaloupka08_avsp",
+     "isca-dean07-fhmm",
+     "isca-dean07-mshmm",
+     "isca-heckmann03_avsp",
+     "isca-huang03_avsp",
+     "isca-huang05d_interspeech",
+     "isca-huang05e_interspeech",
+     "isca-huang09b-cdt",
+     "isca-karpov10",
+     "isca-kolossa09_avsp",
+     "isca-kolossa10-manychmm",
+     "isca-lucey08_avsp",
+     "isca-marcheret04-interspeech",
+     "isca-martinez04-interspeech",
+     "isca-miyajima00_icslp",
+     "isca-navarathna11-dsb",
+     "isca-pachoud09_avsp",
+     "isca-potamianos00c_icslp",
+     "isca-potamianos03_avsp",
+     "isca-seymour05_postfusion",
+     "isca-seymour07_mwsp",
+     "isca-shao06_interspeech",
+     "isca-shdaifat05_interspeech",
+     "isca-shen10_avsp",
+     "isca-shen13_avsp",
+     "isca-tamura10c",
+     "isca-wiggers02_icslp",
+     "isca-wu07d-2dpca",
+     "isca-yoshida10_avsp",
+     "isca-yoshinaga03_avsp",
+     "oa-W2257285929"
+    ],
+    "automatic_stream_weighting": [
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-tasl.2008.2011515",
+     "doi-10.1109-tcyb.2013.2250954",
+     "doi-10.21437-icslp.2000-468",
+     "isca-abdelaziz14-streamw",
+     "isca-barker07-avsfd",
+     "isca-dean07-mshmm",
+     "isca-heckmann03_avsp",
+     "isca-huang03_avsp",
+     "isca-karpov10",
+     "isca-kolossa09_avsp",
+     "isca-miyajima00_icslp",
+     "isca-potamianos03_avsp",
+     "isca-seymour05_postfusion",
+     "isca-seymour07_mwsp",
+     "isca-shao06_interspeech",
+     "isca-yoshida10_avsp",
+     "isca-yoshinaga03_avsp",
+     "oa-W2257285929"
+    ],
+    "reliability_or_snr_weighting": [
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-tasl.2008.2011515",
+     "doi-10.1109-tcyb.2013.2250954",
+     "doi-10.21437-icslp.2000-468",
+     "doi-10.5281-zenodo.38970",
+     "doi-10.5772-6364",
+     "isca-abdelaziz14-streamw",
+     "isca-barker07-avsfd",
+     "isca-chaloupka08_avsp",
+     "isca-gurbuz01_eurospeech",
+     "isca-heckmann00_icslp",
+     "isca-heckmann01-annhmm",
+     "isca-heckmann01_eurospeech",
+     "isca-heckmann03_avsp",
+     "isca-karpov10",
+     "isca-kolossa09_avsp",
+     "isca-matthews96_icslp",
+     "isca-miyajima00_icslp",
+     "isca-potamianos00c_icslp",
+     "isca-seymour07_mwsp",
+     "isca-shao06_interspeech",
+     "isca-wiggers02_icslp",
+     "isca-yoshida10_avsp",
+     "isca-yoshinaga03_avsp",
+     "oa-W2257285929"
+    ],
+    "feature_concatenation": [
+     "arxiv-1501.05396",
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-tcyb.2013.2250954",
+     "doi-10.1155-2011-294010",
+     "doi-10.21437-icslp.2000-468",
+     "doi-10.5281-zenodo.38970",
+     "doi-10.5281-zenodo.43183",
+     "doi-10.5772-6364",
+     "isca-chaloupka08_avsp",
+     "isca-dean07-fhmm",
+     "isca-dean07-mshmm",
+     "isca-deligne02_icslp",
+     "isca-gan07-af",
+     "isca-heracleous10_avsp",
+     "isca-huang03_avsp",
+     "isca-kjellstrom07_capt",
+     "isca-krone97_avsp",
+     "isca-lucey01_eurospeech",
+     "isca-martinez04-interspeech",
+     "isca-matthews96_icslp",
+     "isca-miyajima00_icslp",
+     "isca-navarathna11-dsb",
+     "isca-pachoud09_avsp",
+     "isca-potamianos01-impaired",
+     "isca-potamianos01_eurospeech",
+     "isca-potamianos03_avsp",
+     "isca-potamianos03_eurospeech",
+     "isca-seymour05_postfusion",
+     "isca-seymour07_mwsp",
+     "isca-shen10_avsp",
+     "isca-shen13_avsp",
+     "isca-tamura10c",
+     "isca-wiggers02_icslp",
+     "isca-yoshinaga03_avsp",
+     "oa-W2257285929",
+     "oa-W3099202502",
+     "openaccess_avsp_talle99"
+    ],
+    "deep_multimodal_fusion": [
+     "arxiv-1501.05396"
+    ],
+    "learned_deep_features": [
+     "arxiv-1501.05396",
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-tcyb.2013.2250954",
+     "oa-W2257285929",
+     "oa-W3099202502"
+    ],
+    "deep_features_in_multistream": [
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-tcyb.2013.2250954",
+     "oa-W2257285929"
+    ]
+   },
+   "concurrent": {
+    "multistream_hmm": [
+     "isca-thangthai15b_avsp",
+     "isca-ukai15_avsp"
+    ],
+    "automatic_stream_weighting": [
+     "isca-thangthai15b_avsp",
+     "isca-ukai15_avsp"
+    ],
+    "reliability_or_snr_weighting": [
+     "isca-ukai15_avsp"
+    ],
+    "feature_concatenation": [
+     "isca-thangthai15b_avsp"
+    ],
+    "deep_multimodal_fusion": [
+     "isca-thangthai15b_avsp"
+    ],
+    "learned_deep_features": [
+     "isca-thangthai15b_avsp"
+    ],
+    "deep_features_in_multistream": [
+     "isca-thangthai15b_avsp"
+    ]
+   },
+   "unresolved": {
+    "multistream_hmm": [],
+    "automatic_stream_weighting": [],
+    "reliability_or_snr_weighting": [],
+    "feature_concatenation": [],
+    "deep_multimodal_fusion": [],
+    "learned_deep_features": [],
+    "deep_features_in_multistream": []
+   }
+  },
+  "unresolved_ids": [],
+  "note": "full-text pattern matches with reference lists removed; related-work mentions included (upper bounds); mention counts over the stated population",
+  "read_outcome": {
+   "prior": "82 prior AVSR decoders: multi-stream or coupled HMM or stream weights 42, feature concatenation 37, automatic or adaptive weighting 19, reliability- or SNR-driven weights 25, deep multimodal network 1 (arxiv-1501.05396), learned deep features 5 (2 on reading: doi-10.1007-s10489-014-0629-7 and arxiv-1501.05396; the other 3 match dynamic Bayesian networks or a broadcast-news source), learned deep features inside a multi-stream HMM 3 pattern hits, 1 on reading: doi-10.1007-s10489-014-0629-7 (denoising-autoencoder audio features and CNN phoneme posteriors as visual features, integrated by a multi-stream HMM with weights swept 0 to 1 in 0.1 steps, best result over all weight pairs reported)",
+   "concurrent": "2 [concurrent]: isca-thangthai15b_avsp (DNN lip-reading features), isca-ukai15_avsp (same-group stream-weight estimation on CENSREC-1-AV)",
+   "cited_by_target": "Huang and Kingsbury 2013 (target ref. [9]): DBN fusion of mid-level single-modality features; Ngiam et al. 2011 (target ref. [7]) is in the lip-reading population",
+   "weights": "isca-dean07-mshmm (read): about 80% audio and 20% video gives the best average result, the same split the target selects"
+  }
+ },
+ "usual_approach_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": {
+  "design": "multi-stream or coupled HMM with stream weights named (mention count); feature concatenation in 37; learned deep features inside a multi-stream HMM in 1 on reading",
+  "n": 42,
+  "tier": "pattern match",
+  "population_unique": 82,
+  "pids": [
+   "isca-dean07-mshmm",
+   "isca-potamianos00c_icslp",
+   "isca-miyajima00_icslp",
+   "doi-10.1109-tasl.2008.2011515",
+   "doi-10.1007-s10489-014-0629-7"
+  ],
+  "note": "82 prior AVSR decoders (before 2015-03), mention counts, upper bounds; [concurrent] 2"
+ },
+ "state_of_the_art_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": {
+  "pid": "arxiv-2201.10439",
+  "year": 2022,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "LRS3 WER, NoiseX babble at 0 dB SNR, audio-only 6.1 against audio-visual 2.9 (ViT front end; 3.1 with VGG), about 90k hours of YouTube training video, open vocabulary, speaker-independent; not like-for-like with CENSREC-1-AV digits",
+  "value": 2.9,
+  "unit": "% WER"
+ },
+ "known_item_recall_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": {
+  "seeds": [
+   "doi-10.1007-s10489-014-0629-7",
+   "isca-dean07-mshmm",
+   "isca-potamianos00c_icslp",
+   "isca-miyajima00_icslp",
+   "arxiv-1501.05396"
+  ],
+  "matched": [
+   "doi-10.1007-s10489-014-0629-7",
+   "isca-dean07-mshmm",
+   "isca-potamianos00c_icslp",
+   "isca-miyajima00_icslp",
+   "arxiv-1501.05396"
+  ],
+  "recall": 1.0
+ },
+ "tally_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 349,
+  "usual_approach": {
+   "design": "multi-stream or coupled HMM with stream weights named (mention count); feature concatenation in 37; learned deep features inside a multi-stream HMM in 1 on reading",
+   "n": 42,
+   "tier": "pattern match",
+   "population_unique": 82
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2201.10439",
+   "year": 2022,
+   "metric": "LRS3 WER, NoiseX babble at 0 dB SNR, audio-only 6.1 against audio-visual 2.9 (ViT front end; 3.1 with VGG), about 90k hours of YouTube training video, open vocabulary, speaker-independent; not like-for-like with CENSREC-1-AV digits",
+   "value": 2.9,
+   "unit": "% WER",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 3,
+  "read_prior": [
+   "doi-10.1007-s10489-014-0629-7",
+   "isca-dean07-mshmm"
+  ],
+  "read_concurrent": [],
+  "read_sota": [
+   "arxiv-2201.10439"
+  ],
   "known_item_recall": 1.0
  }
 }

@@ -1,0 +1,58 @@
+{
+ "target": "isca-ninomiya15-dbnf",
+ "pids": [
+  "isca-ninomiya15-dbnf",
+  "isca-ninomiya15_interspeech"
+ ],
+ "first_public": "2015-09",
+ "window": {
+  "prior": "before 2015-03",
+  "concurrent": "2015-03 to 2016-03",
+  "later": "after 2016-03"
+ },
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "CENSREC-1-AV read Japanese connected digits.",
+  "M02": "HMM-state frame targets (179 states) for the bottleneck networks, as in audio tandem ASR.",
+  "M03": "Multi-condition training with city, expressway and music noise; layer-wise pre-training.",
+  "M04": "Pre-recorded utterances, offline.",
+  "M05": "CENSREC-1-AV microphone audio and 81 x 55 grayscale lip images.",
+  "M07": "Closed ten-digit vocabulary with digit HMMs; grammar and LM not stated.",
+  "M08": "Digit strings.",
+  "M09": "Offline corpus task.",
+  "M10": "Offline corpus task.",
+  "M11": "Corpus digit transcripts.",
+  "M13": "Laboratory corpus; no runtime reported."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR decoders of one filtered population (lip-reading, VSR and AVSR decoders, AVSR subset by title or ledger slots; surveys, datasets, perception and non-decoders removed; versions merged; target excluded), classified by the fusion design they name: multi-stream or coupled HMMs with stream weights, automatic or adaptive weights, reliability- or SNR-driven weights, feature concatenation, deep multimodal networks, and learned deep features fed to a multi-stream HMM. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); dated against 2015-09.",
+   "metric": "WER under additive noise",
+   "better": "lower"
+  },
+  {
+   "slot": "M06",
+   "topic": "deep-bottleneck-visual-features-lipreading",
+   "reuse": "components/M06/deep-bottleneck-visual-features-lipreading.json",
+   "inclusion_rule": "Lip-reading, VSR and AVSR decoders of the same filtered population, classified by the front end they name: bottleneck features, deep autoencoder, learned deep features, a network on pixel input, hand-crafted features (PCA or eigenface scores, DCT, AAM), and bottleneck features computed from hand-crafted inputs; for the AVSR subset also bottleneck or tandem features. Boundary: an autoencoder whose code is not taken from a classifier trained on speech units is not a bottleneck feature; mention counts are upper bounds; dated against 2015-09.",
+   "metric": "WER or accuracy",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "The AVSR subset of the same population, classified by additive noise at stated SNRs, babble, run variability or significance testing, speaker rotation, a held-out or development set used for tuning, degraded video and multi-condition training. Boundary: mention counts, related work included (upper bound); for the deciding comparison (where stream weights are chosen) only priors read in full count; dated against 2015-09.",
+   "metric": "protocol",
+   "better": "n/a"
+  }
+ ]
+}
