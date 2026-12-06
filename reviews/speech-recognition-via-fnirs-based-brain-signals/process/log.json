@@ -1,0 +1,66 @@
+{
+ "slug": "speech-recognition-via-fnirs-based-brain-signals",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-06T22:02:52+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": "2026-12-06T22:08:42+00:00"
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-06T22:11:37+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-06T21:45:19+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-06T22:11:59+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-06T22:13:13+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 103 found, 0 missing, 16 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-perceived-speech-noninvasive-cross-listener-training": "ok",
+  "topic counts M05-perceived-speech-noninvasive-decoding-sensor": "ok",
+  "topic counts M08-perceived-speech-noninvasive-decoder-output": "ok",
+  "topic counts M12-perceived-speech-noninvasive-class-definition-and-test-partition": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "1e2e756d01d6340c2417d438ae247fedae663a826850deb5ad6c6eebb845698b",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "e8a70a09aa6de9f44dabca89b49999dd1a33f4b014759fcb8827e7a2a8c2747a",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 14217,
+  "final": 16695
+ }
+}

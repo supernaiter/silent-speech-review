@@ -332,6 +332,30 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
 | Decoding covert speech for intuitive control of brain-computer | 2019 |  |
 
+## perceived-speech-noninvasive-cross-listener-training
+
+- Table: [`perceived-speech-noninvasive-cross-listener-training.csv`](perceived-speech-noninvasive-cross-listener-training.csv) (1526 slot-filled, 581 pattern match, usual design in 8, 5 read in full)
+- Inclusion rule: Decoders that classify or identify heard speech (spoken words, syllables, sentences, stories, speech categories, time segments of a heard narrative, or the attended talker or stream) from non-invasive recordings (scalp EEG, MEG, fMRI, fNIRS), scored on single trials, segments or trial averages. Boundary: production, imagery, reading and lip-reading tasks; activation, ERP, encoding or connectivity studies without a decoder; envelope tracking used only to predict intelligibility; non-speech sounds only; and reviews are excluded. Versions of one study count once. The same population is used for M03, M05, M08 and M12.
+- Used in: [Speech Recognition via fNIRS Based Brain Signals](../../reviews/speech-recognition-via-fnirs-based-brain-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| What Was I Thinking? Using Multi-Voxel Pattern Analysis to Identify Shared Neural Representations Between External and Internal Speech | 2017 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Brain wave recognition of words | 1997 |  |
+| Decoding Speech Perception by Native and Non-Native Speakers Using | 2013 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| Robust decoding of selective auditory attention from MEG in a competin | 2015 |  |
+| Target speaker detection with concealed EEG around the ear | 2016 |  |
+| Functional and spatial segregation within the inferior frontal and superior temporal cortices during listening, articulation imagery, and production of vowels | 2017 |  |
+| Decoding four different sound-categories in the auditory cortex using functional near-infrared spectroscopy | 2016 |  |
+| Attentional selection in a cocktail party environment can be decoded from single-trial EEG | 2015 |  |
+| Decoding spatial attention with EEG and virtual acoustic space | 2017 |  |
+| A Graphical Model for Online Auditory Scene Modulation Using EEG Evidence for Attention. | 2017 |  |
+| A Reduced-Dimension fMRI Shared Response Model | 2015 |  |
+| Vowel decoding from single-trial speech-evoked electrophysiological responses: A feature-based machine learning approach | 2017 |  |
+| Sensorimotor Representation of Speech Perception. Cross-Decoding of Place | 2018 |  |
+
 ## self-supervised-pretraining
 
 - Table: [`self-supervised-pretraining.csv`](self-supervised-pretraining.csv) (1526 slot-filled, 123 pattern match, usual design in 31, 3 read in full)

@@ -1,0 +1,64 @@
+{
+ "target": "pmc-6189799-fnirsspeech",
+ "pids": [
+  "pmc-6189799-fnirsspeech",
+  "pmc-6189799-fnirs-speech",
+  "doi-10.3389-fnins.2018.00695"
+ ],
+ "first_public": "2018-10",
+ "window": "prior before 2018-04; [concurrent] 2018-04 to 2019-04; [later] after 2019-04",
+ "setting": "heard speech decoded from non-invasive recordings (scalp EEG, MEG, fMRI, fNIRS); one population for all four topics",
+ "changed": [
+  "M03",
+  "M05",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "passive listening, no training-time action",
+  "M02": "labels are story slices; no auxiliary supervision",
+  "M04": "passive listening to stories heard once",
+  "M06": "PCA and logistic regression closed-set classifier",
+  "M07": "no use-time lexicon or language model; closed class set",
+  "M09": "offline analysis",
+  "M10": "offline analysis",
+  "M11": "reference is the playback timing",
+  "M13": "two laboratory continuous-wave fNIRS systems, offline"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "perceived-speech-noninvasive-cross-listener-training",
+   "inclusion_rule": "Decoders that classify or identify heard speech (spoken words, syllables, sentences, stories, speech categories, time segments of a heard narrative, or the attended talker or stream) from non-invasive recordings (scalp EEG, MEG, fMRI, fNIRS), scored on single trials, segments or trial averages. Boundary: production, imagery, reading and lip-reading tasks; activation, ERP, encoding or connectivity studies without a decoder; envelope tracking used only to predict intelligibility; non-speech sounds only; and reviews are excluded. Versions of one study count once. The same population is used for M03, M05, M08 and M12.",
+   "pattern": "(?:fnirs|near-infrared|\\bfmri\\b|\\bmeg\\b|magnetoencephalograph|scalp_eeg|\\beeg\\b|electroencephalograph)[\\s\\S]{0,3000}?(?:listen|heard|perceiv|perception|stor(?:y|ies)|narrative|attended speaker|auditory attention)|(?:listen|heard|perceiv|perception|stor(?:y|ies)|narrative|attended speaker|auditory attention)[\\s\\S]{0,3000}?(?:fnirs|near-infrared|\\bfmri\\b|\\bmeg\\b|magnetoencephalograph|scalp_eeg|\\beeg\\b|electroencephalograph)",
+   "design_field": "training on other listeners; alignment",
+   "metric": "classification accuracy (%)"
+  },
+  {
+   "slot": "M05",
+   "topic": "perceived-speech-noninvasive-decoding-sensor",
+   "inclusion_rule": "Decoders that classify or identify heard speech (spoken words, syllables, sentences, stories, speech categories, time segments of a heard narrative, or the attended talker or stream) from non-invasive recordings (scalp EEG, MEG, fMRI, fNIRS), scored on single trials, segments or trial averages. Boundary: production, imagery, reading and lip-reading tasks; activation, ERP, encoding or connectivity studies without a decoder; envelope tracking used only to predict intelligibility; non-speech sounds only; and reviews are excluded. Versions of one study count once. The same population is used for M03, M05, M08 and M12.",
+   "pattern": "(?:fnirs|near-infrared|\\bfmri\\b|\\bmeg\\b|magnetoencephalograph|scalp_eeg|\\beeg\\b|electroencephalograph)[\\s\\S]{0,3000}?(?:listen|heard|perceiv|perception|stor(?:y|ies)|narrative|attended speaker|auditory attention)|(?:listen|heard|perceiv|perception|stor(?:y|ies)|narrative|attended speaker|auditory attention)[\\s\\S]{0,3000}?(?:fnirs|near-infrared|\\bfmri\\b|\\bmeg\\b|magnetoencephalograph|scalp_eeg|\\beeg\\b|electroencephalograph)",
+   "design_field": "modalities",
+   "metric": "classification accuracy (%)"
+  },
+  {
+   "slot": "M08",
+   "topic": "perceived-speech-noninvasive-decoder-output",
+   "inclusion_rule": "Decoders that classify or identify heard speech (spoken words, syllables, sentences, stories, speech categories, time segments of a heard narrative, or the attended talker or stream) from non-invasive recordings (scalp EEG, MEG, fMRI, fNIRS), scored on single trials, segments or trial averages. Boundary: production, imagery, reading and lip-reading tasks; activation, ERP, encoding or connectivity studies without a decoder; envelope tracking used only to predict intelligibility; non-speech sounds only; and reviews are excluded. Versions of one study count once. The same population is used for M03, M05, M08 and M12.",
+   "pattern": "(?:fnirs|near-infrared|\\bfmri\\b|\\bmeg\\b|magnetoencephalograph|scalp_eeg|\\beeg\\b|electroencephalograph)[\\s\\S]{0,3000}?(?:listen|heard|perceiv|perception|stor(?:y|ies)|narrative|attended speaker|auditory attention)|(?:listen|heard|perceiv|perception|stor(?:y|ies)|narrative|attended speaker|auditory attention)[\\s\\S]{0,3000}?(?:fnirs|near-infrared|\\bfmri\\b|\\bmeg\\b|magnetoencephalograph|scalp_eeg|\\beeg\\b|electroencephalograph)",
+   "design_field": "output class definition",
+   "metric": "classification accuracy (%)"
+  },
+  {
+   "slot": "M12",
+   "topic": "perceived-speech-noninvasive-class-definition-and-test-partition",
+   "inclusion_rule": "Decoders that classify or identify heard speech (spoken words, syllables, sentences, stories, speech categories, time segments of a heard narrative, or the attended talker or stream) from non-invasive recordings (scalp EEG, MEG, fMRI, fNIRS), scored on single trials, segments or trial averages. Boundary: production, imagery, reading and lip-reading tasks; activation, ERP, encoding or connectivity studies without a decoder; envelope tracking used only to predict intelligibility; non-speech sounds only; and reviews are excluded. Versions of one study count once. The same population is used for M03, M05, M08 and M12.",
+   "pattern": "(?:fnirs|near-infrared|\\bfmri\\b|\\bmeg\\b|magnetoencephalograph|scalp_eeg|\\beeg\\b|electroencephalograph)[\\s\\S]{0,3000}?(?:listen|heard|perceiv|perception|stor(?:y|ies)|narrative|attended speaker|auditory attention)|(?:listen|heard|perceiv|perception|stor(?:y|ies)|narrative|attended speaker|auditory attention)[\\s\\S]{0,3000}?(?:fnirs|near-infrared|\\bfmri\\b|\\bmeg\\b|magnetoencephalograph|scalp_eeg|\\beeg\\b|electroencephalograph)",
+   "design_field": "class definition and test partition",
+   "metric": "classification accuracy (%)"
+  }
+ ]
+}
