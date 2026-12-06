@@ -9341,6 +9341,42 @@
    "loc": "Table IV",
    "quote": "+ 6-gram LM (0.8) 9.98 90.02 65 ms",
    "note": "attempted speech, intracortical; not like-for-like"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abc742",
+   "role": "prior",
+   "loc": "Sec. Results; Fig. 2b",
+   "quote": "the default language model in Deep-Speech (trained on librispeech corpus, a general purpose character-level language model of English, _L1), and a domain specific language model (_L2) created using all training data specific to the task."
+  },
+  {
+   "pid": "doi-10.1056-nejmoa2027540",
+   "role": "prior",
+   "loc": "Results, Sentence decoding",
+   "quote": "without language modeling and 25.6% (95% CI, 17.1 to 37.1) with language modeling"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33611-3",
+   "role": "prior",
+   "loc": "Methods, beam search",
+   "quote": "denotes the probability of  under the DistilGPT-2 language model, a low-parameter variant of GPT-2"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "role": "prior",
+   "loc": "Fig. 2a caption",
+   "quote": "a custom, 125,000-word trigram model implemented in Kaldi"
+  },
+  {
+   "pid": "arxiv-2603.12628",
+   "role": "sota",
+   "loc": "Results",
+   "quote": "task achieved average character error rates (CERs) below 50% (mean speaking CER = 31.52%; mean listening CER = 37.28%), with the best CERs reaching 14.71%"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.adz9968",
+   "role": "sota",
+   "loc": "Methods, Language model",
+   "quote": "This language model was trained on a corpus consisting of the predefined set of sentences used in the experimental tasks."
   }
  ],
  "known_item_recall": {
@@ -9419,6 +9455,167 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language",
   "neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human"
- ]
+ ],
+ "prior_tally_acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language": {
+  "reference_date": "2023-11 (prior before 2023-05)",
+  "inclusion_rule": "Human intracranial (ECoG, sEEG, depth or intracortical) decoders that output a multi-word or multi-character sequence (sentence or phrase, open or closed set) from produced or attempted speech, first public before 2023-05 (target first public 2023-11; [concurrent] 2023-05 to 2024-05). Boundary: isolated-unit or single-word classifiers (including word reconstruction from phoneme classifiers), synthesis-only and perception-only decoders, reviews, datasets and non-speech BCIs (handwriting, typing, cursor) are excluded; versions and repeated reports of one experiment count once; target versions excluded.",
+  "population_unique": 7,
+  "prior": [
+   {
+    "sid": "S1",
+    "label": "Herff 2015 Brain-to-Text (ECoG, overt read phrases)",
+    "first_public": "2015-06",
+    "pids": [
+     "doi-10.3389-fnins.2015.00217",
+     "pmc-4464168-brain2text",
+     "pmc-4464168-brain2text15",
+     "isca-heger15_interspeech"
+    ]
+   },
+   {
+    "sid": "S2",
+    "label": "Moses 2019 question-and-answer decoding (ECoG, overt, closed utterance sets)",
+    "first_public": "2019-07",
+    "pids": [
+     "doi-10.1038-s41467-019-10994-4",
+     "pmc-6667454-qa",
+     "pmc-6667454-qadialogue"
+    ]
+   },
+   {
+    "sid": "S3",
+    "label": "Makin 2020 encoder-decoder (ECoG, overt read sentences)",
+    "first_public": "2020-03",
+    "pids": [
+     "doi-10.1038-s41593-020-0608-8",
+     "pmc-10560395-makin"
+    ]
+   },
+   {
+    "sid": "S4",
+    "label": "Sun 2020 Brain2Char (ECoG, overt read sentences; arXiv 2019-09)",
+    "first_public": "2019-09",
+    "pids": [
+     "doi-10.1088-1741-2552-abc742",
+     "pmc-9591243-brain2char"
+    ]
+   },
+   {
+    "sid": "S5",
+    "label": "Moses 2021 (ECoG, attempted speech, 50 words)",
+    "first_public": "2021-07",
+    "pids": [
+     "doi-10.1056-nejmoa2027540",
+     "pmc-8972947-nejmspeech"
+    ]
+   },
+   {
+    "sid": "S6",
+    "label": "Metzger 2022 spelling (ECoG, silently attempted code words, 1152 words)",
+    "first_public": "2022-11",
+    "pids": [
+     "doi-10.1038-s41467-022-33611-3",
+     "pmc-9643551-bravospell",
+     "pmc-9643551-bravospelling"
+    ]
+   },
+   {
+    "sid": "S7",
+    "label": "Willett 2023 (intracortical, attempted speech, 125,000 words; bioRxiv 2023-01)",
+    "first_public": "2023-01",
+    "pids": [
+     "doi-10.1038-s41586-023-06377-x",
+     "pmc-10468393-neuroprosthesis"
+    ]
+   }
+  ],
+  "design_counts": [
+   {
+    "design": "word-level n-gram with a lexicon in Viterbi or beam search",
+    "n": 5,
+    "pids": [
+     "doi-10.3389-fnins.2015.00217",
+     "doi-10.1088-1741-2552-abc742",
+     "doi-10.1056-nejmoa2027540",
+     "doi-10.1038-s41467-022-33611-3",
+     "doi-10.1038-s41586-023-06377-x"
+    ]
+   },
+   {
+    "design": "neural language-model rescoring",
+    "n": 1,
+    "pids": [
+     "doi-10.1038-s41467-022-33611-3"
+    ]
+   },
+   {
+    "design": "closed utterance set with a context prior",
+    "n": 1,
+    "pids": [
+     "doi-10.1038-s41467-019-10994-4"
+    ]
+   },
+   {
+    "design": "no use-time language model",
+    "n": 1,
+    "pids": [
+     "doi-10.1038-s41593-020-0608-8"
+    ]
+   },
+   {
+    "design": "phonetic-unit (sub-word) n-gram or pinyin conversion",
+    "n": 0
+   }
+  ],
+  "tonal_language_priors": 0,
+  "precedent_outside_population": "Decoding through pinyin before characters: CSSMCM (Mandarin lip reading, 2019), a pinyin and tone stage before character prediction."
+ },
+ "usual_approach_acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language": {
+  "design": "word-level n-gram language model with a lexicon",
+  "n": 5,
+  "tier": "confirmed",
+  "population_unique": 7
+ },
+ "state_of_the_art_acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language": {
+  "pid": "arxiv-2603.12628",
+  "year": 2026,
+  "timing": "later",
+  "metric": "Mandarin spoken-sentence CER from sEEG, toneless pinyin top-20 candidates to a post-trained 7B LLM, 12 participants (6 under 50% CER, mean 31.52%), test sentences from 22 or 66 toneless syllables; best participant",
+  "value": 14.71,
+  "unit": "% CER"
+ },
+ "tally_acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language": {
+  "slot_filled_unique": 119,
+  "string_match_unique": 618,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "no use-time language model",
+   "n": 18,
+   "tier": "pattern match",
+   "population_unique": 20
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2604-16441-iphoneme",
+   "year": 2026,
+   "metric": "PER change from adding a 6-gram phoneme LM to greedy CTC output (10.62% to 9.98%), intracortical, one participant (T15), offline",
+   "value": 9.98,
+   "unit": "% PER",
+   "timing": "later"
+  },
+  "read": 11,
+  "read_prior": [
+   "doi-10.1038-s41467-019-10994-4",
+   "doi-10.1038-s41467-022-33611-3",
+   "doi-10.1038-s41586-023-06377-x",
+   "doi-10.1056-nejmoa2027540",
+   "doi-10.1088-1741-2552-abc742",
+   "doi-10.3389-fnins.2015.00217",
+   "isca-heger15_interspeech"
+  ],
+  "unread": 904,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ }
 }

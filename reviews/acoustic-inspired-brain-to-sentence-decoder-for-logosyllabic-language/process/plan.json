@@ -1,0 +1,62 @@
+{
+ "target": "doi-10.1101-2023.11.05.562313",
+ "pids": [
+  "doi-10.1101-2023.11.05.562313",
+  "doi-10.34133-cbsystems.0257",
+  "pmc-12038182-logo",
+  "pmc-12038182-seeg-mandarin"
+ ],
+ "first_public": "2023-11",
+ "window": {
+  "prior_before": "2023-05",
+  "concurrent": "2023-05 to 2024-05"
+ },
+ "changed": [
+  "M02",
+  "M06",
+  "M07"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Cued overt reading of single syllables in a carrier sentence, as in overt-speech intracranial decoders.",
+  "M03": "Per-participant models with speech-responsive channel selection.",
+  "M04": "Overt, cued, character-by-character reading in epilepsy-monitoring patients.",
+  "M05": "Clinical sEEG depth electrodes.",
+  "M08": "Chinese character text; the conversion from syllables to characters is treated under M07.",
+  "M09": "Automatic selection of the output sentence; no confirmation step.",
+  "M10": "No user correction.",
+  "M11": "Prompted sentence text as reference.",
+  "M13": "Offline analysis in an epilepsy-monitoring ward."
+ },
+ "setting": "Novelty of the tone stream is judged over every signal (published tone table). Training supervision, language model and test-time segmentation are compared over intracranial sentence decoders, where these practices are set by the sentence-decoding task; any-signal precedents are named where they decide a verdict.",
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "intracranial-sentence-decoder-acoustic-training-target",
+   "inclusion_rule": "see audit",
+   "metric": "WER/CER gain from the training target (ablation)"
+  },
+  {
+   "slot": "M06",
+   "topic": "lexical-tone-decoding",
+   "reuse": "components/M06/lexical-tone-decoding.json",
+   "inclusion_rule": "published",
+   "metric": "four-tone accuracy"
+  },
+  {
+   "slot": "M07",
+   "topic": "intracranial-decoder-use-time-language-model",
+   "reuse": "components/M07/intracranial-decoder-use-time-language-model.json",
+   "inclusion_rule": "published; target-time prior tally over 7 intracranial sentence decoders",
+   "metric": "sentence CER/WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "intracranial-sentence-test-unit-boundaries",
+   "inclusion_rule": "see audit",
+   "metric": "design (test-time segmentation source)"
+  }
+ ]
+}
