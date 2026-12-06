@@ -1,0 +1,97 @@
+{
+ "target": "arxiv-1805.02924",
+ "first_public": "2017-09",
+ "window": "prior before 2017-03, [concurrent] 2017-03 to 2018-03, [later] after 2018-03",
+ "changed": [
+  "M08",
+  "M06"
+ ],
+ "incidental": [
+  "M07",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "TCD-TIMIT read sentences.",
+  "M02": "Frame targets from forced alignment of the visual SAT system.",
+  "M03": "Kaldi SAT, LDA-MLLT and fMLLR recipe.",
+  "M04": "Offline video-only decoding.",
+  "M05": "Frontal mouth ROI with DCT or Eigenlips.",
+  "M09": "Offline corpus study.",
+  "M10": "Offline corpus study.",
+  "M11": "TCD-TIMIT transcripts, dictionary and Neti map.",
+  "M13": "Offline benchmark."
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "viseme-map-recognition-units",
+   "reuse": "components/M08/viseme-map-recognition-units.json",
+   "inclusion_rule": "The one filtered lip-reading decoder population (ledger names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by ledger key and real title; target excluded), dated against 2017-09 (BMVC 2017 workshop): 162 prior (before 2017-03), 33 [concurrent] (2017-03 to 2018-03), 659 [later], 13 date unresolved, classified by the recognition unit its full text names (viseme units, phoneme units, continuous speech) and by whether it compares phoneme and viseme units or viseme sets. Boundary: a study counts under every design its text names, related-work mentions included (pattern match, upper bound); perception-only viseme studies and talking-head synthesis are outside the population.",
+   "design_regex": {
+    "viseme_units": "viseme[- ]?(based|level|units?|models?|HMMs?|recogni[sz]\\w*|classifiers?|class(es)?)|(recogni[sz]\\w*|classif\\w*|modell?ing) (of )?visemes",
+    "phoneme_units": "phonem\\w*[- ]?(based|level|units?|models?|HMMs?|recogni[sz]\\w*)|(recogni[sz]\\w*|modell?ing) (of )?phonemes",
+    "continuous_speech": "continuous (visual |audio[- ]visual )?speech|large[- ]vocabulary|LVCSR",
+    "phoneme_viseme_unit_comparison": "compar\\w*[^.]{0,80}(phonem\\w*[^.]{0,60}visem|visem\\w*[^.]{0,60}phonem)|(phonem\\w*|visem\\w*) (units?|classifiers?|models?)[^.]{0,40}(outperform|better than|worse than)",
+    "unit_comparison_continuous": "compar\\w*[^.]{0,80}(phonem\\w*[^.]{0,60}visem|visem\\w*[^.]{0,60}phonem)|(phonem\\w*|visem\\w*) (units?|classifiers?|models?)[^.]{0,40}(outperform|better than|worse than)&&continuous (visual |audio[- ]visual )?speech|large[- ]vocabulary|LVCSR",
+    "viseme_set_comparison": "(compar\\w*|tested|evaluat\\w*|calibrat\\w*)[^.]{0,100}(viseme (maps|sets|definitions|vocabular\\w+|units?)|phoneme[- ]to[- ]viseme map\\w*|representation units)",
+    "units_with_deep_network": "viseme[- ]?(based|level|units?|models?|classifiers?|class(es)?)|phonem\\w*[- ]?(based|level|units?)&&deep neural|\\bDNNs?\\b|convolutional neural|\\bCNNs?\\b|\\bLSTMs?\\b",
+    "chance_level_named": "chance (level|rate|performance)|guess(ing)? rate|random guess"
+   },
+   "metric": "word accuracy by unit",
+   "better": "higher"
+  },
+  {
+   "slot": "M06",
+   "topic": "lipreading-temporal-model-and-feature-learning",
+   "reuse": "components/M06/lipreading-temporal-model-and-feature-learning.json",
+   "inclusion_rule": "The one filtered lip-reading decoder population (ledger names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by ledger key and real title; target excluded), dated against 2017-09 (BMVC 2017 workshop): 162 prior (before 2017-03), 33 [concurrent] (2017-03 to 2018-03), 659 [later], 13 date unresolved, classified by the visual model its full text names: HMM classifier, hand-crafted appearance features (DCT, eigenlips, AAM), learned deep features, recurrent network, hybrid DNN-HMM, fMLLR or speaker adaptive training, WFST decoding, end-to-end training. Boundary: a study counts under every design its text names, related-work mentions included (pattern match, upper bound).",
+   "design_regex": {
+    "hmm_classifier": "hidden markov|\\bHMMs?\\b",
+    "handcrafted_features": "\\bDCT\\b|discrete cosine|eigenlips?|\\bPCA\\b|principal component|active appearance|\\bAAMs?\\b|active shape|\\bHOG\\b|local binary pattern|\\bLBP",
+    "learned_deep_features": "convolutional neural net|\\bCNNs?\\b|deep belief|\\bDBNs?\\b|auto-?encoder|deep neural net|\\bDNNs?\\b|restricted boltzmann",
+    "recurrent_network": "\\bLSTMs?\\b|long short[- ]term memory|recurrent neural net|recurrent network|\\bRNNs?\\b|\\bGRUs?\\b|BLSTM",
+    "hybrid_dnn_hmm": "DNN[- /]HMMs?|hybrid (DNN|ANN|neural network|NN)|CD-DNN|ANN[- /]HMM|NN[- /]HMM",
+    "speaker_adaptive_transform": "fMLLR|feature[- ]space MLLR|speaker adaptive training",
+    "wfst_decoding": "\\bWFSTs?\\b|weighted finite[- ]state",
+    "end_to_end": "end[- ]to[- ]end"
+   },
+   "metric": "TCD-TIMIT SI WER or word accuracy",
+   "better": "lower WER"
+  },
+  {
+   "slot": "M07",
+   "topic": "use-time-language-model-visual-speech",
+   "reuse": "components/M07/use-time-language-model-visual-speech.json",
+   "inclusion_rule": "The one filtered lip-reading decoder population (ledger names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by ledger key and real title; target excluded), dated against 2017-09 (BMVC 2017 workshop): 162 prior (before 2017-03), 33 [concurrent] (2017-03 to 2018-03), 659 [later], 13 date unresolved, classified by the use-time language information its full text names: n-gram or word bigram LM, pronunciation lexicon, WFST, neural LM, no LM, tuned LM scale, and an LM ablation reported with word accuracy or WER. Boundary: a study counts under every design its text names, related-work mentions included (pattern match, upper bound).",
+   "design_regex": {
+    "ngram_lm": "n-gram|[2-5]-gram|bigram|trigram",
+    "word_bigram_lm": "(word|word-level) bigram|bigram (word )?(language model|LM)",
+    "pronunciation_lexicon": "pronunciation (dictionary|lexicon)|\\blexicon\\b|phonetic dictionary",
+    "wfst": "\\bWFSTs?\\b|weighted finite[- ]state",
+    "neural_lm": "(transformer|recurrent|rnn|lstm|neural|character-level) language model|shallow fusion|RNN-LM|external language model",
+    "no_lm": "(without|no) (an? )?(external )?(language model|LM)\\b",
+    "lm_scale_tuned": "(grammar|language model|LM)[- ](scale|scaling|weight)",
+    "lm_ablation": "(uniform|no|without|zero(gram)?|unigram)[^.]{0,40}(language model|LM)[^.]{0,80}(word (accuracy|error|correct)|WER)"
+   },
+   "metric": "word accuracy by LM order",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "lipreading-speaker-dependence-protocol",
+   "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+   "inclusion_rule": "The one filtered lip-reading decoder population (ledger names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by ledger key and real title; target excluded), dated against 2017-09 (BMVC 2017 workshop): 162 prior (before 2017-03), 33 [concurrent] (2017-03 to 2018-03), 659 [later], 13 date unresolved, classified by the evaluation partition its full text names (speaker-dependent, speaker-independent, both), by variability or significance reporting, by cross-validation or folds, and by a named chance level. Boundary: a study counts under every design its text names, related-work mentions included (pattern match, upper bound).",
+   "design_regex": {
+    "speaker_independent": "speaker[- ]independen|unseen speakers?|held[- ]out speakers?|leave[- ]one[- ](speaker|subject|talker)[- ]out|speakers? (were |are )?not (seen|included|used) (in|during) training|test speakers? (were|are) (not|disjoint)",
+    "speaker_dependent": "speaker[- ]dependen|same speakers?|seen speakers?",
+    "both_partitions": "(speaker[- ]dependen[^.]{0,300}speaker[- ]independen|speaker[- ]independen[^.]{0,300}speaker[- ]dependen)",
+    "variability_or_significance": "standard deviation|standard error|confidence interval|significan(t|ce) (test|level)|statistically significant|p\\s?[<=]\\s?0?\\.\\d|t-test|wilcoxon|\\bANOVA\\b",
+    "cross_validation_or_folds": "cross[- ]validat|jack-?knife|leave[- ]one[- ]out|round[- ]rob+in|\\bfolds?\\b",
+    "chance_level": "chance[- ]level|chance (performance|rate|accuracy)|random guess|guess(ing)? rate",
+    "tcd_timit": "TCD-?TIMIT"
+   },
+   "metric": "partition and spread reporting",
+   "better": "n/a"
+  }
+ ]
+}
