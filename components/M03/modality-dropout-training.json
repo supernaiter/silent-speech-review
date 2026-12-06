@@ -887,6 +887,49 @@
    "role": "target",
    "loc": "Sec. II; Sec. IV-D",
    "quote": "strategies [21], in which one modality is entirely removed during training"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "role": "target",
+   "loc": "Sec. 2",
+   "quote": "trained a single recurrent neural network [39] for ASR, VSR, and A VSR, but noted significant performance differences compared to modality-specific models",
+   "by": "unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs"
+  },
+  {
+   "pid": "arxiv-1911.04890",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "we simulate the effect during training by randomly dropping out a modality at the sentence level",
+   "by": "unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "a single ﬁne-tuned model can achieve performance on par or better than the state-of-the-art modality-speciﬁc models",
+   "by": "unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs"
+  },
+  {
+   "pid": "arxiv-2309.17395",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "Our method uses the same objective throughout training and can perform ASR, VSR, and A VSR with a single model.",
+   "by": "unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs"
+  },
+  {
+   "pid": "arxiv-2309.17395",
+   "role": "prior",
+   "loc": "Fig. 1",
+   "quote": "Modality dropout is used during training so that the model is trained on audio-visual, video-only, or audio-only inputs",
+   "by": "unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Sec. 1; Table 7",
+   "quote": "yielding WERs of 17.6% (VSR), 0.9% (ASR), and 0.8% (A VSR) on LRS3",
+   "by": "unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs",
+   "timing": "later"
   }
  ],
  "tally": {
@@ -919,6 +962,146 @@
  },
  "used_by": [
   "audio-visual-video-to-speech-synthesis-with-synthesized-input-audio",
-  "cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading"
- ]
+  "cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading",
+  "unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs"
+ ],
+ "inclusion_rule_unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs": "Published rule widened, for this review, to the VSR/AVSR population dated against 2024-11: studies that train one set of weights to recognise speech from audio, video and audio-visual input, either by modality dropout or by summing per-modality losses. Boundary: shared pre-training followed by separate fine-tuning per task does not count; mentions of u-HuBERT count as hits (upper bound) and as designs only for the study itself; u-HuBERT's ledger entry names no VSR task, so it lies outside the population and is cited directly.",
+ "dated_pattern_counts_unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs": {
+  "cutoffs": "first public relative to the target (2024-11): prior before 2024-05, [concurrent] 2024-05 to 2025-05, [later] after 2025-05; month from the arXiv id, else the year of any version of the study (2024 and 2025 without a month: date unresolved); versions grouped by ledger key; target excluded; full-text pattern match, related-work mentions included (upper bounds)",
+  "population": "sentence- and word-level VSR/AVSR studies: ledger text or title matching lip reading, visual speech recognition, VSR, AVSR or audio-visual speech recognition (the population pattern of M02/asr-transcribed-unlabelled-video-training), 1,048 unique studies without the target",
+  "population_unique": 1048,
+  "bins": {
+   "undated": 185,
+   "later": 157,
+   "prior": 648,
+   "concurrent": 58
+  },
+  "design_regex": {
+   "single_model_three_tasks": "(single|one|unified|same) (model|network|set of weights) near ASR, VSR and AVSR; u-HuBERT",
+   "modality_dropout": "modality dropout"
+  },
+  "counts": {
+   "prior": {
+    "single_model_three_tasks": 10,
+    "modality_dropout": 15
+   },
+   "concurrent": {
+    "single_model_three_tasks": 8,
+    "modality_dropout": 6
+   },
+   "later": {
+    "modality_dropout": 9,
+    "single_model_three_tasks": 7
+   },
+   "undated": {
+    "modality_dropout": 5,
+    "single_model_three_tasks": 3
+   }
+  },
+  "pids": {
+   "prior": {
+    "single_model_three_tasks": [
+     "acl-2023-848-univpm",
+     "arxiv-2211.11275",
+     "arxiv-2212.11377",
+     "arxiv-2302.06419",
+     "arxiv-2302.10915",
+     "arxiv-2303.00628",
+     "arxiv-2305.09212",
+     "arxiv-2306.10567",
+     "arxiv-2309.17395",
+     "arxiv-2403.14402"
+    ],
+    "modality_dropout": [
+     "arxiv-2201.01763",
+     "arxiv-2201.02184",
+     "arxiv-2205.14295",
+     "arxiv-2211.11275",
+     "arxiv-2212.02782",
+     "arxiv-2302.06419",
+     "arxiv-2306.06410",
+     "arxiv-2307.14491",
+     "arxiv-2309.17395",
+     "arxiv-2401.03468",
+     "arxiv-2401.09802",
+     "arxiv-2403.04245",
+     "arxiv-2403.14402",
+     "cvf24-choi_av2av",
+     "mdpi-math11071733"
+    ]
+   },
+   "concurrent": {
+    "single_model_three_tasks": [
+     "arxiv-2405.12983",
+     "arxiv-2406.10082",
+     "arxiv-2407.03563",
+     "arxiv-2502.05766",
+     "arxiv-2502.10447",
+     "arxiv-2503.06273",
+     "arxiv-2505.14336",
+     "cvf-kim25-facesvoices"
+    ],
+    "modality_dropout": [
+     "arxiv-2405.12983",
+     "arxiv-2407.03563",
+     "arxiv-2502.01547",
+     "arxiv-2502.05758",
+     "arxiv-2502.05766",
+     "arxiv-2504.18539"
+    ]
+   }
+  },
+  "read_outcome": "prior single-model hits 10: one design (AV-CPL); the other 9 cite or tabulate u-HuBERT; single-model designs read outside the regex: Makino et al. (2019, RNN-T with sentence-level modality dropout) and u-HuBERT (2022)"
+ },
+ "usual_approach_unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs": {
+  "design": "separate fine-tuned models per task after shared or separate pre-training; one model for all three inputs in Makino et al. (2019), u-HuBERT (2022) and AV-CPL (2023)",
+  "n": 10,
+  "tier": "pattern match",
+  "population_unique": 648,
+  "pids": [
+   "arxiv-1911.04890",
+   "arxiv-2207.07036",
+   "arxiv-2309.17395"
+  ],
+  "note": "648 prior VSR/AVSR studies: single-model wording or u-HuBERT 10 (1 design), modality dropout 15 (pattern match, upper bounds)"
+ },
+ "state_of_the_art_unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR / ASR / AVSR WER from one model, Huge, 656 h labelled and 2,649 h unlabelled, no external LM (ASR 0.9%, AVSR 0.8%)",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 21,
+  "usual_approach": {
+   "design": "modality dropout in audio-visual speech recognition, lip reading or self-supervised audio-visual pre-training (AV-HuBERT lineage)",
+   "n": 38,
+   "tier": "pattern match",
+   "population_unique": 44
+  },
+  "state_of_the_art": {
+   "metric": "WER (%)",
+   "value": 0.65,
+   "unit": "percent",
+   "raw": "0.65",
+   "pid": "arxiv-2606.05763",
+   "year": null,
+   "tier": "ledger only",
+   "source": "ledger candidate, not yet confirmed"
+  },
+  "read": 8,
+  "read_prior": [
+   "arxiv-1911.04890",
+   "arxiv-2201.02184",
+   "arxiv-2207.07036",
+   "arxiv-2309.17395"
+  ],
+  "unread": 60,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ }
 }
