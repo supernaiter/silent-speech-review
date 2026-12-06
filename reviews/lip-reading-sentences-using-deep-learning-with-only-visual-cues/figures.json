@@ -1,0 +1,134 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Broadcast speech"
+     ],
+     "field": "Broadcast corpus",
+     "matched": null,
+     "verdict": "na",
+     "note": "No user training action."
+    },
+    "M02": {
+     "choice": [
+      "Viseme labels from transcripts"
+     ],
+     "field": "Transcript labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No training-only signal."
+    },
+    "M03": {
+     "choice": [
+      "Reused front end and encoder"
+     ],
+     "field": "Supervised training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Weights of Deep Lip Reading."
+    },
+    "M04": {
+     "choice": [
+      "Offline, video only"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No audio at test."
+    },
+    "M05": {
+     "choice": [
+      "112x112 mouth crops, 25 fps"
+     ],
+     "field": "Mouth ROI",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRS2 crops."
+    },
+    "M06": {
+     "choice": [
+      "Viseme classifier, then word search"
+     ],
+     "field": "HMM (79) or CTC/encoder-decoder (33), 93 prior",
+     "n": 8995,
+     "matched": 79,
+     "verdict": "standard",
+     "note": "Two-stage priors: LSVSR and a same-group 2019 LSTM."
+    },
+    "M07": {
+     "choice": [
+      "CMU lookup, GPT perplexity, beam 50"
+     ],
+     "field": "n-gram LM, 93 prior",
+     "n": 8995,
+     "matched": 15,
+     "verdict": "standard",
+     "note": "No GPT ablation."
+    },
+    "M08": {
+     "choice": [
+      "13 visemes, 17 classes"
+     ],
+     "field": "Viseme units, 93 prior",
+     "n": 8995,
+     "matched": 25,
+     "verdict": "standard",
+     "note": "No unit comparison."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline corpus study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline corpus study."
+    },
+    "M11": {
+     "choice": [
+      "LRS2 test, 1,243 sentences"
+     ],
+     "field": "LRS2 test split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Labelled validation in Table 6."
+    },
+    "M12": {
+     "choice": [
+      "One WER, 35.4% vs 50.0%"
+     ],
+     "field": "No spread term, 12 prior LRS2",
+     "n": 8995,
+     "matched": 10,
+     "verdict": "standard",
+     "note": "Best prior 48.3% (LRS3 pre-training) uncited."
+    },
+    "M13": {
+     "choice": [
+      "Gamma 0.5-1.5 test"
+     ],
+     "field": "Not recorded",
+     "matched": null,
+     "verdict": "standard",
+     "note": "WER +6.1 points vs +3.1 for the baseline; absolute WER lower."
+    }
+   }
+  }
+ ]
+}
