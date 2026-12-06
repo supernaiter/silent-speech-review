@@ -3469,6 +3469,48 @@
    "loc": "Sec. IV",
    "quote": "During each cross-validation step, 85% of the training data is used for training the classiﬁer and the remaining 15%, for validation.",
    "used_by": "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg"
+  },
+  {
+   "pid": "pmc-11140152-dda-imagined-speech",
+   "role": "target",
+   "loc": "Sec. 2.2; Sec. 2.3; Sec. 3; Tables 1-2",
+   "quote": "trial permutations that were randomized in time",
+   "used_by": "decoding-imagined-speech-with-delay-differential-analysis"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "role": "sota",
+   "loc": "Methods",
+   "quote": "An outer 5-fold split is used to estimate generalization performance, while hyperparameters are selected within each outer training partition via an inner 5-fold",
+   "used_by": "decoding-imagined-speech-with-delay-differential-analysis"
+  },
+  {
+   "pid": "pmc-7472624-hpopt",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "In this study, 4-fold nCV has been implemented, resulting in each outer fold consisting of 75% training and 25% testing data.",
+   "used_by": "decoding-imagined-speech-with-delay-differential-analysis"
+  },
+  {
+   "pid": "arxiv-1904.05746",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "divide the data (1913 signals from 14 individuals) into train (80%), development (10%) and test sets (10%)",
+   "used_by": "decoding-imagined-speech-with-delay-differential-analysis"
+  },
+  {
+   "pid": "arxiv-1904.05746",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "a novel hierarchical deep learning BCI system for subject-independent",
+   "used_by": "decoding-imagined-speech-with-delay-differential-analysis"
+  },
+  {
+   "pid": "pmc-9268757-eeg-cnn-imagined",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "50% of the timeframes from each recording were randomly distributed in the training set and 50% in the testing set",
+   "used_by": "decoding-imagined-speech-with-delay-differential-analysis"
   }
  ],
  "known_item_recall": {
@@ -3554,6 +3596,7 @@
   "known_item_recall": 0.67
  },
  "used_by": [
+  "decoding-imagined-speech-with-delay-differential-analysis",
   "diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg",
   "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg"
  ],
@@ -3618,5 +3661,619 @@
   "metric": "same dataset, per-subject 10-fold CV with a 15% validation split inside each training fold, mean ± std and kappa",
   "value": 0.78,
   "unit": "kappa (long words)"
+ },
+ "inclusion_rule_decoding-imagined-speech-with-delay-differential-analysis": "Shared setting (Appendix); design compared: k-fold or leave-one-out cross-validation, named selection data (validation set or nested selection), seeds or repeated runs, a stated chance level, and AUC for unbalanced classes. Boundary: one body-text mention counts (upper bound); cross-validation folds called validation sets count as selection data; versions once.",
+ "at_target_time_decoding-imagined-speech-with-delay-differential-analysis": {
+  "target_first_public": "2024-05",
+  "date_basis": "Frontiers in Human Neuroscience, published 2024-05-17 (received 2024-03-08); no earlier version",
+  "window": "prior before 2023-11; [concurrent] 2023-11 to 2024-11; [later] after 2024-11",
+  "setting": "scalp-EEG decoders of imagined, covert or inner speech into a closed set (words, syllables, vowels, phonological classes, commands), first public before 2023-11: the 33 studies listed for the earlier target in the published M12 imagined-speech-eeg-chance-reference table, the decoders included in the published M12 imagined-speech-eeg-split-repetition-and-selection table, the 2023 decoders of its candidate list, and decoders on UNL-CONICET or Kara One found by dataset name in the paper texts; reviews, dataset papers, synthetic data, MEG, intracranial recordings, speech-activity detection and subject identification excluded; versions merged by title",
+  "prior_unique": 60,
+  "classified_unique": 60,
+  "unclassified": [],
+  "date_unresolved": [],
+  "tier": "pattern match over body text, reference lists removed (unique studies, upper bounds, categories overlap)",
+  "thresholds": {
+   "dda": 1,
+   "nonlinear_dynamics": 3,
+   "shallow": 3,
+   "svm": 3,
+   "deep": 3,
+   "heldout_subject": 1,
+   "chance": 1,
+   "cv": 1,
+   "auc": 1,
+   "seeds_or_repeats": 1,
+   "selection_split": 1
+  },
+  "design_counts_prior": {
+   "dda": 0,
+   "nonlinear_dynamics": 7,
+   "shallow": 44,
+   "svm": 37,
+   "deep": 39,
+   "heldout_subject": 23,
+   "chance": 37,
+   "cv": 45,
+   "auc": 2,
+   "seeds_or_repeats": 21,
+   "selection_split": 16
+  },
+  "derived_counts_prior": {
+   "no_heldout_subject_term": 37,
+   "no_seed_or_repeat_term": 39
+  },
+  "studies_by_design": {
+   "dda": [],
+   "nonlinear_dynamics": [
+    "Nguyen 2017",
+    "Chengaiyan 2019",
+    "Pawar 2020",
+    "Lee 2021 (deep metric learning)",
+    "Graph signal processing fusion 2022",
+    "CNN architectures and features 2022",
+    "Lip-sync imagery 2023"
+   ],
+   "heldout_subject": [
+    "Suppes 1997",
+    "Deng 2010",
+    "Yoshimura 2016",
+    "Sereshkeh 2018",
+    "Saha 2019b",
+    "Saha 2019c",
+    "Alsaleh 2019",
+    "Tottrup 2019",
+    "Singh and Gumaste 2019",
+    "Cooney 2020",
+    "Lee 2020 Siamese",
+    "Clayton 2020",
+    "Singh and Gumaste 2020",
+    "Sharon 2020b",
+    "Transfer learning on connectivity images 2021 (IEEE Access)",
+    "Sarmiento 2021",
+    "Language-specific imagined speech 2022",
+    "Bimodal pilot inner speech 2022",
+    "Simistira Liwicki 2022 (Rethinking)",
+    "Intonation imagery 2022",
+    "Vowel representation 2022",
+    "Graph signal processing fusion 2022",
+    "EEG-fMRI inner speech decoding 2023"
+   ],
+   "auc": [
+    "Singh and Gumaste 2020",
+    "Diff-E 2023"
+   ],
+   "selection_split": [
+    "Mohanchandra 2016",
+    "Yoshimura 2016",
+    "Saha 2019a",
+    "Saha 2019b",
+    "Saha 2019c",
+    "Kim 2020",
+    "Cooney 2020",
+    "Clayton 2020",
+    "Sharon 2020b",
+    "Lee 2020 length-wise",
+    "DAL 2021",
+    "Transfer learning on connectivity images 2021 (IEEE Access)",
+    "Silent EEG CNN-RNN 2021",
+    "Bimodal pilot inner speech 2022",
+    "Simistira Liwicki 2022 (Rethinking)",
+    "Inner speech recognition 2022"
+   ],
+   "seeds_or_repeats": [
+    "Unspoken-speech SSI, BIOSIGNALS 2012",
+    "Yoshimura 2016",
+    "Nasrabadi 2017",
+    "Nguyen 2017",
+    "Sereshkeh 2018",
+    "Nguyen 2019",
+    "Alsaleh 2019",
+    "Tottrup 2019",
+    "Kim 2020",
+    "Lee 2020 Siamese",
+    "Clayton 2020",
+    "Transfer learning on connectivity images 2021 (IEEE Access)",
+    "Sarmiento 2021",
+    "Persian words 2021",
+    "Bimodal pilot inner speech 2022",
+    "Intonation imagery 2022",
+    "Six phonetically distributed words 2022",
+    "NeuroTalk 2023",
+    "Bioengineering CNN 2023",
+    "EEG-fMRI inner speech decoding 2023",
+    "Diff-E 2023"
+   ]
+  },
+  "prior_studies": {
+   "Suppes 1997": {
+    "first_public": "1997",
+    "pids": [
+     "pmc-25146-brainwave"
+    ]
+   },
+   "Deng 2010": {
+    "first_public": "2010-06",
+    "pids": [
+     "doi-10.1088-1741-2560-7-4-046006"
+    ]
+   },
+   "Unspoken-speech SSI, BIOSIGNALS 2012": {
+    "first_public": "2012",
+    "pids": [
+     "doi-10.5220-0003769603700373"
+    ]
+   },
+   "Mohanchandra 2016": {
+    "first_public": "2016-10",
+    "pids": [
+     "doi-10.1007-s41133-016-0001-z"
+    ]
+   },
+   "Min 2016": {
+    "first_public": "2016",
+    "pids": [
+     "doi-10.1155-2016-2618265",
+     "pmc-5206788-vowelelm",
+     "pmc-5206788-kumar"
+    ]
+   },
+   "Yoshimura 2016": {
+    "first_public": "2016",
+    "pids": [
+     "doi-10.3389-fnins.2016.00175",
+     "pmc-4853397-covertvowel"
+    ]
+   },
+   "Nasrabadi 2017": {
+    "first_public": "2017",
+    "pids": [
+     "pmc-5551297-icaconcept",
+     "pmc-pmc5551297"
+    ]
+   },
+   "Nguyen 2017": {
+    "first_public": "2017-12",
+    "pids": [
+     "doi-10.1088-1741-2552-aa8235"
+    ]
+   },
+   "Sereshkeh 2018": {
+    "first_public": "2018",
+    "pids": [
+     "oa-W3088488915"
+    ]
+   },
+   "Jahangiri 2018": {
+    "first_public": "2018-12",
+    "pids": [
+     "doi-10.1007-s10916-018-1137-9",
+     "pmc-6299054-highgammastage"
+    ]
+   },
+   "Nguyen 2019": {
+    "first_public": "2019-02",
+    "pids": [
+     "doi-10.1371-journal.pone.0212620"
+    ]
+   },
+   "Saha 2019a": {
+    "first_public": "2019-04",
+    "pids": [
+     "arxiv-1904.04352"
+    ]
+   },
+   "Saha 2019b": {
+    "first_public": "2019-04",
+    "pids": [
+     "arxiv-1904.04358"
+    ]
+   },
+   "Saha 2019c": {
+    "first_public": "2019-04",
+    "pids": [
+     "arxiv-1904.05746",
+     "isca-saha19_interspeech"
+    ]
+   },
+   "Alsaleh 2019": {
+    "first_public": "2019",
+    "pids": [
+     "oa-W2975100131"
+    ]
+   },
+   "Tottrup 2019": {
+    "first_public": "2019",
+    "pids": [
+     "rs-31374711-coverteegltj"
+    ]
+   },
+   "JAMT 2019": {
+    "first_public": "2019",
+    "pids": [
+     "doi-10.31258-jamt.2.2.74-84"
+    ]
+   },
+   "Chengaiyan 2019": {
+    "first_public": "2019-10",
+    "pids": [
+     "doi-10.1007-s11571-019-09558-5",
+     "pmc-6974026-vowelcvc"
+    ]
+   },
+   "Singh and Gumaste 2019": {
+    "first_public": "2019-11",
+    "pids": [
+     "arxiv-1911.04255"
+    ]
+   },
+   "Kim 2020": {
+    "first_public": "2020-02",
+    "pids": [
+     "arxiv-2002.01116"
+    ]
+   },
+   "Krishna 2020": {
+    "first_public": "2020-02",
+    "pids": [
+     "arxiv-2002.03851"
+    ]
+   },
+   "Pawar 2020": {
+    "first_public": "2020-03",
+    "pids": [
+     "doi-10.1007-s13534-020-00152-x",
+     "pmc-7235109-elm"
+    ]
+   },
+   "Panachakel 2020a": {
+    "first_public": "2020-03",
+    "pids": [
+     "arxiv-2003.10433"
+    ]
+   },
+   "Panachakel 2020b": {
+    "first_public": "2020-03",
+    "pids": [
+     "arxiv-2003.09374"
+    ]
+   },
+   "Cooney 2020": {
+    "first_public": "2020-08",
+    "pids": [
+     "doi-10.3390-s20164629",
+     "pmc-7472624-hpopt",
+     "pmc-7472624-hyperopt"
+    ]
+   },
+   "Anaraki 2020": {
+    "first_public": "2020-08",
+    "pids": [
+     "arxiv-2008.07660"
+    ]
+   },
+   "Lee 2020 Siamese": {
+    "first_public": "2020-08",
+    "pids": [
+     "arxiv-2008.12487"
+    ]
+   },
+   "Clayton 2020": {
+    "first_public": "2020-10",
+    "pids": [
+     "isca-clayton20_interspeech"
+    ]
+   },
+   "Li 2020": {
+    "first_public": "2020-10",
+    "pids": [
+     "isca-li20ma_interspeech",
+     "isca-li20ma-eegtones"
+    ]
+   },
+   "Singh and Gumaste 2020": {
+    "first_public": "2020-10",
+    "pids": [
+     "arxiv-2010.03360"
+    ]
+   },
+   "Sharon 2020b": {
+    "first_public": "2020-11",
+    "pids": [
+     "arxiv-2011.02195"
+    ]
+   },
+   "Lee 2020 drone": {
+    "first_public": "2020-12",
+    "pids": [
+     "arxiv-2012.03507"
+    ]
+   },
+   "Lee 2020 length-wise": {
+    "first_public": "2020-12",
+    "pids": [
+     "arxiv-2012.03632"
+    ]
+   },
+   "Voice of your brain 2021": {
+    "first_public": "2021-05",
+    "pids": [
+     "arxiv-2105.14787"
+    ]
+   },
+   "DAL 2021": {
+    "first_public": "2021-07",
+    "pids": [
+     "arxiv-2107-07064-dal",
+     "arxiv-2107.07064"
+    ]
+   },
+   "Transfer learning on connectivity images 2021 (IEEE Access)": {
+    "first_public": "2021-09",
+    "pids": [
+     "doi-10.1109-access.2021.3116196"
+    ]
+   },
+   "Sarmiento 2021": {
+    "first_public": "2021-09",
+    "pids": [
+     "doi-10.3390-s21196503",
+     "pmc-8512781-vowels"
+    ]
+   },
+   "Silent EEG CNN-RNN 2021": {
+    "first_public": "2021-10",
+    "pids": [
+     "doi-10.3390-s21206744",
+     "pmc-8541074-silentcnn"
+    ]
+   },
+   "Lee 2021 (deep metric learning)": {
+    "first_public": "2021-07",
+    "pids": [
+     "doi-10.1109-tnsre.2021.3096874"
+    ]
+   },
+   "Persian words 2021": {
+    "first_public": "2021",
+    "pids": [
+     "pmc-8791746-persian",
+     "doi-10.1155-2022-8333084",
+     "pmc-8791746-persianwords",
+     "pmc8791746-persian"
+    ]
+   },
+   "EEG-Transformer 2021": {
+    "first_public": "2021-12",
+    "pids": [
+     "arxiv-2112.09239"
+    ]
+   },
+   "Smart communication 2021": {
+    "first_public": "2021-12",
+    "pids": [
+     "arxiv-2112.08569"
+    ]
+   },
+   "Language-specific imagined speech 2022": {
+    "first_public": "2022",
+    "pids": [
+     "arxiv-2204-07362-langspec",
+     "arxiv-2204.07362",
+     "doi-10.1109-embc48229.2022.9871721"
+    ]
+   },
+   "Bimodal pilot inner speech 2022": {
+    "first_public": "2022-05",
+    "pids": [
+     "biorxiv-2022.05.24.492109"
+    ]
+   },
+   "LightGBM Chinese characters 2022": {
+    "first_public": "2022",
+    "pids": [
+     "doi-10.1007-s11571-022-09819-w"
+    ]
+   },
+   "Inner speech SVM 2022": {
+    "first_public": "2022",
+    "pids": [
+     "doi-10.21203-rs.3.rs-2287259-v1"
+    ]
+   },
+   "Simistira Liwicki 2022 (Rethinking)": {
+    "first_public": "2022-03",
+    "pids": [
+     "doi-10.3390-neurosci3020017",
+     "doi-10.1101-2022.03.22.485286",
+     "pmc-11523721-ispeechcnn",
+     "pmc-11523721-rethink"
+    ]
+   },
+   "Intonation imagery 2022": {
+    "first_public": "2022",
+    "pids": [
+     "hal-3769268-intimag"
+    ]
+   },
+   "Vowel representation 2022": {
+    "first_public": "2022",
+    "pids": [
+     "pmc-10237317-vowelimagery",
+     "doi-10.3389-fnhum.2023.1163578",
+     "pmc-10237317-vowelimg"
+    ]
+   },
+   "Inner speech recognition 2022": {
+    "first_public": "2022-10",
+    "pids": [
+     "arxiv-2210.06472"
+    ]
+   },
+   "Spoken-speech based imagined decoding 2022": {
+    "first_public": "2022-12",
+    "pids": [
+     "arxiv-2212.02047"
+    ]
+   },
+   "Graph signal processing fusion 2022": {
+    "first_public": "2022",
+    "pids": [
+     "doi-10.1016-j.neuri.2022.100091"
+    ]
+   },
+   "Six phonetically distributed words 2022": {
+    "first_public": "2022",
+    "pids": [
+     "doi-10.3389-frsip.2022.760643"
+    ]
+   },
+   "CNN architectures and features 2022": {
+    "first_public": "2022",
+    "pids": [
+     "pmc-9268757-eeg-cnn-imagined"
+    ]
+   },
+   "NeuroTalk 2023": {
+    "first_public": "2023-01",
+    "pids": [
+     "arxiv-2301-07173-neurotalk",
+     "arxiv-2301.07173",
+     "doi-10.1609-aaai.v37i5.25745"
+    ]
+   },
+   "Bioengineering CNN 2023": {
+    "first_public": "2023-05",
+    "pids": [
+     "bioeng-10-00649-imagined-eeg",
+     "doi-10.3390-bioengineering10060649",
+     "pmc-10295790-eegwst",
+     "pmc-10295790-imagedl"
+    ]
+   },
+   "EEG-fMRI inner speech decoding 2023": {
+    "first_public": "2023-06",
+    "pids": [
+     "arxiv-2306.10854"
+    ]
+   },
+   "Diff-E 2023": {
+    "first_public": "2023-07",
+    "pids": [
+     "arxiv-2307-14389-diffe",
+     "arxiv-2307.14389",
+     "isca-kim23g-diffe",
+     "isca-kim23g_interspeech"
+    ]
+   },
+   "NA-MEMD multireceptive CNN 2023": {
+    "first_public": "2023-08",
+    "pids": [
+     "doi-10.3389-fnhum.2023.1186594",
+     "pmc-10461632-namemd",
+     "pmc-10461632-noiseassist"
+    ]
+   },
+   "Lip-sync imagery 2023": {
+    "first_public": "2023-10",
+    "pids": [
+     "applsci-13-11787-lipsync"
+    ]
+   }
+  },
+  "excluded": {
+   "arxiv-1705.07771": "synthetic EEG data",
+   "arxiv-2010.05497": "speech-activity detection, not a closed set",
+   "arxiv-1809.06697": "subject identification",
+   "biorxiv-2021.04.19.440473": "dataset paper",
+   "doi-10.3389-fnhum.2022.867281": "review",
+   "doi-10.3389-fnhum.2022.898300": "competition review",
+   "doi-10.1038-s41467-021-27725-3": "intracranial recordings",
+   "pmc-8748882-lcf": "intracranial recordings",
+   "pmc-6876632-megtrials": "MEG",
+   "doi-10.1101-2021.11.16.468876": "speech perception (same group, DDA)",
+   "biorxiv-2022.11.15.516461": "listened and repeated speech (same group, DDA)",
+   "doi-10.3389-fninf.2023.1306277": "[concurrent] 2023-12",
+   "arxiv-2312.05814": "[concurrent] 2023-12",
+   "doi-10.1088-1741-2552-ad3f50": "[concurrent] 2024",
+   "doi-10.54254-2755-2721-42-20230786": "[concurrent] 2024-02",
+   "isca-bras24-articeeg": "[concurrent] 2024-09",
+   "applsci-14177720-crossperc": "[concurrent] 2024-09",
+   "pmc-11595501-hybriddl": "[concurrent] 2024-11",
+   "pmc-11582579-chisco": "[concurrent] 2024-11"
+  },
+  "dda_fulltext_check": "pattern \"delay differential\" over all 8,995 texts: 37 texts; before 2023-11 only the same group's 2021 phoneme-perception preprint (doi-10.1101-2021.11.16.468876) and 2022 dataset preprint (biorxiv-2022.11.15.516461) use DDA, both outside imagined speech; two hits concern delay differential equations in spiking or motor-cortex models; the rest are the target, its citers, reviews and later work",
+  "same_group": {
+   "prior": [
+    "doi-10.1101-2021.11.16.468876 (Comstock et al., bioRxiv 2021-11, DDA on TMS-EEG during phoneme listening; cited by the target)",
+    "biorxiv-2022.11.15.516461 (Moreira et al., bioRxiv 2022-11, DDA on TMS-EEG while subjects listened to and repeated phonemes)"
+   ],
+   "concurrent": [
+    "doi-10.3390-brainsci14090895 (Comstock et al., Brain Sciences 2024-09, DDA in TMS-EEG speech decoding)"
+   ]
+  },
+  "cited_by_target_on_its_datasets": [
+   "Pressel Coretto 2017",
+   "Cooney 2019",
+   "Cooney 2020",
+   "Simistira Liwicki 2022",
+   "Sarmiento 2021",
+   "Tamm 2020",
+   "Garcia-Salinas 2018",
+   "Lee 2020",
+   "Lee 2021",
+   "Biswas and Sinha 2022",
+   "Zhao and Rudzicz 2015",
+   "Bakhshali 2020",
+   "Sun and Qin 2016",
+   "Saha 2019",
+   "Cooney 2018",
+   "Rusnac and Grigore 2022a, 2022b",
+   "Mini 2021",
+   "Bakhshali 2022",
+   "Alizadeh and Omranpour 2023",
+   "Hernandez-Galvan 2023"
+  ],
+  "cited_by_target_in_population": [
+   "Cooney 2020",
+   "Simistira Liwicki 2022",
+   "Sarmiento 2021",
+   "Lee 2020",
+   "Lee 2021",
+   "Saha 2019",
+   "Rusnac and Grigore 2022a (CNN architectures and features 2022)"
+  ],
+  "cited_by_target_outside_population": [
+   "Pressel Coretto 2017",
+   "Cooney 2019",
+   "Tamm 2020",
+   "Garcia-Salinas 2018",
+   "Biswas and Sinha 2022",
+   "Zhao and Rudzicz 2015",
+   "Bakhshali 2020",
+   "Sun and Qin 2016",
+   "Cooney 2018",
+   "Rusnac and Grigore 2022b",
+   "Mini 2021",
+   "Bakhshali 2022",
+   "Alizadeh and Omranpour 2023",
+   "Hernandez-Galvan 2023"
+  ],
+  "cited_by_target_outside_population_n": 14
+ },
+ "usual_approach_decoding-imagined-speech-with-delay-differential-analysis": {
+  "design": "k-fold or leave-one-out cross-validation",
+  "n": 45,
+  "tier": "pattern match",
+  "population_unique": 60,
+  "note": "chance term 37, seeds or repeated runs 21, validation set or nested selection 16, AUC 2 of 60 prior (pattern match, upper bounds)"
+ },
+ "state_of_the_art_decoding-imagined-speech-with-delay-differential-analysis": {
+  "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+  "year": 2026,
+  "timing": "later",
+  "metric": "one subject-specific nested protocol (outer 5-fold, inner 5-fold) over nine imagined-speech datasets (seven public, including UNL-CONICET and Kara One, and two in-house), balanced accuracy, sign-flip permutation tests with Holm correction",
+  "value": 5,
+  "unit": "outer folds"
  }
 }
