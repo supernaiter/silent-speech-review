@@ -1,0 +1,50 @@
+{
+ "target": "pmc-8747278-multicnn",
+ "pids": [
+  "pmc-8747278-multicnn",
+  "pmc-8747278-mcnnlip",
+  "doi-10.3390-s22010072"
+ ],
+ "first_public": "2021-12",
+ "window": {
+  "prior_before": "2021-06",
+  "concurrent": "2021-06 to 2022-06",
+  "later_after": "2022-06"
+ },
+ "setting": "GRID sentence-level lip-reading decoders (recognition or synthesis from lip video), the population of the published M12 GRID table; novelty of front-end parts checked against lip-reading decoders on any dataset",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "GRID prompted overt sentences (LipNet lineage).",
+  "M02": "Character transcripts with the LipNet augmentation recipe (mirroring, word clips with decay 0.925, frame deletion or duplication 0.05); Sec. 4.2 and Sec. 4.3 disagree on the word clips.",
+  "M03": "Supervised training from scratch on GRID; validation split and model-selection rule not stated.",
+  "M04": "Whole-clip offline decoding of overt speech video.",
+  "M05": "RGB camera, 100x50 mouth crops (LipNet lineage).",
+  "M07": "CTC beam search; language-model use not stated while Table 2 includes a language-model row.",
+  "M08": "Character sequence output.",
+  "M09": "No confirmation step; offline benchmark.",
+  "M10": "No correction step; offline benchmark.",
+  "M11": "GRID transcripts; LipNet unseen-speaker split; overlapped split with an unseeded random draw.",
+  "M13": "Parameter count and epoch time only."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "articulator-video-spatiotemporal-front-end",
+   "reuse": "components/M06/articulator-video-spatiotemporal-front-end.json",
+   "inclusion_rule": "Published rule (video of the articulators decoded by a trained network, classified by how temporal context enters the image front end). For this review: the GRID decoder studies of the published M12 GRID table, first public before 2021-06, classified by 3D convolution, a deep 3D network (3D DenseNet, 3D ResNet, D3D, I3D) and parallel or multi-stream CNN branches (pattern match, each match classified on reading); word-level lip-reading priors that combine a 3D DenseNet with other CNNs are read whatever the dataset.",
+   "metric": "GRID WER, unseen and overlapped speakers; lower is better"
+  },
+  {
+   "slot": "M12",
+   "topic": "grid-sentence-lipreading-protocol",
+   "reuse": "components/M12/grid-sentence-lipreading-protocol.json",
+   "inclusion_rule": "Published rule (GRID lip-reading or VSR decoders classified by the evaluation partition their full text names, with a variability or significance regex), plus a seeds or repeated-runs regex; dated at 2021-06 for this target; surveys, datasets, enhancement and studies that only mention GRID are excluded; versions merged by real title.",
+   "metric": "GRID WER on the LipNet split; lower is better"
+  }
+ ]
+}
