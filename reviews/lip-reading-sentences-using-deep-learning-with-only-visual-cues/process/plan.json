@@ -1,0 +1,58 @@
+{
+ "target": "doi-10.1109-access.2020.3040906",
+ "pids": [
+  "doi-10.1109-access.2020.3040906",
+  "ieee-9272286-vislrs2"
+ ],
+ "first_public": "2020-11",
+ "window": "prior before 2020-05; [concurrent] 2020-05 to 2021-05; [later] after 2021-05",
+ "changed": [
+  "M06",
+  "M07",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Pre-recorded LRS2 broadcast speech; no user training action.",
+  "M02": "Viseme labels from transcripts via the CMU dictionary and the Lee-Yook map; no training-only signal.",
+  "M03": "Front end and encoder weights of Deep Lip Reading reused; Adam with plateau decay.",
+  "M04": "Offline, video only.",
+  "M05": "Face detection, 68 landmarks, 112x112 grey mouth crops at 25 fps.",
+  "M09": "Offline corpus study.",
+  "M10": "Offline corpus study.",
+  "M11": "LRS2 transcripts and test split.",
+  "M13": "Gamma-corrected test videos only; one GPU."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "sentence-lipreading-sequence-objective",
+   "reuse": "components/M06/sentence-lipreading-sequence-objective.json",
+   "inclusion_rule": "Sentence-level lip-reading decoders dated against 2020-11, classified by sequence model, output units and a separate unit-to-word stage (pattern match, mentions).",
+   "metric": "LRS2 visual-only WER"
+  },
+  {
+   "slot": "M07",
+   "topic": "use-time-language-model-visual-speech",
+   "reuse": "components/M07/use-time-language-model-visual-speech.json",
+   "inclusion_rule": "Same population, classified by lexicon, n-gram, WFST, neural LM and pre-trained LM named in the full text.",
+   "metric": "LRS2 visual-only WER with and without an LM"
+  },
+  {
+   "slot": "M08",
+   "topic": "viseme-map-recognition-units",
+   "reuse": "components/M08/viseme-map-recognition-units.json",
+   "inclusion_rule": "Same population, classified by recognition unit (viseme, phoneme, character) and LRS2 use.",
+   "metric": "word accuracy or WER by unit"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs2-visual-only-sentence-evaluation",
+   "reuse": "components/M12/lrs2-visual-only-sentence-evaluation.json",
+   "inclusion_rule": "Prior decoders of the same population that mention LRS2: best visual-only WER with its LM and data condition; run-spread terms.",
+   "metric": "LRS2 visual-only WER"
+  }
+ ]
+}
