@@ -471,6 +471,36 @@
    "loc": "Table III",
    "quote": "V2SFlow-V 3.780 28.5 0.664 0.251 8.09 w/o cc 3.271 106.4 0.643 0.259 2.81 w/o cp 3.796 28.5 0.663 0.255 8.11 w/o cs 3.722 28.7 0.587 0.252 7.99",
    "added_by": "zero-shot-personalized-lip-to-speech-synthesis-with-face-image-based-voice-control"
+  },
+  {
+   "pid": "isca-wand14_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 6",
+   "quote": "In this paper we present results on a session-independent recognizer using unsupervised adaptation.",
+   "by": "improving-speaker-independent-lipreading-with-domain-adversarial-training"
+  },
+  {
+   "pid": "isca-wand14_interspeech",
+   "role": "prior",
+   "loc": "Sec. 6",
+   "quote": "With the 7-session background system, the WER drops from 34.9% to 30.2%, which is a relative improvement of 13.5%.",
+   "by": "improving-speaker-independent-lipreading-with-domain-adversarial-training"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SIFLip 20.55 32.16 0.79 6.23",
+   "by": "improving-speaker-independent-lipreading-with-domain-adversarial-training",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "sota",
+   "loc": "Sec. 5",
+   "quote": "which employs gradient reversal layers to adversarially suppress speaker-specific information during feature learning",
+   "by": "improving-speaker-independent-lipreading-with-domain-adversarial-training",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -518,6 +548,7 @@
  },
  "used_by": [
   "cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding",
+  "improving-speaker-independent-lipreading-with-domain-adversarial-training",
   "speaker-disentanglement-in-video-to-speech-conversion",
   "zero-shot-personalized-lip-to-speech-synthesis-with-face-image-based-voice-control"
  ],
@@ -762,5 +793,52 @@
   "unread": 20,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_improving-speaker-independent-lipreading-with-domain-adversarial-training": "As the published rule (non-acoustic speech decoders whose signal encoder is trained against a speaker, subject or session classifier), dated against 2017-08; the four records of the target are merged, giving 17 unique studies (pattern match); talking-face generation (arxiv-1807.07860) decodes no speech or text and is excluded; acoustic recognition with a domain adversary lies outside the rule and is named in the text.",
+ "usual_approach_improving-speaker-independent-lipreading-with-domain-adversarial-training": {
+  "design": "no identity adversary on the encoder among prior non-acoustic decoders (the 3 prior pattern matches use multi-speaker training data or feature normalisation)",
+  "n": 0,
+  "tier": "pattern match",
+  "population_unique": 3,
+  "pids": [
+   "isca-noda14_interspeech",
+   "doi-10.1007-s10489-014-0629-7",
+   "doi-10.1109-tasl.2008.2011515"
+  ],
+  "note": "17 unique studies, the target included: 3 prior, 0 [concurrent], 12 [later], plus the target and one excluded talking-face study (arxiv-1807.07860). Gradient reversal or domain-adversarial training named: prior 0, [later] 8 (arxiv-2105.09652-spkdisent, arxiv-2304.05574, arxiv-2403.16071, arxiv-2505.13784, arxiv-2506.07572, arxiv-2511.10935-catnet, arxiv-2603.18299-align, isca-wand18_interspeech); the published 6 of 18 used a narrower phrase set (no inverted gradient or domain-adversarial wording). Same-group prior with the same goal and another mechanism: isca-wand14_interspeech (unsupervised MLLR session adaptation of an EMG recognizer). Outside the population: Shinohara, Interspeech 2016 (doi:10.21437/Interspeech.2016-879), acoustic DNN trained against a 17-class noise-condition classifier, labelled domains, no target data; not cited by the target. Also prior in acoustic recognition: Serdyuk et al. 2016 (arXiv 1612.01928), labelled noise conditions. [Concurrent]: Sun et al. 2017 (doi:10.1016/j.neucom.2016.11.063), unlabelled target domain."
+ },
+ "state_of_the_art_improving-speaker-independent-lipreading-with-domain-adversarial-training": {
+  "pid": "arxiv-2506.07572",
+  "year": 2025,
+  "metric": "GRID unseen speakers (LipNet split), visual only, gradient-reversal speaker branch plus visual-text alignment, no target-speaker data; Table 1 column labelled CER, text names WER; LipFormer 9.64, LipNet 17.5 in the same column",
+  "value": 6.23,
+  "unit": "% (CER per Table 1 header)",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "fulltext_check_improving-speaker-independent-lipreading-with-domain-adversarial-training": {
+  "scope": "all signals (8,995 records), bibliographies removed, target excluded, dated against 2017-08",
+  "pattern": "gradient reversal | reversed or inverted gradient | domain-adversarial | adversarial speaker, subject, identity, domain or session",
+  "hits": {
+   "records": 123,
+   "unique_studies": 91,
+   "prior": 0,
+   "concurrent": 2,
+   "later": 115,
+   "date_unresolved": 6
+  },
+  "result": "no prior study names the design; the 2 [concurrent] hits are a citation of the target (arxiv-1710.11201) and a gradient-based hyperparameter reference (isca-badino17_interspeech); the 6 date-unresolved hits are 2018 or later works citing the target or its EMG successor, and reviews"
+ },
+ "dated_recount_improving-speaker-independent-lipreading-with-domain-adversarial-training": {
+  "unique_studies": 17,
+  "prior": 3,
+  "concurrent": 0,
+  "later": 12,
+  "target": 1,
+  "excluded_talking_face": 1,
+  "gradient_reversal_named": {
+   "prior": 0,
+   "later": 8
+  }
  }
 }
