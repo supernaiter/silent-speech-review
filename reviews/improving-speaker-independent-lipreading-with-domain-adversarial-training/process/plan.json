@@ -1,0 +1,57 @@
+{
+ "target": [
+  "isca-wand17_interspeech",
+  "isca-wand17-domainadv",
+  "isca-wand17_dalip",
+  "isca-wand17_lipread",
+  "arxiv-1708.01565"
+ ],
+ "first_public": "2017-08",
+ "window": {
+  "prior": "before 2017-02",
+  "concurrent": "2017-02 to 2018-02",
+  "later": "after 2018-02"
+ },
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "GRID read sentences, existing corpus.",
+  "M02": "Word labels on source speakers; speaker identity labels serve the M03 adversary and are reviewed there.",
+  "M04": "Offline classification of presegmented word clips.",
+  "M05": "Grayscale 40x40 mouth crops from GRID video, as in the authors' 2016 lipreader.",
+  "M06": "Fully connected layers with dropout and one LSTM, last-frame word classification, from the authors' 2016 lipreader; the speaker branch is a training device reviewed under M03.",
+  "M07": "Closed 51-word softmax, no language model.",
+  "M08": "51 word classes.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Word boundaries from GRID corpus annotations.",
+  "M13": "No cost or retraining time reported although continuous adaptation in use is proposed."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "adversarial-speaker-removal-from-signal-encoder",
+   "reuse": "components/M03/adversarial-speaker-removal-from-signal-encoder.json",
+   "inclusion_rule": "Published rule (non-acoustic speech decoders whose encoder is trained against a speaker, subject or session classifier), dated against 2017-08, target records merged by title; whole-wiki full-text check for the design phrases.",
+   "metric": "unseen-speaker GRID error or accuracy"
+  },
+  {
+   "slot": "M03",
+   "topic": "visual-speech-speaker-adaptation",
+   "reuse": "components/M03/visual-speech-speaker-adaptation.json",
+   "inclusion_rule": "One filtered lip-reading decoder population dated against 2017-08, classified by the speaker-adaptation design its text names (mention counts, upper bounds).",
+   "metric": "unseen-speaker GRID WER or word accuracy, with the amount and labelling of target-speaker data"
+  },
+  {
+   "slot": "M12",
+   "topic": "lipreading-speaker-dependence-protocol",
+   "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+   "inclusion_rule": "Same lip-reading population, classified by evaluation partition, variability or significance reporting, paired tests and development speakers.",
+   "metric": "protocol design"
+  }
+ ]
+}
