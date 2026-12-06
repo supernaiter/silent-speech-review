@@ -21,6 +21,34 @@ Topics searched for this component across the whole field, and the confirmed pap
 | SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces | 2026 | Abstract, Table 3 |
 | Multimodal Speech Recognition with Ultrasonic Sensors |  | Sec. 5.1, Table 1 |
 
+## articulography-recognizer-sensing
+
+- Table: [`articulography-recognizer-sensing.csv`](articulography-recognizer-sensing.csv) (7329 slot-filled, 88 pattern match, usual design in 3, 6 read in full)
+- Inclusion rule: Recognizers that output phones or words as text from measured articulator point tracking (EMA coils, or magnets sensed by magnetometers as in PMA); acoustic input at test, acoustic-to-articulatory inversion, synthesis, talking heads, displays, corpora, tools and reviews excluded; versions merged by title. Prior = first public before 2010-03 (target first public 2010-09, Interspeech 2010); [concurrent] 2010-03 to 2011-03; [later] after 2011-03. Classified by how articulator movement is sensed: EMA coil tracking with reconstructed positions, or magnets on the articulators sensed by external magnetometers without position recovery (PMA).
+- Used in: [Evaluation of a Silent Speech Interface Based on Magnetic Sensing](../../reviews/evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Speaker-Independent Silent Speech Recognition from Flesh-Point Articulatory Movements Using an LSTM Neural Network | 2017 |  |
+| Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition |  |  |
+| Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph |  |  |
+| Data Augmentation for End-to-End Silent Speech Recognition for Laryngectomees |  |  |
+| An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces | 2000 |  |
+| Performance of the MVOCA Silent Speech Interface Across Multiple Speakers |  |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition |  |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Automatic Speech Recognition Experiments with Articulatory Data | 2006 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces | 2012 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces |  |  |
+| Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition | 2014 |  |
+| Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition |  |  |
+| Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training | 2015 |  |
+| Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training |  |  |
+| Continuous Speech Recognition Using Articulatory Data | 2000 |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary | 2017 |  |
+| Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing | 2016 |  |
+
 ## attention-weight-eeg-channel-subset
 
 - Table: [`attention-weight-eeg-channel-subset.csv`](attention-weight-eeg-channel-subset.csv) (7329 slot-filled, 34 pattern match, usual design in 6, 2 read in full)
