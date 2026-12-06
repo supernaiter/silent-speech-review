@@ -343,6 +343,32 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same decoder population as M06 (plan setting, first public before 2020-01). Design of interest: an explicit control for overt-speech confounds in the evaluation: an audio-neural contamination test or artifact removal, decoding from a window before voice onset, or neural rather than acoustic onset alignment. Boundary: a confound named only in related work or in the reference list does not count; full-text pattern counts are mention counts; assessment studies without a decoder (Roussel et al.) are read as deciding priors but not counted as decoders; whole-wiki full-text pattern for contamination terms over any signal.
 - Used in: [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../../reviews/decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/)
 
+## intracranial-sentence-test-unit-boundaries
+
+- Table: [`intracranial-sentence-test-unit-boundaries.csv`](intracranial-sentence-test-unit-boundaries.csv) (6960 slot-filled, 618 pattern match, usual design in 7, 8 read in full)
+- Inclusion rule: Human intracranial (ECoG, sEEG, depth or intracortical) decoders that output a multi-word or multi-character sequence (sentence or phrase, open or closed set) from produced or attempted speech, first public before 2023-05 (target first public 2023-11; [concurrent] 2023-05 to 2024-05). Boundary: isolated-unit or single-word classifiers (including word reconstruction from phoneme classifiers), synthesis-only and perception-only decoders, reviews, datasets and non-speech BCIs (handwriting, typing, cursor) are excluded; versions and repeated reports of one experiment count once; target versions excluded. Design compared: how the test-time sequence is delimited: unit-level (word or syllable) boundaries taken from audio or annotations, sentence-level start and end only, a neural speech or attempt detector, or continuous alignment-free decoding (CTC or Viterbi).
+- Used in: [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../../reviews/acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2020 |  |
+| doi-10.3389-fnins.2015.00217 |  |  |
+| Continuous Speech Recognition from ECoG |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Brain-to-text: decoding spoken phrases from phone representations in the brain | 2015 |  |
+| Brain-to-text: decoding spoken phrases from phone representations in the brain | 2015 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2023 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Machine translation of cortical activity to text with an encoder-decoder framework | 2020 |  |
+| Machine translation of cortical activity to text with an encoder-decoder framework | 2020 |  |
+
 ## intracranial-speech-test-partition
 
 - Table: [`intracranial-speech-test-partition.csv`](intracranial-speech-test-partition.csv) (6960 slot-filled, 618 pattern match, usual design in 132, 2 read in full)

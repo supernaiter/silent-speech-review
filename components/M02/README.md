@@ -130,6 +130,32 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The shared population of sentence-level lip-reading, VSR and AVSR decoders (404 unique studies; prior 137, [concurrent] 44, [later] 217, date unresolved 6) classified from the full text by whether training adds CTC losses at intermediate encoder layers (intermediate, Inter or self-conditioned CTC) and, separately, by any other loss attached to intermediate layers. Boundary: a loss on the final output only (CTC, attention, hybrid or transducer), an auxiliary CTC decoder on the final output, and CTC alignment paths do not count; every prior and [concurrent] hit is read; versions count once. The setting is lip reading and AVSR because the target claims the first use for visual speech recognition (Sec. 1); the audio-only ASR designs it adopts (Lee and Watanabe 2021; Nozaki and Komatsu 2021) are named as precedents.
 - Used in: [Audio-Visual Efficient Conformer for Robust Speech Recognition](../../reviews/audio-visual-efficient-conformer-for-robust-speech-recognition/), [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../../reviews/mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/)
 
+## intracranial-sentence-decoder-acoustic-training-target
+
+- Table: [`intracranial-sentence-decoder-acoustic-training-target.csv`](intracranial-sentence-decoder-acoustic-training-target.csv) (31 slot-filled, 618 pattern match, usual design in 5, 5 read in full)
+- Inclusion rule: Human intracranial (ECoG, sEEG, depth or intracortical) decoders that output a multi-word or multi-character sequence (sentence or phrase, open or closed set) from produced or attempted speech, first public before 2023-05 (target first public 2023-11; [concurrent] 2023-05 to 2024-05). Boundary: isolated-unit or single-word classifiers (including word reconstruction from phoneme classifiers), synthesis-only and perception-only decoders, reviews, datasets and non-speech BCIs (handwriting, typing, cursor) are excluded; versions and repeated reports of one experiment count once; target versions excluded. Design compared: what the decoder is trained against besides the output labels: audio-derived acoustic or articulatory feature targets used only in training (auxiliary loss or regularizer), versus output labels alone (labels may be timed from audio).
+- Used in: [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../../reviews/acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2020 |  |
+| doi-10.3389-fnins.2015.00217 |  |  |
+| Continuous Speech Recognition from ECoG |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Brain-to-text: decoding spoken phrases from phone representations in the brain | 2015 |  |
+| Brain-to-text: decoding spoken phrases from phone representations in the brain | 2015 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Brain2Char: a deep architecture for decoding text from brain recordings | 2023 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Machine translation of cortical activity to text with an encoder-decoder framework | 2020 |  |
+| Machine translation of cortical activity to text with an encoder-decoder framework | 2020 |  |
+
 ## knowledge-distillation-in-speech-decoding
 
 - Table: [`knowledge-distillation-in-speech-decoding.csv`](knowledge-distillation-in-speech-decoding.csv) (31 slot-filled, 22 pattern match, usual design in 46, 1 read in full)
