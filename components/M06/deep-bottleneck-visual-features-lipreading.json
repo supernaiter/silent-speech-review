@@ -13921,6 +13921,37 @@
    "quote": "(Bakry and Elgammal, 2013) - 65.3",
    "by": "deep-complementary-bottleneck-features-for-visual-speech-recognition",
    "timing": "later"
+  },
+  {
+   "pid": "doi-10.1007-s10489-014-0629-7",
+   "role": "prior",
+   "loc": "Sec. 7.3",
+   "quote": "we adopted a rather simple tandem approach, a connectionist-HMM [16].",
+   "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "doi-10.2197-ipsjtcva.7.64",
+   "role": "prior",
+   "loc": "Sec. 6.1",
+   "quote": "The number of units of bottleneck features is 30.",
+   "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "doi-10.2197-ipsjtcva.7.64",
+   "role": "prior",
+   "loc": "p. 64",
+   "quote": "Received: March 13, 2015, Accepted: April 20, 2015, Released: July 27, 2015",
+   "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2201.10439",
+   "role": "sota",
+   "loc": "Sec. 4.2",
+   "quote": "In comparison, the A V models score 3.1% and 2.9% for the VGG and ViT front-ends.",
+   "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -14263,7 +14294,8 @@
   "confirmed_in_text": true
  },
  "used_by": [
-  "deep-complementary-bottleneck-features-for-visual-speech-recognition"
+  "deep-complementary-bottleneck-features-for-visual-speech-recognition",
+  "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition"
  ],
  "tally": {
   "slot_filled_unique": 7345,
@@ -14315,5 +14347,476 @@
   "later": 727,
   "unresolved": 1,
   "source": "pop.json (population.py)"
+ },
+ "inclusion_rule_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": "Lip-reading, VSR and AVSR decoders of the same filtered population, classified by the front end their full text names: bottleneck features, deep autoencoder, learned deep features, a network on pixel input, hand-crafted features (PCA or eigenface scores, DCT, AAM), and bottleneck features computed from hand-crafted inputs; for the AVSR subset also bottleneck or tandem features. Boundary: an autoencoder whose code is not taken from a classifier trained on speech units is not a bottleneck feature; mention counts are upper bounds; dated against 2015-09.",
+ "dated_pattern_counts_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2015-09, Interspeech 2015, 6-10 September 2015): prior before 2015-03, [concurrent] 2015-03 to 2016-03, [later] after 2016-03; month from the arXiv id, ISCA venues September, ICASSP by year, checked journal and conference months (doi-10.1007-s10489-014-0629-7 2014-12, iccv15-sui_dboltzmann 2015-12), else year (2015 or 2016 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: optical-camera input and lip reading, VSR or AVSR named in the title or the ledger slots, plus decoders added on reading (isca-ukai15_avsp among them); surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis and keyword spotting removed; versions merged by record key plus a checked pair list; target excluded",
+  "population_unique": 619,
+  "bins": {
+   "prior": 130,
+   "concurrent": 7,
+   "later": 478,
+   "unresolved": 4
+  },
+  "design_regex": {
+   "bottleneck_features": "bottle-?neck",
+   "deep_autoencoder": "auto-?encoder",
+   "learned_deep_features": "convolutional neural net|\\bCNNs?\\b|deep belief|\\bDBNs?\\b|auto-?encoder|deep neural net|\\bDNNs?\\b|restricted boltzmann",
+   "pixel_input_network": "(neural net\\w*|auto-?encoder|CNN|convolutional|deep belief|DBN|RBM|boltzmann|perceptron|MLP|TDNN)[^.]{0,150}(pixel|raw image|gr[ae]y[- ]?(level|scale) (value|image)|image intensit)|(pixel|raw image|gr[ae]y[- ]?level)[^.]{0,150}(neural net\\w*|auto-?encoder|CNN|convolutional|deep belief|DBN|RBM|boltzmann|perceptron|MLP|TDNN)",
+   "handcrafted_features": "\\bDCT\\b|discrete cosine|eigenlips?|\\bPCA\\b|principal component|active appearance|\\bAAMs?\\b|active shape|\\bHOG\\b|local binary pattern|\\bLBP",
+   "pca_or_eigen_features": "\\bPCA\\b|principal component|eigen-?(lips?|faces?)",
+   "dct_features": "\\bDCT\\b|discrete cosine",
+   "bottleneck_from_handcrafted": "bottle-?neck AND \\bPCA\\b|principal component|eigen-?(lips?|faces?)|\\bDCT\\b|discrete cosine"
+  },
+  "counts": {
+   "prior": {
+    "bottleneck_features": 1,
+    "deep_autoencoder": 2,
+    "learned_deep_features": 10,
+    "pixel_input_network": 5,
+    "handcrafted_features": 101,
+    "pca_or_eigen_features": 65,
+    "dct_features": 64,
+    "bottleneck_from_handcrafted": 1
+   },
+   "concurrent": {
+    "bottleneck_features": 1,
+    "deep_autoencoder": 2,
+    "learned_deep_features": 4,
+    "pixel_input_network": 1,
+    "handcrafted_features": 7,
+    "pca_or_eigen_features": 3,
+    "dct_features": 2,
+    "bottleneck_from_handcrafted": 1
+   },
+   "later": {
+    "bottleneck_features": 102,
+    "deep_autoencoder": 56,
+    "learned_deep_features": 344,
+    "pixel_input_network": 41,
+    "handcrafted_features": 154,
+    "pca_or_eigen_features": 90,
+    "dct_features": 86,
+    "bottleneck_from_handcrafted": 45
+   },
+   "unresolved": {
+    "bottleneck_features": 0,
+    "deep_autoencoder": 0,
+    "learned_deep_features": 4,
+    "pixel_input_network": 0,
+    "handcrafted_features": 4,
+    "pca_or_eigen_features": 3,
+    "dct_features": 2,
+    "bottleneck_from_handcrafted": 0
+   }
+  },
+  "pids": {
+   "prior": {
+    "bottleneck_features": [
+     "doi-10.1007-s10489-014-0629-7"
+    ],
+    "deep_autoencoder": [
+     "doi-10.1007-s10489-014-0629-7",
+     "w2076462394-ngiamavsr"
+    ],
+    "learned_deep_features": [
+     "arxiv-1409.6689",
+     "arxiv-1501.05396",
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-tcyb.2013.2250954",
+     "isca-noda14-cnnlip",
+     "isca-tao14-digitlip",
+     "oa-W2257285929",
+     "oa-W3099202502",
+     "rs-19574628-saenko",
+     "w2076462394-ngiamavsr"
+    ],
+    "pixel_input_network": [
+     "arxiv-1409.6689",
+     "doi-10.1007-s10489-014-0629-7",
+     "isca-chandramohan96_icslp",
+     "isca-daubias02_icslp",
+     "isca-noda14-cnnlip"
+    ],
+    "handcrafted_features": [
+     "arxiv-1301.4558",
+     "arxiv-1407.1165",
+     "arxiv-1409.0924",
+     "arxiv-1409.6689",
+     "arxiv-1411.4114",
+     "avsp99-movellan99_avsp",
+     "conf-icphs2011-cai-visual-speech-recognition",
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-icip.2010.5650963",
+     "doi-10.1109-tasl.2008.2011515",
+     "doi-10.1109-tcyb.2013.2250954",
+     "doi-10.1109-tsp.2009.2026513",
+     "doi-10.5220-0003731903220329",
+     "doi-10.5281-zenodo.42298",
+     "doi-10.5281-zenodo.43183",
+     "doi-10.5772-6364",
+     "intech2011_avsr",
+     "isca-abdelaziz13-twinhmm",
+     "isca-abdelaziz14-streamw",
+     "isca-barker07-avsfd",
+     "isca-chaloupka08_avsp",
+     "isca-chandramohan96_icslp",
+     "isca-chetty08-avfusion",
+     "isca-cisar04-interspeech",
+     "isca-cisar07-comb",
+     "isca-cox08_avsp",
+     "isca-daubias01_eurospeech",
+     "isca-daubias02_icslp",
+     "isca-daubias05_interspeech",
+     "isca-dean07-fhmm",
+     "isca-dean07-mshmm",
+     "isca-duchnowski94_icslp",
+     "isca-gan07-af",
+     "isca-gao00c_icslp",
+     "isca-heckmann02_icslp",
+     "isca-heckmann03_avsp",
+     "isca-hilder09_avsp",
+     "isca-howell13_avsp",
+     "isca-huang03_avsp",
+     "isca-huang05d_interspeech",
+     "isca-huang05e_interspeech",
+     "isca-huang09b-cdt",
+     "isca-hueber07_interspeech",
+     "isca-hueber08_interspeech",
+     "isca-hueber08b_interspeech",
+     "isca-karpov10",
+     "isca-kjellstrom07_capt",
+     "isca-kolossa09_avsp",
+     "isca-lan09_avsp",
+     "isca-lan10_avsp",
+     "isca-lee01b_eurospeech",
+     "isca-lucey01_eurospeech",
+     "isca-lucey02_icslp",
+     "isca-lucey05_avsp",
+     "isca-lucey07-multipose",
+     "isca-lucey07-pose",
+     "isca-lucey08-poseinv",
+     "isca-lucey08_avsp",
+     "isca-luettin96_icslp",
+     "isca-luettin96b_icslp",
+     "isca-marcheret04-interspeech",
+     "isca-martinez04-interspeech",
+     "isca-matthews96_icslp",
+     "isca-matthews98_avsp",
+     "isca-navarathna11-dsb",
+     "isca-newman10_avsp",
+     "isca-noda14-cnnlip",
+     "isca-pachoud09_avsp",
+     "isca-potamianos00c_icslp",
+     "isca-potamianos01-impaired",
+     "isca-potamianos01_eurospeech",
+     "isca-potamianos03_avsp",
+     "isca-potamianos03_eurospeech",
+     "isca-potamianos05-sym",
+     "isca-saitoh10_avsp",
+     "isca-saitoh11_avsp",
+     "isca-saitoh13_avsp",
+     "isca-scanlon03_avsp",
+     "isca-scanlon04-interspeech",
+     "isca-seko13_avsp",
+     "isca-seymour07_mwsp",
+     "isca-shao06_interspeech",
+     "isca-shdaifat03_avsp",
+     "isca-shdaifat05_interspeech",
+     "isca-shen10_avsp",
+     "isca-shen13_avsp",
+     "isca-tamura10c",
+     "isca-tao14-digitlip",
+     "isca-vanegas98_icslp",
+     "isca-vogt97_avsp",
+     "isca-wiggers02_icslp",
+     "isca-wu07d-2dpca",
+     "isca-xue05_avsp",
+     "isca-yoshida10_avsp",
+     "isca-yoshinaga03_avsp",
+     "oa-W1607796654",
+     "oa-W2257285929",
+     "oa-W3099202502",
+     "rs-19574628-saenko",
+     "w1496682132-dcu",
+     "w2076462394-ngiamavsr"
+    ],
+    "pca_or_eigen_features": [
+     "arxiv-1301.4558",
+     "arxiv-1407.1165",
+     "arxiv-1409.6689",
+     "arxiv-1411.4114",
+     "avsp99-movellan99_avsp",
+     "conf-icphs2011-cai-visual-speech-recognition",
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-tasl.2008.2011515",
+     "doi-10.1109-tsp.2009.2026513",
+     "doi-10.5220-0003731903220329",
+     "doi-10.5281-zenodo.43183",
+     "doi-10.5772-6364",
+     "intech2011_avsr",
+     "isca-chaloupka08_avsp",
+     "isca-cisar07-comb",
+     "isca-cox08_avsp",
+     "isca-daubias01_eurospeech",
+     "isca-daubias02_icslp",
+     "isca-daubias05_interspeech",
+     "isca-duchnowski94_icslp",
+     "isca-gan07-af",
+     "isca-gao00c_icslp",
+     "isca-hilder09_avsp",
+     "isca-howell13_avsp",
+     "isca-hueber07_interspeech",
+     "isca-hueber08_interspeech",
+     "isca-hueber08b_interspeech",
+     "isca-karpov10",
+     "isca-kjellstrom07_capt",
+     "isca-lan09_avsp",
+     "isca-lan10_avsp",
+     "isca-lee01b_eurospeech",
+     "isca-lucey01_eurospeech",
+     "isca-lucey02_icslp",
+     "isca-lucey05_avsp",
+     "isca-luettin96_icslp",
+     "isca-luettin96b_icslp",
+     "isca-marcheret04-interspeech",
+     "isca-matthews96_icslp",
+     "isca-matthews98_avsp",
+     "isca-newman10_avsp",
+     "isca-noda14-cnnlip",
+     "isca-pachoud09_avsp",
+     "isca-potamianos03_avsp",
+     "isca-potamianos05-sym",
+     "isca-saitoh13_avsp",
+     "isca-scanlon04-interspeech",
+     "isca-seko13_avsp",
+     "isca-shdaifat03_avsp",
+     "isca-shdaifat05_interspeech",
+     "isca-shen10_avsp",
+     "isca-shen13_avsp",
+     "isca-tamura10c",
+     "isca-tao14-digitlip",
+     "isca-vogt97_avsp",
+     "isca-wiggers02_icslp",
+     "isca-wu07d-2dpca",
+     "isca-xue05_avsp",
+     "isca-yoshinaga03_avsp",
+     "oa-W1607796654",
+     "oa-W2257285929",
+     "oa-W3099202502",
+     "rs-19574628-saenko",
+     "w1496682132-dcu",
+     "w2076462394-ngiamavsr"
+    ],
+    "dct_features": [
+     "arxiv-1407.1165",
+     "arxiv-1409.0924",
+     "arxiv-1409.6689",
+     "arxiv-1411.4114",
+     "doi-10.1007-s10489-014-0629-7",
+     "doi-10.1109-icip.2010.5650963",
+     "doi-10.1109-tasl.2008.2011515",
+     "doi-10.1109-tcyb.2013.2250954",
+     "doi-10.1109-tsp.2009.2026513",
+     "doi-10.5220-0003731903220329",
+     "doi-10.5281-zenodo.42298",
+     "doi-10.5281-zenodo.43183",
+     "doi-10.5772-6364",
+     "intech2011_avsr",
+     "isca-abdelaziz13-twinhmm",
+     "isca-abdelaziz14-streamw",
+     "isca-barker07-avsfd",
+     "isca-chaloupka08_avsp",
+     "isca-chetty08-avfusion",
+     "isca-cisar07-comb",
+     "isca-dean07-fhmm",
+     "isca-dean07-mshmm",
+     "isca-gan07-af",
+     "isca-heckmann02_icslp",
+     "isca-heckmann03_avsp",
+     "isca-howell13_avsp",
+     "isca-huang03_avsp",
+     "isca-huang05d_interspeech",
+     "isca-huang05e_interspeech",
+     "isca-huang09b-cdt",
+     "isca-kolossa09_avsp",
+     "isca-lan09_avsp",
+     "isca-lan10_avsp",
+     "isca-lee01b_eurospeech",
+     "isca-lucey05_avsp",
+     "isca-lucey07-multipose",
+     "isca-lucey07-pose",
+     "isca-lucey08-poseinv",
+     "isca-lucey08_avsp",
+     "isca-marcheret04-interspeech",
+     "isca-martinez04-interspeech",
+     "isca-navarathna11-dsb",
+     "isca-newman10_avsp",
+     "isca-noda14-cnnlip",
+     "isca-potamianos00c_icslp",
+     "isca-potamianos01-impaired",
+     "isca-potamianos01_eurospeech",
+     "isca-potamianos03_avsp",
+     "isca-potamianos03_eurospeech",
+     "isca-potamianos05-sym",
+     "isca-scanlon03_avsp",
+     "isca-scanlon04-interspeech",
+     "isca-seymour07_mwsp",
+     "isca-shao06_interspeech",
+     "isca-shdaifat05_interspeech",
+     "isca-tao14-digitlip",
+     "isca-vanegas98_icslp",
+     "isca-wu07d-2dpca",
+     "isca-yoshida10_avsp",
+     "oa-W1607796654",
+     "oa-W2257285929",
+     "oa-W3099202502",
+     "rs-19574628-saenko",
+     "w2076462394-ngiamavsr"
+    ],
+    "bottleneck_from_handcrafted": [
+     "doi-10.1007-s10489-014-0629-7"
+    ]
+   },
+   "concurrent": {
+    "bottleneck_features": [
+     "iccv15-sui_dboltzmann"
+    ],
+    "deep_autoencoder": [
+     "iccv15-sui_dboltzmann",
+     "isca-thangthai15b_avsp"
+    ],
+    "learned_deep_features": [
+     "arxiv-1601.05861",
+     "arxiv-1601.08188",
+     "iccv15-sui_dboltzmann",
+     "isca-thangthai15b_avsp"
+    ],
+    "pixel_input_network": [
+     "arxiv-1601.08188"
+    ],
+    "handcrafted_features": [
+     "arxiv-1601.05861",
+     "arxiv-1601.08188",
+     "arxiv-1710.01122",
+     "arxiv-1710.01142",
+     "iccv15-sui_dboltzmann",
+     "isca-thangthai15b_avsp",
+     "isca-ukai15_avsp"
+    ],
+    "pca_or_eigen_features": [
+     "arxiv-1601.08188",
+     "isca-thangthai15b_avsp",
+     "isca-ukai15_avsp"
+    ],
+    "dct_features": [
+     "iccv15-sui_dboltzmann",
+     "isca-thangthai15b_avsp"
+    ],
+    "bottleneck_from_handcrafted": [
+     "iccv15-sui_dboltzmann"
+    ]
+   },
+   "unresolved": {
+    "bottleneck_features": [],
+    "deep_autoencoder": [],
+    "learned_deep_features": [
+     "doi-10.1016-j.imavis.2016.03.003",
+     "doi-10.14400-jdc.2016.14.8.233",
+     "doi-10.54105-ijdm.a1632.04010524",
+     "oa-W650851844"
+    ],
+    "pixel_input_network": [],
+    "handcrafted_features": [
+     "doi-10.1016-j.imavis.2016.03.003",
+     "doi-10.14400-jdc.2016.14.8.233",
+     "doi-10.54105-ijdm.a1632.04010524",
+     "oa-W650851844"
+    ],
+    "pca_or_eigen_features": [
+     "doi-10.1016-j.imavis.2016.03.003",
+     "doi-10.54105-ijdm.a1632.04010524",
+     "oa-W650851844"
+    ],
+    "dct_features": [
+     "doi-10.14400-jdc.2016.14.8.233",
+     "oa-W650851844"
+    ],
+    "bottleneck_from_handcrafted": []
+   }
+  },
+  "unresolved_ids": [
+   "doi-10.1016-j.imavis.2016.03.003",
+   "doi-10.14400-jdc.2016.14.8.233",
+   "doi-10.54105-ijdm.a1632.04010524",
+   "oa-W650851844"
+  ],
+  "note": "full-text pattern matches with reference lists removed; related-work mentions included (upper bounds); mention counts over the stated population",
+  "avsr_subset": {
+   "population_unique": 273,
+   "prior": 82,
+   "bottleneck_features": 1,
+   "tandem_features": 1,
+   "note": "both hits are doi-10.1007-s10489-014-0629-7: a denoising autoencoder with a bottleneck-shaped structure and a tandem connectionist-HMM, not bottleneck features from a network trained on HMM states"
+  },
+  "read_outcome": {
+   "prior": "130 prior lip-reading, VSR and AVSR decoders: hand-crafted features 101 (PCA or eigenface 65, DCT 64), learned deep features 10, network on pixel input 5, bottleneck named 1 and bottleneck with hand-crafted inputs 1 (both doi-10.1007-s10489-014-0629-7, an audio denoising autoencoder); bottleneck features from a network trained on speech units: 0",
+   "concurrent": "7 [concurrent]: bottleneck named 1 (iccv15-sui_dboltzmann, citing deep bottleneck features); not in the population, doi-10.2197-ipsjtcva.7.64 (released 2015-07, read): 30-unit bottleneck features from lip-image pixels in AVSR for one speaker",
+   "outside_avsr": "audio-only deep bottleneck features: Yu and Seltzer 2011, Gehring et al. 2013, Hayashi, Kitaoka and Takeda 2014 (target refs. [3], [5], [6]), cited by the target"
+  }
+ },
+ "usual_approach_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": {
+  "design": "hand-crafted visual features named (PCA or eigenface in 65, DCT in 64); bottleneck features from a speech-unit classifier 0",
+  "n": 101,
+  "tier": "pattern match",
+  "population_unique": 130,
+  "pids": [
+   "isca-potamianos01_eurospeech",
+   "isca-dean07-mshmm",
+   "isca-seko13_avsp",
+   "isca-shen13_avsp",
+   "isca-noda14-cnnlip"
+  ],
+  "note": "130 prior lip-reading, VSR and AVSR decoders (before 2015-03), mention counts, upper bounds"
+ },
+ "state_of_the_art_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": {
+  "pid": "arxiv-2201.10439",
+  "year": 2022,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "metric": "LRS3 WER, NoiseX babble at 0 dB SNR, audio-only 6.1 against audio-visual 2.9 (ViT front end; 3.1 with VGG), about 90k hours of YouTube training video, open vocabulary, speaker-independent; not like-for-like with CENSREC-1-AV digits",
+  "value": 2.9,
+  "unit": "% WER"
+ },
+ "tally_integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 975,
+  "usual_approach": {
+   "design": "hand-crafted visual features named (PCA or eigenface in 65, DCT in 64); bottleneck features from a speech-unit classifier 0",
+   "n": 101,
+   "tier": "pattern match",
+   "population_unique": 130
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2201.10439",
+   "year": 2022,
+   "metric": "LRS3 WER, NoiseX babble at 0 dB SNR, audio-only 6.1 against audio-visual 2.9 (ViT front end; 3.1 with VGG), about 90k hours of YouTube training video, open vocabulary, speaker-independent; not like-for-like with CENSREC-1-AV digits",
+   "value": 2.9,
+   "unit": "% WER",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 3,
+  "read_prior": [
+   "doi-10.1007-s10489-014-0629-7"
+  ],
+  "read_concurrent": [
+   "doi-10.2197-ipsjtcva.7.64"
+  ],
+  "read_sota": [
+   "arxiv-2201.10439"
+  ],
+  "known_item_recall": 1.0
  }
 }
