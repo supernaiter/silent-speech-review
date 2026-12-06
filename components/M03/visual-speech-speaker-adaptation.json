@@ -1452,6 +1452,7 @@
   "confirmed_in_text": true
  },
  "used_by": [
+  "adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn",
   "improving-speaker-independent-lipreading-with-domain-adversarial-training",
   "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech",
   "speaker-adaptive-lip-reading-with-user-dependent-padding",
@@ -2188,5 +2189,317 @@
   "unit": "% WER",
   "timing": "later",
   "confirmed_in_text": true
+ },
+ "inclusion_rule_adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn": "Lip-reading and AVSR decoders of the shared population (618 unique studies, target excluded), dated against 2009-02, classified by how the visual stream is adapted or normalised to a speaker: feature or speaker mean normalisation, MLLR or MAP, speaker adaptation named, and a speaker-specific mean shape or texture inside an appearance model; visual front-end families (AAM, DCT, PCA) are counted alongside. Boundary: mention counts with reference lists removed (upper bounds); acoustic-only adaptation excluded, including cepstral mean normalisation (counted separately).",
+ "dated_pattern_counts_adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn": {
+  "cutoffs": "first public relative to the target (2009-02, IEEE TASLP 17(3), current version published 2009-02-11): prior before 2008-08, [concurrent] 2008-08 to 2009-08, [later] after 2009-08; month from the arXiv id, ISCA venues September, checked journal and book months (doi-10.5772-6364 2008-11, doi-10.1109-tsp.2009.2026513 2009-07), else year (2008 or 2009 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: optical-camera input and lip reading, VSR or AVSR named in the title or the ledger slots, plus decoders added on reading (isca-duchnowski94_icslp, isca-krone97_avsp, openaccess_avsp_talle99, isca-lucey07-multipose, isca-barker07-avsfd, isca-kjellstrom07_capt, isca-potamianos03_avsp, avsp-nakadai03-humanoidavsr, isca-chaloupka08_avsp, isca-cox08_avsp, isca-xue05_avsp, w1496682132-dcu); surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis and keyword spotting removed; versions merged by record key plus a checked pair list; target excluded",
+  "population_unique": 618,
+  "bins": {
+   "prior": 78,
+   "concurrent": 9,
+   "later": 528,
+   "unresolved": 3
+  },
+  "design_regex": {
+   "feature_normalisation": "(feature|speaker|cepstral) mean (normali[sz]|subtract)|mean[- ]normali[sz]ation|mean[- ]removed|speaker normali[sz]ation|z[- ]?score",
+   "feature_normalisation_visual": "(?<!cepstral )(?<!cepstrum )(?<!CMN )\\b(feature|speaker) mean (normali[sz]|subtract)|(?<!cepstral )(?<!cepstrum )mean[- ]normali[sz]ation|mean[- ]removed|speaker normali[sz]ation|z[- ]?score",
+   "mllr_or_map": "MLLR|maximum likelihood linear regression|MAP adaptation|maximum a posteriori adaptation|MAP\\+MLLR",
+   "speaker_adaptation_named": "speaker[- ]adapt|adapt\\w* (the )?(HMMs?|models?|recogni[sz]ers?) to (a|the|each|new|unseen|target)",
+   "speaker_specific_aam": "(speaker|subject|person)[- ](specific|dependent|adapted)[^.]{0,80}(AAM|appearance model|mean (shape|texture))|(mean (shape|texture))[^.]{0,80}(each|every|per|the) (speaker|subject)",
+   "aam": "active appearance|\\bAAMs?\\b",
+   "dct": "\\bDCT\\b|discrete cosine",
+   "pca": "\\bPCA\\b|principal component|eigenlips?"
+  },
+  "counts": {
+   "prior": {
+    "feature_normalisation": 20,
+    "feature_normalisation_visual": 16,
+    "mllr_or_map": 7,
+    "speaker_adaptation_named": 8,
+    "speaker_specific_aam": 0,
+    "aam": 7,
+    "dct": 32,
+    "pca": 33
+   },
+   "concurrent": {
+    "feature_normalisation": 6,
+    "feature_normalisation_visual": 4,
+    "mllr_or_map": 1,
+    "speaker_adaptation_named": 1,
+    "speaker_specific_aam": 0,
+    "aam": 1,
+    "dct": 6,
+    "pca": 6
+   },
+   "later": {
+    "feature_normalisation": 28,
+    "feature_normalisation_visual": 26,
+    "mllr_or_map": 12,
+    "speaker_adaptation_named": 64,
+    "speaker_specific_aam": 1,
+    "aam": 94,
+    "dct": 114,
+    "pca": 118
+   },
+   "unresolved": {
+    "feature_normalisation": 0,
+    "feature_normalisation_visual": 0,
+    "mllr_or_map": 0,
+    "speaker_adaptation_named": 0,
+    "speaker_specific_aam": 0,
+    "aam": 0,
+    "dct": 1,
+    "pca": 2
+   }
+  },
+  "pids": {
+   "prior": {
+    "feature_normalisation": [
+     "isca-dean07-fhmm",
+     "isca-dean07-mshmm",
+     "isca-deligne02_icslp",
+     "isca-huang03_avsp",
+     "isca-huang05d_interspeech",
+     "isca-huang05e_interspeech",
+     "isca-lucey02_icslp",
+     "isca-lucey05_avsp",
+     "isca-lucey07-multipose",
+     "isca-lucey07-pose",
+     "isca-marcheret04-interspeech",
+     "isca-potamianos00c_icslp",
+     "isca-potamianos01-impaired",
+     "isca-potamianos01_eurospeech",
+     "isca-potamianos03_avsp",
+     "isca-potamianos03_eurospeech",
+     "isca-vanegas98_icslp",
+     "isca-yoshinaga03_avsp",
+     "oa-W2257285929",
+     "oa-W3099202502"
+    ],
+    "feature_normalisation_visual": [
+     "isca-dean07-fhmm",
+     "isca-dean07-mshmm",
+     "isca-deligne02_icslp",
+     "isca-huang03_avsp",
+     "isca-huang05d_interspeech",
+     "isca-huang05e_interspeech",
+     "isca-lucey05_avsp",
+     "isca-lucey07-multipose",
+     "isca-lucey07-pose",
+     "isca-marcheret04-interspeech",
+     "isca-potamianos00c_icslp",
+     "isca-potamianos01-impaired",
+     "isca-potamianos01_eurospeech",
+     "isca-potamianos03_avsp",
+     "isca-potamianos03_eurospeech",
+     "isca-vanegas98_icslp"
+    ],
+    "mllr_or_map": [
+     "isca-huang05d_interspeech",
+     "isca-huang05e_interspeech",
+     "isca-lucey05_avsp",
+     "isca-potamianos01-impaired",
+     "isca-vanegas98_icslp",
+     "isca-yoshinaga03_avsp",
+     "oa-W3099202502"
+    ],
+    "speaker_adaptation_named": [
+     "avsp-nakadai03-humanoidavsr",
+     "isca-huang05d_interspeech",
+     "isca-huang05e_interspeech",
+     "isca-lucey05_avsp",
+     "isca-potamianos01-impaired",
+     "isca-potamianos03_avsp",
+     "isca-potamianos03_eurospeech",
+     "isca-vanegas98_icslp"
+    ],
+    "speaker_specific_aam": [],
+    "aam": [
+     "isca-cisar07-comb",
+     "isca-gan07-af",
+     "isca-martinez04-interspeech",
+     "isca-matthews98_avsp",
+     "isca-potamianos03_avsp",
+     "oa-W2257285929",
+     "oa-W3099202502"
+    ],
+    "dct": [
+     "isca-barker07-avsfd",
+     "isca-cisar07-comb",
+     "isca-dean07-fhmm",
+     "isca-dean07-mshmm",
+     "isca-gan07-af",
+     "isca-heckmann02_icslp",
+     "isca-heckmann03_avsp",
+     "isca-huang03_avsp",
+     "isca-huang05d_interspeech",
+     "isca-huang05e_interspeech",
+     "isca-lee01b_eurospeech",
+     "isca-lucey05_avsp",
+     "isca-lucey07-multipose",
+     "isca-lucey07-pose",
+     "isca-marcheret04-interspeech",
+     "isca-martinez04-interspeech",
+     "isca-potamianos00c_icslp",
+     "isca-potamianos01-impaired",
+     "isca-potamianos01_eurospeech",
+     "isca-potamianos03_avsp",
+     "isca-potamianos03_eurospeech",
+     "isca-potamianos05-sym",
+     "isca-scanlon03_avsp",
+     "isca-scanlon04-interspeech",
+     "isca-seymour07_mwsp",
+     "isca-shao06_interspeech",
+     "isca-shdaifat05_interspeech",
+     "isca-vanegas98_icslp",
+     "isca-wu07d-2dpca",
+     "oa-W1607796654",
+     "oa-W2257285929",
+     "oa-W3099202502"
+    ],
+    "pca": [
+     "avsp99-movellan99_avsp",
+     "isca-cisar07-comb",
+     "isca-daubias01_eurospeech",
+     "isca-daubias02_icslp",
+     "isca-daubias05_interspeech",
+     "isca-duchnowski94_icslp",
+     "isca-gan07-af",
+     "isca-gao00c_icslp",
+     "isca-hueber07_interspeech",
+     "isca-kjellstrom07_capt",
+     "isca-lee01b_eurospeech",
+     "isca-lucey01_eurospeech",
+     "isca-lucey02_icslp",
+     "isca-lucey05_avsp",
+     "isca-luettin96_icslp",
+     "isca-luettin96b_icslp",
+     "isca-marcheret04-interspeech",
+     "isca-matthews96_icslp",
+     "isca-matthews98_avsp",
+     "isca-potamianos03_avsp",
+     "isca-potamianos05-sym",
+     "isca-scanlon04-interspeech",
+     "isca-shdaifat03_avsp",
+     "isca-shdaifat05_interspeech",
+     "isca-vogt97_avsp",
+     "isca-wiggers02_icslp",
+     "isca-wu07d-2dpca",
+     "isca-xue05_avsp",
+     "isca-yoshinaga03_avsp",
+     "oa-W1607796654",
+     "oa-W2257285929",
+     "oa-W3099202502",
+     "w1496682132-dcu"
+    ]
+   },
+   "concurrent": {
+    "feature_normalisation": [
+     "doi-10.1109-tsp.2009.2026513",
+     "doi-10.5772-6364",
+     "isca-chaloupka08_avsp",
+     "isca-cox08_avsp",
+     "isca-lucey08-poseinv",
+     "isca-lucey08_avsp"
+    ],
+    "feature_normalisation_visual": [
+     "isca-chaloupka08_avsp",
+     "isca-cox08_avsp",
+     "isca-lucey08-poseinv",
+     "isca-lucey08_avsp"
+    ],
+    "mllr_or_map": [
+     "isca-cox08_avsp"
+    ],
+    "speaker_adaptation_named": [
+     "isca-cox08_avsp"
+    ],
+    "speaker_specific_aam": [],
+    "aam": [
+     "isca-cox08_avsp"
+    ],
+    "dct": [
+     "doi-10.1109-tsp.2009.2026513",
+     "doi-10.5772-6364",
+     "isca-chaloupka08_avsp",
+     "isca-chetty08-avfusion",
+     "isca-lucey08-poseinv",
+     "isca-lucey08_avsp"
+    ],
+    "pca": [
+     "doi-10.1109-tsp.2009.2026513",
+     "doi-10.5772-6364",
+     "isca-chaloupka08_avsp",
+     "isca-cox08_avsp",
+     "isca-hueber08_interspeech",
+     "isca-hueber08b_interspeech"
+    ]
+   }
+  },
+  "note": "full-text pattern matches with reference lists removed; related-work mentions included (upper bounds); mention counts over the stated population",
+  "read_outcome": {
+   "prior": "78 prior lip-reading and AVSR decoders: feature or speaker mean normalisation 20, of which at most 16 outside cepstral mean normalisation (isca-lucey02_icslp, isca-yoshinaga03_avsp, oa-W2257285929 and oa-W3099202502 match only through cepstral normalisation), MLLR or MAP 7, speaker adaptation named 8, speaker-specific mean shape or texture inside an appearance model 0; front ends named: PCA 33, DCT 32, AAM 7",
+   "concurrent": "9 [concurrent]: mean normalisation 6, 4 outside cepstral normalisation; isca-cox08_avsp (AVSP 2008) names AAM features, MLLR and speaker adaptation in a multispeaker lip-reading study",
+   "target_cited": "the target attributes the earlier inferiority of AAM to PCA-like features to full-face AAMs without speaker invariance (Matthews et al. 2001, ref. [43]; Sec. VI-B)"
+  }
+ },
+ "usual_approach_adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn": {
+  "design": "feature or speaker mean normalisation named outside cepstral normalisation (mention count); MLLR or MAP in 7; speaker-specific appearance-model mean 0",
+  "n": 16,
+  "tier": "pattern match",
+  "population_unique": 78,
+  "pids": [
+   "isca-potamianos01_eurospeech",
+   "isca-lucey05_avsp",
+   "isca-huang05e_interspeech",
+   "isca-vanegas98_icslp",
+   "isca-dean07-mshmm"
+  ],
+  "note": "78 prior lip-reading and AVSR decoders (before 2008-08), mention counts, upper bounds"
+ },
+ "state_of_the_art_adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn": {
+  "pid": "bmvc23-separable-vsr",
+  "year": 2023,
+  "metric": "LRW-ID 500-word visual-only accuracy on 20 unseen speakers with 5 minutes of adaptation data per speaker, adaptation and test sets disjoint (87.91% without adaptation); GRID 3.59% WER with about 5 minutes",
+  "value": 90.45,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true,
+  "loc": "Table 4, rows 0 and 5 min",
+  "quote": "0 85.85 87.54 86.75 87.25 87.91 19.61 / 5 87.91 89.99 - 89.96 90.45",
+  "note": "87.91 is the proposed method at 0 minutes (last LRW-ID column); the adapted baseline reaches 89.96 at 5 minutes"
+ },
+ "tally_adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 76,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "feature or speaker mean normalisation named (mention count)",
+   "n": 19,
+   "tier": "pattern match",
+   "population_unique": 79
+  },
+  "state_of_the_art": {
+   "pid": "bmvc23-separable-vsr",
+   "year": 2023,
+   "metric": "LRW-ID 500-word visual-only accuracy on 20 unseen speakers with 5 minutes of adaptation data per speaker, adaptation and test sets disjoint (87.91% without adaptation); GRID 3.59% WER with about 5 minutes",
+   "value": 90.45,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 7,
+  "read_prior": [
+   "arxiv-1708.01565",
+   "arxiv-2201.05845",
+   "isca-kandala19_interspeech",
+   "isca-lucey05_avsp",
+   "isca-potamianos01-impaired",
+   "isca-potamianos01_avsp"
+  ],
+  "unread": 93,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
  }
 }

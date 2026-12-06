@@ -1,0 +1,47 @@
+{
+ "target": "doi-10.1109-tasl.2008.2011515",
+ "first_public": "2009-02",
+ "window": "prior before 2008-08; [concurrent] 2008-08 to 2009-08; [later] after 2009-08",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "CUAVE Normal recordings: 36 speakers, 50 isolated English digits each; no new data-collection action.",
+  "M02": "AAM bases trained on hand-labelled face images; digit labels for HMM training; no new training-only target.",
+  "M04": "Voiced isolated digits with frontal face video, offline.",
+  "M05": "CUAVE microphone and camera; mouth region tracked by a full-face AAM, a standard mouth RoI.",
+  "M07": "Closed ten-digit vocabulary, whole-digit HMMs, no language model.",
+  "M08": "Recognised digit class.",
+  "M09": "Offline study; no presentation or confirmation.",
+  "M10": "Offline study; no correction loop.",
+  "M11": "CUAVE digit labels; label provenance not described.",
+  "M13": "Frontal, well-lit studio video at 720 x 480 and 29.97 Hz; no cost or runtime reported."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR decoders of the shared lip-reading population (272 unique AVSR studies, target excluded), dated against 2009-02, classified by the fusion design the full text names: multi-stream or coupled HMMs, stream weights, adaptive or reliability-driven weights (SNR, confidence or reliability measures), uncertainty compensation of the likelihood (feature or observation uncertainty, variance compensation, uncertainty decoding), and feature concatenation. Boundary: mention counts with reference lists removed (upper bounds); same-mechanism designs outside AVSR that the target itself cites are named as antecedents; the authors' own earlier papers (ICSLP 2006, EUSIPCO 2006, MMSP 2007) are same-group priors, named apart from the 53 decoders of other groups.",
+   "metric": "word accuracy or WER under acoustic noise at stated SNR"
+  },
+  {
+   "slot": "M03",
+   "topic": "visual-speech-speaker-adaptation",
+   "reuse": "components/M03/visual-speech-speaker-adaptation.json",
+   "inclusion_rule": "Lip-reading and AVSR decoders of the shared population (618 unique studies, target excluded), dated against 2009-02, classified by how the visual stream is adapted or normalised to a speaker: feature or speaker mean normalisation, MLLR or MAP, speaker adaptation named, and a speaker-specific mean shape or texture inside an appearance model; visual front-end families (AAM, DCT, PCA) are counted alongside. Boundary: mention counts with reference lists removed (upper bounds); acoustic-only adaptation excluded, including cepstral mean normalisation (counted separately).",
+   "metric": "visual-only accuracy on unseen speakers"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "The same 272-study AVSR subset dated against 2009-02, classified by the test protocol the full text names: additive noise at stated SNRs, babble, run variability or significance testing, speaker rotation (folds, cross-validation, jackknife, leave-one-out), a held-out or development set, and degraded or occluded video. Boundary: mention counts with reference lists removed (upper bounds).",
+   "metric": "protocol"
+  }
+ ]
+}
