@@ -1,0 +1,55 @@
+{
+ "target": "isca-koumparoulis17_avsp",
+ "first_public": "2017-08",
+ "window": "prior before 2017-02; [concurrent] 2017-02 to 2018-02; [later] after 2018-02",
+ "population": "One filtered lip-reading decoder population for both topics: camera-input decoders with lip reading, VSR or AVSR as task or title, non-decoders removed, versions merged, every prior decoder of the published RoI-selection population dated before 2017-02 included; 178 prior, 20 [concurrent], 667 [later], 3 date unresolved.",
+ "changed": [
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "IBM studio connected-digit recordings (50 subjects, voiced digit strings on video); no new recording",
+  "M02": "CTC phoneme-sequence targets from the CMU dictionary; text-derived labels only",
+  "M03": "Recognizer trained on the corpus; separate landmark CNN trained on 5446 annotated frames",
+  "M04": "Ordinary voiced connected digits, video only at test",
+  "M06": "Framewise CNN with three-frame concatenation, four bidirectional residual LSTM layers, CTC, greedy decoding (CNN-LSTM lineage of 2016-2017)",
+  "M07": "11-word phoneme tree, no language model",
+  "M08": "Digit word strings",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Corpus transcripts",
+  "M13": "Studio camera, offline GPU processing"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "visual-speech-roi-selection",
+   "reuse": "components/M05/visual-speech-roi-selection.json",
+   "inclusion_rule": "Decoders of the population classified by the facial region fed to the front end (mouth or lip RoI, lower face with jaw or cheeks, whole face), by whether they compare region coverage, and by whether they compare input resolution of the same region; full-face tracking followed by a mouth crop counts as a mouth RoI; one input size used throughout, or DCT block sizes over one window, is not a resolution comparison; mentions and reference entries are not designs.",
+   "design_regex": [
+    "mouth_roi",
+    "whole_face",
+    "lower_face",
+    "roi_coverage_comparison",
+    "input_resolution_comparison"
+   ],
+   "metric": "visual-only WER on the same corpus; for coverage in general, LRS3 WER of face against lip input"
+  },
+  {
+   "slot": "M12",
+   "topic": "lipreading-speaker-dependence-protocol",
+   "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+   "inclusion_rule": "Decoders of the same population classified by the evaluation partition named (speaker-independent, speaker-dependent, multi-speaker), by spread or significance reporting, and by a named held-out validation, development or check set; mentions count (upper bound).",
+   "design_regex": [
+    "speaker_independent",
+    "speaker_dependent",
+    "multi_speaker",
+    "variability_or_significance",
+    "held_out_selection_set"
+   ],
+   "metric": "presence of seed spread or significance testing"
+  }
+ ]
+}
