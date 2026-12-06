@@ -1,0 +1,55 @@
+{
+ "target": "arxiv-2411.02256",
+ "first_public": "2024-11",
+ "window": "prior before 2024-05; [concurrent] 2024-05 to 2025-05; [later] after 2025-05",
+ "setting": "VSR/AVSR studies (ledger text or title names lip reading, VSR, AVSR or audio-visual speech recognition), one boundary for all slots; 1,048 unique studies without the target",
+ "changed": [
+  "M02",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced LRS3, LRS2 and English VoxCeleb2 speech",
+  "M04": "voiced speech",
+  "M05": "mouth-region video and raw audio waveform",
+  "M06": "hybrid CTC/attention Transformer encoder-decoder with modality-specific front ends (RAVEn/BRAVEn and Auto-AVSR lineage)",
+  "M07": "optional LM shallow fusion, beam size 40",
+  "M08": "1,000 SentencePiece subword units",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS3, LRS2 and WildVSR test sets",
+  "M13": "parameter counts only; no memory or time figures"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "asr-transcribed-unlabelled-video-training",
+   "reuse": "published topic table, appended under keys ending in the slug",
+   "inclusion_rule": "label source for unlabelled video, split into one offline round from an external or fine-tuned audio model, or labels made during training by a teacher tracking the student, with or without confidence filtering and attention targets",
+   "metric": "LRS3 VSR/ASR/AVSR WER (%), lower is better"
+  },
+  {
+   "slot": "M03",
+   "topic": "modality-dropout-training",
+   "reuse": "published topic table, appended under keys ending in the slug",
+   "inclusion_rule": "one set of weights trained to recognise audio, video and audio-visual input, by modality dropout or summed per-modality losses; shared pre-training with separate fine-tuning does not count",
+   "metric": "LRS3 VSR/ASR/AVSR WER (%) of one model"
+  },
+  {
+   "slot": "M03",
+   "topic": "self-supervised-pretraining",
+   "reuse": "published topic table, appended under keys ending in the slug",
+   "inclusion_rule": "what follows self-supervised pre-training: supervised fine-tuning, or fine-tuning with pseudo-labelled video (offline round or during training)",
+   "metric": "LRS3 VSR WER (%) at 30 labelled hours"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs3-visual-only-wer",
+   "reuse": "published topic table, appended under keys ending in the slug",
+   "inclusion_rule": "LRS3 VSR WER with repeated-run reporting and, for the state of the art, labelled and unlabelled hours, LM use and shared parameters",
+   "metric": "LRS3 VSR WER (%) and spread reporting"
+  }
+ ]
+}

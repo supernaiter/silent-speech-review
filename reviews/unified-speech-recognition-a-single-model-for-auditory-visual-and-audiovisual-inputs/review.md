@@ -1,0 +1,94 @@
+# Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs
+
+Haliassos, A., Mira, R., Chen, H., Landgraf, Z., Petridis, S., Pantic, M. · NeurIPS 2024 · 2024 · [arXiv:2411.02256](https://arxiv.org/abs/2411.02256)
+
+## Verdict
+
+USR [[1]](#ref-1) changes training (M03) and training-only supervision (M02); both are standard. One network for audio, visual and audio-visual input predates it [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), and pseudo-labels made during training by an EMA teacher of that network are AV-CPL's design, as the authors acknowledge (Sec. 2; Appendix J). Its advance is that one model now beats the best separate models on LRS3 VSR at matched pre-training data and size (22.3% against 26.6% for BRAVEn, Table 4) and ties them on ASR. That gain mixes weight sharing with pseudo-labelled fine-tuning, which the separate-model rows lack, and sharing is ablated under supervised training alone (Table 1a). The abstract's state-of-the-art claim fails on the paper's own Tables 5, 6 and 12, where supervised systems with more labelled hours lead. The [later] USR 2.0 now leads public-data LRS3 with one model at 17.6/0.9/0.8% WER [[5]](#ref-5).
+
+## Against the field, component by component
+
+### M03 Training: one shared model, pre-training plus pseudo-labels
+
+**Usual approach:** Separate models per task, mostly after self-supervised pre-training (named in 86 of 648 prior VSR/AVSR studies, pattern match, Appendix); where unlabelled video is labelled, one offline round follows [[6]](#ref-6), [[7]](#ref-7). One model for all three inputs exists in Makino et al. [[2]](#ref-2), u-HuBERT [[3]](#ref-3) and AV-CPL [[4]](#ref-4) (Appendix). USR sums per-modality losses instead of dropping modalities and pseudo-labels during fine-tuning.
+
+**State of the art:** USR 2.0 [[5]](#ref-5) [later] (2026): one model, 17.6/0.9/0.8% LRS3 VSR/ASR/AVSR WER from 656 labelled and 2,649 unlabelled hours, no external LM.
+
+u-HuBERT claims one model "on par or better than" modality-specific ones [[3]](#ref-3), yet trails BRAVEn on VSR in USR's Table 4 (29.1% against 26.6%); USR reverses it (22.3%). Table 1a is weaker: unshared VSR reaches 85.5% against 36.4% shared, but the authors say sharing replaces "self-supervised pre-training" or "curriculum learning" (Sec. 4.1), which separate models normally use, so the 57% relative gap measures an optimisation shortcut (inference). At 30 hours on Base, pseudo-labels alone give 37.8% VSR and pre-training with supervised fine-tuning 43.9% (Table 17): pseudo-labelling does most of the work. Verdict: standard.
+
+### M02 Training-only supervision: pseudo-labels made during training
+
+**Usual approach:** One offline labelling round by an external or fine-tuned audio model [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8), [[9]](#ref-9); 17 of 648 prior studies match external-ASR labelling (pattern match, Appendix). USR labels during training with an EMA teacher, like AV-CPL [[4]](#ref-4), and adds attention targets and a token-wise confidence threshold, with no pattern hit for either among the 648 (Appendix).
+
+**State of the art:** USR 2.0 [[5]](#ref-5) [later] (2026) builds attention targets from greedy CTC labels in one pass, halves training time, and lowers VSR WER from USR's 26.9% to 23.7% at Large, 30 labelled hours.
+
+AV-CPL is CTC-only and argues CTC labels "do not require filtering" [[4]](#ref-4). USR's additions rest on single Base, 30-hour ablation cells with no spread reported: threshold 0.8 gives 37.8% VSR against 40.7% without filtering, and CTC-attention 37.8% against 45.6% for CTC alone (Table 2). Table 16 (26.9% against 56.7%) sets USR with pre-training against AV-CPL, which has none; the authors credit several choices at once (App. J). USR 2.0 finds that decoupled CTC and attention supervision "increases susceptibility to self-reinforcing errors". Verdict: standard.
+
+### M12 Evaluation: state-of-the-art claims and run spread
+
+**Usual approach:** One WER per LRS3 cell: 1 of 124 prior studies naming LRS3 has a run-spread hit (pattern match, Appendix), the same group's Ma et al., with ten models per experiment [[8]](#ref-8). USR gives five seeds for Base only (Table 15), none for Large, LRS2 or WildVSR (App. H).
+
+**State of the art:** USR 2.0 [[5]](#ref-5) [later] (2026), 17.6/0.9/0.8% on public LRS3 data without an external LM; LP Conformer [[10]](#ref-10) reaches 12.8% VSR with 100,000 labelled hours (Table 5).
+
+The tables contradict the abstract: on LRS3, 21.5/1.2/1.1% with an LM against 19.1/1.0/0.9% for Auto-AVSR [[9]](#ref-9) (Table 5); on LRS2, 15.4/1.9/1.9% against 14.6/1.5/1.5% (Table 6); on WildVSR, 46.4% against 38.6% (Table 12). The body says USR "approaches top results" (Sec. 5.2); the claim that holds is best among self- and semi-supervised methods on public data. Verdict: standard.
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | LRS3, LRS2, VoxCeleb2 | Voiced speech corpora | – | standard |
+| M02 Training-only supervision | EMA-teacher pseudo-labels in training; CTC and attention targets, threshold 0.8 | Offline labels from an audio model, among 648 prior (pattern match 17) | [[5]](#ref-5) (2026): VSR 23.7% at 30 h | standard |
+| M03 Training and adaptation | One model for three inputs; pre-training plus pseudo-labels | Self-supervised pre-training, among 648 prior (pattern match 86) | [[5]](#ref-5) (2026): 17.6/0.9/0.8% | standard |
+| M04 Use-time action | Voiced speech | Voiced speech | – | standard |
+| M05 Sensors | Mouth video, raw audio | Mouth video and microphone | – | standard |
+| M06 Processing and decoding | Hybrid CTC/attention Transformer | Hybrid CTC/attention | – | standard |
+| M07 Lexicon and LM | Optional LM, beam 40 | Beam search, optional LM | – | standard |
+| M08 Output | 1,000 subword units | Subword text | – | standard |
+| M09 Confirmation | None | Offline study | – | not applicable |
+| M10 Correction | None | Offline study | – | not applicable |
+| M11 Reference construction | LRS3, LRS2, WildVSR tests | Corpus test sets | – | standard |
+| M12 Evaluation | Five seeds, Base only | One WER per LRS3 cell, among 124 prior (pattern match 123) | [[5]](#ref-5) (2026): VSR 17.6% | standard |
+| M13 Device and cost | 86M to 503M parameters | Parameter count | – | standard |
+
+## Where the claims outrun the evidence
+
+- Sharing is ablated under supervised training alone (Table 1a), and Table 4's separate-model rows use no pseudo-labels: sharing under pseudo-labelling is untested.
+- Reduced memory is argued, not measured; the authors concede pseudo-label fine-tuning costs more than supervised (Appendix A).
+- Sec. 5.2 credits "> 4× more labelled data (433 vs. 1,759 hours)" on LRS2, where USR has 223 labelled hours (Table 6); Sec. 5.1 calls the 1.1% AVSR figure "VSR".
+
+## What the field needs next
+
+- M03: the semi-supervised recipe with unshared weights, to separate sharing from pseudo-labelling.
+- M02: attention targets and filter ablated on Large with seeds, against AV-CPL from the same pre-trained start.
+- M12: seeds for the Large results; comparisons stated with labelled and unlabelled hours, LM and sharing.
+- M13: memory and latency of one model against three.
+
+## Questions for the authors
+
+- Which LM weight was selected per result, and on which validation data (App. C.7)?
+- Which five seeds were used for Table 15?
+- What text normalisation precedes WER scoring?
+
+## Appendix: literature search
+
+- Population for all topics: VSR/AVSR studies whose ledger text or title names lip reading, VSR, AVSR or audio-visual speech recognition, 1,048 unique studies without the target (1,049 with it), dated against 2024-11: prior (before 2024-05) 648, [concurrent] 58, [later] 157, date unresolved 185. Design counts are full-text pattern matches, mentions included (upper bounds).
+- M02, topic asr-transcribed-unlabelled-video-training. Inclusion rule: label source for unlabelled video, split into one offline round from an external or fine-tuned audio model, or labels made during training by a teacher tracking the student, with or without confidence filtering and attention targets. Ledger counts: slot-filled 31 unique studies; pattern match 1,049. Prior / [concurrent]: external-ASR labelling 17 / 16; pseudo-label 17 / 7; teacher during training 2 / 1 (one design, AV-CPL); confidence filter 0 / 0; attention pseudo-labels 0 / 0. Read: [[4]](#ref-4), [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8), [[5]](#ref-5). Known-item recall 1.0.
+- M03, topic modality-dropout-training. Inclusion rule: one set of weights trained to recognise audio, video and audio-visual input, by modality dropout or summed per-modality losses; shared pre-training with separate fine-tuning does not count. Ledger counts: slot-filled 1,526 unique studies; pattern match 44 for modality dropout (38 in recognition). In the population, prior / [concurrent]: single-model wording or u-HuBERT 10 / 8 (one prior design, AV-CPL; the rest cite u-HuBERT); modality dropout 15 / 6. Read: [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4).
+- M03, topic self-supervised-pretraining. Inclusion rule: what follows self-supervised pre-training, supervised fine-tuning or fine-tuning with pseudo-labelled video. Ledger counts: slot-filled 1,526 unique studies; pattern match 123. Prior: self-supervision named 86; combined with self-training or pseudo-labels 14. Read: [[6]](#ref-6), [[7]](#ref-7). Known-item recall 1.0.
+- M12, topic lrs3-visual-only-wer. Inclusion rule: LRS3 VSR WER, with repeated-run reporting and, for the state of the art, labelled and unlabelled hours, LM use and shared parameters. Ledger counts: slot-filled 6,960 unique studies; pattern match 258. Prior studies naming LRS3 124; with a run-spread hit 1 ([[8]](#ref-8)); run-spread wording in 36 of 648 prior studies. Read: [[8]](#ref-8), [[5]](#ref-5). Known-item recall 1.0.
+- Same-group prior designs: RAVEn, BRAVEn (Table 4), Ma et al. 2022 and Auto-AVSR, all with separate models per task.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Haliassos, A., Mira, R., Chen, H., Landgraf, Z., Petridis, S., Pantic, M. “Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs.” *Advances in Neural Information Processing Systems (NeurIPS)*, 2024. arXiv:[2411.02256](https://arxiv.org/abs/2411.02256). Target. [wiki: arxiv-2411.02256](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2411.02256/article.md)
+2. <a id="ref-2"></a>Makino, T., Liao, H., Assael, Y., Shillingford, B., Garcia, B., Braga, O., et al. “Recurrent Neural Network Transducer for Audio-Visual Speech Recognition.” *IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)*, 2019. doi:[10.1109/ASRU46091.2019.9004036](https://doi.org/10.1109/ASRU46091.2019.9004036). arXiv:[1911.04890](https://arxiv.org/abs/1911.04890). Prior; one RNN-T for audio-only, visual-only and audio-visual input with sentence-level modality dropout (M03). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/recurrent-neural-network-transducer-for-audio-visual-speech-recognition) [wiki: arxiv-1911.04890](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1911.04890/article.md) [wiki: doi-10.1109-asru46091.2019.9004036](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-asru46091.2019.9004036/article.md)
+3. <a id="ref-3"></a>Hsu, W., Shi, B. “A Single Self-Supervised Model for Many Speech Modalities Enables Zero-Shot Modality Transfer.” *Advances in Neural Information Processing Systems (NeurIPS)*, 2022. arXiv:[2207.07036](https://arxiv.org/abs/2207.07036). Prior; u-HuBERT (NeurIPS title: u-HuBERT: Unified Mixed-Modal Speech Pretraining and Zero-Shot Transfer to Unlabeled Modality); one fine-tuned model for audio, visual and audio-visual input (M03). [wiki: arxiv-2207.07036](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2207.07036/article.md)
+4. <a id="ref-4"></a>Rouditchenko, A., Collobert, R., Likhomanenko, T. “AV-CPL: Continuous Pseudo-Labeling for Audio-Visual Speech Recognition.” *arXiv preprint*, 2023. arXiv:[2309.17395](https://arxiv.org/abs/2309.17395). Prior; EMA-teacher pseudo-labels inside training for one ASR/VSR/AVSR model, CTC only (M02, M03). [wiki: arxiv-2309.17395](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2309.17395/article.md)
+5. <a id="ref-5"></a>Haliassos, A., Mira, R., Petridis, S. “Pay Attention to CTC: Fast and Robust Pseudo-Labelling for Unified Speech Recognition.” *International Conference on Learning Representations (ICLR)*, 2026. arXiv:[2602.19316](https://arxiv.org/abs/2602.19316). USR 2.0; state of the art for M02, M03 and M12. [later] [wiki: arxiv-2602.19316](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2602.19316/article.md)
+6. <a id="ref-6"></a>Shi, B., Hsu, W., Lakhotia, K., Mohamed, A. “Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction.” *International Conference on Learning Representations (ICLR)*, 2022. arXiv:[2201.02184](https://arxiv.org/abs/2201.02184). Prior; pre-training plus one offline pseudo-label round from a fine-tuned HuBERT (M02, M03). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction) [wiki: arxiv-2201.02184](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2201.02184/article.md)
+7. <a id="ref-7"></a>Haliassos, A., Ma, P., Mira, R., Petridis, S., Pantic, M. “Jointly Learning Visual and Auditory Speech Representations from Raw Data.” *International Conference on Learning Representations (ICLR)*, 2023. arXiv:[2212.06246](https://arxiv.org/abs/2212.06246). Prior, same group (RAVEn); separate models, one offline pseudo-label round (M02, M03). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/jointly-learning-visual-and-auditory-speech-representations-from-raw-data) [wiki: arxiv-2212.06246](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2212.06246/article.md)
+8. <a id="ref-8"></a>Ma, P., Petridis, S., Pantic, M. “Visual speech recognition for multiple languages in the wild.” *Nature Machine Intelligence*, 2022, 4, 930-939. doi:[10.1038/s42256-022-00550-z](https://doi.org/10.1038/s42256-022-00550-z). arXiv:[2202.13084](https://arxiv.org/abs/2202.13084). Prior, same group; automatic transcriptions as labels; ten runs per experiment (M02, M12). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/visual-speech-recognition-for-multiple-languages-in-the-wild) [wiki: arxiv-2202.13084](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2202.13084/article.md) [wiki: doi-10.1038-s42256-022-00550-z](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s42256-022-00550-z/article.md) [wiki: doi-10.21203-rs.3.rs-1386805-v1](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.21203-rs.3.rs-1386805-v1/article.md)
+9. <a id="ref-9"></a>Ma, P., Haliassos, A., Fernandez-Lopez, A., Chen, H., Petridis, S., Pantic, M. “Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels.” *IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, 2023. doi:[10.1109/ICASSP49357.2023.10096889](https://doi.org/10.1109/ICASSP49357.2023.10096889). arXiv:[2303.14307](https://arxiv.org/abs/2303.14307). Prior, same group; labels from external ASR models (M02); comparison rows in the target's Tables 5, 6 and 12 (M12). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/auto-avsr-audio-visual-speech-recognition-with-automatic-labels) [wiki: arxiv-2303.14307](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2303.14307/article.md)
+10. <a id="ref-10"></a>Chang, O., Liao, H., Serdyuk, D., Shah, A., Siohan, O. “Conformers are All You Need for Visual Speech Recognition.” *IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, 2024, 10136-10140. arXiv:[2302.10915](https://arxiv.org/abs/2302.10915). Prior; best LRS3 VSR WER on non-public data, as listed in the target's Table 5 (M12). [wiki: arxiv-2302.10915](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2302.10915/article.md)
