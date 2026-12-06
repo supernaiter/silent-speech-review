@@ -1,0 +1,173 @@
+{
+ "M01": {
+  "name": "Training action",
+  "choice": [
+   "Overt GRID sentences"
+  ],
+  "field": "Overt speech",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–",
+  "n": null
+ },
+ "M02": {
+  "name": "Supervision",
+  "choice": [
+   "Character transcripts; LipNet augmentation"
+  ],
+  "field": "Transcript labels",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "standard",
+  "note": "Word-clip use contradicts itself (Sec. 4.2, 4.3).",
+  "sota": "–",
+  "n": null
+ },
+ "M03": {
+  "name": "Training/adaptation",
+  "choice": [
+   "Scratch on GRID; no seeds"
+  ],
+  "field": "Supervised training",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "standard",
+  "note": "Validation set and selection rule unstated.",
+  "sota": "–",
+  "n": null
+ },
+ "M04": {
+  "name": "Use-time action",
+  "choice": [
+   "Overt speech video, whole clip"
+  ],
+  "field": "Overt speech video",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–",
+  "n": null
+ },
+ "M05": {
+  "name": "Sensors",
+  "choice": [
+   "RGB camera, 100x50 mouth crop"
+  ],
+  "field": "Mouth crop",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "standard",
+  "note": "Taken from LipNet.",
+  "sota": "–",
+  "n": null
+ },
+ "M06": {
+  "name": "Decoding",
+  "choice": [
+   "3D conv, 3D DenseNet-121, three-branch concatenated 3D conv head; Bi-GRU, CTC"
+  ],
+  "field": "3D convolution named by 14 of 29 GRID decoders before 2021-06",
+  "matched": 14,
+  "matched_tier": "pattern match (unique studies, mentions)",
+  "verdict": "standard",
+  "note": "D3D (2018) and two-branch fusion (2019) precede it; no spread reported; dropout and capacity confounds.",
+  "sota": "[@li2025siflip] 6.23 unseen, 0.79 overlapped, LipNet split; [@luo2023separable] 9.59% unseen",
+  "n": 29,
+  "usual": "3D convolution: 14 of 29 GRID decoders before 2021-06"
+ },
+ "M07": {
+  "name": "Lexicon/LM",
+  "choice": [
+   "Not stated"
+  ],
+  "field": "Grammar, lexicon or LM",
+  "matched": null,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "not_reported",
+  "note": "LM condition unstated beside an LM row in Table 2; the like-for-like LipNet row would be no-LM.",
+  "sota": "–",
+  "n": null
+ },
+ "M08": {
+  "name": "Output",
+  "choice": [
+   "Character transcript"
+  ],
+  "field": "Text",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–",
+  "n": null
+ },
+ "M09": {
+  "name": "Confirmation",
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–",
+  "n": null
+ },
+ "M10": {
+  "name": "Correction",
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–",
+  "n": null
+ },
+ "M11": {
+  "name": "Reference",
+  "choice": [
+   "GRID transcripts; LipNet split; unseeded draw"
+  ],
+  "field": "Benchmark splits",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "standard",
+  "note": "Overlapped draw not released.",
+  "sota": "–",
+  "n": null
+ },
+ "M12": {
+  "name": "Evaluation",
+  "choice": [
+   "CER/WER; unseen and overlapped speakers; no spread"
+  ],
+  "field": "Overlapped split named by 18 of 29 GRID decoders before 2021-06",
+  "matched": 18,
+  "matched_tier": "pattern match (unique studies, mentions)",
+  "verdict": "standard",
+  "note": "No seeds; mixed-LM comparison table.",
+  "sota": "[@li2025siflip] 6.23 unseen, 0.79 overlapped; [@xue2023lipformer] 9.64%, 1.45%",
+  "n": 29,
+  "usual": "Overlapped split named: 18 of 29 GRID decoders before 2021-06"
+ },
+ "M13": {
+  "name": "Device/cost",
+  "choice": [
+   "Parameters, epoch time; offline"
+  ],
+  "field": "Offline benchmark",
+  "matched": null,
+  "matched_tier": "slot-filled",
+  "verdict": "standard",
+  "note": "Saving given as 10 M and 11.2 M.",
+  "sota": "–",
+  "n": null
+ }
+}
