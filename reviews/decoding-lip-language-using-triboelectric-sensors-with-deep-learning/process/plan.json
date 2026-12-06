@@ -1,0 +1,45 @@
+{
+ "target": "pmc-8931018-tribo",
+ "first_public": "2022-03",
+ "window": "prior before 2021-09; [concurrent] 2021-09 to 2022-09; [later] after 2022-09",
+ "setting": "Closed-set classifiers of words, phrases or commands from wearable non-acoustic sensors on the face or neck (surface EMG, skin-mounted strain, piezoelectric or triboelectric sensors, accelerometers), silent or voiced; one definition for M05, M06 and M12, dated at 2021-09 (21 prior unique studies).",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "prompted repetition of each word, paced by a counter",
+  "M02": "word class labels only",
+  "M03": "training from scratch on one described participant's recordings",
+  "M04": "spoken words; voicing of the classifier data not stated",
+  "M07": "closed 20-word set, no language model",
+  "M08": "word class; demonstrations play sound or show text",
+  "M09": "none in the offline evaluation; demonstrations act on the recognized word",
+  "M10": "none",
+  "M11": "prompted fruit-name labels",
+  "M13": "mask-mounted sensors, bench electrometer and acquisition card"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "skin-strain-sensor-channel-count",
+   "inclusion_rule": "speech decoding studies that name a skin-mounted mechanical sensor; design compared: channel count and placement; dated at 2021-09 over the setting population by sensing principle (surface EMG, skin-mounted strain, piezoelectric or triboelectric sensor, accelerometer) and channel count",
+   "metric": "closed-set word accuracy with vocabulary size, speaker protocol and channel count"
+  },
+  {
+   "slot": "M06",
+   "topic": "closed-vocabulary-word-classification",
+   "inclusion_rule": "closed-set word classifiers from non-acoustic signals; design compared: decision rule; dated at 2021-09 over the setting population, one rule per study (HMM, LDA or SVM, neural network output layer, nearest stored training example, several compared), with learned class prototypes noted",
+   "metric": "closed-set accuracy, full and reduced training data; few-shot accuracy for prototype classifiers"
+  },
+  {
+   "slot": "M12",
+   "topic": "wearable-sensor-word-test-split",
+   "inclusion_rule": "word or command classifiers from wearable non-acoustic sensors on the face or neck; design compared: how test samples are separated from training samples; dated at 2021-09 over the setting population, with speaker count",
+   "metric": "accuracy under within-speaker random splits versus held-out session or subject-independent tests"
+  }
+ ]
+}
