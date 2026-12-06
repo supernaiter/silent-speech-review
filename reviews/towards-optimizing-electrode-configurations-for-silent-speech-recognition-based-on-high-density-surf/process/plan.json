@@ -1,0 +1,53 @@
+{
+ "target": "doi-10.1088-1741-2552-abca14",
+ "first_public": "2020-11",
+ "window": "prior before 2020-05; [concurrent] 2020-05 to 2021-05; [later] after 2021-05",
+ "changed": [
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Conventional prompted silent-speech acquisition lineage; participants practice before recorded silent-digit trials.",
+  "M02": "Standard supervised closed-set classification lineage: prompted digit/rest labels paired with sEMG features.",
+  "M03": "Conventional sEMG baseline procedure; a resting baseline is collected, but no decoder adaptation is introduced.",
+  "M04": "Standard unvoiced-speech recognition task: users silently articulate prompted digits while acoustic voice is monitored.",
+  "M06": "Four time-domain features per channel with LDA, the limb myoelectric baseline of the same group.",
+  "M07": "Closed digit/rest vocabulary with no use-time language model or external lexicon.",
+  "M08": "Conventional class-label output (digit or rest) from the LDA recognizer.",
+  "M09": "Offline classifier-evaluation lineage; no user confirmation or commit interface.",
+  "M10": "Offline classifier-evaluation lineage; no correction or rejection mechanism.",
+  "M11": "Prompted ten digits plus a rest class per language; labels are the prompts.",
+  "M13": "Laboratory 120-electrode grid with wired amplifier; reduced layouts are evaluated offline on the full recording, never worn."
+ },
+ "topics": [
+  {
+   "reuse": "components/M05/emg-speech-electrode-subset.json",
+   "slot": "M05",
+   "topic": "emg-speech-electrode-subset",
+   "inclusion_rule": "Surface-EMG speech studies (recognition or synthesis) that evaluate a reduced subset of their electrodes or rank electrodes, classified by how the subset is chosen: exhaustive or greedy search over trained models, single-channel ranking, random subsets, or model attribution / association analysis. Boundary: studies that only report a fixed array, sensor-hardware papers without a subset comparison, non-speech EMG and EEG-only studies are excluded when read; versions count once.",
+   "pattern": "(?is)\\A(?=.*(surface[_ -]?emg|\\bsemg\\b|electromyogra))(?=.*(speech|phonem|word|silent))(?=.*(subset|channel[_ -]selection|electrode[_ -]selection|fewer (electrodes|channels)|reduc\\w* (the )?(number of )?(electrodes|channels)|(electrode|channel)[_ -](ablation|reduction|count)|single[- ](electrode|channel)|emg_channels_reduced|leave[- ]one[- ](channel|electrode) out))",
+   "metric_pattern": "WER|word error|accuracy",
+   "better": "lower",
+   "design_field": "subset selection method (search over trained models, single-channel ranking, information-theoretic ranking, attribution)",
+   "metric": "WER or accuracy of the selected subset, with the selection data"
+  },
+  {
+   "reuse": "components/M12/wearable-sensor-word-test-split.json",
+   "slot": "M12",
+   "topic": "wearable-sensor-word-test-split",
+   "inclusion_rule": "Word or command classification studies whose ledger names a wearable non-acoustic sensor on the face or neck (strain, piezo or triboelectric sensor, surface EMG, accelerometer); the design compared is how test samples are separated from training samples: speaker-disjoint, session- or day-disjoint, or a random or per-class sample split. Boundary: a paper counts under every split it reports; reviews and acoustic-only studies are excluded when read.",
+   "pattern": "(?is)\\A(?=.*(strain[_ -]?(sensor|gauge)|triboelectric|piezoresistiv|surface_emg|semg|accelerometer))(?=.*\\b(word|command|vocabular))",
+   "metric_pattern": "(accura)",
+   "better": "higher",
+   "design_field": "test separation (held-out session, speaker-disjoint, within-session or pooled cross-validation)",
+   "metric": "closed-set accuracy with its split"
+  }
+ ],
+ "dropped_topics": {
+  "M05/facial-emg-channel-layout": "usual approach rests on n=2; the face-versus-neck finding is judged inside the paper (equal-count groups, Fig. 5)",
+  "M11/silent-speech-prompt-text-selection": "ten digits plus rest is the closed-set default; no substantive point",
+  "M13/emg-speech-operating-burden": "9 pattern matches with no usable design count; the burden claim is treated under claims outrunning the evidence"
+ }
+}
