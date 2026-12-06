@@ -169,6 +169,30 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that infer a paralinguistic property of the speaker or utterance (affect or emotion, speaker identity, speaking mode, prosody, intonation or pitch) from a non-acoustic speech-production signal recorded while speaking (EMG, EMA, ultrasound, real-time MRI, electropalatography, strain sensors, ECoG or intracortical recordings). Boundary: acoustic-only and face-video audiovisual emotion recognition are excluded; facial EMG or EEG emotion recognition without speech production is excluded; F0 or prosody counts only when reported as an output; surveys are pattern matches only; versions of one study count once.
 - Used in: [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../../reviews/affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/), [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../../reviews/convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/)
 
+## perceived-speech-noninvasive-decoder-output
+
+- Table: [`perceived-speech-noninvasive-decoder-output.csv`](perceived-speech-noninvasive-decoder-output.csv) (3268 slot-filled, 581 pattern match, usual design in 8, 3 read in full)
+- Inclusion rule: Decoders that classify or identify heard speech (spoken words, syllables, sentences, stories, speech categories, time segments of a heard narrative, or the attended talker or stream) from non-invasive recordings (scalp EEG, MEG, fMRI, fNIRS), scored on single trials, segments or trial averages. Boundary: production, imagery, reading and lip-reading tasks; activation, ERP, encoding or connectivity studies without a decoder; envelope tracking used only to predict intelligibility; non-speech sounds only; and reviews are excluded. Versions of one study count once. The same population is used for M03, M05, M08 and M12.
+- Used in: [Speech Recognition via fNIRS Based Brain Signals](../../reviews/speech-recognition-via-fnirs-based-brain-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| What Was I Thinking? Using Multi-Voxel Pattern Analysis to Identify Shared Neural Representations Between External and Internal Speech | 2017 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| Brain wave recognition of words | 1997 |  |
+| Decoding Speech Perception by Native and Non-Native Speakers Using | 2013 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| Robust decoding of selective auditory attention from MEG in a competin | 2015 |  |
+| Target speaker detection with concealed EEG around the ear | 2016 |  |
+| Functional and spatial segregation within the inferior frontal and superior temporal cortices during listening, articulation imagery, and production of vowels | 2017 |  |
+| Decoding four different sound-categories in the auditory cortex using functional near-infrared spectroscopy | 2016 |  |
+| Attentional selection in a cocktail party environment can be decoded from single-trial EEG | 2015 |  |
+| Decoding spatial attention with EEG and virtual acoustic space | 2017 |  |
+| A Graphical Model for Online Auditory Scene Modulation Using EEG Evidence for Attention. | 2017 |  |
+| A Reduced-Dimension fMRI Shared Response Model | 2015 |  |
+| Vowel decoding from single-trial speech-evoked electrophysiological responses: A feature-based machine learning approach | 2017 |  |
+| Sensorimotor Representation of Speech Perception. Cross-Decoding of Place | 2018 |  |
+
 ## rf-ssr-output-granularity
 
 - Table: [`rf-ssr-output-granularity.csv`](rf-ssr-output-granularity.csv) (3268 slot-filled, 33 pattern match, usual design in 5, 3 read in full)
