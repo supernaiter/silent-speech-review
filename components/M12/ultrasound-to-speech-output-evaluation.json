@@ -2558,6 +2558,20 @@
    "loc": "Sec. 4",
    "quote": "In 80% (σ=9%) of the cases, the listeners chose the stimuli synthesized with the continuous HMM-based mapping technique",
    "added_by": "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.11.004",
+   "role": "prior",
+   "loc": "Sec. 5.3",
+   "quote": "Seven native speakers of American English were asked to transcribe the 20 synthesized sentences",
+   "added_by": "statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int"
+  },
+  {
+   "pid": "isca-sonkar26_interspeech",
+   "role": "sota",
+   "loc": "Sec. 6.1; Table 1",
+   "quote": "It achieves the lowest overall WER of 15.93%",
+   "added_by": "statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int"
   }
  ],
  "state_of_the_art": {
@@ -2617,6 +2631,7 @@
   "speech-reconstruction-from-silent-tongue-and-lip-articulation-by-pseudo-target-generation-and-domain-adversarial-training",
   "speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input",
   "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm",
+  "statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int",
   "ultra2speech-a-deep-learning-framework-for-formant-frequency-estimation-and-tracking-from-ultrasound-tongue-images",
   "voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks"
  ],
@@ -3421,6 +3436,128 @@
    "pid": "isca-sonkar26_interspeech",
    "year": 2026,
    "metric": "Whisper-Medium WER of ASR on synthesized speech, TaL1 single English speaker, vocalized speech (31.64% TaL80 multi-speaker); 3D CNN + Transformer, mel + HiFi-GAN",
+   "value": 15.93,
+   "unit": "%",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": 24,
+  "read_prior": [
+   "arxiv-1904.05259",
+   "arxiv-2011.09804",
+   "doi-10-1109-icassp-2018-8461732",
+   "doi-10.1016-j.csl.2015.09.008",
+   "doi-10.1016-j.specom.2009.11.004",
+   "doi-10.1145-3290605.3300376",
+   "doi-10.12700-aph.17.7.2020.7.6",
+   "doi-10.21437-interspeech.2012-225",
+   "doi-10.21437-ssw-2023-36",
+   "isca-bocquelet14_interspeech",
+   "isca-csapo17-us2speech",
+   "isca-csapo19-usvocoder",
+   "isca-csapo20b-uswaveglow",
+   "isca-engwall05_interspeech",
+   "isca-hueber11-usmapping",
+   "isca-hueber11_interspeech",
+   "isca-jaumardhakoun16_interspeech",
+   "isca-kaburagi98_icslp",
+   "openaccess_avsp_barker99"
+  ],
+  "unread": 81,
+  "confirmed_unique": 35,
+  "known_item_recall": 0.57
+ },
+ "usual_approach_at_target_time_statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int": {
+  "target_first_public": "2011-08",
+  "prior_before": "2011-02",
+  "concurrent_window": "2011-02 to 2012-02",
+  "population_rule": "systems that generate speech, or spectral/vocoder features for synthesis, from ultrasound tongue images with or without lip video (direct mapping or recognition followed by synthesis); recognition-only, inversion, contour tracking, phonetic and clinical studies, perception studies and reviews excluded; versions merged by title; include decisions of the published ultrasound-to-speech tables reused",
+  "population_unique": 35,
+  "prior_unique": 4,
+  "concurrent_unique": 0,
+  "prior_pids": [
+   "icassp2007-hueber-eigentongue-ssi",
+   "icphs2007-hueber-ouisper",
+   "isca-hueber08_segvocoder",
+   "doi-10.1016-j.specom.2009.11.004"
+  ],
+  "same_group_outside_count": [
+   "Denby and Stone, ICASSP 2004, and Denby, Oussar, Dreyfus and Stone, ICASSP 2006: same-group reports that the 2007 Eigentongue paper describes as using the tongue surface to predict speech characteristics; design unclassified for M06, M08 and M12, not counted"
+  ],
+  "same_system_reports": "isca-hueber08_segvocoder and doi-10.1016-j.specom.2009.11.004 report one unit-selection system (2010 adds a speaker)",
+  "lineage": "all 4 prior studies have Hueber or Denby among the authors",
+  "cited_by_target": {
+   "doi-10.1016-j.specom.2009.11.004": true,
+   "isca-hueber08_segvocoder": true,
+   "icassp2007-hueber-eigentongue-ssi": true,
+   "icphs2007-hueber-ouisper": false
+  },
+  "later_compared": [
+   "doi-10.21437-interspeech.2012-225",
+   "doi-10.1016-j.csl.2015.09.008",
+   "isca-csapo19-usvocoder"
+  ],
+  "tier": "confirmed (include decisions on content; designs of the 4 studies from their full text or published include reasons)",
+  "design": "no single usual design among the 4 confirmed priors: phone accuracy only 2, transcription of synthesis from correct phone labels 1, error on the model-selection set 1; listener test of image-driven synthesis 0",
+  "n": 0,
+  "denominator": 4,
+  "design_counts": [
+   {
+    "design": "phone recognition accuracy only (no audio score)",
+    "n": 2,
+    "pids": [
+     "icphs2007-hueber-ouisper",
+     "isca-hueber08_segvocoder"
+    ]
+   },
+   {
+    "design": "listener transcription of sentences synthesized from correct (oracle) phone labels",
+    "n": 1,
+    "pids": [
+     "doi-10.1016-j.specom.2009.11.004"
+    ]
+   },
+   {
+    "design": "error on the set also used for model selection",
+    "n": 1,
+    "pids": [
+     "icassp2007-hueber-eigentongue-ssi"
+    ]
+   },
+   {
+    "design": "listener test of speech synthesized from image input",
+    "n": 0,
+    "pids": []
+   },
+   {
+    "design": "spectral distance on a test set separate from model selection",
+    "n": 0,
+    "pids": []
+   }
+  ]
+ },
+ "state_of_the_art_statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int": {
+  "pid": "isca-sonkar26_interspeech",
+  "year": 2026,
+  "metric": "Whisper-Medium WER of ASR on synthesized speech, TaL1 single English speaker, vocalized speech, ultrasound only; 3D CNN + Transformer, mel + HiFi-GAN",
+  "value": 15.93,
+  "unit": "%",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 51,
+  "usual_approach": {
+   "design": "no single usual design among the 4 confirmed priors: phone accuracy only 2, transcription of synthesis from correct phone labels 1, error on the model-selection set 1; listener test of image-driven synthesis 0",
+   "n": 0,
+   "tier": "confirmed (include decisions on content; designs of the 4 studies from their full text or published include reasons)",
+   "denominator": 4
+  },
+  "state_of_the_art": {
+   "pid": "isca-sonkar26_interspeech",
+   "year": 2026,
+   "metric": "Whisper-Medium WER of ASR on synthesized speech, TaL1 single English speaker, vocalized speech, ultrasound only; 3D CNN + Transformer, mel + HiFi-GAN",
    "value": 15.93,
    "unit": "%",
    "timing": "later",

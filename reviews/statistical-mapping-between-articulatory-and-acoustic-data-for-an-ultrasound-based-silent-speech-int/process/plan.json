@@ -1,0 +1,50 @@
+{
+ "target": "isca-hueber11_interspeech",
+ "first_public": "2011-08",
+ "prior_before": "2011-02",
+ "concurrent_window": "2011-02 to 2012-02",
+ "setting": "One population for M06, M08 and M12: systems that generate speech, or spectral/vocoder features used to synthesize it, from ultrasound tongue images with or without lip video (direct mapping or recognition followed by synthesis), versions merged by title; 4 confirmed prior studies. Same-group reports of 2004 and 2006 are unclassified and not counted. M04 uses the published overt-to-silent transfer population across signals plus the vocalized-test count over the ultrasound population. Cross-signal GMM mapping on EMA (Toda et al. 2008, reference 16 of the target) is a cross-signal precedent.",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M04",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Read sentences, one speaker, vocalized (Hueber/Denby ultrasound lineage)",
+  "M02": "Paired audio; phone labels from acoustic forced alignment",
+  "M03": "Speaker-dependent; ten sessions with recalibration",
+  "M05": "Ultrasound and lip video with EigenTongues/EigenLips (Hueber 2007, 2010)",
+  "M07": "Phone loop or word network from a 3k-word dictionary; no LM",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Prompted CMU Arctic text; acoustic forced alignment",
+  "M13": "Laboratory acquisition; offline"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "ultrasound-to-speech-network-architecture",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Studies in the population above, classified by the mapping model from ultrasound (and lip) features to speech: recognition followed by unit selection, HMM-based parameter generation, GMM joint-density mapping, MLP regression, deep networks. Boundary: recognition-only, inversion, contour tracking and reviews excluded; versions merged by title.",
+   "metric": "MCD within one corpus; listener preference; ASR WER for later work (not comparable across metrics)"
+  },
+  {
+   "slot": "M12",
+   "topic": "ultrasound-to-speech-output-evaluation",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Studies in the population above, classified by how the output is evaluated: spectral distance on a held-out set, listener transcription (from decoded or correct phone labels), preference, phone accuracy only.",
+   "metric": "evaluation design"
+  },
+  {
+   "slot": "M04",
+   "topic": "overt-to-silent-transfer",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Decoders trained only on overt speech applied to silent, mouthed, inner or imagined speech without retraining, any signal, reporting the result; versions once.",
+   "metric": "degradation from overt to silent test"
+  }
+ ],
+ "m08_note": "M08 is compared on the M06/M12 population (excitation handling of the 4 confirmed priors); no separate topic table."
+}
