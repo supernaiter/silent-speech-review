@@ -2508,6 +2508,36 @@
    "role": "prior",
    "loc": "Abstract",
    "quote": "to reconstruct spectrotemporal auditory features of self-generated overt speech"
+  },
+  {
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "role": "target",
+   "loc": "Sec. II-A",
+   "quote": "of electrode shafts were purely determined based on clinical needs."
+  },
+  {
+   "pid": "pmc-10980022-satrans-decode",
+   "role": "sota",
+   "loc": "Sec. 3.4",
+   "quote": "with the mean of PCC slightly lower (0.798 vs 0.825) but STOI+ (0.341) slightly higher than the decoding results from 43 participants with 64"
+  },
+  {
+   "pid": "pmc-8460739-realtimesynth",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Using a participant implanted with stereotactic depth electrodes, we were able to reliably generate audible speech in real-time."
+  },
+  {
+   "pid": "isca-angrick20_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2.1",
+   "quote": "an electrode grid with 56 channels,"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "role": "sota",
+   "loc": "Results, sEEG-only models",
+   "quote": "demonstrate that the decrease in PCC is significant with P = 0.035. However, the differences in STOI+ and MCD are not statistically significant."
   }
  ],
  "decoder_population_transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals": {
@@ -2689,6 +2719,7 @@
  },
  "deciding_priors_note": "Depth-only synthesis: 5 of 17 prior studies; surface and depth in one production decoder: 0 of 17. Outside the production population, a 2022 listening-task decoder concatenated 449 ECoG and 238 sEEG electrodes of nine subjects (read).",
  "used_by": [
+  "speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional",
   "transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals"
  ],
  "tally": {
@@ -2722,5 +2753,115 @@
   "confirmed_unique": 0,
   "known_item_recall": null
  },
- "state_of_the_art_note": "No neural-only depth decoder on a matched metric is chosen: MiSTR (2025, mel correlation 0.91, Dutch words) includes a Harvest pitch estimate among its features."
+ "state_of_the_art_note": "No neural-only depth decoder on a matched metric is chosen: MiSTR (2025, mel correlation 0.91, Dutch words) includes a Harvest pitch estimate among its features.",
+ "inclusion_rule_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": "Intracranial members of the shared population (ECoG, sEEG, intracortical), classified by the electrode type feeding the decoder: surface ECoG grid or strip, depth sEEG, intracortical array. Boundary: mixed implants count under the type the decoder uses; perception-only reconstruction excluded; versions once.",
+ "prior_time_tally_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "cutoff": "prior = first public before 2021-05 (target EMBC 2021, held 2021-10-31 to 2021-11-04, first public 2021-11); [concurrent] 2021-05 to 2022-05; later after 2022-05",
+  "population": "published classified population of the neural-speech-synthesis tables redrawn at 2021-05 (as for the encoder-decoder sEEG review, same window): 11 prior acoustic decoders from neural recordings during speech production, 8 intracranial; [concurrent] same-group sEEG synthesizers arxiv-2111.01457 (2021-11), doi-10.1101-2022.04.05.487183 (2022-04), doi-10.1109-icassp43922.2022.9747300 (2022-05)",
+  "intracranial_prior_unique": 8,
+  "prior": {
+   "doi-10.1371-journal.pone.0008218": {
+    "first_public": "2009-12",
+    "electrodes": "intracortical"
+   },
+   "doi-10.3389-fneng.2014.00014": {
+    "first_public": "2014-05",
+    "electrodes": "surface ECoG"
+   },
+   "doi-10.1101-478644": {
+    "first_public": "2018-11",
+    "electrodes": "surface ECoG"
+   },
+   "doi-10.1038-s41586-019-1119-1": {
+    "first_public": "2018-11",
+    "electrodes": "surface ECoG"
+   },
+   "doi-10.3389-fnins.2019.01267": {
+    "first_public": "2019-11",
+    "electrodes": "surface ECoG"
+   },
+   "isca-angrick20_interspeech": {
+    "first_public": "2020-10",
+    "electrodes": "surface ECoG (56-contact grid, 4-contact strip and 4 depth electrodes, treated as ECoG)"
+   },
+   "doi-10.1088-1741-2552-abbfef": {
+    "first_public": "2020-11",
+    "electrodes": "intracortical"
+   },
+   "doi-10.1038-s42003-021-02578-0": {
+    "first_public": "2020-12",
+    "electrodes": "depth sEEG"
+   }
+  },
+  "design_counts": [
+   {
+    "design": "surface ECoG",
+    "n": 5,
+    "of": 8
+   },
+   {
+    "design": "intracortical array",
+    "n": 2,
+    "of": 8
+   },
+   {
+    "design": "depth sEEG",
+    "n": 1,
+    "of": 8,
+    "pids": [
+     "doi-10.1038-s42003-021-02578-0"
+    ]
+   }
+  ],
+  "concurrent": {
+   "arxiv-2111.01457": "depth sEEG",
+   "doi-10.1101-2022.04.05.487183": "depth sEEG",
+   "doi-10.1109-icassp43922.2022.9747300": "depth sEEG"
+  },
+  "tier": "pattern match, designs checked in text",
+  "note": "one of the 5 surface ECoG priors (isca-angrick20_interspeech) also had 4 depth electrodes in its implant"
+ },
+ "usual_approach_at_target_time_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "design": "surface ECoG",
+  "n": 5,
+  "matched": 5,
+  "population": 8,
+  "tier": "pattern match"
+ },
+ "state_of_the_art_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "pid": "doi-10.1088-1741-2552-adab21",
+  "year": 2025,
+  "first_public": "2024-03",
+  "metric": "mean spectrogram PCC, subject-specific SwinTW, offline, 50 English words; nine sEEG-only participants against a different cohort of 43 participants with 64-contact ECoG grids; PCC decrease significant (P = 0.035), STOI+ and MCD differences not significant",
+  "value": "0.798 (sEEG only) vs 0.825 (ECoG grid)",
+  "unit": "PCC",
+  "timing": "later"
+ },
+ "tally_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "slot_filled_unique": 7329,
+  "pattern_match_unique": 180,
+  "usual_approach": {
+   "design": "surface ECoG",
+   "n": 5,
+   "population": 8,
+   "tier": "pattern match",
+   "cutoff": "first public before 2021-05"
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "year": 2025,
+   "first_public": "2024-03",
+   "metric": "mean spectrogram PCC, subject-specific SwinTW, offline, 50 English words; nine sEEG-only participants against a different cohort of 43 participants with 64-contact ECoG grids; PCC decrease significant (P = 0.035), STOI+ and MCD differences not significant",
+   "value": "0.798 (sEEG only) vs 0.825 (ECoG grid)",
+   "unit": "PCC",
+   "timing": "later"
+  },
+  "read_this_review": [
+   "doi-10.1088-1741-2552-adab21",
+   "doi-10.1109-embc46164.2021.9629711",
+   "isca-angrick20_interspeech",
+   "pmc-10980022-satrans-decode",
+   "pmc-8460739-realtimesynth"
+  ]
+ }
 }

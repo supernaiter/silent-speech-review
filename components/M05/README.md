@@ -149,7 +149,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`intracranial-synthesis-electrode-type.csv`](intracranial-synthesis-electrode-type.csv) (7329 slot-filled, 180 pattern match, usual design in 10, 6 read in full)
 - Inclusion rule: Human studies that synthesize or reconstruct speech acoustics from intracranial recordings during produced speech, classified by the electrode type feeding one decoder: surface ECoG grid or strip, depth sEEG, intracortical array, or surface and depth together. Boundary: listening-only reconstruction, reviews and non-neural synthesis are excluded (the ledger pattern admits them, so pattern counts are upper bounds); versions of one study count once; prior = first public before 2023-09-14.
-- Used in: [Transformer-based neural speech decoding from surface and depth electrode signals](../../reviews/transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals/)
+- Used in: [Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network Approach](../../reviews/speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional/), [Transformer-based neural speech decoding from surface and depth electrode signals](../../reviews/transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals/)
 
 ## multi-view-camera-input
 

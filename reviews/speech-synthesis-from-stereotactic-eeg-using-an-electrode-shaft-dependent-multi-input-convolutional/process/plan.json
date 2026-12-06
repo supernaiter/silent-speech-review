@@ -1,0 +1,48 @@
+{
+ "target": "doi-10.1109-embc46164.2021.9629711",
+ "first_public": "2021-11",
+ "window": "prior = first public before 2021-05; [concurrent] 2021-05 to 2022-05; [later] after 2022-05",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Overt reading of prompted utterances, as in the group's ECoG synthesis studies.",
+  "M02": "Paired own audio converted to 40 log-mel targets, as in the group's DenseNet pipeline.",
+  "M03": "Per-participant training on one recording run.",
+  "M04": "Overt speech, decoded offline.",
+  "M07": "No lexicon or language model.",
+  "M08": "Griffin-Lim inversion of predicted log-mel spectra, as in the group's earlier work.",
+  "M09": "Offline study; no confirmation step.",
+  "M10": "Offline study; no correction step.",
+  "M11": "Simultaneously recorded audio as reference.",
+  "M13": "Clinical sEEG monitoring implants; offline."
+ },
+ "setting": "One population for all topics: acoustic reconstruction or synthesis from neural recordings during speech production (perception, text-only, classify-then-play and reviews excluded; versions once), the classified population of the published neural-speech-synthesis tables redrawn at 2021-05; intracranial subset used for M05.",
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "intracranial-synthesis-electrode-type",
+   "reuse": "components/M05/intracranial-synthesis-electrode-type.json",
+   "inclusion_rule": "Intracranial members of the shared population (ECoG, sEEG, intracortical), classified by the electrode type feeding the decoder: surface ECoG grid or strip, depth sEEG, intracortical array. Boundary: mixed implants count under the type the decoder uses; perception-only reconstruction excluded; versions once.",
+   "metric": "spectrogram Pearson correlation, higher is better"
+  },
+  {
+   "slot": "M06",
+   "topic": "neural-speech-synthesis-decoder",
+   "reuse": "components/M06/neural-speech-synthesis-decoder.json",
+   "inclusion_rule": "The shared population, classified by how the decoder input is structured across electrodes: one flat channel vector, an array-shaped input (2D/3D grid convolution), or separate input branches per electrode group (shaft, strip or grid) merged later. Boundary: a design counts only when the study uses it for its own acoustic output; per-participant channel selection alone is not a branch structure.",
+   "metric": "spectrogram Pearson correlation, higher is better"
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-speech-synthesis-null-reference",
+   "reuse": "components/M12/neural-speech-synthesis-null-reference.json",
+   "inclusion_rule": "The shared population, classified by whether the spectrogram metric is scored against a decoder-level null (retrained time-swap, electrode shuffle, randomized units); listener or intelligibility tests counted separately. Boundary: a chance threshold for a listener test alone does not count as an acoustic-metric null; versions once.",
+   "metric": "null-referenced spectrogram correlation; listener or intelligibility test"
+  }
+ ]
+}

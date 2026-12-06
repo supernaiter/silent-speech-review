@@ -2818,6 +2818,30 @@
    "loc": "Results; Fig. 2a",
    "quote": "(mean PCC = 0.806 and 0.797 for non-causal and causal, respectively)",
    "by": "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning"
+  },
+  {
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "role": "target",
+   "loc": "Sec. I",
+   "quote": "For this reason, we base our investigations on a decoding approach similar to [15]"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "role": "sota",
+   "loc": "Sec. 2.2",
+   "quote": "The proposed SwinTW allows the Neural Decoder to take input with any electrode layout as long as we know each electrode"
+  },
+  {
+   "pid": "doi-10.1101-478644",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "we included neighboring broadband-gamma activity up to 200 ms into the past and future"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "role": "sota",
+   "loc": "Discussion",
+   "quote": "The SwinTW removes the grid-based operations in the 3D Swin Transformer model used in our prior study"
   }
  ],
  "known_item_recall": {
@@ -2990,6 +3014,7 @@
  },
  "used_by": [
   "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning",
+  "speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional",
   "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech"
  ],
@@ -3528,5 +3553,135 @@
   "unread": 185,
   "confirmed_unique": 13,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": "The shared population, classified by how the decoder input is structured across electrodes: one flat channel vector, an array-shaped input (2D/3D grid convolution), or separate input branches per electrode group (shaft, strip or grid) merged later. Boundary: a design counts only when the study uses it for its own acoustic output; per-participant channel selection alone is not a branch structure.",
+ "prior_time_tally_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "cutoff": "prior = first public before 2021-05 (target EMBC 2021, held 2021-10-31 to 2021-11-04, first public 2021-11); [concurrent] 2021-05 to 2022-05; later after 2022-05",
+  "population": "published classified population of the neural-speech-synthesis tables redrawn at 2021-05 (as for the encoder-decoder sEEG review, same window): 11 prior acoustic decoders from neural recordings during speech production, 8 intracranial; [concurrent] same-group sEEG synthesizers arxiv-2111.01457 (2021-11), doi-10.1101-2022.04.05.487183 (2022-04), doi-10.1109-icassp43922.2022.9747300 (2022-05)",
+  "prior_unique": 11,
+  "intracranial_prior_unique": 8,
+  "prior": {
+   "doi-10.1371-journal.pone.0008218": {
+    "first_public": "2009-12",
+    "signal": "intracortical",
+    "input_structure": "flat channel vector (Kalman filter)"
+   },
+   "doi-10.3389-fneng.2014.00014": {
+    "first_public": "2014-05",
+    "signal": "surface ECoG",
+    "input_structure": "flat channel vector (linear regression)"
+   },
+   "doi-10.1101-478644": {
+    "first_public": "2018-11",
+    "signal": "surface ECoG",
+    "input_structure": "grid-shaped 3D DenseNet input"
+   },
+   "doi-10.1038-s41586-019-1119-1": {
+    "first_public": "2018-11",
+    "signal": "surface ECoG",
+    "input_structure": "flat channel vector (bLSTM)"
+   },
+   "doi-10.3389-fnins.2019.01267": {
+    "first_public": "2019-11",
+    "signal": "surface ECoG",
+    "input_structure": "flat channel vector (unit selection)"
+   },
+   "isca-angrick20_interspeech": {
+    "first_public": "2020-10",
+    "signal": "surface ECoG (56-contact grid, 4-contact strip and 4 depth electrodes, treated as ECoG)",
+    "input_structure": "flat channel vector (LDA quantization)"
+   },
+   "doi-10.1088-1741-2552-abbfef": {
+    "first_public": "2020-11",
+    "signal": "intracortical",
+    "input_structure": "flat channel vector"
+   },
+   "doi-10.1038-s42003-021-02578-0": {
+    "first_public": "2020-12",
+    "signal": "depth sEEG",
+    "input_structure": "flat channel vector (LDA per spectral bin)"
+   },
+   "arxiv-1908.05743-eegasr": {
+    "signal": "scalp EEG",
+    "input_structure": "flat channel vector"
+   },
+   "arxiv-2004.04731": {
+    "signal": "scalp EEG",
+    "input_structure": "flat channel vector"
+   },
+   "isca-clayton20_interspeech": {
+    "signal": "scalp EEG",
+    "input_structure": "flat channel vector"
+   }
+  },
+  "design_counts": [
+   {
+    "design": "flat channel vector",
+    "n": 10,
+    "of": 11
+   },
+   {
+    "design": "grid-shaped convolutional input",
+    "n": 1,
+    "of": 11,
+    "pids": [
+     "doi-10.1101-478644"
+    ]
+   },
+   {
+    "design": "separate input branches per electrode group",
+    "n": 0,
+    "of": 11
+   }
+  ],
+  "concurrent_designs": {
+   "arxiv-2111.01457": "flat channel vector into a recurrent encoder-decoder",
+   "pmc-10589651-ffwd": "grid-shaped 3D ResNet (surface ECoG, 2021-12)"
+  },
+  "tier": "pattern match, designs checked in text",
+  "same_group_design_source": {
+   "doi-10.1016/j.neucom.2018.10.080": "Angrick, Herff, Johnson, Shih, Krusienski, Schultz, Interpretation of convolutional neural networks for speech spectrogram regression from intracranial recordings, Neurocomputing 342 (2019) 145-151, online 2019-02; cited by the target (Sec. I) as the basis of its multi-input design; not among the 11 counted priors"
+  }
+ },
+ "usual_approach_at_target_time_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "design": "flat channel vector",
+  "n": 10,
+  "matched": 10,
+  "population": 11,
+  "tier": "pattern match"
+ },
+ "state_of_the_art_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "pid": "doi-10.1088-1741-2552-adab21",
+  "year": 2025,
+  "first_public": "2024-03",
+  "metric": "electrode coordinates in place of grid-based operations, so one decoder accepts any layout; mean spectrogram PCC for nine sEEG-only participants, subject-specific, offline, 50 English words",
+  "value": 0.798,
+  "unit": "PCC",
+  "timing": "later"
+ },
+ "tally_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "slot_filled_unique": 7345,
+  "pattern_match_unique": 179,
+  "usual_approach": {
+   "design": "flat channel vector",
+   "n": 10,
+   "population": 11,
+   "tier": "pattern match",
+   "cutoff": "first public before 2021-05"
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "year": 2025,
+   "first_public": "2024-03",
+   "metric": "electrode coordinates in place of grid-based operations, so one decoder accepts any layout; mean spectrogram PCC for nine sEEG-only participants, subject-specific, offline, 50 English words",
+   "value": 0.798,
+   "unit": "PCC",
+   "timing": "later"
+  },
+  "read_this_review": [
+   "doi-10.1088-1741-2552-adab21",
+   "doi-10.1101-478644",
+   "doi-10.1109-embc46164.2021.9629711"
+  ]
  }
 }

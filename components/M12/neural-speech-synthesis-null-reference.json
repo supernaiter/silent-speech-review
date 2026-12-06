@@ -2773,6 +2773,12 @@
    "role": "sota",
    "loc": "Introduction; Sec. 5.3",
    "quote": "we provided lower (based on random shifts) and upper (based on target audio fragments) bounds of model performance"
+  },
+  {
+   "pid": "doi-10.1109-embc46164.2021.9629711",
+   "role": "target",
+   "loc": "Sec. III",
+   "quote": "This randomization process was repeated 60 times per participant to obtain an approximation of the chance level."
   }
  ],
  "prior_screen": {
@@ -2883,6 +2889,7 @@
  "used_by": [
   "decoding-and-synthesizing-tonal-language-speech-from-brain-activity",
   "direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning",
+  "speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional",
   "synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech"
  ],
@@ -3356,5 +3363,76 @@
   "value": "r, VAD match, STOI vs nulls",
   "unit": "null-referenced acoustic metrics",
   "metric": "spectrogram Pearson r, VAD match and STOI scored against 1,000 data-shift and word-permutation nulls (not retrained) with an original-audio ceiling; HD ECoG, 5 subjects, 12 overt words, per-subject models, offline. Word identification from reconstructions not used: the released code scores target spectrograms by default (published review of Berezutskaya 2023)."
+ },
+ "inclusion_rule_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": "The shared population, classified by whether the spectrogram metric is scored against a decoder-level null (retrained time-swap, electrode shuffle, randomized units); listener or intelligibility tests counted separately. Boundary: a chance threshold for a listener test alone does not count as an acoustic-metric null; versions once.",
+ "prior_time_tally_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "cutoff": "prior = first public before 2021-05 (target EMBC 2021, held 2021-10-31 to 2021-11-04, first public 2021-11); [concurrent] 2021-05 to 2022-05; later after 2022-05",
+  "population": "published classified population of the neural-speech-synthesis tables redrawn at 2021-05 (as for the encoder-decoder sEEG review, same window): 11 prior acoustic decoders from neural recordings during speech production, 8 intracranial; [concurrent] same-group sEEG synthesizers arxiv-2111.01457 (2021-11), doi-10.1101-2022.04.05.487183 (2022-04), doi-10.1109-icassp43922.2022.9747300 (2022-05)",
+  "prior_unique": 11,
+  "intracranial_prior_unique": 8,
+  "design_counts": [
+   {
+    "design": "acoustic metric scored against a decoder-level null",
+    "n": 7,
+    "of": 11,
+    "intracranial": "7 of 8"
+   },
+   {
+    "design": "retrained time-swap null",
+    "n": 2,
+    "pids": [
+     "doi-10.1101-478644",
+     "doi-10.1038-s42003-021-02578-0"
+    ]
+   },
+   {
+    "design": "listener identification or transcription",
+    "n": 2,
+    "of": 11,
+    "pids": [
+     "doi-10.1038-s41586-019-1119-1",
+     "doi-10.3389-fnins.2019.01267"
+    ]
+   }
+  ],
+  "target_design": "retrained time-swap null, 60 repetitions per participant, Mann-Whitney U; per-bin Pearson r over the complete run including pauses; no listener or intelligibility test",
+  "tier": "pattern match, designs checked in text"
+ },
+ "usual_approach_at_target_time_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "design": "acoustic metric scored against a decoder-level null",
+  "n": 7,
+  "matched": 7,
+  "population": 11,
+  "tier": "pattern match"
+ },
+ "state_of_the_art_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "pid": "doi-10.1088-1741-2552-ace8be",
+  "year": 2023,
+  "first_public": "2022-08",
+  "metric": "spectrogram r, VAD match and STOI against a data-shift null with an original-audio ceiling, plus listener word identification; HD ECoG, five subjects, 12 overt words, per-subject models",
+  "value": "null and ceiling bounds",
+  "timing": "later"
+ },
+ "tally_speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional": {
+  "slot_filled_unique": 6960,
+  "pattern_match_unique": 179,
+  "usual_approach": {
+   "design": "acoustic metric scored against a decoder-level null",
+   "n": 7,
+   "population": 11,
+   "tier": "pattern match",
+   "cutoff": "first public before 2021-05"
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "year": 2023,
+   "first_public": "2022-08",
+   "metric": "spectrogram r, VAD match and STOI against a data-shift null with an original-audio ceiling, plus listener word identification; HD ECoG, five subjects, 12 overt words, per-subject models",
+   "value": "null and ceiling bounds",
+   "timing": "later"
+  },
+  "read_this_review": [
+   "doi-10.1109-embc46164.2021.9629711"
+  ]
  }
 }
