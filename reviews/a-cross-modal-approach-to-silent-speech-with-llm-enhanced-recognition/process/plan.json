@@ -1,0 +1,59 @@
+{
+ "target": "arxiv-2403.05583",
+ "pids": [
+  "arxiv-2403.05583"
+ ],
+ "first_public": "2024-03",
+ "window": "prior before 2023-09; [concurrent] 2023-09 to 2024-09; [later] after 2024-09",
+ "setting": "Text decoders (sentence, word, phoneme or character, spelling) from a non-acoustic speech signal of any kind (EMG, video, ultrasound, articulography, EEG, MEG, ECoG, intracortical and others); 2,176 unique studies without the target, 1,210 prior. M12 uses the surface-EMG subset of the same population because the protocol question is specific to sEMG benchmarks.",
+ "changed": [
+  "M02",
+  "M03",
+  "M07"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Gaddy & Klein (2020) corpus: book sentences read aloud and silently mouthed by one speaker",
+  "M04": "silent articulation decoded offline; vocalized EMG and audio also scored",
+  "M05": "face and neck sEMG of the Gaddy & Klein (2020) corpus",
+  "M06": "ResNet encoders, shared Transformer, CTC with 4-gram beam search (Gaddy 2022 lineage)",
+  "M08": "character text from CTC",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "Gaddy (2022) train, validation and test split; LibriSpeech chapters from the two corpus books removed",
+  "M13": "ensemble of 10 models and a hosted LLM at use time; authors name the 10x compute and API drift"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "contrastive-alignment-of-non-acoustic-and-audio-latents",
+   "inclusion_rule": "Text decoders of the setting population that, during training only, align the latent of the non-acoustic signal with a latent of simultaneously or parallel recorded speech audio (or of a speech model run on that audio) through a contrastive loss (InfoNCE, CLIP-style, triplet or supervised contrastive). Boundary: knowledge distillation or regression of audio features without a contrastive term, audio-visual fusion that needs audio at test, and related-work mentions are excluded; versions of one study count once.",
+   "pattern": "contrastive|InfoNCE|CLIP|triplet near audio, acoustic, speech representation, wav2vec, HuBERT or voice (text search)",
+   "metric": "silent-EMG WER on the Gaddy test split, lower is better"
+  },
+  {
+   "slot": "M03",
+   "topic": "audio-only-speech-corpus-in-non-acoustic-recognizer-training",
+   "inclusion_rule": "Text decoders of the setting population whose training set includes transcribed speech audio that has no recording of the non-acoustic signal (for example LibriSpeech, TED-LIUM, Common Voice), entering through a shared encoder or decoder, joint training, or pre-training of the recognizer. Boundary: corpora used only to train an external language model, an off-the-shelf ASR used only to pseudo-label recorded signal data, and generation of synthetic signal data from audio (counted separately) are excluded; versions of one study count once.",
+   "pattern": "named audio corpora or audio-only data near train or pre-train (text search)",
+   "metric": "silent-EMG WER on the Gaddy test split, lower is better"
+  },
+  {
+   "slot": "M07",
+   "topic": "llm-transcript-correction",
+   "reuse": "components/M07/llm-transcript-correction.json",
+   "inclusion_rule": "Published rule, applied to the setting population and dated against 2024-03: the use-time language prior of non-acoustic text decoders, with the design of interest being a pretrained neural or large language model applied to several decoder hypotheses (beam list or outputs of several models) to rescore, select or rewrite the transcript. Boundary: language models used only to build training targets, decoders whose language model works inside the network, and related-work mentions are excluded; versions merged by title.",
+   "metric": "WER after the language step: silent-EMG Gaddy test; Brain-to-Text '24 competition partition"
+  },
+  {
+   "slot": "M12",
+   "topic": "emg-text-unseen-sentence-test",
+   "reuse": "components/M12/emg-text-unseen-sentence-test.json",
+   "inclusion_rule": "Published rule applied to the surface-EMG subset of the setting population (87 unique sEMG text decoders, 51 prior) and dated against 2024-03; design compared: an open- or large-vocabulary test with words or sentences unseen in training; for the target also the selection and spread of the headline number. Boundary: synthesis-only studies scored by ASR (the Gaddy & Klein lineage) are outside the population; reviews and citation-only matches excluded.",
+   "pattern": "open vocabulary, large vocabulary, unseen sentences or words, or sentence-disjoint test (text search)",
+   "metric": "silent-EMG WER on the Gaddy test split; selection data and run spread of the headline number"
+  }
+ ]
+}

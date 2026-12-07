@@ -1124,6 +1124,27 @@
    "role": "prior",
    "loc": "Sec. 2.1; Table 1",
    "quote": "with models trained on the other three subsets and the"
+  },
+  {
+   "pid": "isca-lee26r_interspeech",
+   "role": "sota",
+   "loc": "Sec. 4.1",
+   "quote": "contains EMG and audio recordings from a single subject",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "role": "sota",
+   "loc": "Sec. 4.3",
+   "quote": "The mean WER across seeds with the noncausal Transformer was5.01%",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2302.10915",
+   "role": "prior",
+   "loc": "Abstract; Sec. 5",
+   "quote": "a new state-of-the-art of 12.8% WER for visual speech recognition",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
   }
  ],
  "known_item_recall": {
@@ -1168,6 +1189,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition",
   "development-of-semg-sensors-and-algorithms-for-silent-speech-recognition",
   "emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models",
   "multi-subject-pretraining-enables-short-calibration-personalization-for-closed-corpus-surface-emg-speech-decoding"
@@ -1468,5 +1490,101 @@
   "unread": 76,
   "confirmed_unique": 3,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": "Published rule applied to the surface-EMG subset of the setting population (87 unique sEMG text decoders, 51 prior) and dated against 2024-03; design compared: an open- or large-vocabulary test with words or sentences unseen in training; for the target also the selection and spread of the headline number. Boundary: synthesis-only studies scored by ASR (the Gaddy & Klein lineage) are outside the population; reviews and citation-only matches excluded.",
+ "dated_counts_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "cutoffs": "first public relative to the target (2024-03, arXiv v1): prior before 2023-09, [concurrent] 2023-09 to 2024-09, [later] after 2024-09; month from the arXiv id, a bioRxiv DOI or the conference month, else the year (2023 and 2024 without a month: date unresolved); versions grouped by record key, by title and by ISCA paper stem; target excluded",
+  "population": "surface-EMG subset of: text decoders (task family sentence, word, phoneme or character recognition, or spelling) from a non-acoustic speech signal, any signal type; acoustic-only, dataset-only and review-only records excluded (326 folders)",
+  "population_unique": {
+   "unique": 87,
+   "bins": {
+    "prior": 51,
+    "concurrent": 3,
+    "later": 27,
+    "date_unresolved": 6
+   }
+  },
+  "design_regex": "open vocabulary, large vocabulary, unseen sentences or words, or sentence-disjoint test (text search)",
+  "tier": "pattern match (unique studies), every prior hit decided",
+  "prior_hits": 11,
+  "prior_decisions": {
+   "doi-10.1109-asru.2005.1566521": "exclude: large vocabulary named as future work",
+   "isca-walliczek06_interspeech": "include: sub-word units recognise words not seen in training (2006-09)",
+   "doi-10.1109-icassp.2007.366934": "exclude: decoding vocabulary restricted to the test words",
+   "isca-sridhar10 | isca-sridhar10_interspeech": "exclude: citation only",
+   "doi-10.5220-0003169702950300": "include: large-vocabulary decoding, 33% WER session-dependent (2011)",
+   "isca-fang12_eog": "exclude: citation only",
+   "isca-deng14b-practicalssi": "include: test vocabulary with unseen words (2014-09)",
+   "isca-freitas14-featselect": "exclude: citation only",
+   "doi-10.1109-taslp.2017.2740000": "exclude: acoustic ASR data volume named",
+   "oa-W2992647453": "exclude: unseen words in a reading study cited",
+   "doi-10.3390-s21041399": "exclude: review"
+  },
+  "prior_included": 3,
+  "prior_no_hit_unclassified": 40,
+  "benchmark_lineage": "Gaddy & Klein 2020 open-vocabulary corpus (one speaker) and Gaddy 2022 thesis (28.8% silent text WER, named by citation through the target)",
+  "outside_population_counterexample": "Visual speech recognition of voiced speech video reached 12.8% LRS3 WER (arxiv-2302.10915, 2023-02, 100k h non-public data); the target ranks lip reading as the best noninvasive open-vocabulary approach (Sec. 2)"
+ },
+ "usual_approach_at_target_time_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "design": "closed or unstated test vocabulary",
+  "n": 48,
+  "tier": "pattern match",
+  "population_unique": 51,
+  "pids": [
+   "isca-walliczek06_interspeech",
+   "doi-10.5220-0003169702950300",
+   "isca-deng14b-practicalssi"
+  ],
+  "note": "3 of 51 prior sEMG text decoders name an open- or large-vocabulary test with unseen words; 11 hits decided, 40 without a pattern hit (3 is a lower bound)"
+ },
+ "state_of_the_art_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "pid": "arxiv-2603.14002",
+  "year": 2026,
+  "timing": "later",
+  "metric": "protocol: mean over 10 encoder seeds with paired t-tests on the Brain-to-Text 24 holdout (the LLM-merge task LISA entered); on the Gaddy silent split the [later] MONA LISA figure is 8.93% (GETS)",
+  "value": 5.01,
+  "unit": "% WER",
+  "confirmed_in_text": true
+ },
+ "tally_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 64,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "closed or unstated test vocabulary",
+   "n": 48,
+   "tier": "pattern match",
+   "population_unique": 51,
+   "pids": [
+    "isca-walliczek06_interspeech",
+    "doi-10.5220-0003169702950300",
+    "isca-deng14b-practicalssi"
+   ],
+   "note": "3 of 51 prior sEMG text decoders name an open- or large-vocabulary test with unseen words; 11 hits decided, 40 without a pattern hit (3 is a lower bound)"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2603.14002",
+   "year": 2026,
+   "timing": "later",
+   "metric": "protocol: mean over 10 encoder seeds with paired t-tests on the Brain-to-Text 24 holdout (the LLM-merge task LISA entered); on the Gaddy silent split the [later] MONA LISA figure is 8.93% (GETS)",
+   "value": 5.01,
+   "unit": "% WER",
+   "confirmed_in_text": true
+  },
+  "read": 7,
+  "read_prior": [
+   "arxiv-2502.05762",
+   "doi-10.18653-v1-2021.acl-short.23",
+   "doi-10.5220-0001549601550162",
+   "isca-deng14b_interspeech"
+  ],
+  "unread": 76,
+  "confirmed_unique": 3,
+  "known_item_recall": 1.0,
+  "read_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": [
+   "arxiv-2302.10915",
+   "arxiv-2603.14002",
+   "isca-lee26r_interspeech"
+  ]
  }
 }
