@@ -614,6 +614,61 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The same Mandarin lip-reading decoder population, classified from the full text (reference list removed) by whether an unseen-speaker (speaker-independent) evaluation is named and whether run-to-run variability (standard deviation, confidence interval, repeated runs, significance test) is reported. Boundary: mention counts (pattern match, upper bound); versions once. Population: Mandarin lip-reading decoders: text-output lip-reading, VSR or AVSR systems that take lip or face video at test and report a result on a Mandarin corpus (LRW-1000, CMLR, CAS-VSR, CN-CVS, CNVSRC, MAVD, own corpora). Excluded: perception, neuroimaging and education studies, surveys, dataset or challenge description papers that report no decoder (dataset papers with baseline decoders such as LRW-1000 are included), enhancement, separation, synthesis and talking-face generation, cued speech, keyword spotting, non-visual modalities, non-Mandarin decoders. Versions merged by title (titles filled from manifests). Dated by first public version against 2019-08 (window 2019-02 to 2020-02 = concurrent).
 - Used in: [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../../reviews/a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/), [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../../reviews/cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/)
 
+## multilingual-avsr-run-spread-and-zero-shot-baselines
+
+- Table: [`multilingual-avsr-run-spread-and-zero-shot-baselines.csv`](multilingual-avsr-run-spread-and-zero-shot-baselines.csv) (7345 slot-filled, 95 pattern match, usual design in 18, 6 read in full)
+- Inclusion rule: Setting: VSR and AVSR decoders with text output that share or transfer a model across two or more languages (one model over several languages, a model pretrained or initialised in one language and used in another, or a design for user-chosen languages); separate models trained per benchmark in two languages (e.g., LRW and LRW-1000; SyncVSR, first public as arXiv:2406.12233, prior) are excluded because they test no cross-language step. Translation-only, speech-output and language-label-output systems (VSP-LLM, Whisper-Flamingo, AV2AV, Afouras 2020), reviews, perception and neural studies, datasets without a decoder, cued speech and non-lip sensors are excluded. Sources: the 95 unique studies matching the multilingual lip-reading search terms, the published multilingual lip-reading and output-language tables, and whole-collection term searches; versions merged by real title; one experiment reported twice counts once. Dated against 2025-03: prior before 2024-09 (24 included), [concurrent] 2024-09 to 2025-09 (5 included), [later] after 2025-09 (1 included); 142 excluded, 0 unclassified. It contains every prior of the published multilingual lip-reading run-spread table (9 studies). Each prior is classified by the uncertainty it reports on test error: spread over training runs, bootstrap confidence intervals, spread over participants, or none. Boundary: spread over test subsets is not counted.
+- Used in: [Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations](../../reviews/zero-avsr-zero-shot-audio-visual-speech-recognition-with-llms-by-learning-language-agnostic-speech-r/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| AudioVSR: Enhancing Video Speech Recognition with Audio Data | 2024 |  |
+| Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition |  |  |
+| Synchronous Bidirectional Learning for Multilingual Lip Reading |  |  |
+| LRWR: Large-Scale Benchmark for Lip Reading in Russian language |  |  |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning |  |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge |  |  |
+| Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper |  |  |
+| End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition | 2023 |  |
+| End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition |  |  |
+| Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model |  |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish |  |  |
+| Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation |  |  |
+| XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception |  |  |
+| Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer |  |  |
+| ViSpeR: Multilingual Audio-Visual Speech Recognition |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition |  |  |
+| MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition |  |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Cross-Lingual Compositional Learning for Code-Switched Lip Reading | 2026 |  |
+| doi-10.3390-app13116521 | 2023 |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish | 2022 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | 2023 |  |
+| Cross-Lingual Compositional Learning for Code-Switched Lip Reading | 2026 |  |
+| Cross-Lingual Compositional Learning for Code-Switched Lip Reading | 2026 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Speech Recognition Models are Strong Lip-readers |  |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | 2022 |  |
+| Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks |  |  |
+| Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | 2022 |  |
+| Improvement of Acoustic Models Fused with Lip Visual Information for Low-Resource Speech | 2023 |  |
+| Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands |  |  |
+| Speech Recognition Models are Strong Lip-readers | 2024 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices |  |  |
+
 ## multilingual-lipreading-run-spread-and-baselines
 
 - Table: [`multilingual-lipreading-run-spread-and-baselines.csv`](multilingual-lipreading-run-spread-and-baselines.csv) (6960 slot-filled, 9 pattern match, usual design in 5, 1 read in full)
