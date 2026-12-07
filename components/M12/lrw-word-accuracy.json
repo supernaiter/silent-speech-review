@@ -2590,6 +2590,62 @@
    "quote": "DFTN 84.13",
    "by": "mutual-information-maximization-for-effective-lip-reading",
    "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1 caption",
+   "quote": "WB implies the usage of word boundary, which is an indicator for the target word’s appearance.",
+   "by": "training-strategies-for-improved-lip-reading",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Training Strategy [31] DC-TCN 157 90.4 92.1",
+   "by": "training-strategies-for-improved-lip-reading",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "Moreover, word boundaries indicating the beginning and the end of each target word are given (Chung and Zisserman, 2016).",
+   "by": "training-strategies-for-improved-lip-reading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "Furthermore, an ensemble of models, a strategy suggested in [14], reaches an accuracy of 88.5 %, which further pushes the state-of-the-art performance on LRW.",
+   "by": "training-strategies-for-improved-lip-reading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2108.03543",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "Baseline + KD 88.64",
+   "by": "training-strategies-for-improved-lip-reading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2011.07557",
+   "role": "prior",
+   "loc": "Table 5",
+   "quote": "88×88 85.0% 48.0% + Word Boundary 88.4% 55.7%",
+   "by": "training-strategies-for-improved-lip-reading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Sec. 1.3",
+   "quote": "Owing to the random nature of training, we train ten models for each experiment and report the mean and standard deviation of the WER over the ten runs.",
+   "by": "training-strategies-for-improved-lip-reading",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -2644,7 +2700,10 @@
    "isca-stafylakis17-resnetlstm",
    "arxiv-2003.03206",
    "arxiv-2003.03983",
-   "arxiv-2003.06439"
+   "arxiv-2003.06439",
+   "arxiv-2003.05709",
+   "arxiv-2108.03543",
+   "arxiv-2202.13084"
   ],
   "unread": 191,
   "confirmed_unique": 0,
@@ -2661,7 +2720,8 @@
   "lipreading-using-temporal-convolutional-networks",
   "lira-learning-visual-speech-representations-from-audio-through-self-supervision",
   "mutual-information-maximization-for-effective-lip-reading",
-  "towards-practical-lipreading-with-distilled-and-efficient-models"
+  "towards-practical-lipreading-with-distilled-and-efficient-models",
+  "training-strategies-for-improved-lip-reading"
  ],
  "ledger_tally_lipreading-using-temporal-convolutional-networks": {
   "design_slot": "M12",
@@ -5686,5 +5746,328 @@
   "unread": 191,
   "confirmed_unique": 0,
   "known_item_recall": 0.75
- }
+ },
+ "dated_pattern_counts_training-strategies-for-improved-lip-reading": {
+  "cutoffs": "first public relative to the target (2022-04, ICASSP 2022 proceedings online 2022-04-27; arXiv:2209.01383 2022-09): prior before 2021-10, [concurrent] 2021-10 to 2022-10, [later] after 2022-10; month from the arXiv id or the venue; one shared population for all topics: lip-reading, VSR and AVSR decoders named in title or component records, titles naming surveys, datasets, perception, neuroimaging, education, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed, versions merged by real title, target excluded; term-search counts are mention counts (upper bounds) over the unique studies of the stated subset; design counts after classifying every hit are labelled",
+  "shared_population": {
+   "later": 308,
+   "prior": 251,
+   "concurrent": 25,
+   "unresolved": 26
+  },
+  "shared_population_total": 610,
+  "subset": "LRW / LRW-1000 word-level decoders of the shared population (component records or title name the benchmark)",
+  "subset_regex": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+  "population": 100,
+  "status": {
+   "prior": 42,
+   "concurrent": 8,
+   "later": 48,
+   "unresolved": 2
+  },
+  "design_regex": {
+   "time_mask": "time[- ]mask|temporal mask|mask(ing)? (of )?(\\w+ ){0,2}consecutive frames|specaugment",
+   "mixup": "\\bmix-?up\\b",
+   "word_boundary": "word[- ]boundar",
+   "self_distill": "self[- ]distill|born[- ]again",
+   "dctcn": "dc-tcn|densely[- ]connected temporal",
+   "ensemble": "\\bensembl",
+   "run_variability": "confidence interval|random seeds?|\\bseeds\\b|repeated (runs|experiments)|standard deviation|\\d ?(±|\\+/-) ?\\d",
+   "recurrent": "\\bgru|gated recurrent|\\blstm|bi-?lstm",
+   "tcn": "temporal convolution|\\btcn\\b",
+   "transformer": "transformer"
+  },
+  "counts": {
+   "prior": {
+    "word_boundary": 16,
+    "ensemble": 5,
+    "recurrent": 40,
+    "tcn": 30,
+    "run_variability": 4,
+    "transformer": 12,
+    "time_mask": 2,
+    "mixup": 4,
+    "self_distill": 2,
+    "dctcn": 1
+   },
+   "concurrent": {
+    "tcn": 7,
+    "time_mask": 3,
+    "mixup": 3,
+    "dctcn": 2,
+    "transformer": 5,
+    "run_variability": 2,
+    "word_boundary": 2,
+    "recurrent": 4,
+    "self_distill": 1
+   },
+   "later": {
+    "tcn": 34,
+    "time_mask": 18,
+    "recurrent": 37,
+    "transformer": 35,
+    "word_boundary": 12,
+    "run_variability": 18,
+    "self_distill": 7,
+    "dctcn": 16,
+    "ensemble": 7,
+    "mixup": 12
+   },
+   "unresolved": {
+    "mixup": 2,
+    "word_boundary": 1,
+    "recurrent": 2,
+    "tcn": 2,
+    "transformer": 2,
+    "run_variability": 1
+   }
+  },
+  "pids": {
+   "prior": {
+    "word_boundary": [
+     "arxiv-1611.05358",
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1811.01194",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "arxiv-2003.06439",
+     "arxiv-2005.10903",
+     "arxiv-2006.08599",
+     "arxiv-2011.07557",
+     "arxiv-2012.14360",
+     "arxiv-2108.03543",
+     "isca-chen21k-hpc"
+    ],
+    "ensemble": [
+     "arxiv-1611.05358",
+     "arxiv-2001.08702",
+     "arxiv-2003.03206",
+     "arxiv-2007.06504",
+     "cvf-ren21-master-kd"
+    ],
+    "recurrent": [
+     "arxiv-1611.05358",
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1805.12371",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990",
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "arxiv-2003.03206",
+     "arxiv-2003.03983",
+     "arxiv-2003.05709",
+     "arxiv-2003.06439",
+     "arxiv-2005.10903",
+     "arxiv-2006.08599",
+     "arxiv-2007.06504",
+     "arxiv-2009.14233",
+     "arxiv-2011.07557",
+     "arxiv-2012.14360",
+     "arxiv-2102.06657",
+     "arxiv-2104.05418",
+     "arxiv-2106.09171",
+     "arxiv-2108.03543",
+     "cvf-ren21-master-kd",
+     "cvf-xu20-aemsr",
+     "cvf-zhang19-stfcsl",
+     "doi-10.1007-978-3-319-54184-6_6",
+     "doi-10.3390-jimaging7050091",
+     "isca-chen21k-hpc",
+     "isca-thangthai17-dnnsdt",
+     "isca-wu21e_interspeech",
+     "w3082193865-hahncnn"
+    ],
+    "tcn": [
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990",
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "arxiv-2003.03206",
+     "arxiv-2003.03983",
+     "arxiv-2003.05709",
+     "arxiv-2005.10903",
+     "arxiv-2007.06504",
+     "arxiv-2009.14233",
+     "arxiv-2011.07557",
+     "arxiv-2012.14360",
+     "arxiv-2102.06657",
+     "arxiv-2106.09171",
+     "arxiv-2108.03543",
+     "cvf-ren21-master-kd",
+     "cvf-xu20-aemsr",
+     "cvf-zhang19-stfcsl",
+     "doi-10.3390-jimaging7050091",
+     "hal-3326002-frontal",
+     "isca-chen21k-hpc"
+    ],
+    "run_variability": [
+     "arxiv-1802.06424",
+     "arxiv-2005.10903",
+     "arxiv-2102.06657",
+     "hal-3326002-frontal"
+    ],
+    "transformer": [
+     "arxiv-1806.06053",
+     "arxiv-1811.01194",
+     "arxiv-1904.04817",
+     "arxiv-2005.03846",
+     "arxiv-2005.10903",
+     "arxiv-2011.07557",
+     "arxiv-2102.06657",
+     "arxiv-2106.09171",
+     "cvf-ren21-master-kd",
+     "cvf-xu20-aemsr",
+     "cvf-zhang19-stfcsl",
+     "isca-wu21e_interspeech"
+    ],
+    "time_mask": [
+     "arxiv-2003.03206",
+     "arxiv-2102.06657"
+    ],
+    "mixup": [
+     "arxiv-2007.06504",
+     "arxiv-2011.07557",
+     "arxiv-2106.09171",
+     "arxiv-2108.03543"
+    ],
+    "self_distill": [
+     "arxiv-2007.06504",
+     "cvf-ren21-master-kd"
+    ],
+    "dctcn": [
+     "arxiv-2009.14233"
+    ]
+   },
+   "concurrent": {
+    "tcn": [
+     "arxiv-2111.01740",
+     "arxiv-2202.07428",
+     "arxiv-2203.07996",
+     "arxiv-2204.01265",
+     "arxiv-2204.01725",
+     "arxiv-2207.05692",
+     "arxiv-2208.04498"
+    ],
+    "time_mask": [
+     "arxiv-2202.07428",
+     "arxiv-2202.13084",
+     "arxiv-2207.05692"
+    ],
+    "mixup": [
+     "arxiv-2202.07428",
+     "arxiv-2204.01725",
+     "arxiv-2207.05692"
+    ],
+    "dctcn": [
+     "arxiv-2202.07428",
+     "arxiv-2204.01725"
+    ],
+    "transformer": [
+     "arxiv-2202.07428",
+     "arxiv-2202.13084",
+     "arxiv-2203.07996",
+     "arxiv-2204.01725",
+     "arxiv-2208.04498"
+    ],
+    "run_variability": [
+     "arxiv-2202.13084",
+     "arxiv-2204.01265"
+    ],
+    "word_boundary": [
+     "arxiv-2204.01265",
+     "arxiv-2207.05692"
+    ],
+    "recurrent": [
+     "arxiv-2204.01265",
+     "arxiv-2204.01725",
+     "arxiv-2207.05692",
+     "arxiv-2208.04498"
+    ],
+    "self_distill": [
+     "arxiv-2204.01725"
+    ]
+   },
+   "unresolved": {
+    "mixup": [
+     "doi-10.3390-s22103732",
+     "ieee-9777678-dmclr"
+    ],
+    "word_boundary": [
+     "doi-10.3390-s22103732"
+    ],
+    "recurrent": [
+     "doi-10.3390-s22103732",
+     "ieee-9777678-dmclr"
+    ],
+    "tcn": [
+     "doi-10.3390-s22103732",
+     "ieee-9777678-dmclr"
+    ],
+    "transformer": [
+     "doi-10.3390-s22103732",
+     "ieee-9777678-dmclr"
+    ],
+    "run_variability": [
+     "ieee-9777678-dmclr"
+    ]
+   }
+  },
+  "classified": {
+   "prior_lrw_population": 42,
+   "run_variability_hits": "4 (arxiv-1802.06424, arxiv-2102.06657 and hal-3326002-frontal: normalisation statistics; arxiv-2005.10903: boundary-length statistics)",
+   "run_variability_reported": 0,
+   "concurrent_run_variability": "arxiv-2202.13084 (same group, cited by the target as [20]) trains ten models per experiment and reports mean and standard deviation on LRS2, LRS3 and CMLR; arxiv-2204.01265 reports opinion scores with intervals",
+   "best_prior_lrw_without_word_boundaries": [
+    "arxiv-2007.06504 88.5% ensemble, 87.9% single (same group)",
+    "arxiv-2009.14233 88.36% single (same group)"
+   ],
+   "best_prior_lrw_with_word_boundaries": [
+    "arxiv-2108.03543 88.64% single (Feng et al. pipeline plus knowledge distillation)",
+    "arxiv-2011.07557 88.4% single",
+    "arxiv-1811.01194 88.08% single (11.92% misclassification; listed as 88.8 by the target)"
+   ],
+   "later": [
+    "arxiv-2406.12233 93.2% without and 95.0% with word boundaries, mean of three seeds, quantized audio-token targets from the pre-trained vq-wav2vec"
+   ]
+  }
+ },
+ "usual_approach_training-strategies-for-improved-lip-reading": {
+  "design": "one top-1 value per system on the LRW test set, no run count or dispersion",
+  "n": 42,
+  "tier": "term search, every hit classified",
+  "population_unique": 42,
+  "note": "Prior LRW / LRW-1000 decoders (before 2021-10): run-variability terms in 4 of 42, none a run statistic, so 42 of 42 report single values. [concurrent] 8: 2 hits, 1 run statistic (arxiv-2202.13084, sentence-level)."
+ },
+ "state_of_the_art_training-strategies-for-improved-lip-reading": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1 accuracy with word-boundary input, visual only at test, single model, trained on LRW video only (157 h) with quantized audio-token targets from the pre-trained vq-wav2vec, mean of three seeds (93.2% without word boundaries)",
+  "value": 95.0,
+  "unit": "%",
+  "timing": "later"
+ },
+ "inclusion_rule_training-strategies-for-improved-lip-reading": "Same LRW / LRW-1000 subset (prior 42), classified by whether a run count or dispersion is reported (each hit classified) and by the best visual-only LRW top-1 accuracy, each value labelled with word-boundary use, outside data or outside pre-trained targets, and single model versus ensemble."
 }
