@@ -1,0 +1,55 @@
+{
+ "target": "arxiv-2209.01383",
+ "first_public": "2022-04",
+ "window": {
+  "prior": "before 2021-10",
+  "concurrent": "2021-10 to 2022-10",
+  "later": "after 2022-10"
+ },
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M06",
+  "M07",
+  "M12"
+ ],
+ "setting_boundary": "All topics count on one population: the lip-reading decoder population of the published two-stream 3D CNN and Feng et al. reviews (lip-reading, VSR and AVSR decoders named in title or component records; surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed; versions merged by real title; target excluded), re-dated against 2022-04. The topic subset is its LRW / LRW-1000 word-level decoders (100 unique). The time-masking novelty check is repeated on the whole lip-reading population (610 unique) because the target presents time masking as an import from ASR.",
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "word-lipreading-temporal-augmentation",
+   "reused": "components/M03/word-lipreading-temporal-augmentation.json",
+   "inclusion_rule": "LRW / LRW-1000 word-level decoders of the shared population (100 unique; prior 42 before 2021-10, [concurrent] 8, [later] 48, date unresolved 2), classified by the training recipe their text names and uses: time masking of video frames, mixup, self-distillation, ensembles of generations, word-boundary indicator input, and multi-trick combination studies. Boundary: mentions in related work, reference lists, audio-only masking and masking for saliency visualisation are classified as mentions, not designs; every prior and [concurrent] term-search hit is classified; versions count once.",
+   "pattern": "time mask | specaugment | consecutive frames | mixup | self-distill | born-again | ensembl | word boundar",
+   "metric": "LRW top-1 accuracy, with and without word boundaries"
+  },
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-temporal-backend",
+   "reused": "components/M06/word-lipreading-temporal-backend.json",
+   "inclusion_rule": "Same LRW / LRW-1000 subset (prior 42), classified by the temporal back end their text names (recurrent LSTM or GRU; temporal convolution incl. MS-TCN and DC-TCN; Transformer) and by whether two back ends are compared under one training recipe. Boundary: mention counts are upper bounds; a study counts under every back end it names.",
+   "pattern": "gru|lstm | temporal convolution|tcn | transformer | dc-tcn",
+   "metric": "LRW top-1 accuracy under a matched recipe"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrw-word-accuracy",
+   "reused": "components/M12/lrw-word-accuracy.json",
+   "inclusion_rule": "Same LRW / LRW-1000 subset (prior 42), classified by whether a run count or dispersion is reported (each hit classified) and by the best visual-only LRW top-1 accuracy, each value labelled with word-boundary use, outside data or outside pre-trained targets, and single model versus ensemble.",
+   "pattern": "seeds | standard deviation | ± | repeated runs | ensembl",
+   "metric": "LRW top-1 accuracy, like-for-like by word boundary, outside data and ensemble"
+  }
+ ],
+ "unchanged": {
+  "M01": "LRW broadcast speech video",
+  "M02": "word-class labels plus self-distillation targets as in Ma et al. 2021 (arxiv-2007.06504)",
+  "M04": "overt speech, video only at test",
+  "M05": "96x96 mouth ROI, 88x88 crop, registration to a mean face as in Martinez et al. 2020 (arxiv-2001.08702)",
+  "M08": "one of 500 word classes",
+  "M09": "offline benchmark",
+  "M10": "offline benchmark",
+  "M11": "LRW labels and official splits",
+  "M13": "no size, compute or ensemble cost reported"
+ }
+}
