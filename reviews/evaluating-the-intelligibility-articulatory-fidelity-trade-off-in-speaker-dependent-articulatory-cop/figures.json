@@ -1,0 +1,106 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": "Read speech, two rates (HPRC)",
+     "field": "Read speech with EMA",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same corpus and task as the baseline lineage."
+    },
+    "M02": {
+     "choice": "VTL pairs plus frozen decoder acoustic loss",
+     "field": "Measured targets",
+     "n": 91,
+     "matched": 65,
+     "verdict": "standard",
+     "note": "26 of 91 train without EMA; 4 of them through a learned acoustic surrogate, as TensorTract did in 2023; one seed."
+    },
+    "M03": {
+     "choice": "Speaker-dependent random split",
+     "field": "Random split in the lineage",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Split follows the baseline lineage; held-out-speaker testing on HPRC exists [@wu2023siaai]."
+    },
+    "M04": {
+     "choice": "Voiced read speech",
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": "Audio; EMA for evaluation only",
+     "field": "Audio input",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged from the lineage."
+    },
+    "M06": {
+     "choice": "Conformer to VTL motor and anatomy parameters",
+     "field": "Inverse network to synthesizer controls",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Lineage of Sun et al. 2022; decoder fidelity to VTL not reported."
+    },
+    "M07": {
+     "choice": "None",
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "No lexicon or language model at use time."
+    },
+    "M08": {
+     "choice": "VTL waveform and trajectories",
+     "field": "Trajectories",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": "None",
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline analysis."
+    },
+    "M10": {
+     "choice": "None",
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline analysis."
+    },
+    "M11": {
+     "choice": "Denoised audio; simulated EMA sites",
+     "field": "Recorded audio and EMA",
+     "matched": null,
+     "verdict": "standard",
+     "note": "EMA recipe follows [@sun2022physio]; acoustic references denoised with DeepFilterNet 3."
+    },
+    "M12": {
+     "choice": "WER, STOI, MCD, EMA r; four-point sweep, one seed",
+     "field": "Measured-articulation agreement only",
+     "n": 91,
+     "matched": 75,
+     "verdict": "standard",
+     "note": "Joint scoring in 8 of 91 and ASR WER in 3 of 91 earlier studies; acoustic-articulatory divergence shown in 2013 and on HPRC in 2022; no seed spread."
+    },
+    "M13": {
+     "choice": "Offline software",
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "No device."
+    }
+   }
+  }
+ ]
+}
