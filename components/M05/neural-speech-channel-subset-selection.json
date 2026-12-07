@@ -6070,6 +6070,27 @@
    "source": "published topic table",
    "loc": "Abstract",
    "quote": "the original 64 channels could be reduced by 50% without a significant performance loss in classification accuracy"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "were selected based on the correlations of high-gamma power with the speech energy",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
+  },
+  {
+   "pid": "arxiv-2405.11459",
+   "role": "sota",
+   "loc": "Sec. 4.3; Fig. 4",
+   "quote": "our model achieves optimal decoding performance with approximately 10 channels, 80% of which originate from the same electrode",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
+  },
+  {
+   "pid": "arxiv-2505.20480",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "BrainStra.-Fine BrainStra.-Coarse 66.44±3.65",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
   }
  ],
  "known_item_recall": {
@@ -6290,6 +6311,216 @@
   "known_item_recall": 0.71
  },
  "used_by": [
-  "meg-sensor-selection-for-neural-speech-decoding"
- ]
+  "meg-sensor-selection-for-neural-speech-decoding",
+  "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
+ ],
+ "inclusion_rule_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": "Decoders of produced, attempted, imagined or covert speech from EEG, MEG, ECoG, sEEG or intracortical recordings that decode from a channel subset smaller than the recorded array, or decode or rank single channels. Boundary: perception-only decoding, reviews, analyses with no decoder run on the subset, artifact-only channel removal and non-neural sensors are excluded; a hardware-fixed montage is not a subset; versions count once.",
+ "target_time_population_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "cutoff": {
+   "target_first_public": "2022-06",
+   "prior_before": "2021-12",
+   "concurrent": "2021-12 to 2022-12"
+  },
+  "note": "24 prior unique studies: the 18 prior and 3 [concurrent] studies of the earlier target-time population (cutoff 2020-04), plus Dash et al. 2020, Angrick et al. 2021 and Proix et al. 2021 (first public 2020-04 to 2021-11); other candidates in that window excluded (no subset decoder, montage only, review, perception or non-speech task); the target confines decoding to the contiguous contacts of one sEEG shaft (6) or one ECoG strip (8), chosen by mutual information between the speech envelope and the 60-100 Hz envelope, a data-driven filter.",
+  "prior": [
+   {
+    "pid": "pmc-25146-brainwave",
+    "first_public": "1997-12",
+    "signal": "EEG and MEG",
+    "subset_design": "single-channel ranking (best EEG and best MEG sensor per subject and condition)",
+    "selection_off_test_data": "on scored data, stated; best-of-n order-statistic null"
+   },
+   {
+    "pid": "pmc-2970568-lfpwords",
+    "first_public": "2010-09",
+    "signal": "micro-ECoG",
+    "subset_design": "single-channel ranking (five best electrodes by accuracy)",
+    "selection_off_test_data": "on scored data, stated"
+   },
+   {
+    "pid": "pmc-3701859-ecognetwork",
+    "first_public": "2011-04",
+    "signal": "ECoG",
+    "subset_design": "variance-explained screening plus anatomical constraint",
+    "selection_off_test_data": "screening run before closed-loop use"
+   },
+   {
+    "pid": "pmc-4005607-speechad",
+    "first_public": "2014-03",
+    "signal": "ECoG",
+    "subset_design": "unsupervised spatial-spectral feature clustering",
+    "selection_off_test_data": "not stated"
+   },
+   {
+    "pid": "pmc-4853397-covertvowel",
+    "first_public": "2016-05",
+    "signal": "EEG",
+    "subset_design": "embedded sparse selection (sparse logistic regression)",
+    "selection_off_test_data": "inside training folds (classifier training, 5 x 10-fold CV)"
+   },
+   {
+    "pid": "doi-10.5075-epfl-thesis-7740",
+    "first_public": "2017-07",
+    "signal": "ECoG",
+    "subset_design": "wrapper: forward selection of electrode features with the decoder, after an activation filter",
+    "selection_off_test_data": "inner cross-validation loop"
+   },
+   {
+    "pid": "pmc-5864145-vsmcvowel",
+    "first_public": "2018-03",
+    "signal": "ECoG",
+    "subset_design": "anatomical subset (vSMC)",
+    "selection_off_test_data": "a priori (no data used)"
+   },
+   {
+    "pid": "pmc-6240458-priorvowel",
+    "first_public": "2018-11",
+    "signal": "ECoG",
+    "subset_design": "significance filter (sensorimotor electrodes related to pronunciation)",
+    "selection_off_test_data": "not stated"
+   },
+   {
+    "pid": "pmc-6433278-hdecog",
+    "first_public": "2018-12",
+    "signal": "HD-ECoG",
+    "subset_design": "significance filter (electrodes differing from rest)",
+    "selection_off_test_data": "not stated"
+   },
+   {
+    "pid": "doi-10.1038-s41467-019-10994-4",
+    "first_public": "2019-07",
+    "signal": "ECoG",
+    "subset_design": "significance filter (Welch t-tests per channel)",
+    "selection_off_test_data": "not stated"
+   },
+   {
+    "pid": "doi-10.1038-s41598-019-50834-5",
+    "first_public": "2019-10",
+    "signal": "ECoG",
+    "subset_design": "significance filter",
+    "selection_off_test_data": "training set of each fold"
+   },
+   {
+    "pid": "doi-10.1038-s42003-019-0360-3",
+    "first_public": "2019-03",
+    "signal": "ECoG",
+    "subset_design": "single-channel decoding; no preselection for multivariate decoding",
+    "selection_off_test_data": "no data-driven selection for the multivariate decoder"
+   },
+   {
+    "pid": "pmc-6762206-dlspeech",
+    "first_public": "2019-09",
+    "signal": "ECoG",
+    "subset_design": "anatomical subset (vSMC)",
+    "selection_off_test_data": "a priori (no data used)"
+   },
+   {
+    "pid": "doi-10.1007-s13534-020-00152-x",
+    "first_public": "2020-03",
+    "signal": "EEG",
+    "subset_design": "anatomical subset (speech areas)",
+    "selection_off_test_data": "a priori (no data used)"
+   },
+   {
+    "pid": "arxiv-2003.09374",
+    "first_public": "2020-03",
+    "signal": "EEG",
+    "subset_design": "filter: CSP-based channel selection",
+    "selection_off_test_data": "not stated"
+   },
+   {
+    "pid": "doi-10.5220-0003769603700373",
+    "first_public": "2012-02",
+    "signal": "EEG",
+    "subset_design": "anatomical subset (4 of 14 channels, Geschwind-Wernicke model)",
+    "selection_off_test_data": "a priori (no data used)"
+   },
+   {
+    "pid": "pmc-6974026-vowelcvc",
+    "first_public": "2019-10",
+    "signal": "EEG",
+    "subset_design": "anatomical subset (frontal and temporal electrodes)",
+    "selection_off_test_data": "a priori (no data used)"
+   },
+   {
+    "pid": "arxiv-2003.10433",
+    "first_public": "2020-03",
+    "signal": "EEG",
+    "subset_design": "anatomical subset (11 channels over speech areas)",
+    "selection_off_test_data": "a priori (no data used)"
+   },
+   {
+    "pid": "pmc-7203138-coherencefilter",
+    "first_public": "2020-05",
+    "signal": "ECoG",
+    "subset_design": "filter: best two electrodes",
+    "selection_off_test_data": "training set only"
+   },
+   {
+    "pid": "arxiv-2008.07660",
+    "first_public": "2020-08",
+    "signal": "EEG",
+    "subset_design": "filter channel selection (Relief, mRMR and others)",
+    "selection_off_test_data": "not stated"
+   },
+   {
+    "pid": "arxiv-2011.02195",
+    "first_public": "2020-11",
+    "signal": "EEG",
+    "subset_design": "selected channels with channel voting",
+    "selection_off_test_data": "not stated"
+   },
+   {
+    "pid": "doi-10.1109-access.2020.3028831",
+    "first_public": "2020-10",
+    "signal": "MEG",
+    "subset_design": "wrapper: greedy forward selection of sensors by decoder accuracy",
+    "selection_off_test_data": "inside cross-validation, no separate holdout"
+   },
+   {
+    "pid": "doi-10.1038-s42003-021-02578-0",
+    "first_public": "2020-12",
+    "signal": "sEEG",
+    "subset_design": "data-driven filter: features from 119 contacts on 11 shafts selected by correlation of high-gamma power with speech energy",
+    "selection_off_test_data": "not stated"
+   },
+   {
+    "pid": "doi-10.1101-2021.01.26.428315",
+    "first_public": "2021-01",
+    "signal": "ECoG",
+    "subset_design": "single-channel decoding on significant electrodes",
+    "selection_off_test_data": "not applicable"
+   }
+  ],
+  "prior_unique": 24
+ },
+ "target_time_tally_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "data-driven filter (significance, variance, correlation, CSP, coherence or feature ranking)": 10,
+  "single-channel ranking or decoding": 5,
+  "wrapper search with the decoder": 2,
+  "anatomical subset chosen a priori": 6,
+  "embedded sparse selection": 1
+ },
+ "usual_approach_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "design": "data-driven filter before decoding",
+  "n": 10,
+  "tier": "pattern match",
+  "population_unique": 24,
+  "pids": [
+   "pmc-6433278-hdecog",
+   "doi-10.1038-s41467-019-10994-4",
+   "doi-10.1038-s41598-019-50834-5",
+   "pmc-7203138-coherencefilter",
+   "doi-10.1038-s42003-021-02578-0"
+  ],
+  "basis": "prior population at the target's time (first public before 2021-12)"
+ },
+ "state_of_the_art_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "pid": "arxiv-2505.20480",
+  "year": 2025,
+  "metric": "61-word top-1 accuracy, Du-IN sEEG dataset (12 subjects, Chinese words read aloud, subject-dependent, 80/10/10 split, six seeds), about 11 channels grouped without labels, then selected by downstream decoding performance",
+  "value": "66.44 ± 3.65",
+  "unit": "%",
+  "timing": "later"
+ }
 }

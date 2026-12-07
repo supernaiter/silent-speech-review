@@ -195,7 +195,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`neural-speech-channel-subset-selection.csv`](neural-speech-channel-subset-selection.csv) (7329 slot-filled, 37 pattern match, usual design in 7, 8 read in full)
 - Inclusion rule: Decoders of produced, attempted, imagined or covert speech (including speech articulator movements) from EEG, MEG, ECoG or intracortical recordings that decode from a channel subset smaller than the recorded array or rank channels by decoding accuracy. Boundary: perception-only decoding, reviews, analyses with no decoder run on the subset, channel removal for artifacts only, and non-neural sensors (surface EMG, EMA) are excluded; a montage fixed by the hardware is not a subset; versions count once.
-- Used in: [MEG Sensor Selection for Neural Speech Decoding](../../reviews/meg-sensor-selection-for-neural-speech-decoding/)
+- Used in: [MEG Sensor Selection for Neural Speech Decoding](../../reviews/meg-sensor-selection-for-neural-speech-decoding/), [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../../reviews/speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

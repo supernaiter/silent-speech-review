@@ -9695,6 +9695,27 @@
    "role": "prior",
    "loc": "Results (mimed speech)",
    "quote": "To rule out the possibility that the decoder is relying on the auditory feedback of participants’ vocalization, and to simulate a setting where subjects do not overtly vocalize, we tested our decoder on silently mimed speech."
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abbfef",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We also examined two potential confounds specific to decoding overt speech: acoustic contamination of neural signals",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "We tested our data for acoustic contamination using the approach by Roussel et. al",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
+  },
+  {
+   "pid": "doi-10.1101-2021.01.26.428315",
+   "role": "prior",
+   "loc": "Discussion",
+   "quote": "we took care of checking that the three current datasets were free of acoustic contamination",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
   }
  ],
  "known_item_recall": {
@@ -9864,7 +9885,8 @@
  },
  "deciding_priors_note": "Roussel et al. (bioRxiv 2019-08) tested contamination in human ECoG and intracortical recordings (20 datasets, 5 centres) and compared ECoG decoding with and without 90-200 Hz features; it is the deciding prior for the contamination step and is cited by the target. Stavisky et al. 2019 (same group) used the condition-invariant signal that the target uses for neural onset alignment. Anumanchipalli et al. 2019 (in the population) tested the decoder on silently mimed speech to rule out auditory feedback: a prior overt-speech confound control of another kind.",
  "used_by": [
-  "decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus"
+  "decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus",
+  "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
  ],
  "tally": {
   "slot_filled_unique": 6960,
@@ -9892,5 +9914,55 @@
   "unread": 926,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": "Intracranial decoders of overt speech; design of interest: an explicit audio-neural contamination test or artifact removal in the evaluation. Boundary: a confound named only in related work does not count; assessment studies without a decoder are deciding priors, not counted decoders; text-pattern counts are mention counts, each decided by its design passage.",
+ "target_time_population_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "cutoff": {
+   "target_first_public": "2022-06",
+   "prior_before": "2021-12",
+   "concurrent": "2021-12 to 2022-12"
+  },
+  "note": "At least 26 prior intracranial overt-speech decoders: 20 first public before 2020-01 with readable text, none with a contamination test; 6 further decoders first public 2019-09 to 2021-11 (Makin et al. 2020, Brain2Char, Wilson et al. 2020, Angrick et al. 2021, Proix et al. 2021, Kohler et al. 2021), of which 3 ran an audio-neural test or removal (Wilson, Proix, Kohler) and 1 names contamination only (Angrick). Assessment studies without a decoder (Roussel et al. 2020) and [concurrent] studies are not counted. The target ran a permutation test with false-discovery-rate control; the verdict is standard, not ahead, because three priors already had the design.",
+  "prior_2020_2021": [
+   {
+    "pid": "doi-10.1038-s41593-020-0608-8",
+    "first_public": "2020-03",
+    "design": "no contamination test"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-abc742",
+    "first_public": "2019-09",
+    "design": "no contamination test"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-abbfef",
+    "first_public": "2020-07",
+    "design": "contamination analysis and linear-regression removal"
+   },
+   {
+    "pid": "doi-10.1101-2021.01.26.428315",
+    "first_public": "2021-01",
+    "design": "datasets checked for acoustic contamination"
+   },
+   {
+    "pid": "arxiv-2111.01457",
+    "first_public": "2021-11",
+    "design": "Roussel et al. test"
+   },
+   {
+    "pid": "doi-10.1038-s42003-021-02578-0",
+    "first_public": "2020-12",
+    "design": "mention only (closed-loop argument)"
+   }
+  ],
+  "prior_unique_at_least": 26,
+  "with_test": 3
+ },
+ "usual_approach_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "design": "no acoustic-contamination test",
+  "n": 23,
+  "tier": "pattern match",
+  "population_unique": 26,
+  "basis": "intracranial overt-speech decoders first public before 2021-12; 3 tested contamination (Wilson 2020, Proix 2021, Kohler 2021)"
  }
 }
