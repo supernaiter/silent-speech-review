@@ -472,6 +472,35 @@
    "loc": "Sec. 3",
    "quote": "pre-trained on Libri-Light",
    "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "Using 1,759 hours unlabeled data for pre-training and only 30 hours of labeled data for ﬁne-tuning,",
+   "used_by": "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "we use Baevski et al. (2020) pretrained on the large LibriLight (Kahn et al., 2020) dataset as our audio front-end",
+   "used_by": "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "Two audio-visual and one audio-only datasets are used for pre-training",
+   "used_by": "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "USR 2.0 ✓ 21.5 1.3 1.0",
+   "used_by": "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni"
   }
  ],
  "dated_counts_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
@@ -523,7 +552,8 @@
   "unit": "% WER"
  },
  "used_by": [
-  "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition",
+  "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni"
  ],
  "tally": {
   "slot_filled_unique": 1526,
@@ -554,10 +584,111 @@
   },
   "read": 2,
   "read_prior": [
-   "arxiv-1611.05358"
+   "arxiv-1611.05358",
+   "arxiv-2201.02184",
+   "arxiv-2203.07996",
+   "arxiv-2207.07036"
   ],
   "unread": 24,
   "confirmed_unique": 0,
   "known_item_recall": null
+ },
+ "inclusion_rule_vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni": "Lip-reading, VSR and AVSR decoders of the shared population (606 unique studies), classified by whether an audio-only speech corpus (audio with no video of the speaker: LibriSpeech, Libri-Light, TED-LIUM, GigaSpeech, Common Voice, VoxPopuli, Switchboard, or an auxiliary audio-only set) enters training of the recognizer itself: a shared encoder, a pre-trained front end, joint pre-training, or the recognition stage of a cascade. Boundary: corpora used only for an external language model, an audio recognizer used only as teacher, labeller or data filter, audio used only as interfering noise, and synthetic video generated from audio are excluded; within the included studies, joint self-supervised pre-training of one encoder on audio-visual pairs plus audio-only data is kept apart from transfer of a separately pre-trained audio front end.",
+ "decisions_vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni": {
+  "prior": {
+   "arxiv-1611.05358": "include: auxiliary audio-only training set from the same broadcasts added to a sentence lip reader (2016-11)",
+   "arxiv-1810.00108": "exclude: LibriSpeech trains the external language model only",
+   "arxiv-1911.12747": "exclude: audio-only corpus trains the ASR teacher used for distillation, not the lip reader",
+   "arxiv-2004.08250": "exclude: related-work remark",
+   "arxiv-2102.06657": "exclude: LibriSpeech transcripts train the language model only",
+   "arxiv-2104.09482": "exclude: language model trained on LibriSpeech",
+   "arxiv-2106.09171": "exclude: language model trained on LibriSpeech; pre-training on audio-visual LRS3 only",
+   "arxiv-2112.04748": "include: Jasper recognizer pre-trained on LibriSpeech is the recognition stage of a video-to-speech-to-text cascade (2021-12)",
+   "arxiv-2201.01763": "exclude: unlabelled audio-visual data only",
+   "arxiv-2201.02184": "exclude: a LibriSpeech recognizer only filters English VoxCeleb2 samples",
+   "arxiv-2202.13084": "exclude: remark on video-to-speech; no audio-only corpus in training",
+   "arxiv-2203.07996": "include: wav2vec 2.0 front end pre-trained on Libri-Light transferred into AVSR (2022-03); separate unimodal front ends",
+   "doi-10.1109-tasl.2008.2011515": "exclude: corpus-size remark",
+   "ecva-stafylakis18-zerokws": "exclude: LibriSpeech trains the language model only",
+   "isca-kalantari15-xdb": "include: audio-stream HMMs trained on extensive external audio-only databases, then adapted with audio-visual data (2015-09)",
+   "isca-qu19-lipsound": "include: audio recognizer pre-trained on 960 h LibriSpeech recognizes the reconstructed spectrograms of a lip reader (2019-09)",
+   "isca-sari18_avicar": "exclude: audio recognizer pre-trained on an audio-only corpus only aligns transcripts",
+   "isca-su18b_interspeech": "exclude: visual features generated from audio-only data (synthetic signal)",
+   "isca-thangthai15b_avsp": "exclude: audio-only recognizer as baseline",
+   "isca-zhou21_interspeech": "exclude: voice activity detection with an audio-only teacher",
+   "w2076462394-ngiamavsr": "exclude: audio stream of the audio-visual corpus, no external audio-only corpus"
+  },
+  "concurrent": {
+   "arxiv-2207.04213": "exclude: LibriSpeech and LibriMix used as interfering speech",
+   "arxiv-2207.06020": "exclude: language model trained on LibriSpeech",
+   "arxiv-2207.07036": "include: 452 h audio-only TED-LIUM3 added to audio-visual masked-prediction pre-training of one encoder (2022-07)",
+   "arxiv-2209.09735": "exclude: language model training corpus",
+   "arxiv-2301.01456": "exclude: related-work remark",
+   "arxiv-2302.10915": "exclude: audio-only recognizer filters transcripts",
+   "arxiv-2303.14307": "exclude: pre-trained ASR labels unlabelled audio-visual data",
+   "arxiv-2303.17200": "exclude: audio corpora drive synthetic video generation"
+  },
+  "unresolved": {
+   "doi-10.3390-s22155501": "exclude: language model trained on LibriSpeech",
+   "doi-10.3390-s23042053": "include: wav2vec 2.0 front end pre-trained on Libri-Light (2023, same study as pmc-9963439-lipnoise)",
+   "pmc-9963439-lipnoise": "include: version of doi-10.3390-s23042053, counted once",
+   "mdpi-math11071733": "include: wav2vec 2.0 front end pre-trained on Libri-Light (2023)",
+   "w7217959857-hspub": "exclude: Common Voice trains an audio recognizer, no visual training"
+  }
+ },
+ "dated_term_search_counts_vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni": {
+  "cutoffs": "first public relative to the target (2022-11, arXiv:2211.11275 v1): prior before 2022-05, [concurrent] 2022-05 to 2023-05, [later] after 2023-05; month from the arXiv id or the venue, else the year (2022 or 2023 without a month: date unresolved)",
+  "population": "one shared population of lip-reading, VSR and AVSR decoders named in the title or the study summary (the population of the published lip-reading reviews), with surveys, datasets, perception, neuroimaging, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed by title or on the matching passage; versions merged; target excluded: 606 unique studies",
+  "population_bins": {
+   "population_unique": 606,
+   "bins": {
+    "later": 260,
+    "prior": 266,
+    "concurrent": 37,
+    "unresolved": 43
+   }
+  },
+  "design_regex": {
+   "audio_train": "(audio[- ]only (data|dataset|corpus|corpora|speech|training)|unpaired audio|unlabell?ed audio|unimodal audio|LibriSpeech|Libri-?Light|TED-?LIUM|GigaSpeech|Common ?Voice|VoxPopuli|Switchboard)[^.]{0,140}(train|pre-?train|joint)|(train|pre-?train|joint)[^.]{0,140}(audio[- ]only (data|dataset|corpus|corpora|speech)|unpaired audio|unlabell?ed audio|LibriSpeech|Libri-?Light|TED-?LIUM|GigaSpeech|Common ?Voice|VoxPopuli)"
+  },
+  "term_search_matches": {
+   "later": {
+    "audio_train": 39
+   },
+   "prior": {
+    "audio_train": 21
+   },
+   "concurrent": {
+    "audio_train": 8
+   },
+   "unresolved": {
+    "audio_train": 5
+   }
+  },
+  "read_outcome": {
+   "prior": "266 prior decoders: 21 term-search matches (mention count; isca-kalantari15-xdb decided as a known include of the published table); decided on the matching passage, 5 include an audio-only corpus in recognizer training (isca-kalantari15-xdb, arxiv-1611.05358, isca-qu19-lipsound, arxiv-2112.04748, arxiv-2203.07996), 16 exclude; 245 without a match are counted as not using the design (upper bound). Joint self-supervised pre-training of one encoder on audio-visual pairs plus audio-only data: 0 of 266.",
+   "concurrent": "37 [concurrent]: 8 matches; 1 include (arxiv-2207.07036, the same objective and the same audio-only design with TED-LIUM3), 7 exclude.",
+   "unresolved": "43 date unresolved: 5 matches (4 studies after merging versions); 2 include, 2 exclude."
+  }
+ },
+ "usual_approach_vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni": {
+  "design": "no audio-only speech corpus in recognizer training",
+  "n": 261,
+  "tier": "term search",
+  "population_unique": 266,
+  "note": "of 266 prior decoders: 245 without a term-search match plus 16 matches excluded on the matching passage (upper bound); 5 include an audio-only corpus; pre-training on audio-visual data only is the self-supervised default (arxiv-2201.02184)",
+  "pids": [
+   "arxiv-2201.02184",
+   "arxiv-2201.01763",
+   "arxiv-2106.09171"
+  ]
+ },
+ "state_of_the_art_vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "timing": "later",
+  "metric": "LRS3 visual-only WER, Large (503M parameters), LRS3+VoxCeleb2 unlabelled, 433 h labelled, pseudo-labelling, joint CTC-attention decoding with beam 40; VATLM Large with self-training (332M, beam 50, no LM): 26.2 (target Table I)",
+  "value": 21.5,
+  "unit": "% WER"
  }
 }

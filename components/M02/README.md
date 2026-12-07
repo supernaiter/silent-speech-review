@@ -699,6 +699,21 @@ Topics searched for this component across the whole field, and the confirmed pap
 | --- | --- | --- |
 | Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 | Sec. 3 |
 
+## text-in-visual-speech-pretraining
+
+- Table: [`text-in-visual-speech-pretraining.csv`](text-in-visual-speech-pretraining.csv) (31 slot-filled, 1157 pattern match, usual design in 262, 2 read in full)
+- Inclusion rule: Lip-reading, VSR and AVSR decoders of the shared population (606 unique studies), classified by whether text without a matching recording (unpaired or external text, or text turned into speech or video by synthesis) enters training of the recognizer beyond the transcripts of the recorded data. Boundary: text used only to train an external language model at decoding (M07) is excluded; text that enters through generated video, a text-trained decoding stage or unit targets counts, and text converted to unit targets inside a shared encoder's pre-training is counted apart.
+- Used in: [VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representation Learning](../../reviews/vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition |  |  |
+| DualLip: A System for Joint Lip Reading and Generation |  |  |
+| Lip reading using external viseme decoding |  |  |
+| Personalized One-Shot Lipreading for an ALS Patient |  |  |
+| SynthVSR: Scaling Up Visual Speech Recognition With Synthetic Supervision |  |  |
+| Lip reading of Sentence with combined model of long short-term memory network and temporal |  |  |
+
 ## text-supervision-in-video-to-speech-training
 
 - Table: [`text-supervision-in-video-to-speech-training.csv`](text-supervision-in-video-to-speech-training.csv) (31 slot-filled, 165 pattern match, usual design in 31, 4 read in full)

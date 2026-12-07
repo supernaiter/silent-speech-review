@@ -6398,6 +6398,27 @@
    "role": "prior",
    "loc": "Sec. 4.1",
    "quote": "both the target and interference data are sampled from the training set"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Sec. 1.3",
+   "quote": "we train ten models for each experiment and report the mean and standard deviation of the WER over the ten runs.",
+   "used_by": "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "Ours - LRS3 438 38.6±0.4 37.9",
+   "used_by": "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 13",
+   "quote": "Mean and standard deviation over three random seeds are reported for the 50-epoch runs.",
+   "used_by": "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni"
   }
  ],
  "state_of_the_art": {
@@ -6431,6 +6452,7 @@
   "robust-self-supervised-audio-visual-speech-recognition",
   "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video",
   "uncovering-the-visual-contribution-in-audio-visual-speech-recognition",
+  "vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni",
   "visual-context-driven-audio-feature-enhancement-for-robust-end-to-end-audio-visual-speech-recognition",
   "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling",
   "whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr"
@@ -10937,5 +10959,68 @@
    "long_form_or_segmentation": 38,
    "run_variability": 18
   }
+ },
+ "inclusion_rule_vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni": "Decoders of the shared population whose study summary names LRS3 (162 unique studies), classified by whether the paper reports a variability estimate for its error rates: spread over the study's own training runs (seeds, repeated runs, standard deviation) or a test-set interval. Boundary: standard deviations used for input normalisation or data filtering are excluded on the matching passage.",
+ "dated_term_search_counts_vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni": {
+  "cutoffs": "first public relative to the target (2022-11, arXiv:2211.11275 v1): prior before 2022-05, [concurrent] 2022-05 to 2023-05, [later] after 2023-05; month from the arXiv id or the venue, else the year (2022 or 2023 without a month: date unresolved)",
+  "population": "LRS3 subset of the shared population",
+  "population_bins": {
+   "population_unique": 162,
+   "bins": {
+    "later": 114,
+    "prior": 21,
+    "concurrent": 20,
+    "unresolved": 7
+   }
+  },
+  "design_regex": {
+   "runvar": "random seeds?|different seeds|\\bseeds\\b|standard deviation|confidence interval|repeated (runs|experiments|\\d+ times)|averaged over (\\d+|three|five|ten) (runs|trials|seeds)|mean ?± ?|± ?[0-9.]+ ?%",
+   "ssl": "self-supervised|self supervised|AV-HuBERT|wav2vec|HuBERT|data2vec|masked prediction"
+  },
+  "term_search_matches": {
+   "later": {
+    "ssl": 98,
+    "runvar": 38
+   },
+   "prior": {
+    "runvar": 5,
+    "ssl": 8
+   },
+   "concurrent": {
+    "ssl": 16,
+    "runvar": 4
+   },
+   "unresolved": {
+    "ssl": 2,
+    "runvar": 2
+   }
+  },
+  "decisions": {
+   "arxiv-1807.05162": "exclude: standard deviation used for a data filter",
+   "arxiv-1911.04890": "include, test-set interval: 95% confidence intervals on its YouTube test set",
+   "arxiv-2102.06657": "exclude: standard deviation for normalisation",
+   "arxiv-2201.02184": "include, test-set spread: mean ± over five sampled closed-speaker test sets (App. C)",
+   "arxiv-2202.13084": "include, run spread: ten models per experiment, mean and standard deviation (Sec. 1.3)"
+  },
+  "read_outcome": "21 prior LRS3 decoders: 5 term-search matches (mention count); decided on the matching passage, 3 report any variability estimate and 1 reports spread over its own training runs for its main results (arxiv-2202.13084); 18 report one value per condition (2 matches excluded, 16 without a match). [Concurrent] 20: 4 matches: 3 standard deviations for normalisation, 1 confidence-interval bounds on a robustness test (arxiv-2302.10915)."
+ },
+ "usual_approach_vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni": {
+  "design": "one WER per condition, no variability estimate",
+  "n": 18,
+  "tier": "term search",
+  "population_unique": 21,
+  "note": "3 of 21 prior report a variability estimate (arxiv-1911.04890, arxiv-2201.02184, arxiv-2202.13084), 1 of them run spread; yardstick typical of the field",
+  "pids": [
+   "arxiv-2106.09171",
+   "arxiv-2110.07603"
+  ]
+ },
+ "state_of_the_art_vatlm-visual-audio-text-pre-training-with-unified-masked-prediction-for-speech-representation-learni": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "timing": "later",
+  "metric": "LRS3 WER mean ± SD over three seeds (Base, 86M parameters, LRS3 unlabelled, 30 h labelled, 50 epochs)",
+  "value": 36.2,
+  "unit": "% VSR WER (± 0.5)"
  }
 }
