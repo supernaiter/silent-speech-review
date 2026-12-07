@@ -1,0 +1,53 @@
+{
+ "target": "isca-cornu15-v2speech",
+ "target_versions": [
+  "isca-cornu15-v2speech",
+  "isca-cornu15_interspeech",
+  "doi-10.21437-interspeech.2015-139"
+ ],
+ "first_public": "2015-09",
+ "window": "prior = first public before 2015-03; [concurrent] = 2015-03 to 2016-03; [later] after 2016-03",
+ "setting": "Synthesis of audible speech from non-acoustic speech-production signals measured on the speaker (mouth or face video alone, ultrasound with lip video, EMA, PMA, surface EMG, intracortical recordings, facial markers). One setting for M06, M08 and M12, the same boundary as the published review of the 2017 journal follow-up. Same-group visual-to-filterbank estimators built for enhancement or separation (noisy audio at test) are outside the setting and reported as design precedents for the M06 estimator. Text-driven synthesizers with articulatory or visual control are excluded as text input (Hollenstein 2013, Steiner 2009, Ling 2011). M05 is judged on the same boundary.",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "GRID read speech; no user training action.",
+  "M02": "Paired audio features (LPC or Mel-filterbank) as regression targets.",
+  "M03": "Per-speaker GMM and DNN; DNN stopped on test-data R2; seeds and selection data unstated.",
+  "M04": "Voiced read speech; mouth video used alone at test.",
+  "M05": "Mouth-region 2D-DCT (36 coefficients) and AAM (13) with velocity derivatives; mouth video alone is new in the setting (0 of 13 earlier studies) but shown on one speaker.",
+  "M07": "No language model or lexicon at use time.",
+  "M09": "None.",
+  "M10": "None.",
+  "M11": "GRID speaker 4 only, 800/200 sentence split, closed six-word grammar.",
+  "M13": "Offline laboratory study; surveillance named as motivation only."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "video-to-speech-synthesis",
+   "reuse": "components/M06/video-to-speech-synthesis.json",
+   "inclusion_rule": "Studies in the setting first public before 2015-03, one design class per study: continuous mapping (GMM, DNN or MLP, linear, HMM trajectory, model fitting) versus a discrete inventory (codebook, unit selection, database lookup), and the input signal (mouth-region camera video alone versus other signals). Boundary: talking-head or audiovisual TTS output, acoustic input at test, text input, recognition only, cepstral estimation without audible output, reviews and perception studies excluded; versions merged by real title.",
+   "metric": "listener word accuracy on GRID, speaker-dependent; ASR WER and ESTOI on GRID seen speakers"
+  },
+  {
+   "slot": "M08",
+   "topic": "non-acoustic-signal-to-speech-output-route",
+   "reuse": "components/M08/non-acoustic-signal-to-speech-output-route.json",
+   "inclusion_rule": "The same 13 prior studies, one excitation class per study: copied from the test utterance recording; not taken from the test utterance (constant pitch, template, noise, predicted voicing); carried by units or a TTS model. The main synthesis condition decides; an oracle reference condition does not.",
+   "metric": "ESTOI with F0, aperiodicity and voicing predicted from video on GRID"
+  },
+  {
+   "slot": "M12",
+   "topic": "video-to-speech-output-evaluation",
+   "reuse": "components/M12/video-to-speech-output-evaluation.json",
+   "inclusion_rule": "The same 13 prior studies, classified by the evaluation each paper names: listener test, transcription or identification score, a silent-video or audiovisual listener condition, spread or significance test, speaker-independent test. Pattern counts with mentions included; spread on listener scores and the video condition confirmed in the passages.",
+   "metric": "listener word accuracy on GRID S4 and GRID speaker-dependent sets"
+  }
+ ]
+}
