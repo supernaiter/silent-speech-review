@@ -584,6 +584,61 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Recognizers of whispered, murmured or body-conducted speech that train or adapt an acoustic model (the population of the M03 table normal-speech-model-transfer-to-unvoiced-or-body-conducted-input), plus conducted-sensor recognizers that feed a recognizer through a feature mapping learned from paired channels; design compared is the training-only supervision: transcribed target-mode utterances only, or simultaneously recorded air and conducted channels used to learn a channel mapping or to simulate target-channel training data. Boundary: a test-time mapping that needs both microphones counts as paired-channel data but not as simulated training data; conversion without a recognizer and reviews are excluded; versions of one study count once.
 - Used in: [Adaptation for Soft Whisper Recognition Using a Throat Microphone](../../reviews/adaptation-for-soft-whisper-recognition-using-a-throat-microphone/)
 
+## romanized-and-automatic-label-supervision-multilingual-avsr
+
+- Table: [`romanized-and-automatic-label-supervision-multilingual-avsr.csv`](romanized-and-automatic-label-supervision-multilingual-avsr.csv) (31 slot-filled, 95 pattern match, usual design in 23, 2 read in full)
+- Inclusion rule: Setting: VSR and AVSR decoders with text output that share or transfer a model across two or more languages (one model over several languages, a model pretrained or initialised in one language and used in another, or a design for user-chosen languages); separate models trained per benchmark in two languages (e.g., LRW and LRW-1000; SyncVSR, first public as arXiv:2406.12233, prior) are excluded because they test no cross-language step. Translation-only, speech-output and language-label-output systems (VSP-LLM, Whisper-Flamingo, AV2AV, Afouras 2020), reviews, perception and neural studies, datasets without a decoder, cued speech and non-lip sensors are excluded. Sources: the 95 unique studies matching the multilingual lip-reading search terms, the published multilingual lip-reading and output-language tables, and whole-collection term searches; versions merged by real title; one experiment reported twice counts once. Dated against 2025-03: prior before 2024-09 (24 included), [concurrent] 2024-09 to 2025-09 (5 included), [later] after 2025-09 (1 included); 142 excluded, 0 unclassified. Each prior is classified by the source of its target-language training transcripts: human native-script transcripts, automatic transcripts of language-identified unlabelled video, synthetic data, or romanized targets. The romanization terms of the M06 search cover this topic.
+- Used in: [Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations](../../reviews/zero-avsr-zero-shot-audio-visual-speech-recognition-with-llms-by-learning-language-agnostic-speech-r/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| AudioVSR: Enhancing Video Speech Recognition with Audio Data | 2024 |  |
+| Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition |  |  |
+| Synchronous Bidirectional Learning for Multilingual Lip Reading |  |  |
+| LRWR: Large-Scale Benchmark for Lip Reading in Russian language |  |  |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning |  |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge |  |  |
+| Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper |  |  |
+| End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition | 2023 |  |
+| End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibition |  |  |
+| Intuitive Multilingual Audio-Visual Speech Recognition with a Single-Trained Model |  |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish |  |  |
+| Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation |  |  |
+| XLAVS-R: Cross-Lingual Audio-Visual Speech Representation Learning for Noise-Robust Speech Perception |  |  |
+| Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer |  |  |
+| ViSpeR: Multilingual Audio-Visual Speech Recognition |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition |  |  |
+| MoHAVE: Mixture of Hierarchical Audio-Visual Experts for Robust Speech Recognition |  |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Cross-Lingual Compositional Learning for Code-Switched Lip Reading | 2026 |  |
+| doi-10.3390-app13116521 | 2023 |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish | 2022 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| MuAViC: A Multilingual Audio-Visual Corpus for Robust Speech Recognition and Robust Speech-to-Text Translation | 2023 |  |
+| Cross-Lingual Compositional Learning for Code-Switched Lip Reading | 2026 |  |
+| Cross-Lingual Compositional Learning for Code-Switched Lip Reading | 2026 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| Speech Recognition Models are Strong Lip-readers |  |  |
+| A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | 2022 |  |
+| Perception Point: Identifying Critical Learning Periods in Speech for Bilingual Networks |  |  |
+| Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | 2022 |  |
+| Improvement of Acoustic Models Fused with Lip Visual Information for Low-Resource Speech | 2023 |  |
+| Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands |  |  |
+| Speech Recognition Models are Strong Lip-readers | 2024 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices |  |  |
+
 ## silent-articulation-text-label-supervision
 
 - Table: [`silent-articulation-text-label-supervision.csv`](silent-articulation-text-label-supervision.csv) (31 slot-filled, 195 pattern match, usual design in 46, 3 read in full)

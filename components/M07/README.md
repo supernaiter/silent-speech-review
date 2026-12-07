@@ -95,7 +95,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`multilingual-output-language-selection.csv`](multilingual-output-language-selection.csv) (119 slot-filled, 0 pattern match, usual design in 16, 4 read in full)
 - Inclusion rule: Setting (one definition for both topics): decoders, recognizers or synthesizers of speech content, and classifiers of the language spoken, from non-acoustic or audio-visual input in the wiki whose own experiments decode two or more languages or transfer a decoder across languages; speech production only (attempted, mimed, silent, overt or read-aloud speech, lip video); decoders of listened speech are excluded as perception studies. Listened-speech decoders are excluded because the target claims articulatory representations in attempted speech; counted with them, the neural cross-language priors add Correia 2015 (in the ledger) and Correia 2014 (target ref. 68), with no verdict change. Acoustic-only systems are outside the ledger; acoustic language recognition already scores parallel language-dependent decoders with language models (PPRLM; Gauvain 2004, isca-gauvain04_interspeech). Boundary: acoustic-only input, perception or neuroscience studies without a decoder, reviews, datasets without a multilingual decoder, and mentions (term at most twice outside title and abstract) are excluded; versions counted once; target versions excluded; prior means first public before 2023-11-20, [concurrent] 2023-11-20 to 2024-11-20 (target first public 2024-05-20). Design compared: how the output language is set at use time: given by the test set or a language-specific model, a joint model over shared units with no explicit choice, explicit language identification from the signal, output language fixed by a translation task, or competition between language-specific decoders scored by language models. A study counts under every design it uses.
-- Used in: [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../../reviews/a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/)
+- Used in: [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../../reviews/a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/), [Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnostic Speech Representations](../../reviews/zero-avsr-zero-shot-audio-visual-speech-recognition-with-llms-by-learning-language-agnostic-speech-r/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -156,6 +156,10 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Hush-Hush Speak: Speech Reconstruction Using Silent Videos |  |  |
 | A Multimodal German Dataset for Automatic Lip Reading Systems and Transfer Learning | 2022 |  |
 | Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous Spanish | 2023 |  |
+| LRWR: Large-Scale Benchmark for Lip Reading in Russian language |  |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices |  |  |
 
 ## neural-sentence-decoding-use-time-constraint
 
