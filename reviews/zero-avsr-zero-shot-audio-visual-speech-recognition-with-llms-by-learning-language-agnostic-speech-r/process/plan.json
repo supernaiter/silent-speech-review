@@ -1,0 +1,59 @@
+{
+ "target": [
+  "cvf-yeo25-zeroavsr",
+  "iccv25-yeo_zeroavsr",
+  "arxiv-2503.06273"
+ ],
+ "first_public": "2025-03",
+ "window": {
+  "prior": "before 2024-09",
+  "concurrent": "2024-09 to 2025-09",
+  "later": "after 2025-09"
+ },
+ "changed": [
+  "M02",
+  "M06",
+  "M07"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced speech",
+  "M03": "frozen CTC-trained AV-Romanizer (AV-HuBERT architecture) with QLoRA on the LLM (VSP-LLM lineage)",
+  "M04": "voiced speech; MUSAN noise at 0 dB during training",
+  "M05": "mouth video plus audio",
+  "M08": "text in the original script",
+  "M09": "not applicable",
+  "M10": "not applicable",
+  "M11": "MuAViC and LRS3 test splits",
+  "M13": "no cost or latency reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "language-agnostic-intermediate-zero-shot-language-avsr",
+   "inclusion_rule": "VSR and AVSR decoders with text output that share or transfer a model across two or more languages; separate per-benchmark models excluded; versions merged by title; dated against 2025-03; whole-collection term search with a recall sample of 30",
+   "metric": "CER or WER on a language with no speech in training"
+  },
+  {
+   "slot": "M07",
+   "topic": "multilingual-output-language-selection",
+   "reuse": "components/M07/multilingual-output-language-selection.json",
+   "inclusion_rule": "same setting as M06, appended to the published table under keys suffixed with this review",
+   "metric": "how the output language is set at use time"
+  },
+  {
+   "slot": "M02",
+   "topic": "romanized-and-automatic-label-supervision-multilingual-avsr",
+   "inclusion_rule": "same setting as M06",
+   "metric": "source of target-language transcripts"
+  },
+  {
+   "slot": "M12",
+   "topic": "multilingual-avsr-run-spread-and-zero-shot-baselines",
+   "inclusion_rule": "same setting as M06; contains every prior of the published multilingual lip-reading run-spread table",
+   "metric": "run spread, confidence intervals, external zero-shot baselines"
+  }
+ ]
+}
