@@ -127,7 +127,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`facial-emg-channel-layout.csv`](facial-emg-channel-layout.csv) (7329 slot-filled, 17 pattern match, usual design in 2, 2 read in full)
 - Inclusion rule: Include silent-speech recognition studies using facial surface EMG that specify or compare electrode, channel, or muscle placement and relate the configuration to word-recognition performance. Boundary: exclude EMG studies without placement or muscle details and studies that change only the decoder or signal-processing method.
-- Used in: [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../../reviews/knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/)
+- Used in: [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../../reviews/knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/), [Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face](../../reviews/speech-recognition-for-vocalized-and-subvocal-modes-of-production-using-surface-emg-signals-from-the/)
 
 ## imagined-speech-eeg-a-priori-electrode-subset
 

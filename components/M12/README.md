@@ -281,7 +281,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`emg-decoder-speaker-and-session-count.csv`](emg-decoder-speaker-and-session-count.csv) (6960 slot-filled, 126 pattern match, usual design in 80, 5 read in full)
 - Inclusion rule: Surface-EMG speech decoders (recognition or synthesis), classified by how many speakers are tested and whether a re-attached recording session is held out. Boundary: reviews, non-decoders and acoustic-microphone studies excluded; versions of one study count once; pattern-match counts over the ledger population are upper bounds (a paper can name several counts); the verdict uses the dated sEMG population before 2006-03, classified by reading.
-- Used in: [Towards a Practical Silent Speech Recognition System](../../reviews/towards-a-practical-silent-speech-recognition-system/), [Towards Continuous Speech Recognition Using Surface Electromyography](../../reviews/towards-continuous-speech-recognition-using-surface-electromyography/)
+- Used in: [Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face](../../reviews/speech-recognition-for-vocalized-and-subvocal-modes-of-production-using-surface-emg-signals-from-the/), [Towards a Practical Silent Speech Recognition System](../../reviews/towards-a-practical-silent-speech-recognition-system/), [Towards Continuous Speech Recognition Using Surface Electromyography](../../reviews/towards-continuous-speech-recognition-using-surface-electromyography/)
 
 ## emg-text-unseen-sentence-test
 
