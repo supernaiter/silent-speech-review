@@ -1,15 +1,158 @@
 {
- "M01": {"choice": ["None; GRID read speech"], "field": "Speech corpora", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "standard", "note": "No user training action.", "sota": "–"},
- "M02": {"choice": ["Paired LPC or filterbank targets"], "field": "Paired audio", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "standard", "note": "Audio features of the same recordings are the regression targets.", "sota": "–"},
- "M03": {"choice": ["Per speaker; stopping on test R2"], "field": "Per-corpus training", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "not_reported", "note": "GMM size, seeds and the data that chose coefficient counts are not stated (Sections 3.2, 4.1, 4.2).", "sota": "–"},
- "M04": {"choice": ["Voiced speech, video at test"], "field": "Voiced articulation", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "standard", "note": "The speaker produced audible speech.", "sota": "–"},
- "M05": {"choice": ["Mouth 2D-DCT (36) or AAM (13)"], "field": "Mouth features", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "standard", "note": "Features of the group's audio-visual enhancement work.", "sota": "–"},
- "M06": {"choice": ["GMM or DNN regression to envelope"], "field": "Continuous mapping", "n": 13, "matched": 10, "matched_tier": "confirmed, classified design count (unique prior studies)", "verdict": "standard", "note": "Joint-density GMM in 3 and DNN in 1 of 13 prior studies; mouth video alone as input in none; one speaker.", "sota": "84.5% listener word accuracy, GRID speakers 3 and 4 [@lecornu2017generating]"},
- "M07": {"choice": ["No language model"], "field": "No language model", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "standard", "note": "Closed GRID grammar, no decoding aid.", "sota": "–"},
- "M08": {"choice": ["White-noise excitation; oracle reference"], "field": "F0 copied from test recording", "n": 13, "matched": 6, "matched_tier": "confirmed, classified design count (unique prior studies)", "verdict": "standard", "note": "Excitation not from the test utterance in 4 of 13; noise alone in none.", "sota": "Predicted F0, aperiodicity and voicing, ESTOI 0.448 [@michelsanti2020vocoder]"},
- "M09": {"choice": ["None"], "field": "None", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "not_applicable", "note": "Offline listening study.", "sota": "–"},
- "M10": {"choice": ["None"], "field": "None", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "not_applicable", "note": "Offline listening study.", "sota": "–"},
- "M11": {"choice": ["GRID speaker 4; 800/200 split"], "field": "Within-speaker splits", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "standard", "note": "Speaker chosen for clear articulation (Section 5).", "sota": "–"},
- "M12": {"choice": ["20 listeners; audio, video, both; no spread"], "field": "Listener test", "n": 13, "matched": 10, "matched_tier": "pattern match, mentions included (unique prior studies)", "verdict": "behind", "note": "Spread or a test on listener scores in 3 of 13 prior studies (read); silent-video listener condition in none.", "sota": "84.5% (SD 7.4), 32 listeners [@lecornu2017generating]"},
- "M13": {"choice": ["Offline; surveillance as motivation"], "field": "Laboratory recording", "n": null, "matched": null, "matched_tier": "slot-filled (no topic table)", "verdict": "not_applicable", "note": "Feasibility study with no device claim.", "sota": "–"}
+ "M01": {
+  "choice": [
+   "None; GRID read speech"
+  ],
+  "field": "Speech corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "standard",
+  "note": "No user training action.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Paired LPC or filterbank targets"
+  ],
+  "field": "Paired audio",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "standard",
+  "note": "Audio features of the same recordings are the regression targets.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Per speaker; stopping on test R2"
+  ],
+  "field": "Per-corpus training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "not_reported",
+  "note": "GMM size, seeds and the data that chose coefficient counts are not stated (Sections 3.2, 4.1, 4.2).",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech, video at test"
+  ],
+  "field": "Voiced articulation",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "standard",
+  "note": "The speaker produced audible speech.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth 2D-DCT (36) or AAM (13)"
+  ],
+  "field": "EMA or ultrasound with lip video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "standard",
+  "note": "Mouth video alone as input in 0 of 13 earlier synthesis studies (Appendix); one speaker, so standard.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "GMM or DNN regression to envelope"
+  ],
+  "field": "Continuous mapping",
+  "n": 13,
+  "matched": 10,
+  "matched_tier": "confirmed, classified design count (unique prior studies)",
+  "verdict": "standard",
+  "note": "Joint-density GMM in 3 and DNN in 1 of 13 prior studies; the GMM estimator is the group's enhancement estimator.",
+  "sota": "84.5% against 33.0% for this paper's regression, same test [@lecornu2017generating]"
+ },
+ "M07": {
+  "choice": [
+   "No language model"
+  ],
+  "field": "No language model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "standard",
+  "note": "Closed GRID grammar, no decoding aid.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "White-noise excitation; oracle reference"
+  ],
+  "field": "Tied: F0 copied / not from test",
+  "n": 13,
+  "matched": 5,
+  "matched_tier": "confirmed, classified design count (unique prior studies)",
+  "verdict": "standard",
+  "note": "Null pitch for consonant stimuli in 1 of 13 (Bocquelet 2014); Zahner 2014 carries F0 in units.",
+  "sota": "Predicted F0, aperiodicity and voicing, ESTOI 0.455 [@michelsanti2020vocoder]"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "not_applicable",
+  "note": "Offline listening study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "not_applicable",
+  "note": "Offline listening study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "GRID speaker 4; 800/200 split"
+  ],
+  "field": "Within-speaker splits",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "standard",
+  "note": "Speaker chosen for clear articulation (Section 5).",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "20 listeners; audio, video, both; no spread"
+  ],
+  "field": "No formal listener test",
+  "n": 13,
+  "matched": 8,
+  "matched_tier": "confirmed, classified design count (unique prior studies)",
+  "verdict": "behind",
+  "note": "Formal listener test in 5 of 13; spread or a test on listener scores in 4 of them; silent-video listener condition in none.",
+  "sota": "84.5% (SD 7.4), lip reading 52.3% [@lecornu2017generating]"
+ },
+ "M13": {
+  "choice": [
+   "Offline; surveillance as motivation"
+  ],
+  "field": "Laboratory recording",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no topic table)",
+  "verdict": "not_applicable",
+  "note": "Feasibility study with no device claim.",
+  "sota": "–"
+ }
 }
