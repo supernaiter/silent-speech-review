@@ -1,0 +1,52 @@
+{
+ "target": "arxiv-2506.02178",
+ "first_public": "2025-06",
+ "window": {
+  "prior_before": "2024-12",
+  "concurrent": [
+   "2024-12",
+   "2025-12"
+  ]
+ },
+ "population": "Shared population: audio-visual speech recognition decoders (lip-reading/VSR/AVSR population rule of the published LRS2 overlapped-speech review, AVSR subset), versions merged by title; surveys, editorials, perception studies, sign-language and voice-activity studies, visual-only recognisers, separation-only and synthesis studies removed; dataset papers kept when they train and test an audio-visual recogniser (for example MuAViC, CI-AVSR, MAVD); AV-ASR titles (AVFormer) added; CHiME-9 MCoRec and MISP 2021 AVSR system papers kept as decoders; dated by first public month against 2025-06: prior before 2024-12, [concurrent] 2024-12 to 2025-12; target excluded. 273 unique studies: prior 183, [concurrent] 33, date unresolved 8, [later] 49.",
+ "changed": [
+  "M02",
+  "M03",
+  "M12"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "voiced speech video (LRS2, VoxCeleb2, YouTube)",
+  "M04": "overt conversational speech of the visible target",
+  "M05": "face video plus one audio channel; 360-degree camera for AVCocktail",
+  "M06": "AV-HuBERT Large encoder plus joint CTC/attention decoder (Shi et al. 2022; Ma et al. 2021 lineage)",
+  "M07": "decoding settings not stated",
+  "M08": "word transcript",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "human segmentation and transcripts for AVCocktail; LRS2 references",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "avsr-silent-visible-speaker-supervision",
+   "inclusion_rule": "AVSR decoders of the shared population, classified by whether training includes a visible face that is not speaking: silent or inactive faces, active-speaker selection among several face tracks, distractor or multiple faces; hits read and decided (training with a non-speaking on-screen face / data curation only / mention only). Boundary: active-speaker detection used only to curate data or at inference is not counted; visual speech detection without recognition is outside the population and considered separately.",
+   "metric": "WER on overlapped or conversational test sets"
+  },
+  {
+   "slot": "M03",
+   "topic": "avsr-self-supervised-and-noise-augmented-training",
+   "reuse": "components/M03/avsr-self-supervised-and-noise-augmented-training.json",
+   "inclusion_rule": "Published rule kept; this review adds counts over the shared dated population for interfering-speech training, babble, utterance concatenation into dialogues, and ASR pseudo-labels; speech-interferer hits read and decided. Interfering speech includes \"speech\" noise and sidespeaker wording; a text scan adds hits whose method passage the reference-list cut removed. Boundary: AVSR decoders only, audio-only multi-talker ASR outside.",
+   "metric": "WER under interfering speech"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "Published rule kept; this review adds counts over the shared dated population for overlapped or competing speech, stated SNR, babble, recorded conversational test material (MISP, EasyCom, Ego4D, CHiME), test-time segmentation and run variability; recorded-conversation hits read and decided.",
+   "metric": "WER on recorded multi-talker test sets"
+  }
+ ]
+}
