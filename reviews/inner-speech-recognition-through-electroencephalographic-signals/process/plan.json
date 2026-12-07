@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2210.06472",
+ "slug": "inner-speech-recognition-through-electroencephalographic-signals",
+ "first_public": "2022-10",
+ "window": "prior before 2022-04; [concurrent] 2022-04 to 2023-04; [later] after 2023-04",
+ "setting": "scalp-EEG decoders of imagined, covert or inner speech into a closed set (words, syllables, vowels, phonological classes, commands), first public before 2022-04: 45 unique studies, one setting for M06 and M12",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Cued inner speech of the Thinking Out Loud and Imagined Speech datasets",
+  "M02": "Class labels from the cues",
+  "M03": "Per-subject training; XGBoost-importance and PCA feature selection whose fitting data are not stated (taken up under M12)",
+  "M04": "Cued inner speech, offline",
+  "M05": "128-channel and 6-channel scalp EEG of the two datasets; left-hemisphere and XGBoost-selected channel subsets as ablations",
+  "M07": "Closed sets of four and six words",
+  "M08": "One class label per trial",
+  "M09": "None (offline)",
+  "M10": "None (offline)",
+  "M11": "Cue identity from the datasets",
+  "M13": "Offline analysis of laboratory recordings"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "cnn-recurrent-hybrid-imagined-speech-eeg",
+   "reuse": "components/M06/cnn-recurrent-hybrid-imagined-speech-eeg.json",
+   "inclusion_rule": "Shared setting; design compared: recurrent layers (LSTM, GRU, bidirectional variants) in the study's decoder against CNN-only and hand-crafted features with a shallow classifier. Boundary: body-text counts at three or more mentions, reference lists removed, upper bounds; categories overlap; versions once.",
+   "metric": "four-class accuracy on Thinking Out Loud (chance 25%), six-class accuracy on the Imagined Speech dataset (chance 16.67%)"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-split-repetition-and-selection",
+   "reuse": "components/M12/imagined-speech-eeg-split-repetition-and-selection.json",
+   "inclusion_rule": "Shared setting; design compared: k-fold or leave-one-out cross-validation, nested selection, a stated chance level, a test of accuracy against chance (significance, binomial, permutation or confidence-interval wording within 100 characters of 'chance'), and held-out-subject terms. Boundary: body-text counts at one mention, upper bounds; categories overlap; versions once.",
+   "metric": "protocol"
+  }
+ ]
+}
