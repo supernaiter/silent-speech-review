@@ -1,0 +1,55 @@
+{
+ "target": "doi-10.1109-icassp43922.2022.9747300",
+ "first_public": "2022-04",
+ "window": "prior = first public before 2021-10; [concurrent] 2021-10 to 2022-10; [later] after 2022-10",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Cued overt reading of 100 Dutch utterances, as in the group's sEEG and ECoG synthesis studies.",
+  "M02": "Paired own-audio windows as the codebook, as in the group's 2019 ECoG unit selection.",
+  "M03": "Per-patient training with 150 features ranked by correlation with speech energy, as in the group's 2021 sEEG pipeline.",
+  "M04": "Overt speech.",
+  "M05": "Clinical sEEG, 107 to 127 contacts, as in the group's 2021 closed-loop study.",
+  "M07": "No lexicon or language model.",
+  "M08": "Concatenated recorded waveform units with Hamming re-weighting.",
+  "M09": "Simulated online on recorded data; no presentation to the participant.",
+  "M10": "No correction step.",
+  "M11": "Concurrently recorded utterance audio as reference.",
+  "M13": "Clinical epilepsy monitoring; laptop CPU timing."
+ },
+ "setting": "One population for all topics: human decoders that reconstruct speech acoustics from intracranial recordings (ECoG, sEEG or depth, intracortical) during produced, attempted, mimed or imagined speech, first public before 2021-10, versions merged, same-group papers included. The reused causal-synthesis and identification tables admit any non-acoustic or any neural signal; this review narrows them to intracranial decoders because both claims of the target (deeper structures, low latency for a speech neuroprosthesis) are made against intracranial work; other-signal closed loops are named in the text only as context.",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracranial-synthesis-decoder-architecture",
+   "reuse": "components/M06/intracranial-synthesis-decoder-architecture.json",
+   "inclusion_rule": "Population above, classified by the neural-to-acoustic mapping: unit selection versus regression or classification to an acoustic, formant or articulatory representation followed by waveform generation. Boundary: a study counts under the design it runs.",
+   "metric": "spectrogram correlation (PCC); higher is better"
+  },
+  {
+   "slot": "M06",
+   "topic": "causal-closed-loop-speech-synthesis",
+   "reuse": "components/M06/causal-closed-loop-speech-synthesis.json",
+   "inclusion_rule": "Population above, classified by how synthesis runs: closed loop with playback, offline with a causal analysis or simulated online run, or offline without either. Boundary: per-frame timing on recorded data is simulated online, not closed loop.",
+   "metric": "closed-loop operation and per-frame latency; listener WER where reported"
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-speech-reconstruction-identification-test",
+   "reuse": "components/M12/neural-speech-reconstruction-identification-test.json",
+   "inclusion_rule": "Population above, classified by whether intelligibility is assessed (listener test, identification among candidates, STOI). Boundary: correlation, task accuracy and gating do not count.",
+   "metric": "listener identification or STOI; higher is better"
+  },
+  {
+   "slot": "M12",
+   "topic": "intracranial-overt-speech-acoustic-contamination-control",
+   "reuse": "components/M12/intracranial-overt-speech-acoustic-contamination-control.json",
+   "inclusion_rule": "Population above with vocal output, classified by the control for acoustic contamination: audio-neural test or removal, non-vocalized test condition, or none. Boundary: assessment studies without a decoder are deciding priors, not counted.",
+   "metric": "presence of a control"
+  }
+ ]
+}
