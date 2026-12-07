@@ -38,6 +38,34 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Ledger pattern: intracranial signal term and speech term in the ledger text (618 unique studies, all years). Population: the 7 intracranial speech decoders first public before 2013-09 (setting above). Design of interest: the use-time action decoded (overt, attempted or covert production; isolated vowels or phonemes versus words) and the control conditions recorded with it (rest, overt condition on the same items). Boundary: attempted speech by paralysed participants counts as attempted, not covert; perception-only studies and mapping without a decoder are off-population; versions count once.
 - Used in: [Neural decoding of single vowels during covert articulation using electrocorticography](../../reviews/neural-decoding-of-single-vowels-during-covert-articulation-using-electrocorticography/)
 
+## intracranial-imagined-speech-online-word-decoding
+
+- Table: [`intracranial-imagined-speech-online-word-decoding.csv`](intracranial-imagined-speech-online-word-decoding.csv) (5595 slot-filled, 89 pattern match, usual design in 6, 6 read in full)
+- Inclusion rule: Setting (same for M04, M05, M12): human intracranial (surface ECoG, sEEG or depth, intracortical) decoders of imagined, covert, inner or internal speech. Term search of the study records: an intracranial signal term and an imagined-speech term (127 folders, 89 unique studies, all years). Every candidate has a decision: reviews, ethics papers, theses, scalp EEG, MEG and fNIRS, listening-only reconstruction, overt-only studies and analyses without a decoder excluded; attempted speech by paralysed users is not imagined speech; versions merged by title. Target first public 2022-11 (medRxiv preprint, participant 1); prior = first public before 2022-05; [concurrent] = 2022-05 to 2023-05; later after 2023-05; date-unresolved records none. Design compared: use-time operation and output (offline decoding of recorded trials; online closed-loop decoding; output as closed-set item identity, reconstruction or synthesis, or imagined-versus-rest control). Boundary: counterexamples from other signals are read as deciding priors but not counted.
+- Used in: [Representation of internal speech by single neurons in human supramarginal gyrus](../../reviews/representation-of-internal-speech-by-single-neurons-in-human-supramarginal-gyrus/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| doi-10.1088-1741-2560-8-4-046028 |  |  |
+| Imagined speech can be decoded from low- and cross-frequency features in perceptual space | 2021 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| doi-10.3389-fnhum.2014.00125 |  |  |
+| Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic | 2013 |  |
+| Neural decoding of single vowels during covert articulation using | 2014 |  |
+| Neural decoding of single vowels during covert articulation using elec | 2014 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG | 2022 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech | 2022 |  |
+
 ## intracranial-self-paced-speech-command-control
 
 - Table: [`intracranial-self-paced-speech-command-control.csv`](intracranial-self-paced-speech-command-control.csv) (5595 slot-filled, 223 pattern match, usual design in 7, 2 read in full)
