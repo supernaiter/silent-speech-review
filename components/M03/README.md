@@ -26,6 +26,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that synthesize speech from a non-acoustic signal (video, ultrasound, EMG, articulography, neural recordings) and pre-train the speech-generating part of the model (decoder, generator or speech autoencoder) on speech data without the non-acoustic signal, then transfer it into the signal-to-speech model. Boundary: an off-the-shelf pretrained vocoder used alone is counted separately (pretrained_vocoder_only), encoder-side self-supervised pre-training on the non-acoustic signal belongs to M03 self-supervised-pretraining, audio-visual paired pre-training (VoxCeleb2) is counted separately, knowledge distillation into a visual encoder belongs to M02 audio-knowledge-transfer-to-video; full-text design counts are pattern matches (upper bounds, mentions included); versions counted once.
 - Used in: [Large-scale unsupervised audio pre-training for video-to-speech synthesis](../../reviews/large-scale-unsupervised-audio-pre-training-for-video-to-speech-synthesis/), [VCVTS: Multi-Speaker Video-to-Speech Synthesis via Cross-Modal Knowledge Transfer from Voice Conversion](../../reviews/vcvts-multi-speaker-video-to-speech-synthesis-via-cross-modal-knowledge-transfer-from-voice-conversion/)
 
+## audio-only-speech-corpus-in-non-acoustic-recognizer-training
+
+- Table: [`audio-only-speech-corpus-in-non-acoustic-recognizer-training.csv`](audio-only-speech-corpus-in-non-acoustic-recognizer-training.csv) (1526 slot-filled, 23 pattern match, usual design in 1254, 2 read in full)
+- Inclusion rule: Text decoders of the setting population whose training set includes transcribed speech audio that has no recording of the non-acoustic signal (for example LibriSpeech, TED-LIUM, Common Voice), entering through a shared encoder or decoder, joint training, or pre-training of the recognizer. Boundary: corpora used only to train an external language model, an off-the-shelf ASR used only to pseudo-label recorded signal data, and generation of synthetic signal data from audio (counted separately) are excluded; versions of one study count once.
+- Used in: [A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition](../../reviews/a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition/)
+
 ## avsr-self-supervised-and-noise-augmented-training
 
 - Table: [`avsr-self-supervised-and-noise-augmented-training.csv`](avsr-self-supervised-and-noise-augmented-training.csv) (1526 slot-filled, 349 pattern match, usual design in 141, 4 read in full)

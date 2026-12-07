@@ -4809,6 +4809,41 @@
    "role": "target",
    "loc": "Sec. 2.5; Table 1",
    "quote": "GPT-2"
+  },
+  {
+   "pid": "arxiv-2306.08290",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "top-K neural rescoring using a pre-trained GPT2 model.",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2303.06341",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "bining the results from various systems by the Recognizer Output",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "role": "prior",
+   "loc": "Results; Table 1",
+   "quote": "We found that an improved language model could decrease word error rates from 23.8 to 17.4%",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "role": "prior",
+   "loc": "Abstract; Sec. 6",
+   "quote": "This idea was first introduced by Benster et al. [12] and quickly inspired other entries.",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "role": "sota",
+   "loc": "Sec. 3.5; Sec. 4.3",
+   "quote": "we apply generative error correction by producing 10 candidate sentences using 10 random seeds of the same encoder model",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
   }
  ],
  "known_item_recall": {
@@ -4857,7 +4892,145 @@
   "known_item_recall": 0.5
  },
  "used_by": [
+  "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition",
   "eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg",
   "from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach"
- ]
+ ],
+ "inclusion_rule_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": "Published rule, applied to the setting population and dated against 2024-03: the use-time language prior of non-acoustic text decoders, with the design of interest being a pretrained neural or large language model applied to several decoder hypotheses (beam list or outputs of several models) to rescore, select or rewrite the transcript. Boundary: language models used only to build training targets, decoders whose language model works inside the network, and related-work mentions are excluded; versions merged by title.",
+ "dated_counts_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "cutoffs": "first public relative to the target (2024-03, arXiv v1): prior before 2023-09, [concurrent] 2023-09 to 2024-09, [later] after 2024-09; month from the arXiv id, a bioRxiv DOI or the conference month, else the year (2023 and 2024 without a month: date unresolved); versions grouped by record key, by title and by ISCA paper stem; target excluded",
+  "population": "text decoders (task family sentence, word, phoneme or character recognition, or spelling) from a non-acoustic speech signal, any signal type; acoustic-only, dataset-only and review-only records excluded (326 folders)",
+  "population_unique": {
+   "unique": 2247,
+   "bins": {
+    "date_unresolved": 276,
+    "undated": 1,
+    "later": 630,
+    "prior": 1260,
+    "concurrent": 80
+   }
+  },
+  "tier": "pattern match (unique studies); design hits decided, language-model mentions unclassified",
+  "any_language_model_or_lexicon_named": {
+   "prior": 339,
+   "note": "mention count, unclassified"
+  },
+  "ngram_wfst_or_kaldi_named": {
+   "prior": 124,
+   "note": "mention count, unclassified"
+  },
+  "neural_or_large_lm_rescoring_of_one_decoder_hypotheses": {
+   "regex": "GPT, OPT, LLaMA, BERT, LLM or neural/Transformer/RNN language model within one sentence of rescoring, re-ranking, n-best, hypotheses or candidates",
+   "prior_hits": 2,
+   "prior_decisions": {
+    "arxiv-2110.07603": "include: GPT2 rescoring of one lip reader beam (2021-10)",
+    "arxiv-2306.08290": "include: GPT2 rescoring of top-K Cued Speech hypotheses (2023-06)"
+   },
+   "prior_added_by_date": {
+    "doi-10.1038-s41586-023-06377-x": "include: same group; n-gram decoding with OPT rescoring of one RNN decoder (bioRxiv 2023-01, Nature 2023-08; the design is stated by the target Sec. 4.5 and by arxiv-2412.17227 Sec. 5.2)"
+   },
+   "prior_included": 3,
+   "concurrent": {
+    "arxiv-2311.03611 | pmc-11086983-plugplay": "GPT2-XL rescoring of n-best (2023-11)",
+    "arxiv-2402.05457": "exclude by boundary: acoustic input (generative error correction of one ASR N-best list, 2024-02); listed under outside_population_prior",
+    "isca-ghosh24b-lipger": "LLM correction of ASR N-best conditioned on lip video (2024-09)",
+    "arxiv-2408.05362": "exclude: LLM generates text from fNIRS embeddings, no candidate list"
+   }
+  },
+  "combination_of_several_decoders_outputs": {
+   "regex": "ROVER, system combination, outputs of several/multiple/an ensemble of models, or ensemble with an LLM merge",
+   "prior_hits": 11,
+   "prior_decisions": {
+    "avsp-nakadai03-humanoidavsr": "exclude: ROVER named; results integrated at speaker-name level",
+    "isca-yoshida10-twolayer | isca-yoshida10_avsp": "exclude: ROVER named and not used",
+    "doi-10.1016-j.imavis.2016.03.003": "exclude: combination suggested, not used",
+    "isca-abdelaziz17-turboav": "include: ROVER over audio-only and video-only recognizers (2017-09)",
+    "pmc-6584359-acoustphon": "exclude: information measure over encoding models, no decoder combination",
+    "pmc-8845234-cereb": "exclude: author-name match",
+    "arxiv-2201.05845": "exclude: combination of acoustic recognizers",
+    "arxiv-2206.07327 | isca-hu23b-xdomainus": "exclude: citation only",
+    "arxiv-2303.06341": "include: ROVER over several AVSR systems (2023-03)",
+    "arxiv-2308.06533": "include: majority-vote ensemble of sEMG word classifiers (2023-08)",
+    "arxiv-2308.08488": "include: ROVER over audio-only and audio-visual systems (2023-08)"
+   },
+   "prior_included_without_llm": 4,
+   "prior_included_with_llm_merge": 0,
+   "concurrent_with_llm_merge": "Brain-to-Text Benchmark 24 entries (competition ended 2024-06), reported in the [later] arxiv-2412.17227",
+   "concurrent_rover": 6
+  },
+  "outside_setting": "LLM selection or correction over an ASR N-best list was in use for acoustic ASR before the target (arxiv-2307.04172, 2023-07; arxiv-2303.00456, 2023-03); no prior study in the population merges the outputs of several decoders with an LLM",
+  "outside_population_prior": {
+   "arxiv-2307.04172": "acoustic ASR (2023-07): ChatGPT corrects or selects a member of an ASR N-best list; named prior outside the population",
+   "arxiv-2303.00456": "acoustic ASR (2023-03, Interspeech 2023): N-best T5, a pretrained LM fine-tuned to correct from N-best lists",
+   "arxiv-2109.14420": "acoustic ASR (2021-09): FastCorrect 2, correction from multiple ASR candidates (not an LLM)",
+   "arxiv-2402.05457": "[concurrent] acoustic ASR (2024-02): generative error correction of one ASR N-best list; excluded by boundary (acoustic input)"
+  },
+  "verdict_basis": "LLM selection or correction over N-best lists precedes the target in acoustic ASR; the new element is candidates from ten differently seeded decoders, untested against ROVER or voting; verdict standard"
+ },
+ "usual_approach_at_target_time_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "design": "n-gram, WFST or Kaldi language model in beam search",
+  "n": 124,
+  "tier": "pattern match",
+  "population_unique": 1260,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2110.07603",
+   "arxiv-2306.08290"
+  ],
+  "note": "mention count over 1260 prior text decoders (339 name any language model or lexicon, unclassified); a neural or large language model rescoring one decoder hypotheses: 3 decided; several decoders combined without an LLM: 4 decided; several decoders merged by an LLM: 0 in the population; LLM N-best selection or correction in acoustic ASR before the target (arxiv-2307.04172, arxiv-2303.00456)"
+ },
+ "state_of_the_art_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "pid": "arxiv-2603.14002",
+  "year": 2026,
+  "timing": "later",
+  "metric": "Brain-to-Text 24 holdout WER, mean of 10 seeds, LLM merge of 10 seed candidates after n-gram beam search (LISA 8.9% on the competition partition)",
+  "value": 5.01,
+  "unit": "% WER",
+  "confirmed_in_text": true
+ },
+ "tally_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "slot_filled_unique": 119,
+  "string_match_unique": 382,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "n-gram, WFST or Kaldi language model in beam search",
+   "n": 124,
+   "tier": "pattern match",
+   "population_unique": 1260,
+   "pids": [
+    "doi-10.1038-s41586-023-06377-x",
+    "arxiv-2110.07603",
+    "arxiv-2306.08290"
+   ],
+   "note": "mention count over 1260 prior text decoders (339 name any language model or lexicon, unclassified); a neural or large language model rescoring one decoder hypotheses: 3 decided; several decoders combined without an LLM: 4 decided; several decoders merged by an LLM: 0 in the population; LLM N-best selection or correction in acoustic ASR before the target (arxiv-2307.04172, arxiv-2303.00456)"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2603.14002",
+   "year": 2026,
+   "timing": "later",
+   "metric": "Brain-to-Text 24 holdout WER, mean of 10 seeds, LLM merge of 10 seed candidates after n-gram beam search (LISA 8.9% on the competition partition)",
+   "value": 5.01,
+   "unit": "% WER",
+   "confirmed_in_text": true
+  },
+  "read": 8,
+  "read_prior": [
+   "arxiv-2110.07603",
+   "arxiv-2303.06341",
+   "arxiv-2306.08290",
+   "arxiv-2403.05583",
+   "arxiv-2412.17227",
+   "doi-10.1038-s41586-023-06377-x"
+  ],
+  "unread": 452,
+  "confirmed_unique": 0,
+  "known_item_recall": 0.5,
+  "read_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": [
+   "arxiv-2303.06341",
+   "arxiv-2306.08290",
+   "arxiv-2412.17227",
+   "arxiv-2603.14002",
+   "doi-10.1038-s41586-023-06377-x"
+  ]
+ }
 }

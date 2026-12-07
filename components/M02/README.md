@@ -173,6 +173,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: AVSR decoders of the shared population (256 unique studies: prior 86, [concurrent] 9, [later] 161), classified by full-text pattern (mention counts, reference lists removed) for training-only targets attached to the visual stream: facial action units, regression of landmarks or lip shape, any auxiliary or multi-task loss, word-level pre-training of the visual front end, and modality dropout or alternating training; prior and [concurrent] hits read for the design. Boundary: a hybrid CTC/attention objective on the output is not a visual-stream target; landmarks used only to crop the mouth do not count; the whole wiki and the 608-study lip-reading population are searched for action-unit targets as counterexamples; versions once; target excluded.
 - Used in: [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../../reviews/how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/)
 
+## contrastive-alignment-of-non-acoustic-and-audio-latents
+
+- Table: [`contrastive-alignment-of-non-acoustic-and-audio-latents.csv`](contrastive-alignment-of-non-acoustic-and-audio-latents.csv) (31 slot-filled, 55 pattern match, usual design in 1259, 3 read in full)
+- Inclusion rule: Text decoders of the setting population that, during training only, align the latent of the non-acoustic signal with a latent of simultaneously or parallel recorded speech audio (or of a speech model run on that audio) through a contrastive loss (InfoNCE, CLIP-style, triplet or supervised contrastive). Boundary: knowledge distillation or regression of audio features without a contrastive term, audio-visual fusion that needs audio at test, and related-work mentions are excluded; versions of one study count once.
+- Used in: [A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition](../../reviews/a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition/)
+
 ## imagined-speech-eeg-reconstruction-auxiliary-loss
 
 - Table: [`imagined-speech-eeg-reconstruction-auxiliary-loss.csv`](imagined-speech-eeg-reconstruction-auxiliary-loss.csv) (31 slot-filled, 167 pattern match, usual design in 27, 4 read in full)

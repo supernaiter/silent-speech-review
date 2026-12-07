@@ -15,25 +15,25 @@
   "choice": [
    "crossCon: frame-level EMG-audio contrast; supTcon; latent DTW"
   ],
-  "field": "No contrastive audio alignment, among 1,260 prior",
-  "n": 1260,
-  "matched": 1259,
+  "field": "Transcripts; audio contrast in 1 of 1,260 prior (pattern match)",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "Precedent in lip reading [@ma2021globallocal]; gain needs LibriSpeech (Sec. 5).",
-  "sota": "[@lee2026gets] (2026): 11.89% via synthesis; MONA 22.2% text"
+  "note": "Precedent in lip reading [@ma2021globallocal]; gain on validation only and absent without LibriSpeech (Sec. 5).",
+  "sota": "Target's MONA 22.2% (2024); prior 28.8% [@gaddy2022thesis]"
  },
  "M03": {
   "choice": [
    "LibriSpeech audio in training; LLM tuned on 100 validation utterances"
   ],
-  "field": "No audio-only corpus, among 1,260 prior",
-  "n": 1260,
-  "matched": 1255,
+  "field": "Signal data only; audio-only corpus in at least 6 of 1,260 prior (pattern match)",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "Audio-only corpora in 5 prior lip readers [@chung2017lrs].",
-  "sota": "[@lee2026gets] (2026): 8.93%, LLM tuned on LibriSpeech"
+  "note": "Audio-only corpora in prior lip readers [@chung2017lrs]; validation gain only.",
+  "sota": "Target's own system, 8.93% as re-reported [@lee2026gets] (2026)"
  },
  "M04": {
   "choice": [
@@ -75,13 +75,13 @@
   "choice": [
    "GPT-3.5/GPT-4 merges top-1 outputs of 10 models (LISA)"
   ],
-  "field": "n-gram beam search, among 1,260 prior",
-  "n": 1260,
-  "matched": 124,
+  "field": "n-gram or WFST LM named in 124 of 1,260 prior (mention count)",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (mention count, unique studies)",
-  "verdict": "ahead",
-  "note": "No prior LLM merge of several decoders (Appendix); adopted by the 3 top Brain-to-Text 24 entries.",
-  "sota": "[@feghhi2026lightbeam] (2026): 5.01% B2T 24; LISA 8.9%"
+  "verdict": "standard",
+  "note": "LLM N-best selection in acoustic ASR before it [@ma2023generative]; new: candidates from ten seeds, no ROVER baseline; two other top-3 Brain-to-Text 24 entries took it up.",
+  "sota": "[@feghhi2026lightbeam] (2026): 5.01% B2T 24, noncausal, Llama 3.1 8B; LISA 8.9%"
  },
  "M08": {
   "choice": [
@@ -135,13 +135,13 @@
   "choice": [
    "Open-vocabulary Gaddy test, one speaker; selection on validation"
   ],
-  "field": "Closed or unstated vocabulary, among 51 prior sEMG",
-  "n": 51,
-  "matched": 48,
+  "field": "Open vocabulary from the Gaddy benchmark; at least 3 of 51 prior sEMG (pattern match)",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "Selected LISA ensemble worst of three on test (Table 6).",
-  "sota": "[@feghhi2026lightbeam] (2026): 10 seeds, t-tests"
+  "note": "Selected LISA ensemble worst of three on test, as the authors report (Sec. 6, Table 6).",
+  "sota": "Protocol, intracortical: [@feghhi2026lightbeam] (2026), 10 seeds, t-tests"
  },
  "M13": {
   "choice": [

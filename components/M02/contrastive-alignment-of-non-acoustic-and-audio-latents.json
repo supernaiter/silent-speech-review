@@ -1,0 +1,921 @@
+{
+ "topic": "contrastive-alignment-of-non-acoustic-and-audio-latents",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(contrastive|InfoNCE|CLIP loss|triplet loss)[^|]{0,160}(audio|acoustic|speech|wav2vec|HuBERT|voice)|(audio|acoustic|wav2vec|HuBERT)[^|]{0,160}(contrastive|InfoNCE|CLIP loss|triplet loss)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Text decoders of the setting population that, during training only, align the latent of the non-acoustic signal with a latent of simultaneously or parallel recorded speech audio (or of a speech model run on that audio) through a contrastive loss (InfoNCE, CLIP-style, triplet or supervised contrastive). Boundary: knowledge distillation or regression of audio features without a contrastive term, audio-visual fusion that needs audio at test, and related-work mentions are excluded; versions of one study count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 31,
+  "slot_filled_unique": 31,
+  "string_match_folders": 65,
+  "string_match_unique": 55,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M02",
+  "design_slot_fill": 0.003,
+  "sparse": true,
+  "design_values": [
+   {
+    "design": "information_availability=training_only",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.30832"
+    ]
+   },
+   {
+    "design": "InformationUse.access_class=privileged_training",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.30832"
+    ]
+   },
+   {
+    "design": "target_relation=supervision_target",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.30832"
+    ]
+   },
+   {
+    "design": "InformationUse.use_stage=training",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.30832"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "\\bWER\\b|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "WER (%)",
+   "value": 0.65,
+   "unit": "percent",
+   "raw": "0.65",
+   "pid": "arxiv-2606.05763",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 0.71,
+   "unit": "percent",
+   "raw": "0.71",
+   "pid": "arxiv-2607.09001",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS3 WER / MuAViC BLEU",
+   "value": 0.74,
+   "unit": "percent",
+   "raw": "WER 0.74% LRS3; BLEU 28.1 Es / 26.3 Fr / 21.8 Pt (new records)",
+   "pid": "isca-a26-mtcavsr",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (fraction in table)",
+   "value": 0.81,
+   "unit": "percent",
+   "raw": "0.0081",
+   "pid": "arxiv-2608.26213",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "VSR WER HDTF",
+   "value": 5.78,
+   "unit": "percent",
+   "raw": "5.78",
+   "pid": "arxiv-2510.10069-synclipmae",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "holdout WER",
+   "value": 17.7,
+   "unit": "percent",
+   "raw": "MoDAl-Full holdout WER",
+   "pid": "arxiv-2605.00025-modal",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "43.19",
+   "value": 43.19,
+   "unit": "% WER",
+   "raw": "Chinese CN-CVS, lowest of class",
+   "pid": "pmc-10894270-fagan-lts",
+   "year": 2024,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2106.14016",
+   "key": "t:anattentionselfsupervisedcontrastivelearningbasedthreestagemodelforhandshapefeat",
+   "title": "An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2106.14016 | title=An Attention Self-supervised Contrastive Learning based Three-stage Model for Hand Shape Feature Representation in Cued Speech | Study.research_objective=3-stage hand-shape feature model: S1 noisy-label ResNet18, S2 self-supervised contrastive on"
+  },
+  {
+   "pid": "arxiv-2203.01265",
+   "key": "p:arxiv-2203.01265",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed slightly below supervised on FF++ LQ (96.7 vs 98.1); ResNet50 gain limited by frontend scale | system_boundary=video+audio -> 3Dconv/ResNet frontend + wav2vec2 -> transformer backend -> contrastive space; MLP head for detection | EvaluationProtocol.test_material_selection=public benchmarks; DFDC excludes extremely c"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "key": "t:liptospeechsynthesiswithvisualcontextattentionalgan",
+   "title": "Lip to Speech Synthesis with Visual Context Attentional GAN",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ers disambiguates homophene viseme-phoneme mappings that local features alone cannot resolve (ablation Table 1) | claim=contrastive synchronization learning between generated audio and input video keeps output in sync where baselines drift | technical_limits=homophene ambiguity fundamental; STOI onl"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "key": "t:decodingspeechperceptionfromnoninvasivebrainrecordings",
+   "title": "Decoding speech perception from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dual GLU convs, GELU+ReLU, skip connections, final convs; shared across participants | ProcessingStep.architecture=CLIP contrastive alignment between brain representation Z and speech representation Y; softmax over candidate segments; zero-shot segment identification | system_name=contrastive wav2vec-2"
+  },
+  {
+   "pid": "arxiv-2302.05907",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n Mobile Devices | venue=CHI 2023 (arXiv v3) | Study.research_objective=On-device customizable silent-speech interface: contrastive pre-trained lip encoder (LRW) + few-shot logistic head for arbitrary user commands; Voice2Lip voice-assisted registration; similarity KWS wake-up; incremental on-device learning. | task_family=command_selection | extra."
+  },
+  {
+   "pid": "arxiv-2303.17480",
+   "key": "p:arxiv-2303.17480",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "man-scored | Study.study_design=controlled_experiment | TrainingRun.training_objective=four-fold loss: L1, adversarial, contrastive, lip-reading; lip-reading expert frozen AV-Hubert-base, trained audio-visual self-supervised on pseudo labels | Study.research_objective=improve visual intelligibility (readable lip content"
+  },
+  {
+   "pid": "arxiv-2305.09212",
+   "key": "t:crossmodalglobalinteractionandlocalalignmentforaudiovisualspeechrecognition",
+   "title": "Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cal Alignment for Audio-Visual Speech Recognition | Study.research_objective=GILA: GI model (cross-attn+IR) + LA (WL/CL contrastive) on AV-HuBERT-style enc-dec w/o pretrain; LRS3 1.96 / LRS2 3.10 clean WER new supervised SOTA, w/ MUSAN noise+DA for noisy sets. | ta"
+  },
+  {
+   "pid": "arxiv-2305.14359",
+   "key": "t:zeroshotpersonalizedliptospeechsynthesiswithfaceimagebasedvoicecontrol",
+   "title": "Zero-Shot Personalized Lip-to-Speech Synthesis with Face Image Based Voice Control",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t+speaker disentangled VAE latents (FSE-conditioned) -> decoder + post-net -> mel -> vocoder; cross-modal learning: LCS contrastive FSE~speech emb + gender/cosine/CE losses | supervision_kind=paired_audio | TrainingRun.training_objective=joint: L1 rec (mel+linea"
+  },
+  {
+   "pid": "arxiv-2311.04766",
+   "key": "p:arxiv-2311.04766",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "aring WQX=WK_X, WQY=WK_Y; predicts audio feature sequence | ProcessingStep.architecture=L_DR = SmoothL1 on fused motion/audio reps (invertibility regularizer); L_CCRL kernel-weighted contrastive: RBF kernel w_t=K(|Mk-Mt|) defines positiveness, temperature 1-w_t weights repulsion, applied to (X,Y) and (Xhat,Yhat)"
+  },
+  {
+   "pid": "arxiv-2401.03468",
+   "key": "t:multichannelavwav2vec2aframeworkforlearningmultichannelmultimodalspeechrepresent",
+   "title": "Multichannel AV-wav2vec2: A Framework for Learning Multichannel Multi-Modal Speech Representation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ec2: A Framework for Learning Multichannel Multi-Modal Speech Representation | Study.research_objective=Multichannel AV-wav2vec2 SSL (intra+inter-channel contrastive Lc1+Lc2, masked AV fusion) on MISP2021-AVSR far/middle/near + WenetSpeech+900h unlabeled; CTC-ft AVSR/ASR/VSR beats MS-"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "key": "t:scalinglawinneuraldatanoninvasivespeechdecodingwith175hoursofeegdata",
+   "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=arXiv; Araya Inc., Tokyo | task_family=sentence_recognition | extra.Task.target=open-vocabulary speech decoding: CLIP contrastive alignment of 5s EEG segments (HTNet+Conformer encoder) with frozen audio embeddings (wav2vec2.0/Whisper/Encodec) -> zero-shot segment classification + diffusion-vocoder reconstruction; scaling question: accuracy"
+  },
+  {
+   "pid": "arxiv-2505.03186",
+   "key": "t:cogenavversatileaudiovisualrepresentationlearningviacontrastivegenerativesynchro",
+   "title": "CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2505.03186 | title=CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization | Study.research_objective=CoGenAV AV representation via contrastive-generative sync (AV-HuB"
+  },
+  {
+   "pid": "arxiv-2505.19652",
+   "key": "t:sacmseegaudiocontrastivematchingforchinesespeechdecoding",
+   "title": "SACM: SEEG-Audio Contrastive Matching for Chinese Speech Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2505.19652 | title=SACM: SEEG-Audio Contrastive Matching for Chinese Speech Decoding | venue=arXiv 2025; v1 | Study.research_objective=SACM: CLIP-guided sEEG-audio con"
+  },
+  {
+   "pid": "arxiv-2506.12817",
+   "key": "t:magnetoencephalographymegbasednoninvasivechinesespeechdecoding",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sk.target=first non-invasive MEG Chinese speech-BCI dataset + MASD: two EEGNet branches extract brain features aligned (contrastive) to text (fastText/BERT) and synthetic-speech (Mel/wav2vec2/HuBERT) embeddings; joint modality-assisted decoding constrains consistency of brain representation | production_labels=task_e"
+  },
+  {
+   "pid": "arxiv-2507-07526-dmf2mel",
+   "key": "t:dmf2meladynamicmultiscalefusionnetworkforeegdrivenmelspectrogramreconstruction",
+   "title": "DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "plus responses from 15 held-out subjects | representation_kind=Mel-spectrogram target reconstructed directly from EEG; contrastive latent EEG↔audio alignment via cosine-similarity symmetric loss | ProcessingStep.architecture=ESM subject-aware strength modulation → DC"
+  },
+  {
+   "pid": "arxiv-2507.00498-muteswap",
+   "key": "t:muteswapvisualinformedsilentvideoidentityconversion",
+   "title": "MuteSwap: Visual-informed Silent Video Identity Conversion",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "get images — disentangling facial identity from lip content is itself a challenge | ProcessingStep.architecture=AF-CLIP contrastive loss pulls face and audio embeddings of the same speaker together; EM-based log-likelihood estimator minimizes mutual-information upper bounds (i"
+  },
+  {
+   "pid": "arxiv-2510.10069",
+   "key": "p:arxiv-2510.10069",
+   "title": null,
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sformation_definition=shared token-level AV space: per-frame identity z_id, vocal-motion z_voc, ambient z_amb prompts + audio tokens A_t aligned via symmetric InfoNCE (multi-positive +-k neighbor + self-sim 0.9); cross-covariance decorrelation | ProcessingStep.architecture=Sapiens-0.3B"
+  },
+  {
+   "pid": "arxiv-2510.10069-synclipmae",
+   "key": "t:synclipmaecontrastivemaskedpretrainingforaudiovisualtalkingfacerepresentations",
+   "title": "SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations | authors=Zeyu Ling, Xiaodong Gu, Jiangnan Tang, Changqing Zou | venue=arXiv prepri"
+  },
+  {
+   "pid": "arxiv-2511.04691",
+   "key": "t:apennyforyourthoughtsdecodingspeechfrominexpensivebrainsignals",
+   "title": "A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rained transformer speech model used to represent audio and decode transcript outputs. | TrainingRun.training_objective=Contrastive CLIP loss: each EEG segment has one positive matching audio representation and N−1 negative non-matching segments; dot product + softmax, cross-entropy against positive index. | T"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "key": "t:acrossspeciesneuralfoundationmodelforendtoendspeechdecoding",
+   "title": "A cross-species neural foundation model for end-to-end speech decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper | Study.research_objective=BIT: cross-species neural foundation encoder (SSL pretrain human+monkey) + end-to-end audio-LLM sentence decoding with contrastive alignment; E2E WER 24.69->10.22 vs Feng2024; cascaded 6.35/4.06, +ensemble 5.10/1.76. | task_family=sentence_recognitio"
+  },
+  {
+   "pid": "arxiv-2512.04618",
+   "key": "p:arxiv-2512.04618",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=direct ECoG-to-acoustic speech regression via ViT encoder-decoder + contrastive learning; first epidural (WIMAGINE) speech decoding | task_family=speech_reconstruction | intended_use_cases=speech_res"
+  },
+  {
+   "pid": "arxiv-2512.15830",
+   "key": "t:fromminutestodaysscalingintracranialspeechdecodingwithsupervisedpretraining",
+   "title": "From Minutes to Days: Scaling Intracranial Speech Decoding with Supervised Pretraining",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "view_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=leverage week-long iEEG+audio recordings from epilepsy monitoring as contrastive pretraining (100x+) for intracranial speech decoding, measure scaling law and representation change | Study.unit_of_ana"
+  },
+  {
+   "pid": "arxiv-2605.00025-modal",
+   "key": "t:modalselfsupervisedneuralmodalitydiscoveryviadecorrelationforspeechneuroprosthes",
+   "title": "MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "esearch_objective=Self-supervised discovery of complementary neural modalities (incl. previously discarded area 44) via contrastive alignment + decorrelation to cut E2E speech-neuroprosthesis WER | Study.unit_of_analysis=Brain-to-Text Benchmark 24 test/holdout WER, participant T12; ablations ov"
+  },
+  {
+   "pid": "arxiv-2605.08075-i2lmeg",
+   "key": "t:imaginedspeechdecodingviaimaginedtolistenedmegmapping",
+   "title": "Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "objective=Decode imagined speech by mapping imagined MEG trials to their paired listened responses, then decoding via a contrastive word decoder trained only on listened data — zero-shot w.r.t. imagined speech | Study.unit_of_analysis=17 participants (trained musicians); 2 Bach melodies + 2 poems (A Visit from St. Nicholas); li"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sized multi-view mouth-video inputs | Representation.transformation_definition=Visual mouth video is encoded with an AV-HuBERT Large-initialized MVL encoder. Self-supervised training jointly optimizes MVC (alpha-weighted correlation plus MSE alignment), RDA contrastive alignment, and masked multimodal cluster prediction. The AV-HuBERT audio branch is disabled in AVSR inference. | techni"
+  },
+  {
+   "pid": "arxiv-2606.23712",
+   "key": "t:audiovisualcontrastivealignmentfordiffusionbasedvisualconditionedspeechenhanceme",
+   "title": "Audio-visual Contrastive Alignment for Diffusion-based Visual-conditioned Speech Enhancement",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2606.23712 | doi=10.48550/arxiv.2606.23712 | title=Audio-visual Contrastive Alignment for Diffusion-based Visual-conditioned Speech Enhancement | venue=arXiv; Université de Lorraine/CNRS/Inria/Lo"
+  },
+  {
+   "pid": "arxiv-2607.09001",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "timal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition | Study.research_objective=Align acoustic and visual representations with the LLM linguistic/token embedding space using OT before fusion; use OT couplings as soft pseudo-labels for contrastive alignment in LLM-based AVSR. | system_name=Whisper-medium + AV-HuBERT-large + LLaMA3.2-3B AVSR with OT semantic alignme"
+  },
+  {
+   "pid": "arxiv-2607.09001-otavsr",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ce_checked | Study.study_design=system_proposal | Study.research_objective=Bridge the modality gap before fusion: align acoustic and visual features to the LLM linguistic embedding space via OT coupling matrices + pseudo-label contrastive supervision | Study.unit_of_analysis=LRS3-TED WER at SNR -5/0/5dB + clean under clean/noisy training; fusion-method bas"
+  },
+  {
+   "pid": "arxiv-2607.25626",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "igms of ChineseEEG-2 | Representation.feature_dimensions=dual alignment: frozen BGE-M3 sentence embeddings (semantic) + wav2vec 2.0 audio chunks (acoustic, stop-grad) via symmetric InfoNCE; subject-specific adapters; CTC character vocabulary (~1000s of Chinese chars) | Dataset.content_inventory=ChineseEEG-2"
+  },
+  {
+   "pid": "arxiv-2607.25626-eegalign",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ry continuous-Chinese EEG-to-text: parameter-efficient EEGAlign jointly aligns EEG to frozen BGE-M3 text embeddings AND wav2vec 2.0 audio features via contrastive learning + CTC character decoding — neither single axis alone satisfies sentence-level discriminability + fine temporal"
+  },
+  {
+   "pid": "arxiv-2608-26213-agrs",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | authors=Kim, Yang, Chang (Hanyang University) | venue=arXiv 2608.26213 | Study.research_objective=Contras"
+  },
+  {
+   "pid": "arxiv-2608.01481-megmasc",
+   "key": "t:interpretablemegdecodingofperceivedspeechcorticalsourcesandthestimulusfeaturesth",
+   "title": "Interpretable MEG Decoding of Perceived Speech: Cortical Sources and the Stimulus Features That Drive Retrieval",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", contrasted with randomly ordered word lists whose activity lacks narrative structure | representation_kind=CLIP-style contrastive objective aligning MEG embeddings to wav2vec 2.0 audio embeddings of the heard segment; wav2vec target compressible to about 12 learned feature dimensions without accuracy loss, while strong temporal compression cau"
+  },
+  {
+   "pid": "arxiv-2608.14812",
+   "key": "t:separatefirstthenassociateatwostageapproachforrealworldaudiovisualspeechenhancem",
+   "title": "Separate First, Then Associate: A Two-Stage Approach for Real-World Audio-Visual Speech Enhancement",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "entation.transformation_definition=audio->TF-GridNet 2 candidates; AV-CLIP: frame-level cosine similarity between WavLM audio embeddings (50fps averaged 2x->25fps) and 3D-ResNet visual embeddings, learnable temperature τ, contrastive; pick argmax similarity | system_name=separation-then-association (TF-GridNet + frame-level AV-CLIP) | ProcessingStep.a"
+  },
+  {
+   "pid": "arxiv-2608.16360",
+   "key": "t:contrastivelearningwithvariationalregularizationformultisessioneegtospeechdecodi",
+   "title": "Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.16360 | paper_version=arXiv:2608.16360v1 [eess.AS], 17 Aug 2026 | title=Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding | authors=Tomoaki Mizuno, Toru Nakashika | venue=2026 APSIPA Annual Summit and Conference (APSIPA ASC) | sourc"
+  },
+  {
+   "pid": "arxiv-2608.20186-silentread",
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "title": "Decoding silent reading from non-invasive EEG",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d | Study.study_design=controlled_experiment | Study.research_objective=Measure how much lexical/semantic information a contrastive decoder extracts from EEG during silent reading as a scalable proxy for inner speech | Study.unit_of_analysis=~240,000 word presentations from one participant (393 runs, ~49h); top-10 retrieval gain vs pe"
+  },
+  {
+   "pid": "arxiv-2608.22420",
+   "key": "t:crosssubjectgeneralizationindecodingperceivedspeechfromnoninvasivebrainrecording",
+   "title": "Cross-Subject Generalization in Decoding Perceived Speech from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "al_block': 3, 'input_after_subject_layers': 'PESA + 1×1 convolution + subject-specific layer'} | technical_essence=CLIP contrastive objective aligns brain-encoder outputs with wav2vec representations from corresponding speech segments. | technical_essence=CorrCA estimates subject-consistent components from source-subject layer representations;"
+  },
+  {
+   "pid": "arxiv-2608.26213",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "stem_name=Llama-AVSR (Llama-3.1-8B) — reliability-scaled CD | extra.Configuration.configuration_scope={'conditioning': 'audio+video Expert contrasted with audio-only Amateur', 'decoding_method': 'reliability-gated contrastive decoding'} | system_name=Omni-AVSR (Llama-3.2-1B) — full audio-video Expert | SystemConfiguration.component_versions={'"
+  },
+  {
+   "pid": "arxiv-2608.26213-relacd",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.26213-relacd | title=Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | authors=YoungChae Kim, Da-Hee Yang, Joon-Hyuk Chang | venue=arXiv:2608.26213 | review_state=source_checke"
+  },
+  {
+   "pid": "arxiv-2609.30832",
+   "key": "t:subjectinvariantcrossmodaldecodingofperceivedspeechfrombrainrecordings",
+   "title": "Subject-Invariant Cross-Modal Decoding of Perceived Speech from Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ng different information-change rates across speech levels. | technical_essence=Aligns model outputs with corresponding wav2vec2 representations using CLIP loss; the paper reports Top-1/Top-10/Rankacc at evaluation but does not fully specify candidate-set construction. | technica"
+  },
+  {
+   "pid": "arxiv-2609.31997",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "T-2 contextual targets during decoder training. | TrainingRun.training_objective=Train only on listened trials with two contrastive InfoNCE objectives: frame-level alignment to frozen wav2vec 2.0 states and word-level alignment to frozen GPT-2 states; combine L=λe L_audio+(1−λe)L_LLM. | TrainingRun.optimization={'lambda_schedule': 'cosine anneal', 'lambda_start': 0.8, 'lambda_end': 0.2, 'e"
+  },
+  {
+   "pid": "arxiv-2609.31997-lmfmeg",
+   "key": "t:integratinglanguagemodelsintolistenedandimaginedspeechdecodingfrommeg",
+   "title": "Integrating Language Models into Listened and Imagined Speech Decoding from MEG",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ked | Study.study_design=system_proposal | Study.research_objective=Inject language-model information at training (dual InfoNCE alignment to wav2vec2.0 + GPT-2) and inference (neural-constrained beam search) for listened and imagined MEG speech decoding | Study.unit_of_analysis=LOSO top-1/top-5 word accuracy on paired listened-imagined MEG; alpha-sweep of neural"
+  },
+  {
+   "pid": "arxiv-2610.03558-ceph1",
+   "key": "t:cephalonautsoneadeepfmridatasetfordecodingnaturalisticspeechinthehumanbrain",
+   "title": "Cephalonauts One: A deep fMRI dataset for decoding naturalistic speech in the human brain",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "igned at 4-TR onsets with 2.5 s hemodynamic lag | ProcessingStep.architecture=Baseline decoders trained with CLIP-style contrastive loss (temperature 0.02) matching fMRI context to audio/text embedding of the heard segment; standardized candidate-pool retrieval evaluation | EvaluationProtocol.experimental"
+  },
+  {
+   "pid": "arxiv-2610.09223-pvsync",
+   "key": "t:pvsyncaunifiedlipsyncexpertfortimingandarticulation",
+   "title": "PVSync: A Unified Lip-Sync Expert for Timing and Articulation",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d across clips; window tokens mean-pooled then projected for scoring | ProcessingStep.architecture=Stage 1 window-level contrastive learning for synchronisation; Stage 2 phoneme-level contrastive term aligning same-viseme audio/video spans (visemes group phonemes by visible articulation) | EvaluationProtocol.experimental_design=Held-out in-the-w"
+  },
+  {
+   "pid": "cvf-zhang24-es3",
+   "key": "t:es3evolvingselfsupervisedlearningofrobustaudiovisualspeechrepresentations",
+   "title": "ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "units (EN) or tonal phone initials/finals (ZH) | ProcessingStep.architecture=Three-stage Siamese self-distillation: (1) audio-unique+shared via InfoNCE I(Ea;Ev) & audio targets; (2) video-unique bootstrapped on shared knowledge; (3) joint+synergistic maximization; online"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "key": "t:sensingtechnologiesforsilentspeechinterfaces",
+   "title": "Sensing technologies for silent speech interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "learned deep speech embeddings | Representation.transformation_definition=pre-processing standardization; increasingly contrastive alignment of neural signals to deep speech representations (EEG->speech embedding) | model_family=cnn, transformer | output_types=audio, text, device_action, other | EvaluationProtocol.experi"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae1ea2",
+   "key": "t:magnetoencephalographymegbasednoninvasivechinesespeechdecoding",
+   "title": "Magnetoencephalography (MEG) Based Non-Invasive Chinese Speech Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "D — multi-modality assisted decoding that aligns MEG features with text (fastText/BERT) and TTS-synthesized speech (Mel/wav2vec2/HuBERT) embeddings via InfoNCE to improve word decoding with limited data | Study.unit_of_analysis=720 reading trials per subject (48 balanced Mandari"
+  },
+  {
+   "pid": "doi-10.1109-access.2017.2761539",
+   "key": "t:3dconvolutionalneuralnetworksforcrossaudiovisualmatchingrecognition",
+   "title": "3D Convolutional Neural Networks for Cross Audio-Visual Matching Recognition",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Dawson | venue=IEEE Access 5 (2017) | doi=10.1109/ACCESS.2017.2761539 | Study.research_objective=coupled 3D-CNN mapping audio+visual streams to shared embedding for match/non-match verification w/ contrastive loss; MFEC (no-DCT) speech features; online pair selection | Study.study_design=controlled_experiment | production_labe"
+  },
+  {
+   "pid": "doi-10.1145-3544548.3581465",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lip encoder (contrastive pre-train) + linear classifier; Core ML on-device; visual keyword spotting | technical_essence=contrastive semi-supervised pre-training yields transferable visual speech representations | technical_essence=few-shot linear classifier trains in seconds for new user commands | Representation"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-266",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21437-interspeech.2026-266 | title=MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment | authors=Lusi A, Zhiyong Duan, Jiang Li, Feilong Bao | venue=Interspeech 2026 | review_state=source"
+  },
+  {
+   "pid": "isca-a26-mtcavsr",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment | authors=Lusi A, Zhiyong Duan, Jiang Li, Feilong Bao (Inner Mongolia University) | venue=Interspeec"
+  },
+  {
+   "pid": "isca-cordero22_interspeech",
+   "key": "t:neuralcorrelatesofacousticandsemanticcuesduringspeechsegmentationinfrench",
+   "title": "Neural correlates of acoustic and semantic cues during speech segmentation in French",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "in natural French spoken sentence processing; no clear acoustic markers under no-task listening | Claim.claim_scope=non-contrastive acoustic cues in /lami/ cause no confusion or comprehension loss when unattended | extra.Limitation.limitation=no-task design ma"
+  },
+  {
+   "pid": "isca-cvejic11_avtiming",
+   "key": "t:temporalrelationshipbetweenauditoryandvisualprosodiccues",
+   "title": "Temporal relationship between auditory and visual prosodic cues",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "to non-rigid articulatory components and rigid head-motion parameters | ProcessingStep.architecture={'stages': ['elicit contrastive sentences in dialog task', 'capture face motion+speech audio', 'decompose motion via PCA', 'measure temporal offsets of brow/head cues vs auditory prominence']} | EvaluationProtoco"
+  },
+  {
+   "pid": "isca-dohen05_avsp",
+   "key": "t:amultimeasurementapproachtotheidentificationoftheaudiovisualfacialcorrelatesofco",
+   "title": "A multi-measurement approach to the identification of the audiovisual facial correlates of contrastive focus in French",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A multi-measurement approach to the identification of the audiovisual facial correlates of contrastive focus in French | authors=Marion Dohen, Hélène Loevenbruck, Harold Hill | venue=Proc. AVSP 2005, British Columbia | Stu"
+  },
+  {
+   "pid": "isca-dohen07-whisperfocus",
+   "key": "t:auditoryvisualperceptionofacousticallydegradedprosodiccontrastivefocusinfrench",
+   "title": "Auditory-visual perception of acoustically degraded prosodic contrastive focus in French",
+   "year": 2007,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-dohen07-whisperfocus | title=Auditory-visual perception of acoustically degraded prosodic contrastive focus in French | authors=Marion Dohen, Hélène Lœvenbruck | venue=AVSP 2007 (ISCA) | review_state=source_checked | Stud"
+  },
+  {
+   "pid": "isca-eshky19_interspeech",
+   "key": "t:synchronisingaudioandultrasoundbylearningcrossmodalembeddings",
+   "title": "Synchronising audio and ultrasound by learning cross-modal embeddings",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "00ms windows of 5 raw UTI frames + 20 MFCC frames → two-stream CNN (3 conv + 2x64 FC each) → cross-modal embeddings via contrastive loss → Euclidean distance → audio-ultrasound offset estimate | task_encoding=natural_utterance | intended_use_cases=assistive_text_entry, other | modalit"
+  },
+  {
+   "pid": "isca-hassan26-scans",
+   "key": "t:scanssupervisedcontrastivetemporalalignmentofneuralresponsesandspeechstimuli",
+   "title": "SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Speech Stimuli",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Speech Stimuli | authors=K M Naimul Hassan, Donald S. Williamson (Ohio State University) | venue=Interspeech 2026, doi:10.2143"
+  },
+  {
+   "pid": "isca-hassan26_interspeech",
+   "key": "t:scanssupervisedcontrastivetemporalalignmentofneuralresponsesandspeechstimuli",
+   "title": "SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Speech Stimuli",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-hassan26_interspeech | title=SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Speech Stimuli | authors=K M Naimul Hassan, Donald S. Williamson | venue=Interspeech 2026 | review_state=source_checked | Stud"
+  },
+  {
+   "pid": "isca-ishikawa25-avmae",
+   "key": "t:languageguidedcontrastiveaudiovisualmaskedautoencoderwithautomaticallygenerateda",
+   "title": "Language-Guided Contrastive Audio-Visual Masked Autoencoder with Automatically Generated Audio",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Language-Guided Contrastive Audio-Visual Masked Autoencoder with Automatically Generated Audio | authors=Ishikawa, et-al | venue=Interspeech 2025 | Study.research_objective=language-guided contrastive AV masked aut"
+  },
+  {
+   "pid": "isca-kim21b_interspeech",
+   "key": "p:isca-kim21b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s to unseen noise types and low SNR via self-supervised AV correlation | system_boundary=input: log-mel + RGB frames -> audio encoder (speech+noise branches) & video encoder -> cosine AV attention map -> max-spatial score -> threshold eta -> speech-present/absent; trained by contrastive+dissimilar losses only | Dataset.collection_protocol=GRID 1000 sentences x 34 speakers (18M/16F) studio AV; CHiME4 four"
+  },
+  {
+   "pid": "isca-kim26h_interspeech",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-kim26h_interspeech | title=Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | authors=YoungChae Kim, Da-Hee Yang, Joon-Hyuk Chang | venue=Interspeech 2026 | review_state=source_checke"
+  },
+  {
+   "pid": "isca-rouditchenko21b_interspeech",
+   "key": "t:cascadedmultilingualaudiovisuallearningfromvideos",
+   "title": "Cascaded Multilingual Audio-Visual Learning from Videos",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "new); Places Audio Caption Ja/Hi | Dataset.collection_protocol=instructional cooking videos; spoken captions of images; contrastive aligned vs mismatched audio-video pairs | Dataset.counts_by_unit={'howto100m_videos': 1200000, 'youcook2_train': 9586, 'youcook2_val': 3350} | Data"
+  },
+  {
+   "pid": "isca-toussaint26_interspeech",
+   "key": "t:emergenceofphoneticrepresentationsinemgbasedsilentspeechinterfaces",
+   "title": "Emergence of Phonetic Representations in EMG-based Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "MG-SSI models trained for synthesis/recognition/phone-classification/SSL develop phonetic representations; test role of acoustic regression loss and why contrastive SSL pretraining fails | Study.unit_of_analysis=Gaddy&Klein corpus 18.6h single-speaker 8-el sEMG (12h voiced aligned +"
+  },
+  {
+   "pid": "pmc-10894270-fagan-lts",
+   "key": "t:integratedvisualtransformerandflashattentionforliptospeechgenerationgan",
+   "title": "Integrated visual transformer and flash attention for lip-to-speech generation GAN",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s with matched duration for audio-visual synchronization | ProcessingStep.architecture=FA-GAN pipeline: separate vision/audio coding, multimodal global-visual-encoder + flash-attention fusion, InfoNCE contrastive synchronization loss between audio features and local visual features, hierarchical iterative generator producing multi"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "key": "t:contrastiverepresentationlearningwithtransformersforrobustauditoryeegdecoding",
+   "title": "Contrastive representation learning with transformers for robust auditory EEG decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "FC->64ch, conv (64f k64, LN, GELU), 2 BiLSTM (64,4); 8-dim output | ProcessingStep.architecture=CLIP-style dual-encoder contrastive loss (generalization of match-mismatch); LCLIP over EEG/speech embeddings | system_name=contrastive transformer dual-encoder (CLIP-style) for auditory EEG decoding + ensemble of 15 t"
+  },
+  {
+   "pid": "tel-5219015-ecogthesis",
+   "key": "t:reconstructionofovertspeechfromelectrocorticographicecogdatausingdeepneuralnetwo",
+   "title": "Reconstruction of overt speech from Electrocorticographic (ECoG) data using deep neural networks",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "stemConfiguration.system_lifecycle=implemented_evaluated | TrainingRun.training_objective=direct continuous decoding of acoustic coefficients; CLIP contrastive training + neural augmentation; per-participant and transfer settings | InformationUse.access_class=normally_available"
+  }
+ ],
+ "usual_approach": {
+  "design": "no contrastive alignment with audio; training targets are the transcripts (and, in the Gaddy lineage, DTW-transferred audio targets or phoneme labels)",
+  "n": 1259,
+  "tier": "pattern match",
+  "population_unique": 1260,
+  "pids": [
+   "arxiv-2104.05418"
+  ],
+  "note": "1 of 1260 prior text decoders contrasts its signal latent with paired audio (Ma et al. 2021, video); 13 pattern hits, all decided; the remaining 1247 have no pattern hit and stay unclassified; none of the 51 prior sEMG decoders has a hit"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2104.05418",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 4",
+   "quote": "We design two cross-modal contrastive objectives that collaboratively capture information",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "a contrastive objective to predict the representations of the audio waveform learnt by wav2vec 2.0",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "isca-lee26r_interspeech",
+   "role": "sota",
+   "loc": "Sec. 5.1; Table 1",
+   "quote": "11.89% (evaluated via Whisper-medium)",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "MONA 9.1% 7.7% 8.9% 22.2%",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  }
+ ],
+ "dated_counts_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "cutoffs": "first public relative to the target (2024-03, arXiv v1): prior before 2023-09, [concurrent] 2023-09 to 2024-09, [later] after 2024-09; month from the arXiv id, a bioRxiv DOI or the conference month, else the year (2023 and 2024 without a month: date unresolved); versions grouped by record key, by title and by ISCA paper stem; target excluded",
+  "population": "text decoders (task family sentence, word, phoneme or character recognition, or spelling) from a non-acoustic speech signal, any signal type; acoustic-only, dataset-only and review-only records excluded (326 folders)",
+  "population_unique": {
+   "unique": 2247,
+   "bins": {
+    "date_unresolved": 276,
+    "undated": 1,
+    "later": 630,
+    "prior": 1260,
+    "concurrent": 80
+   }
+  },
+  "design_regex": "contrastive, InfoNCE, CLIP loss or triplet loss within one sentence of audio, acoustic, speech representations, wav2vec, HuBERT, voice or spectrogram (text search)",
+  "tier": "pattern match (unique studies), every prior hit decided",
+  "prior_hits": 13,
+  "prior_decisions": {
+   "arxiv-2104.05418": "include: two cross-modal audio-video contrastive objectives pretrain the video encoder; lip reading on LRW and LRS2 from video alone (2021-04)",
+   "arxiv-2106.09171 | isca-ma21c-lira": "exclude: regression to audio features; contrastive coding named in related work",
+   "isca-rouditchenko21b-multiling": "exclude: audio-video retrieval embedding, no speech text decoding",
+   "arxiv-2211.11275": "exclude: masked prediction; contrastive term named for wav2vec 2.0 only",
+   "arxiv-2212.02782": "exclude: self-distillation; contrastive work named in related work",
+   "arxiv-2201.02184": "exclude: masked cluster prediction; names Chung et al. (2020), a contrastive audio-visual synchronisation loss for word lip reading (named by citation, prior)",
+   "arxiv-2202.07428": "exclude: audio-visual fusion with audio at test; contrastive target is a quantised fused representation",
+   "arxiv-2203.07996": "exclude: contrastive coding named in related work",
+   "arxiv-2204.01725": "exclude: contrastive term separates memory slots; audio is reconstructed, not contrasted",
+   "arxiv-2205.10839": "exclude: survey",
+   "arxiv-2303.17200": "exclude: contrastive learning named in related work",
+   "arxiv-2305.04542": "exclude: contrastive term separates memory slots",
+   "arxiv-2305.09212": "exclude by boundary: frame-level audio-visual contrastive alignment inside an AVSR model that needs audio at test (closest design outside the boundary)"
+  },
+  "prior_included": 1,
+  "prior_named_by_citation": {
+   "Chung et al. 2020 (named in arxiv-2201.02184)": "contrastive audio-visual synchronisation loss for word lip reading"
+  },
+  "outside_population": {
+   "arxiv-2208.12266-natmi": "perceived-speech M/EEG segment identification trained with a CLIP-style loss toward wav2vec 2.0 features of the heard audio (2022-08)"
+  },
+  "concurrent_hits": 5,
+  "date_unresolved_hits": 8,
+  "later_hits": 37,
+  "emg_prior_hits": 0,
+  "date_unresolved_decisions": {
+   "aaai-29882-lips-occlusion-avsr": "exclude: contrastive loss in lip restoration inside an AVSR model with audio at test",
+   "acl-2024-emnlp-main-821-vhasr": "exclude: image-audio contrastive loss in an audio recognizer with vision hotwords (audio at test)",
+   "cvf-zhang24-es3 | cvf24-zhang_es3": "exclude: contrastive learning named in related work",
+   "doi-10.1145-3544548.3581465": "exclude: contrastive lip-reading work with audio named in related work",
+   "doi-10.1371-journal.pone.0304150 | pmc-11132507-facescan": "exclude: perception study, contrastive focus of speech prosody",
+   "doi-10.3390-s23042053 | pmc-9963439-avsrnoisy": "exclude: contrastive term separates memory slots",
+   "isca-kim24g-avcap": "exclude: audio-visual captioning, contrastive work named",
+   "pmc-9963439-lipnoise": "exclude: contrastive term separates memory slots"
+  },
+  "date_unresolved_included": 0,
+  "emg_broad_term_check": {
+   "regex": "contrastive, InfoNCE, triplet loss or CLIP anywhere in the full text (reference list removed)",
+   "scope": "all 51 prior sEMG text decoders",
+   "hits": 2,
+   "decisions": {
+    "dtic-ada410037": "exclude: the word \"clipped\" (recording)",
+    "isca-diener20_interspeech": "exclude: the word \"clipped\" (power levels)"
+   },
+   "with_design": 0
+  }
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2403.05583",
+  "year": 2024,
+  "timing": "target",
+  "metric": "Gaddy silent-EMG test WER of the target's MONA without the LLM step (Table 3); prior best 28.8% (Gaddy 2022 thesis); the [later] GETS 11.89% scores Whisper transcripts of synthesized speech, a different metric",
+  "value": 22.2,
+  "unit": "% WER"
+ },
+ "used_by": [
+  "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+ ],
+ "tally": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 55,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "no contrastive alignment with audio; training targets are the transcripts (and, in the Gaddy lineage, DTW-transferred audio targets or phoneme labels)",
+   "n": 1259,
+   "tier": "pattern match",
+   "population_unique": 1260
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2403.05583",
+   "year": 2024,
+   "timing": "target",
+   "metric": "Gaddy silent-EMG test WER of the target's MONA without the LLM step (Table 3); prior best 28.8% (Gaddy 2022 thesis); the [later] GETS 11.89% scores Whisper transcripts of synthesized speech, a different metric",
+   "value": 22.2,
+   "unit": "% WER"
+  },
+  "read": 3,
+  "read_prior": [
+   "arxiv-2104.05418",
+   "arxiv-2208.12266-natmi"
+  ],
+  "unread": 65,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ }
+}

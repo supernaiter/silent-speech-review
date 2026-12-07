@@ -1,0 +1,563 @@
+{
+ "topic": "audio-only-speech-corpus-in-non-acoustic-recognizer-training",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(audio[- ]only (data|corpus|corpora|speech)|unpaired audio|LibriSpeech|Libri-?Light|TED-?LIUM|GigaSpeech|Common ?Voice)[^|]{0,140}(train|pre-?train|joint)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Text decoders of the setting population whose training set includes transcribed speech audio that has no recording of the non-acoustic signal (for example LibriSpeech, TED-LIUM, Common Voice), entering through a shared encoder or decoder, joint training, or pre-training of the recognizer. Boundary: corpora used only to train an external language model, an off-the-shelf ASR used only to pseudo-label recorded signal data, and generation of synthetic signal data from audio (counted separately) are excluded; versions of one study count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 24,
+  "string_match_unique": 23,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.10836",
+     "arxiv-2102.06657",
+     "isca-qu19_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.10836",
+     "arxiv-2102.06657"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization={'optimizer': 'adamw'",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2608.10836",
+     "arxiv-2506.16969"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=80 epochs, 8x p40, ~4200s/epoch; adam b1 .9 b2 .98 eps 1e-9 dropout .1",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2004.09347"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=whispered recognition under zero/limited whisper resources",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2005.01972"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=transformer lm",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2102.06657"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=10 epochs",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2102.06657"
+    ]
+   },
+   {
+    "design": "TrainingRun.optimization=transcript-only",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2102.06657"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=h2t lora ft on hyporadise pairs; uadf itself training-free",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.05457"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=not specified",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.05457"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "\\bWER\\b|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "WER% (Table 2)",
+   "value": 0.12,
+   "unit": "percent",
+   "raw": "0.12",
+   "pid": "arxiv-2506.16969",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "GRID CER 0.843% / WER 2.525% (LibriSpeech-pretrain); 1.532/4.215 scratch",
+   "value": 0.843,
+   "unit": "%",
+   "raw": "CER 0.843% / WER 2.525% with LibriSpeech pretrain (1.532/4.215 scratch); prior visual SOTA LCANet 1.3/2.9",
+   "pid": "isca-qu19_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS3v0.0 AV WER",
+   "value": 1.2,
+   "unit": "percent",
+   "raw": "LRS3v0.0 AV WER (speaker overlap)",
+   "pid": "arxiv-2102.06657",
+   "year": 2021,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 1.51,
+   "unit": "percent",
+   "raw": "Table 3 LibriSpeech-clean WER 1.51%.",
+   "pid": "arxiv-2608.10836",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "impl Conformer Libri WER",
+   "value": 1.8,
+   "unit": "percent",
+   "raw": "1.8",
+   "pid": "arxiv-2402.05457",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Whisper v2 Gaddy audio WER",
+   "value": 2.3,
+   "unit": "percent",
+   "raw": "2.3",
+   "pid": "arxiv-2403.05583",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best reported WER (1200w)",
+   "value": 7.0,
+   "unit": "percent",
+   "raw": "7.0%",
+   "pid": "doi-10.1088-1741-2552-abc742",
+   "year": 2020,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER",
+   "value": 26.61,
+   "unit": "percent",
+   "raw": "26.61%",
+   "pid": "arxiv-2604.16441",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "intelligibility WER",
+   "value": 30.22,
+   "unit": "percent",
+   "raw": "WER LRS3-TED (AUTO-AVSR), speaker-emb row",
+   "pid": "arxiv-2602.11477",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1911.11502",
+   "key": "t:hearinglipsimprovinglipreadingbydistillingspeechrecognizers",
+   "title": "Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "intended_use_cases=speech_restoration | extra.Production.scope_note=extra audio corpora for teachers (aishell for CMLR, LibriSpeech for LRS2); low-resource = first length-bucket 27262 sents <=11 chars (~20%); LRS2 CNN pretrained on MV-LRS; Teacher2 cross-dim, Teacher3 8x time reduction. | Cohort.demographics=CMLR Mandarin + LRS2 English corpora"
+  },
+  {
+   "pid": "arxiv-2004.09347",
+   "key": "t:endtoendwhispertonaturalspeechconversionusingmodifiedtransformernetwork",
+   "title": "End-to-End Whisper to Natural Speech Conversion using Modified Transformer Network",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "CHAINS speakers | Acquisition.sensor_geometry={'electrodes': 'mic', 'coordinate_system': 'other'} | dataset_description=LibriSpeech 960h ASR pretrain | dataset_description=SWPC-066 100h speech + 100h whisper augmentation | dataset_description=wTIMIT whisper conversion/"
+  },
+  {
+   "pid": "arxiv-2005.01972",
+   "key": "t:endtoendwhisperedspeechrecognitionwithfrequencyweightedapproachesandpseudowhispe",
+   "title": "End-to-end Whispered Speech Recognition with Frequency-weighted Approaches and Pseudo Whisper Pre-training",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "whispered+normal; original partition had train/test utterance overlap -> re-partitioned 400/25/25 | dataset_description=LibriSpeech 460h/960h normal speech for joint training + pre-training | representation_kind=frequency-weighted SpecAugment masks low-freq bands (UNI/LIN/GEO distributions); freq-divided"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "key": "t:endtoendaudiovisualspeechrecognitionwithconformers",
+   "title": "End-to-End Audio-Visual Speech Recognition with Conformers",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "m log-Mel filter-bank + SpecAugment | InformationResource.resource_provenance=computed from waveform | information_kind=LibriSpeech 960h transcripts + LRS2/LRS3 pretrain+train transcripts (16.2M words) | InformationResource.resource_provenance=external public corpora | LRS2 V WER after all abla"
+  },
+  {
+   "pid": "arxiv-2111.01457",
+   "key": "t:synthesizingspeechfromintracranialdepthelectrodesusinganencoderdecoderframework",
+   "title": "Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion; read-aloud at own pace -> 10-20min recordings; silence share 47.7/47.3/40.8% | Dataset.collection_protocol=Mozilla Common Voice Dutch sentences; fixed train-val-test split per patient; data on OSF osf.io/7wf6n | Representation.transformation_definition=sEEG windows 400ms (hop"
+  },
+  {
+   "pid": "arxiv-2207.04213",
+   "key": "t:dualpathattentionisallyouneedforaudiovisualspeechextraction",
+   "title": "Dual-path Attention is All You Need for Audio-Visual Speech Extraction",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ch | Dataset.collection_protocol=LRS3 subset 33,000 utts (8s each) -> 27000 train/3000 val/3000 test (60h/6.67h/6.67h); LibriSpeech+LibriMix interference, 1-4 interfering speakers, mixture SI-SNR ~ Uniform(mu-5,mu+5) mu=0/-3.4/-5.4/-6.7 for 1/2/3/4 interferers; GRID pretrain (1000 3-s utts/speaker, 10 epochs) | modalities=optical_camera, microphone | Acquisition.sensor_geometry=16 kHz audio,"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "key": "t:asingleselfsupervisedmodelformanyspeechmodalitiesenableszeroshotmodalitytransfer",
+   "title": "A Single Self-Supervised Model for Many Speech Modalities Enables Zero-Shot Modality Transfer (u-HuBERT)",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ction_labels=ordinary_voiced_speech | Dataset.collection_protocol=pretrain pool: LRS3 433h AV + VoxCeleb2-En 1326h AV + TED-LIUM3 452h audio-only; online MUSAN noise @0dB p.25; finetune LRS3 433h trainval+pretrain, 1200-utt val; verification VC1 352h/1251 speakers; robustness grid MUSAN {-10..10}dB x 20 configs | modalities=optical"
+  },
+  {
+   "pid": "arxiv-2211.11275",
+   "key": "t:vatlmvisualaudiotextpretrainingwithunifiedmaskedpredictionforspeechrepresentatio",
+   "title": "VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representation Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g | Study.research_objective=VATLM: unified masked-prediction pre-training over visual+audio+text (433h AV LRS3 + 3846h unpaired audio + 452h paired AT + 600M text); ft AVSR/VSR on LRS3+LRS2 (26.2 VSR best w/ self-training), noisy MUSAN eval, phoneme2unit targets. | task_family=sentence_recognition | extra.Task.scope=LRS3 ft30h/433h AVSR"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "key": "t:largescaleunsupervisedaudiopretrainingforvideotospeechsynthesis",
+   "title": "Large-scale unsupervised audio pre-training for video-to-speech synthesis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ucted from silent video, end-to-end | Dataset.collection_protocol=>3,500 h combined audio corpora (VoxCeleb, VoxCeleb2, LibriSpeech subsets, Spoken Wikipedia) for unsupervised A2A pre-training; GRID/TCD-TIMIT/LRW/LRS3 for V2A evaluation | Claim.claim_scope=Video-to-speech need not be limited by scarce paired"
+  },
+  {
+   "pid": "arxiv-2402.05457",
+   "key": "t:itsnevertoolatefusingacousticinformationintolargelanguagemodelsforautomaticspeec",
+   "title": "It's Never Too Late: Fusing Acoustic Information into Large Language Models for Automatic Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "description=Hyporadise 316k+ hypothesis-transcription pairs (>=5 hyps/utt, whisper-large-v2 beam) | dataset_description=LibriSpeech CTC pretrain for early-fusion tokenizers + Conformer ASR example | representation_kind=W2v/HuBERT acoustic tokens Xtok (4x stacked 1"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "key": "t:acrossmodalapproachtosilentspeechwithllmenhancedrecognition",
+   "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "split as Gaddy (2022); War of the Worlds + Sherlock Holmes content drives LibriSpeech exclusion. | dataset_description=LibriSpeech clean+other (train), clean (val/test); chapters of WoW + Sherlock Holmes removed to avoid label leakage. | dataset_description=Brain-to-Te"
+  },
+  {
+   "pid": "arxiv-2409.00481",
+   "key": "t:dcimavsrefficientaudiovisualspeechrecognitionviadualconformerinteractionmodule",
+   "title": "DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ",256,360], visual [256,360]; 4 heads kernel15 vocab256; DCIM adapters on all 5 layers | technical_essence=GPT-small LM (LibriSpeech pretrain, LRS FT) decode | extra.Configuration.configuration_scope=vs AVSR SOTA (53M@818h); AVEC graft; DCIM structure ablation;"
+  },
+  {
+   "pid": "arxiv-2506.16969",
+   "key": "t:statespacemodelsinefficientwhisperedandmultidialectspeechrecognition",
+   "title": "State-Space Models in Efficient Whispered and Multi-dialect Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "0} | TrainingRun.initialization={'initialization': 'trained from scratch', 'additional_normal_speech_data': '1000 hours LibriSpeech mixed with multi-dialect/multi-style training data'} | EvaluationProtocol.experimental_design={'reported_condition': 'Table 1 pre-trained Whisper baseline WER%',"
+  },
+  {
+   "pid": "arxiv-2602.11477",
+   "key": "t:sldl2shierarchicalsubspacelatentdiffusionforhighfidelityliptospeechsynthesis",
+   "title": "SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t | Representation.feature_dimensions=hierarchical subspace decomposition of X-Codec-hubert continuous latents (16 kHz, LibriSpeech-pretrained); AV-HuBERT visual features; 256-d GE2E speaker embedding condition | ProcessingStep.architecture=visual front-end: A"
+  },
+  {
+   "pid": "arxiv-2603.05270",
+   "key": "t:visualinformedspeechenhancementusingattentionbasedbeamforming",
+   "title": "Visual-Informed Speech Enhancement Using Attention-Based Beamforming",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "use_cases=noisy_environment, speech_restoration | language=en (TED-LIUM, LibriSpeech interferers) | Cohort.demographics=TED-LIUM3: 800 train/test speakers + 50 held-out; simulated arrays, static + moving speakers | modalities=microphone, optical_camera | Acqui"
+  },
+  {
+   "pid": "arxiv-2604.16441",
+   "key": "t:iphonemebraintotextcommunicationforalsusingconformerxldecoding",
+   "title": "iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eser–Ney with recursive backoff', 'reported_training_sequences': 3100000, 'detailed_component_counts': {'CMU': 600000, 'LibriSpeech': 2000000, 'T15_train': 7000}, 'reported_vocab_size': 42, 'reported_perplexity': 8.3, 'reported_size': '1.7 MB'} | SystemConfiguration.compon"
+  },
+  {
+   "pid": "arxiv-2608.10836",
+   "key": "t:whisperawarellmselfsuperviseduncertaintylearningforrobustwhisperedspeechrecognit",
+   "title": "Whisper-Aware LLM: Self-Supervised Uncertainty Learning for Robust Whispered Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "in corpus; used in Stage 1 corpus, train split in fine-tuning set, test set for general ASR eval. | dataset_description=LibriSpeech [12]; train split in fine-tuning set; LibriSpeech-clean test set for general ASR eval. | dataset_description=wTIMIT [13/15] English"
+  },
+  {
+   "pid": "cvf-seo23-avformer",
+   "key": "t:avformerinjectingvisionintofrozenspeechmodelsforzeroshotavasr",
+   "title": "AVFormer: Injecting Vision into Frozen Speech Models for Zero-Shot AV-ASR",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "graphics=Benchmarks: How2/VisSpeech (YouTube instructional), Ego4D (74 locations, 9 countries, 3670h egocentric video), LibriSpeech audiobooks; weakly-labelled HowTo100M train | intended_use_cases=noisy_environment | production_labels=ordinary_voiced_speech | modalities=optical_camera, micropho"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abc742",
+   "key": "t:brain2charadeeparchitecturefordecodingtextfrombrainrecordings",
+   "title": "Brain2Char: a deep architecture for decoding text from brain recordings",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n multiband spatiotemporal encoder + BiLSTM layers + 3-layer dilated CNN text decoder + CTC with 4-gram LM beam search (LibriSpeech LM); AKT/MFCC/session regularizers at training only | TrainingRun.training_objective=jointly optimize CTC character loss + auxiliary MSE losses on MFCC acoustics,"
+  },
+  {
+   "pid": "doi-10.1101-2024.12.16.628596",
+   "key": "t:naturalspeechresynthesisfromdirectcorticalrecordingsusingapretrainedencoderdecod",
+   "title": "Natural speech re-synthesis from direct cortical recordings using a pre-trained encoder-decoder framework",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e=two-stage neural-to-speech: lightweight biLSTM adaptor aligns z-scored high-gamma ECoG to Wav2Vec2.0 latent features; LibriSpeech-pretrained HiFi-GAN re-synthesizes waveform | vocabulary_regime=open_vocabulary | content_novelty=new_sentences_seen_words | val"
+  },
+  {
+   "pid": "doi-10.18653-v1-2022.acl-long.308",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nn, transformer | technical_essence=unimodal SSL: MoCo v2/ImageNet → LRW word classification for visual FE; wav2vec 2.0 LibriSpeech→LibriLight for audio FE; AO and VO models trained first, then fusion+decoders only (precomputed backends); char-level 40 outputs | technical_essence=joint CTC/attentio"
+  },
+  {
+   "pid": "in24-interleaved-av",
+   "key": "t:interleavedaudioaudiovisualtransferlearningforavasrinlowresourcedlanguages",
+   "title": "Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ity transfer) protocol | EvaluationProtocol.experimental_design=Ablation over AV-minibatch probability; German dev+test CommonVoice/MuAViC, French test at 10h; noisy benchmark = MUSAN babble at 0dB; baselines retrained + cited [18] + recent [37] | EvaluationRun.execution_artifacts=German MuAViC test — noisy 0dB babble: 53.9% vs prior"
+  },
+  {
+   "pid": "isca-li24i_interspeech",
+   "key": "t:interleavedaudioaudiovisualtransferlearningforavasrinlowresourcedlanguages",
+   "title": "Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "erring an English pretrained AV encoder to a low-resource target language | Study.unit_of_analysis=WER on German/French CommonVoice (audio) and MuAViC (AV) under 10h AV training | task_encoding=natural_utterance | task_family=sentence_recognition | target_population=general_population | Cohort"
+  },
+  {
+   "pid": "isca-qu19_interspeech",
+   "key": "t:lipsoundneuralmelspectrogramreconstructionforlipreading",
+   "title": "LipSound: Neural Mel-spectrogram Reconstruction for Lip Reading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "+ conv postnet, trainable on unannotated video) → lip-reading backend (2 conv2d + 5 BiGRU + FC + CTC) → text; optional LibriSpeech-960h audio-model pretrain fine-tuned 15ep | task_family=sentence_recognition | task_encoding=natural_utterance | intended_use_cases=noisy_environ"
+  }
+ ],
+ "usual_approach": {
+  "design": "training data limited to recordings that contain the non-acoustic signal (paired or transcribed); no audio-only corpus",
+  "n": 1254,
+  "tier": "pattern match",
+  "population_unique": 1260,
+  "pids": [
+   "arxiv-1611.05358",
+   "arxiv-2207.07036",
+   "arxiv-2211.11275",
+   "arxiv-2308.09311",
+   "isca-kalantari15-xdb",
+   "arxiv-2203.07996"
+  ],
+  "note": "at least 6 of 1260 prior text decoders add an audio-only speech corpus (all visual or audio-visual, 2015 to 2023); 11 pattern hits decided plus one found outside the pattern; the remaining studies have no pattern hit and stay unclassified"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-1611.05358",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "In addition to the audio-visual dataset, we prepare an auxiliary audio-only training dataset.",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "isca-lee26r_interspeech",
+   "role": "sota",
+   "loc": "Sec. 3",
+   "quote": "obtains a WER of 8.93% on silent EMG recognition.",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "pre-trained on Libri-Light",
+   "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  }
+ ],
+ "dated_counts_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
+  "cutoffs": "first public relative to the target (2024-03, arXiv v1): prior before 2023-09, [concurrent] 2023-09 to 2024-09, [later] after 2024-09; month from the arXiv id, a bioRxiv DOI or the conference month, else the year (2023 and 2024 without a month: date unresolved); versions grouped by record key, by title and by ISCA paper stem; target excluded",
+  "population": "text decoders (task family sentence, word, phoneme or character recognition, or spelling) from a non-acoustic speech signal, any signal type; acoustic-only, dataset-only and review-only records excluded (326 folders)",
+  "population_unique": {
+   "unique": 2247,
+   "bins": {
+    "date_unresolved": 276,
+    "undated": 1,
+    "later": 630,
+    "prior": 1260,
+    "concurrent": 80
+   }
+  },
+  "design_regex": "audio-only, unpaired audio or a named speech corpus (LibriSpeech, Libri-Light, TED-LIUM, Common Voice, GigaSpeech, VoxPopuli, Switchboard, WSJ) within one sentence of train, pretrain, jointly or shared (text search)",
+  "tier": "pattern match (unique studies), every prior hit decided",
+  "prior_hits": 11,
+  "prior_decisions": {
+   "isca-hong04_koreanvowel": "exclude: audio-only recognizer is a baseline, not training data for the lip model",
+   "doi-10.1109-tasl.2008.2011515": "exclude: corpus sizes compared, no audio-only training",
+   "isca-kalantari15-xdb | isca-kalantari15_interspeech": "include: audio stream models of an audio-visual phone recognizer trained on external audio-only databases (2015-09)",
+   "isca-thangthai15b_avsp": "exclude: audio-only recognizer as baseline",
+   "arxiv-1611.05358": "include: auxiliary audio-only training set added to the audio-visual data of a sentence lip reader (2016-11)",
+   "isca-su18b-crossdomain | isca-su18b_interspeech": "exclude: visual features generated from audio-only data (synthetic signal, counted separately)",
+   "arxiv-2211.11275": "include: unpaired GigaSpeech audio in the pretraining of a model evaluated on visual speech recognition (2022-11)",
+   "arxiv-2201.05845": "exclude: acoustic recognizers trained on LibriSpeech for dysarthric audio",
+   "arxiv-2207.07036": "include: audio-only data in the pretraining of a single model applied to visual speech (2022-07)",
+   "arxiv-2209.01768": "exclude: LibriSpeech transcripts train the external language model only",
+   "arxiv-2308.09311 | cvf-kim23-lowresource-lipread": "include: decoder trained on audio-text pairs of Multilingual LibriSpeech, then joined to the visual encoder (2023-08)",
+   "arxiv-2203.07996 | doi-10.18653-v1-2022.acl-long.308": "include (found outside the pattern): audio front-end is wav2vec 2.0 pretrained on Libri-Light, an audio-only corpus, in an audio-visual recognizer (2022-03)"
+  },
+  "prior_included": 6,
+  "prior_included_signals": "all 6 visual or audio-visual speech; 0 of 51 prior sEMG decoders; the pattern misses some pretraining wording, so 6 is a lower bound",
+  "concurrent_included": [
+   "arxiv-2309.17395 (audio-only pretraining before audio-visual training)"
+  ],
+  "date_unresolved": [
+   "cvf-seo23-avformer: include (frozen ASR pretrained on LibriLight and LibriSpeech, audio at test)"
+  ],
+  "later_hits": 4
+ },
+ "state_of_the_art": {
+  "pid": "isca-lee26r_interspeech",
+  "year": 2026,
+  "timing": "later",
+  "metric": "Gaddy silent-EMG WER of MONA LISA with the LLM fine-tuned on LibriSpeech, as reported by GETS; the target reports 9.2% test for its first ensemble fine-tuned on 270 LibriSpeech validation examples (Appendix A.3)",
+  "value": 8.93,
+  "unit": "% WER"
+ },
+ "used_by": [
+  "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+ ],
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 23,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "training data limited to recordings that contain the non-acoustic signal (paired or transcribed); no audio-only corpus",
+   "n": 1254,
+   "tier": "pattern match",
+   "population_unique": 1260,
+   "pids": [
+    "arxiv-1611.05358",
+    "arxiv-2207.07036",
+    "arxiv-2211.11275",
+    "arxiv-2308.09311",
+    "isca-kalantari15-xdb",
+    "arxiv-2203.07996"
+   ],
+   "note": "at least 6 of 1260 prior text decoders add an audio-only speech corpus (all visual or audio-visual, 2015 to 2023); 11 pattern hits decided plus one found outside the pattern; the remaining studies have no pattern hit and stay unclassified"
+  },
+  "state_of_the_art": {
+   "pid": "isca-lee26r_interspeech",
+   "year": 2026,
+   "timing": "later",
+   "metric": "Gaddy silent-EMG WER of MONA LISA with the LLM fine-tuned on LibriSpeech, as reported by GETS; the target reports 9.2% test for its first ensemble fine-tuned on 270 LibriSpeech validation examples (Appendix A.3)",
+   "value": 8.93,
+   "unit": "% WER"
+  },
+  "read": 2,
+  "read_prior": [
+   "arxiv-1611.05358"
+  ],
+  "unread": 24,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Book sentences read aloud and mouthed silently (Gaddy & Klein corpus)"
+     ],
+     "field": "Parallel vocalized and silent recordings",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "crossCon: frame-level EMG-audio contrast; supTcon; latent DTW"
+     ],
+     "field": "Transcripts; audio contrast in 1 of 1,260 prior (pattern match)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Precedent in lip reading [@ma2021globallocal]; gain on validation only and absent without LibriSpeech (Sec. 5)."
+    },
+    "M03": {
+     "choice": [
+      "LibriSpeech audio in training; LLM tuned on 100 validation utterances"
+     ],
+     "field": "Signal data only; audio-only corpus in at least 6 of 1,260 prior (pattern match)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio-only corpora in prior lip readers [@chung2017lrs]; validation gain only."
+    },
+    "M04": {
+     "choice": [
+      "Silent articulation, offline"
+     ],
+     "field": "Offline decoding",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Face and neck sEMG of the Gaddy corpus"
+     ],
+     "field": "Multi-channel facial sEMG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Channel count not restated (Sec. 4)."
+    },
+    "M06": {
+     "choice": [
+      "ResNet encoders, Transformer, CTC, 4-gram beam 5000"
+     ],
+     "field": "CTC with n-gram beam search",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gaddy (2022) lineage."
+    },
+    "M07": {
+     "choice": [
+      "GPT-3.5/GPT-4 merges top-1 outputs of 10 models (LISA)"
+     ],
+     "field": "n-gram or WFST LM named in 124 of 1,260 prior (mention count)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LLM N-best selection in acoustic ASR before it [@ma2023generative]; new: candidates from ten seeds, no ROVER baseline; two other top-3 Brain-to-Text 24 entries took it up."
+    },
+    "M08": {
+     "choice": [
+      "Characters via CTC"
+     ],
+     "field": "Characters or words",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Offline study",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Offline study",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M11": {
+     "choice": [
+      "Gaddy (2022) split; two corpus books removed from LibriSpeech"
+     ],
+     "field": "Corpus test split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Book removal blocks label leakage (Sec. 4)."
+    },
+    "M12": {
+     "choice": [
+      "Open-vocabulary Gaddy test, one speaker; selection on validation"
+     ],
+     "field": "Open vocabulary from the Gaddy benchmark; at least 3 of 51 prior sEMG (pattern match)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Selected LISA ensemble worst of three on test, as the authors report (Sec. 6, Table 6)."
+    },
+    "M13": {
+     "choice": [
+      "10-model ensemble and hosted LLM at use time"
+     ],
+     "field": "Offline benchmark",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Authors name 10x compute and API drift (Discussion)."
+    }
+   }
+  }
+ ]
+}
