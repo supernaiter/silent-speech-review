@@ -14,6 +14,46 @@ Topics searched for this component across the whole field, and the confirmed pap
 | M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces |  | Sec. 5 |
 | Multimodal Speech Recognition with Ultrasonic Sensors |  | Sec. 5.1 |
 
+## articulated-speech-noninvasive-muscle-artifact-control
+
+- Table: [`articulated-speech-noninvasive-muscle-artifact-control.csv`](articulated-speech-noninvasive-muscle-artifact-control.csv) (6960 slot-filled, 407 pattern match, usual design in 11, 4 read in full)
+- Inclusion rule: Decoders of speech content or speech activity from scalp EEG or MEG recorded while the participant articulates (overt, read-aloud or mouthed speech), where the articulated condition is decoded, first public before 2024-01; design compared: the control for muscle contamination (none stated; artifact removal only; decoding window before articulation; an EMG-only decoder; decoding from the muscle reference alone as a contamination test). Boundary: imagined-only, attempted-without-articulation and perception-only decoders, intracranial recordings, reviews, datasets without a decoder and analyses without a decoder are excluded; versions of one study count once.
+- Used in: [Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data](../../reviews/scaling-law-in-neural-data-non-invasive-speech-decoding-with-175-hours-of-eeg-data/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Continuous Speech Recognition using EEG and Video | 2019-12 |  |
+| The "Sound of Silence" in EEG -- Cognitive voice activity detection | 2020-10 |  |
+| Correlation based Multi-phasal models for improved imagined speech EEG recognition | 2020-11 |  |
+| DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder | 2021-07 |  |
+| DAL: Feature Learning from Overt Speech to Decode Imagined Speech-based EEG Signals with Convolutional Autoencoder | 2021-07 |  |
+| EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech | 2021-12 |  |
+| Towards Neural Decoding of Imagined Speech based on Spoken Speech | 2022-12 |  |
+| NeuroTalk: Towards Voice Reconstruction from EEG during Imagined Speech | 2023-01 |  |
+| Towards Voice Reconstruction from EEG during Imagined Speech | 2023-01 |  |
+| Towards Ultrasound Tongue Image prediction from EEG during speech production | 2023-06 |  |
+| Neural representations of the content and production of human vocalization | 2023 |  |
+| Neural representations of the content and production of human vocalization | 2022 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| doi-10.1109-tbme.2021.3132861 | 2022 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Magnetoencephalography Signals | 2020 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| Temporal dynamics of the speech readiness potential, and its use in a neural decoder of speech-related movements | 2015 |  |
+| Towards Ultrasound Tongue Image prediction from EEG during speech production | 2023 |  |
+| Towards Ultrasound Tongue Image Prediction from EEG during Speech Production | 2023 |  |
+| Towards a Speaker Independent Speech-BCI Using Speaker Adaptation | 2019 |  |
+| Neural Speech Decoding for Amyotrophic Lateral Sclerosis | 2020 |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography | 2023 |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography | 2023 |  |
+| Neural representations of the content and production of human vocalization | 2023 |  |
+| Semantic categorization of naming responses based on pre-articulatory EEG | 2023 |  |
+| Determining the Optimal Number of MEG Trials: A Machine Learning and | 2019 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
+| The Time Course of Language Production as Revealed by Pattern Classification | 2020 |  |
+
 ## articulatory-inversion-evaluation
 
 - Table: [`articulatory-inversion-evaluation.csv`](articulatory-inversion-evaluation.csv) (6960 slot-filled, 83 pattern match, usual design in 75, 9 read in full)
