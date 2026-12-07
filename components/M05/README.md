@@ -161,6 +161,34 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Papers that decode speech units (phonemes, words, sentences, sound) from intracortical microelectrode recordings in humans. Included: attempted, imagined or overt speech; any array count. Excluded: intracortical decoding of hand/arm movement or handwriting only; ECoG/sEEG.
 - Used in: [A high-performance speech neuroprosthesis](../../reviews/a-high-performance-speech-neuroprosthesis/), [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../../reviews/an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/)
 
+## intracranial-imagined-speech-sensor-and-site
+
+- Table: [`intracranial-imagined-speech-sensor-and-site.csv`](intracranial-imagined-speech-sensor-and-site.csv) (7329 slot-filled, 89 pattern match, usual design in 6, 6 read in full)
+- Inclusion rule: Setting (same for M04, M05, M12): human intracranial (surface ECoG, sEEG or depth, intracortical) decoders of imagined, covert, inner or internal speech. Term search of the study records: an intracranial signal term and an imagined-speech term (127 folders, 89 unique studies, all years). Every candidate has a decision: reviews, ethics papers, theses, scalp EEG, MEG and fNIRS, listening-only reconstruction, overt-only studies and analyses without a decoder excluded; attempted speech by paralysed users is not imagined speech; versions merged by title. Target first public 2022-11 (medRxiv preprint, participant 1); prior = first public before 2022-05; [concurrent] = 2022-05 to 2023-05; later after 2023-05; date-unresolved records none. Design compared: sensor type and site read by the decoder (surface ECoG grid, sEEG or depth electrodes, penetrating microelectrodes with single units; site of the penetrating array). Boundary: ECoG grids over perisylvian cortex that include SMG contacts are counted as surface ECoG, not as an SMG array.
+- Used in: [Representation of internal speech by single neurons in human supramarginal gyrus](../../reviews/representation-of-internal-speech-by-single-neurons-in-human-supramarginal-gyrus/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| doi-10.1088-1741-2560-8-4-046028 |  |  |
+| Imagined speech can be decoded from low- and cross-frequency features in perceptual space | 2021 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| doi-10.3389-fnhum.2014.00125 |  |  |
+| Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic | 2013 |  |
+| Neural decoding of single vowels during covert articulation using | 2014 |  |
+| Neural decoding of single vowels during covert articulation using elec | 2014 |  |
+| Decoding spectrotemporal features of overt and covert speech from the human cortex | 2014 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG features | 2022 |  |
+| Imagined speech can be decoded from low- and cross-frequency intracranial EEG | 2022 |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech | 2022 |  |
+
 ## intracranial-speech-electrode-scale
 
 - Table: [`intracranial-speech-electrode-scale.csv`](intracranial-speech-electrode-scale.csv) (7329 slot-filled, 618 pattern match, usual design in 2, 4 read in full)
