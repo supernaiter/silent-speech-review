@@ -1,0 +1,56 @@
+{
+ "target": "arxiv-2406.12233",
+ "target_pids": [
+  "arxiv-2406.12233",
+  "in24-syncvsr",
+  "isca-ahn24-syncvsr",
+  "isca-ahn24_interspeech"
+ ],
+ "first_public": "2024-06",
+ "window": "prior before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12",
+ "changed": [
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "public voiced-speech corpora (LRW, CAS-VSR-W1K, LRS2, LRS3, VoxCeleb2)",
+  "M03": "single-stage supervised training in the Auto-AVSR recipe",
+  "M04": "voiced speech video at test",
+  "M05": "MediaPipe mouth ROI",
+  "M06": "ResNet-18 front end with Transformer or Conformer back end; pointcloud input as in Another Point of View",
+  "M07": "external LM rows as in Auto-AVSR",
+  "M08": "word class or transcript",
+  "M09": "offline benchmark",
+  "M10": "offline benchmark",
+  "M11": "dataset transcripts; automatic VoxCeleb2 transcripts",
+  "M13": "no compute figures"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "audio-knowledge-transfer-to-video",
+   "reuse": "components/M02/audio-knowledge-transfer-to-video.json",
+   "inclusion_rule": "Include lip-reading and video-to-speech studies that take only lip or face video at test and use paired audio or a speech model during training to enrich the visual model, by knowledge distillation, regression of audio features, or a learned memory of audio representations recalled from video. Boundary: exclude audio-visual models that need audio at test and talking-head generation; text-search design counts are pattern matches (upper bounds, mentions included); count versions of one study once. For this review: dated against 2024-06 and widened to self-supervised audio-visual pre-training whose targets come from audio; designs classified as distillation, continuous audio-feature or latent prediction, audio memory recall, and discrete audio-unit prediction (masked or every frame).",
+   "pattern": "(?s)^(?=.*(lip ?reading|lipreading|visual speech recognition|VSR|lip-to-speech|video-to-speech|speech reconstruction from silent video|silent video))(?=.*(memory network|key-value memory|memory slots?|memory bank|audio memory|visual-audio memory|associative|knowledge distillation|distil|audio knowledge|cross-modal (knowledge|transfer|distillation)|teacher))",
+   "metric": "LRW top-1 and LRS3 VSR WER, with word-boundary, data, LM and model-size conditions",
+   "better": "higher (LRW) / lower (WER)"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs3-visual-only-wer",
+   "reuse": "components/M12/lrs3-visual-only-wer.json",
+   "inclusion_rule": "Include studies that report word error rate of visual-only (lip-reading) recognition on the LRS3 test set, any training regime. Boundary: exclude audio-only and audio-visual WER rows, LRS2/LRW/GRID-only results, and numbers quoted from other papers without new training; count versions of one study once. For this review: prior LRS3 lip-reading systems before 2023-12, classified by whether a spread over training runs is reported; comparisons judged at matched hours, labeller, LM and parameter count.",
+   "pattern": "LRS3",
+   "metric": "LRS3 VSR WER",
+   "better": "lower"
+  }
+ ],
+ "prep_topics_not_used": {
+  "M02-asr-transcribed-unlabelled-video-training": "replaced by the audio-transfer table, whose population holds the deciding priors",
+  "M06-lip-landmark-geometric-stream": "landmark result discussed as an evaluation claim",
+  "M12-visual-speech-benchmark-comparability": "replaced by the published LRS3 table",
+  "M13-visual-speech-inference-cost-and-deployment": "no cost figures to compare"
+ }
+}
