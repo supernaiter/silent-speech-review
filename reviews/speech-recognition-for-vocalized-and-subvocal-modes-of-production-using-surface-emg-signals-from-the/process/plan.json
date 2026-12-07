@@ -1,0 +1,60 @@
+{
+ "target": "isca-meltzner08-subvocal",
+ "aliases": [
+  "isca-meltzner08_semg",
+  "isca-meltzner08_semgsubvoc",
+  "isca-meltzner08_interspeech"
+ ],
+ "first_public": "2008-09",
+ "window": "prior = first public before 2008-03; [concurrent] = 2008-03 to 2009-03; [later] = after 2009-03",
+ "setting": "Speech recognizers from surface EMG of speech production (isolated words, phones or sentences), the task and signal of the target. Usual approach and behind counts use this sEMG population; the mode comparison is also checked against the published unvoiced-speech table across signals. Same-group papers count as separate prior designs; versions of one study are merged.",
+ "changed": [
+  "M04",
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Mode-dependent training: separate models per speaking mode, as in single-mode sEMG recognizers.",
+  "M02": "Prompted word labels; no training-only signal.",
+  "M03": "Speaker-dependent HMM training with Baum-Welch re-estimation.",
+  "M07": "No language model; closed set of 65 word models.",
+  "M08": "One word label per token.",
+  "M09": "Offline study; no confirmation step.",
+  "M10": "Offline study; no correction step.",
+  "M11": "Prompted word list with a countdown cue.",
+  "M13": "Wet bar sensors placed with templates in the laboratory; offline."
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "unvoiced-speech-recognition",
+   "reuse": "components/M04/unvoiced-speech-recognition.json",
+   "inclusion_rule": "Surface-EMG speech recognizers first public before 2008-03, classified by the production modes recorded and tested in the same speakers: vocalized only, a silent mode only (mouthed, mimed, non-audible or sub-auditory), mental rehearsal, or vocalized and silent in the same speakers. Boundary: imagined-speech EEG, acoustic whisper and murmur recognizers and reviews are outside the sEMG population; versions of one study count once.",
+   "metric": "word accuracy, mouthed isolated words"
+  },
+  {
+   "slot": "M05",
+   "topic": "facial-emg-channel-layout",
+   "reuse": "components/M05/facial-emg-channel-layout.json",
+   "inclusion_rule": "Surface-EMG speech recognizers first public before 2008-03, classified by the number of EMG channels on the face and neck and by whether the channel count or placement is compared against recognition accuracy. Boundary: channel counts known only from another paper's description count as resolved when that description states the number; versions once.",
+   "metric": "word accuracy by channel count or subset"
+  },
+  {
+   "slot": "M06",
+   "topic": "articulatory-signal-speech-recognizer",
+   "reuse": "components/M06/articulatory-signal-speech-recognizer.json",
+   "inclusion_rule": "Surface-EMG speech recognizers first public before 2008-03, classified by recognizer family (per-word HMM, phone HMM, neural network, other) and by front-end features. Boundary: as the published table; versions once.",
+   "metric": "word accuracy on the same mouthed corpus"
+  },
+  {
+   "slot": "M12",
+   "topic": "emg-decoder-speaker-and-session-count",
+   "reuse": "components/M12/emg-decoder-speaker-and-session-count.json",
+   "inclusion_rule": "Surface-EMG speech recognizers first public before 2008-03, classified by number of speakers tested and by whether a recording session is held out from training. Boundary: as the published table; versions once.",
+   "metric": "word accuracy, held-out session versus mixed sessions"
+  }
+ ]
+}
