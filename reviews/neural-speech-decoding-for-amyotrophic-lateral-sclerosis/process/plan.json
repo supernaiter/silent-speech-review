@@ -1,0 +1,54 @@
+{
+ "target": "isca-dash20_interspeech",
+ "first_public": "2020-10 (Interspeech 2020, ISCA archive 2020-10-25)",
+ "window": "prior: first public before 2020-04-25; [concurrent]: 2020-04-25 to 2021-04-25; [later]: after",
+ "setting": "decoders of imagined, covert, inner, intended or attempted speech (or an imagination or preparation stage) from human electrophysiological recordings (scalp EEG, MEG, ECoG, depth, intracortical), first public before 2020-04-25; one setting for M12 and M13",
+ "changed": [
+  "M13"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Cued reading, 1-s imagination or preparation, then overt articulation (same group's MEG phrase paradigm)",
+  "M02": "Five AAC phrase class labels",
+  "M03": "Subject-dependent training; hyperparameters by Bayesian optimization",
+  "M04": "1-s imagined or prepared phrase followed by overt speech",
+  "M05": "196 of 204 gradiometers, Elekta TRIUX, two sites",
+  "M06": "Band power in seven bands, PCA to 10 components, seven shallow classifiers (same group's lineage)",
+  "M07": "None (closed set)",
+  "M08": "Phrase class",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Cue-timed segments; 25% of trials rejected by visual inspection"
+ },
+ "topics": [
+  {
+   "slot": "M13",
+   "topic": "neural-speech-decoding-speech-impaired-participants",
+   "inclusion_rule": "The target-time setting population, classified by who was recorded: people with intact speech (healthy volunteers, epilepsy or surgical patients) versus people with a speech impairment from neurological disease (ALS, locked-in syndrome, brainstem stroke, anarthria, dysarthria), and by recording (non-invasive EEG or MEG versus implanted). Boundary: a disease named only as motivation does not count; reviews, theses repeating a published study, fNIRS or fMRI, overt-only and listening-only decoders and analyses without a decoder are excluded; versions and further reports of one experiment once.",
+   "pattern": "population scan over body text (stage term and electrophysiology term each at least 3 times), then classified",
+   "design_field": "participant group; recording invasiveness",
+   "metric": "presence of speech-impaired participants; best decoding in a speech-impaired participant today"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-neural-test-partition-and-artifact-controls",
+   "reuse": "components/M12/imagined-speech-neural-test-partition-and-artifact-controls.json",
+   "inclusion_rule": "Same target-time population as M13. Design compared: test separation (within-subject k-fold, leave-one-out or random trial split; held-out session or block; held-out subject), the reference for chance (theoretical level only, binomial or other test against chance, label-permutation null), and a pre-stimulus or rest control. Boundary: text pattern counts with the reference list removed (upper bounds); versions once.",
+   "pattern": "published pattern; target-time population appended",
+   "design_field": "body-text regexes over the population",
+   "metric": "five-class accuracy against an empirical chance level"
+  }
+ ],
+ "deciding_priors": [
+  "pmc-2784218-wirelesssynth",
+  "doi-10.3389-fnins.2011.00065",
+  "pmc-6876632-megtrials"
+ ],
+ "sota": [
+  "doi-10.1056-nejmoa2314132",
+  "commsbio-11102-covtsig",
+  "pmc-7668411-megsel"
+ ]
+}
