@@ -1,0 +1,56 @@
+{
+ "target": "arxiv-2211.11275",
+ "versions": [
+  "arxiv-2211.11275"
+ ],
+ "first_public": "2022-11",
+ "window": "prior before 2022-05; [concurrent] 2022-05 to 2023-05; [later] after 2023-05",
+ "changed": [
+  "M02",
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Voiced TED (LRS3) and YouTube (VoxCeleb2 English) speech video, AV-HuBERT lineage",
+  "M04": "Voiced speech video at test; video only for VSR",
+  "M05": "96x96 mouth ROI at 25 Hz plus 26-dimensional log filterbanks (AV-HuBERT lineage)",
+  "M06": "Shared Transformer encoder (Base or Large) with a Transformer decoder, AV-HuBERT lineage",
+  "M07": "No external language model, beam 50",
+  "M08": "Text, 1,000 SentencePiece units",
+  "M09": "Offline benchmark study",
+  "M10": "Offline benchmark study",
+  "M11": "LRS3 and LRS2 test sets",
+  "M13": "32 V100 or A100 GPUs for 3 to 6 days"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "text-in-visual-speech-pretraining",
+   "inclusion_rule": "Lip-reading, VSR and AVSR decoders of the shared population (605 unique studies), classified by whether text without a matching recording (unpaired or external text, or text turned into speech or video by synthesis) enters training of the recognizer beyond the transcripts of the recorded data. Boundary: text used only to train an external language model at decoding (M07) is excluded; text that enters through generated video, a text-trained decoding stage or unit targets counts, and text converted to unit targets inside a shared encoder's pre-training is counted apart.",
+   "pattern": "shared lip-reading population; regex term search text_train",
+   "design_field": "regex term search (M02 sparse)",
+   "metric": "LRS3 VSR and AVSR WER"
+  },
+  {
+   "slot": "M03",
+   "topic": "audio-only-speech-corpus-in-non-acoustic-recognizer-training",
+   "inclusion_rule": "Lip-reading, VSR and AVSR decoders of the shared population (605 unique studies), classified by whether an audio-only speech corpus (audio with no video of the speaker: LibriSpeech, Libri-Light, TED-LIUM, GigaSpeech, Common Voice, VoxPopuli, Switchboard, or an auxiliary audio-only set) enters training of the recognizer itself: a shared encoder, a pre-trained front end, joint pre-training, or the recognition stage of a cascade. Boundary: corpora used only for an external language model, an audio recognizer used only as teacher, labeller or data filter, audio used only as interfering noise, and synthetic video generated from audio are excluded; within the included studies, joint self-supervised pre-training of one encoder on audio-visual pairs plus audio-only data is kept apart from transfer of a separately pre-trained audio front end.",
+   "pattern": "shared lip-reading population; regex term search audio_train",
+   "design_field": "regex term search",
+   "metric": "LRS3 VSR and AVSR WER",
+   "reuse": "components/M03/audio-only-speech-corpus-in-non-acoustic-recognizer-training.json"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "inclusion_rule": "Decoders of the shared population whose study summary names LRS3 (162 unique studies), classified by whether the paper reports a variability estimate for its error rates: spread over the study's own training runs (seeds, repeated runs, standard deviation) or a test-set interval. Boundary: standard deviations used for input normalisation or data filtering are excluded on the matching passage.",
+   "pattern": "LRS3 subset of the shared population; regex term search runvar",
+   "design_field": "regex term search",
+   "metric": "variability estimate on WER",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json"
+  }
+ ],
+ "yardstick": "typical of the field (usual approach at the target time) for every slot; one population boundary (lip-reading, VSR and AVSR decoders) for every slot, LRS3 subset for M12"
+}
