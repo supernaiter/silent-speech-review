@@ -1,0 +1,59 @@
+{
+ "target": "doi-10.1101-2022.06.07.495084",
+ "first_public": "2022-06",
+ "window": "prior = first public before 2021-12; [concurrent] 2021-12 to 2022-12; [later] after 2022-12",
+ "changed": [
+  "M02",
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Prompted overt reading of six Russian sentences, as in intracranial word-decoding studies.",
+  "M03": "Per-patient training on the first 70% of the recording; no validation set reported.",
+  "M04": "Overt speech; causal windows evaluated offline.",
+  "M07": "No language model or lexicon, by the authors' choice.",
+  "M08": "Closed set of 26 words plus silence.",
+  "M09": "Offline study; no confirmation step.",
+  "M10": "Offline study; no correction step.",
+  "M11": "Word boundaries from manual alignment examples extended by dynamic time warping.",
+  "M13": "Clinical presurgical implants via drill holes; offline."
+ },
+ "setting": "Each topic keeps the population of the reused topic table, redrawn at the target's prior cutoff (2021-12): channel-subset decoders of produced or imagined speech from any neural recording (M05); text or unit decoders from any non-acoustic signal with a training-only acoustic regression target (M02); speech decoders from any signal whose trained model is interpreted (M06); intracranial decoders of overt speech (M12, where the confound exists only for intracranial recordings during overt speech).",
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "neural-speech-channel-subset-selection",
+   "reuse": "components/M05/neural-speech-channel-subset-selection.json",
+   "inclusion_rule": "Decoders of produced, attempted, imagined or covert speech from EEG, MEG, ECoG, sEEG or intracortical recordings that decode from a channel subset smaller than the recorded array, or decode or rank single channels. Boundary: perception-only decoding, reviews, analyses with no decoder run on the subset, artifact-only channel removal and non-neural sensors are excluded; a hardware-fixed montage is not a subset; versions count once.",
+   "design_field": "subset design (a-priori anatomy, data-driven filter, single-channel ranking, wrapper search, embedded sparsity)",
+   "metric": "word or class accuracy with the selected subset; higher is better"
+  },
+  {
+   "slot": "M02",
+   "topic": "auxiliary-speech-feature-regression",
+   "reuse": "components/M02/auxiliary-speech-feature-regression.json",
+   "inclusion_rule": "Text or speech-unit decoders from a non-acoustic signal whose training regresses acoustic or articulatory features of the paired produced speech from an intermediate layer that is discarded at use time, jointly (auxiliary loss) or in a separate earlier stage (pretraining or frozen front end). Boundary: synthesis outputs, targets from pretrained speech encoders and acoustic-articulatory inversion are excluded; versions count once.",
+   "design_field": "joint auxiliary loss vs staged acoustic pretraining",
+   "metric": "word or text accuracy; higher is better"
+  },
+  {
+   "slot": "M06",
+   "topic": "decoder-internal-interpretability",
+   "reuse": "components/M06/decoder-internal-interpretability.json",
+   "inclusion_rule": "Speech decoders from any signal whose trained model is analysed for what it relies on: input attribution (saliency, gradients, occlusion, channel or frequency importance, weight-to-pattern transforms), hidden-layer probing, or interventions on internal activations. Boundary: architecture ablations, interpretable-by-design features without an analysis of the trained model, and mapping studies without a decoder are excluded; versions count once.",
+   "design_field": "interpretation method and its validation (null, held-out data, independent mapping)",
+   "metric": "validation of the interpretation"
+  },
+  {
+   "slot": "M12",
+   "topic": "intracranial-overt-speech-acoustic-contamination-control",
+   "reuse": "components/M12/intracranial-overt-speech-acoustic-contamination-control.json",
+   "inclusion_rule": "Intracranial decoders of overt speech; design of interest: an explicit audio-neural contamination test or artifact removal in the evaluation. Boundary: a confound named only in related work does not count; assessment studies without a decoder are deciding priors, not counted decoders; text-pattern counts are mention counts, each decided by its design passage.",
+   "design_field": "contamination test (audio-neural correlation with a null, spectral inspection, artifact removal)",
+   "metric": "decoding with and without contamination control"
+  }
+ ]
+}
