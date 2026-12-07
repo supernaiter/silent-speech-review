@@ -5438,6 +5438,24 @@
    "loc": "Sec. 3",
    "quote": "inﬂate the pre-trained weights of the 2D Inception network on the ImageNet [21] into three dimensions as the initialization of the 3D",
    "by": "leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "isca-njuaalab-chime9",
+   "role": "sota",
+   "loc": "Sec. 3.2; Table 2",
+   "quote": "sampling 0–2 interferers with SNRs in {-5, 0, 5, 10, 15, 20} dB from LRS2"
+  },
+  {
+   "pid": "isca-rose21-overlapav",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "The resulting training corpus contains 18k hours of training data."
+  },
+  {
+   "pid": "isca-shi22-robustav",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "By default, noise clips are added during both pre-training and finetuning."
   }
  ],
  "known_item_recall": {
@@ -5489,13 +5507,16 @@
    "arxiv-2204.01725",
    "arxiv-1905.02540",
    "arxiv-2104.05418",
-   "isca-ma21c-lira"
+   "isca-ma21c-lira",
+   "isca-rose21-overlapav",
+   "isca-shi22-robustav"
   ],
   "unread": 499,
   "confirmed_unique": 0,
   "known_item_recall": 0.5
  },
  "used_by": [
+  "cocktail-party-audio-visual-speech-recognition",
   "leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition",
   "recurrent-neural-network-transducer-for-audio-visual-speech-recognition",
   "robust-self-supervised-audio-visual-speech-recognition",
@@ -5887,5 +5908,183 @@
   "unit": "% WER",
   "timing": "later",
   "confirmed_in_text": true
+ },
+ "inclusion_rule_cocktail-party-audio-visual-speech-recognition": "Shared dated population of this review (273 unique AVSR decoders, prior before 2024-12: 183), classified by text pattern for interfering or overlapping speech added in training (including \"speech\" noise and sidespeaker wording), babble, concatenation of utterances into dialogues, and ASR pseudo-label transcripts; speech-interferer hits decided on reading, plus a raw-text scan for the same wording where the reference-list cut removed method passages. Boundary: AVSR decoders only; audio-only multi-talker ASR lies outside.",
+ "usual_approach_cocktail-party-audio-visual-speech-recognition": {
+  "design": "training without interfering speech (noise, where added, is babble, music or natural noise); 0 of the 183 unclassified",
+  "n": 163,
+  "tier": "pattern match",
+  "population_unique": 183,
+  "pids": [
+   "arxiv-1809.02108",
+   "arxiv-2303.14307",
+   "arxiv-2201.01763",
+   "isca-rose21-overlapav",
+   "arxiv-2001.01656"
+  ],
+  "note": "Prior AVSR decoders (before 2024-12), 183 unique studies; mention counts: babble 73, ASR pseudo-label transcripts 19; interfering or overlapping speech in training 22 hits decided (19 pattern, 3 text scan): 20 include (among them the target baselines MuAViC and Whisper-Flamingo and its ref. [16]), 2 exclude (babble only; test only), 0 unclassified; utterance concatenation into dialogues 0 designs. Same group, prior: Nguyen and Waibel 2024 and MSA-ASR 2024-11 (both credited by the target for dialog merging, Sec. 3.4), ConVoiFilter (not cited). [concurrent] 33: interfering speech in training 9 hits: 7 include (one same-group, arxiv-2506.04635), 2 unclassified; concatenation 0 designs (1 match only in a cited title)."
+ },
+ "state_of_the_art_cocktail-party-audio-visual-speech-recognition": {
+  "pid": "isca-njuaalab-chime9",
+  "year": 2026,
+  "timing": "later",
+  "metric": "CHiME-9 MCoRec development WER after pre-training (before MCoRec fine-tuning) on mixtures whose overlap follows MCoRec templates, against the official 0-2 interferer LRS2 recipe (62.79); 42.88 against 43.94 after MCoRec fine-tuning",
+  "value": 49.76,
+  "unit": "% WER"
+ },
+ "decisions_cocktail-party-audio-visual-speech-recognition": {
+  "arxiv-1911.04890": {
+   "decision": "include",
+   "reason": "prior; overlapping speech added to training as multi-style training"
+  },
+  "arxiv-2001.01656": {
+   "decision": "include",
+   "reason": "prior; trained on two-talker mixtures at six SNR levels (read)"
+  },
+  "arxiv-2005.08571": {
+   "decision": "include",
+   "reason": "prior; trained on simulated overlapped speech"
+  },
+  "arxiv-2201.01763": {
+   "decision": "include",
+   "reason": "prior; overlapping speech noise from LRS3 in pre-training and fine-tuning (read)"
+  },
+  "arxiv-2207.06020": {
+   "decision": "include",
+   "reason": "prior; trained with overlapped speech"
+  },
+  "isca-chao16-spktarget": {
+   "decision": "include",
+   "reason": "prior; trained on two-speaker GRID mixtures (read)"
+  },
+  "isca-li23k-avencoder": {
+   "decision": "include",
+   "reason": "prior; AV-HuBERT recipe with a second interfering talker"
+  },
+  "isca-rose21-overlapav": {
+   "decision": "include",
+   "reason": "prior; 18k hours of simulated two-talker overlap (read)"
+  },
+  "isca-rose22-activespeaker": {
+   "decision": "include",
+   "reason": "prior; 20k hours, half overlapped speech (read)"
+  },
+  "mdpi-math11071733": {
+   "decision": "include",
+   "reason": "prior; utterance mixing from the same minibatch"
+  },
+  "arxiv-2303.14307": {
+   "decision": "exclude",
+   "reason": "prior; babble, music and natural noise only"
+  },
+  "in24-interleaved-av": {
+   "decision": "include",
+   "reason": "prior; 25% of training data augmented with a second interfering talker at 0 dB"
+  },
+  "arxiv-2212.05301": {
+   "decision": "include",
+   "reason": "prior; LRS3 \"speech\" noise seen in pre-training and training"
+  },
+  "arxiv-2303.00628": {
+   "decision": "include",
+   "reason": "prior; MuAViC (target AV4): overlapping \"speech\" noise from LRS3-TED"
+  },
+  "arxiv-2312.13873": {
+   "decision": "include",
+   "reason": "prior; LRS3 sidespeaker sequences as a training noise category"
+  },
+  "arxiv-2406.10082": {
+   "decision": "include",
+   "reason": "prior; Whisper-Flamingo (target AV5): overlapping \"speech\" noise from LRS3 in noisy training"
+  },
+  "arxiv-2407.03563": {
+   "decision": "include",
+   "reason": "prior; LRS3 speech noise added at 0 dB in training"
+  },
+  "isca-wu21e_interspeech": {
+   "decision": "include",
+   "reason": "prior; trained on two-talker mixtures at -10 to 10 dB (target ref. [16])"
+  },
+  "acl-2023-848-univpm": {
+   "decision": "include",
+   "reason": "prior; LRS3 \"speech\" noise in training augmentation (raw-text scan)"
+  },
+  "arxiv-2305.09212": {
+   "decision": "include",
+   "reason": "prior; overlapping LRS3 \"speech\" noise in training augmentation (raw-text scan)"
+  },
+  "arxiv-2306.10567": {
+   "decision": "include",
+   "reason": "prior; LRS3 \"speech\" noise sampled during training (raw-text scan)"
+  },
+  "isca-gurbuz01_eurospeech": {
+   "decision": "exclude",
+   "reason": "prior; speech noise as a test condition only"
+  },
+  "arxiv-2502.01709": {
+   "decision": "include",
+   "reason": "[concurrent]; single-sidespeaker noise category in adapter training"
+  },
+  "arxiv-2502.05766": {
+   "decision": "unclassified",
+   "reason": "[concurrent]; speech-noise test named, training passage undecided"
+  },
+  "arxiv-2502.10447": {
+   "decision": "include",
+   "reason": "[concurrent]; LRS3 speech noise in 25% of training data"
+  },
+  "arxiv-2504.18539": {
+   "decision": "include",
+   "reason": "[concurrent]; LRS3 speech noise in training"
+  },
+  "arxiv-2510-13281-twoheads": {
+   "decision": "unclassified",
+   "reason": "[concurrent]; speech-noise test named, training passage undecided"
+  },
+  "arxiv-2506.04635": {
+   "decision": "include",
+   "reason": "[concurrent], same group; up to two interfering speakers"
+  },
+  "arxiv-2512.14083": {
+   "decision": "include",
+   "reason": "[concurrent]; LRS3 speech noise"
+  },
+  "isca-li25q-hybridav": {
+   "decision": "include",
+   "reason": "[concurrent]; AV-HuBERT recipe"
+  },
+  "isca-makishima25b_interspeech": {
+   "decision": "include",
+   "reason": "[concurrent]; overlapped training"
+  }
+ },
+ "dated_population_cocktail-party-audio-visual-speech-recognition": {
+  "population": 273,
+  "status": {
+   "unresolved": 8,
+   "concurrent": 33,
+   "prior": 183,
+   "later": 49
+  },
+  "counts_prior": {
+   "speech_interferer_training": 19,
+   "babble": 73,
+   "utterance_concatenation": 0,
+   "pseudo_label_transcripts": 19
+  },
+  "counts_concurrent": {
+   "speech_interferer_training": 9,
+   "babble": 21,
+   "utterance_concatenation": 1,
+   "pseudo_label_transcripts": 13
+  }
+ },
+ "raw_text_scan_cocktail-party-audio-visual-speech-recognition": {
+  "regex": "[“\"] ?speech ?[”\"] noise|speech noise|side-?speaker|interfering (speaker|talker|speech)|overlapping speech|two-talker|competing (speaker|talker)",
+  "added_prior_hits": [
+   "acl-2023-848-univpm",
+   "arxiv-2305.09212",
+   "arxiv-2306.10567"
+  ]
  }
 }

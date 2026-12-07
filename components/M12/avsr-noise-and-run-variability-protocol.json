@@ -6374,6 +6374,30 @@
    "quote": "Mean and standard deviation over three random seeds are reported for the",
    "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
    "timing": "later"
+  },
+  {
+   "pid": "isca-chao16-spktarget",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "we mix the target speaker and a background speaker’s utterances with equal weights on a single acoustic channel"
+  },
+  {
+   "pid": "arxiv-2607.06892",
+   "role": "sota",
+   "loc": "Table 2; Sec. 3",
+   "quote": "UBG-Net 21.9 36.1 17.4"
+  },
+  {
+   "pid": "isca-rose21-overlapav",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "offsetting one in time with respect to the other, and adding the two audio signals."
+  },
+  {
+   "pid": "arxiv-2001.01656",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "both the target and interference data are sampled from the training set"
   }
  ],
  "state_of_the_art": {
@@ -6391,6 +6415,7 @@
   "audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset",
   "audio-visual-speech-recognition-using-deep-learning",
   "audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture",
+  "cocktail-party-audio-visual-speech-recognition",
   "deep-multimodal-learning-for-audio-visual-speech-recognition",
   "discriminative-multi-modality-speech-recognition",
   "end-to-end-audio-visual-speech-recognition-with-conformers",
@@ -6462,7 +6487,19 @@
    "arxiv-2102.06657",
    "arxiv-2406.10082",
    "arxiv-1810.00108",
-   "doi-10.1109-tpami.2018.2889052"
+   "doi-10.1109-tpami.2018.2889052",
+   "arxiv-1704.08028",
+   "arxiv-1804.11127",
+   "arxiv-2001.01656",
+   "cvf-burchi23-avec",
+   "cvf-hong23-watchlisten",
+   "doi-10.1007-s10489-014-0629-7",
+   "doi-10.3758-s13428-023-02216-z",
+   "isca-potamianos03_avsp",
+   "isca-rose21-overlapav",
+   "isca-seymour07-mwsp",
+   "isca-tamura10_avsp",
+   "oa-W2257285929"
   ],
   "unread": 499,
   "confirmed_unique": 0,
@@ -10766,5 +10803,139 @@
    "arxiv-2602.19316"
   ],
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_cocktail-party-audio-visual-speech-recognition": "Shared dated population of this review (273 unique AVSR decoders, prior before 2024-12: 183), classified by text pattern for overlapped or competing speech, stated-SNR tests, babble, recorded conversational or meeting test material, test-time segmentation or diarization wording and run variability; recorded-conversation hits decided on reading.",
+ "usual_approach_cocktail-party-audio-visual-speech-recognition": {
+  "design": "additive noise at stated SNRs on read or broadcast test sets, no run variability (most frequent named protocol; mentions)",
+  "n": 90,
+  "tier": "pattern match",
+  "population_unique": 183,
+  "pids": [
+   "arxiv-1809.02108",
+   "arxiv-2201.01763",
+   "arxiv-2303.14307",
+   "arxiv-2001.01656",
+   "isca-chao16-spktarget"
+  ],
+  "note": "Prior AVSR decoders (before 2024-12), 183 unique studies; mention counts: stated SNR 90, babble 73, overlapped or competing speech 55, test-time segmentation or diarization wording 38 (not classified), run variability or significance 18 (not classified); recorded conversational test material 17 hits decided: 10 include (7 MISP Mandarin, EasyCom English egocentric via in24-lipger, Ego4D via arxiv-2409.12370 and cvf-seo23-avformer), 7 exclude, 0 unclassified. [concurrent] 33: recorded conversation 2 (MISP-Meeting; Ego4D via arxiv-2412.19005). [later] 49: 1 reports AVCocktail (arxiv-2607-06892-ubgnet)."
+ },
+ "state_of_the_art_cocktail-party-audio-visual-speech-recognition": {
+  "pid": "arxiv-2607.06892",
+  "year": 2026,
+  "timing": "later",
+  "metric": "AVCocktail WER with ASD segmentation (fixed 10 s 36.1, gold 17.4), mean of 10 stochastic decodings of one model against the target baseline values (22.6, 39.2, 18.2); stage 1 follows the target recipe on LRS2, VoxCeleb2 and AVYT, stage 2 trains a gating module",
+  "value": 21.9,
+  "unit": "% WER"
+ },
+ "decisions_cocktail-party-audio-visual-speech-recognition": {
+  "isca-chen22o-misp": {
+   "decision": "include",
+   "reason": "prior; MISP 2021 recorded Mandarin conversations"
+  },
+  "arxiv-2303.06341": {
+   "decision": "include",
+   "reason": "prior; MISP 2022 recorded Mandarin conversations"
+  },
+  "arxiv-2308.08488": {
+   "decision": "include",
+   "reason": "prior; MISP 2021 AVSR evaluation"
+  },
+  "arxiv-2312.08850": {
+   "decision": "include",
+   "reason": "prior; MISP 2021/2022 evaluation sets"
+  },
+  "arxiv-2401.03424": {
+   "decision": "include",
+   "reason": "prior; MISP 2022 AVSR evaluation"
+  },
+  "arxiv-2401.03468": {
+   "decision": "include",
+   "reason": "prior; MISP far-field recordings"
+  },
+  "arxiv-2403.04245": {
+   "decision": "include",
+   "reason": "prior; MISP session-level evaluation"
+  },
+  "in24-lipger": {
+   "decision": "include",
+   "reason": "prior; EasyCom, English egocentric recordings"
+  },
+  "arxiv-2409.12370": {
+   "decision": "include",
+   "reason": "prior; EVA, zero-shot test on Ego4D egocentric conversations with ground-truth transcripts"
+  },
+  "cvf-seo23-avformer": {
+   "decision": "include",
+   "reason": "prior; AVFormer, zero-shot AV-ASR test on Ego4D"
+  },
+  "arxiv-2012.07467": {
+   "decision": "exclude",
+   "reason": "prior; motivation wording only"
+  },
+  "arxiv-2201.01763": {
+   "decision": "exclude",
+   "reason": "prior; match only in cited titles"
+  },
+  "doi-10.1155-2011-294010": {
+   "decision": "exclude",
+   "reason": "prior; AMI used for diarization, not recognition"
+  },
+  "doi-10.3390-s22207738": {
+   "decision": "exclude",
+   "reason": "prior; future-work wording"
+  },
+  "in24-interleaved-av": {
+   "decision": "exclude",
+   "reason": "prior; match only in cited titles"
+  },
+  "isca-rose21-overlapav": {
+   "decision": "exclude",
+   "reason": "prior; match only in cited titles"
+  },
+  "isca-yin24-aflnet": {
+   "decision": "exclude",
+   "reason": "prior; match only in cited titles"
+  },
+  "arxiv-2412.19005": {
+   "decision": "include",
+   "reason": "[concurrent]; BPO, evaluated on Ego4D"
+  },
+  "arxiv-2509-23833-aishell6w": {
+   "decision": "exclude",
+   "reason": "[concurrent]; match only in a cited title"
+  },
+  "arxiv-2512.14083": {
+   "decision": "exclude",
+   "reason": "[concurrent]; motivation wording only"
+  },
+  "isca-li25q-hybridav": {
+   "decision": "exclude",
+   "reason": "[concurrent]; match only in cited titles"
+  },
+  "isca-luo25b-mispavsr": {
+   "decision": "include",
+   "reason": "[concurrent]; MISP-Meeting recordings"
+  },
+  "acl-2024emnlp858-audiovsr": {
+   "decision": "exclude",
+   "reason": "date unresolved; VoxCeleb2 description"
+  }
+ },
+ "dated_population_cocktail-party-audio-visual-speech-recognition": {
+  "population": 273,
+  "status": {
+   "unresolved": 8,
+   "concurrent": 33,
+   "prior": 183,
+   "later": 49
+  },
+  "counts_prior": {
+   "additive_noise_stated_snr": 90,
+   "babble": 73,
+   "overlap_or_competing": 55,
+   "real_conversation_test": 17,
+   "long_form_or_segmentation": 38,
+   "run_variability": 18
+  }
  }
 }
