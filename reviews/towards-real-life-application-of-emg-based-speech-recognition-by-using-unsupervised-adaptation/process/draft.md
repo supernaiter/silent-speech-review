@@ -1,0 +1,83 @@
+# Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation
+
+Michael Wand, Tanja Schultz. Interspeech 2014, pp. 1189-1193, 2014. [doi:10.21437/Interspeech.2014-301](https://doi.org/10.21437/Interspeech.2014-301)
+
+## Verdict
+
+The paper [[1]](#ref-1) changes session adaptation (M03), and the change is standard: the same group had adapted to a re-attached session without labels on ten digits [[2]](#ref-2); lattice confidence weights and adaptation sentences kept apart from the test sentences carry acoustic-ASR practice over to continuous EMG. The gain holds, 13.5% and 13.7% relative WER reduction over 48 target sessions with paired tests (Sec. 6), but the credit given to the confidence measure is untested, as no run drops the weights (Secs. 5-6). "Without any transcribed data" overstates the condition: the list that decodes the adaptation sentences comes from their own text, and the 2,102-word replacement holds every word (Sec. 4; M07, standard). At the same 7-session, 280-utterance design the WERs exceed the group's 2011 figures [[3]](#ref-3), unexplained. Real-life use is not tested: read, audible sentences, scored offline (Secs. 3-4).
+
+## Against the field, component by component
+
+### M03 Training and adaptation: unlabelled session adaptation
+
+**Usual approach:** Of 32 earlier sEMG speech decoders (24 classified; Appendix), 15 train and test within one recording, such as [[4]](#ref-4), [[5]](#ref-5); 2 adapt to a held-out re-attached session, unsupervised and supervised on ten digits [[2]](#ref-2) or with supervised MLLR on sentences [[3]](#ref-3). The paper replaces those transcripts with decoded hypotheses weighted by lattice confidences (Sec. 5).
+
+**State of the art:** On the same 48 EMG-UKA sessions, 108 test words and no target transcripts, domain-adversarial DNN training reaches 28.5% WER on held-out evaluation blocks (15.6% development) from six source sessions [[6]](#ref-6) [later] (2018), against 30.2% here from seven; blocks and source counts differ, so the 1.7-point gap orders nothing (inference).
+
+The deciding prior adapted on the test data itself, which it notes needs the whole test set (Sec. 4.2 there); single-channel digit accuracy rose from 47.9% to 50.5% (Table 4 there), a 5.0% relative error reduction (inference), against 34.9% to 30.2% WER here, on a different task and metric. The paper cites [[2]](#ref-2) only for session degradation and electrode layout (Secs. 1, 3). Unsupervised adaptation recovers 4.7 of the 13.6 points supervised MLLR gains at 7 sessions (inference). Verdict: standard: the design leaves the within-recording default (15 of 24), but unlabelled re-attached-session adaptation is in 1 of 32 priors [[2]](#ref-2) (Appendix), and the weighting is shown on two speakers without an ablation.
+
+### M07 Lexicon: word lists for adaptation and test decoding
+
+**Usual approach:** 10 of 12 earlier WER-scored sEMG recognizers (Appendix), all from this group, use a trigram Broadcast News LM over the 101 or 108 test-sentence words [[4]](#ref-4), [[5]](#ref-5); 1 adds the 2,102-word corpus list [[3]](#ref-3). The paper keeps both and decodes adaptation data with the 259-311 words of the adaptation sentences (Spec) or the 2,102-word list (Sec. 4).
+
+**State of the art:** On the 2,102-word list the best earlier session-independent WER is 50.48% [[3]](#ref-3) (2011), against 62.3% before and 56.3% after adaptation here (15 sessions). LLM rescoring reaches 12.2% open-vocabulary WER on one speaker's silent EMG [[7]](#ref-7) [later] (2024), under different conditions, so no gap is drawn.
+
+The authors name the Spec constraint (Sec. 6) and rerun with the 2,102-word list: at 7 sessions test WER moves from 30.2% to 31.0% and adaptation-data WER from 44.4% to 53.0% (Sec. 6). That list "covers the entire EMG-UKA corpus" (Sec. 4), so no word is out of vocabulary. Verdict: standard: the lineage default (10 of 12, Appendix).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Audible read sentences | Audible read sentences | – | standard |
+| M02 Training-only supervision | Audio-derived alignments | Audio-derived alignments | – | standard |
+| M03 Training and adaptation | Confidence-weighted unsupervised MLLR, 40 sentences | Within one recording, of 24 classified priors (confirmed 15) | [[6]](#ref-6) (2018): 28.5% WER, no target transcripts | standard |
+| M04 Use-time action | Audible read speech | One speaking mode | – | standard |
+| M05 Sensors | 5 of 6 EMG channels, 600 Hz | EMG-UKA electrode layout | – | standard |
+| M06 Processing and decoding | TD features, LDA, BDPF HMM | Group recognizer | – | standard |
+| M07 Lexicon and LM | 108 or 2,102 words; Spec list for adaptation | Trigram LM over test words, of 12 (confirmed 10) | [[3]](#ref-3) (2011): 50.48% WER, 2,102 words | standard |
+| M08 Output | Word sequence | Word sequence | – | standard |
+| M09 Confirmation | None | None | – | not applicable |
+| M10 Correction | None | None | – | not applicable |
+| M11 Reference construction | Read prompts | Read prompts | – | standard |
+| M12 Evaluation | Mean WER, 48 sessions, 2 speakers | Offline WER on BASE | – | standard |
+| M13 Device and cost | Wired, offline | Wired, offline | – | standard |
+
+## Where the claims outrun the evidence
+
+- "Convincing evidence for the robustness of the confidence computation" (Sec. 6) rests on two weighted runs; no unweighted or thresholded unsupervised MLLR is reported (Secs. 5-6).
+- At 23.3% the 15-session system "comes quite close" to the session-dependent 20.5% "without using any transcribed data from the target session at all" (Sec. 6), yet its adaptation list was taken from the adaptation sentences (Sec. 4); its 2,102-word counterpart is in Fig. 5 only.
+- The paper claims to improve "upon" [[3]](#ref-3) (Sec. 1), but at the same design its session-independent (34.9% against 21.93%) and supervised (21.3% against 15.66%) WERs are higher.
+- Data "accruable during normal use" (Abstract) are 40 read audible sentences per session (Secs. 3, 6); the authors exclude silent speech (Sec. 3) and call their sessions too small to test more adaptation data (Sec. 6); alignments come from audio (Sec. 4).
+- Every session is scored on the same 10 BASE sentences (Sec. 3); one speaker supplies 32 of 48 sessions, and speaker labels differ between the corpus table and Sec. 4.
+
+## What the field needs next
+
+- M03: unweighted, thresholded and lattice-weighted unsupervised MLLR on the same blocks, against domain-adversarial training [[6]](#ref-6).
+- M07: adaptation decoding with a list excluding the session's words, with the out-of-vocabulary rate.
+- M04: adaptation from unscripted silent articulation, with more speakers.
+- M12: per-speaker results and test sentences that change across sessions.
+
+## Questions for the authors
+
+- What are the pairing unit and sample count of the t-tests (Sec. 6)?
+- What are the 15-session WERs with 2,102-word adaptation decoding (Fig. 5)?
+- Why is the 7-session WER 34.9% here and 21.93% in [[3]](#ref-3)?
+- On which data were the LDA dimensions chosen (Sec. 4)?
+- How many regression classes and adaptation passes were used (Sec. 5)?
+
+## Appendix: literature search
+
+- M03, topic emg-cross-session-recalibration (published table, appended). Inclusion rule: surface-EMG speech or silent-speech decoders tested on a recording session or day not used for training (electrodes re-attached), classified by how the session shift is handled: no recalibration, supervised fine-tuning or retraining on new-session data, or unsupervised or feature-level adaptation; same-session random splits, cross-speaker transfer without a session test, non-EMG sensors and reviews excluded; versions once. Counts, all years: 1,526 slot-filled M03 (unique studies); 41 pattern match (unique studies), of which 11 mention unsupervised or feature-space adaptation (mention count, target included). Population at the target's time (first public 2014-09; prior before 2014-03; [concurrent] 2014-03 to 2015-03): 32 unique sEMG decoders, 24 classified and 8 unresolved (6 cited by the target, 2 cited by Maier-Hein et al. 2005, session design not given): within one recording 15, split not by session 4, pooled multi-session random split 2, held-out session with test-session tokens in training 1, held-out re-attached session with adaptation 2 (unlabelled: 1). Concurrent: 4. Same-group priors are counted as separate designs. Read for the verdict: [[2]](#ref-2), [[3]](#ref-3) (priors), [[6]](#ref-6) (state of the art). Known-item recall of the published table: 1.0.
+- M07, topic emg-recognition-grammar-and-language-model (published table, appended). Inclusion rule: surface-EMG decoders scored with WER or CER, classified by the use-time linguistic constraint their text names (grammar, n-gram LM, neural or large LM, none); versions once; acoustic-only ASR excluded. Counts, all years: 119 slot-filled M07 (unique studies, sparse slot); 64 pattern match (unique studies), n-gram LM named in 21 (pattern match, mention count). Population at the target's time: the 12 WER-scored members of the M03 population (0 unresolved), because a word list applies only to word-sequence recognizers; same cutoff and signal boundary as M03. Trigram BN LM over a word list 10, test-word list with no model named 1, isolated-word classification 1; a list beyond the test words 1. Read: [[4]](#ref-4), [[5]](#ref-5), [[3]](#ref-3) (priors), [[7]](#ref-7) (state of the art). Known-item recall of the published table: 0.67.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation.bib](towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation.bib).
+
+1. <a id="ref-1"></a>Wand, M., Schultz, T. “Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation.” *Proc. Interspeech 2014*, 2014, 1189-1193. doi:[10.21437/Interspeech.2014-301](https://doi.org/10.21437/Interspeech.2014-301). [wiki: isca-wand14_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-wand14_interspeech/article.md)
+2. <a id="ref-2"></a>Maier-Hein, L., Metze, F., Schultz, T., Waibel, A. “Session Independent Non-Audible Speech Recognition Using Surface Electromyography.” *IEEE Workshop on Automatic Speech Recognition and Understanding (ASRU 2005)*, 2005, 331-336. doi:[10.1109/ASRU.2005.1566521](https://doi.org/10.1109/ASRU.2005.1566521). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/session-independent-non-audible-speech-recognition-using-surface-electromyography) [wiki: doi-10.1109-asru.2005.1566521](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-asru.2005.1566521/article.md)
+3. <a id="ref-3"></a>Wand, M., Schultz, T. “Session-Independent EMG-Based Speech Recognition.” *Proceedings of the International Conference on Bio-inspired Systems and Signal Processing (BIOSIGNALS 2011)*, 2011, 295-300. doi:[10.5220/0003169702950300](https://doi.org/10.5220/0003169702950300). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/session-independent-emg-based-speech-recognition) [wiki: doi-10.5220-0003169702950300](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.5220-0003169702950300/article.md)
+4. <a id="ref-4"></a>Jou, S., Schultz, T., Walliczek, M., Kraft, F., Waibel, A. “Towards Continuous Speech Recognition Using Surface Electromyography.” *Proc. Interspeech 2006*, 2006, 573-576. doi:[10.21437/Interspeech.2006-212](https://doi.org/10.21437/Interspeech.2006-212). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/towards-continuous-speech-recognition-using-surface-electromyography) [wiki: isca-jou06_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-jou06_interspeech/article.md)
+5. <a id="ref-5"></a>Janke, M., Wand, M., Schultz, T. “Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition.” *Proc. Interspeech 2010*, 2010, 2686-2689. doi:[10.21437/Interspeech.2010-102](https://doi.org/10.21437/Interspeech.2010-102). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing) [wiki: isca-janke10_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-janke10_interspeech/article.md)
+6. <a id="ref-6"></a>Wand, M., Schultz, T., Schmidhuber, J. “Domain-Adversarial Training for Session Independent EMG-based Speech Recognition.” *Proc. Interspeech 2018*, 2018. doi:[10.21437/Interspeech.2018-2318](https://doi.org/10.21437/Interspeech.2018-2318). [later] [wiki: isca-wand18_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-wand18_interspeech/article.md)
+7. <a id="ref-7"></a>Benster, T., Wilson, G., Elisha, R., Willett, F. R., Druckmann, S. “A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition.” *arXiv preprint*, 2024. doi:[10.48550/arXiv.2403.05583](https://doi.org/10.48550/arXiv.2403.05583). arXiv:[2403.05583](https://arxiv.org/abs/2403.05583). [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition) [wiki: arxiv-2403.05583](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2403.05583/article.md)

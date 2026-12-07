@@ -1,0 +1,62 @@
+{
+ "target": "isca-wand14_interspeech",
+ "versions": {
+  "merged": [],
+  "not_merged": {
+   "isca-wand14b_interspeech": "different paper (The EMG-UKA Corpus for Electromyographic Speech Processing, Interspeech 2014)"
+  }
+ },
+ "first_public": "2014-09",
+ "window": {
+  "prior_before": "2014-03",
+  "concurrent": "2014-03 to 2015-03",
+  "later_after": "2015-03"
+ },
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M07"
+ ],
+ "unchanged": {
+  "M01": "audible read EMG-UKA sentences (group lineage)",
+  "M02": "phone alignments from parallel audio for bootstrapping (Jou et al. 2006 lineage)",
+  "M04": "audibly spoken read speech; framing of use-time data treated under claims",
+  "M05": "EMG-UKA electrode layout, Varioport, 600 Hz",
+  "M06": "time-domain features, LDA, BDPF HMM (Schultz and Wand 2010)",
+  "M08": "word sequence",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "read BASE and SPEC prompts",
+  "M12": "session-averaged WER over held-out target sessions; point made under claims",
+  "M13": "wired, offline"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "emg-cross-session-recalibration",
+   "reuse": "components/M03/emg-cross-session-recalibration.json",
+   "inclusion_rule": "Surface-EMG speech or silent-speech decoders tested on a recording session or day not used for training (electrodes re-attached), classified by how the session shift is handled: no recalibration, supervised fine-tuning or retraining on new-session data, or unsupervised/feature-level adaptation. Boundary: same-session random splits only, cross-speaker transfer without a session test, non-EMG sensors, and reviews are excluded when read; versions once.",
+   "pattern": "(?is)\\A(?=.*(surface[_ -]?emg|\\bsemg\\b|electromyogra|\\bemg\\b))(?=.*(speech|phonem|word|silent|command|articulat))(?=.*(inter[- ]?session|cross[- ]?session|session[- ]?(independent|transfer|adapt|shift|disjoint|variab|to[- ]session)|cross[- ]?day|multi[- ]?day|between[- ]days|across (days|sessions)|different days|re-?attach|re-?position|re-?don|electrode (shift|displacement|re-?placement)|remount|leave[- ]one[- ]session))",
+   "design_field": "session handling (within recording / held-out session; adaptation supervised or unsupervised)",
+   "metric": "WER on held-out re-attached sessions",
+   "better": "lower"
+  },
+  {
+   "slot": "M07",
+   "topic": "emg-recognition-grammar-and-language-model",
+   "reuse": "components/M07/emg-recognition-grammar-and-language-model.json",
+   "inclusion_rule": "Surface-EMG decoders scored with WER or CER (the 64-study population of the M12 unseen-sentence table), classified by the use-time linguistic constraint their text names: hand-written or rule grammar, n-gram language model, neural or large language model, or no language model. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions once; acoustic-only ASR excluded.",
+   "pattern": "(?s)(electromyogra|\\bs?EMG\\b).*(word error|\\bWER\\b|character error|\\bCER\\b)|(word error|\\bWER\\b|character error|\\bCER\\b).*(electromyogra|\\bs?EMG\\b)",
+   "design_field": "use-time word list and language model, including the list used to decode unlabelled adaptation data",
+   "metric": "WER",
+   "better": "lower"
+  }
+ ],
+ "dropped_topics": {
+  "M04/emg-ordinary-use-session-adaptation": "same design as the M03 topic; term search matched 2 studies",
+  "M02/paired-audio-alignment-bootstrap-for-emg-recognition": "unchanged lineage component",
+  "M12/emg-text-unseen-sentence-test": "evaluation points carried in the text without a separate tally",
+  "M13/emg-speech-practical-operation-evidence": "usual approach from 2 studies"
+ }
+}
