@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Cued inner speech, no user training"
+     ],
+     "field": "Cued imagery",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Dataset protocols of Thinking Out Loud and the Imagined Speech dataset."
+    },
+    "M02": {
+     "choice": [
+      "Class labels from the cues"
+     ],
+     "field": "Class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary target."
+    },
+    "M03": {
+     "choice": [
+      "Per-subject training; XGBoost and PCA feature selection"
+     ],
+     "field": "Per-subject training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Fold confinement of the XGBoost and PCA selection is not stated (Sec. 4.1, 4.2)."
+    },
+    "M04": {
+     "choice": [
+      "Cued inner speech, offline"
+     ],
+     "field": "Cued imagined speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Segmented 2.5 s action intervals."
+    },
+    "M05": {
+     "choice": [
+      "128- and 6-channel scalp EEG; channel subsets as ablations"
+     ],
+     "field": "Scalp EEG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No difference between all channels and left-hemisphere channels for SVM and XGBoost (Sec. 5.1)."
+    },
+    "M06": {
+     "choice": [
+      "LSTM and BiLSTM on raw EEG or ranked PSD features"
+     ],
+     "field": "Hand-crafted features + shallow classifier",
+     "n": 55,
+     "matched": 36,
+     "verdict": "standard",
+     "note": "Recurrent term in up to 15 of 55 prior (pattern match), 3 confirmed, one in the paper's own reference list; bidirectional gain shown on one dataset without spread."
+    },
+    "M07": {
+     "choice": [
+      "None (closed sets)"
+     ],
+     "field": "No lexicon",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Fixed class sets."
+    },
+    "M08": {
+     "choice": [
+      "One class label per trial"
+     ],
+     "field": "Class label",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Four or six command words."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline analysis."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline analysis."
+    },
+    "M11": {
+     "choice": [
+      "Cue identity from the datasets"
+     ],
+     "field": "Prompt identity",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Labels taken from the dataset files."
+    },
+    "M12": {
+     "choice": [
+      "Per-subject 4-fold and nested CV; chance not tested"
+     ],
+     "field": "k-fold or leave-one-out cross-validation",
+     "n": 55,
+     "matched": 33,
+     "verdict": "standard",
+     "note": "Chance named, not tested; test-against-chance term in 9 of 45 with text (pattern match); SVM/XGBoost four-class folds exceed the inner-speech trials of the dataset (inference)."
+    },
+    "M13": {
+     "choice": [
+      "Offline analysis of laboratory recordings"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "The authors name real-time classification as a BCI requirement (Sec. 6); no runtime is measured."
+    }
+   }
+  }
+ ]
+}
