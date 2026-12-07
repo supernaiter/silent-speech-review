@@ -38,6 +38,47 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Wearable or body-worn non-acoustic speech decoders (any signal) whose full text reports an on-body wear or operating duration of hours or more with signal quality or recognition tracked over that time. Boundary: dataset recording hours, battery-life estimates without on-body tracking, sensor bench endurance and brief recognition sessions count as hits of the pattern but not as wear tests; implants are excluded.
 - Used in: [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../../reviews/all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/)
 
+## neural-speech-decoding-speech-impaired-participants
+
+- Table: [`neural-speech-decoding-speech-impaired-participants.csv`](neural-speech-decoding-speech-impaired-participants.csv) (6075 slot-filled, 309 pattern match, usual design in 30, 4 read in full)
+- Inclusion rule: The target-time setting population, classified by who was recorded: people with intact speech (healthy volunteers, epilepsy or surgical patients) versus people with a speech impairment from neurological disease (ALS, locked-in syndrome, brainstem stroke, anarthria, dysarthria), and by recording (non-invasive EEG or MEG versus implanted). Boundary: a disease named only as motivation or related work does not count; reviews, theses repeating a published study, fNIRS or fMRI, overt-only and listening-only decoders and analyses without a decoder are excluded; versions and further reports of one experiment once. This setting is wider than the published imagined-speech population of the M12 table, which left out attempted speech from implanted recordings; attempted speech by people who cannot speak is the closest condition to the target's patients, so it is kept here and in the M12 counts.
+- Used in: [Neural Speech Decoding for Amyotrophic Lateral Sclerosis](../../reviews/neural-speech-decoding-for-amyotrophic-lateral-sclerosis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG |  |  |
+| Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts |  |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning |  |  |
+| Decoding Imagined Speech and Computer Control using Brain Waves |  |  |
+| Continuous Silent Speech Recognition using EEG |  |  |
+| A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG |  |  |
+| Decoding Imagined Speech using Wavelet Features and Deep Neural Networks |  |  |
+| doi-10.1007-s10916-018-1137-9 |  |  |
+| A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech |  |  |
+| Word pair classification during imagined speech using direct brain recordings | 2016 |  |
+| doi-10.1088-1741-2552-aa8235 |  |  |
+| doi-10.1088-1741-2560-7-4-046006 |  |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Electroencephalogram (EEG) Based Imagined Speech Decoding and Recognition | 2019 |  |
+| doi-10.3389-fneng.2014.00014 |  |  |
+| doi-10.3389-fnins.2011.00065 |  |  |
+| doi-10.5220-0003769603700373 |  |  |
+| Towards a Speaker Independent Speech-BCI Using Speaker Adaptation |  |  |
+| Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Brain wave recognition of words | 1997 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic | 2013 |  |
+| Neural decoding of single vowels during covert articulation using | 2014 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cor | 2016 |  |
+| ICA-Based Imagined Conceptual Words Classification on EEG Signals | 2017 |  |
+| Determining the Optimal Number of MEG Trials: A Machine Learning and | 2019 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+| Multiclass covert speech classification using extreme learning machine | 2020 |  |
+| Decoding covert speech for intuitive control of brain-computer | 2019 |  |
+
 ## online-imagined-speech-eeg
 
 - Table: [`online-imagined-speech-eeg.csv`](online-imagined-speech-eeg.csv) (6075 slot-filled, 167 pattern match, usual design in 112, 3 read in full)
