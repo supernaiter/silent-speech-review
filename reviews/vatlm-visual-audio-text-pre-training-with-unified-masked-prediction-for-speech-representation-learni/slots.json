@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced LRS3 and VoxCeleb2 video; GigaSpeech and TED-LIUM3 audio"
+  ],
+  "field": "Voiced speech recorded for training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged (AV-HuBERT lineage); extra audio-only and audio-text corpora are counted under M03 and M02.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Unpaired text and TED-LIUM3 transcripts as unit targets"
+  ],
+  "field": "Text only in an external LM; 262 of 266 prior decoders (upper bound)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "regex term search (unique studies, upper bound)",
+  "verdict": "standard",
+  "note": "Route new among lip-reading decoders (0 of 266 prior, 0 of 37 concurrent); text loss worth 0.3 VSR points at one budget, no spread reported.",
+  "sota": "[@haliassos2026usr2] 21.5% VSR WER, Large, 433 h (VATLM 26.2% with self-training)"
+ },
+ "M03": {
+  "choice": [
+   "3,846 h GigaSpeech audio in pre-training"
+  ],
+  "field": "No audio-only corpus; 261 of 266 prior decoders (upper bound)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "regex term search (unique studies, upper bound)",
+  "verdict": "standard",
+  "note": "5 prior decoders used an audio-only corpus; u-HuBERT (concurrent) added one to the same objective.",
+  "sota": "[@haliassos2026usr2] 21.5% VSR, 1.0% AVSR WER, Large, 433 h, no audio-only corpus"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech video at test; video only for VSR"
+  ],
+  "field": "Voiced speech at use time",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "96x96 mouth ROI; log filterbanks"
+  ],
+  "field": "Camera mouth region plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged (AV-HuBERT input pipeline).",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Shared Transformer encoder and decoder"
+  ],
+  "field": "CNN front end plus sequence model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged (AV-HuBERT lineage).",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "No external LM, beam 50"
+  ],
+  "field": "LM in decoding varies",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged; some Table II comparators use an LM.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Text, 1,000 SentencePiece units"
+  ],
+  "field": "Text output",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 and LRS2 test sets"
+  ],
+  "field": "Public benchmark split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged; test-talk overlap with TED-LIUM3 and Cantab-TEDLIUM not stated.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "LRS3 and LRS2 WER, no seeds or run spread"
+  ],
+  "field": "One WER per condition; 18 of 21 prior LRS3 decoders",
+  "n": null,
+  "matched": null,
+  "matched_tier": "regex term search (unique studies)",
+  "verdict": "standard",
+  "note": "3 of 21 prior report a variability estimate (1 run spread); yardstick typical of the field: standard.",
+  "sota": "[@haliassos2026usr2] mean ± SD over 3 seeds, 86M Base, 30 h"
+ },
+ "M13": {
+  "choice": [
+   "32 V100 or A100 GPUs, 3 to 6 days"
+  ],
+  "field": "Offline GPU training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ }
+}
