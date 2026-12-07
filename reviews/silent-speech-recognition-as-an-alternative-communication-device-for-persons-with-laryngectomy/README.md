@@ -188,7 +188,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Development of sEMG sensors and algorithms for silent speech recognition](../development-of-semg-sensors-and-algorithms-for-silent-speech-recognition/) (2018). Sensors, HMM decoder and class grammar are standard; the 8.9% WER is five of six subjects of the authors' uncited 2014 table (six-subject mean 11.2%).
 - [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer (M02) extends a 2016 DTW recipe; the open corpus scored by WER (M12) became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
 - [Towards a Practical Silent Speech Recognition System](../towards-a-practical-silent-speech-recognition-system/) (2014). Window and sensor-subset changes are standard (M05, M06); per-speaker window gain conflicts with Table 2; one session per speaker (M12, behind); no stated LM (M07).
-- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
+- [Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation](../towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation/) (2014). Unlabelled MLLR session adaptation (M03) is standard, not ahead: Maier-Hein et al. 2005 adapted without labels; confidence weighting is not ablated and the adaptation list comes from corpus text.
 
 ---
 

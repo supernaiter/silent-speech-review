@@ -803,6 +803,27 @@
    "loc": "Sec. 2; Table 2",
    "quote": "For session independent experiments, the training set comprised all three utterances from the ﬁrst session, and instances 1 and 3 from the second session.",
    "used_by": "session-independent-emg-based-speech-recognition"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Sec. 4.2 items 5-6; Table 4",
+   "quote": "unsupervised adaptation is performed on the test data using hypothesis from the computed classiﬁer",
+   "used_by": "towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation"
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "role": "prior",
+   "loc": "Sec. 5.2",
+   "quote": "used 10, 20, 30, or 40 training utterances to adapt the system towards the data of the respective test session.",
+   "used_by": "towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation"
+  },
+  {
+   "pid": "isca-wand18_interspeech",
+   "role": "sota",
+   "loc": "Sec. 6; Table 2",
+   "quote": "reduction of 17.0% on the development dataset and 4.7% on the evaluation dataset",
+   "used_by": "towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation"
   }
  ],
  "known_item_recall": {
@@ -860,7 +881,8 @@
   "aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat",
   "session-independent-emg-based-speech-recognition",
   "session-independent-non-audible-speech-recognition-using-surface-electromyography",
-  "silentwear-an-ultra-low-power-wearable-system-for-emg-based-silent-speech-recognition"
+  "silentwear-an-ultra-low-power-wearable-system-for-emg-based-silent-speech-recognition",
+  "towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation"
  ],
  "filtered_population_aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat": {
   "population_unique_prior": 26,
@@ -1738,5 +1760,431 @@
    "isca-deng09-semgdisord",
    "isca-toth09_interspeech"
   ]
+ },
+ "filtered_population_towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation": {
+  "cutoff": "prior = first public before 2014-03 (target first public 2014-09, Interspeech 2014, Singapore, 14-18 September 2014); [concurrent] = 2014-03 to 2015-03; [later] = after 2015-03",
+  "setting": "all surface-EMG speech decoders (word, phone or sentence recognition, EMG-to-speech) first public before 2014-03, classified by session handling; the table rule (held-out session test) defines the subset of 3 that test a held-out re-attached session; reviews, models and non-decoders excluded; versions merged by title; the 18 members before 2010-07 are those of this table for session-independent-emg-based-speech-recognition; isca-wand09_interspeech added; the target reference list checked",
+  "prior_unique": 32,
+  "counts": {
+   "within one recording": 15,
+   "pooled multi-session random split": 2,
+   "unresolved": 8,
+   "held-out re-attached session": 2,
+   "split not by session": 4,
+   "held-out session, test-session tokens in training": 1
+  },
+  "unclassified": 8,
+  "held_out_session_with_adaptation": [
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0003169702950300"
+  ],
+  "unsupervised_session_adaptation_prior": [
+   "doi-10.1109-asru.2005.1566521"
+  ],
+  "design_compared": "unsupervised confidence-weighted model-space MLLR on 40 unlabelled sentences of a held-out re-attached session, scored on 10 other sentences of that session, continuous recognition",
+  "members": [
+   {
+    "id": "dtic-ada410037",
+    "first_public": "2001-10",
+    "source": "read (Chan et al. 2001; MBEC 2001 version cited by the target)",
+    "session_handling": "single recording, alternate-word split",
+    "design": "within one recording"
+   },
+   {
+    "id": "ntrs-20030018896",
+    "first_public": "2003-07",
+    "source": "target reference (Jorgensen et al. 2003), read (NTRS copy)",
+    "session_handling": "exemplars over 6 days, test exemplars drawn at random from all sessions",
+    "design": "pooled multi-session random split"
+   },
+   {
+    "id": "isca-manabe03_eurospeech",
+    "first_public": "2003-09",
+    "source": "read",
+    "session_handling": "leave-one-set-out within one recording",
+    "design": "within one recording"
+   },
+   {
+    "id": "manabe-zhang-2004-embs",
+    "first_public": "2004-09",
+    "source": "cited by Maier-Hein 2005, design unresolved",
+    "session_handling": "not given in the citing paper",
+    "design": "unresolved"
+   },
+   {
+    "id": "jorgensen-binsted-2005-hicss",
+    "first_public": "2005-01",
+    "source": "cited by Maier-Hein 2005, design unresolved",
+    "session_handling": "not given in the citing paper",
+    "design": "unresolved"
+   },
+   {
+    "id": "doi-10.1109-asru.2005.1566521",
+    "first_public": "2005-11",
+    "source": "read (same group; target reference)",
+    "session_handling": "train on one or three sessions, test on another after electrode re-attachment; pooling, normalization, feature-space adaptation",
+    "design": "held-out re-attached session",
+    "adaptation": "session pooling, variance normalization, supervised and unsupervised feature-space adaptation (constrained ML transform) on single channels; unsupervised variant uses the whole test set"
+   },
+   {
+    "id": "ntrs-20050242013",
+    "first_public": "2005-11",
+    "source": "read (NTRS copy)",
+    "session_handling": "four sessions pooled, random 70/30 split",
+    "design": "pooled multi-session random split"
+   },
+   {
+    "id": "doi-10.1109-icassp.2006.1660093",
+    "first_public": "2006-05",
+    "source": "passage read (same group)",
+    "session_handling": "one speaker, one recording session",
+    "design": "within one recording"
+   },
+   {
+    "id": "isca-walliczek06_interspeech",
+    "first_public": "2006-09",
+    "source": "passage read (same group)",
+    "session_handling": "five sessions per speaker; recordings of each word split in halves",
+    "design": "split not by session"
+   },
+   {
+    "id": "isca-jou06_interspeech",
+    "first_public": "2006-09",
+    "source": "read (same group; target reference)",
+    "session_handling": "one speaker, one recording session",
+    "design": "within one recording"
+   },
+   {
+    "id": "doi-10.1109-icassp.2007.366934",
+    "first_public": "2007-04",
+    "source": "passage read (same group; target reference)",
+    "session_handling": "one speaker, one recording session",
+    "design": "within one recording"
+   },
+   {
+    "id": "isca-wand07_interspeech",
+    "first_public": "2007-08",
+    "source": "passage read (same group; versions isca-wand07_emgwav merged)",
+    "session_handling": "same one-session data as Jou et al. 2006",
+    "design": "within one recording"
+   },
+   {
+    "id": "isca-meltzner08_semgsubvoc",
+    "first_public": "2008-09",
+    "source": "passage read (versions isca-meltzner08-subvocal, isca-meltzner08_semg merged)",
+    "session_handling": "four of six tokens train, two test; no held-out session named",
+    "design": "split not by session"
+   },
+   {
+    "id": "doi-10.5220-0001549601550162",
+    "first_public": "2009-01",
+    "source": "read (same group; target reference)",
+    "session_handling": "two sessions per speaker without electrode removal; training and testing within a session",
+    "design": "within one recording"
+   },
+   {
+    "id": "isca-deng09-semgdisord",
+    "first_public": "2009-09",
+    "source": "passage read",
+    "session_handling": "speaker-dependent models as in earlier work; no held-out session named",
+    "design": "split not by session"
+   },
+   {
+    "id": "isca-toth09_interspeech",
+    "first_public": "2009-09",
+    "source": "passage read (same group)",
+    "session_handling": "train and test sets within the same recordings",
+    "design": "within one recording"
+   },
+   {
+    "id": "doi-10.1016-j.specom.2009.12.002",
+    "first_public": "2009-12",
+    "source": "read (same group; target reference)",
+    "session_handling": "per-session SPEC training and BASE testing",
+    "design": "within one recording"
+   },
+   {
+    "id": "doi-10.5220-0002814100220031",
+    "first_public": "2010-01",
+    "source": "read (same group; target reference)",
+    "session_handling": "base recognizer trained on the same session",
+    "design": "within one recording"
+   },
+   {
+    "id": "isca-raugas10_interspeech",
+    "first_public": "2010-09",
+    "source": "read",
+    "session_handling": "second session partly held out; two of its three instances in training",
+    "design": "held-out session, test-session tokens in training"
+   },
+   {
+    "id": "isca-sridhar10_interspeech",
+    "first_public": "2010-09",
+    "source": "passage read",
+    "session_handling": "tokens of two sessions pooled, instance split",
+    "design": "split not by session"
+   },
+   {
+    "id": "isca-janke10_interspeech",
+    "first_public": "2010-09",
+    "source": "read (same group)",
+    "session_handling": "40 SPEC training and 10 BASE test utterances of one session",
+    "design": "within one recording"
+   },
+   {
+    "id": "doi-10.5220-0003169702950300",
+    "first_public": "2011-01",
+    "source": "read (same group; target reference [3])",
+    "session_handling": "7 pooled source sessions, held-out re-attached target session; supervised MLLR on 10-40 transcribed target-session sentences",
+    "design": "held-out re-attached session",
+    "adaptation": "supervised MLLR"
+   },
+   {
+    "id": "isca-wand11_interspeech",
+    "first_public": "2011-08",
+    "source": "passage read (same group; target reference [13])",
+    "session_handling": "per-session training and testing",
+    "design": "within one recording"
+   },
+   {
+    "id": "doi-10.5220-0003786100910100",
+    "first_public": "2012-02",
+    "source": "passage read",
+    "session_handling": "single-session evaluation",
+    "design": "within one recording"
+   },
+   {
+    "id": "doi-10.5220-0004252400890096",
+    "first_public": "2013-02",
+    "source": "passage read (same group; target reference [10])",
+    "session_handling": "per-session training and testing",
+    "design": "within one recording"
+   },
+   {
+    "id": "sugie-tsunoda-1985-tbme",
+    "first_public": "1985-07",
+    "source": "target reference [4], design unresolved",
+    "session_handling": "not given in the target",
+    "design": "unresolved"
+   },
+   {
+    "id": "morse-obrien-1986-cbm",
+    "first_public": "1986",
+    "source": "target reference [5], design unresolved",
+    "session_handling": "not given in the target",
+    "design": "unresolved"
+   },
+   {
+    "id": "meltzner-2011-embc",
+    "first_public": "2011-08",
+    "source": "target reference [9], design unresolved",
+    "session_handling": "not given in the target",
+    "design": "unresolved"
+   },
+   {
+    "id": "wand-2012-biosignals",
+    "first_public": "2012-02",
+    "source": "target reference [14] (same group), design unresolved",
+    "session_handling": "not given in the target",
+    "design": "unresolved"
+   },
+   {
+    "id": "lee-2010-tbme",
+    "first_public": "2010",
+    "source": "target reference [17], EMG-to-acoustic prediction, design unresolved",
+    "session_handling": "not given in the target",
+    "design": "unresolved"
+   },
+   {
+    "id": "janke-2012-icassp",
+    "first_public": "2012-03",
+    "source": "target reference [18] (same group), EMG-to-speech, design unresolved",
+    "session_handling": "not given in the target",
+    "design": "unresolved"
+   },
+   {
+    "id": "isca-wand09_interspeech",
+    "first_public": "2009-09",
+    "source": "passage read (same group)",
+    "session_handling": "per-session SPEC training and BASE testing",
+    "design": "within one recording"
+   }
+  ],
+  "concurrent": [
+   {
+    "id": "isca-wand14b_interspeech",
+    "first_public": "2014-09",
+    "design": "EMG-UKA corpus description (target reference [19]); session-dependent baselines"
+   },
+   {
+    "id": "isca-deng14b_interspeech",
+    "first_public": "2014-09",
+    "design": "within one recording"
+   },
+   {
+    "id": "isca-telaar14_interspeech",
+    "first_public": "2014-09",
+    "design": "real-time decoder toolkit"
+   },
+   {
+    "id": "freitas-2014-biosignals",
+    "first_public": "2014-03",
+    "design": "velum movement detection (target reference [15]); unresolved"
+   }
+  ],
+  "excluded": {
+   "isca-herff11_interspeech": "no decoder (feedback and spectral analysis)",
+   "isca-meltzner13_interspeech": "demonstration without a session test",
+   "doi-10.5772-16622": "cued-speech video, not EMG",
+   "isca-fang12_eog": "EOG, not a speech-production EMG decoder",
+   "doi-10.1016-j.specom.2009.08.002": "review",
+   "doi-10.1586-erd.10.34": "review",
+   "doi-10.1186-1475-925x-10-31": "survey"
+  },
+  "inclusion_rule_at_target_time": "all surface-EMG speech decoders first public before 2014-03, classified by session handling (within one recording, split not by session, pooled random split, held-out re-attached session with or without adaptation); reviews and non-decoders excluded; versions merged; same-group papers counted as separate designs; the target reference list checked",
+  "held_out_session_test": [
+   "doi-10.1109-asru.2005.1566521",
+   "isca-raugas10_interspeech",
+   "doi-10.5220-0003169702950300"
+  ]
+ },
+ "usual_approach_at_target_time_towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation": {
+  "design": "session-dependent evaluation: training and test data from one recording, no re-attached held-out session",
+  "n": 15,
+  "of_classified": 24,
+  "tier": "confirmed (read passages), unique studies",
+  "population_unique": 32,
+  "pids": [
+   "isca-jou06_interspeech",
+   "doi-10.1016-j.specom.2009.12.002",
+   "isca-janke10_interspeech",
+   "isca-wand11_interspeech",
+   "doi-10.5220-0004252400890096"
+  ],
+  "note": "15 of 24 classified prior sEMG decoders (32 in all, 8 unresolved) train and test within one recording; 2 hold out a re-attached session with adaptation (Maier-Hein et al. 2005: supervised and unsupervised feature-space adaptation on ten digits; Wand and Schultz 2011: supervised MLLR on sentences); 1 of them adapts without labels; 3 of 24 test a held-out re-attached session."
+ },
+ "state_of_the_art_towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation": {
+  "pid": "isca-wand18_interspeech",
+  "year": 2018,
+  "metric": "relative WER reduction from unsupervised domain-adversarial training without target transcripts, DNN frontend with per-session feature normalization, EMG-UKA, 24 held-out evaluation sessions (24 development), 2 speakers, 6 source sessions, 108-word test vocabulary, speaker-dependent; authors report the effect varies drastically across session combinations",
+  "value": "4.7% relative (29.9% to 28.5% WER) on evaluation; 17.0% relative on development",
+  "unit": "% relative WER",
+  "timing": "later",
+  "gmm_frontend_without_adaptation": "30.6% / 41.4%"
+ },
+ "candidate_decisions_towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation": {
+  "dtic-ada410037": "prior member: within one recording",
+  "ntrs-20030018896": "prior member: pooled multi-session random split",
+  "isca-manabe03_eurospeech": "prior member: within one recording",
+  "manabe-zhang-2004-embs": "prior member: unresolved",
+  "jorgensen-binsted-2005-hicss": "prior member: unresolved",
+  "doi-10.1109-asru.2005.1566521": "prior member: held-out re-attached session",
+  "ntrs-20050242013": "prior member: pooled multi-session random split",
+  "doi-10.1109-icassp.2006.1660093": "prior member: within one recording",
+  "isca-walliczek06_interspeech": "prior member: split not by session",
+  "isca-jou06_interspeech": "prior member: within one recording",
+  "doi-10.1109-icassp.2007.366934": "prior member: within one recording",
+  "isca-wand07_interspeech": "prior member: within one recording",
+  "isca-meltzner08_semgsubvoc": "prior member: split not by session",
+  "doi-10.5220-0001549601550162": "prior member: within one recording",
+  "isca-deng09-semgdisord": "prior member: split not by session",
+  "isca-toth09_interspeech": "prior member: within one recording",
+  "doi-10.1016-j.specom.2009.12.002": "prior member: within one recording",
+  "doi-10.5220-0002814100220031": "prior member: within one recording",
+  "isca-raugas10_interspeech": "prior member: held-out session, test-session tokens in training",
+  "isca-sridhar10_interspeech": "prior member: split not by session",
+  "isca-janke10_interspeech": "prior member: within one recording",
+  "doi-10.5220-0003169702950300": "prior member: held-out re-attached session",
+  "isca-wand11_interspeech": "prior member: within one recording",
+  "doi-10.5220-0003786100910100": "prior member: within one recording",
+  "doi-10.5220-0004252400890096": "prior member: within one recording",
+  "sugie-tsunoda-1985-tbme": "prior member: unresolved",
+  "morse-obrien-1986-cbm": "prior member: unresolved",
+  "meltzner-2011-embc": "prior member: unresolved",
+  "wand-2012-biosignals": "prior member: unresolved",
+  "lee-2010-tbme": "prior member: unresolved",
+  "janke-2012-icassp": "prior member: unresolved",
+  "isca-wand14_interspeech": "target",
+  "isca-wand14b_interspeech": "concurrent (2014-09)",
+  "isca-deng14b_interspeech": "concurrent (2014-09)",
+  "isca-telaar14_interspeech": "concurrent (2014-09)",
+  "isca-wand18_interspeech": "later (2018-09), state of the art",
+  "arxiv-2609.21436": "later (2026), different task (25-class sentence classification, accuracy)",
+  "isca-herff11_interspeech": "excluded: no decoder (feedback and spectral analysis)",
+  "isca-meltzner13_interspeech": "excluded: demonstration without a session test",
+  "doi-10.5772-16622": "excluded: cued-speech video, not EMG",
+  "isca-fang12_eog": "excluded: EOG, not a speech-production EMG decoder",
+  "doi-10.1016-j.specom.2009.08.002": "excluded: review",
+  "doi-10.1586-erd.10.34": "excluded: review",
+  "doi-10.1186-1475-925x-10-31": "excluded: survey",
+  "arxiv-2509.04507": "later (2025)",
+  "arxiv-2509.21964": "later (2025)",
+  "arxiv-2602.01879": "later (2025)",
+  "arxiv-2603.02847": "later (2026)",
+  "arxiv-2606.01264": "later (2026), dataset",
+  "arxiv-2609.36687-myocodec": "later (2026)",
+  "doi-10.1016-j.specom.2010.01.001": "excluded: review",
+  "doi-10.1038-s41467-022-33457-9": "later (2022), version of pmc-9530138-straintssi",
+  "doi-10.1038-s41597-022-01147-2": "later (2022)",
+  "doi-10.1038-s44460-025-00010-2": "later (2026)",
+  "doi-10.1109-access.2020.3026579": "excluded: review",
+  "doi-10.1109-access.2024.3356597": "later (2024)",
+  "doi-10.1109-taslp-2017-2738568": "later (2017)",
+  "doi-10.22214-ijraset.2026.82364": "later (2026)",
+  "doi-10.3390-app13137746": "later (2023)",
+  "isca-aminidigehsara22_interspeech": "later (2022), radar",
+  "isca-botelho20_interspeech": "later (2020), speech-to-EMG",
+  "isca-raugas10": "version of isca-raugas10_interspeech (merged)",
+  "isca-salomons23_interspeech": "later (2023)",
+  "isca-simada90_icslp": "excluded: hooked-wire EMG physiology (1990), no decoder",
+  "pmc-11842755-bcilearning": "later (2025)",
+  "pmc-13006734-cvos-ssi": "later (2026)",
+  "pmc-4466523-emgnasal": "later (2015)",
+  "pmc-8569408-semgchannels": "later (2021)",
+  "pmc-8781659-fmcw-radar": "later (2022)",
+  "pmc-8791746-persianwords": "later (2022)",
+  "pmc-8913675-sfcw-radar": "later (2022)",
+  "pmc-9530138-straintssi": "later (2022)",
+  "zenodo-22441724-leakctrl": "later (2026)",
+  "isca-wand09_interspeech": "prior member: within one recording"
+ },
+ "verdict_towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation": "standard, not ahead: 2 of 24 classified priors (3 of 24 test a held-out re-attached session) adapt to a re-attached session, one without labels (Maier-Hein et al. 2005, read: silently mouthed sessions, incremental variant, supervised and unsupervised equal); the added confidence weighting is not ablated",
+ "tally_towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 41,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "session-independent training, normalization or unsupervised / feature-space adaptation without new labeled session data",
+   "n": 11,
+   "tier": "term search",
+   "population_unique": 41
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2609.21436",
+   "year": 2026,
+   "metric": "cross-day accuracy without test-day calibration, around-ear electrophysiology, 25 Mandarin sentences, six held-out participants, three seeds",
+   "value": "92.24%",
+   "timing": "later"
+  },
+  "read": 18,
+  "read_prior": [
+   "arxiv-2504.21214",
+   "arxiv-2506.13835",
+   "arxiv-2509.21964",
+   "arxiv-2603.02847",
+   "doi-10.1016-j.specom.2009.12.002",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0001549601550162",
+   "doi-10.5220-0003169702950300",
+   "dtic-ada410037",
+   "isca-jou04_interspeech",
+   "isca-jou06_interspeech",
+   "isca-manabe03_eurospeech",
+   "isca-raugas10_interspeech",
+   "pmc-8913675-sfcw-radar"
+  ],
+  "unread": 41,
+  "confirmed_unique": 0,
+  "known_item_recall": 1.0
  }
 }
