@@ -1,0 +1,35 @@
+{
+ "target": "arxiv-2612.07208",
+ "first_public": "2026-12",
+ "window": "prior before 2026-06; concurrent 2026-06 to 2027-06; later after 2027-06",
+ "setting": "systems that estimate articulatory parameters, trajectories or vocal-tract shapes from acoustic speech (acoustic-to-articulatory inversion and articulatory copy synthesis), any articulatory representation and any training regime; one population for both topics",
+ "changed": {
+  "M02": {
+   "what": "a learned articulatory-to-acoustic decoder, retrained each iteration and frozen in a second phase, adds an acoustic loss to the encoder that otherwise learns from VTL-generated (audio, motor, anatomy) triples",
+   "topic": "articulatory-inversion-acoustic-training-signal",
+   "design_compared": "training signal of the inversion: measured articulatory targets / acoustic matching through a synthesizer or model / inverse network on synthesizer-generated pairs / learned differentiable decoder loss",
+   "metric": "mean Pearson correlation with measured EMA; MCD, STOI, ASR WER of the resynthesis"
+  },
+  "M12": {
+   "what": "joint report of ASR WER, STOI, MCD, log-F0 RMSE and EMA correlation, a four-point loss-weight sweep, chance controls for EMA correlation",
+   "topic": "articulatory-inversion-evaluation",
+   "design_compared": "how inferred articulation is scored: measured-articulation agreement only / acoustic or perceptual scoring of a resynthesis only / both",
+   "metric": "mean Pearson correlation with measured EMA"
+  }
+ },
+ "incidental": {},
+ "unchanged": {
+  "M01": "habitual read speech (HPRC, two speaking rates)",
+  "M03": "speaker-dependent: random utterance split of the eight HPRC speakers following Sun et al. 2022",
+  "M04": "voiced read speech",
+  "M05": "microphone audio as input; EMA used only for evaluation",
+  "M06": "Conformer encoder to 22 VTL motor parameters and 13 anatomy parameters, VTL synthesis (Sun et al. 2022 lineage)",
+  "M07": "none",
+  "M08": "VTL-synthesized waveform and motor trajectories",
+  "M09": "none",
+  "M10": "none",
+  "M11": "denoised test recordings as acoustic reference; HPRC EMA via VTL simulated sensor sites as articulatory reference",
+  "M13": "offline, no device"
+ },
+ "inclusion_rule": "Studies whose system estimates articulatory parameters, trajectories or vocal-tract shapes from the acoustic speech signal (with or without video), by supervised regression, codebook or analysis-by-synthesis search, or training on synthesizer-generated pairs. Excluded: forward articulatory-to-acoustic synthesis only, non-acoustic inputs (EMA, ultrasound, MRI, video, EMG, EEG), speech-to-EMG, phoneme- or text-driven articulation, inversion used only as a front end for recognition, verification, conversion or analysis, corpora without an inversion system, reviews and neuroscience studies; versions merged by title."
+}
