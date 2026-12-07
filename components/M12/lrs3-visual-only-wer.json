@@ -4232,6 +4232,38 @@
    "quote": "Mean and standard deviation over three random seeds are reported for the 50-epoch runs.",
    "by": "unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Sec. 6; Table 7",
+   "quote": "The model achieves WERs of 17.6%, 0.9%, and 0.8% on VSR, ASR, and A VSR, respectively",
+   "timing": "later",
+   "by": "synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision"
+  },
+  {
+   "pid": "arxiv-2302.10915",
+   "role": "sota",
+   "loc": "Abstract; Sec. 5",
+   "quote": "a new state-of-the-art of 12.8% WER for visual speech recognition",
+   "timing": "concurrent",
+   "by": "synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Sec. 3; Table 2",
+   "quote": "we train ten models for each experiment and report the mean and standard deviation of the WER over the ten runs",
+   "timing": "prior",
+   "by": "synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "role": "prior",
+   "loc": "Abstract; Table 1",
+   "quote": "A V-HuBERT achieves 32.5% WER with only 30 hours of labeled",
+   "timing": "prior",
+   "by": "synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision"
   }
  ],
  "known_item_recall": {
@@ -4283,6 +4315,7 @@
   "auto-avsr-audio-visual-speech-recognition-with-automatic-labels",
   "jointly-learning-visual-and-auditory-speech-representations-from-raw-data",
   "learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction",
+  "synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision",
   "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video",
   "unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs",
   "vallr-visual-asr-language-model-for-lip-reading",
@@ -4835,5 +4868,84 @@
   "unread": 372,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision": "Published rule dated against 2023-03 over the VSR/AVSR population: studies whose text names LRS3 and WER, classified by whether they report a spread over repeated training runs; for the state of the art, labelled, pseudo-labelled, unlabelled and synthetic hours and LM use behind each value. Boundary: surveys excluded; test-set confidence intervals or bootstrap errors are counted apart from training-run spread; spread wording counts only where it refers to WER.",
+ "dated_pattern_counts_synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision": {
+  "cutoffs": "first public relative to the target (2023-03): prior before 2022-09, [concurrent] 2022-09 to 2023-09, [later] after 2023-09; month from the arXiv id, else the year of any version (2022 and 2023 without a month: date unresolved); versions grouped by record key and by title; target excluded",
+  "population": "prior VSR/AVSR studies whose text names LRS3 and WER: 35 unique, 33 after removing 2 surveys (arxiv-2110.07879, arxiv-2205.10839)",
+  "regex": "standard deviation, std, plus-minus a number, confidence interval, random seed(s), different seeds, n independent or repeated runs or trials, averaged over n runs or seeds",
+  "tier": "pattern match, mention count (text names LRS3 and WER), spread matches decided",
+  "prior_hits": 7,
+  "prior_decisions": {
+   "arxiv-2202.13084": "training-run spread: ten runs, mean and standard deviation (same group as the target)",
+   "doi-10.3390-s21237890": "fold spread: five cross-validation folds of re-split sentences in a viseme-to-word converter, not repeated training on the fixed test set",
+   "arxiv-1807.05162": "test-set bootstrap errors only",
+   "arxiv-1911.04890": "test-set 95% confidence intervals only",
+   "arxiv-1809.02108": "no spread (augmentation range)",
+   "arxiv-2102.06657": "no spread (feature normalisation)",
+   "arxiv-2110.07879": "survey, excluded"
+  },
+  "prior_counts": {
+   "population": 33,
+   "training_run_spread": 1,
+   "fold_spread_on_resplit": 1,
+   "test_set_interval_only": 2,
+   "no_spread": 29
+  }
+ },
+ "usual_approach_synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision": {
+  "design": "one WER per system with no training-run spread",
+  "n": 29,
+  "tier": "pattern match",
+  "population_unique": 33,
+  "pids": [
+   "arxiv-2201.02184",
+   "arxiv-2110.07603",
+   "arxiv-1809.02108"
+  ],
+  "note": "mention count: 33 prior studies whose text names LRS3 and WER; training-run spread 1, fold spread on a re-split 1, test-set intervals only 2, none 29"
+ },
+ "state_of_the_art_synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER, Huge, LRS2+LRS3 labels (656 h) and 2,649 h unlabelled, no external LM, no synthetic video (SynthVSR LARGE 16.9% with LM, 18.2% without); non-public 100k h: LP Conformer 12.8% without external LM [concurrent]",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision": {
+  "population_unique": 33,
+  "usual_approach": {
+   "design": "one WER per system with no training-run spread",
+   "n": 29,
+   "tier": "pattern match",
+   "population_unique": 33,
+   "pids": [
+    "arxiv-2201.02184",
+    "arxiv-2110.07603",
+    "arxiv-1809.02108"
+   ],
+   "note": "mention count: 33 prior studies whose text names LRS3 and WER; training-run spread 1, fold spread on a re-split 1, test-set intervals only 2, none 29"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2602.19316",
+   "year": 2026,
+   "metric": "LRS3 VSR WER, Huge, LRS2+LRS3 labels (656 h) and 2,649 h unlabelled, no external LM, no synthetic video (SynthVSR LARGE 16.9% with LM, 18.2% without); non-public 100k h: LP Conformer 12.8% without external LM [concurrent]",
+   "value": 17.6,
+   "unit": "% WER",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": [
+   "arxiv-2602.19316",
+   "arxiv-2302.10915",
+   "arxiv-2202.13084",
+   "arxiv-2201.02184"
+  ],
+  "read_prior": [
+   "arxiv-2202.13084",
+   "arxiv-2201.02184"
+  ]
  }
 }
