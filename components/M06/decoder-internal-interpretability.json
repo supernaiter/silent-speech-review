@@ -670,6 +670,20 @@
    "role": "sota",
    "loc": "Sec. 2 (Decoder, Evaluation); Sec. 3",
    "quote": "We use six-fold cross-validation over 200 samples per condition and perform all patching analyses on held-out test samples"
+  },
+  {
+   "pid": "arxiv-2609-31992-mechinterp",
+   "role": "sota",
+   "loc": "Sec. 2",
+   "quote": "We compare overlap against a permutation null",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
+  },
+  {
+   "pid": "doi-10.1038-s41593-020-0608-8",
+   "role": "prior",
+   "loc": "Results, Anatomical contributions",
+   "quote": "compute the derivative of the encoder–decoder’s loss function with respect to the electrode activities",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
   }
  ],
  "state_of_the_art": {
@@ -703,6 +717,62 @@
   "known_item_recall": null
  },
  "used_by": [
-  "mechanistic-interpretability-of-brain-to-speech-models-across-speech-modes"
- ]
+  "mechanistic-interpretability-of-brain-to-speech-models-across-speech-modes",
+  "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
+ ],
+ "inclusion_rule_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": "Speech decoders from any signal whose trained model is analysed for what it relies on: input attribution (saliency, gradients, occlusion, channel or frequency importance, weight-to-pattern transforms), hidden-layer probing, or interventions on internal activations. Boundary: architecture ablations, interpretable-by-design features without an analysis of the trained model, and mapping studies without a decoder are excluded; versions count once.",
+ "target_time_population_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "cutoff": {
+   "target_first_public": "2022-06",
+   "prior_before": "2021-12",
+   "concurrent": "2021-12 to 2022-12"
+  },
+  "note": "4 prior speech decoders analyse the trained model: 3 from the topic candidates (lip video, audio-visual, vocal-tract MRI) and Makin et al. 2020 (ECoG, loss-gradient attribution per electrode), which the target cites; Gabor-feature lip reading (2020) uses interpretable features without analysing the trained model and is excluded; other early candidates are reviews, perception studies or non-speech tasks. The target transforms the trained spatial and temporal filter weights of its compact network into spatial and frequency-domain patterns, the method of the authors' 2021 motor-ECoG paper (target ref. 40).",
+  "prior": [
+   {
+    "pid": "arxiv-1611.01599",
+    "first_public": "2016-11",
+    "signal": "lip video",
+    "design": "input attribution (saliency maps)"
+   },
+   {
+    "pid": "arxiv-1804.11127",
+    "first_public": "2018-04",
+    "signal": "audio-visual",
+    "design": "input attribution (saliency of input features)"
+   },
+   {
+    "pid": "isca-leeuwen19_interspeech",
+    "first_public": "2019-09",
+    "signal": "vocal-tract MRI",
+    "design": "input attribution (saliency maps) and hidden-layer embedding analysis"
+   },
+   {
+    "pid": "doi-10.1038-s41593-020-0608-8",
+    "first_public": "2020-03",
+    "signal": "ECoG",
+    "design": "input attribution (derivative of the loss with respect to electrode activity)"
+   }
+  ],
+  "prior_unique": 4
+ },
+ "target_time_tally_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "input attribution": 4,
+  "hidden-layer probing": 1,
+  "internal intervention": 0,
+  "neural-recording decoders": 1
+ },
+ "usual_approach_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "design": "input attribution",
+  "n": 4,
+  "tier": "pattern match",
+  "population_unique": 4,
+  "pids": [
+   "arxiv-1611.01599",
+   "arxiv-1804.11127",
+   "isca-leeuwen19_interspeech",
+   "doi-10.1038-s41593-020-0608-8"
+  ],
+  "basis": "prior population at the target's time (first public before 2021-12)"
+ }
 }

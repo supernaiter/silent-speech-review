@@ -355,6 +355,20 @@
    "role": "prior",
    "loc": "Sec. 2.2",
    "quote": "optimize a CTC loss on character sequence, and a weighted auxiliary mean-squared error loss on the MFCCs"
+  },
+  {
+   "pid": "arxiv-1911.11610-impeegasr",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "initializing the weights of the ﬁrst few RNN layers in the CTC network with weights of a RNN trained to predict",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
+  },
+  {
+   "pid": "doi-10.1038-s41593-020-0608-8",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "adding an auxiliary penalty to the encoder that obliges the middle layer of the RNN to predict the MFCCs of the speech audio",
+   "read_for": "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
   }
  ],
  "known_item_recall": {
@@ -400,12 +414,85 @@
  },
  "used_by": [
   "brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings",
-  "machine-translation-of-cortical-activity-to-text-with-an-encoder-decoder-framework"
+  "machine-translation-of-cortical-activity-to-text-with-an-encoder-decoder-framework",
+  "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro"
  ],
  "population_by_period_machine-translation-of-cortical-activity-to-text-with-an-encoder-decoder-framework": {
   "up to 2019": 5,
   "later": 6,
   "year unknown": 5,
   "note": "Pattern-match population (16 unique studies) by earliest ledger year."
+ },
+ "inclusion_rule_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": "Text or speech-unit decoders from a non-acoustic signal whose training regresses acoustic or articulatory features of the paired produced speech from an intermediate layer that is discarded at use time, jointly (auxiliary loss) or in a separate earlier stage (pretraining or frozen front end). Boundary: synthesis outputs, targets from pretrained speech encoders and acoustic-articulatory inversion are excluded; versions count once.",
+ "target_time_population_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "cutoff": {
+   "target_first_public": "2022-06",
+   "prior_before": "2021-12",
+   "concurrent": "2021-12 to 2022-12"
+  },
+  "note": "16 candidates: 3 prior decoders meet the rule; 4 acoustic-articulatory inversion, 1 not a text or unit decoder, 9 first public after 2021-11.",
+  "prior": [
+   {
+    "pid": "arxiv-1911.11610-impeegasr",
+    "first_public": "2019-11",
+    "signal": "EEG",
+    "design": "staged: recurrent layers pretrained to regress MFCC and articulatory features, then used to initialise the CTC recognizer"
+   },
+   {
+    "pid": "doi-10.1038-s41593-020-0608-8",
+    "first_public": "2020-03",
+    "signal": "ECoG",
+    "design": "joint auxiliary MFCC loss, discarded at test"
+   },
+   {
+    "pid": "doi-10.1088-1741-2552-abc742",
+    "first_public": "2019-09",
+    "signal": "ECoG",
+    "design": "joint auxiliary regularisation on MFCC and articulatory features"
+   }
+  ],
+  "prior_unique": 3,
+  "decisions": {
+   "include_prior": [
+    "arxiv-1911.11610-impeegasr",
+    "doi-10.1038-s41593-020-0608-8",
+    "doi-10.1088-1741-2552-abc742"
+   ],
+   "exclude_inversion": [
+    "isca-fang14_interspeech",
+    "isca-richmond07_interspeech",
+    "isca-ouni05_interspeech",
+    "isca-sorokin05_interspeech"
+   ],
+   "exclude_not_text_or_unit_decoder": [
+    "isca-dahmani19_interspeech"
+   ],
+   "exclude_later": [
+    "arxiv-2302.08841",
+    "arxiv-2305.19603",
+    "arxiv-2502.12002",
+    "arxiv-2505.22024-resound",
+    "arxiv-2603.20246",
+    "arxiv-2604-00982-visg",
+    "arxiv-2608.16360",
+    "isca-lee25d_interspeech",
+    "isca-li23l_interspeech"
+   ]
+  }
+ },
+ "target_time_tally_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "joint auxiliary loss": 2,
+  "staged acoustic pretraining": 1
+ },
+ "usual_approach_speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro": {
+  "design": "joint auxiliary acoustic loss",
+  "n": 2,
+  "tier": "pattern match",
+  "population_unique": 3,
+  "pids": [
+   "doi-10.1038-s41593-020-0608-8",
+   "doi-10.1088-1741-2552-abc742"
+  ],
+  "basis": "prior population at the target's time (first public before 2021-12)"
  }
 }
