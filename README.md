@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **310 silent speech interface (SSI) papers** (2003–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-07.
+Reviews of **311 silent speech interface (SSI) papers** (2003–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-07.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (23) · [Surface EMG](#surface-emg) (32) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (111) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (116) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (13) · [Other sensors](#other-sensors) (1)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (23) · [Surface EMG](#surface-emg) (32) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (111) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (116) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (14) · [Other sensors](#other-sensors) (1)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 286; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 287; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
 - [A cross-species neural foundation model for end-to-end speech decoding](reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
@@ -398,6 +398,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 
 | Year | Paper | Task | Vocabulary | Speaker | Session | Online | Key result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026 | [Evaluating the Intelligibility-Articulatory Fidelity Trade-Off in Speaker-Dependent Articulatory Copy Synthesis](reviews/evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop/) | Articulatory copy synthesis: estimating VocalTractLab motor and anatomy parameters from read speech and resynthesizing it | Open read sentences (HPRC) | Eight English speakers, all seen in training and test (speaker-dependent) | Random utterance split 10292 / 1292 / 1284 following Sun et al. 2022 | Offline | Decoder acoustic loss (weight 0.1) lowers Whisper WER from 74.7% to 43.9% and mean EMA correlation from 0.289 to 0.260 against a reimplemented Conformer baseline |
 | 2026 | [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](reviews/nasovoce/) | Low-audibility speech enhancement and recognition | Open vocabulary (via an off-the-shelf recognizer) | Not stated | Not stated | Not stated | Not reported |
 | 2026 | [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](reviews/sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/) | Dataset; silent speech recognition | Open vocabulary, 5,356 word types | Speaker-dependent | 360 sessions (180 per mode); 20 held-out test sessions per mode | Offline | 26.3% silent WER with mixed voiced/silent training (78.4% voiced-only training) |
 | 2025 | [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](reviews/poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/) | Spelling-based text entry and user authentication | 50 English words spelled with 26 letters | Speaker-dependent | Cross-session | Not stated | 67.3% Top-1 word accuracy across 11 users; authentication TPR 81.76%, FPR 3.2% |

@@ -1,4 +1,4 @@
-% Entry order = reference numbers [1]-[11] in evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop.md. UTF-8.
+% Entry order = reference numbers [1]-[13] in evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop.md. UTF-8.
 
 @misc{grafe2026tradeoff,
   author = {Grafé, Henry and Arora, Vipul and Van hamme, Hugo},
@@ -11,52 +11,24 @@
   note = {Target.}
 }
 
-@article{gao2024acs,
-  author = {Gao, Yingming and Birkholz, Peter and Li, Ya},
-  title = {{Articulatory Copy Synthesis Based on the Speech Synthesizer VocalTractLab and Convolutional Recurrent Neural Networks}},
-  journal = {IEEE/ACM Transactions on Audio, Speech, and Language Processing},
-  year = {2024},
-  volume = {32},
-  pages = {1845-1858},
-  doi = {10.1109/TASLP.2024.3372874},
-  note = {Cited by the target; articulatory-to-acoustic decoder loss, WER evaluation.}
+@inproceedings{krug2023selfsup,
+  author = {Krug, Paul Konstantin and Birkholz, Peter and Gerazov, Branislav and van Niekerk, Daniel R. and Xu, Anqi and Xu, Yi},
+  title = {{Self-Supervised Solution to the Control Problem of Articulatory Synthesis}},
+  booktitle = {Proc. Interspeech 2023},
+  year = {2023},
+  pages = {4329-4333},
+  doi = {10.21437/Interspeech.2023-2173},
+  note = {Prior; TensorTract, inverse model trained through a frozen learned forward model, scored by ASR WER.}
 }
 
-@inproceedings{krug2025tensortract,
-  author = {Krug, Paul Konstantin and Wagner, Christoph and Birkholz, Peter and Stich, Timo},
-  title = {{Precisely Controllable Neural Speech Synthesis}},
-  booktitle = {Proc. IEEE ICASSP 2025},
-  year = {2025},
-  doi = {10.1109/ICASSP49660.2025.10890772},
-  note = {Cited by the target; TensorTract 2 reference system.}
-}
-
-@inproceedings{promon2013distal,
-  author = {Prom-on, Santitham and Birkholz, Peter and Xu, Yi},
-  title = {{Training an Articulatory Synthesizer with Continuous Acoustic Data}},
-  booktitle = {Proc. Interspeech 2013},
-  year = {2013},
-  doi = {10.21437/Interspeech.2013-98},
-  note = {Prior; VocalTractLab controls learned on an acoustic error, compared with EMA.}
-}
-
-@inproceedings{richmond2013acoustic,
-  author = {Richmond, Korin and Ling, Zhenhua and Yamagishi, Junichi and Uría, Benigno},
-  title = {{On the Evaluation of Inversion Mapping Performance in the Acoustic Domain}},
-  booktitle = {Proc. Interspeech 2013},
-  year = {2013},
-  doi = {10.21437/Interspeech.2013-179},
-  note = {Prior; articulatory and acoustic-domain evaluation of inversion.}
-}
-
-@inproceedings{sun2022anatomy,
+@inproceedings{sun2022physio,
   author = {Sun, Yifan and Huang, Qinlong and Wu, Xihong},
-  title = {{Unsupervised Acoustic-to-Articulatory Inversion with Variable Vocal Tract Anatomy}},
+  title = {{Unsupervised Inference of Physiologically Meaningful Articulatory Trajectories with VocalTractLab}},
   booktitle = {Proc. Interspeech 2022},
   year = {2022},
-  pages = {4656-4660},
-  doi = {10.21437/Interspeech.2022-477},
-  note = {Baseline lineage; speech-only training, EMA for evaluation.}
+  pages = {4661-4665},
+  doi = {10.21437/Interspeech.2022-659},
+  note = {Prior; MixNet copy-synthesis system with anatomy, source of the target baselines; also reports a DPG baseline.}
 }
 
 @inproceedings{wu2023siaai,
@@ -70,6 +42,64 @@
   note = {Prior; EMA-supervised inversion on HPRC with held-out speakers.}
 }
 
+@inproceedings{promon2013distal,
+  author = {Prom-on, Santitham and Birkholz, Peter and Xu, Yi},
+  title = {{Training an Articulatory Synthesizer with Continuous Acoustic Data}},
+  booktitle = {Proc. Interspeech 2013},
+  year = {2013},
+  doi = {10.21437/Interspeech.2013-98},
+  note = {Prior; VocalTractLab controls learned on an acoustic error, compared with EMA.}
+}
+
+@article{gao2024acs,
+  author = {Gao, Yingming and Birkholz, Peter and Li, Ya},
+  title = {{Articulatory Copy Synthesis Based on the Speech Synthesizer VocalTractLab and Convolutional Recurrent Neural Networks}},
+  journal = {IEEE/ACM Transactions on Audio, Speech, and Language Processing},
+  year = {2024},
+  volume = {32},
+  pages = {1845-1858},
+  doi = {10.1109/TASLP.2024.3372874},
+  note = {Prior; VTL copy synthesis with an acoustic-loss regularizer, scored by ASR.}
+}
+
+@inproceedings{krug2025tensortract,
+  author = {Krug, Paul Konstantin and Wagner, Christoph and Birkholz, Peter and Stich, Timo},
+  title = {{Precisely Controllable Neural Speech Synthesis}},
+  booktitle = {Proc. IEEE ICASSP 2025},
+  year = {2025},
+  doi = {10.1109/ICASSP49660.2025.10890772},
+  note = {Prior; TensorTract 2, VTL-trajectory-based neural synthesis.}
+}
+
+@inproceedings{shibata2021dpg,
+  author = {Shibata, Hayato and Zhang, Mingxin and Shinozaki, Takahiro},
+  title = {{Unsupervised Acoustic-to-Articulatory Inversion Neural Network Learning Based on Deterministic Policy Gradient}},
+  booktitle = {Proc. IEEE Spoken Language Technology Workshop (SLT)},
+  year = {2021},
+  pages = {530-537},
+  doi = {10.1109/SLT48900.2021.9383554},
+  note = {Prior; inverse network trained with a learned critic of the acoustic reward.}
+}
+
+@inproceedings{sun2022anatomy,
+  author = {Sun, Yifan and Huang, Qinlong and Wu, Xihong},
+  title = {{Unsupervised Acoustic-to-Articulatory Inversion with Variable Vocal Tract Anatomy}},
+  booktitle = {Proc. Interspeech 2022},
+  year = {2022},
+  pages = {4656-4660},
+  doi = {10.21437/Interspeech.2022-477},
+  note = {Baseline lineage; speech-only training, EMA for evaluation.}
+}
+
+@inproceedings{richmond2013acoustic,
+  author = {Richmond, Korin and Ling, Zhenhua and Yamagishi, Junichi and Uría, Benigno},
+  title = {{On the Evaluation of Inversion Mapping Performance in the Acoustic Domain}},
+  booktitle = {Proc. Interspeech 2013},
+  year = {2013},
+  doi = {10.21437/Interspeech.2013-179},
+  note = {Prior; articulatory and acoustic-domain evaluation of inversion.}
+}
+
 @inproceedings{gao2019genetic,
   author = {Gao, Yingming and Stone, Simon and Birkholz, Peter},
   title = {{Articulatory Copy Synthesis Based on a Genetic Algorithm}},
@@ -80,6 +110,19 @@
   note = {Prior; VocalTractLab copy synthesis with acoustic and perceptual scoring.}
 }
 
+@article{cho2024sparc,
+  author = {Cho, Cheol Jun and Wu, Peter and Prabhune, Tejas S. and Agarwal, Dhruv and Anumanchipalli, Gopala K.},
+  title = {{Coding Speech Through Vocal Tract Kinematics}},
+  journal = {IEEE Journal of Selected Topics in Signal Processing},
+  year = {2024},
+  volume = {18},
+  pages = {1427-1440},
+  doi = {10.1109/JSTSP.2024.3497655},
+  eprint = {2406.12998},
+  archivePrefix = {arXiv},
+  note = {Prior; SPARC, inversion plus neural resynthesis scored by HPRC correlation and Whisper WER.}
+}
+
 @inproceedings{huckvale2005stops,
   author = {Huckvale, Mark and Howard, Ian},
   title = {{Teaching a Vocal Tract Simulation to Imitate Stop Consonants}},
@@ -87,24 +130,4 @@
   year = {2005},
   doi = {10.21437/Interspeech.2005-848},
   note = {Prior; inverse network trained on synthesizer babble.}
-}
-
-@inproceedings{mcghee2024intelligible,
-  author = {McGhee, Charles and Knill, Kate and Gales, Mark},
-  title = {{Highly Intelligible Speaker-Independent Articulatory Synthesis}},
-  booktitle = {Proc. Interspeech 2024},
-  year = {2024},
-  pages = {3375-3379},
-  doi = {10.21437/Interspeech.2024-1160},
-  note = {Cited by the target; ASR WER for articulatory synthesis.}
-}
-
-@inproceedings{sun2022physio,
-  author = {Sun, Yifan and Huang, Qinlong and Wu, Xihong},
-  title = {{Unsupervised Inference of Physiologically Meaningful Articulatory Trajectories with VocalTractLab}},
-  booktitle = {Proc. Interspeech 2022},
-  year = {2022},
-  pages = {4661-4665},
-  doi = {10.21437/Interspeech.2022-659},
-  note = {Cited by the target; source of its baselines.}
 }

@@ -1,0 +1,4392 @@
+{
+ "topic": "articulatory-inversion-acoustic-training-signal",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "acoustic-to-articulatory|articulatory inversion|speech inversion|copy synthesis|VocalTractLab|inversion mapping",
+ "scope": "ledger",
+ "fulltext_pattern": "acoustic-to-articulatory|acoustic to articulatory|acoustic-articulatory inversion|articulatory inversion|speech inversion|inversion mapping|copy synthesis|articulatory resynthesis|vocaltractlab|vocal tract lab",
+ "inclusion_rule": "Studies whose system estimates articulatory parameters, trajectories or vocal-tract shapes from the acoustic speech signal (with or without video), by supervised regression, codebook or analysis-by-synthesis search, or training on synthesizer-generated pairs. Excluded: forward articulatory-to-acoustic synthesis only, non-acoustic inputs (EMA, ultrasound, MRI, video, EMG, EEG), speech-to-EMG, phoneme- or text-driven articulation, inversion used only as a front end for recognition, verification, conversion or analysis, corpora without an inversion system, reviews and neuroscience studies; versions merged by title.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 31,
+  "slot_filled_unique": 31,
+  "string_match_folders": 85,
+  "string_match_unique": 83,
+  "fulltext_only_folders": 207
+ },
+ "ledger_tally": {
+  "design_slot": "M02",
+  "design_slot_fill": 0.003,
+  "sparse": true,
+  "design_values": [],
+  "pattern_counts": [
+   {
+    "design": "analysis-by-synthesis or codebook search",
+    "n": 64,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s41593-026-02456-0",
+     "doi-10.26092-elib.5498",
+     "doi-10.1101-2025.05.27.656311",
+     "isca-siddarth22_interspeech",
+     "arxiv-1904.06083"
+    ]
+   },
+   {
+    "design": "distal learning",
+    "n": 3,
+    "tier": "pattern match",
+    "pids": [
+     "isca-promon13_interspeech",
+     "isca-huckvale05_interspeech",
+     "isca-sun22b_interspeech"
+    ]
+   },
+   {
+    "design": "learned forward model as loss",
+    "n": 0,
+    "tier": "pattern match",
+    "pids": []
+   }
+  ],
+  "metric_pattern": "MCD|mel-cepstral",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "inter-speaker MCD spread (dB)",
+   "value": 0.6,
+   "unit": "dB",
+   "raw": "~0.6 dB best-vs-worst speaker spread",
+   "pid": "doi-10.5220-0005754100960105",
+   "year": 2016,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "mcdRelFricatives",
+   "value": 1.67,
+   "unit": null,
+   "raw": "relative MCD reduction fricatives %",
+   "pid": "isca-bawab09_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T6 MCD ft-tl",
+   "value": 2.72,
+   "unit": "dB",
+   "raw": "2.72",
+   "pid": "arxiv-2011.09804",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T2 MCD f1 lstm",
+   "value": 2.82,
+   "unit": "dB",
+   "raw": "2.82",
+   "pid": "arxiv-2008.00889",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best per-speaker MCD dB, f1 CNN-LSTM",
+   "value": 2.82,
+   "unit": null,
+   "raw": "2.82",
+   "pid": "isca-csapo20_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "average mel-cepstral distortion (dB), EMA-to-spectrum LSTM-RNN, Table 1",
+   "value": 3.09,
+   "unit": "dB",
+   "raw": "LSTM-RNN average MCD 3.09 dB vs DNN 3.43 vs GMM 3.61 (Table 1)",
+   "pid": "isca-liu16g_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SA synthesized speech MCD (dB)",
+   "value": 3.38,
+   "unit": null,
+   "raw": "3.38",
+   "pid": "doi-10.1101-2025.05.27.656311",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "MCD-vowel",
+   "value": 4.25,
+   "unit": "dB",
+   "raw": "vowel median MCD",
+   "pid": "doi-10.1109-taslp-2017-2757263",
+   "year": 2017,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SP MCD",
+   "value": 4.63,
+   "unit": null,
+   "raw": "4.63",
+   "pid": "isca-sun22b_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "SPK2 DI+FM MCD dB",
+   "value": 4.985,
+   "unit": null,
+   "raw": "4.985",
+   "pid": "isca-cao17_interspeech",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-2307.02471",
+  "isca-saha18-vtmri",
+  "isca-csapo23_interspeech",
+  "isca-tepperman09b_interspeech",
+  "isca-cortes26_interspeech",
+  "isca-musti11_avsp",
+  "isca-fabre14_interspeech",
+  "isca-scheck23_interspeech",
+  "isca-suzuki98c_icslp",
+  "isca-parida15_interspeech",
+  "isca-liu16g_interspeech",
+  "doi-10.1016-j.csl.2015.02.003",
+  "isca-cai09_interspeech",
+  "isca-p14_interspeech",
+  "pmc-13276358-saitema",
+  "arxiv-2409.02451",
+  "doi-10.1016-j.specom.2017.08.002",
+  "arxiv-2408.05641",
+  "isca-engwall08_usinstruct",
+  "isca-toth05_interspeech",
+  "isca-zheng23b-usenhance",
+  "arxiv-2306.05374",
+  "doi-10.1007-s13311-018-00692-2",
+  "arxiv-2305.14933",
+  "arxiv-2206.07327",
+  "isca-frankel00_icslp",
+  "isca-aminidigehsara22-radarheadset",
+  "pmc-5992088-articulkin",
+  "pmc-10510111-recon",
+  "isca-wang15g_interspeech"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1904.05259",
+   "key": "t:autoencoderbasedarticulatorytoacousticmappingforultrasoundsilentspeechinterfaces",
+   "title": "Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "arxiv-1904.06083",
+   "key": "t:dnnbasedacoustictoarticulatoryinversionusingultrasoundtongueimaging",
+   "title": "DNN-based Acoustic-to-Articulatory Inversion using Ultrasound Tongue Imaging",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-1904.06083 | doi=10.48550/arxiv.1904.06083 | title=DNN-based Acoustic-to-Articulatory Inversion using Ultrasound Tongue Imaging | venue=arXiv; UIS Bucaramanga Colombia + BME/MTA-ELTE Budapest | task_family",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-1911.11610-impeegasr",
+   "key": "t:improvingeegbasedcontinuousspeechrecognition",
+   "title": "Improving EEG based Continuous Speech Recognition",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "arxiv-2006.12594",
+   "key": "t:articulatorywavenetautoregressivemodelforacoustictoarticulatoryinversion",
+   "title": "Articulatory-WaveNet: Autoregressive Model For Acoustic-to-Articulatory Inversion",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Articulatory-WaveNet: Autoregressive Model For Acoustic-to-Articulatory Inversion | intended_use_cases=research_of_inner_speech, other | task_family=intermediate_signal_processing | Study.stu",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2008.00889",
+   "key": "t:speakerdependentarticulatorytoacousticmappingusingrealtimemriofthevocaltract",
+   "title": "Speaker dependent articulatory-to-acoustic mapping using real-time MRI of the vocal tract",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "arxiv-2009.02110",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "key": "t:talasynchronisedmultispeakercorpusofultrasoundtongueimagingaudioandlipvideos",
+   "title": "TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "arxiv-2101.11245",
+   "key": "t:convolutionalneuralnetworkbasedageestimationusingbmodeultrasoundtongueimage",
+   "title": "Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "arxiv-2105.15162",
+   "key": "t:automaticaudiovisualsynchronisationforultrasoundtongueimaging",
+   "title": "Automatic audiovisual synchronisation for ultrasound tongue imaging",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "arxiv-2106.11769",
+   "key": "arxiv-2106.11769",
+   "title": "Improving Ultrasound Tongue Image Reconstruction from Lip Images Using Self-supervised Learning and Attention Mechanism",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "arxiv-2107.05550",
+   "key": "t:extendingtexttospeechsynthesiswitharticulatorymovementpredictionusingultrasoundt",
+   "title": "Extending Text-to-Speech Synthesis with Articulatory Movement Prediction using Ultrasound Tongue Imaging",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "phoneme or text input (articulatory prediction for synthesis or coarticulation modelling)"
+  },
+  {
+   "pid": "arxiv-2203.17072",
+   "key": "t:manipulationoforalcancerspeechusingneuralarticulatorysynthesis",
+   "title": "Manipulation of oral cancer speech using neural articulatory synthesis",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "arxiv-2205.13755",
+   "key": "t:acoustictoarticulatoryspeechinversionwithmultitasklearning",
+   "title": "Acoustic-to-articulatory Speech Inversion with Multi-task Learning",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Acoustic-to-articulatory Speech Inversion with Multi-task Learning | intended_use_cases=research_of_inner_speech, other | task_family=intermedia",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2206.07327",
+   "key": "t:exploitingcrossdomainandcrosslingualultrasoundtongueimagingfeaturesforelderlyand",
+   "title": "Exploiting Cross-domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "arxiv-2209.06337",
+   "key": "t:deepspeechsynthesisfromarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from Articulatory Representations",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "arxiv-2302.06419",
+   "key": "t:avdata2vecselfsupervisedlearningofaudiovisualspeechrepresentationswithcontextual",
+   "title": "AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "arxiv-2302.06774",
+   "key": "t:speakerindependentacoustictoarticulatoryspeechinversion",
+   "title": "Speaker-Independent Acoustic-to-Articulatory Speech Inversion",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Speaker-Independent Acoustic-to-Articulatory Speech Inversion | intended_use_cases=research_of_inner_speech, other | task_family=intermediate_signal_processing | St",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2305.14933",
+   "key": "t:incorporatingultrasoundtongueimagesforaudiovisualspeechenhancementthroughknowled",
+   "title": "Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement through Knowledge Distillation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "arxiv-2306.05374",
+   "key": "t:towardsultrasoundtongueimagepredictionfromeegduringspeechproduction",
+   "title": "Towards Ultrasound Tongue Image prediction from EEG during speech production",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "arxiv-2307.02471",
+   "key": "t:deepspeechsynthesisfrommribasedarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from MRI-Based Articulatory Representations",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "arxiv-2309.10455",
+   "key": "t:incorporatingultrasoundtongueimagesforaudiovisualspeechenhancement",
+   "title": "Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "arxiv-2310.16287",
+   "key": "t:towardsstreamingspeechtoavatarsynthesis",
+   "title": "Towards Streaming Speech-to-Avatar Synthesis",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2312.13603",
+   "key": "t:stylemodelingformultispeakerarticulationtospeech",
+   "title": "Style Modeling for Multi-Speaker Articulation-to-Speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "arxiv-2403.05820",
+   "key": "t:anaudiotextualdiffusionmodelforconvertingspeechsignalsintoultrasoundtongueimagin",
+   "title": "An Audio-textual Diffusion Model For Converting Speech Signals Into Ultrasound Tongue Imaging Data",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "s reimplemented DNN baseline across output resolutions. | task_family=intermediate_signal_processing | extra.Task.scope=Acoustic-to-articulatory inversion: speech audio -> mid-sagittal ultrasound tongue image sequences; A+T uses Whisper transcripts->BERT embedding",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2406.12998",
+   "key": "arxiv-2406.12998",
+   "title": "Coding Speech through Vocal Tract Kinematics",
+   "year": 2024,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2406.17329",
+   "key": "t:speakerindependentacoustictoarticulatoryinversionthroughmultichannelattentiondis",
+   "title": "Speaker-Independent Acoustic-to-Articulatory Inversion through Multi-Channel Attention Discriminator",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Speaker-Independent Acoustic-to-Articulatory Inversion through Multi-Channel Attention Discriminator | intended_use_cases=research_of_inner_speech, other | task_fam",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2407.21345",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "arxiv-2408.05641",
+   "key": "t:towardsaquantitativeanalysisofcoarticulationwithaphonemetoarticulatorymodel",
+   "title": "Towards a Quantitative Analysis of Coarticulation with a Phoneme-to-Articulatory Model",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "phoneme or text input (articulatory prediction for synthesis or coarticulation modelling)"
+  },
+  {
+   "pid": "arxiv-2409.02451",
+   "key": "t:fasthighqualityandparameterefficientarticulatorysynthesisusingdifferentiabledsp",
+   "title": "Fast, High-Quality and Parameter-Efficient Articulatory Synthesis using Differentiable DSP",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "arxiv-2412.13387",
+   "key": "t:deepspeechsynthesisfrommultimodalarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from Multimodal Articulatory Representations",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "arxiv-2504.13308",
+   "key": "t:acoustictoarticulatoryinversionofspeechdatadrivenapproacheschallengesapplication",
+   "title": "Acoustic to Articulatory Inversion of Speech; Data Driven Approaches, Challenges, Applications, and Future Scope",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Acoustic to Articulatory Inversion of Speech; Data Driven Approaches, Challenges, Applications, and Future Scope | intended_use_cases=speech_restoration,",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "arxiv-2504.18099",
+   "key": "t:trackingarticulatorydynamicsinspeechwithafixedweightbilstmcnnarchitecture",
+   "title": "Tracking Articulatory Dynamics in Speech with a Fixed-Weight BiLSTM-CNN Architecture",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2505.13814",
+   "key": "t:articulatoryfeaturepredictionfromsurfaceemgduringspeechproduction",
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "arxiv-2506.08981",
+   "key": "t:frostemafinnishandrussianoralspeechdatasetofelectromagneticarticulographymeasure",
+   "title": "FROST-EMA: Finnish and Russian Oral Speech Dataset of Electromagnetic Articulography Measurements with L1, L2 and Imitated L2 Accents",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "arxiv-2506.11862",
+   "key": "arxiv-2506.11862",
+   "title": "Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "arxiv-2510.00914",
+   "key": "t:reconstructionofthecompletevocaltractcontourthroughacoustictoarticulatoryinversi",
+   "title": "Reconstruction of the Complete Vocal Tract Contour Through Acoustic to Articulatory Inversion Using Real-Time MRI Data",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Reconstruction of the Complete Vocal Tract Contour Through Acoustic to Articulatory Inversion Using Real-Time MRI Data | intended_use_cases=speech_restoration, assistive_text_entry | task_family=intermediate_signa",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2511.07955",
+   "key": "t:speechemotionrecognitionwithphonationexcitationinformationandarticulatorykinemat",
+   "title": "Speech Emotion Recognition with Phonation Excitation Information and Articulatory Kinematics",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "arxiv-2603.04840",
+   "key": "t:anapproachtosimultaneousacquisitionofrealtimemrivideoeegandsurfaceemgforarticula",
+   "title": "An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review of Neural Mechanisms, Hardware, Algorithms, Evaluation, Clinical Pathways and Future Directions",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "arxiv-2603.17543",
+   "key": "t:auroramodelofformanttotongueinversionfordidacticandclinicalapplications",
+   "title": "AURORA Model of Formant-to-Tongue Inversion for Didactic and Clinical Applications",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "hester / Lancaster University | Study.research_objective=Develop and qualitatively evaluate AURORA, a formant-to-tongue articulatory inversion model (F1,F2 -> tongue displacement/shape) as a didactic aid and foundation for real-time vowel biofeedback. | extra.Ta",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "arxiv-2604.18920",
+   "key": "t:comparisonofsemgencodingaccuracyacrossspeechmodesusingarticulatoryandphonemefeat",
+   "title": "Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "idean cost; silent->aloud). | Representation.transformation_definition=SPARC articulatory features from aloud audio via acoustic-to-articulatory inversion [5]; 12 kinematic features (UL/LL x/y, jaw/lower-incisor, tongue tip/blade/dorsum x/y) at 50 Hz; +pitch+loudn",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "arxiv-2604.19362",
+   "key": "t:articulatorymovementsinfluenceelectromagneticwavetransmissionthroughthevocaltrac",
+   "title": "Articulatory movements influence electromagnetic wave transmission through the vocal tract",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "arxiv-2606.16327",
+   "key": "t:artboostsyntheticarticulatorydataaugmentationforacoustictoarticulatoryinversion",
+   "title": "ArtBoost: Synthetic Articulatory Data Augmentation for Acoustic-to-Articulatory Inversion",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=ArtBoost: Synthetic Articulatory Data Augmentation for Acoustic-to-Articulatory Inversion | intended_use_cases=speech_restoration, assistive_text_entry | task_family=intermediate_signal_processing |",
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "doi-10-1523-jneurosci-1206-18-2018",
+   "key": "t:differentialrepresentationofarticulatorygesturesandphonemesinprecentralandinferi",
+   "title": "Differential Representation of Articulatory Gestures and Phonemes in Precentral and Inferior Frontal Gyri",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1007-s13311-018-00692-2",
+   "key": "t:thepotentialforaspeechbraincomputerinterfaceusingchronicelectrocorticography",
+   "title": "The Potential for a Speech Brain-Computer Interface Using Chronic Electrocorticography",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.02.003",
+   "key": "t:datadrivenarticulatorysynthesiswithdeepneuralnetworks",
+   "title": "Data driven articulatory synthesis with deep neural networks",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.09.008",
+   "key": "t:statisticalconversionofsilentarticulationintoaudiblespeechusingfullcovariancehmm",
+   "title": "Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2016.02.002",
+   "key": "doi-10.1016-j.csl.2016.02.002",
+   "title": "A silent speech system based on permanent magnet articulography and direct synthesis",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "doi-10.1016-j.jphysparis.2017.07.002",
+   "key": "doi-10.1016-j.jphysparis.2017.07.002",
+   "title": "Key considerations in designing a speech brain-computer interface",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "doi-10.1016-j.neuron.2018.04.031",
+   "key": "p:doi-10.1016-j.neuron.2018.04.031",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "key": "t:silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2017.08.002",
+   "key": "t:automaticanimationofanarticulatorytonguemodelfromultrasoundimagesofthevocaltract",
+   "title": "Automatic animation of an articulatory tongue model from ultrasound images of the vocal tract",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "doi-10.1016-s0885-2308-03-00005-6",
+   "key": "doi-10.1016-s0885-2308-03-00005-6",
+   "title": "Modelling the uncertainty in recovering articulation from acoustics",
+   "year": 2003,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "doi-10.1038-s41583-024-00819-9",
+   "key": "t:thespeechneuroprosthesis",
+   "title": "The speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "key": "p:doi-10.1038-s41586-019-1119-1",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02456-0",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07237-9",
+   "key": "t:saitemaatridimensionalelectromagneticarticulographydatabaseformandarinwithdivers",
+   "title": "SAIT-EMA: A Tridimensional Electromagnetic Articulography Database for Mandarin with Diverse Language Backgrounds",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07704-3",
+   "key": "t:amultimodalspeechproductiondatasetwithtimealignedarticulographyeegaudioandvocalt",
+   "title": "A multimodal speech-production dataset with time-aligned articulography, EEG, audio, and vocal-tract anatomy",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-07862-x",
+   "key": "t:wholebraindynamicsofarticulatoryacousticandsemanticspeechrepresentations",
+   "title": "Whole-brain dynamics of articulatory, acoustic and semantic speech representations",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abc742",
+   "key": "t:brain2charadeeparchitecturefordecodingtextfrombrainrecordings",
+   "title": "Brain2Char: a deep architecture for decoding text from brain recordings",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace8be",
+   "key": "t:directspeechreconstructionfromsensorimotorbrainactivitywithoptimizeddeeplearning",
+   "title": "Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae4cca",
+   "key": "t:acrossspeakerarticulatoryreconstructionfromsensorimotorcortexforgeneralizablebra",
+   "title": "Across-speaker articulatory reconstruction from sensorimotor cortex for generalizable brain-computer interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1101-2025.05.27.656311",
+   "key": "t:neuralhierarchyforcodingarticulatorydynamicsinspeechimageryandproduction",
+   "title": "Neural hierarchy for coding articulatory dynamics in speech imagery and production",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "eta1 12-24, beta2 24-40, low-gamma 40-70, high-gamma 70-150 Hz); beta1 maximal modality responsiveness; 13-dim AKTs via acoustic-to-articulatory inversion | extra.Configuration.configuration_scope=triple-stream parallel neural decoder (PyTorch/Keras): ResNet-34 sy",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1101-2025.10.08.680888",
+   "key": "p:doi-10.1101-2025.10.08.680888",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1101-2025.10.09.681482",
+   "key": "p:doi-10.1101-2025.10.09.681482",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2010.5495712",
+   "key": "t:reconstructingthefulltonguecontourfromemaxraymicrobeam",
+   "title": "Reconstructing the Full Tongue Contour from EMA/X-ray Microbeam",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "doi-10.1109-icassp49660.2025.10890772",
+   "key": "doi-10.1109-icassp49660.2025.10890772",
+   "title": "Precisely Controllable Neural Speech Synthesis",
+   "year": 2025,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "doi-10.1109-slt48900.2021.9383554",
+   "key": "doi-10.1109-slt48900.2021.9383554",
+   "title": "Unsupervised Acoustic-to-Articulatory Inversion Neural Network Learning Based on Deterministic Policy Gradient",
+   "year": 2021,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "doi-10.1109-slt48900.2021.9383619",
+   "key": "t:talasynchronisedmultispeakercorpusofultrasoundtongueimagingaudioandlipvideos",
+   "title": "TaL: A Synchronised Multi-Speaker Corpus of Ultrasound Tongue Imaging, Audio, and Lip Videos",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "doi-10.1109-tasl.2008.2011515",
+   "key": "doi-10.1109-tasl.2008.2011515",
+   "title": "Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "key": "t:emgtospeechdirectgenerationofspeechfromfacialelectromyographicsignals",
+   "title": "EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2757263",
+   "key": "p:doi-10.1109-taslp-2017-2757263",
+   "title": null,
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2015.2464702",
+   "key": "t:speakeradaptiveacousticarticulatoryinversionusingcascadedgaussianmixtureregressi",
+   "title": "Speaker-Adaptive Acoustic-Articulatory Inversion using Cascaded Gaussian Mixture Regression",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi:10.1109/TASLP.2015.2464702 | title=Speaker-Adaptive Acoustic-Articulatory Inversion using Cascaded Gaussian Mixture Regression | authors=Thomas Hueber, Laurent Girin, Xavier Alameda-Pineda, Gérard Bailly",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2651398",
+   "key": "t:acousticarticulatorymappingforspeakeradaptationthejointgaussianmixtureregression",
+   "title": "Acoustic-Articulatory Mapping for Speaker Adaptation: The Joint Gaussian Mixture Regression (J-GMR)",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "eview_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=cross-speaker acoustic-articulatory inversion using only a few sentences of audio-only source-speaker data: new J-GMR model adds a direct Z-Y link to the Z-X-Y casca",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2024.3372874",
+   "key": "doi-10.1109-taslp.2024.3372874",
+   "title": "Articulatory Copy Synthesis Based on the Speech Synthesizer VocalTractLab and Convolutional Recurrent Neural Networks",
+   "year": 2024,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "doi-10.1121-1.3455847",
+   "key": "doi-10.1121-1.3455847",
+   "title": "A generalized smoothness criterion for acoustic-to-articulatory inversion",
+   "year": 2010,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1005119",
+   "key": "doi-10.1371-journal.pcbi.1005119",
+   "title": "Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "doi-10.18653-v1-w15-5114",
+   "key": "t:determininganoptimalsetoffleshpointsontonguelipsandjawforcontinuoussilentspeechr",
+   "title": "Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2007-25",
+   "key": "t:acquisitionandsynchronizationofmultimodalarticulatorydata",
+   "title": "Acquisition and synchronization of multimodal articulatory data",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-230",
+   "key": "t:multimodalhmmbasedspeechtospeechconversionsystemforsilentspeechinterfaces",
+   "title": "Multimodal HMM-based speech-to-speech conversion system for silent speech interfaces",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2011-316",
+   "key": "t:announcingtheelectromagneticarticulographyday1subsetofthemngu0articulatorycorpus",
+   "title": "Announcing the Electromagnetic Articulography (Day 1) Subset of the mngu0 Articulatory Corpus",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2012-225",
+   "key": "t:continuousarticulatorytoacousticmappingusingphonebasedtrajectoryhmmforasilentspe",
+   "title": "Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2013-176",
+   "key": "t:realtimecontrolofa2danimationmodelofthevocaltractusingoptopalatography",
+   "title": "Real-time control of a 2D animation model of the vocal tract using optopalatography",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "key": "t:personalizingmyoelectricsilentspeechinterfacesviacrossspeakertrainingandvoicetim",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "doi-10.3311-wins2023-012",
+   "key": "p:doi-10.3311-wins2023-012",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2023.1124065",
+   "key": "t:overtspeechdecodingfromcorticalactivityacomparisonofdifferentlinearmethods",
+   "title": "Overt speech decoding from cortical activity: a comparison of different linear methods",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "doi-10.3390-s22228601",
+   "key": "t:optimizingtheultrasoundtongueimagerepresentationforresidualnetworkbasedarticulat",
+   "title": "Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "doi-10.48550-arxiv.1904.06083",
+   "key": "t:dnnbasedacoustictoarticulatoryinversionusingultrasoundtongueimaging",
+   "title": "DNN-based Acoustic-to-Articulatory Inversion using Ultrasound Tongue Imaging",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=DNN-based Acoustic-to-Articulatory Inversion using Ultrasound Tongue Imaging | authors=D. Porras; A. Sepúlveda-Sepúlveda; T.G. Csapó | venue=Interspeech 2",
+   "decision": "exclude",
+   "reason": "version of arxiv-1904.06083 (merged by title)"
+  },
+  {
+   "pid": "doi-10.48550-arxiv.2407.21345",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "doi-10.5220-0005754100960105",
+   "key": "t:directspeechgenerationforasilentspeechinterfacebasedonpermanentmagnetarticulogra",
+   "title": "Direct Speech Generation for a Silent Speech Interface based on Permanent Magnet Articulography",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "doi-10.5220-0005824501080116",
+   "key": "doi-10.5220-0005824501080116",
+   "title": "Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "doi-10.63317-2b659u3p6oeh",
+   "key": "t:ssr7000asynchronizedcorpusofultrasoundtongueimagingforendtoendsilentspeechrecogn",
+   "title": "SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "doi-10.64898-2026.03.02.709171",
+   "key": "t:dissociablefrequencyregimesinhumantemporalcortexintegratefacialandacousticcuesdu",
+   "title": "Dissociable frequency regimes in human temporal cortex integrate facial and acoustic cues during natural speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "isca-almoubayed10_interspeech",
+   "key": "t:acoustictoarticulatoryinversionbasedonlocalregression",
+   "title": "Acoustic-to-Articulatory Inversion based on Local Regression",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/almoubayed10-interspeech | title=Acoustic-to-Articulatory Inversion based on Local Regression | authors=Samer Al Moubayed, G. Ananthakrishnan | venue=Interspeech 2010 | review_s",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-aminidigehsara22-radarheadset",
+   "key": "t:auserfriendlyheadsetforradarbasedsilentspeechrecognition",
+   "title": "A user-friendly headset for radar-based silent speech recognition",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-aminidigehsara22_interspeech",
+   "key": "t:auserfriendlyheadsetforradarbasedsilentspeechrecognition",
+   "title": "A User-Friendly Headset for Radar-Based Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-ananthakrishnan09_interspeech",
+   "key": "t:insearchofnonuniquenessintheacoustictoarticulatorymapping",
+   "title": "In search of Non-uniqueness in the Acoustic-to-Articulatory Mapping",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/ananthakrishnan09-interspeech | title=In search of Non-uniqueness in the Acoustic-to-Articulatory Mapping | authors=G. Ananthakrishnan, Daniel Neiberg, Olov Engwall | venue=Interspeech 2009 | review_state=source_check",
+   "decision": "exclude",
+   "reason": "analysis of the acoustic-articulatory mapping without an inversion system"
+  },
+  {
+   "pid": "isca-aron07_interspeech",
+   "key": "t:acquisitionandsynchronizationofmultimodalarticulatorydata",
+   "title": "Acquisition and synchronization of multimodal articulatory data",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-arsikere14_interspeech",
+   "key": "t:speakerrecognitionviafusionofsubglottalfeaturesandmfccs",
+   "title": "Speaker recognition via fusion of subglottal features and MFCCs",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-aryal15_interspeech",
+   "key": "t:articulatorybasedconversionofforeignaccentswithdeepneuralnetworks",
+   "title": "Articulatory-based conversion of foreign accents with deep neural networks",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-badino17_interspeech",
+   "key": "p:isca-badino17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-bailly98_icslp",
+   "key": "t:synergybetweenjawandlipstonguemovementsconsequencesinarticulatorymodelling",
+   "title": "Synergy between jaw and lips/tongue movements: consequences in articulatory modelling",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "verdamped-coupling hypothesis needed to explain average slopes physically; quasi-static approximation weak in acoustico-articulatory inversion | extra.Limitation.status=acknowledged | extra.Limitation.limitation=biomechanical models w/ muscular activations share",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-baligar26_interspeech",
+   "key": "t:towardanarticulatoryweaknessindexforspeechkinematicsinparkinsonsdisease",
+   "title": "Toward an Articulatory Weakness Index for Speech Kinematics in Parkinson’s Disease",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-bawab09_interspeech",
+   "key": "p:isca-bawab09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-berry14_interspeech",
+   "key": "t:acousticandkinematiccharacteristicsofvowelproductionthroughavirtualvocaltractind",
+   "title": "Acoustic and kinematic characteristics of vowel production through a virtual vocal tract in dysarthria",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-biasutto19_labialgru",
+   "key": "t:modelinglabialcoarticulationwithbidirectionalgatedrecurrentnetworksandtransferle",
+   "title": "Modeling Labial Coarticulation with Bidirectional Gated Recurrent Networks and Transfer Learning",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "phoneme or text input (articulatory prediction for synthesis or coarticulation modelling)"
+  },
+  {
+   "pid": "isca-birkholz11b_interspeech",
+   "key": "t:synthesisofbreathynormalandpressedphonationusingatwomassmodelwithatriangularglot",
+   "title": "Synthesis of breathy, normal, and pressed phonation using a two-mass model with a triangular glottis",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "get_population=general_population | tested_population=healthy_volunteers | Acquisition.sensor_geometry=simulation only: VocalTractLab two-mass vocal-fold model, finite-difference at 44100 Hz | Representation.feature_dimensions=inclined mass elements ->",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-birkholz19_vfgeo",
+   "key": "t:perceptualoptimizationofanenhancedgeometricvocalfoldmodelforarticulatoryspeechsy",
+   "title": "Perceptual optimization of an enhanced geometric vocal fold model for articulatory speech synthesis",
+   "year": 2019,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "dy.research_objective=perceptually optimize parameters of an enhanced Titze-type geometric vocal fold model embedded in VocalTractLab for male and female voices | Study.unit_of_analysis=5 German words x 2 genders x 405 parameter variants = 4050 synthesi",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-botelho20-speech2emg",
+   "key": "t:towardsilentparalinguisticsspeechtoemgretrievingarticulatorymuscleactivityfromsp",
+   "title": "Toward Silent Paralinguistics: Speech-to-EMG – Retrieving Articulatory Muscle Activity from Speech",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech-to-EMG mapping: muscle activity, not articulator kinematics or vocal-tract shape"
+  },
+  {
+   "pid": "isca-botelho20_interspeech",
+   "key": "p:isca-botelho20_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech-to-EMG mapping: muscle activity, not articulator kinematics or vocal-tract shape"
+  },
+  {
+   "pid": "isca-cai09_interspeech",
+   "key": "t:articulatorymodelingbasedonsemipolarcoordinatesandguidedpcatechnique",
+   "title": "Articulatory Modeling Based on Semi-polar Coordinates and Guided PCA Technique",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-cai13_interspeech",
+   "key": "t:unsupervisedvocaltractlengthestimationthroughmodelbasedacoustictoarticulatoryinv",
+   "title": "Unsupervised vocal-tract length estimation through model-based acoustic-to-articulatory inversion",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/cai13-interspeech | title=Unsupervised vocal-tract length estimation through model-based acoustic-to-articulatory inversion | authors=Shanqing Cai, H. Timothy Bunnell, Rupal Patel | venue=Proc. Interspeech 2013 | review_state=source_",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-canevari13_interspeech",
+   "key": "t:relevanceweightedacoustictoarticulatorymappingfordnnhmmphonerecognition",
+   "title": "Relevance-weighted acoustic-to-articulatory mapping for DNN-HMM phone recognition",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/canevari13-interspeech | title=Relevance-weighted acoustic-to-articulatory mapping for DNN-HMM phone recognition | authors=Claudia Canevari, Leonardo Badino, Luciano Fadiga, Giorgio Metta | venu",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-canevari15_interspeech",
+   "key": "t:anewitaliandatasetofparallelacousticandarticulatorydata",
+   "title": "A new Italian dataset of parallel acoustic and articulatory data",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "on 1 of MSPKA: phonetically-balanced parallel audio+EMA articulatory recordings for Italian continuous speech, enabling acoustic-to-articulatory inversion and articulation-informed ASR research | Study.unit_of_analysis=per-utterance synchronized audio (22050 Hz) a",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-cao17_interspeech",
+   "key": "p:isca-cao17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "DI better naturalness, DI+FM better similarity + f0/MCD); articulatory capture impractical clinically - authors suggest acoustic-to-articulatory pseudo-AF as substitute | SPK1 baseline log-f0 RMSE | SPK1 DI+FM log-f0 RMSE | SPK1 baseline BAP dB | SPK2 DI+FM BAP dB",
+   "decision": "exclude",
+   "reason": "phoneme or text input (articulatory prediction for synthesis or coarticulation modelling)"
+  },
+  {
+   "pid": "isca-cortes26_interspeech",
+   "key": "t:theartcompdatasetarticulatoryandacousticmeasurementsofswedishinspeechwithnatural",
+   "title": "The ArtComp dataset: Articulatory and Acoustic Measurements of Swedish in Speech with Naturally Manipulated Jaw Position",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-csapo20_interspeech",
+   "key": "p:isca-csapo20_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-csapo23-eegus",
+   "key": "t:towardsultrasoundtongueimagepredictionfromeegduringspeechproduction",
+   "title": "Towards Ultrasound Tongue Image prediction from EEG during speech production",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-csapo23_interspeech",
+   "key": "t:towardsultrasoundtongueimagepredictionfromeegduringspeechproduction",
+   "title": "Towards Ultrasound Tongue Image Prediction from EEG during Speech Production",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-drioli12_interspeech",
+   "key": "t:speechmodelingandprocessingbylowdimensionaldynamicglottalmodels",
+   "title": "Speech modeling and processing by low-dimensional dynamic glottal models",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-dusan98_icslp",
+   "key": "t:recoveringvocaltractshapesfrommfccparameters",
+   "title": "Recovering vocal tract shapes from MFCC parameters",
+   "year": 1998,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "iculatory parameters', 'temporal': '32ms frames, 10ms shift, preemphasis+Hamming'} | system_name=IEKF+EM dynamic-system articulatory inversion (MFCC) | SystemConfiguration.component_versions={'codebook': '235,000 pairs from Maeda model (350 seeds + compensatory)",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-engwall05b_interspeech",
+   "key": "t:introducingvisualcuesinacoustictoarticulatoryinversion",
+   "title": "Introducing visual cues in acoustic-to-articulatory inversion",
+   "year": 2005,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/engwall05b-interspeech | title=Introducing visual cues in acoustic-to-articulatory inversion | authors=Olov Engwall | venue=Interspeech 2005 | review_state=source_checked | Study.study_design=controlled",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-engwall08_interspeech",
+   "key": "t:canaudiovisualinstructionshelplearnersimprovetheirarticulationanultrasoundstudyo",
+   "title": "Can audio-visual instructions help learners improve their articulation? - an ultrasound study of short term changes",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-engwall08_usinstruct",
+   "key": "t:canaudiovisualinstructionshelplearnersimprovetheirarticulationanultrasoundstudyo",
+   "title": "Can audio-visual instructions help learners improve their articulation? - an ultrasound study of short term changes",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-fabre14_interspeech",
+   "key": "t:automaticanimationofanarticulatorytonguemodelfromultrasoundimagesusinggaussianmi",
+   "title": "Automatic animation of an articulatory tongue model from ultrasound images using Gaussian mixture regression",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-fang14_interspeech",
+   "key": "t:reconstructionofmistrackedarticulatorytrajectories",
+   "title": "Reconstruction of mistracked articulatory trajectories",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-felps10_interspeech",
+   "key": "t:relyingoncriticalarticulatorstoestimatevocaltractspectrainanarticulatoryacoustic",
+   "title": "Relying on critical articulators to estimate vocal tract spectra in an articulatory-acoustic database",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-fontecave06_interspeech",
+   "key": "t:semiautomaticextractionofvocaltractmovementsfromcineradiographicdata",
+   "title": "Semi-Automatic Extraction of Vocal Tract Movements from Cineradiographic Data",
+   "year": 2006,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-frankel00_icslp",
+   "key": "t:anautomaticspeechrecognitionsystemusingneuralnetworksandlineardynamicmodelstorec",
+   "title": "An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces",
+   "year": 2000,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-gao19e_interspeech",
+   "key": "p:isca-gao19e_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "rspeech 2019 | task_family=speech_reconstruction | vocabulary_regime=closed_lexicon | scope_limits=isolated-word German copy synthesis by one male speaker; gestural durations/time-constants optimized offline; transcription required for initialization | C",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-ghosh09_interspeech",
+   "key": "t:estimationofarticulatorygesturepatternsfromspeechacoustics",
+   "title": "Estimation of articulatory gesture patterns from speech acoustics",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-ghosh11_interspeech",
+   "key": "t:analysisofinterarticulatorcorrelationinacoustictoarticulatoryinversionusinggener",
+   "title": "Analysis of inter-articulator correlation in acoustic-to-articulatory inversion using generalized smoothness criterion",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/ghosh11-interspeech | title=Analysis of inter-articulator correlation in acoustic-to-articulatory inversion using generalized smoothness criterion | authors=Prasanta Kumar Ghosh, Shrikanth S. Narayanan | venue=Intersp",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-ghosh13_interspeech",
+   "key": "t:informationtheoreticacousticfeatureselectionforacoustictoarticulatoryinversion",
+   "title": "Information theoretic acoustic feature selection for acoustic-to-articulatory inversion",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/ghosh13-interspeech | title=Information theoretic acoustic feature selection for acoustic-to-articulatory inversion | authors=Prasanta Kumar Ghosh, Shrikanth S Narayanan | venue=Proc. Interspeech 2013 | review_state=source_ch",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-gonzalez14-pma",
+   "key": "t:analysisofphoneticsimilarityinasilentspeechinterfacebasedonpermanentmagneticarti",
+   "title": "Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-gonzalez14_interspeech",
+   "key": "t:analysisofphoneticsimilarityinasilentspeechinterfacebasedonpermanentmagneticarti",
+   "title": "Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-hazan08b_threview",
+   "key": "t:talkingheadsandpronunciationtrainingareview",
+   "title": "Talking heads and pronunciation training: a review",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "isca-hiroya02_icslp",
+   "key": "t:acoustictoarticulatoryinversemappingusinganhmmbasedspeechproductionmodel",
+   "title": "Acoustic-to-articulatory inverse mapping using an HMM-based speech production model",
+   "year": 2002,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Acoustic-to-articulatory inverse mapping using an HMM-based speech production model | authors=Sadao Hiroya, Masaaki Honda | venue=Proc. ICSLP 20",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-hofer10_interspeech",
+   "key": "t:comparisonofhmmandtmdnmethodsforlipsynchronisation",
+   "title": "Comparison of HMM and TMDN methods for lip synchronisation",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-hu23b-xdomainus",
+   "key": "t:exploitingcrossdomainandcrosslingualultrasoundtongueimagingfeaturesforelderlyand",
+   "title": "Exploiting Cross-Domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-huckvale05_interspeech",
+   "key": "t:teachingavocaltractsimulationtoimitatestopconsonants",
+   "title": "Teaching a vocal tract simulation to imitate stop consonants",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-huckvale13b_interspeech",
+   "key": "t:learningtoimitateadultspeechwiththeklairvirtualinfant",
+   "title": "Learning to imitate adult speech with the KLAIR virtual infant",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-hueber12-trajhmm",
+   "key": "t:continuousarticulatorytoacousticmappingusingphonebasedtrajectoryhmmforasilentspe",
+   "title": "Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-hueber12b_interspeech",
+   "key": "t:crossspeakeracoustictoarticulatoryinversionusingphonebasedtrajectoryhmmforpronun",
+   "title": "Cross-speaker Acoustic-to-Articulatory Inversion using Phone-based Trajectory HMM for Pronunciation Training",
+   "year": 2012,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-hueber12b_interspeech | title=Cross-speaker Acoustic-to-Articulatory Inversion using Phone-based Trajectory HMM for Pronunciation Training | authors=Hueber et al. | venue=Proc. Interspeech",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-hueber13b_interspeech",
+   "key": "t:speakeradaptationofanacousticarticulatoryinversionmodelusingcascadedgaussianmixt",
+   "title": "Speaker Adaptation of an Acoustic-Articulatory Inversion Model using Cascaded Gaussian Mixture Regressions",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/hueber13b-interspeech | title=Speaker Adaptation of an Acoustic-Articulatory Inversion Model using Cascaded Gaussian Mixture Regressions | authors=Thomas Hueber, Gérard Bailly, Pierre Badin, Frédéric Elisei",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-hueber13g_interspeech",
+   "key": "t:speakeradaptationofanacousticarticulatoryinversionmodelusingcascadedgaussianmixt",
+   "title": "Speaker Adaptation of an Acoustic-Articulatory Inversion Model using Cascaded Gaussian Mixture Regressions",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca:hueber13g_interspeech | title=Speaker Adaptation of an Acoustic-Articulatory Inversion Model using Cascaded Gaussian Mixture Regressions | authors=Thomas Hueber, Gérard Bailly, Pierre Badin, Frédéric Elisei",
+   "decision": "exclude",
+   "reason": "version of isca-hueber13b_interspeech (merged by title)"
+  },
+  {
+   "pid": "isca-illa18_interspeech",
+   "key": "p:isca-illa18_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-illa19_interspeech",
+   "key": "p:isca-illa19_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-ji14_interspeech",
+   "key": "t:palatereferencedarticulatoryfeaturesforacoustictoarticulatorinversion",
+   "title": "Palate-referenced articulatory features for acoustic-to-articulator inversion",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-kaburagi01_eurospeech",
+   "key": "t:electromagneticarticulographemabasedonanonparametricrepresentationofthemagneticf",
+   "title": "Electromagnetic articulograph (EMA) based on a non-parametric representation of the magnetic field",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-kaburagi14_interspeech",
+   "key": "t:estimationofvocaltractshapefromspeechspectrumandspeechresynthesisbasedonagenerat",
+   "title": "Estimation of vocal-tract shape from speech spectrum and speech resynthesis based on a generative model",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-kaburagi15_interspeech",
+   "key": "t:morphologicalandacousticanalysisofthevocaltractusingamultispeakervolumetricmrida",
+   "title": "Morphological and Acoustic Analysis of the Vocal Tract Using a Multi-Speaker Volumetric MRI Dataset",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-katsamanis11_interspeech",
+   "key": "t:validatingrtmribasedarticulatoryrepresentationsviaarticulatoryrecognition",
+   "title": "Validating rt-MRI based articulatory representations via articulatory recognition",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-kjellstrom06_interspeech",
+   "key": "t:reconstructingtonguemovementsfromaudioandvideo",
+   "title": "Reconstructing Tongue Movements from Audio and Video",
+   "year": 2006,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tate=source_checked | Study.study_design=controlled_experiment | Study.research_objective=discriminative audiovisual-to-articulatory inversion using only markerless face video + audio (no 3D mocap), for an ARTUR pronunciation-training system giving articulatory",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-kolb15_interspeech",
+   "key": "t:interpolationoftonguefleshpointkinematicsfromcombinedemapositionandorientationda",
+   "title": "Interpolation of Tongue Fleshpoint Kinematics from Combined EMA Position and Orientation Data",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-kroger06_interspeech",
+   "key": "t:modelingsensorytomotormappingsusingneuralnetsanda3darticulatoryspeechsynthesizer",
+   "title": "Modeling sensory-to-motor mappings using neural nets and a 3D articulatory speech synthesizer",
+   "year": 2006,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-kroos17_avsp",
+   "key": "t:usingdeepneuralnetworkstoestimatetonguemovementsfromspeechfacemotion",
+   "title": "Using deep neural networks to estimate tongue movements from speech face motion",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-krstulovic99_eurospeech",
+   "key": "t:lpcbasedinversionofthedrmarticulatorymodel",
+   "title": "LPC-based inversion of the DRM articulatory model",
+   "year": 1999,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-krug23_interspeech",
+   "key": "isca-krug23_interspeech",
+   "title": "Self-Supervised Solution to the Control Problem of Articulatory Synthesis",
+   "year": 2023,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-labrunie16_interspeech",
+   "key": "t:trackingcontoursoforofacialarticulatorsfromrealtimemriofspeech",
+   "title": "Tracking contours of orofacial articulators from real-time MRI of speech",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-laprie13_interspeech",
+   "key": "t:articulatorycopysynthesisfromcinexrayfilms",
+   "title": "Articulatory copy synthesis from cine X-ray films",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/laprie13-interspeech | title=Articulatory copy synthesis from cine X-ray films | authors=Yves Laprie, Matthieu Loosvelt, Shinji Maeda, Rudolph Sock, Fabrice Hirsch | venue=Proc",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-laprie99_eurospeech",
+   "key": "t:designofhypercubecodebooksfortheacoustictoarticulatoryinversionrespectingthenonl",
+   "title": "Design of hypercube codebooks for the acoustic-to-articulatory inversion respecting the non-linearities of the articulatory-to-acoustic mapping",
+   "year": 1999,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Design of hypercube codebooks for the acoustic-to-articulatory inversion respecting the non-linearities of the articulatory-to-acoustic mapping | authors=Slim Ouni, Yves Laprie | ven",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-lee25d-semgartic",
+   "key": "t:articulatoryfeaturepredictionfromsurfaceemgduringspeechproduction",
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-lee25d_interspeech",
+   "key": "t:articulatoryfeaturepredictionfromsurfaceemgduringspeechproduction",
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-lee26b-rtmri",
+   "key": "t:anapproachtosimultaneousacquisitionofrealtimemrivideoeegandsurfaceemgforarticula",
+   "title": "An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-lee26b-rtmrieeg",
+   "key": "t:anapproachtosimultaneousacquisitionofrealtimemrivideoeegandsurfaceemgforarticula",
+   "title": "An Approach to Simultaneous Acquisition of Real-Time MRI Video, EEG, and Surface EMG for Articulatory, Brain, and Muscle Activity During Speech Production",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-li13d_interspeech",
+   "key": "t:speakerverificationbasedonfusionofacousticandarticulatoryinformation",
+   "title": "Speaker verification based on fusion of acoustic and articulatory information",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "s a speaker cue: fuse real X-ray-microbeam articulatory features with MFCCs, then replace them with subject-independent acoustic-to-articulatory inversion estimates so the gain survives real-world audio-only deployment | Study.unit_of_analysis=EER/OptDCF and ident",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-li19j_artattr",
+   "key": "t:endtoendarticulatoryattributemodelingforlowresourcemultilingualspeechrecognition",
+   "title": "End-to-End Articulatory Attribute Modeling for Low-resource Multilingual Speech Recognition",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-liu16g_interspeech",
+   "key": "t:articulatorytoacousticconversionwithcascadedpredictionofspectralandexcitationfea",
+   "title": "Articulatory-to-Acoustic Conversion with Cascaded Prediction of Spectral and Excitation Features Using Neural Networks",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-liu20d_interspeech",
+   "key": "t:exploitingcrossdomainvisualfeaturegenerationfordisorderedspeechrecognition",
+   "title": "Exploiting Cross-Domain Visual Feature Generation for Disordered Speech Recognition",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-mcghee23_slate",
+   "key": "isca-mcghee23_slate",
+   "title": "Towards Acoustic-to-Articulatory Inversion for Pronunciation Training",
+   "year": 2023,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-meenakshi18-whisper2neutral",
+   "key": "t:whisperedspeechtoneutralspeechconversionusingbidirectionallstms",
+   "title": "Whispered speech to neutral speech conversion using bidirectional LSTMs",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-meenakshi18_interspeech",
+   "key": "t:whisperedspeechtoneutralspeechconversionusingbidirectionallstms",
+   "title": "Whispered speech to neutral speech conversion using bidirectional LSTMs",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-mitra10_interspeech",
+   "key": "t:robustwordrecognitionusingarticulatorytrajectoriesandgestures",
+   "title": "Robust Word Recognition using articulatory trajectories and Gestures",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "optimized Gaussian counts; clean train, test sets A+B noisy 0-20dB and -5dB | system_boundary=gesture/TV-informed ASR — articulatory inversion products (gestures, tract-variable trajectories) as complementary features for robust recognition; core SSI enabling di",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-mokhtari05_interspeech",
+   "key": "t:vocaltractareafunctioninversionbylinearregressionofcepstrum",
+   "title": "Vocal Tract Area Function Inversion by Linear Regression of Cepstrum",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-musti11_avsp",
+   "key": "t:introducingvisualtargetcostwithinanacousticvisualunitselectionspeechsynthesizer",
+   "title": "Introducing visual target cost within an acoustic-visual unit-selection speech synthesizer",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-narayanan11_interspeech",
+   "key": "t:amultimodalrealtimemriarticulatorycorpusforspeechresearch",
+   "title": "A Multimodal Real-Time MRI Articulatory Corpus for Speech Research",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-narwekar17-prav",
+   "key": "t:pravaphoneticallyrichaudiovisualcorpus",
+   "title": "PRAV: A Phonetically Rich Audio Visual Corpus",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-narwekar17_prav",
+   "key": "t:pravaphoneticallyrichaudiovisualcorpus",
+   "title": "PRAV: A Phonetically Rich Audio Visual Corpus",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-neiberg09_interspeech",
+   "key": "t:onacquiringspeechproductionknowledgefromarticulatorymeasurementsforphonemerecogn",
+   "title": "On Acquiring Speech Production Knowledge from Articulatory Measurements for Phoneme Recognition",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-nss11_interspeech",
+   "key": "t:articulatoryfeatureclassificationusingnearestneighbors",
+   "title": "Articulatory Feature Classification Using Nearest Neighbors",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-otani26_interspeech",
+   "key": "t:speakerindependentspeechsynthesisfromrealtimemriarticulatorydata",
+   "title": "Speaker-Independent Speech Synthesis from Real-time MRI Articulatory Data",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-ouni05_interspeech",
+   "key": "t:canweretrievevocaltractdynamicsthatproducedspeechtowardaspeakerarticulatorystrat",
+   "title": "Can we retrieve vocal tract dynamics that produced speech? Toward a speaker articulatory strategy model",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-ozbek09_interspeech",
+   "key": "t:formanttrajectoriesforacoustictoarticulatoryinversion",
+   "title": "Formant Trajectories for Acoustic-to-Articulatory Inversion",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/ozbek09-interspeech | title=Formant Trajectories for Acoustic-to-Articulatory Inversion | authors=I. Yucel Ozbek, Mark Hasegawa-Johnson, Mubeccel Demirekler | venue=Interspeech 2009 | review_state=",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-p14_interspeech",
+   "key": "t:missingsamplesestimationinelectromagneticarticulographydatausingequalityconstrai",
+   "title": "Missing samples estimation in electromagnetic articulography data using equality constrained Kalman smoother",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-parida15_interspeech",
+   "key": "t:estimationoftheairtissueboundariesofthevocaltractinthemidsagittalplanefromelectr",
+   "title": "Estimation of the air-tissue boundaries of the vocal tract in the mid-sagittal plane from electromagnetic articulograph data",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-parrot20_interspeech",
+   "key": "isca-parrot20_interspeech",
+   "title": "Independent and Automatic Evaluation of Speaker-Independent Acoustic-to-Articulatory Reconstruction",
+   "year": 2020,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-perrier05_interspeech",
+   "key": "t:modelingtheproductionofvcvsequencesviatheinversionofabiomechanicalmodelofthetong",
+   "title": "Modeling the production of VCV sequences via the inversion of a biomechanical model of the tongue",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "phoneme or text input (articulatory prediction for synthesis or coarticulation modelling)"
+  },
+  {
+   "pid": "isca-picard10_avsp",
+   "key": "t:detectionofspecificmispronunciationsusingaudiovisualfeatures",
+   "title": "Detection of specific mispronunciations using audiovisual features",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-plummer13_interspeech",
+   "key": "t:comparingvowelcategoryresponsesurfacesoveragevaryingmaximalvowelspaceswithinanda",
+   "title": "Comparing Vowel Category Response Surfaces over Age-varying Maximal Vowel Spaces within and across Language Communities",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-potard05_interspeech",
+   "key": "t:usingphoneticconstraintsinacoustictoarticulatoryinversion",
+   "title": "Using phonetic constraints in acoustic-to-articulatory inversion",
+   "year": 2005,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/potard05-interspeech | title=Using phonetic constraints in acoustic-to-articulatory inversion | authors=Blaise Potard, Yves Laprie | venue=Interspeech 2005 | review_state=source_checked | Study.study_des",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-potard07_interspeech",
+   "key": "t:compactrepresentationsofthearticulatorytoacousticmapping",
+   "title": "Compact representations of the articulatory-to-acoustic mapping",
+   "year": 2007,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-potard09_interspeech",
+   "key": "t:arobustvariationalmethodfortheacoustictoarticulatoryproblem",
+   "title": "A robust variational method for the acoustic-to-articulatory problem",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/potard09-interspeech | title=A robust variational method for the acoustic-to-articulatory problem | authors=Blaise Potard, Yves Laprie | venue=Interspeech 2009 | review_state=source_checked | Study.study_desig",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-preu13_interspeech",
+   "key": "t:realtimecontrolofa2danimationmodelofthevocaltractusingoptopalatography",
+   "title": "Real-time control of a 2D animation model of the vocal tract using optopalatography",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-promon13_interspeech",
+   "key": "t:traininganarticulatorysynthesizerwithcontinuousacousticdata",
+   "title": "Training an articulatory synthesizer with continuous acoustic data",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ure_dimensions=MFCC frames (error E=sum_ij (c_ij - c_hat_ij)^2 over n frames x m coefficients); articulatory space = 23 VocalTractLab parameters: hyoid HX/HY, jaw JX/JA, lips LP/LD, velum VS/VO, tongue tip/blade/body/root TX/BX/CX/RX x/y, side elevation",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-purohit20_interspeech",
+   "key": "t:aninvestigationofthevirtualliptrajectoriesduringtheproductionofbilabialstopsandn",
+   "title": "An investigation of the virtual lip trajectories during the production of bilabial stops and nasal at different speaking rates",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-qin07_interspeech",
+   "key": "t:anempiricalinvestigationofthenonuniquenessintheacoustictoarticulatorymapping",
+   "title": "An Empirical Investigation of the Nonuniqueness in the Acoustic-to-Articulatory Mapping",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/qin07-interspeech | title=An Empirical Investigation of the Nonuniqueness in the Acoustic-to-Articulatory Mapping | authors=Chao Qin, Miguel A. Carreira-Perpinan | venue=Interspeech 2007, pp.74-76 | review_state=source_checke",
+   "decision": "exclude",
+   "reason": "analysis of the acoustic-articulatory mapping without an inversion system"
+  },
+  {
+   "pid": "isca-qin07b_interspeech",
+   "key": "t:acomparisonofacousticfeaturesforarticulatoryinversion",
+   "title": "A Comparison of Acoustic Features for Articulatory Inversion",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/qin07b-interspeech | title=A Comparison of Acoustic Features for Articulatory Inversion | authors=Chao Qin, Miguel A. Carreira-Perpinan | venue=Interspeech 2007, pp.2469-2472 | review_state=source_checked |",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-qin08_interspeech",
+   "key": "t:predictingtongueshapesfromafewlandmarklocations",
+   "title": "Predicting tongue shapes from a few landmark locations",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-qin08_tongueshape",
+   "key": "t:predictingtongueshapesfromafewlandmarklocations",
+   "title": "Predicting tongue shapes from a few landmark locations",
+   "year": 2008,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-qin09_interspeech",
+   "key": "t:adaptationofapredictivemodeloftongueshapes",
+   "title": "Adaptation of a predictive model of tongue shapes",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-qin10_interspeech",
+   "key": "t:estimatingmissingdatasequencesinxraymicrobeamrecordings",
+   "title": "Estimating missing data sequences in X-ray microbeam recordings",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-qin10b_interspeech",
+   "key": "t:adaptationofatongueshapemodelbylocalfeaturetransformations",
+   "title": "Adaptation of a tongue shape model by local feature transformations",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-qin10c_interspeech",
+   "key": "t:articulatoryinversionofamericanenglishrbyconditionaldensitymodes",
+   "title": "Articulatory inversion of American English /r/ by conditional density modes",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/qin10c-interspeech | title=Articulatory inversion of American English /r/ by conditional density modes | authors=Chao Qin, Miguel A. Carreira-Perpinan | venue=Interspeec",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-rana22-eegcomplexity",
+   "key": "t:theeffectofincreasingacousticandlinguisticcomplexityonauditoryprocessinganeegstu",
+   "title": "The effect of increasing acoustic and linguistic complexity on auditory processing: an EEG study",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "isca-rana22_interspeech",
+   "key": "t:theeffectofincreasingacousticandlinguisticcomplexityonauditoryprocessinganeegstu",
+   "title": "The effect of increasing acoustic and linguistic complexity on auditory processing: an EEG study",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "objective=EEG pre-attentive auditory processing under stepwise acoustic/linguistic complexity: MMN to pitch deviants in VocalTractLab syllables vs Praat harmonic-matched complex waves | Study.unit_of_analysis=MMN/P300 peak amplitude+latency at fronto-ce",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "isca-rasilo10_interspeech",
+   "key": "t:estimationstudiesofvocaltractshapetrajectoryusingavariablelengthandlossykellyloc",
+   "title": "Estimation studies of vocal tract shape trajectory using a variable length and lossy Kelly-Lochbaum model",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "glide-vowel word joi, and nasal Anna; optimized vs spectrally-nearest selection | system_boundary=analysis-by-synthesis articulatory inversion — tube-model VT profile tracking from acoustics for motor-theory and ASR research; SSI-adjacent | SystemConfiguration.s",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-rasilo11_interspeech",
+   "key": "t:methodforspeechinversionwithlargescalestatisticalevaluation",
+   "title": "Method for Speech Inversion with Large Scale Statistical Evaluation",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/rasilo11-interspeech | title=Method for Speech Inversion with Large Scale Statistical Evaluation | authors=Heikki Rasilo, Unto K. Laine, Okko Rasanen, Toomas Altosaar | venue=I",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-reimer10_interspeech",
+   "key": "t:identifyingarticulatorygoalsfromkinematicdatausingprincipaldifferentialanalysis",
+   "title": "Identifying articulatory goals from kinematic data using principal differential analysis",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-richmond06_interspeech",
+   "key": "t:atrajectorymixturedensitynetworkfortheacousticarticulatoryinversionmapping",
+   "title": "A trajectory mixture density network for the acoustic-articulatory inversion mapping",
+   "year": 2006,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=A trajectory mixture density network for the acoustic-articulatory inversion mapping | authors=Korin Richmond | venue=Proc. Interspeech 2006 (ICSLP), Pittsburgh | doi=10.21437/Interspeech.2006-213",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-richmond07_interspeech",
+   "key": "t:amultitasklearningperspectiveonacousticarticulatoryinversion",
+   "title": "A Multitask Learning Perspective on Acoustic-Articulatory Inversion",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/richmond07-interspeech | title=A Multitask Learning Perspective on Acoustic-Articulatory Inversion | authors=Korin Richmond | venue=Interspeech 2007, pp.2465-2468 | review_state=source_checked | Study.study_design=cont",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-richmond09b_interspeech",
+   "key": "t:preliminaryinversionmappingresultswithanewemacorpus",
+   "title": "Preliminary inversion mapping results with a new EMA corpus",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Preliminary inversion mapping results with a new EMA corpus | authors=Korin Richmond | venue=Proc. Interspeech 2009 | doi=10.21437/Interspeech.2009-7",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-richmond11_interspeech",
+   "key": "t:announcingtheelectromagneticarticulographyday1subsetofthemngu0articulatorycorpus",
+   "title": "Announcing the Electromagnetic Articulography (Day 1) Subset of the mngu0 Articulatory Corpus",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-richmond11_mngu0",
+   "key": "t:announcingtheelectromagneticarticulographyday1subsetofthemngu0articulatorycorpus",
+   "title": "Announcing the Electromagnetic Articulography (Day 1) Subset of the mngu0 Articulatory Corpus",
+   "year": 2011,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "isca-richmond13_interspeech",
+   "key": "t:ontheevaluationofinversionmappingperformanceintheacousticdomain",
+   "title": "On the Evaluation of Inversion Mapping Performance in the Acoustic Domain",
+   "year": 2013,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/richmond13-interspeech | title=On the Evaluation of Inversion Mapping Performance in the Acoustic Domain | authors=Korin Richmond, Zhenhua Ling, Junichi Yamagishi, Benigno Uria | venue=Proc",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-richmond99_eurospeech",
+   "key": "t:estimatingvelumheightfromacousticsduringcontinuousspeech",
+   "title": "Estimating velum height from acoustics during continuous speech",
+   "year": 1999,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-rossato98_icslp",
+   "key": "t:recoveringgesturesfromspeechsignalsapreliminarystudyfornasalvowels",
+   "title": "Recovering gestures from speech signals: a preliminary study for nasal vowels",
+   "year": 1998,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ch_objective=estimate velum position (nasal area An or area ratio d) from acoustic transfer functions via probabilistic articulatory inversion, in controlled simulated conditions | Study.study_design=system_proposal | Study.unit_of_analysis=estimated vs true An/",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-s18_rtmraug",
+   "key": "t:automaticvisualaugmentationforconcatenationbasedsynthesizedarticulatoryvideosfro",
+   "title": "Automatic Visual Augmentation for Concatenation Based Synthesized Articulatory Videos from Real-time MRI Data for Spoken Language Training",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-saha18-vtmri",
+   "key": "t:towardsautomaticspeechidenticationfromvocaltractshapedynamicsinrealtimemri",
+   "title": "Towards Automatic Speech Identiﬁcation from Vocal Tract Shape Dynamics in Real-time MRI",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-saha18_rtmrivcv",
+   "key": "t:towardsautomaticspeechidentificationfromvocaltractshapedynamicsinrealtimemri",
+   "title": "Towards Automatic Speech Identification from Vocal Tract Shape Dynamics in Real-time MRI",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-scheck23_interspeech",
+   "key": "t:steganspeechtoelectromyographysignalconversionusinggenerativeadversarialnetworks",
+   "title": "STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech-to-EMG mapping: muscle activity, not articulator kinematics or vocal-tract shape"
+  },
+  {
+   "pid": "isca-seneviratne18_interspeech",
+   "key": "p:isca-seneviratne18_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-seneviratne19_interspeech",
+   "key": "t:multicorpusacoustictoarticulatoryspeechinversion",
+   "title": "Multi-corpus Acoustic-to-articulatory Speech Inversion",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Multi-corpus Acoustic-to-articulatory Speech Inversion | system_name=contextualized MFCC (13 @20/10ms, 17 frames / 340ms, per-speaker z-norm) → shared 5-hidd",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-sepulveda12_interspeech",
+   "key": "t:inferenceofcriticalarticulatorpositionforfricativeconsonants",
+   "title": "Inference of Critical Articulator Position for Fricative Consonants",
+   "year": 2012,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "acoustic maps over MOCHA-TIMIT EMA data (500 Hz coils on incisors, lips, tongue tip/body/dorsum, velum), then tested in acoustic-to-articulatory inference of tongue-tip and lower-lip position | target_population=general_population | population_description=MOCHA-TI",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-shahrebabaki19_interspeech",
+   "key": "p:isca-shahrebabaki19_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-sharma21_interspeech",
+   "key": "t:acomparativestudyofdifferentemgfeaturesforacousticstoemgmapping",
+   "title": "A Comparative Study of Different EMG Features for Acoustics-to-EMG Mapping",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech-to-EMG mapping: muscle activity, not articulator kinematics or vocal-tract shape"
+  },
+  {
+   "pid": "isca-siddarth22_interspeech",
+   "key": "t:watchmespeak2dvisualizationofhumanmouthduringspeech",
+   "title": "Watch Me Speak: 2D Visualization of Human Mouth during Speech",
+   "year": 2022,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "earch_objective=web tool that animates the midsagittal mouth (uvula/tongue/teeth/lips/jaw) from any spoken sentence via acoustic-to-articulatory inversion — visual articulatory feedback for speech training | Study.unit_of_analysis=per-sentence articulatory traject",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-silva98_icslp",
+   "key": "t:articulatoryanalysisusingacodebookforarticulatorybasedlowbitratespeechcoding",
+   "title": "Articulatory analysis using a codebook for articulatory based low bit-rate speech coding",
+   "year": 1998,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-silva99_eurospeech",
+   "key": "t:onimprovingthedecisionalgorithmforarticulatorycodebooksearch",
+   "title": "On improving the decision algorithm for articulatory codebook search",
+   "year": 1999,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-sivaraman15_interspeech",
+   "key": "t:analysisofcoarticulatedspeechusingestimatedarticulatorytrajectories",
+   "title": "Analysis of coarticulated speech using estimated articulatory trajectories",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ion and lenition in fast vs normal-rate utterances via tract-variable (TV) trajectories estimated from acoustics by ANN speech inversion, framing results in Articulatory Phonology terms (gestural overlap and spatial reduction) | Study.unit_of_analysis=per-",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-sivaraman16_interspeech",
+   "key": "t:vocaltractlengthnormalizationforspeakerindependentacoustictoarticulatoryspeechin",
+   "title": "Vocal tract length normalization for speaker independent acoustic-to-articulatory speech inversion",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Vocal tract length normalization for speaker independent acoustic-to-articulatory speech inversion | modalities=other, microphone | observed_quantities=position, air_acoustics | body_sites=lips, tongue",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-sivaraman17_a2a",
+   "key": "t:analysisofacoustictoarticulatoryspeechinversionacrossdifferentaccentsandlanguage",
+   "title": "Analysis of acoustic-to-articulatory speech inversion across different accents and languages",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-sivaraman17_a2a | title=Analysis of acoustic-to-articulatory speech inversion across different accents and languages | authors=Ganesh Sivaraman, Carol Espy-Wilson | venue=Interspee",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-sivaraman17_interspeech",
+   "key": "p:isca-sivaraman17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of isca-sivaraman17_a2a (merged by title)"
+  },
+  {
+   "pid": "isca-sorokin05_interspeech",
+   "key": "t:speechinversionandresynthesis",
+   "title": "Speech Inversion and Re-Synthesis",
+   "year": 2005,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/sorokin05-interspeech | title=Speech Inversion and Re-Synthesis | authors=V. N. Sorokin, A. S. Leonov, I. S. Makarov, A. I. Tsyplikhin | venue=Interspeech 2005 | revi",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-steiner09_interspeech",
+   "key": "t:towardsunsupervisedarticulatoryresynthesisofgermanutterancesusingemadata",
+   "title": "Towards unsupervised articulatory resynthesis of German utterances using EMA data",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tistical timing models (e.g. CART / statistical parametric synthesis) by resynthesizing real German EMA utterances with VocalTractLab — an analysis-by-synthesis search that minimizes human intervention | Study.unit_of_analysis=similarity between VEMA tr",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-su18b-crossdomain",
+   "key": "t:semisupervisedcrossdomainvisualfeaturelearningforaudiovisualbroadcastspeechtrans",
+   "title": "Semi-supervised Cross-domain Visual Feature Learning for Audio-Visual Broadcast Speech Transcription",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-su18b_interspeech",
+   "key": "p:isca-su18b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-sudhakar14_interspeech",
+   "key": "t:sparsesmoothingofarticulatoryfeaturesfromgaussianmixturemodelbasedacoustictoarti",
+   "title": "Sparse smoothing of articulatory features from Gaussian mixture model based acoustic-to-articulatory inversion: benefit to speech recognition",
+   "year": 2014,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "aper_id=isca/sudhakar14-interspeech | title=Sparse smoothing of articulatory features from Gaussian mixture model based acoustic-to-articulatory inversion: benefit to speech recognition | authors=Prasad Sudhakar, Prasanta Kumar Ghosh | venue=Proc. Interspeech 2014",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-sun22b_interspeech",
+   "key": "p:isca-sun22b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "SR augmentation and CAPT | system_boundary=audio mel -> feature extractor -> 30-d tract+glottis + 13 anatomy (UT/SP) -> VocalTractLab synthesizer -> re-synthesized utterance; anatomy config set per utterance/speaker instead of fixed JD2 | speakers | sen",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-sun22c_interspeech",
+   "key": "isca-sun22c_interspeech",
+   "title": "Unsupervised Inference of Physiologically Meaningful Articulatory Trajectories with VocalTractLab",
+   "year": 2022,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-suzuki98c_icslp",
+   "key": "t:determinationofarticulatorypositionsfromspeechacousticsbyapplyingdynamicarticula",
+   "title": "Determination of articulatory positions from speech acoustics by applying dynamic articulatory constraints",
+   "year": 1998,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-tepperman09b_interspeech",
+   "key": "t:automaticallyratingpronunciationthrougharticulatoryphonology",
+   "title": "Automatically Rating Pronunciation Through Articulatory Phonology",
+   "year": 2009,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-tobing14_interspeech",
+   "key": "t:articulatorycontrollablespeechmodificationbasedonstatisticalfeaturemappingwithga",
+   "title": "Articulatory controllable speech modification based on statistical feature mapping with Gaussian mixture models",
+   "year": 2014,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "eech 2014 | review_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=unify GMM acoustic-to-articulatory inversion + articulatory-to-acoustic production into a sequential speech-modification system where estimated articulato",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-tobing15_interspeech",
+   "key": "t:articulatorycontrollablespeechmodificationbasedongaussianmixturemodelswithdirect",
+   "title": "Articulatory Controllable Speech Modification based on Gaussian Mixture Models with Direct Waveform Modification using Spectrum Differential",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-tobing16_interspeech",
+   "key": "t:acoustictoarticulatoryinversionmappingbasedonlatenttrajectorygaussianmixturemode",
+   "title": "Acoustic-to-Articulatory Inversion Mapping based on Latent Trajectory Gaussian Mixture Model",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Acoustic-to-Articulatory Inversion Mapping based on Latent Trajectory Gaussian Mixture Model | modalities=magnetic_tracking, microphone | observ",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-toda04_interspeech",
+   "key": "t:acoustictoarticulatoryinversionmappingwithgaussianmixturemodel",
+   "title": "Acoustic-to-articulatory inversion mapping with Gaussian mixture model",
+   "year": 2004,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Acoustic-to-articulatory inversion mapping with Gaussian mixture model | authors=Tomoki Toda, Alan W Black, Keiichi Tokuda | venue=Proc. Intersp",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-toda05_interspeech",
+   "key": "p:isca-toda05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-toth05_interspeech",
+   "key": "t:crossspeakerarticulatorypositiondataforphoneticfeatureprediction",
+   "title": "Cross-Speaker Articulatory Position Data for Phonetic Feature Prediction",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-toutios05_interspeech",
+   "key": "t:asupportvectorapproachtotheacoustictoarticulatorymapping",
+   "title": "A Support Vector Approach to the Acoustic-to-Articulatory Mapping",
+   "year": 2005,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/toutios05-interspeech | title=A Support Vector Approach to the Acoustic-to-Articulatory Mapping | authors=Asterios Toutios, Konstantinos Margaritis | venue=Interspeech 2005 | review_state=source_checked | St",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-toutios07_interspeech",
+   "key": "t:enhancingacoustictoepgmappingwithlippositioninformation",
+   "title": "Enhancing Acoustic-to-EPG Mapping with Lip Position Information",
+   "year": 2007,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "oustic context (9 frames = 19 total ~190ms) is optimal for EPG inversion — consistent with compensating the one-to-many acoustic-to-articulatory mapping; hidden-layer size matters little | technical_limits=single speaker (fsew0); improvement modest (~7%); EMA lip",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-toutios11b_interspeech",
+   "key": "t:predictingtonguepositionsfromacousticsandfacialfeatures",
+   "title": "Predicting Tongue Positions from Acoustics and Facial Features",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "fsew0 460 utts 5-fold; single-utterance trajectory + tongue-contour animation inspection | system_boundary=data-driven articulatory inversion supporting talking-head tongue animation — acoustic(+facial)->internal tongue sensors | SystemConfiguration.system_life",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-toutios16_interspeech",
+   "key": "t:articulatorysynthesisbasedonrealtimemagneticresonanceimagingdata",
+   "title": "Articulatory Synthesis based on Real-Time Magnetic Resonance Imaging Data",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-uchida15_interspeech",
+   "key": "t:statisticalacoustictoarticulatorymappingunifiedwithspeakernormalizationbasedonvo",
+   "title": "Statistical Acoustic-to-Articulatory Mapping Unified with Speaker Normalization Based on Voice Conversion",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.21437/Interspeech.2015-165 | title=Statistical Acoustic-to-Articulatory Mapping Unified with Speaker Normalization Based on Voice Conversion | authors=Hidetsugu Uchida, Daisuke Saito, Nobuaki",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-uchida16_interspeech",
+   "key": "t:predictionofthearticulatorymovementsofunseenphonemesofaspeakerusingthespeechstru",
+   "title": "Prediction of the articulatory movements of unseen phonemes of a speaker using the speech structure of another speaker",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-uchida17_interspeech",
+   "key": "p:isca-uchida17_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of isca-uchida17_mpcca (merged by title)"
+  },
+  {
+   "pid": "isca-uchida17_mpcca",
+   "key": "t:acoustictoarticulatorymappingbasedonmixtureofprobabilisticcanonicalcorrelationan",
+   "title": "Acoustic-to-articulatory mapping based on mixture of probabilistic canonical correlation analysis",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-uchida17_mpcca | title=Acoustic-to-articulatory mapping based on mixture of probabilistic canonical correlation analysis | authors=Hidetsugu Uchida, Daisuke Saito, Nob",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-udupa21_interspeech",
+   "key": "p:isca-udupa21_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-uraga06_interspeech",
+   "key": "t:automaticspeechrecognitionexperimentswitharticulatorydata",
+   "title": "Automatic Speech Recognition Experiments with Articulatory Data",
+   "year": 2006,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-uria12_interspeech",
+   "key": "t:deeparchitecturesforarticulatoryinversion",
+   "title": "Deep Architectures for Articulatory Inversion",
+   "year": 2012,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca-uria12_interspeech | title=Deep Architectures for Articulatory Inversion | venue=Proc. Interspeech 2012 | review_state=source_checked | task_family=intermediate_signal_processing | task_encodi",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-vargas12_interspeech",
+   "key": "t:articulatoryspeakernormalisationbasedonmridatausingthreewaylineardecompositionme",
+   "title": "Articulatory speaker normalisation based on MRI-data using three-way linear decomposition methods",
+   "year": 2012,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-wang15g-spkindep",
+   "key": "t:speakerindependentsilentspeechrecognitionwithacrossspeakerarticulatorynormalizat",
+   "title": "Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-wang15g_interspeech",
+   "key": "t:speakerindependentsilentspeechrecognitionwithacrossspeakerarticulatorynormalizat",
+   "title": "Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-wen26d_interspeech",
+   "key": "t:towardsrobustultrasoundbasedsilentspeechrecognitionlearningphysicsawareandcontex",
+   "title": "Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Aware and Context-Rich Representations",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-wrench00_icslp",
+   "key": "t:continuousspeechrecognitionusingarticulatorydata",
+   "title": "Continuous Speech Recognition Using Articulatory Data",
+   "year": 2000,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "-sent test | technical_essence=MLP (hidden 50,25) maps 20 time-shifted 24-mel-FB frames -> 14 EMA channels + 8 EPG PCs (acoustic-to-articulatory estimation) | EvaluationProtocol.experimental_design={'spatial': 'baseline acoustic vs articulatory-alone vs PCA-fused",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "isca-wrobeldautcourt05_avsp",
+   "key": "t:alowcoststereovisionbasedsystemforacquisitionofvisiblearticulatorydata",
+   "title": "A low-cost stereovision based system for acquisition of visible articulatory data",
+   "year": 2005,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "jective=low-cost high-rate 3D visible-articulatory acquisition for French coarticulation study + visual constraints for acoustic-to-articulatory inversion | Study.study_design=system_proposal | Study.unit_of_analysis=3D marker trajectories + PCA deformation modes",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-wu23k_interspeech",
+   "key": "t:deepspeechsynthesisfrommribasedarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from MRI-Based Articulatory Representations",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "isca-wu24k_interspeech",
+   "key": "t:towardsemgtospeechwithanecklaceformfactor",
+   "title": "Towards EMG-to-Speech with a Necklace Form Factor",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-xie15_interspeech",
+   "key": "t:generalizedvariableparameterhmmsbasedacoustictoarticulatoryinversion",
+   "title": "Generalized Variable Parameter HMMs Based Acoustic-to-articulatory Inversion",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/xie15-interspeech | title=Generalized Variable Parameter HMMs Based Acoustic-to-articulatory Inversion | authors=X. Xie, X. Liu, L. Wang, R. Su | venue=Proc. Interspeech 2015 | review_state=source_checked | Study",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-xie16c_interspeech",
+   "key": "t:deepneuralnetworkbasedacoustictoarticulatoryinversionusingphonesequenceinformati",
+   "title": "Deep Neural Network Based Acoustic-to-articulatory Inversion Using Phone Sequence Information",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Deep Neural Network Based Acoustic-to-articulatory Inversion Using Phone Sequence Information | modalities=magnetic_tracking, microphone | observed_quantities=position, a",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-yan23_interspeech",
+   "key": "t:combininglanguagecorporainajapaneseelectromagneticarticulographydatabaseforacous",
+   "title": "Combining language corpora in a Japanese electromagnetic articulography database for acoustic-to-articulatory inversion",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Combining language corpora in a Japanese electromagnetic articulography database for acoustic-to-articulatory inversion | venue=Proc. Interspeech 2023:1463-1467 | intended_use_cases=speech_restoration, research_of_inner_speech, o",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-youssef09_interspeech",
+   "key": "t:acoustictoarticulatoryinversionusingspeechrecognitionandtrajectoryformationbased",
+   "title": "Acoustic-to-articulatory inversion using speech recognition and trajectory formation based on phoneme hidden Markov models",
+   "year": 2009,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=isca/youssef09-interspeech | title=Acoustic-to-articulatory inversion using speech recognition and trajectory formation based on phoneme hidden Markov models | authors=Atef Ben Yo",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-youssef10_avsp",
+   "key": "t:acoustictoarticulatoryinversioninspeechbasedonstatisticalmodels",
+   "title": "Acoustic-to-articulatory inversion in speech based on statistical models",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Acoustic-to-articulatory inversion in speech based on statistical models | authors=Atef Ben Youssef; Pierre Badin; Gérard Bailly | venue=Proc. A",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-youssef10_interspeech",
+   "key": "t:cantongueberecoveredfromfacetheanswerofdatadrivenstatisticalmodels",
+   "title": "Can tongue be recovered from face? The answer of data-driven statistical models",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "onProtocol.test_material_selection=5-fold jack-knife over the whole corpus (4/5 train, 1/5 test); RMSE + PMCC; parallel acoustic-to-articulatory references | system_boundary=face-to-tongue articulatory inversion — tests whether hidden articulators are recoverable",
+   "decision": "exclude",
+   "reason": "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)"
+  },
+  {
+   "pid": "isca-youssef11_interspeech",
+   "key": "t:towardamultispeakervisualarticulatoryfeedbacksystem",
+   "title": "Toward a multi-speaker visual articulatory feedback system",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=advance the GIPSA HMM-based acoustic-to-articulatory inversion that drives a 3D talking-head visual articulatory feedback system: add MGE trajectory-level training and MLLR",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "isca-zheng23b-usenhance",
+   "key": "t:incorporatingultrasoundtongueimagesforaudiovisualspeechenhancementthroughknowled",
+   "title": "Incorporating Ultrasound Tongue Images for Audio-Visual Speech Enhancement through Knowledge Distillation",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "isca-zhu15_interspeech",
+   "key": "t:articulatorymovementpredictionusingdeepbidirectionallongshorttermmemorybasedrecu",
+   "title": "Articulatory Movement Prediction Using Deep Bidirectional Long Short-Term Memory Based Recurrent Neural Networks and Word/Phone Embeddings",
+   "year": 2015,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "BLSTM-RNN -> predicted EMA trajectories | SystemConfiguration.system_lifecycle=implemented_evaluated | claim=BLSTM-RNN acoustic-to-articulatory prediction cuts test RMSE to 0.565mm vs prior best 0.885mm on mngu0 | evidence_relation=supported_within_scope | claim=",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "issp2011-ben-youssef-speaker-indep-feedback",
+   "key": "t:towardaspeakerindependentvisualarticulatoryfeedbacksystem",
+   "title": "Toward a speaker-independent visual articulatory feedback system",
+   "year": 2011,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ongue, lips, jaw | system_boundary=learner audio -> MLLR speaker-adaptation front-end -> reference-speaker HMM acoustic-articulatory inversion -> 2D EMA coil trajectories -> inverted 3D talking-head (MRI/CT-built jaw/lips/face+tongue models, 5+5 control params)",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "l2w2010-badin-visual-articulatory-feedback",
+   "key": "t:visualarticulatoryfeedbackforphoneticcorrectioninsecondlanguagelearning",
+   "title": "Visual articulatory feedback for phonetic correction in second language learning",
+   "year": 2010,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "dy_design=controlled_experiment | Study.research_objective=design and test a visual articulatory feedback for CAPT: HMM acoustic-to-articulatory inversion drives a 3D talking head (OFC) for L2 phonetic correction | Study.unit_of_analysis=RMSE(mm) between measured",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "lrec22-ssr7000",
+   "key": "t:ssr7000asynchronizedcorpusofultrasoundtongueimagingforendtoendsilentspeechrecogn",
+   "title": "SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "lva2017-girin-jgmr-extension",
+   "key": "t:adaptationofagaussianmixtureregressortoanewinputdistributionextendingthecgmrfram",
+   "title": "Adaptation of a Gaussian Mixture Regressor to a New Input Distribution: Extending the C-GMR Framework",
+   "year": 2017,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ect Z-Y link to the cascaded Z-X-Y path, with exact EM training under missing data; evaluate on VLAM-simulated acoustic-articulatory inversion across vocal-tract ages | Study.unit_of_analysis=RMSE of estimated vs generated articulatory control parameters (unitle",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "estimates articulation from acoustic speech"
+  },
+  {
+   "pid": "natneuro-02456-motordyn",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "nature-02456-motor-dyn",
+   "key": "t:aneuralarchitectureforimaginedandovertspeechmotordynamics",
+   "title": "A neural architecture for imagined and overt speech motor dynamics",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "oa-W2778189107",
+   "key": "t:whatwasithinkingusingmultivoxelpatternanalysistoidentifysharedneuralrepresentati",
+   "title": "What Was I Thinking? Using Multi-Voxel Pattern Analysis to Identify Shared Neural Representations Between External and Internal Speech",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-10326283-lineardecode",
+   "key": "t:overtspeechdecodingfromcorticalactivityacomparisonofdifferentlinearmethods",
+   "title": "Overt speech decoding from cortical activity: a comparison of different linear methods",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-10326283-overtdec",
+   "key": "t:overtspeechdecodingfromcorticalactivityacomparisonofdifferent",
+   "title": "Overt speech decoding from cortical activity: a comparison of different",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-10510111-berezutskaya",
+   "key": "t:directspeechreconstructionfromsensorimotorbrainactivitywithoptimizeddeeplearning",
+   "title": "Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-10510111-recon",
+   "key": "t:directspeechreconstructionfromsensorimotorbrainactivitywithoptimizeddeeplearning",
+   "title": "Direct speech reconstruction from sensorimotor brain activity with optimized deep-learning models",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-10850291-percprod",
+   "key": "t:ontheinterplaybetweenspeechperceptionandproductioninsightsfromresearchandtheorie",
+   "title": "On the interplay between speech perception and production: insights from research and theories",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "pmc-11027130-betakin",
+   "key": "t:decodingkinematicinformationfrombetabandmotorrhythmsofspeech",
+   "title": "Decoding kinematic information from beta-band motor rhythms of speech",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-11027130-betakinem",
+   "key": "t:decodingkinematicinformationfrombetabandmotorrhythmsofspeechmotorcortexamethodol",
+   "title": "Decoding kinematic information from beta-band motor rhythms of speech motor cortex: a methodological/analytic approach using concurrent speech movement tracking and magnetoencephalography",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-11513626-prosodyautism",
+   "key": "t:processingofprosodiccuesofuncertaintyinautisticandnonautisticadultsastudybasedon",
+   "title": "Processing of prosodic cues of uncertainty in autistic and non-autistic adults: a study based on articulatory speech synthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-11540306-speechnprev",
+   "key": "pmc-11540306-speechnprev",
+   "title": "The speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "pmc-11906857-wholedyn",
+   "key": "t:wholebraindynamicsofarticulatoryacousticandsemanticspeechrepresentations",
+   "title": "Whole-brain dynamics of articulatory, acoustic and semantic speech representations",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-12338490-stopsp",
+   "key": "t:inhibitorycontrolofspeechproductioninthehumanpremotorfrontalcortex",
+   "title": "Inhibitory control of speech production in the human premotor frontal cortex",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-12632566-speechtheta",
+   "key": "t:sensorimotorthetaoscillationscoordinatespeechmovements",
+   "title": "Sensorimotor Theta Oscillations Coordinate Speech Movements",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-13276358-saitema",
+   "key": "t:saitemaatridimensionalelectromagneticarticulographydatabasefor",
+   "title": "SAIT-EMA: A Tridimensional Electromagnetic Articulography Database for",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "pmc-13524925-mmdataset",
+   "key": "t:amultimodalspeechproductiondatasetwithtimealignedarticulographyeegaudioandvocalt",
+   "title": "A multimodal speech-production dataset with time-aligned articulography, EEG, audio, and vocal-tract anatomy",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "pmc-13524925-mmds",
+   "key": "t:amultimodalspeechproductiondatasetwithtimealignedarticulographyeegaudioandvocalt",
+   "title": "A multimodal speech-production dataset with time-aligned articulography, EEG, audio, and vocal-tract anatomy",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "pmc-13623922-soniva",
+   "key": "t:sonivadatabasespeechrecognitionvalidationinaphasia",
+   "title": "SONIVA database: Speech recognition validation in aphasia",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "corpus or dataset paper without an inversion system"
+  },
+  {
+   "pid": "pmc-5800526-whisperrec",
+   "key": "t:recognizingwhisperedspeechproducedbyanindividualwithsurgically",
+   "title": "Recognizing Whispered Speech Produced by an Individual with Surgically",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "pmc-5992088-articulkin",
+   "key": "t:encodingofarticulatorykinematictrajectoriesinhumanspeechsensorimotorcortex",
+   "title": "Encoding of Articulatory Kinematic Trajectories in Human Speech Sensorimotor Cortex.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-6329510-coupledspeech",
+   "key": "t:computersimulationsofcoupledidiosyncrasiesinspeechperceptionandspeechproduction",
+   "title": "Computer simulations of coupled idiosyncrasies in speech perception and speech production",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-7422484-motordecrev",
+   "key": "t:humanmotordecodingfromneuralsignalsareview",
+   "title": "Human motor decoding from neural signals: a review",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "pmc-7539697-bciworkshops",
+   "key": "t:workshopsoftheseventhinternationalbraincomputerinterfacemeetingnotgettinglostint",
+   "title": "Workshops of the Seventh International Brain-Computer Interface Meeting: Not Getting Lost in Translation",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or position paper"
+  },
+  {
+   "pid": "pmc-8913675-sfcw-radar",
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaveradar",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  },
+  {
+   "pid": "pmc-9591243-brain2char",
+   "key": "t:brain2charadeeparchitecturefordecodingtextfrombrainrecordings",
+   "title": "Brain2Char: a deep architecture for decoding text from brain recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "pmc-9696288-utiaam",
+   "key": "t:optimizingtheultrasoundtongueimagerepresentationforresidualnetworkbasedarticulat",
+   "title": "Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling"
+  },
+  {
+   "pid": "pmc-9714519-speechsynth",
+   "key": "t:speechsynthesisfromneuraldecodingofspokensentences",
+   "title": "Speech synthesis from neural decoding of spoken sentences",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals"
+  },
+  {
+   "pid": "qmu-palo-2019-prespeech",
+   "key": "t:measuringprespeecharticulation",
+   "title": "Measuring Pre-Speech Articulation",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)"
+  },
+  {
+   "pid": "w-2246823171",
+   "key": "w-2246823171",
+   "title": "Silent Communication: whispered speech-to-clear speech conversion",
+   "year": 2010,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "silent speech, recognition, enhancement or measurement study that names inversion in passing"
+  }
+ ],
+ "usual_approach": {
+  "design": "measured articulatory trajectories or shapes as training targets (supervised regression or codebook from measured data)",
+  "n": 65,
+  "tier": "pattern match",
+  "pids": [
+   "arxiv-2302.06774",
+   "arxiv-2406.17329",
+   "arxiv-2205.13755",
+   "isca-richmond06_interspeech",
+   "isca-toda04_interspeech"
+  ],
+  "population_unique": 91
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-sun22b_interspeech",
+   "role": "sota",
+   "loc": "Table 3; Table 2; Sec. 3.1",
+   "quote": "Averaged 0.28(0.25) 0.34(0.26) 0.32(0.24)"
+  },
+  {
+   "pid": "isca-sun22c_interspeech",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "EmJEm + VTL MIX"
+  },
+  {
+   "pid": "isca-sun22b_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "the unsupervised training process, while the EMA data is only"
+  },
+  {
+   "pid": "isca-promon13_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.3",
+   "quote": "distal learning task, with acoustic signals of natural utterances"
+  },
+  {
+   "pid": "isca-richmond13_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4.3",
+   "quote": "with a listening test involving 30 participants"
+  },
+  {
+   "pid": "isca-gao19e_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.2",
+   "quote": "The perception evaluation seems to be inconsistent with the acoustic measurement"
+  },
+  {
+   "pid": "arxiv-2302.06774",
+   "role": "prior",
+   "loc": "Abstract; Sec. 2.2; Table 1",
+   "quote": "Our approach obtains 0.784 correlation on an electromagnetic articulography (EMA) dataset"
+  },
+  {
+   "pid": "isca-huckvale05_interspeech",
+   "role": "prior",
+   "loc": "Sec. 7",
+   "quote": "labels and then performs articulatory inversion using both the"
+  },
+  {
+   "pid": "isca-sun22c_interspeech",
+   "role": "prior",
+   "loc": "Table 1; Sec. 3.1",
+   "quote": "ticulatory correlation of the DPG method is far worse than that"
+  },
+  {
+   "pid": "isca-krug23_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2; Table 1",
+   "quote": "using the motor loss, the acoustic forward loss via the frozen"
+  },
+  {
+   "pid": "arxiv-2406.12998",
+   "role": "prior",
+   "loc": "Sec. IV-A; Tables I and II",
+   "quote": "speech shows high intelligibility with WER of 5.43% and CER"
+  }
+ ],
+ "known_item_recall": {
+  "items": [
+   "isca-sun22b_interspeech",
+   "isca-promon13_interspeech",
+   "isca-richmond13_interspeech",
+   "isca-gao19e_interspeech",
+   "arxiv-2302.06774",
+   "isca-sivaraman17_a2a",
+   "doi-10.1109-taslp.2024.3372874",
+   "isca-parrot20_interspeech",
+   "isca-mcghee23_slate",
+   "doi-10.1121-1.3455847",
+   "doi-10.1016-s0885-2308-03-00005-6",
+   "isca-sun22c_interspeech",
+   "doi-10.1109-icassp49660.2025.10890772",
+   "isca-krug23_interspeech",
+   "doi-10.1109-slt48900.2021.9383554",
+   "arxiv-2406.12998"
+  ],
+  "in_population": 16
+ },
+ "prior_time_tally": {
+  "window": "prior = first public before 2026-06; [concurrent] 2026-06 to 2027-06 (target first public 2026-12, arXiv:2612.07208); [later] after 2027-06",
+  "population_prior_unique": 91,
+  "design_counts": [
+   {
+    "design": "measured articulatory trajectories or shapes as training targets (supervised regression or codebook from measured data)",
+    "n": 65,
+    "of": 91,
+    "pids": [
+     "arxiv-1904.06083",
+     "arxiv-2006.12594",
+     "arxiv-2205.13755",
+     "arxiv-2302.06774",
+     "arxiv-2310.16287",
+     "arxiv-2403.05820",
+     "arxiv-2406.12998",
+     "arxiv-2406.17329",
+     "arxiv-2504.18099",
+     "arxiv-2510.00914",
+     "arxiv-2603.17543",
+     "doi-10.1016-s0885-2308-03-00005-6",
+     "doi-10.1109-taslp.2015.2464702",
+     "doi-10.1109-taslp.2017.2651398",
+     "doi-10.1121-1.3455847",
+     "isca-almoubayed10_interspeech",
+     "isca-badino17_interspeech",
+     "isca-engwall05b_interspeech",
+     "isca-ghosh11_interspeech",
+     "isca-ghosh13_interspeech",
+     "isca-hiroya02_icslp",
+     "isca-hueber12b_interspeech",
+     "isca-hueber13b_interspeech",
+     "isca-illa18_interspeech",
+     "isca-illa19_interspeech",
+     "isca-ji14_interspeech",
+     "isca-kjellstrom06_interspeech",
+     "isca-mcghee23_slate",
+     "isca-mokhtari05_interspeech",
+     "isca-ozbek09_interspeech",
+     "isca-parrot20_interspeech",
+     "isca-qin07b_interspeech",
+     "isca-qin10c_interspeech",
+     "isca-richmond06_interspeech",
+     "isca-richmond07_interspeech",
+     "isca-richmond09b_interspeech",
+     "isca-richmond13_interspeech",
+     "isca-richmond99_eurospeech",
+     "isca-seneviratne18_interspeech",
+     "isca-seneviratne19_interspeech",
+     "isca-sepulveda12_interspeech",
+     "isca-shahrebabaki19_interspeech",
+     "isca-sivaraman16_interspeech",
+     "isca-sivaraman17_a2a",
+     "isca-sudhakar14_interspeech",
+     "isca-suzuki98c_icslp",
+     "isca-tobing16_interspeech",
+     "isca-toda04_interspeech",
+     "isca-toutios05_interspeech",
+     "isca-toutios07_interspeech",
+     "isca-toutios11b_interspeech",
+     "isca-uchida15_interspeech",
+     "isca-uchida16_interspeech",
+     "isca-uchida17_mpcca",
+     "isca-udupa21_interspeech",
+     "isca-uria12_interspeech",
+     "isca-xie15_interspeech",
+     "isca-xie16c_interspeech",
+     "isca-yan23_interspeech",
+     "isca-youssef09_interspeech",
+     "isca-youssef10_avsp",
+     "isca-youssef11_interspeech",
+     "isca-zhu15_interspeech",
+     "issp2011-ben-youssef-speaker-indep-feedback",
+     "lva2017-girin-jgmr-extension"
+    ],
+    "tier": "pattern match, unique studies; classes from title and abstract"
+   },
+   {
+    "design": "articulatory synthesizer or model with an acoustic matching cost (analysis-by-synthesis, model codebook, variational or distal search)",
+    "n": 16,
+    "of": 91,
+    "pids": [
+     "isca-cai13_interspeech",
+     "isca-dusan98_icslp",
+     "isca-gao19e_interspeech",
+     "isca-huckvale13b_interspeech",
+     "isca-kaburagi14_interspeech",
+     "isca-krstulovic99_eurospeech",
+     "isca-laprie99_eurospeech",
+     "isca-ouni05_interspeech",
+     "isca-potard05_interspeech",
+     "isca-potard09_interspeech",
+     "isca-promon13_interspeech",
+     "isca-rasilo10_interspeech",
+     "isca-rasilo11_interspeech",
+     "isca-silva98_icslp",
+     "isca-silva99_eurospeech",
+     "isca-sorokin05_interspeech"
+    ],
+    "tier": "pattern match, unique studies; Gao 2019 and Prom-on 2013 read"
+   },
+   {
+    "design": "inverse network or statistical mapping trained on synthesizer-generated pairs, loss in articulatory space only",
+    "n": 6,
+    "of": 91,
+    "pids": [
+     "isca-ghosh09_interspeech",
+     "isca-huckvale05_interspeech",
+     "isca-kroger06_interspeech",
+     "isca-rossato98_icslp",
+     "isca-sun22b_interspeech",
+     "isca-sun22c_interspeech"
+    ],
+    "tier": "pattern match, unique studies; Sun 2022b, Sun 2022c and Huckvale 2005 read"
+   },
+   {
+    "design": "learned differentiable surrogate of the synthesizer acoustics (frozen forward model or critic) trains the inverse network (the target design family)",
+    "n": 4,
+    "of": 91,
+    "pids": [
+     "doi-10.1109-icassp49660.2025.10890772",
+     "doi-10.1109-slt48900.2021.9383554",
+     "doi-10.1109-taslp.2024.3372874",
+     "isca-krug23_interspeech"
+    ],
+    "tier": "pattern match, unique studies; Krug 2023 read (frozen forward model plus decoder as acoustic loss); Gao 2024 and Krug 2025 from abstract and the target (Sec. III-C); Shibata 2021 from abstract, the target (Sec. II) and Sun 2022c (DPG baseline)"
+   }
+  ],
+  "concurrent": {
+   "arxiv-2606.16327": "2026-06 (arXiv:2606.16327v1, 15 Jun 2026)"
+  },
+  "unclassified": 0
+ },
+ "screen": {
+  "window": "prior = first public before 2026-06; [concurrent] 2026-06 to 2027-06 (target first public 2026-12, arXiv:2612.07208); [later] after 2027-06",
+  "candidate_folders": 311,
+  "include_unique": 92,
+  "prior_unique": 91,
+  "concurrent_unique": 1,
+  "exclude_folders": 219,
+  "undecided": 0,
+  "exclusion_reasons_folders": {
+   "articulatory-to-acoustic synthesis only (forward direction) or synthesizer modelling": 29,
+   "neuroscience or neural decoding study; articulatory estimates only as regressors or targets of brain signals": 33,
+   "review, survey or position paper": 15,
+   "corpus or dataset paper without an inversion system": 24,
+   "silent speech, recognition, enhancement or measurement study that names inversion in passing": 32,
+   "input is not acoustic speech (EMA, ultrasound, MRI, X-ray, video, face motion, EMG, EEG or optopalatography)": 35,
+   "phoneme or text input (articulatory prediction for synthesis or coarticulation modelling)": 5,
+   "inversion used only as a front end for another task (recognition, verification, conversion, modification, analysis, animation)": 36,
+   "version merged by title": 4,
+   "analysis of the acoustic-articulatory mapping without an inversion system": 2,
+   "speech-to-EMG mapping: muscle activity, not articulator kinematics or vocal-tract shape": 4
+  },
+  "same_group_priors": "none: earlier Van hamme group papers concern EEG-speech relations and dysarthric speech recognition only, and the target cites no earlier paper by its authors"
+ },
+ "state_of_the_art": {
+  "pid": "isca-sun22c_interspeech",
+  "year": 2022,
+  "timing": "prior",
+  "metric": "mean Pearson correlation between VTL simulated EMA sites and measured HPRC EMA, 12 dimensions, speech-only training, random utterance split with every speaker seen, the authors' own pipeline (Sun 2022c MixNet, Table 1, and Sun 2022b UT-AM, Table 3, both 0.34); under the target's pipeline TensorTract 2 reaches 0.374 (target Table I, not speaker-dependent, no VTL anatomy vector)",
+  "value": 0.34,
+  "unit": "r"
+ },
+ "tally": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 83,
+  "fulltext_only_folders": 207,
+  "usual_approach": {
+   "design": "measured articulatory trajectories or shapes as training targets (supervised regression or codebook from measured data)",
+   "n": 65,
+   "tier": "pattern match",
+   "population_unique": 91
+  },
+  "state_of_the_art": {
+   "pid": "isca-sun22c_interspeech",
+   "year": 2022,
+   "timing": "prior",
+   "metric": "mean Pearson correlation between VTL simulated EMA sites and measured HPRC EMA, 12 dimensions, speech-only training, random utterance split with every speaker seen, the authors' own pipeline (Sun 2022c MixNet, Table 1, and Sun 2022b UT-AM, Table 3, both 0.34); under the target's pipeline TensorTract 2 reaches 0.374 (target Table I, not speaker-dependent, no VTL anatomy vector)",
+   "value": 0.34,
+   "unit": "r"
+  },
+  "read": 9,
+  "read_prior": [
+   "arxiv-2302.06774",
+   "arxiv-2406.12998",
+   "isca-gao19e_interspeech",
+   "isca-huckvale05_interspeech",
+   "isca-krug23_interspeech",
+   "isca-promon13_interspeech",
+   "isca-richmond13_interspeech",
+   "isca-sun22b_interspeech",
+   "isca-sun22c_interspeech"
+  ],
+  "unread": 0,
+  "confirmed_unique": 92,
+  "known_item_recall": null
+ },
+ "used_by": [
+  "evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop"
+ ]
+}

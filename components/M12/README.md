@@ -14,6 +14,107 @@ Topics searched for this component across the whole field, and the confirmed pap
 | M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces |  | Sec. 5 |
 | Multimodal Speech Recognition with Ultrasonic Sensors |  | Sec. 5.1 |
 
+## articulatory-inversion-evaluation
+
+- Table: [`articulatory-inversion-evaluation.csv`](articulatory-inversion-evaluation.csv) (6960 slot-filled, 83 pattern match, usual design in 75, 9 read in full)
+- Inclusion rule: Studies whose system estimates articulatory parameters, trajectories or vocal-tract shapes from the acoustic speech signal (with or without video), by supervised regression, codebook or analysis-by-synthesis search, or training on synthesizer-generated pairs. Excluded: forward articulatory-to-acoustic synthesis only, non-acoustic inputs (EMA, ultrasound, MRI, video, EMG, EEG), speech-to-EMG, phoneme- or text-driven articulation, inversion used only as a front end for recognition, verification, conversion or analysis, corpora without an inversion system, reviews and neuroscience studies; versions merged by title.
+- Used in: [Evaluating the Intelligibility-Articulatory Fidelity Trade-Off in Speaker-Dependent Articulatory Copy Synthesis](../../reviews/evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| DNN-based Acoustic-to-Articulatory Inversion using Ultrasound Tongue Imaging | 2019 |  |
+| Articulatory-WaveNet: Autoregressive Model For Acoustic-to-Articulatory Inversion |  |  |
+| Acoustic-to-articulatory Speech Inversion with Multi-task Learning |  |  |
+| Speaker-Independent Acoustic-to-Articulatory Speech Inversion |  |  |
+| Towards Streaming Speech-to-Avatar Synthesis |  |  |
+| An Audio-textual Diffusion Model For Converting Speech Signals Into Ultrasound Tongue Imaging Data |  |  |
+| Coding Speech through Vocal Tract Kinematics | 2024 |  |
+| Speaker-Independent Acoustic-to-Articulatory Inversion through Multi-Channel Attention Discriminator |  |  |
+| Tracking Articulatory Dynamics in Speech with a Fixed-Weight BiLSTM-CNN Architecture |  |  |
+| Reconstruction of the Complete Vocal Tract Contour Through Acoustic to Articulatory Inversion Using Real-Time MRI Data |  |  |
+| AURORA Model of Formant-to-Tongue Inversion for Didactic and Clinical Applications | 2026 |  |
+| ArtBoost: Synthetic Articulatory Data Augmentation for Acoustic-to-Articulatory Inversion |  |  |
+| Modelling the uncertainty in recovering articulation from acoustics | 2003 |  |
+| Precisely Controllable Neural Speech Synthesis | 2025 |  |
+| Unsupervised Acoustic-to-Articulatory Inversion Neural Network Learning Based on Deterministic Policy Gradient | 2021 |  |
+| Speaker-Adaptive Acoustic-Articulatory Inversion using Cascaded Gaussian Mixture Regression | 2015 |  |
+| Acoustic-Articulatory Mapping for Speaker Adaptation: The Joint Gaussian Mixture Regression (J-GMR) | 2017 |  |
+| Articulatory Copy Synthesis Based on the Speech Synthesizer VocalTractLab and Convolutional Recurrent Neural Networks | 2024 |  |
+| A generalized smoothness criterion for acoustic-to-articulatory inversion | 2010 |  |
+| Acoustic-to-Articulatory Inversion based on Local Regression | 2010 |  |
+| isca-badino17_interspeech |  |  |
+| Unsupervised vocal-tract length estimation through model-based acoustic-to-articulatory inversion | 2013 |  |
+| Recovering vocal tract shapes from MFCC parameters | 1998 |  |
+| Introducing visual cues in acoustic-to-articulatory inversion | 2005 |  |
+| isca-gao19e_interspeech |  |  |
+| Estimation of articulatory gesture patterns from speech acoustics | 2009 |  |
+| Analysis of inter-articulator correlation in acoustic-to-articulatory inversion using generalized smoothness criterion | 2011 |  |
+| Information theoretic acoustic feature selection for acoustic-to-articulatory inversion | 2013 |  |
+| Acoustic-to-articulatory inverse mapping using an HMM-based speech production model | 2002 |  |
+| Teaching a vocal tract simulation to imitate stop consonants | 2005 |  |
+| Learning to imitate adult speech with the KLAIR virtual infant | 2013 |  |
+| Cross-speaker Acoustic-to-Articulatory Inversion using Phone-based Trajectory HMM for Pronunciation Training | 2012 |  |
+| Speaker Adaptation of an Acoustic-Articulatory Inversion Model using Cascaded Gaussian Mixture Regressions | 2013 |  |
+| isca-illa18_interspeech |  |  |
+| isca-illa19_interspeech |  |  |
+| Palate-referenced articulatory features for acoustic-to-articulator inversion | 2014 |  |
+| Estimation of vocal-tract shape from speech spectrum and speech resynthesis based on a generative model | 2014 |  |
+| Reconstructing Tongue Movements from Audio and Video | 2006 |  |
+| Modeling sensory-to-motor mappings using neural nets and a 3D articulatory speech synthesizer | 2006 |  |
+| LPC-based inversion of the DRM articulatory model | 1999 |  |
+| Self-Supervised Solution to the Control Problem of Articulatory Synthesis | 2023 |  |
+| Design of hypercube codebooks for the acoustic-to-articulatory inversion respecting the non-linearities of the articulatory-to-acoustic mapping | 1999 |  |
+| Towards Acoustic-to-Articulatory Inversion for Pronunciation Training | 2023 |  |
+| Vocal Tract Area Function Inversion by Linear Regression of Cepstrum | 2005 |  |
+| Can we retrieve vocal tract dynamics that produced speech? Toward a speaker articulatory strategy model | 2005 |  |
+| Formant Trajectories for Acoustic-to-Articulatory Inversion | 2009 |  |
+| Independent and Automatic Evaluation of Speaker-Independent Acoustic-to-Articulatory Reconstruction | 2020 |  |
+| Using phonetic constraints in acoustic-to-articulatory inversion | 2005 |  |
+| A robust variational method for the acoustic-to-articulatory problem | 2009 |  |
+| Training an articulatory synthesizer with continuous acoustic data | 2013 |  |
+| A Comparison of Acoustic Features for Articulatory Inversion | 2007 |  |
+| Articulatory inversion of American English /r/ by conditional density modes | 2010 |  |
+| Estimation studies of vocal tract shape trajectory using a variable length and lossy Kelly-Lochbaum model | 2010 |  |
+| Method for Speech Inversion with Large Scale Statistical Evaluation | 2011 |  |
+| A trajectory mixture density network for the acoustic-articulatory inversion mapping | 2006 |  |
+| A Multitask Learning Perspective on Acoustic-Articulatory Inversion | 2007 |  |
+| Preliminary inversion mapping results with a new EMA corpus | 2009 |  |
+| On the Evaluation of Inversion Mapping Performance in the Acoustic Domain | 2013 |  |
+| Estimating velum height from acoustics during continuous speech | 1999 |  |
+| Recovering gestures from speech signals: a preliminary study for nasal vowels | 1998 |  |
+| isca-seneviratne18_interspeech |  |  |
+| Multi-corpus Acoustic-to-articulatory Speech Inversion |  |  |
+| Inference of Critical Articulator Position for Fricative Consonants | 2012 |  |
+| isca-shahrebabaki19_interspeech |  |  |
+| Articulatory analysis using a codebook for articulatory based low bit-rate speech coding | 1998 |  |
+| On improving the decision algorithm for articulatory codebook search | 1999 |  |
+| Vocal tract length normalization for speaker independent acoustic-to-articulatory speech inversion |  |  |
+| Analysis of acoustic-to-articulatory speech inversion across different accents and languages | 2017 |  |
+| Speech Inversion and Re-Synthesis | 2005 |  |
+| Sparse smoothing of articulatory features from Gaussian mixture model based acoustic-to-articulatory inversion: benefit to speech recognition | 2014 |  |
+| isca-sun22b_interspeech |  |  |
+| Unsupervised Inference of Physiologically Meaningful Articulatory Trajectories with VocalTractLab | 2022 |  |
+| Determination of articulatory positions from speech acoustics by applying dynamic articulatory constraints | 1998 |  |
+| Acoustic-to-Articulatory Inversion Mapping based on Latent Trajectory Gaussian Mixture Model |  |  |
+| Acoustic-to-articulatory inversion mapping with Gaussian mixture model | 2004 |  |
+| A Support Vector Approach to the Acoustic-to-Articulatory Mapping | 2005 |  |
+| Enhancing Acoustic-to-EPG Mapping with Lip Position Information | 2007 |  |
+| Predicting Tongue Positions from Acoustics and Facial Features | 2011 |  |
+| Statistical Acoustic-to-Articulatory Mapping Unified with Speaker Normalization Based on Voice Conversion | 2015 |  |
+| Prediction of the articulatory movements of unseen phonemes of a speaker using the speech structure of another speaker |  |  |
+| Acoustic-to-articulatory mapping based on mixture of probabilistic canonical correlation analysis | 2017 |  |
+| isca-udupa21_interspeech |  |  |
+| Deep Architectures for Articulatory Inversion | 2012 |  |
+| Generalized Variable Parameter HMMs Based Acoustic-to-articulatory Inversion | 2015 |  |
+| Deep Neural Network Based Acoustic-to-articulatory Inversion Using Phone Sequence Information |  |  |
+| Combining language corpora in a Japanese electromagnetic articulography database for acoustic-to-articulatory inversion |  |  |
+| Acoustic-to-articulatory inversion using speech recognition and trajectory formation based on phoneme hidden Markov models | 2009 |  |
+| Acoustic-to-articulatory inversion in speech based on statistical models | 2010 |  |
+| Toward a multi-speaker visual articulatory feedback system | 2011 |  |
+| Articulatory Movement Prediction Using Deep Bidirectional Long Short-Term Memory Based Recurrent Neural Networks and Word/Phone Embeddings | 2015 |  |
+| Toward a speaker-independent visual articulatory feedback system | 2011 |  |
+| Adaptation of a Gaussian Mixture Regressor to a New Input Distribution: Extending the C-GMR Framework | 2017 |  |
+
 ## avsr-noise-and-run-variability-protocol
 
 - Table: [`avsr-noise-and-run-variability-protocol.csv`](avsr-noise-and-run-variability-protocol.csv) (6960 slot-filled, 349 pattern match, usual design in 183, 3 read in full)
