@@ -5909,6 +5909,30 @@
    "quote": "The resulting dataset contains about 90k hours of transcribed video",
    "by": "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
    "timing": "later"
+  },
+  {
+   "pid": "isca-dean07-mshmm",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "these testing weights chosen primarily serve to normalise the two stream score dis"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2007.366934",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "The stream architecture employs a list of parallel feature streams, each of which contains one of the acoustic or articulatory features."
+  },
+  {
+   "pid": "isca-hueber08b_phonerec",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "are concatenated into the same “visual feature vector”, in a feature fusion strategy"
+  },
+  {
+   "pid": "doi-10.1186-s13636-025-00403-8",
+   "role": "sota",
+   "loc": "Table 5",
+   "quote": "Tongue + Lips 23.34 10.13"
   }
  ],
  "known_item_recall": {
@@ -6086,6 +6110,7 @@
   "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
   "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition",
   "modality-attention-for-end-to-end-audio-visual-speech-recognition",
+  "visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile",
   "watch-or-listen-robust-audio-visual-speech-recognition-with-visual-corruption-modeling",
   "whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr"
  ],
@@ -8736,5 +8761,47 @@
    "arxiv-2201.10439"
   ],
   "known_item_recall": 1.0
- }
+ },
+ "filtered_population_visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile": {
+  "cutoff": "target first public 2009-09 (Interspeech 2009, 6-10 September 2009); prior = before 2009-03; [concurrent] = 2009-03 to 2010-03; [later] = after 2010-03; the four records of the target merged; AVSR lineage counted with the dated AVSR subset cut at 2008-08 (prior to a 2009-02 target), a lower bound for the 2009-03 cutoff",
+  "avsr_prior_unique": 53,
+  "avsr_prior_counts": {
+   "multistream_hmm": 21,
+   "automatic_stream_weighting": 12,
+   "reliability_or_snr_weighting": 15,
+   "uncertainty_compensation": 0,
+   "feature_concatenation": 23
+  },
+  "articulatory_setting": "of the 14 prior non-acoustic recognizers (M06/articulatory-recognizer-unit-and-context-modeling), the two prior ultrasound plus lip recognizers of the target's group concatenate the streams (feature fusion, read for Hueber et al. 2008); Jou et al. 2007 combine parallel phone-HMM and articulatory-feature streams of one EMG signal with weights (read)",
+  "target_cites": "Potamianos et al. 2004 AVSR overview (target ref. 16), Bourlard and Dupont 1996 multi-band recombination (ref. 17), Livescu and Glass 2004 asynchrony (ref. 18)",
+  "target_pids": [
+   "isca-hueber09_cdms",
+   "isca-hueber09_interspeech",
+   "isca-hueber09-visuophon",
+   "isca-hueber09_mshmm"
+  ],
+  "range_at_2009_03": "21 to 24 of 53 to 59 (adding the 6 studies of 2008-08 to 2009-08, 3 naming multi-stream)"
+ },
+ "usual_approach_at_target_time_visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile": {
+  "design": "in AVSR, where the target takes the design from: multi-stream or coupled HMM with stream weights 21, feature concatenation 23, automatic or estimated weights 12 of 53 prior studies (keyword matches, mention counts); in ultrasound plus lip recognition: feature concatenation (2 of 2 prior, same group)",
+  "n": 21,
+  "tier": "keyword matches, mention count",
+  "population_unique": 53,
+  "pids": [
+   "isca-miyajima00_icslp",
+   "isca-dean07-mshmm",
+   "isca-hueber08b_phonerec",
+   "doi-10.1109-icassp.2007.366934"
+  ]
+ },
+ "state_of_the_art_visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile": {
+  "pid": "doi-10.1186-s13636-025-00403-8",
+  "year": 2025,
+  "metric": "TaL1 speaker-dependent WER, cascading pixel-level tongue-lip fusion, pre-trained and fine-tuned CTC model, 4-gram LM: tongue plus lips 23.34 against lips only 26.33 and tongue only 30.93",
+  "value": 23.34,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "verdict_visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile": "standard: state-synchronous multi-stream HMM with one global weight pair, an AVSR design (multi-stream 21 and concatenation 23 of 53 prior AVSR studies, mention counts); Jou et al. 2007 weighted parallel EMG streams; gain over concatenation from fewer substitutions, no single-stream result"
 }
