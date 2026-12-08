@@ -1,0 +1,54 @@
+{
+ "target": "pmc-13375540-ibciterm",
+ "versions_merged": [
+  "pmc-13375540-ltbci",
+  "pmc-13375540-ltc-speechbci"
+ ],
+ "first_public": "2025-07",
+ "window": "prior before 2025-01; [concurrent] 2025-01 to 2026-01; [later] after 2026-01",
+ "changed": [
+  "M03",
+  "M06",
+  "M13"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Prompted copy-task sentences plus participant-confirmed personal-use sentences.",
+  "M02": "CTC phoneme labels from sentence text (CMU dictionary, g2p).",
+  "M04": "Attempted speech, vocalized then silent; right-hand motor imagery for cursor and click.",
+  "M05": "Four 64-electrode Utah arrays in left ventral precentral gyrus.",
+  "M07": "n-gram beam search with large language model rescoring, more than 125,000 words.",
+  "M08": "Text, optional text-to-speech, keyboard and mouse input to a personal computer.",
+  "M09": "Gaze-based rating and commit of each sentence.",
+  "M10": "Gaze or cursor correction interface.",
+  "M11": "Prompted copy-task text; self-labels in independent use."
+ },
+ "topics": [
+  {
+   "slot": "M13",
+   "topic": "implanted-bci-independent-home-use",
+   "inclusion_rule": "Primary reports of implanted BCIs used online by people with paralysis for communication or computer control; design: use with no researcher present, home sessions run by research staff, or neither term.",
+   "metric": "duration and hours of independent use; who sets up the system"
+  },
+  {
+   "slot": "M03",
+   "topic": "implanted-bci-cross-day-recalibration",
+   "inclusion_rule": "Same population; design: recalibration from use data without a calibration task, fixed decoder for weeks or months, or per-session supervised calibration; separate count for pointer and click decoders.",
+   "metric": "days of use without a calibration task; calibration minutes per day"
+  },
+  {
+   "slot": "M06",
+   "topic": "online-speech-decoder-architecture",
+   "inclusion_rule": "Same population, online speech decoders only; design: recurrent, Transformer, other.",
+   "metric": "online word accuracy or WER, prompted copy task, 125,000-word vocabulary"
+  }
+ ],
+ "reuse_checked": [
+  "components/M13/implanted-communication-bci-home-use.json",
+  "components/M13/long-term-home-use.json",
+  "components/M03/intracranial-closed-loop-decoder-recalibration.json",
+  "components/M03/speech-bci-calibration-data.json",
+  "components/M06/intracortical-cursor-click-communication-decoder.json"
+ ],
+ "reuse_note": "Published topic tables are kept unchanged; their prior studies for this setting (Vansteensel 2016 and 2024, Oxley 2021, Simeral 2021, Pandarinath 2017, Card 2024, Fan 2023, Luo 2023, Jarosiewicz 2016) are all in the population of the new topics."
+}

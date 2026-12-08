@@ -937,6 +937,123 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Decoding Speech Perception by Native and Non-Native Speakers Using | 2013 |  |
 | EEG decoding of spoken words in bilingual listeners | 2015 |  |
 
+## online-speech-decoder-architecture
+
+- Table: [`online-speech-decoder-architecture.csv`](online-speech-decoder-architecture.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Population: primary reports of an implanted BCI (intracortical, ECoG, endovascular or sEEG) used online by people with paralysis or severe speech impairment for communication or computer control (speech decoding or synthesis, spelling, handwriting, typing, cursor or click). Excluded: offline-only decoding, neuroscience analyses, hardware, motor or effector control, non-human subjects, reviews, participants without paralysis (epilepsy monitoring); versions and multiple reports of one experiment merged. Studies known only by citation are kept as prior without text and not classified. Design compared (M06): the network family of the online speech decoder (speech decoding or synthesis studies of the population only): recurrent (GRU, LSTM, RNN), Transformer, other or unclassified. Boundary: offline benchmark decoders are outside the population; a study counts under the family that runs online.
+- Used in: [Long-term independent use of an intracortical brain–computer interface for speech and cursor control](../../reviews/long-term-independent-use-of-an-intracortical-brain-computer-interface-for-speech-and-cursor-control/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication |  |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| doi-10.1038-s41551-024-01207-5 | 2024 |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| doi-10.1038-s41586-025-09127-3 |  |  |
+| doi-10.1038-s41591-026-04414-6 |  |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2024 |  |
+| Speech motor cortex enables BCI cursor control and click | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Representation of verbal thought in motor cortex and implications for speech neuroprostheses | 2024 |  |
+| Speech motor cortex enables BCI cursor control and click | 2024 |  |
+| doi-10.1101-2025.04.09.25325542 |  |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome | 2025 |  |
+| doi-10.1109-tbme.2021.3069119 |  |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study | 2026 |  |
+| Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study | 2026 |  |
+| Restoring brain-to-text communication in a person with dysarthria from pontine stroke using an intracortical brain-computer interface | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| A brain-computer typing interface using finger movements | 2023 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A click-based electrocorticographic brain-computer interface enables | 2023 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS | 2024 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface | 2024 |  |
+| A flexible intracortical brain-computer interface for typing using finger movements | 2024 |  |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A | 2024 |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Longevity of a Brain-Computer Interface for Amyotrophic Lateral Sclerosis | 2024 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals | 2024 |  |
+| A click-based electrocorticographic brain-computer interface enables l | 2024 |  |
+| A bilingual speech neuroprosthesis driven by cortical articulatory representations | 2024 |  |
+| Speech motor cortex enables BCI cursor control and click | 2024 |  |
+| Speech motor cortex enables BCI cursor control and click | 2025 |  |
+| Speech motor cortex enables BCI cursor control and click | 2025 |  |
+| Speech motor cortex enables BCI cursor control and click | 2025 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome | 2025 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals | 2025 |  |
+| Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study | 2026 |  |
+| Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study | 2026 |  |
+| Stable speech BCI performance during slow progression of ALS | 2025 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
+| Long-term independent use of an intracortical brain–computer interface for speech and cursor control | 2026 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis | 2026 |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after p | 2025 |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis | 2026 |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis | 2026 |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis | 2026 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Feedback control policies employed by people using intracortical brain-computer interfaces. | 2017 |  |
+| High performance communication by people with paralysis using an intra | 2015 |  |
+| Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS. | 2016 |  |
+| Signal-independent noise in intracortical brain-computer interfaces causes movement time properties inconsistent with Fitts law. | 2017 |  |
+| Retrospectively supervised click decoder calibration for self-calibrating point-and-click brain-computer interfaces. | 2016 |  |
+| Rapid calibration of an intracortical brain-computer interface for people with tetraplegia. | 2018 |  |
+| Remapping cortical modulation for electrocorticographic brain-computer interfaces: a somatotopy-based approach in individuals with upper-limb paralysis. | 2018 |  |
+| A Comparison of Intention Estimation Methods for Decoder Calibration in Intracortical Brain-Computer Interfaces. | 2018 |  |
+| Brain-machine interface cursor position only weakly affects monkey and human motor cortical activity in the absence of arm movements. | 2018 |  |
+| Cortical control of a tablet computer by people with paralysis | 2018 |  |
+| Principled BCI Decoder Design and Parameter Selection Using a Feedback Control Model. | 2019 |  |
+| Motor neuroprosthesis implanted with neurointerventional surgery improves capacity for activities of daily living tasks in severe paralysis: first in-human experience | 2021 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| Home Use of a Percutaneous Wireless Intracortical Brain-Computer Interface by Individuals With Tetraplegia | 2021 |  |
+| The Discriminative Kalman Filter for Bayesian Filtering with Nonlinear and Nongaussian Observation Models | 2020 |  |
+| Speech-related dorsal motor cortex activity does not interfere with iB | 2021 |  |
+| Speech-related dorsal motor cortex activity does not interfere with iBCI cursor control | 2021 |  |
+| Generalizable cursor click decoding using grasp-related neural transients | 2021 |  |
+| Effects of Peripheral Haptic Feedback on Intracortical Brain-Computer Interface Control and Associated Sensory Responses in Motor Cortex | 2021 |  |
+| Spelling interface using intracortical signals in a completely locked-in patient enabled via auditory neurofeedback training | 2022 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Long-term unsupervised recalibration of cursor BCIs | 2023 |  |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication | 2023 |  |
+
 ## perception-imagery-cross-condition-model
 
 - Table: [`perception-imagery-cross-condition-model.csv`](perception-imagery-cross-condition-model.csv) (7345 slot-filled, 112 pattern match, usual design in 8, 5 read in full)
