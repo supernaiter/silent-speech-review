@@ -1816,6 +1816,7 @@
   "session-independent-emg-based-speech-recognition",
   "session-independent-non-audible-speech-recognition-using-surface-electromyography",
   "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video",
+  "silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface",
   "sottovoce",
   "speech-synthesis-from-neural-decoding-of-spoken-sentences",
   "statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm",
@@ -2541,6 +2542,48 @@
    "loc": "Table 1",
    "quote": "S TaLNet 4.423 0.432 59.960 2.990±0.123 Ours 3.935 0.517 43.114 3.330±0.120",
    "added_by": "statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int"
+  },
+  {
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "loc": "Sec. 4.3; Table 5",
+   "quote": "To examine the second issue we compared the recognition results between the two speech manners in a matching condition, i.e. the models were trained and tested on the same speech manner.",
+   "added_by": "silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface"
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "The Cross-Modal Labeling System yields an average WER of 54.36%",
+   "added_by": "silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface"
+  },
+  {
+   "pid": "isca-toth09_interspeech",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "Training is performed on audible utterances with associated EMG signals, but testing can be performed on audible or silent utterances with associated EMG signals.",
+   "added_by": "silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface"
+  },
+  {
+   "pid": "arxiv-2103.00333",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "silent 52.64 38.42 49.28 (-3.36) 37.94 (-0.48)",
+   "added_by": "silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface"
+  },
+  {
+   "pid": "isca-beeson23_interspeech",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "+ Low pass filt 33.64 26.87 62.60 47.15",
+   "added_by": "silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface"
+  },
+  {
+   "pid": "issp2011-denby-portable-ssi",
+   "role": "sota",
+   "loc": "Sec. 3.2",
+   "quote": "After a little practice, a 100% digit recognition rate could be achieved in this way, irrespective of whether digits were pronounced silently or aloud.",
+   "added_by": "silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface"
   }
  ],
  "tally_by": {
@@ -3361,6 +3404,98 @@
   ],
   "unread": 0,
   "confirmed_unique": 28,
+  "known_item_recall": 1.0
+ },
+ "usual_approach_at_target_time_silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface": {
+  "target_first_public": "2010-09",
+  "prior_before": "2010-03",
+  "concurrent_window": "2010-03 to 2011-03",
+  "design": "overt-trained decoder tested on silent data, reported as a degradation (lineage count; the inclusion rule fixes the design)",
+  "n": 3,
+  "tier": "confirmed",
+  "pids": [
+   "doi-10.1109-asru.2005.1566521",
+   "isca-toth09_interspeech",
+   "doi-10.5220-0002814100220031"
+  ],
+  "by_signal": {
+   "surface EMG": 3
+  },
+  "full_mode_crossed_with_matched_silent_training": {
+   "n": 1,
+   "pids": [
+    "doi-10.1109-asru.2005.1566521"
+   ]
+  },
+  "silent_trained_comparison": {
+   "n": 2,
+   "pids": [
+    "doi-10.1109-asru.2005.1566521",
+    "doi-10.5220-0002814100220031"
+   ]
+  },
+  "imaging_sensor_prior": 0,
+  "concurrent": {
+   "n": 1,
+   "pids": [
+    "doi-10.5220-0003169702950300"
+   ]
+  },
+  "same_group_earlier": "preliminary result in the Hueber 2009 thesis, cited by the target as ref. [4]",
+  "cited_by_target": {
+   "doi-10.1109-asru.2005.1566521": false,
+   "isca-toth09_interspeech": false,
+   "doi-10.5220-0002814100220031": false
+  },
+  "later_ultrasound": [
+   "issp2011-denby-portable-ssi",
+   "doi-10.1016-j.csl.2015.09.008",
+   "arxiv-2303.01758",
+   "arxiv-2103.00333",
+   "isca-beeson23_interspeech"
+  ]
+ },
+ "state_of_the_art_silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface": {
+  "pid": "arxiv-2103.00333",
+  "year": 2021,
+  "metric": "WER, speaker-dependent TaL1, ultrasound plus lip video, modal-only training, fMLLR, in-domain bigram LM: silent 38.42 against modal 29.59 on matched sentences",
+  "value": 38.42,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true,
+  "also": {
+   "pid": "isca-beeson23_interspeech",
+   "year": 2023,
+   "metric": "multi-speaker TaL WER, voiced training, fMLLR: silent 47.15 against voiced 26.87",
+   "value": 47.15,
+   "unit": "% WER",
+   "timing": "later"
+  }
+ },
+ "tally_silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface": {
+  "slot_filled_unique": 5595,
+  "string_match_unique": 33,
+  "usual_approach_at_target_time": {
+   "n": 3,
+   "tier": "confirmed"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2103.00333",
+   "year": 2021,
+   "metric": "WER, speaker-dependent TaL1, ultrasound plus lip video, modal-only training, fMLLR, in-domain bigram LM: silent 38.42 against modal 29.59 on matched sentences",
+   "value": 38.42,
+   "unit": "% WER",
+   "timing": "later",
+   "confirmed_in_text": true,
+   "also": {
+    "pid": "isca-beeson23_interspeech",
+    "year": 2023,
+    "metric": "multi-speaker TaL WER, voiced training, fMLLR: silent 47.15 against voiced 26.87",
+    "value": 47.15,
+    "unit": "% WER",
+    "timing": "later"
+   }
+  },
   "known_item_recall": 1.0
  }
 }
