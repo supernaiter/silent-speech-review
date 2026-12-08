@@ -1,0 +1,39 @@
+# Triage of the evaluation: imagined-speech-classification-using-eeg-and-deep-learning
+
+Reference numbers in brackets follow the rebuilt review: [2] Nguyen, [3] Pawar, [4] Van Dyck, [11] Shah, [14] Jahangiri, [15] CSCI 2022. Backup of the pre-triage review files: /mnt/project-files/automation/work-aux/imagined-speech-classification-using-eeg-and-deep-learning/pre-triage/
+
+Result: 16 accepted (1 of them in part), 1 rejected. Body 6,998 of 7,000 characters.
+
+| # | Severity | Decision | Evidence checked | Where applied |
+|---|---|---|---|---|
+| 1 | major | accepted | [2] Sec. 1 relays Porbadnigk et al. for the drop to chance (notes c30, c31). The 99.3% is a block-protocol control with one participant, three vowels and overlapping epochs, scored with "10 cross validations and 20% evaluation" (c32). | Verdict: "block recording inflated accuracy to 99.3% for three vowels in one participant with overlapping epochs [2]". M12: "(Porbadnigk et al., as reported by [2])". The stray "(§4)" is removed. verdict.json position and the row use the same conditions. The M12 audit temporal_order_priors entry carries the conditions. |
+| 2 | major | accepted | [3]: per-subject models, pseudorandom order, 64 channels, 47.92% BA3 mean, tuning by tenfold cross-validation (c43, c41, c55; the text states CV only for parameter tuning, so the Verdict says "models tuned by tenfold cross-validation"). [4]: Spanish words, nested 5x5 CV, balanced accuracy (c1, c4, c5). | Verdict: "Per-subject models tuned by tenfold cross-validation on the same four English words averaged 47.92% with 64 channels [3], and a [later] nested benchmark on the Spanish equivalents...". M06: the 44.58-points sentence is deleted and its point kept as a clause. verdict.json position names the conditions on both sides. |
+| 3 | major | accepted | Shah et al. 2024 (doi:10.1016/j.imu.2024.101491), read. Table 2: "Backward ... 75.2 (19)" against "ALL ... 71.2 (64)". 10-fold CV (Sec. 2). 15 subjects, five words or phrases, 64-electrode cap (Sec. 2.1). It is [later]: the DOI was registered 2024-04. eng6040075 was not used. | M05 State of the art. Slots M05 sota. extra.json M05 state_of_the_art. M05 audit state_of_the_art_<slug> and two read_fulltext entries. New notes c50 to c53. New ref shah2024ensemble. M05 Appendix read list. |
+| 4 | major | accepted | The M12 rule counts one mention, so 37 is a mention count. M06 38 is an upper bound. | Verdict: "cross-validation is named in 37 of 50 priors (mention count)". Table fields: "Cross-validation (named in 37 of 50)" and "Shallow classifier (38 of 50, upper bound)". verdict.json position: "named in 37 of 50 priors (mention count)". The M12 audit behind_basis uses the same wording. |
+| 5 | major | accepted | The read priors Deng 2010, Sereshkeh 2018 and Nguyen 2018 bound or test chance (c24, c22, c23, c21), which alone meets the three-prior rule. [2] cross-validates (c32). For [3], the text states tenfold CV only for tuning (c55), so it is not counted as cross-validating. [2] alone also tests block order (c32, c33). | M12 closing sentence: "Verdict: behind, as the three read priors above bound or test chance and [2] cross-validates; best comparable [2], which also tests block order." Also verdict.json position and the M12 audit behind_basis. |
+| 6 | minor | accepted | The term search covers only the 9,071 records of the collection, and the 26 records that name WST were checked. | M06 Usual approach: "among the 26 records of the collection that name it, the only earlier use is visual speech [5]". |
+| 7 | minor | accepted | §4 gives only up-first (t42). §2.2 gives no session or order detail. | Verdict: "suggesting command blocks (inference)". M12: "sessions and the order beyond up-first are unreported (§2.2)". Slots M04 note. en.session: "Sessions not reported; up always first". |
+| 8 | minor | accepted | Pawar's abstract: "We achieved a maximum multiclass and binary classification accuracy of (49.77%) and (85.57%) respectively." The target does not misquote the values. | The bullet is deleted from Where the claims outrun the evidence. |
+| 9 | minor | accepted | t71: 321.9 s on one channel, or 40.2 s per channel over eight. | Recording-time bullet: "321.9 s on one channel or 40.2 s per channel over eight, neither matching (inference)". |
+| 10 | minor | accepted | J. Neural Eng. 15(1) 016002: the issue is 2018, the online date 2017-12, and References gives 2018. | verdict.json position and the row say "Nguyen et al. 2018". The audit strings (build source) say "Nguyen 2018". |
+| 11 | minor | accepted | Wang 2013 is one of the 15 studies without text. | M05 Usual approach: "a-priori language-area subsets in 7 of 50". Appendix: "7 of 50 (8 of 65 with Wang 2013 as reported by [2])". Slots M05 note. extra.json and the M05 audit add a_priori_anatomical_subset_with_text = 7. |
+| 12 | minor | accepted | t75 (the target credits Wang et al. [21] with Broca and Wernicke channels). t76 (ref. 21 is "A systematic framework for functional connectivity"). c27 ("No specific effect"). | M05: "Ref. 21 is a connectivity-methods paper; Wang et al.'s 2013 Broca–Wernicke montage had "No specific effect" against 30 channels [2]." |
+| 13 | minor | accepted | Target ref. 25 is Koizumi, Ueda and Nakao, EMBC 2018; §4 says "30 s of repeating six different words". Ref. 36 is D'Zmura et al., HCI 2009. A title search of the collection finds neither. | Appendix: "Not in the collection: target refs. 25 (Koizumi 2018, ...as the target describes it) and 36 (D'Zmura 2009)". New notes t85 to t87. extra.json not_in_collection. |
+| 14 | minor | accepted in part | Accepted: target refs. 6 and 7 are the same group's CSCI'22 papers of 14–16 December 2022 (drone flight control, low-cost BCI). They are [concurrent], and the target calls them "our very recent research [6,7]" (t81 to t83). Refs. 4 and 5 are earlier wheelchair BCIs (t84). Rejected: the DOI doubt. The DOI 10.1109/CSCI58124.2022.00077 and pages 401–405 for [15] (the evaluation's [14]) were checked earlier against the DOI agency record, so the page range stays. | Appendix [Concurrent] sentence. extra.json same_group. M06 audit same_group. |
+| 15 | minor | rejected | The point is valid, and Jahangiri reports 96.4% with "4 recording runs ... each containing 30 trials of only one class". There is no room: the body is at 6,998 of 7,000 after the other fixes. The block-run exposure of [14] is already listed in the Appendix trial-order priors ("one class per run"), and M12 explains block inflation. | Not applied. |
+| 16 | minor | accepted | Nothing in §2.1–§3 compares channel counts. | M05: "'Fewer sensors' (Abstract) is never tested (§2.1–§3), so it cannot be graded. Verdict: standard." Slots M05 note. verdict.json short and position. |
+| 17 | minor | accepted | Ref. 20's 80.1% is given as the target describes it in §3. | Next steps: "M03, M05: record perioral EMG and report accuracy with a band below 20 Hz." Claims bullet: "(ref. 20, as the paper describes it)". |
+
+Cuts made to stay within 7,000 characters:
+- The Pawar bullet (#8) and the 44.58-points sentence (#2) are deleted.
+- The M12 99.3% conditions appear in the Verdict only.
+- The M05 device-montage sentence now appears in the Appendix only.
+- "15 unclassified" is dropped from the M06 and M12 Usual approach (it stays in the Appendix).
+- "DCT lip features" and "2.5-s trials" are dropped.
+- Shorter wording in M06, M12, the recording-time bullet and next steps.
+
+Gates after triage:
+- check_review: 0 FAIL, 1 WARN (39 papers read in full, budget 8). Body 6,998 characters.
+- verify_quotes: 108 found, 0 missing, 17 unchecked.
+- audit_tally: runs on all three audits with no FAIL. Known-item recall is M06 1.0 and M12 0.67; M05 is null, as before.
+- Banned-wording scan of the published text and the JSON values: no hits apart from the repository name in link URLs.
