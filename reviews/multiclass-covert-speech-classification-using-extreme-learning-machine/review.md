@@ -4,33 +4,33 @@ Dipti Pawar, Sudhir Dhage. *Biomedical Engineering Letters*, 10(2):217–226, 20
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the classifier (M06) to a Gaussian kernel extreme learning machine (ELM) and the electrode set (M05) to anatomical channel sets; both are standard. ELM was in 2 of 23 prior covert-speech EEG decoders [[2]](#ref-2) [[3]](#ref-3), neither cited, and BA1 repeats the regions ranked highest in its own ref. 22 [[4]](#ref-4) (Appendix). Evaluation (M12) is behind the best comparable work [[5]](#ref-5): 5 of 23 priors, each read, bound or test chance (Appendix); the paper gives none for its own results. The 47.92% four-class mean rests on undescribed test folds and settings chosen by the best cross-validated accuracy (§3), the oracle selection that a later nested benchmark on four direction words separates from nested scores of 23.0% to 25.2% at 25.0% chance [[6]](#ref-6). The gamma-band claim has neither band-wise numbers nor an EMG control (§2, §4).
+The paper [[1]](#ref-1) changes the classifier (M06) to a Gaussian kernel extreme learning machine (ELM) and the electrode set (M05) to anatomical subsets; both are standard. ELM was in 2 of 23 prior covert-speech EEG decoders, kernel ELM in 1 [[2]](#ref-2) [[3]](#ref-3), neither cited, and BA1 repeats the regions ranked highest in its own ref. 22 [[4]](#ref-4). Evaluation (M12) is behind the best comparable work [[5]](#ref-5): 5 of 23 priors, each read, bound or test chance (Appendix); the paper states none for its own results. The 47.92% four-class mean rests on settings chosen by the best cross-validated accuracy, on the same folds as far as §3 states; nested evaluation on four direction words gives 23.0% to 25.2% at 25.0% chance [[6]](#ref-6).
 
 ## Against the field, component by component
 
 ### M06 Decoder: Gaussian kernel ELM
 
-**Usual approach:** Hand-crafted features with a non-ELM shallow classifier in 17 of 23 priors (1 unclassified; term search, Appendix), including the authors' own KNN paper [[7]](#ref-7). ELM is in 2: Min et al. ran ELM, two kernel ELM variants and an RBF-kernel SVM on imagined vowels [[2]](#ref-2), and Qureshi et al. found ELM ahead of SVMs, RF and KNNs in accuracy and computation time on five imagined words, 40.30% at best [[3]](#ref-3), as reported by Alsaleh [[8]](#ref-8). The paper's accuracy-and-efficiency claim (§5) repeats Qureshi's with four words.
+**Usual approach:** Hand-crafted features with a non-ELM shallow classifier in 17 of 23 priors (1 unclassified; term search, Appendix), the authors' own KNN paper among them [[7]](#ref-7). ELM is in 2 of 23: Min et al. ran ELM, two kernel ELM variants and an RBF-kernel SVM on imagined vowels [[2]](#ref-2), and Qureshi et al. found a sigmoid ELM ahead of SVMs, RF and KNNs in accuracy and time on five imagined words including left and right, 40.30% at best [[3]](#ref-3), as reported by Alsaleh [[8]](#ref-8). The authors call their result consistent with earlier EEG ELM work (§4) but cite neither covert-speech precedent.
 
-**State of the art:** On four Spanish direction words (10 participants, 128 electrodes, 2.5 s imagery), Van Dyck and Van Hulle (2026) [later] ran seven decoders under subject-specific nested 5×5 cross-validation: 23.0% to 25.2% balanced accuracy at 25.0% chance, none above chance (Supplementary Table 4) [[6]](#ref-6). At the time, four covert phonemic structures reached 96.4% (10 participants, 64 channels) with one class per run [[4]](#ref-4), a block design the paper avoids (§2).
+**State of the art:** On four Spanish direction words (10 participants; language and montage differ), Van Dyck and Van Hulle (2026) [later] ran seven decoders under subject-specific nested 5×5 cross-validation: 23.0% to 25.2% balanced accuracy at 25.0% chance, none above chance (Supplementary Table 4) [[6]](#ref-6).
 
-The authors report Gaussian-ELM above all comparators (Tukey, p < 0.05, §3): 47.92% against 39.42% for polynomial SVM and 38.31% for plain ELM on BA3 (Tables 1, 2). Without the RBF-kernel SVM of [[2]](#ref-2), the 8.50-point gain (21.6% relative) is not separated from the Gaussian kernel (inference). Language, trial length and montage differ [[6]](#ref-6), so this is no ranking. Verdict: standard.
+The authors report Gaussian-ELM above all comparators (Tukey, §3): 47.92% against 39.42% for polynomial SVM and 38.31% for plain ELM on BA3 (Tables 1, 2). [[2]](#ref-2) ran the RBF-kernel SVM on vowel pairs, where it stayed near 50% chance and the ELM variants scored well above it; here it is missing, so the 8.50-point gain (21.6% relative) is not separated from the Gaussian kernel (inference). Verdict: standard.
 
 ### M05 Electrode set: language-area subsets
 
-**Usual approach:** The recorded montage or a data-driven selection in 15 of 17 classified priors (6 unclassified; term search, Appendix). Two use language-area subsets: four channels in [[9]](#ref-9) and Wang et al.'s 15 Broca and Wernicke channels (target ref. 11), as reported by [[10]](#ref-10).
+**Usual approach:** The recorded montage or a data-driven selection in 15 of 23 priors (6 unclassified; term search, Appendix). Two use language-area subsets: four channels in [[9]](#ref-9), and 15 Broca–Wernicke channels against 30 in Wang et al. (target ref. 11), with no accuracy effect of the montage, as reported by [[10]](#ref-10): the paper's conclusion (§5).
 
-**State of the art:** Jahangiri and Sepulveda (2018), the paper's ref. 22, ranked features over all 64 channels and found prefrontal cortex, Wernicke's area, right IFG and Broca's area most significant [[4]](#ref-4): exactly BA1 (§2).
+**State of the art:** Jahangiri and Sepulveda (prior, online 2018-12), the paper's ref. 22, ranked features over all 64 channels (four covert classes, one class per run, 96.4%) and found prefrontal cortex, Wernicke's area, right IFG and Broca's area most significant [[4]](#ref-4): exactly BA1 (§2).
 
-Table 1 gives 44.35% (BA1), 45.07% (BA2) and 47.92% (BA3), not significantly different (§3), and the authors call language regions "sufficient" (§5). BA3 is highest in all 6 subjects (Table 1), p = 0.031 by sign test (inference), so the subset costs accuracy. Verdict: standard.
+Table 1 gives 44.35% (BA1), 45.07% (BA2) and 47.92% (BA3), not significantly different (§3); the authors concede a "marginal penalty" for dropping motor cortex (§4) and call language regions "sufficient" (§5). BA3 is highest in all 6 subjects (Table 1), p = 0.031 by sign test (inference), so the subset costs accuracy. Verdict: standard.
 
 ### M12 Evaluation: folds, selection and chance
 
-**Usual approach:** 13 of 16 classified priors mention chance (mention count, term search; 7 unclassified, Appendix); 5 of the 13, each read, bound or test their own accuracies, e.g. a binomial bound [[11]](#ref-11) and 95% chance limits per session and pooled [[5]](#ref-5). The paper quotes Sereshkeh's 57.8% and 39.1% thresholds (Introduction) and states none for itself (§3).
+**Usual approach:** 13 of 23 priors mention chance (mention count, term search; 7 unclassified, Appendix); 5 of 23, each read, bound or test their own accuracies, e.g. a binomial bound [[11]](#ref-11) and 95% chance limits per session and pooled [[5]](#ref-5). The paper quotes Sereshkeh's 57.8% and 39.1% thresholds (Introduction) and states none for itself (§3).
 
-**State of the art:** Van Dyck and Van Hulle (2026) [later] tune inside each outer training fold, test with permutations, and report oracle beside nested selection [[6]](#ref-6).
+**State of the art:** Van Dyck and Van Hulle (2026) [later] tune inside training folds and test with permutations [[6]](#ref-6).
 
-Tenfold cross-validation is named only for tuning, and "the best average cross-validated accuracy" is kept (§3); the scoring folds, session use and per-subject training are not stated (§2, §3). Oracle selection lifts CTNet on four direction words from 25.2% to 29.2% [[6]](#ref-6), 4.0 points without real decoding (inference). Verdict: behind (5 read priors meet the condition); yardstick, the best comparable work [[5]](#ref-5).
+On the §3 wording, reported accuracies are the best tenfold cross-validated accuracy over each grid, so selection and scoring share folds (inference); fold construction and session use are not stated (§2, §3). On four direction words, per-subject oracle selection moves seven decoders by −1.0 to +4.0 points over nested selection [[6]](#ref-6); with one setting per algorithm (§3), selection cannot alone account for 47.92% (inference). Verdict: behind (5 read priors state a chance reference on their own accuracies; the paper does not); yardstick, the best comparable work [[5]](#ref-5).
 
 ## The 13 components
 
@@ -39,44 +39,43 @@ Tenfold cross-validation is named only for tuning, and "the best average cross-v
 | M01 Training-time action | Coached, rehearsed participants | Cued trials | – | standard |
 | M02 Training-only supervision | Class labels | Class labels | – | standard |
 | M03 Training and adaptation | Per subject; settings by CV accuracy | Per-subject calibration | – | standard |
-| M04 Use-time action | Arrow-cued covert repetition, 10 s, offline | Cued imagined speech | – | standard |
-| M05 Sensors | 64-ch EEG; language-area sets vs whole head | No anatomical subset: 15 of 23 (6 unclassified) | Data-driven ranking, 64 ch, four classes, 96.4% (2018) [[4]](#ref-4) | standard |
-| M06 Processing and decoding | Gaussian kernel ELM, wavelet energy and entropy | Non-ELM shallow classifier: 17 of 23 (1 unclassified) | Four direction words, nested CV, 23.0-25.2%, chance 25.0% (2026) [[6]](#ref-6) | standard |
+| M04 Use-time action | Arrow-cued covert repetition, offline | Cued imagined speech | – | standard |
+| M05 Sensors | Language-area sets vs whole head | Recorded montage or data-driven selection | Ranking over 64 ch, one class per run, 96.4% (prior, 2018-12) [[4]](#ref-4) | standard |
+| M06 Processing and decoding | Gaussian kernel ELM, wavelet features | Non-ELM shallow classifier | Four direction words, nested CV, 23.0-25.2% balanced accuracy, none above 25.0% chance (2026) [[6]](#ref-6) | standard |
 | M07 Lexicon and LM | None; four words | None | – | standard |
 | M08 Output | One of four labels | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Cue-defined labels | Cue-defined labels | – | standard |
-| M12 Evaluation | Undescribed folds; no own chance level | Chance term, mention count: 13 of 23 (7 unclassified) | Nested 5x5 CV, permutation tests (2026) [[6]](#ref-6) | behind |
+| M12 Evaluation | No own chance level; settings by CV | Chance term (mention count) | Nested 5x5 CV, permutation tests (2026) [[6]](#ref-6) | behind |
 | M13 Device and cost | Offline; calibration time | Offline | – | standard |
 
 ## Where the claims outrun the evidence
 
 - With 50 trials per word, kappa equals (accuracy − 25)/75: 47.92% implies 30.6%, not 33.90% (Table 1), and all 18 Table 1 kappas exceed the implied value (inference).
-- The Abstract's 85.57% is one subject's best class pair (Table 3); the authors note the article "is focused on multiclass classification" (§3).
-- Gamma-band significance is called possibly new (§4) without band-wise accuracies, though ref. 22 placed the best features at 70–128 Hz and warned that EMG elicits 20–200 Hz oscillations [[4]](#ref-4); here ICA removes ocular components only (§2).
-- The class is the on-screen arrow direction and the analysed part of the 15-s trial is not stated (§2), so arrow-evoked responses may drive it (inference).
+- Both Abstract maxima are single subjects: 49.77% (S4, Table 1) and 85.57%, one subject's best class pair (Table 3); the authors note the article "is focused on multiclass classification" (§3).
+- Gamma-band significance is called possibly new (§4) without band-wise accuracies, but ref. 22 placed the best features at 70–128 Hz and warned that EMG elicits 20–200 Hz oscillations [[4]](#ref-4); here ICA removes ocular components only (§2).
+- The class is the arrow shown and the analysed part of the 15-s trial is unstated (§2), so arrow-evoked responses may drive it (inference).
 
 ## What the field needs next
 
 - M12: nested selection, a held-out session and a permutation null for four direction words.
 - M06: kernel ELM against an RBF-kernel SVM, both tuned inside training folds.
-- M05: EMG during covert repetition; band-wise accuracy with EMG regressed out.
-- M04: a cue-locked pre-imagery window as a control.
+- M05: EMG during covert repetition; band-wise accuracy without EMG.
 
 ## Questions for the authors
 
 - Which part of the 15-s trial was analysed, and were models per subject?
 - Did folds mix sessions, and were scoring folds apart from those that chose L, σ, slack and degree?
-- How was kappa computed; what were C, N_k and per-band accuracies?
+- How was kappa computed; what were C, N_k and band-wise accuracies?
 
 ## Appendix: literature search
 
 Population for all three topics: scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2019-09 (target 2020-03; [concurrent] 2019-09 to 2020-09). Prior studies 23: 16 from the published M12 study list (the 167-study term-search population and earlier entries), 6 further decoders cited by the target (refs. 8, 9, 10, 11, 17, 36; ref. 17 same group [[7]](#ref-7)) and Qureshi 2018 [[3]](#ref-3). [Concurrent] 9. Reviews, perception-only studies, MEG and intracranial recordings excluded; versions merged.
 
-- M06 elm-classifier-imagined-speech-eeg (published table, entries appended). Inclusion rule: ELM or kernel ELM against other shallow classifiers and networks; ELM named only in related work does not count. Slot-filled 7,345; term search 167 unique studies. Prior designs: non-ELM shallow 17, ELM 2 (kernel ELM 1), CNN or recurrent 3, unclassified 1. Term search "extreme learning machine" over all folders: 103 folders, 6 in the prior population (one decoder study in 3 versions; related work or references in 3) and 3 [concurrent], each decided at the term. Read: [[2]](#ref-2), [[8]](#ref-8), [[4]](#ref-4), [[6]](#ref-6). Known-item recall of the published table 0.4.
-- M05 imagined-speech-eeg-a-priori-electrode-subset (published table, entries appended). Inclusion rule: recorded montage or data-driven selection against an a-priori anatomical subset. Slot-filled 7,329; term search 167 unique studies. Prior designs: no anatomical subset 15, a-priori subset 2, unclassified 6. Read: [[9]](#ref-9), [[10]](#ref-10), [[4]](#ref-4).
-- M12 imagined-speech-eeg-chance-reference (published table, entries appended). Inclusion rule: chance reference on the study's own accuracies and separation of selection and test data; a chance term in related work is a mention. Slot-filled 6,960; term search 167 unique studies. Prior designs: chance term 13 (mention count), none 3, unclassified 7; bound or test on own accuracies 5 of the 13 (read). Read: [[11]](#ref-11), [[10]](#ref-10), [[5]](#ref-5), [[6]](#ref-6). Known-item recall of the published table 0.0.
+- M06 elm-classifier-imagined-speech-eeg Inclusion rule: ELM or kernel ELM against other shallow classifiers and networks; ELM named only in related work does not count. Slot-filled 7,345; term search 167 unique studies. Prior designs: non-ELM shallow 17, ELM 2 (kernel ELM 1), CNN or recurrent 3, unclassified 1. Term search "extreme learning machine" over all records: 103 records, 6 in the prior population (one decoder study in 3 versions; related work or references in 3) and 3 [concurrent]. Read: [[2]](#ref-2), [[8]](#ref-8), [[4]](#ref-4), [[6]](#ref-6). Known-item recall of the published table 0.4.
+- M05 imagined-speech-eeg-a-priori-electrode-subset Inclusion rule: recorded montage or data-driven selection against an a-priori anatomical subset. Slot-filled 7,329; term search 167 unique studies. Prior designs: no anatomical subset 15, a-priori subset 2, unclassified 6. Read: [[9]](#ref-9), [[10]](#ref-10), [[4]](#ref-4).
+- M12 imagined-speech-eeg-chance-reference Inclusion rule: chance reference on the study's own accuracies and separation of selection and test data; a chance term in related work is a mention. Slot-filled 6,960; term search 167 unique studies. Prior designs: chance term 13 (mention count), none 3, unclassified 7; bound or test on own accuracies 5 of 23 (Suppes 1997, Deng 2010, Yoshimura 2016, Nguyen 2017, Sereshkeh 2018; read). Read: [[11]](#ref-11), [[10]](#ref-10), [[5]](#ref-5), [[6]](#ref-6). Known-item recall of the published table 0.0.
 
 ## References
 
