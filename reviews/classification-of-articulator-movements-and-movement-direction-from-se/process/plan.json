@@ -1,0 +1,55 @@
+{
+ "target": "pmc-6775133-articulclass",
+ "versions_merged": [
+  "doi-10.1038-s41598-019-50834-5",
+  "pmc-6775133-artic",
+  "pmc-6775133-articulclass",
+  "pmc-6775133-smcartic"
+ ],
+ "first_public": "2019-10",
+ "window": "prior before 2019-04; [concurrent] 2019-04 to 2020-04; [later] after 2020-04",
+ "changed": [
+  "M04",
+  "M05",
+  "M12"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Cued runs of the same overt movements used for templates and testing.",
+  "M02": "None; instructed cue labels only.",
+  "M03": "Per-participant, per-run templates; electrode selection inside training folds.",
+  "M06": "Class-mean HFB template correlation, same group lineage (hand-gesture and phoneme template classifiers).",
+  "M07": "No lexicon or language model; closed four-class sets.",
+  "M08": "One of four movement classes per trial, offline.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Instructed cue labels; movement performance unverified for closed-mouth tasks.",
+  "M13": "Clinical epilepsy monitoring and one intraoperative recording; actual movements."
+ },
+ "setting_note": "M04 uses the population of human neural decoders of articulator or orofacial movements (the target's task). M05 and M12 reuse the published channel-subset population (speech and articulator-movement decoders from EEG, MEG, ECoG or intracortical recordings that decode from a channel subset), because the articulator-movement population alone holds fewer than three prior decoders with any channel-subset design.",
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "neural-articulator-movement-classification",
+   "inclusion_rule": "Human studies that decode (classify or regress) movements of the vocal-tract articulators or the face (lips, jaw, tongue, larynx; non-speech movements, facial expressions, or articulatory gestures and kinematics during speech) from neural recordings (fMRI, EEG, MEG, ECoG, sEEG, intracortical). Design compared: the movement set decoded (non-speech movements of different articulators, directions of one articulator, articulatory gestures or kinematics during speech, facial expressions). Boundary: decoders of phonemes, words or sentences without an articulator-movement target, encoding or mapping studies without a decoder, perception of seen articulation, non-neural sensors (EMG, video, ultrasound, MRI of the vocal tract), non-human recordings, reviews; versions merged by title.",
+   "pattern": "ledger text with a neural term and an articulator, orofacial, facial-expression, gesture or kinematics term; source texts with classify/decode within one sentence of articulator, orofacial, tongue, mouth or non-speech movements, facial expressions or articulatory gestures",
+   "scope": "slot records and source texts (reference lists removed)",
+   "metric": "classification accuracy (higher), with class count and chance",
+   "better": "higher"
+  },
+  {
+   "slot": "M05",
+   "topic": "neural-speech-channel-subset-selection",
+   "inclusion_rule": "Published rule, unchanged (decoders of produced, attempted, imagined or covert speech, including speech articulator movements, from EEG, MEG, ECoG or intracortical recordings that decode from a channel subset or rank channels by decoding accuracy). Counted at the target time (prior before 2019-04). Design compared: how the subset is chosen, and whether decoding is swept over contiguous cortical patches of increasing size.",
+   "metric": "accuracy against subset size or area (higher)",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-speech-channel-selection-validation",
+   "inclusion_rule": "Published rule, unchanged (same population as M05). Counted at the target time. Design compared: whether channel or patch selection is kept off the trials that score it (inner cross-validation, training folds, separate screening run) or a best-of-n null is used, versus selection on the scored trials.",
+   "metric": "accuracy of the selected subset (higher)",
+   "better": "higher"
+  }
+ ]
+}
