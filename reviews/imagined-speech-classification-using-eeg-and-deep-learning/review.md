@@ -1,0 +1,97 @@
+# Imagined Speech Classification Using EEG and Deep Learning
+
+Mokhles M. Abdulghani, Wilbur L. Walters, Khalid H. Abed. *Bioengineering* 10(6):649, 2023 (first public April 2023). [doi:10.3390/bioengineering10060649](https://doi.org/10.3390/bioengineering10060649)
+
+## Verdict
+
+The paper [[1]](#ref-1) changes the decoder (M06) to wavelet scattering transform (WST) features with a three-layer LSTM and the sensors (M05) to a consumer headset's fixed eight channels; both are standard: WST is absent from 50 prior decoders with text (Appendix) but never ablated. Evaluation (M12) is behind the best comparable work [[2]](#ref-2): one 80/20 split of 400 recordings pooled over four participants, no spread and no chance level, where 37 of 50 priors cross-validate (Appendix). The strongest confound is recording order: each 60-s recording is one example and up was always imagined first (§4), an exposure shown to lift accuracy to 99.3% [[2]](#ref-2). On the same four direction words a 64-channel prior averaged 47.92% [[3]](#ref-3) and a [later] nested benchmark gives 23.0% to 25.2% at 25.0% chance [[4]](#ref-4); the 92.50% does not show better decoding.
+
+## Against the field, component by component
+
+### M06 Decoder: wavelet scattering features with an LSTM
+
+**Usual approach:** A shallow classifier on hand-crafted features in 38 of 50 prior decoders with text (term search, upper bound; 15 without text unclassified; Appendix), e.g. [[3]](#ref-3) on the same four English words; recurrent networks in 15 of 50. WST is in none of the 50 (Appendix); before 2022-10 it is used only in visual speech, replacing DCT lip features [[5]](#ref-5).
+
+**State of the art:** On four Spanish direction words (10 participants, 128 electrodes, 2.5-s trials), Van Dyck and Van Hulle (2026) [later] ran seven decoders under subject-specific nested 5×5 cross-validation: 23.0% to 25.2% balanced accuracy at 25.0% chance, none above it [[4]](#ref-4).
+
+No LSTM without WST and no baseline is trained on the same recordings (§2.4–§3). The 92.50% exceeds the 47.92% English-word prior by 44.58 points (93% relative) with eight instead of 64 channels (inference); the M12 protocol explains it more simply. The output is described both as one ReLU unit coded 0, 0.5, 0.7 and 1.0 and as a four-class SoftMax (§2.5). Ref. 29, credited with 98% LSTM inner-speech accuracy (§1), reports no classifier [[6]](#ref-6). Verdict: standard.
+
+### M05 Sensors: eight consumer-headset channels
+
+**Usual approach:** A 62-, 64- or 128-channel montage in 28 of 50 priors (term search; Appendix); 14-channel consumer headsets in 5 [[7]](#ref-7) [[8]](#ref-8) [[9]](#ref-9) [[10]](#ref-10); a-priori language-area subsets in 8. A device-fixed montage counts as that device's full montage (Appendix).
+
+**State of the art:** Van Dyck and Van Hulle (2026) [later] used 128 electrodes on four direction words and stayed at chance [[4]](#ref-4).
+
+The authors place electrodes "as close to Broca’s and Wernicke’s regions as possible" (§2.1), yet FZ, C3, CZ, C4, PZ, PO7, OZ and PO8 are "the standard electrodes positions" of the headset (§2.1), with no left frontal or temporal site such as F7, FC5 or T7 [[7]](#ref-7). Wang et al.'s Broca–Wernicke montage had "No specific effect" against 30 channels [[2]](#ref-2). "Fewer sensors" (Abstract) is never tested (§2.1–§3). Verdict: standard.
+
+### M12 Evaluation: split, recording order and chance
+
+**Usual approach:** Cross-validation in 37 of 50 priors, a chance term in 32 (mention counts; 15 unclassified; Appendix); chance bounds or tests in read priors [[11]](#ref-11) [[12]](#ref-12) [[2]](#ref-2); pseudorandom trial order on the same four words [[3]](#ref-3).
+
+**State of the art:** Van Dyck and Van Hulle (2026) [later] tune inside training folds and test against chance with sign-flip permutations [[4]](#ref-4).
+
+Split rule, seed, validation subset and repetitions are not given (§2.3, §3). Five test recordings per participant (Fig. 8) leave 20 of each participant's 25 recordings per command in training (inference). Nguyen et al. report that block-recorded words score high and fall to chance in random order, and reproduce it at 99.3% (§4) [[2]](#ref-2). One command fills each 60-s recording, up was always imagined first (§4), and sessions and command order are unreported (§2.2). The one-sided 5% chance bound for 80 recordings is 33.75% (inference); session drift shared by a command's training and test recordings would clear it too. Verdict: behind, by the best comparable work [[2]](#ref-2).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Adam, dropout, L2 | Supervised training | – | standard |
+| M02 Training-only supervision | Command labels coded 0, 0.5, 0.7, 1.0 | Class labels | – | standard |
+| M03 Training and adaptation | Pooled model; 10-100 Hz, z-score | Per-subject models | – | standard |
+| M04 Use-time action | Spoken question, 60 s imagery | Cued imagined speech | – | standard |
+| M05 Sensors | Fixed 8-channel consumer montage | 62-128 ch montage (28 of 50) | 128 ch, 4 direction words, nested CV, 23.0-25.2% at 25.0% chance (2026) [[4]](#ref-4) | standard |
+| M06 Processing and decoding | Wavelet scattering features, 3-layer LSTM | Shallow classifier (38 of 50) | 4 direction words, nested CV, 23.0-25.2% at 25.0% chance (2026) [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | None; four commands | None | – | standard |
+| M08 Output | One of four command labels | Class label | – | standard |
+| M09 Confirmation | None (offline) | None | – | not applicable |
+| M10 Correction | None (offline) | None | – | not applicable |
+| M11 Reference construction | Protocol-assigned command labels | Cue-defined labels | – | standard |
+| M12 Evaluation | One pooled 80/20 split | Cross-validation (37 of 50) | Nested CV, permutation tests (2026) [[4]](#ref-4) | behind |
+| M13 Device and cost | Offline | Offline | – | standard |
+
+## Where the claims outrun the evidence
+
+- The auditory question "showed that greater accuracy could be achieved" (§3) rests on 80.1% for four imagined tones with 64 channels (ref. 20); task, montage and split differ, and no visual cue is run.
+- Preprocessing should remove face-muscle artifacts (§2.3), but a 10–100 Hz bandpass keeps the range where EMG elicits 20–200 Hz oscillations [[13]](#ref-13); no EMG or ICA step is used.
+- The authors concede up erred most in all participants and the dataset is potentially flawed, yet call the model "excellent" (§4).
+- Recording time is one hour (§2.2) or 100 min (§3) per participant, against 100 recordings of 2 min, about 200 min (inference); 80,480 samples at 250 Hz are 321.9 s on one channel (inference). Precision is defined with the recall denominator (§3).
+- Ref. 26's 49.77% and 85.57% (§1) are one participant's four-class score and the best binary pair; the four-class mean is 47.92% [[3]](#ref-3).
+
+## What the field needs next
+
+- M12: interleaved commands, held-out sessions, a permutation null and spread over splits, plus a block-ordered control as in [[2]](#ref-2).
+- M03, M05: perioral EMG; accuracy below 20 Hz.
+- M06: WST against raw LSTM input, and Thinking Out Loud under the nested protocol of [[4]](#ref-4).
+
+## Questions for the authors
+
+- How were the 80 test recordings chosen, and in what order and sessions were commands recorded?
+- Does the classifier see the spoken question, and were normalization statistics fitted on training data only?
+
+## Appendix: literature search
+
+Population for all three topics: scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2022-10 (target first public 2023-04-19 as a preprint, journal 2023-05-26; [concurrent] 2022-10 to 2023-10). 65 prior unique studies: the 55 listed for the 2022-10 target in the published M12 split table less one subject-identification study, 4 decoders listed for the 2020-03 target in the published M12 chance table, Matsumoto and Hori 2014 (target ref. 37), and 6 decoders of 2022-04 to 2022-09. 50 have text and are classified by term search with reference lists removed (unique studies, upper bounds, categories overlap); 15 have no text and are unclassified. Every candidate of the 167-study term-search population has an include or exclude decision; reviews, dataset papers without a decoder, subject identification, synthetic data, MEG and intracranial recordings are excluded and versions merged by title. [Concurrent]: 10, including the same group's CSCI 2022 paper [[14]](#ref-14); the group has no earlier speech decoder.
+
+- M06 imagined-speech-eeg-word-classification (published table, appended). Inclusion rule: feature and decoder stack (shallow classifier, recurrent network, wavelet features, WST). Slot-filled 7,345; term search 167 unique studies. Prior designs: shallow classifier 38 of 50, recurrent 15, wavelet 14, WST 0; 15 unclassified. Term search "wavelet scattering" or "scattering transform" over all 9,071 records: 26 records, all snippets read; before 2022-10 only [[5]](#ref-5) (visual speech), the rest the target, its citers, reviews and handwriting decoding. Read: [[3]](#ref-3), [[5]](#ref-5), [[6]](#ref-6), [[4]](#ref-4). Known-item recall of the published table 1.0.
+- M05 imagined-speech-eeg-a-priori-electrode-subset (published table, appended). Inclusion rule: full research montage, fixed consumer-headset montage or a-priori anatomical subset; a device-fixed montage counts as full. Slot-filled 7,329; term search 167 unique studies. Prior designs: 62-, 64- or 128-channel montage 28 of 50; 14-channel consumer headset 5; a-priori subset 8 (7 with text, Wang 2013 as reported by [[2]](#ref-2)); 17 with text and 14 without unclassified. Read: [[7]](#ref-7), [[8]](#ref-8), [[9]](#ref-9), [[10]](#ref-10), [[2]](#ref-2).
+- M12 imagined-speech-eeg-split-repetition-and-selection (published table, appended). Inclusion rule: repeated partitions against one split, named selection data, chance, held-out subject, trial order. Slot-filled 6,960; term search 167 unique studies. Prior designs (mention counts): cross-validation 37 of 50, chance 32, seeds or repeated runs 17, validation set or nested selection 16, held-out subject 21; 15 unclassified; chance bound or test on own accuracies in at least 5 (published chance table), 3 of them read. Trial-order priors: [[2]](#ref-2), [[3]](#ref-3), [[13]](#ref-13) (one class per run), [[8]](#ref-8) (blocks of 33). Read: [[2]](#ref-2), [[12]](#ref-12), [[11]](#ref-11), [[3]](#ref-3), [[4]](#ref-4). Known-item recall of the published table 0.67.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Abdulghani, M. M., Walters, W. L., Abed, K. H. “Imagined Speech Classification Using EEG and Deep Learning.” *Bioengineering*, 2023, 10(6), 649. doi:[10.3390/bioengineering10060649](https://doi.org/10.3390/bioengineering10060649). Target; preprint v1 posted 2023-04-19 (doi:10.20944/preprints202304.0575.v1). [wiki: doi-10.3390-bioengineering10060649](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-bioengineering10060649/article.md) [wiki: pmc-10295790-eegwst](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10295790-eegwst/article.md) [wiki: pmc-10295790-imagedl](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10295790-imagedl/article.md) [wiki: bioeng-10-00649-imagined-eeg](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/bioeng-10-00649-imagined-eeg/article.md)
+2. <a id="ref-2"></a>Nguyen, C. H., Karavas, G. K., Artemiadis, P. “Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features.” *Journal of Neural Engineering*, 2018, 15(1), 016002. doi:[10.1088/1741-2552/aa8235](https://doi.org/10.1088/1741-2552/aa8235). Prior; reports the block-recording effect and reproduces it (99.3% on a block protocol); reports the Wang et al. 2013 montages. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features) [wiki: doi-10.1088-1741-2552-aa8235](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-aa8235/article.md)
+3. <a id="ref-3"></a>Pawar, D., Dhage, S. “Multiclass covert speech classification using extreme learning machine.” *Biomedical Engineering Letters*, 2020, 10(2), 217–226. doi:[10.1007/s13534-020-00152-x](https://doi.org/10.1007/s13534-020-00152-x). Prior; the same four English direction words, 64 channels, six participants, pseudorandom trial order; target ref. 26. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/multiclass-covert-speech-classification-using-extreme-learning-machine) [wiki: pmc-7235109-elm](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-7235109-elm/article.md) [wiki: doi-10.1007-s13534-020-00152-x](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1007-s13534-020-00152-x/article.md)
+4. <a id="ref-4"></a>Van Dyck, B., Van Hulle, M. M. “The limits of imagined-speech decoding from EEG: A cross-dataset comparison and critical evaluation.” *Research Square preprint*, 2026. doi:[10.21203/rs.3.rs-9694892/v1](https://doi.org/10.21203/rs.3.rs-9694892/v1). Later; nested cross-validation benchmark including Thinking Out Loud (four direction words). [later] [wiki: doi-10.21203-rs.3.rs-9694892-v1](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.21203-rs.3.rs-9694892-v1/article.md)
+5. <a id="ref-5"></a>Marcheret, E., Potamianos, G., Vopicka, J., Goel, V. “Scattering vs. Discrete Cosine Transform Features in Visual Speech Processing.” *Proceedings of the 1st Joint Conference on Facial Analysis, Animation, and Auditory-Visual Speech Processing (FAAVSP 2015)*, 2015. <https://www.isca-archive.org/avsp_2015/marcheret15_avsp.html> Prior, outside the setting; scattering-transform features for visual speech. [wiki: isca-marcheret15_avsp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-marcheret15_avsp/article.md)
+6. <a id="ref-6"></a>Stephan, F., Saalbach, H., Rossi, S. “The Brain Differentially Prepares Inner and Overt Speech Production: Electrophysiological and Vascular Evidence.” *Brain Sciences*, 2020, 10(3), 148. doi:[10.3390/brainsci10030148](https://doi.org/10.3390/brainsci10030148). Target ref. 29; inner and overt speech preparation, no classifier. [wiki: doi-10.3390-brainsci10030148](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-brainsci10030148/article.md) [wiki: pmc-7139369-innerprep](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-7139369-innerprep/article.md)
+7. <a id="ref-7"></a>Torres García, A. A., Reyes García, C. A., Villaseñor Pineda, L. “Toward a silent speech interface based on unspoken speech.” *Proceedings of the International Conference on Bio-inspired Systems and Signal Processing (BIOSIGNALS 2012)*, 2012, 370–373. doi:[10.5220/0003769603700373](https://doi.org/10.5220/0003769603700373). Prior; 14-channel Emotiv headset; channels F7, FC5, T7 and P7 chosen for the Geschwind-Wernicke areas. [wiki: doi-10.5220-0003769603700373](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.5220-0003769603700373/article.md)
+8. <a id="ref-8"></a>Alsaleh, M. M. “Toward an Imagined Speech-Based Brain Computer Interface Using EEG Signals.” *PhD thesis, University of Sheffield*, 2019. <https://etheses.whiterose.ac.uk/24588/> Prior; 14-channel Emotiv headset; trials of each word recorded in blocks of 33. [wiki: oa-W2975100131](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/oa-W2975100131/article.md)
+9. <a id="ref-9"></a>Clayton, J., Wellington, S., Valentini-Botinhao, C., Watts, O. “Decoding Imagined, Heard, and Spoken Speech: Classification and Regression of EEG Using a 14-Channel Dry-Contact Mobile Headset.” *Proc. Interspeech 2020*, 2020, 4886–4890. doi:[10.21437/Interspeech.2020-2745](https://doi.org/10.21437/Interspeech.2020-2745). Prior; 14-channel Emotiv EPOC+ with dry electrodes. [wiki: isca-clayton20_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-clayton20_interspeech/article.md)
+10. <a id="ref-10"></a>Sarmiento, L. C., Villamizar, S., López, O., Collazos, A. C., Sarmiento, J., Rodríguez, J. B. “Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods.” *Sensors*, 2021, 21(19), 6503. doi:[10.3390/s21196503](https://doi.org/10.3390/s21196503). Prior; 14-channel Emotiv EPOC+. [wiki: doi-10.3390-s21196503](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-s21196503/article.md) [wiki: pmc-8512781-vowels](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-8512781-vowels/article.md)
+11. <a id="ref-11"></a>Deng, S., Srinivasan, R., Lappas, T., D'Zmura, M. “EEG classification of imagined syllable rhythm using Hilbert spectrum methods.” *Journal of Neural Engineering*, 2010, 7(4), 046006. doi:[10.1088/1741-2560/7/4/046006](https://doi.org/10.1088/1741-2560/7/4/046006). Prior; binomial chance bound from the trial count. [wiki: doi-10.1088-1741-2560-7-4-046006](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2560-7-4-046006/article.md)
+12. <a id="ref-12"></a>Rezazadeh Sereshkeh, A. “Development of a Hybrid Brain-Computer Interface Based on Imagined Speech Using Electroencephalography and Near-Infrared Spectroscopy.” *PhD thesis, University of Toronto*, 2018. <http://hdl.handle.net/1807/97898> Prior; per-session and combined chance bounds for covert yes/no/rest EEG. [wiki: oa-W3088488915](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/oa-W3088488915/article.md)
+13. <a id="ref-13"></a>Jahangiri, A., Sepulveda, F. “The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data.” *Journal of Medical Systems*, 2019, 43(2), 20. doi:[10.1007/s10916-018-1137-9](https://doi.org/10.1007/s10916-018-1137-9). Prior; four covert classes after an auditory cue, 64 channels, one class per recording run; notes that EMG elicits 20-200 Hz oscillations. [wiki: doi-10.1007-s10916-018-1137-9](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1007-s10916-018-1137-9/article.md) [wiki: pmc-6299054-highgammastage](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-6299054-highgammastage/article.md)
+14. <a id="ref-14"></a>Abdulghani, M. M., Walters, W. L., Abed, K. H. “EEG Classifier Using Wavelet Scattering Transform-Based Features and Deep Learning for Wheelchair Steering.” *2022 International Conference on Computational Science and Computational Intelligence (CSCI)*, 2022, 401–405. doi:[10.1109/CSCI58124.2022.00077](https://doi.org/10.1109/CSCI58124.2022.00077). Concurrent, same group. [concurrent]

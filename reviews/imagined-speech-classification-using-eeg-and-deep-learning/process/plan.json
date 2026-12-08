@@ -1,0 +1,60 @@
+{
+ "target": "doi-10.3390-bioengineering10060649",
+ "same_study": [
+  "pmc-10295790-eegwst",
+  "pmc-10295790-imagedl",
+  "bioeng-10-00649-imagined-eeg"
+ ],
+ "first_public": "2023-04",
+ "date_basis": "preprint v1 posted 2023-04-19 (doi:10.20944/preprints202304.0575.v1); journal version online 2023-05-26",
+ "window": "prior before 2022-10; [concurrent] 2022-10 to 2023-10; [later] after 2023-10",
+ "setting": "Scalp-EEG imagined, covert or inner speech closed-set decoders; one population of 65 prior unique studies for M05, M06 and M12 (50 with text in the collection, 15 without text).",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Supervised training with Adam, scheduled learning rate, dropout and L2; no training-time user action.",
+  "M02": "Command labels only, coded as numeric output values.",
+  "M03": "One model pooled over four participants; 10-100 Hz bandpass and z-score normalization; no artifact rejection described.",
+  "M04": "Spoken question by a second person, then 60 s of continuous covert repetition of one command per recording; offline.",
+  "M07": "None; closed set of four commands.",
+  "M08": "One of four command labels.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Protocol-assigned command labels.",
+  "M13": "Offline; desktop CPU training."
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "imagined-speech-eeg-a-priori-electrode-subset",
+   "reuse": "components/M05/imagined-speech-eeg-a-priori-electrode-subset.json",
+   "inclusion_rule": "Shared population; electrode set fed to the decoder: full research montage, fixed low-channel consumer headset montage, or a-priori anatomical subset; a device-fixed montage counts as the full montage of that device.",
+   "term_search": "62/64/128-channel montage terms; consumer headset names; Broca or Wernicke subset decisions from the published table",
+   "metric": "four-class accuracy (%) against chance",
+   "better": "higher"
+  },
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-word-classification",
+   "reuse": "components/M06/imagined-speech-eeg-word-classification.json",
+   "inclusion_rule": "Shared population; feature and decoder stack: hand-crafted features with a shallow classifier, recurrent network, wavelet features, wavelet scattering transform.",
+   "term_search": "wavelet scattering or scattering transform over every text in the collection; recurrent, shallow and wavelet terms over the population",
+   "metric": "four-class accuracy (%) against chance",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-split-repetition-and-selection",
+   "reuse": "components/M12/imagined-speech-eeg-split-repetition-and-selection.json",
+   "inclusion_rule": "Shared population; evaluation protocol: repeated partitions against one fixed split, named selection data, chance reference, held-out subject, trial order controlled against temporal correlation.",
+   "term_search": "cross-validation, chance, seeds or repeated runs, validation set, held-out subject terms over the population",
+   "metric": "accuracy (%) with partition and chance stated",
+   "better": "higher"
+  }
+ ]
+}
