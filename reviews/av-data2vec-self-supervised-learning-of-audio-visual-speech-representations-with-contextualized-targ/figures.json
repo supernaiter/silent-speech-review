@@ -1,0 +1,130 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced LRS3 / VoxCeleb2 video"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged LRS3 / VoxCeleb2 pipeline."
+    },
+    "M02": {
+     "choice": [
+      "Audio-only teacher latents"
+     ],
+     "field": "Audio-model distillation (6 of 13 prior)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Teacher modality comparison only in supplemental material; audio-only control trained for 600K against 1000k or 2000k updates without modality dropout."
+    },
+    "M03": {
+     "choice": [
+      "Top-K-averaged EMA-teacher targets, shared encoder"
+     ],
+     "field": "Contrastive (4 of 9 prior); masked clusters 3",
+     "matched": null,
+     "verdict": "standard",
+     "note": "New against prior audio-visual studies; the objective is the same group's data2vec; [concurrent] AV2vec has a momentum teacher with layer-averaged targets, 45.1% against 45.2% VSR at Base, 30 h."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech video"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Mouth ROI; filterbanks"
+     ],
+     "field": "Mouth ROI plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged AV-HuBERT preprocessing."
+    },
+    "M06": {
+     "choice": [
+      "ResNet-18, Transformer, S2S"
+     ],
+     "field": "CNN + Transformer",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged AV-HuBERT backbone."
+    },
+    "M07": {
+     "choice": [
+      "No LM; best of five beams"
+     ],
+     "field": "LM or none",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Best of five beam widths reported."
+    },
+    "M08": {
+     "choice": [
+      "Subword text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 test split"
+     ],
+     "field": "Public split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speaker overlap with VoxCeleb2 not stated."
+    },
+    "M12": {
+     "choice": [
+      "LRS3 WER, no spread"
+     ],
+     "field": "No run spread (15 of 21 prior)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Beam and configurations reported by best value; one Table 4 row probably mislabelled; Table 4 and Table 2 disagree on one AVSR value (1.2 against 1.3)."
+    },
+    "M13": {
+     "choice": [
+      "64 V100 GPUs"
+     ],
+     "field": "Offline GPUs",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No inference cost reported."
+    }
+   }
+  }
+ ]
+}
