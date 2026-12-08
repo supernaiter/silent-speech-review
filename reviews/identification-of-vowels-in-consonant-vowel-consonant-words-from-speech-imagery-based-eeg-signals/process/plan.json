@@ -1,0 +1,51 @@
+{
+ "target": "pmc-6974026-vowelcvc",
+ "target_pids": [
+  "pmc-6974026-vowelcvc",
+  "doi-10.1007-s11571-019-09558-5"
+ ],
+ "first_public": "2019-10",
+ "window": "prior: first public before 2019-04; [concurrent]: 2019-04 to 2020-04; [later]: after 2020-04",
+ "setting": "One setting for M06 and M12: scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2019-04 (11 unique studies), plus the same group's earlier papers. Like-for-like comparators: five imagined vowels from scalp EEG, with the subject split, chance level and metric named.",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued overt and imagined CVC words, no user training beyond two or three familiarisation recordings",
+  "M02": "vowel labels taken from the prompted word",
+  "M03": "training on three subjects; training details largely absent",
+  "M04": "imagined speaking of a visually presented CVC word, offline",
+  "M05": "16 scalp electrodes recorded; four (F3, F7, T3, T5) fed to the classifiers",
+  "M07": "closed vowel set, no lexicon",
+  "M08": "vowel label",
+  "M09": "offline, no confirmation",
+  "M10": "offline, no correction",
+  "M11": "prompted word identity defines the vowel label",
+  "M13": "offline laboratory study"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-word-classification",
+   "reuse": "components/M06/imagined-speech-eeg-word-classification.json",
+   "inclusion_rule": "Scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2019-04; design compared: decoder stack (hand-crafted features with a shallow classifier; CNN, recurrent or deep belief network; other) and connectivity estimators as decoder input. Boundary: overt-only, perception-only, reviews, MEG and intracranial excluded; post-hoc connectivity analysis does not count; versions once.",
+   "metric": "five-vowel accuracy with subject split and chance level"
+  },
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-connectivity-feature-decoder",
+   "inclusion_rule": "Scalp-EEG imagined, covert or inner speech decoders that feed connectivity estimators (coherence, DTF, PDC, transfer entropy, Granger causality, phase locking or phase lag) to the decoder, any date, from the slot-record term pattern and a term search over all source texts. Boundary: connectivity reported only as analysis, reviews, fMRI, MEG and intracranial studies excluded; versions once.",
+   "metric": "first public date of connectivity-input decoders; accuracy with condition"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-chance-reference",
+   "reuse": "components/M12/imagined-speech-eeg-chance-reference.json",
+   "inclusion_rule": "Same population and date cut as the M06 word-classification topic; design compared: accuracy referenced to chance (stated level, test, permutation null), and decoders scored on held-out subjects. Boundary: term counts are upper bounds.",
+   "metric": "chance reference, spread or test, subject split"
+  }
+ ]
+}
