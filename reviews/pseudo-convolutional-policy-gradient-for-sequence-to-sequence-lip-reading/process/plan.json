@@ -1,0 +1,54 @@
+{
+ "target": "arxiv-2003.03983",
+ "first_public": "2020-03",
+ "window": "prior before 2019-09; [concurrent] 2019-09 to 2020-09; [later] after 2020-09",
+ "setting_boundary": "One shared population for all topics: lip-reading, VSR and AVSR decoders (610 unique studies, the same population as the published same-month reviews of this group), dated against 2020-03. Novelty and absence for M03 are also checked over every signal type in the collection (7,388 unique studies), since a training objective can come from any decoder field.",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Benchmark recordings of GRID, LRW and LRW-1000.",
+  "M02": "Transcripts of the benchmarks; the reward is computed from the same transcripts.",
+  "M04": "Offline decoding of pre-recorded clips.",
+  "M05": "Mouth-region video, random crop in training and central crop at test.",
+  "M06": "3D convolution, ResNet-18 and two-layer Bi-GRU encoder with a two-layer attention GRU decoder, as in the attention seq2seq lip readers the paper cites.",
+  "M07": "Beam search on or off; beam width and language model not given.",
+  "M08": "Character strings over a 40-symbol alphabet; word accuracy on LRW and LRW-1000 is 1 minus WER of the decoded string.",
+  "M09": "None.",
+  "M10": "None.",
+  "M11": "Benchmark transcripts and word labels.",
+  "M13": "Offline benchmark study; four 12 GB GPUs."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "lipreading-sequence-level-metric-training",
+   "inclusion_rule": "Lip-reading, VSR and AVSR decoders of the shared population (610 unique, dated against 2020-03), classified by whether training goes beyond token-level cross-entropy with teacher forcing or CTC through (a) a policy-gradient or other reinforcement-learning objective with a task-metric reward, (b) sequence-level expected-error training (MWER, minimum Bayes risk, sMBR, MPE), or (c) sampling from the decoder's own outputs during training (scheduled sampling, professor forcing). Boundary: MMI is sequence-discriminative but not error-based and is counted separately as a mention; reinforcement learning used only for fusion weights or attention boundaries counts as (a) only when its reward is a recognition metric; mentions in background or reference lists are not uses; versions merged; target excluded. A term step over the texts of the whole collection (all signal types) checks the same three designs.",
+   "pattern": "lip[- ]?read|audio[- ]?visual speech recognition|\\bavsr\\b|visual speech recognition|\\bvsr\\b|\\blrw\\b|\\blrs ?[23]\\b|speechread",
+   "design_regex": [
+    "rl=reinforcement learning|policy[- ]gradient|REINFORCE (case-sensitive)|self[- ]critical|actor[- ]critic",
+    "mwer=minimum word/character/phone error rate training|MWER|minimum Bayes or expected risk|minimum risk training|expected word error loss|sequence-level training, loss, objective, reward or criterion|edit-distance reward or loss|optimal completion distillation",
+    "sched=scheduled sampling|professor forcing|exposure bias",
+    "mmi=MMI|maximum mutual information|sMBR"
+   ],
+   "metric": "WER (%) on the same benchmark and split; lower is better"
+  },
+  {
+   "slot": "M12",
+   "topic": "grid-sentence-lipreading-protocol",
+   "reuse": "components/M12/grid-sentence-lipreading-protocol.json",
+   "inclusion_rule": "Published rule kept. For this review: the GRID subset of the shared population (118 unique, dated against 2020-03), classified by whether the text names an unseen-speaker or overlapped-speaker evaluation split, the beam width, and run variability; best visual-only GRID WER per split type.",
+   "metric": "GRID WER (%) by split type; lower is better"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrw-word-accuracy",
+   "reuse": "components/M12/lrw-word-accuracy.json",
+   "inclusion_rule": "Published rule kept. For this review: the LRW / LRW-1000 subset of the shared population (99 unique, dated against 2020-03), classified by seq2seq word decoding versus word classification, word-boundary input and run variability; best visual-only accuracy without word boundaries, prior and today.",
+   "metric": "LRW and LRW-1000 top-1 word accuracy (%), without word boundaries; higher is better"
+  }
+ ]
+}
