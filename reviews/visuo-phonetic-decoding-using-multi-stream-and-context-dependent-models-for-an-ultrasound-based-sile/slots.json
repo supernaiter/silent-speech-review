@@ -41,7 +41,7 @@
  },
  "M05": {
   "choice": "Ultrasound plus frontal lips, 29.97 Hz, 30+30 PCA",
-  "field": "As in [@hueber2008phone]",
+  "field": "Ultrasound plus frontal lips, 20+15 PCA [@hueber2008phone]",
   "matched": null,
   "matched_tier": "slot-filled (no count shown)",
   "verdict": "standard",
@@ -51,13 +51,13 @@
  },
  "M06": {
   "choice": "Tree-tied triphones; two-stream HMM, weights 0.7/0.3",
-  "field": "CI HMMs, concatenated streams (2/2 prior ultrasound); CD units 7/14 prior non-acoustic (term search)",
-  "matched": null,
-  "matched_tier": "slot-filled (no count shown)",
+  "field": "CI or word units of 14 prior non-acoustic; streams concatenated (2/2 ultrasound)",
+  "matched": 10,
+  "matched_tier": "pattern match",
   "verdict": "standard",
-  "note": "Both designs transferred from acoustic ASR and AVSR; no single-stream or question-set ablation.",
-  "sota": "28.4% PER [@toth2018]; 23.34% WER fused [@yu2025]",
-  "n": null
+  "note": "Tied triphones prior on articulatory data and EMG; multi-stream from AVSR; no single-stream or question-set ablation.",
+  "sota": "28.4% PER, monophone targets, bigram [@toth2018]; 23.34% WER fused [@yu2025]",
+  "n": 14
  },
  "M07": {
   "choice": "2.5k-word dictionary, no LM",
@@ -112,12 +112,12 @@
  "M12": {
   "choice": "Phone accuracy, jackknife, one speaker, uttered speech",
   "field": "One speaker, vocalized (2/2 prior)",
-  "matched": null,
-  "matched_tier": "slot-filled (no count shown)",
+  "matched": 2,
+  "matched_tier": "confirmed",
   "verdict": "standard",
-  "note": "No spread reported; no significance test.",
+  "note": "No fold spread; Δ method not stated.",
   "sota": "38.42% silent vs 29.59% modal WER [@ribeiro2021]",
-  "n": null
+  "n": 2
  },
  "M13": {
   "choice": "Laboratory head support",
