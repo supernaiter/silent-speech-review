@@ -2782,6 +2782,30 @@
    "quote": "Ma et al. [27] DC-TCN 157 88.4 - 43.7",
    "by": "lip-reading-with-densely-connected-temporal-convolutional-networks",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "role": "prior",
+   "loc": "Sec. 6.5",
+   "quote": "we ﬁrst retrain the backend without passing the word boundaries",
+   "by": "pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "role": "prior",
+   "loc": "Sec. 5.3",
+   "quote": "The network is ﬁne-tuned for one epoch to classify only the 500 word classes of this dataset",
+   "by": "pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "role": "prior",
+   "loc": "Sec. 6.2; Table 3",
+   "quote": "attains 17.01% MCR",
+   "by": "pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading",
+   "timing": "prior"
   }
  ],
  "known_item_recall": {
@@ -2859,6 +2883,7 @@
   "lira-learning-visual-speech-representations-from-audio-through-self-supervision",
   "multi-grained-spatio-temporal-modeling-for-lip-reading",
   "mutual-information-maximization-for-effective-lip-reading",
+  "pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading",
   "towards-practical-lipreading-with-distilled-and-efficient-models",
   "training-strategies-for-improved-lip-reading"
  ],
@@ -6666,5 +6691,162 @@
   "unit": "%",
   "timing": "later"
  },
- "inclusion_rule_lip-reading-with-densely-connected-temporal-convolutional-networks": "The same LRW / LRW-1000 subset, classified by run count or dispersion reported for the headline accuracy and by best visual-only LRW top-1, labelled by word-boundary input, outside data or distillation and ensemble. Boundary: normalisation or length statistics are not run statistics; every prior and [concurrent] hit is classified; with- and without-boundary results are kept apart."
+ "inclusion_rule_lip-reading-with-densely-connected-temporal-convolutional-networks": "The same LRW / LRW-1000 subset, classified by run count or dispersion reported for the headline accuracy and by best visual-only LRW top-1, labelled by word-boundary input, outside data or distillation and ensemble. Boundary: normalisation or length statistics are not run statistics; every prior and [concurrent] hit is classified; with- and without-boundary results are kept apart.",
+ "inclusion_rule_pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading": "Published rule kept. For this review: the LRW / LRW-1000 subset of the shared population (99 unique, dated against 2020-03), classified by seq2seq word decoding versus word classification, word-boundary input and run variability; best visual-only accuracy without word boundaries, prior and today.",
+ "dated_pattern_counts_pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading": {
+  "cutoffs": "first public relative to the target (2020-03, arXiv:2003.03983v1; FG 2020, pp. 273-280): prior before 2019-09, [concurrent] 2019-09 to 2020-09, [later] after 2020-09; month from the arXiv id or the venue (Interspeech ids dated 09 of their year), else year (2019-2020 year-only = date unresolved); one shared population for all topics, the same as the published mutual-information and deformation-flow reviews of the same month, re-dated with this target excluded: lip-reading, VSR and AVSR decoders named in title or slot text, titles naming surveys, datasets, perception, neuroimaging, education, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed, decoder studies with dataset or survey-like titles kept when they run decoders, versions merged, target excluded; term-search counts are mention counts (upper bounds) over the unique studies of the stated subset, reference lists cut; classified counts are labelled",
+  "subset": "LRW / LRW-1000 word-level decoders of the shared population (slot text or title names the benchmark); a TCD-TIMIT decoder naming LRW only in a corpus table removed (isca-thangthai17)",
+  "subset_regex": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+  "population": 99,
+  "status": {
+   "prior": 17,
+   "concurrent": 12,
+   "later": 70
+  },
+  "design_regex": {
+   "seq2seq_word": "(sequence[- ]to[- ]sequence|seq2seq|attention[- ]based decoder|character[- ]level decod|decod\\w* (each|the) character)",
+   "wb": "word boundar",
+   "var": "confidence interval|random seeds?|\\bseeds\\b|repeated (runs|experiments)|standard deviation|\\d ?(±|\\+/-) ?\\d"
+  },
+  "counts": {
+   "prior": {
+    "seq2seq_word": 4,
+    "wb": 7,
+    "var": 1
+   },
+   "concurrent": {
+    "wb": 5,
+    "seq2seq_word": 6,
+    "var": 1
+   },
+   "later": {
+    "seq2seq_word": 32,
+    "wb": 20,
+    "var": 24
+   }
+  },
+  "pids": {
+   "prior": {
+    "seq2seq_word": [
+     "arxiv-1611.05358",
+     "arxiv-1806.06053",
+     "arxiv-1811.01194",
+     "arxiv-1904.04817"
+    ],
+    "wb": [
+     "arxiv-1611.05358",
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1811.01194",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540"
+    ],
+    "var": [
+     "arxiv-1802.06424"
+    ]
+   },
+   "concurrent": {
+    "wb": [
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "arxiv-2003.06439",
+     "arxiv-2005.10903",
+     "arxiv-2006.08599"
+    ],
+    "seq2seq_word": [
+     "arxiv-2003.06439",
+     "arxiv-2005.03846",
+     "arxiv-2006.08599",
+     "arxiv-2009.14233",
+     "cvf-xu20-aemsr",
+     "cvf-zhang19-stfcsl"
+    ],
+    "var": [
+     "arxiv-2005.10903"
+    ]
+   }
+  },
+  "classified": {
+   "seq2seq_word_decoding_prior": "4 of 17 term hits (mention count); seq2seq decoding on LRW 0: arxiv-1611.05358 reports 23.8% WER after fine-tuning its seq2seq network for one epoch as a 500-word classifier; others mention or classify 3",
+   "word_boundary_prior": "named in 7 of 17 (mention count); arxiv-1811.01194 reports 15.67% error without and 11.92% with boundary indicators",
+   "run_variability_prior": "1 of 17 term hit, not a run statistic (published classification); 17 of 17 report single values"
+  }
+ },
+ "usual_approach_pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading": {
+  "design": "word classification with one top-1 accuracy per system, no run count or dispersion",
+  "n": 17,
+  "tier": "term search (mention count)",
+  "population_unique": 17,
+  "pids": [
+   "isca-stafylakis17-resnetlstm",
+   "arxiv-1811.01194",
+   "arxiv-1905.02540",
+   "arxiv-1810.06990",
+   "arxiv-1908.11618"
+  ],
+  "note": "Prior LRW / LRW-1000 decoders (before 2019-09): 17 of 17 single values; seq2seq decoding on LRW 0 of 17 (arxiv-1611.05358 fine-tunes its seq2seq network as a 500-word classifier). Best prior without word boundaries and without external pre-training: LRW 84.33% (arxiv-1811.01194), LRW-1000 38.19% (arxiv-1810.06990)."
+ },
+ "state_of_the_art_pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1 accuracy, visual only at test, no word-boundary input, LRW video only (157 h) with audio-token training targets, mean of three seeds (95.0% with word boundaries); LRW-1000 without word boundaries 48.09% (arxiv-2505.04394)",
+  "value": 93.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "tally_pseudo-convolutional-policy-gradient-for-sequence-to-sequence-lip-reading": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 155,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "word classification with one top-1 accuracy per system, no run count or dispersion",
+   "n": 17,
+   "tier": "term search (mention count)",
+   "population_unique": 17,
+   "pids": [
+    "isca-stafylakis17-resnetlstm",
+    "arxiv-1811.01194",
+    "arxiv-1905.02540",
+    "arxiv-1810.06990",
+    "arxiv-1908.11618"
+   ],
+   "note": "Prior LRW / LRW-1000 decoders (before 2019-09): 17 of 17 single values; seq2seq decoding on LRW 0 of 17 (arxiv-1611.05358 fine-tunes its seq2seq network as a 500-word classifier). Best prior without word boundaries and without external pre-training: LRW 84.33% (arxiv-1811.01194), LRW-1000 38.19% (arxiv-1810.06990)."
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2406.12233",
+   "year": 2024,
+   "metric": "LRW top-1 accuracy, visual only at test, no word-boundary input, LRW video only (157 h) with audio-token training targets, mean of three seeds (95.0% with word boundaries); LRW-1000 without word boundaries 48.09% (arxiv-2505.04394)",
+   "value": 93.2,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read": 24,
+  "read_prior": [
+   "arxiv-1611.01599",
+   "arxiv-1611.05358",
+   "arxiv-1802.06424",
+   "arxiv-1803.04988",
+   "arxiv-1810.06990",
+   "arxiv-1811.01194",
+   "arxiv-1904.04817",
+   "arxiv-1905.02540",
+   "arxiv-1908.11618",
+   "arxiv-2001.08702",
+   "arxiv-2003.03206",
+   "arxiv-2003.03983",
+   "arxiv-2003.05709",
+   "arxiv-2003.06439",
+   "arxiv-2007.06504",
+   "arxiv-2011.07557",
+   "arxiv-2108.03543",
+   "arxiv-2202.13084",
+   "arxiv-2209.01383",
+   "isca-stafylakis17-resnetlstm",
+   "w2594690981-lrw"
+  ],
+  "unread": 191,
+  "confirmed_unique": 0,
+  "known_item_recall": 0.75
+ }
 }
