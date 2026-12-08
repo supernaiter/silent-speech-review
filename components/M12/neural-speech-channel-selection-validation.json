@@ -6046,6 +6046,27 @@
    "loc": "Results",
    "quote": "the preselection of significant channels from the single-electrode-based decoding would bear the risk of overfitting and exaggerated results",
    "used_by": "classification-of-articulator-movements-and-movement-direction-from-se"
+  },
+  {
+   "pid": "pmc-4853397-covertvowel",
+   "role": "prior",
+   "loc": "Methods, Vowel classification analysis",
+   "quote": "which can train high-dimensional classifiers without need for advance dimension reduction",
+   "used_by": "decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human"
+  },
+  {
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "role": "prior",
+   "loc": "Sec. 3.3.4",
+   "quote": "For this, we used forward sequential feature selection until there is no improvement in prediction on the validation set.",
+   "used_by": "decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human"
+  },
+  {
+   "pid": "doi-10.1038-ncomms1995",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "from the training set only, with no selection of the input neurons or their features",
+   "used_by": "decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human"
   }
  ],
  "known_item_recall": {
@@ -6259,6 +6280,7 @@
  },
  "used_by": [
   "classification-of-articulator-movements-and-movement-direction-from-se",
+  "decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human",
   "meg-sensor-selection-for-neural-speech-decoding"
  ],
  "inclusion_rule_classification-of-articulator-movements-and-movement-direction-from-se": "Published rule, unchanged (same population as M05); counted at the target time. Design compared: whether channel or patch selection is kept off the trials that score it (inner cross-validation, training folds, separate screening run), versus selection on the scored trials. A best-of-n null tests significance but does not remove the optimistic bias of selection on scored trials, so it is not counted as keeping selection off. The target is classified twice: its main decoder and its minimal-area estimate.",
@@ -6425,5 +6447,135 @@
   "unread": 0,
   "confirmed_unique": 26,
   "known_item_recall": 0.8
+ },
+ "inclusion_rule_decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human": "Published rule, counted at the target time (prior before 2017-10, [concurrent] 2017-10 to 2018-10), with Tankus et al. 2012 added: it decodes from a unit subset (606 of 716, units not responsive in separate auditory-control trials) and trains its sparse decoder on training trials only. The behind rule is met by 3 studies without it. The setting is the published neural-speech population (EEG, MEG, ECoG, intracortical) rather than intracranial only, because whether selection touches the scored trials is a property of the evaluation, not of the signal; the intracranial-only subset is reported as well. Design compared: data-driven channel or feature selection kept off the scored trials (inside training folds, inner cross-validation, separate screening run) versus selection on data that include the scored trials. A best-of-n significance null does not count as keeping selection off.",
+ "target_time_population_decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human": {
+  "cutoff": {
+   "target_first_public": "2018-04",
+   "prior_before": "2017-10",
+   "concurrent": "2017-10 to 2018-10"
+  },
+  "prior": [
+   {
+    "pid": "pmc-25146-brainwave",
+    "first_public": "1997-12",
+    "signal": "EEG and MEG",
+    "selection_vs_scored_data": "on scored data, stated; best-of-n null"
+   },
+   {
+    "pid": "pmc-2970568-lfpwords",
+    "first_public": "2010-09",
+    "signal": "micro-ECoG",
+    "selection_vs_scored_data": "on scored data, stated"
+   },
+   {
+    "pid": "doi-10.1088-1741-2560-8-3-036004; pmc-3701859-ecognetwork",
+    "first_public": "2011-04",
+    "signal": "ECoG",
+    "selection_vs_scored_data": "kept off scored data (separate screening run)"
+   },
+   {
+    "pid": "doi-10.1038-ncomms1995",
+    "first_public": "2012-08",
+    "signal": "depth-electrode units",
+    "selection_vs_scored_data": "kept off scored data (unit subset from separate auditory-control trials; sparse decoder trained on the training set only)"
+   },
+   {
+    "pid": "doi-10.5220-0003769603700373",
+    "first_public": "2012-02",
+    "signal": "EEG",
+    "selection_vs_scored_data": "a priori anatomical subset, no data used"
+   },
+   {
+    "pid": "pmc-4005607-speechad",
+    "first_public": "2014-03",
+    "signal": "ECoG",
+    "selection_vs_scored_data": "not stated"
+   },
+   {
+    "pid": "pmc-4853397-covertvowel",
+    "first_public": "2016-05",
+    "signal": "EEG",
+    "selection_vs_scored_data": "kept off scored data (SLR without advance dimension reduction; nested cross-validation)"
+   },
+   {
+    "pid": "doi-10.5075-epfl-thesis-7740",
+    "first_public": "2017-07",
+    "signal": "ECoG",
+    "selection_vs_scored_data": "kept off scored data (inner cross-validation)"
+   }
+  ],
+  "concurrent": [
+   "pmc-6433278-hdecog (2017-10 online, not stated; supersedes the published 2018-12 date for this target)",
+   "pmc-5864145-vsmcvowel (2018-03, a priori)"
+  ],
+  "counts": {
+   "prior_unique": 8,
+   "data_driven": 7,
+   "kept_off_scored": 4,
+   "on_scored_stated": 2,
+   "not_stated": 1,
+   "a_priori": 1,
+   "intracranial_only": {
+    "prior_unique": 6,
+    "kept_off_scored": 3,
+    "on_scored_stated": 1,
+    "not_stated": 1
+   }
+  },
+  "target": "F-statistic selection over the whole dataset before the leave-one-out split, plus a per-subject best combination of seven chosen on the scored accuracies: on scored data, stated",
+  "same_group_earlier": "Majima et al. 2014 (non-speech ECoG) supplied the normalization and F-statistic selection procedure."
+ },
+ "usual_approach_decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human": {
+  "design": "data-driven selection kept off the scored trials",
+  "n": 4,
+  "tier": "pattern match",
+  "population_unique": 8,
+  "pids": [
+   "doi-10.1088-1741-2560-8-3-036004",
+   "doi-10.1038-ncomms1995",
+   "pmc-4853397-covertvowel",
+   "doi-10.5075-epfl-thesis-7740"
+  ],
+  "note": "best comparable work: Yoshimura et al. 2016, same SLR classifier family, applied without advance dimension reduction and with nested cross-validation"
+ },
+ "tally_decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human": {
+  "population_unique": 8,
+  "usual_approach": {
+   "design": "data-driven selection kept off the scored trials",
+   "n": 4,
+   "tier": "pattern match",
+   "population_unique": 8,
+   "pids": [
+    "doi-10.1088-1741-2560-8-3-036004",
+    "doi-10.1038-ncomms1995",
+    "pmc-4853397-covertvowel",
+    "doi-10.5075-epfl-thesis-7740"
+   ],
+   "note": "best comparable work: Yoshimura et al. 2016, same SLR classifier family, applied without advance dimension reduction and with nested cross-validation"
+  },
+  "read": [
+   "pmc-4853397-covertvowel",
+   "doi-10.5075-epfl-thesis-7740",
+   "doi-10.1038-ncomms1995"
+  ],
+  "state_of_the_art": {
+   "pid": "pmc-13642280-megsensor",
+   "year": 2026,
+   "metric": "MEG sensor selection on the training set only, chronological 70/30 split, binary, 7 participants: 7.4 sensors, 85.8% vs 62.1% with all 203",
+   "value": 85.8,
+   "unit": "% (binary)",
+   "timing": "later",
+   "note": "the published table entry; no later intracranial entry"
+  }
+ },
+ "state_of_the_art_decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human": {
+  "pid": "pmc-13642280-megsensor",
+  "year": 2026,
+  "metric": "MEG sensor selection on the training set only, chronological 70/30 split, binary, 7 participants: 7.4 sensors, 85.8% vs 62.1% with all 203",
+  "value": 85.8,
+  "unit": "% (binary)",
+  "timing": "later",
+  "note": "the published table entry; no later intracranial entry"
  }
 }
