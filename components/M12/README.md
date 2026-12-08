@@ -904,6 +904,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Restoring brain-to-text communication in a person with dysarthria from pontine stroke using an intracortical brain-computer interface | 2026 |  |
 | SilentSpeller: Towards mobile, hands-free, silent speech text entry using electropalatography | 2022 |  |
 
+## online-speech-task-chance-and-confound-controls
+
+- Table: [`online-speech-task-chance-and-confound-controls.csv`](online-speech-task-chance-and-confound-controls.csv) (6960 slot-filled, 171 pattern match, usual design in 3, 6 read in full)
+- Inclusion rule: Setting (one definition for M04, M09 and M12): human closed-loop BCIs (online, real-time or closed-loop, with feedback to the user) whose control task is a speech task, any signal; imagined or covert speech is the task compared, attempted or overt speech is counted in the setting but outside that subset. Target first public 2018-09 (arXiv 1809.00395); prior = first public before 2018-03; [concurrent] 2018-03 to 2019-03; [later] after 2019-03. Candidates: the study-record term search of this table and a term search of each paper's text (imagined, covert or inner speech terms at least 3 times and online, real-time, closed-loop or feedback terms at least twice, reference lists removed; 361 folders, all years), plus the target's citations; every candidate first public up to 2019 has a decision; reviews, offline decoders, perception, non-speech control tasks and later work excluded; versions and repeated reports of one experiment counted once. Design compared: a chance reference on the study's own online accuracies (simulation, binomial or trial-count limits), and a physiological or motor confound control (EMG, EOG, motor channels, cue period).
+- Used in: [Online classification of imagined speech using functional near-infrared spectroscopy signals](../../reviews/online-classification-of-imagined-speech-using-functional-near-infrared-spectroscopy-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Brain-Machine Interfaces for Real-time Speech Synthesis | 2011 |  |
+| Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+
 ## perceived-speech-noninvasive-class-definition-and-test-partition
 
 - Table: [`perceived-speech-noninvasive-class-definition-and-test-partition.csv`](perceived-speech-noninvasive-class-definition-and-test-partition.csv) (6960 slot-filled, 581 pattern match, usual design in 9, 5 read in full)
