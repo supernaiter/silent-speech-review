@@ -2718,6 +2718,70 @@
    "quote": "Ours 84.11 84.07",
    "by": "multi-grained-spatio-temporal-modeling-for-lip-reading",
    "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "ResNet18 + TCN Variable Length Training 85.30",
+   "by": "lip-reading-with-densely-connected-temporal-convolutional-networks",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "ResNet-18 + MS-TCN - Teacher 43.2 ResNet-18 + MS-TCN - Student 1 45.3",
+   "by": "lip-reading-with-densely-connected-temporal-convolutional-networks",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "Ensemble 46.6",
+   "by": "lip-reading-with-densely-connected-temporal-convolutional-networks",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "role": "prior",
+   "loc": "Table 2 caption",
+   "quote": "using the publicly available version of the database (which provides the cropped mouth regions)",
+   "by": "lip-reading-with-densely-connected-temporal-convolutional-networks",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "ResNet-18 + MS-TCN - Teacher 85.3",
+   "by": "lip-reading-with-densely-connected-temporal-convolutional-networks",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Feng et al. [28] BiGRU 157 86.2 88.4 55.7",
+   "by": "lip-reading-with-densely-connected-temporal-convolutional-networks",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Sec. 4",
+   "quote": "Types of crossmodal indicators, whether they be quantized acoustic tokens from vq-wav2vec [49] or character-level transcriptions from wav2vec2 [50], are trivial, as seen in Table 1.",
+   "by": "lip-reading-with-densely-connected-temporal-convolutional-networks",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Ma et al. [27] DC-TCN 157 88.4 - 43.7",
+   "by": "lip-reading-with-densely-connected-temporal-convolutional-networks",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -2790,6 +2854,7 @@
   "landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource",
   "learn-an-effective-lip-reading-model-without-pains",
   "learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading",
+  "lip-reading-with-densely-connected-temporal-convolutional-networks",
   "lipreading-using-temporal-convolutional-networks",
   "lira-learning-visual-speech-representations-from-audio-through-self-supervision",
   "multi-grained-spatio-temporal-modeling-for-lip-reading",
@@ -6370,5 +6435,236 @@
   "unit": "%",
   "timing": "later"
  },
- "inclusion_rule_multi-grained-spatio-temporal-modeling-for-lip-reading": "Published rule kept (visual-only LRW top-1). For this review: the 12 prior and 8 [concurrent] LRW / LRW-1000 decoders, classified by run count or dispersion (hits read) and by the best visual-only accuracy without word-boundary input, external training data or ensembles; LRW-1000 values listed separately under the same conditions."
+ "inclusion_rule_multi-grained-spatio-temporal-modeling-for-lip-reading": "Published rule kept (visual-only LRW top-1). For this review: the 12 prior and 8 [concurrent] LRW / LRW-1000 decoders, classified by run count or dispersion (hits read) and by the best visual-only accuracy without word-boundary input, external training data or ensembles; LRW-1000 values listed separately under the same conditions.",
+ "dated_pattern_counts_lip-reading-with-densely-connected-temporal-convolutional-networks": {
+  "cutoffs": "first public relative to the target (2020-09, arXiv:2009.14233v1; WACV 2021 proceedings 2021-01): prior before 2020-03, [concurrent] 2020-03 to 2021-03, [later] after 2021-03; month from the arXiv id or the venue; one shared population for all topics: lip-reading, VSR and AVSR decoders named in title or component records, titles naming surveys, datasets, perception, neuroimaging, education, enhancement or separation without recognition, synthesis, talking heads, forgery, synchronisation and keyword spotting removed, versions merged by real title, both versions of the target excluded; term-search counts are mention counts (upper bounds) over the unique studies of the stated subset; design counts after classifying every hit are labelled",
+  "shared_population": {
+   "later": 370,
+   "prior": 207,
+   "concurrent": 25,
+   "unresolved": 8
+  },
+  "shared_population_total": 610,
+  "subset": "LRW / LRW-1000 word-level decoders of the shared population (component records or title name the benchmark)",
+  "subset_regex": "\\blrw\\b|lip reading in the wild|lrw-1000|cas-vsr-w1k",
+  "population": 100,
+  "status": {
+   "prior": 21,
+   "concurrent": 12,
+   "later": 67
+  },
+  "design_regex": {
+   "recurrent": "\\bgru|gated recurrent|\\blstm|bi-?lstm",
+   "tcn": "temporal convolution|\\btcn\\b",
+   "transformer": "transformer",
+   "multi_scale_tcn": "multi-scale temporal|ms-tcn",
+   "dense_tcn": "dc-tcn|densely[- ]connected temporal|dense temporal conv|dense(ly)?[- ]connected tcn|dense tcn",
+   "se_block": "squeeze[- ]and[- ]excitation|squeeze-excitation|\\bse[- ]?(block|module|attention)",
+   "word_boundary": "word[- ]boundar",
+   "run_variability": "confidence interval|random seeds?|\\bseeds\\b|repeated (runs|experiments)|standard deviation|\\d ?(±|\\+/-) ?\\d",
+   "distill": "distill"
+  },
+  "counts": {
+   "prior": {
+    "recurrent": 21,
+    "word_boundary": 9,
+    "tcn": 14,
+    "run_variability": 1,
+    "transformer": 4,
+    "distill": 1,
+    "multi_scale_tcn": 1
+   },
+   "concurrent": {
+    "recurrent": 11,
+    "tcn": 9,
+    "distill": 5,
+    "word_boundary": 5,
+    "transformer": 5,
+    "run_variability": 2,
+    "multi_scale_tcn": 3,
+    "se_block": 1
+   },
+   "later": {
+    "recurrent": 51,
+    "tcn": 50,
+    "transformer": 45,
+    "multi_scale_tcn": 25,
+    "distill": 34,
+    "word_boundary": 18,
+    "dense_tcn": 19,
+    "run_variability": 23,
+    "se_block": 9
+   }
+  },
+  "pids": {
+   "prior": {
+    "recurrent": [
+     "arxiv-1611.05358",
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1805.12371",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990",
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "cvf-zhang19-stfcsl",
+     "doi-10.1007-978-3-319-54184-6_6",
+     "isca-thangthai17-dnnsdt",
+     "w3082193865-hahncnn"
+    ],
+    "word_boundary": [
+     "arxiv-1611.05358",
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1811.01194",
+     "arxiv-1903.09616",
+     "arxiv-1904.04817",
+     "arxiv-1905.02540",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702"
+    ],
+    "tcn": [
+     "arxiv-1703.04105",
+     "arxiv-1710.11201",
+     "arxiv-1802.06424",
+     "arxiv-1806.06053",
+     "arxiv-1810.06178",
+     "arxiv-1810.06990",
+     "arxiv-1811.01194",
+     "arxiv-1812.09336",
+     "arxiv-1903.09616",
+     "arxiv-1905.03968",
+     "arxiv-1908.11618",
+     "arxiv-1911.06095",
+     "arxiv-2001.08702",
+     "cvf-zhang19-stfcsl"
+    ],
+    "run_variability": [
+     "arxiv-1802.06424"
+    ],
+    "transformer": [
+     "arxiv-1806.06053",
+     "arxiv-1811.01194",
+     "arxiv-1904.04817",
+     "cvf-zhang19-stfcsl"
+    ],
+    "distill": [
+     "arxiv-1905.03968"
+    ],
+    "multi_scale_tcn": [
+     "arxiv-2001.08702"
+    ]
+   },
+   "concurrent": {
+    "recurrent": [
+     "arxiv-2003.03206",
+     "arxiv-2003.03983",
+     "arxiv-2003.05709",
+     "arxiv-2003.06439",
+     "arxiv-2005.10903",
+     "arxiv-2006.08599",
+     "arxiv-2007.06504",
+     "arxiv-2011.07557",
+     "arxiv-2012.14360",
+     "arxiv-2102.06657",
+     "cvf-xu20-aemsr"
+    ],
+    "tcn": [
+     "arxiv-2003.03206",
+     "arxiv-2003.03983",
+     "arxiv-2003.05709",
+     "arxiv-2005.10903",
+     "arxiv-2007.06504",
+     "arxiv-2011.07557",
+     "arxiv-2012.14360",
+     "arxiv-2102.06657",
+     "cvf-xu20-aemsr"
+    ],
+    "distill": [
+     "arxiv-2003.05709",
+     "arxiv-2005.03846",
+     "arxiv-2007.06504",
+     "arxiv-2011.07557",
+     "arxiv-2102.06657"
+    ],
+    "word_boundary": [
+     "arxiv-2003.06439",
+     "arxiv-2005.10903",
+     "arxiv-2006.08599",
+     "arxiv-2011.07557",
+     "arxiv-2012.14360"
+    ],
+    "transformer": [
+     "arxiv-2005.03846",
+     "arxiv-2005.10903",
+     "arxiv-2011.07557",
+     "arxiv-2102.06657",
+     "cvf-xu20-aemsr"
+    ],
+    "run_variability": [
+     "arxiv-2005.10903",
+     "arxiv-2102.06657"
+    ],
+    "multi_scale_tcn": [
+     "arxiv-2007.06504",
+     "arxiv-2011.07557",
+     "arxiv-2012.14360"
+    ],
+    "se_block": [
+     "arxiv-2011.07557"
+    ]
+   }
+  },
+  "classified": {
+   "prior_lrw_population": 21,
+   "run_variability_hits": "1 (arxiv-1802.06424: normalisation statistics)",
+   "run_variability_reported": 0,
+   "concurrent_run_variability": "2 hits (arxiv-2005.10903 boundary-length statistics; arxiv-2102.06657 normalisation statistics), 0 run statistics",
+   "word_boundary_hits_prior": "9: indicator input 2 (arxiv-1710.11201, arxiv-1811.01194); other use 2 (arxiv-2001.08702 crops training clips around the boundaries; arxiv-1911.06095 extracts LRS2 words); not used or mention only 5 (arxiv-1611.05358, arxiv-1703.04105, arxiv-1903.09616, arxiv-1904.04817, arxiv-1905.02540); 0 unclassified",
+   "word_boundary_hits_concurrent": "5: indicator input 1 (arxiv-2011.07557); statistics, display or analysis only 3 (arxiv-2005.10903, arxiv-2006.08599, arxiv-2012.14360); mention 1 (arxiv-2003.06439)",
+   "best_prior_lrw_without_word_boundaries": [
+    "arxiv-2001.08702 85.3% single (same group)",
+    "arxiv-1904.04817 85.2% with LRS2 pre-training"
+   ],
+   "best_prior_lrw_with_word_boundaries": [
+    "arxiv-1811.01194 88.08% single (11.92% misclassification); the target lists its no-boundary 84.3%"
+   ],
+   "best_prior_lrw1000": [
+    "arxiv-2001.08702 41.4% (same group)"
+   ],
+   "concurrent": [
+    "arxiv-2007.06504 (same group, 2020-07): LRW retrained MS-TCN 85.3%, 87.9% single and 88.5% ensemble with self-distillation; public LRW-1000 retrained MS-TCN 43.2%, 45.3% single, 46.6% ensemble; no boundaries",
+    "arxiv-2011.07557 85.0% without and 88.4% with boundaries on LRW; 48.0% and 55.7% on LRW-1000 (2020-11)"
+   ],
+   "later": [
+    "arxiv-2406.12233 93.2% without and 95.0% with word boundaries, mean of three seeds, quantized audio-token targets from the pre-trained vq-wav2vec; CAS-VSR-W1K 58.2%, a column without a boundary flag that lists the boundary-fed 55.7% of arxiv-2011.07557"
+   ],
+   "record_claim": "LRW: 88.36% exceeds every prior value with or without boundaries (best prior 88.08% with boundaries, arxiv-1811.01194); LRW-1000: 43.65% is below the [concurrent] same-group 45.3% single model on the same public version"
+  }
+ },
+ "usual_approach_lip-reading-with-densely-connected-temporal-convolutional-networks": {
+  "design": "one top-1 value per system on the LRW test set, no run count or dispersion",
+  "n": 21,
+  "tier": "term search, every hit classified",
+  "population_unique": 21,
+  "note": "Prior LRW / LRW-1000 decoders (before 2020-03): run-variability terms in 1 of 21, a normalisation statistic, so 21 of 21 report single values. [concurrent] 12: 2 hits, 0 run statistics. Word-boundary indicator input: prior 2 of 21, [concurrent] 1 of 12."
+ },
+ "state_of_the_art_lip-reading-with-densely-connected-temporal-convolutional-networks": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1 accuracy without word-boundary input, visual only at test, single model, Transformer back end, trained on LRW video only (157 h) with quantized audio-token targets from the pre-trained vq-wav2vec, mean of three seeds (95.0% with word boundaries; CAS-VSR-W1K 58.2% with boundary use unstated)",
+  "value": 93.2,
+  "unit": "%",
+  "timing": "later"
+ },
+ "inclusion_rule_lip-reading-with-densely-connected-temporal-convolutional-networks": "The same LRW / LRW-1000 subset, classified by run count or dispersion reported for the headline accuracy and by best visual-only LRW top-1, labelled by word-boundary input, outside data or distillation and ensemble. Boundary: normalisation or length statistics are not run statistics; every prior and [concurrent] hit is classified; with- and without-boundary results are kept apart."
 }

@@ -1,0 +1,44 @@
+{
+ "target": "cvf-ma21-dctcn",
+ "pids": [
+  "cvf-ma21-dctcn",
+  "arxiv-2009.14233"
+ ],
+ "first_public": "2020-09",
+ "window": "prior before 2020-03; [concurrent] 2020-03 to 2021-03; [later] after 2021-03",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "LRW and LRW-1000 broadcast word clips, as in the benchmark papers",
+  "M02": "word labels only",
+  "M03": "training from random weights with the variable-length augmentation of the same group's MS-TCN recipe",
+  "M04": "overt speech video, visual only at test",
+  "M05": "grey-scale mouth crop from landmark-aligned faces (LRW) and provided crops (LRW-1000), as in MS-TCN",
+  "M07": "no lexicon, language model or word-boundary input",
+  "M08": "one of 500 (LRW) or 1000 (LRW-1000) word classes",
+  "M09": "offline classification",
+  "M10": "offline classification",
+  "M11": "benchmark labels and official splits",
+  "M13": "training time only; no parameter count or FLOPs"
+ },
+ "topics": [
+  {
+   "topic": "word-lipreading-temporal-backend",
+   "slot": "M06",
+   "reuse": "components/M06/word-lipreading-temporal-backend.json",
+   "inclusion_rule": "LRW / LRW-1000 word-level decoders of the shared lip-reading population, classified by the temporal back end their text names (recurrent LSTM or GRU; temporal convolution; multi-scale TCN; densely connected temporal convolution; Transformer) and by squeeze-and-excitation channel attention. Boundary: mention counts are upper bounds and a study counts under every back end it names; dense temporal convolution and squeeze-and-excitation hits are classified one by one; the dense temporal convolution term is also run over the whole collection.",
+   "metric": "LRW top-1 accuracy, no word-boundary input; higher is better"
+  },
+  {
+   "topic": "lrw-word-accuracy",
+   "slot": "M12",
+   "reuse": "components/M12/lrw-word-accuracy.json",
+   "inclusion_rule": "The same LRW / LRW-1000 subset, classified by run count or dispersion reported for the headline accuracy and by best visual-only LRW top-1, labelled by word-boundary input, outside data or distillation and ensemble. Boundary: normalisation or length statistics are not run statistics; every prior and [concurrent] hit is classified; with- and without-boundary results are kept apart.",
+   "metric": "LRW top-1 accuracy; higher is better"
+  }
+ ]
+}
