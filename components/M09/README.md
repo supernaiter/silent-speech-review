@@ -90,6 +90,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Closed-loop intracranial speech decoders (ECoG, sEEG, intracortical; ledger names real-time, online or closed-loop operation); the design compared is what enables output at use time: keyword or wake word, speech or attempt detection, an explicit switch (gaze, button, click), or an activation command sequence. Boundary: full-text pattern counts (reference list removed when detectable) include mentions in related work, so counts are upper bounds; versions once; prior = first public before 2025-02.
 - Used in: [Inner speech in motor cortex and implications for speech neuroprostheses](../../reviews/inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/)
 
+## speech-task-online-decision-feedback
+
+- Table: [`speech-task-online-decision-feedback.csv`](speech-task-online-decision-feedback.csv) (82 slot-filled, 171 pattern match, usual design in 4, 5 read in full)
+- Inclusion rule: Setting (one definition for M04, M09 and M12): human closed-loop BCIs (online, real-time or closed-loop, with feedback to the user) whose control task is a speech task, any signal; imagined or covert speech is the task compared, attempted or overt speech is counted in the setting but outside that subset. Target first public 2018-09 (arXiv 1809.00395); prior = first public before 2018-03; [concurrent] 2018-03 to 2019-03; [later] after 2019-03. Candidates: the study-record term search of this table and a term search of each paper's text (imagined, covert or inner speech terms at least 3 times and online, real-time, closed-loop or feedback terms at least twice, reference lists removed; 361 folders, all years), plus the target's citations; every candidate first public up to 2019 has a decision; reviews, offline decoders, perception, non-speech control tasks and later work excluded; versions and repeated reports of one experiment counted once. Design compared: what the user is shown after a decision (class label, spoken message, cursor, sound) and whether a confirmation or undo step exists.
+- Used in: [Online classification of imagined speech using functional near-infrared spectroscopy signals](../../reviews/online-classification-of-imagined-speech-using-functional-near-infrared-spectroscopy-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Brain-Machine Interfaces for Real-time Speech Synthesis | 2011 |  |
+| Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+
 ## spelling-selection-and-termination-command
 
 - Table: [`spelling-selection-and-termination-command.csv`](spelling-selection-and-termination-command.csv) (82 slot-filled, 0 pattern match, usual design in 7, 2 read in full)
