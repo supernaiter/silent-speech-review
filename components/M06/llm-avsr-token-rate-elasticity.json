@@ -10192,6 +10192,69 @@
    "quote": "require retraining for each specific token rate to match the desired GPU memory usages",
    "by": "adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms",
    "timing": "later"
+  },
+  {
+   "pid": "acl-emnlp24-vspll",
+   "role": "target",
+   "loc": "Sec. 3.2",
+   "quote": "reduces the sequence lengths by about 46.62% compared to the input video lengths",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "1,759 433 24.4 1.4",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2303.05309",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": "MixSpeech(ours) 18.5 (12) 26.9 (29) 28.6 (30)",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2112.02690",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "propose a novel framework leveraging pre-trained language models (e.g., BART)",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "prior"
+  },
+  {
+   "pid": "isca-koumparoulis20_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "with the latter applied at a lower frame rate",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2605.28456",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Ours – AV-HuBERT Dream-7B 1,759 433 21.9",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2509.14880",
+   "role": "sota",
+   "loc": "Table 2; Sec. 4.1",
+   "quote": "showing that decoder integration offers no benefit in this setting",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "later"
+  },
+  {
+   "pid": "arxiv-2312.02512",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "we reduce the length of AV speech units by removing adjacent repeating units",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "concurrent"
   }
  ],
  "known_item_recall": {
@@ -10456,7 +10519,8 @@
   "confirmed_in_text": true
  },
  "used_by": [
-  "adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms"
+  "adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms",
+  "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p"
  ],
  "tally": {
   "slot_filled_unique": 7345,
@@ -10482,10 +10546,609 @@
    "arxiv-2402.15151",
    "arxiv-2409.12319",
    "arxiv-2503.11315",
-   "isca-koumparoulis20_interspeech"
+   "isca-koumparoulis20_interspeech",
+   "arxiv-2112.02690",
+   "arxiv-2212.06246",
+   "arxiv-2303.05309",
+   "arxiv-2312.02512"
   ],
   "unread": 988,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": "Same 740-study VSR/AVSR population for every topic of this review (dated against 2024-02), classified by term search on source text (reference list removed) and the hit passage of every prior, [concurrent] and date-unresolved hit: does an LLM decode the visual speech features, and is the visual sequence shortened before the decoder (fixed lower frame rate, or merging of frames that share a discrete unit). Boundary: N-best rescoring by a neural LM, LLM correction of audio-only hypotheses, units used only as targets or outputs, and related-work mentions are excluded; [concurrent] and date-unresolved designs are reported but never counted as prior.",
+ "population_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "studies": 740,
+  "prior": 401,
+  "concurrent": 52,
+  "later": 218,
+  "date_unresolved": 68,
+  "target": 1,
+  "rule": "VSR and AVSR systems whose extracted record names lip reading, VSR, AVSR or audio-visual speech recognition and a WER, CER or accuracy result (988 folders, 740 unique studies, term search); versions merged by record key and real title; first-public month from the arXiv id or the earliest dated version, else the venue year; dated against 2024-02: prior before 2023-08, [concurrent] 2023-08 to 2024-08, [later] after 2024-08; year-only 2023 or 2024 entries are date unresolved, except LipGER, dated by its arXiv preprint (2024-06)."
+ },
+ "window_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "first_public": "2024-02",
+  "prior": "before 2023-08",
+  "concurrent": "2023-08 to 2024-08",
+  "later": "after 2024-08"
+ },
+ "usual_approach_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "design": "a CTC or attention encoder-decoder trained with the recognizer over every encoder frame at the video rate; no LLM decoder (0 of 401 prior) and no unit-keyed frame merging (0 of 401)",
+  "n": 122,
+  "tier": "pattern match",
+  "population_unique": 401,
+  "note": "decoder terms over 401 prior studies (mentions, related work included, unclassified): HMM 186, attention encoder-decoder 122, CTC 120, transducer 73, hybrid CTC/attention 40"
+ },
+ "dated_counts_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "prior": {
+   "population": 401,
+   "llm_term_hits": 6,
+   "llm_decoder": 0,
+   "unit_term_hits": 24,
+   "unit_keyed_merging": 0,
+   "length_term_hits": 19,
+   "fixed_lower_frame_rate": 1,
+   "fixed_lower_frame_rate_pids": [
+    "isca-koumparoulis20_interspeech"
+   ],
+   "llm_rescoring_of_nbest": 2,
+   "llm_rescoring_pids": [
+    "cvf-burchi23-avec",
+    "isca-sankar23_interspeech"
+   ]
+  },
+  "concurrent": {
+   "population": 52,
+   "llm_term_hits": 10,
+   "llm_decoder": 1,
+   "llm_decoder_pids": [
+    "arxiv-2408.00624"
+   ],
+   "unit_term_hits": 7,
+   "unit_input": 2,
+   "unit_input_pids": [
+    "arxiv-2401.09802",
+    "arxiv-2312.02512"
+   ],
+   "unit_keyed_merging": 0,
+   "length_term_hits": 0,
+   "unit_repeat_removal": 1,
+   "unit_repeat_removal_pids": [
+    "arxiv-2312.02512"
+   ],
+   "note": "arXiv:2401.09802 uses units as input without merging; AV2AV (arXiv:2312.02512, speech-to-speech output, outside the population) removes adjacent repeated AV speech units; LipGER (arXiv 2024-06) corrects audio N-best lists with lip conditioning, an excluded design",
+   "llm_correction_with_lip_features": 1,
+   "llm_correction_pids": [
+    "in24-lipger"
+   ]
+  },
+  "date_unresolved": {
+   "population": 68,
+   "llm_term_hits": 4,
+   "unit_term_hits": 4,
+   "unit_keyed_merging": 0,
+   "length_term_hits": 4,
+   "fixed_lower_frame_rate": 0,
+   "llm_with_lip_features": 0
+  },
+  "later": {
+   "population": 218,
+   "llm_term_hits": 79,
+   "unit_term_hits": 26,
+   "length_term_hits": 18,
+   "note": "term-search mentions, not classified"
+  },
+  "candidates_decided": 73,
+  "unclassified": 0
+ },
+ "decisions_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "arxiv-1409.0924": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "arxiv-1609.01932": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "arxiv-1805.02924": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "arxiv-2012.07467": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "arxiv-2012.07528": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "arxiv-2201.02184": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "arxiv-2211.11275": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "arxiv-2212.11377": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "arxiv-2302.05907": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "language models named as future work"
+  },
+  "arxiv-2306.03258": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "doi-10.1044-1092-4388-2012-12-0039": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "doi-10.1109-access.2021.3107946": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "doi-10.1109-tsp.2009.2026513": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "doi-10.3389-fnhum.2016.00679": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "doi-10.3390-s21237890": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "doi-10.7302-4628": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "isca-hueber08_segvocoder": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "isca-kalantari13_avsp": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "isca-karpov10-viswopt": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "isca-sari18_avicar": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "isca-toutios11_interspeech": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "oa-W2257285929": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "oa-W2913918387": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "pmc-3709159-supramodal": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech or visual units named as viseme/phoneme classes, clustering or pre-training targets, or synthesis outputs; no merging of input frames"
+  },
+  "arxiv-2110.07603": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "GPT-2 named only for its tokenizer"
+  },
+  "arxiv-2302.08102": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "LLM prompt tuning named as a comparison for speaker adaptation; no LLM decoder (same group)"
+  },
+  "arxiv-2305.11095": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "Whisper prompted for AVSR; the decoder is a pretrained ASR decoder, not an LLM"
+  },
+  "cvf-burchi23-avec": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "GPT-3 Small trained on LibriSpeech text for N-best rescoring; no LLM decoding of visual features"
+  },
+  "isca-sankar23_interspeech": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "pre-trained GPT-2 rescoring of a cued-speech decoder; no LLM decoding of visual features"
+  },
+  "arxiv-2312.06613": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "talking-head generation; LLM mention"
+  },
+  "arxiv-2401.09759": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "ChatGPT used to filter dataset videos"
+  },
+  "arxiv-2402.05457": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "LLM error correction of audio-only ASR hypotheses"
+  },
+  "arxiv-2403.04245": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "LoRA named in the reference list"
+  },
+  "arxiv-2404.19277": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "LLM generates cued-speech glosses"
+  },
+  "arxiv-2406.10082": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "Whisper decoder with gated cross-attention to visual features; no LLM"
+  },
+  "arxiv-2406.12233": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "quantised audio tokens as training targets"
+  },
+  "cvf23-choi_diffv2s": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "prompt tuning of language models named in related work (same group)"
+  },
+  "arxiv-2408.00624": {
+   "decision": "include",
+   "design": "LLM decoder (OPT) with visual input; no length reduction named",
+   "bin": "concurrent",
+   "reason": "one model for AV-ASR and visual-aided translation; visual input is whole frames rather than lips"
+  },
+  "asee-45521-tensorflow-vsr": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "LLMs named in an author biography"
+  },
+  "w4393549566-asee": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "LLMs named in an author biography"
+  },
+  "eurasip-2024-25-vitaal": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "HMM speech units"
+  },
+  "isca-prajwal24_interspeech": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "BLIP-2 named in the reference list; Whisper-style ASR decoder"
+  },
+  "in24-lipger": {
+   "decision": "include",
+   "design": "LLM generative error correction conditioned on lip features",
+   "bin": "unresolved",
+   "reason": "audio-visual N-best correction by an instruction-tuned LLM; month unresolved (2024)"
+  },
+  "arxiv-1704.08035": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "phoneme-to-viseme reduction rate"
+  },
+  "arxiv-1805.02934": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "frame-rate effects reported from other studies"
+  },
+  "arxiv-1807.05162": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "clips below 23 fps removed from the dataset"
+  },
+  "arxiv-1909.11919": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "cochlear-implant compression ratio"
+  },
+  "arxiv-2009.14233": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "squeeze-and-excitation reduction ratio"
+  },
+  "arxiv-2201.05845": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "model-size reduction ratio"
+  },
+  "arxiv-2204.01726": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "feature dimensionality reduction ratio"
+  },
+  "arxiv-2306.08314": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "error reduction rate (review)"
+  },
+  "arxiv-2307.04552": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "pruning compression ratio"
+  },
+  "doi-10.1109-taslp-2017-2716178": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "error versus input sequence length; no reduction"
+  },
+  "doi-10.1109-tcyb.2013.2250954": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "audio compression rate for cloud recognition"
+  },
+  "isca-ninomiya15_interspeech": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "relative error reduction rate"
+  },
+  "isca-shillingford19_interspeech": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "frame-rate filter of the dataset (version of arXiv:1807.05162)"
+  },
+  "oa-W1607796654": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "geometry down-sampling rate"
+  },
+  "oa-W3099202502": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "MPEG video compression ratio"
+  },
+  "pmc-3689691-avcortex": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "MRI acceleration factor; perception study"
+  },
+  "isca-koumparoulis20_interspeech": {
+   "decision": "include",
+   "design": "fixed lower frame rate for the full lip reader (MultiRate Ensemble)",
+   "bin": "prior",
+   "reason": "decimation factor chosen per batch in training; full network run at a lower frame rate (Interspeech 2020)"
+  },
+  "doi-10.28991-esj-2024-08-06-024": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "slow and fast frame-rate pathways inside the encoder; full sequence reaches the decoder"
+  },
+  "doi-10.3390-acoustics5010020": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "MultiRate Ensemble named in related work"
+  },
+  "doi-10.3390-math11122665": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "review"
+  },
+  "doi-10.3390-s23042284": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "review"
+  },
+  "arxiv-2308.07593": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "quantised audio memory recalled from video (same group); no merging of input frames"
+  },
+  "arxiv-2308.09311": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "speech units as prediction targets (same group)"
+  },
+  "arxiv-2309.08535": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "speech units named in the reference list (same group)"
+  },
+  "arxiv-2403.14402": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "discrete units named in related work"
+  },
+  "arxiv-2401.09802": {
+   "decision": "include",
+   "design": "visual speech units (k-means on AV-HuBERT features) as the model input for efficient pre-training; no merging",
+   "bin": "concurrent",
+   "reason": "same group, [concurrent] (2024-01); cited by the target in the EMNLP version"
+  },
+  "doi-10.3390-brainsci13071036": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "perception study"
+  },
+  "isca-karpov10": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "viseme units (version of isca-karpov10-viswopt)"
+  },
+  "w7217959857-hspub": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "speech units of a whisper-conversion study named in a review"
+  },
+  "acl-emnlp24-vspll": {
+   "decision": "target",
+   "design": "LLM decoder; unit-keyed merging",
+   "bin": "target",
+   "reason": "target (with arXiv:2402.15151)"
+  }
+ },
+ "recall_sample_check_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "scope": "source text of every study in the collection, reference list removed",
+  "dedup_terms": {
+   "terms": "dedup*, de-duplicat*, removing or merging repeated units, tokens or frames, reduced units",
+   "hits_rows": 48,
+   "hits_unique": 30,
+   "outside_population_unique": 25,
+   "examined": 30,
+   "prior_with_unit_keyed_merging": 0,
+   "result": "every hit before 2023-08 concerns spike sorting, mesh vertices or literature screening; the visual-speech hits are VSP-LLM, later works that cite it, and cued-speech frame grouping (2025); a further term search for removal of repeated units finds the same group's [concurrent] AV2AV (2023-12), which removes adjacent repeated AV speech units before speech-to-speech translation"
+  },
+  "llm_terms_prior_outside_population": {
+   "hits_unique": 16,
+   "examined": 16,
+   "pretrained_lm_decoder_of_non_acoustic_signal": 1,
+   "pids": [
+    "arxiv-2112.02690"
+   ],
+   "result": "EEG-to-text decoding with BART as decoder (2021-12) is the one earlier pretrained language-model decoder of a non-acoustic signal; Brain2Word (2020-09) uses GPT-2 to extend decoded words; the rest model neural encoding of language"
+  },
+  "target_reference_check": {
+   "out_of_collection_priors_cited_by_target": [
+    "Fathullah et al. 2023, arXiv:2307.11795: LLaMA decoder for conformer ASR features (Sec. 2.2)",
+    "Wu et al. 2023, ASRU: compressed speech features into a LLaMA translation decoder (Sec. 2.2)",
+    "Lee et al. 2021, arXiv:2107.05604; Lee et al. 2022; Popuri et al. 2022: unit-based deduplication in speech-to-speech translation (Sec. 1)"
+   ],
+   "in_collection": 0
+  }
+ },
+ "same_group_priors_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "prior": [
+   "cvf-kim21-mabm",
+   "arxiv-2207.06020",
+   "arxiv-2208.04498",
+   "arxiv-2302.08102",
+   "arxiv-2302.08841",
+   "arxiv-2303.08536",
+   "arxiv-2303.08670",
+   "arxiv-2305.04542",
+   "arxiv-2305.19603"
+  ],
+  "prior_n": 9,
+  "concurrent": [
+   "arxiv-2308.07593",
+   "arxiv-2308.09311",
+   "arxiv-2308.07787-diffv2s",
+   "arxiv-2309.08535",
+   "arxiv-2310.14946",
+   "arxiv-2312.02512",
+   "arxiv-2401.09802"
+  ],
+  "concurrent_n": 7,
+  "note": "none of the 9 prior same-group studies decodes with an LLM or merges frames by unit; the closest is lip-to-speech that predicts speech units as outputs (arXiv:2305.19603); of the 7 [concurrent], AV2AV removes repeated units; the cited homophene memory network (Kim et al., AAAI 2022) is not in the collection"
+ },
+ "state_of_the_art_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "pid": "arxiv-2605.28456",
+  "year": 2026,
+  "metric": "LRS3 VSR WER, same frozen AV-HuBERT Large encoder (1,759 h unlabelled), 433 h labelled, 7B masked-diffusion LLM decoder (DLLM-VSR, same group); 19.4 with a USR 2.0 encoder (3,305 h); autoregressive Llama3-8B decoder on the same encoder 22.0",
+  "value": 21.9,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true,
+  "at_target_time": {
+   "pid": "arxiv-2212.06246",
+   "metric": "LRS3 VSR WER, RAVEn Large (328M) with self-training: same 433 h labels plus audio-model pseudo-labels on the 1,759 h unlabelled set, joint CTC/attention, no LM (23.1 with LM); 30 h labelled: 24.8",
+   "value": 24.4,
+   "unit": "% WER",
+   "timing": "prior"
+  }
  }
 }

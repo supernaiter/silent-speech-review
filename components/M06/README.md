@@ -620,7 +620,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`llm-avsr-token-rate-elasticity.csv`](llm-avsr-token-rate-elasticity.csv) (7345 slot-filled, 740 pattern match, usual design in 2, 6 read in full)
 - Inclusion rule: VSR and AVSR systems with a WER, CER or accuracy result (739 unique studies without the target), classified by how the full text sets the length of the speech-token or frame sequence given to the decoder: an LLM decoder named, a compression or downsampling rate applied to tokens or frames, one model serving several token or frame rates (Matryoshka, elastic inference, multi-rate or decimation-factor wording), LoRA, FLOPs and latency reporting. Boundary: a study counts under every design its text names (related-work mentions included, upper bounds); prior and [concurrent] matches count as designs only after their full-text passage is read; vision-language Matryoshka models are outside the population; the target cites them.
-- Used in: [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../../reviews/adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/)
+- Used in: [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../../reviews/adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/), [Where Visual Speech Meets Language: VSP-LLM Framework for Efficient and Context-Aware Visual Speech Processing](../../reviews/where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p/)
 
 ## lrw-audiovisual-word-recognition
 

@@ -15052,6 +15052,37 @@
    "quote": "reaching a 23.8 BLEU score, while MTC-AVSR trailed by only -0.3 BLEU",
    "by": "whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr",
    "timing": "later"
+  },
+  {
+   "pid": "acl-emnlp24-vspll",
+   "role": "target",
+   "loc": "Sec. 1",
+   "quote": "This is the first to work to develop a unified visual speech processing model that can perform both VSR and VST with a single trained model.",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p"
+  },
+  {
+   "pid": "arxiv-2303.00628",
+   "role": "prior",
+   "loc": "Sec. 4.1",
+   "quote": "For speech recognition and X-En speech translation, we also evaluate Whisper Large V2 [25] as a SOTA baseline.",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2303.05309",
+   "role": "prior",
+   "loc": "Sec. 4.4",
+   "quote": "we compare the performance of MixSpeech on another visual speech task, lip reading",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "prior"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-266",
+   "role": "sota",
+   "loc": "Abstract; Table 2",
+   "quote": "Spanish BLEU 28.1, French BLEU 26.3",
+   "by": "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
+   "timing": "later"
   }
  ],
  "known_item_recall": {
@@ -15142,6 +15173,244 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p",
   "whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr"
- ]
+ ],
+ "inclusion_rule_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": "Same 740-study VSR/AVSR population as M06 (dated against 2024-02), classified by term search (speech-to-text translation, speech translation, BLEU, AVST, VST) and the hit passage of every prior, [concurrent] and date-unresolved hit: does the system output a translation, from which input, and does one model serve both recognition and translation. Boundary: BLEU used as a transcription metric, related-work mentions, speech-to-speech and sign-language translation are excluded. The published table's wider 1,049-study term-search population is kept unchanged.",
+ "population_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "studies": 740,
+  "prior": 401,
+  "concurrent": 52,
+  "later": 218,
+  "date_unresolved": 68,
+  "target": 1,
+  "rule": "VSR and AVSR systems whose extracted record names lip reading, VSR, AVSR or audio-visual speech recognition and a WER, CER or accuracy result (988 folders, 740 unique studies, term search); versions merged by record key and real title; first-public month from the arXiv id or the earliest dated version, else the venue year; dated against 2024-02: prior before 2023-08, [concurrent] 2023-08 to 2024-08, [later] after 2024-08; year-only 2023 or 2024 entries are date unresolved, except LipGER, dated by its arXiv preprint (2024-06)."
+ },
+ "window_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "first_public": "2024-02",
+  "prior": "before 2023-08",
+  "concurrent": "2023-08 to 2024-08",
+  "later": "after 2024-08"
+ },
+ "usual_approach_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "design": "transcription in the spoken language only; no prior study translates from lip video with the model that also transcribes",
+  "n": 387,
+  "tier": "pattern match",
+  "population_unique": 401,
+  "note": "401 prior studies: translation terms in 14 (BLEU as metric or mentions 11; translation systems 3: MuAViC, MixSpeech, Whisper prompting with translation from audio); one model for recognition and translation from lip video 0. 387 without a translation term is a lower bound for transcription-only."
+ },
+ "dated_counts_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "prior": {
+   "population": 401,
+   "translation_term_hits": 14,
+   "translation_systems": 3,
+   "one_model_recognition_and_translation_from_lip_video": 0
+  },
+  "concurrent": {
+   "population": 52,
+   "translation_term_hits": 8,
+   "translation_systems": 3,
+   "one_model_both_tasks_with_visual_input": 2,
+   "pids": [
+    "arxiv-2406.10082",
+    "arxiv-2408.00624"
+   ]
+  },
+  "date_unresolved": {
+   "population": 68,
+   "translation_term_hits": 4,
+   "translation_systems": 0
+  },
+  "later": {
+   "population": 218,
+   "translation_term_hits": 23,
+   "video_only_en_x_bleu": 0,
+   "note": "BLEU-reporting translation systems among the later hits: MoHAVE (X-En, audio-visual), MTC-AVSR (En-X, audio-visual), a sign-language system; none reports En-X BLEU from video only"
+  },
+  "candidates_decided": 27,
+  "unclassified": 0
+ },
+ "decisions_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "arxiv-1611.05358": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "BLEU used as a transcription metric"
+  },
+  "arxiv-1803.04988": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "BLEU used as a transcription metric"
+  },
+  "arxiv-1810.06178": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "BLEU used as a transcription metric"
+  },
+  "arxiv-1911.11502": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "BLEU used as a transcription metric"
+  },
+  "arxiv-2003.03983": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "BLEU named as a sequence metric"
+  },
+  "arxiv-2108.13630": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech translation named in related work"
+  },
+  "arxiv-2110.07879": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "review"
+  },
+  "arxiv-2205.10839": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "survey"
+  },
+  "arxiv-2209.09735": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "text machine translation reported separately from lip reading"
+  },
+  "arxiv-2211.11275": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "speech translation named in related work"
+  },
+  "arxiv-2212.05301": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "prior",
+   "reason": "BLEU named for reinforcement learning in machine translation"
+  },
+  "arxiv-2303.00628": {
+   "decision": "include",
+   "design": "translation system; separate bilingual and multilingual AVST models; Whisper evaluated as one audio model for recognition and X-En translation",
+   "bin": "prior",
+   "reason": "read (Sec. 4.1)"
+  },
+  "arxiv-2303.05309": {
+   "decision": "include",
+   "design": "translation system; visual speech translation and lip reading evaluated as separate tasks",
+   "bin": "prior",
+   "reason": "read (Sec. 4.4)"
+  },
+  "arxiv-2305.11095": {
+   "decision": "include",
+   "design": "translation system; one Whisper model prompted per task, translation from audio only",
+   "bin": "prior",
+   "reason": "term-search passage"
+  },
+  "arxiv-2309.17395": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "speech translation named in related work"
+  },
+  "arxiv-2310.14946": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "MuAViC and MixSpeech named in related work (same group)"
+  },
+  "arxiv-2401.09802": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "speech translation named in related work (same group)"
+  },
+  "arxiv-2402.05457": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "speech translation named in related work"
+  },
+  "arxiv-2402.13004": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "concurrent",
+   "reason": "MuAViC in the reference list"
+  },
+  "arxiv-2403.14402": {
+   "decision": "include",
+   "design": "translation system; audio-visual recognition and translation downstream tasks",
+   "bin": "concurrent",
+   "reason": "term-search passage"
+  },
+  "arxiv-2406.10082": {
+   "decision": "include",
+   "design": "one model transcribes English and translates En-X from audio-visual input",
+   "bin": "concurrent",
+   "reason": "read passage (Sec. 2)"
+  },
+  "arxiv-2408.00624": {
+   "decision": "include",
+   "design": "one model for AV-ASR and visual-aided translation (whole-frame visual input)",
+   "bin": "concurrent",
+   "reason": "abstract"
+  },
+  "aaai-29926-vishallu": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "speech-to-speech translation named as inspiration"
+  },
+  "doi-10.3390-math11122665": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "review"
+  },
+  "ib24-simt-avsr": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "MuAViC in the reference list"
+  },
+  "isca-prajwal24_interspeech": {
+   "decision": "exclude",
+   "design": "-",
+   "bin": "unresolved",
+   "reason": "visual speech-to-text translation named as future work"
+  },
+  "acl-emnlp24-vspll": {
+   "decision": "target",
+   "design": "one model, instruction selects VSR or En-X VST, video only",
+   "bin": "target",
+   "reason": "target"
+  }
+ },
+ "recall_sample_check_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "scope": "source text of every study in the collection, reference list removed",
+  "terms": "(visual speech translation | lip translation | speech-to-text translation | AVST | VST | audio-visual speech translation) with lip or visual speech in the text",
+  "hits_rows": 73,
+  "hits_unique": 46,
+  "outside_population_unique": 23,
+  "examined": 23,
+  "prior_lip_to_text_translation_outside_population": 0,
+  "result": "outside hits are audio-visual synchronisation (AVST acronym), speech-to-speech translation (AV-TranSpeech 2023-05, AV2AV 2023-12), datasets citing MuAViC and unrelated uses of VST"
+ },
+ "state_of_the_art_where-visual-speech-meets-language-vsp-llm-framework-for-efficient-and-context-aware-visual-speech-p": {
+  "pid": "doi-10.21437-interspeech.2026-266",
+  "year": 2026,
+  "metric": "MuAViC En-Es BLEU, one model for transcription and En-X translation, audio-visual input, clean audio (MTC-AVSR); no later study reports video-only En-X BLEU",
+  "value": 28.1,
+  "unit": "BLEU (En-Es)",
+  "timing": "later",
+  "confirmed_in_text": true
+ }
 }
