@@ -1,0 +1,55 @@
+{
+ "target": "pmc-7235109-elm",
+ "same_study": [
+  "doi-10.1007-s13534-020-00152-x"
+ ],
+ "first_public": "2020-03",
+ "window": "prior before 2019-09; [concurrent] 2019-09 to 2020-09; [later] after 2020-09",
+ "setting": "Scalp-EEG imagined, covert or inner speech closed-set decoders, one population for M05, M06 and M12: 16 collection priors plus 7 decoders cited by the target or reported in a read prior (23).",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Coached and rehearsed participants; no training schedule.",
+  "M02": "Class labels only.",
+  "M03": "Per-participant data; settings chosen on 10-fold CV accuracy.",
+  "M04": "Arrow-prompted covert repetition of one of four direction words for 10 s; offline.",
+  "M07": "None; closed set of four words.",
+  "M08": "One of four word labels.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Cue-defined labels.",
+  "M13": "Offline; calibration time on a desktop CPU."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "elm-classifier-imagined-speech-eeg",
+   "reuse": "components/M06/elm-classifier-imagined-speech-eeg.json",
+   "inclusion_rule": "Scalp-EEG imagined, covert or inner speech closed-set decoders; design compared: ELM or kernel ELM against other shallow classifiers and networks.",
+   "term_search": "extreme learning machine, article text of all records",
+   "metric": "accuracy (%) against chance",
+   "better": "higher"
+  },
+  {
+   "slot": "M05",
+   "topic": "imagined-speech-eeg-a-priori-electrode-subset",
+   "reuse": "components/M05/imagined-speech-eeg-a-priori-electrode-subset.json",
+   "inclusion_rule": "Same population; design compared: recorded montage or data-driven selection against an a-priori anatomical subset.",
+   "metric": "accuracy (%)",
+   "better": "higher"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-chance-reference",
+   "reuse": "components/M12/imagined-speech-eeg-chance-reference.json",
+   "inclusion_rule": "Same population; design compared: chance reference on the study's own accuracies, and separation of selection and test data.",
+   "metric": "accuracy (%) against chance",
+   "better": "higher"
+  }
+ ]
+}
