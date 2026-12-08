@@ -1,0 +1,87 @@
+{
+ "target": "isca-hueber09_cdms",
+ "versions_merged": [
+  "isca-hueber09_cdms",
+  "isca-hueber09_interspeech",
+  "isca-hueber09-visuophon",
+  "isca-hueber09_mshmm"
+ ],
+ "first_public": "2009-09",
+ "window": "prior before 2009-03; [concurrent] 2009-03 to 2010-03; [later] after 2010-03",
+ "setting": "recognizers of phones, words or sentences from non-acoustic speech-production signals measured on the speaker; lip video only together with such a signal; AVSR checked as the lineage the multi-stream component comes from",
+ "slots": {
+  "M01": {
+   "class": "unchanged",
+   "choice": "Read CMU-Arctic sentences, one speaker",
+   "lineage": "group's 2008 database"
+  },
+  "M02": {
+   "class": "unchanged",
+   "choice": "Phone labels from forced alignment of the parallel audio"
+  },
+  "M03": {
+   "class": "unchanged",
+   "choice": "Speaker-dependent training; two validation lists tune penalty, Gaussians and stream weights"
+  },
+  "M04": {
+   "class": "unchanged",
+   "choice": "Uttered read speech"
+  },
+  "M05": {
+   "class": "unchanged",
+   "choice": "Ultrasound plus frontal lip camera, 29.97 Hz, 30+30 PCA coefficients"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "articulatory-recognizer-unit-and-context-modeling",
+     "reuse": "components/M06/articulatory-recognizer-unit-and-context-modeling.json",
+     "inclusion_rule": "published rule; dated population of 14 prior non-acoustic recognizers dated at 2009-03",
+     "metric": "phone accuracy / PER, single speaker"
+    },
+    {
+     "topic": "avsr-stream-fusion-and-weighting",
+     "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+     "inclusion_rule": "published rule; dated AVSR subset before 2008-08 as lineage count; articulatory-setting streams from the topic above",
+     "metric": "gain of fused over single streams"
+    }
+   ]
+  },
+  "M07": {
+   "class": "unchanged",
+   "choice": "2.5k-word dictionary, no statistical LM"
+  },
+  "M08": {
+   "class": "unchanged",
+   "choice": "Phone sequence for a corpus-based vocoder"
+  },
+  "M09": {
+   "class": "unchanged",
+   "choice": "Offline"
+  },
+  "M10": {
+   "class": "unchanged",
+   "choice": "Offline"
+  },
+  "M11": {
+   "class": "unchanged",
+   "choice": "Forced alignment of parallel audio"
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "ultrasound-recognition-test-condition",
+     "reuse": "components/M12/ultrasound-recognition-test-condition.json",
+     "inclusion_rule": "published rule, dated at 2009-03",
+     "metric": "test articulation and speakers"
+    }
+   ]
+  },
+  "M13": {
+   "class": "unchanged",
+   "choice": "Laboratory head-and-transducer support"
+  }
+ }
+}
