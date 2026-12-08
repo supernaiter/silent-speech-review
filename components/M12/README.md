@@ -986,6 +986,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that report recognition or reconstruction results on the Silent Speech Challenge archive (single speaker, silent TIMIT training, 100 WSJ0 5k test sentences) or that test on the same 100 SSC sentences with a new recording. Boundary: exclude studies that only cite the SSC, surveys that restate its numbers (kept in the pattern match), and studies on other ultrasound corpora; count versions once.
 - Used in: [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../../reviews/denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/), [Updating the Silent Speech Challenge benchmark with deep learning](../../reviews/updating-the-silent-speech-challenge-benchmark-with-deep-learning/)
 
+## spelling-language-model-contribution-test
+
+- Table: [`spelling-language-model-contribution-test.csv`](spelling-language-model-contribution-test.csv) (6960 slot-filled, 19 pattern match, usual design in 12, 8 read in full)
+- Inclusion rule: Setting (one definition for both topics, the same as the published spelling-language-assistance table): text entry by spelling, any signal type, systems built or tested (reviews and corpora excluded), versions merged by title and reports of one experiment merged; LIS as the target defines it, by function, with LIS or ALS users counted together. Target first public 2013-12 (online 2013-12-26); prior = first public before 2013-06-26; [concurrent] 2013-06-26 to 2014-06-26; [later] after. Design compared here: whether a language-assisted speller measures the language model's contribution against a condition without it (a uniform prior, a 0-gram model or a non-predictive speller), online or offline, and whether people with LIS or ALS used it. Boundary: studies known only from Table 1 of the later review (Speier 2016) are classified by that table, where a missing improvement value means no comparison with a method without a language model or no numerical data.
+- Used in: [Brain-computer interface with language model-electroencephalography fusion for locked-in syndrome](../../reviews/brain-computer-interface-with-language-model-electroencephalography-fusion-for-locked-in-syndrome/)
+
 ## spelling-rate-and-error-metrics
 
 - Table: [`spelling-rate-and-error-metrics.csv`](spelling-rate-and-error-metrics.csv) (6960 slot-filled, 0 pattern match, usual design in 7, 2 read in full)
