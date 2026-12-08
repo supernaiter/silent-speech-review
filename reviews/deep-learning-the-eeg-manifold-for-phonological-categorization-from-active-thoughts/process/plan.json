@@ -1,0 +1,40 @@
+{
+ "target": "arxiv-1904.04358",
+ "first_public": "2019-04",
+ "window": "prior before 2018-10; [concurrent] 2018-10 to 2019-10; [later] after 2019-10; the same group's AAAI-19 abstract (2019-01) is counted as a same-group prior",
+ "changed": [
+  "M06",
+  "M12"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "KARA ONE cued imagery protocol",
+  "M02": "class labels; reconstruction-only autoencoder stage as in the AAAI-19 abstract",
+  "M03": "pooled training over the other subjects, as in the KARA ONE baselines evaluated by leave-one-subject-out",
+  "M04": "cued imagined-speech epochs, offline",
+  "M05": "KARA ONE 64-channel scalp EEG",
+  "M07": "closed set, no lexicon",
+  "M08": "binary class labels",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "KARA ONE prompt labels mapped to the five phonological categories of Zhao and Rudzicz",
+  "M13": "offline analysis"
+ },
+ "setting": "scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2018-10, the same population and boundary for both topics",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-word-classification",
+   "reuse": "components/M06/imagined-speech-eeg-word-classification.json",
+   "inclusion_rule": "Scalp-EEG imagined, covert or inner speech closed-set decoders first public before 2018-10, plus the same group's AAAI-19 abstract; decoder stack classified as hand-crafted features with a shallow classifier, deep network (convolutional, recurrent, autoencoder or deep belief), other, or unclassified; channel covariance, cross-covariance or cross-correlation as classifier input recorded separately (covariance used only for a projection is a boundary case). Reviews, overt-only, perception-only, MEG and intracranial studies excluded; versions merged; distinct papers of one group counted separately.",
+   "metric": "accuracy on the five KARA ONE binary phonological tasks, leave-one-subject-out"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-eeg-chance-reference",
+   "reuse": "components/M12/imagined-speech-eeg-chance-reference.json",
+   "inclusion_rule": "Same population and date cut as the M06 entry; design compared: reported accuracy referenced to chance (stated level, binomial bound, test or kappa); also counted: a decoder scored on subjects held out of training; term counts are mention counts and upper bounds.",
+   "metric": "chance reference for the reported held-out accuracy"
+  }
+ ]
+}
