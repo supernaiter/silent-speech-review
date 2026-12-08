@@ -6025,6 +6025,27 @@
    "role": "sota",
    "loc": "Sec. 2.6.1",
    "quote": "The algorithm was run separately for each participant, speech segment, and classifier using only the training set."
+  },
+  {
+   "pid": "doi-10.5075-epfl-thesis-7740",
+   "role": "prior",
+   "loc": "Sec. 3.3.4",
+   "quote": "For this, we used forward sequential feature selection until there is no improvement in prediction on the validation set.",
+   "used_by": "classification-of-articulator-movements-and-movement-direction-from-se"
+  },
+  {
+   "pid": "pmc-25146-brainwave",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "The extreme order statistic for the best sensor performance can easily be computed for this null hypothesis.",
+   "used_by": "classification-of-articulator-movements-and-movement-direction-from-se"
+  },
+  {
+   "pid": "doi-10.1038-s42003-019-0360-3",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "the preselection of significant channels from the single-electrode-based decoding would bear the risk of overfitting and exaggerated results",
+   "used_by": "classification-of-articulator-movements-and-movement-direction-from-se"
   }
  ],
  "known_item_recall": {
@@ -6237,6 +6258,172 @@
   "known_item_recall": 0.8
  },
  "used_by": [
+  "classification-of-articulator-movements-and-movement-direction-from-se",
   "meg-sensor-selection-for-neural-speech-decoding"
- ]
+ ],
+ "inclusion_rule_classification-of-articulator-movements-and-movement-direction-from-se": "Published rule, unchanged (same population as M05); counted at the target time. Design compared: whether channel or patch selection is kept off the trials that score it (inner cross-validation, training folds, separate screening run), versus selection on the scored trials. A best-of-n null tests significance but does not remove the optimistic bias of selection on scored trials, so it is not counted as keeping selection off. The target is classified twice: its main decoder and its minimal-area estimate.",
+ "target_time_population_classification-of-articulator-movements-and-movement-direction-from-se": {
+  "cutoff": {
+   "target_first_public": "2019-10",
+   "prior_before": "2019-04",
+   "concurrent": "2019-04 to 2020-04"
+  },
+  "prior": [
+   {
+    "pid": "pmc-25146-brainwave",
+    "first_public": "1997-12",
+    "signal": "EEG and MEG",
+    "subset_design": "single-channel ranking",
+    "selection_vs_scored_data": "on scored data, stated; extreme order-statistic null"
+   },
+   {
+    "pid": "pmc-2970568-lfpwords",
+    "first_public": "2010-09",
+    "signal": "micro-ECoG",
+    "subset_design": "single-channel ranking",
+    "selection_vs_scored_data": "on scored data, stated"
+   },
+   {
+    "pid": "doi-10.1088-1741-2560-8-3-036004; pmc-3701859-ecognetwork",
+    "first_public": "2011-04",
+    "signal": "ECoG",
+    "subset_design": "data-driven filter (variance screening, anatomical constraint)",
+    "selection_vs_scored_data": "kept off scored data (separate screening run)"
+   },
+   {
+    "pid": "doi-10.5220-0003769603700373",
+    "first_public": "2012-02",
+    "signal": "EEG",
+    "subset_design": "anatomical subset a priori",
+    "selection_vs_scored_data": "no data used"
+   },
+   {
+    "pid": "pmc-4005607-speechad",
+    "first_public": "2014-03",
+    "signal": "ECoG",
+    "subset_design": "data-driven filter (unsupervised clustering)",
+    "selection_vs_scored_data": "not stated"
+   },
+   {
+    "pid": "pmc-4853397-covertvowel",
+    "first_public": "2016-05",
+    "signal": "EEG",
+    "subset_design": "embedded sparse selection",
+    "selection_vs_scored_data": "kept off scored data (inside training folds)"
+   },
+   {
+    "pid": "doi-10.5075-epfl-thesis-7740",
+    "first_public": "2017-07",
+    "signal": "ECoG",
+    "subset_design": "wrapper forward selection",
+    "selection_vs_scored_data": "kept off scored data (inner cross-validation)"
+   },
+   {
+    "pid": "pmc-5864145-vsmcvowel",
+    "first_public": "2018-03",
+    "signal": "ECoG",
+    "subset_design": "anatomical subset a priori",
+    "selection_vs_scored_data": "no data used"
+   },
+   {
+    "pid": "pmc-6240458-priorvowel; pmc-6240458-pronunc",
+    "first_public": "2018-11",
+    "signal": "ECoG (same group)",
+    "subset_design": "data-driven filter (significance)",
+    "selection_vs_scored_data": "not stated"
+   },
+   {
+    "pid": "pmc-6433278-hdecog",
+    "first_public": "2017-10",
+    "signal": "HD ECoG (same group)",
+    "subset_design": "data-driven filter (significance)",
+    "selection_vs_scored_data": "not stated"
+   },
+   {
+    "pid": "doi-10.1038-s42003-019-0360-3; pmc-6435746-sparsemotor",
+    "first_public": "2019-03",
+    "signal": "ECoG",
+    "subset_design": "single-channel decoding, no preselection for the multivariate decoder",
+    "selection_vs_scored_data": "no data-driven selection for the multivariate decoder"
+   }
+  ],
+  "concurrent": [
+   "doi-10.1038-s41467-019-10994-4 (2019-07)",
+   "pmc-6762206-dlspeech (2019-09)",
+   "pmc-6974026-vowelcvc (2019-10)",
+   "arxiv-2003.09374 (2020-03)",
+   "doi-10.1007-s13534-020-00152-x; pmc-7235109-elm (2020-03)",
+   "arxiv-2003.10433 (2020-03)"
+  ],
+  "note": "11 prior unique studies (versions merged), 6 [concurrent]; decisions from the published table, re-dated to the target time. Term search over the 11 prior source texts for searchlight, sub-grid, grid size, cm2 and square cm: none sweeps decoding over contiguous patches of increasing size; Ramsey et al. 2018 state that informative electrodes cluster within a square cm without a sweep. Outside speech, the same group swept patch size for hand gestures (Branco et al. 2017)."
+ },
+ "target_time_tally_classification-of-articulator-movements-and-movement-direction-from-se": {
+  "prior_unique": 11,
+  "data-driven selectors": 8,
+  "kept off scored data": 3,
+  "on scored data, stated": 2,
+  "on scored data with best-of-n null": 1,
+  "not stated": 3,
+  "no data used (a priori)": 2,
+  "no data-driven selection for the multivariate decoder": 1,
+  "target main decoder": "kept off scored data (training folds)",
+  "target minimal-area estimate": "best of all positions on the scored trials, no best-of-n null"
+ },
+ "usual_approach_classification-of-articulator-movements-and-movement-direction-from-se": {
+  "design": "data-driven selection; kept off scored data and not stated tie",
+  "n": 3,
+  "tier": "pattern match",
+  "population_unique": 11,
+  "pids": [
+   "doi-10.1088-1741-2560-8-3-036004",
+   "pmc-4853397-covertvowel",
+   "doi-10.5075-epfl-thesis-7740"
+  ],
+  "note": "Best comparable work: 3 prior studies keep selection off scored data (Martin 2017 read); 3 do not state it; 2 select on scored data, one of them with a best-of-n significance null (Suppes et al. 1997). The usual approach at the target time is a tie, so behind is judged against best comparable work, not typical practice."
+ },
+ "state_of_the_art_classification-of-articulator-movements-and-movement-direction-from-se": {
+  "pid": "pmc-13642280-megsensor",
+  "year": 2026,
+  "metric": "published table value, unchanged: MEG forward selection on the training set only, chronological split, binary task",
+  "value": 85.8,
+  "unit": "% (binary)",
+  "timing": "later"
+ },
+ "tally_classification-of-articulator-movements-and-movement-direction-from-se": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 37,
+  "fulltext_only_folders": 410,
+  "usual_approach": {
+   "design": "data-driven selection; kept off scored data and not stated tie",
+   "n": 3,
+   "tier": "pattern match",
+   "population_unique": 11,
+   "pids": [
+    "doi-10.1088-1741-2560-8-3-036004",
+    "pmc-4853397-covertvowel",
+    "doi-10.5075-epfl-thesis-7740"
+   ],
+   "note": "Best comparable work: 3 prior studies keep selection off scored data (Martin 2017 read); 3 do not state it; 2 select on scored data, one of them with a best-of-n significance null (Suppes et al. 1997). The usual approach at the target time is a tie, so behind is judged against best comparable work, not typical practice."
+  },
+  "state_of_the_art": {
+   "pid": "pmc-13642280-megsensor",
+   "year": 2026,
+   "metric": "published table value, unchanged: MEG forward selection on the training set only, chronological split, binary task",
+   "value": 85.8,
+   "unit": "% (binary)",
+   "timing": "later"
+  },
+  "read": 7,
+  "read_prior": [
+   "doi-10.1038-s42003-019-0360-3",
+   "doi-10.5075-epfl-thesis-7740",
+   "pmc-25146-brainwave",
+   "pmc-2970568-lfpwords",
+   "pmc-4853397-covertvowel",
+   "pmc-6775133-articulclass"
+  ],
+  "unread": 0,
+  "confirmed_unique": 26,
+  "known_item_recall": 0.8
+ }
 }

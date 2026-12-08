@@ -1,0 +1,65 @@
+{
+ "slug": "classification-of-articulator-movements-and-movement-direction-from-se",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-08T18:10:45+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": "2026-12-08T17:39:15+00:00"
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-08T18:11:21+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-08T17:54:12+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-08T18:07:18+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "15 findings; 10 accepted, 5 partly accepted, 0 rejected.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-08T18:13:44+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 92 found, 0 missing, 12 unchecked (unstated, figure-only or no source)",
+  "topic counts M04-neural-articulator-movement-classification": "ok",
+  "topic counts M05-neural-speech-channel-subset-selection": "ok",
+  "topic counts M12-neural-speech-channel-selection-validation": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "9d636556dcebeee20b153008a61bee18369ece1276e12327ae656842af77b6e9",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "e8a70a09aa6de9f44dabca89b49999dd1a33f4b014759fcb8827e7a2a8c2747a",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 20282,
+  "final": 22021
+ }
+}
