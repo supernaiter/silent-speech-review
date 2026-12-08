@@ -78,6 +78,37 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same lip-reading population as M06, classified by whether the full text names isolated or pre-segmented word input at recognition, or continuous / connected / sentence-level decoding. Boundary: corpus-derived boundaries at test count as pre-segmented; a study counts under both designs if its text names both (upper bound); versions count once; dated against 2016-01.
 - Used in: [Lipreading with Long Short-Term Memory](../../reviews/lipreading-with-long-short-term-memory/)
 
+## neural-articulator-movement-classification
+
+- Table: [`neural-articulator-movement-classification.csv`](neural-articulator-movement-classification.csv) (5595 slot-filled, 79 pattern match, usual design in 2, 4 read in full)
+- Inclusion rule: Human studies that decode (classify or regress) movements of the vocal-tract articulators or the face (lips, jaw, tongue, larynx; non-speech movements, facial expressions, or articulatory gestures and kinematics during speech) from neural recordings (fMRI, EEG, MEG, ECoG, sEEG, intracortical). Design compared: the movement set decoded (non-speech movements of different articulators, directions of one articulator, articulatory gestures or kinematics during speech, facial expressions). Boundary: decoders of phonemes, words or sentences without an articulator-movement target, encoding or mapping studies without a decoder, perception of seen articulation, non-neural sensors (EMG, video, ultrasound, MRI of the vocal tract), non-human recordings, reviews; versions merged by title. Limb motor-imagery paradigms with a single tongue class are outside the setting.
+- Used in: [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../../reviews/classification-of-articulator-movements-and-movement-direction-from-se/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Differential Representation of Articulatory Gestures and Phonemes in Precentral and Inferior Frontal Gyri | 2018 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity | 2019 |  |
+| Human motor cortex relies on sparse and action-specific activation during laughing, smiling and speech production | 2019 |  |
+| Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | 2024 |  |
+| Towards Ultrasound Tongue Image Prediction from EEG during Speech Production |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | 2024 |  |
+| Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments | 2024 |  |
+| Electroencephalography-Based Brain–Computer Interface System Using Tongue Movement Imagery for Wheelchair Control | 2026 |  |
+| A mosaic of whole-body representations on the human precentral gyrus | 2026 |  |
+| Human Sensorimotor Cortex Control of Directly Measured Vocal Tract Movements during Vowel Production | 2018 |  |
+| Human motor cortex relies on sparse and action-specific activation during laughing, smiling and speech production. | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Se | 2019 |  |
+| Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity | 2019 |  |
+| Phonatory and articulatory representations of speech production in cortical motor areas | 2020 |  |
+| Classification of Facial Expressions for Intended Display of Emotions Using Brain-Computer Interfaces | 2020 |  |
+| Speech synthesis from neural decoding of spoken sentences | 2019 |  |
+| Across-speaker articulatory reconstruction from sensorimotor cortex for generalizable brain-computer interface | 2026 |  |
+
 ## neural-text-entry-action
 
 - Table: [`neural-text-entry-action.csv`](neural-text-entry-action.csv) (5595 slot-filled, 154 pattern match, usual design in 68, 4 read in full)
