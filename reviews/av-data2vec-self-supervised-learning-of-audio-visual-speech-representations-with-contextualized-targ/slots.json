@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced LRS3 / VoxCeleb2 video"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Unchanged LRS3 / VoxCeleb2 pipeline.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Audio-only teacher latents"
+  ],
+  "field": "Audio-model distillation (6 of 13 prior)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Teacher modality comparison only in supplemental material; audio-only control trained for 600K against 1000k or 2000k updates without modality dropout.",
+  "sota": "[@haliassos2026usr2] 23.7% (Large, 30 h)"
+ },
+ "M03": {
+  "choice": [
+   "Top-K-averaged EMA-teacher targets, shared encoder"
+  ],
+  "field": "Contrastive (4 of 9 prior); masked clusters 3",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "New against prior audio-visual studies; the objective is the same group's data2vec; [concurrent] AV2vec has a momentum teacher with layer-averaged targets, 45.1% against 45.2% VSR at Base, 30 h.",
+  "sota": "BRAVEn 26.6% (Large, 433 h, separate models) [@haliassos2026usr2]"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech video"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth ROI; filterbanks"
+  ],
+  "field": "Mouth ROI plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Unchanged AV-HuBERT preprocessing.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "ResNet-18, Transformer, S2S"
+  ],
+  "field": "CNN + Transformer",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Unchanged AV-HuBERT backbone.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "No LM; best of five beams"
+  ],
+  "field": "LM or none",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Best of five beam widths reported.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Subword text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 test split"
+  ],
+  "field": "Public split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Speaker overlap with VoxCeleb2 not stated.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "LRS3 WER, no spread"
+  ],
+  "field": "No run spread (15 of 21 prior)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Beam and configurations reported by best value; one Table 4 row probably mislabelled; Table 4 and Table 2 disagree on one AVSR value (1.2 against 1.3).",
+  "sota": "[@haliassos2026usr2] 17.6% (Huge, LRS2+LRS3 labelled), seed fixed"
+ },
+ "M13": {
+  "choice": [
+   "64 V100 GPUs"
+  ],
+  "field": "Offline GPUs",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "No inference cost reported.",
+  "sota": "–"
+ }
+}

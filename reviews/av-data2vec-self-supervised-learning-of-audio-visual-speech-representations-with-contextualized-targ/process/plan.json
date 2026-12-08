@@ -1,0 +1,50 @@
+{
+ "target": "arxiv-2302.06419",
+ "first_public": "2023-02",
+ "window": "prior before 2022-08; [concurrent] 2022-08 to 2023-08; [later] after 2023-08",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M02",
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "LRS3 / VoxCeleb2-English voiced talking-face video",
+  "M04": "voiced speech video at test; video, audio or both by task",
+  "M05": "grayscale 88x88 mouth crop at 25 fps plus 26-dimensional log filterbanks (AV-HuBERT pipeline)",
+  "M06": "ResNet-18 visual front end, shared Transformer encoder, S2S Transformer decoder",
+  "M07": "no LM; beam width picked from 5 to 100",
+  "M08": "subword text",
+  "M09": "not applicable (offline)",
+  "M10": "not applicable (offline)",
+  "M11": "LRS3 public test split",
+  "M13": "64 V100 GPUs for pre-training"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "self-supervised-pretraining",
+   "inclusion_rule": "Published rule kept: self-supervised or teacher-generated pre-training on unlabelled non-audio-only input before supervised fine-tuning for speech or text decoding; audio-only self-supervised ASR and checkpoint reuse excluded.",
+   "pattern": "published pattern",
+   "design_field": "supervision_kind; screened designs: contrastive, audio-target regression, masked cluster prediction, momentum teacher, layer-averaged targets",
+   "metric": "LRS3 VSR/ASR/AVSR WER at fixed labelled (30 h / 433 h) and unlabelled (433 h / 1,759 h) hours and model size, no LM"
+  },
+  {
+   "slot": "M02",
+   "topic": "audio-knowledge-transfer-to-video",
+   "inclusion_rule": "Published rule kept: video-only input at test, paired audio or a speech model used in training to enrich the visual model.",
+   "pattern": "published pattern",
+   "design_field": "distillation, audio memory, audio-target regression, audio-teacher latents",
+   "metric": "LRS3 VSR WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs3-visual-only-wer",
+   "inclusion_rule": "Published rule kept: visual-only WER on the LRS3 test set, any training regime.",
+   "pattern": "LRS3",
+   "design_field": "run spread (seeds, runs, standard deviation) at the target's time",
+   "metric": "LRS3 VSR WER; repetition"
+  }
+ ]
+}
