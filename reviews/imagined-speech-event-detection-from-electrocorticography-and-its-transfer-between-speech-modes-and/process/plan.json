@@ -1,0 +1,56 @@
+{
+ "target": "doi-10.1038-s42003-024-06518-6",
+ "versions_merged": [
+  "pmc-11226700-ecogevent",
+  "pmc-11226700-imagineddetect"
+ ],
+ "first_public": "2024-07",
+ "window": "prior before 2024-01; [concurrent] 2024-01 to 2025-01; [later] after 2025-01",
+ "changed": [
+  "M03",
+  "M06",
+  "M11"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Cued sentence trials in three modes.",
+  "M02": "Forced-aligned audio labels for performed and perceived speech.",
+  "M04": "Cued offline speech modes.",
+  "M05": "Clinical subdural and epidural grids.",
+  "M07": "No lexicon; binary detection.",
+  "M08": "Speech or silence per frame.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M13": "Offline; data and code on request."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "neural-speech-event-detection",
+   "inclusion_rule": "Detectors that decide speech present versus absent over time (frame- or segment-level speech/non-speech states, speech onsets or offsets) from neural recordings (scalp EEG, MEG, ECoG, sEEG, intracortical; fNIRS checked), in any speech mode (overt, attempted, mouthed, perceived, imagined). One population serves M06, M03 and M11. Boundary: acoustic voice activity detection on the audio, output-side VAD metrics, trial-level speech-versus-rest classification without event timing (recorded separately), reviews, perception or neuroscience analyses without a detector, and papers that only cite a detector are excluded; versions and multiple reports of one experiment merged by title; studies known only from reference lists counted as prior without source text; first-public dates from the earliest version.",
+   "pattern": "neural term AND (speech/voice activity, event, onset or state detection; speech/non-speech; speech versus silence, rest or idle; imagined speech detection; idle-state detection)",
+   "scope": "slot records and source texts (reference lists removed)",
+   "metric": "balanced or frame accuracy (higher)",
+   "better": "higher"
+  },
+  {
+   "slot": "M03",
+   "topic": "neural-speech-detector-transfer",
+   "inclusion_rule": "Same population as M06 neural-speech-event-detection. Design compared: how the detector is trained relative to its test data: within one participant and one speech mode only; transfer across speech modes (trained on one mode, tested on another); testing on participants not used for training (leave-one-subject-out or train-on-one, test-on-another); pooled multi-participant training. Boundary: one detector trained jointly on two modes (e.g. perception and production) is not transfer; studies without source text are unclassified.",
+   "pattern": "neural term AND (speech/voice activity, event, onset or state detection; speech/non-speech; speech versus silence, rest or idle; imagined speech detection; idle-state detection)",
+   "scope": "slot records and source texts (reference lists removed)",
+   "metric": "balanced or frame accuracy (higher)",
+   "better": "higher"
+  },
+  {
+   "slot": "M11",
+   "topic": "imagined-speech-detection-label-timing",
+   "inclusion_rule": "Same population as M06 neural-speech-event-detection, restricted for the design count to detectors of imagined speech. Design compared: where the imagined-speech timing labels come from: copied or averaged from a paired overt or heard condition; paced by a visual stimulus during imagery; cue-locked windows. Boundary: overt, attempted and perceived detectors take labels from audio or task timing and are not classified here.",
+   "pattern": "neural term AND (speech/voice activity, event, onset or state detection; speech/non-speech; speech versus silence, rest or idle; imagined speech detection; idle-state detection)",
+   "scope": "slot records and source texts (reference lists removed)",
+   "metric": "balanced or frame accuracy (higher)",
+   "better": "higher"
+  }
+ ],
+ "setting_boundary": "One population for all three topics: neural speech-event detectors from any neural signal and any speech mode, as published reviews count precedents from any signal."
+}
