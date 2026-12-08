@@ -1,0 +1,58 @@
+{
+ "target": "arxiv-1908.11618",
+ "versions": [
+  "arxiv-1908.11618"
+ ],
+ "first_public": "2019-08",
+ "first_public_note": "arXiv:1908.11618 v1 (August 2019); v2 dated 2 Sep 2019 read; BMVC 2019. One collection folder for this title.",
+ "chronology": "prior = first public before 2019-02; [concurrent] = 2019-02 to 2020-02; [later] = after 2020-02",
+ "setting": "One shared population for all topics: lip-reading, VSR and AVSR decoders (610 unique studies), with its LRW / LRW-1000 word-level subset (100 unique) wherever a count concerns the benchmarks. The ConvLSTM absence check runs on the whole shared population and on the whole collection, because the authors state that claim for the lip-reading task in general (Sec. 1, Sec. 2).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "LRW and LRW-1000 broadcast speech video; no own recording",
+  "M02": "Word-class labels only",
+  "M03": "Each branch trained to convergence, then fine-tuned end to end (Sec. 4.2); Adam, learning rate 0.0001",
+  "M04": "Overt speech of TV speakers; audio unused",
+  "M05": "Fixed mouth crop, 88 x 88 grayscale on LRW; RGB named for LRW-1000",
+  "M07": "None: closed-set softmax, no language model",
+  "M08": "One word class per clip",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "LRW and LRW-1000 labels and splits as distributed",
+  "M13": "No parameter count, FLOPs or run time"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-visual-frontend",
+   "reuse": "components/M06/word-lipreading-visual-frontend.json",
+   "inclusion_rule": "Published rule kept. For this review: the 12 prior and 8 [concurrent] LRW / LRW-1000 word-level decoders of the shared population, classified by term search for 3D convolution with a ResNet trunk, a named 3D DenseNet, and parallel branches or streams (two-branch, two-stream, dual or multi-stream, parallel 2D / 3D); every parallel-branch hit read and classified as parallel visual branches used, audio-visual streams, or mention. The same parallel 2D / 3D branch term search and a learned mask-fusion term search run over all 179 prior decoders of the shared population. Boundary: audio and video streams are not parallel visual branches; an attention mask inside one front end is not branch fusion; versions once; the target excluded.",
+   "pattern": "published",
+   "design_field": "term search (front end)",
+   "metric": "LRW top-1 accuracy, visual only, no word boundaries"
+  },
+  {
+   "slot": "M06",
+   "topic": "word-lipreading-temporal-backend",
+   "reuse": "components/M06/word-lipreading-temporal-backend.json",
+   "inclusion_rule": "Published rule kept. For this review: the same 12 prior and 8 [concurrent] LRW / LRW-1000 decoders classified by term search for a recurrent back end and for a convolutional LSTM (ConvLSTM, convolutional LSTM); every ConvLSTM hit in the whole shared population (610) and in the whole collection read and classified as used or mention, with alternate terms (ConvGRU, convolutional GRU, convolutional recurrent) searched over the whole collection. Boundary: a CNN followed by an ordinary LSTM is not a convolutional LSTM; related-work mentions are not designs; versions once; the target excluded.",
+   "pattern": "published",
+   "design_field": "term search (back end)",
+   "metric": "LRW top-1 accuracy, visual only, no word boundaries"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrw-word-accuracy",
+   "reuse": "components/M12/lrw-word-accuracy.json",
+   "inclusion_rule": "Published rule kept (visual-only LRW top-1). For this review: the 12 prior and 8 [concurrent] LRW / LRW-1000 decoders, classified by run count or dispersion (hits read) and by the best visual-only accuracy without word-boundary input, external training data or ensembles; LRW-1000 values listed separately under the same conditions.",
+   "pattern": "published",
+   "design_field": "term search (run variability, word boundary)",
+   "metric": "LRW and LRW-1000 top-1 accuracy"
+  }
+ ]
+}
