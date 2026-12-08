@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced speech (TED and TEDx talks)"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "AV-HuBERT pre-training (1,759 h unlabelled); text labels"
+  ],
+  "field": "Self-supervised pre-training, then transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Same pre-training as AV-HuBERT and RAVEn [@haliassos2023raven].",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Frozen encoder, QLoRA on LLaMA2-7B; FT unfreezes the encoder"
+  ],
+  "field": "Fine-tune the whole recognizer",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unfreezing the encoder lowers WER from 26.7% to 25.4% (Table 1).",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth crops, 25 fps video"
+  ],
+  "field": "Camera",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "LLM decoder over unit-merged visual features"
+  ],
+  "field": "CTC or attention over every frame; LLM decoder 0 of 401 prior",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Decoder from [@fathullah2024prompting], merging from [@lee2022direct]; [@choi2024av2av] [concurrent] drops repeated units; self-trained RAVEn beats it with the same labels plus pseudo-labels; no-drop tested at 10 h only.",
+  "sota": "[@yeo2026dllmvsr] 21.9% LRS3 WER, same encoder and hours [later]"
+ },
+ "M07": {
+  "choice": [
+   "The LLM is the only language model; beam 20"
+  ],
+  "field": "Separate or no external LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LRS3 exposure in LLM pre-training not excluded (App. D).",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "One model: transcript or En-X translation by instruction"
+  ],
+  "field": "Transcription only, 387 of 401 prior (lower bound)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "One-model recognition and translation from lip video 0 of 401 prior; [@lu2024syneslm] and [@rouditchenko2024whisperflamingo] [concurrent]; no task-specific ablation.",
+  "sota": "[@a2026mtcavsr] En-Es 28.1 BLEU, audio-visual [later]; Whisper-Flamingo 28.0"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 and MuAViC En-X test sets"
+  ],
+  "field": "Public split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Test sentences also occur in training, spoken by others (App. D).",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "WER and BLEU; no spread reported; one z-test on En-Fr"
+  ],
+  "field": "No spread reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Two Table 4 averages misprinted; 15 h result compared with a model without pre-training.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "FLOPs; seconds per sample"
+  ],
+  "field": "Rarely reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "1.51 s per sample against 0.15 s for AV-HuBERT (Table 9); device unstated.",
+  "sota": "–"
+ }
+}
