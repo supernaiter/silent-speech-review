@@ -152,12 +152,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
+- [Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface](../silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface/) (2010). M04 standard: the crossed silent/vocalized test repeats a 2005 EMG design on ultrasound; the loss is confounded with recording block. M05 standard: helmet parity not shown.
 - [Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface](../statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int/) (2011). M06 standard: borrowed GMM and recognition-then-synthesis HMM, ranked against a GMM without output trajectories; M08 standard: image-based voicing at 0.82, below 2018; no listener score.
 - [Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface](../eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface/) (2007). Eigentongues (M06) standard: new to ultrasound but lip reading had image features; 6 vs 20 inputs; M12 behind: one 971-frame split against rotated held-out tests in earlier mappings.
 - [Contour-based 3D tongue motion visualization using ultrasound image sequences](../contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/) (2016). Shape-database coupling of ultrasound contours to a 3D tongue (M06) is standard; evaluation (M11, M12) and runtime (M13) are behind: no error, speakers or frames, and 1.2 s per frame.
 - [Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM](../statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm/) (2016). M06 standard: the full-covariance HMM mapping repeats the authors' uncited 2012 design; M04 standard: modal-trained silent conversion; listeners preferred the GMM baseline on modal speech.
 - [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/) (2017). M06 standard: deep regression departs from GMM/HMM mapping, but MLP, deep vowel mapping and EMA DNN came first; M05, M08 behind (lips unused, recorded F0); M12 behind (no held-out test).
-- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (M06, M12: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, no spread.
 
 ---
 

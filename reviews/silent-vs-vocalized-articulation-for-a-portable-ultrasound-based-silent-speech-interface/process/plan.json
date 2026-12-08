@@ -1,0 +1,54 @@
+{
+ "target": "isca-florescu10-silentvocal",
+ "versions": [
+  "isca-florescu10",
+  "isca-florescu10-silentvocal",
+  "isca-florescu10_interspeech"
+ ],
+ "first_public": "2010-09",
+ "prior_before": "2010-03",
+ "concurrent_window": "2010-03 to 2011-03",
+ "setting": "M04 uses the published overt-to-silent transfer population across all signals (decoders trained on overt speech applied to silent or covert speech). M05 and M12 use ultrasound tongue-imaging speech decoders (recognition or synthesis, with or without lip video). Versions merged by title.",
+ "changed": [
+  "M04",
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Read word lists, vocalized and silent, per speaker",
+  "M02": "None beyond word identity of templates",
+  "M03": "Speaker-dependent templates; fusion weight tuned on one speaker",
+  "M06": "EigenTongues/EigenLips PCA features, DTW with decision fusion (Hueber lineage)",
+  "M07": "Closed 50-word dictionary",
+  "M08": "Word label",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Prompted word list",
+  "M13": "Laboratory rigs; helmet too heavy for long sessions"
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "overt-to-silent-transfer",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Published rule unchanged: decoders trained only on overt speech and applied to silent, mouthed, inner or imagined speech without retraining, any signal, reporting the result; versions once. Counted at the target time and sub-classified by whether the same study also trains and tests within the silent mode on the same speakers and words (full mode-crossed design).",
+   "metric": "relative loss from matched overt to overt-trained silent test, and recovery with silent training"
+  },
+  {
+   "slot": "M05",
+   "topic": "ultrasound-probe-head-stabilization",
+   "pattern": "ultrasound_imaging plus a recognition or synthesis term in slot records",
+   "inclusion_rule": "Ultrasound tongue-imaging speech decoders (recognition, classification of speech units, or synthesis from tongue images, with or without lip video), classified by how probe and head are held: head-and-transducer support fixing the head, probe stabilization helmet or headset leaving the head free, hand-held or unfixed probe, or head-motion tracking. Excluded: phonetics, tongue modelling, contour tracking, biofeedback, clinical classification, corpora without a decoder, reviews; versions merged by title.",
+   "metric": "recognition accuracy with portable against fixed mounting, same speakers and task"
+  },
+  {
+   "slot": "M12",
+   "topic": "ultrasound-recognition-test-condition",
+   "pattern": "reuse (published table)",
+   "inclusion_rule": "Published rule unchanged: ultrasound tongue recognizers that output phones, words or sentences and report a score; classified by test articulation (vocalized, silent or both), speakers per model and image features; counted at the target time.",
+   "metric": "test protocol: speakers, test articulation, statistics"
+  }
+ ]
+}

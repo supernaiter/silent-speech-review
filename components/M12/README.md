@@ -1020,7 +1020,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`ultrasound-recognition-test-condition.csv`](ultrasound-recognition-test-condition.csv) (6960 slot-filled, 38 pattern match, usual design in 7, 8 read in full)
 - Inclusion rule: Ultrasound tongue recognizers (with or without lip video) that output phones, words or sentences as text and report a recognition score; reviews, synthesis studies without a scored recognition or phonetic-decoding step, phonetics or clinical studies, place-of-articulation classifiers without text output and non-ultrasound studies excluded; versions merged by title; dated against the target's first public date 2017-03 (prior before 2016-09, [concurrent] 2016-09 to 2017-09). Classified by the articulation of the test data (vocalized, silent or both), the number of speakers a model is trained and tested on, and the image features.
-- Used in: [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../../reviews/feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/)
+- Used in: [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../../reviews/feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/), [Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface](../../reviews/silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
