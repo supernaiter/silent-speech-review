@@ -1,0 +1,46 @@
+{
+ "target": [
+  "arxiv-2402.15151",
+  "acl-emnlp24-vspll"
+ ],
+ "first_public": "2024-02",
+ "window": {
+  "prior": "before 2023-08",
+  "concurrent": "2023-08 to 2024-08",
+  "later": "after 2024-08"
+ },
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "voiced speech (TED/TEDx)",
+  "M02": "AV-HuBERT Large self-supervised pre-training on LRS3 and VoxCeleb2 English (1,759 h); text labels",
+  "M03": "frozen AV-HuBERT encoder, QLoRA on LLaMA2-7B (rank 16); FT variant unfreezes the encoder after 18K steps",
+  "M04": "voiced speech",
+  "M05": "96x96 grayscale mouth crops at 25 fps",
+  "M07": "the LLM is the only language model; instruction names the task and target language; beam 20",
+  "M09": "not applicable",
+  "M10": "not applicable",
+  "M11": "LRS3 and MuAViC En-X test references; train-test sentence overlap shown (App. D)",
+  "M12": "WER and BLEU, no run spread; one z-test on En-Fr (App. C)",
+  "M13": "training FLOPs per epoch, inference FLOPs and time per sample"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "llm-avsr-token-rate-elasticity",
+   "reuse": "components/M06/llm-avsr-token-rate-elasticity.json",
+   "inclusion_rule": "Same 740-study VSR/AVSR population for every topic of this review (dated against 2024-02), classified by term search on source text (reference list removed) and the hit passage of every prior, [concurrent] and date-unresolved hit: does an LLM decode the visual speech features, and is the visual sequence shortened before the decoder (fixed lower frame rate, or merging of frames that share a discrete unit). Boundary: N-best rescoring by a neural LM, LLM correction of audio-only hypotheses, units used only as targets or outputs, and related-work mentions are excluded; [concurrent] and date-unresolved designs are reported but never counted as prior.",
+   "metric": "LRS3 visual-only WER at matched unlabelled and labelled hours; sequence length and FLOPs"
+  },
+  {
+   "slot": "M08",
+   "topic": "audio-visual-speech-translation-output",
+   "reuse": "components/M08/audio-visual-speech-translation-output.json",
+   "inclusion_rule": "Same 740-study VSR/AVSR population as M06 (dated against 2024-02), classified by term search (speech-to-text translation, speech translation, BLEU, AVST, VST) and the hit passage of every prior, [concurrent] and date-unresolved hit: does the system output a translation, from which input, and does one model serve both recognition and translation. Boundary: BLEU used as a transcription metric, related-work mentions, speech-to-speech and sign-language translation are excluded. The published table's wider 1,049-study term-search population is kept unchanged.",
+   "metric": "MuAViC En-X BLEU, video only"
+  }
+ ]
+}
