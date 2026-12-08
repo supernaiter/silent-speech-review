@@ -1,0 +1,81 @@
+{
+ "target": [
+  "arxiv-2109.09536"
+ ],
+ "first_public": "2021-09",
+ "window": "prior before 2021-03; concurrent 2021-03 to 2022-03; later after 2022-03",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": [
+  "M01",
+  "M02",
+  "M03",
+  "M04",
+  "M05",
+  "M07",
+  "M08",
+  "M09",
+  "M10",
+  "M11",
+  "M13"
+ ],
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "articulator-video-spatiotemporal-front-end",
+   "reuse": "components/M06/articulator-video-spatiotemporal-front-end.json",
+   "inclusion_rule": "Include studies that decode text, speech or acoustic features from video of the articulators (lip or face camera, ultrasound tongue imaging) with a trained network, and classify how temporal context enters the image front end: 3D (spatiotemporal) convolution over a frame stack, factorized (2+1)D convolution, a transformer over pixel patches or tubelets, a frame-wise 2D CNN followed by a recurrent layer, a temporal convolution network, or ConvLSTM. Boundary: transformers applied only to CNN features or used only for audio-visual fusion are not pixel-patch front ends; hand-crafted pipelines and reviews count as term-search matches (upper bound); a study can match several designs; versions count once by key.",
+   "added_designs": [
+    "conv3d",
+    "factorized_2plus1d",
+    "transformer_visual_frontend",
+    "tubelet_or_patch_embedding"
+   ],
+   "metric": "LRS3 VSR WER",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "The same AVSR population as the published table, classified by the evaluation protocol its text names: additive-noise test at stated SNRs, babble noise in particular, and run-to-run variability (seeds, repeated runs, standard deviation, confidence intervals). Boundary: a study counts under every protocol its text names (upper bound, related-work mentions included); perception studies are not AVSR systems; versions count once by key.",
+   "added_designs": [
+    "additive_noise_at_stated_snr",
+    "babble_noise",
+    "run_variability"
+   ],
+   "metric": "AVSR WER under added noise",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs3-visual-only-wer",
+   "reuse": "components/M12/lrs3-visual-only-wer.json",
+   "inclusion_rule": "Include studies that report word error rate of visual-only (lip-reading) recognition on the LRS3 test set, any training regime. Boundary: exclude audio-only and audio-visual WER rows, LRS2/LRW/GRID-only results, and numbers quoted from other papers without new training; count versions of one study once.",
+   "metric": "LRS3 VSR WER",
+   "better": "lower"
+  }
+ ],
+ "dropped_topics": {
+  "M06/sentence-lipreading-encoder-architecture": "the temporal encoder is not changed by the target",
+  "M06/visual-frontend-spatial-pooling": "covered by the front-end topic; the target forwards the first output token rather than pooling",
+  "M13/lipreading-compute-cost-reporting": "the compute numbers are used as the size confound of M06"
+ },
+ "lineage": {
+  "M01": "Overt speech in YouTube video with MTR noise augmentation, as in Makino et al. 2019.",
+  "M02": "Semi-supervised YouTube mining with user captions agreeing with a production ASR transcript (Shillingford 2018; Makino 2019), scaled to about 90k hours.",
+  "M03": "Fine-tuning on a 50:50 mix of YouTube and LRS3-TED training data for the LRS3 audio-visual row only.",
+  "M04": "Overt speech.",
+  "M05": "128x128 RGB mouth crops and 80-channel log-mel features, as in Makino et al. 2019.",
+  "M07": "RNN-T character decoding; no external language model stated.",
+  "M08": "Character transcription.",
+  "M09": "Offline recognition.",
+  "M10": "Offline recognition.",
+  "M11": "YTDEV18 professional transcripts and LRS3-TED v0.4 references.",
+  "M13": "GFLOPS, parameter count and TPU latency of both front ends (Table 4)."
+ }
+}
