@@ -1,0 +1,63 @@
+{
+ "target": [
+  "pmc-5895763-hybridsig",
+  "pmc-5895763-hybridvsmc"
+ ],
+ "first_public": "2018-04",
+ "setting": "Decoders of produced, attempted or imagined speech content from intracranial recordings; prior = first public before 2017-10 (19 unique studies: the published 40-study intracranial population cut at the target time, plus Blakely et al. 2008 from the target's reference list); [concurrent] 2017-10 to 2018-10. M12 uses the published neural-speech channel-selection population (EEG, MEG, ECoG, intracortical) at the target time, because selection on scored trials is a property of the evaluation, not of the signal; the intracranial-only subset is reported too.",
+ "changed": [
+  "M05",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Overt cued syllable trials serve as training and test action.",
+  "M02": "No training-only signal; labels are the cued vowels.",
+  "M03": "Per-subject decoders; feature normalization and F-statistic selection before SLR.",
+  "M04": "Overt speech of visually cued Japanese syllables, 0-600 ms after the cue, offline.",
+  "M07": "No lexicon or language model; closed set of five vowels.",
+  "M08": "One vowel label per trial.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Cue identity as label; mispronounced trials removed.",
+  "M13": "Acute epilepsy-monitoring implant; chronic stability untested."
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "intracranial-speech-electrode-scale",
+   "reuse": "components/M05/intracranial-speech-electrode-scale.json",
+   "inclusion_rule": "see audit inclusion_rule_decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human",
+   "metric": "signal scales recorded from one device; five-vowel accuracy (classes, chance)"
+  },
+  {
+   "slot": "M06",
+   "topic": "intracranial-spike-field-feature-fusion",
+   "inclusion_rule": "see audit inclusion_rule",
+   "metric": "combined versus single-scale accuracy on the same trials"
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-speech-channel-selection-validation",
+   "reuse": "components/M12/neural-speech-channel-selection-validation.json",
+   "inclusion_rule": "see audit inclusion_rule_decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human",
+   "metric": "selection kept off scored trials"
+  }
+ ],
+ "read": {
+  "prior": [
+   "doi-10.1038-ncomms1995",
+   "pmc-3096823-phoneme-intracortical",
+   "pmc-4853397-covertvowel",
+   "doi-10.5075-epfl-thesis-7740"
+  ],
+  "later": [
+   "pmc-6954053-t5t8",
+   "doi-10.1088-1741-2552-abbfef",
+   "doi-10.1038-s41586-023-06377-x"
+  ]
+ },
+ "topics_rebuilt": "The M05 and M06 populations are restricted to intracranial speech decoders; the M12 topic reuses the published channel-selection table."
+}
