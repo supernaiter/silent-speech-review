@@ -353,6 +353,486 @@
     "ledger"
    ],
    "snippet": "rspeech 2018 | task_family=sentence_recognition | vocabulary_regime=open_vocabulary | scope_limits=AV data only used to train inversion models; generated visual features used as-is (data selection deferred); assumes cleaner audio gives better generated features | Cohort.demograph"
+  },
+  {
+   "pid": "aaai-29926-vishallu",
+   "key": "t:visualhallucinationelevatesspeechrecognition",
+   "title": "Visual Hallucination Elevates Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y (babble 59.9->48.1; train 42.3->31.5); authors attribute to distortion of semantic structure | technical_limits=Prior pseudo-video approach (Hegde/Wav2Lip) produces low-information-density videos; DFVGM instead operates in discrete semantic space — residual dependency on pretrained AO/VO encoders and codebook quality | technical_limits=Inference without any video remains below GT-visual model (avg",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2024",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "AVSR trained with visual features generated from audio (prior)",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "visual features generated from audio"
+  },
+  {
+   "pid": "acl-2024emnlp858-audiovsr",
+   "key": "t:audiovsrenhancingvideospeechrecognitionwithaudiodata",
+   "title": "AudioVSR: Enhancing Video Speech Recognition with Audio Data",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "en alternate Sino-Tibetan 6 iters | TrainingRun.training_objective=autoregressive lip-reading CE loss; encoder frozen | TrainingRun.selection_data=authentic ± synthetic video per β; audio only for zero-shot | EvaluationProtocol.experimental_design=train on LRS3 (authentic or TFG-synthetic vide",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2024",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "lip reader trained on talking-face video generated from audio (prior)",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "lip video generated from speech"
+  },
+  {
+   "pid": "arxiv-2111.01740",
+   "key": "t:personalizedoneshotlipreadingforanalspatient",
+   "title": "Personalized One-Shot Lipreading for an ALS Patient",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "variant for one-shot generalization | technical_essence=synthetic examples 17-25x real per speaker | technical_essence=TTS-driven synthetic video (FastSpeech2/GlowTTS) | technical_essence=word classification top-k | extra.Configuration.configuration_scope=LRw",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2021-11",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "TTS speech drives a talking-face generator; synthetic lip video trains a word-level lip reader",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "lip video generated from text through TTS"
+  },
+  {
+   "pid": "arxiv-2208.09796",
+   "key": "t:towardsmoocsforlipreadingusingsynthetictalkingheadstotrainhumansinlipreadingatsc",
+   "title": "Towards MOOCs for Lipreading: Using Synthetic Talking Heads to Train Humans in Lipreading at Scale",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2208.09796 | title=Towards MOOCs for Lipreading: Using Synthetic Talking Heads to Train Humans in Lipreading at Scale | Study.research_objective=automated TTS+driving-video pipeline generates synthetic talking-head lipreading training v",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2022-08",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "synthetic talking heads train human lipreaders, no recognizer"
+  },
+  {
+   "pid": "arxiv-2303.17200",
+   "key": "t:synthvsrscalingupvisualspeechrecognitionwithsyntheticsupervision",
+   "title": "SynthVSR: Scaling Up Visual Speech Recognition With Synthetic Supervision",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l Speech Recognition With Synthetic Supervision | Study.research_objective=Speech-driven lip animation generates 3,652h synthetic video -> scales VSR: 30h-real 43.3 WER, LRS3 27.9, +pseudo-labels SOTA 16.9 (public data). | task_family=sentence_recognition | extra",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2023-03",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "speech-driven lip animation, 3,652 h synthetic video, perceptual loss from a frozen recognizer",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "lip video generated from speech"
+  },
+  {
+   "pid": "arxiv-2501.04204",
+   "key": "t:lipgenvisemeguidedlipvideogenerationforenhancingvisualspeechrecognition",
+   "title": "LipGen: Viseme-Guided Lip Video Generation for Enhancing Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Enhancing Visual Speech Recognition | Study.research_objective=LipGen: speech-driven diffusion generates viseme-guided synthetic lip video (LRW words -> phonemes via CMU dict -> animated frames on paired face databases); adds viseme-classification auxiliary",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2025-01",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "speech-driven, viseme-guided synthetic lip video for word lip reading",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "lip video generated from speech"
+  },
+  {
+   "pid": "arxiv-2506.11862",
+   "key": "t:confidencebasedselftrainingforemgtospeechleveragingsyntheticemgforrobustmodeling",
+   "title": "Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv:2506.11862v2 | title=Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling | authors=Xiaodan Chen, Xiaoxue Gao, Mathias Quoy, Alexandre Pitti, Nancy F. Chen | venue=arXiv pre",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2025-06",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "synthetic EMG from a pretrained speech-to-EMG generator trains an EMG-to-speech model",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "EMG generated from speech"
+  },
+  {
+   "pid": "arxiv-2606.16327",
+   "key": "t:artboostsyntheticarticulatorydataaugmentationforacoustictoarticulatoryinversion",
+   "title": "ArtBoost: Synthetic Articulatory Data Augmentation for Acoustic-to-Articulatory Inversion",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=ArtBoost: Synthetic Articulatory Data Augmentation for Acoustic-to-Articulatory Inversion | intended_use_cases=speech_restoration, assistive_text_entry | task_family",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2026-06",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "acoustic-to-articulatory inversion, not a speech decoder; [concurrent]"
+  },
+  {
+   "pid": "arxiv-2609.31961",
+   "key": "t:improvingaudiovisualspeechrecognitionthroughsyntheticvisualdataaugmentation",
+   "title": "Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2609.31961 | title=Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation | authors=Pol Buitrago, Pol Gálvez, Javier Hernando | task_family=sentence_recognition | production_labels=ordinar",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "concurrent",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2026-09",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "synthetic visual data augmentation for AVSR, first public 2026-09"
+  },
+  {
+   "pid": "cvf23-liu_synthvsr",
+   "key": "t:synthvsrscalingupvisualspeechrecognitionwithsyntheticsupervision",
+   "title": "SynthVSR: Scaling Up Visual Speech Recognition With Synthetic Supervision",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Pantic, Christian Fuegen | review_state=source_checked | Study.study_design=system_proposal | Study.research_objective=scale VSR with synthetic lip-motion supervision from a speech-driven lip animation model | Study.unit_of_analysis=WER on LRS3 test across 30h/438h/3",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2023-03",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of arxiv-2303.17200"
+  },
+  {
+   "pid": "isca-botelho20-speech2emg",
+   "key": "t:towardsilentparalinguisticsspeechtoemgretrievingarticulatorymuscleactivityfromsp",
+   "title": "Toward Silent Paralinguistics: Speech-to-EMG – Retrieving Articulatory Muscle Activity from Speech",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Toward Silent Paralinguistics: Speech-to-EMG – Retrieving Articulatory Muscle Activity from Speech | authors=Botelho, Schultz | venue=Interspeech 2020 | Study.resea",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2020",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "speech-to-EMG generator not used to train a decoder"
+  },
+  {
+   "pid": "isca-s18_rtmraug",
+   "key": "t:automaticvisualaugmentationforconcatenationbasedsynthesizedarticulatoryvideosfro",
+   "title": "Automatic Visual Augmentation for Concatenation Based Synthesized Articulatory Videos from Real-time MRI Data for Spoken Language Training",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-s18_rtmraug | title=Automatic Visual Augmentation for Concatenation Based Synthesized Articulatory Videos from Real-time MRI Data for Spoken Language Training | authors=S Chandana, Chiranjeevi Yarra, Ritu Aggarwal, San",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2018",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "synthesized articulatory videos for human pronunciation training"
+  },
+  {
+   "pid": "isca-scheck23_interspeech",
+   "key": "t:steganspeechtoelectromyographysignalconversionusinggenerativeadversarialnetworks",
+   "title": "STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks | system_name=STE-GAN: vocoder-styl",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2023-08",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "speech-to-EMG generator; proposes but does not run decoder training on its output (deciding prior)"
+  },
+  {
+   "pid": "isca-su18b_interspeech",
+   "key": "p:isca-su18b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rspeech 2018 | task_family=sentence_recognition | vocabulary_regime=open_vocabulary | scope_limits=AV data only used to train inversion models; generated visual features used as-is (data selection deferred); assumes cleaner audio gives better generated features | Cohort.demograph",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2018",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "visual features generated from audio by inversion train AVSR",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "visual features generated from audio"
+  },
+  {
+   "pid": "arxiv-2009.05784",
+   "key": "t:duallipasystemforjointlipreadingandgeneration",
+   "title": "DualLip: A System for Joint Lip Reading and Generation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2020-09",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "text-driven lip generation; pseudo pairs train the lip reader",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "lip video generated from text"
+  },
+  {
+   "pid": "arxiv-1911.06095",
+   "key": "t:towardsposeinvariantlipreading",
+   "title": "Towards Pose-invariant Lip-Reading",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2019-11",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "real lip-reading clips re-rendered in new poses train a lip reader",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "re-rendered real video"
+  },
+  {
+   "pid": "doi-10.1109-icassp40776.2020.9054384",
+   "key": "t:towardsposeinvariantlipreading",
+   "title": "Towards Pose-Invariant Lip-Reading",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2020",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of arxiv-1911.06095"
+  },
+  {
+   "pid": "isca-su18b-crossdomain",
+   "key": "t:semisupervisedcrossdomainvisualfeaturelearningforaudiovisualbroadcastspeechtrans",
+   "title": "Semi-supervised Cross-domain Visual Feature Learning for Audio-Visual Broadcast Speech Transcription",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2018",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of isca-su18b_interspeech"
+  },
+  {
+   "pid": "isca-liu20d_interspeech",
+   "key": "t:exploitingcrossdomainvisualfeaturegenerationfordisorderedspeechrecognition",
+   "title": "Exploiting Cross-Domain Visual Feature Generation for Disordered Speech Recognition",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2020",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "generated visual features train AVSR for disordered speech",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "visual features generated from audio"
+  },
+  {
+   "pid": "pmc-11204283-wearlip",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearable",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2024-06",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "wearable lip and chin motion sensors; sentence training data synthesized by concatenating recorded word waveforms",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "wearable sensor signals concatenated from recorded words"
+  },
+  {
+   "pid": "pmc-11204283-wearlipiface",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonweara",
+   "title": "A data-efficient and easy-to-use lip language interface based on weara",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2024-06",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of pmc-11204283-wearlip"
+  },
+  {
+   "pid": "pmc-11204283-liplang-wearable",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2024-06",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of pmc-11204283-wearlip"
+  },
+  {
+   "pid": "pmc-11204283-lip-mocap",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2024-06",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of pmc-11204283-wearlip"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.ado9576",
+   "key": "t:adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2024-06",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of pmc-11204283-wearlip"
+  },
+  {
+   "pid": "arxiv-2501.04359",
+   "key": "t:decodingeegspeechperceptionwithtransformersandvaebaseddataaugmentation",
+   "title": "Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2025-01",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "samples from a generative model of real EEG and EMG recordings: augmentation of real recordings"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "key": "t:scalinglawinneuraldatanoninvasivespeechdecodingwith175hoursofeegdata",
+   "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2024-07",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "EMG mixed into EEG as augmentation of real recordings"
+  },
+  {
+   "pid": "isca-sun22b_interspeech",
+   "key": "p:isca-sun22b_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2022",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "synthetic articulatory-acoustic pairs train acoustic-to-articulatory inversion, not a speech decoder"
+  },
+  {
+   "pid": "arxiv-2609.36687-myocodec",
+   "key": "t:myocodecastreamingneuralcodecforelectromyography",
+   "title": "MYOCODEC: A Streaming Neural Codec for Electromyography",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2026-09",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "proposes EMG generation as future work; [concurrent]"
+  },
+  {
+   "pid": "arxiv-2609-36687-myocodec",
+   "key": "t:myocodecastreamingneuralcodecforelectromyography",
+   "title": "MyoCodec: A Streaming Neural Codec for Electromyography",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2026-09",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of arxiv-2609.36687-myocodec"
+  },
+  {
+   "pid": "pmc-13119776-radspeech",
+   "key": "t:recoveringspeechfromvibrationsprinciplesandalgorithmsinradarandlasersensing",
+   "title": "Recovering Speech from Vibrations: Principles and Algorithms in Radar and Laser Sensing.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2026",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "review; names a radar recognizer trained on synthetic radar-audio pairs that senses loudspeaker vibration, not articulation"
+  },
+  {
+   "pid": "doi-10.3390-s26082553",
+   "key": "t:recoveringspeechfromvibrationsprinciplesandalgorithmsinradarandlasersensing",
+   "title": "Recovering Speech from Vibrations: Principles and Algorithms in Radar and Laser Sensing",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2026",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of pmc-13119776-radspeech"
+  },
+  {
+   "pid": "pmc-8316408-sparsenmf",
+   "key": "t:adeepjointsparsenonnegativematrixfactorizationframeworkforidentifying",
+   "title": "A Deep Joint Sparse Non-negative Matrix Factorization Framework for Identifying",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2021",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "articulatory primitives from synthesizer data, no speech decoder"
+  },
+  {
+   "pid": "isca-ibrahimov25-usconformer",
+   "key": "t:conformerbasedultrasoundtospeechconversion",
+   "title": "Conformer-based Ultrasound-to-Speech Conversion",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2025",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "ultrasound-to-speech conversion; synthesized output speech, not generated input"
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "exclude",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2021",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "review"
+  },
+  {
+   "pid": "pmc-7922488-biosigspeech",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "merged",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2021",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "version of doi-10.3390-s21041399"
+  },
+  {
+   "pid": "arxiv-2206.07327",
+   "key": "t:exploitingcrossdomainandcrosslingualultrasoundtongueimagingfeaturesforelderlyand",
+   "title": "Exploiting Cross-domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition",
+   "year": null,
+   "via": [
+    "evaluation finding"
+   ],
+   "added_by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
+   "decision_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "include",
+   "first_public_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "2022-06",
+   "reason_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "ultrasound tongue imaging features generated from audio by inversion, used in training and evaluation of an audio recognizer (same boundary as isca-liu20d_interspeech); missed by the keyword search",
+   "design_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "ultrasound tongue features generated from audio"
   }
  ],
  "usual_approach": {
@@ -425,6 +905,83 @@
    "quote": "The model achieves WERs of 17.6%, 0.9%, and 0.8% on VSR, ASR, and A VSR, respectively",
    "timing": "later",
    "by": "synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision"
+  },
+  {
+   "pid": "arxiv-2303.17200",
+   "role": "prior",
+   "loc": "Sec. 4.5; Table 2",
+   "quote": "Our BASE model achieves WER 36.7% when using 438",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2009.05784",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "unlabeled text using a lip generation model, and use the pseudo",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "isca-scheck23_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "STE could also be explored to generate new, artificial EMG",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2506.11862",
+   "role": "prior",
+   "loc": "Sec. IV-B; Table III",
+   "quote": "(from 23.85% to 18.03%), phoneme confusion reduced from",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "pmc-11204283-wearlip",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "artificially synthesize natural fluent lip speech data from independent words into continuous and fluent sentences by concatenating waveforms",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "pmc-11204283-wearlip",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we achieve an average accuracy of 92.0% across individuals ( n = 7) for actual continuous and fluent lip speech recognition for 93 English sentences",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2206.07327",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Experiments suggest incorporating the generated AFs",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2206.07327",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "used in both AASR system training and evaluation stages.",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "doi-10.1145-3594738.3611365",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "We trained a user-dependent model for each participant.",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2610.15671",
+   "role": "target",
+   "loc": "Sec. 5.1; Table 1",
+   "quote": "against the published 26.3%, and pretraining on 104 h of synthetic profiles lowers this to 23.6%",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2610.15671",
+   "role": "target",
+   "loc": "Sec. 5.2; Table 3",
+   "quote": "helps; both hurt, noise by 1.7 points against no pretraining at all and",
+   "by": "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition"
   }
  ],
  "known_item_recall": {
@@ -470,6 +1027,7 @@
  },
  "used_by": [
   "confidence-based-self-training-for-emg-to-speech-leveraging-synthetic-emg-for-robust-modeling",
+  "synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition",
   "synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision"
  ],
  "inclusion_rule_synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision": "Published rule applied to the VSR/AVSR population and dated against 2023-03: recognisers (VSR or AVSR) trained on visual input generated by a model, namely lip or face video driven by speech or text, visual features inverted from audio, or real clips re-rendered in new poses, alone or with recorded video. Boundary: human perception or human lipreading-training studies with synthetic talking heads are excluded; generated frames used only inside a training loss, and related-work mentions, are excluded; versions merged.",
@@ -587,5 +1145,179 @@
    "arxiv-2111.01740",
    "doi-10.1109-icassp40776.2020.9054384"
   ]
+ },
+ "inclusion_rule_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "Decoders of speech or text from a non-acoustic speech signal (EMG, ultrasound, articulography, MRI, lip or face video, wearable motion or acoustic and radio sensing of articulation) trained on input signals generated by a model or assembled from other recordings (from text, speech audio or re-rendered recordings), alone or mixed with real recordings. Boundary: signal-level augmentation of real recordings (noise, warping, channel dropout, mixing, samples from a generative model of the same recordings) is excluded; generators not used to train a decoder, human-training studies and reviews are excluded; versions once. prior = first public before 2026-04; [concurrent] 2026-04 to 2027-04 (target first public 2026-10-11, arXiv:2610.15671v1); [later] after 2027-04; a year without a month in 2026 is date unresolved.",
+ "screen_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": {
+  "window": "prior = first public before 2026-04; [concurrent] 2026-04 to 2027-04 (target first public 2026-10-11, arXiv:2610.15671v1); [later] after 2027-04; a year without a month in 2026 is date unresolved",
+  "folder_decisions": {
+   "include": 12,
+   "exclude": 13,
+   "concurrent": 1,
+   "merged": 10
+  },
+  "included_prior_unique": 12,
+  "included_prior": [
+   "aaai-29926-vishallu",
+   "acl-2024emnlp858-audiovsr",
+   "arxiv-2111.01740",
+   "arxiv-2303.17200",
+   "arxiv-2501.04204",
+   "arxiv-2506.11862",
+   "isca-su18b_interspeech",
+   "arxiv-2009.05784",
+   "arxiv-1911.06095",
+   "isca-liu20d_interspeech",
+   "pmc-11204283-wearlip",
+   "arxiv-2206.07327"
+  ],
+  "unclassified": 0,
+  "keyword_search_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": "synthetic, synthesized, generated or simulated data, samples, signals or pairs within one sentence of silent speech, articulatory, EMG, ultrasound, ultrasonic, radar, mmWave, Wi-Fi, acoustic sensing, lip or echo (main text of every paper in the collection): 21 unique matches, each decided above or excluded as outside the setting (neuroscience, fMRI and EEG artifact studies)"
+ },
+ "prior_time_tally_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": {
+  "window": "prior = first public before 2026-04; [concurrent] 2026-04 to 2027-04 (target first public 2026-10-11, arXiv:2610.15671v1); [later] after 2027-04; a year without a month in 2026 is date unresolved",
+  "population_prior_unique": 12,
+  "design_counts": [
+   {
+    "design": "video or visual features",
+    "n": 9,
+    "of": 12,
+    "pids": [
+     "aaai-29926-vishallu",
+     "acl-2024emnlp858-audiovsr",
+     "arxiv-2111.01740",
+     "arxiv-2303.17200",
+     "arxiv-2501.04204",
+     "isca-su18b_interspeech",
+     "arxiv-2009.05784",
+     "arxiv-1911.06095",
+     "isca-liu20d_interspeech"
+    ],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "surface EMG",
+    "n": 1,
+    "of": 12,
+    "pids": [
+     "arxiv-2506.11862"
+    ],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "wearable lip and chin motion sensors",
+    "n": 1,
+    "of": 12,
+    "pids": [
+     "pmc-11204283-wearlip"
+    ],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "ultrasound tongue imaging features (active acoustic imaging)",
+    "n": 1,
+    "of": 12,
+    "pids": [
+     "arxiv-2206.07327"
+    ],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "raw active acoustic or radio sensing signal",
+    "n": 0,
+    "of": 12,
+    "pids": [],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "generated from speech audio",
+    "n": 8,
+    "of": 12,
+    "pids": [
+     "aaai-29926-vishallu",
+     "acl-2024emnlp858-audiovsr",
+     "arxiv-2303.17200",
+     "arxiv-2501.04204",
+     "arxiv-2506.11862",
+     "isca-su18b_interspeech",
+     "isca-liu20d_interspeech",
+     "arxiv-2206.07327"
+    ],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "generated from text (directly or through TTS)",
+    "n": 2,
+    "of": 12,
+    "pids": [
+     "arxiv-2009.05784",
+     "arxiv-2111.01740"
+    ],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "re-rendered or concatenated real recordings",
+    "n": 2,
+    "of": 12,
+    "pids": [
+     "arxiv-1911.06095",
+     "pmc-11204283-wearlip"
+    ],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "learned generator conditioned on speech or text, trained with a frozen-recognizer perceptual loss",
+    "n": 1,
+    "of": 12,
+    "pids": [
+     "arxiv-2303.17200"
+    ],
+    "tier": "pattern match, unique studies; read"
+   }
+  ]
+ },
+ "usual_approach_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": {
+  "design": "input generated from speech audio",
+  "n": 8,
+  "tier": "pattern match",
+  "population_unique": 12,
+  "note": "At the target date, 12 prior decoders train on generated or assembled input: 9 on video or visual features, 1 on surface EMG, 1 on wearable lip and chin motion, 1 on ultrasound tongue imaging features generated from audio as auxiliary input to an audio recognizer (Hu et al. 2022); 8 generators are driven by speech audio, 2 by text, 2 re-render or concatenate real recordings; none generates a raw active acoustic or radio sensing signal from text to pretrain a silent-speech recognizer."
+ },
+ "same_group_priors_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": {
+  "checked": [
+   "doi-10.1145-3594738.3611365",
+   "arxiv-2608.00803"
+  ],
+  "note": "HPSpeech (2023) and SoniSpeech (2026) train on recorded echo profiles only; EchoSpeech (CHI 2023), cited by the target, is a closed command-set system and is not in the collection."
+ },
+ "known_item_recall_triage_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": {
+  "seeds_in_wiki": 7,
+  "found": 6,
+  "recall": 0.86,
+  "missed": [
+   "arxiv-2206.07327"
+  ],
+  "note": "Hu et al. 2022 added after evaluation; the keyword search used nouns (data, samples, signals, pairs) and missed generated features"
+ },
+ "state_of_the_art_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": {
+  "pid": "arxiv-2303.17200",
+  "year": 2023,
+  "timing": "prior",
+  "metric": "LRS3 VSR WER, 438 h real plus 3,652 h synthetic video (36.7% real only); largest matched gain from generated input on a public benchmark",
+  "value": 27.9,
+  "unit": "% WER"
+ },
+ "known_item_recall_synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition": {
+  "seeds": [
+   "arxiv-2009.05784",
+   "arxiv-2303.17200",
+   "arxiv-2501.04204",
+   "arxiv-2506.11862",
+   "isca-scheck23_interspeech",
+   "pmc-11204283-wearlip"
+  ],
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "note": "target-cited generators and decoders in the collection plus the closest wearable prior; topic pattern and keyword search together"
  }
 }
