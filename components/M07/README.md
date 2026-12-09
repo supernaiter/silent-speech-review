@@ -2,6 +2,44 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## articulatory-signal-recognizer-vocabulary-and-language-model
+
+- Table: [`articulatory-signal-recognizer-vocabulary-and-language-model.csv`](articulatory-signal-recognizer-vocabulary-and-language-model.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Recognizers that output phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (ultrasound tongue imaging with or without lip video, surface EMG, EMA, permanent-magnet sensing, EPG with a laryngograph, EEG, ECoG and intracortical recordings, as in the articulatory-signal recognizer population of the published Hueber et al. 2010 review) and report a recognition score; classified by scoring unit (phones, isolated words, sentences scored by words), decoding vocabulary size and the use-time language constraint named in the main text. Boundary: recognizers that take an acoustic signal at test (audio-visual recognition with audio, non-audible-murmur and other tissue-conducted microphones, ultrasonic Doppler added to audio, acoustic recognizers aided by articulatory training data; murmur dictation reached 93.9% word accuracy at 20k words, Heracleous and Hagita 2010 citing Heracleous et al. 2004), lip-video-only recognizers (visual-only large-vocabulary recognition of voiced video, 10,400 words, Potamianos et al. 2001, is outside), speech synthesis or synthesizer control without a recognizer, acquisition, phonetic and perception studies, neuroscience studies and reviews are excluded; versions and multiple reports of the same experiment merged; candidates merged from the topic tables on articulatory-signal and ultrasound recognizers, silent-speech language models and the Silent Speech Challenge, plus a whole-collection title and slot-text search for papers up to 2012 or undated and a modality search (EEG, ECoG, intracortical, MEG) over titles up to 2012; every work the target cites is decided, its 2009 thesis as a study with no source text; dated against the target first public 2011-08 (prior before 2011-02; [concurrent] 2011-02 to 2012-02; [later] after 2012-02).
+- Used in: [Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface Employing a Language Model](../../reviews/recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface |  |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface |  |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface |  |  |
+| Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition |  |  |
+| Impact of Different Speaking Modes on EMG-based Speech Recognition |  |  |
+| A Spectral Mapping Method for EMG-based Recognition of Silent Speech |  |  |
+| Automatic Speech Recognition Experiments with Articulatory Data |  |  |
+| Brain wave recognition of words |  |  |
+| Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture |  |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips |  |  |
+| Continuous Speech Recognition Using Articulatory Data |  |  |
+| Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
+| Disordered Speech Recognition Using Acoustic and sEMG Signals |  |  |
+| Evaluation of a Silent Speech Interface Based on Magnetic Sensing |  |  |
+| Hidden Markov Model Classification of Myoelectric Signals in Speech |  |  |
+| Modeling Coarticulation in EMG-based Continuous Speech Recognition |  |  |
+| Session-Independent EMG-Based Speech Recognition |  |  |
+| Session Independent Non-Audible Speech Recognition Using Surface Electromyography |  |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face |  |  |
+| Speech Recognition Using EMG; Mime Speech Recognition |  |  |
+| Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography |  |  |
+| Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongu |  |  |
+| Towards Continuous Speech Recognition Using Surface Electromyography |  |  |
+| Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography |  |  |
+| Wavelet-based Front-End for Electromyographic Speech Recognition |  |  |
+| Multi resolution discriminative models for subvocalic speech recognition |  |  |
+| Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition |  |  |
+| Reconstitution de la parole par imagerie ultrasonore et video de l appareil vocal (doctoral thesis, Hueber) |  |  |
+| Decoding spoken words using local field potentials recorded from the cortical surface |  |  |
+
 ## avsr-rover-system-combination
 
 - Table: [`avsr-rover-system-combination.csv`](avsr-rover-system-combination.csv) (119 slot-filled, 5 pattern match, 2 read in full)

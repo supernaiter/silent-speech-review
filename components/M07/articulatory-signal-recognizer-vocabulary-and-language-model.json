@@ -1,0 +1,3745 @@
+{
+ "topic": "articulatory-signal-recognizer-vocabulary-and-language-model",
+ "slot": "M07",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "scope": "whole collection",
+ "pattern": "union of five topic tables on non-acoustic and ultrasound recognizers and silent-speech language models, plus index search (EMG, ultrasound, articulography, palatography, magnetic sensing, silent, subvocal, non-audible near recognition terms) for papers dated up to 2012 or undated",
+ "fulltext_pattern": "main text (reference list removed): (bigram|trigram|n-gram|language model); \"N-word vocabulary\"; \"vocabulary of N\"",
+ "inclusion_rule": "Recognizers that output phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (ultrasound tongue imaging with or without lip video, surface EMG, EMA, permanent-magnet sensing, EPG with a laryngograph, EEG, ECoG and intracortical recordings, as in the articulatory-signal recognizer population of the published Hueber et al. 2010 review) and report a recognition score; classified by scoring unit (phones, isolated words, sentences scored by words), decoding vocabulary size and the use-time language constraint named in the main text. Boundary: recognizers that take an acoustic signal at test (audio-visual recognition with audio, non-audible-murmur and other tissue-conducted microphones, ultrasonic Doppler added to audio, acoustic recognizers aided by articulatory training data; murmur dictation reached 93.9% word accuracy at 20k words, Heracleous and Hagita 2010 citing Heracleous et al. 2004), lip-video-only recognizers (visual-only large-vocabulary recognition of voiced video, 10,400 words, Potamianos et al. 2001, is outside), speech synthesis or synthesizer control without a recognizer, acquisition, phonetic and perception studies, neuroscience studies and reviews are excluded; versions and multiple reports of the same experiment merged; candidates merged from the topic tables on articulatory-signal and ultrasound recognizers, silent-speech language models and the Silent Speech Challenge, plus a whole-collection title and slot-text search for papers up to 2012 or undated and a modality search (EEG, ECoG, intracortical, MEG) over titles up to 2012; every work the target cites is decided, its 2009 thesis as a study with no source text; dated against the target first public 2011-08 (prior before 2011-02; [concurrent] 2011-02 to 2012-02; [later] after 2012-02).",
+ "counts": {
+  "slot_filled_unique": 119,
+  "string_match_unique": 287,
+  "prior_unique": 29,
+  "concurrent_unique": 7,
+  "prior_excluded": 26,
+  "concurrent_excluded": 5,
+  "later": 219,
+  "unclassified": 0
+ },
+ "usual_approach": {
+  "design": "sentence recognition with an n-gram language model over a decoding vocabulary restricted to the 101-108 words of the test set (all surface EMG); ultrasound recognizers scored phones under a word network or word loop with no language model",
+  "n": 9,
+  "tier": "pattern match",
+  "population_unique": 29,
+  "pids": [
+   "isca-janke10",
+   "isca-wand09_interspeech",
+   "doi-10.5220-0002814100220031",
+   "doi-10.1109-icassp.2007.366934",
+   "doi-10.1016-j.specom.2009.12.002",
+   "doi-10.5220-0003169702950300",
+   "isca-jou06_interspeech",
+   "doi-10.5220-0001549601550162",
+   "isca-wand07_emgwav"
+  ],
+  "note": "29 prior unique recognizers: 10 score words in sentences; 9 of them are surface EMG sentence recognizers decoding the 101-108 words of their test sets (one also a 2,102-word run, Wand and Schultz 2011 Sec. 5.4, with the audible-test systems of Sec. 5.1: 'best speaker-dependent and speaker-independent systems with 280 training sentences', 11.28% and 21.94% WER at 108 words against 33% and 50.48% at 2,102), 8 of the 9 naming an n-gram or language model; the 10th is the group's 2009 thesis (no source text; ultrasound and lip video, vocalized, word loop over the 2,271-word ARCTIC lexicon, 56.9% word accuracy, as cited by the concurrent ICPhS 2011 paper). 6 further ultrasound studies by the target group (5 phone-scored under a word network or loop with no language model, largest word dictionary 2,569 items; 1 isolated-word DTW); 8 EMG word or vowel classifiers; 1 magnetic-sensing word classifier; 1 EEG and 1 micro-ECoG word classifier over small closed sets; 2 phone recognizers from EMA/EPG. Largest prior decoding vocabulary: a 2,569-word loop (vocalized ultrasound, phone scored); largest scored from silent articulation: 108 words."
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-1903.00888",
+  "year": 2019,
+  "metric": "WER on the archived target data (Silent Speech Challenge, 100 WSJ0 sentences, one speaker), Kaldi DNN-HMM, WSJ 5k bigram, denoising convolutional autoencoder features",
+  "value": 6.17,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "sota_candidates": [
+  {
+   "metric": "SSC WER, DNN-HMM, DCAE features",
+   "value": 6.17,
+   "unit": "%",
+   "pid": "arxiv-1903.00888",
+   "year": 2019,
+   "tier": "read"
+  },
+  {
+   "metric": "SSC WER, DNN-HMM, DCT features",
+   "value": 6.45,
+   "unit": "%",
+   "pid": "doi-10.1016-j.specom.2018.02.002",
+   "year": 2018,
+   "tier": "read"
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "role": "prior",
+   "loc": "Sec. 5.3",
+   "quote": "the best system with 280 training sentences yielding 19.04% WER"
+  },
+  {
+   "pid": "doi-10.5220-0003169702950300",
+   "role": "prior",
+   "loc": "Sec. 5.4",
+   "quote": "we extended our recognition vocabulary to 2102 words"
+  },
+  {
+   "pid": "isca-janke10_interspeech",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Vowel-Mapping 54.52%"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.11.004",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "This is why the use of a universal language model, which a priori would not be efficient on that corpus, is not envisioned in this paper."
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.11.004",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "the word dictionary contains 2569 items"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2018.02.002",
+   "role": "sota",
+   "loc": "Sec. 1.2; Table 2",
+   "quote": "a single speaker WER of 17.4% (84.2% correct word rate) on an independent test corpus"
+  },
+  {
+   "pid": "arxiv-1903.00888",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "A Word Error Rate of 6.17% is obtained with DCAE"
+  },
+  {
+   "pid": "isca-heracleous10-nam",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "A word accuracy of 93.9% was achieved for a 20k Japanese vo- cabulary dictation task",
+   "note": "boundary case (acoustic signal at test)"
+  },
+  {
+   "pid": "isca-jou06_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "108-word decoding vocabulary"
+  },
+  {
+   "pid": "isca-kimura20-sschallenge",
+   "role": "sota",
+   "loc": "Sec. 4",
+   "quote": "we used a larger, less task speciﬁc 65,000 words language model"
+  }
+ ],
+ "recall_sample_note": "Vocabulary statements in the main text of the prior recognizers: 101-108 test words in the 9 EMG sentence recognizers, 2,102 words in one audible-test run (Wand and Schultz 2011), 2,569-word dictionary and 12,125-item hybrid network with phone scoring (Hueber et al. 2010, vocalized), 2,390-item dictionary (Hueber et al. 2007, with the ICPhS 2007 report merged), 1,817-word loop (Uraga and Hain 2006, vocalized EMA/EPG), 65 or fewer words in the isolated-word classifiers, 10 words in the micro-ECoG classifier. Boundary cases outside the setting: murmur-microphone dictation with a 20k vocabulary (acoustic signal), visual-only recognition of voiced video with a 10,400-word vocabulary.",
+ "known_item_recall": {
+  "seeds": [
+   "isca-jou06_interspeech",
+   "doi-10.5220-0003169702950300",
+   "isca-janke10_interspeech",
+   "isca-hueber09_cdms",
+   "isca-florescu10_interspeech",
+   "doi-10.1016-j.specom.2009.11.004",
+   "isca-wand09_interspeech"
+  ],
+  "found": 7,
+  "recall": 1.0
+ },
+ "candidates": [
+  {
+   "key": "s:doi-10.1038-s41467-025-68228-9",
+   "pid": "doi-10.1038-s41467-025-68228-9",
+   "pids": [
+    "doi-10.1038-s41467-025-68228-9"
+   ],
+   "title": null,
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "s:doi-10.1109-ojemb.2024.3374966",
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "pids": [
+    "doi-10.1109-ojemb.2024.3374966"
+   ],
+   "title": null,
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "s:doi-10.1109-tnsre.2023.3266299",
+   "pid": "doi-10.1109-tnsre.2023.3266299",
+   "pids": [
+    "doi-10.1109-tnsre.2023.3266299"
+   ],
+   "title": null,
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "s:doi-10.1587-transinf.2021edp7090",
+   "pid": "doi-10.1587-transinf.2021edp7090",
+   "pids": [
+    "doi-10.1587-transinf.2021edp7090"
+   ],
+   "title": null,
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "s:doi-10.18653-v1-2025.acl-short.56",
+   "pid": "doi-10.18653-v1-2025.acl-short.56",
+   "pids": [
+    "doi-10.18653-v1-2025.acl-short.56"
+   ],
+   "title": null,
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "s:doi-10.5220-0004252400890096",
+   "pid": "doi-10.5220-0004252400890096",
+   "pids": [
+    "doi-10.5220-0004252400890096"
+   ],
+   "title": null,
+   "first_public": "2013",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentvsvocalizedarticulationforaportableultrasoun",
+   "pid": "isca-florescu10",
+   "pids": [
+    "isca-florescu10",
+    "isca-florescu10-silentvocal",
+    "isca-florescu10_interspeech"
+   ],
+   "title": "Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "DTW, 50 words, silent and vocalized",
+   "unit": "isolated words",
+   "signal": "ultrasound + lip video"
+  },
+  {
+   "key": "t:phonerecognitionfromultrasoundandopticalvideoseque",
+   "pid": "isca-hueber08b-usphone",
+   "pids": [
+    "isca-hueber08b-usphone",
+    "isca-hueber08b_interspeech",
+    "isca-hueber08b_phonerec"
+   ],
+   "title": "Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "phone recognition",
+   "unit": "phones",
+   "signal": "ultrasound + lip video"
+  },
+  {
+   "key": "t:visuophoneticdecodingusingmultistreamandcontextdep",
+   "pid": "isca-hueber09-visuophon",
+   "pids": [
+    "isca-hueber09-visuophon",
+    "isca-hueber09_cdms",
+    "isca-hueber09_interspeech",
+    "isca-hueber09_mshmm"
+   ],
+   "title": "Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "triphones, multi-stream",
+   "unit": "phones",
+   "signal": "ultrasound + lip video"
+  },
+  {
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspee",
+   "pid": "isca-janke10",
+   "pids": [
+    "isca-janke10",
+    "isca-janke10-emgfeedback",
+    "isca-janke10_interspeech"
+   ],
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "silent EMG, 108-word vocabulary",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "s:isca-li21",
+   "pid": "isca-li21_interspeech",
+   "pids": [
+    "isca-li21_interspeech"
+   ],
+   "title": null,
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentversusmodalmultispeakerspeechrecognitionfrom",
+   "pid": "arxiv-2103.00333",
+   "pids": [
+    "arxiv-2103.00333",
+    "doi-10.21437-interspeech.2021-23",
+    "isca-ribeiro21-silentus",
+    "isca-ribeiro21_interspeech"
+   ],
+   "title": "Silent versus modal multi-speaker speech recognition from ultrasound and video",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "s:isca-taguchi18",
+   "pid": "isca-taguchi18_interspeech",
+   "pids": [
+    "isca-taguchi18_interspeech"
+   ],
+   "title": null,
+   "first_public": "2018",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "s:isca-toth09",
+   "pid": "isca-toth09_interspeech",
+   "pids": [
+    "isca-toth09_interspeech"
+   ],
+   "title": "Synthesizing Speech from Electromyography using Voice Transformation Techniques",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "EMG-to-speech synthesis without a recognizer"
+  },
+  {
+   "key": "s:isca-wand09",
+   "pid": "isca-wand09_interspeech",
+   "pids": [
+    "isca-wand09_interspeech"
+   ],
+   "title": "Impact of Different Speaking Modes on EMG-based Speech Recognition",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "audible and silent EMG, 108-word vocabulary",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasiveb",
+   "pid": "arxiv-2608.18114",
+   "pids": [
+    "arxiv-2608.18114"
+   ],
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:acontinuoussilentspeechrecognitionsystemforaltereg",
+   "pid": "oa-W2992647453",
+   "pids": [
+    "oa-W2992647453"
+   ],
+   "title": "A Continuous Silent Speech Recognition System for AlterEgo, a Silent Speech Interface",
+   "first_public": "2019",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:acquisitionandanalysisoffacialelectromyographicsig",
+   "pid": "pmc-11314905-facialgemg",
+   "pids": [
+    "pmc-11314905-facialgemg"
+   ],
+   "title": "Acquisition and Analysis of Facial Electromyographic Signals for Emotion Recognition",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:acquisitionandsynchronizationofmultimodalarticulat",
+   "pid": "doi-10.21437-interspeech.2007-25",
+   "pids": [
+    "doi-10.21437-interspeech.2007-25",
+    "isca-aron07_interspeech"
+   ],
+   "title": "Acquisition and synchronization of multimodal articulatory data",
+   "first_public": "2007",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "acquisition study"
+  },
+  {
+   "key": "t:acquisitionofultrasoundvideoandacousticspeechdataf",
+   "pid": "conf-issp2008-hueber-acquisition",
+   "pids": [
+    "conf-issp2008-hueber-acquisition"
+   ],
+   "title": "Acquisition of Ultrasound, Video and Acoustic Speech Data for a Silent-Speech Interface Application",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "acquisition study"
+  },
+  {
+   "key": "t:acrossmodalapproachtosilentspeechwithllmenhancedre",
+   "pid": "arxiv-2403.05583",
+   "pids": [
+    "arxiv-2403.05583"
+   ],
+   "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:acrossspeakerarticulatorynormalizationforspeakerin",
+   "pid": "isca-wang14g_interspeech",
+   "pids": [
+    "isca-wang14g_interspeech"
+   ],
+   "title": "Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition",
+   "first_public": "2014",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:activationandfunctionalconnectivityoftheleftinferi",
+   "pid": "pmc-5350153-vspitg",
+   "pids": [
+    "pmc-5350153-vspitg"
+   ],
+   "title": "Activation and Functional Connectivity of the Left Inferior Temporal Gyrus during Visual Speech Priming in Healthy Listeners and Listeners with Schizophrenia",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:adaptationoftongueultrasoundbasedsilentspeechinter",
+   "pid": "isca-toth23-usadapt",
+   "pids": [
+    "isca-toth23-usadapt",
+    "isca-toth23_interspeech"
+   ],
+   "title": "Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:adaptivephonewiseweightedlossforsilentspeechrestor",
+   "pid": "doi-10.21437-odyssey.2026-19",
+   "pids": [
+    "doi-10.21437-odyssey.2026-19",
+    "isca-blanco26-phonewise"
+   ],
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:adatasetwithbilingualtvcommandsforsilentspeechinte",
+   "pid": "sdata-2026-07745-eegtv",
+   "pids": [
+    "sdata-2026-07745-eegtv"
+   ],
+   "title": "A Dataset with Bilingual TV Commands for Silent Speech Interfaces Using Electroencephalographic Signals",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:affectdecodinginphonatedandsilentspeechproductionf",
+   "pid": "arxiv-2603.11715",
+   "pids": [
+    "arxiv-2603.11715"
+   ],
+   "title": "Affect Decoding in Phonated and Silent Speech Production from Surface EMG",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:aiforsilentspeechrecognitionlipreadingai",
+   "pid": "ijfmr-62938-lip-reading-ai",
+   "pids": [
+    "ijfmr-62938-lip-reading-ai"
+   ],
+   "title": "AI for Silent Speech Recognition ( Lip Reading AI )",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:allweathernaturalsilentspeechrecognitionviamachine",
+   "pid": "doi-10.1038-s41528-021-00119-7",
+   "pids": [
+    "doi-10.1038-s41528-021-00119-7"
+   ],
+   "title": "All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehand",
+   "pid": "pmc-12635066-eeg-handwrite",
+   "pids": [
+    "pmc-12635066-eeg-handwrite",
+    "pmc-12635066-eeghandw"
+   ],
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:analysisofphoneticsimilarityinasilentspeechinterfa",
+   "pid": "isca-gonzalez14-pma",
+   "pids": [
+    "isca-gonzalez14-pma",
+    "isca-gonzalez14_interspeech"
+   ],
+   "title": "Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography",
+   "first_public": "2014",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:anautomaticspeechrecognitionsystemusingneuralnetwo",
+   "pid": "isca-frankel00_icslp",
+   "pids": [
+    "isca-frankel00_icslp"
+   ],
+   "title": "An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces",
+   "first_public": "2000",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "recognizer takes the acoustic signal at test (recovered articulatory traces)"
+  },
+  {
+   "key": "t:animprovedmodelforvoicingsilentspeech",
+   "pid": "arxiv-2106.01933",
+   "pids": [
+    "arxiv-2106.01933",
+    "doi-10.18653-v1-2021.acl-short.23"
+   ],
+   "title": "An Improved Model for Voicing Silent Speech",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:anovelsilentspeechrecognitionapproachbasedonparall",
+   "pid": "doi-10.3389-fnbot.2022.971446",
+   "pids": [
+    "doi-10.3389-fnbot.2022.971446"
+   ],
+   "title": "A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:apreliminaryultrasoundstudyofnasalandlateralcorona",
+   "pid": "isca-tabain16_uscoronal",
+   "pids": [
+    "isca-tabain16_uscoronal"
+   ],
+   "title": "A preliminary ultrasound study of nasal and lateral coronals in Arrernte",
+   "first_public": "2016",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:arepresentationofabstractlinguisticcategoriesinthe",
+   "pid": "pmc-12956258-absling",
+   "pids": [
+    "pmc-12956258-absling"
+   ],
+   "title": "A representation of abstract linguistic categories in the visual system underlies successful lipreading",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:articulatoryfeaturepredictionfromsurfaceemgdurings",
+   "pid": "arxiv-2505.13814",
+   "pids": [
+    "arxiv-2505.13814",
+    "isca-lee25d_interspeech"
+   ],
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:artificialintelligenceforbraintospeechdecodinginpa",
+   "pid": "pmc-13383455-b2s",
+   "pids": [
+    "pmc-13383455-b2s"
+   ],
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithhetero",
+   "pid": "arxiv-2506.13835",
+   "pids": [
+    "arxiv-2506.13835"
+   ],
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:asilentspeechinterfacewithmachinelearningrecogniti",
+   "pid": "doi-10.1016-j.snr.2025.100407",
+   "pids": [
+    "doi-10.1016-j.snr.2025.100407"
+   ],
+   "title": "A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:aspectralmappingmethodforemgbasedrecognitionofsile",
+   "pid": "doi-10.5220-0002814100220031",
+   "pids": [
+    "doi-10.5220-0002814100220031"
+   ],
+   "title": "A Spectral Mapping Method for EMG-based Recognition of Silent Speech",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "silent EMG spectral mapping, 108-word vocabulary",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:atissueconductiveacousticsensorappliedinspeechreco",
+   "pid": "t:atissueconductiveacousticsensorappliedinspeechrecognitionforprivacynakajimaetal2005",
+   "pids": [
+    "t:atissueconductiveacousticsensorappliedinspeechrecognitionforprivacynakajimaetal2005"
+   ],
+   "title": "A Tissue-conductive Acoustic Sensor Applied in Speech Recognition for Privacy (Nakajima et al., 2005)",
+   "first_public": "2005",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "tissue-conducted microphone (acoustic signal)"
+  },
+  {
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedec",
+   "pid": "arxiv-2608.26213",
+   "pids": [
+    "arxiv-2608.26213"
+   ],
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:audiovisualvideotospeechsynthesiswithsynthesizedin",
+   "pid": "arxiv-2307.16584-av2acascade",
+   "pids": [
+    "arxiv-2307.16584-av2acascade"
+   ],
+   "title": "Audio-visual video-to-speech synthesis with synthesized input audio",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:auserfriendlyheadsetforradarbasedsilentspeechrecog",
+   "pid": "isca-aminidigehsara22-radarheadset",
+   "pids": [
+    "isca-aminidigehsara22-radarheadset",
+    "isca-aminidigehsara22_interspeech"
+   ],
+   "title": "A user-friendly headset for radar-based silent speech recognition",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:automatedclassificationofphoneticsegmentsinchildsp",
+   "pid": "arxiv-2402.17482",
+   "pids": [
+    "arxiv-2402.17482"
+   ],
+   "title": "Automated Classification of Phonetic Segments in Child Speech Using Raw Ultrasound Imaging",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:automaticspeechrecognitionexperimentswitharticulat",
+   "pid": "isca-uraga06_interspeech",
+   "pids": [
+    "isca-uraga06_interspeech"
+   ],
+   "title": "Automatic Speech Recognition Experiments with Articulatory Data",
+   "first_public": "2006",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "phone bigram or 1,817-word loop",
+   "unit": "phones and words",
+   "signal": "EMA/EPG/EGG"
+  },
+  {
+   "key": "t:automaticspeechrecognitionfromneuralsignalsafocuse",
+   "pid": "pmc-5037201-herffrev",
+   "pids": [
+    "pmc-5037201-herffrev"
+   ],
+   "title": "Automatic Speech Recognition from Neural Signals: A Focused Review",
+   "first_public": "2016",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:avisualspeechrecognitionsystemforanultrasoundbased",
+   "pid": "conf-icphs2011-cai-visual-speech-recognition",
+   "pids": [
+    "conf-icphs2011-cai-visual-speech-recognition"
+   ],
+   "title": "A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface",
+   "first_public": "2011-08",
+   "timing": "concurrent",
+   "decision": "concurrent",
+   "decision_reason": "same group; vocalized ARCTIC corpus, jackknife, Julius",
+   "unit": "sentences",
+   "signal": "ultrasound + lip video"
+  },
+  {
+   "key": "t:biointegratedsystemsforsilentspeechrecognitionfrom",
+   "pid": "doi-10.20517-ss.2026.38",
+   "pids": [
+    "doi-10.20517-ss.2026.38"
+   ],
+   "title": "Bio-integrated systems for silent speech recognition: from advanced bioplatforms to medical applications",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:biokitrealtimedecoderforbiosignalprocessing",
+   "pid": "isca-telaar14_interspeech",
+   "pids": [
+    "isca-telaar14_interspeech"
+   ],
+   "title": "BioKIT - real-time decoder for biosignal processing",
+   "first_public": "2014",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:biosignalbasedspokencommunicationasurvey",
+   "pid": "doi-10.1109-taslp.2017.2752365",
+   "pids": [
+    "doi-10.1109-taslp.2017.2752365"
+   ],
+   "title": "Biosignal-based Spoken Communication: A Survey",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognit",
+   "pid": "doi-10.3390-s21041399",
+   "pids": [
+    "doi-10.3390-s21041399",
+    "pmc-7922488-biosigspeech"
+   ],
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:braincomputerinterfaceapplicationstospeechdecoding",
+   "pid": "doi-10.1007-s13311-022-01190-2",
+   "pids": [
+    "doi-10.1007-s13311-022-01190-2"
+   ],
+   "title": "Brain-Computer Interface: Applications to Speech Decoding and Synthesis to Augment Communication",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:brainwaverecognitionofwords",
+   "pid": "pmc-25146-brainwave",
+   "pids": [
+    "pmc-25146-brainwave"
+   ],
+   "title": "Brain wave recognition of words",
+   "first_public": "1997",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "word classifier",
+   "unit": "isolated words",
+   "signal": "EEG"
+  },
+  {
+   "key": "t:catnetacrossattentiontonenetworkforcrosssubjecteeg",
+   "pid": "arxiv-2511.10935",
+   "pids": [
+    "arxiv-2511.10935"
+   ],
+   "title": "CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:changesinneuronalrepresentationsofconsonantsinthea",
+   "pid": "pmc-6194309-consonants",
+   "pids": [
+    "pmc-6194309-consonants"
+   ],
+   "title": "Changes in Neuronal Representations of Consonants in the Ascending Auditory System and Their Role in Speech Recognition.",
+   "first_public": "2018",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:cocktailpartyaudiovisualspeechrecognition",
+   "pid": "isca-nguyen25b_interspeech",
+   "pids": [
+    "isca-nguyen25b_interspeech"
+   ],
+   "title": "Cocktail-Party Audio-Visual Speech Recognition",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:confidencebasedselftrainingforemgtospeechleveragin",
+   "pid": "arxiv-2506.11862",
+   "pids": [
+    "arxiv-2506.11862"
+   ],
+   "title": "Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:continuousarticulatorytoacousticmappingusingphoneb",
+   "pid": "isca-hueber12-trajhmm",
+   "pids": [
+    "isca-hueber12-trajhmm",
+    "isca-hueber12_interspeech"
+   ],
+   "title": "Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface",
+   "first_public": "2012",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:continuouselectromyographicspeechrecognitionwitham",
+   "pid": "doi-10.1109-icassp.2007.366934",
+   "pids": [
+    "doi-10.1109-icassp.2007.366934"
+   ],
+   "title": "Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture",
+   "first_public": "2007",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "multi-stream decoding, 108-word vocabulary",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:continuoussilentspeechrecognitionusingeeg",
+   "pid": "arxiv-2002.03851",
+   "pids": [
+    "arxiv-2002.03851"
+   ],
+   "title": "Continuous Silent Speech Recognition using EEG",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:continuousspeechphonerecognitionfromultrasoundando",
+   "pid": "isca-hueber07-uscont",
+   "pids": [
+    "icphs2007-hueber-ouisper",
+    "isca-hueber07-uscont",
+    "isca-hueber07_interspeech",
+    "isca-hueber07_ssiphone"
+   ],
+   "title": "Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips",
+   "first_public": "2007",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "word network over a 2,390-item dictionary, no LM; the ICPhS 2007 Ouisper paper reports the same experiment (same dictionary, jackknife and phone score) and is merged here",
+   "unit": "phones",
+   "signal": "ultrasound + lip video"
+  },
+  {
+   "key": "t:continuousspeechrecognitionfromecog",
+   "pid": "isca-heger15_interspeech",
+   "pids": [
+    "isca-heger15_interspeech"
+   ],
+   "title": "Continuous Speech Recognition from ECoG",
+   "first_public": "2015",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:continuousspeechrecognitionusingarticulatorydata",
+   "pid": "isca-wrench00_icslp",
+   "pids": [
+    "isca-wrench00_icslp"
+   ],
+   "title": "Continuous Speech Recognition Using Articulatory Data",
+   "first_public": "2000",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "continuous phone recognition, phone bigram",
+   "unit": "phones",
+   "signal": "EMA/EPG/laryngograph"
+  },
+  {
+   "key": "t:crossmodalmaskingforrobustsilentspeechsynthesisusi",
+   "pid": "arxiv-2606-09667-xmask",
+   "pids": [
+    "arxiv-2606-09667-xmask",
+    "arxiv-2606.09667"
+   ],
+   "title": "Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:crossmodalmutuallearningforcuedspeechrecognition",
+   "pid": "arxiv-2212.01083-cmlcsr",
+   "pids": [
+    "arxiv-2212.01083-cmlcsr"
+   ],
+   "title": "Cross-Modal Mutual Learning for Cued Speech Recognition",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:curriculumbasednoiseadaptationforphonemetotextreco",
+   "pid": "arxiv-2609.20839",
+   "pids": [
+    "arxiv-2609.20839"
+   ],
+   "title": "Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:dataaugmentationforendtoendsilentspeechrecognition",
+   "pid": "isca-cao22b_interspeech",
+   "pids": [
+    "isca-cao22b_interspeech"
+   ],
+   "title": "Data Augmentation for End-to-End Silent Speech Recognition for Laryngectomees",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:decodingeegspeechperceptionwithtransformersandvaeb",
+   "pid": "arxiv-2501.04359",
+   "pids": [
+    "arxiv-2501.04359"
+   ],
+   "title": "Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:decodingsilentreadingfromnoninvasiveeeg",
+   "pid": "arxiv-2608.20186",
+   "pids": [
+    "arxiv-2608.20186"
+   ],
+   "title": "Decoding silent reading from non-invasive EEG",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:decodingsilentspeechamachinelearningperspectiveond",
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "pids": [
+    "doi-10.1007-s00521-024-10456-z"
+   ],
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:decodingsilentspeechbasedonhighdensitysurfaceelect",
+   "pid": "tnsre-3266299-hdsemg",
+   "pids": [
+    "tnsre-3266299-hdsemg"
+   ],
+   "title": "Decoding Silent Speech Based on High-Density Surface Electromyogram Using Spatiotemporal Neural Network",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:deeplearningforinnerspeechrecognitionapilotcompara",
+   "pid": "pmc-12589180-innersp",
+   "pids": [
+    "pmc-12589180-innersp"
+   ],
+   "title": "Deep learning for inner speech recognition: a pilot comparative study of EEGNet and a spectro-temporal Transformer",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:deeplearningforinnerspeechrecognitioneegnetvsspect",
+   "pid": "fhn-41209398-eegnet",
+   "pids": [
+    "fhn-41209398-eegnet"
+   ],
+   "title": "Deep learning for inner speech recognition: EEGNet vs spectro-temporal Transformer on bimodal EEG-fMRI",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplic",
+   "pid": "isca-afouras18b_deeplipread",
+   "pids": [
+    "isca-afouras18b_deeplipread"
+   ],
+   "title": "Deep Lip Reading: A Comparison of Models and an Online Application",
+   "first_public": "2018",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:deepneuralnetworkfrontendforcontinuousemgbasedspee",
+   "pid": "isca-wand16_interspeech",
+   "pids": [
+    "isca-wand16_interspeech"
+   ],
+   "title": "Deep Neural Network Frontend for Continuous EMG-based Speech Recognition",
+   "first_public": "2016",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:deepspeechsynthesisfrommultimodalarticulatoryrepre",
+   "pid": "arxiv-2412.13387",
+   "pids": [
+    "arxiv-2412.13387"
+   ],
+   "title": "Deep Speech Synthesis from Multimodal Articulatory Representations",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:denoisingconvolutionalautoencoderbasedbmodeultraso",
+   "pid": "arxiv-1903.00888",
+   "pids": [
+    "arxiv-1903.00888"
+   ],
+   "title": "Denoising convolutional autoencoder based B-mode ultrasound tongue image feature extraction",
+   "first_public": "2019",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:determininganoptimalsetoffleshpointsontonguelipsan",
+   "pid": "doi-10.18653-v1-w15-5114",
+   "pids": [
+    "doi-10.18653-v1-w15-5114"
+   ],
+   "title": "Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition",
+   "first_public": "2015",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:developmentofasilentspeechinterfacedrivenbyultraso",
+   "pid": "doi-10.1016-j.specom.2009.11.004",
+   "pids": [
+    "doi-10.1016-j.specom.2009.11.004"
+   ],
+   "title": "Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips",
+   "first_public": "2009-11",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "phone recognition then unit selection",
+   "unit": "phones",
+   "signal": "ultrasound + lip video"
+  },
+  {
+   "key": "t:diffetslearningadiffusionprobabilisticmodelforelec",
+   "pid": "arxiv-2405.08021",
+   "pids": [
+    "arxiv-2405.08021"
+   ],
+   "title": "Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:diffmvetsdiffusionbasedmultivoiceelectromyographyt",
+   "pid": "isca-scheck25_interspeech",
+   "pids": [
+    "isca-scheck25_interspeech"
+   ],
+   "title": "DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:diffv2sdiffusionbasedvideotospeechsynthesiswithvis",
+   "pid": "arxiv-2308.07787-diffv2s",
+   "pids": [
+    "arxiv-2308.07787-diffv2s",
+    "cvf23-choi_diffv2s"
+   ],
+   "title": "DiffV2S: Diffusion-based Video-to-Speech Synthesis with Vision-guided Speaker Embedding",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:digitalvoicingofsilentspeech",
+   "pid": "arxiv-2010.02960",
+   "pids": [
+    "arxiv-2010.02960",
+    "doi-10.18653-v1-2020.emnlp-main.445"
+   ],
+   "title": "Digital Voicing of Silent Speech",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:disorderedspeechrecognitionusingacousticandsemgsig",
+   "pid": "isca-deng09-semgdisord",
+   "pids": [
+    "isca-deng09-semgdisord"
+   ],
+   "title": "Disordered Speech Recognition Using Acoustic and sEMG Signals",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "disordered speakers",
+   "unit": "isolated words",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:dnnbasedultrasoundtospeechconversionforasilentspee",
+   "pid": "isca-csapo17-us2speech",
+   "pids": [
+    "isca-csapo17-us2speech",
+    "isca-csapo17_interspeech"
+   ],
+   "title": "DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:domainadversarialtrainingforsessionindependentemgb",
+   "pid": "isca-wand18_interspeech",
+   "pids": [
+    "isca-wand18_interspeech"
+   ],
+   "title": "Domain-Adversarial Training for Session Independent EMG-based Speech Recognition",
+   "first_public": "2018",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:doublehelixstructuredcrossmodalfusionforaudiovisua",
+   "pid": "arxiv-2607.29112",
+   "pids": [
+    "arxiv-2607.29112"
+   ],
+   "title": "DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:eegbasedbraincomputerinterfacebcidatasetfordirecti",
+   "pid": "pmc-13482365-dirword",
+   "pids": [
+    "pmc-13482365-dirword",
+    "pmc-13482365-dirwordeeg"
+   ],
+   "title": "EEG-based brain-computer interface (BCI) dataset for directional word recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:eegtowordssentencesdecodingaugvaeeegpipelinewithem",
+   "pid": "arxiv-2501-04359-augvae",
+   "pids": [
+    "arxiv-2501-04359-augvae"
+   ],
+   "title": "EEG-to-words/sentences decoding: AugVAE-EEG pipeline with EMG-adapted transformer",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:effectivenessofgenerativeadversarialnetworkfornona",
+   "pid": "isca-shah18b_interspeech",
+   "pids": [
+    "isca-shah18b_interspeech"
+   ],
+   "title": "Effectiveness of Generative Adversarial Network for Non-Audible Murmur-to-Whisper Speech Conversion",
+   "first_public": "2018",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:efficientsensorconfigurationforaccelerometerbaseds",
+   "pid": "rs-10442598-accssi",
+   "pids": [
+    "rs-10442598-accssi"
+   ],
+   "title": "Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:eigentonguefeatureextractionforanultrasoundbasedsi",
+   "pid": "icassp2007-hueber-eigentongue-ssi",
+   "pids": [
+    "icassp2007-hueber-eigentongue-ssi"
+   ],
+   "title": "Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface",
+   "first_public": "2007",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "image-to-spectrum mapping without a recognizer"
+  },
+  {
+   "key": "t:electrodesetupforelectromyographybasedsilentspeech",
+   "pid": "pmc-11821129-emgsetup",
+   "pids": [
+    "pmc-11821129-emgsetup"
+   ],
+   "title": "Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:electroencephalogramaccessforemotionrecognitionbas",
+   "pid": "pmc-7772146-eegemotion",
+   "pids": [
+    "pmc-7772146-eegemotion"
+   ],
+   "title": "Electroencephalogram Access for Emotion Recognition Based on a Deep Hybrid Network",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:electrospunsurfacemodifiedepidermalstrainsensorsen",
+   "pid": "pmc-13164596-strainsensor",
+   "pids": [
+    "pmc-13164596-strainsensor"
+   ],
+   "title": "Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:emergenceofphoneticrepresentationsinemgbasedsilent",
+   "pid": "isca-toussaint26_interspeech",
+   "pids": [
+    "isca-toussaint26_interspeech"
+   ],
+   "title": "Emergence of Phonetic Representations in EMG-based Silent Speech Interfaces",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:emg2speechsynthesizingspeechfromelectromyographyus",
+   "pid": "arxiv-2510.23969",
+   "pids": [
+    "arxiv-2510.23969"
+   ],
+   "title": "emg2speech: synthesizing speech from electromyography using self-supervised speech models",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:emgtospeechwithfewerchannels",
+   "pid": "arxiv-2602.06460",
+   "pids": [
+    "arxiv-2602.06460"
+   ],
+   "title": "EMG-to-Speech with Fewer Channels",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentra",
+   "pid": "pmc13270037-vpcgloud",
+   "pids": [
+    "pmc13270037-vpcgloud"
+   ],
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:endtoenddeeplearningspeechrecognitionmodelforsilen",
+   "pid": "isca-kimura20-sschallenge",
+   "pids": [
+    "isca-kimura20-sschallenge",
+    "isca-kimura20_interspeech"
+   ],
+   "title": "End-to-End Deep Learning Speech Recognition Model for Silent Speech Challenge",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:endtoendsilentspeechrecognitionwithacousticsensing",
+   "pid": "arxiv-2011.11315",
+   "pids": [
+    "arxiv-2011.11315"
+   ],
+   "title": "End-to-end Silent Speech Recognition with Acoustic Sensing",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:enhancingemgtospeechviasilentvoicedrepresentationa",
+   "pid": "isca-lee26v_interspeech",
+   "pids": [
+    "isca-lee26v_interspeech"
+   ],
+   "title": "Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:enhancingmultimodalsilentspeechinterfaceswithfeatu",
+   "pid": "isca-freitas14_interspeech",
+   "pids": [
+    "isca-freitas14_interspeech"
+   ],
+   "title": "Enhancing Multimodal Silent Speech Interfaces with Feature Selection",
+   "first_public": "2014",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:enhancingsyllabicrecognitionviaspeecheegphaseanaly",
+   "pid": "isca-sharon25-syllabic",
+   "pids": [
+    "isca-sharon25-syllabic"
+   ],
+   "title": "Enhancing Syllabic Recognition via Speech-EEG Phase Analysis and Non-Activity State Modeling",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:evaluationofasilentspeechinterfacebasedonmagneticsensing",
+   "pid": "isca-hofe10_interspeech",
+   "pids": [
+    "isca-hofe10",
+    "isca-hofe10-magsense",
+    "isca-hofe10_interspeech"
+   ],
+   "title": "Evaluation of a Silent Speech Interface Based on Magnetic Sensing",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "57 words",
+   "unit": "isolated words",
+   "signal": "magnetic sensing"
+  },
+  {
+   "key": "t:evaluationofasilentspeechinterfacebasedonmagneticsensinganddeeplearning",
+   "pid": "isca-gonzalez17-magdeep",
+   "pids": [
+    "isca-gonzalez17-magdeep",
+    "isca-gonzalez17_interspeech"
+   ],
+   "title": "Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:evaluationofdifferentantennatypesandpositionsinast",
+   "pid": "isca-vitormenezes22-sfcwradar",
+   "pids": [
+    "isca-vitormenezes22-sfcwradar",
+    "isca-vitormenezes22_interspeech"
+   ],
+   "title": "Evaluation of different antenna types and positions in a stepped frequency continuous-wave radar for silent speech recognition",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:evidenceofvisualcrossmodalreorganizationpositively",
+   "pid": "pmc-9587996-cicrossmodal",
+   "pids": [
+    "pmc-9587996-cicrossmodal"
+   ],
+   "title": "Evidence of visual crossmodal reorganization positively relates to speech outcomes in cochlear implant users",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:exploitingcrossdomainandcrosslingualultrasoundtong",
+   "pid": "arxiv-2206.07327",
+   "pids": [
+    "arxiv-2206.07327",
+    "isca-hu23b-xdomainus"
+   ],
+   "title": "Exploiting Cross-domain And Cross-Lingual Ultrasound Tongue Imaging Features For Elderly And Dysarthric Speech Recognition",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:exploitingultrasoundtongueimagingfortheautomaticde",
+   "pid": "arxiv-2103.00324",
+   "pids": [
+    "arxiv-2103.00324"
+   ],
+   "title": "Exploiting ultrasound tongue imaging for the automatic detection of speech articulation errors",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:exploringinnerspeechrecognitionviacrossperceptiona",
+   "pid": "applsci-14177720-crossperc",
+   "pids": [
+    "applsci-14177720-crossperc",
+    "doi-10.3390-app14177720"
+   ],
+   "title": "Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymod",
+   "pid": "doi-10.3390-s22020649",
+   "pids": [
+    "doi-10.3390-s22020649"
+   ],
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:f0estimationfordnnbasedultrasoundsilentspeechinter",
+   "pid": "doi-10-1109-icassp-2018-8461732",
+   "pids": [
+    "doi-10-1109-icassp-2018-8461732"
+   ],
+   "title": "F0 Estimation for DNN-Based Ultrasound Silent Speech Interfaces",
+   "first_public": "2018",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:fastrecognitionofbciinefficientusersusingphysiolog",
+   "pid": "pmc-5826359-bcineff",
+   "pids": [
+    "pmc-5826359-bcineff"
+   ],
+   "title": "Fast Recognition of BCI-Inefficient Users Using Physiological Features from EEG Signals: A Screening Study of Stroke Patients.",
+   "first_public": "2018",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:featureextractionusingmultimodalconvolutionalneura",
+   "pid": "icassp2017-tatulli-multimodal-cnn-vsr",
+   "pids": [
+    "icassp2017-tatulli-multimodal-cnn-vsr"
+   ],
+   "title": "Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterf",
+   "pid": "arxiv-2609.36736",
+   "pids": [
+    "arxiv-2609.36736"
+   ],
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransf",
+   "pid": "arxiv-2509.04507",
+   "pids": [
+    "arxiv-2509.04507",
+    "arxiv-2509.04507-dualstg"
+   ],
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:frontaleegbasedmultilevelattentionstatesrecognitio",
+   "pid": "pmc-8204057-frontalattention",
+   "pids": [
+    "pmc-8204057-frontalattention"
+   ],
+   "title": "Frontal EEG-Based Multi-Level Attention States Recognition Using Dynamical Complexity and Extreme Gradient Boosting",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:generalizablespellingusingaspeechneuroprosthesisin",
+   "pid": "doi-10.1038-s41467-022-33611-3",
+   "pids": [
+    "doi-10.1038-s41467-022-33611-3"
+   ],
+   "title": "Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:getsguidingemgtospeechsynthesisviasilentspeechreco",
+   "pid": "isca-lee26r_interspeech",
+   "pids": [
+    "isca-lee26r_interspeech"
+   ],
+   "title": "GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:hiddenmarkovmodelclassificationofmyoelectricsignal",
+   "pid": "dtic-ada410037",
+   "pids": [
+    "dtic-ada410037"
+   ],
+   "title": "Hidden Markov Model Classification of Myoelectric Signals in Speech",
+   "first_public": "2001",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "HMM word classifier",
+   "unit": "isolated words",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:humaneegandrecurrentneuralnetworksexhibitcommontem",
+   "pid": "pmc-8296978-eegrnnspeech",
+   "pids": [
+    "pmc-8296978-eegrnnspeech"
+   ],
+   "title": "Human EEG and Recurrent Neural Networks Exhibit Common Temporal Dynamics During Speech Recognition",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:humansensorimotorcortexcontrolofdirectlymeasuredvo",
+   "pid": "pmc-5864145-vsmcvowel",
+   "pids": [
+    "pmc-5864145-vsmcvowel"
+   ],
+   "title": "Human Sensorimotor Cortex Control of Directly Measured Vocal Tract Movements during Vowel Production",
+   "first_public": "2018",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:hybridsilentspeechinterfacethroughfusionofelectroe",
+   "pid": "isca-li23l-eegemgssi",
+   "pids": [
+    "isca-li23l-eegemgssi",
+    "isca-li23l_interspeech"
+   ],
+   "title": "Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:impactofdifferentfeedbackmechanismsinemgbasedspeec",
+   "pid": "isca-herff11_interspeech",
+   "pids": [
+    "isca-herff11_interspeech"
+   ],
+   "title": "Impact of Different Feedback Mechanisms in EMG-based Speech Recognition",
+   "first_public": "2011-08",
+   "timing": "concurrent",
+   "decision": "concurrent",
+   "decision_reason": "silent EMG feedback study",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:improvingeegbasedcontinuousspeechrecognitionusingg",
+   "pid": "arxiv-2006.01260-eeggan",
+   "pids": [
+    "arxiv-2006.01260-eeggan"
+   ],
+   "title": "Improving EEG based continuous speech recognition using GAN",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennor",
+   "pid": "arxiv-2305.14203",
+   "pids": [
+    "arxiv-2305.14203",
+    "isca-kashiwagi23_interspeech"
+   ],
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:improvingultrasoundtongueimagereconstructionfromli",
+   "pid": "arxiv-2106.11769",
+   "pids": [
+    "arxiv-2106.11769"
+   ],
+   "title": "Improving Ultrasound Tongue Image Reconstruction from Lip Images Using Self-supervised Learning and Attention Mechanism",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:improvingwhisperedspeechrecognitionperformanceusin",
+   "pid": "arxiv-2311.05179",
+   "pids": [
+    "arxiv-2311.05179"
+   ],
+   "title": "IMPROVING WHISPERED SPEECH RECOGNITION PERFORMANCE USING PSEUDO-WHISPERED BASED DATA AUGMENTATION",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:integratedvisualtransformerandflashattentionforlip",
+   "pid": "pmc-10894270-fagan-lts",
+   "pids": [
+    "pmc-10894270-fagan-lts"
+   ],
+   "title": "Integrated visual transformer and flash attention for lip-to-speech generation GAN",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:integratinggraywolfoptimizationwithdeeplearningfor",
+   "pid": "doi-10.21203-rs.3.rs-5443479-v1",
+   "pids": [
+    "doi-10.21203-rs.3.rs-5443479-v1"
+   ],
+   "title": "Integrating Gray Wolf Optimization with Deep Learning for Enhancing NAM-to-Speech Conversion",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:intelligibleliptospeechsynthesiswithspeechunits",
+   "pid": "isca-choi23_interspeech",
+   "pids": [
+    "isca-choi23_interspeech"
+   ],
+   "title": "Intelligible Lip-to-Speech Synthesis with Speech Units",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:intracerebralelectrophysiologicalrecordingstounder",
+   "pid": "pmc-9954066-intracerebralrec",
+   "pids": [
+    "pmc-9954066-intracerebralrec"
+   ],
+   "title": "Intracerebral Electrophysiological Recordings to Understand the Neural Basis of Human Face Recognition",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:invasivebraincomputerinterfaceforcommunicationasco",
+   "pid": "doi-10.3390-brainsci15040336",
+   "pids": [
+    "doi-10.3390-brainsci15040336",
+    "pmc-12026362-invasive-bci-communication"
+   ],
+   "title": "Invasive Brain-Computer Interface for Communication: A Scoping Review",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:investigatingspeechreconstructionforlaryngectomees",
+   "pid": "isca-cao21-laryngectomy",
+   "pids": [
+    "isca-cao21-laryngectomy"
+   ],
+   "title": "Investigating Speech Reconstruction for Laryngectomees for Silent Speech Interfaces",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:investigationsonspeakingmodediscrepanciesinemgbase",
+   "pid": "isca-wand11_interspeech",
+   "pids": [
+    "isca-wand11_interspeech"
+   ],
+   "title": "Investigations on Speaking Mode Discrepancies in EMG-based Speech Recognition",
+   "first_public": "2011-08",
+   "timing": "concurrent",
+   "decision": "concurrent",
+   "decision_reason": "speaking-mode study",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspee",
+   "pid": "doi-10.7507-1001-5515.202107018",
+   "pids": [
+    "doi-10.7507-1001-5515.202107018"
+   ],
+   "title": "[Key technology of brain-computer interaction based on speech imagery]",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:largescaleunsupervisedaudiopretrainingforvideotosp",
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "pids": [
+    "arxiv-2306.15464-v2apretrain"
+   ],
+   "title": "Large-scale unsupervised audio pre-training for video-to-speech synthesis",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:largevocabularyaudiovisualspeechrecognitionbymachi",
+   "pid": "isca-potamianos01_eurospeech",
+   "pids": [
+    "isca-potamianos01_eurospeech"
+   ],
+   "title": "Large-Vocabulary Audio-Visual Speech Recognition by Machines and Humans",
+   "first_public": "2001",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "lip video with audio; visual-only large-vocabulary recognition from voiced video is outside the non-acoustic boundary"
+  },
+  {
+   "key": "t:learningfromthemasterdistillingcrossmodaladvancedk",
+   "pid": "cvf-ren21-master-kd",
+   "pids": [
+    "cvf-ren21-master-kd"
+   ],
+   "title": "Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:leveragingselfsupervisedmodelsforautomaticwhispere",
+   "pid": "arxiv-2407.21211",
+   "pids": [
+    "arxiv-2407.21211"
+   ],
+   "title": "Leveraging Self-Supervised Models for Automatic Whispered Speech Recognition",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:lip2vecefficientandrobustvisualspeechrecognitionvi",
+   "pid": "cvf23-djilali_lip2vec",
+   "pids": [
+    "cvf23-djilali_lip2vec"
+   ],
+   "title": "Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:lipreadingandcovertspeechproductionsimilarlymodula",
+   "pid": "pmc-2832801-puretones",
+   "pids": [
+    "pmc-2832801-puretones"
+   ],
+   "title": "Lipreading and Covert Speech Production Similarly Modulate Human Auditory-Cortex Responses to Pure Tones",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "neuroscience study"
+  },
+  {
+   "key": "t:lipreadingarchitecturebasedonmultipleconvolutional",
+   "pid": "pmc-8747278-mcnnlip",
+   "pids": [
+    "pmc-8747278-mcnnlip"
+   ],
+   "title": "Lipreading Architecture Based on Multiple Convolutional Neural Networks for Sentence-Level Visual Speech Recognition",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcomb",
+   "pid": "cvf-kim23-lowresource-lipread",
+   "pids": [
+    "cvf-kim23-lowresource-lipread"
+   ],
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:lipsiricontactlessopensentencesilentspeechwithwifi",
+   "pid": "arxiv-2601-18177-lipsiri",
+   "pids": [
+    "arxiv-2601-18177-lipsiri",
+    "arxiv-2601.18177"
+   ],
+   "title": "Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedreprese",
+   "pid": "arxiv-2606.05763",
+   "pids": [
+    "arxiv-2606.05763"
+   ],
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetec",
+   "pid": "doi-10.3390-s23125575",
+   "pids": [
+    "doi-10.3390-s23125575"
+   ],
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:magtrackawearabletonguemotiontrackingsystemforsile",
+   "pid": "doi-10.1044-2023_jslhr-22-00319",
+   "pids": [
+    "doi-10.1044-2023_jslhr-22-00319"
+   ],
+   "title": "MagTrack: A Wearable Tongue Motion Tracking System for Silent Speech Interfaces",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:modelingcoarticulationinemgbasedcontinuousspeechre",
+   "pid": "doi-10.1016-j.specom.2009.12.002",
+   "pids": [
+    "doi-10.1016-j.specom.2009.12.002"
+   ],
+   "title": "Modeling Coarticulation in EMG-based Continuous Speech Recognition",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "phonetic-feature bundling, 108-word vocabulary",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:multimodalsilentrecognitionofphonemesusingradarand",
+   "pid": "isca-menezes25-radaropg",
+   "pids": [
+    "isca-menezes25-radaropg",
+    "isca-menezes25_interspeech"
+   ],
+   "title": "Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:multimodalspeechrecognitionwithultrasonicsensors",
+   "pid": "isca-zhu07_interspeech",
+   "pids": [
+    "isca-zhu07_interspeech"
+   ],
+   "title": "Multimodal Speech Recognition with Ultrasonic Sensors",
+   "first_public": "2007",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "ultrasonic Doppler added to audio"
+  },
+  {
+   "key": "t:multisubjectpretrainingenablesshortcalibrationpers",
+   "pid": "arxiv-2609.21288",
+   "pids": [
+    "arxiv-2609.21288"
+   ],
+   "title": "Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:multitasklearningofspeechrecognitionandspeechsynth",
+   "pid": "isca-toth18-multitask",
+   "pids": [
+    "isca-toth18-multitask",
+    "isca-toth18_interspeech"
+   ],
+   "title": "Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces",
+   "first_public": "2018",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:multiviewrepresentationlearningviadeepccaforsilent",
+   "pid": "isca-kim17g-deepcca",
+   "pids": [
+    "isca-kim17g-deepcca",
+    "isca-kim17g_interspeech"
+   ],
+   "title": "Multiview Representation Learning via Deep CCA for Silent Speech Recognition",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:myocodecastreamingneuralcodecforelectromyography",
+   "pid": "arxiv-2609.36687-myocodec",
+   "pids": [
+    "arxiv-2609.36687-myocodec"
+   ],
+   "title": "MYOCODEC: A Streaming Neural Codec for Electromyography",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:navirneuromorphicaudiovisualspeechrecognitionforro",
+   "pid": "arxiv-2609.24391",
+   "pids": [
+    "arxiv-2609.24391"
+   ],
+   "title": "NAVIR: Neuromorphic Audio-Visual Speech Recognition for Robust Human–Robot Interaction on Edge Hardware",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:neuralsignalsmachinelearningandthefutureofinnerspe",
+   "pid": "pmc-12287026-innspeech",
+   "pids": [
+    "pmc-12287026-innspeech",
+    "pmc-12287026-isrrev"
+   ],
+   "title": "Neural signals, machine learning, and the future of inner speech recognition",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspe",
+   "pid": "doi-10.21437-interspeech.2021-1466",
+   "pids": [
+    "doi-10.21437-interspeech.2021-1466",
+    "isca-shandiz21-usspeaker",
+    "isca-shandiz21_interspeech"
+   ],
+   "title": "Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:neuralspeechrecognitioncontinuousphonemedecodingus",
+   "pid": "pmc-5031534-phoneme",
+   "pids": [
+    "pmc-5031534-phoneme"
+   ],
+   "title": "Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations",
+   "first_public": "2016",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:neurondevicesemergingprospectsinneuralinterfacesan",
+   "pid": "pmc-9726942-neurondev",
+   "pids": [
+    "pmc-9726942-neurondev"
+   ],
+   "title": "Neuron devices: emerging prospects in neural interfaces and recognition",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:noninvasiveelectromyographicspeechneuroprosthesisa",
+   "pid": "arxiv-2502.05762",
+   "pids": [
+    "arxiv-2502.05762"
+   ],
+   "title": "Non-invasive electromyographic speech neuroprosthesis: a geometric perspective",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:noninvasivespeechrestorationaftertotallaryngectomy",
+   "pid": "doi-10.1002-lio2.70559",
+   "pids": [
+    "doi-10.1002-lio2.70559",
+    "pmc-13537912-laryngsemg",
+    "pmc-13537912-larysemg",
+    "pmc-13537912-semg-larynx",
+    "pmc-13537912-semg_laryngectomy"
+   ],
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:notonlyvisionevolvevisualspeechrecognitionviaperip",
+   "pid": "iccv25-yuan-notonlyvision",
+   "pids": [
+    "iccv25-yuan-notonlyvision"
+   ],
+   "title": "Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:novelwearablesystemtorecognizesignlanguageinrealti",
+   "pid": "pmc-11280854-signlangwearable",
+   "pids": [
+    "pmc-11280854-signlangwearable"
+   ],
+   "title": "Novel Wearable System to Recognize Sign Language in Real Time",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:ontheaudiovisualsynchronizationforliptospeechsynth",
+   "pid": "cvf-niu23-slts-avsync",
+   "pids": [
+    "cvf-niu23-slts-avsync"
+   ],
+   "title": "On the Audio-visual Synchronization for Lip-to-Speech Synthesis",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbaseda",
+   "pid": "arxiv-2607.09001",
+   "pids": [
+    "arxiv-2607.09001"
+   ],
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:permanentmagneticarticulographpmavselectromagnetic",
+   "pid": "doi-10.18653-v1-w19-1703",
+   "pids": [
+    "doi-10.18653-v1-w19-1703"
+   ],
+   "title": "Permanent Magnetic Articulograph (PMA) vs Electromagnetic Articulograph (EMA) in Articulation-to-Speech Synthesis for Silent Speech Interface",
+   "first_public": "2019",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:personalizedkoreanlipreadingasvisualspeechrecognit",
+   "pid": "arxiv-2609.28988",
+   "pids": [
+    "arxiv-2609.28988"
+   ],
+   "title": "Personalized Korean Lipreading as Visual Speech Recognition: Transfer, Census and Adaptation on OLKAVS",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:perspectivechaptersilentspeechinterfacebasedonneur",
+   "pid": "doi-10.5772-intechopen.1008554",
+   "pids": [
+    "doi-10.5772-intechopen.1008554"
+   ],
+   "title": "Perspective Chapter: Silent Speech Interface Based on Neural Activity - A Short Review",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:predictingtongueshapesfromafewlandmarklocations",
+   "pid": "isca-qin08_tongueshape",
+   "pids": [
+    "isca-qin08_tongueshape"
+   ],
+   "title": "Predicting tongue shapes from a few landmark locations",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "tongue-shape prediction"
+  },
+  {
+   "key": "t:preliminarytestofarealtimeinteractivesilentspeechi",
+   "pid": "doi-10.3115-v1-w14-1906",
+   "pids": [
+    "doi-10.3115-v1-w14-1906"
+   ],
+   "title": "Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph",
+   "first_public": "2014",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:prospectsforasilentspeechinterfaceusingultrasoundi",
+   "pid": "t:prospectsforasilentspeechinterfaceusingultrasoundimagingdenbyetalicassp2006",
+   "pids": [
+    "t:prospectsforasilentspeechinterfaceusingultrasoundimagingdenbyetalicassp2006"
+   ],
+   "title": "Prospects for a Silent Speech Interface Using Ultrasound Imaging (Denby et al., ICASSP 2006)",
+   "first_public": "2006",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "image-to-vocoder mapping without a recognizer"
+  },
+  {
+   "key": "t:rassperradarbasedsilentspeechrecognition",
+   "pid": "isca-ferreira21-rassper",
+   "pids": [
+    "isca-ferreira21-rassper"
+   ],
+   "title": "RaSSpeR: Radar-based Silent Speech Recognition",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:recognitionandrealtimeperformancesofalightweightul",
+   "pid": "isca-cai11-lightssi",
+   "pids": [
+    "isca-cai11-lightssi",
+    "isca-cai11_interspeech"
+   ],
+   "title": "Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface",
+   "first_public": "2011-08",
+   "timing": "concurrent",
+   "decision": "target",
+   "decision_reason": "target"
+  },
+  {
+   "key": "t:recognitionofeegsignalsfromimaginedvowelsusingdeep",
+   "pid": "doi-10.3390-s21196503",
+   "pids": [
+    "doi-10.3390-s21196503",
+    "pmc-8512781-vowels"
+   ],
+   "title": "Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:reconstructingunseensentencesfromspeechrelatedbios",
+   "pid": "arxiv-2510.27247",
+   "pids": [
+    "arxiv-2510.27247"
+   ],
+   "title": "Reconstructing Unseen Sentences from Speech-related Biosignals for Open-vocabulary Neural Communication",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:resoundspeechreconstructionfromsilentvideosviaacou",
+   "pid": "isca-pham25_interspeech",
+   "pids": [
+    "isca-pham25_interspeech"
+   ],
+   "title": "RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:restoringbraintotextcommunicationinapersonwithdysa",
+   "pid": "doi-10.64898-2026.02.19.26346583",
+   "pids": [
+    "doi-10.64898-2026.02.19.26346583"
+   ],
+   "title": "Restoring brain-to-text communication in a person with dysarthria from pontine stroke using an intracortical brain-computer interface",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:sensingtechnologiesforsilentspeechinterfaces",
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "pids": [
+    "doi-10.1038-s44460-025-00010-2"
+   ],
+   "title": "Sensing technologies for silent speech interfaces",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:sensorymotortransformationsforspeechoccurbilateral",
+   "pid": "pmc-4000028-bilatsm",
+   "pids": [
+    "pmc-4000028-bilatsm"
+   ],
+   "title": "Sensory-motor transformations for speech occur bilaterally",
+   "first_public": "2014",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:sentencelevelsilentspeechrecognitionusingawearable",
+   "pid": "pmc-12526642-emg-eeg-ssi",
+   "pids": [
+    "pmc-12526642-emg-eeg-ssi"
+   ],
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:sequencetosequencevoicereconstructionforsilentspee",
+   "pid": "arxiv-2108.00190",
+   "pids": [
+    "arxiv-2108.00190",
+    "doi-10.3390-brainsci12070818",
+    "pmc-9312762-semgmandarin",
+    "pmc-9312762-ssrnet-tonal"
+   ],
+   "title": "Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:sessionindependentemgbasedspeechrecognition",
+   "pid": "doi-10.5220-0003169702950300",
+   "pids": [
+    "doi-10.5220-0003169702950300"
+   ],
+   "title": "Session-Independent EMG-Based Speech Recognition",
+   "first_public": "2011-01",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "108-word and 2,102-word vocabularies",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:sessionindependentnonaudiblespeechrecognitionusing",
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "pids": [
+    "doi-10.1109-asru.2005.1566521"
+   ],
+   "title": "Session Independent Non-Audible Speech Recognition Using Surface Electromyography",
+   "first_public": "2005",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "non-audible words",
+   "unit": "isolated words",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:silenteegspeechrecognitionusingconvolutionalandrec",
+   "pid": "pmc-8541074-silentcnn",
+   "pids": [
+    "pmc-8541074-silentcnn"
+   ],
+   "title": "Silent EEG-Speech Recognition Using Convolutional and Recurrent Neural Network",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentspeechandemotionrecognitionfromvocaltractsha",
+   "pid": "arxiv-2106.08706",
+   "pids": [
+    "arxiv-2106.08706"
+   ],
+   "title": "Silent Speech and Emotion Recognition from Vocal Tract Shape Dynamics in Real-Time MRI",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentspeechcommandwordrecognitionusingelectroopti",
+   "pid": "isca-stone16_interspeech",
+   "pids": [
+    "isca-stone16_interspeech"
+   ],
+   "title": "Silent-Speech Command Word Recognition using Electro-Optical Stomatography",
+   "first_public": "2016",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfreq",
+   "pid": "doi-10.1038-s41598-022-07842-9",
+   "pids": [
+    "doi-10.1038-s41598-022-07842-9"
+   ],
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentspeechinterfaces",
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "pids": [
+    "doi-10.1016-j.specom.2009.08.002"
+   ],
+   "title": "Silent speech interfaces",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "review"
+  },
+  {
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "pid": "arxiv-2009.02110",
+   "pids": [
+    "arxiv-2009.02110",
+    "doi-10.1109-access.2020.3026579"
+   ],
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodel",
+   "pid": "arxiv-2603.11877",
+   "pids": [
+    "arxiv-2603.11877"
+   ],
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentspeechrecognitionasanalternativecommunicatio",
+   "pid": "doi-10.1109-taslp.2017.2740000",
+   "pids": [
+    "doi-10.1109-taslp.2017.2740000"
+   ],
+   "title": "Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentspeechrecognitionbysurfaceelectromyography",
+   "pid": "doi-10.5772-60467",
+   "pids": [
+    "doi-10.5772-60467"
+   ],
+   "title": "Silent Speech Recognition by Surface Electromyography",
+   "first_public": "2016",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentspeechrecognitionusingvisualcascadingfusiono",
+   "pid": "doi-10.1186-s13636-025-00403-8",
+   "pids": [
+    "doi-10.1186-s13636-025-00403-8"
+   ],
+   "title": "Silent speech recognition using visual cascading fusion of tongue-lip movements based on pre-trained and fine-tuned model",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentspeechrecognitionwitharticulatorpositionsest",
+   "pid": "doi-10.21437-interspeech.2023-1966",
+   "pids": [
+    "doi-10.21437-interspeech.2023-1966",
+    "isca-beeson23-articssr",
+    "isca-beeson23_interspeech"
+   ],
+   "title": "Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:silentwearanultralowpowerwearablesystemforemgbased",
+   "pid": "arxiv-2603.02847",
+   "pids": [
+    "arxiv-2603.02847"
+   ],
+   "title": "SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:softactiveelectromyographyinterfaceformachinelearn",
+   "pid": "doi-10.1002-aisy.70440",
+   "pids": [
+    "doi-10.1002-aisy.70440"
+   ],
+   "title": "Soft Active Electromyography Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldataset",
+   "pid": "arxiv-2608.00803",
+   "pids": [
+    "arxiv-2608.00803",
+    "isca-zhang26y-sonispeech"
+   ],
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:spanishphoneconfusionanalysisforemgbasedsilentspee",
+   "pid": "isca-salomons23-emgconf",
+   "pids": [
+    "isca-salomons23-emgconf",
+    "isca-salomons23_interspeech"
+   ],
+   "title": "Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:speakerindependentclassificationofphoneticsegments",
+   "pid": "arxiv-1907.01413",
+   "pids": [
+    "arxiv-1907.01413"
+   ],
+   "title": "Speaker-independent classification of phonetic segments from raw ultrasound in child speech",
+   "first_public": "2019",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:speakerindependentsilentspeechrecognitionfromflesh",
+   "pid": "doi-10.1109-taslp-2017-2758999",
+   "pids": [
+    "doi-10.1109-taslp-2017-2758999"
+   ],
+   "title": "Speaker-Independent Silent Speech Recognition from Flesh-Point Articulatory Movements Using an LSTM Neural Network",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:speakerindependentsilentspeechrecognitionwithacros",
+   "pid": "isca-wang15g_interspeech",
+   "pids": [
+    "isca-wang15g_interspeech"
+   ],
+   "title": "Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training",
+   "first_public": "2015",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:speakingwithoutsoundmultispeakersilentspeechvoicin",
+   "pid": "arxiv-2602.01879",
+   "pids": [
+    "arxiv-2602.01879"
+   ],
+   "title": "Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:speakyourmindtowardsimaginedspeechrecognitionwithh",
+   "pid": "isca-saha19_interspeech",
+   "pids": [
+    "isca-saha19_interspeech"
+   ],
+   "title": "SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning",
+   "first_public": "2019",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:speechemotionrecognitionwithphonationexcitationinf",
+   "pid": "arxiv-2511.07955",
+   "pids": [
+    "arxiv-2511.07955"
+   ],
+   "title": "Speech Emotion Recognition with Phonation Excitation Information and Articulatory Kinematics",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:speechevokedcorticalactivitiesandspeechrecognition",
+   "pid": "pmc-11527908-cicorticalreview",
+   "pids": [
+    "pmc-11527908-cicorticalreview"
+   ],
+   "title": "Speech-evoked cortical activities and speech recognition in adult cochlear implant listeners: a review of functional near-infrared spectroscopy studies",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofpro",
+   "pid": "isca-meltzner08-subvocal",
+   "pids": [
+    "isca-meltzner08-subvocal",
+    "isca-meltzner08_semg",
+    "isca-meltzner08_semgsubvoc"
+   ],
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "65 words",
+   "unit": "isolated words",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:speechrecognitionfrommegdatausingcovariancefilters",
+   "pid": "doi-10.1101-2023.06.22.546174-megcov",
+   "pids": [
+    "doi-10.1101-2023.06.22.546174-megcov"
+   ],
+   "title": "Speech recognition from MEG data using covariance filters",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:speechrecognitionusingemgmimespeechrecognition",
+   "pid": "isca-manabe03_eurospeech",
+   "pids": [
+    "isca-manabe03_eurospeech"
+   ],
+   "title": "Speech Recognition Using EMG; Mime Speech Recognition",
+   "first_public": "2003",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "mime speech",
+   "unit": "isolated vowels and words",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:speechsynthesisfromrealtimeultrasoundimagesoftheto",
+   "pid": "t:speechsynthesisfromrealtimeultrasoundimagesofthetonguedenbyandstoneicassp2004",
+   "pids": [
+    "t:speechsynthesisfromrealtimeultrasoundimagesofthetonguedenbyandstoneicassp2004"
+   ],
+   "title": "Speech synthesis from real time ultrasound images of the tongue (Denby and Stone, ICASSP 2004)",
+   "first_public": "2004",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "image-to-vocoder mapping without a recognizer"
+  },
+  {
+   "key": "t:speechsynthesisparametergenerationfortheassistives",
+   "pid": "isca-hofe11_interspeech",
+   "pids": [
+    "isca-hofe11_interspeech"
+   ],
+   "title": "Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA",
+   "first_public": "2011-08",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "decision_reason": "direct synthesis without a recognizer"
+  },
+  {
+   "key": "t:ssr7000asynchronizedcorpusofultrasoundtongueimagin",
+   "pid": "doi-10.63317-2b659u3p6oeh",
+   "pids": [
+    "doi-10.63317-2b659u3p6oeh",
+    "lrec22-ssr7000"
+   ],
+   "title": "SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:statespacemodelsinefficientwhisperedandmultidialec",
+   "pid": "arxiv-2506.16969",
+   "pids": [
+    "arxiv-2506.16969"
+   ],
+   "title": "State-Space Models in Efficient Whispered and Multi-dialect Speech Recognition",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:statisticalconversionofsilentarticulationintoaudib",
+   "pid": "doi-10.1016-j.csl.2015.09.008",
+   "pids": [
+    "doi-10.1016-j.csl.2015.09.008"
+   ],
+   "title": "Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM",
+   "first_public": "2016",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:statisticalmappingbetweenarticulatoryandacousticda",
+   "pid": "isca-hueber11-usmapping",
+   "pids": [
+    "isca-hueber11-usmapping",
+    "isca-hueber11_interspeech"
+   ],
+   "title": "Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface",
+   "first_public": "2011-08",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "decision_reason": "articulatory-to-acoustic mapping"
+  },
+  {
+   "key": "t:steganspeechtoelectromyographysignalconversionusin",
+   "pid": "isca-scheck23_interspeech",
+   "pids": [
+    "isca-scheck23_interspeech"
+   ],
+   "title": "STE-GAN: Speech-to-Electromyography Signal Conversion using Generative Adversarial Networks",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:subvocalspeechrecognitionviaclosetalkmicrophoneand",
+   "pid": "doi-10.15439-2017f153",
+   "pids": [
+    "doi-10.15439-2017f153"
+   ],
+   "title": "Subvocal Speech Recognition via Close-Talk Microphone and Surface Electromyogram Using Deep Learning",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:subwordlevellipreadingwithvisualattention",
+   "pid": "cvf-prajwal22-subword-vtp",
+   "pids": [
+    "cvf-prajwal22-subword-vtp"
+   ],
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:subwordunitbasednonaudiblespeechrecognitionusingsu",
+   "pid": "isca-walliczek06_interspeech",
+   "pids": [
+    "isca-walliczek06_interspeech"
+   ],
+   "title": "Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography",
+   "first_public": "2006",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "sub-word units",
+   "unit": "words",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfi",
+   "pid": "rs-10911750-handwrieeg",
+   "pids": [
+    "rs-10911750-handwrieeg",
+    "rs-10911750-xsadapt"
+   ],
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:talasynchronisedmultispeakercorpusofultrasoundtong",
+   "pid": "doi-10.1109-slt48900.2021.9383619",
+   "pids": [
+    "doi-10.1109-slt48900.2021.9383619"
+   ],
+   "title": "TaL: A Synchronised Multi-Speaker Corpus of Ultrasound Tongue Imaging, Audio, and Lip Videos",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:tapetstimealignedphonemeguidingforemgtospeechsynth",
+   "pid": "isca-han26f-tapets",
+   "pids": [
+    "isca-han26f-tapets"
+   ],
+   "title": "TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:temporalspatialcrossattentionnetworkforrecognizing",
+   "pid": "pmc-11224314-imgchars",
+   "pids": [
+    "pmc-11224314-imgchars"
+   ],
+   "title": "Temporal-spatial cross attention network for recognizing imagined characters",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:theemgukacorpusforelectromyographicspeechprocessin",
+   "pid": "isca-wand14b_interspeech",
+   "pids": [
+    "isca-wand14b_interspeech"
+   ],
+   "title": "The EMG-UKA Corpus for Electromyographic Speech Processing",
+   "first_public": "2014",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:thelipreadinggapdovsrmodelsperceivevisualspeechlik",
+   "pid": "isca-jain26_interspeech",
+   "pids": [
+    "isca-jain26_interspeech"
+   ],
+   "title": "The Lipreading Gap: Do VSR Models Perceive Visual Speech Like Human Lipreaders?",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:themutesilentspeechrecognitionsystem",
+   "pid": "isca-meltzner13-mute",
+   "pids": [
+    "isca-meltzner13-mute",
+    "isca-meltzner13_interspeech"
+   ],
+   "title": "The MUTE Silent Speech Recognition System",
+   "first_public": "2013",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:thinkingoutloudanopenaccesseegbasedbcidatasetforin",
+   "pid": "pmc-8844234-innerspeechds",
+   "pids": [
+    "pmc-8844234-innerspeechds"
+   ],
+   "title": "Thinking out loud, an open-access EEG-based BCI dataset for inner speech recognition",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:tonguecontourtrackingandsegmentationinlingualultra",
+   "pid": "pmc-9689563-utitrack",
+   "pids": [
+    "pmc-9689563-utitrack"
+   ],
+   "title": "Tongue Contour Tracking and Segmentation in Lingual Ultrasound for Speech Recognition: A Review",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:towardsanendtoendframeworkforinvasivebrainsignalde",
+   "pid": "arxiv-2406.11568",
+   "pids": [
+    "arxiv-2406.11568"
+   ],
+   "title": "Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:towardsapracticalliptospeechconversionsystemusingd",
+   "pid": "arxiv-2104.14467",
+   "pids": [
+    "arxiv-2104.14467"
+   ],
+   "title": "Towards a practical lip-to-speech conversion system using deep neural networks and mobile application frontend",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:towardsapracticalsilentspeechinterfacebasedonvocal",
+   "pid": "issp2011-denby-portable-ssi",
+   "pids": [
+    "issp2011-denby-portable-ssi"
+   ],
+   "title": "Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging",
+   "first_public": "2011-06",
+   "timing": "concurrent",
+   "decision": "concurrent",
+   "decision_reason": "same group; interactive digit dialing",
+   "unit": "isolated words",
+   "signal": "ultrasound + lip video"
+  },
+  {
+   "key": "t:towardsapracticalsilentspeechrecognitionsystem",
+   "pid": "isca-deng14b-practicalssi",
+   "pids": [
+    "isca-deng14b-practicalssi",
+    "isca-deng14b_interspeech"
+   ],
+   "title": "Towards a Practical Silent Speech Recognition System",
+   "first_public": "2014",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:towardsasegmentalvocoderdrivenbyultrasoundandoptic",
+   "pid": "isca-hueber08_segvocoder",
+   "pids": [
+    "isca-hueber08_segvocoder"
+   ],
+   "title": "Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongu",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "phone recognition then synthesis",
+   "unit": "phones",
+   "signal": "ultrasound + lip video"
+  },
+  {
+   "key": "t:towardsasilentspeechinterfaceforportuguesesurfacee",
+   "pid": "doi-10.5220-0003786100910100",
+   "pids": [
+    "doi-10.5220-0003786100910100"
+   ],
+   "title": "Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge",
+   "first_public": "2012-02",
+   "timing": "concurrent",
+   "decision": "concurrent",
+   "decision_reason": "Portuguese words",
+   "unit": "isolated words",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:towardscontinuousspeechrecognitionusingsurfaceelec",
+   "pid": "isca-jou06_interspeech",
+   "pids": [
+    "isca-jou06_interspeech"
+   ],
+   "title": "Towards Continuous Speech Recognition Using Surface Electromyography",
+   "first_public": "2006",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "108-word decoding vocabulary, trigram",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:towardsharedautonomycontrolschemesforhumanrobotsys",
+   "pid": "pmc-7593660-sharedaut",
+   "pids": [
+    "pmc-7593660-sharedaut"
+   ],
+   "title": "Toward Shared Autonomy Control Schemes for Human-Robot Systems: Action Primitive Recognition Using Eye Gaze Features",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:towardsreallifeapplicationofemgbasedspeechrecognit",
+   "pid": "isca-wand14_interspeech",
+   "pids": [
+    "isca-wand14_interspeech"
+   ],
+   "title": "Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation",
+   "first_public": "2014",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:towardsrobustultrasoundbasedsilentspeechrecognitio",
+   "pid": "isca-wen26d_interspeech",
+   "pids": [
+    "isca-wen26d_interspeech"
+   ],
+   "title": "Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Aware and Context-Rich Representations",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:towardsspeakeradaptivespeechrecognitionbasedonsurf",
+   "pid": "doi-10.5220-0001549601550162",
+   "pids": [
+    "doi-10.5220-0001549601550162"
+   ],
+   "title": "Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography",
+   "first_public": "2008",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "speaker adaptation, 108-word vocabulary",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:twostagevisualspeechrecognitionforintensivecarepat",
+   "pid": "pmc-9844948-vsricu",
+   "pids": [
+    "pmc-9844948-vsricu"
+   ],
+   "title": "Two-stage visual speech recognition for intensive care patients",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:ubgnetanuncertaintyawarebayesiangatingnetworkforro",
+   "pid": "arxiv-2607.06892",
+   "pids": [
+    "arxiv-2607.06892"
+   ],
+   "title": "UBG-Net: An Uncertainty-aware Bayesian Gating Network for Robust Audio-Visual Speech Recognition",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:ultrasoundbasedsilentspeechinterfacebuiltonacontin",
+   "pid": "doi-10.21437-interspeech.2019-2046",
+   "pids": [
+    "doi-10.21437-interspeech.2019-2046",
+    "isca-csapo19-usvocoder",
+    "isca-csapo19_interspeech"
+   ],
+   "title": "Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder",
+   "first_public": "2019",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:ultrathincrystallinesiliconbasedstraingaugeswithde",
+   "pid": "pmc-9530138-straintssi",
+   "pids": [
+    "pmc-9530138-straintssi"
+   ],
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:updatingthesilentspeechchallengebenchmarkwithdeepl",
+   "pid": "arxiv-1709.06818",
+   "pids": [
+    "arxiv-1709.06818",
+    "doi-10.1016-j.specom.2018.02.002"
+   ],
+   "title": "Updating the silent speech challenge benchmark with deep learning",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:usingmagnetoencephalographytoexaminewordrecognitio",
+   "pid": "pmc-7773883-megword",
+   "pids": [
+    "pmc-7773883-megword"
+   ],
+   "title": "Using magnetoencephalography to examine word recognition, lateralizati",
+   "first_public": "2020",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:visionbasedsilentspeechrecognitionusinghybrid3dcnn",
+   "pid": "doi-10.64388-irev9i6-1713196",
+   "pids": [
+    "doi-10.64388-irev9i6-1713196",
+    "irej-1713196-hybrid"
+   ],
+   "title": "Vision-Based Silent Speech Recognition Using Hybrid 3D-CNN and Bi-LSTM Architecture",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:vocoderfreenonparallelconversionofwhisperedspeechw",
+   "pid": "arxiv-2306.06514",
+   "pids": [
+    "arxiv-2306.06514"
+   ],
+   "title": "Vocoder-Free Non-Parallel Conversion of Whispered Speech With Masked Cycle-Consistent Generative Adversarial Networks",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:vowelspeechrecognitionfromratelectroencephalograph",
+   "pid": "pmc-9223328-ratvowel",
+   "pids": [
+    "pmc-9223328-ratvowel"
+   ],
+   "title": "Vowel speech recognition from rat electroencephalography using long short-term memory neural networks",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwit",
+   "pid": "cvf-hong23-avrelscore",
+   "pids": [
+    "cvf-hong23-avrelscore"
+   ],
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling and Reliability Scoring",
+   "first_public": "2023",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:watchyourmouthsilentspeechrecognitionwithdepthsens",
+   "pid": "doi-10.1145-3613904.3642092",
+   "pids": [
+    "doi-10.1145-3613904.3642092"
+   ],
+   "title": "Watch Your Mouth: Silent Speech Recognition with Depth Sensing",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:waveletbasedfrontendforelectromyographicspeechreco",
+   "pid": "isca-wand07_emgwav",
+   "pids": [
+    "isca-wand07_emgwav",
+    "isca-wand07_interspeech"
+   ],
+   "title": "Wavelet-based Front-End for Electromyographic Speech Recognition",
+   "first_public": "2007",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "wavelet front end, 108-word vocabulary",
+   "unit": "sentences",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstr",
+   "pid": "arxiv-2411.18266",
+   "pids": [
+    "arxiv-2411.18266",
+    "pmc-12816716-intelligent-throat"
+   ],
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:whispsynthscalingmultilingualwhispercorpusthroughr",
+   "pid": "arxiv-2603.14853",
+   "pids": [
+    "arxiv-2603.14853"
+   ],
+   "title": "WhispSynth: Scaling Multilingual Whisper Corpus through Real Data Curation and A Novel Pitch-free Generative Framework",
+   "first_public": "2026",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:wholewordrecognitionfromarticulatorymovementsforsi",
+   "pid": "isca-wang12e-wholeword",
+   "pids": [
+    "isca-wang12e-wholeword",
+    "isca-wang12e_interspeech"
+   ],
+   "title": "Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces",
+   "first_public": "2012",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:wirelessmouthmotionrecognitionsystembasedoneegemgs",
+   "pid": "pmc-11244127-mouthmotion",
+   "pids": [
+    "pmc-11244127-mouthmotion"
+   ],
+   "title": "Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments",
+   "first_public": "2024",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:wordandobjectrecognitionduringreadingacquisitionme",
+   "pid": "pmc-5437840-wordobj",
+   "pids": [
+    "pmc-5437840-wordobj"
+   ],
+   "title": "Word and object recognition during reading acquisition: MEG evidence",
+   "first_public": "2017",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:wordlevelerroranalysisindecodingsystemsfromspeechr",
+   "pid": "isca-huang25j_interspeech",
+   "pids": [
+    "isca-huang25j_interspeech"
+   ],
+   "title": "Word-Level Error Analysis in Decoding Systems: From Speech Recognition to Brain-Computer Interfaces",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:multiresolutiondiscriminativemodelsforsubvocalicsp",
+   "pid": "isca-raugas10-subvocal",
+   "pids": [
+    "isca-raugas10-subvocal",
+    "isca-raugas10_interspeech"
+   ],
+   "title": "Multi resolution discriminative models for subvocalic speech recognition",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "65 mouthed words",
+   "unit": "isolated words",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:mutualinformationanalysisforfeatureandsensorsubset",
+   "pid": "isca-sridhar10_interspeech",
+   "pids": [
+    "isca-sridhar10_interspeech"
+   ],
+   "title": "Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "feature and sensor selection with HMM word recognition",
+   "unit": "isolated words",
+   "signal": "EMG"
+  },
+  {
+   "key": "t:onacquiringspeechproductionknowledgefromarticulato",
+   "pid": "isca-neiberg09_interspeech",
+   "pids": [
+    "isca-neiberg09_interspeech"
+   ],
+   "title": "On Acquiring Speech Production Knowledge from Articulatory Measurements for Phoneme Recognition",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "acoustic input at test"
+  },
+  {
+   "key": "t:continuousepisodicmemorybasedspeechrecognitionusin",
+   "pid": "isca-demange11_interspeech",
+   "pids": [
+    "isca-demange11_interspeech"
+   ],
+   "title": "Continuous episodic memory based speech recognition using articulatory dynamics",
+   "first_public": "2011-08",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "decision_reason": "acoustic input at test"
+  },
+  {
+   "key": "t:astudyoftheeffectivenessofarticulatorystrokesforph",
+   "pid": "isca-molina11_interspeech",
+   "pids": [
+    "isca-molina11_interspeech"
+   ],
+   "title": "A study of the effectiveness of articulatory strokes for phonemic recognition",
+   "first_public": "2011-08",
+   "timing": "concurrent",
+   "decision": "concurrent",
+   "decision_reason": "articulatory stroke phone recognition",
+   "unit": "phones",
+   "signal": "EMA"
+  },
+  {
+   "key": "t:characterizingsilentandpseudosilentspeechusingrada",
+   "pid": "isca-holzrichter09_radar",
+   "pids": [
+    "isca-holzrichter09_radar"
+   ],
+   "title": "Characterizing Silent and Pseudo-Silent Speech using Radar-like Sensors",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "sensor characterization without a recognizer score"
+  },
+  {
+   "key": "t:multimodalhmmbasedspeechtospeechconversionsystemfo",
+   "pid": "doi-10.21437-interspeech.2009-230",
+   "pids": [
+    "doi-10.21437-interspeech.2009-230"
+   ],
+   "title": "Multimodal HMM-based speech-to-speech conversion system for silent speech interfaces",
+   "first_public": "2009",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "murmur microphone conversion (acoustic signal)"
+  },
+  {
+   "key": "t:nonaudiblemurmurrecognitionbasedonfusionofaudioand",
+   "pid": "isca-heracleous10-nam",
+   "pids": [
+    "isca-heracleous10-nam",
+    "isca-heracleous10_interspeech"
+   ],
+   "title": "Non-Audible Murmur recognition based on fusion of audio and visual streams",
+   "first_public": "2010",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "murmur microphone with lip video (acoustic signal)"
+  },
+  {
+   "key": "t:nonaudiblemurmurrecognition",
+   "pid": "isca-nakajima03_eurospeech",
+   "pids": [
+    "isca-nakajima03_eurospeech"
+   ],
+   "title": "Non-Audible Murmur Recognition",
+   "first_public": "2003",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "tissue-conducted murmur microphone (acoustic signal)"
+  },
+  {
+   "key": "t:nonaudiblemurmurrecognitioninputinterfaceusingstet",
+   "pid": "doi-10.1109-icassp.2003.1200069",
+   "pids": [
+    "doi-10.1109-icassp.2003.1200069"
+   ],
+   "title": "Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin",
+   "first_public": "2003",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "tissue-conducted murmur microphone (acoustic signal)"
+  },
+  {
+   "key": "t:nonaudiblemurmurnamrecognition",
+   "pid": "doi-10.1093-ietisy-e89-d.1.1",
+   "pids": [
+    "doi-10.1093-ietisy-e89-d.1.1"
+   ],
+   "title": "Non-Audible Murmur (NAM) Recognition",
+   "first_public": "2006",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "tissue-conducted murmur microphone (acoustic signal)"
+  },
+  {
+   "key": "t:asilentspeechsystembasedonpermanentmagnetarticulog",
+   "pid": "doi-10.1016-j.csl.2016.02.002",
+   "pids": [
+    "doi-10.1016-j.csl.2016.02.002"
+   ],
+   "title": "A silent speech system based on permanent magnet articulography and direct synthesis",
+   "first_public": "2016",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:differencesinarticulatorystrategiesbetweensilentwh",
+   "pid": "issp2011-hueber-ema-silent",
+   "pids": [
+    "issp2011-hueber-ema-silent"
+   ],
+   "title": "Differences in articulatory strategies between silent, whispered and normal speech? A pilot study using electromagnetic articulography",
+   "first_public": "2011-06",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "decision_reason": "phonetic study"
+  },
+  {
+   "key": "t:liptypeasilentspeechrecognizeraugmentedwithanindep",
+   "pid": "doi-10.1145-3411764.3445565",
+   "pids": [
+    "doi-10.1145-3411764.3445565"
+   ],
+   "title": "LipType: A Silent Speech Recognizer Augmented with an Independent Repair Model",
+   "first_public": "2021",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:machinelearningmethodsforautomaticsilentspeechreco",
+   "pid": "doi-10.3390-s22010299",
+   "pids": [
+    "doi-10.3390-s22010299"
+   ],
+   "title": "Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor",
+   "first_public": "2022",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "t:m2silentenablingmultiusersilentspeechinteractionsv",
+   "pid": "doi-10.1145-3706598.3714174",
+   "pids": [
+    "doi-10.1145-3706598.3714174"
+   ],
+   "title": "M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces",
+   "first_public": "2025",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later"
+  },
+  {
+   "key": "p:t:reconstitutiondelaparoleparimagerieultrasonoreetvideodelappareilvocal",
+   "pid": "t:reconstitutiondelaparoleparimagerieultrasonoreetvideodelappareilvocal",
+   "pids": [
+    "t:reconstitutiondelaparoleparimagerieultrasonoreetvideodelappareilvocal"
+   ],
+   "title": "Reconstitution de la parole par imagerie ultrasonore et video de l appareil vocal (doctoral thesis, Hueber)",
+   "first_public": "2009-12",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "target ref. 7; no source text in the collection; as cited by the concurrent ICPhS 2011 paper: ultrasound and lip video, vocalized ARCTIC corpus, word loop over the 2,271-word ARCTIC lexicon, 56.9% word accuracy",
+   "unit": "words",
+   "signal": "ultrasound + lip video",
+   "source_text": false
+  },
+  {
+   "key": "p:pmc-2970568-lfpwords",
+   "pid": "pmc-2970568-lfpwords",
+   "pids": [
+    "pmc-2970568-lfpwords"
+   ],
+   "title": "Decoding spoken words using local field potentials recorded from the cortical surface",
+   "first_public": "2010-09",
+   "timing": "prior",
+   "decision": "include",
+   "decision_reason": "10-word classifier from surface local field potentials during spoken words",
+   "unit": "isolated words",
+   "signal": "micro-ECoG"
+  },
+  {
+   "key": "p:pmc-23179-invariance",
+   "pid": "pmc-23179-invariance",
+   "pids": [
+    "pmc-23179-invariance"
+   ],
+   "title": "Invariance between subjects of brain wave representations of language",
+   "first_public": "1999-10",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "perception study: EEG classification of heard or read sentences and syllables"
+  },
+  {
+   "key": "p:pmc-2784218-wireless",
+   "pid": "pmc-2784218-wireless",
+   "pids": [
+    "pmc-2784218-wireless",
+    "doi-10.1371-journal.pone.0008218",
+    "pmc-2784218-wirelesssynth"
+   ],
+   "title": "A Wireless Brain-Machine Interface for Real-Time Speech Synthesis",
+   "first_public": "2009-12",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "neural-to-formant synthesis without a recognizer"
+  },
+  {
+   "key": "p:isca-brumberg09_bcisynth",
+   "pid": "isca-brumberg09_bcisynth",
+   "pids": [
+    "isca-brumberg09_bcisynth"
+   ],
+   "title": "Artificial speech synthesizer control by brain-computer interface",
+   "first_public": "2009-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "synthesizer control without a recognizer"
+  },
+  {
+   "key": "p:pmc-2829990-bcispeech",
+   "pid": "pmc-2829990-bcispeech",
+   "pids": [
+    "pmc-2829990-bcispeech"
+   ],
+   "title": "Brain-Computer Interfaces for Speech Communication",
+   "first_public": "2010-04",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "review"
+  },
+  {
+   "key": "p:pmc-2944670-bciat",
+   "pid": "pmc-2944670-bciat",
+   "pids": [
+    "pmc-2944670-bciat"
+   ],
+   "title": "Combining brain-computer interfaces and assistive technologies: state-of-the-art and challenges",
+   "first_public": "2010-09",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "review"
+  },
+  {
+   "key": "p:pmc-2967728-categoricalstg",
+   "pid": "pmc-2967728-categoricalstg",
+   "pids": [
+    "pmc-2967728-categoricalstg"
+   ],
+   "title": "Categorical speech representation in human superior temporal gyrus",
+   "first_public": "2010-10",
+   "timing": "prior",
+   "decision": "exclude",
+   "decision_reason": "perception study without a recognizer score"
+  },
+  {
+   "key": "p:pmc-3096823-phoneme-intracortical",
+   "pid": "pmc-3096823-phoneme-intracortical",
+   "pids": [
+    "pmc-3096823-phoneme-intracortical",
+    "pmc-3096823-phonintent"
+   ],
+   "title": "Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex",
+   "first_public": "2011-05",
+   "timing": "concurrent",
+   "decision": "concurrent",
+   "decision_reason": "intracortical classifier of attempted phonemes",
+   "unit": "phones",
+   "signal": "intracortical"
+  },
+  {
+   "key": "p:pmc-3127251-tempo",
+   "pid": "pmc-3127251-tempo",
+   "pids": [
+    "pmc-3127251-tempo"
+   ],
+   "title": "Linking speech perception and neurophysiology: speech decoding guided by cascaded oscillators locked to the input rhythm",
+   "first_public": "2011-06",
+   "timing": "concurrent",
+   "decision": "exclude",
+   "decision_reason": "perception model on acoustic input"
+  },
+  {
+   "key": "p:doi-10.1038-s41586-023-06377-x",
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "pids": [
+    "doi-10.1038-s41586-023-06377-x",
+    "pmc-10468393-neuroprosthesis"
+   ],
+   "title": "A high-performance speech neuroprosthesis",
+   "first_public": "2023-08",
+   "timing": "later",
+   "decision": "later",
+   "decision_reason": "later; online sentence decoding with a 125,000-word vocabulary, silent attempted speech"
+  }
+ ],
+ "used_by": [
+  "recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface"
+ ]
+}
