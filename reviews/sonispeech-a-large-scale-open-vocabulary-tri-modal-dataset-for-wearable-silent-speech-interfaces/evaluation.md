@@ -1,54 +1,137 @@
-# Evaluation: SoniSpeech review
+# Evaluator: a language model separate from the writer
 
-Date: 2026-11-23. Fallback evaluator (claim table only). Input: the compact review, its Verdict, its component sections and its claim table. No sources were reopened. Points marked "from memory" come from the evaluator's own knowledge and need checking against the source before anyone applies them.
+Review: SoniSpeech (arXiv 2608.00803v1, first public 2026-08-01; Proc. Interspeech 2026, 849–854, doi:10.21437/Interspeech.2026-1625). Evaluated 2026-12-09 against the ISCA and arXiv texts of the target, the later text arXiv 2610.15671v1 (2026-10-11), the source texts of the cited works, the four topic audits and the published JSON. check_review.py: 0 FAIL, 1 WARN (10 papers read besides the target, budget 8).
 
-## Claim check
+Findings: 18 in total (high 3, medium 7, low 8).
 
-| # | Claim | Where checked | Result | Note |
-|---|---|---|---|---|
-| 1 | Paper moves eyewear acoustic sensing from command sets to open-vocabulary sentences | Row 1, t1/t2 | correct | The quotes say "first large-scale, open-vocabulary" and "first open-vocabulary baseline ... 26.3% WER". |
-| 2 | Closest earlier acoustic system used 54 sentences [2] | Row 2, c1 | correct (number); judgment questionable | The 54 sentences are in the quote. But 54 sentences is a closed set, so it is not evidence that open-vocabulary acoustic sensing is standard. The closest prior is also missing: EchoSpeech (Zhang et al., CHI 2023), FMCW echo profiles on eyewear with a command and digit set, by the same group (from memory). |
-| 3 | Corpus matches earlier one-speaker silent corpora in size [3], [4] | Rows 2, 13, 14, c12/c8 | wrong (as framed) | The c12 quote says "utterances by a single speaker" and does not say silent. SSR7000 is an ultrasound-plus-audio corpus and is probably voiced (from memory). In hours, SoniSpeech's valid time is 26.7 h over 18,000 utterances, so roughly 13 h is silent (inference). That is far more than the 3.6 h of silent EMG in [4]. |
-| 4 | Voiced-to-silent transfer was shown for silent EMG in 2020 [4] | Row 3/18, c11 | insufficient evidence | The c11 quote is cut off: "show that such a transfer causes a". No number or condition survives. |
-| 5 | Without vocalized-only data, EMG silent WER rose to 71.6% [4] | Rows 3/17, c10 | correct (number); context missing | No baseline is given. The full model is about 68% WER (from memory), so the effect is about 3.6 points. [4] scores ASR run on synthesized audio, not direct recognition. "Shown in 2020" overstates the match with a 33.7% to 26.3% gain. |
-| 6 | M12 behind: one speaker, held-out sessions, one run | Rows 4, 19, 21, 22, t63/t54 | correct (facts); verdict partly supported | The single speaker is quoted. Seeds are missing (absence; Table 3 gives single values). The pattern counts show 6 of 22 studies use random splits, which is weaker than holding out sessions. Only 7 of 22 hold out users, a plurality and not a majority. |
-| 7 | 26.3% is a floor for this corpus, not evidence beyond this speaker | Row 5, t47/t63 | correct | |
-| 8 | Abstract's 34 h is session time; valid utterances total 26.7 h | Row 24, t83/t5 | partly correct | The quote says "34 hours across 18,000 utterances" and does not mention sessions. Calling it "session time" is an inference. |
-| 9 | Voiced-data gain called "significant" (§5.1) without a test | Row 25, t86 | no quote | The quoted sentence says "confirms" and does not contain "significant". |
-| 10 | Baselines use 140 of 160 training sessions after a mic channel failure | Row 26, t38/t57/t8 | correct | 180 sessions per mode, with 1,000 of 9,000 sentences held out for test, leaves 160 for training. The noise hit the last 20 silent and 11 voiced sessions. |
-| 11 | No WER on 242 unseen test word types | Row 27, t12 | correct | Absence claim. The count is quoted. |
-| 12 | Robustness is cited from command-set work (§6), not measured | Row 28, t55 | insufficient evidence | t55 shows only the single quiet environment. No quote shows the citation of command-set work. |
-| 13 | M05 usual approach: 28 studies, 16 Doppler, 12 FMCW/echo | Rows 6, 33, 34 | contradiction | The body says "28 unique studies (pattern match)". The Appendix row says "22 pattern match ... topic population 28". |
-| 14 | [2] reached 8.4% WER on held-out users (2020) | Row 9, c1 | no quote | 8.4% is not in the quote. |
-| 15 | [6] cross-user FMCW 14.22–19.05% WER over 41 words, after 10-word fine-tuning | Rows 9, 20, c3 | mismatch | The only quote gives "WER-w ... 4.56% to 8.96%". The 14.22–19.05% range, the 41 words and the 10-word fine-tuning appear in no quote. This number carries the M05 and M12 state-of-the-art lines and the summary table. |
-| 16 | [5] tested on 5 speakers disjoint from 15 training speakers | Row 21, c4 | partly correct | "5 speakers" is quoted, but "15 training speakers" is not. [5] is voiced multimodal ASR (audio plus ultrasonic Doppler), not silent speech, so it is a weak yardstick for an SSI split. |
-| 17 | [2] used leave-one-domain-out over users | Row 21, c2 | correct (loosely) | The quote says "different users and positions". |
-| 18 | [7] lowered Gaddy benchmark WER from 28.8% to 12.2% | Row 11, c5 | correct | |
-| 19 | [7] reached 22.2% with a 4-gram LM alone | Rows 11, 29, c6/c7 | insufficient evidence | The table row "MONA 9.1% 7.7% 8.9% 22.2%" has no column header, so neither the condition (silent EMG, 4-gram, no LLM) nor the column is shown. |
-| 20 | 4-point gap to 22.2% mixes sensor and decoder | Row 12 | judgment incomplete | The gap also mixes speaker, corpus, vocabulary and test split. The two WERs come from different benchmarks. |
-| 21 | SSR7000 has 7,484 utterances; 9,000 is about 1.2 times that | Rows 13, 14 | correct (arithmetic); count not quoted | 9,000 / 7,484 = 1.20. The number 7,484 is not in the c12 quote. |
-| 22 | EMG corpus has 9,828 word types vs 5,356 here | Rows 13, 14, c9/t10 | correct | |
-| 23 | Adding voiced data cuts silent WER from 33.7% to 26.3% (22% relative) | Row 17, t45/t47 | correct | 7.4 / 33.7 = 22.0%. |
-| 24 | [8] lowers silent EMG WER from 26.75% to 25.14%, 10 seeds, p = 0.002; labelled [concurrent] | Row 16, c14/c15 | partly correct | 26.75%, the 6.0% relative reduction and the 10 seeds are quoted. 25.14% is consistent with them. p = 0.002 is not quoted. The [concurrent] label fits (Interspeech 2026 against an August 2026 preprint), and [8] is not treated as prior work. |
-| 25 | M03 usual approach: paired audio "most frequent", 31 of 138 | Rows 15, 41 | insufficient evidence | No other category counts are given. The same "slot-filled 31" also appears for M02 in the summary table, which suggests a copied count. |
+## Checked and correct
 
-## Required fixes, by impact
+- Standing figures: 26.3% silent WER (Table 3, voiced+silent training, greedy CTC, no external LM, §5.1, §6); 1,000 test sentences per mode (§3.2, Table 2); one speaker (§3.3).
+- Later paper arXiv 2610.15671, Table 1: 22.2 (160 sessions, no LM), 18.8 (lexicon + 4-gram), 17.1 (Qwen3-4B rescoring), 14.9 (5-model ensemble), all on "the full 1,000-sentence silent test set" (§4). 3.4 + 1.7 = 5.1 points (Verdict) is correct. The 0.8 points for the 20 faulty-microphone sessions is correct (Table 2, 23.6 to 22.8 without channel duplication). Labelling it [concurrent] is correct: 2026-10-11 is 2.3 months after 2026-08-01. No other result on this test set was found, either in the collection or on the web.
+- Arithmetic: 22% relative, from 33.7 to 26.3; 9,000 / 7,484 = 1.20; 9,000 × 5.41 s = 13.5 h; 13.5 / 3.6 = 3.76; 28 − 1 = 27. Each sentence carries `<!--calc-->`.
+- Comparators: Benster 22.2% (MONA with a 4-gram LM) and 12.2% (LISA) on the Gaddy silent test (Table 3). Gaddy: 3.6 h silent, 9,828 words, 68.0 vs 71.6. SSR7000: 7,484 silent utterances, one speaker. Lee: 26.75 ± 0.99 to 25.14 ± 0.90, 10 seeds, p = 0.002. M2SILENT: 14.22–19.05% cross-user.
+- Quote "demonstrates that open-vocabulary wearable SSI is a tractable problem" (§6) is exact. The single speaker, the single quiet environment and the 160/20 train/test sessions per mode (§3.3) are correctly reported. Abstract 34 h vs 34.1 h session time vs 26.7 h valid recordings (§3.4) is correct.
+- DOIs: all seven resolve to the right record (Interspeech.2026-1625, Interspeech.2026-2931, 10.63317/2b659u3p6oeh, 10.1145/3706598.3714174, Interspeech.2007-284, 2020.emnlp-main.445). The Crossref record of the target gives Interspeech 2026, pages 849–854, authors Zhang, Liu, Guimbretière, Zhang.
+- New rules: no pipeline vocabulary before the Appendix; `short` has no slot codes and leads with the standing; the first Verdict sentence gives the standing at publication and today; body length is 6,701 characters; no Japanese, no tool names and no model names in the .md.
 
-1. **[6] numbers.** No quote gives 14.22–19.05% WER, 41 words or 10-word fine-tuning. The only quote gives WER-w of 4.56–8.96%. Find the source quote or replace the number in the M05 and M12 state-of-the-art lines and in the summary table.
-2. **SSR7000 called "silent".** The quote does not say the utterances are silent, and the corpus is probably voiced ultrasound plus audio (from memory). Recheck. If voiced, rewrite the M11 comparison, the Verdict's "matches earlier one-speaker silent corpora" and the "large-scale holds for acoustic sensing only" bullet.
-3. **Size comparison in hours.** SoniSpeech has about 13 h of valid silent speech (inference from 26.7 h over two modes). [4] has 3.6 h. Measured this way the corpus is larger than the one-speaker silent EMG corpus. State the hours, then decide whether M11 is still `standard`.
-4. **M05 verdict contradicts itself.** The section calls 26.3% "the open-vocabulary reference for acoustic sensing in 2026" but rates the slot `standard`, citing a 54-sentence closed set. Either apply the `ahead` rules (Appendix count, deciding priors, effect repeated) or explain why open vocabulary on one speaker is not a step. Name EchoSpeech (CHI 2023, eyewear FMCW, same group) as the deciding prior from which the FMCW echo profiles come.
-5. **[4] as precedent for M03/M04.** Give the full-model baseline beside 71.6% (about 68%, from memory, so a gain of about 3.6 points). Note that [4] scores ASR on synthesized audio. Replace the cut-off c11 quote with one that states the transfer result and its number. Soften "shown for silent EMG in 2020" to "the direction was shown".
-6. **"Significant" (§5.1).** Quote the sentence that uses the word, or drop the bullet. t86 does not say it.
-7. **[2] 8.4% WER on held-out users.** Add a quote that contains the number and the held-out condition.
-8. **[7] 22.2%.** Quote the column header or the text giving the condition (silent EMG, 4-gram LM, no LLM rescoring). Add speaker, corpus and vocabulary to the list of things the 4-point gap mixes.
-9. **Ledger count inconsistencies.** Reconcile M05 "28 unique studies (pattern match)" with the Appendix's "22 pattern match; population 28". Check the duplicated "slot-filled 31" for M02 and M03. Support "most frequent" with the other category counts or drop it.
-10. **M12 `behind`.** Six of 22 studies use random splits, which are weaker than holding out sessions. Of the deciding priors, [5] is voiced multimodal ASR and [6] is a small vocabulary. Base the verdict on what is missing (a single speaker, no seeds and no validation split), not on the split type alone.
-11. **[8] p = 0.002 and 25.14%.** Add the quote, or drop p.
-12. **Robustness bullet.** Add the §6 quote that cites command-set work for walking, noise and other users.
-13. **"34 hours is session time".** The quote says "34 hours across 18,000 utterances". Reword to "the abstract's 34 h against 26.7 h of valid utterance recordings" unless a quote ties 34 h to sessions.
+## Findings
 
-## Scores
+### 1. High: the M05 population is not "studies decoding speech from an emitted acoustic signal"
+- Location: M05 Usual approach ("Of 28 unique studies decoding speech from an emitted acoustic signal (Appendix), 16 use Doppler features and 12 FMCW or echo profiles"); slots.json M05 (n 28, matched 16); Appendix M05.
+- Evidence: the M05 audit candidate list contains at least 13 entries that the review's own inclusion rule excludes:
+  - two SSI reviews (arXiv 2603.11877, doi-10.1038-s44460-025-00010-2);
+  - a mechano-acoustic sensor review (doi-10.1039-d4nr05145a) and an electrolarynx review (pmc-5484568);
+  - B-mode ultrasound (SottoVoce);
+  - IR-UWB radar (counted under two keys) and FMCW radar (pmc-8781659-fmcw-radar);
+  - EMG nasal-vowel detection (pmc-4466523);
+  - a triboelectric mask (pmc-11124924);
+  - a perception experiment (isca-svanfeldt05);
+  - head-gesture recognition (isca-sasou10);
+  - a radar/laser multimodal dataset (arXiv 2303.08295).
 
-- Procedure: 6/10. Most numbers are traced. The quotes behind the [6], [2], [7] and [8] figures are cut off or missing, and two count totals disagree.
-- Final text: 6/10. The position is clear and fair on chronology. The corpus-size framing and the M05 verdict rest on comparisons that the quoted evidence does not carry.
+  The two voice-activity-detection papers are not speech decoding either. The 16 "Doppler" pids include the review 2603.11877 and the FMCW-radar paper. The audit note shows the 16 and 12 are keyword-match counts over the text, not design counts.
+- Fix: filter the population to acoustic-sensing decoders and dedupe versions. Restate the usual design as a design count with its denominator, or as "keyword matches" in the Appendix and plain counts in the body. Then recheck the "other 27" absence sentence against the filtered number.
+
+### 2. High: the M11 "ahead by design" verdict double-counts the M05 novelty
+- Location: M11 verdict ("ahead by design: none of the earlier corpora among the 110 ... pairs open-vocabulary silent and voiced sentences with acoustic sensing"); Verdict sentence 2.
+- Evidence: without the qualifier "with acoustic sensing", the design is Gaddy 2020's design: parallel silent and vocalized open-vocabulary sentences from one speaker, with 3.6 h silent and 3.9 h vocalized (Table 2 of that paper). The target says it follows this design (§1, §6: "This follows the approach of LJSpeech [7], Gaddy's EMG corpus [3], SSR7000 [10]"). TaL (cited by the target as [5]) also pairs silent and modal speech. The design novelty is therefore the sensor, which is already credited under M05.
+- Fix: either set M11 to standard by design, or justify `ahead` under rule (b)/(c) by scale. A scale argument must name the largest earlier silent open-vocabulary corpus of any signal, not only SSR7000 and Gaddy. Change "both ahead" in the Verdict to match.
+
+### 3. High: "7 of 22 ... user-held-out" counts reviews as studies, and the M12 behind verdict uses a different setting from M11
+- Location: "Where the claims outrun the evidence" bullet 1; slots.json M12 (n 22, matched 7); Appendix M12; Verdict sentence 4.
+- Evidence:
+  - Three of the five example pids for the M12 count of 7 are reviews (arXiv 2603.11877, doi-10.1038-s44460-025-00010-2, pmc-5484568-electrolarynx). The inclusion rule says reviews count as keyword matches only.
+  - The M12 yardstick is closed-set, multi-user acoustic sensing: Zhu 2007 uses voiced digits, Luo 2020 uses 54 sentences, M2SILENT uses 41 words with per-user fine-tuning.
+  - In the open-vocabulary setting the review itself uses for M11, single-speaker corpora with session or text splits are common: 36 of 110, including the Gaddy and SSR7000 benchmarks that the review cites as state of the art. That breaks the one-setting-definition rule.
+  - The yardstick ("best comparable work" or "typical of the field") is not stated.
+  - The authors state the single-speaker scope themselves and justify it (§6). The §6 conclusion is scoped by it, not undone by it.
+- Fix: recount without reviews. State the yardstick. Either judge M12 in the open-vocabulary setting (probably standard, with the single-speaker scope credited to §6) or explain why the closed-set acoustic population is the right comparison. If M12 stays behind, name the conclusion it actually undoes.
+
+### 4. Medium: Luo 2020 is mischaracterized as "54 closed sentences"
+- Location: Verdict sentence 1; M05 Usual approach; verdict.json standing.basis ("decoded closed sets only").
+- Evidence: the Luo abstract reports "8.4% in speaker-independent and environment-independent settings, and 8.1% for unseen sentence testing". §4.3 describes a leave-one-sentence-out test, "the testing sentences are not included in the training set". The vocabulary is 29 words (§4.1: "A total of 29 words are included in these sentences"), Standard Chinese, recorded on a smartphone with 10 volunteers.
+- Fix: "earlier acoustic sensing reached 8.4% WER on 54 sentences from a 29-word vocabulary on a smartphone, and 8.1% on held-out sentences of that vocabulary". The null prior best for open vocabulary still holds.
+
+### 5. Medium: Lip-Siri, an earlier open-sentence result from a minimally obtrusive sensor, is not named
+- Location: Verdict; M05 State of the art; "Where the claims outrun the evidence".
+- Evidence: Lip-Siri (Tian et al., arXiv 2601.18177v1, 26 Jan 2026; in the review's own M11 population as arxiv-2601-18177-lipsiri) presents "the first Wi-Fi backscatter-based SSI that supports open-vocabulary sentence recognition via lexicon-guided subword decoding". It reports a WER of 36.87% with 15 participants on 340 sentences, using a random 80/20 split plus 3 held-out users (§VI-B). It is neither acoustic nor wearable, so the "first from acoustic echoes" claim survives. It is prior by six days beyond the six-month window. The target's §2.2 says minimally obtrusive SSIs are "universally evaluated on small, fabricated command sets". Lip-Siri contradicts that sentence, and so does Luo's unseen-sentence test.
+- Fix: name Lip-Siri as the closest earlier open-sentence result from a minimally obtrusive non-contact sensor, with its conditions. Add the §2.2 overstatement to "Where the claims outrun the evidence", noting that it appeared only six months before the target.
+
+### 6. Medium: the M11 population counts are mislabelled and not dated to the target's time
+- Location: M11 Usual approach ("62 name surface EMG, 54 video, 21 ultrasound tongue imaging and 4 acoustic sensing"; "Of the four acoustic-sensing ones, the only earlier decoding corpus is the 54-sentence set"); Appendix M11.
+- Evidence:
+  - The Appendix says the 4 "acoustic sensing" entries include a depth-sensing study (Watch Your Mouth) and an ultrasound tongue imaging benchmark. Only the target and Luo are acoustic sensing.
+  - The 110 include work after 2026-08-01 (arXiv 2608.18114, 2608.20186, 2608.26213, 2609.20839, 2609.21288, 2609.24391, 2609.28988, 2609.36736).
+  - The 110 also include reviews (doi-10.1007-s00521-024-10456-z, doi-10.1109-access.2020.3026579, doi-10.3390-brainsci15040336, pmc-13383455) and AVSR and whisper papers without silent material.
+  - The usual approach must be judged at the target's time with reviews excluded.
+- Fix: in the body, say "2 acoustic-sensing studies (the target and [2])". Restrict the denominator to work first public before 2026-08-01, drop reviews, and report the excluded numbers in the Appendix.
+
+### 7. Medium: the M05 and M12 denominators disagree for the "same population"
+- Location: M05 (28) vs M12 bullet and table (22); Appendix M12 ("Inclusion rule: the M05 population").
+- Evidence: the M12 audit uses string_match_unique 22. The M05 audit uses population_unique 28, which adds 10 keyword-only folders after deduplication.
+- Fix: use one filtered population for both slots, or explain the difference in the Appendix.
+
+### 8. Medium: acoustic-sensing priors from the target's reference list are not named
+- Location: M05 Usual approach and verdict; References.
+- Evidence: the target cites EchoSpeech [4] (31 commands, eyewear, CHI 2023), HPSpeech [15], EarCommand [16] and ReHEarSSE [17] (silently spelled words from an earable). EchoSpeech is named in the M05 text ("from EchoSpeech, a 31-command eyewear system") but has no reference entry. EarCommand and ReHEarSSE are missing from the population. The population holds HEar-ID (arXiv 2512.16518), which decodes silent spelling with a 27-letter output over 50 words. A letter-level decoder can in principle produce any word, so the M05 absence claim must be bounded to word- and sentence-level decoding of natural articulation.
+- Fix: cite EchoSpeech. Name EarCommand and ReHEarSSE through the target's citations, with labels. Bound the "first" claim: "first open-vocabulary word or sentence recognition from articulation (not spelling) by acoustic sensing", with HEar-ID and ReHEarSSE named as the closest spelling-based priors.
+
+### 9. Medium: the "today" values omit the conditions that produce them
+- Location: Verdict sentence 1; M05 State of the art; table cells M05, M07 and M11; verdict.json standing.today; `short` ("the same test set now reaches 14.9%").
+- Evidence: the 22.2% uses 160 sessions, including the 20 the target discards, plus 104 h of synthetic pretraining and a channel-duplication augmentation (arXiv 2610.15671, Tables 1–2). Under the target's 140-session budget the later system reaches 23.6%, or 25.9% without synthetic data. Verdict sentence 5 calls this [concurrent] work "later".
+- Fix: add "with 20 more real sessions and 104 h of synthetic pretraining (23.6% on the target's 140 sessions)". Replace "later took" with "a [concurrent] system took". In `short`, add "with a language model and ensembling" after 14.9%.
+
+### 10. Medium: the standing task gives the corpus vocabulary as the test condition
+- Location: M05 State of the art ("26.3% silent WER over 5,356 word types (Table 2, Table 3)"); verdict.json standing.task.
+- Evidence: 5,356 is the corpus total. The test set has 1,684 word types, 242 of them unseen in training (§3.4, Table 2).
+- Fix: "1,000 test sentences, 1,684 word types, 242 unseen in training; 5,356 word types in the corpus".
+
+### 11. Low: the authors' own "first" claim is not credited to them
+- Location: Verdict sentence 1; M05 verdict.
+- Evidence: the authors make the claim in the abstract ("the first benchmark for this task"), in contribution 3 (§1) and in §5.1 ("To our knowledge, this is the first time open-vocabulary WER has been reported for an unobtrusive acoustic-sensing SSI").
+- Fix: "The authors' claim to the first open-vocabulary result for acoustic sensing (§5.1) holds against ..."
+
+### 12. Low: the M12 table cell is not like-for-like
+- Location: table, M12 state of the art ("14.22–19.05% cross-user [8]"); M12 audit state_of_the_art.timing "later".
+- Evidence: M2SILENT tests a 41-word set (Fig. 10), with cross-user values after fine-tuning on 10 words per new user (§5). It is CHI 2025, so it is prior work, not later.
+- Fix: "14.22–19.05% cross-user, 41 words, 10-word per-user fine-tuning [8]". Correct the timing in the audit JSON copy.
+
+### 13. Low: the M03 table cell lacks its condition
+- Location: table, M03 state of the art ("25.14% WER, 10 seeds [7]").
+- Evidence: the value is the ASR WER of speech synthesized from silent EMG on the Gaddy benchmark ([concurrent]), not a recognizer WER.
+- Fix: "25.14% ASR WER of EMG-to-speech output, Gaddy silent test, 10 seeds [7] [concurrent]".
+
+### 14. Low: the M13 choice is not in the paper
+- Location: table, M13 ("Glasses tethered to laptop").
+- Evidence: §3.1 describes a Teensy 4.0 back-end and video from "an integrated laptop camera". It does not mention a tether.
+- Fix: "Glasses with Teensy back-end; video from laptop camera".
+
+### 15. Low: the speaker is an author of the paper
+- Location: "Where the claims outrun the evidence" bullet 1; M12.
+- Evidence: §3.3 says the speaker is "a single non-native yet fluent English speaker (an author of this paper)". Utterances with disfluencies were re-recorded.
+- Fix: add "an author of the paper" where the one-speaker point is made. It bears on how far 26.3% transfers.
+
+### 16. Low: process wording remains in the published JSON
+- Location: <slug>.json and extra.json: component_review.topics.M05 and M12 usual_approach.note ("full-text pattern counts ..."); verification_status.evaluator ("11 of 13 findings applied, 2 rejected against the source text", which also describes the old evaluation).
+- Evidence: the lessons ban "full text" and process notes in JSON fields.
+- Fix: "keyword counts over the topic population: ...". Reduce verification_status.evaluator to a neutral dated line, or update it after this triage, without "source text".
+
+### 17. Low: the Luo reference is preprint-only
+- Location: References [2].
+- Evidence: the entry gives only arXiv 2011.11315 (2020). The audit snippet mentions a journal venue. The published version and venue were not confirmed here.
+- Fix: check the archival version and add it if one exists.
+
+### 18. Low: the reading budget is over
+- Location: gate WARN, 10 papers read besides the target against a budget of 8.
+- Evidence: the WARN is not caused only by reused tables.
+- Fix: accept it with a reason in the hand-off, or drop a non-deciding read, such as the second record of the target.
+
+## Required fixes by impact
+1. Filter the M05 and M12 populations and recount (findings 1, 3, 7).
+2. Re-judge M11: standard by design, or ahead only with a scale argument against the largest earlier silent corpus (finding 2).
+3. State the M12 yardstick and use one setting with M11, or change the verdict (finding 3).
+4. Correct the Luo characterization and name Lip-Siri and the acoustic-sensing priors from the target's reference list. Bound the "first" claim to natural articulation, not spelling (findings 4, 5, 8).
+5. Add the training conditions to the "today" figures and the 1,684/242 test vocabulary to the standing (findings 9, 10).
+6. Make the remaining wording and JSON fixes (findings 11–17).
+
+Scores: procedure 6/10, final text 7/10.
