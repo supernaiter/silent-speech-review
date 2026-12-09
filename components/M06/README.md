@@ -42,6 +42,30 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Towards Continuous Speech Recognition Using Surface Electromyography | 2006 |  |
 | isca-wand09_interspeech |  |  |
 
+## articulatory-signal-continuous-phone-recognition
+
+- Table: [`articulatory-signal-continuous-phone-recognition.csv`](articulatory-signal-continuous-phone-recognition.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Recognizers that output phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (ultrasound tongue imaging with or without lip video, surface EMG, EMA or EPG, laryngograph only together with such a signal, EEG) and report a recognition score; dated against the target first public 2007-08 (prior before 2007-02; [concurrent] 2007-02 to 2008-02). Boundary: systems that take the speech signal at test (AVSR with audio, tissue-conducted or NAM microphones, ultrasonic Doppler added to audio, acoustic-to-articulatory inversion), visuo-acoustic mappings without a recognizer, acquisition or phonetics studies, lip-video-only recognizers and reviews are excluded; versions of one paper are merged; a different paper reporting the same experiment counts as a separate same-group study.
+- Used in: [Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips](../../reviews/continuous-speech-phone-recognition-from-ultrasound-and-optical-images-of-the-tongue-and-lips/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Session Independent Non-Audible Speech Recognition Using Surface Electromyograph |  |  |
+| Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Arc |  |  |
+| Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography |  |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speec |  |  |
+| Towards Continuous Speech Recognition Using Surface Electromyography |  |  |
+| Speech Recognition Using EMG; Mime Speech Recognition |  |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface |  |  |
+| Continuous Speech Recognition Using Articulatory Data |  |  |
+| Brain wave recognition of words |  |  |
+| isca-hueber08b_interspeech |  |  |
+| Hidden Markov Model Classification of Myoelectric Signals in Speech |  |  |
+| Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography |  |  |
+| Automatic Speech Recognition Experiments with Articulatory Data |  |  |
+| Wavelet-based Front-End for Electromyographic Speech Recognition |  |  |
+| Ouisper: Corpus Based Synthesis Driven by Articulatory Data |  |  |
+
 ## articulatory-signal-speech-recognizer
 
 - Table: [`articulatory-signal-speech-recognizer.csv`](articulatory-signal-speech-recognizer.csv) (7345 slot-filled, 118 pattern match, usual design in 10, 5 read in full)
