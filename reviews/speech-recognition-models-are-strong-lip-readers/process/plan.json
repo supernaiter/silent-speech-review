@@ -1,0 +1,52 @@
+{
+ "target": "isca-prajwal24_interspeech",
+ "pids": [
+  "isca-prajwal24_interspeech",
+  "isca-prajwal24-lipreaders"
+ ],
+ "first_public": "2024-09",
+ "window": "prior before 2024-03; [concurrent] 2024-03 to 2025-03; [later] after 2025-03",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "No participant action; public talking-head corpora (LRS3, VoxCeleb2).",
+  "M02": "Text labels only; the loss is back-propagated through the frozen ASR.",
+  "M04": "Voiced speech recorded; video only at test.",
+  "M05": "Mouth crops from face tracks following the AV-HuBERT pipeline.",
+  "M07": "Beam 40, no external LM; the frozen decoder carries its own language prior.",
+  "M08": "Whisper BPE text; a language-code token for language identification.",
+  "M09": "Offline transcription.",
+  "M10": "Offline transcription.",
+  "M11": "LRS3 transcripts; own split for language identification.",
+  "M13": "Training hardware stated; no parameter count or inference cost."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "generative-text-decoder-vsr",
+   "reuse": "components/M06/generative-text-decoder-vsr.json",
+   "inclusion_rule": "Topic rule dated against 2024-09; studies naming a pretrained audio speech-recognition model in a lip-reading context classified by whether that ASR stack decodes video-derived features at test; teacher, pseudo-labeller, evaluator and audio-branch uses excluded.",
+   "metric": "LRS3 test WER (visual only), lower is better, matched labelled and unlabelled hours, no external LM"
+  },
+  {
+   "slot": "M03",
+   "topic": "frozen-encoder-parameter-efficient-training-vsr",
+   "reuse": "components/M03/frozen-encoder-parameter-efficient-training-vsr.json",
+   "inclusion_rule": "Topic rule dated against 2024-09; adds training only an interface into a frozen pretrained speech-recognition or language model.",
+   "metric": "LRS3 test WER at 30 labelled hours"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs3-visual-only-wer",
+   "reuse": "components/M12/lrs3-visual-only-wer.json",
+   "inclusion_rule": "Topic rule dated against 2024-09; protocol counts (run spread, self-training, text normalization) over 88 prior LRS3 lip-reading studies.",
+   "metric": "LRS3 test WER and its run spread",
+   "replaces": "the new topic lrs3-lipreading-wer-protocol-comparability (a topic table covers the same population)"
+  }
+ ]
+}
