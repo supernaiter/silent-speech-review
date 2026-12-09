@@ -1266,6 +1266,41 @@
    "loc": "Sec. 5",
    "quote": "Since there is no direct relationship between voicing and articulatory",
    "added_by": "dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface"
+  },
+  {
+   "pid": "doi-10.1145-3290605.3300376",
+   "role": "prior",
+   "loc": "Sec. Sound generation",
+   "quote": "signal using the Griffin Lim algorithm",
+   "added_by": "ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ab0c59",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We transfered our prediction back into an audible waveform by applying a Wavenet vocoder.",
+   "added_by": "ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis"
+  },
+  {
+   "pid": "isca-sonkar26_interspeech",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "Tongue2Speech achieves 15.93% WER in single-speaker and 31.64% in multi-speaker settings",
+   "added_by": "ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis"
+  },
+  {
+   "pid": "arxiv-2008.03152",
+   "role": "target",
+   "loc": "Sec. 4",
+   "quote": "representation of WaveGlow was not enough to capture changes in F0",
+   "added_by": "ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis"
+  },
+  {
+   "pid": "isca-taguchi18_interspeech",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "v/uv [%] F0 [Hz] proposed 4.801 0.1260 0.4128 10.32 10.49",
+   "added_by": "ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis"
   }
  ],
  "known_item_recall": {
@@ -1359,7 +1394,8 @@
   "confirmed_in_text": true
  },
  "used_by": [
-  "dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface"
+  "dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface",
+  "ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis"
  ],
  "tally": {
   "slot_filled_unique": 3268,
@@ -1409,5 +1445,84 @@
    "isca-canevari15_interspeech (EMA dataset, excluded)"
   ],
   "result": "no ultrasound-to-speech study first public before 2017-08 outside the population; correlation-ranked selection hits before the target: isca-jaumardhakoun16_interspeech only (ultrasound and lips), plus isca-freitas14-featselect (multimodal word classification, cross-signal)"
+ },
+ "dated_counts_ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis": {
+  "target_first_public": "2020-08",
+  "prior_before": "2020-02",
+  "concurrent_window": "2020-02 to 2021-02",
+  "population_rule": "systems that generate speech, or spectral/vocoder features for synthesis, from ultrasound tongue images with or without lip video (direct mapping or recognition followed by synthesis); recognition-only, inversion, contour tracking, phonetic and clinical studies, reviews and theses excluded; versions merged by title. Prior = first public before 2020-02. 14 prior studies from the published population plus Moliner and Csapo 2019 (Acta Acustica; the target's ref. [13]), which the target's Sec. 1 groups with its vocoder-based priors for which the paper was unavailable: 15 prior in total. [Concurrent]: Ultra2Speech (2020-06), the group's 2020 session-adaptation study, TaL (2020-11).",
+  "prior_unique": 15,
+  "design_counts": [
+   {
+    "design": "excitation not taken from the test utterance: predicted F0 or voicing, constant or template pitch, noise",
+    "n": 5,
+    "pids": [
+     "doi-10.1016-j.specom.2009.11.004",
+     "doi-10.21437-interspeech.2011-239",
+     "doi-10.1016-j.csl.2015.09.008",
+     "doi-10-1109-icassp-2018-8461732",
+     "arxiv-1906.09885"
+    ]
+   },
+   {
+    "design": "excitation copied from the test utterance recording",
+    "n": 4,
+    "pids": [
+     "doi-10.21437-interspeech.2012-225",
+     "isca-jaumardhakoun16_interspeech",
+     "isca-csapo17-us2speech",
+     "arxiv-1904.05259"
+    ]
+   },
+   {
+    "design": "unit selection",
+    "n": 2,
+    "pids": [
+     "icphs2007-hueber-ouisper",
+     "isca-hueber08_segvocoder"
+    ]
+   },
+   {
+    "design": "excitation not modelled (spectral targets scored objectively only)",
+    "n": 2,
+    "pids": [
+     "icassp2007-hueber-eigentongue-ssi",
+     "isca-toth18-multitask"
+    ]
+   },
+   {
+    "design": "implicit in a predicted mel spectrum",
+    "n": 1,
+    "pids": [
+     "doi-10.1145-3290605.3300376"
+    ]
+   },
+   {
+    "design": "unclassified (paper unavailable)",
+    "n": 1,
+    "pids": [
+     "Moliner and Csapo 2019"
+    ]
+   }
+  ],
+  "cross_signal_prior": {
+   "pid": "doi-10.1088-1741-2552-ab0c59",
+   "first_public": "2018-11",
+   "design": "excitation implicit in predicted logMel, WaveNet vocoder"
+  },
+  "tier": "confirmed"
+ },
+ "usual_approach_at_target_time_ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis": {
+  "design": "explicit excitation stream (predicted, constant, template, noise or copied from the recording)",
+  "n": 9,
+  "tier": "confirmed",
+  "population_unique": 15
+ },
+ "state_of_the_art_ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis": {
+  "pid": "isca-taguchi18_interspeech",
+  "year": 2018,
+  "metric": "F0 RMSE and v/uv error, EMA-to-speech BLSTM, explicit continuous log F0 plus v/uv flag, mngu0",
+  "value": "10.49 Hz; 10.32%",
+  "timing": "prior"
  }
 }

@@ -1,0 +1,65 @@
+{
+ "target": "arxiv-2008.03152",
+ "pids": [
+  "arxiv-2008.03152",
+  "isca-csapo20b-uswaveglow",
+  "isca-csapo20b_interspeech"
+ ],
+ "first_public": "2020-08",
+ "window": "prior before 2020-02; [concurrent] 2020-02 to 2021-02",
+ "changed": [
+  "M06",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "read speech with parallel audio, as in the group's 2017-2019 studies",
+  "M02": "paired audio as the regression target",
+  "M03": "speaker-specific CNNs on about 180 sentences; the vocoders are trained on separate speech corpora",
+  "M04": "vocalized reading",
+  "M05": "midsagittal ultrasound, raw scanlines resized to 64x128, single frame input",
+  "M07": "none",
+  "M09": "none",
+  "M10": "none",
+  "M11": "recorded speech of the same utterances",
+  "M13": "offline; latency not measured"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "reuse": "components/M06/ultrasound-tongue-to-speech-synthesis.json",
+   "topic": "ultrasound-tongue-to-speech-synthesis",
+   "inclusion_rule": "published rule; dated at the target's first public date 2020-08 over the 15 prior ultrasound-to-speech studies, classified by acoustic target and waveform generator; cross-signal mel plus neural vocoder systems before 2020-02 sought as counterexamples",
+   "metric": "MCD (dB), MUSHRA"
+  },
+  {
+   "slot": "M08",
+   "reuse": "components/M08/ultrasound-to-speech-excitation-source.json",
+   "topic": "ultrasound-to-speech-excitation-source",
+   "inclusion_rule": "published rule; dated at 2020-08 over the same 15 prior studies, classified by excitation source, including implicit in a predicted mel spectrum",
+   "metric": "F0 error or listener/ASR scores"
+  },
+  {
+   "slot": "M12",
+   "reuse": "components/M12/listener-intelligibility-test.json",
+   "topic": "listener-intelligibility-test",
+   "inclusion_rule": "published rule; prior list cut at 2020-02; ultrasound subset counted separately",
+   "metric": "listener transcription accuracy or WER"
+  }
+ ],
+ "deciding_priors": [
+  "doi-10.1088-1741-2552-ab0c59",
+  "doi-10.1145-3290605.3300376",
+  "arxiv-1906.09885",
+  "doi-10.1016-j.csl.2015.09.008",
+  "doi-10.21437-interspeech.2011-239",
+  "isca-taguchi18_interspeech"
+ ],
+ "sota": {
+  "M06": "isca-sonkar26_interspeech",
+  "M08": "isca-taguchi18_interspeech",
+  "M12": "isca-taguchi18_interspeech"
+ }
+}
