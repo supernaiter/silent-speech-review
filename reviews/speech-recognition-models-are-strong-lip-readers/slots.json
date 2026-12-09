@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "LRS3, VoxCeleb2"
+  ],
+  "field": "Voiced corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Voiced TED/YouTube speech, as in the field.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts only"
+  ],
+  "field": "Text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Lip2Vec regresses audio latents instead [@djilali2023lip2vec].",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Mapper into frozen Whisper; encoder tuned 2 epochs"
+  ],
+  "field": "Full fine-tuning; of 407 prior",
+  "n": 407,
+  "matched": 193,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "Fig. 1 says only the mapper is trained; Sec. 4.2 also tunes the encoder.",
+  "sota": "[@haliassos2026usr2] 23.7% WER, 30 h"
+ },
+ "M04": {
+  "choice": [
+   "Video only at test"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth crops"
+  ],
+  "field": "Mouth crops",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Frozen Whisper on mapped features"
+  ],
+  "field": "Decoder trained with recognizer (CTC); of 407 prior",
+  "n": 407,
+  "matched": 146,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "standard",
+  "note": "6 prior ASR-reuse designs, incl. Lip2Vec, LiteVSR, OpenSR (Appendix).",
+  "sota": "[@zhang2025uasrllm] 25.3% WER, 30 h, frozen speech model"
+ },
+ "M07": {
+  "choice": [
+   "Beam 40, no external LM"
+  ],
+  "field": "Neural LM or none",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "The frozen decoder carries its own language prior.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Whisper BPE text"
+  ],
+  "field": "Subword text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 transcripts"
+  ],
+  "field": "Corpus transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No public language-ID benchmark (Sec. 6).",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One WER per cell, no spread"
+  ],
+  "field": "No run spread; of 88 prior LRS3",
+  "n": 88,
+  "matched": 86,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "behind",
+  "note": "Three earlier works report run spread, e.g. ten runs [@ma2022visual].",
+  "sota": "[@haliassos2026usr2] 23.7% WER, 30 h"
+ },
+ "M13": {
+  "choice": [
+   "Training GPUs only"
+  ],
+  "field": "Mixed",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Compute saving claimed without figures (Sec. 1).",
+  "sota": "–"
+ }
+}

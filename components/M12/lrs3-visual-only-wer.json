@@ -4320,6 +4320,55 @@
    "loc": "Sec. 5.1",
    "quote": "achieving 12.8% WER, which is a 25% improvement over the previous",
    "by": "audio-visual-speech-recognition-is-worth-32x32x8-voxels"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Sec. 1.3",
+   "quote": "we train ten models for each experiment and report the mean and standard deviation of the WER over the ten runs.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2209.09735",
+   "role": "prior",
+   "loc": "App. A.5",
+   "quote": "when using 5 different random seeds.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "App. B.4, Table 15",
+   "quote": "Table 15 shows the WER mean and standard deviation over ﬁve runs when ﬁne-tuning the two u-HuBERT models.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2212.06246",
+   "role": "prior",
+   "loc": "Table 1; Sec. 4.2",
+   "quote": "Self-training further improves WER by 7.7%, indicating its complementarity with RA VEn pre-training.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "VSP-LLM 1,759 30 ✓ ✓ 29.8",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "the prior network weights are not fine-tuned using labeled data containing video-text pairs.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "USR 2.0 ✓ 23.7 2.3 2.2",
+   "by": "speech-recognition-models-are-strong-lip-readers"
   }
  ],
  "known_item_recall": {
@@ -4378,6 +4427,7 @@
   "av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ",
   "jointly-learning-visual-and-auditory-speech-representations-from-raw-data",
   "learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction",
+  "speech-recognition-models-are-strong-lip-readers",
   "syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat",
   "synthvsr-scaling-up-visual-speech-recognition-with-synthetic-supervision",
   "transformer-based-video-front-ends-for-audio-visual-speech-recognition-for-single-and-multi-person-video",
@@ -5244,6 +5294,118 @@
   ],
   "unread": 372,
   "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ },
+ "inclusion_rule_speech-recognition-models-are-strong-lip-readers": "Topic rule (visual-only LRS3 test WER), dated against 2024-09. Protocol counts over the studies whose recorded summary names LRS3 and lip reading, VSR or AVSR (205 unique without the target; 88 prior): training-run spread (random seeds, n runs or seeds, mean and standard deviation), self-training or pseudo-labels, and stated text normalization. Boundary: per-frame normalization, spread over test files and per-sample spread are not run spread; keyword counts cover the main text only, so appendix-only spreads are missed (Lohrenz et al.); appendices of the read priors are included; u-HuBERT, not in this population, reports LRS3 visual-only test WER over five runs and is named as a read prior on the same benchmark. Verdict yardstick: three or more comparable earlier works reporting training-run spread, the best one read.",
+ "dated_pattern_counts_speech-recognition-models-are-strong-lip-readers": {
+  "cutoffs": "first public relative to the target (2024-09, Interspeech 2024; no earlier preprint): prior before 2024-03, [concurrent] 2024-03 to 2025-03, [later] after 2025-03; month from the arXiv id, else year (2024 and 2025 without a month: date unresolved); versions grouped by study key; both versions of the target excluded; keyword matches in the main paper text (reference list and appendices after it removed), related-work mentions included (upper bounds)",
+  "population_unique": 205,
+  "bins": {
+   "undated": 21,
+   "prior": 88,
+   "concurrent": 30,
+   "later": 66
+  },
+  "design_regex": {
+   "run_spread": "random seed(s); different seeds; three/five/ten runs, seeds or trials; mean and standard deviation; standard deviation of/over/across; averaged over n runs or seeds",
+   "self_training": "self-training; pseudo-label",
+   "normalization": "text normalization; normalized transcripts, text or references; lowercase with punctuation; punctuation removal"
+  },
+  "counts": {
+   "prior": {
+    "self_training": 14,
+    "run_spread": 8,
+    "normalization": 1
+   },
+   "concurrent": {
+    "self_training": 9,
+    "run_spread": 7,
+    "normalization": 3
+   },
+   "later": {
+    "run_spread": 15,
+    "self_training": 16,
+    "normalization": 6
+   },
+   "undated": {
+    "self_training": 4,
+    "normalization": 1,
+    "run_spread": 1
+   }
+  },
+  "prior_run_spread_classified": {
+   "arxiv-2202.13084": "include: ten training runs, mean and standard deviation (Ma et al., read)",
+   "arxiv-1807.05162": "exclude: standard deviation of mouth openness in data filtering",
+   "arxiv-2209.01383": "exclude: per-frame normalisation",
+   "arxiv-2211.02133": "exclude: per-frame normalisation",
+   "arxiv-2303.14307": "exclude: per-frame normalisation",
+   "arxiv-2306.08314": "exclude: per-frame normalisation (described for another study)",
+   "arxiv-2306.01432": "exclude: spread over test files of an enhancement metric",
+   "arxiv-2311.14063": "exclude: per-sample WER spread inside a rank metric"
+  },
+  "prior_run_spread_confirmed": [
+   "arxiv-2202.13084 (main text, ten runs)",
+   "arxiv-2209.09735 (App. A.5, five random seeds)"
+  ],
+  "additional_read_prior": [
+   "arxiv-2207.07036 (App. B.4, five runs, LRS3 visual-only 29.57 +- 0.29)"
+  ]
+ },
+ "usual_approach_speech-recognition-models-are-strong-lip-readers": {
+  "design": "one WER per system with no training-run spread (86 of 88 prior LRS3 studies, main text; run spread in Ma et al. with ten runs and Lohrenz et al. with five seeds); self-training or pseudo-labels named in 14 of 88; text normalization stated in 1 of 88",
+  "n": 86,
+  "tier": "pattern match",
+  "population_unique": 88,
+  "pids": [
+   "arxiv-2202.13084",
+   "arxiv-2209.09735",
+   "arxiv-2207.07036"
+  ],
+  "note": "prior LRS3 studies (before 2024-03); 8 run-spread keyword matches, 1 a training-run spread in the main text, 1 more in an appendix"
+ },
+ "state_of_the_art_speech-recognition-models-are-strong-lip-readers": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER at 30 labelled hours with 1,759 unlabelled hours, no external LM or LLM decoder (USR 2.0 Large; 21.5% at 433 labelled hours; 21.4% with an LLM decoder, UASR-LLM-L); headline values without run spread. Prior at the same hours without LM: RAVEn with self-training 24.8% (30 h) and 24.4% (433 h)",
+  "value": 23.7,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_speech-recognition-models-are-strong-lip-readers": {
+  "slot_filled_unique": 6960,
+  "string_match_unique": 258,
+  "population_prior": 88,
+  "usual_approach": {
+   "design": "one WER per system with no training-run spread (86 of 88 prior LRS3 studies, main text; run spread in Ma et al. with ten runs and Lohrenz et al. with five seeds); self-training or pseudo-labels named in 14 of 88; text normalization stated in 1 of 88",
+   "n": 86,
+   "tier": "pattern match",
+   "population_unique": 88,
+   "pids": [
+    "arxiv-2202.13084",
+    "arxiv-2209.09735",
+    "arxiv-2207.07036"
+   ],
+   "note": "prior LRS3 studies (before 2024-03); 8 run-spread keyword matches, 1 a training-run spread in the main text, 1 more in an appendix"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2602.19316",
+   "year": 2026,
+   "metric": "LRS3 VSR WER at 30 labelled hours with 1,759 unlabelled hours, no external LM or LLM decoder (USR 2.0 Large; 21.5% at 433 labelled hours; 21.4% with an LLM decoder, UASR-LLM-L); headline values without run spread. Prior at the same hours without LM: RAVEn with self-training 24.8% (30 h) and 24.4% (433 h)",
+   "value": 23.7,
+   "unit": "% WER",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": [
+   "arxiv-2202.13084",
+   "arxiv-2209.09735",
+   "arxiv-2207.07036",
+   "arxiv-2212.06246",
+   "arxiv-2402.15151",
+   "arxiv-2308.06112",
+   "arxiv-2602.19316"
+  ],
   "known_item_recall": 1.0
  }
 }
