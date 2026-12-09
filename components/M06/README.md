@@ -365,7 +365,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`imagined-speech-eeg-connectivity-feature-decoder.csv`](imagined-speech-eeg-connectivity-feature-decoder.csv) (7345 slot-filled, 21 pattern match, usual design in 3, 1 read in full)
 - Inclusion rule: Scalp-EEG imagined, covert or inner speech decoders that feed connectivity estimators (coherence, DTF, PDC, transfer entropy, Granger causality, phase locking or phase lag) to the decoder, any date, from the slot-record term pattern and a term search over all source texts (reference lists removed). Boundary: connectivity reported only as analysis, reviews, fMRI, MEG and intracranial studies excluded; versions once.
-- Used in: [Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals](../../reviews/identification-of-vowels-in-consonant-vowel-consonant-words-from-speech-imagery-based-eeg-signals/)
+- Used in: [Decoding Imagined Speech From EEG Using Transfer Learning](../../reviews/decoding-imagined-speech-from-eeg-using-transfer-learning/), [Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals](../../reviews/identification-of-vowels-in-consonant-vowel-consonant-words-from-speech-imagery-based-eeg-signals/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
