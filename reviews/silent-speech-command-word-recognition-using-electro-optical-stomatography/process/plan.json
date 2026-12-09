@@ -1,0 +1,48 @@
+{
+ "target": "isca-stone16-eos",
+ "versions": [
+  "isca-stone16-eos",
+  "isca-stone16_interspeech"
+ ],
+ "first_public": "2016-09",
+ "window": "prior before 2016-03; [concurrent] 2016-03 to 2017-03; [later] after 2017-03",
+ "setting": "Recognizers that output phones, vowels, words or phrases as text from sensors that track or touch the articulators (EMA coils, PMA magnets with magnetometers, EPG palatal contact, palatal optical distance, or EOS); one definition for M05 and M12; M12 restricts it to word, phrase or command recognizers.",
+ "changed": [
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "user-recorded repetitions of prompted words, speaker-dependent",
+  "M02": "word labels from the prompts only",
+  "M03": "speaker-dependent word models; distance calibration from the group's 2015 scheme; feature range normalization",
+  "M04": "speaking mode of training and test words not stated (not reported)",
+  "M06": "Viterbi-trained word models with Mahalanobis distance, nearest-neighbour choice",
+  "M07": "closed 30-word set, no language model",
+  "M08": "isolated word label",
+  "M09": "no confirmation step; demonstration recognizer",
+  "M10": "no correction step; demonstration recognizer",
+  "M11": "10 most common German nouns, adjectives and verbs each",
+  "M13": "custom-fitted pseudopalate, laboratory demonstration"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "articulography-recognizer-sensing",
+   "reuse": "components/M05/articulography-recognizer-sensing.json",
+   "inclusion_rule": "Published rule widened under slug-suffixed keys: recognizers of phones, vowels, words or phrases from EMA, PMA, EPG, palatal optical distance or EOS sensors; acoustic input at test, inversion, synthesis, displays, corpora, tools and reviews excluded; versions merged by title; classified by sensing principle and combination.",
+   "pattern": "entry names magnetic tracking, articulography, EMA, permanent magnets, magnetic pellets, electropalatography, optopalatography, stomatography or glossometry, and recognition",
+   "design_field": "modalities",
+   "metric": "word accuracy, small-vocabulary command words, speaker-dependent"
+  },
+  {
+   "slot": "M12",
+   "topic": "articulator-sensor-recognizer-test-protocol",
+   "inclusion_rule": "Word, phrase or command recognizers in the same setting; classified by speakers tested, rotated folds versus one fixed split, test after sensor re-attachment, and chance level stated.",
+   "pattern": "same as M05",
+   "design_field": "experimental_design|evaluation_mode|vocabulary_regime",
+   "metric": "word accuracy within and across sessions or speakers"
+  }
+ ]
+}
