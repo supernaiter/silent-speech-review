@@ -10,7 +10,7 @@ LiRA [[1]](#ref-1) changes the training-only supervision (M02), regressing froze
 
 ### M02 Training-only supervision: audio-derived target
 
-**Usual approach:** 2 of the 3 prior studies that feed audio into a video-only lip reader (pattern match, screened, Appendix) distil a supervised recognizer: LIBS [[4]](#ref-4), with ground-truth sentences in the loop, and Afouras et al. [[5]](#ref-5). LipSound [[3]](#ref-3) regresses mel spectrograms without transcripts. LiRA's teacher is a self-supervised acoustic encoder.
+**Usual approach:** 2 of the 3 prior studies that feed audio into a video-only lip reader (screened, Appendix) distil a supervised recognizer: LIBS [[4]](#ref-4), with ground-truth sentences in the loop, and Afouras et al. [[5]](#ref-5). LipSound [[3]](#ref-3) regresses mel spectrograms without transcripts. LiRA's teacher is a self-supervised acoustic encoder.
 
 **State of the art:** SyncVSR (2024) [[6]](#ref-6) [later] isolates the step on one Transformer: audio-token targets give 93.2% on LRW against 93.1% for ASR-transcription targets, a difference its authors call "trivial" (Table 1), while the audio loss lowers LRS2 WER from 43.2% to 30.7% (Table 4).
 
@@ -18,27 +18,27 @@ The authors credit Afouras et al. and name what they avoid, an ASR "trained on l
 
 ### M03 Training: pre-training objective and transfer
 
-**Usual approach:** Of 3 prior visual-speech pre-training studies (pattern match, screened, Appendix), 2 learn contrastive or synchronisation embeddings [[8]](#ref-8) [[9]](#ref-9) and 1 distils an ASR teacher [[5]](#ref-5).
+**Usual approach:** Of 3 prior visual-speech pre-training studies (screened, Appendix), 2 learn contrastive or synchronisation embeddings [[8]](#ref-8) [[9]](#ref-9) and 1 distils an ASR teacher [[5]](#ref-5).
 
-**State of the art:** RAVEn Base (2023) [[10]](#ref-10) [later] reaches 32.1% LRS2 WER with the same 433 h unlabelled and 223 h labelled, no LM, 6.7 points below LiRA's 38.8% with an LM (inference); Large with 1,759 h reaches 23.2%.
+**State of the art:** RAVEn Base (2023) [[10]](#ref-10) [later] reaches 32.1% LRS2 WER with the same 433 h unlabelled and 223 h labelled, no LM, 6.7 points below LiRA's 38.8% with an LM<!--calc-->; Large with 1,759 h reaches 23.2%.
 
-LiRA-Supervised, with no pre-training, reaches 87.4%, above AV-PPC's 84.8% [concurrent], the best other self-supervised row (Table 1), so "significantly outperforms other self-supervised methods" holds for the system, not the objective. LiRA-Frozen's 83.1% is the best of the layers in Fig. 3, with no stated selection split. The authors call the LRS2 gain over curriculum learning "a small improvement" (Sec. 4.2), and the 9.5 points over TM-seq2seq repeat the 9.2 (48.3% to 39.1%) of the followed recipe [[2]](#ref-2) (inference). The authors state the benefit is greatest for small labelled sets (Sec. 1). Under a stronger later recipe the full-label gain is 0.2 points (inference), 92.1% to 92.3% with word boundaries as listed in [[6]](#ref-6). Standard: confounded by the backbone, a lone run per point.
+LiRA-Supervised, with no pre-training, reaches 87.4%, above AV-PPC's 84.8% [concurrent], the best other self-supervised row (Table 1), so "significantly outperforms other self-supervised methods" holds for the system, not the objective. LiRA-Frozen's 83.1% is the best of the layers in Fig. 3, with no stated selection split. The authors call the LRS2 gain over curriculum learning "a small improvement" (Sec. 4.2), and the 9.5 points over TM-seq2seq repeat the 9.2 (48.3% to 39.1%) of the followed recipe [[2]](#ref-2)<!--calc-->. The authors state the benefit is greatest for small labelled sets (Sec. 1). Under a stronger later recipe the full-label gain is 0.2 points<!--calc-->, 92.1% to 92.3% with word boundaries as listed in [[6]](#ref-6). Standard: confounded by the backbone, a lone run per point.
 
 ### M12 Evaluation: unrepeated benchmark claims
 
-**Usual approach:** None of the 30 prior LRW systems with full text reports a run spread (pattern match, 8 hits inspected, Appendix); LiRA follows this.
+**Usual approach:** None of the 30 prior LRW systems with full text reports a run spread (8 hits inspected, Appendix); LiRA follows this.
 
 **State of the art:** SyncVSR (2024) [[6]](#ref-6) [later] reports 93.2% ± 0.1 over three seeds.
 
-The 0.7-point LRW gain, a 5.6% relative error reduction (inference), has no seed or interval, and the prose states 0.8 points (Sec. 4.1). The LM, per the followed recipe, uses LRS3 and LibriSpeech training transcripts [[2]](#ref-2), external labelled text that weakens "no external labelled datasets". Standard.
+The 0.7-point LRW gain, a 5.6% relative error reduction<!--calc-->, has no seed or interval, and the prose states 0.8 points (Sec. 4.1). The LM, per the followed recipe, uses LRS3 and LibriSpeech training transcripts [[2]](#ref-2), external labelled text that weakens "no external labelled datasets". Standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Voiced LRS3 (pre-training), LRW and LRS2 talking-face video | Voiced speech recorded for training | – | standard |
-| M02 Training-only supervision | Frozen PASE+ acoustic features as L1 regression target | Distillation from a supervised speech recognizer (2 of 3 prior) (pattern match 2) | [[6]](#ref-6) audio-token vs transcription targets, LRW 93.2% vs 93.1% (one Transformer) | standard |
-| M03 Training and adaptation | Audio-feature regression pre-training on LRS3, then frozen or fine-tuned encoder | Cross-modal contrastive or synchronisation pre-training (2 of 3 prior) (pattern match 2) | [[10]](#ref-10) RAVEn Base LRS2 32.1% (same 433 h, no LM); Large 23.2% (1,759 h) | standard |
+| M02 Training-only supervision | Frozen PASE+ acoustic features as L1 regression target | Distillation from a supervised speech recognizer (2 of 3 prior) (2) | [[6]](#ref-6) audio-token vs transcription targets, LRW 93.2% vs 93.1% (one Transformer) | standard |
+| M03 Training and adaptation | Audio-feature regression pre-training on LRS3, then frozen or fine-tuned encoder | Cross-modal contrastive or synchronisation pre-training (2 of 3 prior) (2) | [[10]](#ref-10) RAVEn Base LRS2 32.1% (same 433 h, no LM); Large 23.2% (1,759 h) | standard |
 | M04 Use-time action | Voiced speech video at test | Voiced speech at use time | – | standard |
 | M05 Sensors | dlib-landmark mouth ROI, 96x96, 88x88 crop, 25 fps | Camera mouth ROI | – | standard |
 | M06 Processing and decoding | 3D conv + ResNet-18 + Conformer; MS-TCN (LRW) or hybrid CTC/attention (LRS2) | CNN front end + sequence model | – | standard |
@@ -47,7 +47,7 @@ The 0.7-point LRW gain, a 5.6% relative error reduction (inference), has no seed
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Public LRW and LRS2 test sets | Public benchmark split | – | standard |
-| M12 Evaluation | LRW accuracy and LRS2 WER, a lone run per point, no seeds | No run spread (30 of 30 prior LRW systems) (pattern match 30) | [[6]](#ref-6) LRW 93.2% ± 0.1 (three seeds) | standard |
+| M12 Evaluation | LRW accuracy and LRS2 WER, a lone run per point, no seeds | No run spread (30 of 30 prior LRW systems) (30) | [[6]](#ref-6) LRW 93.2% ± 0.1 (three seeds) | standard |
 | M13 Device and cost | Offline GPU training | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence

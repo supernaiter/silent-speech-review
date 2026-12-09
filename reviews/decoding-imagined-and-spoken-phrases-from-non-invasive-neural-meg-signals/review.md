@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the decoder (M06) to scalogram CNNs and training
 
 ### M06 Decoder: scalogram images and a sensor mosaic
 
-**Usual approach:** 13 of 16 prior decoders use hand-crafted features with a shallow classifier (pattern match, Appendix), including the group's own 2018 MEG study on this paradigm, an ANN on wavelet RMS features that reached 78.35% for imagination with 4 subjects [[2]](#ref-2); no prior decoder feeds time-frequency images to a CNN (Appendix).
+**Usual approach:** 13 of 16 prior decoders use hand-crafted features with a shallow classifier (Appendix), including the group's own 2018 MEG study on this paradigm, an ANN on wavelet RMS features that reached 78.35% for imagination with 4 subjects [[2]](#ref-2); no prior decoder feeds time-frequency images to a CNN (Appendix).
 
 **State of the art:** The closest later five-class comparator, from the same laboratory and paradigm (2020, [later]), reports 54.34% for imagined phrases with 9 forward-selected sensors and 45.46% with all 196 (SVM on RMS features, 60 trials per phrase, 5-fold within-subject CV, 7 subjects, 20% chance) [[3]](#ref-3).
 
@@ -18,19 +18,19 @@ The authors took the ANN baseline from the prior approach they judged strongest 
 
 ### M03 Training: ImageNet-pretrained CNNs
 
-**Usual approach:** None of the 16 prior or 8 [concurrent] decoders initialises from ImageNet (pattern match, Appendix); the paper fine-tunes AlexNet, ResNet101 and Inception-ResNet-v2 (Sec. 3.2).
+**Usual approach:** None of the 16 prior or 8 [concurrent] decoders initialises from ImageNet (Appendix); the paper fine-tunes AlexNet, ResNet101 and Inception-ResNet-v2 (Sec. 3.2).
 
-**State of the art:** A [later] MEG study (2026, 21 participants) ran the from-scratch control with full fine-tuning: imagery versus silence falls from 90.4% to 80.2% pooled (binary, 50% chance) and three vowels on held-out participants from 51.7% to 44.8% (33% chance) [[4]](#ref-4), relative drops of 11.3% and 13.3% (inference).
+**State of the art:** A [later] MEG study (2026, 21 participants) ran the from-scratch control with full fine-tuning: imagery versus silence falls from 90.4% to 80.2% pooled (binary, 50% chance) and three vowels on held-out participants from 51.7% to 44.8% (33% chance) [[4]](#ref-4), relative drops of 11.3% and 13.3%<!--calc-->.
 
 Without a from-scratch arm, the paper shows pretrained CNNs work, not that pretraining helps. Verdict: standard.
 
 ### M12 Evaluation: trial splits and the pre-stimulus floor
 
-**Usual approach:** 14 of 16 prior decoders use within-subject k-fold, leave-one-out or random trial splits (13 pattern match, 1 read; Appendix), as do the paper's three random 70/15/15 splits (Sec. 3.1).
+**Usual approach:** 14 of 16 prior decoders use within-subject k-fold, leave-one-out or random trial splits (13 , 1 read; Appendix), as do the paper's three random 70/15/15 splits (Sec. 3.1).
 
 **State of the art:** On held-out participants, a [later] MEG study (2026) reaches 77.5% for imagery versus silence (50% chance) and 51.7% for three vowels (33% chance), with its vowel pre-cue window at 34.8%, near chance [[4]](#ref-4).
 
-The pre-stimulus control is to the authors' credit. The group's 2018 study saw pre-stimulus accuracy rise with trial count at rest and attributed it to memorisation of the five stimuli [[2]](#ref-2). Under pseudo-random order (Sec. 2.2), carryover predicts the current phrase only if the order is constrained (inference). EMG during internal speech [[5]](#ref-5) and across-day testing [[6]](#ref-6) occur in 1 of 16 priors each (Appendix), too few for behind. Verdict: standard.
+The pre-stimulus control is to the authors' credit. The group's 2018 study saw pre-stimulus accuracy rise with trial count at rest and attributed it to memorisation of the five stimuli [[2]](#ref-2). Under pseudo-random order (Sec. 2.2), carryover predicts the current phrase only if the order is constrained<!--calc-->. EMG during internal speech [[5]](#ref-5) and across-day testing [[6]](#ref-6) occur in 1 of 16 priors each (Appendix), too few for behind. Verdict: standard.
 
 ## The 13 components
 
@@ -38,22 +38,22 @@ The pre-stimulus control is to the authors' credit. The group's 2018 study saw p
 |---|---|---|---|---|
 | M01 Training-time action | Cued reading, 1-s covert preparation, then overt articulation | Prompted imagery or overt speech | – | standard |
 | M02 Training-only supervision | Five phrase class labels | Class-label supervision | – | standard |
-| M03 Training and adaptation | ImageNet-pretrained AlexNet, ResNet101, Inception-ResNet-v2; no from-scratch control | No ImageNet initialisation, 16 of 16 prior (pattern match 0) | From scratch 80.2 vs 90.4% [[4]](#ref-4) [later] | standard |
+| M03 Training and adaptation | ImageNet-pretrained AlexNet, ResNet101, Inception-ResNet-v2; no from-scratch control | No ImageNet initialisation, 16 of 16 prior (0) | From scratch 80.2 vs 90.4% [[4]](#ref-4) [later] | standard |
 | M04 Use-time action | 1-s preparation interval between text and speech | Cued imagined speech | – | standard |
 | M05 Sensors | 196 of 204 gradiometers, Elekta MEG, 1 kHz | MEG or EEG | – | standard |
-| M06 Processing and decoding | Morlet scalograms per sensor or as 14 × 14 mosaic into CNNs; RMS-feature ANN baseline | Hand-crafted features + shallow classifier, 13 of 16 prior (pattern match 13) | Closest later 5-class: 54.34%, 9 sensors, SVM [[3]](#ref-3) | standard |
+| M06 Processing and decoding | Morlet scalograms per sensor or as 14 × 14 mosaic into CNNs; RMS-feature ANN baseline | Hand-crafted features + shallow classifier, 13 of 16 prior (13) | Closest later 5-class: 54.34%, 9 sensors, SVM [[3]](#ref-3) | standard |
 | M07 Lexicon and LM | None (closed set) | No lexicon | – | not applicable |
 | M08 Output | Phrase class | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Cue-timed segments, 8 healthy adults | Cue labels | – | standard |
-| M12 Evaluation | Three random 70/15/15 trial splits within subject; pre-stimulus above chance | Within-subject trial split, 14 of 16 prior (pattern match 14) | LOSO 51.7%, 3 vowels, pre-cue 34.8% [[4]](#ref-4) | standard |
+| M12 Evaluation | Three random 70/15/15 trial splits within subject; pre-stimulus above chance | Within-subject trial split, 14 of 16 prior (14) | LOSO 51.7%, 3 vowels, pre-cue 34.8% [[4]](#ref-4) | standard |
 | M13 Device and cost | Laboratory MEG, offline | Laboratory | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Imagined" (Title): the window starts at text offset, after 1 s of reading that CNNs decode at 86.83% to 90.38% (Sec. 4.1), and phrases differ in length; the authors allow that it mixes preparation and imagination (Sec. 5.3). No EMG is recorded, and the jaw-motion channel, acquired during articulation (Sec. 2.1), is not reported for this window.
-- The abstract's "up to 93%" sits on a 43.77% pre-stimulus floor (Table 1), 49.47 points below it (inference).
+- The abstract's "up to 93%" sits on a 43.77% pre-stimulus floor (Table 1), 49.47 points below it<!--calc-->.
 - About 75 valid trials per phrase per subject (Sec. 2.3), but chance is computed for about 60 (Sec. 4.2).
 - Table 2's note gives 1,382 test trials in total, yet each of its five rows sums to 1,382 (Table 2).
 - Pairwise t-tests are uncorrected (Sec. 4.1); split indices, stratification and seeds are unreported (Sec. 3.1).

@@ -4,21 +4,21 @@ Dmitriy Serdyuk, Otavio Braga, Olivier Siohan. Interspeech 2022. [doi:10.21437/I
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the visual front end (M06), replacing a VGG (2+1)D with a transformer over 32×32×8 tubelets, first reported in the authors' [concurrent] workshop paper [[2]](#ref-2); it departs from the prior 3D-convolution default but is standard, because neither paper separates front-end type from front-end size. The video-only gain (31.4% vs 34.9% WER on YTDEV18, 17.0% vs 20.0% on LRS3-TED) was the best LRS3 lip-reading figure of its time, but the ViT carries 5.3 times the VGG's parameters (inference), and the same group later reached 12.8% with a linear-projection front end and 13.2% with a longer-trained ViT Conformer [[3]](#ref-3). Audio-visual results do not favour the transformer: clean LRS3-TED is 1.6% with or without video, and on YTDEV18 ViT minus VGG ranges from −0.3 to +0.7 points (inference). Evaluation (M12) is standard for the field but drops the 95% confidence intervals of the protocol it follows [[4]](#ref-4). The abstract's unqualified 1.6% "state of the art" trails the 1.3% of self-supervised [concurrent] AV-HuBERT listed in its own Table 3 [[5]](#ref-5).
+The paper [[1]](#ref-1) changes one component, the visual front end (M06), replacing a VGG (2+1)D with a transformer over 32×32×8 tubelets, first reported in the authors' [concurrent] workshop paper [[2]](#ref-2); it departs from the prior 3D-convolution default but is standard, because neither paper separates front-end type from front-end size. The video-only gain (31.4% vs 34.9% WER on YTDEV18, 17.0% vs 20.0% on LRS3-TED) was the best LRS3 lip-reading figure of its time, but the ViT carries 5.3 times the VGG's parameters<!--calc-->, and the same group later reached 12.8% with a linear-projection front end and 13.2% with a longer-trained ViT Conformer [[3]](#ref-3). Audio-visual results do not favour the transformer: clean LRS3-TED is 1.6% with or without video, and on YTDEV18 ViT minus VGG ranges from −0.3 to +0.7 points<!--calc-->. Evaluation (M12) is standard for the field but drops the 95% confidence intervals of the protocol it follows [[4]](#ref-4). The abstract's unqualified 1.6% "state of the art" trails the 1.3% of self-supervised [concurrent] AV-HuBERT listed in its own Table 3 [[5]](#ref-5).
 
 ## Against the field, component by component
 
 ### M06 Processing: visual front end
 
-**Usual approach:** Before 2021-07, learned front ends for mouth video used spatiotemporal convolution: 94 of 600 prior studies in the topic table mention 3D convolution and 3 a (2+1)D mouth or ultrasound front end (pattern match, unique studies; Appendix), including the Google lineage [[6]](#ref-6), [[4]](#ref-4) and the best public-data system of the period [[7]](#ref-7).
+**Usual approach:** Before 2021-07, learned front ends for mouth video used spatiotemporal convolution: 94 of 600 prior studies in the topic table mention 3D convolution and 3 a (2+1)D mouth or ultrasound front end (unique studies; Appendix), including the Google lineage [[6]](#ref-6), [[4]](#ref-4) and the best public-data system of the period [[7]](#ref-7).
 
 **State of the art:** The best in this lineage (2023, 100k h) is the same group's linear-projection front end: 12.8% LRS3 video-only WER with no external LM, 25% relative below this paper's 17.0% [[3]](#ref-3); with public data only, 16.9% [[8]](#ref-8) [later].
 
-None of the 600 prior studies (pattern match, Appendix) applies a transformer to pixel patches of mouth video; the 5 prior transformer matches are transformers on CNN features, a ViT-style fusion module or false matches. The [concurrent] workshop paper [[2]](#ref-2), which the target extends (§1), is the earliest such front end (Appendix). The video-only gain repeats over two test sets and two encoders but is confounded: the workshop paper's Table 4 gives the ViT front end 37.2 M parameters and 520.7 GFLOPS against 7.0 M and 299.3 GFLOPS for VGG (2+1)D, a 5.3-fold parameter gap (inference) this paper never reports. The same group later found sophisticated front ends, 3D convolution and vision transformers alike, "not necessary", crediting its 12.8% to training efficiency with a larger encoder [[3]](#ref-3).
+None of the 600 prior studies (Appendix) applies a transformer to pixel patches of mouth video; the 5 prior transformer matches are transformers on CNN features, a ViT-style fusion module or false matches. The [concurrent] workshop paper [[2]](#ref-2), which the target extends (§1), is the earliest such front end (Appendix). The video-only gain repeats over two test sets and two encoders but is confounded: the workshop paper's Table 4 gives the ViT front end 37.2 M parameters and 520.7 GFLOPS against 7.0 M and 299.3 GFLOPS for VGG (2+1)D, a 5.3-fold parameter gap<!--calc--> this paper never reports. The same group later found sophisticated front ends, 3D convolution and vision transformers alike, "not necessary", crediting its 12.8% to training efficiency with a larger encoder [[3]](#ref-3).
 
 ### M12 Evaluation: noise tests and run spread
 
-**Usual approach:** Prior AVSR studies add noise at stated SNRs (55 of 106; babble 40) and rarely report an interval or run spread (4 of 106; pattern match, Appendix). The paper follows this: babble at 20/10/0 dB plus overlap, with no interval or run count.
+**Usual approach:** Prior AVSR studies add noise at stated SNRs (55 of 106; babble 40) and rarely report an interval or run spread (4 of 106; Appendix). The paper follows this: babble at 20/10/0 dB plus overlap, with no interval or run count.
 
 **State of the art:** On LRS3 with NoiseX babble at 0 dB, the group's later VGG-front-end Conformer (2022, 100k h) gives 0.92% clean and 1.9% ± 0.36 (95% CI) noisy audio-visual WER [[9]](#ref-9) [later], against 1.6% and 2.9% here (90k h); the best clean value is 0.76% [[10]](#ref-10), with other noise files (its Table 3 caption).
 
@@ -39,23 +39,23 @@ Standard: of the four prior AVSR studies with an interval or spread, two are sma
 | M03 Training and adaptation | LRS3-TED fine-tuning, 50:50 mix | Fine-tune on target corpus | – | standard |
 | M04 Use-time action | Overt speech; attention speaker selection | Overt speech | – | standard |
 | M05 Sensors | Mouth crop; 80 log-Mel | Camera video and microphone | – | standard |
-| M06 Processing and decoding | 6-layer transformer on 32x32x8 tubelets | 3D convolution front end (pattern match 94) | [[3]](#ref-3) (2023): 12.8% LRS3 VSR WER, linear projection | standard |
+| M06 Processing and decoding | 6-layer transformer on 32x32x8 tubelets | 3D convolution front end (94) | [[3]](#ref-3) (2023): 12.8% LRS3 VSR WER, linear projection | standard |
 | M07 Lexicon and LM | No external LM stated | None | – | standard |
 | M08 Output | Characters (RNN-T) | Text | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | YTDEV18; LRS3-TED | Corpus references | – | standard |
-| M12 Evaluation | Babble 20/10/0 dB and overlap; no interval | Stated-SNR noise, no run spread (pattern match 55) | [[9]](#ref-9) (2022): 1.9% ± 0.36 at 0 dB babble | standard |
+| M12 Evaluation | Babble 20/10/0 dB and overlap; no interval | Stated-SNR noise, no run spread (55) | [[9]](#ref-9) (2022): 1.9% ± 0.36 at 0 dB babble | standard |
 | M13 Device and cost | Size and FLOPs not reported | – | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- Abstract: 34.9% and 19.3% with "10% and 9%" gains match no ViT row; Table 1 gives 31.4% and 17.0%, and 34.9% is the VGG row. The authors corrected the abstract in arXiv v3 (31.4%, 17.0%, 10%, 15%); §4.1 still gives 9% for LRS3-TED where Table 1 implies 15% (inference).
+- Abstract: 34.9% and 19.3% with "10% and 9%" gains match no ViT row; Table 1 gives 31.4% and 17.0%, and 34.9% is the VGG row. The authors corrected the abstract in arXiv v3 (31.4%, 17.0%, 10%, 15%); §4.1 still gives 9% for LRS3-TED where Table 1 implies 15%<!--calc-->.
 - The 1.6% claim credits video for an audio result: audio-only also scores 1.6% (Table 3), which the authors concede makes TED "nearly saturated" (§4.4).
 - Tables 1 and 2 repeat the workshop paper's transformer-encoder rows, while its LRS3-TED audio-visual rows (VGG 3.9%, ViT 3.6%) became 3.3% and 3.3% here (Table 3), unexplained.
 - The 2% multi-person reduction rests on Fig. 3 alone, whose axis counts speakers while §4.3 counts 2, 4 or 8 distractors.
 - The authors note their training set differs from prior work (§4.1) but, unlike the workshop paper, do not state that TED videos were excluded from training.
-- §5 calls the ViT better on noisy LRS3-TED from 2.9% vs 3.1% (Table 3), inside the ±0.36 interval the lineage reports at 1.9% [[9]](#ref-9), a set the workshop paper called high-variance [[2]](#ref-2) (inference).
+- §5 calls the ViT better on noisy LRS3-TED from 2.9% vs 3.1% (Table 3), inside the ±0.36 interval the lineage reports at 1.9% [[9]](#ref-9), a set the workshop paper called high-variance [[2]](#ref-2)<!--calc-->.
 
 ## What the field needs next
 

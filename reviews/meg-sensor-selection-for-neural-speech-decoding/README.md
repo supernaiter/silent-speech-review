@@ -41,19 +41,19 @@ The paper [[1]](#ref-1) changes the sensor set (M05): SVM-wrapped forward search
 
 ### M05 Sensors: per-subject subset by forward search
 
-**Usual approach:** Of 18 prior neural speech decoders using a channel subset (pattern match, unique studies, Appendix), 7 filter channels before decoding and 6 choose by anatomy, a near tie; 3 rank single channels, 1 uses sparse selection [[4]](#ref-4), 1 forward-selects electrode features [[5]](#ref-5). One of the 18 is MEG [[2]](#ref-2). The paper wraps selection around the decoder.
+**Usual approach:** Of 18 prior neural speech decoders using a channel subset (unique studies, Appendix), 7 filter channels before decoding and 6 choose by anatomy, a near tie; 3 rank single channels, 1 uses sparse selection [[4]](#ref-4), 1 forward-selects electrode features [[5]](#ref-5). One of the 18 is MEG [[2]](#ref-2). The paper wraps selection around the decoder.
 
 **State of the art:** A [later] 2026 study by the same senior author runs SVM forward selection on the training set and keeps 7.4 ± 4.6 of 203 gradiometers, 85.8% against 62.1% with all on a chronological 30% test block (yes/no, binary, seven participants) [[6]](#ref-6). Tasks and chance differ, so no gap in points follows.
 
-Suppes picked the best of 148 MEG sensors per subject, at best 49% for internal speech [[2]](#ref-2). Kellis's five best of 16 micro-electrodes beat all 16 by 13.5 ± 5.2 points, averaged over 2- to 10-word sets in one patient [[3]](#ref-3); here nine of 196 beat all by 8.88 points for imagination and 5.05 for articulation (inference), from different starting points. Surface-EMG speech work searched sensor subsets earlier [[7]](#ref-7), [[8]](#ref-8). The senior author's EMA work re-tested a selected sensor set on a public corpus [[9]](#ref-9); this paper defers that (§V-D). Locations vary by subject (§VI) and need a full-array recording (§V-A). Verdict: standard.
+Suppes picked the best of 148 MEG sensors per subject, at best 49% for internal speech [[2]](#ref-2). Kellis's five best of 16 micro-electrodes beat all 16 by 13.5 ± 5.2 points, averaged over 2- to 10-word sets in one patient [[3]](#ref-3); here nine of 196 beat all by 8.88 points for imagination and 5.05 for articulation<!--calc-->, from different starting points. Surface-EMG speech work searched sensor subsets earlier [[7]](#ref-7), [[8]](#ref-8). The senior author's EMA work re-tested a selected sensor set on a public corpus [[9]](#ref-9); this paper defers that (§V-D). Locations vary by subject (§VI) and need a full-array recording (§V-A). Verdict: standard.
 
 ### M12 Evaluation: selection scored on the reported folds
 
-**Usual approach:** Of 11 prior studies that select channels from data (pattern match, Appendix), 5 do not state whether selection was kept off scored data, 4 keep it off, and 2 select on scored accuracy and say so [[3]](#ref-3), [[2]](#ref-2). The paper is in the last group: each step adds the sensor with the best cross-validated accuracy (§III-D), and those fold averages are reported (§III-B).
+**Usual approach:** Of 11 prior studies that select channels from data (Appendix), 5 do not state whether selection was kept off scored data, 4 keep it off, and 2 select on scored accuracy and say so [[3]](#ref-3), [[2]](#ref-2). The paper is in the last group: each step adds the sensor with the best cross-validated accuracy (§III-D), and those fold averages are reported (§III-B).
 
 **State of the art:** The 2026 MEG study [later] selects on the training set only and tests on a later chronological block, which its authors say avoids leakage [[6]](#ref-6): 85.8% binary, seven participants.
 
-The best comparable prior is Martin's ECoG thesis, which ran forward feature selection inside an inner cross-validation loop [[5]](#ref-5); Salari repeated selection on each training fold for articulator movements [[10]](#ref-10), and Yoshimura's sparse classifier selected sensors within 5 × 10-fold training [[4]](#ref-4). Suppes corrected chance for picking the best of n sensors [[2]](#ref-2). The target uses no such control: each step keeps the best of up to 196 scores from 12 test trials per phrase per fold (§III-B), inflating the winner (inference); chance is the theoretical 20% (§IV-B); no repeated folds or seeds are reported (§III-B). Verdict: behind the best comparable work, with three read priors meeting the condition.
+The best comparable prior is Martin's ECoG thesis, which ran forward feature selection inside an inner cross-validation loop [[5]](#ref-5); Salari repeated selection on each training fold for articulator movements [[10]](#ref-10), and Yoshimura's sparse classifier selected sensors within 5 × 10-fold training [[4]](#ref-4). Suppes corrected chance for picking the best of n sensors [[2]](#ref-2). The target uses no such control: each step keeps the best of up to 196 scores from 12 test trials per phrase per fold (§III-B), inflating the winner<!--calc-->; chance is the theoretical 20% (§IV-B); no repeated folds or seeds are reported (§III-B). Verdict: behind the best comparable work, with three read priors meeting the condition.
 
 ## The 13 components
 
@@ -63,21 +63,21 @@ The best comparable prior is Martin's ECoG thesis, which ran forward feature sel
 | M02 Training-only supervision | Five phrase class labels | Class-label supervision | – | standard |
 | M03 Training and adaptation | Per-subject SVM; ranking from full-array recording | Per-subject training | – | standard |
 | M04 Use-time action | Imagination stage and articulation stage decoded separately | Cued imagined or overt speech | – | standard |
-| M05 Sensors | 9 of 196 gradiometers, SVM forward selection | Data-driven filter, 7 of 18 prior (anatomy 6); 1 MEG (pattern match 7) | 7.4 sensors chosen on training set, 85.8% vs 62.1%, binary [[6]](#ref-6) [later] | standard |
+| M05 Sensors | 9 of 196 gradiometers, SVM forward selection | Data-driven filter, 7 of 18 prior (anatomy 6); 1 MEG (7) | 7.4 sensors chosen on training set, 85.8% vs 62.1%, binary [[6]](#ref-6) [later] | standard |
 | M06 Processing and decoding | Wavelet RMS + polynomial SVM; autoencoder comparison | Hand-crafted features, shallow classifier | – | standard |
 | M07 Lexicon and LM | None (closed set of five phrases) | No lexicon | – | not applicable |
 | M08 Output | Phrase class | Class label | – | standard |
 | M09 Confirmation | None (offline, open loop) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Cue-timed labels, five AAC phrases | Cue labels | – | standard |
-| M12 Evaluation | Selection scored on reported 5-fold CV; nine read off same curve; 20% theoretical chance | Separation not stated, 5 of 11 prior data-driven selectors (pattern match 5) | Selection on training set, chronological test block [[6]](#ref-6) [later] | behind |
+| M12 Evaluation | Selection scored on reported 5-fold CV; nine read off same curve; 20% theoretical chance | Separation not stated, 5 of 11 prior data-driven selectors (5) | Selection on training set, chronological test block [[6]](#ref-6) [later] | behind |
 | M13 Device and cost | SQUID MEG, shielded rooms | Laboratory recording | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The abstract says nine gradiometers "provided higher decoding accuracy compared to using all channels"; the stated test was "not significantly lower" (§III), both on selection-scored folds (§III-D, Fig. 6).
-- The authors report autoencoder parity with the nine sensors and read it as support (Abstract, §IV-D). The autoencoder uses all 196 sensors and reaches 57.92% and 82.08% (§IV-D, Fig. 10), so the gain tracks feature count (54 against 1,176, with 240 training trials per fold), not sensor position (inference).
-- The same laboratory's shallow ANN on RMS features of the same 196 gradiometers reaches 80.83% for imagination (70/15/15 splits, eight subjects) [[11]](#ref-11) [concurrent], against 45.46% here (§IV-B); the low baseline reflects the SVM and protocol, not the full array (inference).
+- The authors report autoencoder parity with the nine sensors and read it as support (Abstract, §IV-D). The autoencoder uses all 196 sensors and reaches 57.92% and 82.08% (§IV-D, Fig. 10), so the gain tracks feature count (54 against 1,176, with 240 training trials per fold), not sensor position<!--calc-->.
+- The same laboratory's shallow ANN on RMS features of the same 196 gradiometers reaches 80.83% for imagination (70/15/15 splits, eight subjects) [[11]](#ref-11) [concurrent], against 45.46% here (§IV-B); the low baseline reflects the SVM and protocol, not the full array<!--calc-->.
 - The motivation is wearable OPM arrays (§I), yet all data are SQUID gradiometers (Fig. 1); the authors state OPM validation is needed (§V-D).
 
 ## What the field needs next
@@ -142,12 +142,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads (M04) and t-CWT band analysis with pseudo-PAC (M06) are standard; evaluation (M12) is behind: no chance level, features chosen on all trials.
+- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads and t-CWT band analysis with pseudo-PAC are standard; evaluation is behind: no chance level, features chosen on all trials.
 - [Brain2Char: a deep architecture for decoding text from brain recordings](../brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings/) (2020). Character CTC decoding from ECoG; all changes are standard. The 7.0-10.6% WER relies on repeated sentences, as the authors concede, and unseen sentences average 80% WER.
-- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
-- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs (M06) and ImageNet weights (M03) were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
-- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays (M06) and overt-speech confound controls (M12) are standard: both have read priors, T5 alone carries them, and folds share words.
-- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
+- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading and CTC decoding; 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
+- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs and ImageNet weights were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
+- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays and overt-speech confound controls are standard: both have read priors, T5 alone carries them, and folds share words.
+- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
 
 ---
 

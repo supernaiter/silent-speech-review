@@ -14,11 +14,11 @@ The paper [[1]](#ref-1) changes the decoder (M06, a deep convolutional network w
 
 **State of the art:** A [later] 2024 transformer reaches mean r = 0.167 on DTU trials unseen in training, not significantly above the CNN's 0.151; the retrained VLAAI reaches 0.107 [[2]](#ref-2). The paper's DTU median of 0.17 (Fig. 4) is not comparable.
 
-The authors credit de Taillez et al. with showing the benefit of previous predictions (Discussion) and state that "Contrary to most studies, the linear decoder here is trained subject-independently with negative Pearson r as a loss function, to have a fair comparison with the other proposed subject-independent models." The small CNN (2 layers, kernel 20) spans about 0.59 s (inference), close to the linear 500 ms, so its 14% gain is a nonlinear gain. From one to four blocks the gain is 10%, while each block adds 0.55 s (inference) of future EEG (§VLAAI); that step mixes depth with span. Verdict: standard.
+The authors credit de Taillez et al. with showing the benefit of previous predictions (Discussion) and state that "Contrary to most studies, the linear decoder here is trained subject-independently with negative Pearson r as a loss function, to have a fair comparison with the other proposed subject-independent models." The small CNN (2 layers, kernel 20) spans about 0.59 s<!--calc-->, close to the linear 500 ms, so its 14% gain is a nonlinear gain. From one to four blocks the gain is 10%, while each block adds 0.55 s<!--calc--> of future EEG (§VLAAI); that step mixes depth with span. Verdict: standard.
 
 ### M03 Training: pooled model, per-subject fine-tuning
 
-**Usual approach:** Of the 33, 28 train one decoder per subject, as the same group did on a 15-min story [[4]](#ref-4); 5 pool subjects, among them the same group's LSTM [[7]](#ref-7); none fine-tunes a pooled envelope decoder (pattern match, Appendix). The step is judged across EEG tasks: fine-tuning a network pre-trained on other subjects with a new subject's data was reviewed for motor imagery in 2020 [[3]](#ref-3) and for imagined speech in 2021 [[8]](#ref-8).
+**Usual approach:** Of the 33, 28 train one decoder per subject, as the same group did on a 15-min story [[4]](#ref-4); 5 pool subjects, among them the same group's LSTM [[7]](#ref-7); none fine-tunes a pooled envelope decoder (Appendix). The step is judged across EEG tasks: fine-tuning a network pre-trained on other subjects with a new subject's data was reviewed for motor imagery in 2020 [[3]](#ref-3) and for imagined speech in 2021 [[8]](#ref-8).
 
 **State of the art:** A [later] same-group model raises median r from 0.1992 to 0.2270 by fine-tuning on held-out stories of seen subjects, without a data-amount sweep [[9]](#ref-9).
 
@@ -38,22 +38,22 @@ Testing 26 held-out subjects and 18 DTU listeners without retraining has a prior
 |---|---|---|---|---|
 | M01 Training-time action | Listening to stories | Listening | – | standard |
 | M02 Training-only supervision | Gammatone envelope | Speech envelope | – | standard |
-| M03 Training and adaptation | Pooled, then fine-tuned | Per subject (of 33) (pattern match 28) | 0.227 r, 2025 [[9]](#ref-9) | standard |
+| M03 Training and adaptation | Pooled, then fine-tuned | Per subject (of 33) (28) | 0.227 r, 2025 [[9]](#ref-9) | standard |
 | M04 Use-time action | Listening only | Listening | – | standard |
 | M05 Sensors | BioSemi scalp EEG | Scalp EEG | – | standard |
-| M06 Processing and decoding | Deep CNN, output context | Linear decoder (of 33) (pattern match 27) | 0.167 r DTU mean, 2024 [[2]](#ref-2) | standard |
+| M06 Processing and decoding | Deep CNN, output context | Linear decoder (of 33) (27) | 0.167 r DTU mean, 2024 [[2]](#ref-2) | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
 | M08 Output | Envelope | Envelope | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Stimulus envelope | Stimulus envelope | – | standard |
-| M12 Evaluation | Unseen subjects, DTU | Same subjects (of 33) (pattern match 29) | – | standard |
+| M12 Evaluation | Unseen subjects, DTU | Same subjects (of 33) (29) | – | standard |
 | M13 Device and cost | Laboratory, offline | Laboratory | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - "New state-of-the-art" (Conclusion) holds on two corpora, but no spread across training runs is reported, DTU is one external corpus of single-speaker trials, and a [later] third-party retraining ranked VLAAI below the CNN on SparrKULee (0.130 vs 0.147) and DTU (0.107 vs 0.151, means) [[2]](#ref-2).
-- The subject-specific linear decoders use 250 ms with no band limit beyond the 0.5 Hz high-pass (inference from §Preprocessing); the 55% fine-tuned gain (§Finetuning) is measured against them.
+- The subject-specific linear decoders use 250 ms with no band limit beyond the 0.5 Hz high-pass (from §Preprocessing)<!--calc-->; the 55% fine-tuned gain (§Finetuning) is measured against them.
 - The unfine-tuned score is 0.18 in one Fig. 7 sentence and 0.19 in the next and in the Discussion; the fine-tuned gain is 55% (§Finetuning) and 54% (Conclusion); the DTU gain is 61% (Results) and 62% (Fig. 5 legend).
 - The 3200-subject extrapolation to r = 0.30 (Fig. 6) is a fitted curve the authors call "merely indicative".
 

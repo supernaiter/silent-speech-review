@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-V-CAFE [[1]](#ref-1) changes processing (M06): audio frames attend over lip features and the context drives a residual sigmoid mask on audio features before fusion. Each element came earlier: a visual sigmoid gate on audio inside one recogniser [[2]](#ref-2), a visually generated mask [[3]](#ref-3) and audio-queried attention over video [[4]](#ref-4), [[5]](#ref-5) and, in separation, a mask from audio-visual affinity [[6]](#ref-6); the combination is standard. In Table 1 the gain over the reproduced baseline is large only at -5 dB babble, 2.79 and 3.32 points (11.1% and 11.7% relative), elsewhere at most 1.42; the largest, 4.90 points at -5 dB on LRS2 (Table 4, inference), is on overlapped speech seen in training; no spread is reported. No ablation separates attention, mask and residual sum, so visual context is not shown to cause the gain. Holding the NOISEX babble recording out of training (§4.1) is the strongest protocol choice, though DEMAND's cafeteria and restaurant scenes likely hold background talk (inference). The group's later re-implementation keeps V-CAFE ahead of the Conformer at -5 dB under joint corruption (LRS2 12.15% against 17.30%) but behind it on clean LRS3, 3.4% against 3.2% [[7]](#ref-7).
+V-CAFE [[1]](#ref-1) changes processing (M06): audio frames attend over lip features and the context drives a residual sigmoid mask on audio features before fusion. Each element came earlier: a visual sigmoid gate on audio inside one recogniser [[2]](#ref-2), a visually generated mask [[3]](#ref-3) and audio-queried attention over video [[4]](#ref-4), [[5]](#ref-5) and, in separation, a mask from audio-visual affinity [[6]](#ref-6); the combination is standard. In Table 1 the gain over the reproduced baseline is large only at -5 dB babble, 2.79 and 3.32 points (11.1% and 11.7% relative), elsewhere at most 1.42; the largest, 4.90 points at -5 dB on LRS2 (Table 4)<!--calc-->, is on overlapped speech seen in training; no spread is reported. No ablation separates attention, mask and residual sum, so visual context is not shown to cause the gain. Holding the NOISEX babble recording out of training (§4.1) is the strongest protocol choice, though DEMAND's cafeteria and restaurant scenes likely hold background talk<!--calc-->. The group's later re-implementation keeps V-CAFE ahead of the Conformer at -5 dB under joint corruption (LRS2 12.15% against 17.30%) but behind it on clean LRS3, 3.4% against 3.2% [[7]](#ref-7).
 
 ## Against the field, component by component
 
 ### M06 Processing: attention-driven mask on audio features
 
-**Usual approach:** Of 105 AVSR decoders public before 2022-01, 80 name no audio enhancement (pattern match, Appendix), like the paper's baseline [[8]](#ref-8). On reading, 6 put a visually informed enhancement, separation or gate on the audio, 3 use audio-queried attention and none derives a mask from it (Appendix); outside recognition, CaffNet derives a soft mask from audio-visual affinity [[6]](#ref-6). V-CAFE adds such a mask and a residual sum to that baseline (§2).
+**Usual approach:** Of 105 AVSR decoders public before 2022-01, 80 name no audio enhancement (Appendix), like the paper's baseline [[8]](#ref-8). On reading, 6 put a visually informed enhancement, separation or gate on the audio, 3 use audio-queried attention and none derives a mask from it (Appendix); outside recognition, CaffNet derives a soft mask from audio-visual affinity [[6]](#ref-6). V-CAFE adds such a mask and a residual sum to that baseline (§2).
 
 **State of the art:** Under NOISEX babble at -5 dB with clean video, the [concurrent] AVEC (2023) reaches 9.7% on LRS2 and 11.2% on LRS3 trained with babble, 25% and 33.5% without (818 h, CTC with external LM) [[9]](#ref-9); V-CAFE has 22.43% and 25.15% with the NOISEX recording held out (Table 1).
 
@@ -49,11 +49,11 @@ Yu and colleagues multiply audio hidden states by a sigmoid of the visual stream
 
 ### M12 Evaluation: held-out babble, no spread, mixed baselines
 
-**Usual approach:** Of the 105 prior AVSR decoders, 63 name stated-SNR tests and 38 babble (pattern match, Appendix); 8 report variability or significance on reading, 2 on large-vocabulary corpora: five training runs on LRS2 [[4]](#ref-4) and 95% intervals on LRS3 [[10]](#ref-10). The baseline's authors train with NOISEX babble [[8]](#ref-8); V-CAFE holds that recording out (§4.1) and reports no spread.
+**Usual approach:** Of the 105 prior AVSR decoders, 63 name stated-SNR tests and 38 babble (Appendix); 8 report variability or significance on reading, 2 on large-vocabulary corpora: five training runs on LRS2 [[4]](#ref-4) and 95% intervals on LRS3 [[10]](#ref-10). The baseline's authors train with NOISEX babble [[8]](#ref-8); V-CAFE holds that recording out (§4.1) and reports no spread.
 
 **State of the art:** [Later] DPC-Net (2026) reports mean and standard deviation over five runs [[11]](#ref-11); its noise type is not stated.
 
-The text overstates Table 1: "improved for all SNR levels" (§4.1), yet LRS2 at 10 dB is 5.52% for both; a gap that grows as SNR falls (§4.1), yet on LRS3 it is 0.24, 0.21, 0.24 and 0.23 points from 0 to 15 dB (inference). Table 3 lists the reproduction (§3.2), whose audio front end differs (§2.2), as the baseline paper's row (4.6% and 3.2%); that paper reports 3.7% and 2.3% with LRW plus each dataset, raw-waveform front end and Transformer LM [[8]](#ref-8), below V-CAFE's 4.3% and 2.9%; Verdict: standard, not behind: 2 prior large-vocabulary decoders report spread, fewer than three; the other 6 are small-vocabulary or speaker-dependent (Appendix).
+The text overstates Table 1: "improved for all SNR levels" (§4.1), yet LRS2 at 10 dB is 5.52% for both; a gap that grows as SNR falls (§4.1), yet on LRS3 it is 0.24, 0.21, 0.24 and 0.23 points from 0 to 15 dB<!--calc-->. Table 3 lists the reproduction (§3.2), whose audio front end differs (§2.2), as the baseline paper's row (4.6% and 3.2%); that paper reports 3.7% and 2.3% with LRW plus each dataset, raw-waveform front end and Transformer LM [[8]](#ref-8), below V-CAFE's 4.3% and 2.9%; Verdict: standard, not behind: 2 prior large-vocabulary decoders report spread, fewer than three; the other 6 are small-vocabulary or speaker-dependent (Appendix).
 
 ## The 13 components
 
@@ -64,21 +64,21 @@ The text overstates Table 1: "improved for all SNR levels" (§4.1), yet LRS2 at 
 | M03 Training and adaptation | LRW init; DEMAND noise; SpecAugment | Noise-augmented | – | standard |
 | M04 Use-time action | Noisy speech, lip video | Overt speech | – | standard |
 | M05 Sensors | 16 kHz log-mel; 112x112 lips, 25 fps | Mic plus camera | – | standard |
-| M06 Processing and decoding | Audio-queried attention drives a sigmoid mask on audio; residual sum | No enhancer; mentions in 105 prior AVSR (pattern match 80) | [[9]](#ref-9) (2023): 9.7% LRS2, babble -5 dB, babble-trained, CTC with external LM | standard |
+| M06 Processing and decoding | Audio-queried attention drives a sigmoid mask on audio; residual sum | No enhancer; mentions in 105 prior AVSR (80) | [[9]](#ref-9) (2023): 9.7% LRS2, babble -5 dB, babble-trained, CTC with external LM | standard |
 | M07 Lexicon and LM | External LSTM LM | External LM | – | standard |
 | M08 Output | Text, 4,000 subwords | Subwords | – | standard |
 | M09 Confirmation | None | Offline | – | not applicable |
 | M10 Correction | None | Offline | – | not applicable |
 | M11 Reference construction | Test partition and size not stated | Benchmark splits | – | not reported |
-| M12 Evaluation | No spread; held-out babble; mixed baselines | Stated SNR, no spread; mentions in 105 prior AVSR (pattern match 63) | [[11]](#ref-11) (2026): five runs, noise type not stated | standard |
+| M12 Evaluation | No spread; held-out babble; mixed baselines | Stated SNR, no spread; mentions in 105 prior AVSR (63) | [[11]](#ref-11) (2026): five runs, noise type not stated | standard |
 | M13 Device and cost | No parameter count or runtime | Training cost only | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "Better performs in noisy conditions" than two-stage systems (§4.2): V-CAFE trails Discriminative at 10 dB on LRS2 (5.52% against 5.29%) and at 10 and 15 dB on LRS3 (4.09% and 3.37% against 3.92% and 3.28%, Table 2); Xu and colleagues report 31.1% at -5 dB on LRS3 with other babble [[3]](#ref-3), not 27.27%, so it was re-run under NOISEX babble (inference).
+- "Better performs in noisy conditions" than two-stage systems (§4.2): V-CAFE trails Discriminative at 10 dB on LRS2 (5.52% against 5.29%) and at 10 and 15 dB on LRS3 (4.09% and 3.37% against 3.92% and 3.28%, Table 2); Xu and colleagues report 31.1% at -5 dB on LRS3 with other babble [[3]](#ref-3), not 27.27%, so it was re-run under NOISEX babble<!--calc-->.
 - "Considering the visual context can further boost" robustness (§4.1): Fig. 3 has no audio-visual model without V-CAFE.
 - The video drives the mask, yet all tests use clean video; with models trained on audio corruption only (Sec. 3.2), the authors' [later] paper finds V-CAFE "shows the worst performance than Conformer" when both streams are corrupted [[7]](#ref-7).
-- Clean gains of 0.30 and 0.22 points (inference) carry no spread (Table 1); the later recipe gives V-CAFE 4.5% against 4.7% on LRS2 [[7]](#ref-7).
+- Clean gains of 0.30 and 0.22 points<!--calc--> carry no spread (Table 1); the later recipe gives V-CAFE 4.5% against 4.7% on LRS2 [[7]](#ref-7).
 - The only public code (2023, shared with [[7]](#ref-7)) trains V-CAFE with babble (src/data/dataset.py:31) and raw-audio front ends, so it does not reproduce Table 1's condition.
 
 ## What the field needs next
@@ -139,11 +139,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors (M05) and a prototype head (M06) are standard; a shuffled split with one described participant and no spread reported is behind (M12).
-- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory (M02) and multi-head, multi-depth addressing (M06) are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
-- [FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis](../fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis/) (2022). Parallel decoder, learned-feature GAN generator and transformer front end (M06) are standard; 9.14x mel speedup is real, but evaluation (M12) drops the STOI/ESTOI its Lip2Wav baseline reported.
-- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training (M03) was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
-- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends (M03) were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
+- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors and a prototype head are standard; a shuffled split with one described participant and no spread reported is behind.
+- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory and multi-head, multi-depth addressing are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
+- [FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis](../fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis/) (2022). Parallel decoder, learned-feature GAN generator and transformer front end are standard; 9.14x mel speedup is real, but evaluation drops the STOI/ESTOI its Lip2Wav baseline reported.
+- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
+- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
 - [Lip-to-Speech Synthesis for Arbitrary Speakers in the Wild](../lip-to-speech-synthesis-for-arbitrary-speakers-in-the-wild/) (2022). VAE-GAN lip-to-speech with a reference-audio voice: a standard design whose gains are in distribution and sync metrics; no WER is reported, behind its own lineage on evaluation.
 
 ---

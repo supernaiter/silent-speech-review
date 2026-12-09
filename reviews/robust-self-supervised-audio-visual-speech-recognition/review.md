@@ -4,25 +4,25 @@ Bowen Shi, Wei-Ning Hsu, Abdelrahman Mohamed. Interspeech 2022. [doi:10.21437/In
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training (M03): self-supervised audio-visual pre-training with noise mixed into pre-training and fine-tuning. The authors call it a first (Sec. 4), and the ledger agrees: none of the 143 AVSR studies dated before it pre-trains self-supervised or adds noise in pre-training (pattern match, Appendix). M03 is still standard, not ahead: both effects, pre-training and noise in pre-training, rest on one test set with no run count or seed reported (Sec. 3.1). M12 is standard, matching the field, with one avoidable gap: no test-set interval, which [[2]](#ref-2) computed from the test set alone (inference). The headline 49.6% babble reduction over [[3]](#ref-3) sets 30 h of labels plus unlabelled pre-training and a LARGE model against a 433 h supervised system: it measures the whole recipe.
+The paper [[1]](#ref-1) changes training (M03): self-supervised audio-visual pre-training with noise mixed into pre-training and fine-tuning. The authors call it a first (Sec. 4), and the ledger agrees: none of the 143 AVSR studies dated before it pre-trains self-supervised or adds noise in pre-training (Appendix). M03 is still standard, not ahead: both effects, pre-training and noise in pre-training, rest on one test set with no run count or seed reported (Sec. 3.1). M12 is standard, matching the field, with one avoidable gap: no test-set interval, which [[2]](#ref-2) computed from the test set alone<!--calc-->. The headline 49.6% babble reduction over [[3]](#ref-3) sets 30 h of labels plus unlabelled pre-training and a LARGE model against a 433 h supervised system: it measures the whole recipe.
 
 ## Against the field, component by component
 
 ### M03 Training: self-supervised pre-training with added noise
 
-**Usual approach:** Of 349 AVSR ledger studies, 143 predate the target; 141 of the 143 have no self-supervised pre-training (pattern match, Appendix), and the other two only cite it. Noise came in supervised training (14 of 143, upper bound): babble at 0 dB with probability 0.25 [[4]](#ref-4), -10 to 10 dB from 30 LRS3 clips [[3]](#ref-3), NOISEX at -5 to 20 dB [[5]](#ref-5). None of the 143 adds noise in pre-training (Appendix). The paper cites [[3]](#ref-3) for its 0 dB, 0.25 mixing (Sec. 3.1), a recipe that matches [[4]](#ref-4), and moves it into AV-HuBERT pre-training [[6]](#ref-6) [concurrent]; it names concurrent audio-only utterance mixing (WavLM) as similar (Sec. 2.2).
+**Usual approach:** Of 349 AVSR studies, 143 predate the target; 141 of the 143 have no self-supervised pre-training (Appendix), and the other two only cite it. Noise came in supervised training (14 of 143, upper bound): babble at 0 dB with probability 0.25 [[4]](#ref-4), -10 to 10 dB from 30 LRS3 clips [[3]](#ref-3), NOISEX at -5 to 20 dB [[5]](#ref-5). None of the 143 adds noise in pre-training (Appendix). The paper cites [[3]](#ref-3) for its 0 dB, 0.25 mixing (Sec. 3.1), a recipe that matches [[4]](#ref-4), and moves it into AV-HuBERT pre-training [[6]](#ref-6) [concurrent]; it names concurrent audio-only utterance mixing (WavLM) as similar (Sec. 2.2).
 
-**State of the art:** In 2026, at the same budget (Large, LRS3 and VoxCeleb2 unlabelled, 30 h labels), pseudo-labelling reaches 2.2% clean AVSR WER against 3.3% for AV-HuBERT, a third lower (inference) [[7]](#ref-7) [later]. In NOISEX babble at 10 to -5 dB (Base, LRS3-only unlabelled, 30 h, no noise augmentation for any model) it averages 14.1% against 24.4%, 42% lower (inference).
+**State of the art:** In 2026, at the same budget (Large, LRS3 and VoxCeleb2 unlabelled, 30 h labels), pseudo-labelling reaches 2.2% clean AVSR WER against 3.3% for AV-HuBERT, a third lower<!--calc--> [[7]](#ref-7) [later]. In NOISEX babble at 10 to -5 dB (Base, LRS3-only unlabelled, 30 h, no noise augmentation for any model) it averages 14.1% against 24.4%, 42% lower<!--calc-->.
 
 Pre-training cuts noisy WER from 42.9% from scratch to 9.3% at 30 h (Table 3), against a weak baseline: 3.5% clean at 433 h (Table 3) versus 2.3% for [[5]](#ref-5) at 595 h (Table 2). Noise in pre-training lowers it from 9.3% to 7.8% (30 h) and 6.9% to 5.8% (433 h) (Table 3), and for BASE from 28.2% to 12.5% with clean and 13.1% to 10.3% with noisy fine-tuning (Table 4). Budgets, model sizes and fine-tuning types repeat the direction, but none is a seed or dataset: standard.
 
 ### M12 Evaluation: noise categories and variability
 
-**Usual approach:** Before the target, 69 of 143 AVSR studies test additive noise at stated SNRs with no variability estimate; 15 of 143 give any (pattern match, upper bound, Appendix). The paper matches the majority: four noise types at five SNRs (Sec. 3.1), no interval, no run count.
+**Usual approach:** Before the target, 69 of 143 AVSR studies test additive noise at stated SNRs with no variability estimate; 15 of 143 give any (upper bound, Appendix). The paper matches the majority: four noise types at five SNRs (Sec. 3.1), no interval, no run count.
 
 **State of the art:** In 2026 [[7]](#ref-7) reports mean ± SD over three seeds (2.9 ± 0.1% AVSR WER, Base, 30 h, Table 13). In 0 dB babble with 433 h labels, Whisper-Flamingo (2024, trained with noise, beam 15) reaches 5.6% against 5.8% listed for AV-HuBERT, with different noise files that it calls not directly comparable [[8]](#ref-8) [later].
 
-The best comparable prior is [[2]](#ref-2): 95% test-set confidence intervals for babble and overlapping speech (Table 5), on its own YouTube test set. [[9]](#ref-9) repeated each experiment 5 times; [[10]](#ref-10) repeated one auxiliary experiment. This paper gives neither (Sec. 3.1; the released configs fix seed 1337), so its 1.1-point noisy pre-training gain at 433 h has no error bar (inference). Standard, with that gap.
+The best comparable prior is [[2]](#ref-2): 95% test-set confidence intervals for babble and overlapping speech (Table 5), on its own YouTube test set. [[9]](#ref-9) repeated each experiment 5 times; [[10]](#ref-10) repeated one auxiliary experiment. This paper gives neither (Sec. 3.1; the released configs fix seed 1337), so its 1.1-point noisy pre-training gain at 433 h has no error bar<!--calc-->. Standard, with that gap.
 
 ## The 13 components
 
@@ -30,7 +30,7 @@ The best comparable prior is [[2]](#ref-2): 95% test-set confidence intervals fo
 |---|---|---|---|---|
 | M01 Training-time action | Voiced LRS3 and English VoxCeleb2 video | Voiced speech recorded for training | – | standard |
 | M02 Training-only supervision | Subword transcripts, 30 h or 433 h of LRS3 | Text labels | – | standard |
-| M03 Training and adaptation | AV-HuBERT pre-training; noise in pre-training and fine-tuning; no run count | No self-supervised pre-training; of 143 AVSR studies before 2022-01 (pattern match 141) | [[7]](#ref-7) 2.2% clean AVSR WER at 30 h (Large) | standard |
+| M03 Training and adaptation | AV-HuBERT pre-training; noise in pre-training and fine-tuning; no run count | No self-supervised pre-training; of 143 AVSR studies before 2022-01 (141) | [[7]](#ref-7) 2.2% clean AVSR WER at 30 h (Large) | standard |
 | M04 Use-time action | Voiced speech video with added noise at test | Voiced speech at use time | – | standard |
 | M05 Sensors | Lip video and one microphone; MUSAN and LRS3 noise | Camera mouth region plus microphone | – | standard |
 | M06 Processing and decoding | AV-HuBERT LARGE encoder, 9-layer Transformer decoder | CNN front end plus sequence model | – | standard |
@@ -39,7 +39,7 @@ The best comparable prior is [[2]](#ref-2): 95% test-set confidence intervals fo
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3 test set; MUSAN and LRS3 noise pools | Public benchmark split | – | standard |
-| M12 Evaluation | Four noise types, five SNRs; no interval or run count | Additive noise at stated SNRs, no variability estimate; of 143 AVSR studies before 2022-01 (pattern match 69) | [[7]](#ref-7) mean ± SD over 3 seeds | standard |
+| M12 Evaluation | Four noise types, five SNRs; no interval or run count | Additive noise at stated SNRs, no variability estimate; of 143 AVSR studies before 2022-01 (69) | [[7]](#ref-7) mean ± SD over 3 seeds | standard |
 | M13 Device and cost | 64 V100 GPUs; no runtime | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence

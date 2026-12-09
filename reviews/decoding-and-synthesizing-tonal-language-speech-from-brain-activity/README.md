@@ -70,7 +70,7 @@ Verdict: behind the best comparable work, Berezutskaya et al. (HD ECoG, overt sm
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Own audio | Own audio | – | standard |
-| M12 Evaluation | MCD vs fixed 8 dB; tone IA; MOS | Decoder-level null, of 12 classified prior (pattern match 10) | [[18]](#ref-18) (2023): r, VAD, STOI vs shift and permutation nulls; 12 words | behind |
+| M12 Evaluation | MCD vs fixed 8 dB; tone IA; MOS | Decoder-level null, of 12 classified prior (10) | [[18]](#ref-18) (2023): r, VAD, STOI vs shift and permutation nulls; 12 words | behind |
 | M13 Device and cost | 5 intraoperative participants | Clinical intracranial | – | standard |
 
 ## Where the claims outrun the evidence
@@ -150,11 +150,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A high-performance neuroprosthesis for speech decoding and avatar control](../a-high-performance-neuroprosthesis-for-speech-decoding-and-avatar-control/) (2023). Text, voice and avatar from ECoG in one participant hold as a demonstration; sensor and decoder are standard, and an LM trained on the test pool inflates the text result.
-- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). Large-vocabulary attempted-speech decoding in one participant holds; sensor, decoder and LM were already in the field, and the resolution attribution and cross-study ratios outrun the evidence.
+- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). First online large-vocabulary decoder of attempted speech: 23.8% WER on 125,000 words, one participant; the same design now reaches 2.5%. Its credit to spiking resolution is untested.
 - [Decoding of the speech envelope from EEG using the VLAAI deep neural network](../decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network/) (2023). Deep decoder, pooled training with fine-tuning, and unseen-subject and second-corpus tests are all standard; nonlinearity helps at equal span, but the block gain mixes depth with a longer EEG span.
-- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding (M06) and subject-layer pooling (M03) were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
-- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but M06 is standard: one split, one seed, script selects test epochs. Reconstruction loss (M02) standard. Evaluation (M12) behind cross-validated priors.
-- [Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models](../direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning/) (2023). Per-subject pipeline/architecture search (M06) is standard: prior in video-to-speech, gain only vs a random draw. M12 nulls are standard; released code scores 92-100% word ID on target spectrograms.
+- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding and subject-layer pooling were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
+- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but decoding is standard: one split, one seed, script selects test epochs. Reconstruction loss standard. Evaluation behind cross-validated priors.
+- [Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models](../direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning/) (2023). Per-subject pipeline/architecture search is standard: prior in video-to-speech, gain only vs a random draw. Evaluation nulls are standard; released code scores 92-100% word ID on target spectrograms.
 
 ---
 

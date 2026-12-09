@@ -4,21 +4,21 @@ Yoonmin Cha, Dawit Chun, Sung Park. arXiv preprint, 2026. [arXiv:2604.16441](htt
 
 ## Verdict
 
-iPhoneme changes the decoder (M06) and language model (M07) of the field's phoneme-CTC-plus-LM cascade, and its claim of the highest reported performance on the T15 dataset does not hold. On the same participant's recordings, its 26.61% WER is four times the 6.67% offline RNN baseline on the Brain-to-Text 2025 holdout [[2]](#ref-2) [concurrent] (inference); online, in their final five sessions, Card et al. reach 2.5% [[3]](#ref-3). The 3-point gain over "Card et al. (89%)" is taken from iPhoneme's 92.14% phoneme accuracy (Table IV), while Card et al. report 90.2% word accuracy on day two and 97.5% in conversation. No scoring split is named (M12), while validation errors shape the LM and 150 decoder configurations were searched. The M07 change, a lexicon-free phoneme 6-gram then an external LLM, departs from the usual word n-gram but is never compared with it, so it is rated standard. The gaze-plus-phoneme confirmation (M09) has no user evaluation (not reported).
+iPhoneme changes the decoder (M06) and language model (M07) of the field's phoneme-CTC-plus-LM cascade, and its claim of the highest reported performance on the T15 dataset does not hold. On the same participant's recordings, its 26.61% WER is four times the 6.67% offline RNN baseline on the Brain-to-Text 2025 holdout [[2]](#ref-2) [concurrent]<!--calc-->; online, in their final five sessions, Card et al. reach 2.5% [[3]](#ref-3). The 3-point gain over "Card et al. (89%)" is taken from iPhoneme's 92.14% phoneme accuracy (Table IV), while Card et al. report 90.2% word accuracy on day two and 97.5% in conversation. No scoring split is named (M12), while validation errors shape the LM and 150 decoder configurations were searched. The M07 change, a lexicon-free phoneme 6-gram then an external LLM, departs from the usual word n-gram but is never compared with it, so it is rated standard. The gaze-plus-phoneme confirmation (M09) has no user evaluation (not reported).
 
 ## Against the field, component by component
 
 ### M06 Decoder: Conformer-CTC with phoneme WFST search
 
-**Usual approach:** of 97 pattern-match unique studies decoding phoneme or character CTC/RNN outputs through an LM (Appendix), 96 have an M06 design value and 61 of these record a separate decode step (slot-filled), typically a recurrent network, lexicon WFST and word n-gram [[4]](#ref-4), [[3]](#ref-3). iPhoneme uses a Conformer with a bidirectional GRU prenet and a lexicon-free phoneme search.
+**Usual approach:** of 97 pattern-match unique studies decoding phoneme or character CTC/RNN outputs through an LM (Appendix), 96 have an M06 design value and 61 of these record a separate decode step, typically a recurrent network, lexicon WFST and word n-gram [[4]](#ref-4), [[3]](#ref-3). iPhoneme uses a Conformer with a bidirectional GRU prenet and a lexicon-free phoneme search.
 
-**State of the art:** on the Brain-to-Text 2025 holdout from the same recordings, offline, the RNN baseline reaches 6.67% WER and BIT 4.06% [[2]](#ref-2) [concurrent]; iPhoneme's 26.61% is four times the baseline error (inference). Online, Card et al. (2024) report 2.5% WER in their final five sessions, 125,000-word vocabulary [[3]](#ref-3).
+**State of the art:** on the Brain-to-Text 2025 holdout from the same recordings, offline, the RNN baseline reaches 6.67% WER and BIT 4.06% [[2]](#ref-2) [concurrent]; iPhoneme's 26.61% is four times the baseline error<!--calc-->. Online, Card et al. (2024) report 2.5% WER in their final five sessions, 125,000-word vocabulary [[3]](#ref-3).
 
-Three prior ledger studies report online WER below 26.61%: [[3]](#ref-3); [[4]](#ref-4), 23.8% with 125,000 words; and [[5]](#ref-5), 25% with 1,024 words from ECoG. No ablation isolates the prenet, subsampling or Pre-RMSNorm (§V), and Table II gives about 25M parameters against 192.9M in §V. Verdict: behind the best comparable work on the same recordings.
+Three prior studies report online WER below 26.61%: [[3]](#ref-3); [[4]](#ref-4), 23.8% with 125,000 words; and [[5]](#ref-5), 25% with 1,024 words from ECoG. No ablation isolates the prenet, subsampling or Pre-RMSNorm (§V), and Table II gives about 25M parameters against 192.9M in §V. Verdict: behind the best comparable work on the same recordings.
 
 ### M07 Language model: phoneme 6-gram, then LLM to words
 
-**Usual approach:** of 1,162 pattern-match unique studies on large-vocabulary LMs for neural decoding (119 slot-filled, sparse; Appendix), an n-gram LM is named in 134 and LLM rescoring in 14 to 152 by pattern (pattern match); the usual design is a word n-gram, often with LLM rescoring [[4]](#ref-4), [[3]](#ref-3). iPhoneme instead uses a lexicon-free 6-gram trained on 3.1M phoneme sequences including T15 training sentences.
+**Usual approach:** of 1,162 pattern-match unique studies on large-vocabulary LMs for neural decoding (119 , sparse; Appendix), an n-gram LM is named in 134 and LLM rescoring in 14 to 152 by pattern; the usual design is a word n-gram, often with LLM rescoring [[4]](#ref-4), [[3]](#ref-3). iPhoneme instead uses a lexicon-free 6-gram trained on 3.1M phoneme sequences including T15 training sentences.
 
 **State of the art:** Card et al. (2024), 2.5% online WER, a whole-system figure [[3]](#ref-3). LM choice alone moved Willett et al. from 23.8% to 17.4% WER offline [[4]](#ref-4).
 
@@ -26,29 +26,29 @@ A confusion matrix from validation errors informs the LM (§VII), and the LLM's 
 
 ### M12 Evaluation: the scoring split
 
-**Usual approach:** of 6,960 studies with an M12 entry (slot-filled), 145 are neural text decoders (pattern match, unique studies; Appendix); 21 name a sentence-disjoint test, 10 repeated training sentences, and at least 114, the usual case, neither (inference). iPhoneme names no scoring split.
+**Usual approach:** of 6,960 studies with an M12 entry, 145 are neural text decoders (unique studies; Appendix); 21 name a sentence-disjoint test, 10 repeated training sentences, and at least 114, the usual case, neither<!--calc-->. iPhoneme names no scoring split.
 
 **State of the art:** Willett et al. (2023), 23.8% online WER on sentences never in training [[4]](#ref-4); for these data, the hidden-label Brain-to-Text 2025 holdout [[2]](#ref-2) [concurrent].
 
-§III gives 7,050 training and 1,021 validation trials as 73.7% and 13.0%, implying about 9,570 trials, yet these two alone make the abstract's 8,071, and a 13.2% unlabelled test share is added (inference). The scores therefore come from trials used for tuning (inference), with no seeds or intervals. Validation accuracy falls to about 80.8% on 2025 sessions (§X). Verdict: not reported.
+§III gives 7,050 training and 1,021 validation trials as 73.7% and 13.0%, implying about 9,570 trials, yet these two alone make the abstract's 8,071, and a 13.2% unlabelled test share is added<!--calc-->. The scores therefore come from trials used for tuning<!--calc-->, with no seeds or intervals. Validation accuracy falls to about 80.8% on 2025 sessions (§X). Verdict: not reported.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued sentence reading | Cued speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Phoneme CTC labels | Text-derived labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | One participant; session z-scoring | Per-participant training (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Attempted overt speech | Cued attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Four Utah arrays, 256 channels | Intracortical arrays (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Conformer-CTC, phoneme WFST | Separate decode step (61 of 96) (pattern match 97) | 2.5% WER [[3]](#ref-3) | behind |
-| M07 Lexicon and LM | Phoneme 6-gram; LLM to words | Word n-gram, LLM rescoring (pattern match 1,162) | 2.5% WER [[3]](#ref-3) | standard |
-| M08 Output | Phonemes, then text | Text output (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Gaze plus phoneme trigger | Confirmation step (slot-filled 82) | – | not reported |
-| M10 Correction | None | Correction loop (slot-filled 82) | – | not applicable |
-| M11 Reference construction | T15 sentence labels | Cued sentence text (slot-filled 234) | – | standard |
-| M12 Evaluation | Split unnamed | Sentence-disjoint (21) (pattern match 145) | 23.8% WER [[4]](#ref-4) | not reported |
-| M13 Device and cost | CPU, 180 ms claimed | Laboratory (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Cued sentence reading | Cued speech (3,882) | – | standard |
+| M02 Training-only supervision | Phoneme CTC labels | Text-derived labels (31) | – | standard |
+| M03 Training and adaptation | One participant; session z-scoring | Per-participant training (1,526) | – | standard |
+| M04 Use-time action | Attempted overt speech | Cued attempted speech (5,595) | – | standard |
+| M05 Sensors | Four Utah arrays, 256 channels | Intracortical arrays (7,329) | – | standard |
+| M06 Processing and decoding | Conformer-CTC, phoneme WFST | Separate decode step (61 of 96) (97) | 2.5% WER [[3]](#ref-3) | behind |
+| M07 Lexicon and LM | Phoneme 6-gram; LLM to words | Word n-gram, LLM rescoring (1,162) | 2.5% WER [[3]](#ref-3) | standard |
+| M08 Output | Phonemes, then text | Text output (3,268) | – | standard |
+| M09 Confirmation | Gaze plus phoneme trigger | Confirmation step (82) | – | not reported |
+| M10 Correction | None | Correction loop (82) | – | not applicable |
+| M11 Reference construction | T15 sentence labels | Cued sentence text (234) | – | standard |
+| M12 Evaluation | Split unnamed | Sentence-disjoint (21) (of 145) | 23.8% WER [[4]](#ref-4) | not reported |
+| M13 Device and cost | CPU, 180 ms claimed | Laboratory (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 

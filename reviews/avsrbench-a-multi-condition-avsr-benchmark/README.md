@@ -35,49 +35,49 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the evaluation (M12), testing three released AVSR checkpoints zero-shot in three input modes on six datasets, and the reference (M11), an Easy/Hard RoomReader video-call set. Both are standard: testing publicly released checkpoints outside LRS3 was already done in WildVSR [[2]](#ref-2), and concurrent work tests the same checkpoints on conversational video [[3]](#ref-3) [concurrent] and on an LRS3-matched unseen set over five runs [[4]](#ref-4) [concurrent], which shares the target's senior author. The main claim, that broadcast WER overstates generalization, holds, but each condition shifts speaking style, vocabulary, transmission, pose and preprocessing at once, and the design does not separate them. Auto-AVSR visual-only WER on RoomReader-AV exceeds 100% even on Easy clips (Table X), so the collapse lies mainly in the video channel, not only in short turns; Hard clips add 21.6 points (inference). The authors' blame on the LLM decoder for the Llama-AVSR failure (§IV-E, §V) rests on a lone run per condition, without variance.
+The paper [[1]](#ref-1) changes the evaluation (M12), testing three released AVSR checkpoints zero-shot in three input modes on six datasets, and the reference (M11), an Easy/Hard RoomReader video-call set. Both are standard: testing publicly released checkpoints outside LRS3 was already done in WildVSR [[2]](#ref-2), and concurrent work tests the same checkpoints on conversational video [[3]](#ref-3) [concurrent] and on an LRS3-matched unseen set over five runs [[4]](#ref-4) [concurrent], which shares the target's senior author. The main claim, that broadcast WER overstates generalization, holds, but each condition shifts speaking style, vocabulary, transmission, pose and preprocessing at once, and the design does not separate them. Auto-AVSR visual-only WER on RoomReader-AV exceeds 100% even on Easy clips (Table X), so the collapse lies mainly in the video channel, not only in short turns; Hard clips add 21.6 points<!--calc-->. The authors' blame on the LLM decoder for the Llama-AVSR failure (§IV-E, §V) rests on a lone run per condition, without variance.
 
 ## Against the field, component by component
 
 ### M12 Evaluation: zero-shot cross-corpus testing
 
-**Usual approach:** among 75 studies whose ledger ties AVSR or VSR to out-of-domain or cross-corpus testing (pattern match, Appendix), LRS3 is a test set in 33; video calls or conversation appear in 22, GRID in 19, profile views in 6, Lombard speech in 2, all three input modes in 3.
+**Usual approach:** among 75 studies that tie AVSR or VSR to out-of-domain or cross-corpus testing (Appendix), LRS3 is a test set in 33; video calls or conversation appear in 22, GRID in 19, profile views in 6, Lombard speech in 2, all three input modes in 3.
 
 **State of the art:** in 2026, an unseen set matched to the LRS3 test distribution takes Auto-AVSR from 0.95% audio-visual WER on LRS3 to 14.0 ± 0.3%, over five runs [[4]](#ref-4) [concurrent].
 
-The collapse is prior: on WildVSR the same 3,448-h Auto-AVSR went from 19.1% to 38.6% visual-only WER [[2]](#ref-2) (Table 2). On LombardGrid it gives 64.88% frontal and 92.50% profile visual-only WER (Table VI), against 25.00% and 39.45% for a model trained on Lombard GRID and tested on unseen speakers [[5]](#ref-5). That model trained on profile crops (§4.2 of [[5]](#ref-5)); its profile penalty is 14.45 points against 27.62 zero-shot, but 1.58 against 1.43 times (inference), so these numbers do not separate domain from pose. Doubling Auto-AVSR data barely moves RoomReader-AV (113.20% to 110.07%, Table XI) but cut WildVSR WER from 49.3% to 38.6% [[2]](#ref-2), 21.7% relative (inference). No seeds, repeated runs or intervals are reported (Sec. III). Verdict: standard.
+The collapse is prior: on WildVSR the same 3,448-h Auto-AVSR went from 19.1% to 38.6% visual-only WER [[2]](#ref-2) (Table 2). On LombardGrid it gives 64.88% frontal and 92.50% profile visual-only WER (Table VI), against 25.00% and 39.45% for a model trained on Lombard GRID and tested on unseen speakers [[5]](#ref-5). That model trained on profile crops (§4.2 of [[5]](#ref-5)); its profile penalty is 14.45 points against 27.62 zero-shot, but 1.58 against 1.43 times<!--calc-->, so these numbers do not separate domain from pose. Doubling Auto-AVSR data barely moves RoomReader-AV (113.20% to 110.07%, Table XI) but cut WildVSR WER from 49.3% to 38.6% [[2]](#ref-2), 21.7% relative<!--calc-->. No seeds, repeated runs or intervals are reported (Sec. III). Verdict: standard.
 
 ### M11 Reference: conversational video-call test set
 
-**Usual approach:** among 59 studies whose ledger ties audio-visual speech to conversation, meetings or video calls (pattern match, Appendix), 16 name manual or corrected transcripts, 10 automatic labels, 8 a duration filter or bins. RoomReader-AV uses manually corrected transcripts on individual streams and the entire corpus, split at 2 s (Sec. II-A).
+**Usual approach:** among 59 studies that tie audio-visual speech to conversation, meetings or video calls (Appendix), 16 name manual or corrected transcripts, 10 automatic labels, 8 a duration filter or bins. RoomReader-AV uses manually corrected transcripts on individual streams and the entire corpus, split at 2 s (Sec. II-A).
 
 **State of the art:** in 2026, LRS-VoxMM gives Auto-AVSR 11.03% audio-visual and 55.15% visual-only WER on conversational clips of 1-25 s [[3]](#ref-3) [concurrent].
 
-There, audio-visual beats audio-only by 2.12 points, 16.1% relative (inference); on RoomReader-AV the same checkpoint is 0.99 points worse with video (26.39% against 25.40%, Table IX). Its Easy clips (at least 2 s, 15.9 words) still give 105.35% visual-only (Table X), about twice the LRS-VoxMM figure (inference). Video-call transmission alone takes visual-only Auto-AVSR on LRS3 from 19.08% offline to 90.26% after Zoom [[6]](#ref-6) [concurrent], so transmission is a candidate cause the design cannot isolate. The Hard boundary is below 2 s in the text and at most 2.0 s in the code. Verdict: standard.
+There, audio-visual beats audio-only by 2.12 points, 16.1% relative<!--calc-->; on RoomReader-AV the same checkpoint is 0.99 points worse with video (26.39% against 25.40%, Table IX). Its Easy clips (at least 2 s, 15.9 words) still give 105.35% visual-only (Table X), about twice the LRS-VoxMM figure<!--calc-->. Video-call transmission alone takes visual-only Auto-AVSR on LRS3 from 19.08% offline to 90.26% after Zoom [[6]](#ref-6) [concurrent], so transmission is a candidate cause the design cannot isolate. The Hard boundary is below 2 s in the text and at most 2.0 s in the code. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Checkpoints' voiced training corpora | Voiced speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Unchanged text and pseudo-labels | Text labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Released checkpoints, no adaptation | Supervised training (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Voiced speech, five styles | Produced speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Face video and microphone, 0-90 degree views | Camera and microphone (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Three released decoders | Released decoders (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | LLM decoder in Llama-AVSR | Decoder LM (slot-filled 119) | – | standard |
-| M08 Output | Word transcript | Word transcript (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Offline study (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Offline study (slot-filled 82) | – | not applicable |
-| M11 Reference construction | RoomReader-AV, Easy/Hard at 2 s | Manual or corrected transcripts (pattern match 16) | [[3]](#ref-3) [concurrent]: 11.03% AV WER | standard |
-| M12 Evaluation | Zero-shot VO/AO/AV on six datasets | LRS3 among test sets (pattern match 33) | [[4]](#ref-4) [concurrent]: 14.0% AV WER, matched set | standard |
-| M13 Device and cost | Inference GPU memory; no latency | Hardware or cost (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Checkpoints' voiced training corpora | Voiced speech (3,882) | – | standard |
+| M02 Training-only supervision | Unchanged text and pseudo-labels | Text labels (31) | – | standard |
+| M03 Training and adaptation | Released checkpoints, no adaptation | Supervised training (1,526) | – | standard |
+| M04 Use-time action | Voiced speech, five styles | Produced speech (5,595) | – | standard |
+| M05 Sensors | Face video and microphone, 0-90 degree views | Camera and microphone (7,329) | – | standard |
+| M06 Processing and decoding | Three released decoders | Released decoders (7,345) | – | standard |
+| M07 Lexicon and LM | LLM decoder in Llama-AVSR | Decoder LM (119) | – | standard |
+| M08 Output | Word transcript | Word transcript (3,268) | – | standard |
+| M09 Confirmation | None | Offline study (82) | – | not applicable |
+| M10 Correction | None | Offline study (82) | – | not applicable |
+| M11 Reference construction | RoomReader-AV, Easy/Hard at 2 s | Manual or corrected transcripts (16) | [[3]](#ref-3) [concurrent]: 11.03% AV WER | standard |
+| M12 Evaluation | Zero-shot VO/AO/AV on six datasets | LRS3 among test sets (33) | [[4]](#ref-4) [concurrent]: 14.0% AV WER, matched set | standard |
+| M13 Device and cost | Inference GPU memory; no latency | Hardware or cost (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - "LLM-based AVSR generalizes poorly" (Abstract): the same Llama-AVSR checkpoint gives 311.48% visual-only WER on RoomReader-AV (Table IX) and 70.71% on LRS-VoxMM [[3]](#ref-3), which points at decoding or input handling; Table X omits the model.
 - Auto-AVSR audio-visual is 8.90 points worse than audio-only on GRID (§IV-B) but 2.29 points better on LombardGrid (§IV-C), same grammar; a GRID pipeline mismatch is not excluded.
-- "AV fusion helps mainly under Lombard speech" rests on that gain for one model, 16.3% relative (inference); AV-HuBERT gains 0.40 points, Llama-AVSR loses 2.79 (§IV-C).
+- "AV fusion helps mainly under Lombard speech" rests on that gain for one model, 16.3% relative<!--calc-->; AV-HuBERT gains 0.40 points, Llama-AVSR loses 2.79 (§IV-C).
 - The prose gives 45.57% for matched volunteers; Table VIII gives 43.15% (§IV-D).
 - "Unsuitable for real-time applications" rests on GPU memory, 17.91 against 2.29 GB; latency is not measured (§V).
 - The authors flag the under-one-hour LRS3 test set (§I) but audit no speaker overlap with the checkpoints' training data (§IV-A).
@@ -129,11 +129,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](../lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
-- [Beyond Intelligibility: Minute-Long Lip-to-Speech](../beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction (M07) carries the gains; the cascade (M06), one-minute test set (M11) and content measures (M12) are standard; headline ratios omit AlignDiT.
-- [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge (M06) and ASR-decoder transfer (M03) are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
-- [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion (M06) is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
-- [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context (M07) and transcript-conditioned AV regeneration (M06) are standard; the context's increment is never measured and no LRS3 number places it.
-- [SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis](../sld-l2s-hierarchical-subspace-latent-diffusion-for-high-fidelity-lip-to-speech-synthesis/) (2026). Codec-latent flow decoder (M06) is standard: quality lead rests on predictors that rate output above ground truth; WER trails V2SFlow; speaker similarity uses reference audio.
+- [Beyond Intelligibility: Minute-Long Lip-to-Speech](../beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction carries the gains; the cascade, one-minute test set and content measures are standard; headline ratios omit AlignDiT.
+- [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge and ASR-decoder transfer are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
+- [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
+- [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context and transcript-conditioned AV regeneration are standard; the context's increment is never measured and no LRS3 number places it.
+- [SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis](../sld-l2s-hierarchical-subspace-latent-diffusion-for-high-fidelity-lip-to-speech-synthesis/) (2026). Codec-latent flow decoder is standard: quality lead rests on predictors that rate output above ground truth; WER trails V2SFlow; speaker similarity uses reference audio.
 
 ---
 

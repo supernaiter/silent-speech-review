@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the visual processing (M06), by fusing a graph stream over 20 lip landmarks into a pixel ResNet-18 and DC-TCN word classifier; the design is standard, because a 2020 model already fused a graph over 20 lip key points with an image branch on LRW [[2]](#ref-2). The central claim, better accuracy with one third of the training data, rests on a 0.90-point gain on LRW-ID from a lone run with no seeds, so the reliability of the gain is unknown. The robustness claim is weaker still: corrupting the landmarks costs the model 0.20 points (inference) under perturbations of unstated size, and no test drops the landmark stream, so robustness cannot be told apart from low reliance on that stream. On LRW the reported 91.69% stays below the best earlier result trained on LRW clips alone, 95.0% with word boundaries [[3]](#ref-3), and the released test script defaults to word-boundary input that the paper never mentions. Evaluation (M12) is not reported to the standard the comparison needs: no seeds, no perturbation magnitudes, no boundary condition.
+The paper [[1]](#ref-1) changes one component, the visual processing (M06), by fusing a graph stream over 20 lip landmarks into a pixel ResNet-18 and DC-TCN word classifier; the design is standard, because a 2020 model already fused a graph over 20 lip key points with an image branch on LRW [[2]](#ref-2). The central claim, better accuracy with one third of the training data, rests on a 0.90-point gain on LRW-ID from a lone run with no seeds, so the reliability of the gain is unknown. The robustness claim is weaker still: corrupting the landmarks costs the model 0.20 points<!--calc--> under perturbations of unstated size, and no test drops the landmark stream, so robustness cannot be told apart from low reliance on that stream. On LRW the reported 91.69% stays below the best earlier result trained on LRW clips alone, 95.0% with word boundaries [[3]](#ref-3), and the released test script defaults to word-boundary input that the paper never mentions. Evaluation (M12) is not reported to the standard the comparison needs: no seeds, no perturbation magnitudes, no boundary condition.
 
 ## Against the field, component by component
 
 ### M06 Processing: landmark graph stream fused with pixel features
 
-**Usual approach:** a pixel-only CNN front-end is named in 368 of 1,116 lip-reading studies; a landmark or geometric stream appears in 64 and graph convolution over landmarks in 12 (pattern match, upper bounds; Appendix).
+**Usual approach:** a pixel-only CNN front-end is named in 368 of 1,116 lip-reading studies; a landmark or geometric stream appears in 64 and graph convolution over landmarks in 12 (upper bounds; Appendix).
 
-**State of the art:** NestLipGNN (2026, [later]) reaches 92.3% on LRW over five seeded runs with a landmark lip graph and landmark-centred appearance patches [[4]](#ref-4), 0.6 points above this paper (inference); it is the best landmark-graph result, not the LRW state of the art (M12). Landmark-only models reach 49.3% for the 2020 lip graph and 75.1%, or 80.3% with word boundaries, for the SyncVSR point cloud [[3]](#ref-3).
+**State of the art:** NestLipGNN (2026, [later]) reaches 92.3% on LRW over five seeded runs with a landmark lip graph and landmark-centred appearance patches [[4]](#ref-4), 0.6 points above this paper<!--calc-->; it is the best landmark-graph result, not the LRW state of the art (M12). Landmark-only models reach 49.3% for the 2020 lip graph and 75.1%, or 80.3% with word boundaries, for the SyncVSR point cloud [[3]](#ref-3).
 
-Liu et al. ran graph convolution and a BGRU over 20 lip key points and fused them with a ResNet-18 image branch, raising visual-only LRW accuracy from 83.29% to 84.25% [[2]](#ref-2). LipFormer fused lip-motion and facial-landmark streams for unseen speakers [[5]](#ref-5). Landmarks alone, even 478 face points, give 62.7% on LRW [[6]](#ref-6); the higher SyncVSR point-cloud figure adds audio-token supervision and word boundaries [[3]](#ref-3). What this paper adds is the split into coordinate, distance and similarity graphs, and its own ablation does not support it: the distance graph alone moves low-resource accuracy from 85.75% to 85.74% (Table 2), and graphs are only added in a fixed order. Verdict: standard. On LRW this paper gains 0.69 points over the DC-TCN row (91.00% to 91.69%, 7.7% fewer errors) and the 2020 design 0.96 points over its image branch (83.29% to 84.25%, 5.7% fewer errors) (inference); the baselines differ by 7.7 points and the 91.00% row is not shown to be rerun, so neither gain ranks the designs.
+Liu et al. ran graph convolution and a BGRU over 20 lip key points and fused them with a ResNet-18 image branch, raising visual-only LRW accuracy from 83.29% to 84.25% [[2]](#ref-2). LipFormer fused lip-motion and facial-landmark streams for unseen speakers [[5]](#ref-5). Landmarks alone, even 478 face points, give 62.7% on LRW [[6]](#ref-6); the higher SyncVSR point-cloud figure adds audio-token supervision and word boundaries [[3]](#ref-3). What this paper adds is the split into coordinate, distance and similarity graphs, and its own ablation does not support it: the distance graph alone moves low-resource accuracy from 85.75% to 85.74% (Table 2), and graphs are only added in a fixed order. Verdict: standard. On LRW this paper gains 0.69 points over the DC-TCN row (91.00% to 91.69%, 7.7% fewer errors) and the 2020 design 0.96 points over its image branch (83.29% to 84.25%, 5.7% fewer errors)<!--calc-->; the baselines differ by 7.7 points and the 91.00% row is not shown to be rerun, so neither gain ranks the designs.
 
 ### M12 Evaluation: LRW-ID low-resource split and the LRW comparison
 
-**Usual approach:** a ResNet-18 front-end scored by top-1 accuracy on the LRW test set, named in 90 of 155 LRW studies; 40 name word-boundary indicators and 25 mixup (pattern match, Appendix).
+**Usual approach:** a ResNet-18 front-end scored by top-1 accuracy on the LRW test set, named in 90 of 155 LRW studies; 40 name word-boundary indicators and 25 mixup (Appendix).
 
 **State of the art:** SyncVSR (2024, prior) reports 93.2% without and 95.0% with word boundaries, trained on LRW clips alone with audio-token targets from a pretrained quantizer, averaged over three runs [[3]](#ref-3).
 
@@ -59,24 +59,24 @@ The paper's LRW reference, DC-TCN at 91.00% "without mixup" (Table 4), matches t
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRW / LRW-ID; one-third per-identity subset | Corpus training (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | None | No auxiliary target (slot-filled 31) | – | not applicable |
-| M03 Training and adaptation | Cross-entropy, label smoothing 0.1; no adaptation | Supervised training (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Voiced broadcast speech | Overt speech video (slot-filled 5,595) | – | standard |
-| M05 Sensors | RGB mouth crops; 20 derived lip landmarks | Single RGB camera (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Pixel ResNet-18 plus three-graph landmark GCN, staged fusion | Pixel-only CNN front-end (pattern match 368) | [[4]](#ref-4) 92.3% [later] | standard |
-| M07 Lexicon and LM | None (closed set) | No language model (slot-filled 119) | – | not applicable |
-| M08 Output | One of 500 words | Word label (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRW labels; LRW-ID 20 held-out speakers | Benchmark labels (slot-filled 234) | – | standard |
-| M12 Evaluation | Acc / mAcc, no spread; word boundary in code only | ResNet-18, LRW top-1 (pattern match 90) | [[3]](#ref-3) 93.2% / 95.0% (boundary) | not reported |
-| M13 Device and cost | 62.48M parameters, 11.09G FLOPs | Offline compute report (slot-filled 6,075) | – | standard |
+| M01 Training-time action | LRW / LRW-ID; one-third per-identity subset | Corpus training (3,882) | – | standard |
+| M02 Training-only supervision | None | No auxiliary target (31) | – | not applicable |
+| M03 Training and adaptation | Cross-entropy, label smoothing 0.1; no adaptation | Supervised training (1,526) | – | standard |
+| M04 Use-time action | Voiced broadcast speech | Overt speech video (5,595) | – | standard |
+| M05 Sensors | RGB mouth crops; 20 derived lip landmarks | Single RGB camera (7,329) | – | standard |
+| M06 Processing and decoding | Pixel ResNet-18 plus three-graph landmark GCN, staged fusion | Pixel-only CNN front-end (368) | [[4]](#ref-4) 92.3% [later] | standard |
+| M07 Lexicon and LM | None (closed set) | No language model (119) | – | not applicable |
+| M08 Output | One of 500 words | Word label (3,268) | – | standard |
+| M09 Confirmation | None | Offline (82) | – | not applicable |
+| M10 Correction | None | Offline (82) | – | not applicable |
+| M11 Reference construction | LRW labels; LRW-ID 20 held-out speakers | Benchmark labels (234) | – | standard |
+| M12 Evaluation | Acc / mAcc, no spread; word boundary in code only | ResNet-18, LRW top-1 (90) | [[3]](#ref-3) 93.2% / 95.0% (boundary) | not reported |
+| M13 Device and cost | 62.48M parameters, 11.09G FLOPs | Offline compute report (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The unseen-speaker claim (Sec. 5) rests on +0.90 Acc and +0.84 mAcc (inference) from a lone run (Table 3) with no seeds, intervals or significance test.
-- Robustness (Table 5): landmark perturbation alone lowers accuracy from 86.65% to 86.45%, and combined corruption costs 0.85 points against 0.96 for DC-TCN (inference); noise and offset sizes are not given, and no run drops the landmark stream.
+- The unseen-speaker claim (Sec. 5) rests on +0.90 Acc and +0.84 mAcc<!--calc--> from a lone run (Table 3) with no seeds, intervals or significance test.
+- Robustness (Table 5): landmark perturbation alone lowers accuracy from 86.65% to 86.45%, and combined corruption costs 0.85 points against 0.96 for DC-TCN<!--calc-->; noise and offset sizes are not given, and no run drops the landmark stream.
 - The released test script defaults to word-boundary input, which the text never mentions (Sec. 4.2), and Table 4 does not say whether competitor rows share that condition.
 
 ## What the field needs next
@@ -125,11 +125,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates (M06) is standard: a 2020 VSR model already served several frame rates; LoRA layouts (M03) have no consistent winner, and no spread is reported.
-- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (M02, new) and a NAM-video corpus (M05) are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
-- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training (M02), interferer and dialog augmentation (M03) and a recorded test (M12) are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
+- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates is standard: a 2020 VSR model already served several frame rates; LoRA layouts have no consistent winner, and no spread is reported.
+- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (training supervision, new) and a NAM-video corpus are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
+- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training, interferer and dialog augmentation and a recorded test are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
 - [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../large-language-models-are-strong-audio-visual-speech-recognition-learners/) (2025). Llama-AVSR is a strong engineering result but not a new design: VSP-LLM already had a frozen-encoder LoRA LLM decoder; SOTA margins have no spread and under 0.1 WER points.
-- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM (M06) and audio-only pretraining (M02) are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
+- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM and audio-only pretraining are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
 - [LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning](../lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear/) (2025). Mandarin lip-to-speech whose gain over Intelligible matches its English-initialization ablation; the tone components move CER little with no repeats reported, and pitch removal leaves TER at 40.9%.
 
 ---

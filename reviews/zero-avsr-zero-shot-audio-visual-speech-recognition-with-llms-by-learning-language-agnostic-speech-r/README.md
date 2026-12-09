@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes three components: Roman-text targets made by GPT
 
 **State of the art:** MMS Zero-shot (2024), audio only, has error (CER, 100 unseen languages, lexicon decoding) "only 2.5x higher compared to in-domain supervised baselines" (Abstract).
 
-Zero-AVSR adds lip video; held-out tests cover 8 languages (Sec. 5.2) and 12 Table 4 runs. The GPT-4o-mini cascade averages 40.6% CER against 19.5% when the language is seen; per-language ratios run 1.3–3.8 (inference). The authors report that "both models exhibit comparable performance under clean environment" and that the gain grows as SNR falls (v2 Sec. 5.4, Spanish and Russian, figures only). The unified, "improved" model (Sec. 1) averages 47.5% (inference); it beats only the same-LLM cascade, at 65.7% (inference; v2 Table 7). The authors call the two "not directly comparable due to their different LLMs" (Sec. 5.2) and find "the vast majority of errors stem from mis-romanization stage" (v2 Sec. 5.6). Verdict: standard.
+Zero-AVSR adds lip video; held-out tests cover 8 languages (Sec. 5.2) and 12 Table 4 runs. The GPT-4o-mini cascade averages 40.6% CER against 19.5% when the language is seen; per-language ratios run 1.3–3.8<!--calc-->. The authors report that "both models exhibit comparable performance under clean environment" and that the gain grows as SNR falls (v2 Sec. 5.4, Spanish and Russian, figures only). The unified, "improved" model (Sec. 1) averages 47.5%<!--calc-->; it beats only the same-LLM cascade, at 65.7% (<!--calc-->v2 Table 7). The authors call the two "not directly comparable due to their different LLMs" (Sec. 5.2) and find "the vast majority of errors stem from mis-romanization stage" (v2 Sec. 5.6). Verdict: standard.
 
 ### M07 Lexicon and LM: LLM de-romanization with the language named in the prompt
 
@@ -69,7 +69,7 @@ The authors credit two of these priors [[4]](#ref-4) [[5]](#ref-5) (Sec. 3.1). R
 
 **State of the art:** mWhisper-Flamingo [[12]](#ref-12) [concurrent] (2025), one model on all MuAViC languages, reports 0.88% English and 20.4% non-English average WER on clean audio (Table I).
 
-Zero-AVSR trained on all languages averages 29.9% over the same eight (inference), test noise unstated; Fast Conformer, clean, beats it on all 5 shared languages (inference). No table reports spread. Verdict: standard.
+Zero-AVSR trained on all languages averages 29.9% over the same eight<!--calc-->, test noise unstated; Fast Conformer, clean, beats it on all 5 shared languages<!--calc-->. No table reports spread. Verdict: standard.
 
 ## The 13 components
 
@@ -165,12 +165,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates (M06) is standard: a 2020 VSR model already served several frame rates; LoRA layouts (M03) have no consistent winner, and no spread is reported.
-- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (M02, new) and a NAM-video corpus (M05) are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
-- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training (M02), interferer and dialog augmentation (M03) and a recorded test (M12) are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
+- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates is standard: a 2020 VSR model already served several frame rates; LoRA layouts have no consistent winner, and no spread is reported.
+- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (training supervision, new) and a NAM-video corpus are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
+- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training, interferer and dialog augmentation and a recorded test are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
 - [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) (2025). Lip-landmark graph plus pixel fusion is a standard design (2020 precedent); the 0.90-point low-data gain comes from one unseeded run, and LRW 91.69% stays below 95.0%.
 - [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../large-language-models-are-strong-audio-visual-speech-recognition-learners/) (2025). Llama-AVSR is a strong engineering result but not a new design: VSP-LLM already had a frozen-encoder LoRA LLM decoder; SOTA margins have no spread and under 0.1 WER points.
-- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM (M06) and audio-only pretraining (M02) are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
+- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM and audio-only pretraining are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
 
 ---
 

@@ -53,7 +53,7 @@ The 2012 paper used the same recipe [[2]](#ref-2); Sec. 2.3, on related HMM-base
 
 **State of the art:** Zheng et al. (2023, [later]) add silent pseudo targets and domain adversarial training, lowering ASR WER on speech from silent tongue and lip articulation from 59.960% (TaLNet) to 43.114% [[10]](#ref-10) (Table 1), with test speakers seen in training; not comparable with listener WAcc.
 
-Phone accuracy falls from 59.3% to 44.3% (Table 3); WAcc falls from 54% to 31% for HMM+dyn and from 60.4% to 29.5% for GMM+dyn (Sec. 4.2.2.1), about 43% and 51% relative (inference). Verdict: standard.
+Phone accuracy falls from 59.3% to 44.3% (Table 3); WAcc falls from 54% to 31% for HMM+dyn and from 60.4% to 29.5% for GMM+dyn (Sec. 4.2.2.1), about 43% and 51% relative<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: listener tests on synthesized speech
 
@@ -83,7 +83,7 @@ The claim of "the very first perceptual evaluation of the entire conversion proc
 
 ## Where the claims outrun the evidence
 
-- The silent consonant gain, 61.5% against 44.5%, is credited to timing modeling (Sec. 4.2.2.2; Sec. 5). Only HMM+dyn passes through a phone decoder, constrained to the carrier template in Sec. 4.2.1 and unstated for these stimuli, so timing and phonetic prior are confounded (inference).
+- The silent consonant gain, 61.5% against 44.5%, is credited to timing modeling (Sec. 4.2.2.2; Sec. 5). Only HMM+dyn passes through a phone decoder, constrained to the carrier template in Sec. 4.2.1 and unstated for these stimuli, so timing and phonetic prior are confounded<!--calc-->.
 - Sec. 4.2.1 cites "688 sentences in the previous experiment"; Sec. 4.1.1 describes 488 modal sentences, 427 per training fold.
 - "8% higher than in our previous work on English" (Sec. 4.1.2), credited by the authors to the acquisition system, also excludes voicing confusions that the English score counted [[6]](#ref-6).
 
@@ -149,12 +149,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
-- [Contour-based 3D tongue motion visualization using ultrasound image sequences](../contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/) (2016). Shape-database coupling of ultrasound contours to a 3D tongue (M06) is standard; evaluation (M11, M12) and runtime (M13) are behind: no error, speakers or frames, and 1.2 s per frame.
-- [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/) (2017). M06 standard: deep regression departs from GMM/HMM mapping, but MLP, deep vowel mapping and EMA DNN came first; M05, M08 behind (lips unused, recorded F0); M12 behind (no held-out test).
-- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (M06, M12: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, no spread.
+- [Contour-based 3D tongue motion visualization using ultrasound image sequences](../contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/) (2016). Shape-database coupling of ultrasound contours to a 3D tongue is standard; evaluation and runtime are behind: no error, speakers or frames, and 1.2 s per frame.
+- [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/) (2017). Deep regression departs from GMM/HMM mapping, but MLP, deep vowel mapping and EMA DNNs came first; lips are unused, F0 is taken from the recording, and there is no held-out test.
+- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (decoding, evaluation: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, no spread.
 - [Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces](../autoencoder-based-articulatory-to-acoustic-mapping-for-ultrasound-silent-speech-interfaces/) (2019). Standard on the encoder: autoencoder features predate it and it is never compared with PCA or DCT; behind on F0, which is copied from the recording, so the listening test is not of a silent system.
-- [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/) (2019). Convolutional denoising AE features (M06) are standard: denoising and CNN features predate it; DCT margin 0.21-0.41 points (2-4 of 1023 words), one speaker, runs unstated.
-- [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker (M09) is ahead; CNN mapping (M06) and ultrasound-only input (M05) are standard; silent use (M04) and the unreported held-out split (M12) are behind.
+- [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/) (2019). Convolutional denoising AE features are standard: denoising and CNN features predate it; DCT margin 0.21-0.41 points (2-4 of 1023 words), one speaker, runs unstated.
+- [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker is ahead; CNN mapping and ultrasound-only input are standard; silent use and the unreported held-out split are behind.
 
 ---
 

@@ -10,15 +10,15 @@ VSpeechLM [[1]](#ref-1) changes one component, synthesis (M06): a per-frame phon
 
 ### M06 Synthesis: lip-timed phonemes into a codec language model
 
-**Usual approach:** the authors put earlier visual TTS on FastSpeech2-style or flow-matching backbones (§2.1); in the Appendix population, 5 of the 7 studies that synthesize speech from lip video plus text take phoneme timing from the lips or from attention to the video (pattern match, upper bound, Appendix), and only this paper and the [concurrent] FunCineForge [[4]](#ref-4) mention a codec-token language model. VSpeechLM swaps in an ESPnet-initialised EnCodec language model (§4.1).
+**Usual approach:** the authors put earlier visual TTS on FastSpeech2-style or flow-matching backbones (§2.1); in the Appendix population, 5 of the 7 studies that synthesize speech from lip video plus text take phoneme timing from the lips or from attention to the video (upper bound, Appendix), and only this paper and the [concurrent] FunCineForge [[4]](#ref-4) mention a codec-token language model. VSpeechLM swaps in an ESPnet-initialised EnCodec language model (§4.1).
 
-**State of the art:** the [concurrent] DiFlowDubber (2026) [[3]](#ref-3) reports, with a non-ground-truth reference, Chem WER 11.12% against 12.81% for EmoDubber and GRID 16.21% against 19.75% (Tables 1–2). VSpeechLM's EmoDubber values (12.8%, 19.8%) equal these rows to rounding, so the gap to the shared baseline is 13.2% relative on Chem for DiFlowDubber against 2.3% for VSpeechLM (inference).
+**State of the art:** the [concurrent] DiFlowDubber (2026) [[3]](#ref-3) reports, with a non-ground-truth reference, Chem WER 11.12% against 12.81% for EmoDubber and GRID 16.21% against 19.75% (Tables 1–2). VSpeechLM's EmoDubber values (12.8%, 19.8%) equal these rows to rounding, so the gap to the shared baseline is 13.2% relative on Chem for DiFlowDubber against 2.3% for VSpeechLM<!--calc-->.
 
 Each lip frame takes its most similar phoneme, trained by cross-entropy on forced-alignment labels, with no monotonic constraint, and the decoder trains on ground-truth expansions but runs on predicted ones (§3.3.2, §3.5). Hegde et al. [[2]](#ref-2) (prior) let visual queries attend over phonemes and upsampled the result, so video-text alignment set durations (§3.2.2). DiFlowDubber and the [later] LipAdapter [[5]](#ref-5) add monotonic alignment search; argmax can reorder or skip phonemes, unmeasured. Visual timing helps (Chem WER 12.48% vs 15.02% without video, Table 2); without decoder pretraining WER is 151% (Table 3). Verdict: standard.
 
 ### M12 Evaluation: synchronization without a lip-sync score
 
-**Usual approach:** 6 of the 7 text-and-video studies in the Appendix report SyncNet scores (LSE-C/LSE-D), including both priors, LipVoicer [[6]](#ref-6) and Hegde et al. [[2]](#ref-2), and the [later] Watch Your Speech [[7]](#ref-7) (pattern match, Appendix). DiFlowDubber's Table 1 also gives LSE-C/LSE-D for V2C-Net (2022), HPMDubbing (2023), StyleDubber and Speaker2Dubber (2024) and ProDubber (2025). VSpeechLM measures "duration synchronization" with MCD-DTW-SL alone (§4.1).
+**Usual approach:** 6 of the 7 text-and-video studies in the Appendix report SyncNet scores (LSE-C/LSE-D), including both priors, LipVoicer [[6]](#ref-6) and Hegde et al. [[2]](#ref-2), and the [later] Watch Your Speech [[7]](#ref-7) (Appendix). DiFlowDubber's Table 1 also gives LSE-C/LSE-D for V2C-Net (2022), HPMDubbing (2023), StyleDubber and Speaker2Dubber (2024) and ProDubber (2025). VSpeechLM measures "duration synchronization" with MCD-DTW-SL alone (§4.1).
 
 **State of the art:** DiFlowDubber (2026) [[3]](#ref-3) reports Chem LSE-C 8.31 and LSE-D 6.73 with a ground-truth reference (Table 1).
 
@@ -28,23 +28,23 @@ MCD-DTW-SL rewards matching the recording's duration, not the visible lips. Verd
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Recorded voiced speech (Chem, GRID, LRS2) | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | MFA phoneme durations as aligner labels | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | ESPnet SpeechLM init, joint fine-tuning | Pretrain then adapt (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Script, lip video, reference voice | Visual TTS task (slot-filled 5,595) | – | standard |
-| M05 Sensors | AV-HuBERT lip features, 25 fps | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Per-frame phoneme argmax into codec LM | Lip-derived timing, diffusion/flow/mel decoder (pattern match 5) | [[3]](#ref-3) (2026): Chem WER 11.12% vs EmoDubber 12.81% (non-GT reference) | standard |
-| M07 Lexicon and LM | Reference speech prompt | Reference voice (slot-filled 119) | – | standard |
-| M08 Output | EnCodec 8 codebooks, 16 kHz | Waveform (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Chem, GRID, LRS2 recordings | Recorded reference (slot-filled 234) | – | standard |
-| M12 Evaluation | WER, Spk Sim, UTMOS, MCD-DTW-SL, A/B test | WER + listener test + SyncNet LSE (pattern match 6) | [[3]](#ref-3) (2026): Chem LSE-C 8.31, LSE-D 6.73 | standard |
-| M13 Device and cost | Not reported | Research code (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Recorded voiced speech (Chem, GRID, LRS2) | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | MFA phoneme durations as aligner labels | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | ESPnet SpeechLM init, joint fine-tuning | Pretrain then adapt (1,526) | – | standard |
+| M04 Use-time action | Script, lip video, reference voice | Visual TTS task (5,595) | – | standard |
+| M05 Sensors | AV-HuBERT lip features, 25 fps | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | Per-frame phoneme argmax into codec LM | Lip-derived timing, diffusion/flow/mel decoder (5) | [[3]](#ref-3) (2026): Chem WER 11.12% vs EmoDubber 12.81% (non-GT reference) | standard |
+| M07 Lexicon and LM | Reference speech prompt | Reference voice (119) | – | standard |
+| M08 Output | EnCodec 8 codebooks, 16 kHz | Waveform (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Chem, GRID, LRS2 recordings | Recorded reference (234) | – | standard |
+| M12 Evaluation | WER, Spk Sim, UTMOS, MCD-DTW-SL, A/B test | WER + listener test + SyncNet LSE (6) | [[3]](#ref-3) (2026): Chem LSE-C 8.31, LSE-D 6.73 | standard |
+| M13 Device and cost | Not reported | Research code (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- §4.2 claims MCD-DTW-SL reductions of 17.6% on Chem and 60.9% on GRID. Table 1 gives 6.51 to 5.28 against EmoDubber, 18.9%, and 6.42 to 3.90 against StyleDubber, 39.3% (inference); EmoDubber, the stronger GRID baseline, scores 3.92 against 3.90.
+- §4.2 claims MCD-DTW-SL reductions of 17.6% on Chem and 60.9% on GRID. Table 1 gives 6.51 to 5.28 against EmoDubber, 18.9%, and 6.42 to 3.90 against StyleDubber, 39.3%<!--calc-->; EmoDubber, the stronger GRID baseline, scores 3.92 against 3.90.
 - Baseline WER and MCD are copied from earlier papers, while UTMOS and Spk Sim are regenerated (Table 1 caption). The copied WERs match DiFlowDubber's non-ground-truth-reference rows (StyleDubber 14.2 vs 14.18, Chem); if VSpeechLM used the target recording as reference (§3.2 does not say), the comparison favours it. ProDubber (2025), at 11.69% in that setting, is not compared.
 - Chem UTMOS is 3.73 in Tables 1–2 but 3.87 in Table 3.
 - The GRID split does not add up: 100 test clips per speaker for 33 speakers cannot give 900 test samples (§4.1).

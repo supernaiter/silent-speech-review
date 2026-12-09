@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the decoder (M06), selecting stored frames by co
 
 ### M06 Processing and decoding: unit selection by neural similarity
 
-**Usual approach:** all 6 intracranial production reconstructions first public before 2019-05 regress continuous acoustic or synthesizer parameters, 4 with linear or Kalman models and 3 with deep networks (pattern match, Appendix) [[5]](#ref-5), [[6]](#ref-6); the 2016 pilot [[7]](#ref-7) is counted from citing texts ([later] [[8]](#ref-8); [[3]](#ref-3)). The target instead picks the nearest of over 50,000 stored frames.
+**Usual approach:** all 6 intracranial production reconstructions first public before 2019-05 regress continuous acoustic or synthesizer parameters, 4 with linear or Kalman models and 3 with deep networks (Appendix) [[5]](#ref-5), [[6]](#ref-6); the 2016 pilot [[7]](#ref-7) is counted from citing texts ([later] [[8]](#ref-8); [[3]](#ref-3)). The target instead picks the nearest of over 50,000 stored frames.
 
 **State of the art:** a [later] 2024 framework reaches a mean spectrogram PCC of 0.806 (causal 0.797) across 48 ECoG participants [[9]](#ref-9), against the target's 0.246 on different data.
 
@@ -18,7 +18,7 @@ As the paper says, the design comes from EMG-to-speech [[2]](#ref-2), later with
 
 ### M08 Output: concatenated own-voice units
 
-**Usual approach:** all 4 earlier intracranial studies that output a waveform generate it from decoded parameters, with no common method: 2 parametric synthesizers or vocoders [[5]](#ref-5), [[6]](#ref-6), 1 WaveNet trained on another speaker [[3]](#ref-3) and 1 spectrogram inversion [[7]](#ref-7) (pattern match, Appendix). None plays back recorded audio, as the target's 150 ms own-voice windows do.
+**Usual approach:** all 4 earlier intracranial studies that output a waveform generate it from decoded parameters, with no common method: 2 parametric synthesizers or vocoders [[5]](#ref-5), [[6]](#ref-6), 1 WaveNet trained on another speaker [[3]](#ref-3) and 1 spectrogram inversion [[7]](#ref-7) (Appendix). None plays back recorded audio, as the target's 150 ms own-voice windows do.
 
 **State of the art:** a [later] 2026 intracortical preprint reaches 5.24% listener transcription WER for one participant, offline, a full-system score not isolated to the waveform step [[11]](#ref-11).
 
@@ -30,7 +30,7 @@ The F0-carrying-units argument for naturalness is the EMG one [[2]](#ref-2). As 
 
 **State of the art:** listener open transcription reaches 5.24% WER in a [later] 2026 preprint [[11]](#ref-11); closed-set, listeners match sentences among 6 at 94.34% [[12]](#ref-12) (2025, [later], one participant).
 
-Chance is 25% and the stimuli are the 30 best-correlated words, so the mean of 66.1% from 55 listeners (Fig. 5B), 55% of the way from chance to ceiling (inference), holds only for those words. Four options is fewer than the 10, 25 and 50 choices of the only earlier neural production test (Appendix). STOI 0.15 is mapped to "36%" by a predictor the authors call "notoriously unreliable" for synthesis. Verdict: standard.
+Chance is 25% and the stimuli are the 30 best-correlated words, so the mean of 66.1% from 55 listeners (Fig. 5B), 55% of the way from chance to ceiling<!--calc-->, holds only for those words. Four options is fewer than the 10, 25 and 50 choices of the only earlier neural production test (Appendix). STOI 0.15 is mapped to "36%" by a predictor the authors call "notoriously unreliable" for synthesis. Verdict: standard.
 
 ## The 13 components
 
@@ -41,9 +41,9 @@ Chance is 25% and the stimuli are the 30 best-correlated words, so the mean of 6
 | M03 Training and adaptation | Per participant, 8.3-11.7 min, word-disjoint 5-fold | Per-participant training | – | standard |
 | M04 Use-time action | Overt reading; causal variant for best participant only | Overt speech | – | standard |
 | M05 Sensors | 64-ch 8x8 ECoG, 4 mm; log high gamma, 450 ms context | ECoG grid over speech cortex, high gamma | – | standard |
-| M06 Processing and decoding | Nearest-frame unit selection, cosine, no concatenation cost | Regression to continuous parameters (pattern match 6) | [[9]](#ref-9) (2024): PCC 0.806, 48 participants | standard |
+| M06 Processing and decoding | Nearest-frame unit selection, cosine, no concatenation cost | Regression to continuous parameters (6) | [[9]](#ref-9) (2024): PCC 0.806, 48 participants | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
-| M08 Output | Overlap-added 150 ms own-voice audio units | Decoded-parameter synthesis, no common method (pattern match 4) | [[11]](#ref-11) (2026): 5.24% listener WER, full system, preprint | standard |
+| M08 Output | Overlap-added 150 ms own-voice audio units | Decoded-parameter synthesis, no common method (4) | [[11]](#ref-11) (2026): 5.24% listener WER, full system, preprint | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Original microphone audio | Recorded audio | – | standard |

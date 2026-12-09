@@ -35,27 +35,27 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the camera input (M05), up to five OuluVS2 views chosen by a pose classifier, and the regressor (M06), a spatio-temporal CNN with BiGRU predicting LPC/LSP features. Both are standard: the view gain is shown without repeats, the same design appears in the authors' 2018 system [[2]](#ref-2) [concurrent], and the LPC/LSP target is the Vid2speech route [[3]](#ref-3). The evaluation (M12) is standard but thin: PESQ and closed-set phrase identification, with no STOI/ESTOI, ASR WER or open transcription. The best view combination is chosen on the test results it is reported on, and on two held-out speakers the three-view gain over frontal falls from +15.6% to +2.1% and +5.7% PESQ (Tables 4, 6, 10; inference). Speaker independence rests on two speakers, and real time is not established: hardware and timing end points are unstated (Table 11).
+The paper [[1]](#ref-1) changes the camera input (M05), up to five OuluVS2 views chosen by a pose classifier, and the regressor (M06), a spatio-temporal CNN with BiGRU predicting LPC/LSP features. Both are standard: the view gain is shown without repeats, the same design appears in the authors' 2018 system [[2]](#ref-2) [concurrent], and the LPC/LSP target is the Vid2speech route [[3]](#ref-3). The evaluation (M12) is standard but thin: PESQ and closed-set phrase identification, with no STOI/ESTOI, ASR WER or open transcription. The best view combination is chosen on the test results it is reported on, and on two held-out speakers the three-view gain over frontal falls from +15.6% to +2.1% and +5.7% PESQ (Tables 4, 6, 10)<!--calc-->. Speaker independence rests on two speakers, and real time is not established: hardware and timing end points are unstated (Table 11).
 
 ## Against the field, component by component
 
 ### M05 Sensors: number and placement of camera views
 
-**Usual approach:** One camera: 693 of 787 unique lip-reading and video-to-speech studies name no multi-view input (pattern match, Appendix); of 165 video-to-speech studies, 20 name multi-view input. The paper credits multi-view reconstruction to the authors' 2018 work [[2]](#ref-2); multi-view lip reading to text found frontal plus profile best [[4]](#ref-4).
+**Usual approach:** One camera: 693 of 787 unique lip-reading and video-to-speech studies name no multi-view input (Appendix); of 165 video-to-speech studies, 20 name multi-view input. The paper credits multi-view reconstruction to the authors' 2018 work [[2]](#ref-2); multi-view lip reading to text found frontal plus profile best [[4]](#ref-4).
 
-**State of the art:** This paper (2019) holds the highest multi-view PESQ on OuluVS2 in the topic table, 2.315 for 0°+45°+60° against 2.002 frontal, speaker-dependent (Tables 4, 6). Hush-Hush Speak [[5]](#ref-5) [later] reaches 1.964 with the same views against 1.920 frontal, +2.3% (inference), on digits and phrases with an 85:10:5 split of undescribed speaker separation: not the same protocol.
+**State of the art:** This paper (2019) holds the highest multi-view PESQ on OuluVS2 in the topic table, 2.315 for 0°+45°+60° against 2.002 frontal, speaker-dependent (Tables 4, 6). Hush-Hush Speak [[5]](#ref-5) [later] reaches 1.964 with the same views against 1.920 frontal, +2.3%<!--calc-->, on digits and phrases with an 85:10:5 split of undescribed speaker separation: not the same protocol.
 
 The chosen triple is not clearly best on held-out speakers 38 and 39: 0°+45° gives 2.03 and 1.85, the triple 1.94 and 1.86, all five views 1.91 and 1.83 (Table 10). The deciding prior ran 10 repetitions with significance tests [[4]](#ref-4); this paper reports no repeats (Tables 4–10). Verdict: standard.
 
 ### M06 Processing: regression to LPC/LSP features
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match, Appendix), 49 name a neural vocoder and 41 a parametric vocoder. The paper keeps the parametric route, LPC order 24 with LSP encoding, framing regression against text lip reading (Abstract) and comparing with Vid2speech [[3]](#ref-3) in Table 4.
+**Usual approach:** Of 165 video-to-speech studies (Appendix), 49 name a neural vocoder and 41 a parametric vocoder. The paper keeps the parametric route, LPC order 24 with LSP encoding, framing regression against text lip reading (Abstract) and comparing with Vid2speech [[3]](#ref-3) in Table 4.
 
 **State of the art:** On GRID with four seen speakers, a later comparison table gives the lowest ASR WER, 4.07% at PESQ 1.76, to an end-to-end WGAN (2022) generating raw waveform [[6]](#ref-6) [later]. The paper reports no WER, so the gap is unknown. Verdict: standard for 2019.
 
 ### M12 Evaluation: quality metric and closed-set listening
 
-**Usual approach:** 83 of 165 video-to-speech studies name a listener or opinion test, 51 an unseen-speaker test, 38 ASR WER on the output (pattern match, Appendix). The paper's listener tests are phrase-level: four options, chance 25%, 80.25% audio-only; ten classes with video, chance 10%, 81.25% (Table 12). The authors found PESQ scored some noisy samples high [[1]](#ref-1).
+**Usual approach:** 83 of 165 video-to-speech studies name a listener or opinion test, 51 an unseen-speaker test, 38 ASR WER on the output (Appendix). The paper's listener tests are phrase-level: four options, chance 25%, 80.25% audio-only; ten classes with video, chance 10%, 81.25% (Table 12). The authors found PESQ scored some noisy samples high [[1]](#ref-1).
 
 **State of the art:** On 33 unseen GRID speakers, the same table gives 16.05% WER to a 2022 WGAN [[6]](#ref-6) [later]; the paper tests two unseen speakers (Table 10).
 
@@ -65,25 +65,25 @@ Vid2speech also used closed-set listener tests [[3]](#ref-3). Two earlier system
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | None; voiced OuluVS2 speech | Voiced speech corpora (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Paired voiced audio (LPC/LSP targets) | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-speaker training (2 train, 1 test phrase); 2 held-out speakers | Per-corpus training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Voiced speech, video alone at test | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | Up to five OuluVS2 views, pose classifier picks the combination | One camera view (693 of 787) (pattern match 787) | 0°+45°+60°: 2.315 PESQ, speaker-dependent (this paper); 1.964 held-out [[5]](#ref-5) | standard |
-| M06 Processing and decoding | STCNN+BiGRU to LPC (order 24)/LSP features | Neural vocoder (49); parametric vocoder 41 (pattern match 165) | 4.07% WER, GRID seen speakers (2022 WGAN row) [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | No lexicon or language model | No language model (slot-filled 120) | – | not applicable |
-| M08 Output | Waveform from LPC/LSP; ancillary 10-class text | Speech waveform (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None (offline) | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None (offline) | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Recorded OuluVS2 audio as PESQ reference | Original audio as reference (slot-filled 239) | – | standard |
-| M12 Evaluation | PESQ; closed-set phrase identification (audio 80.25%, audio-visual 81.25%); 2 unseen speakers | Listener or opinion test (83) (pattern match 165) | 16.05% WER, GRID unseen speakers (2022 WGAN row) [[6]](#ref-6) | standard |
-| M13 Device and cost | Controlled setting; 0.169 s delay reported, hardware and timing end points unstated | Offline (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | None; voiced OuluVS2 speech | Voiced speech corpora (4,015) | – | standard |
+| M02 Training-only supervision | Paired voiced audio (LPC/LSP targets) | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Per-speaker training (2 train, 1 test phrase); 2 held-out speakers | Per-corpus training (1,608) | – | standard |
+| M04 Use-time action | Voiced speech, video alone at test | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | Up to five OuluVS2 views, pose classifier picks the combination | One camera view (693 of 787) (787) | 0°+45°+60°: 2.315 PESQ, speaker-dependent (this paper); 1.964 held-out [[5]](#ref-5) | standard |
+| M06 Processing and decoding | STCNN+BiGRU to LPC (order 24)/LSP features | Neural vocoder (49); parametric vocoder 41 (165) | 4.07% WER, GRID seen speakers (2022 WGAN row) [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | No lexicon or language model | No language model (120) | – | not applicable |
+| M08 Output | Waveform from LPC/LSP; ancillary 10-class text | Speech waveform (3,760) | – | standard |
+| M09 Confirmation | None (offline) | None (82) | – | not applicable |
+| M10 Correction | None (offline) | None (82) | – | not applicable |
+| M11 Reference construction | Recorded OuluVS2 audio as PESQ reference | Original audio as reference (239) | – | standard |
+| M12 Evaluation | PESQ; closed-set phrase identification (audio 80.25%, audio-visual 81.25%); 2 unseen speakers | Listener or opinion test (83) (of 165) | 16.05% WER, GRID unseen speakers (2022 WGAN row) [[6]](#ref-6) | standard |
+| M13 Device and cost | Controlled setting; 0.169 s delay reported, hardware and timing end points unstated | Offline (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- **Selection on the test set.** No validation set is named; the decision logic picks view combinations from the speaker-dependent results, reused for OOV and held-out tests [[1]](#ref-1). The 2.315 is optimistic (inference).
+- **Selection on the test set.** No validation set is named; the decision logic picks view combinations from the speaker-dependent results, reused for OOV and held-out tests [[1]](#ref-1). The 2.315 is optimistic<!--calc-->.
 - **Speaker independence.** Claimed in the conclusion, conceded as weak in future work [[1]](#ref-1); two speakers, one per gender, cannot separate speaker from gender (Table 10).
-- **Real time.** Table 11 gives 0.169 s for all ten phrases, against 0.94–1.95 s for a phrase classifier [[4]](#ref-4) whose delay grows with phrase length. Constant delay fits streaming or per-window timing (inference); with hardware and end points unstated, real time is not established.
+- **Real time.** Table 11 gives 0.169 s for all ten phrases, against 0.94–1.95 s for a phrase classifier [[4]](#ref-4) whose delay grows with phrase length. Constant delay fits streaming or per-window timing<!--calc-->; with hardware and end points unstated, real time is not established.
 - **Text accuracy.** 97.0% against 95.6% uses a random split across speakers; the speaker split gives 78.5% (Table 2), as the authors concede.
 - **Language independence.** Only speaker-dependent demos in Hindi, English and Chinese [[1]](#ref-1).
 
@@ -143,12 +143,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/) (2019). Explicit tone stage (M06) is new in Mandarin lip reading but standard: no repeated runs, and its 1.59-point CER margin bundles tone with video attention; tone without video is worse (42.23%).
-- [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new (M06); Kinetics pre-training (M03) is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
-- [Modality Attention for End-to-End Audio-visual Speech Recognition](../modality-attention-for-end-to-end-audio-visual-speech-recognition/) (2019). Softmax modality attention (M06) is standard: learned stream weights and decoder-step modality attention came earlier, and the 0.05-0.53 point gain over WLAS has no spread.
-- [Multi-Grained Spatio-temporal Modeling for Lip-reading](../multi-grained-spatio-temporal-modeling-for-lip-reading/) (2019). The 2D/3D mask fusion and Bi-ConvLSTM (M06) were new but are standard: 0.17-1.28-point LRW gains, LRW-1000 baseline copied, no spread; the SOTA claim fails against 84.33% (2018).
-- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech in the ledger, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; no spread, one test set: all changes standard.
-- [Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading](../spatio-temporal-fusion-based-convolutional-sequence-learning-for-lip-reading/) (2019). STFM and the convolutional encoder-decoder (M06) are standard: layout-keeping reduction predates it, baselines are weakened; LRW SOTA claim fails; LM use never stated (M07).
+- [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/) (2019). Explicit tone stage is new in Mandarin lip reading but standard: no repeated runs, and its 1.59-point CER margin bundles tone with video attention; tone without video is worse (42.23%).
+- [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new; Kinetics pre-training is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
+- [Modality Attention for End-to-End Audio-visual Speech Recognition](../modality-attention-for-end-to-end-audio-visual-speech-recognition/) (2019). Softmax modality attention is standard: learned stream weights and decoder-step modality attention came earlier, and the 0.05-0.53 point gain over WLAS has no spread.
+- [Multi-Grained Spatio-temporal Modeling for Lip-reading](../multi-grained-spatio-temporal-modeling-for-lip-reading/) (2019). The 2D/3D mask fusion and Bi-ConvLSTM were new but are standard: 0.17-1.28-point LRW gains, LRW-1000 baseline copied, no spread; the SOTA claim fails against 84.33% (2018).
+- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; no spread, one test set: all changes standard.
+- [Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading](../spatio-temporal-fusion-based-convolutional-sequence-learning-for-lip-reading/) (2019). STFM and the convolutional encoder-decoder are standard: layout-keeping reduction predates it, baselines are weakened; LRW SOTA claim fails; LM use never stated.
 
 ---
 

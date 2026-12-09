@@ -35,47 +35,47 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the use-time action (M04, with M01 and M03): a CSP+SVM model trained on spoken-speech EEG classifies the same participants' imagined speech. The design is standard: 25 confirmed studies apply an overt-trained decoder to silent or covert speech, 9 of them prior, Martin et al. for covert speech in ECoG [[2]](#ref-2) (Appendix), and Rekrut et al. ran it in scalp EEG [concurrent], outside the table [[3]](#ref-3). The transfer stays below the imagined-speech baseline, 26.8% against 30.5% on five classes and lower in 5 of 7 subjects (Table I), and 10 spoken trials per class average 1.2 points above all trials (28.0%, untested, inference). "Comparable performance" (§III.A) rests on a non-significant omnibus Kruskal–Wallis test over seven subjects, without equivalence test or chance level (M12). The claim that imagined speech is closer to spoken speech than visual imagery is unsupported: full-trial transfer reaches 26.8% on imagined speech and 26.3% on visual imagery (Tables I–II).
+The paper [[1]](#ref-1) changes the use-time action (M04, with M01 and M03): a CSP+SVM model trained on spoken-speech EEG classifies the same participants' imagined speech. The design is standard: 25 confirmed studies apply an overt-trained decoder to silent or covert speech, 9 of them prior, Martin et al. for covert speech in ECoG [[2]](#ref-2) (Appendix), and Rekrut et al. ran it in scalp EEG [concurrent], outside the table [[3]](#ref-3). The transfer stays below the imagined-speech baseline, 26.8% against 30.5% on five classes and lower in 5 of 7 subjects (Table I), and 10 spoken trials per class average 1.2 points above all trials (28.0%, untested)<!--calc-->. "Comparable performance" (§III.A) rests on a non-significant omnibus Kruskal–Wallis test over seven subjects, without equivalence test or chance level (M12). The claim that imagined speech is closer to spoken speech than visual imagery is unsupported: full-trial transfer reaches 26.8% on imagined speech and 26.3% on visual imagery (Tables I–II).
 
 ## Against the field, component by component
 
 ### M04 Use-time action: spoken-trained classifier applied to imagined speech (with M01, M03)
 
-**Usual approach:** Of 33 unique pattern-matched studies, 25 (confirmed tier) apply an overt-trained decoder to silent or covert speech without retraining. Nine are prior (ultrasound, video, EMG, ECoG); one tests covert speech, Martin et al. in ECoG [[2]](#ref-2), and none uses scalp EEG (Appendix). The paper follows this design (§II.C.2), departing only in signal.
+**Usual approach:** Of 33 unique matching studies, 25 (confirmed tier) apply an overt-trained decoder to silent or covert speech without retraining. Nine are prior (ultrasound, video, EMG, ECoG); one tests covert speech, Martin et al. in ECoG [[2]](#ref-2), and none uses scalp EEG (Appendix). The paper follows this design (§II.C.2), departing only in signal.
 
 **State of the art:** At the time, Martin et al. scored the overt-trained model against a resting-state null, above it in 5 of 7 subjects [[2]](#ref-2); Rekrut et al. [concurrent] report 61.78% EEG transfer against 71.48% with silent training, 15 participants, 5 commands, above chance [[3]](#ref-3). The strictest [later] control, a non-peer-reviewed 2026 report with held-out sessions, finds spoken-to-imagined EEG transfer at 29.2% (p = 0.04) and 25.4% (p = 0.50) against 25% chance in two subjects [[4]](#ref-4) [later].
 
-Against 20% chance, the baseline here is 10.5 points above chance and the transfer 6.8, keeping 65% of the margin against 81% for Rekrut and colleagues (inference). Full-trial transfer beats the baseline only in subjects 4 and 5 (baselines 28.7% and 23.7%), few-trial transfer only in subjects 5 and 6 (Table I). The baseline is a random 90/10 split inside imagined data (§II.C.1), transfer crosses paradigms, and sessions are not stated (§II.B.3); in [[4]](#ref-4) [later], testing on the training trials instead of a held-out session raised transfer on 16 phonemes (6.25% chance) from 6.7% to 9.0%. Verdict: standard: the design is the field's default and transfer near within-mode training is not shown.
+Against 20% chance, the baseline here is 10.5 points above chance and the transfer 6.8, keeping 65% of the margin against 81% for Rekrut and colleagues<!--calc-->. Full-trial transfer beats the baseline only in subjects 4 and 5 (baselines 28.7% and 23.7%), few-trial transfer only in subjects 5 and 6 (Table I). The baseline is a random 90/10 split inside imagined data (§II.C.1), transfer crosses paradigms, and sessions are not stated (§II.B.3); in [[4]](#ref-4) [later], testing on the training trials instead of a held-out session raised transfer on 16 phonemes (6.25% chance) from 6.7% to 9.0%. Verdict: standard: the design is the field's default and transfer near within-mode training is not shown.
 
 ### M12 Evaluation: chance reference and the "comparable" test
 
-**Usual approach:** Among 167 unique imagined-speech EEG classification studies (pattern match, upper bounds, Appendix), 95 never use the word chance, 63 state a chance level and 14 use a permutation null. The paper is in the majority: five-class accuracies of 23.2% to 38.1% (Table I), no chance level, one Kruskal–Wallis test over three conditions (§II.D).
+**Usual approach:** Among 167 unique imagined-speech EEG classification studies (upper bounds, Appendix), 95 never use the word chance, 63 state a chance level and 14 use a permutation null. The paper is in the majority: five-class accuracies of 23.2% to 38.1% (Table I), no chance level, one Kruskal–Wallis test over three conditions (§II.D).
 
 **State of the art:** Martin et al. (2014) scored the overt-trained model per subject against a resting-state null [[2]](#ref-2); a [later] online imagined-speech EEG study (2024) states its 50% chance level and uses a paired test, 55.7% against 52.3% [[5]](#ref-5).
 
-The reported chi-square of 4.64 with p = 0.0983 fits 2 degrees of freedom, the omnibus over three conditions (inference); the bootstrap post-hoc analysis is stated (§II.D) but no pairwise result is reported (§III). Kruskal–Wallis also treats each subject's three scores as independent, where a Friedman or paired test applies (inference). Verdict: standard (majority practice), but here chance decides whether 26.8% carries word information.
+The reported chi-square of 4.64 with p = 0.0983 fits 2 degrees of freedom, the omnibus over three conditions<!--calc-->; the bootstrap post-hoc analysis is stated (§II.D) but no pairwise result is reported (§III). Kruskal–Wallis also treats each subject's three scores as independent, where a Friedman or paired test applies<!--calc-->. Verdict: standard (majority practice), but here chance decides whether 26.8% carries word information.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Spoken-speech EEG of the same words and participants | Overt-speech training data for a silent-mode decoder (confirmed 25) | – | standard |
-| M02 Training-only supervision | None | None (slot-filled 31) | – | not applicable |
+| M02 Training-only supervision | None | None (31) | – | not applicable |
 | M03 Training and adaptation | Within-subject; all or 10 spoken trials per class; no fine-tuning | Within-subject training (confirmed 25) | – | standard |
 | M04 Use-time action | Imagined speech decoded by a spoken-trained model | Overt-trained decoder applied to silent or covert speech without retraining (confirmed 25) | Strictest [later] control: held-out-session transfer 25.4% vs 25% chance [[4]](#ref-4) | standard |
-| M05 Sensors | 64-channel active-electrode EEG, 10-10 system | Scalp EEG (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | CSP filters + SVM | Imagined-speech EEG word classification (pattern match 167) | 96.4% four-class covert EEG, subject-specific 10-fold CV, one class per recording run [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | not applicable |
-| M08 Output | One of 5 word classes | Class label (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Instructed imagery labels; session arrangement not stated | Instructed paradigm labels (slot-filled 239) | – | standard |
-| M12 Evaluation | Random 90/10 10-fold CV baseline; one Kruskal-Wallis test over 3 conditions; no chance level | No chance reference (pattern match 95) | Stated 50% chance and paired test, 55.7% vs 52.3% online [[5]](#ref-5) [later] | standard |
-| M13 Device and cost | Offline; application to impaired users proposed | Offline evaluation (slot-filled 6,721) | – | standard |
+| M05 Sensors | 64-channel active-electrode EEG, 10-10 system | Scalp EEG (8,898) | – | standard |
+| M06 Processing and decoding | CSP filters + SVM | Imagined-speech EEG word classification (167) | 96.4% four-class covert EEG, subject-specific 10-fold CV, one class per recording run [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | None | None (120) | – | not applicable |
+| M08 Output | One of 5 word classes | Class label (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Instructed imagery labels; session arrangement not stated | Instructed paradigm labels (239) | – | standard |
+| M12 Evaluation | Random 90/10 10-fold CV baseline; one Kruskal-Wallis test over 3 conditions; no chance level | No chance reference (95) | Stated 50% chance and paired test, 55.7% vs 52.3% online [[5]](#ref-5) [later] | standard |
+| M13 Device and cost | Offline; application to impaired users proposed | Offline evaluation (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- "More related to the spoken speech than the visual imagery" (§IV): full-trial transfer differs by 0.5 points between paradigms; the significant p = 0.022 for visual imagery reflects its higher baseline (31.8% against 30.5%) and lower few-trial transfer (25.6% against 28.0%) (inference).
+- "More related to the spoken speech than the visual imagery" (§IV): full-trial transfer differs by 0.5 points between paradigms; the significant p = 0.022 for visual imagery reflects its higher baseline (31.8% against 30.5%) and lower few-trial transfer (25.6% against 28.0%)<!--calc-->.
 - Without the imagined test-trial count (§II.C.2), 26.8% has no test against 20% chance.
 - The conclusion promises technology that "can produce actual vocalizations" (§IV); only classification is tested.
 - The authors concede unverifiable imagery (§I) and untried fine-tuning (§IV).
@@ -132,12 +132,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention (M06) standard: no attention-free baseline. Channel subset (M05) standard: 4 of 33 priors. Evaluation (M12) behind: 11.11% chance for 13 classes, no spread.
-- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling (M04), closed-lexicon beam search (M07) and a hand-squeeze stop (M09) are standard; one participant, and >9,000 words only offline.
-- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding (M06); CFC effect unshown: 12 of 144 uncorrected tests.
-- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). M06 standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors, pattern match). M12 standard; four-class trial counts exceed the inner-speech trials (inference).
-- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder (M06) and 50,265-token output (M08) standard; evaluation (M12) behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
-- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection (M05), a frozen log-mel stage (M02) and the group's compact network (M06) are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
+- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention standard: no attention-free baseline. Channel subset standard: 4 of 33 priors. Evaluation behind: 11.11% chance for 13 classes, no spread.
+- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling, closed-lexicon beam search and a hand-squeeze stop are standard; one participant, and >9,000 words only offline.
+- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding; CFC effect unshown: 12 of 144 uncorrected tests.
+- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). Decoding standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors). Evaluation standard; four-class trial counts exceed the inner-speech trials.
+- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder and 50,265-token output standard; evaluation behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
+- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection, a frozen log-mel stage and the group's compact network are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
 
 ---
 

@@ -35,29 +35,29 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05: 1.2 μm tattoo-like electrodes, four channels) and operation (M13: wireless, cloud classification, 10-hour wear tests); both are standard. As the authors say (Introduction), the tattoo-like patch follows their own earlier work, and wavelet decomposition, LDA and tenfold cross-validation are those of [[2]](#ref-2); new are scale, 110 words at 92.64% against 5- and 6-instruction sets, and a wear test that no dated prior runs (Appendix), on one person and one phrase. The evaluation (M12) is behind typical practice: 14 of 16 prior sEMG closed-set classifiers test two or more speakers (Appendix), while no participant count is given and the 92.64% comes from a 1,100 × 101 matrix, one speaker's 110 × 10 set (inference), with no session split stated. The strongest confound is session dependence: on 65 silent words, nine-speaker accuracy fell from 80.77% to 38.85% on a held-out session [[3]](#ref-3). "All-weather" rests on electrode noise and impedance and on 4- to 8-word subsets, not on the 110-word recognizer under sweat, motion or long wear.
+The paper [[1]](#ref-1) changes the sensor (M05: 1.2 μm tattoo-like electrodes, four channels) and operation (M13: wireless, cloud classification, 10-hour wear tests); both are standard. As the authors say (Introduction), the tattoo-like patch follows their own earlier work, and wavelet decomposition, LDA and tenfold cross-validation are those of [[2]](#ref-2); new are scale, 110 words at 92.64% against 5- and 6-instruction sets, and a wear test that no dated prior runs (Appendix), on one person and one phrase. The evaluation (M12) is behind typical practice: 14 of 16 prior sEMG closed-set classifiers test two or more speakers (Appendix), while no participant count is given and the 92.64% comes from a 1,100 × 101 matrix, one speaker's 110 × 10 set<!--calc-->, with no session split stated. The strongest confound is session dependence: on 65 silent words, nine-speaker accuracy fell from 80.77% to 38.85% on a held-out session [[3]](#ref-3). "All-weather" rests on electrode noise and impedance and on 4- to 8-word subsets, not on the 110-word recognizer under sweat, motion or long wear.
 
 ## Against the field, component by component
 
 ### M05 Sensors: tattoo-like facial electrodes
 
-**Usual approach:** 15 of 16 prior sEMG closed-set classifiers use conventional gel, bar, disc or grid electrodes (pattern match, Appendix) [[4]](#ref-4); the prior skin patches are the same group's, a 2019 conference patch (Appendix) and a patch under 10 μm on three channels [[2]](#ref-2).
+**Usual approach:** 15 of 16 prior sEMG closed-set classifiers use conventional gel, bar, disc or grid electrodes (Appendix) [[4]](#ref-4); the prior skin patches are the same group's, a 2019 conference patch (Appendix) and a patch under 10 μm on three channels [[2]](#ref-2).
 
 **State of the art:** a microneedle-array patch reaches 8.5% WER on a 1,396-word dataset with a CTC decoder over EMG plus a jaw strain sensor, 5 subjects pooled in a random 7:1:2 split [[5]](#ref-5) [later] (2026); it compares its electrodes with wet ones (Table 1), as this paper does not.
 
-The thinner film and serpentine layout are not priced in recognition: no condition runs gel electrodes on the 110 words, and the facial long-wear comparison uses a log-detector feature, not accuracy (Fig. 2h). On the forearm, tattoo-like noise and impedance start above gel and fall to or below it only after hours and a run, which the authors attribute to sweat (Fig. 2g); when in the wear period the 110-word data were recorded is not stated, so early-wear noise is a confound (inference). "enduringly comply with large deformation (~45%)" (Abstract) rests on a simulation whose local strain the authors themselves place beyond the 0.3% gold yield (Fig. 2d–e), one 30% stretch of a skin mimic (Fig. 2c) and facial impedance across expressions (Supplementary Fig. 3); no cyclic or multi-day test supports "enduringly". Verdict: standard.
+The thinner film and serpentine layout are not priced in recognition: no condition runs gel electrodes on the 110 words, and the facial long-wear comparison uses a log-detector feature, not accuracy (Fig. 2h). On the forearm, tattoo-like noise and impedance start above gel and fall to or below it only after hours and a run, which the authors attribute to sweat (Fig. 2g); when in the wear period the 110-word data were recorded is not stated, so early-wear noise is a confound<!--calc-->. "enduringly comply with large deformation (~45%)" (Abstract) rests on a simulation whose local strain the authors themselves place beyond the 0.3% gold yield (Fig. 2d–e), one 30% stretch of a skin mimic (Fig. 2c) and facial impedance across expressions (Supplementary Fig. 3); no cyclic or multi-day test supports "enduringly". Verdict: standard.
 
 ### M12 Evaluation: speakers and sessions
 
-**Usual approach:** 14 of 16 prior sEMG closed-set classifiers test two or more speakers and 2 of 16 hold out a recording session [[6]](#ref-6), [[3]](#ref-3) (pattern match, Appendix). Here no participant count is given in the article or supplement, and 92.64% is tenfold cross-validation over 1,100 trials without a separate test set.
+**Usual approach:** 14 of 16 prior sEMG closed-set classifiers test two or more speakers and 2 of 16 hold out a recording session [[6]](#ref-6), [[3]](#ref-3) (Appendix). Here no participant count is given in the article or supplement, and 92.64% is tenfold cross-validation over 1,100 trials without a separate test set.
 
 **State of the art:** on a dry EMG neckband, silent accuracy on 8 commands over 4 subjects falls from 77.5% with sessions shared to 59.3% on an unseen day [[7]](#ref-7) [later] (2026).
 
-Vocabulary is the real advance: 110 classes (chance 0.91%) against 65 words in the nine-speaker priors [[4]](#ref-4), [[3]](#ref-3). Raugas et al. lost 41.92 points, 52% relative, on a held-out session [[3]](#ref-3), but with SVMs and less training data, so the size does not transfer (inference); SilentWear lost 18.2 points [[7]](#ref-7). A cross-session test decides the 110-word claim. Channels were chosen on an eight-muscle recording (Supplementary Figs. 6–7), not stated to share speaker or session with the 92.64% (inference). Verdict: behind what is typical of the field (14 of 16, Appendix).
+Vocabulary is the real advance: 110 classes (chance 0.91%) against 65 words in the nine-speaker priors [[4]](#ref-4), [[3]](#ref-3). Raugas et al. lost 41.92 points, 52% relative, on a held-out session [[3]](#ref-3), but with SVMs and less training data, so the size does not transfer<!--calc-->; SilentWear lost 18.2 points [[7]](#ref-7). A cross-session test decides the 110-word claim. Channels were chosen on an eight-muscle recording (Supplementary Figs. 6–7), not stated to share speaker or session with the 92.64%<!--calc-->. Verdict: behind what is typical of the field (14 of 16, Appendix).
 
 ### M13 Operation: wear test and cloud decoding
 
-**Usual approach:** none of the 16 dated priors runs an on-body wear test of hours (pattern match and passages, Appendix), as the authors note for earlier work (Introduction); decoding here runs on a cloud server.
+**Usual approach:** none of the 16 dated priors runs an on-body wear test of hours (and passages, Appendix), as the authors note for earlier work (Introduction); decoding here runs on a cloud server.
 
 **State of the art:** the duration pattern finds no [later] tracked on-body wear test of hours up to 2026 (Appendix).
 
@@ -71,20 +71,20 @@ The 10-hour tests measure what others skip, but the facial test classified one p
 | M02 Training-only supervision | Word labels only | Class labels | – | standard |
 | M03 Training and adaptation | Per-user LDA; channels picked by accuracy | Per-user training | – | standard |
 | M04 Use-time action | Silent articulation of isolated words | Silent or overt | – | standard |
-| M05 Sensors | 1.2 μm tattoo-like electrodes, 4 channels | Conventional electrodes (pattern match 15) | 8.5% WER, 1,396 words, CTC, EMG plus strain [[5]](#ref-5) (2026) | standard |
+| M05 Sensors | 1.2 μm tattoo-like electrodes, 4 channels | Conventional electrodes (15) | 8.5% WER, 1,396 words, CTC, EMG plus strain [[5]](#ref-5) (2026) | standard |
 | M06 Processing and decoding | Wavelet and time features, LDA | Handcrafted features and a classifier | – | standard |
 | M07 Lexicon and LM | None (closed 110-class decision) | Lexicon or LM | – | standard |
 | M08 Output | Word label on a phone | Word label | – | standard |
 | M09 Confirmation | No confirmation step | Mostly absent | – | standard |
 | M10 Correction | No correction step | Mostly absent | – | standard |
 | M11 Reference construction | Prompted word labels | Prompt labels | – | standard |
-| M12 Evaluation | No participant count; tenfold CV | Two or more speakers tested (pattern match 14) | 59.3% unseen day, 8 commands [[7]](#ref-7) (2026) | behind |
-| M13 Device and cost | Wireless, cloud LDA, 10-h wear tests | No on-body wear test of hours (pattern match 16) | – | standard |
+| M12 Evaluation | No participant count; tenfold CV | Two or more speakers tested (14) | 59.3% unseen day, 8 commands [[7]](#ref-7) (2026) | behind |
+| M13 Device and cost | Wireless, cloud LDA, 10-h wear tests | No on-body wear test of hours (16) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "All-weather" is scored on 8, 5, 5 and 4 words with no spread (Fig. 4b–e); the 110-word recognizer is not tested under motion, sweat or a later session (§ All-weather demonstration).
-- Running at 5 m/s is 86% in the text and 84% in Fig. 4c(ii), and the stated 96% four-state average is 94% from the plotted values (inference).
+- Running at 5 m/s is 86% in the text and 84% in Fig. 4c(ii), and the stated 96% four-state average is 94% from the plotted values<!--calc-->.
 - SSRS at 100% against ASR at 20% at 80 dB names no ASR system (Fig. 4e); darkness gives no values (Fig. 4f).
 
 ## What the field needs next
@@ -142,12 +142,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication](../decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication/) (2021). Metric-learning decoder (M06) and word addition (M03) are standard: the authors' 2020 Siamese+k-NN did the former, cited work the latter; the spectral input's own effect is unquantified.
-- [Decoding Imagined Speech From EEG Using Transfer Learning](../decoding-imagined-speech-from-eeg-using-transfer-learning/) (2021). M06, M03 standard: cross-channel and coherence input, ImageNet weights (MEG) and trial windows preceded it; none isolated. Comparator rows mistranscribed; grouped re-analysis: short vs long only.
-- [EMA2S: An End-to-End Multimodal Articulatory-to-Speech System](../ema2s-an-end-to-end-multimodal-articulatory-to-speech-system/) (2021). Speech-latent target (M02) has a 2017 precedent and small, mixed gains with no spread reported; spectrogram-loss-only end-to-end loses to WORLD (M06); a preference test replaces listener transcription (M12).
-- [High-performance brain-to-text communication via handwriting](../high-performance-brain-to-text-communication-via-handwriting/) (2021). Attempted handwriting (M04) is a new text-entry action, shown in one participant; label timing (M02) and decoder (M06) are standard and untested against alternatives.
+- [Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication](../decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication/) (2021). Metric-learning decoder and word addition are standard: the authors' 2020 Siamese+k-NN did the former, cited work the latter; the spectral input's own effect is unquantified.
+- [Decoding Imagined Speech From EEG Using Transfer Learning](../decoding-imagined-speech-from-eeg-using-transfer-learning/) (2021). Cross-channel and coherence input, ImageNet weights (MEG) and trial windows all preceded it; none is isolated. Comparator rows are mistranscribed; the grouped re-analysis shows short vs long only.
+- [EMA2S: An End-to-End Multimodal Articulatory-to-Speech System](../ema2s-an-end-to-end-multimodal-articulatory-to-speech-system/) (2021). Speech-latent target has a 2017 precedent and small, mixed gains with no spread reported; spectrogram-loss-only end-to-end loses to WORLD; a preference test replaces listener transcription.
+- [High-performance brain-to-text communication via handwriting](../high-performance-brain-to-text-communication-via-handwriting/) (2021). Attempted handwriting is a new text-entry action, shown in one participant; label timing and decoder are standard and untested against alternatives.
 - [Neuroprosthesis for decoding speech in a paralyzed person with anarthria](../neuroprosthesis-for-decoding-speech-in-a-paralyzed-person-with-anarthria/) (2021). Sentence decoding from a person who cannot speak holds for 50 words and one participant; the decoder is standard for 2021, and an LM restricted to the test vocabulary drives the gain.
-- [Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity](../real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi/) (2021). Closed-loop sEEG word synthesis (M06) and audible-to-imagined transfer (M04) are standard; one participant; imagined output gets no word-content test (M12 behind Martin 2014).
+- [Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity](../real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi/) (2021). Closed-loop sEEG word synthesis and audible-to-imagined transfer are standard; one participant; imagined output gets no word-content test (evaluation behind Martin 2014).
 
 ---
 

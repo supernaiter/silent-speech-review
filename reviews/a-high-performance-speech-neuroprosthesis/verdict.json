@@ -1,14 +1,22 @@
 {
- "short": "Large-vocabulary attempted-speech decoding in one participant holds; sensor, decoder and LM were already in the field, and the resolution attribution and cross-study ratios outrun the evidence.",
- "position": "The paper changed three components: intracortical arrays in area 6v (M05), a GRU phoneme decoder trained with CTC (M06) and an online 125,000-word language model (M07). Each was already in use before 2023 (ledger years, Appendix), so each is standard; a [later] system on the same design confirmed it at 2.5% WER. The main claim holds for one participant: 23.8% online WER at 62 words per minute on a large vocabulary was new for attempted speech, as a combination. The Abstract's credit to \"these high-resolution recordings\" is untested within the study, and the [concurrent] ECoG result is on a vocabulary about 120 times smaller (inference). The 2.7x and 3.4x margins are untested cross-study ratios, and the online numbers lack seeds and selection data.",
- "verification_status": {
-  "eval_triage_2026-11-16": "14 required fixes: 11 correct, 3 partly correct, 0 wrong, 0 unverifiable; all applied",
-  "open": [
-   "Ledger year counts for M06 and M07 (19 of 97; 233 of 1,162 dated 2022 or earlier) are tallied from the audit candidate lists by unique study and are not yet in notes.json or audit_tally output",
-   "Brain-to-Text Benchmark '24 [later] (arxiv-2412.17227) added as reference 7 from its source text (p. 2); needs a notes.json entry, a read_fulltext entry in the M06 audit and a build_refs.py/fill_row.py rerun before publishing",
-   "M07 standard verdict at publication rests on pattern-match year counts; the pre-2023 large-vocabulary designs (mainly lip reading) are counted from the pattern match only",
-   "notes.json needs the Abstract quote 'Enabled by these high-resolution recordings' (t64) and the [2] quote on 'two further open-source language models' (M07 state of the art)"
-  ],
-  "human_verified": false
- }
+  "short": "First online large-vocabulary decoder of attempted speech: 23.8% WER on 125,000 words, one participant; the same design now reaches 2.5%. Its credit to spiking resolution is untested.",
+  "position": "At publication the paper [@willett2023] was the first online large-vocabulary decoder of attempted speech: 23.8% WER at 62 words per minute on 125,000 words, in one participant; a [later] system on the same design reaches 2.5% [@card2024]. The nearest results of its time were a [concurrent] ECoG decoder on a vocabulary about 120 times smaller<!--calc--> [@metzger2023] and earlier speech BCIs limited to 50 words [@moses2021] or about 250 [@makin2020]. It changed three components: intracortical arrays in area 6v (M05), a GRU phoneme decoder trained with CTC (M06) and an online 125,000-word language model (M07). Sensor and decoder were in use before 2023 (Appendix) and are standard; running a 125,000-word language model online for attempted speech is ahead, a first demonstration. The Abstract's credit to \"these high-resolution recordings\" is untested within the study. The 2.7x and 3.4x margins are untested cross-study ratios, and the online numbers lack seeds and selection data.",
+  "verification_status": {
+    "eval_triage_2026-11-16": "14 required fixes: 11 correct, 3 partly correct, 0 wrong, 0 unverifiable; all applied",
+    "open": [
+      "Ledger year counts for M06 and M07 (19 of 97; 233 of 1,162 dated 2022 or earlier) are tallied from the audit candidate lists by unique study and are not yet in notes.json or audit_tally output",
+      "Brain-to-Text Benchmark '24 [later] (arxiv-2412.17227) added as reference 7 from its source text (p. 2); needs a notes.json entry, a read_fulltext entry in the M06 audit and a build_refs.py/fill_row.py rerun before publishing",
+      "M07 standard verdict at publication rests on pattern-match year counts; the pre-2023 large-vocabulary designs (mainly lip reading) are counted from the pattern match only",
+      "notes.json needs the Abstract quote 'Enabled by these high-resolution recordings' (t64) and the [2] quote on 'two further open-source language models' (M07 state of the art)"
+    ],
+    "human_verified": false
+  },
+  "standing": {
+    "at_publication": "first of its kind",
+    "task": "online decoding of attempted speech to text, 125,000-word vocabulary",
+    "paper": "23.8% WER at 62 words per minute",
+    "prior_best": "50 words [@moses2021]; about 250 words [@makin2020]",
+    "today": "2.5% WER [@card2024]",
+    "basis": "No earlier speech BCI decoded a large vocabulary online; a later system on the same design cut the error to about a tenth."
+  }
 }

@@ -41,15 +41,15 @@ NaturalL2S [[1]](#ref-1) changes the waveform generator (M06), a DDSP harmonic-a
 
 ### M06 Waveform generation: DDSP prior and joint vocoder
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match, Appendix), 49 name a neural vocoder on predicted acoustic features and 15 a pre-trained or separately trained vocoder. NaturalL2S instead trains a DDSP-conditioned HiFi-GAN with the generators.
+**Usual approach:** Of 165 video-to-speech studies (Appendix), 49 name a neural vocoder on predicted acoustic features and 15 a pre-trained or separately trained vocoder. NaturalL2S instead trains a DDSP-conditioned HiFi-GAN with the generators.
 
-**State of the art:** LipVoicer (ICLR 2024): LRS3 WER 21.4%, STOI-Net 0.92, DNSMOS 3.11 (Table 4) [[6]](#ref-6). NaturalL2S is 0.02 STOI-Net and 0.12 DNS-MOS higher and 9.0 WER points (42% relative) worse (inference); a [later] one-ASR table keeps the order, 30.37% against 20.62%, and SLD-L2S itself reaches 30.22% [[5]](#ref-5).
+**State of the art:** LipVoicer (ICLR 2024): LRS3 WER 21.4%, STOI-Net 0.92, DNSMOS 3.11 (Table 4) [[6]](#ref-6). NaturalL2S is 0.02 STOI-Net and 0.12 DNS-MOS higher and 9.0 WER points (42% relative) worse<!--calc-->; a [later] one-ASR table keeps the order, 30.37% against 20.62%, and SLD-L2S itself reaches 30.22% [[5]](#ref-5).
 
 Mira et al. already generate waveforms end-to-end on LRW (500 words, hundreds of speakers) [[2]](#ref-2), and Facetron trains a face-to-waveform GAN end-to-end on 33 GRID speakers [[3]](#ref-3). Harmonic-plus-noise vocoders appear in four 2008–2015 studies among the 165, and the only other DDSP study is the [concurrent] same-group LightL2S [[7]](#ref-7) (Appendix); new is only a differentiable prior trained with the vocoder. The LRS2 ablations (§V-C), with no run count or seeds stated, do not separate the two: wo-e2e also drops DDSP and uses a vanilla HiFi-GAN trained on LRS3; DNS-MOS falls from 2.95 to 2.39 at equal WER (36.3% against 36.5%); wo-DDSP keeps joint training and scores 2.89 DNS-MOS and 37.0% WER (Table IV). Verdict: standard.
 
 ### M07 Use-time speaker information: none
 
-**Usual approach:** Of the 165 studies (pattern match, Appendix), 21 name a speaker embedding from reference audio and 16 one derived from the face or video; NaturalL2S uses neither (§I).
+**Usual approach:** Of the 165 studies (Appendix), 21 name a speaker embedding from reference audio and 16 one derived from the face or video; NaturalL2S uses neither (§I).
 
 **State of the art:** V2SFlow (2024, [concurrent]): on unseen LRS3 speakers SECS 0.664 from a video-derived and 0.851 from a reference-audio embedding, both at 28.5% WER (Table I) [[8]](#ref-8).
 
@@ -57,29 +57,29 @@ DiffV2S derives the speaker embedding from video alone and needs no reference au
 
 ### M12 Evaluation: comparison set and listener test
 
-**Usual approach:** Of 165 studies (pattern match, published counts), 83 name a listener test, 38 ASR WER, 51 unseen speakers and 40 confidence intervals or significance tests. NaturalL2S gives Auto-AVSR WER, predicted quality and a 15-listener test with MOS standard deviations, but no confidence intervals or significance tests (Tables I–IV, §V-B).
+**Usual approach:** Of 165 studies (published counts), 83 name a listener test, 38 ASR WER, 51 unseen speakers and 40 confidence intervals or significance tests. NaturalL2S gives Auto-AVSR WER, predicted quality and a 15-listener test with MOS standard deviations, but no confidence intervals or significance tests (Tables I–IV, §V-B).
 
 **State of the art:** LipVoicer (ICLR 2024), 21.4% LRS3 WER with its own ASR [[6]](#ref-6); 20.62% against 30.37% for NaturalL2S in a [later] AUTO-AVSR table [[5]](#ref-5).
 
-LipVoicer is set aside for relying on text (§I), yet its text comes from a lip reader on the same silent video [[6]](#ref-6). DiffV2S and the LRS2 Lip2Speech Unit are scored on author-supplied samples (§V); MOS pools LRS2 and LRS3 (Table III). STOI-Net rates NaturalL2S above ground truth (0.92 against 0.91, 0.94 against 0.93), a ceiling (inference). The [later] LRS3 listener test puts NaturalL2S (naturalness 3.54) above DiffV2S (2.95) and LipVoicer (2.51), below V2SFlow (3.88) [[5]](#ref-5). Verdict: standard.
+LipVoicer is set aside for relying on text (§I), yet its text comes from a lip reader on the same silent video [[6]](#ref-6). DiffV2S and the LRS2 Lip2Speech Unit are scored on author-supplied samples (§V); MOS pools LRS2 and LRS3 (Table III). STOI-Net rates NaturalL2S above ground truth (0.92 against 0.91, 0.94 against 0.93), a ceiling<!--calc-->. The [later] LRS3 listener test puts NaturalL2S (naturalness 3.54) above DiffV2S (2.95) and LipVoicer (2.51), below V2SFlow (3.88) [[5]](#ref-5). Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRS2, LRS3 overt speech | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | HuBERT units, F0, mel targets | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Runs not stated; GT F0 in training | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Mouth crop, frozen AV-HuBERT | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | DDSP prior, joint HiFi-GAN | Vocoder on features (pattern match 49) | [[6]](#ref-6) (2024): WER 21.4% | standard |
-| M07 Lexicon and LM | No speaker input | Audio-reference embedding (pattern match 21) | [[8]](#ref-8) (2024): SECS 0.664 | standard |
-| M08 Output | 16 kHz waveform | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS2, LRS3 references | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | 15 listeners, ASR WER | Listener test (pattern match 83) | [[6]](#ref-6) (2024): LRS3 WER 21.4% | standard |
-| M13 Device and cost | One A100; no runtime | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | LRS2, LRS3 overt speech | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | HuBERT units, F0, mel targets | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Runs not stated; GT F0 in training | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt speech, audio muted | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Mouth crop, frozen AV-HuBERT | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | DDSP prior, joint HiFi-GAN | Vocoder on features (49) | [[6]](#ref-6) (2024): WER 21.4% | standard |
+| M07 Lexicon and LM | No speaker input | Audio-reference embedding (21) | [[8]](#ref-8) (2024): SECS 0.664 | standard |
+| M08 Output | 16 kHz waveform | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | LRS2, LRS3 references | Corpus references (234) | – | standard |
+| M12 Evaluation | 15 listeners, ASR WER | Listener test (83) | [[6]](#ref-6) (2024): LRS3 WER 21.4% | standard |
+| M13 Device and cost | One A100; no runtime | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -145,12 +145,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates (M06) is standard: a 2020 VSR model already served several frame rates; LoRA layouts (M03) have no consistent winner, and no spread is reported.
-- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (M02, new) and a NAM-video corpus (M05) are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
-- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training (M02), interferer and dialog augmentation (M03) and a recorded test (M12) are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
+- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates is standard: a 2020 VSR model already served several frame rates; LoRA layouts have no consistent winner, and no spread is reported.
+- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (training supervision, new) and a NAM-video corpus are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
+- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training, interferer and dialog augmentation and a recorded test are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
 - [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) (2025). Lip-landmark graph plus pixel fusion is a standard design (2020 precedent); the 0.90-point low-data gain comes from one unseeded run, and LRW 91.69% stays below 95.0%.
 - [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../large-language-models-are-strong-audio-visual-speech-recognition-learners/) (2025). Llama-AVSR is a strong engineering result but not a new design: VSP-LLM already had a frozen-encoder LoRA LLM decoder; SOTA margins have no spread and under 0.1 WER points.
-- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM (M06) and audio-only pretraining (M02) are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
+- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM and audio-only pretraining are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
 
 ---
 

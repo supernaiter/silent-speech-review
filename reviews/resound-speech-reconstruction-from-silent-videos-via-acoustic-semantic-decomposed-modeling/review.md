@@ -10,15 +10,15 @@ RESOUND [[1]](#ref-1) changes the decoder (M06), splitting it into excitation an
 
 ### M06 Decoder: excitation and formant generators
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match, Appendix), 54 name adversarial training on the regressed acoustic output and 9 a pitch, energy or variance predictor. RESOUND sums excitation and formant generators into a coarse mel (§2.3).
+**Usual approach:** Of 165 video-to-speech studies (Appendix), 54 name adversarial training on the regressed acoustic output and 9 a pitch, energy or variance predictor. RESOUND sums excitation and formant generators into a coarse mel (§2.3).
 
 **State of the art:** LipVoicer (ICLR 2024): LRS3 WER 21.4% with lip-reader text at inference [[4]](#ref-4); a [later] AUTO-AVSR re-score gives 20.62%, still the lowest WER in that 2026 table [[5]](#ref-5). RESOUND's 20.06 is level with both.
 
-Five of the 165 studies match "source-filter" (pattern match, Appendix). Beyond Vid2Speech's LPC filter with white-noise excitation [[6]](#ref-6), vid2voc predicts F0, voicing, aperiodicity and spectral envelope for WORLD [[2]](#ref-2); VCVTS added a pitch predictor [[7]](#ref-7), Let There Be Sound pitch and energy predictors [[3]](#ref-3). New is only the summed split, which the ablation does not isolate: "w/o Acoustic branch" removes the Prosody Encoder and the Excitation Generator together (§4.2), taking UTMOS from 3.002 to 2.176 (28% relative), below Intelligible L2S at 2.680 [[8]](#ref-8), and MAEF0 from 49.52 to 69.219 (40%). Verdict: standard.
+Five of the 165 studies match "source-filter" (Appendix). Beyond Vid2Speech's LPC filter with white-noise excitation [[6]](#ref-6), vid2voc predicts F0, voicing, aperiodicity and spectral envelope for WORLD [[2]](#ref-2); VCVTS added a pitch predictor [[7]](#ref-7), Let There Be Sound pitch and energy predictors [[3]](#ref-3). New is only the summed split, which the ablation does not isolate: "w/o Acoustic branch" removes the Prosody Encoder and the Excitation Generator together (§4.2), taking UTMOS from 3.002 to 2.176 (28% relative), below Intelligible L2S at 2.680 [[8]](#ref-8), and MAEF0 from 49.52 to 69.219 (40%). Verdict: standard.
 
 ### M07 Use-time inputs: lip-reader text and audio prompt
 
-**Usual approach:** Of the 165 studies (pattern match, Appendix), 21 name a reference-audio speaker embedding, 23 an audio prompt or reference segment and 16 lip-reader text. RESOUND uses a 0.5 s prompt for timbre, pitch and energy (§1, §3.3) and Auto-AVSR text as phonemes (§2.2.1).
+**Usual approach:** Of the 165 studies (Appendix), 21 name a reference-audio speaker embedding, 23 an audio prompt or reference segment and 16 lip-reader text. RESOUND uses a 0.5 s prompt for timbre, pitch and energy (§1, §3.3) and Auto-AVSR text as phonemes (§2.2.1).
 
 **State of the art:** V2SFlow (2024, [concurrent]): SECS 0.851 with an audio-derived and 0.664 with a video-derived embedding on unseen LRS3 speakers, both at 28.5% WER, SECS also by Resemblyzer [[9]](#ref-9).
 
@@ -26,29 +26,29 @@ LipVoicer conditions on text from the same lip-reader family at inference [[4]](
 
 ### M12 Evaluation: comparison table and listener test
 
-**Usual approach:** Of 165 studies (pattern match, published counts), 83 name a listener test, 38 ASR WER on the output and 51 an unseen-speaker test. RESOUND reports Auto-AVSR WER and a 30-participant MOS with 95% confidence intervals (Table 2), no repeated runs (§3.3), and a test split taken from SVTS (§3.1), the split V2SFlow uses for unseen speakers [[9]](#ref-9).
+**Usual approach:** Of 165 studies (published counts), 83 name a listener test, 38 ASR WER on the output and 51 an unseen-speaker test. RESOUND reports Auto-AVSR WER and a 30-participant MOS with 95% confidence intervals (Table 2), no repeated runs (§3.3), and a test split taken from SVTS (§3.1), the split V2SFlow uses for unseen speakers [[9]](#ref-9).
 
 **State of the art:** LipVoicer (ICLR 2024), as for M06: 21.4% LRS3 WER [[4]](#ref-4); 20.62% in a [later] table [[5]](#ref-5).
 
-Auto-AVSR both supplies RESOUND's text (§2.2.1) and scores its WER (§3.2), which can favour it. Baseline rows are of unstated provenance: LipVoicer's 21.04 differs from its own 21.4% [[4]](#ref-4). On LRS2 RESOUND trails LipVoicer by 11.51 points (68% relative) (inference), attributed to noise without a test (§4.1), yet the conclusion claims SOTA (§5). Verdict: standard.
+Auto-AVSR both supplies RESOUND's text (§2.2.1) and scores its WER (§3.2), which can favour it. Baseline rows are of unstated provenance: LipVoicer's 21.04 differs from its own 21.4% [[4]](#ref-4). On LRS2 RESOUND trails LipVoicer by 11.51 points (68% relative)<!--calc-->, attributed to noise without a test (§4.1), yet the conclusion claims SOTA (§5). Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRS2, LRS3 overt speech | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | HuBERT units, Praat F0, energy | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | AV-HuBERT frozen (LRS3), tuned (LRS2) | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Mouth crop 96x96 | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Excitation and formant generators | Adversarial training (pattern match 54) | [[4]](#ref-4) (2024): LRS3 WER 21.4% | standard |
-| M07 Lexicon and LM | Lip-reader text, 0.5 s audio prompt | Audio-reference embedding (pattern match 21) | [[9]](#ref-9) (2024): SECS 0.851 | standard |
-| M08 Output | Waveform via multi-input vocoder | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS2, LRS3 references | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | 30-listener MOS, ASR WER | Listener test (pattern match 83) | [[4]](#ref-4) (2024): LRS3 WER 21.4% | standard |
-| M13 Device and cost | RTF 0.063; no hardware | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | LRS2, LRS3 overt speech | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | HuBERT units, Praat F0, energy | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | AV-HuBERT frozen (LRS3), tuned (LRS2) | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt speech, audio muted | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Mouth crop 96x96 | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | Excitation and formant generators | Adversarial training (54) | [[4]](#ref-4) (2024): LRS3 WER 21.4% | standard |
+| M07 Lexicon and LM | Lip-reader text, 0.5 s audio prompt | Audio-reference embedding (21) | [[9]](#ref-9) (2024): SECS 0.851 | standard |
+| M08 Output | Waveform via multi-input vocoder | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | LRS2, LRS3 references | Corpus references (234) | – | standard |
+| M12 Evaluation | 30-listener MOS, ASR WER | Listener test (83) | [[4]](#ref-4) (2024): LRS3 WER 21.4% | standard |
+| M13 Device and cost | RTF 0.063; no hardware | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 

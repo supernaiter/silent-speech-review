@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes calibration (M03: one decoder and one normalizat
 
 **State of the art:** [later] same trial, offline (2026): a CNN trained on months 7–11 reached 65.9% on 12 syllable tokens (chance 8.33%) over months 12–25 with no significant decline; the months 1–6 model, called "relatively stable", averaged 55.67% over 554 test days but declined [[8]](#ref-8). The [concurrent] intracortical route recalibrates fast: 99.6% word accuracy on a 50-word vocabulary with a language model, on day 1 after 30 min of data (2024) [[9]](#ref-9), not comparable.
 
-Moses 2021 found its models "performed consistently throughout the 81-week study period without daily or weekly recalibration" [[2]](#ref-2), with training data accumulating; the target cites it only for decoding and high-gamma features (§1, §3) and builds instead on non-speech work (Appendix). The 74 days between training and first use are never sampled (inference), and no retrained decoder runs on the same days, so the cost of freezing is unmeasured. The authors see stable decoders bootstrapping "more sophisticated, albeit less stable, decoders" (§4). Verdict: standard.
+Moses 2021 found its models "performed consistently throughout the 81-week study period without daily or weekly recalibration" [[2]](#ref-2), with training data accumulating; the target cites it only for decoding and high-gamma features (§1, §3) and builds instead on non-speech work (Appendix). The 74 days between training and first use are never sampled<!--calc-->, and no retrained decoder runs on the same days, so the cost of freezing is unmeasured. The authors see stable decoders bootstrapping "more sophisticated, albeit less stable, decoders" (§4). Verdict: standard.
 
 ### M04 Use-time action: self-paced commands for device control
 
@@ -26,11 +26,11 @@ The strongest design point, with what self-paced use needs: 0.19 false and 0.19 
 
 ### M12 Evaluation: detection errors
 
-**Usual approach:** Chance level in 7 of 8 prior decoders; false or missed detections counted in 2 of 8 (both pattern match, Appendix) [[10]](#ref-10), [[2]](#ref-2). The paper adds simulated chance (16.16%) and detection errors per minute.
+**Usual approach:** Chance level in 7 of 8 prior decoders; false or missed detections counted in 2 of 8 (both , Appendix) [[10]](#ref-10), [[2]](#ref-2). The paper adds simulated chance (16.16%) and detection errors per minute.
 
 **State of the art:** [later] implanted ECoG click BCI (2026): daytime decoders applied to night recordings gave 245 unintended click-commands per hour; a night mode was error-free on 79% of nights over about 1.5 years [[12]](#ref-12).
 
-Accuracy counts issued commands only (§2.2), scores below 0.55 become missed detections, and the enter-to-back rule is built into chance (§5); that accuracy is scored after the rule is (inference). With the rule disabled, functional control gave 86.49%, a different task (§2.5). Verdict: standard.
+Accuracy counts issued commands only (§2.2), scores below 0.55 become missed detections, and the enter-to-back rule is built into chance (§5); that accuracy is scored after the rule is<!--calc-->. With the rule disabled, functional control gave 86.49%, a different task (§2.5). Verdict: standard.
 
 ## The 13 components
 
@@ -47,7 +47,7 @@ Accuracy counts issued commands only (§2.2), scores below 0.55 become missed de
 | M09 Confirmation | Enter selects; triple enter activates functional control | Confirmation step | – | standard |
 | M10 Correction | Back command unselects | Correction command | – | standard |
 | M11 Reference construction | Transcribed audio or lip movements | Transcribed own speech | – | standard |
-| M12 Evaluation | Accuracy on issued commands; detection errors per min | Chance level 7 of 8; detection errors 2 of 8 (both pattern match) | [later] 245 unintended clicks per hour, home click BCI [[12]](#ref-12) | standard |
+| M12 Evaluation | Accuracy on issued commands; detection errors per min | Chance level 7 of 8; detection errors 2 of 8 (both) | [later] 245 unintended clicks per hour, home click BCI [[12]](#ref-12) | standard |
 | M13 Device and cost | Chronic ECoG, ALS, laboratory sessions | Chronic implant in a speech-impaired user | – | standard |
 
 ## Where the claims outrun the evidence

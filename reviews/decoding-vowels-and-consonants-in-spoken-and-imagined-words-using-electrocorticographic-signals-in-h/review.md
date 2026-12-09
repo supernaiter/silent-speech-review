@@ -4,27 +4,27 @@ Pei, Barbour, Leuthardt, Schalk. Journal of Neural Engineering 8(4):046028, 2011
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components. Its use-time action (M04) is ahead as a protocol: it discriminates vowel and consonant-pair classes in covert and overt repetition of the same 36 words within the same patients on ECoG, which no read prior does, confirming the authors' own "for the first time" claim (Sec. 1; Appendix). Its decoder (M06), one classifier per electrode with the best location reported, is standard for its time but departs from joint multi-electrode input. The overt result holds; the covert one rests on prompt-defined labels and on the best of 47–64 electrodes, and after a correction for that choice it survives in 2/6 patients for vowels and 1/6 for consonants (inference). Today a paired imagined/articulated design on high-density ECoG reaches 80.4% median imagined-syllable accuracy [[2]](#ref-2), so this paper is a feasibility result, not a benchmark.
+The paper [[1]](#ref-1) changes two components. Its use-time action (M04) is ahead as a protocol: it discriminates vowel and consonant-pair classes in covert and overt repetition of the same 36 words within the same patients on ECoG, which no read prior does, confirming the authors' own "for the first time" claim (Sec. 1; Appendix). Its decoder (M06), one classifier per electrode with the best location reported, is standard for its time but departs from joint multi-electrode input. The overt result holds; the covert one rests on prompt-defined labels and on the best of 47–64 electrodes, and after a correction for that choice it survives in 2/6 patients for vowels and 1/6 for consonants<!--calc-->. Today a paired imagined/articulated design on high-density ECoG reaches 80.4% median imagined-syllable accuracy [[2]](#ref-2), so this paper is a feasibility result, not a benchmark.
 
 ## Against the field, component by component
 
 ### M04 Use-time action: covert words paired with overt words
 
-**Usual approach:** before 2011 the ledger holds no imagined-speech decoder on intracranial signals. Of 39 prior pattern-match hits, mostly audiovisual and lip-reading papers (Appendix), the only imagined-speech decoder is Deng et al., who decoded imagined syllable rhythm from EEG in seven subjects; joint /ba/-/ku/ by rhythm classification was not significant (22.10% vs 16.67% chance), and there was no overt condition [[3]](#ref-3). Intracranial priors decoded attempted speech [[4]](#ref-4) or overt words [[5]](#ref-5).
+**Usual approach:** before 2011 the surveyed literature holds no imagined-speech decoder on intracranial signals. Of 39 prior matching studies, mostly audiovisual and lip-reading papers (Appendix), the only imagined-speech decoder is Deng et al., who decoded imagined syllable rhythm from EEG in seven subjects; joint /ba/-/ku/ by rhythm classification was not significant (22.10% vs 16.67% chance), and there was no overt condition [[3]](#ref-3). Intracranial priors decoded attempted speech [[4]](#ref-4) or overt words [[5]](#ref-5).
 
-**State of the art:** Zhao et al. (2026) [later] record imagined and articulated syllables in nine participants on 256-channel high-density ECoG: 80.4% median imagined accuracy, 78.3% articulated, against 16.7% chance for the six-class participants (1/8 for the others) [[2]](#ref-2). The target's 37.5% covert vowel accuracy is 12.5 points over its 25% chance; Zhao et al. stand about 63.7 points over the six-class chance (inference).
+**State of the art:** Zhao et al. (2026) [later] record imagined and articulated syllables in nine participants on 256-channel high-density ECoG: 80.4% median imagined accuracy, 78.3% articulated, against 16.7% chance for the six-class participants (1/8 for the others) [[2]](#ref-2). The target's 37.5% covert vowel accuracy is 12.5 points over its 25% chance; Zhao et al. stand about 63.7 points over the six-class chance<!--calc-->.
 
-Two works are [concurrent]: Leuthardt et al. (online 7 April 2011, target 13 July 2011) used imagined phoneme vs. rest in patients 3 and 4 as a cursor control; this is detection, not discrimination between speech units [[6]](#ref-6); Brumberg et al. classified attempted phonemes from an intracortical implant in a locked-in volunteer [[7]](#ref-7). Covert accuracy is significant in 5/6 patients for vowels and 4/6 for consonants as reported (Sec. 3.1), 2/6 and 1/6 after a Bonferroni bound over 47–64 electrodes on the Table 3 z-scores (inference). Verdict: ahead, for the paired covert/overt protocol, not for accuracy.
+Two works are [concurrent]: Leuthardt et al. (online 7 April 2011, target 13 July 2011) used imagined phoneme vs. rest in patients 3 and 4 as a cursor control; this is detection, not discrimination between speech units [[6]](#ref-6); Brumberg et al. classified attempted phonemes from an intracortical implant in a locked-in volunteer [[7]](#ref-7). Covert accuracy is significant in 5/6 patients for vowels and 4/6 for consonants as reported (Sec. 3.1), 2/6 and 1/6 after a Bonferroni bound over 47–64 electrodes on the Table 3 z-scores<!--calc-->. Verdict: ahead, for the paired covert/overt protocol, not for accuracy.
 
 ### M06 Processing and decoding: one electrode at a time
 
-**Usual approach:** the 2011 base is thin: 3 prior intracranial speech-unit studies, 2 decoding from several electrodes jointly (pattern match, Appendix); Kellis et al. decoded from single micro-electrodes and from concatenated features of all of them [[5]](#ref-5). The paper ranks features by MRMR per channel, feeds the top 35 (consonants) or 40 (vowels) to Naive Bayes, and reports the best location (Sec. 2.5).
+**Usual approach:** the 2011 base is thin: 3 prior intracranial speech-unit studies, 2 decoding from several electrodes jointly (Appendix); Kellis et al. decoded from single micro-electrodes and from concatenated features of all of them [[5]](#ref-5). The paper ranks features by MRMR per channel, feeds the top 35 (consonants) or 40 (vowels) to Naive Bayes, and reports the best location (Sec. 2.5).
 
-**State of the art:** joint input now dominates, 78 of 96 studies across years (pattern match), and the best imagined-speech result (2026) feeds all encoding electrodes as channels [[2]](#ref-2). Verdict: standard. The authors note that multiple informative locations point to a way to improve accuracy (Sec. 4).
+**State of the art:** joint input now dominates, 78 of 96 studies across years, and the best imagined-speech result (2026) feeds all encoding electrodes as channels [[2]](#ref-2). Verdict: standard. The authors note that multiple informative locations point to a way to improve accuracy (Sec. 4).
 
 ### M12 Evaluation: within-patient folds
 
-**Usual approach:** k-fold cross-validation, in 3 of 13 prior intracranial speech studies and 132 of 618 across years (pattern match, Appendix); the paper uses ten-fold cross-validation within each patient (Sec. 2.5).
+**Usual approach:** k-fold cross-validation, in 3 of 13 prior intracranial speech studies and 132 of 618 across years (Appendix); the paper uses ten-fold cross-validation within each patient (Sec. 2.5).
 
 **State of the art:** leave-one-subject-out testing, PCC 0.765 on unseen participants in Chen et al. (2024) [later] [[8]](#ref-8). Verdict: standard for 2011, with no held-out session or patient.
 
@@ -37,20 +37,20 @@ Two works are [concurrent]: Leuthardt et al. (online 7 April 2011, target 13 Jul
 | M03 Training and adaptation | Per-patient MRMR, fixed feature counts | Per-subject training | – | standard |
 | M04 Use-time action | Covert word repetition, paired overt runs, same 36 words | EEG imagined-speech decoding without overt condition | [[2]](#ref-2) (2026): 80.4% median imagined syllables, HD-ECoG | ahead |
 | M05 Sensors | Clinical grids, 48 or 64 contacts | Clinical ECoG grids | – | standard |
-| M06 Processing and decoding | Per-electrode MRMR + Naive Bayes, best location | Joint multi-electrode decoding, base 3 prior studies (pattern match 2) | [[2]](#ref-2) (2026): multi-electrode input, 80.4% | standard |
+| M06 Processing and decoding | Per-electrode MRMR + Naive Bayes, best location | Joint multi-electrode decoding, base 3 prior studies (2) | [[2]](#ref-2) (2026): multi-electrode input, 80.4% | standard |
 | M07 Lexicon and LM | None | No LM, closed set | – | standard |
 | M08 Output | Vowel or consonant-pair class | Class label | – | standard |
 | M09 Confirmation | None (offline) | Offline study | – | not applicable |
 | M10 Correction | None (offline) | Offline study | – | not applicable |
 | M11 Reference construction | Prompted word, no silence check | Prompt-defined labels | – | standard |
-| M12 Evaluation | Ten-fold CV within patient, best location vs 25% chance | k-fold cross-validation, base 13 prior studies (pattern match 3) | [[8]](#ref-8) (2024): leave-one-subject-out, PCC 0.765 | standard |
+| M12 Evaluation | Ten-fold CV within patient, best location vs 25% chance | k-fold cross-validation, base 13 prior studies (3) | [[8]](#ref-8) (2024): leave-one-subject-out, PCC 0.765 | standard |
 | M13 Device and cost | Bedside clinical ECoG, offline, no code | Offline clinical recording | – | standard |
 
 ## Where the claims outrun the evidence
 
-- Selection. Accuracies are reported for the best location (Sec. 2.5, 4), chosen from the cross-validated accuracies of 47–64 electrodes; whether MRMR ranking was fixed inside training folds is not stated. The bootstrap tests against 25% chance do not account for this choice (inference).
+- Selection. Accuracies are reported for the best location (Sec. 2.5, 4), chosen from the cross-validated accuracies of 47–64 electrodes; whether MRMR ranking was fixed inside training folds is not stated. The bootstrap tests against 25% chance do not account for this choice<!--calc-->.
 - Covert labels are the prompt, with no described check that patients stayed silent (Sec. 2.2–2.3); Zhao et al. checked with video and audio, adding EMG in S6–S9 [[2]](#ref-2).
-- Inconsistencies. Overt-consonant significance is p<0.0022 in Sec. 3.1 and p<0.022 in Table 3; Fig. 5 labels z=2 as p=0.0023, while a one-sided z of 2 gives about 0.023 (inference); the eighth patient is I in Table 1 and H in Table 3.
+- Inconsistencies. Overt-consonant significance is p<0.0022 in Sec. 3.1 and p<0.022 in Table 3; Fig. 5 labels z=2 as p=0.0023, while a one-sided z of 2 gives about 0.023<!--calc-->; the eighth patient is I in Table 1 and H in Table 3.
 - "Effective communication with only little training" (Sec. 4) has no online test; the imagined-vowel demonstration is one offline fold from subject D (Supplementary Material).
 
 ## What the field needs next

@@ -41,11 +41,11 @@ The paper [[1]](#ref-1) puts MNI electrode positions into the attention (M06), f
 
 ### M06 Processing: electrode-position encoding
 
-**Usual approach:** Of 17 prior intracranial synthesis decoders, 17 tie the input to one participant's electrodes and 0 encode coordinates; 3 build grid or shaft geometry into the layers [[4]](#ref-4), [[5]](#ref-5) (pattern match, Appendix).
+**Usual approach:** Of 17 prior intracranial synthesis decoders, 17 tie the input to one participant's electrodes and 0 encode coordinates; 3 build grid or shaft geometry into the layers [[4]](#ref-4), [[5]](#ref-5) (Appendix).
 
-**State of the art:** 0 of 106 intracranial synthesis studies from 2024 on or undated match a position-coding pattern (pattern match, Appendix); no like-for-like later result.
+**State of the art:** 0 of 106 intracranial synthesis studies from 2024 on or undated match a position-coding pattern (Appendix); no like-for-like later result.
 
-Across signals the design is older: Défossez et al. weight M/EEG channels "based on the location of the sensors" [[2]](#ref-2). Verdict: standard. The gain over the [concurrent] ResNet [[6]](#ref-6) is +0.021 PCC (+2.6%) and +0.045 STOI+ (+17%) (inference); no seeds are reported (Sec. 2.3), and the 3D Swin baseline (0.785) is the cleaner architectural comparison.
+Across signals the design is older: Défossez et al. weight M/EEG channels "based on the location of the sensors" [[2]](#ref-2). Verdict: standard. The gain over the [concurrent] ResNet [[6]](#ref-6) is +0.021 PCC (+2.6%) and +0.045 STOI+ (+17%)<!--calc-->; no seeds are reported (Sec. 2.3), and the 3D Swin baseline (0.785) is the cleaner architectural comparison.
 
 ### M05 Sensors: surface and depth contacts in one decoder
 
@@ -67,9 +67,9 @@ Crediting earlier multi-participant decoders with subject layers, [[2]](#ref-2) 
 
 **Usual approach:** Of the 17 priors, 14 split trials offline within participants and 3 evaluate online; 0 hold out participants (Appendix).
 
-**State of the art:** Of 106 intracranial synthesis studies from 2024 on or undated, none tests unseen participants without their neural data (pattern match, Appendix).
+**State of the art:** Of 106 intracranial synthesis studies from 2024 on or undated, none tests unseen participants without their neural data (Appendix).
 
-Verdict: standard. Leave-one-subject-out testing with one shared model came earlier in fMRI [[3]](#ref-3), the boundary used for M03 and M06. The folds still add to intracranial work, but the test participant's speech pretrains the synthesizer (Fig. 1) and tests share 50 trained words (Sec. 3.1, inference).
+Verdict: standard. Leave-one-subject-out testing with one shared model came earlier in fMRI [[3]](#ref-3), the boundary used for M03 and M06. The folds still add to intracranial work, but the test participant's speech pretrains the synthesizer (Fig. 1) and tests share 50 trained words (Sec. 3.1)<!--calc-->.
 
 ## The 13 components
 
@@ -77,16 +77,16 @@ Verdict: standard. Leave-one-subject-out testing with one shared model came earl
 |---|---|---|---|---|
 | M01 Training-time action | Overt words, 5 tasks | Overt production | – | standard |
 | M02 Training-only supervision | Speech-encoder parameter targets | Paired-audio targets | – | standard |
-| M03 Training and adaptation | Shared decoder, no subject layer | Per-participant, of 17 (pattern match 17) | [[10]](#ref-10) [later] (2025): 45% PER with target data | standard |
+| M03 Training and adaptation | Shared decoder, no subject layer | Per-participant, of 17 (17) | [[10]](#ref-10) [later] (2025): 45% PER with target data | standard |
 | M04 Use-time action | Overt speech, offline | Overt, offline | – | standard |
-| M05 Sensors | Grid, strip, depth; 9 sEEG-only | Surface ECoG, of 17 (pattern match 10) | – | standard |
-| M06 Processing and decoding | MNI-position attention bias | Input tied to one electrode set, of 17 (pattern match 17) | – | standard |
+| M05 Sensors | Grid, strip, depth; 9 sEEG-only | Surface ECoG, of 17 (10) | – | standard |
+| M06 Processing and decoding | MNI-position attention bias | Input tied to one electrode set, of 17 (17) | – | standard |
 | M07 Lexicon and LM | None | None at use time | – | standard |
 | M08 Output | Synthesizer spectrogram, waveform | Vocoded spectrogram | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Own recorded audio | Recorded audio | – | standard |
-| M12 Evaluation | Trial split; unseen-participant folds | Within-participant evaluation, of 17 (pattern match 17) | – | standard |
+| M12 Evaluation | Trial split; unseen-participant folds | Within-participant evaluation, of 17 (17) | – | standard |
 | M13 Device and cost | Clinical implants; MNI co-registration | Clinical intracranial monitoring implants | – | standard |
 
 ## Where the claims outrun the evidence
@@ -157,12 +157,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG (M06) is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
-- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard (M02, M06, M07); test-time segmentation is not stated (M12, not reported).
+- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
+- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard; test-time segmentation is not stated (evaluation, not reported).
 - [An instantaneous voice-synthesis neuroprosthesis](../an-instantaneous-voice-synthesis-neuroprosthesis/) (2025). Closed-loop sentence voice from intracortical arrays holds for one participant; the design is standard, forced-choice and proxy-target metrics overstate intelligibility.
-- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action (M04) was ahead for MEG/EEG in 2025; keystroke-locked decoding (M06) and an n-gram LM (M07) are standard, and decoding needs known keystroke times.
+- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action was ahead for MEG/EEG in 2025; keystroke-locked decoding and an n-gram LM are standard, and decoding needs known keystroke times.
 - [Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined](../distinct-theta-synchrony-across-speech-modes-perceived-spoken-whispered-and-imagined/) (2025). Exploratory comparison of EEG theta-band functional connectivity across perceived, spoken, whispered and imagined speech in ten healthy subjects; no recognition performance is measured.
-- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator (M06, standard) but tests only the ten trained classes (M12, behind); one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
+- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator, a standard decoder, but tests only the ten trained classes; one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
 
 ---
 

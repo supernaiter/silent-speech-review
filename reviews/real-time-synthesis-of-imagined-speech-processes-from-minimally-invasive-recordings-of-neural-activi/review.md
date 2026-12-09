@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes two components, closed-loop spectral word synthe
 
 ### M06 Decoding: closed-loop synthesis
 
-**Usual approach:** The topic admits any non-acoustic signal. Of 44 prior pattern-match studies, 5 synthesized online or under simulated causal inference and 4 closed the loop with playback (Appendix): two-formant vowels from intracortical units [[2]](#ref-2) or EEG limb motor imagery [[3]](#ref-3), and articulatory synthesis from articulography [[5]](#ref-5). The paper outputs word spectrograms.
+**Usual approach:** The topic admits any non-acoustic signal. Of 44 prior matching studies, 5 synthesized online or under simulated causal inference and 4 closed the loop with playback (Appendix): two-formant vowels from intracortical units [[2]](#ref-2) or EEG limb motor imagery [[3]](#ref-3), and articulatory synthesis from articulography [[5]](#ref-5). The paper outputs word spectrograms.
 
 **State of the art:** Brain2voice 2.0 reached a 5.24% median listener WER on intracortical attempted speech under simulated causal inference [[6]](#ref-6) (2026) [later, preprint]; the best closed loop, 10-ms causal voice synthesis, reached 43.75% [[7]](#ref-7) (2025) [later]. Neither uses imagined speech.
 
@@ -41,20 +41,20 @@ The authors drop STOI because trials may lack 400 ms of consecutive speech and r
 | M03 Training and adaptation | One audible run | Per-participant | – | standard |
 | M04 Use-time action | Audible-trained, imagined online | Overt-trained decoder on silent/covert, of 21 (confirmed 8) | [[10]](#ref-10) (2024): 46.3% TER | standard |
 | M05 Sensors | sEEG, 119 contacts | Clinical intracranial | – | standard |
-| M06 Processing and decoding | 40 LDA bin classifiers, closed loop | Online or causal synthesis, of 44 (pattern match 5) | [[6]](#ref-6) (2026): WER 5.24%, simulated | standard |
+| M06 Processing and decoding | 40 LDA bin classifiers, closed loop | Online or causal synthesis, of 44 (5) | [[6]](#ref-6) (2026): WER 5.24%, simulated | standard |
 | M07 Lexicon and LM | None | No lexicon | – | standard |
 | M08 Output | Griffin-Lim | Inversion or vocoder | – | standard |
 | M09 Confirmation | Continuous audio | None | – | standard |
 | M10 Correction | None | None | – | standard |
 | M11 Reference construction | Audible word, DTW | Overt reference | – | standard |
-| M12 Evaluation | DTW correlation, non-speech null | No identification or listener test, of 7 (pattern match 4) | [[12]](#ref-12) (2024): 80%, 6 words | behind |
+| M12 Evaluation | DTW correlation, non-speech null | No identification or listener test, of 7 (4) | [[12]](#ref-12) (2024): 80%, 6 words | behind |
 | M13 Device and cost | Clinical sEEG | Clinical monitoring | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The null, 1,000 2-s segments from a separate grasping and eye-fixation session (Fig. 4), separates speech-task activity from another task, not one imagined word from others.
-- Every imagined trial followed a visual word prompt and no prompt-without-imagery run was recorded, so output gated to trials does not by itself show imagery (inference). The authors attribute extra intertrial detections to uncertain imagery performance (Fig. 4).
-- She heard the synthesized output in both closed-loop runs; without a feedback-off imagined run, responses to it inside the 200 ms feature context are not separated from imagery (inference, Fig. 4).
+- Every imagined trial followed a visual word prompt and no prompt-without-imagery run was recorded, so output gated to trials does not by itself show imagery<!--calc-->. The authors attribute extra intertrial detections to uncertain imagery performance (Fig. 4).
+- She heard the synthesized output in both closed-loop runs; without a feedback-off imagined run, responses to it inside the 200 ms feature context are not separated from imagery (<!--calc-->Fig. 4).
 - The whispered value is reported as a median and the imagined as a mean, while Fig. 4 plots medians; the released figure script (commit f80da45) computes medians, and the Fig. 3 test pools 1,000 chance values where the paper states 100.
 - The paper's VAD threshold 4 and mean scaling 0.5 match neither config/evaluation.ini (0.5, 1) nor a value its script can read for the integer mean scale (commit f80da45), so the settings behind Fig. 4 are unclear.
 

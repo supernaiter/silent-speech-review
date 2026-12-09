@@ -10,11 +10,11 @@ The paper [[1]](#ref-1) puts MNI electrode positions into the attention (M06), f
 
 ### M06 Processing: electrode-position encoding
 
-**Usual approach:** Of 17 prior intracranial synthesis decoders, 17 tie the input to one participant's electrodes and 0 encode coordinates; 3 build grid or shaft geometry into the layers [[4]](#ref-4), [[5]](#ref-5) (pattern match, Appendix).
+**Usual approach:** Of 17 prior intracranial synthesis decoders, 17 tie the input to one participant's electrodes and 0 encode coordinates; 3 build grid or shaft geometry into the layers [[4]](#ref-4), [[5]](#ref-5) (Appendix).
 
-**State of the art:** 0 of 106 intracranial synthesis studies from 2024 on or undated match a position-coding pattern (pattern match, Appendix); no like-for-like later result.
+**State of the art:** 0 of 106 intracranial synthesis studies from 2024 on or undated match a position-coding pattern (Appendix); no like-for-like later result.
 
-Across signals the design is older: Défossez et al. weight M/EEG channels "based on the location of the sensors" [[2]](#ref-2). Verdict: standard. The gain over the [concurrent] ResNet [[6]](#ref-6) is +0.021 PCC (+2.6%) and +0.045 STOI+ (+17%) (inference); no seeds are reported (Sec. 2.3), and the 3D Swin baseline (0.785) is the cleaner architectural comparison.
+Across signals the design is older: Défossez et al. weight M/EEG channels "based on the location of the sensors" [[2]](#ref-2). Verdict: standard. The gain over the [concurrent] ResNet [[6]](#ref-6) is +0.021 PCC (+2.6%) and +0.045 STOI+ (+17%)<!--calc-->; no seeds are reported (Sec. 2.3), and the 3D Swin baseline (0.785) is the cleaner architectural comparison.
 
 ### M05 Sensors: surface and depth contacts in one decoder
 
@@ -36,9 +36,9 @@ Crediting earlier multi-participant decoders with subject layers, [[2]](#ref-2) 
 
 **Usual approach:** Of the 17 priors, 14 split trials offline within participants and 3 evaluate online; 0 hold out participants (Appendix).
 
-**State of the art:** Of 106 intracranial synthesis studies from 2024 on or undated, none tests unseen participants without their neural data (pattern match, Appendix).
+**State of the art:** Of 106 intracranial synthesis studies from 2024 on or undated, none tests unseen participants without their neural data (Appendix).
 
-Verdict: standard. Leave-one-subject-out testing with one shared model came earlier in fMRI [[3]](#ref-3), the boundary used for M03 and M06. The folds still add to intracranial work, but the test participant's speech pretrains the synthesizer (Fig. 1) and tests share 50 trained words (Sec. 3.1, inference).
+Verdict: standard. Leave-one-subject-out testing with one shared model came earlier in fMRI [[3]](#ref-3), the boundary used for M03 and M06. The folds still add to intracranial work, but the test participant's speech pretrains the synthesizer (Fig. 1) and tests share 50 trained words (Sec. 3.1)<!--calc-->.
 
 ## The 13 components
 
@@ -46,16 +46,16 @@ Verdict: standard. Leave-one-subject-out testing with one shared model came earl
 |---|---|---|---|---|
 | M01 Training-time action | Overt words, 5 tasks | Overt production | – | standard |
 | M02 Training-only supervision | Speech-encoder parameter targets | Paired-audio targets | – | standard |
-| M03 Training and adaptation | Shared decoder, no subject layer | Per-participant, of 17 (pattern match 17) | [[10]](#ref-10) [later] (2025): 45% PER with target data | standard |
+| M03 Training and adaptation | Shared decoder, no subject layer | Per-participant, of 17 (17) | [[10]](#ref-10) [later] (2025): 45% PER with target data | standard |
 | M04 Use-time action | Overt speech, offline | Overt, offline | – | standard |
-| M05 Sensors | Grid, strip, depth; 9 sEEG-only | Surface ECoG, of 17 (pattern match 10) | – | standard |
-| M06 Processing and decoding | MNI-position attention bias | Input tied to one electrode set, of 17 (pattern match 17) | – | standard |
+| M05 Sensors | Grid, strip, depth; 9 sEEG-only | Surface ECoG, of 17 (10) | – | standard |
+| M06 Processing and decoding | MNI-position attention bias | Input tied to one electrode set, of 17 (17) | – | standard |
 | M07 Lexicon and LM | None | None at use time | – | standard |
 | M08 Output | Synthesizer spectrogram, waveform | Vocoded spectrogram | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Own recorded audio | Recorded audio | – | standard |
-| M12 Evaluation | Trial split; unseen-participant folds | Within-participant evaluation, of 17 (pattern match 17) | – | standard |
+| M12 Evaluation | Trial split; unseen-participant folds | Within-participant evaluation, of 17 (17) | – | standard |
 | M13 Device and cost | Clinical implants; MNI co-registration | Clinical intracranial monitoring implants | – | standard |
 
 ## Where the claims outrun the evidence

@@ -22,7 +22,7 @@ Filterbank targets give higher R2 than LPC (Tables 2-3), yet the LPC system is m
 
 **State of the art:** Michelsanti et al. (2020) [[9]](#ref-9) [later] predict F0, aperiodicity and voicing from video: ESTOI 0.455 with an auxiliary recognition loss, 0.448 without, on four pooled GRID speakers including s4 (Table 3). This paper reports no ESTOI, so the gap is not numeric.
 
-Oracle excitation adds 8.6 (GMM) and 10.6 (DNN) points audio-only (Table 5, inference); the authors' 7.5 points (Section 5.3) equal the GMM audiovisual difference, 59.4 against 51.9 (inference). The group's [concurrent] paper classifies frames as non-speech, unvoiced or voiced at 88% speaker-dependent and 63% speaker-independent [[10]](#ref-10). Verdict: standard; a choice shown on one speaker.
+Oracle excitation adds 8.6 (GMM) and 10.6 (DNN) points audio-only (Table 5)<!--calc-->; the authors' 7.5 points (Section 5.3) equal the GMM audiovisual difference, 59.4 against 51.9<!--calc-->. The group's [concurrent] paper classifies frames as non-speech, unvoiced or voiced at 88% speaker-dependent and 63% speaker-independent [[10]](#ref-10). Verdict: standard; a choice shown on one speaker.
 
 ### M12 Evaluation: listeners against lip reading
 
@@ -30,7 +30,7 @@ Oracle excitation adds 8.6 (GMM) and 10.6 (DNN) points audio-only (Table 5, infe
 
 **State of the art:** Le Cornu and Milner (2017) [[6]](#ref-6) [later] report 84.5% with SD 7.4 and lip reading at 52.3% (32 listeners, Table VIII).
 
-Of the 5, Hueber et al. give confidence intervals on sentence transcription (Fig. 10) [[4]](#ref-4), Hueber et al. an SD on XAB choices [[11]](#ref-11), Bocquelet et al. a Quade test over 11 listeners [[3]](#ref-3), Toutios and Narayanan the SD of ratings [[8]](#ref-8). Table 5 has no spread, with 60 presentations per configuration (inference), yet Section 5.3 reads 51.9% against 49.4% video-only as a gain. Verdict: behind; the best comparable work, [[4]](#ref-4), gives intervals on open transcription, though with correct phone labels supplied (Section 5.3).
+Of the 5, Hueber et al. give confidence intervals on sentence transcription (Fig. 10) [[4]](#ref-4), Hueber et al. an SD on XAB choices [[11]](#ref-11), Bocquelet et al. a Quade test over 11 listeners [[3]](#ref-3), Toutios and Narayanan the SD of ratings [[8]](#ref-8). Table 5 has no spread, with 60 presentations per configuration<!--calc-->, yet Section 5.3 reads 51.9% against 49.4% video-only as a gain. Verdict: behind; the best comparable work, [[4]](#ref-4), gives intervals on open transcription, though with correct phone labels supplied (Section 5.3).
 
 ## The 13 components
 
@@ -53,7 +53,7 @@ Of the 5, Hueber et al. give confidence intervals on sentence transcription (Fig
 ## Where the claims outrun the evidence
 
 - "over 50 %" (Section 6): no audio-only system reaches 50%; 48.6% with oracle excitation, 40.0% without (Table 5).
-- "similar intelligibility to using just the video" (Section 6): 40.0% against 49.4%, 9.4 points or 19% lower (inference).
+- "similar intelligibility to using just the video" (Section 6): 40.0% against 49.4%, 9.4 points or 19% lower<!--calc-->.
 - The DNN was "stopped once test data R2 values ceased to improve" (Section 4.2), so its Tables 2-3 values and listening system are tuned on test sentences; coefficient counts came from preliminary tests on unnamed data (Section 3.2).
 - The authors call the listening tests "rather constrained" (Section 6).
 - The paper cites none of the 13 earlier synthesis studies (Appendix), contrasting itself only with an articulatory model (Section 6).

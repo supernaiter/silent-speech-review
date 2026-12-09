@@ -35,27 +35,27 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the region of interest (M05), sweeping coverage and resolution for a CNN-LSTM; the authors credit their HMM-era ROI work [[2]](#ref-2), [[3]](#ref-3) (§1) and confine the gap to deep learning. This is standard: coverage [[4]](#ref-4), [[5]](#ref-5) and CNN input resolution [[6]](#ref-6) had been compared, and the grid rests on one corpus and split, with no spread reported. The headline 27% gain over the lower half face crosses resolutions; at matched 90×90 it is 15% (inference). Within each row, 5 of 7 gaps between rank-adjacent coverages fall below a roughly 0.5-point sampling threshold scaled from the group's significance figure [[3]](#ref-3) (inference). The evaluation (M12) is standard multi-speaker testing with no selection set described, although the corpus has a speaker-independent partition [[7]](#ref-7).
+The paper [[1]](#ref-1) changes the region of interest (M05), sweeping coverage and resolution for a CNN-LSTM; the authors credit their HMM-era ROI work [[2]](#ref-2), [[3]](#ref-3) (§1) and confine the gap to deep learning. This is standard: coverage [[4]](#ref-4), [[5]](#ref-5) and CNN input resolution [[6]](#ref-6) had been compared, and the grid rests on one corpus and split, with no spread reported. The headline 27% gain over the lower half face crosses resolutions; at matched 90×90 it is 15%<!--calc-->. Within each row, 5 of 7 gaps between rank-adjacent coverages fall below a roughly 0.5-point sampling threshold scaled from the group's significance figure [[3]](#ref-3)<!--calc-->. The evaluation (M12) is standard multi-speaker testing with no selection set described, although the corpus has a speaker-independent partition [[7]](#ref-7).
 
 ## Against the field, component by component
 
 ### M05 Sensors: ROI coverage and input resolution
 
-**Usual approach:** a mouth or lip RoI, named by 147 of 178 prior decoders (pattern match, mention count, Appendix); the group's HMM front end on this corpus used a 64×64 mouth ROI that may include cheeks and jaw [[3]](#ref-3).
+**Usual approach:** a mouth or lip RoI, named by 147 of 178 prior decoders (mention count, Appendix); the group's HMM front end on this corpus used a 64×64 mouth ROI that may include cheeks and jaw [[3]](#ref-3).
 
 **State of the art:** on this corpus (11 words, multi-speaker split, no LM) 5.07% WER remains the best visual-only figure; 0 of 44 studies naming connected digits (mention count, all periods) report a later one (Appendix). For coverage, the best [later] evidence: LRS3 (2022, 433 h, same targets): face 34.6% WER against 40.3% for the lip RoI after AV-HuBERT pretraining, 57.1% against 57.8% from scratch [[8]](#ref-8).
 
 Two prior HMM studies compared coverage, both favouring the mouth: whole-face AAM against mouth DCT features in noisy-audio lattice rescoring (64.00% against 58.14% WER, feature type confounded) [[4]](#ref-4); full-face against mouth-only AAMs [[5]](#ref-5). Three prior studies compared resolution (Appendix): with HMMs, down to about four pixels of lip height [[9]](#ref-9); with a CNN, mean phoneme rate rose from 43.15% to 47.91% from 16×16 to 64×64 mouth crops, the word-level effect "not prominent" [[6]](#ref-6). The paper omits [[9]](#ref-9) and cites [[6]](#ref-6) only as a CNN lipreader (§1), so "little or no attention" (Abstract) holds for coverage inside a CNN recognizer (0 of 178 prior decoders, Appendix), not for resolution; CNN video-to-speech had favoured the face [[10]](#ref-10).
 
-The authors explain the +120px 90×90 advantage as focus on central parts at the best +80px scale (§4.2). At 90×90, +120px is best and LHF worst by 1.46 points at similar width ratios (2.12, 2.18; §2.2), a placement-and-height contrast from one cell pair, not a settled ranking (inference). Resolution agrees in direction with [[6]](#ref-6) at phoneme level: +80px rises from 5.072% at 60×60 to 8.702% at 16×16, 72% relative (inference), though cells of 32 px or less change pooling (§3.1), only 90×90 and 60×60 are inner crops (§2.2), and 60×60, called optimal, beats 90×90 (5.913%; §4.2). [Concurrent] work adds none (Appendix); [later] work added whole-face and extraoral inputs [[11]](#ref-11). Verdict: standard; coverage inside a CNN is new but shown once, unrepeated.
+The authors explain the +120px 90×90 advantage as focus on central parts at the best +80px scale (§4.2). At 90×90, +120px is best and LHF worst by 1.46 points at similar width ratios (2.12, 2.18; §2.2), a placement-and-height contrast from one cell pair, not a settled ranking<!--calc-->. Resolution agrees in direction with [[6]](#ref-6) at phoneme level: +80px rises from 5.072% at 60×60 to 8.702% at 16×16, 72% relative<!--calc-->, though cells of 32 px or less change pooling (§3.1), only 90×90 and 60×60 are inner crops (§2.2), and 60×60, called optimal, beats 90×90 (5.913%; §4.2). [Concurrent] work adds none (Appendix); [later] work added whole-face and extraoral inputs [[11]](#ref-11). Verdict: standard; coverage inside a CNN is new but shown once, unrepeated.
 
 ### M12 Evaluation: test partition and spread
 
-**Usual approach:** speaker-independent testing named by 74 of 178 prior decoders, speaker-dependent by 55 (pattern match, mention counts, Appendix); on this corpus the earlier study reports SI, multi-speaker and adapted WER (37.3%, 29.5%, 17.6%), with a check set for fusion weights [[7]](#ref-7). The paper keeps only multi-speaker testing, a 77.4/22.6% split without held-out set (§4.1); test speakers are seen by the earlier definition (inference).
+**Usual approach:** speaker-independent testing named by 74 of 178 prior decoders, speaker-dependent by 55 (mention counts, Appendix); on this corpus the earlier study reports SI, multi-speaker and adapted WER (37.3%, 29.5%, 17.6%), with a check set for fusion weights [[7]](#ref-7). The paper keeps only multi-speaker testing, a 77.4/22.6% split without held-out set (§4.1); test speakers are seen by the earlier definition<!--calc-->.
 
 **State of the art:** [later] lipreading reports seed spread: LRW (500 words, no word boundaries) top-1 accuracy 93.2 ± 0.1% over three seeds (2024) [[12]](#ref-12).
 
-No selection set is described (§4.1–4.2), so the reported best cell is the best test cell. On this corpus, a 1.6-point WER difference was significant at the 5% level for 623 test utterances [[3]](#ref-3). Scaled from its best WERs near 30% to about 1,514 test utterances near 6%, that threshold is roughly 0.5 points, before training-run variance (inference). Thus +120px over +80px at 90×90 (0.41) and the 48×48 spread (0.38) are not separable; +80px over +40px at 60×60 (0.80) and the LHF gap are (inference). "Significantly" (§4.2) rests on no test. Verdict: standard: fewer than half of prior decoders name SI testing (74 of 178) or spread (56).
+No selection set is described (§4.1–4.2), so the reported best cell is the best test cell. On this corpus, a 1.6-point WER difference was significant at the 5% level for 623 test utterances [[3]](#ref-3). Scaled from its best WERs near 30% to about 1,514 test utterances near 6%, that threshold is roughly 0.5 points, before training-run variance<!--calc-->. Thus +120px over +80px at 90×90 (0.41) and the 48×48 spread (0.38) are not separable; +80px over +40px at 60×60 (0.80) and the LHF gap are<!--calc-->. "Significantly" (§4.2) rests on no test. Verdict: standard: fewer than half of prior decoders name SI testing (74 of 178) or spread (56).
 
 ## The 13 components
 
@@ -65,19 +65,19 @@ No selection set is described (§4.1–4.2), so the reported best cell is the be
 | M02 Training-only supervision | CTC phoneme targets | Text-derived labels | – | standard |
 | M03 Training and adaptation | Corpus training; landmark CNN | Training on the target corpus | – | standard |
 | M04 Use-time action | Voiced digits, video only | Voiced speech video | – | standard |
-| M05 Sensors | +40/+80/+120 px or lower half face; 16-90 px | Mouth or lip RoI (mentions), of 178 prior (pattern match 147) | [[8]](#ref-8) (2022): LRS3 34.6% vs 40.3% | standard |
+| M05 Sensors | +40/+80/+120 px or lower half face; 16-90 px | Mouth or lip RoI (mentions), of 178 prior (147) | [[8]](#ref-8) (2022): LRS3 34.6% vs 40.3% | standard |
 | M06 Processing and decoding | CNN + residual BLSTM, CTC | CNN-LSTM end to end | – | standard |
 | M07 Lexicon and LM | 11-word phoneme tree, no LM | Closed lexicon | – | standard |
 | M08 Output | Digit word strings | Word strings | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Corpus transcripts | Corpus labels | – | standard |
-| M12 Evaluation | Multi-speaker, no held-out set, no spread | SI named (mentions), of 178 prior (pattern match 74) | [[12]](#ref-12) (2024): LRW 93.2 ± 0.1%, 3 seeds | standard |
+| M12 Evaluation | Multi-speaker, no held-out set, no spread | SI named (mentions), of 178 prior (74) | [[12]](#ref-12) (2024): LRW 93.2 ± 0.1%, 3 seeds | standard |
 | M13 Device and cost | Studio camera, offline | Offline benchmark | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- "27% relative error reduction compared to employing the entire lower face" (Abstract): LHF was run only at 90×90 (Table 3); at matched 90×90, +80px is 15% and +120px 21% lower (inference), so part of the 27% is resolution.
+- "27% relative error reduction compared to employing the entire lower face" (Abstract): LHF was run only at 90×90 (Table 3); at matched 90×90, +80px is 15% and +120px 21% lower<!--calc-->, so part of the 27% is resolution.
 - "Large part of the lower face" (Abstract) rests on one 60×60 cell; at 48×48 the narrowest ROI wins (Table 3).
 - The 29.5% GMM-HMM comparison (§4.2) uses another study's test split [[7]](#ref-7); not controlled.
 - "Very accurate" landmarks (§1): mouth-box F-score 0.838 on a frame-level split (§4.1–4.2).
@@ -141,12 +141,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Combining Residual Networks with LSTMs for Lipreading](../combining-residual-networks-with-lstms-for-lipreading/) (2017). 3D-conv + ResNet + Bi-LSTM (M06), which became the field default, and per-step training (M03) are standard only for lack of run counts; 83.0% trails audio-supervised 93.2% today.
-- [Comparing Phonemes and Visemes with DNN-based Lipreading](../comparing-phonemes-and-visemes-with-dnn-based-lipreading/) (2017). Phoneme vs viseme units (M08) and DNN-HMM (M06) are standard: Howell 2016 had the same direction and rejected the homophone account used here; word scores rest on an unablated bigram.
-- [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features (M06) are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
-- [Generating Intelligible Audio Speech From Visual Speech](../generating-intelligible-audio-speech-from-visual-speech/) (2017). Codebook classification (M06) and training-mean excitation (M08) are standard; the controlled gain over windowed regression is 7.2 points, untested, on two speaker-dependent GRID speakers.
-- [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower (M05) and mel-to-linear post-net (M06) are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test (M12); Lip2Wav's re-run: 27.83% vs 14.08% WER.
-- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal (M03) is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
+- [Combining Residual Networks with LSTMs for Lipreading](../combining-residual-networks-with-lstms-for-lipreading/) (2017). 3D-conv + ResNet + Bi-LSTM, which became the field default, and per-step training are standard only for lack of run counts; 83.0% trails audio-supervised 93.2% today.
+- [Comparing Phonemes and Visemes with DNN-based Lipreading](../comparing-phonemes-and-visemes-with-dnn-based-lipreading/) (2017). Phoneme vs viseme units and DNN-HMM are standard: Howell 2016 had the same direction and rejected the homophone account used here; word scores rest on an unablated bigram.
+- [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
+- [Generating Intelligible Audio Speech From Visual Speech](../generating-intelligible-audio-speech-from-visual-speech/) (2017). Codebook classification and training-mean excitation are standard; the controlled gain over windowed regression is 7.2 points, untested, on two speaker-dependent GRID speakers.
+- [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower and mel-to-linear post-net are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test; Lip2Wav's re-run: 27.83% vs 14.08% WER.
+- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
 
 ---
 

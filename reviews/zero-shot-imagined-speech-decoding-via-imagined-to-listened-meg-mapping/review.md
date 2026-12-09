@@ -4,35 +4,35 @@ Maryam Maghsoudi, Shihab Shamma · arXiv preprint, 2026 · [arXiv:2605.08075](ht
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoding route (M06), the training regime (M03) and the recording (M11), all standard, and under-reports its word-level evaluation (M12). Mapping imagined MEG into listened-response space before a listened-trained word decoder is new only as a pipeline (Appendix): the authors' earlier mapping decodes nothing [[2]](#ref-2). M06 stays standard because no control passes unmapped imagined MEG or a null-mapping output through the same decoder (Sec. 3.4), so the mapping's contribution to word retrieval is not shown. The strongest confound is the closed stimulus set: every participant imagines the same two poems, whose 76 words are the candidates (Sec. 2.4), so poem identity alone lifts ranks above 1/76 (inference). "Zero-shot" holds across subjects, not across stimuli or words, and the word-level result called significant names no test (Fig. 4A).
+The paper [[1]](#ref-1) changes the decoding route (M06), the training regime (M03) and the recording (M11), all standard, and under-reports its word-level evaluation (M12). Mapping imagined MEG into listened-response space before a listened-trained word decoder is new only as a pipeline (Appendix): the authors' earlier mapping decodes nothing [[2]](#ref-2). M06 stays standard because no control passes unmapped imagined MEG or a null-mapping output through the same decoder (Sec. 3.4), so the mapping's contribution to word retrieval is not shown. The strongest confound is the closed stimulus set: every participant imagines the same two poems, whose 76 words are the candidates (Sec. 2.4), so poem identity alone lifts ranks above 1/76<!--calc-->. "Zero-shot" holds across subjects, not across stimuli or words, and the word-level result called significant names no test (Fig. 4A).
 
 ## Against the field, component by component
 
 ### M06 Decoding route: mapping before a listened-trained decoder
 
-**Usual approach:** the commonest transfer design among 112 unique studies (pattern match) applies a decoder across conditions: cross-condition generalization (8) or training on perception or overt speech and testing on imagery (6), as in MEG melody classifiers [[3]](#ref-3) and overt-trained ECoG decoders [[4]](#ref-4), [[5]](#ref-5).
+**Usual approach:** the commonest transfer design among 112 unique studies applies a decoder across conditions: cross-condition generalization (8) or training on perception or overt speech and testing on imagery (6), as in MEG melody classifiers [[3]](#ref-3) and overt-trained ECoG decoders [[4]](#ref-4), [[5]](#ref-5).
 
 **State of the art:** intracortical decoders trained on inner plus earlier attempted speech decode inner speech in real time at 14-33% word error rate (50 words) and 26-54% (125,000 words) (2025, prior) [[6]](#ref-6), using inner-speech labels; direct overt-to-covert transfer reaches 46.3% token error rate (46.6% covert-trained) over eight sentences in 16 ECoG participants (2024, prior) [[5]](#ref-5). Only rank curves are given (Fig. 4A, A7): no like-for-like gap.
 
-Of 5 mapping studies (pattern match, Appendix), the one earlier example is the authors' own, which decodes nothing and calibrates on the held-out subject [[2]](#ref-2); earlier transfer work aligns time [[4]](#ref-4) or a shared subspace [[7]](#ref-7), not responses into perceived-response space. Evidence that the mapping helps is stimulus-level only: four-way accuracy is 34% from predicted-listened against 30% from imagined MEG (Sec. 3.2), a 13% relative gain, untested (inference). Encoder differences vanish in the pipeline (Discussion), as expected if it carries poem identity only (inference). Verdict: standard; new as a pipeline, its effect over direct transfer unmeasured.
+Of 5 mapping studies (Appendix), the one earlier example is the authors' own, which decodes nothing and calibrates on the held-out subject [[2]](#ref-2); earlier transfer work aligns time [[4]](#ref-4) or a shared subspace [[7]](#ref-7), not responses into perceived-response space. Evidence that the mapping helps is stimulus-level only: four-way accuracy is 34% from predicted-listened against 30% from imagined MEG (Sec. 3.2), a 13% relative gain, untested<!--calc-->. Encoder differences vanish in the pipeline (Discussion), as expected if it carries poem identity only<!--calc-->. Verdict: standard; new as a pipeline, its effect over direct transfer unmeasured.
 
 ### M03 Training: zero-shot across subjects
 
-**Usual approach:** one model per participant (90 of 379 unique studies, pattern match). Calibration-free testing on unseen participants is established in MEG motor imagery [[8]](#ref-8); here neither stage touches the held-out subject (Sec. 2.5).
+**Usual approach:** one model per participant (90 of 379 unique studies). Calibration-free testing on unseen participants is established in MEG motor imagery [[8]](#ref-8); here neither stage touches the held-out subject (Sec. 2.5).
 
 **State of the art:** other-subject pre-training plus target fine-tuning reaches 61.3% Top-10 over 1024 segments on 3-subject perceived-speech MEG (2026, [concurrent]) [[9]](#ref-9), with target data.
 
-Held-out mapping beats its null (RNN t = 9.59, Table 2), but on the training subjects' four stimuli (Sec. 2.1), where stimulus templates suffice (inference). Verdict: standard.
+Held-out mapping beats its null (RNN t = 9.59, Table 2), but on the training subjects' four stimuli (Sec. 2.1), where stimulus templates suffice<!--calc-->. Verdict: standard.
 
 ### M11 Recording: paired imagined and listened MEG
 
-**Usual approach:** paired imagery-perception recordings mostly use speech (83 of 112, pattern match); music appears in 9, MEG in 26.
+**Usual approach:** paired imagery-perception recordings mostly use speech (83 of 112); music appears in 9, MEG in 26.
 
 **State of the art:** listened and imagined melodies recorded with MEG in 71 participants (2023, prior) [[3]](#ref-3), against 17 recruited here (Sec. 2.1), 13 of them shown in Fig. A7. Verdict: standard.
 
 ### M12 Evaluation: word-level null and test
 
-**Usual approach:** permute labels or trial pairings (45 of 132 unique studies, pattern match), as the paper does for the mapping (Sec. 2.3).
+**Usual approach:** permute labels or trial pairings (45 of 132 unique studies), as the paper does for the mapping (Sec. 2.3).
 
 **State of the art:** a shuffle-trained model run through the full decoder (2024, prior; effect size 1.34) [[5]](#ref-5). Here the word stage meets only analytic chance and the listened ceiling (Sec. 3.4). Verdict: not reported; the word-level test, decoder split unit and seeds are absent (Appendix C).
 
@@ -40,25 +40,25 @@ Held-out mapping beats its null (RNN t = 9.59, Table 2), but on the training sub
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Listen and imagine 4 memorized stimuli | Cued task (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Listened MEG as target | Paired-condition target (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Other subjects only, no calibration | Per-subject model (90) (pattern match 379) | 61.3% Top-10 of 1024, fine-tuned [[9]](#ref-9) | standard |
-| M04 Use-time action | Silent imagery with visual metronome | Imagined production (slot-filled 6,538) | – | standard |
-| M05 Sensors | KIT MEG, 157 gradiometers | Per-study sensor (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | 6 mappings + listened decoder | Cross-condition transfer (8) (pattern match 112) | 14-33% WER, 50-word inner speech, intracortical [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | 76 words, frozen embeddings | No language model (slot-filled 120) | – | standard |
-| M08 Output | Ranked list over 76 words | Text, audio or label (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | MEG, 17 musicians, 4 stimuli | Speech imagery (83) (pattern match 112) | 71 participants, MEG [[3]](#ref-3) | standard |
-| M12 Evaluation | Pairing null; words vs 1/76 | Label or trial permutation (45) (pattern match 132) | Shuffle-model null [[5]](#ref-5) | not reported |
-| M13 Device and cost | Laboratory MEG, offline | Laboratory (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Listen and imagine 4 memorized stimuli | Cued task (4,015) | – | standard |
+| M02 Training-only supervision | Listened MEG as target | Paired-condition target (31) | – | standard |
+| M03 Training and adaptation | Other subjects only, no calibration | Per-subject model (90) (of 379) | 61.3% Top-10 of 1024, fine-tuned [[9]](#ref-9) | standard |
+| M04 Use-time action | Silent imagery with visual metronome | Imagined production (6,538) | – | standard |
+| M05 Sensors | KIT MEG, 157 gradiometers | Per-study sensor (8,898) | – | standard |
+| M06 Processing and decoding | 6 mappings + listened decoder | Cross-condition transfer (8) (of 112) | 14-33% WER, 50-word inner speech, intracortical [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | 76 words, frozen embeddings | No language model (120) | – | standard |
+| M08 Output | Ranked list over 76 words | Text, audio or label (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | MEG, 17 musicians, 4 stimuli | Speech imagery (83) (of 112) | 71 participants, MEG [[3]](#ref-3) | standard |
+| M12 Evaluation | Pairing null; words vs 1/76 | Label or trial permutation (45) (of 132) | Shuffle-model null [[5]](#ref-5) | not reported |
+| M13 Device and cost | Laboratory MEG, offline | Laboratory (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Significant above chance decoding" (Fig. 4A) names no test, null or p-value; Sec. 3.4 and Appendix D test only top-20 overlap (Wilcoxon, D.3).
-- Figs. A5-A6 restrict rank curves to the top-20 most decodable words (Appendix D.1), ranked from the same pipeline outputs (D.3), so they overstate decoding (inference).
-- Consistent top-20 words (Fig. 4B-C) can also come from decoder bias toward some words; no input-shuffled control is run (inference).
+- Figs. A5-A6 restrict rank curves to the top-20 most decodable words (Appendix D.1), ranked from the same pipeline outputs (D.3), so they overstate decoding<!--calc-->.
+- Consistent top-20 words (Fig. 4B-C) can also come from decoder bias toward some words; no input-shuffled control is run<!--calc-->.
 - The p-value for raw imagined four-way classification is 0.10 in Sec. 3.2 and 0.12 in the Fig. 2 caption.
 - Table 3 ranks BERT above BERT+Wav2Vec2 at Recall@5 and Recall@10, yet the latter is called best overall (Appendix C).
 - The abstract claims direct applicability to realistic BCIs; the study is offline, with a bidirectional RNN (Appendix A.1).

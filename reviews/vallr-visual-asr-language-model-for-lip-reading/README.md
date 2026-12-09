@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-VALLR [[1]](#ref-1) changes M06 and M07, both standard: Shillingford et al. [[2]](#ref-2) and Peymanfard et al. [[3]](#ref-3) decoded visual phonetic units to words with a separate text stage, the latter trained on CMU-converted text as VALLR's LLM is, and Fenghour et al. [[4]](#ref-4) scored viseme-derived words with a pre-trained GPT; new is a generative LLM fine-tuned to map phoneme strings to sentences, which no prior study in the Appendix does. The 18.7% LRS3 WER at 30 labelled hours would beat USR 2.0 [[5]](#ref-5) [later] by 5.0 points at equal labelled hours but with no unlabelled video (inference); more video has "a negligible effect after 30 hours" (Sec. 5.1), so the remaining lever is the language stage (inference), unchecked against the TED transcripts of the LRS3 test set. The abstract's LRS2 state-of-the-art claim fails on Table 3 (20.8% against 15.4% for USR [[6]](#ref-6) [concurrent]), and no spread is reported.
+VALLR [[1]](#ref-1) changes M06 and M07, both standard: Shillingford et al. [[2]](#ref-2) and Peymanfard et al. [[3]](#ref-3) decoded visual phonetic units to words with a separate text stage, the latter trained on CMU-converted text as VALLR's LLM is, and Fenghour et al. [[4]](#ref-4) scored viseme-derived words with a pre-trained GPT; new is a generative LLM fine-tuned to map phoneme strings to sentences, which no prior study in the Appendix does. The 18.7% LRS3 WER at 30 labelled hours would beat USR 2.0 [[5]](#ref-5) [later] by 5.0 points at equal labelled hours but with no unlabelled video<!--calc-->; more video has "a negligible effect after 30 hours" (Sec. 5.1), so the remaining lever is the language stage<!--calc-->, unchecked against the TED transcripts of the LRS3 test set. The abstract's LRS2 state-of-the-art claim fails on Table 3 (20.8% against 15.4% for USR [[6]](#ref-6) [concurrent]), and no spread is reported.
 
 ## Against the field, component by component
 
 ### M06 Processing: phoneme CTC intermediate decoded by a separate model
 
-**Usual approach:** Of 375 sentence-level lip-reading studies before 2024-09, 167 mention CTC and 151 attention sequence-to-sequence (pattern match, mentions incl. surveys, Appendix); 13 mention a phoneme- or viseme-to-word stage, 7 of them decoders built that way. VALLR feeds CTC phonemes to an LLM.
+**Usual approach:** Of 375 sentence-level lip-reading studies before 2024-09, 167 mention CTC and 151 attention sequence-to-sequence (mentions incl. surveys, Appendix); 13 mention a phoneme- or viseme-to-word stage, 7 of them decoders built that way. VALLR feeds CTC phonemes to an LLM.
 
 **State of the art:** Teng et al. [[7]](#ref-7) [concurrent] (2025 preprint) reach 17.3% on LRS3 and 17.1% on LRS2 with a video-only phoneme front end and NLLB, trained on the full 438 h / 223 h sets with a front end initialized from Auto-AVSR (Table 1, Sec. 3). The best public-data LRS3 result is SynthVSR [[8]](#ref-8) (2023), 16.9% with a language model and synthetic video.
 
-Shillingford et al. separated "phoneme prediction and word decoding" (Sec. 1); VSP-LLM [[9]](#ref-9) feeds an LLM continuous "phoneme-level representations". VALLR's Table 6 isolates the intermediate: 18.7% against 25.6% for a ViT-plus-LLM end-to-end model on the same data, 27% relative (inference), LRS3 only, no spread. Verdict: standard; the decomposition has read priors.
+Shillingford et al. separated "phoneme prediction and word decoding" (Sec. 1); VSP-LLM [[9]](#ref-9) feeds an LLM continuous "phoneme-level representations". VALLR's Table 6 isolates the intermediate: 18.7% against 25.6% for a ViT-plus-LLM end-to-end model on the same data, 27% relative<!--calc-->, LRS3 only, no spread. Verdict: standard; the decomposition has read priors.
 
 ### M07 Language: LLM fine-tuned on text-derived phonemes
 
-**Usual approach:** Before 2024-09, 64 of the 375 studies mention a neural language model at decoding, 29 an n-gram model and 19 a WFST (pattern match, Appendix). VALLR fine-tunes Llama 3.2-3B with LoRA on CMU-converted WikiText (Sec. 4.1), "independently" of the visual model (Sec. 3.6), so it is not trained on visual-stage errors.
+**Usual approach:** Before 2024-09, 64 of the 375 studies mention a neural language model at decoding, 29 an n-gram model and 19 a WFST (Appendix). VALLR fine-tunes Llama 3.2-3B with LoRA on CMU-converted WikiText (Sec. 4.1), "independently" of the visual model (Sec. 3.6), so it is not trained on visual-stage errors.
 
 **State of the art:** USR 2.0 Huge [later] (2026) reaches 17.6% on LRS3 with no external language model, from LRS2 and LRS3 labels and about 2500 hours of data in total.
 
@@ -57,11 +57,11 @@ Peymanfard et al. used "the CMU dictionary" on OpenSubtitles (Sec. III-B); Fengh
 
 ### M12 Evaluation: LRS3 at 30 labelled hours
 
-**Usual approach:** One WER per system without spread: of 128 LRS3 studies before 2024-09, at most 37 mention a spread term (pattern match, Appendix). VALLR follows it.
+**Usual approach:** One WER per system without spread: of 128 LRS3 studies before 2024-09, at most 37 mention a spread term (Appendix). VALLR follows it.
 
-**State of the art:** At 30 labelled hours, USR (2024) reports 26.9% and USR 2.0 Large (2026, Table 2) 23.7%, both with the rest of LRS3 and 1,326 h of VoxCeleb2 unlabelled (Sec. 4.2); VALLR's 18.7% would lead by 8.2 and 5.0 points (inference).
+**State of the art:** At 30 labelled hours, USR (2024) reports 26.9% and USR 2.0 Large (2026, Table 2) 23.7%, both with the rest of LRS3 and 1,326 h of VoxCeleb2 unlabelled (Sec. 4.2); VALLR's 18.7% would lead by 8.2 and 5.0 points<!--calc-->.
 
-Secs. 5-5.1 isolate the intermediate (Table 6) and LLM size (Table 5), not the LLM's pre-training text against the test domain. The hours count omits that text and the ViT initialization (Sec. 3.2). LRS3 comes from TED talks (Sec. 4.1), whose transcripts are public web text (inference). VALLR trails USR on LRS2 (20.8% against 16.0% without an LM, USR Table 6) but leads its 21.5% with an LM on LRS3, the reverse of USR's ordering (inference: a prior favouring TED text would do this). Verdict: standard.
+Secs. 5-5.1 isolate the intermediate (Table 6) and LLM size (Table 5), not the LLM's pre-training text against the test domain. The hours count omits that text and the ViT initialization (Sec. 3.2). LRS3 comes from TED talks (Sec. 4.1), whose transcripts are public web text<!--calc-->. VALLR trails USR on LRS2 (20.8% against 16.0% without an LM, USR Table 6) but leads its 21.5% with an LM on LRS3, the reverse of USR's ordering (a prior favouring TED text would do this)<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -72,20 +72,20 @@ Secs. 5-5.1 isolate the intermediate (Table 6) and LLM size (Table 5), not the L
 | M03 Training and adaptation | ViT initialization not stated | Supervised training | – | not reported |
 | M04 Use-time action | Voiced speech | Voiced speech | – | standard |
 | M05 Sensors | Face crops, RGB | RGB face video | – | standard |
-| M06 Processing and decoding | Phoneme CTC, then a separate LLM | CTC mentioned; of 375 prior (pattern match 167) | [[7]](#ref-7) 17.3%, full LRS3 [concurrent]; [[8]](#ref-8) 16.9%, public data, LM | standard |
-| M07 Lexicon and LM | Llama 3.2-3B, LoRA, CMU WikiText | Neural LM mentioned; of 375 prior (pattern match 64) | [[5]](#ref-5) 17.6%, no LM, ~2,500 h [later] | standard |
+| M06 Processing and decoding | Phoneme CTC, then a separate LLM | CTC mentioned; of 375 prior (167) | [[7]](#ref-7) 17.3%, full LRS3 [concurrent]; [[8]](#ref-8) 16.9%, public data, LM | standard |
+| M07 Lexicon and LM | Llama 3.2-3B, LoRA, CMU WikiText | Neural LM mentioned; of 375 prior (64) | [[5]](#ref-5) 17.6%, no LM, ~2,500 h [later] | standard |
 | M08 Output | Sentence text | Text | – | standard |
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | No overlap check against LLM text | Public test splits | – | not reported |
-| M12 Evaluation | One WER per system; no spread | No spread; of 128 prior (pattern match 91) | [[5]](#ref-5) 23.7% at 30 h + unlabelled [later] | standard |
+| M12 Evaluation | One WER per system; no spread | No spread; of 128 prior (91) | [[5]](#ref-5) 23.7% at 30 h + unlabelled [later] | standard |
 | M13 Device and cost | No cost or latency | Mostly not reported | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The Table 3 caption calls the LRS2 result "competitive"; the abstract still claims state of the art, where Table 3 lists USR 15.4% and Auto-AVSR 14.6% against 20.8%.
-- "99.4%" less labelled video (Abstract): against USR's 433 labelled hours (Table 2) it is 93.1% (inference); 99.4% matches the Sub-Word row's 2,676 + 2,676 hours (Table 2, inference), a 30.7% system.
-- Conflicts: the Table 2 caption gives 22.1% for the 18.7% row; GPT-2 is 33.9% in Table 5 and 23.9% in Sec. 5.1; Sec. 1 claims 38 phoneme classes, Sec. 3.4 39 plus blank. The conclusion's 6.8 points equal the Whisper row (25.5% minus 18.7%); its 3.5 match no LRS2 row (Sec. 6, inference).
+- "99.4%" less labelled video (Abstract): against USR's 433 labelled hours (Table 2) it is 93.1%<!--calc-->; 99.4% matches the Sub-Word row's 2,676 + 2,676 hours (Table 2)<!--calc-->, a 30.7% system.
+- Conflicts: the Table 2 caption gives 22.1% for the 18.7% row; GPT-2 is 33.9% in Table 5 and 23.9% in Sec. 5.1; Sec. 1 claims 38 phoneme classes, Sec. 3.4 39 plus blank. The conclusion's 6.8 points equal the Whisper row (25.5% minus 18.7%); its 3.5 match no LRS2 row (Sec. 6)<!--calc-->.
 - The claimed "robust speaker invariance" (Abstract) has no speaker-held-out test (Sec. 4.1).
 
 ## What the field needs next
@@ -150,12 +150,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates (M06) is standard: a 2020 VSR model already served several frame rates; LoRA layouts (M03) have no consistent winner, and no spread is reported.
-- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (M02, new) and a NAM-video corpus (M05) are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
-- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training (M02), interferer and dialog augmentation (M03) and a recorded test (M12) are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
+- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates is standard: a 2020 VSR model already served several frame rates; LoRA layouts have no consistent winner, and no spread is reported.
+- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (training supervision, new) and a NAM-video corpus are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
+- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training, interferer and dialog augmentation and a recorded test are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
 - [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) (2025). Lip-landmark graph plus pixel fusion is a standard design (2020 precedent); the 0.90-point low-data gain comes from one unseeded run, and LRW 91.69% stays below 95.0%.
 - [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../large-language-models-are-strong-audio-visual-speech-recognition-learners/) (2025). Llama-AVSR is a strong engineering result but not a new design: VSP-LLM already had a frozen-encoder LoRA LLM decoder; SOTA margins have no spread and under 0.1 WER points.
-- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM (M06) and audio-only pretraining (M02) are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
+- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM and audio-only pretraining are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
 
 ---
 

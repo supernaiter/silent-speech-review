@@ -4,33 +4,33 @@ Kele Xu, Yin Yang, Clémence Leboullenger, Pierre Roussel, Bruce Denby · ICASSP
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes how ultrasound drives a 3D tongue (M06): its own 2015 platform imposed speckle-tracked displacements on four constraint nodes each frame [[2]](#ref-2), as 5 of 7 prior ledger systems do (Appendix); here the nearest of 1000 pre-simulated shapes is picked by midsagittal contour distance. That is standard: a codebook lookup over shapes from the same four-node drive, not shown to beat the speckle version. Evaluation (M11, M12) is behind the best comparable work, which in 2014 scored ultrasound-driven 3D tongue animation with a decoder trained on reference EMA [[3]](#ref-3); this paper reports no error, speaker count or frame count, only overlays judged "by visual observation" (§5). Runtime (M13) is behind too: §2 states that modal reduction and warping "allows real-time tongue visualization", yet the frame-to-shape association alone takes 1.2 s per frame (§5). The authors themselves defer 3D validation to MRI and EMA (§6).
+The paper [[1]](#ref-1) changes how ultrasound drives a 3D tongue (M06): its own 2015 platform imposed speckle-tracked displacements on four constraint nodes each frame [[2]](#ref-2), as 5 of 7 prior systems do (Appendix); here the nearest of 1000 pre-simulated shapes is picked by midsagittal contour distance. That is standard: a codebook lookup over shapes from the same four-node drive, not shown to beat the speckle version. Evaluation (M11, M12) is behind the best comparable work, which in 2014 scored ultrasound-driven 3D tongue animation with a decoder trained on reference EMA [[3]](#ref-3); this paper reports no error, speaker count or frame count, only overlays judged "by visual observation" (§5). Runtime (M13) is behind too: §2 states that modal reduction and warping "allows real-time tongue visualization", yet the frame-to-shape association alone takes 1.2 s per frame (§5). The authors themselves defer 3D validation to MRI and EMA (§6).
 
 ## Against the field, component by component
 
 ### M06 Processing: 2D contour to 3D tongue model
 
-**Usual approach:** Of 7 prior ledger systems driving a 3D tongue frame by frame from direct tongue measurements (pattern match, screened, Appendix), 5 impose measured points on model nodes each frame, e.g. EMA coils on a spline rig [[4]](#ref-4) or avatar control points [[5]](#ref-5) and speckle-tracked ultrasound points [[6]](#ref-6); the direct baseline is the group's ICPhS paper, the same drive on four nodes [[2]](#ref-2). The paper instead searches 1000 shapes made offline by random displacement of those four nodes (§4).
+**Usual approach:** Of 7 prior systems driving a 3D tongue frame by frame from direct tongue measurements (screened, Appendix), 5 impose measured points on model nodes each frame, e.g. EMA coils on a spline rig [[4]](#ref-4) or avatar control points [[5]](#ref-5) and speckle-tracked ultrasound points [[6]](#ref-6); the direct baseline is the group's ICPhS paper, the same drive on four nodes [[2]](#ref-2). The paper instead searches 1000 shapes made offline by random displacement of those four nodes (§4).
 
 **State of the art:** Fabre et al. (2017) [later] map ultrasound images to tongue-model controls with 2.2 mm RMSE against EMA (reference speaker, 5-fold cross-validation), nearly 1 mm worse for new speakers after about 1 min of enrollment [[7]](#ref-7). No error is reported here, so no gap can be stated.
 
-The search adds no new mechanism: database shapes come from the same constraints (four nodes, 2 degrees of freedom each, §4), and the runtime step is a nearest-neighbour lookup, the device of codebook inversion that the authors list among their references [[8]](#ref-8) but never discuss. 1000 shapes over eight degrees of freedom give about 2.4 values each (inference), and frames are matched independently (§4). It removes the manual registration the 2015 platform needed [[2]](#ref-2); co-author Yang's EMA-driven tongue is a further same-group prior [[9]](#ref-9). The contour step is the authors' snake [[10]](#ref-10). In a [concurrent] test over four speakers, the snake tracker EdgeTrak averaged 3.11 mm RMSE against manual tracings; the DBN tracker AutoTrace reached 1.76 mm when trained on the test speaker but 7.11 mm without [[11]](#ref-11). Today 9 of 13 ledger trackers are CNNs (Appendix); UltraUNet reaches 0.993 px MSD on 224×224 images [[12]](#ref-12). Verdict: standard.
+The search adds no new mechanism: database shapes come from the same constraints (four nodes, 2 degrees of freedom each, §4), and the runtime step is a nearest-neighbour lookup, the device of codebook inversion that the authors list among their references [[8]](#ref-8) but never discuss. 1000 shapes over eight degrees of freedom give about 2.4 values each<!--calc-->, and frames are matched independently (§4). It removes the manual registration the 2015 platform needed [[2]](#ref-2); co-author Yang's EMA-driven tongue is a further same-group prior [[9]](#ref-9). The contour step is the authors' snake [[10]](#ref-10). In a [concurrent] test over four speakers, the snake tracker EdgeTrak averaged 3.11 mm RMSE against manual tracings; the DBN tracker AutoTrace reached 1.76 mm when trained on the test speaker but 7.11 mm without [[11]](#ref-11). Today 9 of 13 trackers are CNNs (Appendix); UltraUNet reaches 0.993 px MSD on 224×224 images [[12]](#ref-12). Verdict: standard.
 
 ### M11 and M12 Evaluation: reference and protocol
 
-**Usual approach:** Of the 7 prior systems, 5 test the displayed tongue quantitatively and 3 score its shape or position against an external reference (pattern match, Appendix): MRI [[13]](#ref-13), sensor calibration [[14]](#ref-14) and reference EMA [[3]](#ref-3). The paper only overlays the model contour on ultrasound frames (Fig. 4), stating "there is no effective quantitative evaluation method for the 3D tongue motion visualization presently" (§5).
+**Usual approach:** Of the 7 prior systems, 5 test the displayed tongue quantitatively and 3 score its shape or position against an external reference (Appendix): MRI [[13]](#ref-13), sensor calibration [[14]](#ref-14) and reference EMA [[3]](#ref-3). The paper only overlays the model contour on ultrasound frames (Fig. 4), stating "there is no effective quantitative evaluation method for the 3D tongue motion visualization presently" (§5).
 
 **State of the art:** Fabre et al. (2017) [later]: 2.2 mm RMSE against reference-speaker EMA, whose articulation the authors concede is taken as ground truth [[7]](#ref-7).
 
-The behind rule is met by those 3 earlier systems; the best comparable work is Fabre et al. 2014, which also animates a 3D tongue model from ultrasound and reports 69.1 ± 9.9% articulatory recognition accuracy (95% confidence interval; E1, one source speaker) from an HMM decoder trained on reference EMA, whose ceiling on the reference speaker's own data is 87% [[3]](#ref-3). The group's 2015 platform at least checked volume change (under 2% in most cases) [[2]](#ref-2). The MSD of Eq. (4) on the shown frames is not reported; it would measure 2D fit, not 3D accuracy (inference). Verdict: behind on both slots.
+The behind rule is met by those 3 earlier systems; the best comparable work is Fabre et al. 2014, which also animates a 3D tongue model from ultrasound and reports 69.1 ± 9.9% articulatory recognition accuracy (95% confidence interval; E1, one source speaker) from an HMM decoder trained on reference EMA, whose ceiling on the reference speaker's own data is 87% [[3]](#ref-3). The group's 2015 platform at least checked volume change (under 2% in most cases) [[2]](#ref-2). The MSD of Eq. (4) on the shown frames is not reported; it would measure 2D fit, not 3D accuracy<!--calc-->. Verdict: behind on both slots.
 
 ### M13 Operating constraints: runtime
 
-**Usual approach:** The 7 prior systems split: 3 show or claim a real-time display, 4 run offline or state no runtime (pattern match, Appendix); the group's 2015 platform reports 43.2 fps simulation throughput [[2]](#ref-2); this paper measures 1.2 s per frame on an i7 desktop (§5).
+**Usual approach:** The 7 prior systems split: 3 show or claim a real-time display, 4 run offline or state no runtime (Appendix); the group's 2015 platform reports 43.2 fps simulation throughput [[2]](#ref-2); this paper measures 1.2 s per frame on an i7 desktop (§5).
 
 **State of the art:** Opti-Speech (2014) displayed an EMA-driven 3D tongue in real time on a standard PC [[5]](#ref-5), as does the [concurrent] [[15]](#ref-15).
 
-At typical ultrasound rates of 30–100 fps [[11]](#ref-11), 1.2 s per frame is 36–120 times slower than acquisition (inference). Rule met by 3 earlier real-time systems; best comparable: Opti-Speech. Verdict: behind.
+At typical ultrasound rates of 30–100 fps [[11]](#ref-11), 1.2 s per frame is 36–120 times slower than acquisition<!--calc-->. Rule met by 3 earlier real-time systems; best comparable: Opti-Speech. Verdict: behind.
 
 ## The 13 components
 
@@ -41,14 +41,14 @@ At typical ultrasound rates of 30–100 fps [[11]](#ref-11), 1.2 s per frame is 
 | M03 Training and adaptation | Not stated | – | – | not reported |
 | M04 Use-time action | Speech, speakers unstated | – | – | not reported |
 | M05 Sensors | Midsagittal B-mode ultrasound | Midsagittal ultrasound | – | standard |
-| M06 Processing and decoding | Snake contour, 1000-shape search | Direct node constraints (pattern match 5) | [[7]](#ref-7) (2017): 2.2 mm RMSE vs EMA | standard |
+| M06 Processing and decoding | Snake contour, 1000-shape search | Direct node constraints (5) | [[7]](#ref-7) (2017): 2.2 mm RMSE vs EMA | standard |
 | M07 Lexicon and LM | None | – | – | not applicable |
 | M08 Output | 3D FE tongue per frame | 3D tongue display | – | standard |
 | M09 Confirmation | None | – | – | not applicable |
 | M10 Correction | None | – | – | not applicable |
-| M11 Reference construction | No reference | MRI, EMA or calibration reference (pattern match 3) | [[7]](#ref-7) (2017): EMA reference | behind |
-| M12 Evaluation | Visual overlays only | Quantitative test (pattern match 5) | [[7]](#ref-7) (2017): 2.2 mm RMSE | behind |
-| M13 Device and cost | 1.2 s per frame, desktop | Real-time display (pattern match 3) | [[5]](#ref-5) (2014): real time, standard PC | behind |
+| M11 Reference construction | No reference | MRI, EMA or calibration reference (3) | [[7]](#ref-7) (2017): EMA reference | behind |
+| M12 Evaluation | Visual overlays only | Quantitative test (5) | [[7]](#ref-7) (2017): 2.2 mm RMSE | behind |
+| M13 Device and cost | 1.2 s per frame, desktop | Real-time display (3) | [[5]](#ref-5) (2014): real time, standard PC | behind |
 
 ## Where the claims outrun the evidence
 

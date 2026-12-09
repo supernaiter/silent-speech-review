@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the sensor (M05: depth-microwire single units in
 
 ### M05 Sensors: recording site and electrode type
 
-**Usual approach:** Before 2012-02, 3 of the 5 intracranial speech decoders read surface grids [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5) and 2 read sorted units from one Neurotrophic Electrode in left ventral precentral gyrus of one locked-in participant [[6]](#ref-6), [[2]](#ref-2) (pattern match, Appendix).
+**Usual approach:** Before 2012-02, 3 of the 5 intracranial speech decoders read surface grids [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5) and 2 read sorted units from one Neurotrophic Electrode in left ventral precentral gyrus of one locked-in participant [[6]](#ref-6), [[2]](#ref-2) (Appendix).
 
 **State of the art:** Khanna et al. (2024) [later] decode primary cardinal vowels of planned words from Neuropixels single neurons in left prefrontal cortex at ROC-AUC 0.79, using 272 neurons pooled across five participants (phoneme chance AUC 0.48) [[7]](#ref-7). Metric and task differ, so the two cannot be ranked [[7]](#ref-7).
 
@@ -20,7 +20,7 @@ Temporal sites were not new [[3]](#ref-3), [[8]](#ref-8); sorted medial-frontal 
 
 **Usual approach:** A fitted decoder in 3 of 5 priors (Appendix): Kalman regression [[6]](#ref-6), classifiers over 38 phonemes [[2]](#ref-2), per-electrode classifiers [[5]](#ref-5). The paper's basis-pursuit-denoising map, trained on all units without selection (§ Methods), is in that family.
 
-**State of the art:** Willett et al. (2023) [later] classify 39 isolated attempted phonemes at 62% with naive Bayes on 1 s of area-6v array activity in one participant [[9]](#ref-9) (chance about 2.6%, inference). The target's 93% over five vowels (chance 20%) is not comparable (§ Results); Brumberg et al. reach 16–21% over 38 phonemes at the same 2.6% chance, from one electrode in a locked-in participant [[2]](#ref-2).
+**State of the art:** Willett et al. (2023) [later] classify 39 isolated attempted phonemes at 62% with naive Bayes on 1 s of area-6v array activity in one participant [[9]](#ref-9) (chance about 2.6%)<!--calc-->. The target's 93% over five vowels (chance 20%) is not comparable (§ Results); Brumberg et al. reach 16–21% over 38 phonemes at the same 2.6% chance, from one electrode in a locked-in participant [[2]](#ref-2).
 
 Sparsity is supported only by the authors' [concurrent] paper [[10]](#ref-10), cited for "superior decoding performance and speed relative to neuron-dropping decoders" (§ Methods); no unregularised or speech-unit-only decoder is run. Standard.
 
@@ -30,7 +30,7 @@ Sparsity is supported only by the authors' [concurrent] paper [[10]](#ref-10), c
 
 **State of the art:** Wandelt et al. (2024) [later] decode six words and two pseudowords spoken internally from supramarginal single neurons per participant, online, 79% and 23% in two participants (chance 12.5%) [[11]](#ref-11). Khanna et al. [later] still pool [[7]](#ref-7).
 
-Behind: 3 of 5 priors have one participant (Guenther and Brumberg share one); best comparable: Pei et al. [[5]](#ref-5), the only prior scoring several participants separately. The P < 10^-5 comes from a one-sample t-test over n = 6 cross-validation runs, treating folds that share training data as independent (§ Results). The ordering was "selected" on a matrix computed after dropping 20% of units "to increase the amount of confusions" (§ Methods); five vowels on a cycle have 12 distinct orders, so a random match has probability about 8% (inference); the reported consistency across subpopulations (§ Results, Fig. 3b) reuses the same units, and no null is reported.
+Behind: 3 of 5 priors have one participant (Guenther and Brumberg share one); best comparable: Pei et al. [[5]](#ref-5), the only prior scoring several participants separately. The P < 10^-5 comes from a one-sample t-test over n = 6 cross-validation runs, treating folds that share training data as independent (§ Results). The ordering was "selected" on a matrix computed after dropping 20% of units "to increase the amount of confusions" (§ Methods); five vowels on a cycle have 12 distinct orders, so a random match has probability about 8%<!--calc-->; the reported consistency across subpopulations (§ Results, Fig. 3b) reuses the same units, and no null is reported.
 
 ## The 13 components
 
@@ -40,21 +40,21 @@ Behind: 3 of 5 priors have one participant (Guenther and Brumberg share one); be
 | M02 Training-only supervision | None | None | – | standard |
 | M03 Training and adaptation | One decoder, pooled units | Decoder per participant | – | standard |
 | M04 Use-time action | Overt vowels, blocked | Overt or attempted | – | standard |
-| M05 Sensors | Depth microwires, STG, rAC/MOF | Surface grid, 3 of 5 (pattern match 3) | [[7]](#ref-7) (2024): AUC 0.79 | standard |
-| M06 Processing and decoding | L1-sparse linear, all units | Fitted decoder, 3 of 5 (pattern match 3) | [[9]](#ref-9) (2023): 62%, 39 phonemes | standard |
+| M05 Sensors | Depth microwires, STG, rAC/MOF | Surface grid, 3 of 5 (3) | [[7]](#ref-7) (2024): AUC 0.79 | standard |
+| M06 Processing and decoding | L1-sparse linear, all units | Fitted decoder, 3 of 5 (3) | [[9]](#ref-9) (2023): 62%, 39 phonemes | standard |
 | M07 Lexicon and LM | Closed 5-vowel set | No LM | – | standard |
 | M08 Output | Vowel label, offline | Class label | – | standard |
 | M09 Confirmation | None | Offline | – | not applicable |
 | M10 Correction | None | Offline | – | not applicable |
 | M11 Reference construction | Instructed vowel | Prompted label | – | standard |
-| M12 Evaluation | Pooled 606 units, 6-fold CV | Per participant, 5 of 5 (pattern match 5) | [[11]](#ref-11) (2024): 79%, 23% | behind |
+| M12 Evaluation | Pooled 606 units, 6-fold CV | Per participant, 5 of 5 (5) | [[11]](#ref-11) (2024): 79%, 23% | behind |
 | M13 Device and cost | Clinical depth electrodes | Clinical monitoring | – | standard |
 
 ## Where the claims outrun the evidence
 
 - Baseline bin in a blocked design: each syllable was repeated after one oral instruction and a pre-beep bin is an input (§ Methods), so block-wise drift is decodable.
 - Production or hearing: responses are taken 0–200 ms after speech onset, while patients hear their own vowel, and the exclusion used another speaker (§ Methods). The authors concede "the inherent difficulty to distinguish between auditory- and speech-related neuronal activations" (§ Results), yet infer a motor-control role (§ Discussion).
-- Weak tuning criterion: a three-parameter cosine on five vowel means at R2 > 0.7 (§ Methods) leaves two degrees of freedom (inference).
+- Weak tuning criterion: a three-parameter cosine on five vowel means at R2 > 0.7 (§ Methods) leaves two degrees of freedom<!--calc-->.
 
 ## What the field needs next
 

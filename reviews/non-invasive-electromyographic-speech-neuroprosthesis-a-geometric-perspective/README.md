@@ -41,41 +41,41 @@ The paper [[1]](#ref-1) changes training-only supervision, using phoneme transcr
 
 ### M02 Training-only supervision: phoneme labels without vocalized pairing
 
-**Usual approach:** Among 195 unique studies of silently articulated sequence decoding (pattern match, Appendix), labels with HMMs (46) or CTC (44) are the common training targets; DTW-transferred vocalized targets appear in 34. The paper takes the label route and records no vocalized speech (Sec. 2.1).
+**Usual approach:** Among 195 unique studies of silently articulated sequence decoding (Appendix), labels with HMMs (46) or CTC (44) are the common training targets; DTW-transferred vocalized targets appear in 34. The paper takes the label route and records no vocalized speech (Sec. 2.1).
 
-**State of the art:** With vocalized pairing, open-vocabulary silent EMG reaches 12.2% WER (2024) on the Gaddy test set, down from 28.8% [[3]](#ref-3). Without it, five subjects averaged 8.9% WER across four phrase sets drawn from a 2,200-word vocabulary (Table 2 of [[2]](#ref-2)). The paper's 73.53% is about six times the first figure (inference).
+**State of the art:** With vocalized pairing, open-vocabulary silent EMG reaches 12.2% WER (2024) on the Gaddy test set, down from 28.8% [[3]](#ref-3). Without it, five subjects averaged 8.9% WER across four phrase sets drawn from a 2,200-word vocabulary (Table 2 of [[2]](#ref-2)). The paper's 73.53% is about six times the first figure<!--calc-->.
 
 The deciding prior [[2]](#ref-2) recorded its large-vocabulary corpus in subvocal mode only and trained per-subject triphone HMMs on it to recognize unseen words. Its grammar is far tighter than an open 4-gram LM, so 8.9% and 73.53% are not comparable, but the supervision scheme is the same. The paper cites it (Appendix A) only as grammar-based recognition over a ∼200-word vocabulary, omitting the 2,200-word unseen-word result. Verdict: standard. What is new is one speaker's scale (about 8 hours, over 6,500 words; Sec. 2.1) and a CTC recurrent decoder.
 
 ### M06 Processing: SPD covariance input to a recurrent CTC decoder
 
-**Usual approach:** Among 83 unique surface-EMG speech studies (pattern match, Appendix), time-domain features with a feed-forward or recurrent model are the usual design (18); Transformer or Conformer encoders lead later work (26). The paper uses 31×31 channel covariance matrices on a shared eigenbasis (Sec. 3.1, Sec. 5).
+**Usual approach:** Among 83 unique surface-EMG speech studies (Appendix), time-domain features with a feed-forward or recurrent model are the usual design (18); Transformer or Conformer encoders lead later work (26). The paper uses 31×31 channel covariance matrices on a shared eigenbasis (Sec. 3.1, Sec. 5).
 
 **State of the art:** On the shared silent-EMG test set, 11.89% WER (2026, [later]) for ASR-scored synthesis [[4]](#ref-4) and 12.2% for text [[3]](#ref-3), both with learned encoders.
 
-The SPD embedding comes from the same group's [concurrent] classification paper [[5]](#ref-5). The evidence is one ablation: PER 89.25% to 48.47% and WER 100% to 73.53% (Table 1), a 46% relative PER cut (inference), against a spectrogram input, not the time-domain features or learned encoders above, in one participant, no seeds reported. On EMG2QWERTY wrist typing, test CER falls from 15.38% to 14.03% without an LM and 9.55% to 7.95% with one (Table 2), but the run also trains 250 epochs against 150 and adds weight decay (Sec. 5.1), confounding the 8.8% and 16.8% relative gains; it also omits the baseline's SpecAugment, which the authors note works against them. Verdict: standard.
+The SPD embedding comes from the same group's [concurrent] classification paper [[5]](#ref-5). The evidence is one ablation: PER 89.25% to 48.47% and WER 100% to 73.53% (Table 1), a 46% relative PER cut<!--calc-->, against a spectrogram input, not the time-domain features or learned encoders above, in one participant, no seeds reported. On EMG2QWERTY wrist typing, test CER falls from 15.38% to 14.03% without an LM and 9.55% to 7.95% with one (Table 2), but the run also trains 250 epochs against 150 and adds weight decay (Sec. 5.1), confounding the 8.8% and 16.8% relative gains; it also omits the baseline's SpecAugment, which the authors note works against them. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Silent articulation only | Prompted articulation (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Phoneme labels, CTC; no vocalized pairing | Labels with HMM (46) or CTC (44) (pattern match 195) | 12.2% WER, paired [[3]](#ref-3); 8.9%, unpaired [[2]](#ref-2) | standard |
-| M03 Training and adaptation | Per-subject; fixed eigenbasis | Per-subject training (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Silent articulation, offline | Silent articulation (slot-filled 5,595) | – | standard |
-| M05 Sensors | 31 face and neck sites, 5 kHz | Multi-site surface EMG (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | SPD covariance, GRU, CTC | Time-domain features, FF or recurrent (18) (pattern match 83) | 11.89% WER [later] [[4]](#ref-4) | standard |
-| M07 Lexicon and LM | Lexicon, 4-gram LM, beam 50 | n-gram LM with lexicon (slot-filled 119) | – | standard |
-| M08 Output | Phonemes, then words | Text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | One participant, about 8 h | Prompted text labels (slot-filled 234) | – | standard |
-| M12 Evaluation | 1,970 held-out sentences; no seeds reported | Held-out test WER (slot-filled 6,960) | – | not reported |
-| M13 Device and cost | Gel electrodes, lab amplifier | Laboratory device (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Silent articulation only | Prompted articulation (3,882) | – | standard |
+| M02 Training-only supervision | Phoneme labels, CTC; no vocalized pairing | Labels with HMM (46) or CTC (44) (of 195) | 12.2% WER, paired [[3]](#ref-3); 8.9%, unpaired [[2]](#ref-2) | standard |
+| M03 Training and adaptation | Per-subject; fixed eigenbasis | Per-subject training (1,526) | – | standard |
+| M04 Use-time action | Silent articulation, offline | Silent articulation (5,595) | – | standard |
+| M05 Sensors | 31 face and neck sites, 5 kHz | Multi-site surface EMG (7,329) | – | standard |
+| M06 Processing and decoding | SPD covariance, GRU, CTC | Time-domain features, FF or recurrent (18) (of 83) | 11.89% WER [later] [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | Lexicon, 4-gram LM, beam 50 | n-gram LM with lexicon (119) | – | standard |
+| M08 Output | Phonemes, then words | Text (3,268) | – | standard |
+| M09 Confirmation | None | Mostly absent (82) | – | not applicable |
+| M10 Correction | None | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | One participant, about 8 h | Prompted text labels (234) | – | standard |
+| M12 Evaluation | 1,970 held-out sentences; no seeds reported | Held-out test WER (6,960) | – | not reported |
+| M13 Device and cost | Gel electrodes, lab amplifier | Laboratory device (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "No existing benchmark" permits comparison (Sec. 2.1): the Gaddy corpus [[6]](#ref-6) pairs each silent utterance with its text label (Table 1 of [[3]](#ref-3)), so a transcript-only model could be scored on its test split (inference).
+- "No existing benchmark" permits comparison (Sec. 2.1): the Gaddy corpus [[6]](#ref-6) pairs each silent utterance with its text label (Table 1 of [[3]](#ref-3)), so a transcript-only model could be scored on its test split<!--calc-->.
 - The representation claim (Sec. 5) rests on a baseline at 89.25% PER against 97.5% chance (Table 1, Appendix B).
 - The text fits the Fréchet mean on training data (Sec. 3.1); the released notebook uses the first 9,000 sentences, training plus validation (largeVocabTrainWithIcefall.ipynb:241-253, 307-323). Test data stay out, but text and code differ.
 - The NATO appendix (Appendix C.2) reuses the task and 416/104/1,968 split of [[5]](#ref-5).
@@ -131,8 +131,8 @@ Data behind this review. Full texts of the papers are not included.
 - [A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations](../a-silent-speech-decoding-system-from-eeg-and-emg-with-heterogenous-electrode-configurations/) (2025). Pooled EEG/EMG pretraining lifts 64-word accuracy, but each test subject's training sessions, the patient's included, are in pretraining; the coordinate kernel is neither new nor best.
 - [Articulatory Feature Prediction from Surface EMG during Speech Production](../articulatory-feature-prediction-from-surface-emg-during-speech-production/) (2025). Articulatory route works on vocalized EMG but trails the mel baseline on WER; it exists for ECoG since 2019, and the electrode subset is never tested against equal-size alternatives.
 - [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/) (2025). Cross-attention EEG-EMG fusion is new among EEG-EMG decoders but rests on a five-fold ablation with no seed count; no EEG-only result, and the subject adversary adds 0.41 points.
-- [Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling](../confidence-based-self-training-for-emg-to-speech-leveraging-synthetic-emg-for-robust-modeling/) (2025). Synthetic EMG with confidence filtering (M03, standard) gives a small real-EMG gain, 23.30% to 21.87% WER on one speaker; large gains appear only on synthetic test EMG.
-- [emg2speech: Synthesizing speech from electromyography using self-supervised speech models](../emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models/) (2025). Ports a 2023 ECoG recipe (text-to-speech HuBERT units, CTC) to EMG; phoneme guidance (M02) and covariance input (M06) are standard. Table 6 mixes listener and decoder scoring, so it ranks no route.
+- [Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling](../confidence-based-self-training-for-emg-to-speech-leveraging-synthetic-emg-for-robust-modeling/) (2025). Synthetic EMG with confidence filtering (training, standard) gives a small real-EMG gain, 23.30% to 21.87% WER on one speaker; large gains appear only on synthetic test EMG.
+- [emg2speech: Synthesizing speech from electromyography using self-supervised speech models](../emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models/) (2025). Ports a 2023 ECoG recipe (text-to-speech HuBERT units, CTC) to EMG; phoneme guidance and covariance input are standard. Table 6 mixes listener and decoder scoring, so it ranks no route.
 
 ---
 

@@ -10,15 +10,15 @@ KDE-SSI [[1]](#ref-1) changes three components: ensemble soft targets (M02), a s
 
 ### M02 Training-only supervision: ensemble teacher
 
-**Usual approach:** of 131 studies mentioning distillation, the teacher is most often audio or ASR (46); compression appears in 20 and an ensemble teacher in 2, the target and one audio-visual study (full-text pattern match, Appendix).
+**Usual approach:** of 131 studies mentioning distillation, the teacher is most often audio or ASR (46); compression appears in 20 and an ensemble teacher in 2, the target and one audio-visual study (full-text , Appendix).
 
 **State of the art:** Ma et al. [[2]](#ref-2) (prior; arXiv 2020, ICASSP 2021) lifted a lip reader from 85.3% (teacher) to 87.9% with a same-architecture student on LRW, 500 words (Table 1), and list efficient students without and with distillation, e.g. 84.4% and 85.3% at 9.3 M parameters (Table 3).
 
-KDE-SSI does not state its student's architecture (Fig. 4). If it is a ResNet1D, the 81.2% row is the no-teacher control and the 4.7-point gain (inference) is a distillation effect on one split; otherwise architecture and soft targets are confounded. An unrepeated ensemble teacher does not make it ahead. Verdict: standard.
+KDE-SSI does not state its student's architecture (Fig. 4). If it is a ResNet1D, the 81.2% row is the no-teacher control and the 4.7-point gain<!--calc--> is a distillation effect on one split; otherwise architecture and soft targets are confounded. An unrepeated ensemble teacher does not make it ahead. Verdict: standard.
 
 ### M06 Decoder: ensemble, then one student
 
-**Usual approach:** among 360 closed-vocabulary word-classification studies (pattern match, unique studies, Appendix), CNNs (35) and HMMs (25) are the most frequent named decoder families (slot-filled); e.g. 82.9% on 32 sEMG words with word HMMs [[4]](#ref-4).
+**Usual approach:** among 360 closed-vocabulary word-classification studies (unique studies, Appendix), CNNs (35) and HMMs (25) are the most frequent named decoder families; e.g. 82.9% on 32 sEMG words with word HMMs [[4]](#ref-4).
 
 **State of the art:** the highest surface-EMG word figure read is 96% on ten words, random split [[5]](#ref-5) ([later], 2025); on the same 26 words a strain sensor reaches 85.8% across subjects [[3]](#ref-3) ([later]).
 
@@ -26,15 +26,15 @@ The N sweep is not monotonic: N = 4 gives the best teacher (88.0%) and worst stu
 
 ### M13 Operating constraints: time and size
 
-**Usual approach:** 24 of 30 wearable studies mentioning embedded processing decode off the body with no latency, energy or power figure (pattern match, Appendix). KDE-SSI reports both, on a Tesla P100 (§IV.E).
+**Usual approach:** 24 of 30 wearable studies mentioning embedded processing decode off the body with no latency, energy or power figure (Appendix). KDE-SSI reports both, on a Tesla P100 (§IV.E).
 
 **State of the art:** SilentWear [[6]](#ref-6) ([later], 2026) runs a 15k-parameter CNN on a microcontroller at 2.47 ms and 63.9 µJ per inference, 20.5 mW in total; CVOS [[3]](#ref-3) ([later]) shrinks its 26-word model from 12.4 MB to 3.6 MB at a cost of 85.8% to 82%.
 
-147.9 MB over six estimators is about 24.7 MB each (inference), near the student's 21.1 MB, which explains the size ratio; but one sixth of 2.50 ms is about 0.42 ms (inference), 3.5 times the student's 0.12 ms: the timing setup is unreported. sEMG recognition ran on Android in 2013 [[7]](#ref-7). Verdict: standard.
+147.9 MB over six estimators is about 24.7 MB each<!--calc-->, near the student's 21.1 MB, which explains the size ratio; but one sixth of 2.50 ms is about 0.42 ms<!--calc-->, 3.5 times the student's 0.12 ms: the timing setup is unreported. sEMG recognition ran on Android in 2013 [[7]](#ref-7). Verdict: standard.
 
 ### M05 Sensors: three facial channels
 
-**Usual approach:** no channel count dominates among 17 facial-EMG layout studies (8 and 4, 2 each, slot-filled, Appendix); KDE-SSI uses three channels on LAO, DAO and ZM (§II.A) without a placement comparison.
+**Usual approach:** no channel count dominates among 17 facial-EMG layout studies (8 and 4, 2 each, Appendix); KDE-SSI uses three channels on LAO, DAO and ZM (§II.A) without a placement comparison.
 
 **State of the art:** Zhu et al. [[8]](#ref-8) (prior, 2021) needed ten electrodes selected from 120 for 86% on ten English digits; four textile electrodes gave 96% on ten words under a random split [[5]](#ref-5) ([later], 2025).
 
@@ -42,29 +42,29 @@ The authors concede three muscles miss some words (§V.B), and seven classes sta
 
 ### M12 Evaluation: test split
 
-**Usual approach:** of 143 wearable-sensor word studies, 65 name a speaker-disjoint split, 58 random or k-fold (pattern match, mentions included, Appendix); sample splits are common, e.g. 80/20 per category [[9]](#ref-9).
+**Usual approach:** of 143 wearable-sensor word studies, 65 name a speaker-disjoint split, 58 random or k-fold (mentions included, Appendix); sample splits are common, e.g. 80/20 per category [[9]](#ref-9).
 
 **State of the art:** CVOS [[3]](#ref-3) ([later], 2026): 85.8% on the 26 NATO words, subject-independent 5-fold.
 
-KDE-SSI splits 3,900 samples from five male speakers 4:1:1 (§IV.E) without the grouping unit; with ten repetitions per trial (§II.C), a sample split puts near-duplicates on both sides (inference). Verdict: not reported.
+KDE-SSI splits 3,900 samples from five male speakers 4:1:1 (§IV.E) without the grouping unit; with ten repetitions per trial (§II.C), a sample split puts near-duplicates on both sides<!--calc-->. Verdict: not reported.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Prompted silent mouthing of 26 NATO words | Recorded or prompted production (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Soft targets from a 6-ResNet1D ensemble, KL + CE | Audio or ASR teacher (pattern match 46) | [[2]](#ref-2) (2020): LRW 87.9% (teacher 85.3%) | standard |
-| M03 Training and adaptation | Offline pooled training, no calibration | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Paced mouthing, 2 s per word | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | 3 BITalino sEMG channels (LAO, DAO, ZM) | No dominant count (8 or 4) (slot-filled 2) | [[5]](#ref-5) (2025): 96%, 10 words, 4 electrodes | standard |
-| M06 Processing and decoding | Soft-voting ResNet1D ensemble, then one student | CNN or HMM classifier (slot-filled 35) | [[5]](#ref-5) (2025): 96%, 10 words, random split | standard |
-| M07 Lexicon and LM | None | No lexicon for isolated words (slot-filled 119) | – | standard |
-| M08 Output | One of 26 class labels | Class label or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None (fuzzy matching proposed) | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompt identity as label, new dataset | Prompt labels (slot-filled 234) | – | standard |
-| M12 Evaluation | 4:1:1 split of pooled samples, unit unstated | Speaker-disjoint split (pattern match 65) | [[3]](#ref-3) (2026): 85.8%, subject-independent | not reported |
-| M13 Device and cost | GPU time 0.12 ms, 21.1 MB | Off-body, no latency or power (pattern match 24) | [[6]](#ref-6) (2026): 2.47 ms, 20.5 mW on MCU | standard |
+| M01 Training-time action | Prompted silent mouthing of 26 NATO words | Recorded or prompted production (3,882) | – | standard |
+| M02 Training-only supervision | Soft targets from a 6-ResNet1D ensemble, KL + CE | Audio or ASR teacher (46) | [[2]](#ref-2) (2020): LRW 87.9% (teacher 85.3%) | standard |
+| M03 Training and adaptation | Offline pooled training, no calibration | Training records (1,526) | – | standard |
+| M04 Use-time action | Paced mouthing, 2 s per word | Silent or overt (5,595) | – | standard |
+| M05 Sensors | 3 BITalino sEMG channels (LAO, DAO, ZM) | No dominant count (8 or 4) (2) | [[5]](#ref-5) (2025): 96%, 10 words, 4 electrodes | standard |
+| M06 Processing and decoding | Soft-voting ResNet1D ensemble, then one student | CNN or HMM classifier (35) | [[5]](#ref-5) (2025): 96%, 10 words, random split | standard |
+| M07 Lexicon and LM | None | No lexicon for isolated words (119) | – | standard |
+| M08 Output | One of 26 class labels | Class label or text (3,268) | – | standard |
+| M09 Confirmation | None | Mostly absent (82) | – | not applicable |
+| M10 Correction | None (fuzzy matching proposed) | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | Prompt identity as label, new dataset | Prompt labels (234) | – | standard |
+| M12 Evaluation | 4:1:1 split of pooled samples, unit unstated | Speaker-disjoint split (65) | [[3]](#ref-3) (2026): 85.8%, subject-independent | not reported |
+| M13 Device and cost | GPU time 0.12 ms, 21.1 MB | Off-body, no latency or power (24) | [[6]](#ref-6) (2026): 2.47 ms, 20.5 mW on MCU | standard |
 
 ## Where the claims outrun the evidence
 

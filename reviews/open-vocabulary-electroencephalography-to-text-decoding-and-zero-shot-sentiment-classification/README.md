@@ -61,7 +61,7 @@ The claim "this is the first work using open vocabulary setting on brain-to-text
 
 **State of the art:** ZuCo evaluation now runs free-running with a noise test and several seeds: SemKey (2026) [later] falls from 2.71% to 0.04% content recall under noise, while the baseline built on the target's design stays at 2.04% on both [[7]](#ref-7).
 
-The authors note "There is an unintentional bug in the original evaluation code" (p. 1), and Jo et al. mark the original evaluation as teacher-forced (Tables 1-2) [[2]](#ref-2); the sentiment pipeline's only path feeds the reference ids (model_sentiment.py:132-133). Behind on the best comparable work: three earlier text decoders, all read [[3]](#ref-3), [[6]](#ref-6), [[9]](#ref-9), decoded from their own predictions, and Makin et al. added a noise control. The split is by unique sentence within each task (Sec. 4.1), as in 2 of 23 priors (Appendix), but ZuCo repeats sentences across tasks and datasets [[7]](#ref-7), so the pooled training set is not shown to exclude test sentences (inference).
+The authors note "There is an unintentional bug in the original evaluation code" (p. 1), and Jo et al. mark the original evaluation as teacher-forced (Tables 1-2) [[2]](#ref-2); the sentiment pipeline's only path feeds the reference ids (model_sentiment.py:132-133). Behind on the best comparable work: three earlier text decoders, all read [[3]](#ref-3), [[6]](#ref-6), [[9]](#ref-9), decoded from their own predictions, and Makin et al. added a noise control. The split is by unique sentence within each task (Sec. 4.1), as in 2 of 23 priors (Appendix), but ZuCo repeats sentences across tasks and datasets [[7]](#ref-7), so the pooled training set is not shown to exclude test sentences<!--calc-->.
 
 ## The 13 components
 
@@ -83,9 +83,9 @@ The authors note "There is an unintentional bug in the original evaluation code"
 
 ## Where the claims outrun the evidence
 
-- Headline: the rerun falls from 41.2 to 11.6 BLEU-1 without teacher forcing, a 72% relative drop (inference) [[2]](#ref-2).
+- Headline: the rerun falls from 41.2 to 11.6 BLEU-1 without teacher forcing, a 72% relative drop<!--calc--> [[2]](#ref-2).
 - "The model can handle data from various subjects and materials" (Sec. 4.2): test subjects are also in training (Sec. 4.1).
-- Sentiment: "more robust to noisy data" (Sec. 4.3), yet 54.4% of predictions are neutral against 30.0% true (Table 7); with a decoder trained without pretrained weights the pipeline labels every sentence neutral (precision 10.0, recall 33.3, accuracy 30.0; Tables 6-7; inference).
+- Sentiment: "more robust to noisy data" (Sec. 4.3), yet 54.4% of predictions are neutral against 30.0% true (Table 7); with a decoder trained without pretrained weights the pipeline labels every sentence neutral (precision 10.0, recall 33.3, accuracy 30.0; Tables 6-7)<!--calc-->.
 - Word boundaries come from eye-tracking fixations (Appendix B), a use-time eye-tracker requirement the paper does not discuss.
 
 ## What the field needs next
@@ -149,12 +149,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention (M06) standard: no attention-free baseline. Channel subset (M05) standard: 4 of 33 priors. Evaluation (M12) behind: 11.11% chance for 13 classes, no spread.
-- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling (M04), closed-lexicon beam search (M07) and a hand-squeeze stop (M09) are standard; one participant, and >9,000 words only offline.
-- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding (M06); CFC effect unshown: 12 of 144 uncorrected tests.
-- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). M06 standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors, pattern match). M12 standard; four-class trial counts exceed the inner-speech trials (inference).
-- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection (M05), a frozen log-mel stage (M02) and the group's compact network (M06) are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
-- [Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework](../synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework/) (2022). Attention encoder-decoder for sEEG (M06) is standard: the design preceded it in EEG and video and the baseline is handicapped; evaluation (M12) is behind, with no null for r or MSE.
+- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention standard: no attention-free baseline. Channel subset standard: 4 of 33 priors. Evaluation behind: 11.11% chance for 13 classes, no spread.
+- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling, closed-lexicon beam search and a hand-squeeze stop are standard; one participant, and >9,000 words only offline.
+- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding; CFC effect unshown: 12 of 144 uncorrected tests.
+- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). Decoding standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors). Evaluation standard; four-class trial counts exceed the inner-speech trials.
+- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection, a frozen log-mel stage and the group's compact network are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
+- [Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework](../synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework/) (2022). Attention encoder-decoder for sEEG is standard: the design preceded it in EEG and video and the baseline is handicapped; evaluation is behind, with no null for r or MSE.
 
 ---
 

@@ -35,17 +35,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-GILA [[1]](#ref-1) replaces concatenation with two-way cross-attention plus a bottleneck that refines both streams (M06) and adds training-only audio-visual contrastive losses within and across layers (M02); both are standard because their gains rest on LRS3 ablations with no spread. Cross-modal attention predates it in AVSR (4 of 124 prior decoders, one-way, stacked in [[2]](#ref-2); Appendix), and temporally local audio-visual contrastive learning in lip reading [[3]](#ref-3) and AVSR pre-training [[4]](#ref-4); the attention bottleneck has no AVSR precedent (0 of 124, Appendix). The strongest confound is the Transformer baseline (3.75% clean, 17.22% N-WER, Table 1), weaker than the backbone authors' from-scratch model on the same noise protocol (3.5%, 14.8%) [[5]](#ref-5), which Table 1 omits; against that row the two components cut N-WER by 9.8%, not 22.5% (inference). The Conformer baseline (2.64%, 11.89%, Table 1) beats that row, and no published from-scratch Conformer exists to check its gains. The supervised SOTA claim rests on one copied comparator per corpus, with no spread.
+GILA [[1]](#ref-1) replaces concatenation with two-way cross-attention plus a bottleneck that refines both streams (M06) and adds training-only audio-visual contrastive losses within and across layers (M02); both are standard because their gains rest on LRS3 ablations with no spread. Cross-modal attention predates it in AVSR (4 of 124 prior decoders, one-way, stacked in [[2]](#ref-2); Appendix), and temporally local audio-visual contrastive learning in lip reading [[3]](#ref-3) and AVSR pre-training [[4]](#ref-4); the attention bottleneck has no AVSR precedent (0 of 124, Appendix). The strongest confound is the Transformer baseline (3.75% clean, 17.22% N-WER, Table 1), weaker than the backbone authors' from-scratch model on the same noise protocol (3.5%, 14.8%) [[5]](#ref-5), which Table 1 omits; against that row the two components cut N-WER by 9.8%, not 22.5%<!--calc-->. The Conformer baseline (2.64%, 11.89%, Table 1) beats that row, and no published from-scratch Conformer exists to check its gains. The supervised SOTA claim rests on one copied comparator per corpus, with no spread.
 
 ## Against the field, component by component
 
 ### M06 Processing: cross-attention with a bottleneck
 
-**Usual approach:** Of 124 prior AVSR decoders, 85 name concatenation, as the authors say (Sec. 1); 4 use cross-modal attention, all one-way, e.g. audio querying video [[2]](#ref-2); none uses attention-bottleneck fusion (keyword matches, Appendix). Audio-visual cross-attention in other tasks is cited in Sec. 1 (Lee et al. 2020; Appendix).
+**Usual approach:** Of 124 prior AVSR decoders, 85 name concatenation, as the authors say (Sec. 1); 4 use cross-modal attention, all one-way, e.g. audio querying video [[2]](#ref-2); none uses attention-bottleneck fusion (Appendix). Audio-visual cross-attention in other tasks is cited in Sec. 1 (Lee et al. 2020; Appendix).
 
-**State of the art:** In 2024, cross-modal attention on AV-HuBERT pre-trained on noise-augmented LRS3 + VoxCeleb2 reaches 4.9% N-WER on the same noise types and SNRs [[6]](#ref-6) [later], against GILA's 7.03%. Over the same pre-trained backbone (5.8%) Kim's design gains 16% (inference); the rest is pre-training. No later decoder reports this protocol without pre-training (Appendix).
+**State of the art:** In 2024, cross-modal attention on AV-HuBERT pre-trained on noise-augmented LRS3 + VoxCeleb2 reaches 4.9% N-WER on the same noise types and SNRs [[6]](#ref-6) [later], against GILA's 7.03%. Over the same pre-trained backbone (5.8%) Kim's design gains 16%<!--calc-->; the rest is pre-training. No later decoder reports this protocol without pre-training (Appendix).
 
-Table 3 (LRS3 only): the bottleneck adds 0.21 and 0.14 points clean over cross-attention (6.0% and 5.7%) and 15.90% to 15.06% N-WER on the Transformer (5.3%) (inference), no spread. Standard: the design departs from the usual approach, but the bottleneck, its new part, is shown on one corpus without spread.
+Table 3 (LRS3 only): the bottleneck adds 0.21 and 0.14 points clean over cross-attention (6.0% and 5.7%) and 15.90% to 15.06% N-WER on the Transformer (5.3%)<!--calc-->, no spread. Standard: the design departs from the usual approach, but the bottleneck, its new part, is shown on one corpus without spread.
 
 ### M02 Training-only supervision: within- and cross-layer contrastive alignment
 
@@ -53,7 +53,7 @@ Table 3 (LRS3 only): the bottleneck adds 0.21 and 0.14 points clean over cross-a
 
 **State of the art:** In 2024, training-only video temporal-dynamics targets, no contrastive term, give 4.9% N-WER with pre-training [[6]](#ref-6) [later]; [concurrent] are the same group's contrastive mutual-information term [[7]](#ref-7) and audio-visual synchronisation regularisation [[8]](#ref-8).
 
-Adding the cross-layer term to within-layer alignment (Table 4) takes 3.03% to 2.88% clean and 13.92% to 13.35% N-WER (Transformer), 2.13% to 2.04% and 9.53% to 8.97% (Conformer): 4% to 6% relative (inference), LRS3 only, no spread. Standard: precedents from other speech-video tasks count, and the new cross-layer part is shown on one corpus.
+Adding the cross-layer term to within-layer alignment (Table 4) takes 3.03% to 2.88% clean and 13.92% to 13.35% N-WER (Transformer), 2.13% to 2.04% and 9.53% to 8.97% (Conformer): 4% to 6% relative<!--calc-->, LRS3 only, no spread. Standard: precedents from other speech-video tasks count, and the new cross-layer part is shown on one corpus.
 
 ### M12 Evaluation: baseline and noise protocol
 
@@ -61,24 +61,24 @@ Adding the cross-layer term to within-layer alignment (Table 4) takes 3.03% to 2
 
 **State of the art:** In 2026, mean and SD over three seeds [[9]](#ref-9) [later]; on GILA's protocol the best value, 4.9% N-WER [[6]](#ref-6) [later], has no spread.
 
-The noise categories, partitions and SNRs are those of Shi et al. (App. A.4) [[5]](#ref-5). Table 1's 5.8% cell is their noise-pre-trained row; their from-scratch row at 433 h (3.5%, 14.8%) is absent. The Transformer baseline is 0.25 and 2.42 points worse (7% and 16% relative) (inference); against the published row, the Transformer without DA (2.88%, 13.35%) gains 17.7% clean and 9.8% noisy, not 23.2% and 22.5% (inference). Standard.
+The noise categories, partitions and SNRs are those of Shi et al. (App. A.4) [[5]](#ref-5). Table 1's 5.8% cell is their noise-pre-trained row; their from-scratch row at 433 h (3.5%, 14.8%) is absent. The Transformer baseline is 0.25 and 2.42 points worse (7% and 16% relative)<!--calc-->; against the published row, the Transformer without DA (2.88%, 13.35%) gains 17.7% clean and 9.8% noisy, not 23.2% and 22.5%<!--calc-->. Standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Voiced LRS3 and LRS2 speech | Voiced speech | – | standard |
-| M02 Training-only supervision | Within- and cross-layer audio-visual contrastive losses | No audio-visual contrastive loss (0 uses among keyword matches, 124 prior) | [[6]](#ref-6) 4.9% N-WER with pre-training (2024) | standard |
+| M02 Training-only supervision | Within- and cross-layer audio-visual contrastive losses | No audio-visual contrastive loss (0 uses among , 124 prior) | [[6]](#ref-6) 4.9% N-WER with pre-training (2024) | standard |
 | M03 Training and adaptation | From scratch, AV-HuBERT fine-tuning recipe, MUSAN noise; dual clean and noisy loss (DA) | Supervised training on transcribed audio-visual speech | – | standard |
 | M04 Use-time action | Voiced speech, face visible | Voiced speech | – | standard |
 | M05 Sensors | Microphone and face video | Camera plus microphone | – | standard |
-| M06 Processing and decoding | Two-way cross-attention with a bottleneck refinement, three layers | Concatenation named, among 124 prior (pattern match 85) | [[6]](#ref-6) 4.9% N-WER with pre-training (2024) | standard |
+| M06 Processing and decoding | Two-way cross-attention with a bottleneck refinement, three layers | Concatenation named, among 124 prior (85) | [[6]](#ref-6) 4.9% N-WER with pre-training (2024) | standard |
 | M07 Lexicon and LM | No language model, beam 50 | Varies | – | standard |
 | M08 Output | 1,000 unigram subwords | Text | – | standard |
 | M09 Confirmation | None (offline) | None offline | – | not applicable |
 | M10 Correction | None (offline) | None offline | – | not applicable |
 | M11 Reference construction | LRS3 and LRS2 transcripts | Corpus transcripts | – | standard |
-| M12 Evaluation | Four noise types, five SNRs, copied baselines, no spread | Stated-SNR noise named, among 124 prior (pattern match 72) | [[9]](#ref-9): mean ± SD over three seeds | standard |
+| M12 Evaluation | Four noise types, five SNRs, copied baselines, no spread | Stated-SNR noise named, among 124 prior (72) | [[9]](#ref-9): mean ± SD over three seeds | standard |
 | M13 Device and cost | Offline; 465M and 529M parameters | Offline benchmark | – | standard |
 
 ## Where the claims outrun the evidence
@@ -146,10 +146,10 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC (M02) and Efficient Conformer back-ends (M06): standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
-- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech (M06) and modality dropout (M03) are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
-- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
-- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder (M03): standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
+- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC and Efficient Conformer back-ends: standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
+- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech and modality dropout are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
+- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
+- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder: standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 - [Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning](../improving-the-gap-in-visual-speech-recognition-between-normal-and-silent-speech-based-on-metric-learning/) (2023). Joint normal-silent training does most of the gap closing; the viseme KL terms add 0.93 WER points with no run count reported, so the metric-learning gain is not established.
 

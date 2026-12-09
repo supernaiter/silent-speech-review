@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoder (M06) and evaluation (M12). M06 is standard: the cross-covariance input and the CNN, LSTM and autoencoder hierarchy are in the same group's AAAI-19 abstract [[2]](#ref-2), and the new parts (2-D convolution, boosted trees, channel rejection) are never isolated (Table 2). M12 is behind the best comparable work [[3]](#ref-3): the leave-one-subject-out results (Table 3) carry no chance reference and Fig. 4's kappa uses 50% on the pooled split, while a constant majority answer scores about 64% on three tasks and 82% on two (inference). Against that floor the 77.9% mean is about 7 points above a constant guess (inference), the claimed 22.5% gain rests on a comparator C/V value below chance (Table 3), and settings were chosen on a pooled split drawn from all 14 subjects (§3.2). Under leave-one-subject-out with spoken-phase EEG added in training, Sharon and Murthy [later] reach a mean of 80.88% (inference) [[4]](#ref-4).
+The paper [[1]](#ref-1) changes the decoder (M06) and evaluation (M12). M06 is standard: the cross-covariance input and the CNN, LSTM and autoencoder hierarchy are in the same group's AAAI-19 abstract [[2]](#ref-2), and the new parts (2-D convolution, boosted trees, channel rejection) are never isolated (Table 2). M12 is behind the best comparable work [[3]](#ref-3): the leave-one-subject-out results (Table 3) carry no chance reference and Fig. 4's kappa uses 50% on the pooled split, while a constant majority answer scores about 64% on three tasks and 82% on two<!--calc-->. Against that floor the 77.9% mean is about 7 points above a constant guess<!--calc-->, the claimed 22.5% gain rests on a comparator C/V value below chance (Table 3), and settings were chosen on a pooled split drawn from all 14 subjects (§3.2). Under leave-one-subject-out with spoken-phase EEG added in training, Sharon and Murthy [later] reach a mean of 80.88%<!--calc--> [[4]](#ref-4).
 
 ## Against the field, component by component
 
@@ -43,7 +43,7 @@ The paper [[1]](#ref-1) changes the decoder (M06) and evaluation (M12). M06 is s
 
 **Usual approach:** Hand-crafted features and a shallow classifier: 19 of 27 prior scalp-EEG imagined-speech decoders (10 from source text, 17 as the target's §1 and published lists give them; Appendix), as the authors note (§1). Three use a deep network, including Zhao and Rudzicz [[5]](#ref-5) and the group's AAAI-19 abstract; three feed a covariance or cross-correlation matrix to the classifier, among them Nguyen et al. [[6]](#ref-6) (Appendix).
 
-**State of the art:** Sharon and Murthy (2020) [later], same five tasks, 14 subjects, leave-one-subject-out, spoken-phase EEG used only in training: 75.64, 76.5, 89.39, 82.58 and 80.30% for bilabial, nasal, C/V, /uw/ and /iy/ (Table 1) [[4]](#ref-4), with no chance or majority reference; their mean, 80.88%, is 3.0 points above the paper's 77.90% (inference).
+**State of the art:** Sharon and Murthy (2020) [later], same five tasks, 14 subjects, leave-one-subject-out, spoken-phase EEG used only in training: 75.64, 76.5, 89.39, 82.58 and 80.30% for bilabial, nasal, C/V, /uw/ and /iy/ (Table 1) [[4]](#ref-4), with no chance or majority reference; their mean, 80.88%, is 3.0 points above the paper's 77.90%<!--calc-->.
 
 §2.2 calls the input "essentially different" from the earlier "per-channel 1-D covariance". The AAAI-19 abstract, [concurrent] by date but cited by the target as its prior work, defines the same lagged cross-covariance between any two electrodes, labels the input 64x64 (Fig. 1) and uses the same "three supervised and single unsupervised learning step" [[2]](#ref-2). What changes is 2-D for 1-D convolution, boosted trees (§3.2) for a softmax head, and channel rejection by cross- against auto-covariance with no threshold (§2.2). Table 2 names no classifier per row, so the 14.45-point gain over CNN+LSTM credited to the autoencoder (§3.3) is not separated from the trees. The authors concede the CNN is "heavily biased" toward the larger class (§3.3). Verdict: standard.
 
@@ -53,7 +53,7 @@ The paper [[1]](#ref-1) changes the decoder (M06) and evaluation (M12). M06 is s
 
 **State of the art:** Carvalho et al. (2024) [later] score the KARA ONE binary problems by AUC because "most of which are unbalanced", select on the other participants and find subject-independent decoding not significantly above chance (Bonferroni alpha 0.0125) [[7]](#ref-7).
 
-Fig. 4 is kappa against 50%: (87.96 − 50)/50 is the C/V "above-chance accuracy" 75.92 (§3.3, inference). Taking categories from each prompt's phonemes (4, 4, 2, 2 and 4 positive prompts of 11) and near-equal trials, majority rates are about 63.6% (bilabial, nasal, /iy/) and 81.8% (C/V, /uw/), so held-out C/V (85.23%) and /uw/ (81.99%) sit 3.4 and 0.2 points above a constant guess (inference). The Zhao and Rudzicz comparator has 18.08% on C/V (Table 3), below chance; without C/V the mean gain over it falls from 22.51 to 11.35 points (inference). The rule is met by four earlier read decoders that reference chance on their headline accuracy, which Table 3 lacks: Deng et al. [[8]](#ref-8), Yoshimura et al. [[9]](#ref-9), Nguyen et al. and Rezazadeh Sereshkeh et al.; the best comparable, Rezazadeh Sereshkeh et al., sets a binomial 95% chance bound of 57.8% for binary covert-speech problems. Yardstick: best comparable work. Verdict: behind.
+Fig. 4 is kappa against 50%: (87.96 − 50)/50 is the C/V "above-chance accuracy" 75.92 (§3.3)<!--calc-->. Taking categories from each prompt's phonemes (4, 4, 2, 2 and 4 positive prompts of 11) and near-equal trials, majority rates are about 63.6% (bilabial, nasal, /iy/) and 81.8% (C/V, /uw/), so held-out C/V (85.23%) and /uw/ (81.99%) sit 3.4 and 0.2 points above a constant guess<!--calc-->. The Zhao and Rudzicz comparator has 18.08% on C/V (Table 3), below chance; without C/V the mean gain over it falls from 22.51 to 11.35 points<!--calc-->. The rule is met by four earlier read decoders that reference chance on their headline accuracy, which Table 3 lacks: Deng et al. [[8]](#ref-8), Yoshimura et al. [[9]](#ref-9), Nguyen et al. and Rezazadeh Sereshkeh et al.; the best comparable, Rezazadeh Sereshkeh et al., sets a binomial 95% chance bound of 57.8% for binary covert-speech problems. Yardstick: best comparable work. Verdict: behind.
 
 ## The 13 components
 
@@ -64,7 +64,7 @@ Fig. 4 is kappa against 50%: (87.96 − 50)/50 is the C/V "above-chance accuracy
 | M03 Training and adaptation | Pooled training; settings from a pooled split | Supervised training | – | standard |
 | M04 Use-time action | Cued imagined speech, offline | Cued imagined speech | – | standard |
 | M05 Sensors | KARA ONE scalp EEG; covariance-based channel rejection | Scalp EEG | – | standard |
-| M06 Processing and decoding | Cross-covariance → 2-D CNN and LSTM → autoencoder → boosted trees | Features + shallow classifier, 19 of 27 prior (source text and published lists) | 5 binary tasks, LOSO, 14 subjects, spoken-phase EEG in training: mean 80.88% (inference) [[4]](#ref-4) [later] | standard |
+| M06 Processing and decoding | Cross-covariance → 2-D CNN and LSTM → autoencoder → boosted trees | Features + shallow classifier, 19 of 27 prior (source text and published lists) | 5 binary tasks, LOSO, 14 subjects, spoken-phase EEG in training: mean 80.88%<!--calc--> [[4]](#ref-4) [later] | standard |
 | M07 Lexicon and LM | None | No lexicon | – | standard |
 | M08 Output | Binary labels | Class label | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
@@ -75,10 +75,10 @@ Fig. 4 is kappa against 50%: (87.96 − 50)/50 is the C/V "above-chance accuracy
 
 ## Where the claims outrun the evidence
 
-- Table 1 settings come from a grid search on the PHASE-ONE development set, which "randomly shuffled" signals from all 14 individuals (§3.2); PHASE-TWO reuses them, so each test subject took part in selection (inference).
+- Table 1 settings come from a grid search on the PHASE-ONE development set, which "randomly shuffled" signals from all 14 individuals (§3.2); PHASE-TWO reuses them, so each test subject took part in selection<!--calc-->.
 - §4 calls earlier work mostly subject-dependent, yet §3.2 matches "the previous methods reported on the same dataset"; Table 3 gives no comparator protocol, and its 79.16 and 18.08 for Zhao and Rudzicz (/uw/, C/V) differ from the 80 to 91% of Carvalho et al. [[7]](#ref-7).
 - "More reliability" (§3.3) is the spread across tasks (5.41% against 22.59% and 17.52%), not subjects; "significant" (Abstract) has no test.
-- 14 participants, 11 presentations, 11 prompts (§3.1) give 1694 signals, not 1913 (§3.2) (inference).
+- 14 participants, 11 presentations, 11 prompts (§3.1) give 1694 signals, not 1913 (§3.2)<!--calc-->.
 
 ## What the field needs next
 
@@ -136,12 +136,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text (M11) is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers (M12).
-- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes (M04) and patch sweep (M05) are standard; the ca. 1 cm² area picks and scores positions on the same trials (M12 behind).
-- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote (M06) is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation (M12) is behind: no chance, spread or separate selection data.
-- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection (M06) and own-voice concatenation (M08) are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test (M12) on 30 best words; naturalness unmeasured.
-- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). M06 standard: deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input. M12 behind: one validation split vs copied 10-fold baselines, no spread or chance.
-- [Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis](../neural-ensemble-dynamics-in-dorsal-motor-cortex-during-speech-in-people-with-paralysis/) (2019). Dorsal hand-knob arrays (M05) are ahead: no prior speech decoder read them, two participants; the SVM (M06) and trial-level split (M12) are standard; overt-speech confounds untested.
+- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers.
+- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes and patch sweep are standard; the ca. 1 cm² area picks and scores positions on the same trials (evaluation behind).
+- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation is behind: no chance, spread or separate selection data.
+- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection and own-voice concatenation are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test on 30 best words; naturalness unmeasured.
+- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). A deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input; one validation split against copied 10-fold baselines, no spread or chance level.
+- [Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis](../neural-ensemble-dynamics-in-dorsal-motor-cortex-during-speech-in-people-with-paralysis/) (2019). Dorsal hand-knob arrays are ahead: no prior speech decoder read them, two participants; the SVM and trial-level split are standard; overt-speech confounds untested.
 
 ---
 

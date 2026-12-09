@@ -4,7 +4,7 @@ Pingchuan Ma, Yujiang Wang, Stavros Petridis, Jie Shen, Maja Pantic. ICASSP 2022
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the training recipe (M03), adding time masking of video frames to the same group's recipe; back end (M06), boundary input (M07) and evaluation (M12) are incidental. M03 is standard: no prior lip-reading decoder masked consecutive frames (Appendix), but [concurrent] [[2]](#ref-2) proposed it two months earlier with ten-run ablations, and here its 2.4-point gain is one row on one dataset with word boundaries on. The state-of-the-art claim holds like-for-like at the time: 90.4% single without boundaries against 88.36% [[3]](#ref-3), 92.8% with boundaries against an audio-distilled 88.64% [[4]](#ref-4) (inference). The abstract's 4.6 points set an ensemble, unlabelled in the Abstract, against a single model listed at 88.8%; against its source's 88.08% the single-model gain is 4.7 (inference). No spread is reported, yet a 0.3-point back-end gap is ranked. Today [[5]](#ref-5) is 2.8 and 2.9 points above the paper's single models without self-distillation (inference).
+The paper [[1]](#ref-1) changes the training recipe (M03), adding time masking of video frames to the same group's recipe; back end (M06), boundary input (M07) and evaluation (M12) are incidental. M03 is standard: no prior lip-reading decoder masked consecutive frames (Appendix), but [concurrent] [[2]](#ref-2) proposed it two months earlier with ten-run ablations, and here its 2.4-point gain is one row on one dataset with word boundaries on. The state-of-the-art claim holds like-for-like at the time: 90.4% single without boundaries against 88.36% [[3]](#ref-3), 92.8% with boundaries against an audio-distilled 88.64% [[4]](#ref-4)<!--calc-->. The abstract's 4.6 points set an ensemble, unlabelled in the Abstract, against a single model listed at 88.8%; against its source's 88.08% the single-model gain is 4.7<!--calc-->. No spread is reported, yet a 0.3-point back-end gap is ranked. Today [[5]](#ref-5) is 2.8 and 2.9 points above the paper's single models without self-distillation<!--calc-->.
 
 ## Against the field, component by component
 
@@ -12,9 +12,9 @@ The paper [[1]](#ref-1) changes the training recipe (M03), adding time masking o
 
 **Usual approach:** 38 of 42 prior LRW / LRW-1000 decoders trained without mixup and 42 of 42 without time masking of video (term search, every hit classified; Appendix); self-distillation and ensembles came from the same group [[6]](#ref-6).
 
-**State of the art:** [[5]](#ref-5) [later] (2024): 93.2% without and 95.0% with boundaries, three-seed mean, pre-trained vq-wav2vec audio-token targets; 2.8 and 2.9 points above the paper's 90.4% and 92.1% without self-distillation, 2.1 above its pre-trained 91.1% and 92.9% (Table 3; inference).
+**State of the art:** [[5]](#ref-5) [later] (2024): 93.2% without and 95.0% with boundaries, three-seed mean, pre-trained vq-wav2vec audio-token targets; 2.8 and 2.9 points above the paper's 90.4% and 92.1% without self-distillation, 2.1 above its pre-trained 91.1% and 92.9% (Table 3)<!--calc-->.
 
-None of the 251 prior lip-reading decoders masks consecutive video frames (Appendix); the nearest earlier temporal designs delete or duplicate frames [[7]](#ref-7) or remove random frames [[8]](#ref-8). [[2]](#ref-2) proposes time masking for sentence-level VSR; removing it raises LRS2 WER from 29.5 ± 0.4 to 32.6 ± 0.5 over ten runs (Table 5). Here it moves 92.1% to 89.7% (Table 1), error 7.9% to 10.3%, 30% relative (inference), with Nmax tuned on validation (§3). Mixup costs 1.1 points (§4), against 0.3 in [[9]](#ref-9) (Table 4; inference). The claims that combining strategies "has not been explored" (Abstract) and that [[9]](#ref-9) is "the only similar study" (§1) do not cite [[4]](#ref-4) (prior), which had combined three additions on that pipeline and found the combination (87.88%) below each alone (Table 2). Verdict: standard; new on LRW, shown once here.
+None of the 251 prior lip-reading decoders masks consecutive video frames (Appendix); the nearest earlier temporal designs delete or duplicate frames [[7]](#ref-7) or remove random frames [[8]](#ref-8). [[2]](#ref-2) proposes time masking for sentence-level VSR; removing it raises LRS2 WER from 29.5 ± 0.4 to 32.6 ± 0.5 over ten runs (Table 5). Here it moves 92.1% to 89.7% (Table 1), error 7.9% to 10.3%, 30% relative<!--calc-->, with Nmax tuned on validation (§3). Mixup costs 1.1 points (§4), against 0.3 in [[9]](#ref-9) (Table 4)<!--calc-->. The claims that combining strategies "has not been explored" (Abstract) and that [[9]](#ref-9) is "the only similar study" (§1) do not cite [[4]](#ref-4) (prior), which had combined three additions on that pipeline and found the combination (87.88%) below each alone (Table 2). Verdict: standard; new on LRW, shown once here.
 
 ### M06 Processing: back ends under one recipe
 
@@ -22,15 +22,15 @@ None of the 251 prior lip-reading decoders masks consecutive video frames (Appen
 
 **State of the art:** [[5]](#ref-5) [later] (2024): 93.2% with a Transformer and audio-token targets, not a back-end comparison; its Table 1 lists a DC-TCN model at 91.7%.
 
-In the full recipe MS-TCN scores 90.0% and BGRU 89.7% (Table 1). With variable-length training alone the TCN led by 2.9 points, 85.30% against 82.40% [[10]](#ref-10) (Table 2; inference). The recipe shrinks that gap tenfold (inference), yet §1 states an ordering. DC-TCN leads MS-TCN by 2.1 points (§4), near the 3.1 points of [[3]](#ref-3). Verdict: standard.
+In the full recipe MS-TCN scores 90.0% and BGRU 89.7% (Table 1). With variable-length training alone the TCN led by 2.9 points, 85.30% against 82.40% [[10]](#ref-10) (Table 2)<!--calc-->. The recipe shrinks that gap tenfold<!--calc-->, yet §1 states an ordering. DC-TCN leads MS-TCN by 2.1 points (§4), near the 3.1 points of [[3]](#ref-3). Verdict: standard.
 
 ### M07 Auxiliary input: word boundaries at test
 
 **Usual approach:** 38 of 42 prior LRW decoders use no boundary input; 4 feed indicators, among them [[11]](#ref-11), [[9]](#ref-9), [[4]](#ref-4) (term search, every hit classified; Appendix). The paper follows the first two (§2).
 
-**State of the art:** [[5]](#ref-5) [later] (2024): 95.0% with, 93.2% without boundaries, a 1.8-point gain (inference) against 1.7 here (§4).
+**State of the art:** [[5]](#ref-5) [later] (2024): 95.0% with, 93.2% without boundaries, a 1.8-point gain<!--calc--> against 1.7 here (§4).
 
-LRW supplies the boundaries with each clip [[11]](#ref-11); the paper does not name its test-time source (§2). The gain was 3.75 points in [[11]](#ref-11) (Table 6) and 3.4 at the full recipe of [[9]](#ref-9) (Table 5); since then it holds near 1.7 to 1.8, here and in [[5]](#ref-5) (inference). Verdict: standard.
+LRW supplies the boundaries with each clip [[11]](#ref-11); the paper does not name its test-time source (§2). The gain was 3.75 points in [[11]](#ref-11) (Table 6) and 3.4 at the full recipe of [[9]](#ref-9) (Table 5); since then it holds near 1.7 to 1.8, here and in [[5]](#ref-5)<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: like-for-like LRW comparison
 
@@ -38,7 +38,7 @@ LRW supplies the boundaries with each clip [[11]](#ref-11); the paper does not n
 
 **State of the art:** [[5]](#ref-5) [later] (2024): 95.0% and 93.2%, three seeds, outside pre-trained targets; gaps as in M03.
 
-Without boundaries the 91.6% ensemble beats the 88.5% ensemble of [[6]](#ref-6), which Table 3 does not mark as an ensemble (inference). Verdict: standard.
+Without boundaries the 91.6% ensemble beats the 88.5% ensemble of [[6]](#ref-6), which Table 3 does not mark as an ensemble<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -60,9 +60,9 @@ Without boundaries the 91.6% ensemble beats the 88.5% ensemble of [[6]](#ref-6),
 
 ## Where the claims outrun the evidence
 
-- Abstract: 93.4% is an ensemble, as §1 and Table 3 state; the 4.6 points subtract 88.8% (Table 3), which [[11]](#ref-11) reports as 11.92% error. Single-model gains are 4.7 over 88.08% and 4.4 over [[9]](#ref-9) (inference).
+- Abstract: 93.4% is an ensemble, as §1 and Table 3 state; the 4.6 points subtract 88.8% (Table 3), which [[11]](#ref-11) reports as 11.92% error. Single-model gains are 4.7 over 88.08% and 4.4 over [[9]](#ref-9)<!--calc-->.
 - "Significantly outperforms" (§1, §4): no test or spread; MS-TCN over BGRU rests on 0.3 points.
-- Error analysis (§4, Fig. 2): words are grouped by an earlier baseline's accuracy, so any stronger model gains most where it was weakest (inference); no control backs "difficult words" (§1).
+- Error analysis (§4, Fig. 2): words are grouped by an earlier baseline's accuracy, so any stronger model gains most where it was weakest<!--calc-->; no control backs "difficult words" (§1).
 - Self-distillation adds 0.6 to 0.7 points (§4); the authors themselves note it is smaller than in [[6]](#ref-6) (2.6 points).
 - No augmentation is ablated without boundaries (Table 1 caption).
 

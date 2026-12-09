@@ -35,25 +35,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-SynthVSR [[1]](#ref-1) adds lip video generated from transcribed audio-only corpora to the training data (M03) and claims the LRS3 state of the art (M12). The design is rare, 5 of 350 prior VSR/AVSR decoders (pattern match, Appendix), but not new: DualLip [[2]](#ref-2) and Sen et al. [[3]](#ref-3) trained lip readers on video generated from text or speech, uncited where the paper says the idea "has never been studied in the literature" (§1). It adds scale: 3,652 synthetic hours lower LRS3 WER from 36.7% to 28.4% at 438 labelled hours, both without an LM (Table 2). The 30-hour claim overreaches: the generator learned from LRS3 training video and 933 h of AVSpeech (Sec. 4.1), and AV-HuBERT-LARGE reaches 32.5% at 30 labelled hours [[4]](#ref-4) against 44.7% here, both without an external LM. The 16.9% headline needs an LM and 2,630 pseudo-labelled hours [[5]](#ref-5) [concurrent]; without an LM it is 18.2%, behind USR 2.0 Huge at 17.6% [[6]](#ref-6) [later].
+SynthVSR [[1]](#ref-1) adds lip video generated from transcribed audio-only corpora to the training data (M03) and claims the LRS3 state of the art (M12). The design is rare, 5 of 350 prior VSR/AVSR decoders (Appendix), but not new: DualLip [[2]](#ref-2) and Sen et al. [[3]](#ref-3) trained lip readers on video generated from text or speech, uncited where the paper says the idea "has never been studied in the literature" (§1). It adds scale: 3,652 synthetic hours lower LRS3 WER from 36.7% to 28.4% at 438 labelled hours, both without an LM (Table 2). The 30-hour claim overreaches: the generator learned from LRS3 training video and 933 h of AVSpeech (Sec. 4.1), and AV-HuBERT-LARGE reaches 32.5% at 30 labelled hours [[4]](#ref-4) against 44.7% here, both without an external LM. The 16.9% headline needs an LM and 2,630 pseudo-labelled hours [[5]](#ref-5) [concurrent]; without an LM it is 18.2%, behind USR 2.0 Huge at 17.6% [[6]](#ref-6) [later].
 
 ## Against the field, component by component
 
 ### M03 Training data: lip video generated from transcribed speech
 
-**Usual approach:** Recorded video only, in 345 of 350 prior VSR/AVSR decoders (pattern match, Appendix), e.g. AV-HuBERT [[4]](#ref-4). Of the other 5, two lip readers use lip video generated from text [[2]](#ref-2) or TTS speech [[3]](#ref-3), one on real LRW clips re-rendered in new poses by three of the same authors [[7]](#ref-7), and two AVSR systems on visual features generated from audio [[8]](#ref-8), [[9]](#ref-9). SynthVSR departs in scale (3,652 h) and in a VSR perceptual loss for the generator.
+**Usual approach:** Recorded video only, in 345 of 350 prior VSR/AVSR decoders (Appendix), e.g. AV-HuBERT [[4]](#ref-4). Of the other 5, two lip readers use lip video generated from text [[2]](#ref-2) or TTS speech [[3]](#ref-3), one on real LRW clips re-rendered in new poses by three of the same authors [[7]](#ref-7), and two AVSR systems on visual features generated from audio [[8]](#ref-8), [[9]](#ref-9). SynthVSR departs in scale (3,652 h) and in a VSR perceptual loss for the generator.
 
 **State of the art:** For synthetic input, SynthVSR itself (no [later] synthetic-input study reports LRS3, Appendix). For the task, USR 2.0 [[6]](#ref-6) [later] (2026), with no synthetic video: Huge, LRS2 and LRS3 labels (656 h) plus 2,649 unlabelled hours, 17.6% without an external LM, against 18.2% for SynthVSR-LARGE without an LM. At 30 labelled hours, USR 2.0 Large pre-trained on 1,759 unlabelled hours reaches 23.7%, against 44.7% for SynthVSR-BASE with 3,652 synthetic hours.
 
-DualLip lowers GRID WER from 24.8% to 6.25% at 10% paired data, speaker-dependent [[2]](#ref-2); SynthVSR adds sentence-level scale, with gains at 30, 438 and 3,068 labelled hours and from each speech corpus (Tables 1, 2, 5). Real video gives more per hour: 2,630 pseudo-labelled hours lower BASE WER from 36.7% to 21.2% (42% relative), 3,652 synthetic hours to 28.4% (23%), and on top of the pseudo-labels synthetic video adds 1.8 points (8.5%), all without an LM (Table 2) (inference). Verdict: standard; read priors have the design, and no cell reports spread.
+DualLip lowers GRID WER from 24.8% to 6.25% at 10% paired data, speaker-dependent [[2]](#ref-2); SynthVSR adds sentence-level scale, with gains at 30, 438 and 3,068 labelled hours and from each speech corpus (Tables 1, 2, 5). Real video gives more per hour: 2,630 pseudo-labelled hours lower BASE WER from 36.7% to 21.2% (42% relative), 3,652 synthetic hours to 28.4% (23%), and on top of the pseudo-labels synthetic video adds 1.8 points (8.5%), all without an LM (Table 2)<!--calc-->. Verdict: standard; read priors have the design, and no cell reports spread.
 
 ### M12 Evaluation: LRS3 state-of-the-art claim
 
-**Usual approach:** One WER per system without training-run spread: 29 of 33 prior studies whose text names LRS3 and WER (pattern match, mention count, Appendix). Only the same group's Ma et al. report training-run spread, 32.1 ± 0.3% over ten runs [[10]](#ref-10). SynthVSR lists pseudo-labelled hours as labelled (3,068 h, Table 2).
+**Usual approach:** One WER per system without training-run spread: 29 of 33 prior studies whose text names LRS3 and WER (mention count, Appendix). Only the same group's Ma et al. report training-run spread, 32.1 ± 0.3% over ten runs [[10]](#ref-10). SynthVSR lists pseudo-labelled hours as labelled (3,068 h, Table 2).
 
 **State of the art:** Public data: USR 2.0 Huge [[6]](#ref-6) [later] (2026), 17.6% without an external LM. Non-public: LP Conformer [[11]](#ref-11) [concurrent], 12.8% on 100k hours without an external LM.
 
-The abstract sets 16.9% with an LM against Serdyuk et al.'s 17.0% on 90,000 non-public hours without one (Table 2); with LM use matched, 18.2% is 1.2 points behind, and 0.6 behind USR 2.0 with 3,305 hours against 6,720 (inference). Verdict: standard; spread is too rare (Appendix) for behind.
+The abstract sets 16.9% with an LM against Serdyuk et al.'s 17.0% on 90,000 non-public hours without one (Table 2); with LM use matched, 18.2% is 1.2 points behind, and 0.6 behind USR 2.0 with 3,305 hours against 6,720<!--calc-->. Verdict: standard; spread is too rare (Appendix) for behind.
 
 ## The 13 components
 
@@ -61,7 +61,7 @@ The abstract sets 16.9% with an LM against Serdyuk et al.'s 17.0% on 90,000 non-
 |---|---|---|---|---|
 | M01 Training-time action | Voiced speech video and audio corpora | Voiced speech corpora | – | standard |
 | M02 Training-only supervision | Corpus transcripts; ASR pseudo-labels (2,630 h) | Transcripts or ASR pseudo-labels | – | standard |
-| M03 Training and adaptation | 3,652 h lip video generated from speech | Recorded video only, among 350 prior (pattern match 345) | [[6]](#ref-6) (2026): 17.6%, no LM | standard |
+| M03 Training and adaptation | 3,652 h lip video generated from speech | Recorded video only, among 350 prior (345) | [[6]](#ref-6) (2026): 17.6%, no LM | standard |
 | M04 Use-time action | Voiced speech, offline | Voiced speech | – | standard |
 | M05 Sensors | 96x96 grayscale mouth crops | Mouth-region video | – | standard |
 | M06 Processing and decoding | 3D conv + ResNet-18, Conformer, CTC + attention | Hybrid CTC/attention | – | standard |
@@ -70,17 +70,17 @@ The abstract sets 16.9% with an LM against Serdyuk et al.'s 17.0% on 90,000 non-
 | M09 Confirmation | None | Offline study | – | not applicable |
 | M10 Correction | None | Offline study | – | not applicable |
 | M11 Reference construction | LRS3 test, 0.9 h of TED talks | LRS3 test | – | standard |
-| M12 Evaluation | 16.9% with LM, 18.2% without | No run spread, among 33 prior (pattern match 29) | [[6]](#ref-6) (2026): 17.6%; [[11]](#ref-11): 12.8% non-public | standard |
+| M12 Evaluation | 16.9% with LM, 18.2% without | No run spread, among 33 prior (29) | [[6]](#ref-6) (2026): 17.6%; [[11]](#ref-11): 12.8% non-public | standard |
 | M13 Device and cost | 64 A100 GPUs for VSR training | Training hardware | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "for the first time, we study the potential of leveraging synthetic visual data for VSR" (Abstract; also Sec. 1, Sec. 2) is contradicted by DualLip and Sen et al. [[2]](#ref-2), [[3]](#ref-3) (Appendix).
-- The paper discloses the generator's training video (Sec. 4.1, 4.6) and calls its 438-hour margin "slight" (Sec. 4.5). The overreach is "only 30 hours of real video data" (Sec. 1, 4.4): about 1,371 h of real video trained the generator (inference), yet Table 1 leaves the unlabelled cell empty against AV-HuBERT's 1,759 h and lists only AV-HuBERT-BASE, though Sec. 4.5 compares with LARGE (32.5% at 30 hours [[4]](#ref-4)).
-- At 438 hours the margin is 0.2 points without an LM (inference); self-training (26.9%) is set aside because they "do not use the pseudo-labeled 933 hours" (Sec. 4.5), which still train the generator (Sec. 4.1).
-- No Conformer-LARGE row lacks synthetic data (Table 2), so the synthetic share of 16.9% is unmeasured. The abstract's "29 times more non-public machine-transcribed video data" counts only the 3,068 real hours; with synthetic hours the ratio is about 13 (inference).
-- TED-LIUM 3 and the LRS3 test set are both TED talks, and Sec. 4.1 reports only length filtering; 465 TED-derived hours match 944 LibriSpeech hours (30.9% against 30.8%, Table 5), which domain match or talk overlap would both explain (inference).
-- Tables 3-6 omit LM status; their 36.7% baseline is the no-LM row of Table 2 (inference). No table gives spread.
+- The paper discloses the generator's training video (Sec. 4.1, 4.6) and calls its 438-hour margin "slight" (Sec. 4.5). The overreach is "only 30 hours of real video data" (Sec. 1, 4.4): about 1,371 h of real video trained the generator<!--calc-->, yet Table 1 leaves the unlabelled cell empty against AV-HuBERT's 1,759 h and lists only AV-HuBERT-BASE, though Sec. 4.5 compares with LARGE (32.5% at 30 hours [[4]](#ref-4)).
+- At 438 hours the margin is 0.2 points without an LM<!--calc-->; self-training (26.9%) is set aside because they "do not use the pseudo-labeled 933 hours" (Sec. 4.5), which still train the generator (Sec. 4.1).
+- No Conformer-LARGE row lacks synthetic data (Table 2), so the synthetic share of 16.9% is unmeasured. The abstract's "29 times more non-public machine-transcribed video data" counts only the 3,068 real hours; with synthetic hours the ratio is about 13<!--calc-->.
+- TED-LIUM 3 and the LRS3 test set are both TED talks, and Sec. 4.1 reports only length filtering; 465 TED-derived hours match 944 LibriSpeech hours (30.9% against 30.8%, Table 5), which domain match or talk overlap would both explain<!--calc-->.
+- Tables 3-6 omit LM status; their 36.7% baseline is the no-LM row of Table 2<!--calc-->. No table gives spread.
 
 ## What the field needs next
 
@@ -142,11 +142,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC (M02) and Efficient Conformer back-ends (M06): standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
-- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech (M06) and modality dropout (M03) are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
-- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
-- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder (M03): standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
-- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck (M06) and AV contrastive alignment (M02) are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
+- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC and Efficient Conformer back-ends: standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
+- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech and modality dropout are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
+- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
+- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder: standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
+- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck and AV contrastive alignment are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 
 ---

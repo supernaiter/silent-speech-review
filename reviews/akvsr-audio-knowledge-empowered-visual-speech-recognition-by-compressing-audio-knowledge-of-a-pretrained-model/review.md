@@ -4,21 +4,21 @@ Jeong Hun Yeo, Minsu Kim, Jeongsoo Choi, Dae Hoe Kim, Yong Man Ro. IEEE Transact
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training-only supervision (M02): HuBERT features are quantized into a 200-slot memory recalled from video, so lip-reader training needs no audio. Recalling an audio memory from video is the same group's earlier design [[2]](#ref-2), [[3]](#ref-3), so the verdict is standard. Its gain over the no-memory AV-HuBERT baseline repeats across LRS3, LRS2, two model sizes and a second backbone. Its edge over distillation is 2.0 points from one LRS3 run, and the memory carries transcripts of 656 h, 22 times the labels of the 30 h comparators (inference). The abstract's unqualified LRS3 state-of-the-art claim fails against a cited work: SynthVSR Large reaches 18.2% without a language model [[4]](#ref-4) [concurrent], 5.4 points below the paper's 23.6% (inference), though with more training data and an unstated language-model condition.
+The paper [[1]](#ref-1) changes training-only supervision (M02): HuBERT features are quantized into a 200-slot memory recalled from video, so lip-reader training needs no audio. Recalling an audio memory from video is the same group's earlier design [[2]](#ref-2), [[3]](#ref-3), so the verdict is standard. Its gain over the no-memory AV-HuBERT baseline repeats across LRS3, LRS2, two model sizes and a second backbone. Its edge over distillation is 2.0 points from one LRS3 run, and the memory carries transcripts of 656 h, 22 times the labels of the 30 h comparators<!--calc-->. The abstract's unqualified LRS3 state-of-the-art claim fails against a cited work: SynthVSR Large reaches 18.2% without a language model [[4]](#ref-4) [concurrent], 5.4 points below the paper's 23.6%<!--calc-->, though with more training data and an unstated language-model condition.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: quantized audio memory
 
-**Usual approach:** Of 54 unique studies that bring audio into a video-only lip reader (pattern match, Appendix), 40 use knowledge distillation, as in [[5]](#ref-5), and 12 memory recall. The memory priors recall stored audio features from video [[2]](#ref-2), [[3]](#ref-3) but need paired audio while the lip reader trains. The paper instead indexes slots by k-means units of HuBERT features and trains the memory once by ASR on paired audio-text (§III-B).
+**Usual approach:** Of 54 unique studies that bring audio into a video-only lip reader (Appendix), 40 use knowledge distillation, as in [[5]](#ref-5), and 12 memory recall. The memory priors recall stored audio features from video [[2]](#ref-2), [[3]](#ref-3) but need paired audio while the lip reader trains. The paper instead indexes slots by k-means units of HuBERT features and trains the memory once by ASR on paired audio-text (§III-B).
 
-**State of the art:** At 30 h labelled LRS3 (Large), the paper's 29.1% led AV-HuBERT [[6]](#ref-6) (2022) and RAVEn [[7]](#ref-7) (2023), both at 32.5%, by 3.4 points (inference). In 2026 pseudo-labelling without an audio memory reaches 23.7% in that setting (Large, 30 h labelled, LRS3+VoxCeleb2 unlabelled) [[8]](#ref-8) [later], 5.4 points lower (inference); its teacher sees audio in training.
+**State of the art:** At 30 h labelled LRS3 (Large), the paper's 29.1% led AV-HuBERT [[6]](#ref-6) (2022) and RAVEn [[7]](#ref-7) (2023), both at 32.5%, by 3.4 points<!--calc-->. In 2026 pseudo-labelling without an audio memory reaches 23.7% in that setting (Large, 30 h labelled, LRS3+VoxCeleb2 unlabelled) [[8]](#ref-8) [later], 5.4 points lower<!--calc-->; its teacher sees audio in training.
 
-The gain over the no-memory baseline holds: 46.1% to 41.6% on LRS3 (Table III), 32.2% to 28.7% on LRS2 at 28 h (Table II), 59.9% to 54.5% with TM-seq2seq (Table VI). Against distillation on the same student the gain is 43.6% to 41.6% (Table IV), 4.6% relative, a lone run (inference). The memory's training data alone moves WER from 44.7% (LRS2, 223 h) to 43.3% (LRS3, 433 h) and 41.5% (both, 656 h) (Table IX), a spread larger than that edge, and the larger sets add in-domain LRS3 audio. Verdict: standard; quantization is not shown to beat distillation with matched labels and repetition.
+The gain over the no-memory baseline holds: 46.1% to 41.6% on LRS3 (Table III), 32.2% to 28.7% on LRS2 at 28 h (Table II), 59.9% to 54.5% with TM-seq2seq (Table VI). Against distillation on the same student the gain is 43.6% to 41.6% (Table IV), 4.6% relative, a lone run<!--calc-->. The memory's training data alone moves WER from 44.7% (LRS2, 223 h) to 43.3% (LRS3, 433 h) and 41.5% (both, 656 h) (Table IX), a spread larger than that edge, and the larger sets add in-domain LRS3 audio. Verdict: standard; quantization is not shown to beat distillation with matched labels and repetition.
 
 ### M12 Evaluation: LRS3 visual-only WER
 
-**Usual approach:** The 258 unique studies on the topic (pattern match, Appendix) report LRS3 visual-only test WER; 141 have the training slot recorded (slot-filled), mostly without a supervision kind (text 18, paired audio 17, self-supervised 6). The paper reports lone runs without seeds (Tables I to IX).
+**Usual approach:** The 258 unique studies on the topic (Appendix) report LRS3 visual-only test WER; 141 have the training slot recorded, mostly without a supervision kind (text 18, paired audio 17, self-supervised 6). The paper reports lone runs without seeds (Tables I to IX).
 
 **State of the art:** At release (2023) the paper's 23.6% (433 h plus 1,326 h pseudo-labelled) trailed SynthVSR Large at 18.2% without a language model on 3,068 h plus 3,652 h synthetic [[4]](#ref-4) [concurrent], and Auto-AVSR at 19.1% with a language model on 3,448 h [[9]](#ref-9) [concurrent]. Both lead with more data. On public data the best today is 16.9% with a language model [[4]](#ref-4); USR 2.0 Huge reaches 17.6%, its decoding naming no language model [[8]](#ref-8) [later]. Verdict: standard.
 
@@ -26,28 +26,28 @@ The gain over the no-memory baseline holds: 46.1% to 41.6% on LRS3 (Table III), 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | No user training action; voiced broadcast speech (LRS2, LRS3, VoxCeleb2) | Recorded speech corpora (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | HuBERT features quantized to 200 k-means units; a memory per unit trained by ASR on 656 h paired audio-text, recalled from video by cross-attention | Knowledge distillation (40) (pattern match 54) | LRS3 30 h, Large: 23.7% WER [[8]](#ref-8) | standard |
-| M03 Training and adaptation | AV-HuBERT initialisation (1,759 h unlabelled), fine-tuned; memory built beforehand | Self-supervised pre-training then fine-tuning (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Voiced speech, video alone at test | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | 96x96 lip crop after dlib landmarks | Mouth crop from video (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Transformer encoder, two-layer cross-attention bridge (4.7M parameters), Transformer decoder, hybrid CTC/attention | Encoder-decoder with CTC/attention (slot-filled 8,925) | – | standard |
-| M07 Lexicon and LM | External language model for the proposed rows not stated | No language model in reported rows (slot-filled 120) | – | not reported |
-| M08 Output | 1,000 unigram sub-word units | Text (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS3 30/433 h and LRS2 28/223 h settings; test partition not named | Benchmark splits (slot-filled 239) | – | standard |
-| M12 Evaluation | LRS3 and LRS2 WER, no spread, no seeds | Visual-only LRS3 WER (pattern match 258) | LRS3, public data: 16.9% WER with LM, 18.2% without [[4]](#ref-4) | standard |
-| M13 Device and cost | Offline; about 5M added parameters; no latency or compute | Laboratory or benchmark only (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | No user training action; voiced broadcast speech (LRS2, LRS3, VoxCeleb2) | Recorded speech corpora (4,015) | – | standard |
+| M02 Training-only supervision | HuBERT features quantized to 200 k-means units; a memory per unit trained by ASR on 656 h paired audio-text, recalled from video by cross-attention | Knowledge distillation (40) (of 54) | LRS3 30 h, Large: 23.7% WER [[8]](#ref-8) | standard |
+| M03 Training and adaptation | AV-HuBERT initialisation (1,759 h unlabelled), fine-tuned; memory built beforehand | Self-supervised pre-training then fine-tuning (1,608) | – | standard |
+| M04 Use-time action | Voiced speech, video alone at test | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | 96x96 lip crop after dlib landmarks | Mouth crop from video (8,898) | – | standard |
+| M06 Processing and decoding | Transformer encoder, two-layer cross-attention bridge (4.7M parameters), Transformer decoder, hybrid CTC/attention | Encoder-decoder with CTC/attention (8,925) | – | standard |
+| M07 Lexicon and LM | External language model for the proposed rows not stated | No language model in reported rows (120) | – | not reported |
+| M08 Output | 1,000 unigram sub-word units | Text (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | LRS3 30/433 h and LRS2 28/223 h settings; test partition not named | Benchmark splits (239) | – | standard |
+| M12 Evaluation | LRS3 and LRS2 WER, no spread, no seeds | Visual-only LRS3 WER (258) | LRS3, public data: 16.9% WER with LM, 18.2% without [[4]](#ref-4) | standard |
+| M13 Device and cost | Offline; about 5M added parameters; no latency or compute | Laboratory or benchmark only (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "New state-of-the-art performances" on LRS3 (Abstract): Table I lists only the Base rows of [[4]](#ref-4) (27.9% at 433 h), not its Large row. The lead over RAVEn's 24.4% is 0.8 points from a lone run (inference).
+- "New state-of-the-art performances" on LRS3 (Abstract): Table I lists only the Base rows of [[4]](#ref-4) (27.9% at 433 h), not its Large row. The lead over RAVEn's 24.4% is 0.8 points from a lone run<!--calc-->.
 - The 656 h memory is "applied to the VSR model in other experiments" (§V-H), so the 30 h and 28 h rows use transcripts the AV-HuBERT and RAVEn rows lack.
 - Comparator rows use no language model (§V-A); the proposed rows do not say.
 - The memory is said to serve "any VSR model" (§II); two backbones are tested.
-- Ablation gaps of 0.2 to 0.5 points pick layers, clusters and memory size (§V-D to §V-G) without seeds or a validation rule (inference).
-- Inconsistencies: 54.5% in Table VI against 54.1% in §V-E; 41.5% for the default memory in Tables VIII and IX against 41.6% in Tables III and IV; §V-G swaps the 512- and 1024-dimension WERs of Table VIII; Large adds 122M parameters (§V-A) against 325M minus 103M, 222M, in §IV-B (inference).
+- Ablation gaps of 0.2 to 0.5 points pick layers, clusters and memory size (§V-D to §V-G) without seeds or a validation rule<!--calc-->.
+- Inconsistencies: 54.5% in Table VI against 54.1% in §V-E; 41.5% for the default memory in Tables VIII and IX against 41.6% in Tables III and IV; §V-G swaps the 512- and 1024-dimension WERs of Table VIII; Large adds 122M parameters (§V-A) against 325M minus 103M, 222M, in §IV-B<!--calc-->.
 
 ## What the field needs next
 

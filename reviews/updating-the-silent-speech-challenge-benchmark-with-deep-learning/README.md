@@ -35,23 +35,23 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the recognizer (M06), a Kaldi DNN-HMM plus deep-autoencoder (DAE) features, and resets the Silent Speech Challenge (SSC) reference number (M12). Both are standard: the same group had already run a DNN-HMM on the SSC (38% WER, §1.2), and a multimodal DAE on tongue and lip images predates it [[2]](#ref-2). The drop from 17.4% to 6.45% WER holds, but with the same WSJ bigram the paper's own LDA+MLLT triphone GMM reaches 12.71% (Table 3), so against its best GMM the DNN halves the WER rather than cutting it by "almost a factor of 3" (inference). The number is tied to one speaker, 1023 test words, lone runs and a closed 5,000-word bigram; an end-to-end model with a 65,000-word language model reached 20.5% on the same test [[3]](#ref-3). The DAE's advantage at 5 dimensions rests on DCT systems that fail outright (98.24% to 100% WER), a collapse the paper leaves unexplained, so it does not show the DAE keeps information DCT loses.
+The paper [[1]](#ref-1) changes the recognizer (M06), a Kaldi DNN-HMM plus deep-autoencoder (DAE) features, and resets the Silent Speech Challenge (SSC) reference number (M12). Both are standard: the same group had already run a DNN-HMM on the SSC (38% WER, §1.2), and a multimodal DAE on tongue and lip images predates it [[2]](#ref-2). The drop from 17.4% to 6.45% WER holds, but with the same WSJ bigram the paper's own LDA+MLLT triphone GMM reaches 12.71% (Table 3), so against its best GMM the DNN halves the WER rather than cutting it by "almost a factor of 3"<!--calc-->. The number is tied to one speaker, 1023 test words, lone runs and a closed 5,000-word bigram; an end-to-end model with a 65,000-word language model reached 20.5% on the same test [[3]](#ref-3). The DAE's advantage at 5 dimensions rests on DCT systems that fail outright (98.24% to 100% WER), a collapse the paper leaves unexplained, so it does not show the DAE keeps information DCT loses.
 
 ## Against the field, component by component
 
 ### M06 Processing: DNN-HMM decoding and autoencoder features
 
-**Usual approach:** HMMs with Gaussian-mixture emissions over about 30 PCA (EigenTongue) or DCT coefficients per stream. Of 38 unique ultrasound recognition studies (pattern match, Appendix), 15 use GMM-HMMs and 8 DNN-HMMs, none of the 8 before the target, though §1.2 cites the group's own earlier SSC DNN-HMM; the benchmark used HTK triphones with 8 Gaussians per state [[4]](#ref-4). Of 39 unique ultrasound feature studies (pattern match, Appendix), 32 use PCA, 13 DCT and 13 autoencoders.
+**Usual approach:** HMMs with Gaussian-mixture emissions over about 30 PCA (EigenTongue) or DCT coefficients per stream. Of 38 unique ultrasound recognition studies (Appendix), 15 use GMM-HMMs and 8 DNN-HMMs, none of the 8 before the target, though §1.2 cites the group's own earlier SSC DNN-HMM; the benchmark used HTK triphones with 8 Gaussians per state [[4]](#ref-4). Of 39 unique ultrasound feature studies (Appendix), 32 use PCA, 13 DCT and 13 autoencoders.
 
 **State of the art:** 6.17% SSC WER (2019) [later], from denoising convolutional autoencoder features in the target's own DNN-HMM setting [[5]](#ref-5). End-to-end models trail: 20.5% on the SSC (2020) [[3]](#ref-3) and 37.6% on the same 100 sentences re-recorded, with 7,384 training and validation utterances (2022) [[6]](#ref-6).
 
-Table 2's Kaldi GMM-HMM gives 17.4% without naming its stage or language model; that equals Table 3's triphone2b under the CSR bigram (17.40%), while the same triphone2b with the WSJ bigram behind the DNN's 6.45% gives 12.71%. DCT beats the DAE at K=30 (6.45% against 7.72%, 13 words of 1023; inference). The DAE wins only at K=5, where every DCT system sits at 98.24% to 100% (Table 4), worse than the DAE monophone (45.45%). Verdict: standard.
+Table 2's Kaldi GMM-HMM gives 17.4% without naming its stage or language model; that equals Table 3's triphone2b under the CSR bigram (17.40%), while the same triphone2b with the WSJ bigram behind the DNN's 6.45% gives 12.71%. DCT beats the DAE at K=30 (6.45% against 7.72%, 13 words of 1023)<!--calc-->. The DAE wins only at K=5, where every DCT system sits at 98.24% to 100% (Table 4), worse than the DAE monophone (45.45%). Verdict: standard.
 
 ### M12 Evaluation: the SSC reference number
 
-**Usual approach:** WER on 100 WSJ0 sentences (1023 words) read silently by the training speaker and decoded with the closed WSJ0 5k bigram; 3 of 8 unique SSC studies (pattern match, Appendix) use exactly this condition [[4]](#ref-4) [[5]](#ref-5).
+**Usual approach:** WER on 100 WSJ0 sentences (1023 words) read silently by the training speaker and decoded with the closed WSJ0 5k bigram; 3 of 8 unique SSC studies (Appendix) use exactly this condition [[4]](#ref-4) [[5]](#ref-5).
 
-**State of the art:** 6.17% (2019) [later] [[5]](#ref-5), 0.28 points below the target (inference). On TaL, a multi-speaker ultrasound-plus-lip corpus with an in-domain bigram, a Kaldi TDNN-HMM reaches 37.94% silent-speech WER speaker-dependent and 69.84% multi-speaker (2021) [[7]](#ref-7).
+**State of the art:** 6.17% (2019) [later] [[5]](#ref-5), 0.28 points below the target<!--calc-->. On TaL, a multi-speaker ultrasound-plus-lip corpus with an in-domain bigram, a Kaldi TDNN-HMM reaches 37.94% silent-speech WER speaker-dependent and 69.84% multi-speaker (2021) [[7]](#ref-7).
 
 Holding features and decoding fixed is the paper's strength: later SSC work reproduces 6.45% [[5]](#ref-5) and cites it as the DNN-HMM benchmark [[3]](#ref-3). In the benchmark source, with PCA features, word accuracy falls from 79.08% to 43.50% when the WSJ bigram becomes a word-loop bigram (Table 1) [[4]](#ref-4); here the DNN goes from 6.45% to 11.44% with the CSR bigram. The authors concede that a closed vocabulary underestimates attainable WER (§4.2), yet both language models are 5k bigrams from the WSJ0 distribution (§4.2), so the acoustic model's share cannot be isolated. Verdict: standard.
 
@@ -59,25 +59,25 @@ Holding features and decoding fixed is the paper's strength: later SSC work repr
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Silent TIMIT reading, one speaker | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Transcripts, GMM alignments | Text or phone labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | One speaker; DAE on 12 lists; 90/10 split, hold-out role not stated | Per-speaker training (slot-filled 1,608) | – | not reported |
-| M04 Use-time action | Silent articulation | Overt or silent (slot-filled 6,538) | – | standard |
-| M05 Sensors | Ultrasound plus lip camera, 60 fps | Ultrasound plus lips (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | DNN-HMM on DCT or DAE features | GMM-HMM on PCA or DCT (pattern match 38) | 6.17% WER [[5]](#ref-5) | standard |
-| M07 Lexicon and LM | Closed WSJ and CSR 5k bigrams | Closed WSJ0 5k bigram; SSC studies, M12 tally of 8 (pattern match 3) | 20.5% WER, 65k LM [[3]](#ref-3) | standard |
-| M08 Output | Word sequence | Text (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | TIMIT train, 100 WSJ0 test, same speaker | SSC split (slot-filled 239) | – | standard |
-| M12 Evaluation | WER, 1023 words, no spread | SSC WER, closed bigram (pattern match 8) | 6.17% WER [[5]](#ref-5) | standard |
-| M13 Device and cost | Offline helmet | Laboratory prototype (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | Silent TIMIT reading, one speaker | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | Transcripts, GMM alignments | Text or phone labels (31) | – | standard |
+| M03 Training and adaptation | One speaker; DAE on 12 lists; 90/10 split, hold-out role not stated | Per-speaker training (1,608) | – | not reported |
+| M04 Use-time action | Silent articulation | Overt or silent (6,538) | – | standard |
+| M05 Sensors | Ultrasound plus lip camera, 60 fps | Ultrasound plus lips (8,898) | – | standard |
+| M06 Processing and decoding | DNN-HMM on DCT or DAE features | GMM-HMM on PCA or DCT (38) | 6.17% WER [[5]](#ref-5) | standard |
+| M07 Lexicon and LM | Closed WSJ and CSR 5k bigrams | Closed WSJ0 5k bigram; SSC studies, M12 tally of 8 (3) | 20.5% WER, 65k LM [[3]](#ref-3) | standard |
+| M08 Output | Word sequence | Text (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | TIMIT train, 100 WSJ0 test, same speaker | SSC split (239) | – | standard |
+| M12 Evaluation | WER, 1023 words, no spread | SSC WER, closed bigram (8) | 6.17% WER [[5]](#ref-5) | standard |
+| M13 Device and cost | Offline helmet | Laboratory prototype (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "Almost a factor of 3" (§5) is measured against an HTK result that was not rerun and a Kaldi GMM whose 17.4% matches the CSR-bigram triphone (Table 3). The benchmark source reports 84.16% word "recognition accuracy" without defining it (Table 4) [[4]](#ref-4); Table 2 gives it 84.26% correct and 17.4% WER, i.e. 82.6% accuracy (inference).
+- "Almost a factor of 3" (§5) is measured against an HTK result that was not rerun and a Kaldi GMM whose 17.4% matches the CSR-bigram triphone (Table 3). The benchmark source reports 84.16% word "recognition accuracy" without defining it (Table 4) [[4]](#ref-4); Table 2 gives it 84.26% correct and 17.4% WER, i.e. 82.6% accuracy<!--calc-->.
 - DCT triphone2b at K=30 differs between Table 3 (12.71% WSJ, 17.40% CSR) and Tables 4 and 5 (13.00%, 17.79%), unexplained.
-- DAE effectiveness "at very low dimensionality" (§6) is a rise from 7.72% to 10.07% WER between K=30 and K=5 (30% relative; inference), set against DCT systems that fail at K=5 (Tables 4 and 5).
+- DAE effectiveness "at very low dimensionality" (§6) is a rise from 7.72% to 10.07% WER between K=30 and K=5 (30% relative)<!--calc-->, set against DCT systems that fail at K=5 (Tables 4 and 5).
 - The "first application" (§1.2) holds only with its qualifier on features and decoding; the paper does not explain the gap to the group's own 38%.
 - "A highly attractive SSI modality" (§6) rests on one speaker; on a different, multi-speaker corpus with an in-domain bigram, silent-speech WER is 69.84% [[7]](#ref-7).
 - No seeds, repeated runs or significance tests accompany any WER (§5; Table 2 to Table 5).
@@ -133,11 +133,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Ultrasound & tongue imaging
 
 - [Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces](../autoencoder-based-articulatory-to-acoustic-mapping-for-ultrasound-silent-speech-interfaces/) (2019). Standard on the encoder: autoencoder features predate it and it is never compared with PCA or DCT; behind on F0, which is copied from the recording, so the listening test is not of a silent system.
-- [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/) (2019). Convolutional denoising AE features (M06) are standard: denoising and CNN features predate it; DCT margin 0.21-0.41 points (2-4 of 1023 words), one speaker, runs unstated.
-- [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker (M09) is ahead; CNN mapping (M06) and ultrasound-only input (M05) are standard; silent use (M04) and the unreported held-out split (M12) are behind.
+- [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/) (2019). Convolutional denoising AE features are standard: denoising and CNN features predate it; DCT margin 0.21-0.41 points (2-4 of 1023 words), one speaker, runs unstated.
+- [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker is ahead; CNN mapping and ultrasound-only input are standard; silent use and the unreported held-out split are behind.
 - [Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder](../ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder/) (2019). Continuous F0 targets from articulation were prior work; MVF carrying voicing instead of a flag is new but unproven: the F0 RMSE gain uses different reference contours and naturalness is not better.
-- [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/) (2017). M06 standard: deep regression departs from GMM/HMM mapping, but MLP, deep vowel mapping and EMA DNN came first; M05, M08 behind (lips unused, recorded F0); M12 behind (no held-out test).
-- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end (M06) is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (M12 behind).
+- [DNN-Based Ultrasound-to-Speech Conversion for a Silent Speech Interface](../dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface/) (2017). Deep regression departs from GMM/HMM mapping, but MLP, deep vowel mapping and EMA DNNs came first; lips are unused, F0 is taken from the recording, and there is no held-out test.
+- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (evaluation behind).
 
 ---
 

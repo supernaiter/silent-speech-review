@@ -4,13 +4,13 @@ Su, Z., Fang, S., Rekimoto, J. · CHI '23 · 2023 · [DOI:10.1145/3544548.358146
 
 ## Verdict
 
-LipLearner [[1]](#ref-1) changes command registration (M03), enrollment from a voiced utterance (M01) and activation by visual keyword spotting (M06); all three are standard. Its frozen-encoder linear head is the only one among 30 few-shot vocabulary studies (pattern match, Appendix), but the one-shot 25-command F1 of 0.8947 over 1,000 random draws (§5.3) faces no prototype or fine-tuning head (§5.2–5.4). The voiced-to-silent loss (87.29% against 81.67%, §8.2.2) is the known overt-to-silent degradation, and KWS activation is new only for lipreading interfaces, as the paper says (§6.1): visual-only spotting predates it uncited [[2]](#ref-2), [[3]](#ref-3). The superiority claim rests on an in-house counterpart trained from scratch (0.9895 against 0.7147 F1, §5.4).
+LipLearner [[1]](#ref-1) changes command registration (M03), enrollment from a voiced utterance (M01) and activation by visual keyword spotting (M06); all three are standard. Its frozen-encoder linear head is the only one among 30 few-shot vocabulary studies (Appendix), but the one-shot 25-command F1 of 0.8947 over 1,000 random draws (§5.3) faces no prototype or fine-tuning head (§5.2–5.4). The voiced-to-silent loss (87.29% against 81.67%, §8.2.2) is the known overt-to-silent degradation, and KWS activation is new only for lipreading interfaces, as the paper says (§6.1): visual-only spotting predates it uncited [[2]](#ref-2), [[3]](#ref-3). The superiority claim rests on an in-house counterpart trained from scratch (0.9895 against 0.7147 F1, §5.4).
 
 ## Against the field, component by component
 
 ### M03 Training and adaptation: frozen encoder, per-user linear classifier
 
-**Usual approach:** Of 30 few-shot or user-vocabulary studies (pattern match, Appendix), 7 name metric or prototype matching, 6 training from scratch and 3 fine-tuning on the user; LipLearner alone names a frozen encoder with a linear classifier (§5.2). The closest lip prior trains end-to-end on one real plus synthetic videos per word: 68.1% top-1 for an ALS patient, against 49.3% for a plain classifier on the real sample (Table 2) [[4]](#ref-4).
+**Usual approach:** Of 30 few-shot or user-vocabulary studies (Appendix), 7 name metric or prototype matching, 6 training from scratch and 3 fine-tuning on the user; LipLearner alone names a frozen encoder with a linear classifier (§5.2). The closest lip prior trains end-to-end on one real plus synthetic videos per word: 68.1% top-1 for an ALS patient, against 49.3% for a plain classifier on the real sample (Table 2) [[4]](#ref-4).
 
 **State of the art:** Jeon et al. ([later], 2026) store EMG class prototypes without retraining: 82.85% one-shot and 90.17% three-shot accuracy, 20-way, on held-out sessions [[5]](#ref-5).
 
@@ -18,7 +18,7 @@ The logistic head comes from the few-shot literature the paper cites (§5.2); ne
 
 ### M01 Training-time action: voiced one-shot enrollment
 
-**Usual approach:** Of 354 studies naming overt and silent production (pattern match, Appendix), overt data enter silent decoders by time-aligned target transfer (27), adversarial invariance (12), fine-tuning (11) or a cross-mode loss (5) [[7]](#ref-7), [concurrent] [[8]](#ref-8); overt-only training tested on silent speech is excluded by rule. Voice2Lip (one voiced take labelled by speech recognition, §1) is that case at one shot, then pools silent shots (§7.2).
+**Usual approach:** Of 354 studies naming overt and silent production (Appendix), overt data enter silent decoders by time-aligned target transfer (27), adversarial invariance (12), fine-tuning (11) or a cross-mode loss (5) [[7]](#ref-7), [concurrent] [[8]](#ref-8); overt-only training tested on silent speech is excluded by rule. Voice2Lip (one voiced take labelled by speech recognition, §1) is that case at one shot, then pools silent shots (§7.2).
 
 **State of the art:** Kashiwagi et al. ([concurrent], 2023): silent WER on 11 held-out speakers of 22.55% when trained solely on normal speech, 9.97% with silent data and metric learning (Table 1), on 10 phrases [[9]](#ref-9).
 
@@ -26,7 +26,7 @@ The one-shot loss of about 5.6 points (§8.2.2) is in line with the 8.5% drop [[
 
 ### M06 Decoding: visual keyword spotting as activation
 
-**Usual approach:** Of 183 silent-speech interface studies (pattern match, Appendix), 20 name a manual trigger, 9 an activity detector, 7 a gaze or gesture trigger and 3 keyword spotting. LipLearner swaps the mouth-opening trigger (§1) for similarity to enrolled keyword samples (§6.1).
+**Usual approach:** Of 183 silent-speech interface studies (Appendix), 20 name a manual trigger, 9 an activity detector, 7 a gaze or gesture trigger and 3 keyword spotting. LipLearner swaps the mouth-opening trigger (§1) for similarity to enrolled keyword samples (§6.1).
 
 **State of the art:** Visual-only KWS predates the paper: wake-word KWS-Net (2020) at 5.7% EER [[2]](#ref-2); 6.46% EER on 635 unseen LRS2 words (2018) [[3]](#ref-3); Transpotter (2021), 72.5% mAPCls on LRS2 (Table 1) [[11]](#ref-11); all with phoneme text queries.
 
@@ -34,7 +34,7 @@ The paper limits its novelty to lipreading interfaces (§6.1) and cites none of 
 
 ### M12 Evaluation: baseline and test separation
 
-**Usual approach:** Of 402 camera-based word or command studies (pattern match, Appendix), 163 name a speaker-disjoint test, 99 within-speaker, 62 session- or condition-disjoint and 18 a chance level. LipLearner trains and tests per user (§5.2), adds leave-one-condition-out splits (§4.3, §5.4) and gives no chance level (§5.3).
+**Usual approach:** Of 402 camera-based word or command studies (Appendix), 163 name a speaker-disjoint test, 99 within-speaker, 62 session- or condition-disjoint and 18 a chance level. LipLearner trains and tests per user (§5.2), adds leave-one-condition-out splits (§4.3, §5.4) and gives no chance level (§5.3).
 
 **State of the art:** Jeon et al. ([later], 2026) score queries from four sessions other than the support session [[5]](#ref-5).
 
@@ -44,19 +44,19 @@ The counterpart is an in-house model trained from scratch on 30 samples per comm
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Voiced one-shot enrollment | Target transfer (pattern match 27) | [[9]](#ref-9) (2023): WER 9.97% | standard |
-| M02 Training-only supervision | LRW labels form contrastive pairs | Label supervision (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Frozen encoder, per-user linear head | Prototype matching (pattern match 7) | [[5]](#ref-5) (2026): 82.85%, EMG | standard |
-| M04 Use-time action | Silent mouthing | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Phone camera | Camera (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Visual KWS activation | Manual trigger (pattern match 20) | [[11]](#ref-11) (2021): mAP 72.5% | standard |
-| M07 Lexicon and LM | Closed command set | No LM (slot-filled 119) | – | standard |
-| M08 Output | Command class | Label or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Confirm prompt | Mostly absent (slot-filled 82) | – | standard |
-| M10 Correction | User relabels | Mostly absent (slot-filled 82) | – | standard |
-| M11 Reference construction | Prompted labels | Corpus labels (slot-filled 234) | – | standard |
-| M12 Evaluation | Within-speaker, cross-condition | Speaker-disjoint (pattern match 163) | [[5]](#ref-5) (2026): held-out sessions | standard |
-| M13 Device and cost | On-phone, about 422 ms | Desktop (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Voiced one-shot enrollment | Target transfer (27) | [[9]](#ref-9) (2023): WER 9.97% | standard |
+| M02 Training-only supervision | LRW labels form contrastive pairs | Label supervision (31) | – | standard |
+| M03 Training and adaptation | Frozen encoder, per-user linear head | Prototype matching (7) | [[5]](#ref-5) (2026): 82.85%, EMG | standard |
+| M04 Use-time action | Silent mouthing | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Phone camera | Camera (7,329) | – | standard |
+| M06 Processing and decoding | Visual KWS activation | Manual trigger (20) | [[11]](#ref-11) (2021): mAP 72.5% | standard |
+| M07 Lexicon and LM | Closed command set | No LM (119) | – | standard |
+| M08 Output | Command class | Label or text (3,268) | – | standard |
+| M09 Confirmation | Confirm prompt | Mostly absent (82) | – | standard |
+| M10 Correction | User relabels | Mostly absent (82) | – | standard |
+| M11 Reference construction | Prompted labels | Corpus labels (234) | – | standard |
+| M12 Evaluation | Within-speaker, cross-condition | Speaker-disjoint (163) | [[5]](#ref-5) (2026): held-out sessions | standard |
+| M13 Device and cost | On-phone, about 422 ms | Desktop (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 

@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components. In M06 one LLM-based AVSR model serves four audio-video token-rate pairs chosen at inference; this is standard, because the MultiRate Ensemble [[2]](#ref-2) already served several frame rates from one VSR model (Sec. 3), and the design follows Matryoshka vision-language models [[3]](#ref-3), [[4]](#ref-4), as the authors state; their scoped claim, "the first Matryoshka-based Multimodal LLM" for AVSR (Abstract), holds. M03, LoRA on a frozen-encoder LLM, is standard; the authors concede that no LoRA layout wins everywhere. SS matches or beats the per-rate models in 13 of 16 cells, MSS in 8 and MS in 7 (inference), with no spread. Sec. III-B contradicts Tables I and II.
+The paper [[1]](#ref-1) changes two components. In M06 one LLM-based AVSR model serves four audio-video token-rate pairs chosen at inference; this is standard, because the MultiRate Ensemble [[2]](#ref-2) already served several frame rates from one VSR model (Sec. 3), and the design follows Matryoshka vision-language models [[3]](#ref-3), [[4]](#ref-4), as the authors state; their scoped claim, "the first Matryoshka-based Multimodal LLM" for AVSR (Abstract), holds. M03, LoRA on a frozen-encoder LLM, is standard; the authors concede that no LoRA layout wins everywhere. SS matches or beats the per-rate models in 13 of 16 cells, MSS in 8 and MS in 7<!--calc-->, with no spread. Sec. III-B contradicts Tables I and II.
 
 ## Against the field, component by component
 
 ### M06 Processing: one model for several token rates
 
-**Usual approach:** a rate fixed before training, as the authors say of LLM speech recognisers, which "decide the compression rate to apply beforehand" (Sec. II-B). Of 445 prior VSR/AVSR studies, 2 decode with an LLM (pattern match, Appendix); VSP-LLM [[5]](#ref-5) deduplicates by content (about 50%, Sec. 1). The same group's Llama-AVSR [[6]](#ref-6) fixes K per model (Sec. II). MMS-LLaMA [[7]](#ref-7) [concurrent] adjusts its query count per input, yet a new budget needs "retraining for each specific token rate" [[8]](#ref-8) (Sec. 2.3). One prior design serves several rates: the MultiRate Ensemble [[2]](#ref-2) samples its decimation factor "uniformly over a 1-9 range" in training (Sec. 3) and runs one VSR model at five rates, 44.86% to 53.67% WER on TCD-TIMIT (Table 2).
+**Usual approach:** a rate fixed before training, as the authors say of LLM speech recognisers, which "decide the compression rate to apply beforehand" (Sec. II-B). Of 445 prior VSR/AVSR studies, 2 decode with an LLM (Appendix); VSP-LLM [[5]](#ref-5) deduplicates by content (about 50%, Sec. 1). The same group's Llama-AVSR [[6]](#ref-6) fixes K per model (Sec. II). MMS-LLaMA [[7]](#ref-7) [concurrent] adjusts its query count per input, yet a new budget needs "retraining for each specific token rate" [[8]](#ref-8) (Sec. 2.3). One prior design serves several rates: the MultiRate Ensemble [[2]](#ref-2) samples its decimation factor "uniformly over a 1-9 range" in training (Sec. 3) and runs one VSR model at five rates, 44.86% to 53.67% WER on TCD-TIMIT (Table 2).
 
-**State of the art:** MoME [[8]](#ref-8) [later] (2025, same group), one model on the same rates and backbone, reaches 1.8/1.7/2.9/2.9% LRS3 WER against Llama-MTSK SS's 2.3/2.2/3.3/3.6% (Table 1): 0.7 points, 19% relative, lower at (16,5) (inference).
+**State of the art:** MoME [[8]](#ref-8) [later] (2025, same group), one model on the same rates and backbone, reaches 1.8/1.7/2.9/2.9% LRS3 WER against Llama-MTSK SS's 2.3/2.2/3.3/3.6% (Table 1): 0.7 points, 19% relative, lower at (16,5)<!--calc-->.
 
-Over two encoder–LLM setups (Tables I and IV), SS matches or beats the per-rate model in 13 of 16 cells, 9 lower and 4 tied, 8 within 0.1 point; MSS does so in 8, MS in 7 (inference). MS trails at every LRS2 pair in Table I, and MoME finds it worse than Llama-AVSR at every babble SNR on LRS2 (Table 2; rate pair not given). Verdict: standard; new are the LLM decoder, joint audio-video rates and per-rate projectors and LoRA.
+Over two encoder–LLM setups (Tables I and IV), SS matches or beats the per-rate model in 13 of 16 cells, 9 lower and 4 tied, 8 within 0.1 point; MSS does so in 8, MS in 7<!--calc-->. MS trails at every LRS2 pair in Table I, and MoME finds it worse than Llama-AVSR at every babble SNR on LRS2 (Table 2; rate pair not given). Verdict: standard; new are the LLM decoder, joint audio-video rates and per-rate projectors and LoRA.
 
 ### M03 Training: one loss over all scales, three LoRA layouts
 
-**Usual approach:** of 445 prior VSR/AVSR studies, 219 name end-to-end or full fine-tuning and 5 name LoRA (pattern match, upper bounds, Appendix), among them VSP-LLM's QLoRA [[5]](#ref-5); the target keeps Llama-AVSR's LoRA-tuned decoder [[6]](#ref-6). Training one model over sampled rates was done in [[2]](#ref-2) (Sec. 3); a scale-averaged loss with scale-specific LoRA has no prior match (Appendix).
+**Usual approach:** of 445 prior VSR/AVSR studies, 219 name end-to-end or full fine-tuning and 5 name LoRA (upper bounds, Appendix), among them VSP-LLM's QLoRA [[5]](#ref-5); the target keeps Llama-AVSR's LoRA-tuned decoder [[6]](#ref-6). Training one model over sampled rates was done in [[2]](#ref-2) (Sec. 3); a scale-averaged loss with scale-specific LoRA has no prior match (Appendix).
 
 **State of the art:** MoME [[8]](#ref-8) [later] (2025) replaces LoRA with sparse Matryoshka experts on the same backbone and is lower at every rate pair, 4.3% against SS's 6.4% on LRS2 at (16,5) (Table 1).
 
@@ -57,7 +57,7 @@ Best layout: SS on LRS2 in Table I, MS on LRS2 in Table II (2.1% against 2.4%), 
 
 ### M12 Evaluation: no spread, Sec. III-B against the tables
 
-**Usual approach:** at least 153 of 195 prior AVSR studies give WER without seeds or intervals (pattern match, Appendix); so does the target.
+**Usual approach:** at least 153 of 195 prior AVSR studies give WER without seeds or intervals (Appendix); so does the target.
 
 **State of the art:** USR 2.0 [[9]](#ref-9) [later] (2026) gives mean and standard deviation over three seeds in a low-resource LRS3 ablation (App. Table 13).
 
@@ -65,11 +65,11 @@ Best layout: SS on LRS2 in Table I, MS on LRS2 in Table II (2.1% against 2.4%), 
 
 ### M13 Cost: token counts from an assumed input
 
-**Usual approach:** FLOPs are named in 15 and latency in 65 of 445 prior VSR/AVSR studies (pattern match, Appendix); the target gives TFLOPs (Fig. 5).
+**Usual approach:** FLOPs are named in 15 and latency in 65 of 445 prior VSR/AVSR studies (Appendix); the target gives TFLOPs (Fig. 5).
 
 **State of the art:** MoME [[8]](#ref-8) [later] (2025) times a 23-s input on an L40 GPU: 12.75 s at 1,673 tokens, 6.74 s at 184 (Table 5).
 
-The 8.6× is an assumed 757-token input (500 audio, 250 video, 7 prompt tokens) over 88 tokens (Sec. III-C); encoder share of TFLOPs unstated. MoME's time falls to 0.53 at a 9.1-fold token cut (inference). Verdict: standard.
+The 8.6× is an assumed 757-token input (500 audio, 250 video, 7 prompt tokens) over 88 tokens (Sec. III-C); encoder share of TFLOPs unstated. MoME's time falls to 0.53 at a 9.1-fold token cut<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -77,7 +77,7 @@ The 8.6× is an assumed 757-token input (500 audio, 250 video, 7 prompt tokens) 
 |---|---|---|---|---|
 | M01 Training-time action | Voiced LRS2 and LRS3 speech | Voiced speech | – | standard |
 | M02 Training-only supervision | Transcripts; task prompt | Text labels | – | standard |
-| M03 Training and adaptation | Loss over all scales; MS, SS or MSS LoRA; frozen encoders and LLM | End-to-end or full fine-tuning (pattern match 219) | [[8]](#ref-8) 4.3% against 6.4% on LRS2 at (16,5) [later] | standard |
+| M03 Training and adaptation | Loss over all scales; MS, SS or MSS LoRA; frozen encoders and LLM | End-to-end or full fine-tuning (219) | [[8]](#ref-8) 4.3% against 6.4% on LRS2 at (16,5) [later] | standard |
 | M04 Use-time action | Voiced; babble in training | Voiced speech | – | standard |
 | M05 Sensors | Mouth video plus audio | Camera plus microphone | – | standard |
 | M06 Processing and decoding | One LLM for four token-rate pairs | Fixed rate per model; one prior multi-rate VSR model | [[8]](#ref-8) 2.9% against 3.6% at (16,5), same backbone [later] | standard |
@@ -91,8 +91,8 @@ The 8.6× is an assumed 757-token input (500 audio, 250 video, 7 prompt tokens) 
 
 ## Where the claims outrun the evidence
 
-- The contributions claim results "consistently exceeding the performance of models independently trained at specific compression levels" [[1]](#ref-1); SS does so in 13 of 16 cells, MSS in 8, MS in 7 (inference). The authors note the ASR exception at rate 20 and SS's weaker low-rate ASR (Appendix).
-- The authors attribute high-rate gains to joint training (Sec. III-C), but each example passes every scale and each baseline one, with baseline epochs unstated [[1]](#ref-1) (inference).
+- The contributions claim results "consistently exceeding the performance of models independently trained at specific compression levels" [[1]](#ref-1); SS does so in 13 of 16 cells, MSS in 8, MS in 7<!--calc-->. The authors note the ASR exception at rate 20 and SS's weaker low-rate ASR (Appendix).
+- The authors attribute high-rate gains to joint training (Sec. III-C), but each example passes every scale and each baseline one, with baseline epochs unstated [[1]](#ref-1)<!--calc-->.
 - Tables I and IV name no compression operator; Fig. 7 has (16,4) for (16,5) [[1]](#ref-1).
 
 ## What the field needs next
@@ -155,11 +155,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (M02, new) and a NAM-video corpus (M05) are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
-- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training (M02), interferer and dialog augmentation (M03) and a recorded test (M12) are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
+- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (training supervision, new) and a NAM-video corpus are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
+- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training, interferer and dialog augmentation and a recorded test are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
 - [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) (2025). Lip-landmark graph plus pixel fusion is a standard design (2020 precedent); the 0.90-point low-data gain comes from one unseeded run, and LRW 91.69% stays below 95.0%.
 - [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../large-language-models-are-strong-audio-visual-speech-recognition-learners/) (2025). Llama-AVSR is a strong engineering result but not a new design: VSP-LLM already had a frozen-encoder LoRA LLM decoder; SOTA margins have no spread and under 0.1 WER points.
-- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM (M06) and audio-only pretraining (M02) are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
+- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM and audio-only pretraining are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
 - [LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning](../lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear/) (2025). Mandarin lip-to-speech whose gain over Intelligible matches its English-initialization ablation; the tone components move CER little with no repeats reported, and pitch removal leaves TER at 40.9%.
 
 ---

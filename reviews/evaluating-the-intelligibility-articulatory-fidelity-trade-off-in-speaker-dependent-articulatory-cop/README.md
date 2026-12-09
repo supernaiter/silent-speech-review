@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) adds a frozen learned decoder's acoustic loss to VocalTractLab (VTL) inversion (M02) and sweeps it against ASR word error rate (WER) and EMA correlation (M12). Both are standard: TensorTract trained its inverse model through a frozen learned forward model and scored VTL resynthesis by WER [[2]](#ref-2), and on the same HPRC pipeline a policy-gradient system did well on MCD and STOI at a correlation of 0.10 [[3]](#ref-3) (Appendix). The best correlation, 0.291 without the decoder loss, equals the reimplemented baseline (0.289, Table I), itself below the 0.34 published under the lineage's own pipeline [[3]](#ref-3). WER of an inversion resynthesis appears in 3 of 91 earlier studies, none on HPRC with speakers seen (Appendix); the gain from 74.7% to 43.9% has one anchor, TensorTract 2 at 49.9% with the highest correlation, 0.374 (Table I). The trade-off rests on a one-seed sweep: correlation falls by 0.031 (10.7% relative), WER by 33.7 points (43.4% relative), 7 of 8 speakers declining (§V-B, §VI) (inference). The authors limit it to their setting (§I, §V-B); the title states it generally, and TensorTract 2 shows higher correlation with moderate WER.
+The paper [[1]](#ref-1) adds a frozen learned decoder's acoustic loss to VocalTractLab (VTL) inversion (M02) and sweeps it against ASR word error rate (WER) and EMA correlation (M12). Both are standard: TensorTract trained its inverse model through a frozen learned forward model and scored VTL resynthesis by WER [[2]](#ref-2), and on the same HPRC pipeline a policy-gradient system did well on MCD and STOI at a correlation of 0.10 [[3]](#ref-3) (Appendix). The best correlation, 0.291 without the decoder loss, equals the reimplemented baseline (0.289, Table I), itself below the 0.34 published under the lineage's own pipeline [[3]](#ref-3). WER of an inversion resynthesis appears in 3 of 91 earlier studies, none on HPRC with speakers seen (Appendix); the gain from 74.7% to 43.9% has one anchor, TensorTract 2 at 49.9% with the highest correlation, 0.374 (Table I). The trade-off rests on a one-seed sweep: correlation falls by 0.031 (10.7% relative), WER by 33.7 points (43.4% relative), 7 of 8 speakers declining (§V-B, §VI)<!--calc-->. The authors limit it to their setting (§I, §V-B); the title states it generally, and TensorTract 2 shows higher correlation with moderate WER.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: learned decoder as acoustic loss
 
-**Usual approach:** Of 91 earlier systems that infer articulation from speech, 65 train on measured articulatory targets (pattern match, unique studies, Appendix), as in [[4]](#ref-4). The target uses no EMA in training; of the other 26, 16 search synthesizer controls against an acoustic cost, e.g. [[5]](#ref-5), 6 train on synthesizer-generated pairs with an articulatory loss, e.g. the baseline [[3]](#ref-3), and 4 train through a learned acoustic surrogate, a frozen forward model [[2]](#ref-2), [[6]](#ref-6), [[7]](#ref-7) or a critic [[8]](#ref-8).
+**Usual approach:** Of 91 earlier systems that infer articulation from speech, 65 train on measured articulatory targets (unique studies, Appendix), as in [[4]](#ref-4). The target uses no EMA in training; of the other 26, 16 search synthesizer controls against an acoustic cost, e.g. [[5]](#ref-5), 6 train on synthesizer-generated pairs with an articulatory loss, e.g. the baseline [[3]](#ref-3), and 4 train through a learned acoustic surrogate, a frozen forward model [[2]](#ref-2), [[6]](#ref-6), [[7]](#ref-7) or a critic [[8]](#ref-8).
 
 **State of the art:** With speech-only training on HPRC and every speaker seen, the published mean correlation over 12 simulated EMA sites is 0.34 (MCD 4.70, STOI 0.82, own pipeline) [[3]](#ref-3), [[9]](#ref-9) (prior, 2022). Under the target's pipeline TensorTract 2 reaches 0.374, not speaker-dependent (§IV-D, Table I).
 
@@ -49,7 +49,7 @@ TensorTract trained "using the motor loss, the acoustic forward loss via the fro
 
 ### M12 Evaluation: intelligibility against articulatory agreement
 
-**Usual approach:** 75 of 91 earlier inversion studies score only agreement with measured articulation (pattern match, upper bound, Appendix); 8 also score the resynthesis acoustically, e.g. [[10]](#ref-10), and 8 score acoustics or listeners only, e.g. [[11]](#ref-11). ASR WER of the resynthesis appears in 3 of 91 [[2]](#ref-2), [[6]](#ref-6), [[12]](#ref-12); the paper uses Whisper-small (12.5% on originals, §IV-C).
+**Usual approach:** 75 of 91 earlier inversion studies score only agreement with measured articulation (upper bound, Appendix); 8 also score the resynthesis acoustically, e.g. [[10]](#ref-10), and 8 score acoustics or listeners only, e.g. [[11]](#ref-11). ASR WER of the resynthesis appears in 3 of 91 [[2]](#ref-2), [[6]](#ref-6), [[12]](#ref-12); the paper uses Whisper-small (12.5% on originals, §IV-C).
 
 **State of the art:** As for M02. With EMA in training and two speakers held out, HPRC inversion reaches 0.784 on nine tract variables, a different target space [[4]](#ref-4) (prior, 2023). SPARC pairs 0.761 on HPRC (per-speaker linear alignment) with 5.43% WER on LibriTTS-R [[12]](#ref-12) (prior, 2024).
 
@@ -60,7 +60,7 @@ The divergence is known: two methods "performed similarly in terms of EMA RMS er
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Read speech, two rates (HPRC) | Read speech with EMA | – | standard |
-| M02 Training-only supervision | VTL pairs plus frozen decoder acoustic loss | Measured targets (pattern match 65) | EMA r 0.34, speech-only, speakers seen, 2022 [[3]](#ref-3); TT2 0.374 (Table I) | standard |
+| M02 Training-only supervision | VTL pairs plus frozen decoder acoustic loss | Measured targets (65) | EMA r 0.34, speech-only, speakers seen, 2022 [[3]](#ref-3); TT2 0.374 (Table I) | standard |
 | M03 Training and adaptation | Speaker-dependent random split | Random split in the lineage | – | standard |
 | M04 Use-time action | Voiced read speech | Voiced speech | – | standard |
 | M05 Sensors | Audio; EMA for evaluation only | Audio input | – | standard |
@@ -70,14 +70,14 @@ The divergence is known: two methods "performed similarly in terms of EMA RMS er
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Denoised audio; simulated EMA sites | Recorded audio and EMA | – | standard |
-| M12 Evaluation | WER, STOI, MCD, EMA r; four-point sweep, one seed | Measured-articulation agreement only (pattern match 75) | EMA r 0.34, speech-only, speakers seen, 2022 [[3]](#ref-3); TT2 0.374 (Table I) | standard |
+| M12 Evaluation | WER, STOI, MCD, EMA r; four-point sweep, one seed | Measured-articulation agreement only (75) | EMA r 0.34, speech-only, speakers seen, 2022 [[3]](#ref-3); TT2 0.374 (Table I) | standard |
 | M13 Device and cost | Offline software | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - Reimplementing [[3]](#ref-3) on a split two utterances apart (§IV-A, §IV-D), MixNet scores 0.156 (Table I) against 0.34 published, left unreconciled; denoised references (§IV-A) make STOI and MCD incomparable too.
-- With one seed, as the authors note (§VI), and 7 of 8 speakers declining (§V-B), a two-sided sign test gives p = 0.07, with no interval for the 0.031 drop (inference).
-- That "this degradation is concentrated in specific" tracking dimensions (Abstract) fits Fig. 3 poorly: the Upper Lip Z loss (about 0.17) is offset by the Lower Lip Z gain (0.16, §V-D), and the net drop comes from 8 of the other 10 sites, four by 0.06 to 0.08, (inference, Fig. 3). Tongue Dorsum Z is negative for both VTL systems yet enters the signed mean (§IV-C, Fig. 3).
+- With one seed, as the authors note (§VI), and 7 of 8 speakers declining (§V-B), a two-sided sign test gives p = 0.07, with no interval for the 0.031 drop<!--calc-->.
+- That "this degradation is concentrated in specific" tracking dimensions (Abstract) fits Fig. 3 poorly: the Upper Lip Z loss (about 0.17) is offset by the Lower Lip Z gain (0.16, §V-D), and the net drop comes from 8 of the other 10 sites, four by 0.06 to 0.08, (<!--calc-->Fig. 3). Tongue Dorsum Z is negative for both VTL systems yet enters the signed mean (§IV-C, Fig. 3).
 - The authors limit the trade-off to "this setting" (§I, §V-B) and caution about TensorTract 2 (§V-A), but the title and the abstract's closing recommendation state it generally.
 
 ## What the field needs next
@@ -142,11 +142,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
-- [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../nasovoce/) (2026). Nose-pad mic plus vibration sensor (M05) and dual-input fusion (M06) are standard; noise is added to the mic only, so the robustness claim is untested in real noise (M12, behind).
-- [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](../sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/) (2026). Open-vocabulary acoustic sensing on glasses (M05) and a one-speaker paired corpus (M11) are standard; voiced-data gains follow 2020 EMG work; one-speaker tests without spread lag the field (M12).
-- [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](../poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/) (2025). Sensing, shared model and joint word-plus-identity output are each standard; whisper adds nothing over the 91.4% ultrasonic-only baseline, and impostors are training participants (M12 behind).
-- [Silent Speech Sentence Recognition with Six-Axis Accelerometers using Conformer and CTC Algorithm](../silent-speech-sentence-recognition-with-six-axis-accelerometers-using-conformer-and-ctc-algorith/) (2025). CTC decoder (M06), concatenated training sentences (M03) and six IMUs (M05) are standard: CTC silent-phrase decoding predates it; 97.17% is a word ratio on 4 people, split unstated.
-- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor (M05) and decoder (M06): one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
+- [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../nasovoce/) (2026). Nose-pad mic plus vibration sensor and dual-input fusion are standard; noise is added to the mic only, so the robustness claim is untested in real noise (evaluation, behind).
+- [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](../sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/) (2026). Open-vocabulary acoustic sensing on glasses and a one-speaker paired corpus are standard; voiced-data gains follow 2020 EMG work; one-speaker tests without spread lag the field.
+- [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](../poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/) (2025). Sensing, shared model and joint word-plus-identity output are each standard; whisper adds nothing over the 91.4% ultrasonic-only baseline, and impostors are training participants (evaluation behind).
+- [Silent Speech Sentence Recognition with Six-Axis Accelerometers using Conformer and CTC Algorithm](../silent-speech-sentence-recognition-with-six-axis-accelerometers-using-conformer-and-ctc-algorith/) (2025). CTC decoder, concatenated training sentences and six IMUs are standard: CTC silent-phrase decoding predates it; 97.17% is a word ratio on 4 people, split unstated.
+- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor and decoder: one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
 - [Unvoiced: Designing an LLM-assisted Unvoiced User Interface using Earables](../unvoiced-designing-an-llm-assisted-unvoiced-user-interface-using-earables/) (2024). Twin-IMU earable captures jaw motion during unvoiced speech; spectrograms are transcribed by Whisper and gaps filled by GPT-4, giving 93-99% task completion and 0.07-0.14 WER across 19 users.
 
 ---

@@ -4,13 +4,13 @@ Tang, C., Mallah, J., Kazieczko, D., Yi, W., Kandukuri, T. R., Occhipinti, E., M
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05): four dry textile EMG electrodes in a headphone earmuff. This is standard: moving dry electrodes from the face into a worn object follows a dry-electrode necklace [[2]](#ref-2), and no condition compares the earmuff with conventional electrodes on the same words. The decoder (M06), a 1D SE-ResNet, is standard; its claimed adaptation to contact quality rests on one example (Fig. 5). The 96% on ten words comes from one random 80/20 sample split pooled over four people, without seeds, repeated runs or stated speaker separation (Sec. III.A), and rests on about 200 test samples (inference from Fig. 4). "Real-time" and "low-power" are not measured.
+The paper [[1]](#ref-1) changes the sensor (M05): four dry textile EMG electrodes in a headphone earmuff. This is standard: moving dry electrodes from the face into a worn object follows a dry-electrode necklace [[2]](#ref-2), and no condition compares the earmuff with conventional electrodes on the same words. The decoder (M06), a 1D SE-ResNet, is standard; its claimed adaptation to contact quality rests on one example (Fig. 5). The 96% on ten words comes from one random 80/20 sample split pooled over four people, without seeds, repeated runs or stated speaker separation (Sec. III.A), and rests on about 200 test samples (from Fig. 4)<!--calc-->. "Real-time" and "low-power" are not measured.
 
 ## Against the field, component by component
 
 ### M05 Sensors: electrodes in a worn object
 
-**Usual approach:** among 21 speech-sensing studies whose ledger names dry, textile or worn-object electrodes (pattern match, an upper bound, non-EMG wearables included; Appendix), the most frequent electrode wording is adhesive or tattoo-like patches, 16; neck-worn objects 7, ear-worn 7, glasses or mask 5 (overlapping mentions). The paper mounts towel electrodes in an earmuff instead.
+**Usual approach:** among 21 speech-sensing studies that name dry, textile or worn-object electrodes (an upper bound, non-EMG wearables included; Appendix), the most frequent electrode wording is adhesive or tattoo-like patches, 16; neck-worn objects 7, ear-worn 7, glasses or mask 5 (overlapping mentions). The paper mounts towel electrodes in an earmuff instead.
 
 **State of the art:** in 2026 a textile scarf reaches 98.7% on five silent phrases, half the target's ten classes, in its baseline configuration (Fig. 5); its leave-one-subject-out tests on 10 subjects sit in the supplement [[3]](#ref-3) [later].
 
@@ -18,42 +18,42 @@ Nine months earlier, [[2]](#ref-2) put dry electrodes around the neck instead of
 
 ### M06 Decoder: closed-set classifier with channel attention
 
-**Usual approach:** no family dominates among the 355 of 360 closed-vocabulary word-classification studies with a ledger model family: "other" covers 82, CNN 35 (slot-filled; Appendix).
+**Usual approach:** no family dominates among the 355 of 360 closed-vocabulary word-classification studies with a model family: "other" covers 82, CNN 35 (Appendix).
 
 **State of the art:** in 2024, 99.6% word accuracy on day-one prompted sentences from a 50-word vocabulary, intracortical [[4]](#ref-4); a cross-signal ceiling on sentences, not isolated words. The closest surface-EMG closed-set figure here is 93.9% on 11 words [[2]](#ref-2).
 
-The paper reads the SE weights as favouring channels 1 and 2 with stable coupling over channels 3 and 4 (Sec. III.C, Fig. 5): one example, contact quality judged from the signals rather than measured, and SE acts on feature maps, whose mapping to the four electrodes is not given (inference). The SE-ResNet against ResNet gap (Fig. 6) comes from one split without spread. Verdict: standard.
+The paper reads the SE weights as favouring channels 1 and 2 with stable coupling over channels 3 and 4 (Sec. III.C, Fig. 5): one example, contact quality judged from the signals rather than measured, and SE acts on feature maps, whose mapping to the four electrodes is not given<!--calc-->. The SE-ResNet against ResNet gap (Fig. 6) comes from one split without spread. Verdict: standard.
 
 ### M12 Evaluation: test split
 
-**Usual approach:** no split protocol dominates among 143 wearable-sensor word-classification studies (pattern match, overlapping; Appendix): speaker-disjoint 65, random or k-fold 58, separate session or day 44.
+**Usual approach:** no split protocol dominates among 143 wearable-sensor word-classification studies (overlapping; Appendix): speaker-disjoint 65, random or k-fold 58, separate session or day 44.
 
 **State of the art:** in 2026, 85.8% on 26 words with subject-independent folds and a re-test after re-attachment [[5]](#ref-5) [later].
 
-Whether a subject or session sits on both sides of the split is not stated (Sec. III.A). Fig. 4 rates move in 5% steps and the off-diagonal cells sum to eight errors, consistent with 20 test samples per class, 200 in total (inference). [[2]](#ref-2) gave confidence intervals over 10 splits, a chance level of about 9% and a cross-speaker one-shot test (Sec. 4.1-4.2); the target reports neither, and chance here is 10% (inference). Verdict: not reported.
+Whether a subject or session sits on both sides of the split is not stated (Sec. III.A). Fig. 4 rates move in 5% steps and the off-diagonal cells sum to eight errors, consistent with 20 test samples per class, 200 in total<!--calc-->. [[2]](#ref-2) gave confidence intervals over 10 splits, a chance level of about 9% and a cross-speaker one-shot test (Sec. 4.1-4.2); the target reports neither, and chance here is 10%<!--calc-->. Verdict: not reported.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Silently mouthed command words, cued | Prompted words or sentences (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Word class labels only | Paired audio or text labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pooled supervised training, four subjects | Per-study supervised training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Silent articulation, one word per 3-s window | Offline decoding of produced (voiced or silent) speech (slot-filled 6,538) | – | standard |
-| M05 Sensors | 4 dry textile EMG electrodes in a headphone earmuff | Adhesive or tattoo-like skin patches (pattern match 16) | [[3]](#ref-3) [later]: 98.7%, five phrases, baseline configuration | standard |
-| M06 Processing and decoding | 1D SE-ResNet, 10-way softmax | Unnamed "other" label (largest named: CNN 35) (slot-filled 82) | [[4]](#ref-4): 99.6%, sentences from a 50-word vocabulary, intracortical | standard |
-| M07 Lexicon and LM | None | No lexicon or language model (slot-filled 120) | – | not applicable |
-| M08 Output | One of ten command labels | Text or class labels (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Own ten-word set, cued labels | Own recorded corpus (slot-filled 239) | – | standard |
-| M12 Evaluation | Random 80/20 sample split, no spread | Speaker-disjoint most frequent, no majority (pattern match 65) | [[5]](#ref-5) [later]: 85.8%, 26 words, subject-independent | not reported |
-| M13 Device and cost | External PC or phone; FLOPs-based latency | Device constraints reported (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | Silently mouthed command words, cued | Prompted words or sentences (4,015) | – | standard |
+| M02 Training-only supervision | Word class labels only | Paired audio or text labels (31) | – | standard |
+| M03 Training and adaptation | Pooled supervised training, four subjects | Per-study supervised training (1,608) | – | standard |
+| M04 Use-time action | Silent articulation, one word per 3-s window | Offline decoding of produced (voiced or silent) speech (6,538) | – | standard |
+| M05 Sensors | 4 dry textile EMG electrodes in a headphone earmuff | Adhesive or tattoo-like skin patches (16) | [[3]](#ref-3) [later]: 98.7%, five phrases, baseline configuration | standard |
+| M06 Processing and decoding | 1D SE-ResNet, 10-way softmax | Unnamed "other" label (largest named: CNN 35) (82) | [[4]](#ref-4): 99.6%, sentences from a 50-word vocabulary, intracortical | standard |
+| M07 Lexicon and LM | None | No lexicon or language model (120) | – | not applicable |
+| M08 Output | One of ten command labels | Text or class labels (3,760) | – | standard |
+| M09 Confirmation | None | Mostly absent (82) | – | not applicable |
+| M10 Correction | None | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | Own ten-word set, cued labels | Own recorded corpus (239) | – | standard |
+| M12 Evaluation | Random 80/20 sample split, no spread | Speaker-disjoint most frequent, no majority (65) | [[5]](#ref-5) [later]: 85.8%, 26 words, subject-independent | not reported |
+| M13 Device and cost | External PC or phone; FLOPs-based latency | Device constraints reported (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - Superiority over single-channel and non-adaptive baselines (Abstract) rests on one split with unstated baseline settings (Fig. 6, §III.D.1).
-- Removing the 20-450 Hz filter lowers SE-ResNet accuracy from 96% to 76.5%, 19.5 points or 20.3% relative (inference): filtering matters, but no walking or head-movement condition tests motion robustness (Fig. 6).
+- Removing the 20-450 Hz filter lowers SE-ResNet accuracy from 96% to 76.5%, 19.5 points or 20.3% relative<!--calc-->: filtering matters, but no walking or head-movement condition tests motion robustness (Fig. 6).
 - The single-channel drop of "nearly 40%" does not say points or relative (§III.D.1).
 - Decoding runs on an external PC or phone over Wi-Fi; latency is a FLOPs estimate at an assumed 10 GFLOPs/ms, and no power figure backs "low-power" (§II.A.2).
 - The authors name the small vocabulary and participant pool and silver-paste adhesion as limits (§IV).

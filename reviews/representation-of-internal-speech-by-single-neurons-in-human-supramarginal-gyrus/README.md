@@ -61,7 +61,7 @@ Participant 2 averages 23% over 7 runs (§Results). Not ahead: fNIRS classified 
 
 **State of the art:** [later] In 2026, an HD-ECoG speech-imagery study used video and audio surveillance in nine participants and orofacial EMG in four, at median 80.4% syllable accuracy (chance 16.7%) [[11]](#ref-11).
 
-The authors remove 3 trials with audible speech and state that S1 "served as a control for synchronized face and lip movements" (§Discussion). Their S1 arrays lie in arm and hand cortex and respond to vocalized speech (§Discussion), so they cannot rule out sub-audible articulation (inference). Verdict: standard.
+The authors remove 3 trials with audible speech and state that S1 "served as a control for synchronized face and lip movements" (§Discussion). Their S1 arrays lie in arm and hand cortex and respond to vocalized speech (§Discussion), so they cannot rule out sub-audible articulation<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -83,8 +83,8 @@ The authors remove 3 trials with audible speech and state that S1 "served as a c
 
 ## Where the claims outrun the evidence
 
-- Cue carry-over: participant 1 decodes 46% offline in the cue phase, 31% and 34% in the delays, against 55% in the internal phase (Fig. 5a). The authors argue the internal phase exceeds the delay, so they "did not simply decode sustained activity from the cue phase" (§Discussion), and that cue and internal similarity "may stem from internal speech activation during the silent reading of the cue" (§Results). A higher internal score does not show the cue adds nothing (inference), and no condition shows the cue without internal speech.
-- "We averaged 79%" (§Abstract) covers the 5 runs with 16–20 repetitions per word; the other 8 average 59% (P = 0.029, Fig. 5b); all 13 runs average about 67% (inference).
+- Cue carry-over: participant 1 decodes 46% offline in the cue phase, 31% and 34% in the delays, against 55% in the internal phase (Fig. 5a). The authors argue the internal phase exceeds the delay, so they "did not simply decode sustained activity from the cue phase" (§Discussion), and that cue and internal similarity "may stem from internal speech activation during the silent reading of the cue" (§Results). A higher internal score does not show the cue adds nothing<!--calc-->, and no condition shows the cue without internal speech.
+- "We averaged 79%" (§Abstract) covers the 5 runs with 16–20 repetitions per word; the other 8 average 59% (P = 0.029, Fig. 5b); all 13 runs average about 67%<!--calc-->.
 - "High-performance" (§Abstract) rests on participant 1 (participant 2: 23% online).
 - Strategy robustness rests on a four-word task (94% highest, chance 25%) on one session day and self-report (§Methods).
 
@@ -151,12 +151,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores (M07) and cross-language pretraining (M03) are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
-- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding (M06) and autoencoder guidance (M02) are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
-- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Reaches 2.5% online large-vocabulary WER and 248 h of home use in one participant; rapid calibration is a cross-study claim and the 97.5% conversation accuracy matches the Copy Task figure.
-- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps (M06) is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (M12, behind).
-- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). M06 standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. M03 and M12 standard; subject-independent runs at or near chance.
-- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (M03, already in baseline DeWave) and regional encoders (M06) standard; evaluation (M12) behind: generation mode and noise control unstated, baselines teacher-forced.
+- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores and cross-language pretraining are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
+- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding and autoencoder guidance are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
+- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Lowest online large-vocabulary error of any speech neuroprosthesis, then and now: 2.5% WER, with 248 h of home use, in one participant. Rapid calibration is a cross-study claim.
+- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (evaluation, behind).
+- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). Decoding standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. Training and evaluation standard; subject-independent runs at or near chance.
+- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (training, already in baseline DeWave) and regional encoders standard; evaluation behind: generation mode and noise control unstated, baselines teacher-forced.
 
 ---
 

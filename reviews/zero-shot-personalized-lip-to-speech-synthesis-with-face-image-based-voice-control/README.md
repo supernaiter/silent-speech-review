@@ -35,23 +35,23 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: a face embedding instead of reference audio sets the voice at use time (M07), and training separates content from identity with a VAE prior and teaches the face encoder from a speech speaker encoder (M03). Both are standard. Facetron already predicted speaker features from face images with an encoder trained by cosine similarity to a pre-trained prosody embedding, tested on held-out GRID speakers [[2]](#ref-2); it is not cited, so the "first attempt" claim (Abstract) fails. The face route trails the audio route it replaces: unseen-speaker EER 36.72 against 26.57 (Table 1), 38% higher (inference). The ablations do support both training pieces. No ASR word error is reported, though Table 2's baselines have published word error on that split [[3]](#ref-3), and Table 2 scores the reference-speech model, not the zero-shot one.
+The paper [[1]](#ref-1) changes two components: a face embedding instead of reference audio sets the voice at use time (M07), and training separates content from identity with a VAE prior and teaches the face encoder from a speech speaker encoder (M03). Both are standard. Facetron already predicted speaker features from face images with an encoder trained by cosine similarity to a pre-trained prosody embedding, tested on held-out GRID speakers [[2]](#ref-2); it is not cited, so the "first attempt" claim (Abstract) fails. The face route trails the audio route it replaces: unseen-speaker EER 36.72 against 26.57 (Table 1), 38% higher<!--calc-->. The ablations do support both training pieces. No ASR word error is reported, though Table 2's baselines have published word error on that split [[3]](#ref-3), and Table 2 scores the reference-speech model, not the zero-shot one.
 
 ## Against the field, component by component
 
 ### M07 Use-time information: face image instead of reference audio
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 21 name a reference-audio speaker embedding, as the cited VCVTS does [[4]](#ref-4), and 16 a face- or video-derived one; the paper joins the minority (Sec. 2).
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 21 name a reference-audio speaker embedding, as the cited VCVTS does [[4]](#ref-4), and 16 a face- or video-derived one; the paper joins the minority (Sec. 2).
 
-**State of the art:** In 2024 V2SFlow [[5]](#ref-5) [later] reached SECS 0.664 on unseen LRS3 speakers with a video-derived embedding against 0.851 with an audio-derived one, both at 28.5% WER (Table I): the gap shown here on GRID persists (inference).
+**State of the art:** In 2024 V2SFlow [[5]](#ref-5) [later] reached SECS 0.664 on unseen LRS3 speakers with a video-derived embedding against 0.851 with an audio-derived one, both at 28.5% WER (Table I): the gap shown here on GRID persists<!--calc-->.
 
 Facetron is the deciding prior: its speaker features "are predicted from face images using a face encoder trained through cross-modal learning with a pre-trained acoustic model" (Abstract), with four GRID speakers held out (Sec. V-B) [[2]](#ref-2). The increments are a speaker-verification teacher, two added losses (Sec. 2.2), and an identity-level test on 13 unseen speakers where Facetron tested gender recognition (99.22%). DiffV2S [[6]](#ref-6) [concurrent] also uses video.
 
-Listeners rate the face voice near the reference-speech voice (MOS-FVM 3.133 against 3.172; ground truth 3.783), but the verifier does not (EER 36.72 against 26.57; ground truth 6.751) (Table 1). The face recovers part of the voice, not the speaker's own (inference). Verdict: standard.
+Listeners rate the face voice near the reference-speech voice (MOS-FVM 3.133 against 3.172; ground truth 3.783), but the verifier does not (EER 36.72 against 26.57; ground truth 6.751) (Table 1). The face recovers part of the voice, not the speaker's own<!--calc-->. Verdict: standard.
 
 ### M03 Training: VAE disentanglement and face-voice learning
 
-**Usual approach:** Of 18 unique studies training a non-acoustic speech encoder against identity (pattern match, Appendix), 6 use gradient reversal and 5 a content-identity split, the paper's category; none dominates. Oneață et al. added losses to "dispel the identity from the video embeddings" on GRID in 2021 [[7]](#ref-7), as Wand and Schmidhuber did for a lipreader [[8]](#ref-8); neither is cited. The paper uses a KL prior on the content posterior instead (Sec. 3.2).
+**Usual approach:** Of 18 unique studies training a non-acoustic speech encoder against identity (Appendix), 6 use gradient reversal and 5 a content-identity split, the paper's category; none dominates. Oneață et al. added losses to "dispel the identity from the video embeddings" on GRID in 2021 [[7]](#ref-7), as Wand and Schmidhuber did for a lipreader [[8]](#ref-8); neither is cited. The paper uses a KL prior on the content posterior instead (Sec. 3.2).
 
 **State of the art:** In 2024 V2SFlow [[5]](#ref-5) [later] kept identity in a separate speaker attribute; removing it lowers SECS from 0.664 to 0.587 at WER 28.5% against 28.7% (Table III).
 
@@ -59,7 +59,7 @@ The ablations are the best evidence: unseen, removing the VAE raises EER from 36
 
 ### M06 Waveform generation (incidental)
 
-**Usual approach:** Of the 165 studies, 49 name a neural vocoder and 16 Griffin-Lim (pattern match, Appendix). The paper uses Griffin-Lim (Sec. 2.1); VCVTS [[4]](#ref-4) and Facetron [[2]](#ref-2) had neural vocoders.
+**Usual approach:** Of the 165 studies, 49 name a neural vocoder and 16 Griffin-Lim (Appendix). The paper uses Griffin-Lim (Sec. 2.1); VCVTS [[4]](#ref-4) and Facetron [[2]](#ref-2) had neural vocoders.
 
 **State of the art:** On GRID unseen speakers the lowest WER is the end-to-end WGAN (arXiv 2021) [[9]](#ref-9), 16.05%, in Table VII of [[3]](#ref-3) [concurrent], whose own best is 17.08%.
 
@@ -67,7 +67,7 @@ Ground truth through Griffin-Lim reaches only PESQ 3.293 (Table 1), which bounds
 
 ### M12 Evaluation (incidental)
 
-**Usual approach:** Of the 165 studies, 83 run a listener test, 51 test unseen speakers and 38 score ASR word error on the output (pattern match, Appendix); the paper lacks the third.
+**Usual approach:** Of the 165 studies, 83 run a listener test, 51 test unseen speakers and 38 score ASR word error on the output (Appendix); the paper lacks the third.
 
 **State of the art:** 16.05% WER (arXiv 2021) [[9]](#ref-9), as above; Facetron reported 14.7% on its own four held-out speakers [[2]](#ref-2).
 
@@ -77,19 +77,19 @@ Table 2's End-to-End GAN (0.568/0.289/1.370) and SVTS (0.588/0.318/1.400) values
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | GRID read speech | Recorded speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Paired-audio spectra | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | VAE prior; speech-taught face encoder | Gradient reversal or split (pattern match 6) | [[5]](#ref-5) (2024): SECS 0.664 | standard |
-| M04 Use-time action | Overt speech | Overt speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Lip crop, face frame | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Griffin-Lim | Neural vocoder (pattern match 49) | [[9]](#ref-9) (arXiv 2021): WER 16.05% | standard |
-| M07 Lexicon and LM | Face embedding | Audio reference (pattern match 21) | [[5]](#ref-5) (2024): SECS 0.664 | standard |
-| M08 Output | Waveform | Waveform (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | GRID, 13 unseen | Corpus (slot-filled 234) | – | standard |
-| M12 Evaluation | MOS, EER; no WER | Listener test (pattern match 83) | [[9]](#ref-9) (arXiv 2021): WER 16.05% | standard |
-| M13 Device and cost | Offline | Offline (slot-filled 6,075) | – | standard |
+| M01 Training-time action | GRID read speech | Recorded speech (3,882) | – | standard |
+| M02 Training-only supervision | Paired-audio spectra | Paired audio (31) | – | standard |
+| M03 Training and adaptation | VAE prior; speech-taught face encoder | Gradient reversal or split (6) | [[5]](#ref-5) (2024): SECS 0.664 | standard |
+| M04 Use-time action | Overt speech | Overt speech (5,595) | – | standard |
+| M05 Sensors | Lip crop, face frame | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | Griffin-Lim | Neural vocoder (49) | [[9]](#ref-9) (arXiv 2021): WER 16.05% | standard |
+| M07 Lexicon and LM | Face embedding | Audio reference (21) | [[5]](#ref-5) (2024): SECS 0.664 | standard |
+| M08 Output | Waveform | Waveform (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | GRID, 13 unseen | Corpus (234) | – | standard |
+| M12 Evaluation | MOS, EER; no WER | Listener test (83) | [[9]](#ref-9) (arXiv 2021): WER 16.05% | standard |
+| M13 Device and cost | Offline | Offline (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -157,11 +157,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC (M02) and Efficient Conformer back-ends (M06): standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
-- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech (M06) and modality dropout (M03) are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
-- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
-- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder (M03): standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
-- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck (M06) and AV contrastive alignment (M02) are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
+- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC and Efficient Conformer back-ends: standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
+- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech and modality dropout are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
+- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
+- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder: standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
+- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck and AV contrastive alignment are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 
 ---

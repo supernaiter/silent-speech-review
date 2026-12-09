@@ -4,37 +4,37 @@ Wairagkar, Card, Singer-Clark, Hou, Iacobacci, Miller, Hochberg, Brandman, Stavi
 
 ## Verdict
 
-The paper [[1]](#ref-1) changed the training targets (M02, TTS audio aligned to neurally inferred boundaries), the decoder (M06, causal closed-loop synthesis) and the output (M08, voice with intonation and pitch). All three are standard: closed-loop synthesis existed for vowels and unintelligible words, and all results are from one participant. The main claim holds: sentence-level voice from intracortical signals, heard as the user attempts to speak, with acoustic leakage ruled out. Intelligibility is weaker than the headline: 94.34% six-choice matching (chance about 17%, inference) sits beside a 43.75% median open-transcription WER that the authors also report (Fig. 2l). The same group's [later] causal model reaches 5.24% listener WER on this paper's benchmark, offline with simulated real-time inference [[2]](#ref-2), so this paper is the closed-loop proof, not the quality benchmark.
+The paper [[1]](#ref-1) changed the training targets (M02, TTS audio aligned to neurally inferred boundaries), the decoder (M06, causal closed-loop synthesis) and the output (M08, voice with intonation and pitch). All three are standard: closed-loop synthesis existed for vowels and unintelligible words, and all results are from one participant. The main claim holds: sentence-level voice from intracortical signals, heard as the user attempts to speak, with acoustic leakage ruled out. Intelligibility is weaker than the headline: 94.34% six-choice matching (chance about 17%)<!--calc--> sits beside a 43.75% median open-transcription WER that the authors also report (Fig. 2l). The same group's [later] causal model reaches 5.24% listener WER on this paper's benchmark, offline with simulated real-time inference [[2]](#ref-2), so this paper is the closed-loop proof, not the quality benchmark.
 
 ## Against the field, component by component
 
 ### M06 Decoding: causal closed-loop synthesis
 
-**Usual approach:** Of 87 studies pairing synthesis with real-time or causal operation (pattern match, unique studies), 24 describe offline or acausal decoding and 9 causal frame-level models (upper bounds); the paper is causal at 10 ms.
+**Usual approach:** Of 87 studies pairing synthesis with real-time or causal operation (unique studies), 24 describe offline or acausal decoding and 9 causal frame-level models (upper bounds); the paper is causal at 10 ms.
 
-**State of the art:** Earlier closed loops gave vowel formants within 50 ms (2009) [[3]](#ref-3) or unintelligible imagined words (2021) [[4]](#ref-4); [concurrent] ECoG work output a six-word vocabulary seconds after overt speech (2024) [[5]](#ref-5). Today: 5.24% listener WER on the same benchmark, offline (2026) [[2]](#ref-2) ([later]), 88% below this paper's closed-loop 43.75% (inference).
+**State of the art:** Earlier closed loops gave vowel formants within 50 ms (2009) [[3]](#ref-3) or unintelligible imagined words (2021) [[4]](#ref-4); [concurrent] ECoG work output a six-word vocabulary seconds after overt speech (2024) [[5]](#ref-5). Today: 5.24% listener WER on the same benchmark, offline (2026) [[2]](#ref-2) ([later]), 88% below this paper's closed-loop 43.75%<!--calc-->.
 
 Neither deciding prior synthesizes open sentences (Appendix), but both are closed loops; verdict: standard. "Instantaneous" means acquisition-to-synthesis processing within 10 ms; the playback driver added the largest delay (Extended Data Fig. 1c), with no end-to-end figure in the text. The follow-up puts this system at 25 ms [[2]](#ref-2), versus 30–70 ms in 2009 [[3]](#ref-3).
 
 ### M02 Training targets: TTS aligned by the decoder
 
-**Usual approach:** Paired audio is the largest named kind (7 of 32 slot-filled; 8 "other"); without it, 15 of 56 studies (pattern match, unique studies) use TTS targets and 2 a reference speaker; the closest prior trained reference-speaker or TTS units with CTC, needing no alignment (2023) [[6]](#ref-6).
+**Usual approach:** Paired audio is the largest named kind (7 of 32 ; 8 "other"); without it, 15 of 56 studies (unique studies) use TTS targets and 2 a reference speaker; the closest prior trained reference-speaker or TTS units with CTC, needing no alignment (2023) [[6]](#ref-6).
 
 **State of the art:** The [later] follow-up keeps time-aligned synthetic targets, reaching 5.24% WER (2026) [[2]](#ref-2).
 
-3 of the 56 match the neural-alignment pattern (pattern match, upper bound; Appendix): this paper and two [later] works, Brain2Speech-Net (2026) [[7]](#ref-7), which aligns neural frames to TTS phonemes, and MindVoice (2026) [[8]](#ref-8), which aligns embeddings, not timing. Verdict: standard; no alternative alignment is tested, so its benefit is not shown.
+3 of the 56 match the neural-alignment pattern (upper bound; Appendix): this paper and two [later] works, Brain2Speech-Net (2026) [[7]](#ref-7), which aligns neural frames to TTS phonemes, and MindVoice (2026) [[8]](#ref-8), which aligns embeddings, not timing. Verdict: standard; no alternative alignment is tested, so its benefit is not shown.
 
 ### M08 Output: voice with prosody
 
-**Usual approach:** Audio output in 11 of 22 neural-synthesis studies (slot-filled). Earlier sentence synthesis scored 31% listener WER from a 25-word pool in speakers who could talk (2019) [[9]](#ref-9) and 54.4% on 1,024 words in anarthria (2023) [[6]](#ref-6).
+**Usual approach:** Audio output in 11 of 22 neural-synthesis studies. Earlier sentence synthesis scored 31% listener WER from a 25-word pool in speakers who could talk (2019) [[9]](#ref-9) and 54.4% on 1,024 words in anarthria (2023) [[6]](#ref-6).
 
 **State of the art:** 5.24% listener WER, same participant (2026) [[2]](#ref-2) ([later]).
 
-The 10.65-point gain over ECoG crosses participants, sensors and sentences (inference). Question and emphasis contours are predefined profiles triggered by binary decoders (Methods): classified, not synthesized; only the three singing pitch levels are decoded continuously (Fig. 3). Verdict: standard.
+The 10.65-point gain over ECoG crosses participants, sensors and sentences<!--calc-->. Question and emphasis contours are predefined profiles triggered by binary decoders (Methods): classified, not synthesized; only the three singing pitch levels are decoded continuously (Fig. 3). Verdict: standard.
 
 ### M12 Evaluation: listener tests
 
-**Usual approach:** Crowd-worker transcription is the commonest named protocol (15 of 79 topic-table studies, pattern match); the paper leads with Pearson r and six-choice matching.
+**Usual approach:** Crowd-worker transcription is the commonest named protocol (15 of 79 topic-table studies); the paper leads with Pearson r and six-choice matching.
 
 **State of the art:** Open transcription, 7 listeners per trial, here and in the follow-up (2026) [[2]](#ref-2).
 
@@ -44,25 +44,25 @@ The contamination control is strong: 3.03% of 627 trials were acoustically corre
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued attempted sentences | Attempted or overt cued speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | TTS targets, neural alignment | TTS-generated targets (15 of 56) (pattern match 56) | 5.24% listener WER, offline causal [[2]](#ref-2) | standard |
-| M03 Training and adaptation | Cumulative multi-session training | Supervised training on accumulated sessions (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Attempted vocalized; mimed | Cued attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | 256 intracortical electrodes | Intracortical arrays (67 of 72) (pattern match 75) | [concurrent] 256 electrodes, 2.5% text WER [[10]](#ref-10) | standard |
-| M06 Processing and decoding | Causal 10 ms synthesis, closed loop | Offline acausal 24, causal 9 (of 87) (pattern match 87) | 5.24% listener WER, offline causal [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | None | No lexicon in synthesis (slot-filled 120) | – | standard |
-| M08 Output | Voice with intonation and pitch | Audio output (11 of 22) (pattern match 35) | 5.24% listener WER, offline causal [[2]](#ref-2) | standard |
-| M09 Confirmation | None | Confirmation step (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Correction loop (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Cued text; TTS proxy audio | Recorded or cued reference (slot-filled 239) | – | standard |
-| M12 Evaluation | r, six-choice, open transcription | Crowd-worker listeners (15 of 79) (pattern match 37) | Open transcription, 7 listeners [[2]](#ref-2) | standard |
-| M13 Device and cost | Percutaneous, lab, one participant | Lab sessions, single participant (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Cued attempted sentences | Attempted or overt cued speech (3,882) | – | standard |
+| M02 Training-only supervision | TTS targets, neural alignment | TTS-generated targets (15 of 56) (56) | 5.24% listener WER, offline causal [[2]](#ref-2) | standard |
+| M03 Training and adaptation | Cumulative multi-session training | Supervised training on accumulated sessions (1,526) | – | standard |
+| M04 Use-time action | Attempted vocalized; mimed | Cued attempted speech (5,595) | – | standard |
+| M05 Sensors | 256 intracortical electrodes | Intracortical arrays (67 of 72) (75) | [concurrent] 256 electrodes, 2.5% text WER [[10]](#ref-10) | standard |
+| M06 Processing and decoding | Causal 10 ms synthesis, closed loop | Offline acausal 24, causal 9 (of 87) (87) | 5.24% listener WER, offline causal [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | None | No lexicon in synthesis (120) | – | standard |
+| M08 Output | Voice with intonation and pitch | Audio output (11 of 22) (35) | 5.24% listener WER, offline causal [[2]](#ref-2) | standard |
+| M09 Confirmation | None | Confirmation step (82) | – | not applicable |
+| M10 Correction | None | Correction loop (82) | – | not applicable |
+| M11 Reference construction | Cued text; TTS proxy audio | Recorded or cued reference (239) | – | standard |
+| M12 Evaluation | r, six-choice, open transcription | Crowd-worker listeners (15 of 79) (37) | Open transcription, 7 listeners [[2]](#ref-2) | standard |
+| M13 Device and cost | Percutaneous, lab, one participant | Lab sessions, single participant (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - Proxy target (§ Automated evaluation metrics): r is computed against TTS audio aligned by the previous decoder, so mimed r = 0.82 versus 0.83 shows timing consistency, not intelligibility; mimed trials get no open transcription of their own.
 - Residual speech (Fig. 2l): 96.43% to 43.75% WER is fair within one participant, on only 20 residual-speech trials.
-- Intonation (Fig. 3): 90.5% and 95.7% lack trial counts and intervals; pitch pairs at 73.02% face 50% chance (inference).
+- Intonation (Fig. 3): 90.5% and 95.7% lack trial counts and intervals; pitch pairs at 73.02% face 50% chance<!--calc-->.
 - Generality (§ Limitations): one participant, one model per session, no seeds.
 
 ## What the field needs next

@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes two components. Its visual phone recognizer (M06
 
 ### M06 Processing: visual phone recognizer
 
-**Usual approach:** HMMs over frame features: 10 of 12 prior unique studies (pattern match, Appendix), mostly EMG, e.g. context-independent phone HMMs with a trigram language model [[6]](#ref-6). The paper follows it: 41 context-independent HMMs on 30+30 PCA coefficients, three dictionary levels (§4.1).
+**Usual approach:** HMMs over frame features: 10 of 12 prior unique studies (Appendix), mostly EMG, e.g. context-independent phone HMMs with a trigram language model [[6]](#ref-6). The paper follows it: 41 context-independent HMMs on 30+30 PCA coefficients, three dictionary levels (§4.1).
 
 **State of the art:** 6.17% WER on the Silent Speech Challenge benchmark with a DNN-HMM, in 2019 [[7]](#ref-7) [later]; the target reports phone accuracy only, at best 67.6% (speaker A, word dictionary, Table 1).
 
@@ -26,7 +26,7 @@ Verdict standard. The departure is not the phoneme decision, which Kaburagi and 
 
 ### M12 Evaluation: listener test on oracle phones
 
-**Usual approach:** Apart from the target, the 29 confirmed listener-transcription studies in the published table (9 without a ledger year) date from 2014 on (Appendix); the prior output studies used a pairwise preference test [[4]](#ref-4) or informal judgment [[5]](#ref-5). Seven listeners transcribe 20 sentences here (§5.3).
+**Usual approach:** Apart from the target, the 29 confirmed listener-transcription studies in the published table (9 without a year) date from 2014 on (Appendix); the prior output studies used a pairwise preference test [[4]](#ref-4) or informal judgment [[5]](#ref-5). Seven listeners transcribe 20 sentences here (§5.3).
 
 **State of the art:** No comparable test exists; open transcription gives a median 43.75% WER for an intracortical neuroprosthesis with attempted speech, in 2025 [[13]](#ref-13) [later], and 60% word accuracy for the group's modal-speech conversion with two French speakers [[14]](#ref-14) [later].
 
@@ -41,9 +41,9 @@ Verdict standard: no confirmed prior used listener transcription (Appendix), but
 | M03 Training and adaptation | Speaker-dependent training, no adaptation | Speaker-dependent training | – | standard |
 | M04 Use-time action | Uttered (vocalized) read speech | Overt speech | – | standard |
 | M05 Sensors | Ultrasound plus two lip cameras, 29.97 Hz, PCA | Ultrasound and lip video | – | standard |
-| M06 Processing and decoding | Context-independent HMM-GMM, three dictionary levels | HMM recognizer (pattern match 10) | 6.17% WER, SSC benchmark, DNN-HMM [[7]](#ref-7) | standard |
+| M06 Processing and decoding | Context-independent HMM-GMM, three dictionary levels | HMM recognizer (10) | 6.17% WER, SSC benchmark, DNN-HMM [[7]](#ref-7) | standard |
 | M07 Lexicon and LM | Corpus dictionaries; pitch template | Lexicon constraint | – | standard |
-| M08 Output | Diphone unit selection, HNM | Frame-wise mapping (pattern match 3) | 15.93% ASR WER, TaL1 single speaker [[11]](#ref-11) | standard |
+| M08 Output | Diphone unit selection, HNM | Frame-wise mapping (3) | 15.93% ASR WER, TaL1 single speaker [[11]](#ref-11) | standard |
 | M09 Confirmation | Offline | None | – | not applicable |
 | M10 Correction | Offline | None | – | not applicable |
 | M11 Reference construction | Parallel audio and its forced alignment | Parallel audio | – | standard |
@@ -53,9 +53,9 @@ Verdict standard: no confirmed prior used listener transcription (Appendix), but
 ## Where the claims outrun the evidence
 
 - The authors limit the test to correct phones (§5.3), yet the "reasonable approach" conclusion rests on it with no aggregate score beside a 97% ceiling (Fig. 10) and no named speaker.
-- The hybrid scheme is said not to limit "the available vocabulary" (§4.2), yet its dictionaries come from the sentences that supply the test lists (§4.1), so every test word is covered (inference).
+- The hybrid scheme is said not to limit "the available vocabulary" (§4.2), yet its dictionaries come from the sentences that supply the test lists (§4.1), so every test word is covered<!--calc-->.
 - Speaker A's word-based accuracy is 66% in §5.3, 67.6% in Table 1.
-- The authors drop B's first 240 shifted sentences, report residual instability (§2) and focus on A (§4.2); with B 10.7 points lower (Table 1), the second speaker is no replication (inference).
+- The authors drop B's first 240 shifted sentences, report residual instability (§2) and focus on A (§4.2); with B 10.7 points lower (Table 1), the second speaker is no replication<!--calc-->.
 - Two of 26 jackknife experiments tune Gaussians and penalties (§4.1) and PCA uses a frame subset (§3); neither is stated to exclude test lists.
 
 ## What the field needs next

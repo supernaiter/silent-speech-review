@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) adds two training components to AV-HuBERT [[2]](#ref-2): unpaired text as unit targets (M02) and an audio-only corpus (M03). The text route is new for lip reading (0 of 266 prior, Appendix), but its loss is worth 0.3 VSR WER points at one budget, no spread reported (inference): standard. M03 is standard: five prior decoders used an audio-only corpus (Appendix), as did u-HuBERT [[3]](#ref-3) [concurrent]. The main confound is labels: the "only 30h labeled LRS3 data" framing (Sec. I) and the "-" under "Extra labeled" in Table I omit 452 h of transcribed TED-LIUM3 audio, whose loss gives 2.6 of the 3.8-point VSR gain at the 433 h budget (Table III, inference). Pseudo-labelling without extra data now reaches 21.5% against VATLM's self-trained 26.2% VSR WER at the same hours (503M against 332M parameters) [[4]](#ref-4) [later].
+The paper [[1]](#ref-1) adds two training components to AV-HuBERT [[2]](#ref-2): unpaired text as unit targets (M02) and an audio-only corpus (M03). The text route is new for lip reading (0 of 266 prior, Appendix), but its loss is worth 0.3 VSR WER points at one budget, no spread reported<!--calc-->: standard. M03 is standard: five prior decoders used an audio-only corpus (Appendix), as did u-HuBERT [[3]](#ref-3) [concurrent]. The main confound is labels: the "only 30h labeled LRS3 data" framing (Sec. I) and the "-" under "Extra labeled" in Table I omit 452 h of transcribed TED-LIUM3 audio, whose loss gives 2.6 of the 3.8-point VSR gain at the 433 h budget (Table III)<!--calc-->. Pseudo-labelling without extra data now reaches 21.5% against VATLM's self-trained 26.2% VSR WER at the same hours (503M against 332M parameters) [[4]](#ref-4) [later].
 
 ## Against the field, component by component
 
@@ -43,7 +43,7 @@ The paper [[1]](#ref-1) adds two training components to AV-HuBERT [[2]](#ref-2):
 
 **Usual approach:** 262 of 266 prior decoders use extra text, if at all, only in an external language model (regex term search, upper bound, Appendix). Four train on text with no recording, three via synthesized lip video such as DualLip [[5]](#ref-5), one via a text-trained viseme stage [[6]](#ref-6). VATLM maps text to AV-HuBERT units with a phoneme-to-unit model credited to SpeechLM [[7]](#ref-7) and SpeechUT [[8]](#ref-8) [concurrent], from overlapping authors (Sec. III-C): 0 of 266 prior and 0 of 37 [concurrent] decoders do this (Appendix).
 
-**State of the art:** In 2026 USR 2.0 [[4]](#ref-4) [later] reaches 21.5% VSR and 1.0% AVSR WER (Large, 503M, LRS3 plus VoxCeleb2 unlabelled, 433 h labelled, CTC-attention beam 40) against 26.2% and 1.2% for VATLM Large with self-training (332M, beam 50, no LM, Table I): 18% and 17% lower (inference).
+**State of the art:** In 2026 USR 2.0 [[4]](#ref-4) [later] reaches 21.5% VSR and 1.0% AVSR WER (Large, 503M, LRS3 plus VoxCeleb2 unlabelled, 433 h labelled, CTC-attention beam 40) against 26.2% and 1.2% for VATLM Large with self-training (332M, beam 50, no LM, Table I): 18% and 17% lower<!--calc-->.
 
 Without the text loss VSR WER moves from 48.0% to 48.3%, AVSR from 3.6% to 3.7% (Table III, Base, 30 h). The authors find extra speech more useful than extra text (Sec. VII). DualLip showed its text gain (GRID CER 10.9% to 2.66% with duration, 10% paired, speaker-dependent) [[5]](#ref-5). Against the 266 prior decoders (Appendix) their hedged claim holds: "To the best of our knowledge, this is the first work to integrate both visual information and textual information into speech representation learning in a unified framework" (Sec. VI). VATT [[9]](#ref-9), which they cite, joined video, audio and text outside speech recognition. Standard.
 
@@ -61,7 +61,7 @@ Without VATLM's audio loss AVSR WER rises from 3.6% to 3.9% (Table III). On LRS2
 
 **State of the art:** In 2026 USR 2.0 reports 36.2±0.5% VSR and 2.9±0.1% AVSR WER over three seeds (86M Base, LRS3 only, 30 h, Table 13) [[4]](#ref-4) [later].
 
-Ma et al. report 0.2- to 0.5-point SDs on LRS3 (Table 2); Table I lists their best-of-ten values (37.9%, 31.5%), not the means (38.6%, 32.1%). VATLM's 0.2- to 0.3-point margins sit inside that spread (inference). On the typical-of-the-field yardstick (18 of 21) M12 is standard.
+Ma et al. report 0.2- to 0.5-point SDs on LRS3 (Table 2); Table I lists their best-of-ten values (37.9%, 31.5%), not the means (38.6%, 32.1%). VATLM's 0.2- to 0.3-point margins sit inside that spread<!--calc-->. On the typical-of-the-field yardstick (18 of 21) M12 is standard.
 
 ## The 13 components
 
@@ -84,7 +84,7 @@ Ma et al. report 0.2- to 0.5-point SDs on LRS3 (Table 2); Table I lists their be
 ## Where the claims outrun the evidence
 
 - §I credits the gain to "only 30h labeled LRS3 data", Table I lists no extra labels; the 452 h audio-text loss alone lowers VSR WER from 51.8% (AV-HuBERT Base, Table I) to 49.2% (§V-D). The text route also rests on these transcripts, a limitation the authors list (§VII).
-- §I gives 8.4% relative VSR reduction for 42.6% against 46.1%, which is 7.6% (inference), and AVSR 3.8% where Table I has 4.0%.
+- §I gives 8.4% relative VSR reduction for 42.6% against 46.1%, which is 7.6%<!--calc-->, and AVSR 3.8% where Table I has 4.0%.
 - §V-D says WER "rises significantly" without both unpaired losses (48.0% to 49.2% VSR), untested.
 - §V-C assigns 24.3 to AVSR and 2.3 to VSR; Table II lists them the other way.
 - Paired audio and LRS3 both come from TED talks (§IV-A); test-talk overlap is not addressed.
@@ -154,12 +154,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory (M02) is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
-- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets (M02) and flow post-net (M06) are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (M12 behind).
-- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning (M07) is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
-- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion (M06) is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
-- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding (M06, M03) is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (M12 behind).
-- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss (M02) is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
+- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
+- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets and flow post-net are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (evaluation behind).
+- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
+- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
+- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (evaluation behind).
+- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
 
 ---
 

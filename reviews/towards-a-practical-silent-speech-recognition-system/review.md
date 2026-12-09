@@ -4,17 +4,17 @@ Deng, Y., Heaton, J. T., Meltzner, G. S. · Interspeech 2014 · [doi:10.21437/In
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the front end and recognizer (M06) and sensor set (M05), both standard (Appendix): window comparisons predate it [[2]](#ref-2), [[3]](#ref-3), and this group used 50 ms windows earlier [[4]](#ref-4), [[5]](#ref-5). The per-speaker window gain, 35.8% to 20.0% mean WER (Table 3), does not hold together: subjects 1 and 2 get 7.2% and 23.4%, values absent from the 12-setting grid of Table 2. The 11.2% mean WER comes from one session per speaker with no stated lexicon or language model (M07, not reported); 3 of 12 earlier sEMG recognizers tested held-out speakers or sessions (M12, behind; Appendix). The authors' own 4-point rise for four sensors (Sec. 4.3) is 36% relative if Table 7 shares the Table 6 data (inference), not "little impact" (Abstract).
+The paper [[1]](#ref-1) changes the front end and recognizer (M06) and sensor set (M05), both standard (Appendix): window comparisons predate it [[2]](#ref-2), [[3]](#ref-3), and this group used 50 ms windows earlier [[4]](#ref-4), [[5]](#ref-5). The per-speaker window gain, 35.8% to 20.0% mean WER (Table 3), does not hold together: subjects 1 and 2 get 7.2% and 23.4%, values absent from the 12-setting grid of Table 2. The 11.2% mean WER comes from one session per speaker with no stated lexicon or language model (M07, not reported); 3 of 12 earlier sEMG recognizers tested held-out speakers or sessions (M12, behind; Appendix). The authors' own 4-point rise for four sensors (Sec. 4.3) is 36% relative if Table 7 shares the Table 6 data<!--calc-->, not "little impact" (Abstract).
 
 ## Against the field, component by component
 
 ### M06 Processing: window choice and recognizer
 
-**Usual approach:** Of 19 prior sEMG speech decoders that state their window (pattern match, passages read, unique studies; Appendix), 16 fix one setting for all speakers, 27 ms with a 10 ms shift in 9, all from one laboratory [[6]](#ref-6), and 50 to 54 ms in 4; 3 compare settings, one known only by citation [[2]](#ref-2), [[3]](#ref-3). The paper picks a window per speaker on validation data (Sec. 3.2); none of the 19, nor any prior full-text hit, does (Appendix). Of 10 prior sEMG phone recognizers, 9 use LDA on stacked frames, 6 tree or bundled units [[7]](#ref-7), none SGMM (Appendix).
+**Usual approach:** Of 19 prior sEMG speech decoders that state their window (passages read, unique studies; Appendix), 16 fix one setting for all speakers, 27 ms with a 10 ms shift in 9, all from one laboratory [[6]](#ref-6), and 50 to 54 ms in 4; 3 compare settings, one known only by citation [[2]](#ref-2), [[3]](#ref-3). The paper picks a window per speaker on validation data (Sec. 3.2); none of the 19, nor any prior full-text hit, does (Appendix). Of 10 prior sEMG phone recognizers, 9 use LDA on stacked frames, 6 tree or bundled units [[7]](#ref-7), none SGMM (Appendix).
 
-**State of the art:** The group's laryngectomy study (2017, [later]; 8 speakers) gets 10.3% WER with per-subject windows and 11.4% with its best fixed setting, 30 ms with 20 ms overlap, a 10 ms shift [[8]](#ref-8): the baseline this paper calls far from optimum, with a 1.1-point gap, not 8.2 (Table 3) (inference). Decoding: 12.2% WER, silent EMG, one speaker (2024, [later]) [[9]](#ref-9).
+**State of the art:** The group's laryngectomy study (2017, [later]; 8 speakers) gets 10.3% WER with per-subject windows and 11.4% with its best fixed setting, 30 ms with 20 ms overlap, a 10 ms shift [[8]](#ref-8): the baseline this paper calls far from optimum, with a 1.1-point gap, not 8.2 (Table 3)<!--calc-->. Decoding: 12.2% WER, silent EMG, one speaker (2024, [later]) [[9]](#ref-9).
 
-The authors note "large variability in windowing parameters" and a 54 ms prior (Sec. 3), but not their own 50 ms windows [[5]](#ref-5); the grid stops at 40 ms (Sec. 3.1). In Table 3 the baseline and uniform values for subjects 1 and 2 equal Table 2 cells, but the per-speaker values match none; subject 2's 23.4% lies 4.8 points below the best cell, 28.2% (inference). SGMM lowers WER from 13.7% to 11.2% in all six subjects (Tables 5, 6), as an unchanged acoustic-ASR recipe (Sec. 4.2.4). Verdict: standard, the published M06 yardstick for transferred acoustic-ASR modeling (Appendix).
+The authors note "large variability in windowing parameters" and a 54 ms prior (Sec. 3), but not their own 50 ms windows [[5]](#ref-5); the grid stops at 40 ms (Sec. 3.1). In Table 3 the baseline and uniform values for subjects 1 and 2 equal Table 2 cells, but the per-speaker values match none; subject 2's 23.4% lies 4.8 points below the best cell, 28.2%<!--calc-->. SGMM lowers WER from 13.7% to 11.2% in all six subjects (Tables 5, 6), as an unchanged acoustic-ASR recipe (Sec. 4.2.4). Verdict: standard, the published M06 yardstick for transferred acoustic-ASR modeling (Appendix).
 
 ### M05 Sensors: four of eight by monophone screening
 
@@ -49,21 +49,21 @@ No lexicon or language model is named (Secs. 4.1-4.2), though unseen test words 
 | M03 Training and adaptation | Speaker-dependent models, 6 subjects | Speaker-dependent training | – | standard |
 | M04 Use-time action | Silent mouthing | Silent mouthing | – | standard |
 | M05 Sensors | 4 of 8 sensors; monophone screen, SGMM check | Search over trained models (by citation), of 3 prior (confirmed 1) | [[12]](#ref-12) (2026): 47.2% WER, all 70 subsets, 1 speaker | standard |
-| M06 Processing and decoding | Per-speaker window; KALDI triphone, HLDA, SGMM | One fixed window, of 19 prior (pattern match 16) | [[8]](#ref-8) (2017): 10.3% per-subject vs 11.4% fixed 30 ms / 10 ms shift | standard |
+| M06 Processing and decoding | Per-speaker window; KALDI triphone, HLDA, SGMM | One fixed window, of 19 prior (16) | [[8]](#ref-8) (2017): 10.3% per-subject vs 11.4% fixed 30 ms / 10 ms shift | standard |
 | M07 Lexicon and LM | Not stated | Trigram LM, of 12 prior (confirmed 10) | [[9]](#ref-9) (2024): 12.2% WER, LLM rescoring | not reported |
 | M08 Output | Word sequence text | Text output | – | standard |
 | M09 Confirmation | None (offline) | Offline evaluation | – | not applicable |
 | M10 Correction | None (offline) | Offline evaluation | – | not applicable |
 | M11 Reference construction | Prompt texts; unseen test words | Prompt text as reference | – | standard |
-| M12 Evaluation | 6 speakers, one session each | Within-session test, of 12 prior (pattern match 9) | [[13]](#ref-13) (2011): 21.93% WER, held-out sessions, audible EMG, 2 speakers | behind |
+| M12 Evaluation | 6 speakers, one session each | Within-session test, of 12 prior (9) | [[13]](#ref-13) (2011): 21.93% WER, held-out sessions, audible EMG, 2 speakers | behind |
 | M13 Device and cost | 8 wireless sensors, laboratory | Laboratory sEMG acquisition | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "[P]ush the state-of-the-art" (Sec. 5) rests on Sec. 1 figures mixing accuracy and WER.
 - "[A]t the 10% level" (Sec. 5) names the best subject, 1.4%, not the worst, 22.4% (Table 6).
-- Windows were chosen on 199 validation sentences, half of the 398 C and T test sentences; 626 test sentences exceed 600 non-TIMIT utterances (Table 1) (inference).
-- Sec. 4.2.3 calls Table 5 "Table 6"; Table 6 says MLLR, the text MLLT; the SGMM gain is 18.5% (Sec. 4.2.4) but 18.2% from the means (inference).
+- Windows were chosen on 199 validation sentences, half of the 398 C and T test sentences; 626 test sentences exceed 600 non-TIMIT utterances (Table 1)<!--calc-->.
+- Sec. 4.2.3 calls Table 5 "Table 6"; Table 6 says MLLR, the text MLLT; the SGMM gain is 18.5% (Sec. 4.2.4) but 18.2% from the means<!--calc-->.
 - A portable device is future work (Sec. 5); the group showed one in 2013 [[16]](#ref-16).
 
 ## What the field needs next

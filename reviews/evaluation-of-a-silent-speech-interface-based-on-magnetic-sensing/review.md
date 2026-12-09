@@ -18,11 +18,11 @@ Reference sensors and pellet placement are the authors' own future work (§6.3).
 
 ### M06 Processing: velocity-only HMM features
 
-**Usual approach:** HMMs were the default for non-acoustic recognizers (14 of 16 prior at 2010-03, pattern match, Appendix). Of the 4 prior articulography recognizers with a classified feature design, 3 add derivatives to positions [[6]](#ref-6), [[7]](#ref-7), [[9]](#ref-9) and 1 uses positions alone [[8]](#ref-8); none of the 4 uses derivatives alone, and 2 are unresolved (Appendix). The paper feeds raw field values, then first derivatives alone (Table 2).
+**Usual approach:** HMMs were the default for non-acoustic recognizers (14 of 16 prior at 2010-03, Appendix). Of the 4 prior articulography recognizers with a classified feature design, 3 add derivatives to positions [[6]](#ref-6), [[7]](#ref-7), [[9]](#ref-9) and 1 uses positions alone [[8]](#ref-8); none of the 4 uses derivatives alone, and 2 are unresolved (Appendix). The paper feeds raw field values, then first derivatives alone (Table 2).
 
 **State of the art:** On the target's 57 words the journal version reported 98.80% against 99.70% for audio [[3]](#ref-3) [later], as cited in [[13]](#ref-13) [later]. In 2017 frame-wise phone classification of sentences gave 43.95% PER against 32.68% from audio over 6 speakers [[5]](#ref-5) [later].
 
-Errors fell from 131 (Sensor) to 15 (SensorDex) of 1,138 items, 89% fewer (inference); the authors flag this for follow-up (§5). Two explanations compete with kinematics: differentiation also removes head-motion offset left by median subtraction (§3.3, §3.4), and SensorDex halves SensorD's vector from 24 to 12 for single-Gaussian models (Table 2) (inference). The group's 2013 study went back to positions plus first derivatives [[4]](#ref-4). Verdict: standard; one speaker and one partition.
+Errors fell from 131 (Sensor) to 15 (SensorDex) of 1,138 items, 89% fewer<!--calc-->; the authors flag this for follow-up (§5). Two explanations compete with kinematics: differentiation also removes head-motion offset left by median subtraction (§3.3, §3.4), and SensorDex halves SensorD's vector from 24 to 12 for single-Gaussian models (Table 2)<!--calc-->. The group's 2013 study went back to positions plus first derivatives [[4]](#ref-4). Verdict: standard; one speaker and one partition.
 
 ### M12 Evaluation: one overt speaker, pooled sessions
 
@@ -54,8 +54,8 @@ The authors state the single speaker (§3.1), same-day sessions keeping the pell
 
 - §7 states 98% for the best of four feature conditions compared on the test folds; no selection data are described (§4.3, §4.4).
 - Large-vocabulary reach (§7) is untested; 43.95% frame-wise phone error [[5]](#ref-5) [later] argues against it.
-- Voicing discrimination (bond/pond, Table 4; §6.2) comes from voiced speech, where voicing also changes articulatory timing (inference); the group later found that PMA carries little voicing information [[13]](#ref-13) [later].
-- No chance level is given for the 57-way forced choice (§4.3); it is 1.8% (inference).
+- Voicing discrimination (bond/pond, Table 4; §6.2) comes from voiced speech, where voicing also changes articulatory timing<!--calc-->; the group later found that PMA carries little voicing information [[13]](#ref-13) [later].
+- No chance level is given for the 57-way forced choice (§4.3); it is 1.8%<!--calc-->.
 
 ## What the field needs next
 

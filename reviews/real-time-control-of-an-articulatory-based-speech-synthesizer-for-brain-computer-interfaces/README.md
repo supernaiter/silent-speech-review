@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) changes a causal EMA-to-mel-cepstra DNN run in a closed 
 
 ### M06 Processing: causal closed-loop articulatory synthesis
 
-**Usual approach:** Before 2016-05, 16 studies synthesized speech from measured EMA or PMA; 14 of 16 predict mel-cepstral or other parametric vocoder features and 4 of 16 use a DNN (pattern match, Appendix). The paper keeps it (25 mel-cepstra, MLSA) and runs the DNN causally on 4 past frames, audio delay under 30 ms.
+**Usual approach:** Before 2016-05, 16 studies synthesized speech from measured EMA or PMA; 14 of 16 predict mel-cepstral or other parametric vocoder features and 4 of 16 use a DNN (Appendix). The paper keeps it (25 mel-cepstra, MLSA) and runs the DNN causally on 4 past frames, audio delay under 30 ms.
 
 **State of the art:** Mapping: 18.5% listener WER in 2022 (MNGU0, one speaker, offline) [[4]](#ref-4) [later]; real time: a 2018 PMA phone app, delay below 50 ms [[5]](#ref-5) [later], whose about 75% words correct is transcription of overt read speech, not stated to come from the app.
 
@@ -57,11 +57,11 @@ Calibration error was 2.5 mm ± 1.5 mm (Fig. 9C), and new speakers matched the r
 
 ### M12 Evaluation: closed-loop forced choice
 
-**Usual approach:** In the setting, 10 of 16 prior studies run a listener test and 4 of 16 use forced-choice identification (pattern match, Appendix). As in the group's 2014 and 2015 papers [[7]](#ref-7), [[2]](#ref-2), listeners, here 12, pick the vowel or consonant from a closed list (chance 14%).
+**Usual approach:** In the setting, 10 of 16 prior studies run a listener test and 4 of 16 use forced-choice identification (Appendix). As in the group's 2014 and 2015 papers [[7]](#ref-7), [[2]](#ref-2), listeners, here 12, pick the vowel or consonant from a closed list (chance 14%).
 
 **State of the art:** Closed-loop intracortical voice synthesis reached 43.75% median open-transcription WER in 2025 [[10]](#ref-10) [later]: a reporting standard, not a comparable number.
 
-Open transcription was run only offline (30 sentences, 96% and 92% word accuracy) with original pitch; the authors credit closed vocabulary and syntax (§Discussion). Verdict: standard; the test covers 14 of 34 phone classes (inference).
+Open transcription was run only offline (30 sentences, 96% and 92% word accuracy) with original pitch; the authors credit closed vocabulary and syntax (§Discussion). Verdict: standard; the test covers 14 of 34 phone classes<!--calc-->.
 
 ## The 13 components
 
@@ -72,20 +72,20 @@ Open transcription was run only offline (30 sentences, 96% and 92% word accuracy
 | M03 Training and adaptation | Linear map, 40 shadowed sentences | No calibration step (confirmed 13) | 40.9% WER, lip reading [[9]](#ref-9) | standard |
 | M04 Use-time action | Silent articulation, live feedback | Overt articulation | – | standard |
 | M05 Sensors | EMA, 9 coils; 6 in real time | EMA coils | – | standard |
-| M06 Processing and decoding | Causal DNN to mel-cepstra, MLSA | Parametric vocoder features (pattern match 14) | 18.5% WER, offline [[4]](#ref-4) | standard |
+| M06 Processing and decoding | Causal DNN to mel-cepstra, MLSA | Parametric vocoder features (14) | 18.5% WER, offline [[4]](#ref-4) | standard |
 | M07 Lexicon and LM | None | None | – | standard |
 | M08 Output | Fixed-pitch voiced excitation | Vocoder output | – | standard |
 | M09 Confirmation | Live playback | Playback | – | standard |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Intended item | Intended item | – | standard |
-| M12 Evaluation | Forced choice, 12 listeners | Listener test (pattern match 10) | 43.75% WER, intracortical [[10]](#ref-10) | standard |
+| M12 Evaluation | Forced choice, 12 listeners | Listener test (10) | 43.75% WER, intracortical [[10]](#ref-10) | standard |
 | M13 Device and cost | Lab EMA, audio under 30 ms | Lab articulography | – | standard |
 
 ## Where the claims outrun the evidence
 
 - §Discussion sets the paper beyond EMA sentence classification but omits the 2015 closed loop [[2]](#ref-2).
 - "Intelligible" closed-loop output is 49% consonant identification against 14% chance (Fig. 11A); spontaneous conversations with 2 of 4 subjects are "not reported here" (§Discussion).
-- The offline-to-closed-loop drop, about 20% relative on consonants and 13% on vowels (inference), mixes silent articulation, calibration error, 14 against 27 parameters and smaller response sets, so it does not show the DNN robustness claimed in §Discussion.
+- The offline-to-closed-loop drop, about 20% relative on consonants and 13% on vowels<!--calc-->, mixes silent articulation, calibration error, 14 against 27 parameters and smaller response sets, so it does not show the DNN robustness claimed in §Discussion.
 - §Methods has three repetitions and §Discussion "two productions", and no per-repetition data back "no significant improvement".
 - The later ECoG test of the articulatory route was offline, with the direct decoder 0.54 dB MCD worse for one participant [[11]](#ref-11) [later].
 
@@ -155,12 +155,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/) (2016). Subvocal action (M04) and SVM decoder (M06) are standard; evaluation (M12) is behind: no chance level or per-subject result, and 80–92% is one-vs-rest accuracy (implied 5-class 0.44).
-- [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/) (2016). M06 standard: fMRI-prior EEG source currents, new against 11 prior speech decoders, beat raw sensors in 10 people, with no filtered baseline; own fMRI alone adds nothing over others' (M03).
-- [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/) (2016). Skin-closed ECoG implant used at home without investigators (M13): standard, one user, skin-closed telemetry predates it; main-text 89% spelling accuracy pools inactive steps, no chance level.
-- [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/) (2016). ASR decoding (M06) and phoneme LM (M07) on heard-speech ECoG: standard, with ECoG precedents of 2015. Electrodes chosen on the test set (M12); LM effect not isolated from smoothing.
-- [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../silent-speech-command-word-recognition-using-electro-optical-stomatography/) (2016). EOS palate sensing (M05) is standard and its 52% on 30 words uses the optical sensors alone; one speaker, one split, unstated speaking mode (M04, M12 behind).
-- [Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram](../vowel-imagery-decoding-toward-silent-speech-bci-using-extreme-learning-machine-with-electroencephalogram/) (2016). ELM decoder (M06) is standard: new to imagined-speech EEG but beats an at-chance SVM and LDA (by ~2 points); evaluation (M12) is behind: no test against chance, which 3 of 4 priors ran.
+- [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/) (2016). Subvocal action and SVM decoder are standard; evaluation is behind: no chance level or per-subject result, and 80–92% is one-vs-rest accuracy (implied 5-class 0.44).
+- [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/) (2016). Decoding standard: fMRI-prior EEG source currents, new against 11 prior speech decoders, beat raw sensors in 10 people, with no filtered baseline; own fMRI alone adds nothing over others'.
+- [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/) (2016). Skin-closed ECoG implant used at home without investigators: standard, one user, skin-closed telemetry predates it; main-text 89% spelling accuracy pools inactive steps, no chance level.
+- [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/) (2016). ASR decoding and phoneme LM on heard-speech ECoG: standard, with ECoG precedents of 2015. Electrodes chosen on the test set; LM effect not isolated from smoothing.
+- [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../silent-speech-command-word-recognition-using-electro-optical-stomatography/) (2016). EOS palate sensing is standard and its 52% on 30 words uses the optical sensors alone; one speaker, one split, unstated speaking mode (use-time action, evaluation behind).
+- [Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram](../vowel-imagery-decoding-toward-silent-speech-bci-using-extreme-learning-machine-with-electroencephalogram/) (2016). ELM decoder is standard: new to imagined-speech EEG but beats an at-chance SVM and LDA (by ~2 points); evaluation is behind: no test against chance, which 3 of 4 priors ran.
 
 ---
 

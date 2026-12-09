@@ -35,43 +35,43 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-SLD-L2S [[1]](#ref-1) changes the decoder (M06): flow matching on a convolutional subspace backbone that generates continuous neural-codec latents. That target appears in 1 of 165 video-to-speech studies, this one (pattern match, Appendix), after discrete codec-token generators [[2]](#ref-2), [[3]](#ref-3), but no control separates that target from the backbone or from the pretrained, LibriSpeech-trained X-Codec decoder, an untested source of the predictor-score gain (inference), so M06 is standard. The claimed state of the art in perceptual quality rests on reference-free predictors that score the output above the recordings (UTMOS 4.2096 against 3.5721 for ground truth, Table 1), a gap earlier systems traced to noise in LRS3 audio [[4]](#ref-4), [[5]](#ref-5). Faces-to-Voices, cited but missing from Table 1, reached UTMOS 4.031 at the same 10 steps with a speaker embedding from video [[5]](#ref-5). WER (30.22%) trails V2SFlow (27.55%) and LipVoicer (20.62%), and the second-best speaker similarity rests on a reference-audio embedding (M07) that three of five baselines lack. Evaluation (M12) is standard, but cross-paper WER needs one ASR: V2SFlow scores 27.55% in the target's table and 28.5% in its own paper; the efficiency claim (M13) gives training compute but no inference runtime.
+SLD-L2S [[1]](#ref-1) changes the decoder (M06): flow matching on a convolutional subspace backbone that generates continuous neural-codec latents. That target appears in 1 of 165 video-to-speech studies, this one (Appendix), after discrete codec-token generators [[2]](#ref-2), [[3]](#ref-3), but no control separates that target from the backbone or from the pretrained, LibriSpeech-trained X-Codec decoder, an untested source of the predictor-score gain<!--calc-->, so M06 is standard. The claimed state of the art in perceptual quality rests on reference-free predictors that score the output above the recordings (UTMOS 4.2096 against 3.5721 for ground truth, Table 1), a gap earlier systems traced to noise in LRS3 audio [[4]](#ref-4), [[5]](#ref-5). Faces-to-Voices, cited but missing from Table 1, reached UTMOS 4.031 at the same 10 steps with a speaker embedding from video [[5]](#ref-5). WER (30.22%) trails V2SFlow (27.55%) and LipVoicer (20.62%), and the second-best speaker similarity rests on a reference-audio embedding (M07) that three of five baselines lack. Evaluation (M12) is standard, but cross-paper WER needs one ASR: V2SFlow scores 27.55% in the target's table and 28.5% in its own paper; the efficiency claim (M13) gives training compute but no inference runtime.
 
 ## Against the field, component by component
 
 ### M06 Decoder: continuous codec latents with flow matching
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match), 54 use adversarial training, 22 a diffusion and 19 a flow decoder; 8 name neural-codec generation, and the 2 prior video-to-speech systems among them generate discrete tokens [[2]](#ref-2), [[3]](#ref-3). SLD-L2S keeps flow matching and makes continuous X-Codec latents the target.
+**Usual approach:** Of 165 video-to-speech studies, 54 use adversarial training, 22 a diffusion and 19 a flow decoder; 8 name neural-codec generation, and the 2 prior video-to-speech systems among them generate discrete tokens [[2]](#ref-2), [[3]](#ref-3). SLD-L2S keeps flow matching and makes continuous X-Codec latents the target.
 
-**State of the art:** Faces-to-Voices (2025): LRS3 UTMOS 4.031 and 30.45% WER at 10 steps, speaker embedding from video (Table 2) [[5]](#ref-5). SLD-L2S is about 0.18 UTMOS higher with an audio reference and another ASR (inference); the WER gap is not interpretable. The [concurrent] HiCoDiT, a discrete RVQ codec diffusion model, reports 29.41% from video alone at 64 steps without LRS3 training [[6]](#ref-6).
+**State of the art:** Faces-to-Voices (2025): LRS3 UTMOS 4.031 and 30.45% WER at 10 steps, speaker embedding from video (Table 2) [[5]](#ref-5). SLD-L2S is about 0.18 UTMOS higher with an audio reference and another ASR<!--calc-->; the WER gap is not interpretable. The [concurrent] HiCoDiT, a discrete RVQ codec diffusion model, reports 29.41% from video alone at 64 steps without LRS3 training [[6]](#ref-6).
 
 The case for the latent target is argument (Abstract): Table 1 compares whole systems, and no ablation trains DiCB on mel or tokens. The ablations are single LRS3 runs: a parameter-matched DiT (57.7M against 57.8M) drops SECS from 0.804 to 0.618 but moves WER only to 30.70% (Table 3); velocity prediction lowers UTMOS to 3.9540 while WER improves to 29.70%. Verdict: standard.
 
 ### M12 Evaluation: quality predictors and the speaker reference
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match), 83 name a listener test, 38 ASR WER and 51 unseen speakers; 21 use a reference-free MOS predictor and 40 confidence intervals or significance tests (Appendix). SLD-L2S uses 15 listeners, 30 clips and ASR WER, and its Datasets section names the official LRS3 splits but not whether test speakers are unseen.
+**Usual approach:** Of 165 video-to-speech studies, 83 name a listener test, 38 ASR WER and 51 unseen speakers; 21 use a reference-free MOS predictor and 40 confidence intervals or significance tests (Appendix). SLD-L2S uses 15 listeners, 30 clips and ASR WER, and its Datasets section names the official LRS3 splits but not whether test speakers are unseen.
 
 **State of the art:** V2SFlow (arXiv 2024): 28.5% LRS3 WER on unseen speakers with an audio- or a video-derived speaker embedding; SECS 0.851 against 0.664 (Table I) [[4]](#ref-4).
 
-The target's V2SFlow row (SECS 0.851) is the audio-reference variant, and its own 0.804 also uses a reference utterance (Table 1 caption), while DiffV2S, LipVoicer and NaturalL2S (0.627, 0.588, 0.628) get none; the DiT ablation (0.618) falls to their level (inference). Five of the 165 studies state that output scores exceed ground truth; the target's results discussion does not comment, while its listeners rate it below ground truth (4.17 against 4.36, Table 2). The target scores every system with AUTO-AVSR, and its ground truth reaches 0.71% WER against 2.5% in V2SFlow's own table, so its baseline WERs are re-scored (inference) and not comparable with published ones. Verdict: standard; the overreach is in the conclusions (next section), not the protocol.
+The target's V2SFlow row (SECS 0.851) is the audio-reference variant, and its own 0.804 also uses a reference utterance (Table 1 caption), while DiffV2S, LipVoicer and NaturalL2S (0.627, 0.588, 0.628) get none; the DiT ablation (0.618) falls to their level<!--calc-->. Five of the 165 studies state that output scores exceed ground truth; the target's results discussion does not comment, while its listeners rate it below ground truth (4.17 against 4.36, Table 2). The target scores every system with AUTO-AVSR, and its ground truth reaches 0.71% WER against 2.5% in V2SFlow's own table, so its baseline WERs are re-scored<!--calc--> and not comparable with published ones. Verdict: standard; the overreach is in the conclusions (next section), not the protocol.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRS3 overt speech | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Codec latents; WavLM, HuBERT losses | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | No spread; selection unstated | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Mouth crop, AV-HuBERT | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Flow matching to codec latents | Adversarial training (pattern match 54) | [[5]](#ref-5) (2025): UTMOS 4.031, 10 steps | standard |
-| M07 Lexicon and LM | Reference-audio speaker embedding | Lexicon or LM (slot-filled 119) | – | standard |
-| M08 Output | X-Codec decoder | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS3, LRS2 references | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | 15 listeners, ASR WER | Listener test (pattern match 83) | [[4]](#ref-4) (arXiv 2024): 28.5% WER | standard |
-| M13 Device and cost | Training compute; no runtime | Hardware and cost (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | LRS3 overt speech | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | Codec latents; WavLM, HuBERT losses | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | No spread; selection unstated | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt speech, audio muted | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Mouth crop, AV-HuBERT | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | Flow matching to codec latents | Adversarial training (54) | [[5]](#ref-5) (2025): UTMOS 4.031, 10 steps | standard |
+| M07 Lexicon and LM | Reference-audio speaker embedding | Lexicon or LM (119) | – | standard |
+| M08 Output | X-Codec decoder | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | LRS3, LRS2 references | Corpus references (234) | – | standard |
+| M12 Evaluation | 15 listeners, ASR WER | Listener test (83) | [[4]](#ref-4) (arXiv 2024): 28.5% WER | standard |
+| M13 Device and cost | Training compute; no runtime | Hardware and cost (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -126,11 +126,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](../lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
-- [AVSRBench: A Multi-Condition AVSR Benchmark](../avsrbench-a-multi-condition-avsr-benchmark/) (2026). Zero-shot cross-corpus AVSR testing (M12) and a video-call test set (M11) are standard after WildVSR; each condition mixes several shifts, without repeated runs.
-- [Beyond Intelligibility: Minute-Long Lip-to-Speech](../beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction (M07) carries the gains; the cascade (M06), one-minute test set (M11) and content measures (M12) are standard; headline ratios omit AlignDiT.
-- [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge (M06) and ASR-decoder transfer (M03) are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
-- [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion (M06) is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
-- [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context (M07) and transcript-conditioned AV regeneration (M06) are standard; the context's increment is never measured and no LRS3 number places it.
+- [AVSRBench: A Multi-Condition AVSR Benchmark](../avsrbench-a-multi-condition-avsr-benchmark/) (2026). Zero-shot cross-corpus AVSR testing and a video-call test set are standard after WildVSR; each condition mixes several shifts, without repeated runs.
+- [Beyond Intelligibility: Minute-Long Lip-to-Speech](../beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction carries the gains; the cascade, one-minute test set and content measures are standard; headline ratios omit AlignDiT.
+- [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge and ASR-decoder transfer are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
+- [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
+- [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context and transcript-conditioned AV regeneration are standard; the context's increment is never measured and no LRS3 number places it.
 
 ---
 

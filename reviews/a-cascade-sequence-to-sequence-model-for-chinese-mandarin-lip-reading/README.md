@@ -41,7 +41,7 @@ CSSMCM [[1]](#ref-1) changes the intermediate representation (M06), adding an ex
 
 ### M06 Intermediate representation: pinyin syllables, tones, characters
 
-**Usual approach:** of 102 prior lip-reading studies, 64 mention phoneme or viseme units and 24 a cascade (pattern match, Appendix). Of the 3 prior Mandarin studies, LipCH-Net cascades picture-to-pinyin and pinyin-to-Hanzi [[4]](#ref-4) and Zhou et al. output characters [[5]](#ref-5). CSSMCM keeps the cascade with syllables (§1) and adds a tone sub-network.
+**Usual approach:** of 102 prior lip-reading studies, 64 mention phoneme or viseme units and 24 a cascade (Appendix). Of the 3 prior Mandarin studies, LipCH-Net cascades picture-to-pinyin and pinyin-to-Hanzi [[4]](#ref-4) and Zhou et al. output characters [[5]](#ref-5). CSSMCM keeps the cascade with syllables (§1) and adds a tone sub-network.
 
 **State of the art:** VALLR-Pin (2025) [[6]](#ref-6) [later], a preprint, reports 7.89% CER on CMLR by adding toneless pinyin and LLM N-best refinement to the 9.10% of Ma et al. [[7]](#ref-7), who reach 8.1±0.05% with LRW, LRS2, LRS3 and AVSpeech pre-training and no phonetic unit.
 
@@ -49,7 +49,7 @@ The design cites Chen and Massaro's perception study "Seeing pitch" (target refe
 
 ### M11 Reference transcripts: ASR-labelled broadcast corpus
 
-**Usual approach:** of the 3 prior Mandarin studies, 2 mention subtitles or manuscripts, 2 manual checking and 1 ASR-generated labels (pattern match, Appendix). LipCH-Net used manuscripts checked by two persons [[4]](#ref-4); LRW-1000 checked ASR transcripts over "several rounds of interleaved mannual and automatic check" [[9]](#ref-9).
+**Usual approach:** of the 3 prior Mandarin studies, 2 mention subtitles or manuscripts, 2 manual checking and 1 ASR-generated labels (Appendix). LipCH-Net used manuscripts checked by two persons [[4]](#ref-4); LRW-1000 checked ASR transcripts over "several rounds of interleaved mannual and automatic check" [[9]](#ref-9).
 
 **State of the art:** –; the papers read, Ma et al. (2022) [[7]](#ref-7), LipFormer [[10]](#ref-10) and VALLR-Pin [[6]](#ref-6), score against the released references with no label audit.
 
@@ -57,11 +57,11 @@ The 102,076-sentence corpus (Table 2) is the lasting contribution. §1 says it c
 
 ### M12 Evaluation: shared hosts, no repeats, re-implemented baselines
 
-**Usual approach:** of 102 prior lip-reading studies, 31 mention an unseen-speaker test (pattern match, Appendix). LipCH-Net splits 7:1:2 with every speaker in each partition [[4]](#ref-4); word-level LRW-1000 splits so "there are no or few overlapped speakers" [[9]](#ref-9). CSSMCM shares hosts and does not name the partition behind Table 3.
+**Usual approach:** of 102 prior lip-reading studies, 31 mention an unseen-speaker test (Appendix). LipCH-Net splits 7:1:2 with every speaker in each partition [[4]](#ref-4); word-level LRW-1000 splits so "there are no or few overlapped speakers" [[9]](#ref-9). CSSMCM shares hosts and does not name the partition behind Table 3.
 
 **State of the art:** Cascade-Free Mandarin VSR [[8]](#ref-8) (2026, arXiv preprint) reports 38.23% CER with speakers s2 and s6 held out and 20.38% on the official split; Ma et al. report spread over ten runs [[7]](#ref-7).
 
-LipFormer copies CSSMCM's 32.48%; its 50.08% on unseen hosts trains on 9 speakers (81,094 sentences) and tests on 2 (20,978) [[10]](#ref-10), so the 17.6-point rise (inference) mixes unseen speakers with different data. Verdict: standard for its time; the generalization the abstract implies is not tested.
+LipFormer copies CSSMCM's 32.48%; its 50.08% on unseen hosts trains on 9 speakers (81,094 sentences) and tests on 2 (20,978) [[10]](#ref-10), so the 17.6-point rise<!--calc--> mixes unseen speakers with different data. Verdict: standard for its time; the generalization the abstract implies is not tested.
 
 ## The 13 components
 
@@ -72,20 +72,20 @@ LipFormer copies CSSMCM's 32.48%; its 50.08% on unseen hosts trains on 9 speaker
 | M03 Training and adaptation | Length curriculum, scheduled sampling | WAS training recipe | – | standard |
 | M04 Use-time action | Overt broadcast speech, audio removed | Overt speech video | – | standard |
 | M05 Sensors | 64x128 grayscale lip crops, VGG | Lip crops from video | – | standard |
-| M06 Processing and decoding | Pinyin, tone, then characters | Pinyin cascade, no tone stage (pattern match 1) | [[6]](#ref-6) (2025): CMLR CER 7.89% (toneless pinyin, LLM refinement) | standard |
+| M06 Processing and decoding | Pinyin, tone, then characters | Pinyin cascade, no tone stage (1) | [[6]](#ref-6) (2025): CMLR CER 7.89% (toneless pinyin, LLM refinement) | standard |
 | M07 Lexicon and LM | Greedy decoding, no LM | No external LM | – | standard |
 | M08 Output | Chinese characters (1,779) | Characters | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
-| M11 Reference construction | iFLYTEK ASR transcripts, unchecked | Checked transcripts (pattern match 2) | – | standard |
-| M12 Evaluation | Random 7:1:2, hosts shared, no repeats | No run-to-run variability (pattern match 2) | [[8]](#ref-8) (2026): unseen-speaker CMLR CER 38.23% | standard |
+| M11 Reference construction | iFLYTEK ASR transcripts, unchecked | Checked transcripts (2) | – | standard |
+| M12 Evaluation | Random 7:1:2, hosts shared, no repeats | No run-to-run variability (2) | [[8]](#ref-8) (2026): unseen-speaker CMLR CER 38.23% | standard |
 | M13 Device and cost | No runtime or size report | Not reported | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - "Surpasses the performance of state-of-the-art lip reading frameworks" (Abstract) rests on WAS without audio and a LipCH-Net with its CTC loss replaced (§4.2) and CSSMCM's first stage; Ma et al. list its 34.0 as LipCH-Net [[7]](#ref-7).
-- Table 3 "verifies the conjecture" on "the motion of the head" (§4.3) from a 0.85-point tone-error difference (inference) on 64×128 lip crops (§4.1).
-- The sub-network rows must take reference inputs: VPT2C reaches 3.90% CER from a stage with 27.96% PER (Table 3; inference). Overall PER exceeds V2P PER for every system (36.22%, 39.52%, 46.67%).
+- Table 3 "verifies the conjecture" on "the motion of the head" (§4.3) from a 0.85-point tone-error difference<!--calc--> on 64×128 lip crops (§4.1).
+- The sub-network rows must take reference inputs: VPT2C reaches 3.90% CER from a stage with 27.96% PER (Table 3)<!--calc-->. Overall PER exceeds V2P PER for every system (36.22%, 39.52%, 46.67%).
 - Tone attention "serves as the language model" (§4.4) is read off one attention map.
 
 ## What the field needs next
@@ -149,12 +149,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new (M06); Kinetics pre-training (M03) is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
-- [Lipper: Synthesizing Thy Speech using Multi-View Lipreading](../lipper-synthesizing-thy-speech-using-multi-view-lipreading/) (2019). Multi-view input (M05) and LPC/LSP regression (M06) are standard; the view gain shrinks to +2-6% on two held-out speakers. Evaluation (M12) lacks STOI/ESTOI, ASR WER and transcription.
-- [Modality Attention for End-to-End Audio-visual Speech Recognition](../modality-attention-for-end-to-end-audio-visual-speech-recognition/) (2019). Softmax modality attention (M06) is standard: learned stream weights and decoder-step modality attention came earlier, and the 0.05-0.53 point gain over WLAS has no spread.
-- [Multi-Grained Spatio-temporal Modeling for Lip-reading](../multi-grained-spatio-temporal-modeling-for-lip-reading/) (2019). The 2D/3D mask fusion and Bi-ConvLSTM (M06) were new but are standard: 0.17-1.28-point LRW gains, LRW-1000 baseline copied, no spread; the SOTA claim fails against 84.33% (2018).
-- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech in the ledger, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; no spread, one test set: all changes standard.
-- [Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading](../spatio-temporal-fusion-based-convolutional-sequence-learning-for-lip-reading/) (2019). STFM and the convolutional encoder-decoder (M06) are standard: layout-keeping reduction predates it, baselines are weakened; LRW SOTA claim fails; LM use never stated (M07).
+- [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/) (2019). Deep 3D and flow each had priors, only their pairing was new; Kinetics pre-training is new and carries the gain, unrepeated; the margin over the published 83.0% is 1.07.
+- [Lipper: Synthesizing Thy Speech using Multi-View Lipreading](../lipper-synthesizing-thy-speech-using-multi-view-lipreading/) (2019). Multi-view input and LPC/LSP regression are standard; the view gain shrinks to +2-6% on two held-out speakers. Evaluation lacks STOI/ESTOI, ASR WER and transcription.
+- [Modality Attention for End-to-End Audio-visual Speech Recognition](../modality-attention-for-end-to-end-audio-visual-speech-recognition/) (2019). Softmax modality attention is standard: learned stream weights and decoder-step modality attention came earlier, and the 0.05-0.53 point gain over WLAS has no spread.
+- [Multi-Grained Spatio-temporal Modeling for Lip-reading](../multi-grained-spatio-temporal-modeling-for-lip-reading/) (2019). The 2D/3D mask fusion and Bi-ConvLSTM were new but are standard: 0.17-1.28-point LRW gains, LRW-1000 baseline copied, no spread; the SOTA claim fails against 84.33% (2018).
+- [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../recurrent-neural-network-transducer-for-audio-visual-speech-recognition/) (2019). First neural transducer for audio-visual speech, but the LRS3 gain mixes 31k h of data, external-LM baselines and the decoder; no spread, one test set: all changes standard.
+- [Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading](../spatio-temporal-fusion-based-convolutional-sequence-learning-for-lip-reading/) (2019). STFM and the convolutional encoder-decoder are standard: layout-keeping reduction predates it, baselines are weakened; LRW SOTA claim fails; LM use never stated.
 
 ---
 

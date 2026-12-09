@@ -10,15 +10,15 @@ MIBRAIN [[1]](#ref-1) changes training (M03), pooling 11 sEEG participants behin
 
 ### M03 Training: pooled multi-subject training and task-cohort pretraining
 
-**Usual approach:** Of 379 unique studies on pooled cross-subject training (pattern match incl. full text, Appendix), 90 name a per-subject model and 34 a subject-specific layer; of 40 that bring neural pretraining to speech decoding, 28 fine-tune a general checkpoint such as Brant or BrainBERT and 6 pretrain on speech-task recordings. MIBRAIN does both on its own task cohort.
+**Usual approach:** Of 379 unique studies on pooled cross-subject training (incl. full text, Appendix), 90 name a per-subject model and 34 a subject-specific layer; of 40 that bring neural pretraining to speech decoding, 28 fine-tune a general checkpoint such as Brant or BrainBERT and 6 pretrain on speech-task recordings. MIBRAIN does both on its own task cohort.
 
 **State of the art:** Du-IN (2024, prior): 62.70% top-1 on 61 spoken Mandarin words from sEEG in 12 subjects, with region-level masked pretraining; Brant scores 11.16% to 12.42% and BrainBERT 6.72% to 7.50% on the same task [[2]](#ref-2). For transfer, Singh et al. (2025, [concurrent]) lower phoneme error rate in 25 sEEG patients from 57% (within-subject) to 49% with one transfer subject and 45% after four [[4]](#ref-4).
 
-MIBRAIN finds Brant and BrainBERT barely above chance on its 23 classes (p. 8); Du-IN had already shown them far below region-level pretraining [[2]](#ref-2), so beating them shows little. Du-IN also found cross-subject pretraining worse than per-subject masked pretraining, 59.18% against 62.70%, a 5.6% relative loss (inference) [[2]](#ref-2); MIBRAIN never tests its cross-subject prototypes against that alternative. The pooling gain is named for participants 10 and 11 only: 8.08% and 6.83% (audible) and 5.10% and 4.97% (silent) offline, without units (Results). Adding fewer than three participants significantly lowered audible accuracy for participant 11, with one enrollment order tested (Results: Integrating more participants' data). Verdict: standard.
+MIBRAIN finds Brant and BrainBERT barely above chance on its 23 classes (p. 8); Du-IN had already shown them far below region-level pretraining [[2]](#ref-2), so beating them shows little. Du-IN also found cross-subject pretraining worse than per-subject masked pretraining, 59.18% against 62.70%, a 5.6% relative loss<!--calc--> [[2]](#ref-2); MIBRAIN never tests its cross-subject prototypes against that alternative. The pooling gain is named for participants 10 and 11 only: 8.08% and 6.83% (audible) and 5.10% and 4.97% (silent) offline, without units (Results). Adding fewer than three participants significantly lowered audible accuracy for participant 11, with one enrollment order tested (Results: Integrating more participants' data). Verdict: standard.
 
 ### M06 Decoder input: region tokens and imputed regions
 
-**Usual approach:** Of 98 unique studies that train one speech decoder across differing electrode layouts (pattern match, Appendix), 25 use sensor-position spatial attention, 12 a per-subject or per-dataset input layer and 6 a graph over electrodes. MIBRAIN uses per-subject input layers, adding prototypes for missing regions.
+**Usual approach:** Of 98 unique studies that train one speech decoder across differing electrode layouts (Appendix), 25 use sensor-position spatial attention, 12 a per-subject or per-dataset input layer and 6 a graph over electrodes. MIBRAIN uses per-subject input layers, adding prototypes for missing regions.
 
 **State of the art:** Chen et al. (2024, prior): one transformer takes ECoG and sEEG of any layout and reaches mean spectrogram PCC 0.765 on participants left out of training [[3]](#ref-3). MIBRAIN decodes an unseen participant by majority voting through the other participants' encoders (Methods: Neural Decoding on Unseen Subject), as the authors concede (Discussion).
 
@@ -26,7 +26,7 @@ Imputation is validated only by correlation with recorded region features and by
 
 ### M12 Evaluation: test partition
 
-**Usual approach:** Of 618 unique intracranial speech studies (pattern match, Appendix), 132 name k-fold cross-validation, 68 a random trial split, 28 a held-out subject and 27 a held-out session or day. MIBRAIN holds out seven samples per class per subject, plus leave-one-subject-out and a two-participant online test.
+**Usual approach:** Of 618 unique intracranial speech studies (Appendix), 132 name k-fold cross-validation, 68 a random trial split, 28 a held-out subject and 27 a held-out session or day. MIBRAIN holds out seven samples per class per subject, plus leave-one-subject-out and a two-participant online test.
 
 **State of the art:** Chen et al. (2024) test on participants left out of training [[3]](#ref-3); MIBRAIN's leave-one-subject-out test matches this uncommon design. Verdict: standard.
 
@@ -34,19 +34,19 @@ Imputation is validated only by correlation with recorded region features and by
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued character reading | Cued reading or speaking tasks (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Stimulus labels | Training-only targets (sparse slot) (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pooled training, cohort pretraining | Per-subject model (pattern match 90) | [[2]](#ref-2) (2024): 62.70% top-1 | standard |
-| M04 Use-time action | Audible and mouthed | Overt or attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Clinical sEEG | Intracranial or scalp recordings (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Region tokens, imputation | Sensor-position spatial attention (pattern match 25) | [[3]](#ref-3) (2024): PCC 0.765, unseen participants | standard |
-| M07 Lexicon and LM | None | None or LM (slot-filled 119) | – | not applicable |
-| M08 Output | 23 classes | Units, words or sentences (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Correct or top-3 | Mostly absent (slot-filled 82) | – | standard |
-| M10 Correction | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Stimulus labels | Stimulus-defined labels (slot-filled 234) | – | standard |
-| M12 Evaluation | Hold-out, LOSO, online n=2 | k-fold cross-validation (pattern match 132) | [[3]](#ref-3) (2024): leave-one-out | standard |
-| M13 Device and cost | Bedside sEEG, GPU | Device and latency reports (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Cued character reading | Cued reading or speaking tasks (3,882) | – | standard |
+| M02 Training-only supervision | Stimulus labels | Training-only targets (sparse slot) (31) | – | standard |
+| M03 Training and adaptation | Pooled training, cohort pretraining | Per-subject model (90) | [[2]](#ref-2) (2024): 62.70% top-1 | standard |
+| M04 Use-time action | Audible and mouthed | Overt or attempted speech (5,595) | – | standard |
+| M05 Sensors | Clinical sEEG | Intracranial or scalp recordings (7,329) | – | standard |
+| M06 Processing and decoding | Region tokens, imputation | Sensor-position spatial attention (25) | [[3]](#ref-3) (2024): PCC 0.765, unseen participants | standard |
+| M07 Lexicon and LM | None | None or LM (119) | – | not applicable |
+| M08 Output | 23 classes | Units, words or sentences (3,268) | – | standard |
+| M09 Confirmation | Correct or top-3 | Mostly absent (82) | – | standard |
+| M10 Correction | None | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | Stimulus labels | Stimulus-defined labels (234) | – | standard |
+| M12 Evaluation | Hold-out, LOSO, online n=2 | k-fold cross-validation (132) | [[3]](#ref-3) (2024): leave-one-out | standard |
+| M13 Device and cost | Bedside sEEG, GPU | Device and latency reports (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 

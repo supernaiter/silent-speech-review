@@ -35,51 +35,51 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: event-stream input (M05, standard: DVS-Lip already supplies camera events) and a two-step OT-CFM text decoder (M06, standard: 0.2 WER points over its own diffusion variant, no spread). Its evaluation (M12) is behind the field: DVS-Lip is a 100-word isolated-word set with one speaker per clip, scored by word accuracy on a speaker-disjoint split [[2]](#ref-2); the paper cites that protocol (Sec. 5.1) but calls the set multi-speaker and reports WER and VER with no split details, seeds or intervals. The baseline tables do not hold together: Table 2 sets AVA "Clean" equal to the Table 1 DVS-Lip results for six methods, MSTP is listed 2.6 WER points worse than its published accuracy implies (inference), and the SynthVSR row carries the timing of the authors' own 50-step diffusion decoder, so the headline speed claim compares the paper with its own ablation. The low-light claim rests on events converted from the same RGB frames and shows no event-sensor advantage.
+The paper [[1]](#ref-1) changes two components: event-stream input (M05, standard: DVS-Lip already supplies camera events) and a two-step OT-CFM text decoder (M06, standard: 0.2 WER points over its own diffusion variant, no spread). Its evaluation (M12) is behind the field: DVS-Lip is a 100-word isolated-word set with one speaker per clip, scored by word accuracy on a speaker-disjoint split [[2]](#ref-2); the paper cites that protocol (Sec. 5.1) but calls the set multi-speaker and reports WER and VER with no split details, seeds or intervals. The baseline tables do not hold together: Table 2 sets AVA "Clean" equal to the Table 1 DVS-Lip results for six methods, MSTP is listed 2.6 WER points worse than its published accuracy implies<!--calc-->, and the SynthVSR row carries the timing of the authors' own 50-step diffusion decoder, so the headline speed claim compares the paper with its own ablation. The low-light claim rests on events converted from the same RGB frames and shows no event-sensor advantage.
 
 ## Against the field, component by component
 
 ### M05 Sensors: event-stream input
 
-**Usual approach:** DVS-Lip camera events (7 of 11 ledger studies mention DVS-Lip, pattern match; 6 report a DVS-Lip result, M12) since MSTP [[2]](#ref-2); video-to-event conversion appears in 2.
+**Usual approach:** DVS-Lip camera events (7 of 11 studies mention DVS-Lip, 6 report a DVS-Lip result, M12) since MSTP [[2]](#ref-2); video-to-event conversion appears in 2.
 
-**State of the art:** TVTA [[3]](#ref-3) [concurrent] reaches 77.49% word accuracy on DVS-Lip (2026); the best prior values read are 75.3% [[4]](#ref-4) and 75.08% [[5]](#ref-5). If the paper's 22.3 WER is word error on these isolated words, it equals 77.7% accuracy (inference), level with TVTA and 2.4 points above the prior best (inference).
+**State of the art:** TVTA [[3]](#ref-3) [concurrent] reaches 77.49% word accuracy on DVS-Lip (2026); the best prior values read are 75.3% [[4]](#ref-4) and 75.08% [[5]](#ref-5). If the paper's 22.3 WER is word error on these isolated words, it equals 77.7% accuracy<!--calc-->, level with TVTA and 2.4 points above the prior best<!--calc-->.
 
-The low-light result (Table 2: +0.6 WER, 2.7% relative, against +23.7, 83% relative, for Auto-AVSR (inference)) is offered as an event-sensing benefit (Sec. 5.3), but on AVA the events are generated from the RGB video (Sec. 5.1; Table 2 caption) and add no dynamic range. Verdict: standard.
+The low-light result (Table 2: +0.6 WER, 2.7% relative, against +23.7, 83% relative, for Auto-AVSR<!--calc-->) is offered as an event-sensing benefit (Sec. 5.3), but on AVA the events are generated from the RGB video (Sec. 5.1; Table 2 caption) and add no dynamic range. Verdict: standard.
 
 ### M06 Decoding: OT-CFM text decoder
 
-**Usual approach:** lip reading decodes with hybrid CTC/attention (131 of 740 ledger studies, pattern match), then LLM (98) and attention encoder-decoders (52). Of 11 studies matching diffusion or flow wording near decoding (pattern match), two generate text: this paper and DLLM-VSR [[6]](#ref-6) [concurrent]; the other nine do not (Appendix).
+**Usual approach:** lip reading decodes with hybrid CTC/attention (131 of 740 studies), then LLM (98) and attention encoder-decoders (52). Of 11 studies matching diffusion or flow wording near decoding, two generate text: this paper and DLLM-VSR [[6]](#ref-6) [concurrent]; the other nine do not (Appendix).
 
 **State of the art:** among generative text decoders, DLLM-VSR [concurrent] (masked denoising) reaches 19.4% visual-only WER on LRS3 (2026); the paper has no LRS3 result.
 
-OT-CFM at two steps gives 22.3 WER against 22.5 for 50-step diffusion and 24.5 for the autoregressive decoder (Tables 3–4): 0.2 and 2.2 points, 0.9% and 9.0% relative (inference). Each is a lone run with no seeds or intervals (Sec. 5.1), so the 0.2-point gap is not shown to exceed run-to-run variation; the speed gain holds inside the paper. Verdict: standard.
+OT-CFM at two steps gives 22.3 WER against 22.5 for 50-step diffusion and 24.5 for the autoregressive decoder (Tables 3–4): 0.2 and 2.2 points, 0.9% and 9.0% relative<!--calc-->. Each is a lone run with no seeds or intervals (Sec. 5.1), so the 0.2-point gap is not shown to exceed run-to-run variation; the speed gain holds inside the paper. Verdict: standard.
 
 ### M12 Evaluation: DVS-Lip protocol
 
-**Usual approach:** of the 6 DVS-Lip ledger studies (pattern match), the 5 besides this paper report word accuracy; the dataset defines a 30-speaker train and 10-speaker test split with no speaker overlap [[2]](#ref-2).
+**Usual approach:** of the 6 DVS-Lip studies, the 5 besides this paper report word accuracy; the dataset defines a 30-speaker train and 10-speaker test split with no speaker overlap [[2]](#ref-2).
 
 **State of the art:** 77.49% accuracy [[3]](#ref-3) [concurrent] (2026), on the official split.
 
-The paper says it follows the official DVS-Lip protocol (Sec. 5.1) but reports WER/VER instead of the protocol's word accuracy with no test speakers or sample counts. It lists MSTP at 30.5 WER, whereas MSTP reports 72.10% accuracy, a 27.9% word error (inference); with the published figure the claimed 8.2-point margin over MSTP (Sec. 5.2) shrinks to 5.6 points (inference). Verdict: behind (yardstick: typical practice of the five earlier studies).
+The paper says it follows the official DVS-Lip protocol (Sec. 5.1) but reports WER/VER instead of the protocol's word accuracy with no test speakers or sample counts. It lists MSTP at 30.5 WER, whereas MSTP reports 72.10% accuracy, a 27.9% word error<!--calc-->; with the published figure the claimed 8.2-point margin over MSTP (Sec. 5.2) shrinks to 5.6 points<!--calc-->. Verdict: behind (yardstick: typical practice of the five earlier studies).
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Freeze then fine-tune, augmentation | Corpus training (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Transcripts; audio only for AVA labels | Paired supervision (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pooled speakers; no selection rule | Corpus training (slot-filled 1,526) | – | not reported |
-| M04 Use-time action | Voiced speech on video | Overt speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | DVS-Lip events; RGB-converted events (AVA) | DVS-Lip camera events (7) (pattern match 11) | 77.49% accuracy [[3]](#ref-3) | standard |
-| M06 Processing and decoding | OT-CFM, 2 ODE steps | Hybrid CTC/attention (131) (pattern match 740) | 19.4% WER, LRS3, generative decoder [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | BERT tying, Sentence-BERT loss | LM in decoding (slot-filled 119) | – | standard |
-| M08 Output | Text | Text output (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Corpus labels; vocabulary not stated | Corpus labels (slot-filled 234) | – | not reported |
-| M12 Evaluation | WER/VER; no split details or seeds | Word accuracy (5 of 6) (pattern match 6) | 77.49% accuracy [[3]](#ref-3) | behind |
-| M13 Device and cost | GPU timing; device not stated | Offline lab system (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Freeze then fine-tune, augmentation | Corpus training (3,882) | – | standard |
+| M02 Training-only supervision | Transcripts; audio only for AVA labels | Paired supervision (31) | – | standard |
+| M03 Training and adaptation | Pooled speakers; no selection rule | Corpus training (1,526) | – | not reported |
+| M04 Use-time action | Voiced speech on video | Overt speech (5,595) | – | standard |
+| M05 Sensors | DVS-Lip events; RGB-converted events (AVA) | DVS-Lip camera events (7) (of 11) | 77.49% accuracy [[3]](#ref-3) | standard |
+| M06 Processing and decoding | OT-CFM, 2 ODE steps | Hybrid CTC/attention (131) (of 740) | 19.4% WER, LRS3, generative decoder [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | BERT tying, Sentence-BERT loss | LM in decoding (119) | – | standard |
+| M08 Output | Text | Text output (3,268) | – | standard |
+| M09 Confirmation | None | Mostly absent (82) | – | not applicable |
+| M10 Correction | None | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | Corpus labels; vocabulary not stated | Corpus labels (234) | – | not reported |
+| M12 Evaluation | WER/VER; no split details or seeds | Word accuracy (5 of 6) (6) | 77.49% accuracy [[3]](#ref-3) | behind |
+| M13 Device and cost | GPU timing; device not stated | Offline lab system (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -138,12 +138,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [AVSRBench: A Multi-Condition AVSR Benchmark](../avsrbench-a-multi-condition-avsr-benchmark/) (2026). Zero-shot cross-corpus AVSR testing (M12) and a video-call test set (M11) are standard after WildVSR; each condition mixes several shifts, without repeated runs.
-- [Beyond Intelligibility: Minute-Long Lip-to-Speech](../beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction (M07) carries the gains; the cascade (M06), one-minute test set (M11) and content measures (M12) are standard; headline ratios omit AlignDiT.
-- [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge (M06) and ASR-decoder transfer (M03) are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
-- [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion (M06) is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
-- [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context (M07) and transcript-conditioned AV regeneration (M06) are standard; the context's increment is never measured and no LRS3 number places it.
-- [SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis](../sld-l2s-hierarchical-subspace-latent-diffusion-for-high-fidelity-lip-to-speech-synthesis/) (2026). Codec-latent flow decoder (M06) is standard: quality lead rests on predictors that rate output above ground truth; WER trails V2SFlow; speaker similarity uses reference audio.
+- [AVSRBench: A Multi-Condition AVSR Benchmark](../avsrbench-a-multi-condition-avsr-benchmark/) (2026). Zero-shot cross-corpus AVSR testing and a video-call test set are standard after WildVSR; each condition mixes several shifts, without repeated runs.
+- [Beyond Intelligibility: Minute-Long Lip-to-Speech](../beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction carries the gains; the cascade, one-minute test set and content measures are standard; headline ratios omit AlignDiT.
+- [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge and ASR-decoder transfer are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
+- [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
+- [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context and transcript-conditioned AV regeneration are standard; the context's increment is never measured and no LRS3 number places it.
+- [SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis](../sld-l2s-hierarchical-subspace-latent-diffusion-for-high-fidelity-lip-to-speech-synthesis/) (2026). Codec-latent flow decoder is standard: quality lead rests on predictors that rate output above ground truth; WER trails V2SFlow; speaker similarity uses reference audio.
 
 ---
 

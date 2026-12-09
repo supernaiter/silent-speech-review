@@ -4,39 +4,39 @@ Zhuang, Huang, Yu, Zou, Ju. arXiv preprint, 2025 (first page carries an AAAI 202
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes EEG-EMG fusion (M06), EEG channel selection (M05) and subject-adversarial training (M03) for Mandarin tone decoding; all three are standard. Cross-attention is absent from the 30 ledger EEG-EMG studies (Appendix), but rests on a five-fold ablation with no seed count in which every ablated network falls below a concatenation DeepConvNet (Tables 3, 6). No EEG-only or EMG-only model is reported, and the authors' SHAP analysis finds EMG dominant except for silent Tone 2 (Appendix D), so what EEG adds is not shown. The subject discriminator's gain is 0.5% relative (inference). The leave-one-subject-out mean of 85.10% holds only if channel ranking and early stopping excluded the held-out subject, which the paper does not state.
+The paper [[1]](#ref-1) changes EEG-EMG fusion (M06), EEG channel selection (M05) and subject-adversarial training (M03) for Mandarin tone decoding; all three are standard. Cross-attention is absent from the 30 EEG-EMG studies (Appendix), but rests on a five-fold ablation with no seed count in which every ablated network falls below a concatenation DeepConvNet (Tables 3, 6). No EEG-only or EMG-only model is reported, and the authors' SHAP analysis finds EMG dominant except for silent Tone 2 (Appendix D), so what EEG adds is not shown. The subject discriminator's gain is 0.5% relative<!--calc-->. The leave-one-subject-out mean of 85.10% holds only if channel ranking and early stopping excluded the held-out subject, which the paper does not state.
 
 ## Against the field, component by component
 
 ### M06 Processing: EEG-EMG fusion form
 
-**Usual approach:** Of 30 unique studies whose ledger records both scalp EEG and surface EMG (pattern match), fused decoders concatenate features (4) or fuse late (4); 8 record EMG only as an EEG artifact, counted separately (Appendix).
+**Usual approach:** Of 30 unique studies that record both scalp EEG and surface EMG, fused decoders concatenate features (4) or fuse late (4); 8 record EMG only as an EEG artifact, counted separately (Appendix).
 
 **State of the art:** Trained on data from five electrode configurations, an EEG+EMG decoder reaches 95.3% on 64 silent words (healthy participants, within-participant session split, 2025) [[2]](#ref-2) [concurrent]; a different task.
 
-Li et al. report sEMG alone at 10.52% CER, EEG alone 38.85% and feature concatenation 13.14% (Table 3 of [[3]](#ref-3)). Its one-direction fusion rows drop an attention direction, not a signal (Sec. Cross-Attention Mechanism). Removing cross-attention gives 77.63% precision (Table 6, five-fold), while DeepConvNet on concatenated inputs reaches 86.56% (Table 3): a 1.52-point gain, 1.8% relative (inference), with no seed count. None of the 30 ledger studies, including [[3]](#ref-3) (prior) and [[2]](#ref-2) [concurrent], names cross-modal attention (Appendix). Verdict: standard; the effect is not separated from EMG or repeated.
+Li et al. report sEMG alone at 10.52% CER, EEG alone 38.85% and feature concatenation 13.14% (Table 3 of [[3]](#ref-3)). Its one-direction fusion rows drop an attention direction, not a signal (Sec. Cross-Attention Mechanism). Removing cross-attention gives 77.63% precision (Table 6, five-fold), while DeepConvNet on concatenated inputs reaches 86.56% (Table 3): a 1.52-point gain, 1.8% relative<!--calc-->, with no seed count. None of the 30 studies, including [[3]](#ref-3) (prior) and [[2]](#ref-2) [concurrent], names cross-modal attention (Appendix). Verdict: standard; the effect is not separated from EMG or repeated.
 
 ### M05 Sensors: EEG channel subset
 
-**Usual approach:** Of 34 unique EEG studies reducing channels (pattern match), 6 rank them by post-hoc attribution and 5 by anatomy; only the target uses trained attention weights (Appendix). Six electrodes over Broca's, Wernicke's and primary motor areas gave 80.1% on four imagined tones with audio-visual cues [[4]](#ref-4).
+**Usual approach:** Of 34 unique EEG studies reducing channels, 6 rank them by post-hoc attribution and 5 by anatomy; only the target uses trained attention weights (Appendix). Six electrodes over Broca's, Wernicke's and primary motor areas gave 80.1% on four imagined tones with audio-visual cues [[4]](#ref-4).
 
 **State of the art:** Across three imagined-speech datasets, 50% of 64 channels can be removed without significant loss; best positions differ by dataset (2025) [[5]](#ref-5) [concurrent].
 
-Cutting the full EEG set (88.45%) to 20 channels costs 0.37 points (inference) and 5 channels give 86.92% (Table 1): the 1.53-point spread (inference) is small, as the authors' SHAP finds EMG dominant (Appendix D). The 20 channels, 69% fewer than the 64-channel montage (inference), serve all later experiments, including leave-one-subject-out; the ranking data are not stated (Sec. Channel Selection). Verdict: standard.
+Cutting the full EEG set (88.45%) to 20 channels costs 0.37 points<!--calc--> and 5 channels give 86.92% (Table 1): the 1.53-point spread<!--calc--> is small, as the authors' SHAP finds EMG dominant (Appendix D). The 20 channels, 69% fewer than the 64-channel montage<!--calc-->, serve all later experiments, including leave-one-subject-out; the ranking data are not stated (Sec. Channel Selection). Verdict: standard.
 
 ### M03 Training: adversarial subject removal
 
-**Usual approach:** Gradient reversal against a speaker or subject classifier, 6 of 18 unique studies (pattern match, Appendix), as in [[6]](#ref-6).
+**Usual approach:** Gradient reversal against a speaker or subject classifier, 6 of 18 unique studies (Appendix), as in [[6]](#ref-6).
 
 **State of the art:** Removing an intracortical decoder's session adversary raises validation phoneme error from 26.30% to 31.95% over 4 seeds (2026) [[7]](#ref-7) [concurrent].
 
-Here the discriminator moves leave-one-subject-out accuracy from 84.69% to 85.10%, 0.5% relative (inference), with no seed count (Table 5); the authors call the difference "a slight drop". Verdict: standard.
+Here the discriminator moves leave-one-subject-out accuracy from 84.69% to 85.10%, 0.5% relative<!--calc-->, with no seed count (Table 5); the authors call the difference "a slight drop". Verdict: standard.
 
 ### M12 Evaluation: held-out subjects
 
-**Usual approach:** Leave-one-subject-out, 46 of 153 unique EEG studies (pattern match, Appendix), as here.
+**Usual approach:** Leave-one-subject-out, 46 of 153 unique EEG studies (Appendix), as here.
 
-**State of the art:** Nearest comparable: an EEG pilot from an EEG-fMRI dataset reaches 82.4% on 8 inner-speech words, leave-one-subject-out over 4 participants (2025) [[8]](#ref-8) [concurrent]; chance is 12.5% there, 25% here (inference).
+**State of the art:** Nearest comparable: an EEG pilot from an EEG-fMRI dataset reaches 82.4% on 8 inner-speech words, leave-one-subject-out over 4 participants (2025) [[8]](#ref-8) [concurrent]; chance is 12.5% there, 25% here<!--calc-->.
 
 Per-subject accuracy spans 53.33% to 95.00% (Table 4). Sec. Cross-Subject Calibration uses no test-subject data, despite its name. Verdict: standard.
 
@@ -44,23 +44,23 @@ Per-subject accuracy spans 53.33% to 95.00% (Table 4). Sec. Cross-Subject Calibr
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Prompted characters, audible and silent | Cued production (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Tone and subject labels | Prompt class labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Gradient-reversal subject discriminator | Gradient reversal (pattern match 6) | 26.30% vs 31.95% PER, 4 seeds [[7]](#ref-7) | standard |
-| M04 Use-time action | Audible and silent articulation | Overt or silent speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | 20 of 64 EEG channels by attention, 5 EMG | Post-hoc attribution (pattern match 6) | 50% of 64 channels removed, 3 datasets [[5]](#ref-5) | standard |
-| M06 Processing and decoding | Bidirectional EEG-EMG cross-attention | Concatenation or late fusion (pattern match 4) | 95.3%, 64 silent words [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | None | Use-time lexicon or LM (slot-filled 119) | – | not applicable |
-| M08 Output | Four tone classes | Class label (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Confirmation step (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Correction step (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompted-character tone labels | Stimulus labels (slot-filled 234) | – | standard |
-| M12 Evaluation | 5-fold CV and LOSO, 10 subjects | Leave-one-subject-out (pattern match 46) | 82.4%, 8 words, 4 subjects, pilot [[8]](#ref-8) | standard |
-| M13 Device and cost | Offline | Lab acquisition (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Prompted characters, audible and silent | Cued production (3,882) | – | standard |
+| M02 Training-only supervision | Tone and subject labels | Prompt class labels (31) | – | standard |
+| M03 Training and adaptation | Gradient-reversal subject discriminator | Gradient reversal (6) | 26.30% vs 31.95% PER, 4 seeds [[7]](#ref-7) | standard |
+| M04 Use-time action | Audible and silent articulation | Overt or silent speech (5,595) | – | standard |
+| M05 Sensors | 20 of 64 EEG channels by attention, 5 EMG | Post-hoc attribution (6) | 50% of 64 channels removed, 3 datasets [[5]](#ref-5) | standard |
+| M06 Processing and decoding | Bidirectional EEG-EMG cross-attention | Concatenation or late fusion (4) | 95.3%, 64 silent words [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | None | Use-time lexicon or LM (119) | – | not applicable |
+| M08 Output | Four tone classes | Class label (3,268) | – | standard |
+| M09 Confirmation | None | Confirmation step (82) | – | not applicable |
+| M10 Correction | None | Correction step (82) | – | not applicable |
+| M11 Reference construction | Prompted-character tone labels | Stimulus labels (234) | – | standard |
+| M12 Evaluation | 5-fold CV and LOSO, 10 subjects | Leave-one-subject-out (46) | 82.4%, 8 words, 4 subjects, pilot [[8]](#ref-8) | standard |
+| M13 Device and cost | Offline | Lab acquisition (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "Cross-attention is indispensable" (Sec. Cross-Attention Mechanism): all ablations lose 9.66 to 11.62 points (inference) and fall below a concatenation baseline (Table 3; Table 6), so they test a weakened network, not the fusion form.
+- "Cross-attention is indispensable" (Sec. Cross-Attention Mechanism): all ablations lose 9.66 to 11.62 points<!--calc--> and fall below a concatenation baseline (Table 3; Table 6), so they test a weakened network, not the fusion form.
 - "Minimal-channel decoding" (Abstract) is shown only with all five EMG channels present (Table 1; Table A1).
 - Appendix C claims the best accuracy on all ten subjects; CAT-Net trails GAT on S10 (89.17% against 90.00%, Table C2) and DeepConvNet on S9 (94.79% against 95.63%, Table 4), as the main text concedes for S9.
 - 88.08% is accuracy in the text and average precision in Table 3; Appendix C's "significant margin" has no test or interval.

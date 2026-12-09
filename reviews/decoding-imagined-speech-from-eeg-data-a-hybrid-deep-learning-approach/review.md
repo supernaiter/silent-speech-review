@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) changes the decoder (M06): a 3D CNN over sixteen topogra
 
 ### M06 Decoder: 3D CNN on topographic-map sequences plus a recurrent layer
 
-**Usual approach:** The most common single design is a shallow classifier on hand-crafted features (33 of 53 prior studies, pattern match, upper bound, Appendix). A CNN followed by a recurrent layer appears in four prior studies: three Saha et al. 2019 reports of one lineage [[2]](#ref-2) [[7]](#ref-7) [[8]](#ref-8) and a 1D CNN-LSTM [[3]](#ref-3). Topographic-map input: 0 of 53 (Appendix), but a CNN on topomaps of speech-perception EEG precedes it [[9]](#ref-9), and 3D convolution plus recurrence is the lip-reading design [[10]](#ref-10).
+**Usual approach:** The most common single design is a shallow classifier on hand-crafted features (33 of 53 prior studies, upper bound, Appendix). A CNN followed by a recurrent layer appears in four prior studies: three Saha et al. 2019 reports of one lineage [[2]](#ref-2) [[7]](#ref-7) [[8]](#ref-8) and a 1D CNN-LSTM [[3]](#ref-3). Topographic-map input: 0 of 53 (Appendix), but a CNN on topomaps of speech-perception EEG precedes it [[9]](#ref-9), and 3D convolution plus recurrence is the lip-reading design [[10]](#ref-10).
 
-**State of the art:** The best score on the released Track 3 test trials is 82.6% (2022, five classes, chance 20%) [[6]](#ref-6), 37.9 points above the target's 44.7% (inference); the [later] CNN-SNN reaches 80.13% with the validation subset as test [[11]](#ref-11).
+**State of the art:** The best score on the released Track 3 test trials is 82.6% (2022, five classes, chance 20%) [[6]](#ref-6), 37.9 points above the target's 44.7%<!--calc-->; the [later] CNN-SNN reaches 80.13% with the validation subset as test [[11]](#ref-11).
 
-Earlier work measured the recurrent addition: CNN alone 64.48% against CNN+LSTM 65.89% (KARA ONE, mean of binary phonological tasks, Table 2) [[7]](#ref-7), and 71.0% against 87.1% on envisioned characters [[12]](#ref-12), as tabulated by Tripathi (Table IV) [[3]](#ref-3). The target has no such ablation. Like for like (Track 3, five classes, subject-dependent, 56/14 trials per class), 44.7% trails Lee et al. 2021 [[5]](#ref-5) by 3.4 points (7.1% relative) (inference); with the released validation trials as test, Lee et al. 2020 report 59.47% and EEGNet 58.27% [[13]](#ref-13). Verdict: standard.
+Earlier work measured the recurrent addition: CNN alone 64.48% against CNN+LSTM 65.89% (KARA ONE, mean of binary phonological tasks, Table 2) [[7]](#ref-7), and 71.0% against 87.1% on envisioned characters [[12]](#ref-12), as tabulated by Tripathi (Table IV) [[3]](#ref-3). The target has no such ablation. Like for like (Track 3, five classes, subject-dependent, 56/14 trials per class), 44.7% trails Lee et al. 2021 [[5]](#ref-5) by 3.4 points (7.1% relative)<!--calc-->; with the released validation trials as test, Lee et al. 2020 report 59.47% and EEGNet 58.27% [[13]](#ref-13). Verdict: standard.
 
 ### M05 Sensors: 15 frontal electrodes of 64
 
-**Usual approach:** A full 62-, 64- or 128-channel montage is named in 31 of 53 prior studies and data-driven selection in 9; an a-priori anatomical subset is used in 5 (pattern match, classified, Appendix), for example frontal and temporal electrodes only [[14]](#ref-14), as in the target's refs. 27-28.
+**Usual approach:** A full 62-, 64- or 128-channel montage is named in 31 of 53 prior studies and data-driven selection in 9; an a-priori anatomical subset is used in 5 (classified, Appendix), for example frontal and temporal electrodes only [[14]](#ref-14), as in the target's refs. 27-28.
 
 **State of the art:** On Track 3, 19 backward-selected channels reach 75.2% against 71.2% for all 64 (kNN, 10-fold, 2024) [[15]](#ref-15).
 
@@ -40,8 +40,8 @@ Verdict: behind; best comparable work: Lee et al. 2021. Trial leakage is unlikel
 | M02 Training-only supervision | Class labels | Class-label supervision | – | standard |
 | M03 Training and adaptation | Adam, lr 0.0001, batch 32 | Per-subject supervised training | – | not reported |
 | M04 Use-time action | Cued imagined words | Cued imagined speech | – | standard |
-| M05 Sensors | 15 frontal of 64 electrodes | Full montage named, of 53 prior (pattern match 31) | 75.2%, 19 selected vs 71.2% all 64 channels, Track 3 (2024) [[15]](#ref-15) | standard |
-| M06 Processing and decoding | 3D CNN on topographic-map sequence + LSTM/BiLSTM | Shallow classifier, of 53 prior (pattern match 33) | 82.6%, 5 classes, test trials (2022) [[6]](#ref-6) | standard |
+| M05 Sensors | 15 frontal of 64 electrodes | Full montage named, of 53 prior (31) | 75.2%, 19 selected vs 71.2% all 64 channels, Track 3 (2024) [[15]](#ref-15) | standard |
+| M06 Processing and decoding | 3D CNN on topographic-map sequence + LSTM/BiLSTM | Shallow classifier, of 53 prior (33) | 82.6%, 5 classes, test trials (2022) [[6]](#ref-6) | standard |
 | M07 Lexicon and LM | Closed 5-word set, no language model | No lexicon | – | standard |
 | M08 Output | Softmax class probabilities | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
@@ -53,10 +53,10 @@ Verdict: behind; best comparable work: Lee et al. 2021. Trial leakage is unlikel
 ## Where the claims outrun the evidence
 
 - "a significant improvement in performance, as measured by average accuracy, in comparison to other leading methods" (Sec. 4) has no statistical test, and Table 9 lists 48.10% five-class on the same data [[5]](#ref-5). The authors concede that protocols differ (Sec. 4).
-- Table 4 and Table 5 give identical LSTM and StackLSTM columns for Thank You–Yes and Help Me–Yes in all 15 subjects (inference: copy error).
-- The 77.8% "average accuracy" is the best of 30 pair-by-model means (Table 2); BiLSTM averages 75.1% over ten pairs (inference).
-- Every per-subject cell in Tables 6 and 7, and 443 of 450 in Tables 2 to 5, is a multiple of 1/700, 1/420 or 1/280, ten times the Table 1 test size: each appears to average ten undescribed evaluations (inference).
-- No chance level is given (Sec. 3). For one evaluation of 28 trials (Table 1), the one-sided binomial 5% bound is 67.9%; 19 of 150 BiLSTM cells fall below it (inference).
+- Table 4 and Table 5 give identical LSTM and StackLSTM columns for Thank You–Yes and Help Me–Yes in all 15 subjects (copy error)<!--calc-->.
+- The 77.8% "average accuracy" is the best of 30 pair-by-model means (Table 2); BiLSTM averages 75.1% over ten pairs<!--calc-->.
+- Every per-subject cell in Tables 6 and 7, and 443 of 450 in Tables 2 to 5, is a multiple of 1/700, 1/420 or 1/280, ten times the Table 1 test size: each appears to average ten undescribed evaluations<!--calc-->.
+- No chance level is given (Sec. 3). For one evaluation of 28 trials (Table 1), the one-sided binomial 5% bound is 67.9%; 19 of 150 BiLSTM cells fall below it<!--calc-->.
 - Sec. 3.1 says BiLSTM leads "in all cases"; LSTM is higher on Thank You–Hello and Help Me–Hello (Tables 4 and 5); Sec. 4 says "nearly all".
 
 ## What the field needs next

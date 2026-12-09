@@ -4,25 +4,25 @@ Jerrin Thomas Panachakel, A. G. Ramakrishnan, T. V. Ananthapadmanabha. IEEE INDI
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoder (M06): each of 11 electrodes is a separate 40-feature sample for a two-layer DNN, with a majority vote per trial. M06 is standard because no ablation separates the channel-as-sample vote from the wavelet features or the DNN; the group's [concurrent] AIBEC paper [[2]](#ref-2) reports the same channel treatment. Evaluation (M12) is behind the best comparable work [[3]](#ref-3): no chance level, no fold spread, and an architecture chosen on cross-validation performance with no separate selection data (Sec. IV). The claimed improvement of around 35% is 34.72 points over values copied from Cooney et al. 2018 [[4]](#ref-4), not rerun on the target's folds (inference). On all 11 KaraOne prompts, [later] work with a validation split and three seeds reports 17.57% on held-out trials of seen subjects [[5]](#ref-5).
+The paper [[1]](#ref-1) changes the decoder (M06): each of 11 electrodes is a separate 40-feature sample for a two-layer DNN, with a majority vote per trial. M06 is standard because no ablation separates the channel-as-sample vote from the wavelet features or the DNN; the group's [concurrent] AIBEC paper [[2]](#ref-2) reports the same channel treatment. Evaluation (M12) is behind the best comparable work [[3]](#ref-3): no chance level, no fold spread, and an architecture chosen on cross-validation performance with no separate selection data (Sec. IV). The claimed improvement of around 35% is 34.72 points over values copied from Cooney et al. 2018 [[4]](#ref-4), not rerun on the target's folds<!--calc-->. On all 11 KaraOne prompts, [later] work with a validation split and three seeds reports 17.57% on held-out trials of seen subjects [[5]](#ref-5).
 
 ## Against the field, component by component
 
 ### M06 Decoder: channels as samples, wavelet features, majority vote
 
-**Usual approach:** Before 2019-06, 9 of 14 imagined-speech EEG decoders use hand-crafted features with a shallow classifier and 3, one group's CNN and recurrent line (Saha et al.), use deep networks (pattern match, unique studies, Appendix); four of the five priors the target cites outside these 14 are also shallow (Sec. II). Features from all channels enter one vector or one covariance matrix, as the authors note (Sec. I; Sec. III-B).
+**Usual approach:** Before 2019-06, 9 of 14 imagined-speech EEG decoders use hand-crafted features with a shallow classifier and 3, one group's CNN and recurrent line (Saha et al.), use deep networks (unique studies, Appendix); four of the five priors the target cites outside these 14 are also shallow (Sec. II). Features from all channels enter one vector or one covariance matrix, as the authors note (Sec. I; Sec. III-B).
 
 **State of the art:** Among 11-prompt KaraOne results with a validation split and seeds, MultiDiffNet (2025) [later] reaches 17.57% on held-out trials of 14 seen subjects with one pooled model and three seeds [[5]](#ref-5). Subject-independently, Sharon and Murthy (2020) [later] reach 35.82% leave-one-subject-out with a per-channel plurality vote and spoken-phase EEG as a training support phase [[6]](#ref-6). Neither is the target's per-participant protocol.
 
-The AIBEC paper, cited by the target as reference 10, treats CSP-selected channels "as independent data vectors" and majority-votes them on the ASU dataset (Abstract) [[2]](#ref-2). Besides Cooney et al., the other prior result on all 11 prompts, Saha et al. (28.08% from EEG, 53.36% from phonological features, one pooled shuffled split of 14 individuals, Table 5) [[7]](#ref-7), is absent from Sec. II and Table I. No run uses concatenated channel features, a shallow classifier on the same features, or fewer voters, so the gain is not attributed to any part. The authors justify independence by "the high correlation present between the signals of various channels" (Sec. III-B); correlated channels give correlated votes, so they add fewer than 11 independent samples (inference). Verdict: standard.
+The AIBEC paper, cited by the target as reference 10, treats CSP-selected channels "as independent data vectors" and majority-votes them on the ASU dataset (Abstract) [[2]](#ref-2). Besides Cooney et al., the other prior result on all 11 prompts, Saha et al. (28.08% from EEG, 53.36% from phonological features, one pooled shuffled split of 14 individuals, Table 5) [[7]](#ref-7), is absent from Sec. II and Table I. No run uses concatenated channel features, a shallow classifier on the same features, or fewer voters, so the gain is not attributed to any part. The authors justify independence by "the high correlation present between the signals of various channels" (Sec. III-B); correlated channels give correlated votes, so they add fewer than 11 independent samples<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: split, chance and the comparison
 
-**Usual approach:** A chance term appears in 11 of 14 prior decoders (pattern match, mention count, Appendix); Deng et al. test a binomial bound [[8]](#ref-8), Sereshkeh a 95% confidence bound [[9]](#ref-9), and Nguyen et al., cited by the target, report accuracy "in all cases significantly above chance level" (Abstract) [[3]](#ref-3). The target gives none; chance is 9.09% if classes are balanced, which is not reported (inference).
+**Usual approach:** A chance term appears in 11 of 14 prior decoders (mention count, Appendix); Deng et al. test a binomial bound [[8]](#ref-8), Sereshkeh a 95% confidence bound [[9]](#ref-9), and Nguyen et al., cited by the target, report accuracy "in all cases significantly above chance level" (Abstract) [[3]](#ref-3). The target gives none; chance is 9.09% if classes are balanced, which is not reported<!--calc-->.
 
 **State of the art:** MultiDiffNet (2025) [later] separates train, validation and two test sets on this task and reports spread over three seeds [[5]](#ref-5).
 
-Keeping all channels of a trial in one fold (Sec. V) is correct. The authors say "Because of the availability of very limited data, only cross-validation is performed" (Sec. IV); that reason does not cover the DNN being "adopted based on cross-validation performance of several DNN architectures" (Sec. IV) with no separate selection data. Per-participant accuracy spans 37.43% to 84.23% (Table I), SD 16.26 points (inference). Yardstick: best comparable work [[3]](#ref-3). Verdict: behind.
+Keeping all channels of a trial in one fold (Sec. V) is correct. The authors say "Because of the availability of very limited data, only cross-validation is performed" (Sec. IV); that reason does not cover the DNN being "adopted based on cross-validation performance of several DNN architectures" (Sec. IV) with no separate selection data. Per-participant accuracy spans 37.43% to 84.23% (Table I), SD 16.26 points<!--calc-->. Yardstick: best comparable work [[3]](#ref-3). Verdict: behind.
 
 ## The 13 components
 
@@ -33,19 +33,19 @@ Keeping all channels of a trial in one fold (Sec. V) is correct. The authors say
 | M03 Training and adaptation | Per-participant training; optimizer, epochs, stopping, scaling unstated | Per-subject supervised training | – | not reported |
 | M04 Use-time action | Cued imagined prompts, offline | Cued imagined speech | – | standard |
 | M05 Sensors | 11 a-priori electrodes of the KaraOne montage | Full montage | – | standard |
-| M06 Processing and decoding | Each channel a 40-feature sample (DWT + temporal) to a 2-layer DNN; majority vote over 11 channels | Hand-crafted features + shallow classifier; of 14 prior (pattern match 9) | 11 prompts, one pooled model, held-out trials of 14 seen subjects, validation split, 3 seeds: 17.57% [[5]](#ref-5) [later]; LOSO with spoken-phase support: 35.82% [[6]](#ref-6) [later]; chance 9.09% | standard |
+| M06 Processing and decoding | Each channel a 40-feature sample (DWT + temporal) to a 2-layer DNN; majority vote over 11 channels | Hand-crafted features + shallow classifier; of 14 prior (9) | 11 prompts, one pooled model, held-out trials of 14 seen subjects, validation split, 3 seeds: 17.57% [[5]](#ref-5) [later]; LOSO with spoken-phase support: 35.82% [[6]](#ref-6) [later]; chance 9.09% | standard |
 | M07 Lexicon and LM | None (closed 11-class set) | No lexicon | – | standard |
 | M08 Output | One prompt label per trial | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | KaraOne prompt identity | Prompt identity as reference | – | standard |
-| M12 Evaluation | Per-participant 5-fold CV, trial-grouped; no chance, spread, test or held-out selection | Chance stated or tested (mention count); of 14 prior (pattern match 11) | 11 prompts: train/validation/two test splits, 3 seeds, 17.57% seen subjects [[5]](#ref-5) [later] | behind |
+| M12 Evaluation | Per-participant 5-fold CV, trial-grouped; no chance, spread, test or held-out selection | Chance stated or tested (mention count); of 14 prior (11) | 11 prompts: train/validation/two test splits, 3 seeds, 17.57% seen subjects [[5]](#ref-5) [later] | behind |
 | M13 Device and cost | Offline analysis | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- "an improvement of around 35% over the state-of-the-art results" (Abstract, p. 1) is 34.72 points over 22.43%, 155% relative (inference); the MFCC columns of Table I are "reported in the literature" (Sec. V) by Cooney et al. [[4]](#ref-4), not rerun on the target's folds.
-- "only the first 3000 samples (3 seconds) of collected data" (Sec. III-B, p. 2) does not name the trial stage (Sec. III-A) where the window starts; if it starts at the auditory and visual cue, cue-evoked responses carry the class (inference).
+- "an improvement of around 35% over the state-of-the-art results" (Abstract, p. 1) is 34.72 points over 22.43%, 155% relative<!--calc-->; the MFCC columns of Table I are "reported in the literature" (Sec. V) by Cooney et al. [[4]](#ref-4), not rerun on the target's folds.
+- "only the first 3000 samples (3 seconds) of collected data" (Sec. III-B, p. 2) does not name the trial stage (Sec. III-A) where the window starts; if it starts at the auditory and visual cue, cue-evoked responses carry the class<!--calc-->.
 - The 11 electrodes are fixed a priori (Sec. III-B), with no full-montage run; Wang et al., cited by the target, reported no specific effect of a 15-channel Broca and Wernicke set against 30 channels, as described by Nguyen et al. (Sec. 1) [[3]](#ref-3).
 - Table I uses S01 to S08, the subset of the original KaraOne analysis (8 subjects, Table 1 of [[6]](#ref-6)) and of the copied baselines; the other 6 of 14 are not evaluated.
 

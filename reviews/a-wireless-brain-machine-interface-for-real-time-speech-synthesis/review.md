@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) closed the loop from motor cortex to sound (M06, Kalman 
 
 ### M06 Decoding: closed-loop formant decoding
 
-**Usual approach:** Of 87 studies matching a real-time or causal synthesis pattern (pattern match, unique studies, not filtered by the rule; Appendix), 50 name closed-loop audio feedback, 24 offline whole-utterance decoding and 9 causal frame-level models (upper bounds). Outside them, GloveTalkII-based systems synthesize in real time from hand gestures [[2]](#ref-2); the paper swaps the hand for motor cortex.
+**Usual approach:** Of 87 studies matching a real-time or causal synthesis pattern (unique studies, not filtered by the rule; Appendix), 50 name closed-loop audio feedback, 24 offline whole-utterance decoding and 9 causal frame-level models (upper bounds). Outside them, GloveTalkII-based systems synthesize in real time from hand gestures [[2]](#ref-2); the paper swaps the hand for motor cortex.
 
 **State of the art:** Brain2voice 2.0 (2026, [later]): 5.24% listener WER, offline with simulated real-time inference [[4]](#ref-4); in closed loop, causal sentence synthesis within 10 ms at a median 43.75% open-transcription WER (2025, [later]) [[3]](#ref-3). The paper has no intelligibility score; its 50 ms (neural firing to audio) and the 25 ms audio-feedback latency given for the 2025 system [[4]](#ref-4) are measured differently.
 
@@ -18,7 +18,7 @@ The decoder is refit each session on one minute of mimicking four heard vowels, 
 
 ### M08 Output: two formants of a Klatt synthesizer
 
-**Usual approach:** Of 180 intracranial speech-synthesis studies (pattern match, unique studies; Appendix), 54 name a neural vocoder and 9 a formant synthesizer; in the ledger the formant designs driven by brain signals are this paper and same-group work (Appendix). The paper steers 2 of 63 synthesizer parameters, F1 and F2 (Methods).
+**Usual approach:** Of 180 intracranial speech-synthesis studies (unique studies; Appendix), 54 name a neural vocoder and 9 a formant synthesizer; in the surveyed literature the formant designs driven by brain signals are this paper and same-group work (Appendix). The paper steers 2 of 63 synthesizer parameters, F1 and F2 (Methods).
 
 **State of the art:** 5.24% listener WER from continuous and tokenized acoustic features (2026, [later], offline) [[4]](#ref-4).
 
@@ -26,7 +26,7 @@ One 3-wire electrode sufficed for two dimensions (Discussion), which cap the out
 
 ### M13 Device: transcutaneous telemetry
 
-**Usual approach:** Of 382 implanted-sensor speech or communication studies (pattern match, unique studies; Appendix), 35 name a percutaneous connector, 52 wireless telemetry and 51 a fully implanted system, all upper bounds. The paper's FM link with inductive power needs no wires or connectors through the skin (Discussion); the paper does not say how refs. 32 and 33 differ.
+**Usual approach:** Of 382 implanted-sensor speech or communication studies (unique studies; Appendix), 35 name a percutaneous connector, 52 wireless telemetry and 51 a fully implanted system, all upper bounds. The paper's FM link with inductive power needs no wires or connectors through the skin (Discussion); the paper does not say how refs. 32 and 33 differ.
 
 **State of the art:** A fully implanted ECoG interface with a subcutaneous transmitter gave home spelling at two letters per minute (2016, [later]) [[6]](#ref-6); the [later] speech system used at home for 19 months still records through percutaneous wired connections and names wireless or fully implantable systems as future work [[7]](#ref-7).
 
@@ -41,9 +41,9 @@ The skin-closed link carried 2 recording channels (Methods), and one participant
 | M03 Training and adaptation | Per-session Kalman fit | Supervised per-user training | – | standard |
 | M04 Use-time action | Attempted vowel | Cued attempted speech | – | standard |
 | M05 Sensors | 2-channel Neurotrophic Electrode | Intracortical arrays | – | standard |
-| M06 Processing and decoding | Closed-loop Kalman decoding | Closed-loop audio feedback, of 87 (pattern match 50) | [[4]](#ref-4) (2026): WER 5.24% | standard |
+| M06 Processing and decoding | Closed-loop Kalman decoding | Closed-loop audio feedback, of 87 (50) | [[4]](#ref-4) (2026): WER 5.24% | standard |
 | M07 Lexicon and LM | None | No lexicon | – | standard |
-| M08 Output | F1/F2 of a Klatt synthesizer | Neural vocoder, of 180 (pattern match 54) | [[4]](#ref-4) (2026): WER 5.24% | standard |
+| M08 Output | F1/F2 of a Klatt synthesizer | Neural vocoder, of 180 (54) | [[4]](#ref-4) (2026): WER 5.24% | standard |
 | M09 Confirmation | Continuous audio | No confirmation | – | standard |
 | M10 Correction | No correction step | No correction loop | – | standard |
 | M11 Reference construction | Vowel targets | Cued stimulus as reference | – | standard |
@@ -54,7 +54,7 @@ The skin-closed link carried 2 recording channels (Methods), and one participant
 
 - No floor for hit rate: three targets at the corners of the F1/F2 space, a 500 ms stay inside regions of about 150 by 300 Hz with an attractor force, and no chance level, shuffled or decoder-off block (Methods; Fig. 7).
 - Block position is confounded: sessions had 1–4 blocks (Results), so a one-block session gives the same block as first and last, and later positions average fewer sessions (Fig. 7).
-- The Abstract's "25% improvement" is 25 percentage points, 56% relative (inference); 89% is the single best block (Discussion; Fig. 7).
+- The Abstract's "25% improvement" is 25 percentage points, 56% relative<!--calc-->; 89% is the single best block (Discussion; Fig. 7).
 - "No difference" with the cursor (last 15 of 25 sessions) has no statistic and is confounded with practice; Fig. 7 pools both.
 - "Decode and synthesize intended words" (Discussion) rests on three vowels heard before each attempt (Methods; Fig. 7), with no listener test.
 

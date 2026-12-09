@@ -18,15 +18,15 @@ A listening condition analysed against covert speech appears in 7 of 30 priors, 
 
 ### M06 Processing: t-CWT features, band counts, cross-task coupling
 
-**Usual approach:** wavelet features with a shallow per-participant classifier: wavelet terms in 12 and SVM in 10 of the 21 prior decoders (pattern match, Appendix), as in the group's own work [[3]](#ref-3). t-CWT and mRmR appear in 0 of 30 priors (Appendix) but stay inside that family.
+**Usual approach:** wavelet features with a shallow per-participant classifier: wavelet terms in 12 and SVM in 10 of the 21 prior decoders (Appendix), as in the group's own work [[3]](#ref-3). t-CWT and mRmR appear in 0 of 30 priors (Appendix) but stay inside that family.
 
-**State of the art:** Jahangiri and Sepulveda (2018) report 96.4% four-class covert-syllable accuracy, 64-channel EEG, 10-fold CV, one class per run [[7]](#ref-7). The target's binary covert mean is 79.3% (Table 1; inference); neither protocol separates class from block or selection, so the numbers do not compare.
+**State of the art:** Jahangiri and Sepulveda (2018) report 96.4% four-class covert-syllable accuracy, 64-channel EEG, 10-fold CV, one class per run [[7]](#ref-7). The target's binary covert mean is 79.3% (Table 1)<!--calc-->; neither protocol separates class from block or selection, so the numbers do not compare.
 
 Band-resolved results appear in 5 of 9 prior analyses (Appendix), e.g. frontal gamma and theta higher in listening than inner speech [[8]](#ref-8). The within-task PAC figure is from participant 5 (Fig. 7). The authors leave open whether the pseudo-coupling "simply reflects task demands" (Sec. 5.4). Verdict: standard; the coupling lacks repetition across participants.
 
 ### M12 Evaluation: selection on all trials, chance not stated
 
-**Usual approach:** a stated chance level or test against chance, in 13 of the 21 prior decoders (pattern match; passages checked in 6, Appendix).
+**Usual approach:** a stated chance level or test against chance, in 13 of the 21 prior decoders (passages checked in 6, Appendix).
 
 **State of the art:** Moon and Chau (2022) [later] state a 60% chance level and test against permuted class labels [[4]](#ref-4).
 
@@ -41,19 +41,19 @@ Sereshkeh's covert yes-versus-no design (12 participants, two sessions) stated b
 | M03 Training and adaptation | Per participant, two sessions pooled | Per-participant calibration | – | standard |
 | M04 Use-time action | Hear word, then covert rehearsal; rest | No analysed listening condition (confirmed 23) | [[4]](#ref-4) (2022) [later]: 75.3% online ternary, chance 60% | standard |
 | M05 Sensors | 64-ch wet EEG, 58 analysed | Lab EEG cap | – | standard |
-| M06 Processing and decoding | t-CWT + mRmR + RBF SVM; band counts; pseudo-PAC | Wavelet features, shallow classifier (pattern match 12) | [[7]](#ref-7) (2018): 96.4% four-class, one class per run; not comparable with the binary target | standard |
+| M06 Processing and decoding | t-CWT + mRmR + RBF SVM; band counts; pseudo-PAC | Wavelet features, shallow classifier (12) | [[7]](#ref-7) (2018): 96.4% four-class, one class per run; not comparable with the binary target | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
 | M08 Output | Binary class labels | Class labels | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Prompted condition labels | Prompted labels | – | standard |
-| M12 Evaluation | Selection on all trials; no chance level | Stated chance level or test (pattern match 13) | [[4]](#ref-4) (2022) [later]: 60% chance, permuted-label control | behind |
+| M12 Evaluation | Selection on all trials; no chance level | Stated chance level or test (13) | [[4]](#ref-4) (2022) [later]: 60% chance, permuted-label control | behind |
 | M13 Device and cost | Lab, 10 healthy adults | Laboratory study | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "This study is the first to characterize covert speech in terms of neural oscillatory engagement" (Abstract) is contradicted by earlier EEG work [[2]](#ref-2), [[8]](#ref-8) (Appendix).
-- The authors report pseudo-PAC also across words and relate it to correlated perception theta phase (Sec. 4.2; Fig. 9a); paired trials also share slow state such as arousal (inference).
+- The authors report pseudo-PAC also across words and relate it to correlated perception theta phase (Sec. 4.2; Fig. 9a); paired trials also share slow state such as arousal<!--calc-->.
 - Sec. 4.2 reports significant cross-task gamma power correlations (Fig. 10); Sec. 5.4 says "no gamma-band correlations were observed".
 - Table 1 prints SPO-CSO twice with different values.
 - Apart from the ERSP (Fig. 6, FDR), no correction is stated for the t-CWT masks (Sec. 3.5), per-time-point PAC tests (Sec. 3.8) or Fig. 10.

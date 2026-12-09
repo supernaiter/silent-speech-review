@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes M03, M06 and M12; all three are standard. M03 repeats the group's 2015 Procrustes plus fMLLR design [[2]](#ref-2); the new i-vector buys 1.6 PER points on the DNN (inference). M06 is the first recurrent recognizer among 12 earlier EMA/PMA recognizers, but under the paper's own SSR definition BLSTM lipreaders came first (Appendix) [[3]](#ref-3), [[4]](#ref-4). M12, a speaker-independent laryngectomee test, is new as the authors claim (§IV-D; Appendix), but rests on one pooled value from two patients, so it is not repeated across subjects. The main confound: test utterances come from the 132 training phrases whose text builds the language models (§II-A, §III-F), so 40.2% PER and 23.6% bigram WER measure recognition inside that set.
+The paper [[1]](#ref-1) changes M03, M06 and M12; all three are standard. M03 repeats the group's 2015 Procrustes plus fMLLR design [[2]](#ref-2); the new i-vector buys 1.6 PER points on the DNN<!--calc-->. M06 is the first recurrent recognizer among 12 earlier EMA/PMA recognizers, but under the paper's own SSR definition BLSTM lipreaders came first (Appendix) [[3]](#ref-3), [[4]](#ref-4). M12, a speaker-independent laryngectomee test, is new as the authors claim (§IV-D; Appendix), but rests on one pooled value from two patients, so it is not repeated across subjects. The main confound: test utterances come from the 132 training phrases whose text builds the language models (§II-A, §III-F), so 40.2% PER and 23.6% bigram WER measure recognition inside that set.
 
 ## Against the field, component by component
 
@@ -45,11 +45,11 @@ The paper [[1]](#ref-1) changes M03, M06 and M12; all three are standard. M03 re
 
 **State of the art:** Cao et al. (2022, [later]), same group: 53.71% speaker-independent PER, 8 healthy speakers, sentences, no language model [[10]](#ref-10).
 
-The 2015 study already found Procrustes plus fMLLR best (47.5% triphone PER, 5 speakers), dropped scaling and argued for online use [[2]](#ref-2); per-utterance estimation serves that use. The i-vector moves DNN PER from 51.7% (footnote 4) to 50.1% (Table III), 3.1% relative (inference), with no per-speaker test of the gain; the authors report that fMLLR alone and the i-vector alone degrade LSTM and BLSTM (Sec. IV-B). Verdict: standard.
+The 2015 study already found Procrustes plus fMLLR best (47.5% triphone PER, 5 speakers), dropped scaling and argued for online use [[2]](#ref-2); per-utterance estimation serves that use. The i-vector moves DNN PER from 51.7% (footnote 4) to 50.1% (Table III), 3.1% relative<!--calc-->, with no per-speaker test of the gain; the authors report that fMLLR alone and the i-vector alone degrade LSTM and BLSTM (Sec. IV-B). Verdict: standard.
 
 ### M06 Processing and decoding: BLSTM-HMM hybrid
 
-**Usual approach:** 7 of 12 earlier EMA/PMA recognizers use an HMM, mostly with GMM emissions (DNN in 2, both from this group); none a recurrent network (pattern match, Appendix).
+**Usual approach:** 7 of 12 earlier EMA/PMA recognizers use an HMM, mostly with GMM emissions (DNN in 2, both from this group); none a recurrent network (Appendix).
 
 **State of the art:** Cao et al. (2022, [later]), CNN-BiGRU-CTC, as for M03 [[10]](#ref-10).
 
@@ -72,7 +72,7 @@ The authors claim "the first project with phoneme/word-level SSR evaluation usin
 | M03 Training and adaptation | Per-utterance Procrustes (no scaling) + basis fMLLR + 20-dim i-vector | Linear per-speaker or per-session transforms, of 6 prior recognizers (confirmed 6) | [[10]](#ref-10) (2022): 53.71% SI PER, no LM (not like-for-like) | standard |
 | M04 Use-time action | Prompted phrase articulation at habitual rate | Silent articulation of prompts | – | standard |
 | M05 Sensors | Wave EMA, TT, TB, UL, LL, y/z, 100 Hz | Same group's four-sensor set | – | standard |
-| M06 Processing and decoding | Triphone HMM with 2+2-layer BLSTM emissions | HMM, of 12 prior EMA/PMA recognizers (pattern match 7) | [[10]](#ref-10) (2022): 53.71% SI PER, CNN-BiGRU-CTC (not like-for-like) | standard |
+| M06 Processing and decoding | Triphone HMM with 2+2-layer BLSTM emissions | HMM, of 12 prior EMA/PMA recognizers (7) | [[10]](#ref-10) (2022): 53.71% SI PER, CNN-BiGRU-CTC (not like-for-like) | standard |
 | M07 Lexicon and LM | Bigram phone LM; unigram/bigram word LM from training text | Bigram phone LM from training text | – | standard |
 | M08 Output | Phone and word sequences | Text output | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
@@ -86,7 +86,7 @@ The authors claim "the first project with phoneme/word-level SSR evaluation usin
 - Closed phrase set: held-out speakers say the 132 training phrases and the LMs use training text (§II-A, §III-F), beyond the small set conceded in §IV-E; on the same list the [concurrent] same-group paper reports phone LM perplexity 10.0 (bigram) and 3.2 (trigram) [[12]](#ref-12).
 - "To our knowledge, this paper is the first to apply BLSTM for silent speech recognition" (§I) holds only for silently articulated input (Appendix) [[3]](#ref-3), [[4]](#ref-4).
 - The Abstract promises removal of "scaling differences"; Table II shows scaling hurts and the system omits it, as §IV-A discloses.
-- "Comparable or even better" than speaker-dependent (§IV-B) rests on a GMM trained within one speaker's single session (69.0% mean PER, Table III); the SI GMM with Procrustes reaches 63.0% (Table II), so it reflects training-set size (inference).
+- "Comparable or even better" than speaker-dependent (§IV-B) rests on a GMM trained within one speaker's single session (69.0% mean PER, Table III); the SI GMM with Procrustes reaches 63.0% (Table II), so it reflects training-set size<!--calc-->.
 
 ## What the field needs next
 
@@ -198,11 +198,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [High performance communication by people with paralysis using an intracortical brain-computer interface](../high-performance-communication-by-people-with-paralysis-using-an-intracortical-brain-computer-interf/) (2017). ReFIT-KF + HMM click (M06) and ccpm/bitrate protocol (M12) are standard for 2017; 1.4-4.2x record gains are cross-study and the HMM is never isolated; later decoders reach 110 chars/min.
-- [Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex](../decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human/) (2018). Hybrid unit/LFP/ECoG array (M05) and fused decoder (M06) are new among intracranial speech decoders but standard: whole-data selection (M12, behind); paired tests show no gain.
-- [Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG grids](../decoding-spoken-phonemes-from-sensorimotor-cortex-with-high-density-ecog-grids/) (2018). Spatiotemporal templates on HD-ECoG (M06, M05) reuse the group's gesture decoder; the density claim is untested: standard. Voice-onset and rest anchoring confound the temporal gain.
-- [Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features](../inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features/) (2018). Covariance tangent-space + RVM (M06) is new to imagined-speech EEG but beats only at-chance baselines; evaluation is behind: no test against chance, which 3 of 7 priors ran.
-- [Real-time classification of auditory sentences using evoked cortical activity in humans](../real-time-classification-of-auditory-sentences-using-evoked-cortical-activity/) (2018). First online sentence classifier from brain signals (M13), standard across signals; template and phone-scoring decoders (M06) standard; tests only re-identify ten training recordings.
+- [High performance communication by people with paralysis using an intracortical brain-computer interface](../high-performance-communication-by-people-with-paralysis-using-an-intracortical-brain-computer-interf/) (2017). ReFIT-KF + HMM click and ccpm/bitrate protocol are standard for 2017; 1.4-4.2x record gains are cross-study and the HMM is never isolated; later decoders reach 110 chars/min.
+- [Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex](../decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human/) (2018). Hybrid unit/LFP/ECoG array and fused decoder are new among intracranial speech decoders but standard: whole-data selection (evaluation, behind); paired tests show no gain.
+- [Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG grids](../decoding-spoken-phonemes-from-sensorimotor-cortex-with-high-density-ecog-grids/) (2018). Spatiotemporal templates on HD-ECoG reuse the group's gesture decoder; the density claim is untested: standard. Voice-onset and rest anchoring confound the temporal gain.
+- [Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features](../inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features/) (2018). Covariance tangent-space + RVM is new to imagined-speech EEG but beats only at-chance baselines; evaluation is behind: no test against chance, which 3 of 7 priors ran.
+- [Real-time classification of auditory sentences using evoked cortical activity in humans](../real-time-classification-of-auditory-sentences-using-evoked-cortical-activity/) (2018). First online sentence classifier from brain signals, standard across signals; template and phone-scoring decoders standard; tests only re-identify ten training recordings.
 - [Speech Recognition via fNIRS Based Brain Signals](../speech-recognition-via-fnirs-based-brain-signals/) (2018). Sensor, per-listener alignment and time-segment output are standard, the latter two following an earlier fMRI model; evaluation is behind: one hearing makes classes equal time.
 
 ---

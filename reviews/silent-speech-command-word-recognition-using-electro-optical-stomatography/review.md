@@ -22,7 +22,7 @@ In 2012 the same palate gave 64.9% vowel recognition from contact sensors alone,
 
 **State of the art:** in the setting, the group's 2020 EOS system reached 56.17% across speakers on 30 words [[10]](#ref-10) [later], as summarised in [[11]](#ref-11) [later]; outside it, radar antennas on cheeks and chin gave 88.87% on 50 words for 2 speakers, speaker-dependent, leave-one-session-out over 3 sessions, in 2022 [[11]](#ref-11) [later].
 
-"Performance Accuracy" is undefined, chance (3.3% for 30 classes, inference) is not given, no spread is reported, and the participant is only "the same speaker" (Figure 3). Whether the corpora were recorded in one sitting or after re-inserting the palate is not stated; for an intra-oral device this decides whether the 52% includes placement variability, which the PMA retainer study kept out by not merging sessions [[12]](#ref-12). Verdict: behind, against the best comparable work: 3 earlier recognizers in the setting tested more than one speaker with rotated folds, the best 93.71% speaker-dependent on 25 words, 10 speakers, one session each [[3]](#ref-3) (Appendix).
+"Performance Accuracy" is undefined, chance (3.3% for 30 classes)<!--calc--> is not given, no spread is reported, and the participant is only "the same speaker" (Figure 3). Whether the corpora were recorded in one sitting or after re-inserting the palate is not stated; for an intra-oral device this decides whether the 52% includes placement variability, which the PMA retainer study kept out by not merging sessions [[12]](#ref-12). Verdict: behind, against the best comparable work: 3 earlier recognizers in the setting tested more than one speaker with rotated folds, the best 93.71% speaker-dependent on 25 words, 10 speakers, one session each [[3]](#ref-3) (Appendix).
 
 ## The 13 components
 
@@ -48,7 +48,7 @@ In 2012 the same palate gave 64.9% vowel recognition from contact sensors alone,
 - "EOS is well-suited to perform silent-speech recognition" (§4) rests on the distance sensors (Figure 3); contact and lip sensors are not evaluated on words.
 - "Competitive performance accuracies" (§4): no comparator is given; §1 cites EMG error rates up to 60%, another sensor, task and metric; 98% for one speaker on 57 words was prior [[7]](#ref-7).
 - "Language-independent" (Abstract) is untested; one German vocabulary is shown (§3.3).
-- The 52% comes from 150 trials of one split, a binomial standard error of about 4 points, with no repetition over splits (inference; Figure 3).
+- The 52% comes from 150 trials of one split, a binomial standard error of about 4 points, with no repetition over splits (<!--calc-->Figure 3).
 
 ## What the field needs next
 

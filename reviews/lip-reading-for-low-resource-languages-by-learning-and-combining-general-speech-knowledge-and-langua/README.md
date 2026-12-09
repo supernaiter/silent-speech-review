@@ -35,17 +35,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes what trains the decoder (M02, M06: target-language audio-text pairs stored as audio features in a memory read with speech units) and the transfer recipe (M03); both are standard. The memory continues the group's lineage, as Sec. 3.2 states [[2]](#ref-2), [[3]](#ref-3); new is its filling from audio-text without video. Over the 3,448 h English model of Appendix B the decoder adds 0.33 to 2.94 WER points, while moving that encoder from 814 h to 3,448 h of English video changes Italian by 17.91 points, Tables 14 to 17 (inference). In that configuration, without a language model, the method is 1.04 points behind Ma et al. in Italian on the same training video and ahead in Portuguese and French, where Ma et al. add other video [[4]](#ref-4); the main-text configuration trails by 6.93 to 13.26 points (inference). No margin carries a spread, as in 5 of 7 prior multilingual lip-reading studies (Appendix).
+The paper [[1]](#ref-1) changes what trains the decoder (M02, M06: target-language audio-text pairs stored as audio features in a memory read with speech units) and the transfer recipe (M03); both are standard. The memory continues the group's lineage, as Sec. 3.2 states [[2]](#ref-2), [[3]](#ref-3); new is its filling from audio-text without video. Over the 3,448 h English model of Appendix B the decoder adds 0.33 to 2.94 WER points, while moving that encoder from 814 h to 3,448 h of English video changes Italian by 17.91 points, Tables 14 to 17<!--calc-->. In that configuration, without a language model, the method is 1.04 points behind Ma et al. in Italian on the same training video and ahead in Portuguese and French, where Ma et al. add other video [[4]](#ref-4); the main-text configuration trails by 6.93 to 13.26 points<!--calc-->. No margin carries a spread, as in 5 of 7 prior multilingual lip-reading studies (Appendix).
 
 ## Against the field, component by component
 
 ### M02 and M06 Training-only supervision: audio-text memory decoder
 
-**Usual approach:** Of 12 prior lip-reading and video-to-speech studies that transfer audio into a video-only model, 7 distil from an audio or ASR model, 3 regress audio features and 2 recall audio from a memory (pattern match, one design each, Appendix); the 2 are this group's MABM and MVM, and the target cites two more of its memory designs (refs. 19, 35).
+**Usual approach:** Of 12 prior lip-reading and video-to-speech studies that transfer audio into a video-only model, 7 distil from an audio or ASR model, 3 regress audio features and 2 recall audio from a memory (one design each, Appendix); the 2 are this group's MABM and MVM, and the target cites two more of its memory designs (refs. 19, 35).
 
 **State of the art:** Yeo et al. reach 51.79% Italian WER without a language model from 152 h of video, 46 h human-labelled and the rest Whisper-labelled, on a 3,448 h model (2024) [[5]](#ref-5) [concurrent]; with the 46 h only, 60.40%, against 59.74% here (Table 14).
 
-LipSound2 already reused a recogniser trained on Mandarin audio-text for lip reading [[6]](#ref-6). The memory is isolated only in Italian (Table 8: 71.01% to 68.04%). ASR Pre-train lacks both the memory and the speech-unit input (Sec. 4.4); the full method beats it by 0.93, 0.64 and 1.06 points in French, Spanish and Portuguese, Tables 4 to 6 (inference). Verdict: standard; the memory is shown in one language.
+LipSound2 already reused a recogniser trained on Mandarin audio-text for lip reading [[6]](#ref-6). The memory is isolated only in Italian (Table 8: 71.01% to 68.04%). ASR Pre-train lacks both the memory and the speech-unit input (Sec. 4.4); the full method beats it by 0.93, 0.64 and 1.06 points in French, Spanish and Portuguese, Tables 4 to 6<!--calc-->. Verdict: standard; the memory is shown in one language.
 
 ### M03 Training and adaptation: English encoder, target-language decoder
 
@@ -53,7 +53,7 @@ LipSound2 already reused a recogniser trained on Mandarin audio-text for lip rea
 
 **State of the art:** One model for five languages, pretrained on 5,512 h and fine-tuned on 4,545 h of video-text (152 h Italian, mostly automatic labels), reaches 49.7% Italian WER (2024) [[7]](#ref-7) [concurrent]; the only prior mTEDx values (Appendix) are Ma et al.'s ten-run means, 58.7% Italian (864 h row).
 
-The authors' best configuration (Appendix B: a [concurrent] 3,448 h automatically labelled English encoder plus a residual connection) gives 59.74%, 56.96%, 58.57% and 64.92% in Italian, Spanish, Portuguese and French. Italian is the like-for-like pair: both fine-tune on mTEDx-IT video only. In Portuguese the paper is 3.83 points ahead (inference), but Ma et al. train on CMU-MOSEAS video too. Verdict: standard; most of the Appendix B gain comes from the larger English encoder.
+The authors' best configuration (Appendix B: a [concurrent] 3,448 h automatically labelled English encoder plus a residual connection) gives 59.74%, 56.96%, 58.57% and 64.92% in Italian, Spanish, Portuguese and French. Italian is the like-for-like pair: both fine-tune on mTEDx-IT video only. In Portuguese the paper is 3.83 points ahead<!--calc-->, but Ma et al. train on CMU-MOSEAS video too. Verdict: standard; most of the Appendix B gain comes from the larger English encoder.
 
 ### M12 Evaluation: uncertainty of the margins
 
@@ -61,14 +61,14 @@ The authors' best configuration (Appendix B: a [concurrent] 3,448 h automaticall
 
 **State of the art:** Ma et al. report ten-run means and standard deviations (2022) [[4]](#ref-4); Gimeno-Gómez and Martínez-Hinarejos give bootstrap 95% intervals [[8]](#ref-8).
 
-Ma et al.'s standard deviations of 0.3 to 0.5 points put the 0.64-point Spanish and 0.33-point French margins within about two standard deviations (inference). Verdict: standard.
+Ma et al.'s standard deviations of 0.3 to 0.5 points put the 0.64-point Spanish and 0.33-point French margins within about two standard deviations<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Public corpora; no participant action | Speech corpora | – | not applicable |
-| M02 Training-only supervision | Target-language audio-text pairs; English audio speech units (training only) | Distillation from an audio or ASR model; of 12 prior (pattern match 7) | [[5]](#ref-5) [concurrent] 51.79% mTEDx-IT WER | standard |
+| M02 Training-only supervision | Target-language audio-text pairs; English audio speech units (training only) | Distillation from an audio or ASR model; of 12 prior (7) | [[5]](#ref-5) [concurrent] 51.79% mTEDx-IT WER | standard |
 | M03 Training and adaptation | English speech-unit encoder; decoder pre-trained on target-language audio-text | Transfer from another or several languages; of 7 prior (confirmed 4) | [[7]](#ref-7) [concurrent] 49.7% mTEDx-IT WER | standard |
 | M04 Use-time action | Voiced speech; video only at test | Voiced speech video | – | standard |
 | M05 Sensors | 96x96 grayscale lip crops | Mouth crops | – | standard |
@@ -147,11 +147,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC (M02) and Efficient Conformer back-ends (M06): standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
-- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech (M06) and modality dropout (M03) are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
-- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
-- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder (M03): standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
-- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck (M06) and AV contrastive alignment (M02) are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
+- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC and Efficient Conformer back-ends: standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
+- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech and modality dropout are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
+- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
+- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder: standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
+- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck and AV contrastive alignment are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 
 ---

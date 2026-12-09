@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) changes one component, the mapping model (M06), only by 
 
 ### M06 Decoder: EMG-to-acoustic mapping model
 
-**Usual approach:** 21 of 29 prior surface-EMG speech decoders used HMM or GMM models, mostly as recognizers, and 14 used TD or E4 features (pattern match, Appendix); GMM regression to speech came from Toth et al. [[2]](#ref-2) and the group's 2012 study (§III-C), Unit Selection from [[3]](#ref-3), [[4]](#ref-4), the DNN from 2015 (§III-E). New here are the BLSTM and the four-way comparison.
+**Usual approach:** 21 of 29 prior surface-EMG speech decoders used HMM or GMM models, mostly as recognizers, and 14 used TD or E4 features (Appendix); GMM regression to speech came from Toth et al. [[2]](#ref-2) and the group's 2012 study (§III-C), Unit Selection from [[3]](#ref-3), [[4]](#ref-4), the DNN from 2015 (§III-E). New here are the BLSTM and the four-way comparison.
 
 **State of the art:** GETS (2026) [[5]](#ref-5) [later] reaches 11.89% WER on the Gaddy single-subject silent test (Whisper) only with EMG-to-text and GPT-4 guidance; without it 32.78%, against 25.74% for Gaddy and Klein's direct mapping under the same scorer.
 
@@ -49,7 +49,7 @@ The DNN's mean MCD of 5.21 against 5.42, 5.46 and 5.69 (§V-B) rests on 10 to 20
 
 ### M08 Output: direct mapping and vocoder
 
-**Usual approach:** direct mapping in 13 of 14 listed prior synthesis studies, recognition then synthesis in one [[6]](#ref-6) (pattern match, Appendix); the article itself cites further direct work, Lam et al. 2006, Tsuji et al. 2008 and Toda et al. (§I).
+**Usual approach:** direct mapping in 13 of 14 listed prior synthesis studies, recognition then synthesis in one [[6]](#ref-6) (Appendix); the article itself cites further direct work, Lam et al. 2006, Tsuji et al. 2008 and Toda et al. (§I).
 
 **State of the art:** Tongue2Speech (2026) [[7]](#ref-7) [later], ultrasound to mel with a neural vocoder, 15.93% WER (single TaL speaker, Whisper Medium); the best EMG system adds recognition-derived guidance to direct synthesis [[5]](#ref-5).
 
@@ -78,9 +78,9 @@ The authors find intelligibility too low for transcription (§V-E); a low score 
 | M03 Training and adaptation | Session-dependent | Session-dependent | – | standard |
 | M04 Use-time action | Audible only | Silent test reported; prior studies (confirmed 6) | 11.89% WER with text guidance [[5]](#ref-5) | behind |
 | M05 Sensors | 35-channel arrays; 6 electrodes | Multi-channel facial EMG | – | standard |
-| M06 Processing and decoding | TD15/LDA; GMM, Unit Selection, DNN, BLSTM | HMM/GMM, mostly recognizers; 29 prior (pattern match 21) | 11.89% WER with text guidance [[5]](#ref-5) | standard |
+| M06 Processing and decoding | TD15/LDA; GMM, Unit Selection, DNN, BLSTM | HMM/GMM, mostly recognizers; 29 prior (21) | 11.89% WER with text guidance [[5]](#ref-5) | standard |
 | M07 Lexicon and LM | No LM | No LM | – | standard |
-| M08 Output | Direct mapping, MLSA | Direct mapping; 14 prior (pattern match 13) | 15.93% WER, TaL [[7]](#ref-7) | standard |
+| M08 Output | Direct mapping, MLSA | Direct mapping; 14 prior (13) | 15.93% WER, TaL [[7]](#ref-7) | standard |
 | M09 Confirmation | Offline | – | – | not applicable |
 | M10 Correction | Offline | – | – | not applicable |
 | M11 Reference construction | Six audible sessions, 83 test utterances | Per-speaker audible corpus | – | standard |
@@ -155,12 +155,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Surface EMG
 
-- [Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy](../silent-speech-recognition-as-an-alternative-communication-device-for-persons-with-laryngectomy/) (2017). Tests seven laryngectomees where 0 of 35 earlier laryngectomy-motivated decoders did (M12, ahead); subset search standard (M05); 10.3% WER rests on a test-sentence grammar (M07, behind).
+- [Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy](../silent-speech-recognition-as-an-alternative-communication-device-for-persons-with-laryngectomy/) (2017). Tests seven laryngectomees where 0 of 35 earlier laryngectomy-motivated decoders did (evaluation, ahead); subset search standard; 10.3% WER rests on a test-sentence grammar (language model, behind).
 - [AlterEgo: A Personalized Wearable Silent Speech Interface](../alterego-a-personalized-wearable-silent-speech-interface/) (2018). Wearable headset that recognizes silently articulated words from face and jaw neuromuscular signals and answers through bone-conduction audio; abstract reports 92% median word accuracy in user studies.
 - [Development of sEMG sensors and algorithms for silent speech recognition](../development-of-semg-sensors-and-algorithms-for-silent-speech-recognition/) (2018). Sensors, HMM decoder and class grammar are standard; the 8.9% WER is five of six subjects of the authors' uncited 2014 table (six-subject mean 11.2%).
-- [Can we decode phonetic features in inner speech using surface electromyography?](../can-we-decode-phonetic-features-in-inner-speech-using-surface-electromyography/) (2020). Still-face inner speech with overt and listening pairs (M04) is standard; its null rests on one model's prior-sensitive Bayes factors; one pooled forest (M12) is behind per-speaker sEMG evaluation.
-- [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer (M02) extends a 2016 DTW recipe; the open corpus scored by WER (M12) became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
-- [Towards a Practical Silent Speech Recognition System](../towards-a-practical-silent-speech-recognition-system/) (2014). Window and sensor-subset changes are standard (M05, M06); per-speaker window gain conflicts with Table 2; one session per speaker (M12, behind); no stated LM (M07).
+- [Can we decode phonetic features in inner speech using surface electromyography?](../can-we-decode-phonetic-features-in-inner-speech-using-surface-electromyography/) (2020). Still-face inner speech with overt and listening pairs is standard; its null rests on one model's prior-sensitive Bayes factors; one pooled forest is behind per-speaker sEMG evaluation.
+- [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer extends a 2016 DTW recipe; the open corpus scored by WER became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
+- [Towards a Practical Silent Speech Recognition System](../towards-a-practical-silent-speech-recognition-system/) (2014). Window and sensor-subset changes are standard; per-speaker window gain conflicts with Table 2; one session per speaker (evaluation, behind); no stated LM.
 
 ---
 

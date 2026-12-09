@@ -4,7 +4,7 @@ Ikeda, Shibata, Nakano, Okada, Tsuyuguchi, Ikeda, Kato. Frontiers in Human Neuro
 
 ## Verdict
 
-The paper [[1]](#ref-1) maps cortex by decoding. Its use-time action (M04), covert articulation of three isolated vowels on clinical ECoG, is standard: covert isolated vowels had been screened against rest on ECoG [[2]](#ref-2), a precedent the authors cite (Sec. 1). Its decoder (M06), one linear SVM per electrode and band, and its uncorrected per-electrode tests (M12) are standard for its time [[3]](#ref-3). The uncorrected tests carry the maps: 22 significant results from about 680 tests at p<0.05 do not exceed the 34 expected by chance, and only beta-band electrode 26 over Broca's area in Subject 4 survives a family-wise correction (inference; Fig. 1, Table 5). That survivor, which the authors themselves read as vowel information in Broca's area (Sec. 4), contradicts the abstract's claim that Broca's area does not process single vowels.
+The paper [[1]](#ref-1) maps cortex by decoding. Its use-time action (M04), covert articulation of three isolated vowels on clinical ECoG, is standard: covert isolated vowels had been screened against rest on ECoG [[2]](#ref-2), a precedent the authors cite (Sec. 1). Its decoder (M06), one linear SVM per electrode and band, and its uncorrected per-electrode tests (M12) are standard for its time [[3]](#ref-3). The uncorrected tests carry the maps: 22 significant results from about 680 tests at p<0.05 do not exceed the 34 expected by chance, and only beta-band electrode 26 over Broca's area in Subject 4 survives a family-wise correction (<!--calc-->Fig. 1, Table 5). That survivor, which the authors themselves read as vowel information in Broca's area (Sec. 4), contradicts the abstract's claim that Broca's area does not process single vowels.
 
 ## Against the field, component by component
 
@@ -18,7 +18,7 @@ The authors also credit EEG vowel imagery [[5]](#ref-5) and claim only localizat
 
 ### M06 Decoding: one linear SVM per electrode and band
 
-**Usual approach:** single- and multi-electrode decoding are each mentioned in 2 of 7 priors (pattern match); for covert speech, both priors analyse one electrode at a time and report the best location (2 of 2, confirmed, Appendix) [[3]](#ref-3), [[2]](#ref-2). The target keeps this with a linear SVM on band power (Sec. 2.4, 2.5, 4).
+**Usual approach:** single- and multi-electrode decoding are each mentioned in 2 of 7 priors; for covert speech, both priors analyse one electrode at a time and report the best location (2 of 2, confirmed, Appendix) [[3]](#ref-3), [[2]](#ref-2). The target keeps this with a linear SVM on band power (Sec. 2.4, 2.5, 4).
 
 **State of the art:** joint input from encoding electrodes into a ResNet-34, 80.4% median in 2026 [[4]](#ref-4) [later]; the target reports no multi-electrode accuracy.
 
@@ -30,7 +30,7 @@ The authors report significant Broca's-area electrodes in alpha and beta, includ
 
 **State of the art:** Zhao et al. (2026) [later] select electrodes with Benjamini–Hochberg correction and set chance with shuffled-label models [[4]](#ref-4).
 
-The best prior practice is false-discovery-rate control over units and vowels [[6]](#ref-6); Bonferroni over phoneme classes [[7]](#ref-7) corrects classes, not electrodes. For the target, 680 tests at 0.05 give about 34 false positives against 22 reported; seven of nine high-gamma hits sit at 42.2%, the lowest passing count, while 50 of 90 at Broca's electrode 26 gives p near 4e-6, below 0.05/680 (inference). Fold stratification is not stated (Sec. 2.5). Verdict: standard.
+The best prior practice is false-discovery-rate control over units and vowels [[6]](#ref-6); Bonferroni over phoneme classes [[7]](#ref-7) corrects classes, not electrodes. For the target, 680 tests at 0.05 give about 34 false positives against 22 reported; seven of nine high-gamma hits sit at 42.2%, the lowest passing count, while 50 of 90 at Broca's electrode 26 gives p near 4e-6, below 0.05/680<!--calc-->. Fold stratification is not stated (Sec. 2.5). Verdict: standard.
 
 ## The 13 components
 
@@ -39,7 +39,7 @@ The best prior practice is false-discovery-rate control over units and vowels [[
 | M01 Training-time action | Same cued covert run as test | No separate training-time action | – | standard |
 | M02 Training-only supervision | None; labels from displayed vowel | No training-only signal | – | standard |
 | M03 Training and adaptation | Per-subject SVM; z-scores from training trials | Per-subject training | – | standard |
-| M04 Use-time action | One covert vowel per trial, 3 vowels, no rest or overt trials | Overt or attempted production; covert in 2 of 7 (pattern match 5) | [[4]](#ref-4) (2026): 80.4% median imagined syllables, 6 or 8 classes, HD-ECoG | standard |
+| M04 Use-time action | One covert vowel per trial, 3 vowels, no rest or overt trials | Overt or attempted production; covert in 2 of 7 (5) | [[4]](#ref-4) (2026): 80.4% median imagined syllables, 6 or 8 classes, HD-ECoG | standard |
 | M05 Sensors | Clinical grids, 10 mm, 170 electrodes, 4 patients | Clinical ECoG grids | – | standard |
 | M06 Processing and decoding | Linear SVM per electrode and band, FFT power | Per-electrode decoding, best location (covert priors) (confirmed 2) | [[4]](#ref-4) (2026): multi-electrode, 80.4% | standard |
 | M07 Lexicon and LM | None; closed three-class set | No LM, closed set | – | standard |
@@ -54,7 +54,7 @@ The best prior practice is false-discovery-rate control over units and vowels [[
 
 - The abstract's "no electrodes over Broca's area showed significant decoding accuracies" holds for high gamma only, five electrodes in two subjects, best 40.0% with p 0.09 (Table 4); Sec. 4 and Table 5 report significant Broca's-area electrodes in alpha and beta, yet the abstract and Sec. 5 conclude against single-vowel processing there.
 - Pei's Broca's-area result is from the overt task; covert words gave small temporal and frontal foci [[3]](#ref-3). The contrast confounds isolated versus embedded with covert versus overt (Sec. 5 concedes a within-subject test is needed).
-- "Decoding individual vowels within words ... may be more difficult" (Sec. 4): chance-normalised best-location accuracy is 0.167 for Pei's 37.5% over four classes [[3]](#ref-3) and 0.158 for the target's mean per-subject best of 43.9% over three (inference).
+- "Decoding individual vowels within words ... may be more difficult" (Sec. 4): chance-normalised best-location accuracy is 0.167 for Pei's 37.5% over four classes [[3]](#ref-3) and 0.158 for the target's mean per-subject best of 43.9% over three<!--calc-->.
 - The reference list gives the DaSalla 2009 entry the DOI of Crone 1998 [[5]](#ref-5).
 
 ## What the field needs next

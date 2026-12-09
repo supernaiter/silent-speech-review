@@ -4,13 +4,13 @@ Kim, M., Hong, J., Ro, Y. M. NeurIPS 2021 (Advances in Neural Information Proces
 
 ## Verdict
 
-VCA-GAN [[1]](#ref-1) changes the generator (M06), attention from three mel resolutions into a bi-GRU lip summary, and the losses (M02), multi-scale discriminators and a contrastive synchronization loss. All are standard: the synchronization loss is new among video-to-speech synthesizers (0 of 14 prior, Appendix) but takes its idea from SyncNet (§3.2), and each module is shown once, on one GRID split, for WER gains of 0.11 to 0.41 points (Table 1; inference). The prior GAN of Mira et al. [[2]](#ref-2) had already trained on LRW and all 33 GRID speakers without speaker embeddings, so "rarely been handled" (§2) fails; under one recognizer its journal version has lower GRID WER in all three settings [[3]](#ref-3) [later]. The evaluation (M12) is standard: like 12 of 14 priors it omits its recognizer's real-audio WER, and its baseline WERs mix recognizers; a re-scoring puts seen-speaker GRID ESTOI about 0.1 lower [[3]](#ref-3).
+VCA-GAN [[1]](#ref-1) changes the generator (M06), attention from three mel resolutions into a bi-GRU lip summary, and the losses (M02), multi-scale discriminators and a contrastive synchronization loss. All are standard: the synchronization loss is new among video-to-speech synthesizers (0 of 14 prior, Appendix) but takes its idea from SyncNet (§3.2), and each module is shown once, on one GRID split, for WER gains of 0.11 to 0.41 points (Table 1)<!--calc-->. The prior GAN of Mira et al. [[2]](#ref-2) had already trained on LRW and all 33 GRID speakers without speaker embeddings, so "rarely been handled" (§2) fails; under one recognizer its journal version has lower GRID WER in all three settings [[3]](#ref-3) [later]. The evaluation (M12) is standard: like 12 of 14 priors it omits its recognizer's real-audio WER, and its baseline WERs mix recognizers; a re-scoring puts seen-speaker GRID ESTOI about 0.1 lower [[3]](#ref-3).
 
 ## Against the field, component by component
 
 ### M06 Processing and decoding: global visual context in the generator
 
-**Usual approach:** 11 of 14 prior synthesizers name a whole-clip recurrent layer (pattern match, mention count, Appendix), as Mira et al. do with a two-layer bidirectional GRU [[2]](#ref-2); 2 of 14 decode autoregressively with attention, Lip2Wav among them [[4]](#ref-4). VCA-GAN keeps a bi-GRU (§3.1) but attends to it from three generator resolutions, as 0 of 14 priors do (Appendix).
+**Usual approach:** 11 of 14 prior synthesizers name a whole-clip recurrent layer (mention count, Appendix), as Mira et al. do with a two-layer bidirectional GRU [[2]](#ref-2); 2 of 14 decode autoregressively with attention, Lip2Wav among them [[4]](#ref-4). VCA-GAN keeps a bi-GRU (§3.1) but attends to it from three generator resolutions, as 0 of 14 priors do (Appendix).
 
 **State of the art:** Scoring each system's samples with one GRID recognizer (0.1% WER on real audio), Kefalas et al. (2024) [later] list Mira et al.'s journal version at 4.07% WER on four seen speakers against 5.62% for VCA-GAN (Table IV) [[3]](#ref-3); on LRW the same work puts SVTS [[5]](#ref-5) [concurrent] at 12.90% against 37.07% (Table VIII).
 
@@ -18,15 +18,15 @@ VCA-GAN [[1]](#ref-1) changes the generator (M06), attention from three mel reso
 
 ### M02 Training-only supervision: adversarial and synchronization losses
 
-**Usual approach:** 12 of 14 prior synthesizers use regression losses alone (pattern match, text checked, Appendix); Vougioukas et al. [[6]](#ref-6) and Mira et al., the latter with two critics on waveform and power views [[2]](#ref-2), add an adversarial loss. None of 14 prior and 6 [concurrent] synthesizers trains with a synchronization objective (Appendix); the authors take it from SyncNet (§3.2).
+**Usual approach:** 12 of 14 prior synthesizers use regression losses alone (text checked, Appendix); Vougioukas et al. [[6]](#ref-6) and Mira et al., the latter with two critics on waveform and power views [[2]](#ref-2), add an adversarial loss. None of 14 prior and 6 [concurrent] synthesizers trains with a synchronization objective (Appendix); the authors take it from SyncNet (§3.2).
 
 **State of the art:** SLTS (2023) [later] corrects the audio-video offset during training and reaches 2.92% k-WER (a Kaldi recognizer trained on four GRID speakers) against 8.50% for VCA-GAN retrained by the same authors under a 70k-iteration cap; time-aligned ESTOI 0.592 against 0.552 (Table 2) [[7]](#ref-7).
 
-The synchronization loss lowers WER from 5.02% to 4.91% in lone runs (Table 1). Niu and Mak [[7]](#ref-7) [later] report GRID offsets within one video frame, so a sync-loss gain on GRID is small (inference). Multi-discriminators remove 0.11 WER points (4.91% to 4.80%, inference); the GAN loss itself is never ablated (Table 1). Verdict: standard for both.
+The synchronization loss lowers WER from 5.02% to 4.91% in lone runs (Table 1). Niu and Mak [[7]](#ref-7) [later] report GRID offsets within one video frame, so a sync-loss gain on GRID is small<!--calc-->. Multi-discriminators remove 0.11 WER points (4.91% to 4.80%)<!--calc-->; the GAN loss itself is never ablated (Table 1). Verdict: standard for both.
 
 ### M12 Evaluation: recognizers and baselines
 
-**Usual approach:** 12 of 14 prior synthesizers give no real-audio WER for their recognizer (pattern match, designs checked in text, Appendix); Vougioukas et al. (4%) [[6]](#ref-6) and Mira et al. (4.23%) [[2]](#ref-2) do. VCA-GAN gives none (§4.3).
+**Usual approach:** 12 of 14 prior synthesizers give no real-audio WER for their recognizer (designs checked in text, Appendix); Vougioukas et al. (4%) [[6]](#ref-6) and Mira et al. (4.23%) [[2]](#ref-2) do. VCA-GAN gives none (§4.3).
 
 **State of the art:** On the 33-speaker unseen GRID split one recognizer gives 16.05% WER for Mira et al.'s journal version against 24.52% for VCA-GAN (Kefalas et al., 2024, Table VII) [[3]](#ref-3) [later].
 
@@ -37,22 +37,22 @@ Table 2 claims Google-API WERs "for fair comparison" (§4.3.2), yet it copies fo
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | GRID, TCD-TIMIT, LRW | Speech video | – | standard |
-| M02 Training-only supervision | GAN losses; contrastive sync loss | Regression only, no sync loss (pattern match 12) | [[7]](#ref-7) (2023): GRID k-WER 2.92% | standard |
+| M02 Training-only supervision | GAN losses; contrastive sync loss | Regression only, no sync loss (12) | [[7]](#ref-7) (2023): GRID k-WER 2.92% | standard |
 | M03 Training and adaptation | Lone runs per setting | Multi-speaker training | – | standard |
 | M04 Use-time action | Overt speech, audio muted | Overt speech | – | standard |
 | M05 Sensors | Lip crop, ResNet-18 | Camera video | – | standard |
-| M06 Processing and decoding | Attention to bi-GRU context, 2D GAN | Recurrent context, non-AR decoder (pattern match 11) | [[3]](#ref-3) (2024): GRID WER 4.07% | standard |
+| M06 Processing and decoding | Attention to bi-GRU context, 2D GAN | Recurrent context, non-AR decoder (11) | [[3]](#ref-3) (2024): GRID WER 4.07% | standard |
 | M07 Lexicon and LM | No speaker input | No speaker input | – | standard |
 | M08 Output | 16 kHz waveform | Waveform | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Prior splits | Corpus references | – | standard |
-| M12 Evaluation | Mixed recognizers; MOS | No real-audio WER (pattern match 12) | [[3]](#ref-3) (2024): unseen WER 16.05% | standard |
+| M12 Evaluation | Mixed recognizers; MOS | No real-audio WER (12) | [[3]](#ref-3) (2024): unseen WER 16.05% | standard |
 | M13 Device and cost | Titan RTX; 25.89 ms | Cost | – | standard |
 
 ## Where the claims outrun the evidence
 
-- GRID ESTOI depends on the scorer: re-scoring the authors' samples gives 0.510 against 0.609 (four speakers), 0.505 against 0.604 (33) and 0.283 against 0.336 (unseen) [[3]](#ref-3) with PESQ unchanged (2.03 against 2.008), so the gap lies in the scoring, not the samples (inference); a capped retraining gives 0.500 [[7]](#ref-7).
+- GRID ESTOI depends on the scorer: re-scoring the authors' samples gives 0.510 against 0.609 (four speakers), 0.505 against 0.604 (33) and 0.283 against 0.336 (unseen) [[3]](#ref-3) with PESQ unchanged (2.03 against 2.008), so the gap lies in the scoring, not the samples<!--calc-->; a capped retraining gives 0.500 [[7]](#ref-7).
 - Table 6 labels LipNet's no-language-model baseline (2.0% CER, 5.6% WER) as LipNet; with its language model LipNet reports 1.9% and 4.8% on that split [[9]](#ref-9), a tie with VCA-GAN.
 - §1 says "all the above methods" handle "1 to 4 speakers", yet one of them, Lip2Wav [[4]](#ref-4), trains on LRW.
 - The released code (main branch) reads one list for multi-speaker validation and test, keeps the best-STOI checkpoint, averages each test video with its mirror and scores narrowband PESQ; §4.2 omits all four, and Table 1's 0.11-point steps come from that setting.

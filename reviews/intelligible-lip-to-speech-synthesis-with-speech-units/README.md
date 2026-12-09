@@ -35,50 +35,50 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) adds 200 HuBERT units as a target beside the mel-spectrogram (M02) and feeds them to the vocoder (M06); both are standard. The units carry the gain, LRS3 ASR WER 72.5% to 50.7% in a lone run; vocoder and mel augmentation move WER by 0.3 and 0.2 points (Table 3) (inference). The headline 29.8% rests on a pretrained AV-HuBERT encoder, a step of 20.4 points (41% relative) against 21.8 points (30%) for the units, with no unit ablation on that encoder (inference). The [concurrent] ReVISE also predicts HuBERT units from an AV-HuBERT-initialised encoder [[2]](#ref-2); the [later] V2SFlow, same first author, is 1.3 points lower under the same ASR model, and its listeners rate the target 2.46 of 5 for naturalness against 4.40 in the paper's own test of the non-AV-HuBERT variant (Sec. 4.3) [[3]](#ref-3). It also needs a speaker embedding from unstated speech (Sec. 2.2), and nothing is repeated over seeds.
+The paper [[1]](#ref-1) adds 200 HuBERT units as a target beside the mel-spectrogram (M02) and feeds them to the vocoder (M06); both are standard. The units carry the gain, LRS3 ASR WER 72.5% to 50.7% in a lone run; vocoder and mel augmentation move WER by 0.3 and 0.2 points (Table 3)<!--calc-->. The headline 29.8% rests on a pretrained AV-HuBERT encoder, a step of 20.4 points (41% relative) against 21.8 points (30%) for the units, with no unit ablation on that encoder<!--calc-->. The [concurrent] ReVISE also predicts HuBERT units from an AV-HuBERT-initialised encoder [[2]](#ref-2); the [later] V2SFlow, same first author, is 1.3 points lower under the same ASR model, and its listeners rate the target 2.46 of 5 for naturalness against 4.40 in the paper's own test of the non-AV-HuBERT variant (Sec. 4.3) [[3]](#ref-3). It also needs a speaker embedding from unstated speech (Sec. 2.2), and nothing is repeated over seeds.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: speech units beside the mel target
 
-**Usual approach:** Of 54 unique studies that synthesize speech from a non-acoustic signal and name self-supervised speech representations (pattern match, Appendix), 53 name units and 36 also name mel targets (co-mention, not confirmed joint targets). The paper's baseline, SVTS [[4]](#ref-4) modified to its framework, regresses mel alone (Table 3).
+**Usual approach:** Of 54 unique studies that synthesize speech from a non-acoustic signal and name self-supervised speech representations (Appendix), 53 name units and 36 also name mel targets (co-mention, not confirmed joint targets). The paper's baseline, SVTS [[4]](#ref-4) modified to its framework, regresses mel alone (Table 3).
 
-**State of the art:** In 2023 the paper's 29.8% was the lowest LRS3 WER without text labels among the systems compared here; the [concurrent] ReVISE gives 33.9% from units alone, its scorer at 5.6% on real audio against 2.5% here [[2]](#ref-2), and DiffV2S 39.2% in V2SFlow's table. In 2024 V2SFlow [later], predicting content and pitch tokens and a speaker embedding, reaches 28.5% with the same ASR model, 4% relative lower [[3]](#ref-3) (inference).
+**State of the art:** In 2023 the paper's 29.8% was the lowest LRS3 WER without text labels among the systems compared here; the [concurrent] ReVISE gives 33.9% from units alone, its scorer at 5.6% on real audio against 2.5% here [[2]](#ref-2), and DiffV2S 39.2% in V2SFlow's table. In 2024 V2SFlow [later], predicting content and pitch tokens and a speaker embedding, reaches 28.5% with the same ASR model, 4% relative lower [[3]](#ref-3)<!--calc-->.
 
-The unit gain is a lone run with a ResNet-18 encoder. AV-HuBERT is itself pretrained to predict audio-visual clusters, so on it the units may add far less (inference). In silent EMG, means over 10 seeds give 26.55% WER with a soft-unit target against 25.14% with mel, seed spread about 1% [[5]](#ref-5) [later]; if LRS3 spread is similar, the gain is far beyond it (inference). Verdict: standard; ReVISE [concurrent] shares the unit target but not the mel target, and the gain is a lone run on one dataset.
+The unit gain is a lone run with a ResNet-18 encoder. AV-HuBERT is itself pretrained to predict audio-visual clusters, so on it the units may add far less<!--calc-->. In silent EMG, means over 10 seeds give 26.55% WER with a soft-unit target against 25.14% with mel, seed spread about 1% [[5]](#ref-5) [later]; if LRS3 spread is similar, the gain is far beyond it<!--calc-->. Verdict: standard; ReVISE [concurrent] shares the unit target but not the mel target, and the gain is a lone run on one dataset.
 
 ### M06 Processing: unit-conditioned vocoder
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 49 name a neural vocoder, 41 a parametric vocoder and 16 Griffin-Lim. The paper adds units and the speaker embedding to a neural vocoder trained on blurred, noised mel (Sec. 3.2.3); ReVISE decodes units alone with a unit HiFi-GAN [[2]](#ref-2).
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 49 name a neural vocoder, 41 a parametric vocoder and 16 Griffin-Lim. The paper adds units and the speaker embedding to a neural vocoder trained on blurred, noised mel (Sec. 3.2.3); ReVISE decodes units alone with a unit HiFi-GAN [[2]](#ref-2).
 
-**State of the art:** In 2024 V2SFlow [later] replaces mel regression with a rectified-flow decoder: UTMOS 3.624 against 2.657 for the target, 36% higher, at a WER 1.3 points lower [[3]](#ref-3) (inference). The [concurrent] LipVoicer reaches 21.4% LRS3 WER with lip-reader text at inference, under a scorer at 1.0% on real audio, and 86.2% without it [[6]](#ref-6).
+**State of the art:** In 2024 V2SFlow [later] replaces mel regression with a rectified-flow decoder: UTMOS 3.624 against 2.657 for the target, 36% higher, at a WER 1.3 points lower [[3]](#ref-3)<!--calc-->. The [concurrent] LipVoicer reaches 21.4% LRS3 WER with lip-reader text at inference, under a scorer at 1.0% on real audio, and 86.2% without it [[6]](#ref-6).
 
-The vocoder takes WER from 50.7% to 50.4% and STOI from 0.542 to 0.552; augmentation then gives 50.2% but STOI 0.543 (Table 3), each under 1% relative WER in lone runs (inference), with drops on the other metrics the authors concede (Sec. 4.2). Verdict: standard; naturalness has since moved to generative decoders.
+The vocoder takes WER from 50.7% to 50.4% and STOI from 0.542 to 0.552; augmentation then gives 50.2% but STOI 0.543 (Table 3), each under 1% relative WER in lone runs<!--calc-->, with drops on the other metrics the authors concede (Sec. 4.2). Verdict: standard; naturalness has since moved to generative decoders.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | None; voiced TED and BBC speech | Recorded speech corpora (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | 200 HuBERT units predicted beside mel | Units named, mel co-named (36) (pattern match 54) | V2SFlow: LRS3 WER 28.5% vs 29.8% [[3]](#ref-3) | standard |
-| M03 Training and adaptation | Per-dataset training | Per-corpus training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Voiced speech, video used alone | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | 88x88 grayscale lip crop | Mouth or face crop from video (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Vocoder fed mel, units, speaker embedding | Neural vocoder (49) (pattern match 165) | UTMOS 3.624 vs 2.657 (V2SFlow) [[3]](#ref-3) | standard |
-| M07 Lexicon and LM | No LM; speaker embedding from unstated speech | No language model (slot-filled 120) | – | not reported |
-| M08 Output | Waveform in the speaker's voice | Synthesized audio (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS3 unseen-speaker split; LRS2 test | Within-corpus splits (slot-filled 239) | – | standard |
-| M12 Evaluation | STOI, ESTOI, PESQ, ASR WER; 20-clip MOS | Objective scores plus listeners (slot-filled 8,381) | – | standard |
-| M13 Device and cost | Offline | Laboratory recording (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | None; voiced TED and BBC speech | Recorded speech corpora (4,015) | – | standard |
+| M02 Training-only supervision | 200 HuBERT units predicted beside mel | Units named, mel co-named (36) (of 54) | V2SFlow: LRS3 WER 28.5% vs 29.8% [[3]](#ref-3) | standard |
+| M03 Training and adaptation | Per-dataset training | Per-corpus training (1,608) | – | standard |
+| M04 Use-time action | Voiced speech, video used alone | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | 88x88 grayscale lip crop | Mouth or face crop from video (8,898) | – | standard |
+| M06 Processing and decoding | Vocoder fed mel, units, speaker embedding | Neural vocoder (49) (of 165) | UTMOS 3.624 vs 2.657 (V2SFlow) [[3]](#ref-3) | standard |
+| M07 Lexicon and LM | No LM; speaker embedding from unstated speech | No language model (120) | – | not reported |
+| M08 Output | Waveform in the speaker's voice | Synthesized audio (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | LRS3 unseen-speaker split; LRS2 test | Within-corpus splits (239) | – | standard |
+| M12 Evaluation | STOI, ESTOI, PESQ, ASR WER; 20-clip MOS | Objective scores plus listeners (8,381) | – | standard |
+| M13 Device and cost | Offline | Laboratory recording (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "Exceeds text-supervised Multi-Task" (Sec. 4.1): 50.2% against 65.8% on LRS3 and 44.8% against 57.8% on LRS2 (Table 1, Table 2), 24% and 22% relative (inference), each a lone run. Retrained and rescored by LipVoicer, the [concurrent] comparator [[7]](#ref-7) gives 57.4% on LRS3 [[6]](#ref-6): its figure moves 8.4 points with who trains and scores it (inference).
-- The modified baseline scores 72.5% against 78.0% for published SVTS (Table 1, Table 3), 5.5 points before any unit (inference).
-- MOS 4.40 for naturalness against 4.98 for real speech (Table 4) rests on 15 raters, 20 clips, an undefined ± and prior-system samples from their authors (Sec. 4.3). V2SFlow's listeners gave the target 2.46 against 4.42 for real speech [[3]](#ref-3), 56% against 88% of ground truth (inference); V2SFlow does not name the variant it rated, so it does not confirm the paper's score.
-- V2SFlow groups the target with audio-embedding systems; its video-derived embedding keeps WER at 28.5% but speaker similarity falls from 0.851 to 0.664 [[3]](#ref-3). If the target behaves like V2SFlow, its WER would survive a video-derived embedding and its speaker similarity would not (inference).
+- "Exceeds text-supervised Multi-Task" (Sec. 4.1): 50.2% against 65.8% on LRS3 and 44.8% against 57.8% on LRS2 (Table 1, Table 2), 24% and 22% relative<!--calc-->, each a lone run. Retrained and rescored by LipVoicer, the [concurrent] comparator [[7]](#ref-7) gives 57.4% on LRS3 [[6]](#ref-6): its figure moves 8.4 points with who trains and scores it<!--calc-->.
+- The modified baseline scores 72.5% against 78.0% for published SVTS (Table 1, Table 3), 5.5 points before any unit<!--calc-->.
+- MOS 4.40 for naturalness against 4.98 for real speech (Table 4) rests on 15 raters, 20 clips, an undefined ± and prior-system samples from their authors (Sec. 4.3). V2SFlow's listeners gave the target 2.46 against 4.42 for real speech [[3]](#ref-3), 56% against 88% of ground truth<!--calc-->; V2SFlow does not name the variant it rated, so it does not confirm the paper's score.
+- V2SFlow groups the target with audio-embedding systems; its video-derived embedding keeps WER at 28.5% but speaker similarity falls from 0.851 to 0.664 [[3]](#ref-3). If the target behaves like V2SFlow, its WER would survive a video-derived embedding and its speaker similarity would not<!--calc-->.
 
 ## What the field needs next
 
@@ -127,11 +127,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC (M02) and Efficient Conformer back-ends (M06): standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
-- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech (M06) and modality dropout (M03) are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
-- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
-- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder (M03): standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
-- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck (M06) and AV contrastive alignment (M02) are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
+- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC and Efficient Conformer back-ends: standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
+- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech and modality dropout are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
+- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
+- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder: standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
+- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck and AV contrastive alignment are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 
 ---

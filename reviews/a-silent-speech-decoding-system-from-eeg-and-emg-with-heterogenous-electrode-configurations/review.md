@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the input layer for EEG and EMG from five electr
 
 ### M06 Processing: one input layer for heterogeneous electrode layouts
 
-**Usual approach:** Of 98 decoders that train across differing channel layouts (pattern match, unique studies; Appendix), the most frequent design is spatial attention over sensor positions (25), as in [[2]](#ref-2), which remaps M/EEG onto 270 virtual channels before a per-subject layer; per-subject or per-dataset input layers come next (12). The paper's 3D-coordinate kernel (Sec. 2.4) is a variant of that mapping.
+**Usual approach:** Of 98 decoders that train across differing channel layouts (unique studies; Appendix), the most frequent design is spatial attention over sensor positions (25), as in [[2]](#ref-2), which remaps M/EEG onto 270 virtual channels before a per-subject layer; per-subject or per-dataset input layers come next (12). The paper's 3D-coordinate kernel (Sec. 2.4) is a variant of that mapping.
 
 **State of the art:** Chen et al. (2024) attend over MNI electrode coordinates, so any layout fits; trained on 8x8 ECoG grids of 15 participants, it reaches mean PCC 0.765 on left-out participants [[3]](#ref-3). This invasive spectrogram regression is not comparable in value with EEG/EMG word accuracy; it is the yardstick only for an unseen layout and user, where the paper's best tokenizer needs a per-subject layer and cannot run before calibration.
 
@@ -18,29 +18,29 @@ Ablating spatial attention in [[2]](#ref-2) cost 2.5 top-10 points and ablating 
 
 ### M03 Training: pooled pretraining across subjects, devices and tasks
 
-**Usual approach:** Among 379 decoders in the pooled-training topic (pattern match with full-text hits, unique studies; Appendix), a model per subject is most common (90). The paper pools 220 h across five configurations.
+**Usual approach:** Among 379 decoders in the pooled-training topic (with full-text hits, unique studies; Appendix), a model per subject is most common (90). The paper pools 220 h across five configurations.
 
 **State of the art:** [later] (2026) multi-subject EMG pretraining, leave-one-subject-out over 27 participants, reaches 20.5% CER after three minutes of calibration against 49.3% without [[4]](#ref-4); cross-subject pretraining for perceived speech reaches 61.3% top-10 [[5]](#ref-5). Both keep the test subject out of pretraining; the paper does not.
 
-The gains are 25.2 points (36% relative) for healthy participants and 4.1-fold for the patient (inference). But "word all" holds all word-task data from all subjects (Sec. 3.2), and patient calibration adds new-day sessions to the 16 used in pretraining (Sec. 3.3), so "pretrained on large-scale data from healthy participants" (Sec. 5) overstates the design. Test sessions appear excluded (16.1 h is close to eight 1.9 h splits plus the patient's 1 h; inference), so the issue is within-subject pretraining, not leakage. The pretraining sets also change device and task (Table 1), so Fig. 2 is not a pure volume effect. A [later] study found no benefit from a subject-specific adapter [[4]](#ref-4); here it scores highest (Sec. 4.1), with no seed count. Verdict: standard.
+The gains are 25.2 points (36% relative) for healthy participants and 4.1-fold for the patient<!--calc-->. But "word all" holds all word-task data from all subjects (Sec. 3.2), and patient calibration adds new-day sessions to the 16 used in pretraining (Sec. 3.3), so "pretrained on large-scale data from healthy participants" (Sec. 5) overstates the design. Test sessions appear excluded (16.1 h is close to eight 1.9 h splits plus the patient's 1 h)<!--calc-->, so the issue is within-subject pretraining, not leakage. The pretraining sets also change device and task (Table 1), so Fig. 2 is not a pure volume effect. A [later] study found no benefit from a subject-specific adapter [[4]](#ref-4); here it scores highest (Sec. 4.1), with no seed count. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Prompted Japanese reading, vocalized and silent | Cued speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Audio-latent MSE, CTC moras, word labels | Paired audio supervision (slot-filled 31) | – | standard |
-| M03 Training and adaptation | 220 h pooled over subjects, devices, tasks; per-subject layers | Per-subject model (90) (pattern match 379) | 20.5% CER, LOSO, 3 min calibration [[4]](#ref-4) | standard |
-| M04 Use-time action | Silent mouthed speech | Silent or attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | 63-ch EEG plus 5 bipolar facial EMG; no EEG-only or EMG-only result | EEG or EMG sensors (slot-filled 7,329) | – | not reported |
-| M06 Processing and decoding | Four tokenizers incl. coordinate kernel; per-subject layer best | Sensor-position spatial attention (25 of 98) (pattern match 98) | PCC 0.765 on unseen participants [[3]](#ref-3) | standard |
-| M07 Lexicon and LM | No lexicon or LM | None in word classification (slot-filled 119) | – | standard |
-| M08 Output | 64-word label; English phonemes | Class label or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Confirmation step (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Correction loop (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompted text labels | References (slot-filled 234) | – | standard |
-| M12 Evaluation | Per-participant session split | Evaluation and splits (slot-filled 6,960) | – | standard |
-| M13 Device and cost | Offline; 57 ms per 3.3 s sample, inference hardware unstated | Device constraints (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Prompted Japanese reading, vocalized and silent | Cued speech (3,882) | – | standard |
+| M02 Training-only supervision | Audio-latent MSE, CTC moras, word labels | Paired audio supervision (31) | – | standard |
+| M03 Training and adaptation | 220 h pooled over subjects, devices, tasks; per-subject layers | Per-subject model (90) (of 379) | 20.5% CER, LOSO, 3 min calibration [[4]](#ref-4) | standard |
+| M04 Use-time action | Silent mouthed speech | Silent or attempted speech (5,595) | – | standard |
+| M05 Sensors | 63-ch EEG plus 5 bipolar facial EMG; no EEG-only or EMG-only result | EEG or EMG sensors (7,329) | – | not reported |
+| M06 Processing and decoding | Four tokenizers incl. coordinate kernel; per-subject layer best | Sensor-position spatial attention (25 of 98) (98) | PCC 0.765 on unseen participants [[3]](#ref-3) | standard |
+| M07 Lexicon and LM | No lexicon or LM | None in word classification (119) | – | standard |
+| M08 Output | 64-word label; English phonemes | Class label or text (3,268) | – | standard |
+| M09 Confirmation | None | Confirmation step (82) | – | not applicable |
+| M10 Correction | None | Correction loop (82) | – | not applicable |
+| M11 Reference construction | Prompted text labels | References (234) | – | standard |
+| M12 Evaluation | Per-participant session split | Evaluation and splits (6,960) | – | standard |
+| M13 Device and cost | Offline; 57 ms per 3.3 s sample, inference hardware unstated | Device constraints (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -48,7 +48,7 @@ The gains are 25.2 points (36% relative) for healthy participants and 4.1-fold f
 - **EEG contribution.** The group earlier removed the EMG-predicted part of EEG as contamination [[6]](#ref-6); here the signals are fused with no single-modality model, so EEG is not shown to add anything.
 - **Tokenizer claim.** The kernel is presented as the new element (Sec. 1), but coordinate-conditioned mapping exists [[2]](#ref-2), [[3]](#ref-3) and the kernel is best on neither task (Sec. 4.1, Table 2).
 - **Cross-language transfer.** "Language-independent processing" (Sec. 4.2) rests on one English speaker, with no reported split or uncertainty (Sec. 3.4); GAP scores 100% PER (Table 2); the data are EMG only, so it says nothing about EEG.
-- **Inconsistency.** "eego all" is 76.9 hours (Sec. 3.2), but its Table 1 rows sum to 78.9 (inference).
+- **Inconsistency.** "eego all" is 76.9 hours (Sec. 3.2), but its Table 1 rows sum to 78.9<!--calc-->.
 
 ## What the field needs next
 

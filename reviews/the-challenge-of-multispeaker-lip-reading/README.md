@@ -35,23 +35,23 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes evaluation (M12), running speaker-dependent, multi-speaker and speaker-held-out tests on one five-speaker corpus, and adaptation (M03), MLLR of visual HMMs to held-out speakers; both are standard. Held-out-speaker visual-only tests were routine on Tulips1 [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), and MAP+MLLR with feature mean normalisation of visual HMMs comes from the paper's own reference [[5]](#ref-5). What lasts is the AVLetters2 five-fold speaker-held-out protocol [[6]](#ref-6), [[7]](#ref-7). The main problem is internal: Sec. 3 gives speaker-independent AAM accuracy 0.21, Table 2's held-out column averages 0.083 (inference) with no feature named, and later work quotes the lower figure [[6]](#ref-6), [[7]](#ref-7). "Red herring" (Sec. 6) rests on five speakers from one sitting and settings chosen on the test folds.
+The paper [[1]](#ref-1) changes evaluation (M12), running speaker-dependent, multi-speaker and speaker-held-out tests on one five-speaker corpus, and adaptation (M03), MLLR of visual HMMs to held-out speakers; both are standard. Held-out-speaker visual-only tests were routine on Tulips1 [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), and MAP+MLLR with feature mean normalisation of visual HMMs comes from the paper's own reference [[5]](#ref-5). What lasts is the AVLetters2 five-fold speaker-held-out protocol [[6]](#ref-6), [[7]](#ref-7). The main problem is internal: Sec. 3 gives speaker-independent AAM accuracy 0.21, Table 2's held-out column averages 0.083<!--calc--> with no feature named, and later work quotes the lower figure [[6]](#ref-6), [[7]](#ref-7). "Red herring" (Sec. 6) rests on five speakers from one sitting and settings chosen on the test folds.
 
 ## Against the field, component by component
 
 ### M12 Evaluation: three speaker partitions on one corpus
 
-**Usual approach:** Of 79 prior lip-reading decoders (mention counts, pattern match, Appendix), 32 name speaker-independent tests, 18 speaker-dependent and 15 multi-speaker; the authors call multi-speaker testing "widely adopted" (Sec. 3), the protocol of their group's AVletters work [[8]](#ref-8).
+**Usual approach:** Of 79 prior lip-reading decoders (mention counts, Appendix), 32 name speaker-independent tests, 18 speaker-dependent and 15 multi-speaker; the authors call multi-speaker testing "widely adopted" (Sec. 3), the protocol of their group's AVletters work [[8]](#ref-8).
 
-**State of the art:** Under this protocol Petridis et al. (2019) report 36.8% (SD 2.9), the mean of ten runs of an end-to-end model on per-subject mean-subtracted images [[6]](#ref-6) [later]; with a 3/1/1 speaker split Makar and Vashkevich (2026) report 14.3% [[7]](#ref-7) [later]. Against the paper's 0.21, a best setting chosen on the test folds, the gap is about 16 points, against the 8.3% listed for it about 28 (inference).
+**State of the art:** Under this protocol Petridis et al. (2019) report 36.8% (SD 2.9), the mean of ten runs of an end-to-end model on per-subject mean-subtracted images [[6]](#ref-6) [later]; with a 3/1/1 speaker split Makar and Vashkevich (2026) report 14.3% [[7]](#ref-7) [later]. Against the paper's 0.21, a best setting chosen on the test folds, the gap is about 16 points, against the 8.3% listed for it about 28<!--calc-->.
 
 Luettin et al. held one of 12 Tulips1 subjects out [[2]](#ref-2), as did Vanegas et al. [[3]](#ref-3) and Movellan and Mineiro [[4]](#ref-4); Meier et al. ran within-speaker and round-robin tests on seven speakers [[9]](#ref-9), the design but not the size of the drop. The addition is the matched audio contrast, MFCC 0.87 on the same folds (Sec. 3). Standard errors cover five speakers from one sitting (Sec. 2, Sec. 3); runs are not repeated. Verdict: standard.
 
 ### M03 Adaptation: MLLR to a held-out speaker
 
-**Usual approach:** Of the 79 prior decoders (mention counts, pattern match, Appendix), 19 name feature or speaker mean normalisation and 7 MLLR or MAP. The paper applies both, citing its source (Sec. 4): MAP+MLLR and visual mean normalisation on 49 subjects [[5]](#ref-5), with up to 160 of 182 utterances (Table 2).
+**Usual approach:** Of the 79 prior decoders (mention counts, Appendix), 19 name feature or speaker mean normalisation and 7 MLLR or MAP. The paper applies both, citing its source (Sec. 4): MAP+MLLR and visual mean normalisation on 49 subjects [[5]](#ref-5), with up to 160 of 182 utterances (Table 2).
 
-**State of the art:** Luo et al. (2023) reach 90.45% on LRW-ID (500 words, 20 unseen speakers, disjoint adaptation and test sets) with 5 minutes of adaptation data, from 87.91% [[10]](#ref-10) [later]; the paper's MLLR column (0.324 to 0.894, split unstated) is not comparable (inference).
+**State of the art:** Luo et al. (2023) reach 90.45% on LRW-ID (500 words, 20 unseen speakers, disjoint adaptation and test sets) with 5 minutes of adaptation data, from 87.91% [[10]](#ref-10) [later]; the paper's MLLR column (0.324 to 0.894, split unstated) is not comparable<!--calc-->.
 
 Potamianos and Neti adapted HMMs trained on 239 normal-speech subjects to one speech-impaired subject, visual-only digit WER 48.016% to 16.667% (MLLR) and 8.531% (Mat+MAP+MLLR) on separate test data [[11]](#ref-11); Lucey et al. used per-speaker MLLR on CUAVE, test speakers seen (MRDCT 42.74% to 21.03% WER) [[12]](#ref-12). The authors note that the best counts (160, 145, 160, 115, 160) are "substantial fractions" of the data (Sec. 4); the review adds that they are picked by test accuracy and no adaptation/test split is given. Verdict: standard.
 
@@ -69,25 +69,25 @@ Mouth-only AAMs are reported to beat full-face AAMs, with no full-face number (S
 |---|---|---|---|---|
 | M01 Training-time action | Read isolated letters, five speakers | Read speech | – | standard |
 | M02 Training-only supervision | Hand-labelled AAM landmarks | Hand-labelled shape models | – | standard |
-| M03 Training and adaptation | Mean normalisation and MLLR to a held-out speaker | Mean normalisation, of 79 (pattern match 19) | [[10]](#ref-10) (2023): LRW-ID 90.45%, 5 min adaptation | standard |
+| M03 Training and adaptation | Mean normalisation and MLLR to a held-out speaker | Mean normalisation, of 79 (19) | [[10]](#ref-10) (2023): LRW-ID 90.45%, 5 min adaptation | standard |
 | M04 Use-time action | Segmented isolated letters, offline | Isolated words | – | standard |
-| M05 Sensors | 1920×1080 video; mouth-only AAM | Mouth or lip RoI, of 79 (pattern match 68) | [[14]](#ref-14) (2022): LRS3 face 34.6% vs lip 40.3% WER | standard |
+| M05 Sensors | 1920×1080 video; mouth-only AAM | Mouth or lip RoI, of 79 (68) | [[14]](#ref-14) (2022): LRS3 face 34.6% vs lip 40.3% WER | standard |
 | M06 Processing and decoding | AAM and sieve features, word HMMs | HMM with hand-crafted features | – | standard |
 | M07 Lexicon and LM | Closed 26-letter vocabulary, no LM | Word HMMs, no LM | – | standard |
 | M08 Output | Isolated letter | Word classes | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Prompt labels | Corpus references | – | standard |
-| M12 Evaluation | Three speaker partitions on one corpus | Speaker-independent test named, of 79 (pattern match 32) | [[6]](#ref-6) (2019): AVLetters2, speaker held out, 36.8% mean of ten runs | standard |
+| M12 Evaluation | Three speaker partitions on one corpus | Speaker-independent test named, of 79 (32) | [[6]](#ref-6) (2019): AVLetters2, speaker held out, 36.8% mean of ten runs | standard |
 | M13 Device and cost | Laboratory, near-ideal (Sec. 6) | Laboratory study | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- **Two speaker-independent figures.** Sec. 3 gives AAM (0.21, 0.05) and Sieve (0.06, 0.01); the Table 2 column (0.044 to 0.132) matches neither, so the later 8.3% [[6]](#ref-6) and 8.0% [[7]](#ref-7) rest on it (inference).
+- **Two speaker-independent figures.** Sec. 3 gives AAM (0.21, 0.05) and Sieve (0.06, 0.01); the Table 2 column (0.044 to 0.132) matches neither, so the later 8.3% [[6]](#ref-6) and 8.0% [[7]](#ref-7) rest on it<!--calc-->.
 - **Selection on test folds.** States and mixtures are "varied systematically to find the best classifier" (Sec. 3) over 160 AAM and 1,440 Sieve combinations (Table 1), with no validation set.
 - **"Over-estimated" (Sec. 4)** holds for multi-speaker work, not for held-out-speaker Tulips1 tests [[2]](#ref-2), though on 4 digits.
 - **Visemes.** "Incorrect" static visemes (Sec. 3) rest on speaker-dependent B/P results without a confusion matrix; SOM groups are a manual segmentation (Fig. 6).
-- **No chance level.** Chance is about 0.038; held-out speakers 2 and 4 score 0.0495 and 0.044 (Table 2) (inference).
+- **No chance level.** Chance is about 0.038; held-out speakers 2 and 4 score 0.0495 and 0.044 (Table 2)<!--calc-->.
 - **Speaker identity** (Fig. 4) rests on one letter; Lucey et al. showed it for DCT features [[12]](#ref-12).
 
 ## What the field needs next
@@ -155,12 +155,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition](../adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn/) (2009). Uncertainty-compensated fusion (M06) is standard: the authors' own 2006 design, after confidence-driven local weights; over per-SNR tuned weights it adds 2.3 or 0.6 WACC points.
-- [Evaluation of a Silent Speech Interface Based on Magnetic Sensing](../evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing/) (2010). PMA sensing (M05) and velocity-only HMM features (M06) are standard; one speaker spoke aloud, pooled sessions were re-split at random, and endpoints came from audio (M12).
-- [Phoneme-to-Viseme Mapping for Visual Speech Recognition](../phoneme-to-viseme-mapping-for-visual-speech-recognition/) (2012). Five viseme maps as HMM units (M08): standard; one corpus, one split, no spread, repeating the authors' 2011 four-map ranking. Jeffers leads on class count, as the authors note.
-- [Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech](../lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech/) (2014). Whisper-test lipreading (M04), MLLR+MAP adaptation (M03) and lip features (M06) are standard; speaker-independent whisper cost is 1.47 points, speaker gap 27.85.
-- [Lipreading using Convolutional Neural Network](../lipreading-using-convolutional-neural-network/) (2014). New 2-D CNN front end (0 of 110 prior decoders) but an unrepeated gain (M06 standard); test-word frames trained the CNN, inflating its PCA comparison (M12 behind).
-- [Resolution limits on visual speech recognition](../resolution-limits-on-visual-speech-recognition/) (2014). Resolution sweep (M05) is standard: block sizes compared before, resilience replicated, but tracking stays at full resolution and Table 4 barely backs the 4-pixel threshold for T2.
+- [Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition](../adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn/) (2009). Uncertainty-compensated fusion is standard: the authors' own 2006 design, after confidence-driven local weights; over per-SNR tuned weights it adds 2.3 or 0.6 WACC points.
+- [Evaluation of a Silent Speech Interface Based on Magnetic Sensing](../evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing/) (2010). PMA sensing and velocity-only HMM features are standard; one speaker spoke aloud, pooled sessions were re-split at random, and endpoints came from audio.
+- [Phoneme-to-Viseme Mapping for Visual Speech Recognition](../phoneme-to-viseme-mapping-for-visual-speech-recognition/) (2012). Five viseme maps as HMM units: standard; one corpus, one split, no spread, repeating the authors' 2011 four-map ranking. Jeffers leads on class count, as the authors note.
+- [Lipreading Approach for Isolated Digits Recognition under Whisper and Neutral Speech](../lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech/) (2014). Whisper-test lipreading, MLLR+MAP adaptation and lip features are standard; speaker-independent whisper cost is 1.47 points, speaker gap 27.85.
+- [Lipreading using Convolutional Neural Network](../lipreading-using-convolutional-neural-network/) (2014). New 2-D CNN front end (0 of 110 prior decoders) but an unrepeated gain (decoding standard); test-word frames trained the CNN, inflating its PCA comparison (evaluation behind).
+- [Resolution limits on visual speech recognition](../resolution-limits-on-visual-speech-recognition/) (2014). Resolution sweep is standard: block sizes compared before, resilience replicated, but tracking stays at full resolution and Table 4 barely backs the 4-pixel threshold for T2.
 
 ---
 

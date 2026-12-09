@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the use-time condition (M04), crossing vocalized and silent articulation between tests and DTW references, and the mounting (M05), a helmet against a fixed rig. M04 is standard: the crossed design with matched silent training ran on surface EMG in 2005 [[2]](#ref-2), all 3 earlier overt-to-silent studies are EMG and uncited (Appendix), and the ultrasound result first appears in Hueber's 2009 thesis, the paper's reference 4 (Sec. 5). The loss's size is confounded with recording block and an unstated PCA basis: the fixed rig loses 47.2 points (58% relative), the helmet 29.6 (39%; inference; Table 2), and "significantly" rests on no test (Sec. 5). M05 is standard: the helmet comes from phonetics, and parity rests on overlapping intervals from four speakers with no equivalence test (Sec. 6). Ruling out vocalized data "directly" outruns a test without practice, as Sec. 6 concedes; the group's [later] one-speaker demonstrator reached 100% on 10 silent digits with vocalized templates [[3]](#ref-3).
+The paper [[1]](#ref-1) changes the use-time condition (M04), crossing vocalized and silent articulation between tests and DTW references, and the mounting (M05), a helmet against a fixed rig. M04 is standard: the crossed design with matched silent training ran on surface EMG in 2005 [[2]](#ref-2), all 3 earlier overt-to-silent studies are EMG and uncited (Appendix), and the ultrasound result first appears in Hueber's 2009 thesis, the paper's reference 4 (Sec. 5). The loss's size is confounded with recording block and an unstated PCA basis: the fixed rig loses 47.2 points (58% relative), the helmet 29.6 (39%; Table 2)<!--calc-->, and "significantly" rests on no test (Sec. 5). M05 is standard: the helmet comes from phonetics, and parity rests on overlapping intervals from four speakers with no equivalence test (Sec. 6). Ruling out vocalized data "directly" outruns a test without practice, as Sec. 6 concedes; the group's [later] one-speaker demonstrator reached 100% on 10 silent digits with vocalized templates [[3]](#ref-3).
 
 ## Against the field, component by component
 
@@ -43,9 +43,9 @@ The paper [[1]](#ref-1) changes the use-time condition (M04), crossing vocalized
 
 **Usual approach:** before 2010-03, 3 studies applied overt-trained decoders to silent data, all surface EMG (confirmed; Appendix): crossed tests [[2]](#ref-2), EMG-to-speech [[4]](#ref-4), silent-trained models [[5]](#ref-5). The paper repeats the 2005 design on ultrasound and lips.
 
-**State of the art:** in 2021, ultrasound plus lips, modal-only training, one speaker, matched sentences: 38.42% silent against 29.59% modal WER (fMLLR, bigram LM) [[6]](#ref-6) [later], ratio 1.30 (inference); multi-speaker in 2023, 47.15% against 26.87% (ratio 1.75, inference; LM weight chosen per condition) [[7]](#ref-7) [later]. Here the silent-test error ratio is 2.2 on the helmet, 3.5 fixed (inference; Table 2); DTW words and LM-decoded sentences do not rank.
+**State of the art:** in 2021, ultrasound plus lips, modal-only training, one speaker, matched sentences: 38.42% silent against 29.59% modal WER (fMLLR, bigram LM) [[6]](#ref-6) [later], ratio 1.30<!--calc-->; multi-speaker in 2023, 47.15% against 26.87% (ratio 1.75, LM weight chosen per condition)<!--calc--> [[7]](#ref-7) [later]. Here the silent-test error ratio is 2.2 on the helmet, 3.5 fixed (<!--calc-->Table 2); DTW words and LM-decoded sentences do not rank.
 
-Silent references lift the helmet score from 45.7% to 64.5% against 75.3% vocalized (Table 2), recovering 64% of the loss, 67% fixed (inference). In EMG (10 digits, 40 exemplars per word), matched training recovered nearly all of it (98.1% audible, 73.8% cross, 96.8% non-audible; Table 5 of [[2]](#ref-2)); silent-trained models cut WER from 62.13% to 54.36% (sentences, trigram LM) [[5]](#ref-5). The starting points differ, so the recoveries do not rank. Verdict: standard.
+Silent references lift the helmet score from 45.7% to 64.5% against 75.3% vocalized (Table 2), recovering 64% of the loss, 67% fixed<!--calc-->. In EMG (10 digits, 40 exemplars per word), matched training recovered nearly all of it (98.1% audible, 73.8% cross, 96.8% non-audible; Table 5 of [[2]](#ref-2)); silent-trained models cut WER from 62.13% to 54.36% (sentences, trigram LM) [[5]](#ref-5). The starting points differ, so the recoveries do not rank. Verdict: standard.
 
 ### M05 Sensors: helmet against table-fixed mounting
 
@@ -53,7 +53,7 @@ Silent references lift the helmet score from 45.7% to 64.5% against 75.3% vocali
 
 **State of the art:** TaL speakers wore the UltraFit helmet [[10]](#ref-10) [later]; on TaL, 38.42% silent WER, one speaker (2021) [[6]](#ref-6) [later]. In 2011 the group's lighter helmet gave 94% on silent-trained dialing, one speaker, task grammar [[3]](#ref-3) [later].
 
-Cross scores differ by about 12 points (inference; Table 2) with overlapping intervals and an opposite 5.7-point vocalized gap (inference), so neither parity nor a mounting effect is shown; the fixed rig leaves the head free (Sec. 2.1), unlike HATS. The authors concede the helmet is too heavy for long sessions (Sec. 2.2). Verdict: standard: the helmet came from phonetics (the paper's reference 7, Wrench et al. 2007) and the group had listed it [[11]](#ref-11); new among decoders (Appendix), compared without an equivalence protocol.
+Cross scores differ by about 12 points (<!--calc-->Table 2) with overlapping intervals and an opposite 5.7-point vocalized gap<!--calc-->, so neither parity nor a mounting effect is shown; the fixed rig leaves the head free (Sec. 2.1), unlike HATS. The authors concede the helmet is too heavy for long sessions (Sec. 2.2). Verdict: standard: the helmet came from phonetics (the paper's reference 7, Wrench et al. 2007) and the group had listed it [[11]](#ref-11); new among decoders (Appendix), compared without an equivalence protocol.
 
 ### M12 Evaluation: per-speaker jackknife with intervals
 
@@ -61,7 +61,7 @@ Cross scores differ by about 12 points (inference; Table 2) with overlapping int
 
 **State of the art:** in 2021, the same sentences read silently and audibly as matched test sets [[6]](#ref-6) [later].
 
-Intervals use n recordings (Eq. 4), treating one speaker's lists as independent (inference). Chance, about 2% (inference), is not stated. The fusion weight was tuned on one unnamed speaker (Sec. 4.2.1). Verdict: standard.
+Intervals use n recordings (Eq. 4), treating one speaker's lists as independent<!--calc-->. Chance, about 2%<!--calc-->, is not stated. The fusion weight was tuned on one unnamed speaker (Sec. 4.2.1). Verdict: standard.
 
 ## The 13 components
 
@@ -85,7 +85,7 @@ Intervals use n recordings (Eq. 4), treating one speaker's lists as independent 
 
 - Mode is confounded with recording block: matched tests use the other 2 same-mode repetitions, cross tests the 3 of the other mode (Sec. 4.2.2), with order and sessions not given (Sec. 3); the 2005 EMG study shares the confound, pairs recorded in series [[2]](#ref-2).
 - The PCA basis comes from training frames of an unstated mode (Sec. 4.1).
-- Cross tests get 3 references against 2 (Sec. 4.2.2), so the reported cross-mode loss is a lower bound (inference).
+- Cross tests get 3 references against 2 (Sec. 4.2.2), so the reported cross-mode loss is a lower bound<!--calc-->.
 - "Significantly" (Sec. 5) carries no test.
 
 ## What the field needs next
@@ -151,12 +151,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
-- [Development of a Silent Speech Interface Driven by Ultrasound and Optical Images of the Tongue and Lips](../development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l/) (2010). HMM phone recognizer (M06) standard; recognition-then-unit-selection output (M08) departs from frame-wise mapping, incl. the group's 2007 one, but is tested only on oracle phones.
-- [Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface](../statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int/) (2011). M06 standard: borrowed GMM and recognition-then-synthesis HMM, ranked against a GMM without output trajectories; M08 standard: image-based voicing at 0.82, below 2018; no listener score.
+- [Development of a Silent Speech Interface Driven by Ultrasound and Optical Images of the Tongue and Lips](../development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l/) (2010). HMM phone recognizer standard; recognition-then-unit-selection output departs from frame-wise mapping, incl. the group's 2007 one, but is tested only on oracle phones.
+- [Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface](../statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int/) (2011). Decoding standard: borrowed GMM and recognition-then-synthesis HMM, ranked against a GMM without output trajectories; output standard: image-based voicing at 0.82, below 2018; no listener score.
 - [Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface](../visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile/) (2009). Standard transfer of tied triphones (prior on articulatory data) and AVSR multi-stream HMMs to ultrasound-plus-lip decoding; baseline below the group's 2008 result; no single-stream test.
-- [Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface](../eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface/) (2007). Eigentongues (M06) standard: new to ultrasound but lip reading had image features; 6 vs 20 inputs; M12 behind: one 971-frame split against rotated held-out tests in earlier mappings.
-- [Contour-based 3D tongue motion visualization using ultrasound image sequences](../contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/) (2016). Shape-database coupling of ultrasound contours to a 3D tongue (M06) is standard; evaluation (M11, M12) and runtime (M13) are behind: no error, speakers or frames, and 1.2 s per frame.
-- [Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM](../statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm/) (2016). M06 standard: the full-covariance HMM mapping repeats the authors' uncited 2012 design; M04 standard: modal-trained silent conversion; listeners preferred the GMM baseline on modal speech.
+- [Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface](../eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface/) (2007). Eigentongues standard: new to ultrasound but lip reading had image features; 6 vs 20 inputs; evaluation behind: one 971-frame split against rotated held-out tests in earlier mappings.
+- [Contour-based 3D tongue motion visualization using ultrasound image sequences](../contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/) (2016). Shape-database coupling of ultrasound contours to a 3D tongue is standard; evaluation and runtime are behind: no error, speakers or frames, and 1.2 s per frame.
+- [Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM](../statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm/) (2016). The full-covariance HMM mapping repeats the authors' uncited 2012 design; silent conversion from modal-trained models is standard; listeners preferred the GMM baseline on modal speech.
 
 ---
 

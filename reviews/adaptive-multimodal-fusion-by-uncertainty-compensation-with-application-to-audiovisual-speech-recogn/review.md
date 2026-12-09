@@ -4,13 +4,13 @@ George Papandreou, Athanassios Katsamanis, Vassilis Pitsikalis, Petros Maragos. 
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes fusion (M06), adding each stream's per-frame feature uncertainty to the model variances, and visual speaker normalisation (M03). M06 is standard: 0 of 53 prior AVSR decoders from other groups name uncertainty compensation (pattern match, Appendix), but the design is the authors' own since 2006-09 [[2]](#ref-2) and carries audio-only variance compensation [[3]](#ref-3) to two streams. Over weights tuned per SNR level with the test SNR known, the gain is 2.3 WACC points (19.4% relative WER reduction) with multi-stream HMMs and 0.6 with Product-HMMs; highly adaptive fusion is not shown below 5 dB, where the tuned audio weight is 0.0 and only the visual stream remains (§VI-C, Fig. 8). No adaptive-weight baseline is run, and only the audio is corrupted although face mistracking is the motivating case (§I, §VI-A). M03 is standard (non-acoustic mean normalisation named in at most 16 of 78 prior decoders, Appendix), and the AAM superiority claim rests on a visual-only comparison (§VI-B, Fig. 7). M12 is standard; the enhancement model behind every audio feature and uncertainty is trained on all CUAVE clean recordings, the clean test utterances included (§VI-B).
+The paper [[1]](#ref-1) changes fusion (M06), adding each stream's per-frame feature uncertainty to the model variances, and visual speaker normalisation (M03). M06 is standard: 0 of 53 prior AVSR decoders from other groups name uncertainty compensation (Appendix), but the design is the authors' own since 2006-09 [[2]](#ref-2) and carries audio-only variance compensation [[3]](#ref-3) to two streams. Over weights tuned per SNR level with the test SNR known, the gain is 2.3 WACC points (19.4% relative WER reduction) with multi-stream HMMs and 0.6 with Product-HMMs; highly adaptive fusion is not shown below 5 dB, where the tuned audio weight is 0.0 and only the visual stream remains (§VI-C, Fig. 8). No adaptive-weight baseline is run, and only the audio is corrupted although face mistracking is the motivating case (§I, §VI-A). M03 is standard (non-acoustic mean normalisation named in at most 16 of 78 prior decoders, Appendix), and the AAM superiority claim rests on a visual-only comparison (§VI-B, Fig. 7). M12 is standard; the enhancement model behind every audio feature and uncertainty is trained on all CUAVE clean recordings, the clean test utterances included (§VI-B).
 
 ## Against the field, component by component
 
 ### M06 Processing: uncertainty-compensated stream likelihoods
 
-**Usual approach:** Of 53 prior AVSR decoders from other groups, 23 name feature concatenation and 21 weighted multi-stream HMMs; 15 name reliability- or SNR-driven weights and none uncertainty compensation (pattern match, Appendix). Weights are usually tuned per condition on held-out data and then fixed, as the authors note (§III-A); Dean et al. find about 80% audio best on XM2VTS digits [[4]](#ref-4). Potamianos and Neti already set local exponents from stream confidence [[5]](#ref-5).
+**Usual approach:** Of 53 prior AVSR decoders from other groups, 23 name feature concatenation and 21 weighted multi-stream HMMs; 15 name reliability- or SNR-driven weights and none uncertainty compensation (Appendix). Weights are usually tuned per condition on held-out data and then fixed, as the authors note (§III-A); Dean et al. find about 80% audio best on XM2VTS digits [[4]](#ref-4). Potamianos and Neti already set local exponents from stream confidence [[5]](#ref-5).
 
 **State of the art:** In 2026 UBG-Net puts aleatoric uncertainty into a Bayesian gate over pre-trained backbones: 5.2% WER on LRS2 with one interfering speaker at -5 dB against 6.4% for its baseline (Table 1) [[6]](#ref-6) [later]; corpus, noise and metric differ from CUAVE digits, so no gap is stated. A system trained on large-scale YouTube data reaches 2.9% audio-visual against 6.1% audio-only WER on LRS3 at 0 dB babble with concatenation [[7]](#ref-7) [later].
 
@@ -18,7 +18,7 @@ The authors credit audio-only uncertainty modelling [[3]](#ref-3) and multiband 
 
 ### M03 Calibration: per-speaker AAM means
 
-**Usual approach:** Of 78 prior lip-reading and AVSR decoders, at most 16 name feature or speaker mean normalisation outside cepstral normalisation and 7 MLLR or MAP; a speaker-specific mean inside an appearance model has 0 matches (pattern match, Appendix). The paper subtracts each speaker's mean shape and texture from ten frames at 1-s spacing at the start of the recording (§V-A; their ref. 44).
+**Usual approach:** Of 78 prior lip-reading and AVSR decoders, at most 16 name feature or speaker mean normalisation outside cepstral normalisation and 7 MLLR or MAP; a speaker-specific mean inside an appearance model has 0 matches (Appendix). The paper subtracts each speaker's mean shape and texture from ten frames at 1-s spacing at the start of the recording (§V-A; their ref. 44).
 
 **State of the art:** In 2023 speaker-adaptive lip reading reached 90.45% on LRW-ID unseen speakers with 5 minutes of adaptation, against 87.91% unadapted (Table 4) [[11]](#ref-11) [later]; the paper reports no AAM without per-speaker means, so its normalisation gain is unmeasured, as the authors concede, deferring the comparison (§V-A).
 
@@ -26,7 +26,7 @@ The 83% against 71% WACC (Fig. 7) compares AAM with PCA, both with per-speaker m
 
 ### M12 Evaluation: babble on CUAVE digits, rotated folds
 
-**Usual approach:** 41 of 53 prior AVSR decoders name additive noise at stated SNRs, 34 without a run-variability match; babble is named in 18, speaker rotation in 9, a held-out set in 7 (pattern match, Appendix). The paper exceeds this: six speaker-disjoint folds, one reserved for weight selection (§VI-A), per-fold gains (Fig. 9).
+**Usual approach:** 41 of 53 prior AVSR decoders name additive noise at stated SNRs, 34 without a run-variability match; babble is named in 18, speaker rotation in 9, a held-out set in 7 (Appendix). The paper exceeds this: six speaker-disjoint folds, one reserved for weight selection (§VI-A), per-fold gains (Fig. 9).
 
 **State of the art:** In 2026 USR 2.0 reports mean and SD over three seeds only for its 50-epoch low-resource runs (App. Table 13), seed rather than speaker variance [[12]](#ref-12) [later].
 
@@ -38,16 +38,16 @@ Noise in both modalities was tested before [[13]](#ref-13). Verdict: standard.
 |---|---|---|---|---|
 | M01 Training-time action | CUAVE, 36 speakers, isolated digits | Voiced speech | – | standard |
 | M02 Training-only supervision | Digit labels | Transcripts or labels | – | standard |
-| M03 Training and adaptation | Per-speaker AAM means from ten initial frames | Mean normalisation outside cepstral, among 78 prior (pattern match 16) | [[11]](#ref-11) 90.45% LRW-ID, 5 min adaptation (2023) | standard |
+| M03 Training and adaptation | Per-speaker AAM means from ten initial frames | Mean normalisation outside cepstral, among 78 prior (16) | [[11]](#ref-11) 90.45% LRW-ID, 5 min adaptation (2023) | standard |
 | M04 Use-time action | Voiced digits, offline | Voiced speech | – | standard |
 | M05 Sensors | Microphone; camera, mouth RoI | Mouth RoI | – | standard |
-| M06 Processing and decoding | Per-frame feature uncertainty added to stream variances | Concatenation (23) or weighted multi-stream HMM (21) of 53 prior from other groups (pattern match 23) | [[6]](#ref-6) 5.2% WER, LRS2, interferer, -5 dB (2026) | standard |
+| M06 Processing and decoding | Per-frame feature uncertainty added to stream variances | Concatenation (23) or weighted multi-stream HMM (21) of 53 prior from other groups (23) | [[6]](#ref-6) 5.2% WER, LRS2, interferer, -5 dB (2026) | standard |
 | M07 Lexicon and LM | Ten digits, no LM | Closed vocabulary | – | standard |
 | M08 Output | Recognised digit | Words or classes | – | standard |
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | CUAVE labels | Corpus labels | – | standard |
-| M12 Evaluation | Babble on test audio, 20 to -5 dB; six speaker folds | Stated SNRs, no variability (34 of 53 prior) (pattern match 34) | [[12]](#ref-12) seed SD, low-resource runs only (2026) | standard |
+| M12 Evaluation | Babble on test audio, 20 to -5 dB; six speaker folds | Stated SNRs, no variability (34 of 53 prior) (34) | [[12]](#ref-12) seed SD, low-resource runs only (2026) | standard |
 | M13 Device and cost | Studio video; no runtime | Rarely reported | – | standard |
 
 ## Where the claims outrun the evidence

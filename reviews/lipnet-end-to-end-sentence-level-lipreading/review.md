@@ -4,21 +4,21 @@ Assael, Y. M., Shillingford, B., Whiteson, S., de Freitas, N. · arXiv preprint 
 
 ## Verdict
 
-LipNet [[1]](#ref-1) changes one component, the decoder (M06): spatiotemporal convolutions, Bi-GRUs and a character CTC loss in one model. The design is new, since of the 67 sentence-level lip-reading studies first public before 2016-11, 41 name hidden Markov models and none a CTC or attention decoder (Appendix), but the evidence supports only standard: one corpus, a lone run per split, no seed or interval, and an ablation that puts the gain in the 3D front end, not in CTC (Table 2). The headline comparisons do not hold: the 86.4% "state-of-the-art" is a video-only accuracy from speaker-dependent word HMMs with the full GRID grammar [[2]](#ref-2), so the 2.8× claim crosses task level, split and decoder constraint, and the "experienced human lipreaders" are three hearing-impaired students given ten minutes of annotated video (§4.2). Silent dictation is named as the use that demands video only (§5), yet no silent articulation is tested, though overt-trained lip-video recognisers lose accuracy on it [[3]](#ref-3). The lasting contribution is the GRID protocol (M12), whose reporting is weak.
+LipNet [[1]](#ref-1) changes one component, the decoder (M06): spatiotemporal convolutions, Bi-GRUs and a character CTC loss in one model. The design is ahead, the first of its kind: of the 67 sentence-level lip-reading studies first public before 2016-11, 41 name hidden Markov models and none a CTC or attention decoder (Appendix). The evidence for the size of its gain is thin: one corpus, a lone run per split, no seed or interval, and an ablation that puts the gain in the 3D front end, not in CTC (Table 2). The headline comparisons do not hold: the 86.4% "state-of-the-art" is a video-only accuracy from speaker-dependent word HMMs with the full GRID grammar [[2]](#ref-2), so the 2.8× claim crosses task level, split and decoder constraint, and the "experienced human lipreaders" are three hearing-impaired students given ten minutes of annotated video (§4.2). Silent dictation is named as the use that demands video only (§5), yet no silent articulation is tested, though overt-trained lip-video recognisers lose accuracy on it [[3]](#ref-3). The lasting contribution is the GRID protocol (M12), whose reporting is weak.
 
 ## Against the field, component by component
 
 ### M06 Decoding: spatiotemporal convolution and a character CTC loss
 
-**Usual approach:** Of 633 sentence-level lip-reading studies (pattern match, Appendix) 291 name an attention decoder and 288 CTC; of the 67 first public before 2016-11, 41 name HMMs and none CTC. The closest earlier sentence-level design is a context-dependent HMM with 2,808 states [[4]](#ref-4).
+**Usual approach:** Of 633 sentence-level lip-reading studies (Appendix) 291 name an attention decoder and 288 CTC; of the 67 first public before 2016-11, 41 name HMMs and none CTC. The closest earlier sentence-level design is a context-dependent HMM with 2,808 states [[4]](#ref-4).
 
 **State of the art:** visual-only LRS3 WER 17.6% with hybrid CTC/attention and about 2,500 hours of unlabelled video (2026, [later]) [[5]](#ref-5), 12.8% with 100k hours of transcribed video (2023, [later]) [[6]](#ref-6); GRID 0.99% WER on a split the source does not name (2026, [later]) [[7]](#ref-7).
 
-The comparators classify words: Wand et al. cut single words from the GRID alignments [[8]](#ref-8), and the only [concurrent] study with a spatiotemporal front end classifies 500 words and concludes "the 2D convolutions are superior to their 3D counterparts" [[9]](#ref-9). The ablation puts the gain in the front end: 2D convolutions instead of the STCNN give 11.6% against 4.8% WER overlapped and 26.7% against 11.4% unseen (Table 2), while the 5-gram is worth about 1.2× (§4.3). The CTC objective is never isolated, and a [concurrent] attention model reached 3.0% GRID WER under this protocol [[10]](#ref-10). Verdict: standard; a new design, but one corpus and a lone run per split are not the repetition a stronger call needs.
+The comparators classify words: Wand et al. cut single words from the GRID alignments [[8]](#ref-8), and the only [concurrent] study with a spatiotemporal front end classifies 500 words and concludes "the 2D convolutions are superior to their 3D counterparts" [[9]](#ref-9). The ablation puts the gain in the front end: 2D convolutions instead of the STCNN give 11.6% against 4.8% WER overlapped and 26.7% against 11.4% unseen (Table 2), while the 5-gram is worth about 1.2× (§4.3). The CTC objective is never isolated, and a [concurrent] attention model reached 3.0% GRID WER under this protocol [[10]](#ref-10). Verdict: ahead by design, with no earlier sentence-level CTC or attention decoder among the 67 (Appendix); one corpus and a lone run per split leave the size of the gain open.
 
 ### M12 Evaluation: the GRID protocol it created and its human panel
 
-**Usual approach:** Of 93 GRID lip-reading studies 54 name an unseen-speaker and 41 an overlapped-speaker split (pattern match, Appendix), the protocol defined here and already followed by a [concurrent] paper [[10]](#ref-10); of 62 machine-against-human studies 40 use hearing-impaired panels and 6 professionals.
+**Usual approach:** Of 93 GRID lip-reading studies 54 name an unseen-speaker and 41 an overlapped-speaker split (Appendix), the protocol defined here and already followed by a [concurrent] paper [[10]](#ref-10); of 62 machine-against-human studies 40 use hearing-impaired panels and 6 professionals.
 
 **State of the art:** professional readers at 92.9% WER without context and 86.4% with it on open-vocabulary clips, against 40.9% for the model, with bootstrap intervals (2018, [later]) [[11]](#ref-11).
 
@@ -28,19 +28,19 @@ The protocol is the paper's lasting contribution; the reporting is weak. The stu
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training action | Overt GRID sentences | Overt speech (slot-filled 4,015) | – | standard |
-| M02 Supervision | Transcripts; augmentation | Transcript labels (slot-filled 31) | – | standard |
-| M03 Training/adaptation | Scratch; word-first curriculum | Supervised (slot-filled 3,216) | – | standard |
-| M04 Use-time action | Overt speech video | Overt speech video (slot-filled 753) | – | standard |
-| M05 Sensors | RGB camera, mouth crop | Mouth crop (slot-filled 8,898) | – | standard |
-| M06 Decoding | STCNN, Bi-GRU, character CTC | HMM before 2016-11; CTC or attention today (pattern match 633) | [[5]](#ref-5) 17.6% LRS3 | standard |
-| M07 Lexicon/LM | Character 5-gram | Grammar or lexicon (pattern match 633) | – | standard |
-| M08 Output | Character transcript | Text (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference | GRID transcripts; two splits | Benchmark splits (slot-filled 239) | – | standard |
-| M12 Evaluation | WER/CER; human panel | Unseen-speaker split (pattern match 93) | [[11]](#ref-11) 40.9% vs 92.9% | standard |
-| M13 Device/cost | Offline; no device | Offline benchmark (slot-filled 6,721) | – | standard |
+| M01 Training action | Overt GRID sentences | Overt speech (4,015) | – | standard |
+| M02 Supervision | Transcripts; augmentation | Transcript labels (31) | – | standard |
+| M03 Training/adaptation | Scratch; word-first curriculum | Supervised (3,216) | – | standard |
+| M04 Use-time action | Overt speech video | Overt speech video (753) | – | standard |
+| M05 Sensors | RGB camera, mouth crop | Mouth crop (8,898) | – | standard |
+| M06 Decoding | STCNN, Bi-GRU, character CTC | HMM before 2016-11; CTC or attention today (633) | [[5]](#ref-5) 17.6% LRS3 | ahead |
+| M07 Lexicon/LM | Character 5-gram | Grammar or lexicon (633) | – | standard |
+| M08 Output | Character transcript | Text (3,760) | – | standard |
+| M09 Confirmation | None | Mostly absent (82) | – | not applicable |
+| M10 Correction | None | Mostly absent (82) | – | not applicable |
+| M11 Reference | GRID transcripts; two splits | Benchmark splits (239) | – | standard |
+| M12 Evaluation | WER/CER; human panel | Unseen-speaker split (93) | [[11]](#ref-11) 40.9% vs 92.9% | standard |
+| M13 Device/cost | Offline; no device | Offline benchmark (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 

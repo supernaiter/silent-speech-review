@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes three components, all standard. M06, gated cross
 
 ### M06 Processing: gated cross-attention into a pretrained decoder
 
-**Usual approach:** Of 159 prior AVSR studies, 97 name concatenation, 14 cross-modal attention, none gated cross-attention (pattern match, Appendix), the common design per the authors (Sec. 2). Whisper-Flamingo adds zero-initialised tanh-gated attention to lip features in each decoder block of a frozen Whisper (Sec. 2).
+**Usual approach:** Of 159 prior AVSR studies, 97 name concatenation, 14 cross-modal attention, none gated cross-attention (Appendix), the common design per the authors (Sec. 2). Whisper-Flamingo adds zero-initialised tanh-gated attention to lip features in each decoder block of a frozen Whisper (Sec. 2).
 
 **State of the art:** DoubleHelix (2026) [later] reports 3.8% WER at 0 dB babble on LRS3 (3B LLM over frozen encoders, 1,759 h, unspecified babble file, no spread), AVGER 3.7% in the same table [[5]](#ref-5); Whisper-Flamingo gives 5.6% at 433 h and 1,759 h (arXiv v3), on another noise file.
 
@@ -18,7 +18,7 @@ TM-seq2seq attended separately to audio and video in each decoder layer [[6]](#r
 
 ### M03 Training: freeze the fine-tuned recognizer, train the new layers
 
-**Usual approach:** Of 359 prior VSR/AVSR studies, 166 name end-to-end or full fine-tuning, 15 a frozen pretrained encoder, 9 adapters or prompt tuning (pattern match, Appendix). Whisper-Flamingo fine-tunes Whisper on noisy audio, freezes it and adds 630M trained parameters (Sec. 3.1).
+**Usual approach:** Of 359 prior VSR/AVSR studies, 166 name end-to-end or full fine-tuning, 15 a frozen pretrained encoder, 9 adapters or prompt tuning (Appendix). Whisper-Flamingo fine-tunes Whisper on noisy audio, freezes it and adds 630M trained parameters (Sec. 3.1).
 
 **State of the art:** DoubleHelix (2026) [later] keeps both encoders frozen and reaches 0.68% clean LRS3 WER with 1,759 h [[5]](#ref-5); the revision's audio-only Whisper also reaches 0.68% (arXiv v3), so clean LRS3 does not rank training regimes.
 
@@ -26,7 +26,7 @@ AVFormer froze the speech model and trained adapters and a projection [[2]](#ref
 
 ### M08 Output: one model for transcription and En-X translation
 
-**Usual approach:** 552 of 570 prior VSR/AVSR studies name no speech translation or BLEU (pattern match, lower bound, Appendix). The 2 prior translation systems are MuAViC's bilingual AV-HuBERT, fine-tuned per pair (Sec. 3.4) [[4]](#ref-4), and MixSpeech, from lip video [[7]](#ref-7). Whisper-Flamingo uses one parameter set (Table 4).
+**Usual approach:** 552 of 570 prior VSR/AVSR studies name no speech translation or BLEU (lower bound, Appendix). The 2 prior translation systems are MuAViC's bilingual AV-HuBERT, fine-tuned per pair (Sec. 3.4) [[4]](#ref-4), and MixSpeech, from lip video [[7]](#ref-7). Whisper-Flamingo uses one parameter set (Table 4).
 
 **State of the art:** MTC-AVSR (2026) [later] also uses one model, for four directions, trained with MUSAN babble; at 0 dB it reports BLEU 25.2, 23.5, 20.3, 20.5 (Es, Fr, It, Pt) against 25.4, 22.4, 19.3, 19.9 for Whisper-Flamingo Large (its table), ahead except Spanish, on non-identical noise [[8]](#ref-8).
 
@@ -34,7 +34,7 @@ AVFormer froze the speech model and trained adapters and a projection [[2]](#ref
 
 ### M12 Evaluation: noise files, beam size, lone runs (incidental)
 
-**Usual approach:** 125 of 159 prior AVSR studies show no run-variability pattern (pattern match, lower bound, Appendix); so does this paper; its code fixes seed 3407.
+**Usual approach:** 125 of 159 prior AVSR studies show no run-variability pattern (lower bound, Appendix); so does this paper; its code fixes seed 3407.
 
 **State of the art:** USR 2.0 (2026) [later] reports mean and standard deviation over three random seeds, for Base low-resource runs [[9]](#ref-9). Verdict: standard.
 
@@ -44,16 +44,16 @@ AVFormer froze the speech model and trained adapters and a projection [[2]](#ref
 |---|---|---|---|---|
 | M01 Training-time action | Voiced TED speech | Voiced speech | – | standard |
 | M02 Training-only supervision | Transcripts, translations | Text labels | – | standard |
-| M03 Training and adaptation | Whisper fine-tuned, then frozen; new layers trained | End-to-end or full fine-tuning; of 359 prior (pattern match 166) | [[5]](#ref-5) 0.68%, frozen encoders [later] | standard |
+| M03 Training and adaptation | Whisper fine-tuned, then frozen; new layers trained | End-to-end or full fine-tuning; of 359 prior (166) | [[5]](#ref-5) 0.68%, frozen encoders [later] | standard |
 | M04 Use-time action | Voiced speech, added noise | Voiced speech | – | standard |
 | M05 Sensors | Mouth crops; log-Mel audio | Camera plus microphone | – | standard |
-| M06 Processing and decoding | Gated cross-attention in Whisper decoder | Concatenation; of 159 prior (pattern match 97) | [[5]](#ref-5) 3.8% at 0 dB, other noise file [later] | standard |
+| M06 Processing and decoding | Gated cross-attention in Whisper decoder | Concatenation; of 159 prior (97) | [[5]](#ref-5) 3.8% at 0 dB, other noise file [later] | standard |
 | M07 Lexicon and LM | No external LM; beam 15 | Neural LM or none | – | standard |
-| M08 Output | One model: transcript and six En-X | No translation named; of 570 prior (pattern match 552) | [[8]](#ref-8) one model, 4 directions, MUSAN babble [later] | standard |
+| M08 Output | One model: transcript and six En-X | No translation named; of 570 prior (552) | [[8]](#ref-8) one model, 4 directions, MUSAN babble [later] | standard |
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3, MuAViC test splits | Public split | – | standard |
-| M12 Evaluation | No spread; recreated noise | No spread; of 159 prior (pattern match 125) | [[9]](#ref-9) three seeds, Base [later] | standard |
+| M12 Evaluation | No spread; recreated noise | No spread; of 159 prior (125) | [[9]](#ref-9) three seeds, Base [later] | standard |
 | M13 Device and cost | 2.5B parameters, GPUs; no latency | Cost often reported | – | standard |
 
 ## Where the claims outrun the evidence

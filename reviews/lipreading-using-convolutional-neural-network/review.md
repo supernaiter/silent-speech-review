@@ -4,25 +4,25 @@ Noda, K., Yamaguchi, Y., Nakadai, K., Okuno, H. G., Ogata, T. · Interspeech 201
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the visual front end (M06): a CNN on mouth images emits 40 phoneme posteriors for a GMM-HMM. No CNN appears among the 110 prior lip-reading decoders (pattern match, Appendix), but a shared-weight network on lip pixels [[2]](#ref-2), network phoneme posteriors in HMMs [[3]](#ref-3) and learned mouth features [[4]](#ref-4) came first; only spatial convolution is new. M06 is standard: the word gain over PCA is one unrepeated comparison (Sec. 6.3). Evaluation (M12) is behind because the CNN was trained on image sequences from all 300 words (Sec. 4), so the 84 test words are unseen only by the HMM, whereas the best comparable prior fits every stage on training data [[2]](#ref-2); the authors' "closed-speaker" test (Sec. 6.3) was common then [[5]](#ref-5). The strongest confound follows: only the CNN was fitted, with labels, on test-word frames, so exposure and supervision both favour it over unsupervised PCA.
+The paper [[1]](#ref-1) changes the visual front end (M06): a CNN on mouth images emits 40 phoneme posteriors for a GMM-HMM. No CNN appears among the 110 prior lip-reading decoders (Appendix), but a shared-weight network on lip pixels [[2]](#ref-2), network phoneme posteriors in HMMs [[3]](#ref-3) and learned mouth features [[4]](#ref-4) came first; only spatial convolution is new. M06 is standard: the word gain over PCA is one unrepeated comparison (Sec. 6.3). Evaluation (M12) is behind because the CNN was trained on image sequences from all 300 words (Sec. 4), so the 84 test words are unseen only by the HMM, whereas the best comparable prior fits every stage on training data [[2]](#ref-2); the authors' "closed-speaker" test (Sec. 6.3) was common then [[5]](#ref-5). The strongest confound follows: only the CNN was fitted, with labels, on test-word frames, so exposure and supervision both favour it over unsupervised PCA.
 
 ## Against the field, component by component
 
 ### M06 Visual front end: CNN phoneme posteriors into a GMM-HMM
 
-**Usual approach:** Of the 110 prior lip-reading decoders (mention counts, pattern match, Appendix), 80 name both an HMM and hand-crafted appearance or shape features (DCT, PCA, AAM); 20 name a neural network with phonetic or viseme units, 1 learned deep features [[4]](#ref-4) and 0 a CNN. The paper keeps the HMM.
+**Usual approach:** Of the 110 prior lip-reading decoders (mention counts, Appendix), 80 name both an HMM and hand-crafted appearance or shape features (DCT, PCA, AAM); 20 name a neural network with phonetic or viseme units, 1 learned deep features [[4]](#ref-4) and 0 a CNN. The paper keeps the HMM.
 
-**State of the art:** SyncVSR (2024) reaches 93.2% top-1 on LRW (visual only, no word boundaries, mean of three runs), trained on 157 h of LRW video with vq-wav2vec audio tokens as targets [[6]](#ref-6) [later]. The paper's best is about 37% on 84 test words unseen by the HMM, seen speakers (Sec. 6.3); the tasks differ, so no gap can be read off (inference).
+**State of the art:** SyncVSR (2024) reaches 93.2% top-1 on LRW (visual only, no word boundaries, mean of three runs), trained on 157 h of LRW video with vq-wav2vec audio tokens as targets [[6]](#ref-6) [later]. The paper's best is about 37% on 84 test words unseen by the HMM, seen speakers (Sec. 6.3); the tasks differ, so no gap can be read off<!--calc-->.
 
 Duchnowski et al. fed 384-dimensional lip-pixel vectors to an MS-TDNN, a temporal shared-weight convolution [[2]](#ref-2); Heckmann et al. decoded ANN phoneme posteriors from chroma-keyed lip parameters [[3]](#ref-3); Ngiam et al. learned features from PCA-whitened mouth regions [[4]](#ref-4). Huang and Kingsbury (ICASSP 2013) used DBNs for audio-visual recognition, as the authors' journal version cites [[7]](#ref-7). What is new is spatial (2-D) convolution: a whole-wiki check finds no earlier CNN on lip images (Appendix), so "remain unaddressed" (Sec. 2) holds for 2-D CNNs only. The missing control existed: one labelled network on 32 PCs against raw pixels gave 52 against 55 and 45 against 44 word accuracy [[2]](#ref-2). 457 of 756 [later] decoders name a CNN (mention counts, Appendix). Fig. 2 repeats the CNN phoneme rate over six speakers; the word comparison has no repeat. Verdict: standard.
 
 ### M12 Evaluation: test-word frames inside CNN training
 
-**Usual approach:** Of the same 110 prior decoders (mention counts, pattern match, Appendix), 46 name speaker-independent tests, 28 speaker-dependent tests, 28 a standard deviation, interval or significance test, and 0 a random frame-level split. The paper splits shuffled frames 5/6 to 1/6 (Sec. 5) over all 300 words (Sec. 4).
+**Usual approach:** Of the same 110 prior decoders (mention counts, Appendix), 46 name speaker-independent tests, 28 speaker-dependent tests, 28 a standard deviation, interval or significance test, and 0 a random frame-level split. The paper splits shuffled frames 5/6 to 1/6 (Sec. 5) over all 300 words (Sec. 4).
 
 **State of the art:** On AVLetters2 with one speaker held out per fold, Petridis et al. (2020; arXiv 2019) report 36.8% (SD 2.9, ten runs) visual-only, against 8.3% listed for Cox et al.'s AAM+HMM [[8]](#ref-8) [later].
 
-The best comparable prior is Duchnowski et al.: one speaker, as in the target's per-speaker CNNs, letter sequences split 170/15/15, PCA and LDA "computed using only the training set" [[2]](#ref-2). Ngiam et al. "ensured that no test data was used" for feature learning [[4]](#ref-4); [[3]](#ref-3), [[9]](#ref-9), [[5]](#ref-5) and the target's own reference [[10]](#ref-10) also hold test utterances or speakers out. Here about 5/6 of the test-word frames trained the CNN, and the 58% phoneme rate rests on 100 Hz frames with neighbours in training (inference). Seen speakers are not the defect: that mode "is widely adopted" [[5]](#ref-5), and the authors concede the data are "insufficient to acquire a speaker-independent model" (Sec. 7). The [concurrent] journal version trains the CNN on the 360 training words only, without naming the change, and reaches about 22.5% on 40 test words [[7]](#ref-7) at higher chance; the test sets differ, so this fits a leak without measuring it (inference). Verdict: behind.
+The best comparable prior is Duchnowski et al.: one speaker, as in the target's per-speaker CNNs, letter sequences split 170/15/15, PCA and LDA "computed using only the training set" [[2]](#ref-2). Ngiam et al. "ensured that no test data was used" for feature learning [[4]](#ref-4); [[3]](#ref-3), [[9]](#ref-9), [[5]](#ref-5) and the target's own reference [[10]](#ref-10) also hold test utterances or speakers out. Here about 5/6 of the test-word frames trained the CNN, and the 58% phoneme rate rests on 100 Hz frames with neighbours in training<!--calc-->. Seen speakers are not the defect: that mode "is widely adopted" [[5]](#ref-5), and the authors concede the data are "insufficient to acquire a speaker-independent model" (Sec. 7). The [concurrent] journal version trains the CNN on the 360 training words only, without naming the change, and reaches about 22.5% on 40 test words [[7]](#ref-7) at higher chance; the test sets differ, so this fits a leak without measuring it<!--calc-->. Verdict: behind.
 
 ## The 13 components
 
@@ -33,13 +33,13 @@ The best comparable prior is Duchnowski et al.: one speaker, as in the target's 
 | M03 Training and adaptation | Six speaker-specific CNNs; no adaptation | Per-speaker or pooled training | – | standard |
 | M04 Use-time action | Pre-segmented isolated words, offline | Isolated or continuous input | – | standard |
 | M05 Sensors | One frontal 100 Hz monochrome camera; manual mouth crop | Camera, automatic or manual ROI | – | standard |
-| M06 Processing and decoding | CNN phoneme posteriors into a GMM-HMM | HMM with hand-crafted features (pattern match 80) | [[6]](#ref-6) (2024): LRW top-1 93.2%, no word boundaries | standard |
+| M06 Processing and decoding | CNN phoneme posteriors into a GMM-HMM | HMM with hand-crafted features (80) | [[6]](#ref-6) (2024): LRW top-1 93.2%, no word boundaries | standard |
 | M07 Lexicon and LM | Closed 84-word lexicon implied; no LM | Word HMMs, no LM | – | standard |
 | M08 Output | Isolated word; 40 phoneme posteriors as features | Word classes | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Corpus word labels | Corpus references | – | standard |
-| M12 Evaluation | Test-word frames in CNN training | Speaker-independent test named (mention count) (pattern match 46) | [[8]](#ref-8) (2019): AVLetters2, speaker held out, 36.8%, ten runs | behind |
+| M12 Evaluation | Test-word frames in CNN training | Speaker-independent test named (mention count) (46) | [[8]](#ref-8) (2019): AVLetters2, speaker held out, 36.8%, ten runs | behind |
 | M13 Device and cost | Offline laboratory study, one GPU | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence

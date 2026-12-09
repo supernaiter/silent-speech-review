@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) swaps one parametric vocoder for another (M06) and chang
 
 ### M08 Output: excitation and voicing
 
-**Usual approach:** an explicit voiced/unvoiced decision plus F0, in 31 of 138 studies (pattern match, 12 prior; Appendix), including the group's own separate V/U classifier and F0 regressor [[6]](#ref-6). This paper drops the decision and lets MVF carry voicing (Sec. 4.1).
+**Usual approach:** an explicit voiced/unvoiced decision plus F0, in 31 of 138 studies (12 prior; Appendix), including the group's own separate V/U classifier and F0 regressor [[6]](#ref-6). This paper drops the decision and lets MVF carry voicing (Sec. 4.1).
 
 **State of the art:** in 2018, EMA to continuous log F0 plus a v/uv flag reached 10.49 Hz F0 RMSE and 10.32% v/uv error on one speaker [[4]](#ref-4). More studies now leave F0 implicit in a mel-spectrogram for a neural vocoder (53, 35 [later]) than predict a flag (31; Appendix), for example 26.7 Hz on frames voiced in both signals from real-time MRI in 2023 [[7]](#ref-7) [later]. This paper's 30.56 Hz is over all frames against an interpolated contour and is not on that scale.
 
@@ -18,35 +18,35 @@ Liu et al. [[2]](#ref-2) and Gonzalez et al. [[3]](#ref-3) already interpolated 
 
 ### M06 Processing: acoustic target representation
 
-**Usual approach:** parametric vocoder features, in 34 of 51 ultrasound-to-speech studies (pattern match, 10 prior; Appendix); none of the prior studies uses a neural vocoder. The paper stays in this default.
+**Usual approach:** parametric vocoder features, in 34 of 51 ultrasound-to-speech studies (10 prior; Appendix); none of the prior studies uses a neural vocoder. The paper stays in this default.
 
 **State of the art:** in 2025, a Conformer with bi-LSTM predicting mel-spectrograms for HiFi-GAN was preferred by listeners over a 2D-CNN baseline (p = 0.037), with no significant MSE or MCD gain [[8]](#ref-8) [later]. In 2020 the same group replaced its continuous-vocoder baseline with WaveGlow: MCD 5.47 to 5.37 dB and a significant listener preference [[5]](#ref-5) [later]. Verdict: standard.
 
 ### M12 Evaluation: what the listening test can show
 
-**Usual approach:** listener transcription or word identification of speech synthesized from non-acoustic signals, in 29 studies (confirmed, 11 prior), most often by crowd workers (15, pattern match; Appendix). This paper rates naturalness only.
+**Usual approach:** listener transcription or word identification of speech synthesized from non-acoustic signals, in 29 studies (confirmed, 11 prior), most often by crowd workers (15, Appendix). This paper rates naturalness only.
 
 **State of the art:** for articulation-driven speech, 30.1% listener transcription WER from EMA in 2018 [[4]](#ref-4); intracortical synthesis reached 43.75% median WER in 2025 [[9]](#ref-9) [later]. Here nothing shows whether the speech is understood.
 
-With predicted excitation and original spectra ('g' against 'd') the continuous vocoder scores 43.45 against 40.87, not significant (Sec. 4.3), 21% below its 55.03 with original parameters (inference). Predicting the spectra too drops it to 18.59, a further 57% (inference), and both vocoders end about equal. Spectral mapping limits quality more than excitation does. Verdict: behind (best comparable work [[4]](#ref-4)).
+With predicted excitation and original spectra ('g' against 'd') the continuous vocoder scores 43.45 against 40.87, not significant (Sec. 4.3), 21% below its 55.03 with original parameters<!--calc-->. Predicting the spectra too drops it to 18.59, a further 57%<!--calc-->, and both vocoders end about equal. Spectral mapping limits quality more than excitation does. Verdict: behind (best comparable work [[4]](#ref-4)).
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Reading aloud, parallel audio | Overt speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Vocoder parameters from parallel audio | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Speaker-specific CNNs, 180 sentences each | Per-speaker training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Vocalized reading | Vocalized articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | Midsagittal ultrasound, 81.67 fps, one frame | Ultrasound imaging (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | CNN regression to continuous-vocoder parameters | Parametric vocoder (pattern match 34) | Mel-spectrogram, HiFi-GAN, 2025 [[8]](#ref-8) [later] | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | not applicable |
-| M08 Output | Continuous F0 plus MVF, no voicing flag | V/UV decision plus F0 (pattern match 31) | 10.49 Hz F0 RMSE, 2018 [[4]](#ref-4) | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Vocoder analysis of recorded speech | Parallel recorded speech (slot-filled 239) | – | standard |
+| M01 Training-time action | Reading aloud, parallel audio | Overt speech (4,015) | – | standard |
+| M02 Training-only supervision | Vocoder parameters from parallel audio | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Speaker-specific CNNs, 180 sentences each | Per-speaker training (1,608) | – | standard |
+| M04 Use-time action | Vocalized reading | Vocalized articulation (6,538) | – | standard |
+| M05 Sensors | Midsagittal ultrasound, 81.67 fps, one frame | Ultrasound imaging (8,898) | – | standard |
+| M06 Processing and decoding | CNN regression to continuous-vocoder parameters | Parametric vocoder (34) | Mel-spectrogram, HiFi-GAN, 2025 [[8]](#ref-8) [later] | standard |
+| M07 Lexicon and LM | None | None (120) | – | not applicable |
+| M08 Output | Continuous F0 plus MVF, no voicing flag | V/UV decision plus F0 (31) | 10.49 Hz F0 RMSE, 2018 [[4]](#ref-4) | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Vocoder analysis of recorded speech | Parallel recorded speech (239) | – | standard |
 | M12 Evaluation | Objective RMSE; MUSHRA naturalness only | Listener intelligibility test (confirmed 11) | Listener WER 30.1% from EMA, 2018 [[4]](#ref-4); 43.75% intracortical, 2025 [[9]](#ref-9) [later] | behind |
-| M13 Device and cost | Offline; real-time claimed | Laboratory setup (slot-filled 6,721) | – | not reported |
+| M13 Device and cost | Offline; real-time claimed | Laboratory setup (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 

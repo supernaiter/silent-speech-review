@@ -4,13 +4,13 @@ Maxime Burchi, Radu Timofte. IEEE/CVF WACV, 2023. [DOI:10.1109/WACV56688.2023.00
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the supervision (M02: CTC every three encoder blocks, predictions fed forward) and the encoder (M06: Efficient Conformer back-ends, patch attention). Both are standard: no prior lip-reading or AVSR decoder trains with intermediate-layer CTC (0 of 137, Appendix), but the visual-only gains of 3.57 and 4.33 points (9.5% and 9.6% relative, inference; Table 7) come from a lone run each, loss and feedback path added together. The LRS3 state-of-the-art claim (1.8%) fails on public data: self-supervised AV-HuBERT had 1.4% [[2]](#ref-2), below the target's 1.9% without a language model too; on LRS2 the target's 2.5% without one beats 2.6% without one [[3]](#ref-3). The four-times-fewer-steps claim rests (inference) on 50- against 200-epoch ablations in which the audio-visual model without Inter CTC trails audio-only (2.87% / 2.54% against 2.83% / 2.13%, Table 7).
+The paper [[1]](#ref-1) changes the supervision (M02: CTC every three encoder blocks, predictions fed forward) and the encoder (M06: Efficient Conformer back-ends, patch attention). Both are standard: no prior lip-reading or AVSR decoder trains with intermediate-layer CTC (0 of 137, Appendix), but the visual-only gains of 3.57 and 4.33 points (9.5% and 9.6% relative, Table 7)<!--calc--> come from a lone run each, loss and feedback path added together. The LRS3 state-of-the-art claim (1.8%) fails on public data: self-supervised AV-HuBERT had 1.4% [[2]](#ref-2), below the target's 1.9% without a language model too; on LRS2 the target's 2.5% without one beats 2.6% without one [[3]](#ref-3). The four-times-fewer-steps claim rests<!--calc--> on 50- against 200-epoch ablations in which the audio-visual model without Inter CTC trails audio-only (2.87% / 2.54% against 2.83% / 2.13%, Table 7).
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: intermediate CTC losses
 
-**Usual approach:** a loss on the final output only (CTC, attention, hybrid or transducer) in 137 of 137 prior sentence-level lip-reading and AVSR decoders (pattern match, 1 hit read: CTC alignment paths; Appendix); the one prior with intermediate-layer losses regresses pretrained ASR and VSR features [[4]](#ref-4). The paper adds CTC every three blocks, the audio-ASR designs of [[5]](#ref-5) and [[6]](#ref-6) (§2.3).
+**Usual approach:** a loss on the final output only (CTC, attention, hybrid or transducer) in 137 of 137 prior sentence-level lip-reading and AVSR decoders (1 hit read: CTC alignment paths; Appendix); the one prior with intermediate-layer losses regresses pretrained ASR and VSR features [[4]](#ref-4). The paper adds CTC every three blocks, the audio-ASR designs of [[5]](#ref-5) and [[6]](#ref-6) (§2.3).
 
 **State of the art:** [later] USR 2.0 (2026): 17.6% LRS3 visual-only WER, best with public data and no external language model, 656 labelled and 2,649 unlabelled hours [[7]](#ref-7); the [concurrent] LP Conformer has 12.8% on 100k non-public hours [[8]](#ref-8). At the target's date AV-HuBERT had 26.9% with 433 labelled and 1,759 unlabelled hours [[9]](#ref-9), against the target's 37.5% (Table 5), which omits it.
 
@@ -26,7 +26,7 @@ The Efficient Conformer visual back-end lowers WER from 39.53% to 37.39% (LRS2) 
 
 ### M12 Evaluation: noise protocol and comparison rows (incidental)
 
-**Usual approach:** one WER per system, no repeated runs, in 44 of 47 prior LRS2/LRS3 decoders (3 repeat training, among them [[4]](#ref-4)); 21 name an SNR test and 4 three or more noise types (pattern match; Appendix). The paper tests eight noise types at six SNRs on LRS3 (Table 10), no spread.
+**Usual approach:** one WER per system, no repeated runs, in 44 of 47 prior LRS2/LRS3 decoders (3 repeat training, among them [[4]](#ref-4)); 21 name an SNR test and 4 three or more noise types (Appendix). The paper tests eight noise types at six SNRs on LRS3 (Table 10), no spread.
 
 **State of the art:** under NoiseX babble at 0 dB on LRS3, the [concurrent] Conformer of Chang et al. (2022) reaches 1.9% ± 0.36 with 100k YouTube hours [[14]](#ref-14); the prior best was 2.9% with 90k hours [[15]](#ref-15). The target reaches 4.9% when trained with babble, 14.8% without (Table 10).
 
@@ -37,7 +37,7 @@ On LRS2 babble at -5 dB it reaches 9.7% against 16.3% for Ma et al., both traine
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | LRS2, LRS3; LRW pretraining | LRS2/LRS3 lineage | – | standard |
-| M02 Training-only supervision | CTC every 3 blocks | Final-output loss only, prior n=137 (pattern match 137) | [[7]](#ref-7) (2026): LRS3 VSR 17.6%, public data, no LM | standard |
+| M02 Training-only supervision | CTC every 3 blocks | Final-output loss only, prior n=137 (137) | [[7]](#ref-7) (2026): LRS3 VSR 17.6%, public data, no LM | standard |
 | M03 Training and adaptation | LRW init, SWA; no seeds | As in Ma et al. (2021) | – | standard |
 | M04 Use-time action | Overt speech; A, V or AV; added noise | Overt speech, offline | – | standard |
 | M05 Sensors | Mouth crop, 16 kHz audio | LRS2/LRS3 lineage | – | standard |
@@ -47,13 +47,13 @@ On LRS2 babble at -5 dB it reaches 9.7% against 16.3% for Ma et al., both traine
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | LRS2/LRS3 test transcripts | Corpus references | – | standard |
-| M12 Evaluation | No spread; 8 noises, 6 SNRs | One WER, no repeats, prior n=47 (pattern match 44) | [[14]](#ref-14) (2022): 1.9% NoiseX babble 0 dB | standard |
+| M12 Evaluation | No spread; 8 noises, 6 SNRs | One WER, no repeats, prior n=47 (44) | [[14]](#ref-14) (2022): 1.9% NoiseX babble 0 dB | standard |
 | M13 Device and cost | FLOPs, CPU inverse RTF | Not compared | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "state-of-the-art performance of 2.3% and 1.8% on the LRS2 and LRS3 test sets" (§4) holds on LRS3 only among supervised public-data rows: Table 5 omits AV-HuBERT's 1.4% [[2]](#ref-2); on 90k non-public hours Serdyuk et al.'s 2022 follow-up reached 1.6%, its audio-only also 1.6% [[15]](#ref-15). The 1.8% uses a language model pretrained on the LibriSpeech LM corpus (§3.2).
-- Four times fewer steps (§1, §3.3) matches the ablation schedules (§3.4, inference); the final models train 70 and 200 epochs (§3.2), 2.9 times (inference).
+- Four times fewer steps (§1, §3.3) matches the ablation schedules (§3.4)<!--calc-->; the final models train 70 and 200 epochs (§3.2), 2.9 times<!--calc-->.
 - The authors concede they "still lack behind Ma et al." visual-only (§3.3); Table 5 sets their lone runs against Ma et al.'s best of ten (34.7% on LRS3), whose mean is 34.9% ± 0.2 [[4]](#ref-4).
 
 ## What the field needs next

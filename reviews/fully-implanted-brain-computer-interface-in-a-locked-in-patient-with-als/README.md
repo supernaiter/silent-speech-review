@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the device and how it is operated (M13): subdural ECoG feeding a subcutaneous transmitter, nothing through the skin after day 3, used at home without investigators from day 197. Both departures are standard under the verdict rules. The skin-closed link predates it in the neurotrophic-electrode telemetry lineage [[2]](#ref-2), and independent home use rests on one participant; within implanted systems, the [later] skin-closed endovascular study still calls it "the only report of an unsupervised, ambulatory implantable BCI" [[3]](#ref-3), and all 18 independent-use matches in the ledger date from 2017 or later (Appendix). The main claim, that one locked-in user can communicate with it without the team, holds, and the [later] follow-up of the same user extends it to 7 years [[4]](#ref-4), in time but not across people. The main text does not show the click's reliability: 89% spelling accuracy pools target-letter steps with more numerous non-target steps and gives no chance level or false-click rate (Fig. 3; M12). The rate, 1.8 letters per minute with unspecified word prediction, is about 8 times below the 13.81 correct characters per minute of the first ALS user of that [later] skin-closed system (inference) [[3]](#ref-3).
+The paper [[1]](#ref-1) changes the device and how it is operated (M13): subdural ECoG feeding a subcutaneous transmitter, nothing through the skin after day 3, used at home without investigators from day 197. Both departures are standard under the verdict rules. The skin-closed link predates it in the neurotrophic-electrode telemetry lineage [[2]](#ref-2), and independent home use rests on one participant; within implanted systems, the [later] skin-closed endovascular study still calls it "the only report of an unsupervised, ambulatory implantable BCI" [[3]](#ref-3), and all 18 independent-use matches in the surveyed literature date from 2017 or later (Appendix). The main claim, that one locked-in user can communicate with it without the team, holds, and the [later] follow-up of the same user extends it to 7 years [[4]](#ref-4), in time but not across people. The main text does not show the click's reliability: 89% spelling accuracy pools target-letter steps with more numerous non-target steps and gives no chance level or false-click rate (Fig. 3; M12). The rate, 1.8 letters per minute with unspecified word prediction, is about 8 times below the 13.81 correct characters per minute of the first ALS user of that [later] skin-closed system<!--calc--> [[3]](#ref-3).
 
 ## Against the field, component by component
 
 ### M13 Device: skin-closed ECoG implant
 
-**Usual approach:** In the ledger population of 347 implanted-sensor speech or communication studies (versions merged; Appendix), only 17 have a ledger year before 2016, and their skin-closed designs are one lineage, the neurotrophic electrode with FM telemetry, which "eliminates the need for wires or connectors passing through the skin" [[2]](#ref-2). Guenther et al. cite earlier cursor control by paralyzed users with such implants (their refs. 32–33, Kennedy et al. 2000 and 2004). The paper swaps that electrode for subdural strips, two of four connected to the implant (Methods).
+**Usual approach:** In the literature of 347 implanted-sensor speech or communication studies (versions merged; Appendix), only 17 have a year before 2016, and their skin-closed designs are one lineage, the neurotrophic electrode with FM telemetry, which "eliminates the need for wires or connectors passing through the skin" [[2]](#ref-2). Guenther et al. cite earlier cursor control by paralyzed users with such implants (their refs. 32–33, Kennedy et al. 2000 and 2004). The paper swaps that electrode for subdural strips, two of four connected to the implant (Methods).
 
 **State of the art:** In 2021, a [later] endovascular array with a transmitter in a chest pocket gave 2 users with ALS unsupervised home use from day 86 and day 71 [[3]](#ref-3). The [later] intracortical speech system used daily at home still runs through a percutaneous pedestal [[5]](#ref-5), as does the [later] wireless home system [[6]](#ref-6).
 
@@ -53,7 +53,7 @@ Against [[2]](#ref-2) the paper differs in sensor and task, not in the skin-clos
 
 **State of the art:** In 2024, 7 years of independent at-home use by the same user, with the same electrodes and a transmitter replaced in 2020 [[4]](#ref-4); across users, unsupervised home use from day 71 to 86 with multiple clicks, against this paper's 197 days and single click, in Oxley et al.'s own comparison (2021) [[3]](#ref-3).
 
-Independence was partial: set-up needed help with antenna, receiver, tablet and cables (Results), and logs show use on 32 days from day 197 to day 266, 46% of the 70 days (inference), at 86 minutes per day. Verdict: standard, because one participant gives no repetition.
+Independence was partial: set-up needed help with antenna, receiver, tablet and cables (Results), and logs show use on 32 days from day 197 to day 266, 46% of the 70 days<!--calc-->, at 86 minutes per day. Verdict: standard, because one participant gives no repetition.
 
 ### M12 Evaluation: accuracy without a floor
 
@@ -61,7 +61,7 @@ Independence was partial: set-up needed help with antenna, receiver, tablet and 
 
 **State of the art:** In 2026, the [later] night study of the same participant reports unintended clicks per hour and the share of error-free nights [[9]](#ref-9), the floor a click BCI needs.
 
-Spelling accuracy (89%, 44 runs) counts a click on the target letter and a withheld click on every other highlighted letter, with more inactive than active steps (Fig. 3); a user who never clicks would score above half (inference). In that same user, daytime decoders produced 245 unintended clicks per hour at night [[9]](#ref-9). Verdict: standard.
+Spelling accuracy (89%, 44 runs) counts a click on the target letter and a withheld click on every other highlighted letter, with more inactive than active steps (Fig. 3); a user who never clicks would score above half<!--calc-->. In that same user, daytime decoders produced 245 unintended clicks per hour at night [[9]](#ref-9). Verdict: standard.
 
 ## The 13 components
 
@@ -83,9 +83,9 @@ Spelling accuracy (89%, 44 runs) counts a click on the target letter and a withh
 
 ## Where the claims outrun the evidence
 
-- "Two letters per minute" (Abstract) rounds up the word-prediction rate: 33 s per letter is 1.8 letters per minute, the initial 52 s is 1.2 (inference; Results [[1]](#ref-1)).
+- "Two letters per minute" (Abstract) rounds up the word-prediction rate: 33 s per letter is 1.8 letters per minute, the initial 52 s is 1.2 (<!--calc-->Results [[1]](#ref-1)).
 - Target-task accuracy (91%, 83 runs, days 15 to 262) pools runs before and after settings were fixed on day 157 (Results; Fig. 2 [[1]](#ref-1)).
-- "Capable of meeting the requirements for independent communication" (Discussion) rests on one user, set-up help and use on 32 of 70 days (inference; Results [[1]](#ref-1)).
+- "Capable of meeting the requirements for independent communication" (Discussion) rests on one user, set-up help and use on 32 of 70 days (<!--calc-->Results [[1]](#ref-1)).
 
 ## What the field needs next
 
@@ -142,12 +142,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/) (2016). Subvocal action (M04) and SVM decoder (M06) are standard; evaluation (M12) is behind: no chance level or per-subject result, and 80–92% is one-vs-rest accuracy (implied 5-class 0.44).
-- [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/) (2016). M06 standard: fMRI-prior EEG source currents, new against 11 prior speech decoders, beat raw sensors in 10 people, with no filtered baseline; own fMRI alone adds nothing over others' (M03).
-- [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/) (2016). ASR decoding (M06) and phoneme LM (M07) on heard-speech ECoG: standard, with ECoG precedents of 2015. Electrodes chosen on the test set (M12); LM effect not isolated from smoothing.
-- [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/) (2016). Closed-loop EMA synthesis (M06) and linear speaker calibration (M03) extend the authors' uncited one-speaker 2015 pilot to four speakers; closed-loop output is scored only by forced choice (M12).
-- [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../silent-speech-command-word-recognition-using-electro-optical-stomatography/) (2016). EOS palate sensing (M05) is standard and its 52% on 30 words uses the optical sensors alone; one speaker, one split, unstated speaking mode (M04, M12 behind).
-- [Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram](../vowel-imagery-decoding-toward-silent-speech-bci-using-extreme-learning-machine-with-electroencephalogram/) (2016). ELM decoder (M06) is standard: new to imagined-speech EEG but beats an at-chance SVM and LDA (by ~2 points); evaluation (M12) is behind: no test against chance, which 3 of 4 priors ran.
+- [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/) (2016). Subvocal action and SVM decoder are standard; evaluation is behind: no chance level or per-subject result, and 80–92% is one-vs-rest accuracy (implied 5-class 0.44).
+- [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/) (2016). Decoding standard: fMRI-prior EEG source currents, new against 11 prior speech decoders, beat raw sensors in 10 people, with no filtered baseline; own fMRI alone adds nothing over others'.
+- [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/) (2016). ASR decoding and phoneme LM on heard-speech ECoG: standard, with ECoG precedents of 2015. Electrodes chosen on the test set; LM effect not isolated from smoothing.
+- [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/) (2016). Closed-loop EMA synthesis and linear speaker calibration extend the authors' uncited one-speaker 2015 pilot to four speakers; closed-loop output is scored only by forced choice.
+- [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../silent-speech-command-word-recognition-using-electro-optical-stomatography/) (2016). EOS palate sensing is standard and its 52% on 30 words uses the optical sensors alone; one speaker, one split, unstated speaking mode (use-time action, evaluation behind).
+- [Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram](../vowel-imagery-decoding-toward-silent-speech-bci-using-extreme-learning-machine-with-electroencephalogram/) (2016). ELM decoder is standard: new to imagined-speech EEG but beats an at-chance SVM and LDA (by ~2 points); evaluation is behind: no test against chance, which 3 of 4 priors ran.
 
 ---
 

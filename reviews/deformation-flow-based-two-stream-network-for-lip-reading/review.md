@@ -4,33 +4,33 @@ Jingyun Xiao, Shuang Yang, Yuanhang Zhang, Shiguang Shan, Xilin Chen. IEEE Inter
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes visual processing (M06), adding a learned deformation-flow stream to grayscale frames, and training-only supervision (M02), adding two-way distillation between the streams; both are standard. No prior lip-reading decoder learns a motion field or distills between two visual streams (Appendix), but neither effect has a reported spread. The self-supervised flow ties a published PWC-Net stream in a comparable non-pretrained pipeline (77.24% against 77.23% [[2]](#ref-2)); the authors' own optical-flow baseline sits 9.42 points lower (inference). Without distillation the model scores 83.03% on LRW, below the prior 84.07% two-stream model [[2]](#ref-2) and the prior 84.33% single stream (inference) [[3]](#ref-3), which Table V omits; the 0.06-point LRW margin is about 15 of 25,000 test clips (inference), and the 3.74-point LRW-1000 gain over [[4]](#ref-4) is the firmer result. Today [[5]](#ref-5) [later] reaches 93.2% on LRW without word boundaries, with audio-token targets in training.
+The paper [[1]](#ref-1) changes visual processing (M06), adding a learned deformation-flow stream to grayscale frames, and training-only supervision (M02), adding two-way distillation between the streams; both are standard. No prior lip-reading decoder learns a motion field or distills between two visual streams (Appendix), but neither effect has a reported spread. The self-supervised flow ties a published PWC-Net stream in a comparable non-pretrained pipeline (77.24% against 77.23% [[2]](#ref-2)); the authors' own optical-flow baseline sits 9.42 points lower<!--calc-->. Without distillation the model scores 83.03% on LRW, below the prior 84.07% two-stream model [[2]](#ref-2) and the prior 84.33% single stream<!--calc--> [[3]](#ref-3), which Table V omits; the 0.06-point LRW margin is about 15 of 25,000 test clips<!--calc-->, and the 3.74-point LRW-1000 gain over [[4]](#ref-4) is the firmer result. Today [[5]](#ref-5) [later] reaches 93.2% on LRW without word boundaries, with audio-token targets in training.
 
 ## Against the field, component by component
 
 ### M06 Processing: learned deformation-flow stream
 
-**Usual approach:** frames only in 14 of 17 prior LRW / LRW-1000 decoders (pattern match, read; Appendix), as in [[6]](#ref-6); 3 test fixed-estimator flow, 1 drops it for lack of gain [[3]](#ref-3), 2 keep it as a second stream [[2]](#ref-2). The paper learns it by warping (§III-A).
+**Usual approach:** frames only in 14 of 17 prior LRW / LRW-1000 decoders (read; Appendix), as in [[6]](#ref-6); 3 test fixed-estimator flow, 1 drops it for lack of gain [[3]](#ref-3), 2 keep it as a second stream [[2]](#ref-2). The paper learns it by warping (§III-A).
 
-**State of the art:** At the time 84.07% with flow and pre-trained I3D streams (2019) [[2]](#ref-2); today 93.2% (2024, three seeds, no word boundaries, audio-token targets) [[5]](#ref-5) [later], 9.07 points above the target (inference).
+**State of the art:** At the time 84.07% with flow and pre-trained I3D streams (2019) [[2]](#ref-2); today 93.2% (2024, three seeds, no word boundaries, audio-token targets) [[5]](#ref-5) [later], 9.07 points above the target<!--calc-->.
 
-No deformation field appears in 193 prior or 33 [concurrent] decoders (pattern match, Appendix). Its edge over optical flow is small: in a shallow-3D + ResNet pipeline without pre-training PWC-Net flow scored 77.23% [[2]](#ref-2), level with the self-supervised flow and 2.20 points (inference) below the label-tuned flow (79.43%, Table I). The two-stream gain is 1.12 points on LRW and 2.90 on LRW-1000 (inference; Table III), against 1.57 for flow in that pipeline (inference) [[2]](#ref-2). A same-input pair of branches from the same institute gained 1.28 on LRW (inference) [[7]](#ref-7), so on LRW the gain does not separate input from ensembling. Verdict: standard.
+No deformation field appears in 193 prior or 33 [concurrent] decoders (Appendix). Its edge over optical flow is small: in a shallow-3D + ResNet pipeline without pre-training PWC-Net flow scored 77.23% [[2]](#ref-2), level with the self-supervised flow and 2.20 points<!--calc--> below the label-tuned flow (79.43%, Table I). The two-stream gain is 1.12 points on LRW and 2.90 on LRW-1000 (<!--calc-->Table III), against 1.57 for flow in that pipeline<!--calc--> [[2]](#ref-2). A same-input pair of branches from the same institute gained 1.28 on LRW<!--calc--> [[7]](#ref-7), so on LRW the gain does not separate input from ensembling. Verdict: standard.
 
 ### M02 Training-only supervision: bidirectional distillation
 
-**Usual approach:** no distillation term in 193 of 193 prior decoders (1 mention, 0 used on reading), 0 mutual (pattern match; Appendix). The paper adds a temperature-20 loss in both directions (§III-C), citing no mutual-learning precedent.
+**Usual approach:** no distillation term in 193 of 193 prior decoders (1 mention, 0 used on reading), 0 mutual (Appendix). The paper adds a temperature-20 loss in both directions (§III-C), citing no mutual-learning precedent.
 
 **State of the art:** In the [concurrent] window 3 of 33 decoders distill from an ASR or same-architecture teacher, none between streams (Appendix); today (2024) [[5]](#ref-5) [later] supervises the encoder with audio tokens instead.
 
-The loss adds 1.10 points on LRW and 0.47 on LRW-1000 (inference; Table III), but both one-way variants fall below no distillation, by 0.89 and 0.11 points (inference) in Table IV; no spread is reported (§IV). The text discloses label tuning of the flow encoder (§IV-C), yet §I and §V call the flow self-supervised. Verdict: standard.
+The loss adds 1.10 points on LRW and 0.47 on LRW-1000 (<!--calc-->Table III), but both one-way variants fall below no distillation, by 0.89 and 0.11 points<!--calc--> in Table IV; no spread is reported (§IV). The text discloses label tuning of the flow encoder (§IV-C), yet §I and §V call the flow self-supervised. Verdict: standard.
 
 ### M12 Evaluation: LRW and LRW-1000 claims
 
 **Usual approach:** one top-1 value, no run count, in 17 of 17 prior LRW / LRW-1000 decoders (Appendix), as here.
 
-**State of the art:** LRW 93.2% (2024) [[5]](#ref-5) [later]; LRW-1000 48.09% without and 59.41% with word boundaries (2025) [[8]](#ref-8) [later], 6.16 points above the target like for like (inference).
+**State of the art:** LRW 93.2% (2024) [[5]](#ref-5) [later]; LRW-1000 48.09% without and 59.41% with word boundaries (2025) [[8]](#ref-8) [later], 6.16 points above the target like for like<!--calc-->.
 
-Table V omits [[3]](#ref-3) (84.33%) and the 83.34% LRW of [[7]](#ref-7), which Table VI cites. In the [concurrent] window [[9]](#ref-9) reached 85.3% on LRW. Over the authors' grayscale branch the LRW-1000 gain is 3.37 (inference). Verdict: standard.
+Table V omits [[3]](#ref-3) (84.33%) and the 83.34% LRW of [[7]](#ref-7), which Table VI cites. In the [concurrent] window [[9]](#ref-9) reached 85.3% on LRW. Over the authors' grayscale branch the LRW-1000 gain is 3.37<!--calc-->. Verdict: standard.
 
 ### M13 Device and cost: flow-network complexity
 
@@ -38,31 +38,31 @@ Table V omits [[3]](#ref-3) (84.33%) and the 83.34% LRW of [[7]](#ref-7), which 
 
 **State of the art:** [[10]](#ref-10) [later] (2025): 2.0 GFLOPs for a full LRW model at 88.1%, for a stated 29-frame 88×88 input.
 
-The flow network needs 14.5 GFLOPs against 635 for PWC-Net (Table II); with two branches the pipeline totals about 51.3 GFLOPs if units match (inference), with no input size. Verdict: standard.
+The flow network needs 14.5 GFLOPs against 635 for PWC-Net (Table II); with two branches the pipeline totals about 51.3 GFLOPs if units match<!--calc-->, with no input size. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | LRW, LRW-1000 video | As in LRW | – | standard |
-| M02 Training-only supervision | Two-way distillation between streams; warping-trained, label-tuned flow encoder | No distillation term, prior n=193 (pattern match 193) | [[5]](#ref-5) (2024): 93.2% LRW, audio-token targets | standard |
+| M02 Training-only supervision | Two-way distillation between streams; warping-trained, label-tuned flow encoder | No distillation term, prior n=193 (193) | [[5]](#ref-5) (2024): 93.2% LRW, audio-token targets | standard |
 | M03 Training and adaptation | Three-stage schedule, Adam | As in [[6]](#ref-6) | – | standard |
 | M04 Use-time action | Overt speech video, audio unused | As in LRW | – | standard |
 | M05 Sensors | Grayscale 88x88 lip crop | As in LRW | – | standard |
-| M06 Processing and decoding | Grayscale + learned deformation-flow branches, product fusion | Frames only, prior LRW n=17 (pattern match 14) | [[5]](#ref-5) (2024): 93.2% LRW, no word boundaries, audio-token targets | standard |
+| M06 Processing and decoding | Grayscale + learned deformation-flow branches, product fusion | Frames only, prior LRW n=17 (14) | [[5]](#ref-5) (2024): 93.2% LRW, no word boundaries, audio-token targets | standard |
 | M07 Lexicon and LM | None (closed word classes) | As in LRW | – | standard |
 | M08 Output | One word class per clip | As in LRW | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
 | M11 Reference construction | LRW and LRW-1000 labels and splits | As in LRW | – | standard |
-| M12 Evaluation | One top-1 value per benchmark, no run count | One top-1 value, no run count, prior LRW n=17 (pattern match 17) | [[5]](#ref-5) (2024): 93.2% LRW; [[8]](#ref-8) (2025): 48.09% LRW-1000 without word boundaries | standard |
-| M13 Device and cost | GFLOPs and parameters, no latency | No FLOPs, prior n=193 (pattern match 190) | [[10]](#ref-10) (2025): 2.0 GFLOPs, 88.1% LRW | standard |
+| M12 Evaluation | One top-1 value per benchmark, no run count | One top-1 value, no run count, prior LRW n=17 (17) | [[5]](#ref-5) (2024): 93.2% LRW; [[8]](#ref-8) (2025): 48.09% LRW-1000 without word boundaries | standard |
+| M13 Device and cost | GFLOPs and parameters, no latency | No FLOPs, prior n=193 (190) | [[10]](#ref-10) (2025): 2.0 GFLOPs, 88.1% LRW | standard |
 
 ## Where the claims outrun the evidence
 
 - State of the art on LRW (§IV-E): 0.06 points, no spread, a higher prior unlisted [[3]](#ref-3).
 - "Obvious improvement" of two-way distillation (§IV-D): one-way variants fall below none (Table IV).
-- Flow "more effective" than optical flow (§IV-C): the gap to PWC-Net in a comparable pipeline is 0 to 2.20 points (inference) [[2]](#ref-2).
+- Flow "more effective" than optical flow (§IV-C): the gap to PWC-Net in a comparable pipeline is 0 to 2.20 points<!--calc--> [[2]](#ref-2).
 - Fusion: §I says averaging, §IV-D multiplication; §IV-D says [[2]](#ref-2) sums features, which it concatenates.
 - "Possible to use DFN in real-time applications" (§IV-C): FLOPs of DFN only, no latency.
 

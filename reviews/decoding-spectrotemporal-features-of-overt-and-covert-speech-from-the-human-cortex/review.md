@@ -20,21 +20,21 @@ The authors frame transfer as a test of shared representation [[1]](#ref-1). Mou
 **Usual approach:** 1 of 1 prior confirmed study decodes continuous acoustics from production activity (confirmed, unique studies, Appendix): two formants driving a real-time synthesizer [[4]](#ref-4); the target outputs 32 spectrogram bins and 60 modulation features but no audio.
 **State of the art:** Wairagkar et al. (2025) [later] [[9]](#ref-9) synthesize voice from attempted speech at a median listener word error rate of 43.75% (one participant).
 
-The 32 bins span consonant cues that two formants omit (inference), but no listener heard the output, so the gain over Guenther et al. is in representation only [[9]](#ref-9). Verdict: standard.
+The 32 bins span consonant cues that two formants omit<!--calc-->, but no listener heard the output, so the gain over Guenther et al. is in representation only [[9]](#ref-9). Verdict: standard.
 
 ### M11 Ground truth: own overt recording as covert reference
 
 **Usual approach:** no field-practice count; the closest neural covert prior scores ECoG decoding against class labels [[7]](#ref-7), while whispered and NAM conversion already scored output against the speaker's DTW-aligned audible recording of the same utterance [[5]](#ref-5).
 **State of the art:** Kim et al. (2025) [later] [[10]](#ref-10) use the overt recording of the same sentence as target audio for imagined EEG, with 15 participants and 30 unseen test sentences each.
 
-The authors concede that covert speech has no simple ground truth and that alignment is a major difficulty [[1]](#ref-1). Under the any-signal rule of M04 the construction predates the target [[5]](#ref-5), so the verdict is standard; new for neural decoding is that none of the prior pattern-match hits builds an overt reference for covert production (Appendix). The protocol lacks a matched null: rest has no text, eye movement or reading rhythm, and no covert output is warped to mismatched text. Covert beats rest in 5 of 7 subjects for spectrogram, 4 of 7 for modulation and 1 of 7 for identification; rest reaches 88% of covert r, and covert keeps one fifth (spectrogram) and one sixth (modulation) of the overt margin over rest (inference).
+The authors concede that covert speech has no simple ground truth and that alignment is a major difficulty [[1]](#ref-1). Under the any-signal rule of M04 the construction predates the target [[5]](#ref-5), so the verdict is standard; new for neural decoding is that none of the prior matching studies builds an overt reference for covert production (Appendix). The protocol lacks a matched null: rest has no text, eye movement or reading rhythm, and no covert output is warped to mismatched text. Covert beats rest in 5 of 7 subjects for spectrogram, 4 of 7 for modulation and 1 of 7 for identification; rest reaches 88% of covert r, and covert keeps one fifth (spectrogram) and one sixth (modulation) of the overt margin over rest<!--calc-->.
 
 ### M12 Evaluation: correlation and identification rank
 
-**Usual approach:** of 5 prior pattern-match studies, only Pasley et al. [[11]](#ref-11) evaluate a reconstruction, by correlation and DTW-based identification rank (median 0.89 trial-averaged, 0.76 single-trial, 47 words); the paper reuses both.
+**Usual approach:** of 5 prior matching studies, only Pasley et al. [[11]](#ref-11) evaluate a reconstruction, by correlation and DTW-based identification rank (median 0.89 trial-averaged, 0.76 single-trial, 47 words); the paper reuses both.
 **State of the art:** Wairagkar et al. (2025) [later] [[9]](#ref-9) evaluate synthesized speech by listener open transcription, 43.75% median word error rate.
 
-Overt rank 0.91 matches Pasley on 24–140 candidate 5-s segments of continuous reading; covert rank 0.55 sits far below Pasley's single-trial 0.76 (inference). A percentile rank says nothing about intelligibility [[9]](#ref-9). Verdict: standard.
+Overt rank 0.91 matches Pasley on 24–140 candidate 5-s segments of continuous reading; covert rank 0.55 sits far below Pasley's single-trial 0.76<!--calc-->. A percentile rank says nothing about intelligibility [[9]](#ref-9). Verdict: standard.
 
 ## The 13 components
 
@@ -51,7 +51,7 @@ Overt rank 0.91 matches Pasley on 24–140 candidate 5-s segments of continuous 
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Own overt audio, DTW | Class labels for covert ECoG (prior) | [[10]](#ref-10) (2025): matched overt reference, unseen sentences | standard |
-| M12 Evaluation | Pearson r, identification rank | Correlation and rank (prior) (pattern match 1) | [[9]](#ref-9) (2025): listener WER 43.75% | standard |
+| M12 Evaluation | Pearson r, identification rank | Correlation and rank (prior) (1) | [[9]](#ref-9) (2025): listener WER 43.75% | standard |
 | M13 Device and cost | Epilepsy monitoring, offline | Offline clinical ECoG | – | not applicable |
 
 ## Where the claims outrun the evidence

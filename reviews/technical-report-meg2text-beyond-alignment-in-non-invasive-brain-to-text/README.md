@@ -41,19 +41,19 @@ The paper [[1]](#ref-1) changes one component, the word-scoring rule (M06): a cl
 
 ### M06 Decoding: fitted readout on frozen aligned features
 
-**Usual approach:** Of 39 earlier perception decoders, 15 generate text, 13 fit a classifier over closed classes, 9 rank candidates by similarity to fixed pretrained embeddings and 2 decide match/mismatch (pattern match, unique studies, Appendix). Most of the 13 classify small sets; the four retrieving words or segments from listening MEG use similarity, MEG-XL "by nearest-neighbor retrieval, maximising cosine similarity" [[6]](#ref-6). The paper fits a class-weighted multinomial logistic regression on the same features (Sec. 3).
+**Usual approach:** Of 39 earlier perception decoders, 15 generate text, 13 fit a classifier over closed classes, 9 rank candidates by similarity to fixed pretrained embeddings and 2 decide match/mismatch (unique studies, Appendix). Most of the 13 classify small sets; the four retrieving words or segments from listening MEG use similarity, MEG-XL "by nearest-neighbor retrieval, maximising cosine similarity" [[6]](#ref-6). The paper fits a class-weighted multinomial logistic regression on the same features (Sec. 3).
 
 **State of the art:** On LibriBrain100 Subject 0, the [concurrent] 2026 PNPL competition reports 73.23% balanced top-10 (25.60% top-1, chance 20%) for the supervised d'Ascoli decoder on its own 50-word test split [[7]](#ref-7), and LibriBrain100 gives 0.739 for that decoder [[8]](#ref-8). The paper compares only with published MEG-XL (47.20%, Table 1); its 64.12% mean, 70.78% on Sherlock and 16.32% top-1 sit below, though splits differ, and that decoder encodes overlapping windows jointly (see M12).
 
-The identical-feature gain holds on every corpus (+3.77 points, Sec. 5.2; 6.3% relative (inference)) with one seed and "no computed paired interval" (Sec. 7); against checkpoint-B similarity the paired gain is +4.00 [+1.02, +5.72] with a Top-1 change of −0.21 [−2.17, +1.91], across checkpoints, as the authors note (Sec. 5.2, Sec. 7). Corrections keeping the text embeddings fall short: a training-prior log adjustment reaches 60.56% and leaves the six zero-hit words at 0.0%, cross-fitted offsets 56.43% (Table 4); only offsets fitted and scored on the same test events reach 64.31% (Appendix C). Classifier plus alignment has a precedent on read-aloud MEG [[9]](#ref-9). Verdict: standard: common design, new within its line, one seed, one subject.
+The identical-feature gain holds on every corpus (+3.77 points, Sec. 5.2; 6.3% relative<!--calc-->) with one seed and "no computed paired interval" (Sec. 7); against checkpoint-B similarity the paired gain is +4.00 [+1.02, +5.72] with a Top-1 change of −0.21 [−2.17, +1.91], across checkpoints, as the authors note (Sec. 5.2, Sec. 7). Corrections keeping the text embeddings fall short: a training-prior log adjustment reaches 60.56% and leaves the six zero-hit words at 0.0%, cross-fitted offsets 56.43% (Table 4); only offsets fitted and scored on the same test events reach 64.31% (Appendix C). Classifier plus alignment has a precedent on read-aloud MEG [[9]](#ref-9). Verdict: standard: common design, new within its line, one seed, one subject.
 
 ### M12 Evaluation: one subject, no no-brain control
 
-**Usual approach:** Of 39 earlier perception decoders, 22 report closed-set accuracy or top-k retrieval; 7 also run a no-brain, noise or shuffled-input control (pattern match, Appendix), among them three co-authored by both target authors [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4) and one on LibriBrain itself, with noise of the same mean and standard deviation as the MEG [[10]](#ref-10).
+**Usual approach:** Of 39 earlier perception decoders, 22 report closed-set accuracy or top-k retrieval; 7 also run a no-brain, noise or shuffled-input control (Appendix), among them three co-authored by both target authors [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4) and one on LibriBrain itself, with noise of the same mean and standard deviation as the MEG [[10]](#ref-10).
 
 **State of the art:** A [concurrent] 2026 control with variants of the d'Ascoli decoder on LibriBrain100 subject 0 gives 22.0% balanced top-1 among the fifty most frequent words for a synthetic signal with the same window overlap, against 22.3% for real MEG decoded jointly, 9.5% for real MEG decoded in isolation and 5.8% once overlap is removed [[5]](#ref-5).
 
-The paper groups "up to 50 consecutive, overlapping windows" (Sec. 3) and concedes they "expose timing cues" (Sec. 7), yet reports no synthetic, noise or shuffled-input score. Decoder and split differ from the control, but without one no share of 64.12% can be assigned to brain activity (inference). Verdict: behind. The rule is met by 7 earlier comparable decoders that ran a no-brain control the target lacks; the best comparable, on the same dataset, is read and named [[10]](#ref-10); yardstick: best comparable work.
+The paper groups "up to 50 consecutive, overlapping windows" (Sec. 3) and concedes they "expose timing cues" (Sec. 7), yet reports no synthetic, noise or shuffled-input score. Decoder and split differ from the control, but without one no share of 64.12% can be assigned to brain activity<!--calc-->. Verdict: behind. The rule is met by 7 earlier comparable decoders that ran a no-brain control the target lacks; the best comparable, on the same dataset, is read and named [[10]](#ref-10); yardstick: best comparable work.
 
 ## The 13 components
 
@@ -64,18 +64,18 @@ The paper groups "up to 50 consecutive, overlapping windows" (Sec. 3) and conced
 | M03 Training and adaptation | MEG-XL fine-tuning, two code repairs, one seed | MEG-XL lineage | – | standard |
 | M04 Use-time action | Perception only | Perception | – | standard |
 | M05 Sensors | 306-channel MEG, 50 Hz | MEG or EEG | – | standard |
-| M06 Processing and decoding | Class-weighted linear readout plus T5 branch | Fitted classifier (of 39) (pattern match 13) | 73.23% top-10 (competition split), 2026 [[7]](#ref-7) | standard |
+| M06 Processing and decoding | Class-weighted linear readout plus T5 branch | Fitted classifier (of 39) (13) | 73.23% top-10 (competition split), 2026 [[7]](#ref-7) | standard |
 | M07 Lexicon and LM | Fixed 50 candidates, no context model | Closed candidate set | – | standard |
 | M08 Output | Ranked 50 words | Class label or ranking | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Benchmark word labels and onsets | Transcripts | – | standard |
-| M12 Evaluation | Four corpora, one subject, no no-brain control | Closed-set accuracy (of 39); no-brain control in 7 (pattern match 22) | 22.0% no-brain control, 2026 [[5]](#ref-5) | behind |
+| M12 Evaluation | Four corpora, one subject, no no-brain control | Closed-set accuracy (of 39); no-brain control in 7 (22) | 22.0% no-brain control, 2026 [[5]](#ref-5) | behind |
 | M13 Device and cost | Laboratory MEG | Laboratory | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- Headline attribution: the decoding rule accounts for 23% of the 16.92 points (inference); 5.84 stay "unattributed" (Sec. 7).
+- Headline attribution: the decoding rule accounts for 23% of the 16.92 points<!--calc-->; 5.84 stay "unattributed" (Sec. 7).
 - "Evidence that similarity scoring leaves useful information untapped" (Sec. 1) holds for the corrections tested (Table 4), but training-fitted per-class offsets are not compared and the six-class diagnostic mixes checkpoints, as the authors note (Sec. 7).
 - Selection: the authors state the system "was selected by test mean among 20 variants" (Sec. 7); the gated cross-layer variant beats the linear readout on validation (66.39% vs 64.03%) but not on test (63.87%), and the two T5 fusions tie on validation (64.23% vs 64.22%, Table 2; Appendix A).
 - "MEG-to-Text": the output ranks 50 words at known onsets (Sec. 3), not text; Subject 0 is about 96% of training (Sec. 7).
@@ -134,10 +134,10 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A cross-species neural foundation model for end-to-end speech decoding](../a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
-- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features (M06) and phase vocoder (M08) standard, unablated; no listener test (M12, behind).
+- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features and phase vocoder standard, unablated; no listener test (evaluation, behind).
 - [Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding](../brain2speech-net-intelligible-real-time-brain-to-speech-synthesis-without-text-decoding/) (2026). Text-free synthesis is shown, but its real time is throughput, not causal synthesis, unseen-sentence WER is 2.3 times the cascade, and intelligibility rests on ratings and ASR.
-- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark (M03) confirms earlier reports that LaBraM gains nothing on speech EEG; decoders (M06) sit far below same-corpus results; test-subject early stopping (M12).
-- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder (M06) is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score (M12); no SNN ablation.
+- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark confirms earlier reports that LaBraM gains nothing on speech EEG; decoders sit far below same-corpus results; test-subject early stopping.
+- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score; no SNN ablation.
 - [iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding](../iphoneme-brain-to-text-communication-for-als-using-conformerxl-decoding/) (2026). Behind: 26.61% WER is four times the 6.67% holdout baseline on the same recordings; the T15 best-result claim fails, the scoring split is unnamed and the gaze interface is untested.
 
 ---

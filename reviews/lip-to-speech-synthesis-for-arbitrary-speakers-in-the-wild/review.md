@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the training target (M02, frozen ASR-encoder con
 
 ### M02 Training-only supervision: ASR-encoder content target
 
-**Usual approach:** Of 40 unique studies supervising non-acoustic speech synthesis with paired speech (pattern match, Appendix), 10 regress spectra, 4 use a deep feature loss and 3 a speech-autoencoder latent. The paper ties lip and speech-content Gaussians by a KL loss (Sec. 3.2.3), the content coming from a frozen ASR encoder (Sec. 3.2.2).
+**Usual approach:** Of 40 unique studies supervising non-acoustic speech synthesis with paired speech (Appendix), 10 regress spectra, 4 use a deep feature loss and 3 a speech-autoencoder latent. The paper ties lip and speech-content Gaussians by a KL loss (Sec. 3.2.3), the content coming from a frozen ASR encoder (Sec. 3.2.2).
 
 **State of the art:** In a 2023 ablation a speech-unit target lowered LRS3 output WER from 72.5% to 50.7% [[5]](#ref-5) [later]; in 2024 V2SFlow reached 28.5% (real speech 2.5%) [[6]](#ref-6) [later]. The gap is unmeasured: the target reports no WER.
 
@@ -18,23 +18,23 @@ With a speech encoder trained from scratch in its place ("w/o Content Encoder", 
 
 ### M06 Processing: VAE latent with adversarial critic
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 54 use a discriminator on the acoustic output, 22 diffusion and 19 flow decoders. The paper follows them and adds a Gaussian lip latent.
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 54 use a discriminator on the acoustic output, 22 diffusion and 19 flow decoders. The paper follows them and adds a Gaussian lip latent.
 
 **State of the art:** In 2025 the Faces-to-Voices flow decoder reaches 30.45% LRS3 WER (Whisper Medium, voice inferred from the face) [[7]](#ref-7) [later]; V2SFlow's 28.5% [[6]](#ref-6) uses an audio-derived voice and another ASR.
 
-On LRS2 the VAE-GAN's PESQ and STOI (0.60, 0.34) are 38% and 21% below the L1 sequence-to-sequence baseline (0.97, 0.43; Sec. 4.2.1) (inference), while FDSD improves from 3.840 to 1.273 (Table 3). Lip-to-text plus TTS has the lowest FDSD (0.984) despite LSE-D 19.012: FDSD ignores sync and does not score words, so closeness to it (Sec. 4.2.3) is not content evidence. Verdict: standard.
+On LRS2 the VAE-GAN's PESQ and STOI (0.60, 0.34) are 38% and 21% below the L1 sequence-to-sequence baseline (0.97, 0.43; Sec. 4.2.1)<!--calc-->, while FDSD improves from 3.840 to 1.273 (Table 3). Lip-to-text plus TTS has the lowest FDSD (0.984) despite LSE-D 19.012: FDSD ignores sync and does not score words, so closeness to it (Sec. 4.2.3) is not content evidence. Verdict: standard.
 
 ### M08 Output: voice from a reference-audio embedding
 
-**Usual approach:** Of 93 unique studies setting the voice of non-acoustic speech synthesis (pattern match, Appendix), the usual design, a speaker label or reference-audio embedding, appears in 48; 23 name reference audio and 23 a face image. The paper uses one second of reference audio (Sec. 3.2.4).
+**Usual approach:** Of 93 unique studies setting the voice of non-acoustic speech synthesis (Appendix), the usual design, a speaker label or reference-audio embedding, appears in 48; 23 name reference audio and 23 a face image. The paper uses one second of reference audio (Sec. 3.2.4).
 
 **State of the art:** In 2023 DiffV2S took the speaker embedding from video alone, with voice-match MOS 3.91 on LRS3 [[8]](#ref-8) [later]; "any voice" here needs a recording of it.
 
-LRS2 SED is 5.95 against 6.13 to 6.47 for baselines (Table 3), but SED names no encoder (Sec. 4.1.2) and may reuse the voice loss's identity network (Sec. 3.2.7) (inference). Rated voice match is 2.69 of 5 (Table 4). Verdict: standard.
+LRS2 SED is 5.95 against 6.13 to 6.47 for baselines (Table 3), but SED names no encoder (Sec. 4.1.2) and may reuse the voice loss's identity network (Sec. 3.2.7)<!--calc-->. Rated voice match is 2.69 of 5 (Table 4). Verdict: standard.
 
 ### M12 Evaluation: no word error rate
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 78 run a listener test, 65 score ASR WER on the output and 52 test unseen speakers. The paper has the first and third, not WER.
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 78 run a listener test, 65 score ASR WER on the output and 52 test unseen speakers. The paper has the first and third, not WER.
 
 **State of the art:** Earlier GRID WERs: 26.6% for the 2019 GAN on seen speakers [[9]](#ref-9), 14.08% for Lip2Wav [[2]](#ref-2), 51.6% speaker-independent for vid2voc [[10]](#ref-10); in 2024 V2SFlow reaches 28.5% on LRS3 unseen speakers [[6]](#ref-6) [later], and text-guided LipVoicer 21.4% on LRS3 and 17.8% on LRS2 under another ASR [[11]](#ref-11) [later].
 
@@ -44,25 +44,25 @@ Its GRID table (Table 2) drops the WER that Lip2Wav and the GAN reported. Rated 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Voiced corpora | Recorded speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Frozen ASR-encoder target | Spectral regression (10) (pattern match 40) | 28.5% LRS3 WER [[6]](#ref-6) | standard |
-| M03 Training and adaptation | LRW, then LRS2 | Per-corpus training (slot-filled 1,608) | – | not reported |
-| M04 Use-time action | Voiced speech | Voiced speech (slot-filled 6,538) | – | standard |
-| M05 Sensors | 96x96 face crops | Mouth or face crop (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | VAE latent, WGAN critic | Discriminator (54) (pattern match 165) | 30.45% WER, face voice [[7]](#ref-7) | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | standard |
-| M08 Output | Reference-audio embedding | Label or audio (48) (pattern match 93) | MOS 3.91 [[8]](#ref-8) | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS2, LRS3 splits | Public splits (slot-filled 239) | – | not reported |
-| M12 Evaluation | No WER; 15-sample test | Listener test (78) (pattern match 165) | 28.5% WER [[6]](#ref-6) | behind |
-| M13 Device and cost | Offline, 18M parameters | Offline (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Voiced corpora | Recorded speech (4,015) | – | standard |
+| M02 Training-only supervision | Frozen ASR-encoder target | Spectral regression (10) (of 40) | 28.5% LRS3 WER [[6]](#ref-6) | standard |
+| M03 Training and adaptation | LRW, then LRS2 | Per-corpus training (1,608) | – | not reported |
+| M04 Use-time action | Voiced speech | Voiced speech (6,538) | – | standard |
+| M05 Sensors | 96x96 face crops | Mouth or face crop (8,898) | – | standard |
+| M06 Processing and decoding | VAE latent, WGAN critic | Discriminator (54) (of 165) | 30.45% WER, face voice [[7]](#ref-7) | standard |
+| M07 Lexicon and LM | None | None (120) | – | standard |
+| M08 Output | Reference-audio embedding | Label or audio (48) (of 93) | MOS 3.91 [[8]](#ref-8) | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | LRS2, LRS3 splits | Public splits (239) | – | not reported |
+| M12 Evaluation | No WER; 15-sample test | Listener test (78) (of 165) | 28.5% WER [[6]](#ref-6) | behind |
+| M13 Device and cost | Offline, 18M parameters | Offline (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Outperform all baselines by a large margin" (Abstract) holds for FDSD, KDSD and LSE, not PESQ and STOI (Table 3); the authors call these unsuitable (Sec. 4.2.3) but offer no content metric.
 - No seeds or variances (Sec. 4.2.3) and no test-set sizes (Table 3 caption); the t-test names no unit, pairing or correction across 4 criteria and 7 systems (Sec. 4.3, Table 4).
-- The authors concede wrong words and non-frontal failures (Sec. 6); non-frontal FDSD is 3.473 against 1.351, 2.6 times higher (inference) (Supplement Table 8).
+- The authors concede wrong words and non-frontal failures (Sec. 6); non-frontal FDSD is 3.473 against 1.351, 2.6 times higher<!--calc--> (Supplement Table 8).
 
 ## What the field needs next
 

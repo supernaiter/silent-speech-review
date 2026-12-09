@@ -4,25 +4,25 @@ Xinshuo Weng, Kris Kitani. British Machine Vision Conference (BMVC), 2019. [arXi
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the visual front end (M06, two-stream I3D with flow) and the training recipe (M03, ImageNet then Kinetics pre-training). As the authors state, M03 carries the result: fully 3D front ends trained on lip data alone had fallen short [[2]](#ref-2), [[3]](#ref-3), and the target's I3D rises from 59.45% to 81.52% only with pre-training (Table 2 e, f). Both components are standard: pairing deep 3D with flow was new, but the separate "first deep 3D" and "no prior optical flow" claims fail (Appendix), and the Kinetics recipe is shown on one dataset with no run count. The 5.3-point headline gain is over the authors' re-implementation (78.77%); over the 83.0% that [[4]](#ref-4) published it is 1.07 points (inference). Today the result, with no run count, sits 9.13 points (inference) below the three-seed mean of [[5]](#ref-5) [later], which uses no flow or external video pre-training but trains on audio tokens.
+The paper [[1]](#ref-1) changes the visual front end (M06, two-stream I3D with flow) and the training recipe (M03, ImageNet then Kinetics pre-training). As the authors state, M03 carries the result: fully 3D front ends trained on lip data alone had fallen short [[2]](#ref-2), [[3]](#ref-3), and the target's I3D rises from 59.45% to 81.52% only with pre-training (Table 2 e, f). Both components are standard: pairing deep 3D with flow was new, but the separate "first deep 3D" and "no prior optical flow" claims fail (Appendix), and the Kinetics recipe is shown on one dataset with no run count. The 5.3-point headline gain is over the authors' re-implementation (78.77%); over the 83.0% that [[4]](#ref-4) published it is 1.07 points<!--calc-->. Today the result, with no run count, sits 9.13 points<!--calc--> below the three-seed mean of [[5]](#ref-5) [later], which uses no flow or external video pre-training but trains on audio tokens.
 
 ## Against the field, component by component
 
 ### M06 Processing: deep 3D front end and flow stream
 
-**Usual approach:** 6 of 10 prior LRW / LRW-1000 decoders name 3D convolution with a ResNet trunk (mention count, pattern match; Appendix), typified by one 3D layer of 64 kernels before ResNet-34 [[4]](#ref-4); 163 of 174 prior lip-reading decoders name no optical flow (complement of 11 mentions; 6 used flow on reading). The paper uses a 22-layer I3D per stream, one on PWC-Net flow (§3.1).
+**Usual approach:** 6 of 10 prior LRW / LRW-1000 decoders name 3D convolution with a ResNet trunk (mention count, Appendix), typified by one 3D layer of 64 kernels before ResNet-34 [[4]](#ref-4); 163 of 174 prior lip-reading decoders name no optical flow (complement of 11 mentions; 6 used flow on reading). The paper uses a 22-layer I3D per stream, one on PWC-Net flow (§3.1).
 
-**State of the art:** At the time the best published visual-only LRW accuracy without word boundaries was 83.0% (2017) [[4]](#ref-4), and a frames-only ResNet-18 reached 84.33% (100 minus 15.67% error, inference) [[6]](#ref-6) [concurrent]. In 2024 [[5]](#ref-5) [later] reaches 93.2% (no word boundaries, mean of three seeds), with visual input at test but audio-token supervision in training.
+**State of the art:** At the time the best published visual-only LRW accuracy without word boundaries was 83.0% (2017) [[4]](#ref-4), and a frames-only ResNet-18 reached 84.33% (100 minus 15.67% error)<!--calc--> [[6]](#ref-6) [concurrent]. In 2024 [[5]](#ref-5) [later] reaches 93.2% (no word boundaries, mean of three seeds), with visual input at test but audio-token supervision in training.
 
-Contribution (1), the first deep 3D CNN beyond three layers for word-level lipreading (§1), fails on 2 of 10 prior LRW decoders (Appendix): the LRW paper, which the target cites, found 3D VGG-M variants (EF-3 fully 3D) about 14 points behind 2D ones [[2]](#ref-2), and a fully 3D DenseNet reached 78.0% on LRW against 83.0% for 3D+2D [[3]](#ref-3). The claim that "no prior work has explored the use of optical flow" (§1) fails on 6 of the 174 prior decoders, which used flow as the visual feature (on reading; Appendix), among them [[7]](#ref-7), [[8]](#ref-8) and [[9]](#ref-9). Pairing the two in one word-level pipeline (§1, §8) had no prior (Appendix). In the [concurrent] window flow gave no gain on LRW in early fusion [[6]](#ref-6), and the first author's earlier study ran the same two-stream I3D and two-round recipe with RGB input and a Bi-GRU, at 82.07% [[10]](#ref-10). Feature-level fusion helps, 84.07% against 81.52% (grayscale I3D) and 82.93% (flow I3D) in Table 2 j, f, h, but two streams run two I3Ds and no row pairs two grayscale I3Ds, so the 1.14 to 2.55-point gain over single streams (inference) is not separated from capacity. Verdict: standard.
+Contribution (1), the first deep 3D CNN beyond three layers for word-level lipreading (§1), fails on 2 of 10 prior LRW decoders (Appendix): the LRW paper, which the target cites, found 3D VGG-M variants (EF-3 fully 3D) about 14 points behind 2D ones [[2]](#ref-2), and a fully 3D DenseNet reached 78.0% on LRW against 83.0% for 3D+2D [[3]](#ref-3). The claim that "no prior work has explored the use of optical flow" (§1) fails on 6 of the 174 prior decoders, which used flow as the visual feature (on reading; Appendix), among them [[7]](#ref-7), [[8]](#ref-8) and [[9]](#ref-9). Pairing the two in one word-level pipeline (§1, §8) had no prior (Appendix). In the [concurrent] window flow gave no gain on LRW in early fusion [[6]](#ref-6), and the first author's earlier study ran the same two-stream I3D and two-round recipe with RGB input and a Bi-GRU, at 82.07% [[10]](#ref-10). Feature-level fusion helps, 84.07% against 81.52% (grayscale I3D) and 82.93% (flow I3D) in Table 2 j, f, h, but two streams run two I3Ds and no row pairs two grayscale I3Ds, so the 1.14 to 2.55-point gain over single streams<!--calc--> is not separated from capacity. Verdict: standard.
 
 ### M03 Training: two-round external pre-training
 
-**Usual approach:** None of the 174 prior lip-reading decoders, and none of the 10 prior LRW decoders, names Kinetics pre-training (pattern match; Appendix); 2 of the 174 start from ImageNet-trained CNNs (on reading) [[11]](#ref-11), [[12]](#ref-12). The paper adds ImageNet inflation and Kinetics (§4).
+**Usual approach:** None of the 174 prior lip-reading decoders, and none of the 10 prior LRW decoders, names Kinetics pre-training (Appendix); 2 of the 174 start from ImageNet-trained CNNs (on reading) [[11]](#ref-11), [[12]](#ref-12). The paper adds ImageNet inflation and Kinetics (§4).
 
 **State of the art:** [[5]](#ref-5) [later] (2024) reaches 93.2% training on 157 h of LRW video, with targets from a pre-trained audio quantiser (vq-wav2vec) and no external image or video pre-training.
 
-As the authors state (§1, §7.2), pre-training is what makes depth work, a 22.07-point rise from scratch to two rounds (inference), while ImageNet initialisation leaves a 2D ResNet-34 unchanged (74.98% against 75.23%, Table 2 d, c). But no row separates the two rounds, and the shallow baseline gets no external data (Table 2), so depth and data stay confounded. Verdict: standard; Kinetics pre-training is new in lipreading (Appendix), but one dataset and no run count are not the repetition ahead needs.
+As the authors state (§1, §7.2), pre-training is what makes depth work, a 22.07-point rise from scratch to two rounds<!--calc-->, while ImageNet initialisation leaves a 2D ResNet-34 unchanged (74.98% against 75.23%, Table 2 d, c). But no row separates the two rounds, and the shallow baseline gets no external data (Table 2), so depth and data stay confounded. Verdict: standard; Kinetics pre-training is new in lipreading (Appendix), but one dataset and no run count are not the repetition ahead needs.
 
 ### M12 Evaluation: LRW comparison
 
@@ -30,7 +30,7 @@ As the authors state (§1, §7.2), pre-training is what makes depth work, a 22.0
 
 **State of the art:** 93.2% (2024) [[5]](#ref-5) [later], mean of three seeds.
 
-Table 1 lists [[4]](#ref-4) at 78.77%, the authors' re-implementation; footnote 2 concedes the published 83.0% and the skipped three-step training. The re-implementation also has three 3D layers with 64, 64 and 96 kernels (§3.1.2) where the original has one layer of 64. Verdict: standard for the protocol; the claimed state-of-the-art margin shrinks from 5.3 to 1.07 points (inference), and in the [concurrent] window [[6]](#ref-6) already reached 84.33% (inference).
+Table 1 lists [[4]](#ref-4) at 78.77%, the authors' re-implementation; footnote 2 concedes the published 83.0% and the skipped three-step training. The re-implementation also has three 3D layers with 64, 64 and 96 kernels (§3.1.2) where the original has one layer of 64. Verdict: standard for the protocol; the claimed state-of-the-art margin shrinks from 5.3 to 1.07 points<!--calc-->, and in the [concurrent] window [[6]](#ref-6) already reached 84.33%<!--calc-->.
 
 ## The 13 components
 
@@ -38,16 +38,16 @@ Table 1 lists [[4]](#ref-4) at 78.77%, the authors' re-implementation; footnote 
 |---|---|---|---|---|
 | M01 Training-time action | LRW broadcast speech video | As in LRW | – | standard |
 | M02 Training-only supervision | Word-class labels only | As in LRW | – | standard |
-| M03 Training and adaptation | ImageNet inflation, then Kinetics pre-training | No Kinetics start, prior n=174 (pattern match 174) | [[5]](#ref-5) (2024): 93.2% LRW | standard |
+| M03 Training and adaptation | ImageNet inflation, then Kinetics pre-training | No Kinetics start, prior n=174 (174) | [[5]](#ref-5) (2024): 93.2% LRW | standard |
 | M04 Use-time action | Overt speech, audio unused | As in LRW | – | standard |
 | M05 Sensors | Fixed 112x112 grayscale mouth crop | As in LRW | – | standard |
-| M06 Processing and decoding | Two-stream 22-layer I3D (grayscale + PWC-Net flow) + Bi-LSTM | 3D conv + ResNet, prior LRW n=10 (pattern match 6) | [[5]](#ref-5) (2024): 93.2% LRW | standard |
+| M06 Processing and decoding | Two-stream 22-layer I3D (grayscale + PWC-Net flow) + Bi-LSTM | 3D conv + ResNet, prior LRW n=10 (6) | [[5]](#ref-5) (2024): 93.2% LRW | standard |
 | M07 Lexicon and LM | None (500-class softmax) | As in LRW | – | standard |
 | M08 Output | One word class per clip | As in LRW | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
 | M11 Reference construction | LRW labels and splits | As in LRW | – | standard |
-| M12 Evaluation | LRW top-1, no run count; baseline re-implemented | One top-1 value, no run count, prior LRW n=10 (pattern match 10) | [[5]](#ref-5) (2024): 93.2% LRW | standard |
+| M12 Evaluation | LRW top-1, no run count; baseline re-implemented | One top-1 value, no run count, prior LRW n=10 (10) | [[5]](#ref-5) (2024): 93.2% LRW | standard |
 | M13 Device and cost | No parameter count or FLOPs | Not compared | – | standard |
 
 ## Where the claims outrun the evidence

@@ -4,13 +4,13 @@ Noda, K., Yamaguchi, Y., Nakadai, K., Okuno, H. G., Ogata, T. · Applied Intelli
 
 ## Verdict
 
-Both learned front ends of the decoder (M06) [[1]](#ref-1) are new to their populations, 0 of 55 prior AVSR studies naming a learned audio denoiser and 0 of 106 prior lip-reading studies a 2D CNN (pattern match, Appendix), but each moves an outside design ([[2]](#ref-2), [[3]](#ref-3)) and neither gain is repeated, so M06 is standard. The same authors' [concurrent] Interspeech paper [[4]](#ref-4) reports the same visual pipeline on the same corpus without mention in the journal text. Evaluation (M12) is behind on one point: stream weights and autoencoder depth are chosen on the 40 test words, whereas read priors tune weights on held-out data [[5]](#ref-5), [[6]](#ref-6). As the paper states (Sec. 5.3), the "additional 10 %" at 0 dB (Sec. 6.5) is thus a best-of-weights result from a lone run.
+Both learned front ends of the decoder (M06) [[1]](#ref-1) are new to their populations, 0 of 55 prior AVSR studies naming a learned audio denoiser and 0 of 106 prior lip-reading studies a 2D CNN (Appendix), but each moves an outside design ([[2]](#ref-2), [[3]](#ref-3)) and neither gain is repeated, so M06 is standard. The same authors' [concurrent] Interspeech paper [[4]](#ref-4) reports the same visual pipeline on the same corpus without mention in the journal text. Evaluation (M12) is behind on one point: stream weights and autoencoder depth are chosen on the 40 test words, whereas read priors tune weights on held-out data [[5]](#ref-5), [[6]](#ref-6). As the paper states (Sec. 5.3), the "additional 10 %" at 0 dB (Sec. 6.5) is thus a best-of-weights result from a lone run.
 
 ## Against the field, component by component
 
 ### M06 Audio front end: denoising autoencoder on MFCC windows
 
-**Usual approach:** Of 55 prior AVSR studies (pattern match, Appendix), 29 name MFCC or filterbank features, 8 any audio enhancement and 0 a learned denoiser.
+**Usual approach:** Of 55 prior AVSR studies (Appendix), 29 name MFCC or filterbank features, 8 any audio enhancement and 0 a learned denoiser.
 
 **State of the art:** In Whisper-Flamingo's (2024) Table 3, VIT 3D reaches 6.1% WER audio-only on English LRS3 sentences (speaker-independent, NoiseX babble at 0 dB) [[7]](#ref-7) [later]; it warns that noisy WER across noise sets is not directly comparable.
 
@@ -18,7 +18,7 @@ The denoiser moves the audio-only design the paper cites [[2]](#ref-2) in front 
 
 ### M06 Visual front end: CNN phoneme posteriors
 
-**Usual approach:** Of 106 prior lip-reading studies with a recognizer (pattern match, Appendix), 96 name an HMM, 81 hand-crafted features, 4 learned deep features and 0 a 2D CNN on mouth images.
+**Usual approach:** Of 106 prior lip-reading studies with a recognizer (Appendix), 96 name an HMM, 81 hand-crafted features, 4 learned deep features and 0 a 2D CNN on mouth images.
 
 **State of the art:** SyncVSR (2024) reaches 93.2% top-1 on the 500-word, speaker-independent LRW test, without word boundaries, LRW only (157 h) [[9]](#ref-9) [later]; the paper's best is about 22.5%, 40 unseen words of seen speakers (Sec. 6.4).
 
@@ -26,15 +26,15 @@ Networks with phonetic outputs predate it: an MS-TDNN on 384 gray-level lip pixe
 
 ### M06 Fusion: multi-stream HMM with weights picked per SNR
 
-**Usual approach:** Of 55 prior AVSR studies (pattern match, Appendix), 26 name multi-stream or coupled HMMs, 22 feature concatenation and 9 automatic or trained stream weights.
+**Usual approach:** Of 55 prior AVSR studies (Appendix), 26 name multi-stream or coupled HMMs, 22 feature concatenation and 9 automatic or trained stream weights.
 
-**State of the art:** In Whisper-Flamingo (2024), at 0 dB NoiseX babble on LRS3, VIT 3D falls from 6.1% WER audio-only to 2.9% audio-visual [[7]](#ref-7) [later], a 52% relative reduction (inference).
+**State of the art:** In Whisper-Flamingo (2024), at 0 dB NoiseX babble on LRS3, VIT 3D falls from 6.1% WER audio-only to 2.9% audio-visual [[7]](#ref-7) [later], a 52% relative reduction<!--calc-->.
 
 The sweep is the group's: Yoshida and Nakadai swept from 0 to 1 at 0.1 intervals, then regressed the optimal weight on SNR [[11]](#ref-11) (Sec. 3.2, Fig. 1). The paper drops the regression; the authors call adaptive selection open (Sec. 7.2) and "not attained" (Sec. 8). Verdict: standard.
 
 ### M12 Evaluation: weights and depth tuned on the test words
 
-**Usual approach:** Of 55 prior AVSR studies (pattern match, Appendix), 44 test stated SNRs, 23 babble or recorded noise, 24 white or Gaussian noise, 9 run variability and 7 a held-out set, [[5]](#ref-5) and [[6]](#ref-6) among them.
+**Usual approach:** Of 55 prior AVSR studies (Appendix), 44 test stated SNRs, 23 babble or recorded noise, 24 white or Gaussian noise, 9 run variability and 7 a held-out set, [[5]](#ref-5) and [[6]](#ref-6) among them.
 
 **State of the art:** USR 2.0 (2026) reports LRS3 low-resource AVSR WER as mean and SD over three random seeds (50-epoch runs, appendix Table 13) [[12]](#ref-12) [later].
 
@@ -49,21 +49,21 @@ Against best comparable work, Papandreou et al. search the audio weight between 
 | M03 Training and adaptation | Per-speaker CNNs; no adaptation | Per-speaker or pooled training | – | standard |
 | M04 Use-time action | Pre-segmented isolated words, offline | Isolated or continuous input | – | standard |
 | M05 Sensors | One frontal monochrome camera, one microphone | Camera and microphone | – | standard |
-| M06 Processing and decoding | Denoising autoencoder, 2D CNN posteriors, multi-stream HMM | MFCC or filterbank without learned denoiser (pattern match 29) | [[7]](#ref-7) (2024): LRS3, babble 0 dB, AV 2.9% WER | standard |
+| M06 Processing and decoding | Denoising autoencoder, 2D CNN posteriors, multi-stream HMM | MFCC or filterbank without learned denoiser (29) | [[7]](#ref-7) (2024): LRS3, babble 0 dB, AV 2.9% WER | standard |
 | M07 Lexicon and LM | No LM or grammar reported | No LM | – | standard |
 | M08 Output | Isolated word, 400-word vocabulary | Word classes | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Corpus word labels | Corpus references | – | standard |
-| M12 Evaluation | Weights and depth tuned on test words | Additive noise at stated SNRs, no run variability (pattern match 44) | [[12]](#ref-12) (2026): three seeds, appendix Table 13 | behind |
+| M12 Evaluation | Weights and depth tuned on test words | Additive noise at stated SNRs, no run variability (44) | [[12]](#ref-12) (2026): three seeds, appendix Table 13 | behind |
 | M13 Device and cost | Offline laboratory study | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - **Scope of "unaddressed".** CNN lipreading "remains unaddressed" (Sec. 2.2) holds for 2D CNNs but omits networks on lip pixels with phonetic outputs [[3]](#ref-3).
-- **Frame split.** Phoneme rates come from shuffled frames split 5/6 to 1/6 (Sec. 5.2), so neighbouring frames of one word sit in training and test (inference).
+- **Frame split.** Phoneme rates come from shuffled frames split 5/6 to 1/6 (Sec. 5.2), so neighbouring frames of one word sit in training and test<!--calc-->.
 - **Oracle fusion.** The result is the best over "all stream weight pairs" (Sec. 5.3), which the paper states; depth was picked on the same curves (Sec. 6.1).
-- **Inconsistencies.** "216 training words" (Sec. 5.2) against 360 elsewhere; 24000 recordings (Sec. 4) for 2,400 utterances (inference).
+- **Inconsistencies.** "216 training words" (Sec. 5.2) against 360 elsewhere; 24000 recordings (Sec. 4) for 2,400 utterances<!--calc-->.
 
 ## What the field needs next
 

@@ -41,7 +41,7 @@ Brain-to-Text [[1]](#ref-1) changes the decoder (M06): Gaussian phone models on 
 
 ### M06 Decoding: phone models, dictionary and n-gram search
 
-**Usual approach:** Of 102 recognition-to-text studies across all signals (Appendix), 47 record an HMM decoder (slot-filled); 28 name HMM or GMM phone models and 26 CTC (pattern match). Brain-to-Text is in the HMM-phone group: one context-independent Gaussian per grouped phone (§2.9).
+**Usual approach:** Of 102 recognition-to-text studies across all signals (Appendix), 47 record an HMM decoder; 28 name HMM or GMM phone models and 26 CTC. Brain-to-Text is in the HMM-phone group: one context-independent Gaussian per grouped phone (§2.9).
 
 **State of the art:** Card et al. (2024, [later]): 2.5% WER online in the final 5 sessions with a 125,000-word vocabulary, intracortical [[5]](#ref-5); on ECoG, a 25% median WER on a 1,024-word sentence set [[4]](#ref-4).
 
@@ -49,7 +49,7 @@ Jou et al. decode continuous EMG speech with phoneme-based acoustic models and a
 
 ### M07 Lexicon and language model: phrase-specific dictionaries
 
-**Usual approach:** Of 1,162 studies whose ledger names a vocabulary, language model or lexicon (pattern match), the most named design is an n-gram model (134); none is a majority. Brain-to-Text builds a dictionary for every test phrase from "the words that were actually spoken" plus random words (§2.11).
+**Usual approach:** Of 1,162 studies that name a vocabulary, language model or lexicon, the most named design is an n-gram model (134); none is a majority. Brain-to-Text builds a dictionary for every test phrase from "the words that were actually spoken" plus random words (§2.11).
 
 **State of the art:** 2.5% WER with a 125,000-word vocabulary (2024, [later]) [[5]](#ref-5); on ECoG, 25% median WER on a 1,024-word set (2023, [later]) [[4]](#ref-4).
 
@@ -57,7 +57,7 @@ A test-covering vocabulary was common in 2015: 108 words in Jou et al., 101 in S
 
 ### M12 Evaluation: held-out phrases and a time-shifted null
 
-**Usual approach:** Of 145 neural text-decoding studies (pattern match), the most named split is sentence-disjoint (21); of 132 studies with an empirical null (pattern match), the most named is label or trial permutation (45), time shift 17. Brain-to-Text holds out one phrase per fold within a session and shifts training data by half its length with labels unchanged (§2.11).
+**Usual approach:** Of 145 neural text-decoding studies, the most named split is sentence-disjoint (21); of 132 studies with an empirical null, the most named is label or trial permutation (45), time shift 17. Brain-to-Text holds out one phrase per fold within a session and shifts training data by half its length with labels unchanged (§2.11).
 
 **State of the art:** Willett et al. (2023, [later]): held-out sentences "never duplicated in the training set", 23.8% WER on a 125,000-word vocabulary [[6]](#ref-6).
 
@@ -67,24 +67,24 @@ WER beats the null "for all dictionary sizes" (p < 0.001, one-sided paired t-tes
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Overt read-aloud, 7 epilepsy patients | Recorded speech task (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Phone labels by audio forced alignment | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-session; KL selection, LDA in fold | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt prompted speech | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | ECoG grids, 70-170 Hz log power | Sensor and features (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Gaussian phones, dictionary, bigram | HMM decoder (slot-filled 47) | [[5]](#ref-5) (2024): WER 2.5% | standard |
-| M07 Lexicon and LM | Per-phrase dictionary, read-text bigrams | n-gram LM (plurality) (pattern match 134) | [[5]](#ref-5) (2024): WER 2.5%, 125,000 words | standard |
-| M08 Output | Word sequence | Text or audio (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Forced-aligned audio phones | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Leave-one-phrase-out; time-shift null | Sentence-disjoint test (pattern match 21) | [[6]](#ref-6) (2023): WER 23.8% | standard |
-| M13 Device and cost | Implanted grids; real time only proposed | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Overt read-aloud, 7 epilepsy patients | Recorded speech task (3,882) | – | standard |
+| M02 Training-only supervision | Phone labels by audio forced alignment | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Per-session; KL selection, LDA in fold | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt prompted speech | Silent or overt (5,595) | – | standard |
+| M05 Sensors | ECoG grids, 70-170 Hz log power | Sensor and features (7,329) | – | standard |
+| M06 Processing and decoding | Gaussian phones, dictionary, bigram | HMM decoder (47) | [[5]](#ref-5) (2024): WER 2.5% | standard |
+| M07 Lexicon and LM | Per-phrase dictionary, read-text bigrams | n-gram LM (plurality) (134) | [[5]](#ref-5) (2024): WER 2.5%, 125,000 words | standard |
+| M08 Output | Word sequence | Text or audio (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Forced-aligned audio phones | Corpus references (234) | – | standard |
+| M12 Evaluation | Leave-one-phrase-out; time-shift null | Sentence-disjoint test (21) | [[6]](#ref-6) (2023): WER 23.8% | standard |
+| M13 Device and cost | Implanted grids; real time only proposed | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The 25% WER and the overt read-speech task differ in kind from [later] attempted-speech results in paralysed participants [[5]](#ref-5), [[4]](#ref-4)
-- "Word error rates as low as 25%" (Abstract) names no subject, session or dictionary size; it is consistent with the 10-word result, 75% correct (§3.2), if insertions are few (inference).
+- "Word error rates as low as 25%" (Abstract) names no subject, session or dictionary size; it is consistent with the 10-word result, 75% correct (§3.2), if insertions are few<!--calc-->.
 - "Scales well for increasing dictionary sizes" (§3.2): every dictionary contains the spoken words (§2.11).
 - "Unseen spoken utterances" (§4.4) share session and speaker with training.
 - Real-time suitability (§4.4) is untested; the authors state the evaluations were offline.
@@ -143,12 +143,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/) (2016). Subvocal action (M04) and SVM decoder (M06) are standard; evaluation (M12) is behind: no chance level or per-subject result, and 80–92% is one-vs-rest accuracy (implied 5-class 0.44).
-- [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/) (2016). M06 standard: fMRI-prior EEG source currents, new against 11 prior speech decoders, beat raw sensors in 10 people, with no filtered baseline; own fMRI alone adds nothing over others' (M03).
-- [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/) (2016). Skin-closed ECoG implant used at home without investigators (M13): standard, one user, skin-closed telemetry predates it; main-text 89% spelling accuracy pools inactive steps, no chance level.
-- [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/) (2016). ASR decoding (M06) and phoneme LM (M07) on heard-speech ECoG: standard, with ECoG precedents of 2015. Electrodes chosen on the test set (M12); LM effect not isolated from smoothing.
-- [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/) (2016). Closed-loop EMA synthesis (M06) and linear speaker calibration (M03) extend the authors' uncited one-speaker 2015 pilot to four speakers; closed-loop output is scored only by forced choice (M12).
-- [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../silent-speech-command-word-recognition-using-electro-optical-stomatography/) (2016). EOS palate sensing (M05) is standard and its 52% on 30 words uses the optical sensors alone; one speaker, one split, unstated speaking mode (M04, M12 behind).
+- [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/) (2016). Subvocal action and SVM decoder are standard; evaluation is behind: no chance level or per-subject result, and 80–92% is one-vs-rest accuracy (implied 5-class 0.44).
+- [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/) (2016). Decoding standard: fMRI-prior EEG source currents, new against 11 prior speech decoders, beat raw sensors in 10 people, with no filtered baseline; own fMRI alone adds nothing over others'.
+- [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/) (2016). Skin-closed ECoG implant used at home without investigators: standard, one user, skin-closed telemetry predates it; main-text 89% spelling accuracy pools inactive steps, no chance level.
+- [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/) (2016). ASR decoding and phoneme LM on heard-speech ECoG: standard, with ECoG precedents of 2015. Electrodes chosen on the test set; LM effect not isolated from smoothing.
+- [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/) (2016). Closed-loop EMA synthesis and linear speaker calibration extend the authors' uncited one-speaker 2015 pilot to four speakers; closed-loop output is scored only by forced choice.
+- [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../silent-speech-command-word-recognition-using-electro-optical-stomatography/) (2016). EOS palate sensing is standard and its 52% on 30 words uses the optical sensors alone; one speaker, one split, unstated speaking mode (use-time action, evaluation behind).
 
 ---
 

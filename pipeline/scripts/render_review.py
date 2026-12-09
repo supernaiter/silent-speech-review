@@ -33,7 +33,8 @@ def tier(s):
     m = s.get('matched')
     if lab is None or m in (None, ''):
         return ''
-    return ' (%s %s)' % (lab, '{:,}'.format(m) if isinstance(m, int) else m)
+    # count only: the tier (slot-filled / pattern match) is stated in the Appendix, not in the reader-facing table
+    return ' (%s)' % ('{:,}'.format(m) if isinstance(m, int) else m)
 
 
 def table(S):

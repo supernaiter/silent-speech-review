@@ -4,25 +4,25 @@ Zhao, Y., Xu, R., Wang, X., Hou, P., Tang, H., Song, M. · AAAI 2020 · 2020 · 
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the training-only supervision (M02): a speech recognizer is distilled into a sentence-level lip reader at three granularities, transcripts kept, which the authors call "the first attempt along this line" (§1). Before 2019-05, audio entered training of 76 sentence-level lip-reading and audio-visual decoders as forced-alignment targets (12, 8 for the visual stream) and never as distilled teacher outputs (0, pattern match, Appendix); the closest prior, Li et al. (2019-04) [[2]](#ref-2), distils into an audio-visual student. For a video-only student the design is ahead at the time, shared with the [concurrent] Afouras et al. [[3]](#ref-3). The gain repeats on CMLR, LRS2 and all three teachers, single values without run counts (§4), but the rationale that the benefit comes from audio is untested: a [later] same-student comparison finds a video teacher about as useful [[4]](#ref-4). The state-of-the-art claim (M12) holds for CMLR only; on LRS2 the paper's Table 5 lists two earlier systems with lower WER.
+The paper [[1]](#ref-1) changes the training-only supervision (M02): a speech recognizer is distilled into a sentence-level lip reader at three granularities, transcripts kept, which the authors call "the first attempt along this line" (§1). Before 2019-05, audio entered training of 76 sentence-level lip-reading and audio-visual decoders as forced-alignment targets (12, 8 for the visual stream) and never as distilled teacher outputs (0, Appendix); the closest prior, Li et al. (2019-04) [[2]](#ref-2), distils into an audio-visual student. For a video-only student the design is ahead at the time, shared with the [concurrent] Afouras et al. [[3]](#ref-3). The gain repeats on CMLR, LRS2 and all three teachers, single values without run counts (§4), but the rationale that the benefit comes from audio is untested: a [later] same-student comparison finds a video teacher about as useful [[4]](#ref-4). The state-of-the-art claim (M12) holds for CMLR only; on LRS2 the paper's Table 5 lists two earlier systems with lower WER.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: recognizer teacher distilled into the lip reader
 
-**Usual approach:** In 76 sentence-level lip-reading and audio-visual decoders first public before 2019-05, supervision is the transcript; 12 also take forced-alignment labels from an audio recognizer as targets, 8 for the visual stream (pattern match, Appendix), e.g. [[5]](#ref-5), [[6]](#ref-6); none of the 76 distils a recognizer's outputs or states (Appendix). LIBS uses soft teacher targets.
+**Usual approach:** In 76 sentence-level lip-reading and audio-visual decoders first public before 2019-05, supervision is the transcript; 12 also take forced-alignment labels from an audio recognizer as targets, 8 for the visual stream (Appendix), e.g. [[5]](#ref-5), [[6]](#ref-6); none of the 76 distils a recognizer's outputs or states (Appendix). LIBS uses soft teacher targets.
 
-**State of the art:** Ren et al. (2021) [[4]](#ref-4) [later] isolate the step on LRS2: one student gives 57.5% WER without distillation, 54.2% with an audio teacher and 53.4% with a video teacher, single values, teacher sizes not stated (Table 1). The audio-teacher gain, 3.3 points (5.7% relative), is close to LIBS's 2.90 on LRS2 (68.19% to 65.29%, 4.3% relative), from a baseline about 11 points weaker (inference).
+**State of the art:** Ren et al. (2021) [[4]](#ref-4) [later] isolate the step on LRS2: one student gives 57.5% WER without distillation, 54.2% with an audio teacher and 53.4% with a video teacher, single values, teacher sizes not stated (Table 1). The audio-teacher gain, 3.3 points (5.7% relative), is close to LIBS's 2.90 on LRS2 (68.19% to 65.29%, 4.3% relative), from a baseline about 11 points weaker<!--calc-->.
 
 Whole-wiki recall finds no study before 2019-05 distilling an audio teacher into a non-acoustic decoder (Appendix). Li et al., "the closest work" for Afouras et al., does not lip read "from the video signal alone" ([[3]](#ref-3), §1.1). [concurrent]: Afouras et al. report 58.5% LRS2 WER for ground-truth CTC against 57.9% for distillation then fine-tuning on a small fraction of ground truth, 6-gram LM [[3]](#ref-3); a throat-microphone student [[7]](#ref-7) is acoustic.
 
-The effect repeats: CER falls from 38.93% to 31.27% on CMLR and from 48.28% to 45.53% on LRS2 (Table 3), 19.7% and 5.7% relative (inference), and every teacher beats WAS on CMLR (31.27% to 34.94% against 38.93%, Table 2). Verdict: ahead for a video-only student.
+The effect repeats: CER falls from 38.93% to 31.27% on CMLR and from 48.28% to 45.53% on LRS2 (Table 3), 19.7% and 5.7% relative<!--calc-->, and every teacher beats WAS on CMLR (31.27% to 34.94% against 38.93%, Table 2). Verdict: ahead for a video-only student.
 
 ### M12 Evaluation: state-of-the-art claim and run counts
 
-**Usual approach:** None of the 4 earlier decoders reporting visual-only LRS2 error rates states seeds or repeated runs (pattern match, Appendix); nor does LIBS (Tables 2–5).
+**Usual approach:** None of the 4 earlier decoders reporting visual-only LRS2 error rates states seeds or repeated runs (Appendix); nor does LIBS (Tables 2–5).
 
-**State of the art:** On LRS2 visual-only WER, USR (2024) [[8]](#ref-8) [later] reaches 16.0% without an LM (223 labelled, 1,759 unlabelled hours); its Table 6 lists Auto-AVSR at 14.6% with an LM and 3,448 labelled hours. On CMLR, Ma et al. (2022) [[9]](#ref-9) [later] report 9.1% CER, mean of ten runs, with an external LM on CMLR plus news2016zh text. LIBS is 49.3 and 22.2 points higher; the gaps mix LM and data (inference).
+**State of the art:** On LRS2 visual-only WER, USR (2024) [[8]](#ref-8) [later] reaches 16.0% without an LM (223 labelled, 1,759 unlabelled hours); its Table 6 lists Auto-AVSR at 14.6% with an LM and 3,448 labelled hours. On CMLR, Ma et al. (2022) [[9]](#ref-9) [later] report 9.1% CER, mean of ten runs, with an external LM on CMLR plus news2016zh text. LIBS is 49.3 and 22.2 points higher; the gaps mix LM and data<!--calc-->.
 
 The abstract claims "the new state-of-the-art performance on the CMLR and LRS2 datasets"; Table 5 supports CMLR (31.27% against 32.48% for the authors' own [concurrent] CSSMCM [[10]](#ref-10)); on LRS2 it lists CTC/Attention [[11]](#ref-11) at 42.1% CER and 63.5% WER and TM-seq2seq at 49.8% WER, against 45.53% and 65.29%. The authors concede TM-seq2seq "achieves the lowest WER on the LRS2 dataset" (§4). CTC/Attention uses an external LM [[11]](#ref-11); TM-seq2seq's 49.8% is its no-LM row [[12]](#ref-12); LIBS does not state its LM use. Verdict: standard, as the field also gave no run counts.
 
@@ -31,7 +31,7 @@ The abstract claims "the new state-of-the-art performance on the CMLR and LRS2 d
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Overt speech video, paired audio; length curriculum | Overt speech video | – | standard |
-| M02 Training-only supervision | Recognizer teacher distilled at sequence, context and frame level; transcripts kept | Transcript only; forced-alignment targets; distillation 0 of 76 (pattern match 12) | [[4]](#ref-4) (2021): LRS2 57.5% WER, audio teacher 54.2%, video teacher 53.4% | ahead |
+| M02 Training-only supervision | Recognizer teacher distilled at sequence, context and frame level; transcripts kept | Transcript only; forced-alignment targets; distillation 0 of 76 (12) | [[4]](#ref-4) (2021): LRS2 57.5% WER, audio teacher 54.2%, video teacher 53.4% | ahead |
 | M03 Training and adaptation | Teacher ASR on benchmark plus extra audio; grid-searched KD weights | – | – | standard |
 | M04 Use-time action | Overt speech; muted video at test | Overt speech video | – | standard |
 | M05 Sensors | Grayscale mouth crops | Mouth-region video | – | standard |
@@ -41,7 +41,7 @@ The abstract claims "the new state-of-the-art performance on the CMLR and LRS2 d
 | M09 Confirmation | Offline study | Offline | – | not applicable |
 | M10 Correction | Offline study | Offline | – | not applicable |
 | M11 Reference construction | Provided CMLR (random 7:1:2) and LRS2 (by date) splits | Corpus splits | – | standard |
-| M12 Evaluation | One value per row; no seeds; mixed-LM comparison table | No run count (of 4 prior LRS2 decoders) (pattern match 4) | [[8]](#ref-8) (2024): LRS2 VSR 16.0% WER without LM | standard |
+| M12 Evaluation | One value per row; no seeds; mixed-LM comparison table | No run count (of 4 prior LRS2 decoders) (4) | [[8]](#ref-8) (2024): LRS2 VSR 16.0% WER without LM | standard |
 | M13 Device and cost | No device or latency figures | Not reported | – | standard |
 
 ## Where the claims outrun the evidence
@@ -49,8 +49,8 @@ The abstract claims "the new state-of-the-art performance on the CMLR and LRS2 d
 - The motivating 10.4% against 39.5% CER, "Given the same amount of training data and model architecture" (§1), comes from Chung et al. [[13]](#ref-13) on LRS, not LRS2, whose audio model also trains on 342,644 extra audio-only utterances (Tables 4–5).
 - That audio gives "complementary and discriminant clues" (Abstract) lacks a same-modality teacher control; Ren et al. [[4]](#ref-4) and self-distillation [[14]](#ref-14), both [later], show video teachers help.
 - Teacher 2 beats Teacher 1 on ASR CER (9.23% against 9.83%) yet gives a worse student (34.94% against 31.27%, Table 2); the authors' cause, mismatched dimensions (§4), is the same change as a wider teacher.
-- Frame-level distillation adds 0.44 CER points over sequence plus context on LRS2 (45.97% to 45.53%, Table 3), one value (inference).
-- CMLR is split at random 7:1:2 over eleven hosts [[10]](#ref-10), so its test speakers are seen in training (inference); §4 does not say so.
+- Frame-level distillation adds 0.44 CER points over sequence plus context on LRS2 (45.97% to 45.53%, Table 3), one value<!--calc-->.
+- CMLR is split at random 7:1:2 over eleven hosts [[10]](#ref-10), so its test speakers are seen in training<!--calc-->; §4 does not say so.
 
 ## What the field needs next
 

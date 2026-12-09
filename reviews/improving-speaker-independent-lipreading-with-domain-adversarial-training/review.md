@@ -4,25 +4,25 @@ Wand, M., Schmidhuber, J. · Interspeech 2017 · 2017 · [doi:10.21437/Interspee
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes speaker adaptation (M03): a GRID word lipreader is retrained against a gradient-reversed speaker classifier fed with untranscribed target-speaker video, carrying the method of Ganin and Lempitsky [[2]](#ref-2) to visual speech. M03 is ahead for non-acoustic decoders: none of the 161 prior lip-reading decoders names adversarial speaker removal and the full-text check finds no prior study with the design (Appendix), while acoustic recognition had adversarial domain removal before it [[3]](#ref-3), [[4]](#ref-4); the gain repeats over 10 held-out evaluation speakers with paired tests (Table 4). The protocol (M12) is standard, taken from the authors' 2016 lipreader [[5]](#ref-5). The headline overreaches: "around 40%" with 15 to 20 seconds is a development figure (40.0%, Table 3); on evaluation speakers it is 28.9%, 18.7% to 24.1% word accuracy (+5.4 points, inference; Table 4), and with four or eight source speakers those gains are not significant, as the authors concede (Sec. 5.4). Both arms z-normalise each speaker over its own training set (Sec. 3), so the paper shows the adversary adds to normalisation, not that it beats MLLR-style adaptation or fine-tuning on the same data.
+The paper [[1]](#ref-1) changes speaker adaptation (M03): a GRID word lipreader is retrained against a gradient-reversed speaker classifier fed with untranscribed target-speaker video, carrying the method of Ganin and Lempitsky [[2]](#ref-2) to visual speech. M03 is ahead for non-acoustic decoders: none of the 161 prior lip-reading decoders names adversarial speaker removal and the full-text check finds no prior study with the design (Appendix), while acoustic recognition had adversarial domain removal before it [[3]](#ref-3), [[4]](#ref-4); the gain repeats over 10 held-out evaluation speakers with paired tests (Table 4). The protocol (M12) is standard, taken from the authors' 2016 lipreader [[5]](#ref-5). The headline overreaches: "around 40%" with 15 to 20 seconds is a development figure (40.0%, Table 3); on evaluation speakers it is 28.9%, 18.7% to 24.1% word accuracy (+5.4 points, Table 4)<!--calc-->, and with four or eight source speakers those gains are not significant, as the authors concede (Sec. 5.4). Both arms z-normalise each speaker over its own training set (Sec. 3), so the paper shows the adversary adds to normalisation, not that it beats MLLR-style adaptation or fine-tuning on the same data.
 
 ## Against the field, component by component
 
 ### M03 Training and adaptation: adversarial speaker removal from untranscribed target video
 
-**Usual approach:** Of 161 prior lip-reading decoders, 35 name feature or speaker mean normalisation and 9 MLLR or MAP (pattern match, Appendix), as in MAP then MLLR adaptation of audio-visual HMMs to one subject [[6]](#ref-6) and per-speaker MLLR [[7]](#ref-7); the authors cite normalisation as the prior remedy (Sec. 2) [[8]](#ref-8), [[9]](#ref-9) and articulatory speaker adaptive training [[10]](#ref-10). Normalisation uses unlabelled target frames too (Sec. 3); 0 priors name an adversary. The paper retrains the whole network with a speaker branch at the second feedforward layer (Sec. 4).
+**Usual approach:** Of 161 prior lip-reading decoders, 35 name feature or speaker mean normalisation and 9 MLLR or MAP (Appendix), as in MAP then MLLR adaptation of audio-visual HMMs to one subject [[6]](#ref-6) and per-speaker MLLR [[7]](#ref-7); the authors cite normalisation as the prior remedy (Sec. 2) [[8]](#ref-8), [[9]](#ref-9) and articulatory speaker adaptive training [[10]](#ref-10). Normalisation uses unlabelled target frames too (Sec. 3); 0 priors name an adversary. The paper retrains the whole network with a speaker branch at the second feedforward layer (Sec. 4).
 
-**State of the art:** [Later] LSHUC (2023) reaches 6.99% WER on GRID unseen speakers with unsupervised adaptation and 3.59% with about 5 minutes of labelled data, from 9.59% [[11]](#ref-11); [later] SIFLip (2025) reports 6.23 with a gradient-reversal branch plus visual-text alignment and no target data (Table 1 labels the column CER, the text WER) [[12]](#ref-12). The paper's best is 49.3% word accuracy on isolated words with 8 source speakers (Table 4); speakers, unit and target data differ, so no gap follows (inference).
+**State of the art:** [Later] LSHUC (2023) reaches 6.99% WER on GRID unseen speakers with unsupervised adaptation and 3.59% with about 5 minutes of labelled data, from 9.59% [[11]](#ref-11); [later] SIFLip (2025) reports 6.23 with a gradient-reversal branch plus visual-text alignment and no target data (Table 1 labels the column CER, the text WER) [[12]](#ref-12). The paper's best is 49.3% word accuracy on isolated words with 8 source speakers (Table 4); speakers, unit and target data differ, so no gap follows<!--calc-->.
 
 Across signals, 16 unique studies match the identity-adversary pattern besides the target (Appendix): the 3 prior use no adversary; 12 are [later], 8 naming gradient reversal, among them the authors' EMG version [[13]](#ref-13) and lip-to-speech [[14]](#ref-14). Deciding priors: the group's unsupervised MLLR for EMG sessions, 13.5% relative WER gain from untranscribed data [[15]](#ref-15), and an acoustic recognizer trained against a 17-class labelled noise adversary [[3]](#ref-3), not cited; an unlabelled-target acoustic version is [concurrent] [[16]](#ref-16). The boundary is the published rule for non-acoustic decoders; new within it is an identity adversary fed with target-speaker video. Verdict ahead (Appendix); the mechanism is not shown, as no speaker accuracy of the shared layer is reported (Secs. 4-6).
 
 ### M12 Evaluation: development and evaluation speakers, paired tests
 
-**Usual approach:** Of 161 prior decoders, 69 name speaker-independent and 54 speaker-dependent evaluation; 5 name a paired test and 1 development speakers, the authors' 2016 lipreader [[5]](#ref-5) (pattern match, Appendix). The paper keeps it: s1 to s9 tune, s10 to s19 are held back, one-tailed paired t-tests (Sec. 3, Sec. 5.4).
+**Usual approach:** Of 161 prior decoders, 69 name speaker-independent and 54 speaker-dependent evaluation; 5 name a paired test and 1 development speakers, the authors' 2016 lipreader [[5]](#ref-5) (Appendix). The paper keeps it: s1 to s9 tune, s10 to s19 are held back, one-tailed paired t-tests (Sec. 3, Sec. 5.4).
 
 **State of the art:** [Later] LSHUC (2023) holds out four GRID speakers (LipNet split) and reports per-speaker WER but no test [[11]](#ref-11); the paper has ten evaluation speakers and paired tests but no per-speaker values or spread (Table 4). Neither dominates.
 
-Whether words of one sentence cross the random partitions is not stated (Sec. 3). Six one-tailed tests run uncorrected; at 0.05/6 the four- and eight-speaker results with all target data (p = 0.0261, 0.0266) fail, and the ten configurations share source speakers with no seeds stated, mixing training and speaker variance (inference). Verdict standard.
+Whether words of one sentence cross the random partitions is not stated (Sec. 3). Six one-tailed tests run uncorrected; at 0.05/6 the four- and eight-speaker results with all target data (p = 0.0261, 0.0266) fail, and the ten configurations share source speakers with no seeds stated, mixing training and speaker variance<!--calc-->. Verdict standard.
 
 ## The 13 components
 
@@ -30,7 +30,7 @@ Whether words of one sentence cross the random partitions is not stated (Sec. 3)
 |---|---|---|---|---|
 | M01 Training-time action | GRID read sentences | Read corpus speech | – | standard |
 | M02 Training-only supervision | Word labels; speaker labels for the adversary | Text labels | – | standard |
-| M03 Training and adaptation | Gradient-reversed speaker classifier on untranscribed target video | Mean normalisation named, of 161 (pattern match 35) | [[11]](#ref-11) (2023): GRID unseen 6.99% WER, untranscribed adaptation | ahead |
+| M03 Training and adaptation | Gradient-reversed speaker classifier on untranscribed target video | Mean normalisation named, of 161 (35) | [[11]](#ref-11) (2023): GRID unseen 6.99% WER, untranscribed adaptation | ahead |
 | M04 Use-time action | Offline word clips | Offline clips | – | standard |
 | M05 Sensors | 40x40 grayscale mouth crops | Mouth RoI | – | standard |
 | M06 Processing and decoding | FC with dropout + LSTM, last-frame softmax | Published backbones | – | standard |
@@ -39,14 +39,14 @@ Whether words of one sentence cross the random partitions is not stated (Sec. 3)
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | GRID word annotations | Corpus annotations | – | standard |
-| M12 Evaluation | Development/evaluation speakers, paired t-tests | Speaker-independent test named, of 161 (pattern match 69) | [[11]](#ref-11) (2023): LipNet split, 4 test speakers, per-speaker WER | standard |
+| M12 Evaluation | Development/evaluation speakers, paired t-tests | Speaker-independent test named, of 161 (69) | [[11]](#ref-11) (2023): LipNet split, 4 test speakers, per-speaker WER | standard |
 | M13 Device and cost | Offline; per-speaker joint retraining | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - "around 40%, which is highly significant" (Sec. 7) joins development gains (42.0%, 40.0%, Table 3) to evaluation tests, where the gains are 35.8% and 28.9% (Table 4).
 - "smaller but still substantial" (Abstract) for multi-speaker training holds only with all 5,490 target sequences; with 50 sequences the evaluation gains are 5.3% (p = 0.1367) and 1.1% (p = 0.3555) relative (Table 4).
-- The 15 to 20 seconds exclude the target's normalisation statistics, computed over its training set (Sec. 3) (inference).
+- The 15 to 20 seconds exclude the target's normalisation statistics, computed over its training set (Sec. 3)<!--calc-->.
 - Improving "continuously" in use (Sec. 5.4) means retraining the joint network per speaker; no cost is given.
 
 ## What the field needs next

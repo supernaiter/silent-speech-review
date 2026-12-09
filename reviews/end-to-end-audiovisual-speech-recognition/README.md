@@ -35,43 +35,43 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes processing (M06): an 18-layer 1D ResNet on the raw waveform replaces spectral audio features, joined to a raw-pixel visual ResNet by concatenation and a two-layer BGRU, trained jointly. The raw-waveform input departs from the usual approach: both LRW audio-visual studies dated before it use spectral features, and 17 later ones carry over the raw waveform (pattern match, Appendix). The verdict is still standard, because the paper shows the departure without repeated runs or a second dataset and it ties a 2-layer MFCC BGRU in clean audio (97.7% each, Table 1); its noise margin is measured against a baseline with no convolutional front end and a longer schedule (§5), so representation, depth and training length change together. The best LRW audio-visual result in the ledger, 98.76% [[2]](#ref-2), uses log-Mel input. The audio-visual gain under noise holds in direction, but no repeated runs are reported, the same babble noise type and SNR range in training and test (§4.3, §5) and no fusion alternative; "significantly outperforms" (Abstract) has no test behind it. Evaluation (M12) is standard for AVSR.
+The paper [[1]](#ref-1) changes processing (M06): an 18-layer 1D ResNet on the raw waveform replaces spectral audio features, joined to a raw-pixel visual ResNet by concatenation and a two-layer BGRU, trained jointly. The raw-waveform input departs from the usual approach: both LRW audio-visual studies dated before it use spectral features, and 17 later ones carry over the raw waveform (Appendix). The verdict is still standard, because the paper shows the departure without repeated runs or a second dataset and it ties a 2-layer MFCC BGRU in clean audio (97.7% each, Table 1); its noise margin is measured against a baseline with no convolutional front end and a longer schedule (§5), so representation, depth and training length change together. The best LRW audio-visual result in the surveyed literature, 98.76% [[2]](#ref-2), uses log-Mel input. The audio-visual gain under noise holds in direction, but no repeated runs are reported, the same babble noise type and SNR range in training and test (§4.3, §5) and no fusion alternative; "significantly outperforms" (Abstract) has no test behind it. Evaluation (M12) is standard for AVSR.
 
 ## Against the field, component by component
 
 ### M06 Processing: raw-waveform audio front end and BGRU fusion
 
-**Usual approach:** Of 44 LRW audio-visual studies (pattern match, Appendix), 29 name spectral audio features and 18 a raw waveform, counting related-work mentions (upper bound); the two dated before February 2018 both use spectral features, and the other 17 raw-waveform matches are later, among them the same group's Conformer [[3]](#ref-3) (Appendix). Across 349 AVSR studies the split is 182 against 45 (pattern match, Appendix). The paper learns the audio front end from the waveform (§3.2) and fuses by concatenation plus a BGRU (§3.3), a design named by 4 of the 44, this paper and three [later] ones (Appendix).
+**Usual approach:** Of 44 LRW audio-visual studies (Appendix), 29 name spectral audio features and 18 a raw waveform, counting related-work mentions (upper bound); the two dated before February 2018 both use spectral features, and the other 17 raw-waveform matches are later, among them the same group's Conformer [[3]](#ref-3) (Appendix). Across 349 AVSR studies the split is 182 against 45 (Appendix). The paper learns the audio front end from the waveform (§3.2) and fuses by concatenation plus a BGRU (§3.3), a design named by 4 of the 44, this paper and three [later] ones (Appendix).
 
-**State of the art:** Ryumin et al. ([later], 2023) reach 98.76% LRW test accuracy, the best in the ledger, with log-Mel audio (Table 9) [[2]](#ref-2), against 98.0% here: 1.24% against 2.0% errors, 38% fewer (inference). Sentence-level AVSR reaches 0.76% LRS3 WER from Whisper's log-Mel input with 1,759 h of training data ([later], 2024) [[4]](#ref-4).
+**State of the art:** Ryumin et al. ([later], 2023) reach 98.76% LRW test accuracy, the best in the surveyed literature, with log-Mel audio (Table 9) [[2]](#ref-2), against 98.0% here: 1.24% against 2.0% errors, 38% fewer<!--calc-->. Sentence-level AVSR reaches 0.76% LRS3 WER from Whisper's log-Mel input with 1,759 h of training data ([later], 2024) [[4]](#ref-4).
 
-In the paper the MFCC system is a 2-layer BGRU trained longer (§5), the raw stream adds an 18-layer ResNet (§3.2), and the authors concede the end-to-end system takes "significantly higher" training effort (§5). The two separate only at 5 dB and below (0.9, 3.5 and 7.5 points at 5, 0 and -5 dB, §5). The [later] same-group Conformer study is the closer control: log-Mel input gives the same audio-only LRS2 WER as raw audio, 4.3%, and raw audio leads by at most 7.5 points at -5 dB babble [[3]](#ref-3), a second dataset but again babble only. The cross-paper numbers suggest the same: the 2023 system's log-Mel audio-only ResNet scores 96.07%, below the 97.7% raw stream here, while its visual model scores 87.16% against 82.0% (inference) [[2]](#ref-2). Fusion has no baseline: the [later] study by Stafylakis et al. finds late integration better than its best intermediate variant (1.90% against 2.20% MCR, audio-only 6.90%, Table 8), under DEMAND noise at -10 to 20 dB with word boundaries given [[5]](#ref-5). Verdict: standard. A departure without repetition across seeds, subjects or datasets, tying the baseline in clean audio, is standard, not ahead.
+In the paper the MFCC system is a 2-layer BGRU trained longer (§5), the raw stream adds an 18-layer ResNet (§3.2), and the authors concede the end-to-end system takes "significantly higher" training effort (§5). The two separate only at 5 dB and below (0.9, 3.5 and 7.5 points at 5, 0 and -5 dB, §5). The [later] same-group Conformer study is the closer control: log-Mel input gives the same audio-only LRS2 WER as raw audio, 4.3%, and raw audio leads by at most 7.5 points at -5 dB babble [[3]](#ref-3), a second dataset but again babble only. The cross-paper numbers suggest the same: the 2023 system's log-Mel audio-only ResNet scores 96.07%, below the 97.7% raw stream here, while its visual model scores 87.16% against 82.0%<!--calc--> [[2]](#ref-2). Fusion has no baseline: the [later] study by Stafylakis et al. finds late integration better than its best intermediate variant (1.90% against 2.20% MCR, audio-only 6.90%, Table 8), under DEMAND noise at -10 to 20 dB with word boundaries given [[5]](#ref-5). Verdict: standard. A departure without repetition across seeds, subjects or datasets, tying the baseline in clean audio, is standard, not ahead.
 
 ### M12 Evaluation: babble-noise sweep and run variability
 
-**Usual approach:** Of 349 AVSR studies (pattern match, Appendix), 183 test additive noise at stated SNRs, 128 name babble and 33 report run-to-run variability. The paper follows the majority: NOISEX babble at -5 to 20 dB (§5), no repeated runs or variance reported.
+**Usual approach:** Of 349 AVSR studies (Appendix), 183 test additive noise at stated SNRs, 128 name babble and 33 report run-to-run variability. The paper follows the majority: NOISEX babble at -5 to 20 dB (§5), no repeated runs or variance reported.
 
 **State of the art:** Stafylakis et al. ([later], 2018) train on 4 of 6 DEMAND noise categories, test on all 6 and score every network on fixed noisy files [[5]](#ref-5); Makino et al. ([later], 2019) give 95% confidence intervals [[6]](#ref-6).
 
-Training adds babble at -5 to 20 dB or keeps clean audio (§4.3), and the test uses babble over the same range (§5), so the sweep measures robustness to noise seen in training. The 14.1-point audio-visual gain at -5 dB (§5) is too large to be run-to-run variation (inference); the clean gain of 0.3 points (13% fewer errors, inference) has no test or repeated run behind it. Verdict: standard.
+Training adds babble at -5 to 20 dB or keeps clean audio (§4.3), and the test uses babble over the same range (§5), so the sweep measures robustness to noise seen in training. The 14.1-point audio-visual gain at -5 dB (§5) is too large to be run-to-run variation<!--calc-->; the clean gain of 0.3 points (13% fewer errors)<!--calc--> has no test or repeated run behind it. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRW overt broadcast speech | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | 500 word-class labels | Paired labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Stream pretraining, babble augmentation | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt speech, audio and video | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | 96x96 mouth crop; raw waveform | Camera video and microphone (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Raw-waveform ResNet; BGRU fusion | Spectral audio features (pattern match 29) | [[2]](#ref-2) (2023): LRW AV 98.76% (ledger best) | standard |
-| M07 Lexicon and LM | None (500-way softmax) | None in word classification (slot-filled 119) | – | standard |
-| M08 Output | One of 500 word labels | Word or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRW partition | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Babble -5 to 20 dB; no repeated runs | Noise at stated SNRs (pattern match 183) | [[5]](#ref-5) (2018): 4 of 6 noise types trained | standard |
-| M13 Device and cost | Not reported | Hardware and cost (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | LRW overt broadcast speech | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | 500 word-class labels | Paired labels (31) | – | standard |
+| M03 Training and adaptation | Stream pretraining, babble augmentation | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt speech, audio and video | Silent or overt (5,595) | – | standard |
+| M05 Sensors | 96x96 mouth crop; raw waveform | Camera video and microphone (7,329) | – | standard |
+| M06 Processing and decoding | Raw-waveform ResNet; BGRU fusion | Spectral audio features (29) | [[2]](#ref-2) (2023): LRW AV 98.76% (ledger best) | standard |
+| M07 Lexicon and LM | None (500-way softmax) | None in word classification (119) | – | standard |
+| M08 Output | One of 500 word labels | Word or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | LRW partition | Corpus references (234) | – | standard |
+| M12 Evaluation | Babble -5 to 20 dB; no repeated runs | Noise at stated SNRs (183) | [[5]](#ref-5) (2018): 4 of 6 noise types trained | standard |
+| M13 Device and cost | Not reported | Hardware and cost (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -132,10 +132,10 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
+- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
 - [Deep Audio-Visual Speech Recognition](../deep-audio-visual-speech-recognition/) (2018). LRS2-BBC outlasts the models: the CTC vs seq2seq comparison is confounded, the 22-point gain is not attributable to the new architecture, and test speaker overlap is unreported.
 - [Deep Lip Reading: a comparison of models and an online application](../deep-lip-reading-a-comparison-of-models-and-an-online-application/) (2018). Standard: first CTC and Transformer lip readers side by side on LRS2, but objective and architecture are confounded and runs single; online decoding lacks partial-hypothesis accuracy and ms delay.
-- [Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed](../harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed/) (2018). Multi-view input (M05) is new for video-to-speech but standard on its evidence: 2 speakers, gains overstated (11.4% in Table 1, 26% in text); PESQ only, no listener test (M12).
+- [Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed](../harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed/) (2018). Multi-view input is new for video-to-speech but standard on its evidence: 2 speakers, gains overstated (11.4% in Table 1, 26% in text); PESQ only, no listener test.
 - [Large-Scale Visual Speech Recognition](../large-scale-visual-speech-recognition/) (2018). Its YouTube mining scaled on in later work, but Table 1 holds data fixed; the phoneme+WFST decoder had 2016-17 priors; zero-shot LRS3 changes everything at once: standard.
 - [LCANet: End-to-End Lipreading with Cascaded Attention-CTC](../lcanet-end-to-end-lipreading-with-cascaded-attention-ctc/) (2018). New attention-before-CTC decoder for lip reading, but one corpus, a lone run and no in-house CTC-only or attention-only baseline make it standard; against LRSW it is a tie.
 

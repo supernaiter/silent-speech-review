@@ -4,25 +4,25 @@ Pramit Saha, Sidney Fels. AAAI-19 student abstract, 2019 (first public January 2
 
 ## Verdict
 
-The paper changes the decoder (M06): parallel CNN and LSTM branches on a channel cross-covariance input, then an autoencoder and a fully connected classifier, trained stage by stage [[1]](#ref-1). None of the 14 prior decoders in the study population runs a deep network (Appendix), though neural-network models of KARA ONE phonological categories preceded it [[2]](#ref-2); the covariance input is the baseline's own descriptor [[3]](#ref-3) and no stage is ablated, so the design is standard. Evaluation (M12) is behind the best comparable work [[3]](#ref-3): one 80/20 split whose 20% is called a validation set, with no spread or chance reference, against baseline values copied from Nguyen et al.'s 10-fold cross-validation. The long-word gain from 66.2% to 80.0% (inference) is a comparison across partitions, not evidence that the hierarchy helps. Later work on the same dataset under per-subject 10-fold cross-validation reports mean kappa 0.78 on long words [[4]](#ref-4), against about 0.60 implied here (inference).
+The paper changes the decoder (M06): parallel CNN and LSTM branches on a channel cross-covariance input, then an autoencoder and a fully connected classifier, trained stage by stage [[1]](#ref-1). None of the 14 prior decoders in the study population runs a deep network (Appendix), though neural-network models of KARA ONE phonological categories preceded it [[2]](#ref-2); the covariance input is the baseline's own descriptor [[3]](#ref-3) and no stage is ablated, so the design is standard. Evaluation (M12) is behind the best comparable work [[3]](#ref-3): one 80/20 split whose 20% is called a validation set, with no spread or chance reference, against baseline values copied from Nguyen et al.'s 10-fold cross-validation. The long-word gain from 66.2% to 80.0%<!--calc--> is a comparison across partitions, not evidence that the hierarchy helps. Later work on the same dataset under per-subject 10-fold cross-validation reports mean kappa 0.78 on long words [[4]](#ref-4), against about 0.60 implied here<!--calc-->.
 
 ## Against the field, component by component
 
 ### M06 Processing: deep hierarchical decoder on channel covariance
 
-**Usual approach:** Hand-crafted features with a shallow classifier: in the 14-study population, 11 carry a shallow-classifier term and 0 use a deep network in their own pipeline (pattern match, Appendix). The baseline is of this kind: tangent-space covariance descriptors with a relevance vector machine [[3]](#ref-3).
+**Usual approach:** Hand-crafted features with a shallow classifier: in the 14-study population, 11 carry a shallow-classifier term and 0 use a deep network in their own pipeline (Appendix). The baseline is of this kind: tangent-space covariance descriptors with a relevance vector machine [[3]](#ref-3).
 
-**State of the art:** Panachakel and Ganesan (2021) [later], same dataset, two classes (chance 50%), per-subject 10-fold cross-validation, an ImageNet-pretrained ResNet50 on connectivity features with sliding-window augmentation: mean kappa 0.78 ± 0.01 on long words [[4]](#ref-4). The paper's six long-word accuracies average 80.0%, kappa about 0.60, a gap of about 0.18 on unequal protocols (inference).
+**State of the art:** Panachakel and Ganesan (2021) [later], same dataset, two classes (chance 50%), per-subject 10-fold cross-validation, an ImageNet-pretrained ResNet50 on connectivity features with sliding-window augmentation: mean kappa 0.78 ± 0.01 on long words [[4]](#ref-4). The paper's six long-word accuracies average 80.0%, kappa about 0.60, a gap of about 0.18 on unequal protocols<!--calc-->.
 
 Channel covariance as descriptor appears in 1 of 14 priors, the paper's own baseline (Appendix). No lag or window is given for the cross-covariance (p. 1), and the [concurrent] ICASSP 2019 paper calls this input "per-channel 1-D covariance" [[5]](#ref-5), against the 64×64 matrix of Fig. 1. The claim that CNN, RNN and autoencoder each "fail" alone (p. 1) carries no numbers; the lineage's ablations are in the [concurrent] ICASSP and Interspeech papers on KARA ONE, with 2-D covariance input and pooled shuffled splits [[5]](#ref-5), [[6]](#ref-6), so none isolates a stage under this paper's input and data. The "first ... using deep learning" claim (p. 1) survives only for one manifold over both words and vowels: neural-network models of KARA ONE phonological categories [[2]](#ref-2) were cited with Zhao and Rudzicz [[7]](#ref-7) by the ICASSP paper, and Nguyen et al. decoded all three tasks with one covariance method [[3]](#ref-3). Verdict: standard; absent from the 14 priors, shown on one split per subject, no stage isolated.
 
 ### M12 Evaluation: partition, spread and chance
 
-**Usual approach:** Repeated partitions with a chance reference: 10 of 14 priors carry a cross-validation or leave-one-out term and 13 of 14 a chance term (pattern match, upper bounds, Appendix). On this dataset Nguyen et al. ran 10-fold random-partition cross-validation and report per-subject mean ± std with kappa against chance [[3]](#ref-3). The paper uses one 80/20 split, names the 20% a validation set, and reports test accuracy (p. 2).
+**Usual approach:** Repeated partitions with a chance reference: 10 of 14 priors carry a cross-validation or leave-one-out term and 13 of 14 a chance term (upper bounds, Appendix). On this dataset Nguyen et al. ran 10-fold random-partition cross-validation and report per-subject mean ± std with kappa against chance [[3]](#ref-3). The paper uses one 80/20 split, names the 20% a validation set, and reports test accuracy (p. 2).
 
 **State of the art:** Panachakel and Ganesan (2021) [later] keep a 15% validation split inside each training fold of per-subject 10-fold cross-validation and report mean ± std and kappa against chance [[4]](#ref-4); they note that this paper gives no standard deviations.
 
-All six Nguyen values in Table 1 equal the 10-fold means of Nguyen et al.'s Table 1(c), and their mean, 66.2%, is the Table 2 value [[3]](#ref-3). Fig. 2 plots Nguyen's Table 3 comparator set (Log+LDA, DaSalla et al., Min et al.) on the same subjects, so those bars also come from Nguyen's cross-validation (inference). The 80/20 ratio equals one Nguyen long-word fold: one draw against ten, with the held-out part named validation. Per subject the gain runs from 1.7 points (S6) to 26.4 points (S3) (inference), with no spread on the proposed side. The rule is met on the chance reference by three read priors, Deng et al. [[8]](#ref-8), Yoshimura et al. [[9]](#ref-9) and Nguyen et al.; repeated partitions add Min et al. [[10]](#ref-10). Yardstick: best comparable work. Verdict: behind.
+All six Nguyen values in Table 1 equal the 10-fold means of Nguyen et al.'s Table 1(c), and their mean, 66.2%, is the Table 2 value [[3]](#ref-3). Fig. 2 plots Nguyen's Table 3 comparator set (Log+LDA, DaSalla et al., Min et al.) on the same subjects, so those bars also come from Nguyen's cross-validation<!--calc-->. The 80/20 ratio equals one Nguyen long-word fold: one draw against ten, with the held-out part named validation. Per subject the gain runs from 1.7 points (S6) to 26.4 points (S3)<!--calc-->, with no spread on the proposed side. The rule is met on the chance reference by three read priors, Deng et al. [[8]](#ref-8), Yoshimura et al. [[9]](#ref-9) and Nguyen et al.; repeated partitions add Min et al. [[10]](#ref-10). Yardstick: best comparable work. Verdict: behind.
 
 ## The 13 components
 
@@ -33,18 +33,18 @@ All six Nguyen values in Table 1 equal the 10-fold means of Nguyen et al.'s Tabl
 | M03 Training and adaptation | Not stated | Per-subject supervised training | – | not reported |
 | M04 Use-time action | Cued imagined-speech trials, offline | Cued imagined speech | – | standard |
 | M05 Sensors | Scalp EEG; 64×64 covariance (Fig. 1) | Scalp EEG | – | standard |
-| M06 Processing and decoding | Covariance → parallel CNN and LSTM → autoencoder → softmax, stage-wise | Shallow classifier; of 14 prior (pattern match 11) | Same dataset, 2 classes, per-subject 10-fold CV, pretrained ResNet50: long words kappa 0.78 [[4]](#ref-4) [later] | standard |
+| M06 Processing and decoding | Covariance → parallel CNN and LSTM → autoencoder → softmax, stage-wise | Shallow classifier; of 14 prior (11) | Same dataset, 2 classes, per-subject 10-fold CV, pretrained ResNet50: long words kappa 0.78 [[4]](#ref-4) [later] | standard |
 | M07 Lexicon and LM | None (closed set) | No lexicon | – | standard |
 | M08 Output | Class labels | Class label | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Prompt identity of the dataset | Prompt identity as reference | – | standard |
-| M12 Evaluation | One 80/20 split, 20% named validation; no spread or chance | Cross-validation term; of 14 prior (pattern match 10) | Per-subject 10-fold CV, inner validation split, kappa vs chance [[4]](#ref-4) [later] | behind |
+| M12 Evaluation | One 80/20 split, 20% named validation; no spread or chance | Cross-validation term; of 14 prior (10) | Per-subject 10-fold CV, inner validation split, kappa vs chance [[4]](#ref-4) [later] | behind |
 | M13 Device and cost | Offline analysis | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- "Around 23.45% improvement" (p. 1) names no comparator or averaging; Table 1 gives 13.8 points, 20.9% relative (inference).
+- "Around 23.45% improvement" (p. 1) names no comparator or averaging; Table 1 gives 13.8 points, 20.9% relative<!--calc-->.
 - "Significant improvement" and "reliable and consistent" (p. 2) rest on one split per subject with no test or spread, and two of three tasks only as bars (Fig. 2).
 - Table 1 is called test accuracy, but only training and validation sets are defined (p. 2).
 

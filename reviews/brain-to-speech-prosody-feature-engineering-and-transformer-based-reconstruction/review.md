@@ -10,23 +10,23 @@ The chapter [[1]](#ref-1) changes two components: wavelet and phase-amplitude-co
 
 ### M06 Processing: wavelet, PAC and "prosodic" neural features
 
-**Usual approach:** Among 180 unique intracranial speech-synthesis studies (pattern match, Appendix), the high-gamma envelope is the common input (62); wavelet decomposition appears in 19, theta or beta power in 13, PAC in 4. The chapter adds wavelet bands, theta-gamma PAC and five "prosodic" features (§3.1).
+**Usual approach:** Among 180 unique intracranial speech-synthesis studies (Appendix), the high-gamma envelope is the common input (62); wavelet decomposition appears in 19, theta or beta power in 13, PAC in 4. The chapter adds wavelet bands, theta-gamma PAC and five "prosodic" features (§3.1).
 
 **State of the art:** Intracortical voice synthesis reached a median 43.75% listener WER in 2025 [[4]](#ref-4); ECoG reached 31% WER with a 25-word pool in 2019 [[5]](#ref-5); on this sEEG word dataset, listeners gave 2024 systems naturalness of 18–29 [[3]](#ref-3). The chapter has no listener measure to place on it.
 
-MiSTR lists the same wavelet, PAC, Transformer and IHPR parts [[2]](#ref-2). No experiment removes the wavelet bands, PAC, prosodic features or autoencoder; each Table 1 row is a different full system, so the correlation gain over the encoder-decoder baseline (0.91 against 0.87) belongs to no feature (inference). The dataset authors note that correlation here mostly reflects speech versus silence [[6]](#ref-6). Verdict: standard.
+MiSTR lists the same wavelet, PAC, Transformer and IHPR parts [[2]](#ref-2). No experiment removes the wavelet bands, PAC, prosodic features or autoencoder; each Table 1 row is a different full system, so the correlation gain over the encoder-decoder baseline (0.91 against 0.87) belongs to no feature<!--calc-->. The dataset authors note that correlation here mostly reflects speech versus silence [[6]](#ref-6). Verdict: standard.
 
 ### M08 Output: IHPR phase reconstruction
 
-**Usual approach:** In the same 180 studies (pattern match, Appendix), neural vocoders are named in 51, unit selection in 30, parametric vocoders in 15 and Griffin-Lim in 11. IHPR refines STFT phase iteratively under harmonic constraints (§3.2.3), a Griffin-Lim-family method (inference), and the abstract measures it against Griffin-Lim, not against neural vocoders.
+**Usual approach:** In the same 180 studies (Appendix), neural vocoders are named in 51, unit selection in 30, parametric vocoders in 15 and Griffin-Lim in 11. IHPR refines STFT phase iteratively under harmonic constraints (§3.2.3), a Griffin-Lim-family method<!--calc-->, and the abstract measures it against Griffin-Lim, not against neural vocoders.
 
 **State of the art:** On the same dataset, FC-DNN with WaveGlow reached a mean MCD of 4.55 dB in 2024 under a per-speaker 80/20 split [[3]](#ref-3); Table 1 (tenfold CV) is not on that protocol, so its 3.92 does not clear 4.55. Table 1 omits that row but carries two others.
 
-§3.2.2 sends the Mel spectrogram to "a neural vocoder", §3.2.3 to IHPR phase refinement: the waveform path is inconsistent. HNR rises from 11.1 to 12.7 dB over the best baseline, +1.6 dB or 14% (inference), but between full systems, and MiSTR reports the same values [[2]](#ref-2). Verdict: standard.
+§3.2.2 sends the Mel spectrogram to "a neural vocoder", §3.2.3 to IHPR phase refinement: the waveform path is inconsistent. HNR rises from 11.1 to 12.7 dB over the best baseline, +1.6 dB or 14%<!--calc-->, but between full systems, and MiSTR reports the same values [[2]](#ref-2). Verdict: standard.
 
 ### M12 Evaluation: no listeners, carried-over numbers
 
-**Usual approach:** A listener test: 79 studies score non-acoustic-to-speech output with listeners (pattern match, Appendix), 15 of them with crowd workers; the encoder-decoder baseline's authors ran a binary forced-choice test with 19 listeners [[7]](#ref-7). The chapter uses MOSA-Net, an indirect proxy by its own account (§5.4), and prints no values; MiSTR reported a MOSA-Net score of 3.38 [[2]](#ref-2).
+**Usual approach:** A listener test: 79 studies score non-acoustic-to-speech output with listeners (Appendix), 15 of them with crowd workers; the encoder-decoder baseline's authors ran a binary forced-choice test with 19 listeners [[7]](#ref-7). The chapter uses MOSA-Net, an indirect proxy by its own account (§5.4), and prints no values; MiSTR reported a MOSA-Net score of 3.38 [[2]](#ref-2).
 
 **State of the art:** 43.75% listener WER for intracortical voice synthesis, 2025 [[4]](#ref-4).
 
@@ -36,19 +36,19 @@ They gave five runs per setting and above-chance identification for two of three
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Overt reading of Dutch words | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Mel-spectrogram regression | Direct spectral regression (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Tenfold CV; grouping unstated | Per-dataset training (slot-filled 1,608) | – | not reported |
-| M04 Use-time action | Overt speech | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | Clinical sEEG depth electrodes, 1024 Hz | Intracranial electrodes (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Wavelet, PAC, prosodic features; Transformer | High-gamma envelope (62) (pattern match 180) | 43.75% listener WER, intracortical [[4]](#ref-4) | standard |
-| M07 Lexicon and LM | None | No language model (slot-filled 120) | – | standard |
-| M08 Output | IHPR iterative harmonic phase reconstruction | Neural vocoder (51) (pattern match 180) | MCD 4.55 dB, same dataset, 80/20 split [[3]](#ref-3) | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Word inventory and counts not given | Within-corpus splits (slot-filled 239) | – | not reported |
-| M12 Evaluation | PC, MCD, STOI, HNR, MOSA-Net | Listener tests (79; crowd workers 15) (pattern match 79) | 43.75% listener WER [[4]](#ref-4) | behind |
-| M13 Device and cost | Offline; A100 training; code promised | Offline laboratory study (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Overt reading of Dutch words | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | Mel-spectrogram regression | Direct spectral regression (31) | – | standard |
+| M03 Training and adaptation | Tenfold CV; grouping unstated | Per-dataset training (1,608) | – | not reported |
+| M04 Use-time action | Overt speech | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | Clinical sEEG depth electrodes, 1024 Hz | Intracranial electrodes (8,898) | – | standard |
+| M06 Processing and decoding | Wavelet, PAC, prosodic features; Transformer | High-gamma envelope (62) (of 180) | 43.75% listener WER, intracortical [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | None | No language model (120) | – | standard |
+| M08 Output | IHPR iterative harmonic phase reconstruction | Neural vocoder (51) (of 180) | MCD 4.55 dB, same dataset, 80/20 split [[3]](#ref-3) | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Word inventory and counts not given | Within-corpus splits (239) | – | not reported |
+| M12 Evaluation | PC, MCD, STOI, HNR, MOSA-Net | Listener tests (79; crowd workers 15) (79) | 43.75% listener WER [[4]](#ref-4) | behind |
+| M13 Device and cost | Offline; A100 training; code promised | Offline laboratory study (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -57,7 +57,7 @@ They gave five runs per setting and above-chance identification for two of three
 - §4.4 says all baselines shared one protocol, yet the regression (5.39) and 3D-CNN (5.04) MCDs equal the Table I means of [[3]](#ref-3), from a per-speaker 80/20 split, not tenfold CV.
 - §4.1 describes isolated words and continuous speech from a high-fidelity microphone at 16 kHz; the dataset has 100 single words per participant from a notebook's onboard microphone at 48 kHz [[6]](#ref-6).
 - "Significantly" (§5.1) has no test or chance level, though the dataset paper supplies a random circular-shift chance baseline [[6]](#ref-6).
-- F0 comes from Harvest (§3.1.3), a speech-waveform estimator; if it reads the audio, target information enters the input (inference).
+- F0 comes from Harvest (§3.1.3), a speech-waveform estimator; if it reads the audio, target information enters the input<!--calc-->.
 
 ## What the field needs next
 

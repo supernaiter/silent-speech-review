@@ -4,13 +4,13 @@ Chen Chen, Yuchen Hu, Qiang Zhang, Heqing Zou, Beier Zhu, Eng Siong Chng. Procee
 
 ## Verdict
 
-MSRL [[1]](#ref-1) adds to an AV-HuBERT recognizer [[2]](#ref-2) a policy that mixes, per token, the audio-visual decoder's distribution with a separate lip reader's (M06), trained by REINFORCE with an edit-distance reward (M03). Both are standard: reliability-weighted fusion of posteriors from separately trained streams [[3]](#ref-3), [[4]](#ref-4) and stream weights trained against an error or sequence criterion [[5]](#ref-5), [[6]](#ref-6) predate it, as does an error-rate reward with policy gradient for lip reading [[7]](#ref-7). The strongest confound is Table 4: the 32.5% and 27.5% babble gains over AV-HuBERT set the authors' runs against copied cells (Sec. 5.3); against their own run over the same -10 to +5 dB both are 21% (Tables 3-4, inference). No control trains the same policy with cross-entropy, and a later training-free fusion of the same two models by the same group matches MSRL (9.9% against 10.1% in babble) [[8]](#ref-8) [later], so the RL objective is not shown to cause the gain.
+MSRL [[1]](#ref-1) adds to an AV-HuBERT recognizer [[2]](#ref-2) a policy that mixes, per token, the audio-visual decoder's distribution with a separate lip reader's (M06), trained by REINFORCE with an edit-distance reward (M03). Both are standard: reliability-weighted fusion of posteriors from separately trained streams [[3]](#ref-3), [[4]](#ref-4) and stream weights trained against an error or sequence criterion [[5]](#ref-5), [[6]](#ref-6) predate it, as does an error-rate reward with policy gradient for lip reading [[7]](#ref-7). The strongest confound is Table 4: the 32.5% and 27.5% babble gains over AV-HuBERT set the authors' runs against copied cells (Sec. 5.3); against their own run over the same -10 to +5 dB both are 21% (Tables 3-4)<!--calc-->. No control trains the same policy with cross-entropy, and a later training-free fusion of the same two models by the same group matches MSRL (9.9% against 10.1% in babble) [[8]](#ref-8) [later], so the RL objective is not shown to cause the gain.
 
 ## Against the field, component by component
 
 ### M03 Training: reinforcement learning of the fusion policy
 
-**Usual approach:** Of 117 prior AVSR decoders, 109 name no sequence-level or error-criterion objective; 8 train streams or stream weights by MCE, MMI, MPE or discriminative model combination [[5]](#ref-5), [[9]](#ref-9), [[6]](#ref-6); none uses metric-reward policy gradient (keyword matches, Appendix), which MSRL applies to its fusion policy only (Sec. 3.3).
+**Usual approach:** Of 117 prior AVSR decoders, 109 name no sequence-level or error-criterion objective; 8 train streams or stream weights by MCE, MMI, MPE or discriminative model combination [[5]](#ref-5), [[9]](#ref-9), [[6]](#ref-6); none uses metric-reward policy gradient (Appendix), which MSRL applies to its fusion policy only (Sec. 3.3).
 
 **State of the art:** In 2024 the same group fused the same two models with no training (UADF): 9.9% babble WER (mean of -10 to +5 dB) against 10.1% for MSRL [[8]](#ref-8) [later].
 
@@ -20,7 +20,7 @@ The target cites RL rewards for ASR, its own group's among them (Sec. 2), not PC
 
 **Usual approach:** Of 117 prior AVSR decoders, 80 name feature concatenation, the AV-HuBERT fusion MSRL keeps; 67 name reliability or dynamic stream weights and 42 decision-level fusion (mention counts, Appendix). MSRL adds a second large model, a lip reader (26.9% WER, Table 2).
 
-**State of the art:** In 2024, on the same models and noise, static weights set per SNR reach 10.6% [[8]](#ref-8) [later]: a fixed weight with the SNR known recovers 2.2 of MSRL's 2.7-point gain (inference).
+**State of the art:** In 2024, on the same models and noise, static weights set per SNR reach 10.6% [[8]](#ref-8) [later]: a fixed weight with the SNR known recovers 2.2 of MSRL's 2.7-point gain<!--calc-->.
 
 Fusing per-token posteriors of separately trained audio and video models with learned time-variant reliability weights was published on LRS2 in 2021 [[4]](#ref-4), reliability-weighted posterior fusion in 2002 [[3]](#ref-3). The lip reader is added because the audio-visual baseline falls below it under -5 dB (Table 2). Learned weighting beats the untuned ensemble of the same models (13.2% against 15.1%, 433 h, Table 3); in clean speech the ensemble loses 55.9%, where the authors find the visual stream "might be redundant" (Sec. 5.2). Standard.
 
@@ -30,7 +30,7 @@ Fusing per-token posteriors of separately trained audio and video models with le
 
 **State of the art:** In 2026, mean ± SD over three seeds: 2.9 ± 0.1% at 30 h [[10]](#ref-10) [later]. At 433 h, Kim et al. set 5.4% (-10 dB LRS3 speech noise) and 1.5% clean against MSRL's copied 7.2% and 1.3% [[11]](#ref-11) [later]; across papers MSRL is not dominated.
 
-Table 4 sets MSRL runs against AV-HuBERT babble cells copied from the original paper, as the authors state (Sec. 5.3). Its 433 h -10 dB cell (34.9%) is 4.6 points above the authors' own run (30.3%, Table 3, inference); against that run the stated 32.5% gain is 21% over -10 to +5 dB (inference), as the same group later prints (21.1%) [[8]](#ref-8); Table 3's -15 to +5 dB average gives 30.2%. Being best "in all kinds of noises and SNR levels" (Sec. 5.3) rests on 0.1 to 0.3-point margins with no spread (433 h clean 1.4 against 1.3, Table 4). The unseen-noise test runs both systems on the same mixtures (12.5% to 27.1% relative at 433 h, Table 5). Standard.
+Table 4 sets MSRL runs against AV-HuBERT babble cells copied from the original paper, as the authors state (Sec. 5.3). Its 433 h -10 dB cell (34.9%) is 4.6 points above the authors' own run (30.3%, Table 3)<!--calc-->; against that run the stated 32.5% gain is 21% over -10 to +5 dB<!--calc-->, as the same group later prints (21.1%) [[8]](#ref-8); Table 3's -15 to +5 dB average gives 30.2%. Being best "in all kinds of noises and SNR levels" (Sec. 5.3) rests on 0.1 to 0.3-point margins with no spread (433 h clean 1.4 against 1.3, Table 4). The unseen-noise test runs both systems on the same mixtures (12.5% to 27.1% relative at 433 h, Table 5). Standard.
 
 ## The 13 components
 
@@ -38,7 +38,7 @@ Table 4 sets MSRL runs against AV-HuBERT babble cells copied from the original p
 |---|---|---|---|---|
 | M01 Training-time action | Voiced LRS3 speech | Voiced speech | – | standard |
 | M02 Training-only supervision | LRS3 transcripts, 30 or 433 h | Corpus transcripts | – | standard |
-| M03 Training and adaptation | Fusion policy trained by REINFORCE, edit-distance reward | No sequence or error criterion (keyword matches, 109 of 117 prior) | [[8]](#ref-8) training-free: 9.9% vs 10.1% babble | standard |
+| M03 Training and adaptation | Fusion policy trained by REINFORCE, edit-distance reward | No sequence or error criterion (109 of 117 prior) | [[8]](#ref-8) training-free: 9.9% vs 10.1% babble | standard |
 | M04 Use-time action | Voiced speech, face visible | Voiced speech | – | standard |
 | M05 Sensors | Microphone and face video | Camera plus microphone | – | standard |
 | M06 Processing and decoding | Per-token policy mixing AV decoder and lip reader | Concatenation (mention count, 80 of 117 prior) | [[8]](#ref-8) same models: 9.9% vs 10.1% babble | standard |
@@ -53,7 +53,7 @@ Table 4 sets MSRL runs against AV-HuBERT babble cells copied from the original p
 ## Where the claims outrun the evidence
 
 - "State-of-the-art performance on LRS3 dataset in clean and noisy conditions" (Sec. 6) rests on baseline cells copied or re-run, as the authors disclose (Sec. 5.3), and on RNN-T and TM-seq2seq trained on 34k and 595 h (Table 4).
-- Numbers disagree: 30 h babble +5 dB is 3.97% in Table 3 and 4.1% in Table 4; 433 h -10 dB is 22.3% and 22.4%; Sec. 5.1's "up to 17.6%" clean reduction is below Table 2's 21.7% (433 h Small, inference).
+- Numbers disagree: 30 h babble +5 dB is 3.97% in Table 3 and 4.1% in Table 4; 433 h -10 dB is 22.3% and 22.4%; Sec. 5.1's "up to 17.6%" clean reduction is below Table 2's 21.7% (433 h Small)<!--calc-->.
 - Seen-noise mixing follows [[2]](#ref-2), but the pre-processing and the DEMAND mixing are deferred to an appendix absent from the published text (Sec. 4.1); the authors concede that unseen river and restaurant noise stay hard (Sec. 5.4).
 
 ## What the field needs next

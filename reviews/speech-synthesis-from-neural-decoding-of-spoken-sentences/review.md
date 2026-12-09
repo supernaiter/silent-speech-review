@@ -40,24 +40,24 @@ EMG quantifies the penalty (MCD 5.54 to 6.81 dB, Fig. 6.6 of [[17]](#ref-17)); t
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training behaviour | Overt reading | voiced (slot-filled 3,882 / 7,388) | same | standard |
+| M01 Training behaviour | Overt reading | voiced (3,882 / 7,388) | same | standard |
 | M02 Training-only targets | Inferred articulation | sparse (31) | same | standard |
-| M03 Training | Per-participant | slot-filled 1,526 | same | standard |
+| M03 Training | Per-participant | 1,526 | same | standard |
 | M04 Use-time behaviour | 58 mimed trials (P1) | audible-trained (confirmed 23) | silent training via transferred targets [[20]](#ref-20) | standard |
-| M05 Sensing | High-density ECoG | slot-filled 7,329 | intracortical [[12]](#ref-12) | standard |
+| M05 Sensing | High-density ECoG | 7,329 | intracortical [[12]](#ref-12) | standard |
 | M06 Decoding | Neural → articulatory → acoustic | direct; articulatory route confirmed 4 | acoustic synthesizer parameters [[7]](#ref-7) | standard |
 | M07 Use-time aids | None | sparse (119) | same | standard |
 | M08 Output | Sentence waveform (MLSA) | acoustic decoding (confirmed 15) | instantaneous voice [[12]](#ref-12) | standard |
-| M09 Confirmation | None (offline) | slot-filled 82 | – | not applicable |
-| M10 Correction | None (offline) | slot-filled 82 | – | not applicable |
+| M09 Confirmation | None (offline) | 82 | – | not applicable |
+| M10 Correction | None (offline) | 82 | – | not applicable |
 | M11 Ground truth | Held-out sessions | sparse (234) | same | standard |
 | M12 Evaluation | MCD, closed-pool MTurk | listener tests (confirmed 29) | open transcription [[12]](#ref-12) | standard |
-| M13 Operation | Clinical ECoG | slot-filled 6,075 | chronic implant [[12]](#ref-12) | standard |
+| M13 Operation | Clinical ECoG | 6,075 | chronic implant [[12]](#ref-12) | standard |
 
 ## Where the claims outrun the evidence
 
 - "Intermediate articulatory dynamics enhanced performance even with limited data" (Abstract): P1 only, no stated seeds; "repeated 5 times" (Fig. 1, 3) is unexplained.
-- Cross-speaker conservation (r>0.8) uses targets from one shared inversion, so part of it is built in (inference; Fig. 4f).
+- Cross-speaker conservation (r>0.8) uses targets from one shared inversion, so part of it is built in (<!--calc-->Fig. 4f).
 - "Immediately meaningful and practical for real world application" rests on median WER 31% (25-word pool) and 53% (50-word pool), P1 only, with no random-choice WER (Fig. 2b).
 - Mimed n is 58 (Fig. 3), but the state-space result gives n=38 in the text, 58 in the Fig. 4e caption; scoring uses DTW to a separate audible trial (Methods).
 - P3/P4 test sizes are 98/82 in Methods, 93/81 in the Fig. 2c, 2d, 4e captions; the Fig. 1 caption cites 5-fold cross-validation, Methods a session-wise split; the 0.54 dB gap is cited to Fig. 3a (mimed spectrograms) but plotted in Fig. 2e.

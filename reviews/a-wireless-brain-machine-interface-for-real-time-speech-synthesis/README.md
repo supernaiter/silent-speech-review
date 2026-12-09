@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) closed the loop from motor cortex to sound (M06, Kalman 
 
 ### M06 Decoding: closed-loop formant decoding
 
-**Usual approach:** Of 87 studies matching a real-time or causal synthesis pattern (pattern match, unique studies, not filtered by the rule; Appendix), 50 name closed-loop audio feedback, 24 offline whole-utterance decoding and 9 causal frame-level models (upper bounds). Outside them, GloveTalkII-based systems synthesize in real time from hand gestures [[2]](#ref-2); the paper swaps the hand for motor cortex.
+**Usual approach:** Of 87 studies matching a real-time or causal synthesis pattern (unique studies, not filtered by the rule; Appendix), 50 name closed-loop audio feedback, 24 offline whole-utterance decoding and 9 causal frame-level models (upper bounds). Outside them, GloveTalkII-based systems synthesize in real time from hand gestures [[2]](#ref-2); the paper swaps the hand for motor cortex.
 
 **State of the art:** Brain2voice 2.0 (2026, [later]): 5.24% listener WER, offline with simulated real-time inference [[4]](#ref-4); in closed loop, causal sentence synthesis within 10 ms at a median 43.75% open-transcription WER (2025, [later]) [[3]](#ref-3). The paper has no intelligibility score; its 50 ms (neural firing to audio) and the 25 ms audio-feedback latency given for the 2025 system [[4]](#ref-4) are measured differently.
 
@@ -49,7 +49,7 @@ The decoder is refit each session on one minute of mimicking four heard vowels, 
 
 ### M08 Output: two formants of a Klatt synthesizer
 
-**Usual approach:** Of 180 intracranial speech-synthesis studies (pattern match, unique studies; Appendix), 54 name a neural vocoder and 9 a formant synthesizer; in the ledger the formant designs driven by brain signals are this paper and same-group work (Appendix). The paper steers 2 of 63 synthesizer parameters, F1 and F2 (Methods).
+**Usual approach:** Of 180 intracranial speech-synthesis studies (unique studies; Appendix), 54 name a neural vocoder and 9 a formant synthesizer; in the surveyed literature the formant designs driven by brain signals are this paper and same-group work (Appendix). The paper steers 2 of 63 synthesizer parameters, F1 and F2 (Methods).
 
 **State of the art:** 5.24% listener WER from continuous and tokenized acoustic features (2026, [later], offline) [[4]](#ref-4).
 
@@ -57,7 +57,7 @@ One 3-wire electrode sufficed for two dimensions (Discussion), which cap the out
 
 ### M13 Device: transcutaneous telemetry
 
-**Usual approach:** Of 382 implanted-sensor speech or communication studies (pattern match, unique studies; Appendix), 35 name a percutaneous connector, 52 wireless telemetry and 51 a fully implanted system, all upper bounds. The paper's FM link with inductive power needs no wires or connectors through the skin (Discussion); the paper does not say how refs. 32 and 33 differ.
+**Usual approach:** Of 382 implanted-sensor speech or communication studies (unique studies; Appendix), 35 name a percutaneous connector, 52 wireless telemetry and 51 a fully implanted system, all upper bounds. The paper's FM link with inductive power needs no wires or connectors through the skin (Discussion); the paper does not say how refs. 32 and 33 differ.
 
 **State of the art:** A fully implanted ECoG interface with a subcutaneous transmitter gave home spelling at two letters per minute (2016, [later]) [[6]](#ref-6); the [later] speech system used at home for 19 months still records through percutaneous wired connections and names wireless or fully implantable systems as future work [[7]](#ref-7).
 
@@ -72,9 +72,9 @@ The skin-closed link carried 2 recording channels (Methods), and one participant
 | M03 Training and adaptation | Per-session Kalman fit | Supervised per-user training | – | standard |
 | M04 Use-time action | Attempted vowel | Cued attempted speech | – | standard |
 | M05 Sensors | 2-channel Neurotrophic Electrode | Intracortical arrays | – | standard |
-| M06 Processing and decoding | Closed-loop Kalman decoding | Closed-loop audio feedback, of 87 (pattern match 50) | [[4]](#ref-4) (2026): WER 5.24% | standard |
+| M06 Processing and decoding | Closed-loop Kalman decoding | Closed-loop audio feedback, of 87 (50) | [[4]](#ref-4) (2026): WER 5.24% | standard |
 | M07 Lexicon and LM | None | No lexicon | – | standard |
-| M08 Output | F1/F2 of a Klatt synthesizer | Neural vocoder, of 180 (pattern match 54) | [[4]](#ref-4) (2026): WER 5.24% | standard |
+| M08 Output | F1/F2 of a Klatt synthesizer | Neural vocoder, of 180 (54) | [[4]](#ref-4) (2026): WER 5.24% | standard |
 | M09 Confirmation | Continuous audio | No confirmation | – | standard |
 | M10 Correction | No correction step | No correction loop | – | standard |
 | M11 Reference construction | Vowel targets | Cued stimulus as reference | – | standard |
@@ -85,7 +85,7 @@ The skin-closed link carried 2 recording channels (Methods), and one participant
 
 - No floor for hit rate: three targets at the corners of the F1/F2 space, a 500 ms stay inside regions of about 150 by 300 Hz with an attractor force, and no chance level, shuffled or decoder-off block (Methods; Fig. 7).
 - Block position is confounded: sessions had 1–4 blocks (Results), so a one-block session gives the same block as first and last, and later positions average fewer sessions (Fig. 7).
-- The Abstract's "25% improvement" is 25 percentage points, 56% relative (inference); 89% is the single best block (Discussion; Fig. 7).
+- The Abstract's "25% improvement" is 25 percentage points, 56% relative<!--calc-->; 89% is the single best block (Discussion; Fig. 7).
 - "No difference" with the cursor (last 15 of 25 sessions) has no statistic and is confounded with practice; Fig. 7 pools both.
 - "Decode and synthesize intended words" (Discussion) rests on three vowels heard before each attempt (Methods; Fig. 7), with no listener test.
 
@@ -144,12 +144,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [Decoding spoken words using local field potentials recorded from the cortical surface](../decoding-spoken-words-using-local-field-potentials-recorded-from-the-cortical-surface/) (2010). Micro-ECoG closed-set word decoding (M05, M06) departs from 2009 intracortical formant decoding and clinical grids but stays standard: one patient, one split, selection on test data.
-- [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/) (2011). 38-phoneme intracortical classification (M06) is standard: isolated-phoneme sets preceded it in EMG, one participant, no repetition; bins, not trials, were split into folds.
-- [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/) (2011). Paired covert/overt vowel and consonant-class decoding on ECoG (M04) is ahead as a 2011 protocol; best-of-47–64-electrode selection and prompt-only covert labels make its gains upper bounds.
-- [Session-Independent EMG-Based Speech Recognition](../session-independent-emg-based-speech-recognition/) (2011). Session pooling with MLLR (M03), cross-modal tests (M04) and a 2102-word list (M07) are standard: the group's 2005 held-out-session design came first; the silent gain mixes size and sessions.
-- [Using the electrocorticographic speech network to control a brain-computer interface in humans](../using-the-electrocorticographic-speech-network-to-control-a-brain-computer-interface-in-humans/) (2011). Speech-task ECoG cursor control (M04) and 1-mm microgrid control (M05) are standard: closed-loop speech-cortex and word-task ECoG BCIs preceded it; imagined vowel pairs were never tested.
-- [Reconstructing Speech from Human Auditory Cortex](../reconstructing-speech-from-human-auditory-cortex/) (2012). M06 ahead for 2012: earliest heard-speech spectrogram reconstruction from human ECoG in the ledger, above zero in all 15 patients; modulation result is a group effect; word readout uses one patient.
+- [Decoding spoken words using local field potentials recorded from the cortical surface](../decoding-spoken-words-using-local-field-potentials-recorded-from-the-cortical-surface/) (2010). Micro-ECoG closed-set word decoding departs from 2009 intracortical formant decoding and clinical grids but stays standard: one patient, one split, selection on test data.
+- [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/) (2011). 38-phoneme intracortical classification is standard: isolated-phoneme sets preceded it in EMG, one participant, no repetition; bins, not trials, were split into folds.
+- [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/) (2011). Paired covert/overt vowel and consonant-class decoding on ECoG is ahead as a 2011 protocol; best-of-47–64-electrode selection and prompt-only covert labels make its gains upper bounds.
+- [Session-Independent EMG-Based Speech Recognition](../session-independent-emg-based-speech-recognition/) (2011). Session pooling with MLLR, cross-modal tests and a 2102-word list are standard: the group's 2005 held-out-session design came first; the silent gain mixes size and sessions.
+- [Using the electrocorticographic speech network to control a brain-computer interface in humans](../using-the-electrocorticographic-speech-network-to-control-a-brain-computer-interface-in-humans/) (2011). Speech-task ECoG cursor control and 1-mm microgrid control are standard: closed-loop speech-cortex and word-task ECoG BCIs preceded it; imagined vowel pairs were never tested.
+- [Reconstructing Speech from Human Auditory Cortex](../reconstructing-speech-from-human-auditory-cortex/) (2012). Decoding ahead for 2012: earliest heard-speech spectrogram reconstruction from human ECoG, above zero in all 15 patients; modulation result is a group effect; word readout uses one patient.
 
 ---
 

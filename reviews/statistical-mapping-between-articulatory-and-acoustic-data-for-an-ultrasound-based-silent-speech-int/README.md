@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes the mapping (M06), frame-wise GMM regression and
 
 **State of the art:** Tongue2Speech (2026, [later]) reaches 15.93% Whisper-Medium WER, one speaker, vocalized, ultrasound only [[8]](#ref-8). On this corpus, the [later] 2012 paper, noting that "only the decoded state sequence was used", conditioned generation on the articulatory frame: MCD1 6.01 to 5.68 dB unconstrained; 80% XAB preference with original excitation [[9]](#ref-9).
 
-The HMM edge, 5.8 (unconstrained) and 5.6 (constrained) against 6.0 dB MCD without c0 (Sec. 5), is 3% and 7% relative (inference); the visual-only decoder, as the authors note, beats the jointly trained one, 70.8% against 62% and 83.3% against 70% phone accuracy (Sec. 5). Verdict: standard; new on ultrasound (0 of 4, Appendix), in use on EMA, one speaker.
+The HMM edge, 5.8 (unconstrained) and 5.6 (constrained) against 6.0 dB MCD without c0 (Sec. 5), is 3% and 7% relative<!--calc-->; the visual-only decoder, as the authors note, beats the jointly trained one, 70.8% against 62% and 83.3% against 70% phone accuracy (Sec. 5). Verdict: standard; new on ultrasound (0 of 4, Appendix), in use on EMA, one speaker.
 
 ### M08 Output: voicing from images, constant pitch
 
@@ -92,8 +92,8 @@ Verdict: standard.
 ## Where the claims outrun the evidence
 
 - "The best mapping was obtained with the HMM-based method" (Sec. 6) rests on small MCD gaps and a transcription in which, as the authors concede, neither mapping was consistently intelligible (Sec. 5); only the HMM side generates trajectories under a continuity constraint, and only the constrained HMM has lexical constraints.
-- The constrained decoder admits only words of the CMU Arctic sentences (Sec. 4.2), test set included, so its 70% and 5.6 dB use test vocabulary (inference).
-- Under the 2012 37-list cross-validation of the same corpus, the same HMM mapping scored 6.01 dB MCD1 at 68.4% phone accuracy [[9]](#ref-9) (Table 1), against 5.8 dB at 62% here; the protocol alone moves it by as much as its edge over the GMM (inference).
+- The constrained decoder admits only words of the CMU Arctic sentences (Sec. 4.2), test set included, so its 70% and 5.6 dB use test vocabulary<!--calc-->.
+- Under the 2012 37-list cross-validation of the same corpus, the same HMM mapping scored 6.01 dB MCD1 at 68.4% phone accuracy [[9]](#ref-9) (Table 1), against 5.8 dB at 62% here; the protocol alone moves it by as much as its edge over the GMM<!--calc-->.
 - The silent decline (Sec. 6) has no number; the uncited co-authored study measured 75.3% vocalized against 45.7% silent for DTW matching of 50 words by 4 French speakers [[12]](#ref-12) (Table 2).
 
 ## What the field needs next
@@ -161,12 +161,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
-- [Development of a Silent Speech Interface Driven by Ultrasound and Optical Images of the Tongue and Lips](../development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l/) (2010). HMM phone recognizer (M06) standard; recognition-then-unit-selection output (M08) departs from frame-wise mapping, incl. the group's 2007 one, but is tested only on oracle phones.
-- [Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface](../silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface/) (2010). M04 standard: the crossed silent/vocalized test repeats a 2005 EMG design on ultrasound; the loss is confounded with recording block. M05 standard: helmet parity not shown.
+- [Development of a Silent Speech Interface Driven by Ultrasound and Optical Images of the Tongue and Lips](../development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l/) (2010). HMM phone recognizer standard; recognition-then-unit-selection output departs from frame-wise mapping, incl. the group's 2007 one, but is tested only on oracle phones.
+- [Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface](../silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface/) (2010). Use-time action standard: the crossed silent/vocalized test repeats a 2005 EMG design on ultrasound; the loss is confounded with recording block. Sensing standard: helmet parity not shown.
 - [Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface](../visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile/) (2009). Standard transfer of tied triphones (prior on articulatory data) and AVSR multi-stream HMMs to ultrasound-plus-lip decoding; baseline below the group's 2008 result; no single-stream test.
-- [Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface](../eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface/) (2007). Eigentongues (M06) standard: new to ultrasound but lip reading had image features; 6 vs 20 inputs; M12 behind: one 971-frame split against rotated held-out tests in earlier mappings.
-- [Contour-based 3D tongue motion visualization using ultrasound image sequences](../contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/) (2016). Shape-database coupling of ultrasound contours to a 3D tongue (M06) is standard; evaluation (M11, M12) and runtime (M13) are behind: no error, speakers or frames, and 1.2 s per frame.
-- [Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM](../statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm/) (2016). M06 standard: the full-covariance HMM mapping repeats the authors' uncited 2012 design; M04 standard: modal-trained silent conversion; listeners preferred the GMM baseline on modal speech.
+- [Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface](../eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface/) (2007). Eigentongues standard: new to ultrasound but lip reading had image features; 6 vs 20 inputs; evaluation behind: one 971-frame split against rotated held-out tests in earlier mappings.
+- [Contour-based 3D tongue motion visualization using ultrasound image sequences](../contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/) (2016). Shape-database coupling of ultrasound contours to a 3D tongue is standard; evaluation and runtime are behind: no error, speakers or frames, and 1.2 s per frame.
+- [Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM](../statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm/) (2016). The full-covariance HMM mapping repeats the authors' uncited 2012 design; silent conversion from modal-trained models is standard; listeners preferred the GMM baseline on modal speech.
 
 ---
 

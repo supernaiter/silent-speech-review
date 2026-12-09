@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05): 128- or 256-channel micro-ECoG at 1.33–1.72 mm, where 29 of 40 earlier intracranial speech decoders used surface grids at 3 mm or more (pattern match, Appendix). It is standard, not ahead: micro-ECoG production decoding [[2]](#ref-2), [[3]](#ref-3), within-array subsampling in production [[4]](#ref-4) and a subsampled 2-mm array for heard syllables [[5]](#ref-5) precede it; Milsap, Makin and Muller report the same direction of effect. The gain over standard recordings compares separate cohorts with different amplifiers, settings and partly different tokens (Methods), so it does not isolate electrode scale; the resolution claim rests on subsampling in two of four subjects (Results).
+The paper [[1]](#ref-1) changes the sensor (M05): 128- or 256-channel micro-ECoG at 1.33–1.72 mm, where 29 of 40 earlier intracranial speech decoders used surface grids at 3 mm or more (Appendix). It is standard, not ahead: micro-ECoG production decoding [[2]](#ref-2), [[3]](#ref-3), within-array subsampling in production [[4]](#ref-4) and a subsampled 2-mm array for heard syllables [[5]](#ref-5) precede it; Milsap, Makin and Muller report the same direction of effect. The gain over standard recordings compares separate cohorts with different amplifiers, settings and partly different tokens (Methods), so it does not isolate electrode scale; the resolution claim rests on subsampling in two of four subjects (Results).
 
 ## Against the field, component by component
 
 ### M05 Sensors: micro-ECoG pitch and coverage
 
-**Usual approach:** surface grids at 3 mm or more in 29 of 40 prior decoders, a micro array in any participant in 3 of 40 (pattern match, Appendix).
+**Usual approach:** surface grids at 3 mm or more in 29 of 40 prior decoders, a micro array in any participant in 3 of 40 (Appendix).
 
 **State of the art:** Spalding et al. (2026) [later], same group and arrays in eight patients: 9-way phoneme accuracy 0.31 with cross-patient alignment and 0.24 patient-specific (chance 0.11), rising as simulated pitch falls from 10 to 1.5 mm [[6]](#ref-6); both are below the target's 36.6%.
 
@@ -51,13 +51,13 @@ Kellis et al. decoded words from 1-mm grids in one patient [[2]](#ref-2). Milsap
 
 **Usual approach:** LDA is named in 15 of 40 prior decoders, PCA or SVD in 20, an encoder-decoder in 4, including Makin et al. [[4]](#ref-4), cited for the target's seq2seq (mentions).
 
-**State of the art:** Spalding et al. (2026) [later], as in M05 [[6]](#ref-6). With the same arrays, nine classes and 20-fold cross-validation, the later patient-specific PCA-SVM scores 0.24, below the target's 36.6% (chance 11.11%, Fig. 4b); decoders differ and patient overlap is not stated (inference).
+**State of the art:** Spalding et al. (2026) [later], as in M05 [[6]](#ref-6). With the same arrays, nine classes and 20-fold cross-validation, the later patient-specific PCA-SVM scores 0.24, below the target's 36.6% (chance 11.11%, Fig. 4b); decoders differ and patient overlap is not stated<!--calc-->.
 
 The seq2seq gain (S1 46.4% versus 34.4%) compares one 80/20 split with 5-fold LDA in two subjects (Methods); a later patient-specific CTC-RNN (PER, seven patients) did not beat chance, which its authors attribute to limited data [[6]](#ref-6). Verdict: standard.
 
 ### M12 Evaluation: cross-cohort comparison
 
-**Usual approach:** k-fold cross-validation over trials, named in 22 of 40 prior decoders; held-out blocks or sessions in 2, held-out subjects in 0, a random seed in 0 (pattern match, Appendix). The target uses stratified 20-fold over trials (code) and compares cohorts.
+**Usual approach:** k-fold cross-validation over trials, named in 22 of 40 prior decoders; held-out blocks or sessions in 2, held-out subjects in 0, a random seed in 0 (Appendix). The target uses stratified 20-fold over trials (code) and compares cohorts.
 
 **State of the art:** unseen-participant evaluation by 5-fold cross-validation over participants, spectrogram PCC 0.765 for speech synthesis, Chen et al. (2024) [later] [[9]](#ref-9); a protocol yardstick with no number comparable to phoneme accuracy. Verdict: standard.
 
@@ -69,14 +69,14 @@ The seq2seq gain (S1 46.4% versus 34.4%) compares one 80/20 split with 5-fold LD
 | M02 Training-only supervision | None; hand-marked labels | None | – | standard |
 | M03 Training and adaptation | Per-subject | Per-subject | – | standard |
 | M04 Use-time action | Overt non-word repetition, intraoperative | Overt speech | – | standard |
-| M05 Sensors | Micro-ECoG, 128/256 ch, 1.33–1.72 mm | Grids 3 mm or more, base 40 (pattern match 29) | [[6]](#ref-6) (2026): 9-way 0.24 single-patient, 0.31 aligned (chance 0.11) | standard |
-| M06 Processing and decoding | SVD-LDA; seq2seq RNN | LDA named, base 40 (pattern match 15) | [[6]](#ref-6) (2026): 9-way 0.24 single-patient, 0.31 aligned (chance 0.11) | standard |
+| M05 Sensors | Micro-ECoG, 128/256 ch, 1.33–1.72 mm | Grids 3 mm or more, base 40 (29) | [[6]](#ref-6) (2026): 9-way 0.24 single-patient, 0.31 aligned (chance 0.11) | standard |
+| M06 Processing and decoding | SVD-LDA; seq2seq RNN | LDA named, base 40 (15) | [[6]](#ref-6) (2026): 9-way 0.24 single-patient, 0.31 aligned (chance 0.11) | standard |
 | M07 Lexicon and LM | No LM, 9 phonemes | No LM, closed set | – | standard |
 | M08 Output | Phoneme label, offline | Class label | – | standard |
 | M09 Confirmation | None (offline) | Offline | – | not applicable |
 | M10 Correction | None (offline) | Offline | – | not applicable |
 | M11 Reference construction | Hand-marked onsets | Hand labels | – | standard |
-| M12 Evaluation | 20-fold CV; cross-cohort | k-fold CV, base 40 (pattern match 22) | [[9]](#ref-9) (2024): 5-fold over subjects, PCC 0.765 (synthesis) | standard |
+| M12 Evaluation | 20-fold CV; cross-cohort | k-fold CV, base 40 (22) | [[9]](#ref-9) (2024): 5-fold over subjects, PCC 0.765 (synthesis) | standard |
 | M13 Device and cost | Acute intraoperative | Offline clinical | – | standard |
 
 ## Where the claims outrun the evidence
@@ -84,8 +84,8 @@ The seq2seq gain (S1 46.4% versus 34.4%) compares one 80/20 split with 5-fold LD
 - Cohort confound (M05, M12). The 4-way vowel result (71% against 36.7% ECoG, 36.5% SEEG, Fig. 4c) compares four intraoperative patients (mean age 53, DBS or tumour; Intan) with eleven epilepsy patients (mean age 28.5 in Results, 30 in Methods; Natus), some of whom "repeated different speech tokens" (Methods); Fig. 2c pools 60 standard electrodes over eleven patients against 63–149 per micro-ECoG subject. The authors equate phonemes and trials (Methods) and state: "Our work is limited by not providing a direct comparison of decoding performance against high-density ECoG (4-mm inter-electrode spacing)" (Discussion), answered with subsampling.
 - Inconsistencies. Abstract 35%, Results 36%. S1 phoneme error: 0.91 versus 1.4 bits (Results), 0.99 versus 1.68 (Fig. 6c).
 - Subsampling (M05). "Accurate decoding was dependent on the high-spatial resolution" (Abstract) rests on S1 and S2: medians of 20–35% at 10–4 mm against 55–60% for the full array (Fig. 5a), restricted, as the authors state, to S1 and S2 for SNR and data (Results).
-- "Best phoneme decoding scores for surface neural recordings" (M06, Results). Ramsey et al. reached 71.9% on four isolated phonemes (mean of five patients, empirical chance 29.4%) with 3–4 mm grids [[10]](#ref-10), level with the target's 71% on four vowels (inference).
-- Token leakage (M12). In S1–S3 each non-word appears three times (Results, Fig. 1) and folds are stratified by phoneme label only (code), so repetitions of one token can sit in training and test (inference).
+- "Best phoneme decoding scores for surface neural recordings" (M06, Results). Ramsey et al. reached 71.9% on four isolated phonemes (mean of five patients, empirical chance 29.4%) with 3–4 mm grids [[10]](#ref-10), level with the target's 71% on four vowels<!--calc-->.
+- Token leakage (M12). In S1–S3 each non-word appears three times (Results, Fig. 1) and folds are stratified by phoneme label only (code), so repetitions of one token can sit in training and test<!--calc-->.
 
 ## What the field needs next
 
@@ -144,11 +144,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A high-performance neuroprosthesis for speech decoding and avatar control](../a-high-performance-neuroprosthesis-for-speech-decoding-and-avatar-control/) (2023). Text, voice and avatar from ECoG in one participant hold as a demonstration; sensor and decoder are standard, and an LM trained on the test pool inflates the text result.
-- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). Large-vocabulary attempted-speech decoding in one participant holds; sensor, decoder and LM were already in the field, and the resolution attribution and cross-study ratios outrun the evidence.
-- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams (M06) are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation (M12) is behind: no decoder-level null.
+- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). First online large-vocabulary decoder of attempted speech: 23.8% WER on 125,000 words, one participant; the same design now reaches 2.5%. Its credit to spiking resolution is untested.
+- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation is behind: no decoder-level null.
 - [Decoding of the speech envelope from EEG using the VLAAI deep neural network](../decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network/) (2023). Deep decoder, pooled training with fine-tuning, and unseen-subject and second-corpus tests are all standard; nonlinearity helps at equal span, but the block gain mixes depth with a longer EEG span.
-- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding (M06) and subject-layer pooling (M03) were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
-- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but M06 is standard: one split, one seed, script selects test epochs. Reconstruction loss (M02) standard. Evaluation (M12) behind cross-validated priors.
+- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding and subject-layer pooling were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
+- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but decoding is standard: one split, one seed, script selects test epochs. Reconstruction loss standard. Evaluation behind cross-validated priors.
 
 ---
 

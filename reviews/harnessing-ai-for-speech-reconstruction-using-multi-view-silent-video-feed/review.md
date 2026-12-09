@@ -4,21 +4,21 @@ Yaman Kumar, Mayank Aggarwal, Pratham Nawal, Shin'ichi Satoh, Rajiv Ratn Shah, R
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the camera input (M05), feeding two OuluVS2 views to a video-to-speech regressor; no earlier video-to-speech ledger paper names multi-view input (Appendix). The design is new for speech output but standard on its evidence: two speakers, no repeats or split stated, best pairs only (Sec. 4.3, Sec. 6). Table 1 gives +11.4% and +12.2% PESQ for 0°+30° over 0° (inference), not the stated 26% and 27%. The 30° to 60° placement rule rests on two pairs; follow-up work by the same group finds 0°+45° best and 0°+60° below 0°+90° [[2]](#ref-2) [concurrent], and a 1.1% gain for 0°+30° on held-out data [[3]](#ref-3) [later] (inference). The evaluation (M12) is behind: PESQ only, where the systems it builds on all ran listener tests.
+The paper [[1]](#ref-1) changes one component, the camera input (M05), feeding two OuluVS2 views to a video-to-speech regressor; no earlier video-to-speech paper names multi-view input (Appendix). The design is new for speech output but standard on its evidence: two speakers, no repeats or split stated, best pairs only (Sec. 4.3, Sec. 6). Table 1 gives +11.4% and +12.2% PESQ for 0°+30° over 0°<!--calc-->, not the stated 26% and 27%. The 30° to 60° placement rule rests on two pairs; follow-up work by the same group finds 0°+45° best and 0°+60° below 0°+90° [[2]](#ref-2) [concurrent], and a 1.1% gain for 0°+30° on held-out data [[3]](#ref-3) [later]<!--calc-->. The evaluation (M12) is behind: PESQ only, where the systems it builds on all ran listener tests.
 
 ## Against the field, component by component
 
 ### M05 Sensors: number and placement of camera views
 
-**Usual approach:** One camera: of 787 unique lip-reading and video-to-speech studies (pattern match, Appendix), 693 name no multi-view input; of 165 video-to-speech studies, 20 do, none before the target. The closest earlier design is multi-view lip reading to text, which the paper itself traces to a 2006 two-view study (Sec. 2); in the strongest, frontal plus profile gains 3% absolute accuracy [[4]](#ref-4). The paper moves this input to audio output.
+**Usual approach:** One camera: of 787 unique lip-reading and video-to-speech studies (Appendix), 693 name no multi-view input; of 165 video-to-speech studies, 20 do, none before the target. The closest earlier design is multi-view lip reading to text, which the paper itself traces to a 2006 two-view study (Sec. 2); in the strongest, frontal plus profile gains 3% absolute accuracy [[4]](#ref-4). The paper moves this input to audio output.
 
-**State of the art:** Lipper (2019) [concurrent] reports 2.130 PESQ for 0°+45° and 2.315 for 0°+45°+60° against 2.002 frontal, speaker-dependent on OuluVS2 (Tables 4–6) [[2]](#ref-2): a two-view gain of +6.4% (inference) from a stronger start (2.002 against 1.7674). Of the 20 multi-view video-to-speech studies (Appendix), only Lipper and Hush-Hush report multi-view PESQ on OuluVS2; Hush-Hush peaks at 1.964 [[3]](#ref-3).
+**State of the art:** Lipper (2019) [concurrent] reports 2.130 PESQ for 0°+45° and 2.315 for 0°+45°+60° against 2.002 frontal, speaker-dependent on OuluVS2 (Tables 4–6) [[2]](#ref-2): a two-view gain of +6.4%<!--calc--> from a stronger start (2.002 against 1.7674). Of the 20 multi-view video-to-speech studies (Appendix), only Lipper and Hush-Hush report multi-view PESQ on OuluVS2; Hush-Hush peaks at 1.964 [[3]](#ref-3).
 
 The deciding prior ran 10 runs on a subject-independent split with significance tests and found the best pair 90° apart, frontal plus profile [[4]](#ref-4). The target's 30° to 60° rule (Sec. 4.3) compares only 0°+30° and 0°+60°, so it cannot locate an optimum. In Lipper 0°+60° (1.952) scores below 0°+90° (1.982) [[2]](#ref-2); in Hush-Hush Speak, on held-out data from an 85:10:5 split, 0°+30° moves PESQ from 1.920 to 1.941 and 0°+60° lowers it to 1.847 [[3]](#ref-3). Verdict: standard; first for speech output, but not shown with enough repetition to call ahead.
 
 ### M12 Evaluation: objective score only, two speakers
 
-**Usual approach:** Of the 165 video-to-speech studies (pattern match, Appendix), 83 name a listener or opinion-score test. The systems the paper builds on all ran one: Vid2speech had 23 MTurk workers transcribe its output [[5]](#ref-5), Lip2AudSpec 20 workers per sample [[6]](#ref-6), and Le Cornu and Milner report 85% word accuracy from listeners [[7]](#ref-7). The paper reports PESQ alone, for Speakers 1 and 10 (Table 1).
+**Usual approach:** Of the 165 video-to-speech studies (Appendix), 83 name a listener or opinion-score test. The systems the paper builds on all ran one: Vid2speech had 23 MTurk workers transcribe its output [[5]](#ref-5), Lip2AudSpec 20 workers per sample [[6]](#ref-6), and Le Cornu and Milner report 85% word accuracy from listeners [[7]](#ref-7). The paper reports PESQ alone, for Speakers 1 and 10 (Table 1).
 
 **State of the art:** Current practice adds ASR WER on unseen speakers: on 33 unseen GRID speakers, the 2023 comparison table gives the lowest WER, 16.05%, to a 2022 WGAN it cites, and the best PESQ, 1.43, to its own model [[8]](#ref-8). On OuluVS2, Hush-Hush Speak (2019) [later] adds a stated split and a five-judge test [[3]](#ref-3).
 
@@ -28,26 +28,26 @@ PESQ measures quality, not intelligibility, yet the paper uses it for both (Sec.
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | None; voiced OuluVS2 speech | Voiced speech corpora (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Paired voiced audio | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Training data, split and seeds unstated | Per-corpus training (slot-filled 1,608) | – | not reported |
-| M04 Use-time action | Voiced speech, video alone at test | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | Two of five OuluVS2 views (0°+30°, 0°+60°) | One camera view (145 of 165) (pattern match 165) | 0°+45°+60°: 2.315 PESQ [[2]](#ref-2) | standard |
-| M06 Processing and decoding | CNN-LSTM to LPC/LSP features | Neural vocoder (49); parametric vocoder 41 (pattern match 165) | – | standard |
-| M07 Lexicon and LM | No lexicon or language model | No language model (slot-filled 120) | – | not applicable |
-| M08 Output | Waveform from LPC/LSP | Speech waveform (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None (offline) | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None (offline) | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | OuluVS2 utterances with original audio | Original audio as reference (slot-filled 239) | – | standard |
-| M12 Evaluation | PESQ only, Speakers 1 and 10 | Listener or opinion test (83) (pattern match 165) | 16.05% WER (2022 WGAN row), GRID unseen [[8]](#ref-8) | behind |
-| M13 Device and cost | Offline, lab lighting | Offline (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | None; voiced OuluVS2 speech | Voiced speech corpora (4,015) | – | standard |
+| M02 Training-only supervision | Paired voiced audio | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Training data, split and seeds unstated | Per-corpus training (1,608) | – | not reported |
+| M04 Use-time action | Voiced speech, video alone at test | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | Two of five OuluVS2 views (0°+30°, 0°+60°) | One camera view (145 of 165) (165) | 0°+45°+60°: 2.315 PESQ [[2]](#ref-2) | standard |
+| M06 Processing and decoding | CNN-LSTM to LPC/LSP features | Neural vocoder (49); parametric vocoder 41 (165) | – | standard |
+| M07 Lexicon and LM | No lexicon or language model | No language model (120) | – | not applicable |
+| M08 Output | Waveform from LPC/LSP | Speech waveform (3,760) | – | standard |
+| M09 Confirmation | None (offline) | None (82) | – | not applicable |
+| M10 Correction | None (offline) | None (82) | – | not applicable |
+| M11 Reference construction | OuluVS2 utterances with original audio | Original audio as reference (239) | – | standard |
+| M12 Evaluation | PESQ only, Speakers 1 and 10 | Listener or opinion test (83) (of 165) | 16.05% WER (2022 WGAN row), GRID unseen [[8]](#ref-8) | behind |
+| M13 Device and cost | Offline, lab lighting | Offline (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- **Stated gains.** Sec. 4.3 gives 26% (male) and 27% (female) for 0°+30° over 0°, and 80% for 0°+60° over 60°. Table 1 gives +11.4%, +12.2%, +24.6% and +27.1% (absolute +0.20, +0.22, +0.37, +0.42 PESQ) (inference). The text overstates every gain: all eight percentages in Sec. 4.3 exceed the matching Table 1 ratios (inference).
+- **Stated gains.** Sec. 4.3 gives 26% (male) and 27% (female) for 0°+30° over 0°, and 80% for 0°+60° over 60°. Table 1 gives +11.4%, +12.2%, +24.6% and +27.1% (absolute +0.20, +0.22, +0.37, +0.42 PESQ)<!--calc-->. The text overstates every gain: all eight percentages in Sec. 4.3 exceed the matching Table 1 ratios<!--calc-->.
 - **Selection.** Only "the best results among multiple views" are shown (Sec. 4.3); with no split or validation set stated (Sec. 6), the pairs may have been chosen on the test data.
-- **Capacity confound.** The two-view model receives two image streams (inference; fusion undescribed, Sec. 3.2); no control feeds one view twice, so the gain is not shown to come from the second angle.
-- **Headroom.** LPC resynthesis of the real audio scores 2.5291 and 2.6255 PESQ (Table 2); the gap from the best pair to it (0.56 and 0.63) exceeds the multi-view gain (inference).
+- **Capacity confound.** The two-view model receives two image streams (<!--calc-->fusion undescribed, Sec. 3.2); no control feeds one view twice, so the gain is not shown to come from the second angle.
+- **Headroom.** LPC resynthesis of the real audio scores 2.5291 and 2.6255 PESQ (Table 2); the gap from the best pair to it (0.56 and 0.63) exceeds the multi-view gain<!--calc-->.
 - **"First" and "language independent".** Multi-view input predates the paper in lip reading, from 2006 (Sec. 2) to [[4]](#ref-4). Language and vocabulary independence (Sec. 1, Sec. 3) are untested; the authors leave the limited lexicon to future work (Sec. 6).
 - **Authors' caveats.** The results are called preliminary (Sec. 4.3, Sec. 6), and model size is said to exceed on-camera deployment (Sec. 6).
 

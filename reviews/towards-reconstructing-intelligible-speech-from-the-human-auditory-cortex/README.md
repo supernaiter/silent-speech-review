@@ -41,15 +41,15 @@ The paper [[1]](#ref-1) changes the decoding target (M06), adds listener scoring
 
 ### M06 Processing and decoding: decoding target
 
-**Usual approach:** among heard-speech intracranial reconstruction studies first public 2017 or earlier (target bioRxiv 2018-06; 2018 works counted as [concurrent]), all 5 decode a spectrogram, 4 by linear regression and 1 by a deep network, and Pasley et al. also decode modulation energy (pattern match, Appendix) [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6). The paper departs in the target, an autoencoder code of WORLD parameters pretrained on 80 hours of external speech.
+**Usual approach:** among heard-speech intracranial reconstruction studies first public 2017 or earlier (target bioRxiv 2018-06; 2018 works counted as [concurrent]), all 5 decode a spectrogram, 4 by linear regression and 1 by a deep network, and Pasley et al. also decode modulation energy (Appendix) [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6). The paper departs in the target, an autoencoder code of WORLD parameters pretrained on 80 hours of external speech.
 
-**State of the art:** for heard speech, Li et al. (2024) [later] decode a frozen pretrained wav2vec 2.0 latent from 9 participants listening to TIMIT sentences, and listeners transcribe 71.6% of words [[7]](#ref-7). Their ESTOI of 0.377 is below the target's 0.47, but the target averaged repeated responses (inference). For production, listeners match 94.34% of sentences among 6 and transcribe at a median 43.75% WER [[8]](#ref-8) (2025) [later].
+**State of the art:** for heard speech, Li et al. (2024) [later] decode a frozen pretrained wav2vec 2.0 latent from 9 participants listening to TIMIT sentences, and listeners transcribe 71.6% of words [[7]](#ref-7). Their ESTOI of 0.377 is below the target's 0.47, but the target averaged repeated responses<!--calc-->. For production, listeners match 94.34% of sentences among 6 and transcribe at a median 43.75% WER [[8]](#ref-8) (2025) [later].
 
-Before the target, 5 studies decoded synthesizer-like parameters from neural signals, all during production and 4 from the Guenther lineage; none decoded a compressed code (Appendix). The evidence isolates the coding step, not the corpus: coded parameters gain +17.5% relative ESTOI over the network spectrogram (0.47 against 0.40) while raw parameters lose (0.30) (inference). A later heard-speech latent decoder correlated worse than direct mel decoding [[9]](#ref-9) [later]. Every model receives both bands (Fig. 1), so the band change does not confound the target comparison. Verdict: ahead for heard speech, credited to the externally pretrained compressed target, with the five-patient ESTOI ordering as repetition.
+Before the target, 5 studies decoded synthesizer-like parameters from neural signals, all during production and 4 from the Guenther lineage; none decoded a compressed code (Appendix). The evidence isolates the coding step, not the corpus: coded parameters gain +17.5% relative ESTOI over the network spectrogram (0.47 against 0.40) while raw parameters lose (0.30)<!--calc-->. A later heard-speech latent decoder correlated worse than direct mel decoding [[9]](#ref-9) [later]. Every model receives both bands (Fig. 1), so the band change does not confound the target comparison. Verdict: ahead for heard speech, credited to the externally pretrained compressed target, with the five-patient ESTOI ordering as repetition.
 
 ### M12 Evaluation: listener intelligibility test
 
-**Usual approach:** correlation, as the authors themselves state (Introduction). All 10 reconstruction evaluations in the topic table first public 2017 or earlier score correlation, and none has listeners rate decoded audio (pattern match, Appendix).
+**Usual approach:** correlation, as the authors themselves state (Introduction). All 10 reconstruction evaluations in the topic table first public 2017 or earlier score correlation, and none has listeners rate decoded audio (Appendix).
 
 **State of the art:** listeners match 94.34% of sentences among 6 and transcribe at a median 43.75% WER in production [[8]](#ref-8) (2025) [later]; for heard speech, 71.6% of words are transcribed [[7]](#ref-7) [later]; open transcription arrived concurrently, a median 31% WER with a 25-word pool [[10]](#ref-10) [concurrent].
 
@@ -64,13 +64,13 @@ The design departs from the field, but a difference not supported well enough st
 | M03 Training and adaptation | Per-patient fit; duration sweep 10–30 min | Per-subject training | – | standard |
 | M04 Use-time action | Listening to stories, sentences and digits | Listening to presented speech | – | standard |
 | M05 Sensors | ECoG grids and depth electrodes; low-frequency plus high-gamma input | Clinical ECoG, high gamma | – | standard |
-| M06 Processing and decoding | Network to pretrained autoencoder code of WORLD parameters | Spectrogram target (pattern match 5) | [[7]](#ref-7) (2024): 71.6% heard-speech word transcription | ahead |
+| M06 Processing and decoding | Network to pretrained autoencoder code of WORLD parameters | Spectrogram target (5) | [[7]](#ref-7) (2024): 71.6% heard-speech word transcription | ahead |
 | M07 Lexicon and LM | None; closed set of 10 digits | No language model | – | standard |
 | M08 Output | WORLD-synthesized audio | Spectrogram inverted to audio | – | standard |
 | M09 Confirmation | None (offline) | Offline study | – | not applicable |
 | M10 Correction | None (offline) | Offline study | – | not applicable |
 | M11 Reference construction | Presented stimulus; responses averaged over repeats | Presented stimulus | – | standard |
-| M12 Evaluation | ESTOI; 11 listeners, 10 digits, MOS | Correlation (pattern match 10) | [[8]](#ref-8) (2025): 94.34% six-sentence match | standard |
+| M12 Evaluation | ESTOI; 11 listeners, 10 digits, MOS | Correlation (10) | [[8]](#ref-8) (2025): 94.34% six-sentence match | standard |
 | M13 Device and cost | Offline clinical recording | Offline clinical recording | – | standard |
 
 ## Where the claims outrun the evidence
@@ -140,12 +140,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text (M11) is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers (M12).
-- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes (M04) and patch sweep (M05) are standard; the ca. 1 cm² area picks and scores positions on the same trials (M12 behind).
-- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote (M06) is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation (M12) is behind: no chance, spread or separate selection data.
-- [Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts](../deep-learning-the-eeg-manifold-for-phonological-categorization-from-active-thoughts/) (2019). Decoder (M06) standard: covariance input and CNN-LSTM-autoencoder hierarchy are the group's AAAI-19 design. Evaluation (M12) behind: no chance reference for the LOSO results.
-- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection (M06) and own-voice concatenation (M08) are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test (M12) on 30 best words; naturalness unmeasured.
-- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). M06 standard: deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input. M12 behind: one validation split vs copied 10-fold baselines, no spread or chance.
+- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers.
+- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes and patch sweep are standard; the ca. 1 cm² area picks and scores positions on the same trials (evaluation behind).
+- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation is behind: no chance, spread or separate selection data.
+- [Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts](../deep-learning-the-eeg-manifold-for-phonological-categorization-from-active-thoughts/) (2019). Decoder standard: covariance input and CNN-LSTM-autoencoder hierarchy are the group's AAAI-19 design. Evaluation behind: no chance reference for the LOSO results.
+- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection and own-voice concatenation are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test on 30 best words; naturalness unmeasured.
+- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). A deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input; one validation split against copied 10-fold baselines, no spread or chance level.
 
 ---
 

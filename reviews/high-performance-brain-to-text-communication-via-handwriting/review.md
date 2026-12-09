@@ -4,13 +4,13 @@ Francis R. Willett, Donald T. Avansino, Leigh R. Hochberg, Jaimie M. Henderson, 
 
 ## Verdict
 
-The paper changes the use-time action (M04, attempted handwriting), training label timing (M02, HMM labels from neural data) and the decoder (M06, a causal character RNN) [[1]](#ref-1). The action is the contribution that matters: no wiki study dated 2020 or earlier decodes handwriting (Appendix), and the authors show letters are more separable than straight lines (72% larger nearest-neighbour distances, Fig. 4). Its 90 characters per minute, at 5.4% error and without editing, about 85 correct (inference), more than double the 39.2 correct characters per minute the same participant reached by point-and-click, but that system also differed in decoder (Kalman filter) [[2]](#ref-2). All three components are standard under the verdict rules: the evidence is one participant, as the authors state, and neither the HMM labelling nor the RNN is compared with an alternative [[3]](#ref-3), [[4]](#ref-4). The Abstract labels its ">99%" figure offline; the open problems are its unstated corpus and out-of-vocabulary substitutions, while online word error rate was 25.1% (Table 1). Attempted speech at 62 words per minute [[5]](#ref-5) and a 110 characters per minute peak in one finger-typing participant [[6]](#ref-6) have since gone further [later].
+The paper changes the use-time action (M04, attempted handwriting), training label timing (M02, HMM labels from neural data) and the decoder (M06, a causal character RNN) [[1]](#ref-1). The action is the contribution that matters: no study dated 2020 or earlier decodes handwriting (Appendix), and the authors show letters are more separable than straight lines (72% larger nearest-neighbour distances, Fig. 4). Its 90 characters per minute, at 5.4% error and without editing, about 85 correct<!--calc-->, more than double the 39.2 correct characters per minute the same participant reached by point-and-click, but that system also differed in decoder (Kalman filter) [[2]](#ref-2). All three components are standard under the verdict rules: the evidence is one participant, as the authors state, and neither the HMM labelling nor the RNN is compared with an alternative [[3]](#ref-3), [[4]](#ref-4). The Abstract labels its ">99%" figure offline; the open problems are its unstated corpus and out-of-vocabulary substitutions, while online word error rate was 25.1% (Table 1). Attempted speech at 62 words per minute [[5]](#ref-5) and a 110 characters per minute peak in one finger-typing participant [[6]](#ref-6) have since gone further [later].
 
 ## Against the field, component by component
 
 ### M04 Use-time action: attempted handwriting
 
-**Usual approach:** Among 154 neural text-entry studies the most often named action is imagined or inner speech (68), then attempted speech (56), with cursor or keyboard selection in 37 (pattern match, upper bounds). The paper replaces its lineage's point-and-click keyboard with handwriting.
+**Usual approach:** Among 154 neural text-entry studies the most often named action is imagined or inner speech (68), then attempted speech (56), with cursor or keyboard selection in 37 (upper bounds). The paper replaces its lineage's point-and-click keyboard with handwriting.
 
 **State of the art:** In 2017 T5 typed 39.2 correct characters per minute by point-and-click [[2]](#ref-2). In 2026 finger typing peaked at 110 characters per minute (1.6% word error rate, 5-gram model) in one of two participants [[6]](#ref-6) [later].
 
@@ -18,7 +18,7 @@ The design is new (Appendix), but tested in one participant (§ Discussion); an 
 
 ### M02 Training-only supervision: label timing without observable output
 
-**Usual approach:** Alignment-free CTC is the most named timing design (64 of 154, against 40 naming an HMM or forced alignment; pattern match). Earlier forced alignment took labels from audio and imposed them on ECoG [[8]](#ref-8); Brain2Char used CTC with synchronous speech [[3]](#ref-3). The target fits HMM templates to neural data alone.
+**Usual approach:** Alignment-free CTC is the most named timing design (64 of 154, against 40 naming an HMM or forced alignment). Earlier forced alignment took labels from audio and imposed them on ECoG [[8]](#ref-8); Brain2Char used CTC with synchronous speech [[3]](#ref-3). The target fits HMM templates to neural data alone.
 
 **State of the art:** [[4]](#ref-4) (2024) [later], 2.5% online word error rate at 125,000 words; its text does not name the loss, while [[5]](#ref-5) [later] states CTC.
 
@@ -26,19 +26,19 @@ Fitting labels without audio is a real step, but the paper does not compare it w
 
 ### M06 Decoder: streaming character RNN
 
-**Usual approach:** A recurrent or CTC decoder plus a language model (decode step in 61 of 96 studies of the published decoder table, slot-filled). The target emits character and new-character probabilities with a one-second delay (Fig. 2), no language model online.
+**Usual approach:** A recurrent or CTC decoder plus a language model (decode step in 61 of 96 studies of the published decoder table). The target emits character and new-character probabilities with a one-second delay (Fig. 2), no language model online.
 
 **State of the art:** [[4]](#ref-4) (2024) [later], 2.5% online word error rate, against the target's raw 25.1% (Table 1): words after real-time language models against raw characters. Verdict: standard.
 
 ### M07 Use-time lexicon: language model only after the fact
 
-**Usual approach:** An n-gram model is named in 134 of 1,162 studies (pattern match, online or offline not separated). The [concurrent] small-vocabulary study [[9]](#ref-9) ran its model in real time (median word error rate 60.5% to 25.6%, 50 words).
+**Usual approach:** An n-gram model is named in 134 of 1,162 studies (online or offline not separated). The [concurrent] small-vocabulary study [[9]](#ref-9) ran its model in real time (median word error rate 60.5% to 25.6%, 50 words).
 
 **State of the art:** [[4]](#ref-4) (2024) [later]. The target's 50,000-word bigram corrects stored outputs only (Table 1). Verdict: standard.
 
 ### M12 Evaluation: held-out copy-typing sentences
 
-**Usual approach:** A sentence-disjoint test (21 against 10 on repeated training sentences, pattern match); the target follows it.
+**Usual approach:** A sentence-disjoint test (21 against 10 on repeated training sentences); the target follows it.
 
 **State of the art:** [[5]](#ref-5) (2023) [later], 23.8% on sentences never duplicated in training; [[4]](#ref-4) does not state its split. Verdict: standard.
 
@@ -46,25 +46,25 @@ Fitting labels without audio is a real step, but the paper does not compare it w
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | T5 prompted sentences | Prompted sentences (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | HMM labels from neural data | Alignment-free CTC (pattern match 64) | [[4]](#ref-4) (2024): online WER 2.5% | standard |
-| M03 Training and adaptation | Daily recalibration, 50 sentences | Daily supervised recalibration (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Attempted handwriting, 31 characters | Imagined or inner speech (pattern match 68) | [[6]](#ref-6) (2026): peak 110 characters per minute, one participant | standard |
-| M05 Sensors | Two microelectrode arrays, hand knob | Implanted arrays (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Causal character RNN | RNN or CTC decoder + LM (slot-filled 61) | [[4]](#ref-4) (2024): online WER 2.5% | standard |
-| M07 Lexicon and LM | Offline 50,000-word bigram only | n-gram LM in the loop (pattern match 134) | [[4]](#ref-4) (2024): online WER 2.5% | standard |
-| M08 Output | Characters, 31-symbol set | Phonemes (pattern match 63) | – | standard |
-| M09 Confirmation | Characters shown as detected | No confirmation step (slot-filled 82) | – | standard |
-| M10 Correction | No backspace | No correction step (slot-filled 82) | – | standard |
-| M11 Reference construction | Prompted text; free typing unstated | Prompted text (slot-filled 234) | – | standard |
-| M12 Evaluation | Held-out sentences, one participant | Sentence-disjoint test (pattern match 21) | [[5]](#ref-5) (2023): WER 23.8%, sentence-disjoint | standard |
-| M13 Device and cost | One participant, percutaneous implant | Single-participant implant (slot-filled 6,075) | – | standard |
+| M01 Training-time action | T5 prompted sentences | Prompted sentences (3,882) | – | standard |
+| M02 Training-only supervision | HMM labels from neural data | Alignment-free CTC (64) | [[4]](#ref-4) (2024): online WER 2.5% | standard |
+| M03 Training and adaptation | Daily recalibration, 50 sentences | Daily supervised recalibration (1,526) | – | standard |
+| M04 Use-time action | Attempted handwriting, 31 characters | Imagined or inner speech (68) | [[6]](#ref-6) (2026): peak 110 characters per minute, one participant | standard |
+| M05 Sensors | Two microelectrode arrays, hand knob | Implanted arrays (7,329) | – | standard |
+| M06 Processing and decoding | Causal character RNN | RNN or CTC decoder + LM (61) | [[4]](#ref-4) (2024): online WER 2.5% | standard |
+| M07 Lexicon and LM | Offline 50,000-word bigram only | n-gram LM in the loop (134) | [[4]](#ref-4) (2024): online WER 2.5% | standard |
+| M08 Output | Characters, 31-symbol set | Phonemes (63) | – | standard |
+| M09 Confirmation | Characters shown as detected | No confirmation step (82) | – | standard |
+| M10 Correction | No backspace | No correction step (82) | – | standard |
+| M11 Reference construction | Prompted text; free typing unstated | Prompted text (234) | – | standard |
+| M12 Evaluation | Held-out sentences, one participant | Sentence-disjoint test (21) | [[5]](#ref-5) (2023): WER 23.8%, sentence-disjoint | standard |
+| M13 Device and cost | One participant, percutaneous implant | Single-participant implant (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The ">99%" figure (Abstract) uses a bigram model with an unstated corpus that swaps out-of-vocabulary words (Extended Data Table 1).
 - The free-typing benchmark of 24.4 correct characters per minute (§ Decoding handwritten sentences) is T6's rate [[2]](#ref-2); T5 was the best of three (§ Discussion), so the comparison confounds participant with interface.
-- The Abstract pairs the 90 characters per minute plateau (5.4% error, Fig. 2c) with 94.1% accuracy, the complement of the five-day 5.9% error (Table 1) (inference).
+- The Abstract pairs the 90 characters per minute plateau (5.4% error, Fig. 2c) with 94.1% accuracy, the complement of the five-day 5.9% error (Table 1)<!--calc-->.
 - No backspace was implemented (§ Decoding handwritten sentences), whereas the compared keyboard had one [[2]](#ref-2).
 - Reduced calibration is an offline simulation, as the authors say (§ Daily decoder retraining); an online test came [later] in T5, 6.35% character error rate over 403 days [[10]](#ref-10).
 

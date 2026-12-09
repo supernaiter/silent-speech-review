@@ -4,29 +4,29 @@ K R Prajwal, Triantafyllos Afouras, Andrew Zisserman. Interspeech 2024. [doi:10.
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoder (M06), a frozen Whisper fed with mapped AV-HuBERT features, and the training regime (M03), an interface trained through it; both are standard, since Lip2Vec and LiteVSR already decoded video with pretrained speech recognizers [[2]](#ref-2), [[3]](#ref-3), as Sec. 2.1 concedes. New is only the combination of text loss and a frozen off-the-shelf encoder-decoder ASR: Lip2Vec regressed audio latents into a CTC model, and OpenSR tuned video inputs with text loss against a frozen recognizer of its own trained on audio [[4]](#ref-4). The low-data headline fails at equal hours: RAVEn with self-training (audio-model pseudo-labels on the 1,759 unlabelled hours, no language model) reached 24.8% WER [[5]](#ref-5), below the paper's 25.5% despite Whisper's 680k weakly labelled hours; the 5.7-point gain is measured against Lip2Vec, which trains without transcripts. At 433 hours the 24.3% is 0.1 points under RAVEn's 24.4%, within the 0.3-point ten-run spread of another LRS3 lip reader [[6]](#ref-6) (inference). Evaluation (M12) is behind three earlier works reporting run spread; today USR 2.0 [later] reaches 23.7% at 30 labelled hours [[7]](#ref-7).
+The paper [[1]](#ref-1) changes the decoder (M06), a frozen Whisper fed with mapped AV-HuBERT features, and the training regime (M03), an interface trained through it; both are standard, since Lip2Vec and LiteVSR already decoded video with pretrained speech recognizers [[2]](#ref-2), [[3]](#ref-3), as Sec. 2.1 concedes. New is only the combination of text loss and a frozen off-the-shelf encoder-decoder ASR: Lip2Vec regressed audio latents into a CTC model, and OpenSR tuned video inputs with text loss against a frozen recognizer of its own trained on audio [[4]](#ref-4). The low-data headline fails at equal hours: RAVEn with self-training (audio-model pseudo-labels on the 1,759 unlabelled hours, no language model) reached 24.8% WER [[5]](#ref-5), below the paper's 25.5% despite Whisper's 680k weakly labelled hours; the 5.7-point gain is measured against Lip2Vec, which trains without transcripts. At 433 hours the 24.3% is 0.1 points under RAVEn's 24.4%, within the 0.3-point ten-run spread of another LRS3 lip reader [[6]](#ref-6)<!--calc-->. Evaluation (M12) is behind three earlier works reporting run spread; today USR 2.0 [later] reaches 23.7% at 30 labelled hours [[7]](#ref-7).
 
 ## Against the field, component by component
 
 ### M06 Processing: a frozen speech recognizer as decoder
 
-**Usual approach:** a text decoder trained with the recognizer; of 407 prior VSR/AVSR studies, 146 name CTC, 136 an attention encoder-decoder, 55 hybrid CTC/attention (keyword matches, Appendix). A pretrained audio speech-recognition stack decodes video-derived features in 6 prior designs, a pretrained LLM in 1, VSP-LLM [[8]](#ref-8).
+**Usual approach:** a text decoder trained with the recognizer; of 407 prior VSR/AVSR studies, 146 name CTC, 136 an attention encoder-decoder, 55 hybrid CTC/attention (Appendix). A pretrained audio speech-recognition stack decodes video-derived features in 6 prior designs, a pretrained LLM in 1, VSP-LLM [[8]](#ref-8).
 
-**State of the art:** among decoders built on a frozen speech model, UASR-LLM [[9]](#ref-9) [later] (2025), an LLM decoder, reaches 25.3% LRS3 WER at 30 labelled hours and 21.4% at 433, 0.2 and 2.9 points below the paper (inference).
+**State of the art:** among decoders built on a frozen speech model, UASR-LLM [[9]](#ref-9) [later] (2025), an LLM decoder, reaches 25.3% LRS3 WER at 30 labelled hours and 21.4% at 433, 0.2 and 2.9 points below the paper<!--calc-->.
 
 Lip2Vec decodes mapped AV-HuBERT latents with a frozen Wav2Vec2.0 encoder and CTC layer [[2]](#ref-2); LiteVSR "directly reuses the top layers of the ASR model" [[3]](#ref-3); Sec. 2.1 credits both. Against Lip2Vec the departures are the text loss and the encoder-decoder; OpenSR, uncited, had combined both with a frozen recognizer [[4]](#ref-4). No experiment separates them, and the ablations are deferred to "the arXiv version" (Sec. 5.3), which has not appeared (Appendix). Verdict: standard.
 
 ### M03 Training: an interface into frozen models
 
-**Usual approach:** end-to-end training or full fine-tuning, named in 193 of 407 prior studies; frozen encoder 17, adapters or prompt tuning 14, LoRA 3 (keyword matches, Appendix). Lip2Vec and OpenSR's few-shot setting train only an interface to frozen models; LiteVSR does so in pre-training only, and VSP-LLM [[8]](#ref-8) QLoRA-tunes its LLM.
+**Usual approach:** end-to-end training or full fine-tuning, named in 193 of 407 prior studies; frozen encoder 17, adapters or prompt tuning 14, LoRA 3 (Appendix). Lip2Vec and OpenSR's few-shot setting train only an interface to frozen models; LiteVSR does so in pre-training only, and VSP-LLM [[8]](#ref-8) QLoRA-tunes its LLM.
 
-**State of the art:** USR 2.0 Large [[7]](#ref-7) [later] (2026), trained throughout with pseudo-labels, reaches 23.7% at 30 labelled and 1,759 unlabelled hours without an external language model, 1.8 points (7% relative) below the paper (inference).
+**State of the art:** USR 2.0 Large [[7]](#ref-7) [later] (2026), trained throughout with pseudo-labels, reaches 23.7% at 30 labelled and 1,759 unlabelled hours without an external language model, 1.8 points (7% relative) below the paper<!--calc-->.
 
 Fig. 1 states "Only the mapping network (specified by open lock) is trained", but Sec. 4.2 fine-tunes AV-HuBERT for two epochs, and no mapper-only result is given. Verdict: standard.
 
 ### M12 Evaluation: the LRS3 comparison and run variability
 
-**Usual approach:** one WER per system with no training-run spread, 86 of 88 prior LRS3 lip-reading studies (main text); 14 of 88 name self-training or pseudo-labels (keyword matches, Appendix).
+**Usual approach:** one WER per system with no training-run spread, 86 of 88 prior LRS3 lip-reading studies (main text); 14 of 88 name self-training or pseudo-labels (Appendix).
 
 **State of the art:** at 30 labelled and 1,759 unlabelled hours without an external language model or LLM decoder, 24.8% then (RAVEn, 2023) [[5]](#ref-5) and 23.7% now (USR 2.0, 2026, [later]) [[7]](#ref-7); at 433 hours, 24.4% and 21.5% (21.4% with an LLM decoder [[9]](#ref-9)).
 
@@ -38,24 +38,24 @@ Table 1's "ASR-aided training" group (Sec. 5.1) omits RAVEn, cited as reference 
 |---|---|---|---|---|
 | M01 Training-time action | LRS3, VoxCeleb2 | Voiced corpora | – | standard |
 | M02 Training-only supervision | Transcripts only | Text labels | – | standard |
-| M03 Training and adaptation | Mapper into frozen Whisper; encoder tuned 2 epochs | Full fine-tuning; of 407 prior (pattern match 193) | [[7]](#ref-7) 23.7% WER, 30 h | standard |
+| M03 Training and adaptation | Mapper into frozen Whisper; encoder tuned 2 epochs | Full fine-tuning; of 407 prior (193) | [[7]](#ref-7) 23.7% WER, 30 h | standard |
 | M04 Use-time action | Video only at test | Voiced speech | – | standard |
 | M05 Sensors | Mouth crops | Mouth crops | – | standard |
-| M06 Processing and decoding | Frozen Whisper on mapped features | Decoder trained with recognizer (CTC); of 407 prior (pattern match 146) | [[9]](#ref-9) 25.3% WER, 30 h, frozen speech model | standard |
+| M06 Processing and decoding | Frozen Whisper on mapped features | Decoder trained with recognizer (CTC); of 407 prior (146) | [[9]](#ref-9) 25.3% WER, 30 h, frozen speech model | standard |
 | M07 Lexicon and LM | Beam 40, no external LM | Neural LM or none | – | standard |
 | M08 Output | Whisper BPE text | Subword text | – | standard |
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3 transcripts | Corpus transcripts | – | standard |
-| M12 Evaluation | One WER per cell, no spread | No run spread; of 88 prior LRS3 (pattern match 86) | [[7]](#ref-7) 23.7% WER, 30 h | behind |
+| M12 Evaluation | One WER per cell, no spread | No run spread; of 88 prior LRS3 (86) | [[7]](#ref-7) 23.7% WER, 30 h | behind |
 | M13 Device and cost | Training GPUs only | Mixed | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- Abstract: "an impressive gain of 5.7 WER in the low data regime" compares with Lip2Vec's 31.2% (Table 1), trained without transcripts [[2]](#ref-2); RAVEn at equal hours is 0.7 points better (inference) [[5]](#ref-5).
-- The claim of "state-of-the-art results on the standard lip-reading benchmarks" (Sec. 1) rests on LRS3 alone (Sec. 4.1) and, at 433 hours, a 0.1-point lead (inference) without spread.
+- Abstract: "an impressive gain of 5.7 WER in the low data regime" compares with Lip2Vec's 31.2% (Table 1), trained without transcripts [[2]](#ref-2); RAVEn at equal hours is 0.7 points better<!--calc--> [[5]](#ref-5).
+- The claim of "state-of-the-art results on the standard lip-reading benchmarks" (Sec. 1) rests on LRS3 alone (Sec. 4.1) and, at 433 hours, a 0.1-point lead<!--calc--> without spread.
 - Sec. 1 claims "a significant improvement" in visual language identification; Sec. 6 states the earlier splits were not released and argues its shorter clips make the test harder; 78.7% against 67.2% compares different splits, and significance is untested.
-- No check excludes the TED talks behind the LRS3 test set (Sec. 4.1) from Whisper's 680k hours of weakly labelled audio (inference).
+- No check excludes the TED talks behind the LRS3 test set (Sec. 4.1) from Whisper's 680k hours of weakly labelled audio<!--calc-->.
 
 ## What the field needs next
 

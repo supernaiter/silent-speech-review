@@ -49,15 +49,15 @@ The authors note that earlier work used channel cross-covariance (Sec. I), so th
 
 ### M03 Training: frozen ImageNet weights and window augmentation
 
-**Usual approach:** Training from scratch: 1 of 58 priors uses an image-pretrained backbone, on MEG [[3]](#ref-3); the authors cite cross-subject CNN pretraining (Sec. I). 14 of 58 name overlapping windows or augmentation (keyword matches, 15 not determined, Appendix); Nguyen et al. cut three overlapping 2-s epochs per trial of this dataset [[4]](#ref-4).
+**Usual approach:** Training from scratch: 1 of 58 priors uses an image-pretrained backbone, on MEG [[3]](#ref-3); the authors cite cross-subject CNN pretraining (Sec. I). 14 of 58 name overlapping windows or augmentation (15 not determined, Appendix); Nguyen et al. cut three overlapping 2-s epochs per trial of this dataset [[4]](#ref-4).
 
 **State of the art:** Jhilal et al. (2026) [later], MEG, 21 participants pooled, trial-grouped 10-fold, partial fine-tuning: pretrained ResNet-18 against random initialisation, 3-class vowels 60.6% against 53.3% (chance 33%; balanced accuracy) [[7]](#ref-7).
 
-The "first" claim holds for EEG (Sec. I; 0 of 47 scalp-EEG priors, Appendix), not as worded in Sec. VII ("imagined prompts"), which Dash et al. precede on MEG [[3]](#ref-3). Without a random-initialisation arm, the value of ImageNet features is unmeasured. Without augmentation, accuracy is about 48-57% against 50% chance (Fig. 5), which the authors attribute to fewer training data (Sec. V); under a 100-epoch cap with patience 30 (Sec. IV-D), the augmented arm also gets 17 times more updates per epoch (inference). Verdict: standard.
+The "first" claim holds for EEG (Sec. I; 0 of 47 scalp-EEG priors, Appendix), not as worded in Sec. VII ("imagined prompts"), which Dash et al. precede on MEG [[3]](#ref-3). Without a random-initialisation arm, the value of ImageNet features is unmeasured. Without augmentation, accuracy is about 48-57% against 50% chance (Fig. 5), which the authors attribute to fewer training data (Sec. V); under a 100-epoch cap with patience 30 (Sec. IV-D), the augmented arm also gets 17 times more updates per epoch<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: comparator rows and chance
 
-**Usual approach:** A cross-validation or random-split term, 28 of 58 priors (keyword matches, upper bound; 8 also name a held-out-subject test; 15 not determined; Appendix).
+**Usual approach:** A cross-validation or random-split term, 28 of 58 priors (upper bound; 8 also name a held-out-subject test; 15 not determined; Appendix).
 
 **State of the art:** Tates et al. (2026) [later], same dataset, pairwise tasks: pooled medians 0.74 with trial-grouped folds against 0.89 stratified, 0.55 after imagery ends; grouped decoding stays above chance [[5]](#ref-5).
 
@@ -78,13 +78,13 @@ Table 3 lists S2 as 70.8 ± 7.8 where Nguyen et al. give 70.0 ± 7.8 [[4]](#ref-
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Cued prompt identity | Cue as reference | – | standard |
-| M12 Evaluation | Per-subject 10-fold CV over whole trials, 15% validation, kappa; no test against chance | CV or random split; of 58 prior (pattern match 28) | Same data, pairwise tasks: trial-grouped vs stratified folds 0.74 vs 0.89 [[5]](#ref-5) [later] | standard |
+| M12 Evaluation | Per-subject 10-fold CV over whole trials, 15% validation, kappa; no test against chance | CV or random split; of 58 prior (28) | Same data, pairwise tasks: trial-grouped vs stratified folds 0.74 vs 0.89 [[5]](#ref-5) [later] | standard |
 | M13 Device and cost | Offline; about 4 min training on one GPU | Offline | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Superior" (Sec. VII) against "comparable" (Sec. I), on comparators from other partitions (Table 3; Table 6).
-- Table 7 counts 1,200 trials per short-word and 1,600 per vowel prompt (Fig. 6 swaps them): 200 per participant, against 100 per prompt per session [[4]](#ref-4) (inference).
+- Table 7 counts 1,200 trials per short-word and 1,600 per vowel prompt (Fig. 6 swaps them): 200 per participant, against 100 per prompt per session [[4]](#ref-4)<!--calc-->.
 - Short versus long is explained by word complexity (Sec. V), and the authors grant that prompt length discriminates (Sec. VI); duration and the on-screen cue explain it without inner speech [[5]](#ref-5).
 
 ## What the field needs next
@@ -146,12 +146,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/) (2021). Tattoo-like electrodes (M05) and 10-h wear tests (M13) are standard; 92.64% on 110 words is tenfold CV, no participant count or held-out session (M12, behind); all-weather rests on 4-8 word subsets.
-- [Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication](../decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication/) (2021). Metric-learning decoder (M06) and word addition (M03) are standard: the authors' 2020 Siamese+k-NN did the former, cited work the latter; the spectral input's own effect is unquantified.
-- [EMA2S: An End-to-End Multimodal Articulatory-to-Speech System](../ema2s-an-end-to-end-multimodal-articulatory-to-speech-system/) (2021). Speech-latent target (M02) has a 2017 precedent and small, mixed gains with no spread reported; spectrogram-loss-only end-to-end loses to WORLD (M06); a preference test replaces listener transcription (M12).
-- [High-performance brain-to-text communication via handwriting](../high-performance-brain-to-text-communication-via-handwriting/) (2021). Attempted handwriting (M04) is a new text-entry action, shown in one participant; label timing (M02) and decoder (M06) are standard and untested against alternatives.
+- [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/) (2021). Tattoo-like electrodes and 10-h wear tests are standard; 92.64% on 110 words is tenfold CV, no participant count or held-out session (evaluation, behind); all-weather rests on 4-8 word subsets.
+- [Decoding Imagined Speech Based on Deep Metric Learning for Intuitive BCI Communication](../decoding-imagined-speech-based-on-deep-metric-learning-for-intuitive-bci-communication/) (2021). Metric-learning decoder and word addition are standard: the authors' 2020 Siamese+k-NN did the former, cited work the latter; the spectral input's own effect is unquantified.
+- [EMA2S: An End-to-End Multimodal Articulatory-to-Speech System](../ema2s-an-end-to-end-multimodal-articulatory-to-speech-system/) (2021). Speech-latent target has a 2017 precedent and small, mixed gains with no spread reported; spectrogram-loss-only end-to-end loses to WORLD; a preference test replaces listener transcription.
+- [High-performance brain-to-text communication via handwriting](../high-performance-brain-to-text-communication-via-handwriting/) (2021). Attempted handwriting is a new text-entry action, shown in one participant; label timing and decoder are standard and untested against alternatives.
 - [Neuroprosthesis for decoding speech in a paralyzed person with anarthria](../neuroprosthesis-for-decoding-speech-in-a-paralyzed-person-with-anarthria/) (2021). Sentence decoding from a person who cannot speak holds for 50 words and one participant; the decoder is standard for 2021, and an LM restricted to the test vocabulary drives the gain.
-- [Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity](../real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi/) (2021). Closed-loop sEEG word synthesis (M06) and audible-to-imagined transfer (M04) are standard; one participant; imagined output gets no word-content test (M12 behind Martin 2014).
+- [Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity](../real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi/) (2021). Closed-loop sEEG word synthesis and audible-to-imagined transfer are standard; one participant; imagined output gets no word-content test (evaluation behind Martin 2014).
 
 ---
 

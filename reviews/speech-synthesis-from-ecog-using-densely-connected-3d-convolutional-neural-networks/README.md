@@ -41,15 +41,15 @@ The paper changes two components: the neural-to-spectrogram regressor (M06), a p
 
 ### M06 Processing: neural-to-spectrogram regressor
 
-**Usual approach:** Among 180 unique studies on intracranial speech synthesis (pattern match, upper bound, Appendix), the full texts most often name recurrent sequence models (79), then linear regression (67), transformers (65) and 3D convolution (47); DenseNet appears in 11. The target treats the 8 × 8 grid and nine temporal offsets as a 3D volume (§2.2) for an 83,000-parameter DenseNet (§2.4).
+**Usual approach:** Among 180 unique studies on intracranial speech synthesis (upper bound, Appendix), the full texts most often name recurrent sequence models (79), then linear regression (67), transformers (65) and 3D convolution (47); DenseNet appears in 11. The target treats the 8 × 8 grid and nine temporal offsets as a 3D volume (§2.2) for an 83,000-parameter DenseNet (§2.4).
 
-**State of the art:** A [later] 2024 framework reaches a mean spectrogram PCC of 0.806 over 48 ECoG participants with a non-causal 3D ResNet (causal 0.797), against 0.745 for an LSTM [[5]](#ref-5). The target's six participants range from r = 0.19 to 0.69 (§3; mean 0.41 (inference)); tasks and data differ, so this is context, not a controlled gap.
+**State of the art:** A [later] 2024 framework reaches a mean spectrogram PCC of 0.806 over 48 ECoG participants with a non-causal 3D ResNet (causal 0.797), against 0.745 for an LSTM [[5]](#ref-5). The target's six participants range from r = 0.19 to 0.69 (§3; mean 0.41<!--calc-->); tasks and data differ, so this is context, not a controlled gap.
 
 Linear models appear only as motivation (Abstract), and no baseline regressor is trained on the same folds. [Later] tests split. On Dutch sentences from sEEG, a recurrent encoder-decoder had lower test MSE than a DenseNet in all three participants (P1: 2.1 vs 7.4, Table 1), but that DenseNet received raw time series instead of the target's windowed averages [[2]](#ref-2). On HD ECoG, a DenseNet re-tuned per subject with Optuna had significantly higher correlation than MLP and sequence models (H = 14.26), yet the authors call its gains over the sequence model marginal [[3]](#ref-3). On ten sEEG speakers, a 3D-CNN gave a worse mean MCD than a fully connected network (5.04 vs 4.55 dB, Table I) [[6]](#ref-6), which cuts against 3D convolution as the small-data choice. Verdict: standard: a competitive architecture, not a demonstrated advantage.
 
 ### M08 Output: waveform generation
 
-**Usual approach:** A pretrained neural vocoder is the most frequent waveform step in the same 180-study population (51, pattern match, Appendix), ahead of unit selection (30), parametric vocoders (15) and Griffin-Lim (11). The target's WaveNet, trained on about 24 h of single-speaker LJ-Speech (§2.5), matches today's default.
+**Usual approach:** A pretrained neural vocoder is the most frequent waveform step in the same 180-study population (51, Appendix), ahead of unit selection (30), parametric vocoders (15) and Griffin-Lim (11). The target's WaveNet, trained on about 24 h of single-speaker LJ-Speech (§2.5), matches today's default.
 
 **State of the art:** The best waveform-level value in the reused table (2024) is a mean MCD of 4.55 dB on a public sEEG word dataset with a WaveGlow vocoder [[6]](#ref-6) ([later]).
 
@@ -57,7 +57,7 @@ The vocoder voice is not the participant's; the claim that it captures "the spea
 
 ### M12 Evaluation: reconstruction test
 
-**Usual approach:** Of 173 unique neural-reconstruction studies (pattern match, Appendix), 122 report correlation, 45 a human listening test and 20 identification among candidates. The target reports per-bin correlation and STOI against a null that swaps two parts of each recording and retrains, 60 times per participant (§3). This null keeps the temporal statistics of both signals, unlike a label shuffle (inference); the STOI null is a single randomized spectrogram at the 95th percentile (§3).
+**Usual approach:** Of 173 unique neural-reconstruction studies (Appendix), 122 report correlation, 45 a human listening test and 20 identification among candidates. The target reports per-bin correlation and STOI against a null that swaps two parts of each recording and retrains, 60 times per participant (§3). This null keeps the temporal statistics of both signals, unlike a label shuffle<!--calc-->; the STOI null is a single randomized spectrogram at the 95th percentile (§3).
 
 **State of the art:** A [later] 2023 HD ECoG study identifies 12 words from reconstructions at 92–100% (chance 8%) and adds listener judgments at 58–66% (chance 50%) [[3]](#ref-3). The [concurrent] 2019 sentence system reports a median listener-transcription WER of 31% with a 25-word pool [[4]](#ref-4).
 
@@ -72,20 +72,20 @@ Verdict: standard; the missing perceptual test matters most for a paper whose he
 | M03 Training and adaptation | Per participant, 8.5-12.7 min | Per-participant training | – | standard |
 | M04 Use-time action | Overt reading | Overt speech | – | standard |
 | M05 Sensors | 64-ch 8x8 ECoG, 4 mm | ECoG grid over speech cortex | – | standard |
-| M06 Processing and decoding | 3D DenseNet over grid x time | Recurrent model (pattern match 79/180) | [[5]](#ref-5) (2024): PCC 0.806 | standard |
+| M06 Processing and decoding | 3D DenseNet over grid x time | Recurrent model (79/180) | [[5]](#ref-5) (2024): PCC 0.806 | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
-| M08 Output | WaveNet on LJ-Speech | Neural vocoder (pattern match 51/180) | [[6]](#ref-6) (2024): MCD 4.55 dB | standard |
+| M08 Output | WaveNet on LJ-Speech | Neural vocoder (51/180) | [[6]](#ref-6) (2024): MCD 4.55 dB | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Original lapel-mic audio | Recorded audio | – | standard |
-| M12 Evaluation | Per-bin r, STOI, retrained null | Correlation (pattern match 122/173) | [[3]](#ref-3) (2023): 92-100% word ID | standard |
+| M12 Evaluation | Per-bin r, STOI, retrained null | Correlation (122/173) | [[3]](#ref-3) (2023): 92-100% word ID | standard |
 | M13 Device and cost | Offline, not real time | Offline analysis | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "High quality" and "often intelligible" (§1) rest on selected examples; no listener or identification test is reported (§3). "Most natural" (Abstract) is an unmeasured design intent.
 - The test behind p < 0.001 is not named (§3); STOI is only plotted (Fig. 5c).
-- The 5-fold unit is not stated (§3): with 50-ms frames and ±200 ms context (§2.2), frame-level folds would put neighbouring frames of one word on both sides (inference).
+- The 5-fold unit is not stated (§3): with 50-ms frames and ±200 ms context (§2.2), frame-level folds would put neighbouring frames of one word on both sides<!--calc-->.
 
 ## What the field needs next
 
@@ -140,12 +140,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text (M11) is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers (M12).
-- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes (M04) and patch sweep (M05) are standard; the ca. 1 cm² area picks and scores positions on the same trials (M12 behind).
-- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote (M06) is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation (M12) is behind: no chance, spread or separate selection data.
-- [Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts](../deep-learning-the-eeg-manifold-for-phonological-categorization-from-active-thoughts/) (2019). Decoder (M06) standard: covariance input and CNN-LSTM-autoencoder hierarchy are the group's AAAI-19 design. Evaluation (M12) behind: no chance reference for the LOSO results.
-- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection (M06) and own-voice concatenation (M08) are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test (M12) on 30 best words; naturalness unmeasured.
-- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). M06 standard: deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input. M12 behind: one validation split vs copied 10-fold baselines, no spread or chance.
+- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers.
+- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes and patch sweep are standard; the ca. 1 cm² area picks and scores positions on the same trials (evaluation behind).
+- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation is behind: no chance, spread or separate selection data.
+- [Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts](../deep-learning-the-eeg-manifold-for-phonological-categorization-from-active-thoughts/) (2019). Decoder standard: covariance input and CNN-LSTM-autoencoder hierarchy are the group's AAAI-19 design. Evaluation behind: no chance reference for the LOSO results.
+- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection and own-voice concatenation are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test on 30 best words; naturalness unmeasured.
+- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). A deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input; one validation split against copied 10-fold baselines, no spread or chance level.
 
 ---
 

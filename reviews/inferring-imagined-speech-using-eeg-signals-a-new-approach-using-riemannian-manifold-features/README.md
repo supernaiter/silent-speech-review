@@ -41,15 +41,15 @@ The paper changes the decoder (M06) to covariance tangent-space features with an
 
 ### M06 Decoder: covariance tangent-space features with an RVM
 
-**Usual approach:** 6 of the 7 prior decoders use hand-crafted statistical, spectral, wavelet, waveform or source features with a shallow classifier (4 of 7 SVM, LDA or ELM), one uses CSP with a recurrent CNN, and none uses Riemannian or tangent-space features or an RVM (pattern match, Appendix); the closest read prior classifies segment statistics with SVM and ELM [[5]](#ref-5). The authors take the representation from motor-imagery BCI (§6.2).
+**Usual approach:** 6 of the 7 prior decoders use hand-crafted statistical, spectral, wavelet, waveform or source features with a shallow classifier (4 of 7 SVM, LDA or ELM), one uses CSP with a recurrent CNN, and none uses Riemannian or tangent-space features or an RVM (Appendix); the closest read prior classifies segment statistics with SVM and ELM [[5]](#ref-5). The authors take the representation from motor-imagery BCI (§6.2).
 
-**State of the art:** On the same dataset, a 2021 [later] connectivity-image decoder with transfer learning reports mean κ 0.78 on three vowels (about 85% accuracy, inference) and at least 79.7% for every vowel subject, testing whole held-out trials with training-only augmentation [[3]](#ref-3), against 49.0% (κ 0.23) here (Table 2).
+**State of the art:** On the same dataset, a 2021 [later] connectivity-image decoder with transfer learning reports mean κ 0.78 on three vowels (about 85% accuracy)<!--calc--> and at least 79.7% for every vowel subject, testing whole held-out trials with training-only augmentation [[3]](#ref-3), against 49.0% (κ 0.23) here (Table 2).
 
-The vowel gains in Table 4 are gains over baselines whose per-subject means are 29.3–40.3% (log-variance+LDA) and 31.0–41.7% (DaSalla et al.) against 33% chance (Table 3a); the authors note this and attribute the DaSalla result to different instructions (§6.1). Of the 12 Tangent+RVM tests, run at 5% without correction (Table 4), 5 survive a Bonferroni threshold (inference). RVM and ELM differ by 3.8 and 3.5 points on vowels and short words (inference) and are, in the authors' words, equivalent on short-versus-long (p = 0.16, §6.1). A [later] tangent-space follow-up lifts its own baselines from 49.2% to 58.61% (vowels) and 49.3% to 60.35% (short words), but scores 900 epochs per subject, three per trial, with stratified 10-fold splits [[4]](#ref-4), the segment-level design the re-analysis shows inflates accuracy on this dataset [[2]](#ref-2). Verdict: standard.
+The vowel gains in Table 4 are gains over baselines whose per-subject means are 29.3–40.3% (log-variance+LDA) and 31.0–41.7% (DaSalla et al.) against 33% chance (Table 3a); the authors note this and attribute the DaSalla result to different instructions (§6.1). Of the 12 Tangent+RVM tests, run at 5% without correction (Table 4), 5 survive a Bonferroni threshold<!--calc-->. RVM and ELM differ by 3.8 and 3.5 points on vowels and short words<!--calc--> and are, in the authors' words, equivalent on short-versus-long (p = 0.16, §6.1). A [later] tangent-space follow-up lifts its own baselines from 49.2% to 58.61% (vowels) and 49.3% to 60.35% (short words), but scores 900 epochs per subject, three per trial, with stratified 10-fold splits [[4]](#ref-4), the segment-level design the re-analysis shows inflates accuracy on this dataset [[2]](#ref-2). Verdict: standard.
 
 ### M12 Evaluation: within-subject cross-validation and chance
 
-**Usual approach:** Of the 7 prior decoders, 6 reference chance and 3 test against it, by binomial model [[6]](#ref-6) or significance test [[7]](#ref-7) (pattern match, Appendix). The paper states chance at 33% and 50% (Fig. 8) and calls the results above chance with no test (Table 4 compares methods).
+**Usual approach:** Of the 7 prior decoders, 6 reference chance and 3 test against it, by binomial model [[6]](#ref-6) or significance test [[7]](#ref-7) (Appendix). The paper states chance at 33% and 50% (Fig. 8) and calls the results above chance with no test (Table 4 compares methods).
 
 **State of the art:** A 2026 [later] re-analysis groups all segments of a trial in one fold: pooled medians over pairwise contrasts fall from 0.89 to 0.74, only short versus long (about 0.75) stays clearly above chance, and its authors read the post-imagery drop to 0.55 as confirming task-related decoding [[2]](#ref-2).
 
@@ -64,13 +64,13 @@ The 0.89 comes from the re-analysis's own 1.4 s segments at 0.1 s stride, not fr
 | M03 Training and adaptation | CSP variant, features and kernels chosen from observed CV accuracy; no held-out selection set | Per-subject calibration; nested selection 1 of 7 prior | – | standard |
 | M04 Use-time action | Covert vowels and words; cue in analysed interval | Cued imagined speech | – | standard |
 | M05 Sensors | 64-channel scalp EEG, 256 Hz, 8–70 Hz | Scalp EEG | – | standard |
-| M06 Processing and decoding | CSP + covariance tangent vectors + multiclass RVM | Hand-crafted features + shallow classifier, of 7 prior (pattern match 6) | Vowels κ 0.78, same dataset [[3]](#ref-3) [later] | standard |
+| M06 Processing and decoding | CSP + covariance tangent vectors + multiclass RVM | Hand-crafted features + shallow classifier, of 7 prior (6) | Vowels κ 0.78, same dataset [[3]](#ref-3) [later] | standard |
 | M07 Lexicon and LM | None (closed set) | No lexicon | – | standard |
 | M08 Output | Class label with confidence | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Cued class label | Cue as reference | – | standard |
-| M12 Evaluation | Within-subject random 10-fold CV over whole trials; chance stated, not tested | Accuracy tested against chance, of 7 prior (pattern match 3) | Trial-grouped CV and post-imagery check, same dataset [[2]](#ref-2) [later] | behind |
+| M12 Evaluation | Within-subject random 10-fold CV over whole trials; chance stated, not tested | Accuracy tested against chance, of 7 prior (3) | Trial-grouped CV and post-imagery check, same dataset [[2]](#ref-2) [later] | behind |
 | M13 Device and cost | Offline laboratory analysis | Offline | – | standard |
 
 ## Where the claims outrun the evidence
@@ -80,7 +80,7 @@ The 0.89 comes from the re-analysis's own 1.4 s segments at 0.1 s stride, not fr
 - Sound versus meaning (§6.3) compares vowels and short words that share 3 of their subjects (Table 2).
 - Complexity (§6.3): the κ gap, 0.32 against 0.25, is untested and confounded by subject set, window length (4.5 s vs 4 s, §5.2) and class count.
 - The abstract's 70% and 95% are single-fold maxima within one subject (Table 3).
-- The 8–70 Hz band said to remove EMG (§4.2) keeps part of the EMG range (inference), and the re-analysis links one participant's separation to muscle tension [[2]](#ref-2).
+- The 8–70 Hz band said to remove EMG (§4.2) keeps part of the EMG range<!--calc-->, and the re-analysis links one participant's separation to muscle tension [[2]](#ref-2).
 
 ## What the field needs next
 
@@ -136,12 +136,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex](../decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human/) (2018). Hybrid unit/LFP/ECoG array (M05) and fused decoder (M06) are new among intracranial speech decoders but standard: whole-data selection (M12, behind); paired tests show no gain.
-- [Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG grids](../decoding-spoken-phonemes-from-sensorimotor-cortex-with-high-density-ecog-grids/) (2018). Spatiotemporal templates on HD-ECoG (M06, M05) reuse the group's gesture decoder; the density claim is untested: standard. Voice-onset and rest anchoring confound the temporal gain.
-- [Real-time classification of auditory sentences using evoked cortical activity in humans](../real-time-classification-of-auditory-sentences-using-evoked-cortical-activity/) (2018). First online sentence classifier from brain signals (M13), standard across signals; template and phone-scoring decoders (M06) standard; tests only re-identify ten training recordings.
+- [Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex](../decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human/) (2018). Hybrid unit/LFP/ECoG array and fused decoder are new among intracranial speech decoders but standard: whole-data selection (evaluation, behind); paired tests show no gain.
+- [Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG grids](../decoding-spoken-phonemes-from-sensorimotor-cortex-with-high-density-ecog-grids/) (2018). Spatiotemporal templates on HD-ECoG reuse the group's gesture decoder; the density claim is untested: standard. Voice-onset and rest anchoring confound the temporal gain.
+- [Real-time classification of auditory sentences using evoked cortical activity in humans](../real-time-classification-of-auditory-sentences-using-evoked-cortical-activity/) (2018). First online sentence classifier from brain signals, standard across signals; template and phone-scoring decoders standard; tests only re-identify ten training recordings.
 - [Speech Recognition via fNIRS Based Brain Signals](../speech-recognition-via-fnirs-based-brain-signals/) (2018). Sensor, per-listener alignment and time-segment output are standard, the latter two following an earlier fMRI model; evaluation is behind: one hearing makes classes equal time.
-- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text (M11) is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers (M12).
-- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes (M04) and patch sweep (M05) are standard; the ca. 1 cm² area picks and scores positions on the same trials (M12 behind).
+- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers.
+- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes and patch sweep are standard; the ca. 1 cm² area picks and scores positions on the same trials (evaluation behind).
 
 ---
 

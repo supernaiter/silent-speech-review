@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes the pre-training objective (M03): it moves the s
 
 **State of the art:** Without pseudo-labels, BRAVEn (2024, separate per-modality models, as listed in [[4]](#ref-4) [later]) equals this paper at Large with 30 h labelled (30.8% VSR WER) and leads with 433 h (26.6% against 28.5%); with EMA-teacher pseudo-labels USR 2.0 (2026) reaches 21.5% with an encoder of the same depth and width.
 
-Against AV-HuBERT at equal hours and size the relative gain grows with unlabelled data at Base (51.8% to 45.2% at 433 h, 46.1% to 37.8% at 1,759 h; 13% and 18%, 30 h labelled) but shrinks at Large (32.5% to 30.8%, 5%; 28.6% to 28.5% with 433 h labelled) (Tables 1, 2; relative values inference). 3 of 5 [concurrent] in-scope studies use a momentum teacher (Appendix). AV2vec reports 45.1% and 39.9% lip VSR WER (30 h, 433 h labelled) against 45.2% and 39.0% here [[2]](#ref-2), but with noise-augmented pre-training and its own AV-HuBERT baseline at 47.1% against 51.8% here; its ablation (audio-visual teacher) favours 8 of 12 blocks (5.6% against 7.7% clean AVSR, 30 h), while this paper averages all blocks.
+Against AV-HuBERT at equal hours and size the relative gain grows with unlabelled data at Base (51.8% to 45.2% at 433 h, 46.1% to 37.8% at 1,759 h; 13% and 18%, 30 h labelled) but shrinks at Large (32.5% to 30.8%, 5%; 28.6% to 28.5% with 433 h labelled) (Tables 1, 2; relative values)<!--calc-->. 3 of 5 [concurrent] in-scope studies use a momentum teacher (Appendix). AV2vec reports 45.1% and 39.9% lip VSR WER (30 h, 433 h labelled) against 45.2% and 39.0% here [[2]](#ref-2), but with noise-augmented pre-training and its own AV-HuBERT baseline at 47.1% against 51.8% here; its ablation (audio-visual teacher) favours 8 of 12 blocks (5.6% against 7.7% clean AVSR, 30 h), while this paper averages all blocks.
 
 ### M02 Training-only supervision: audio-only teacher
 
@@ -30,7 +30,7 @@ The authors say audio-only targets "perform best" (Sec. 3.3), but the comparison
 
 **State of the art:** USR 2.0 (2026): 17.6% VSR WER (Huge, LRS2 and LRS3 labelled), training seed fixed, three seeds only for Base ablations [[4]](#ref-4) [later].
 
-The beam width is tuned over five values and "the best number" reported (Sec. 4.2), and Table 4 names no split while its rows repeat Table 1 and 2 test values, so configurations appear chosen on test numbers (inference). Table 4 lists "433h 1280s 5e-4 BASE" twice; Sec. 5.6 implies a Large 5e-4 run that no row shows, so the second row is probably mislabelled (inference). Standard: typical of the field, below u-HuBERT's practice.
+The beam width is tuned over five values and "the best number" reported (Sec. 4.2), and Table 4 names no split while its rows repeat Table 1 and 2 test values, so configurations appear chosen on test numbers<!--calc-->. Table 4 lists "433h 1280s 5e-4 BASE" twice; Sec. 5.6 implies a Large 5e-4 run that no row shows, so the second row is probably mislabelled<!--calc-->. Standard: typical of the field, below u-HuBERT's practice.
 
 ## The 13 components
 

@@ -4,7 +4,7 @@ Proix, Delgado Saa, Christen, Martin, Pasley, Knight, Tian, Poeppel, Doyle, Devi
 
 ## Verdict
 
-The paper changes the neural input of an imagined-speech decoder (M06), adding low-frequency power and phase-amplitude coupling (CFC) to broadband high-frequency activity (BHA) [[1]](#ref-1). Low-frequency power has precedent in 2 of the 5 earlier intracranial imagined-speech decoders (Appendix), one of them uncited here [[2]](#ref-2). CFC input appears in none of the five (Appendix), but its effect is not shown: 12 of 144 uncorrected per-participant tests passed, close to the 7 expected at 5% (inference), with no test against power (Fig. 7). The test partition (M12) is the usual within-participant cross-validation. The authors concede that binary classification is far from a real BCI (Discussion), yet their reading that imagined speech is "equally well" decoded from low and cross-frequency features (Introduction) rests on an imagined BHA baseline with 1 passing pair.
+The paper changes the neural input of an imagined-speech decoder (M06), adding low-frequency power and phase-amplitude coupling (CFC) to broadband high-frequency activity (BHA) [[1]](#ref-1). Low-frequency power has precedent in 2 of the 5 earlier intracranial imagined-speech decoders (Appendix), one of them uncited here [[2]](#ref-2). CFC input appears in none of the five (Appendix), but its effect is not shown: 12 of 144 uncorrected per-participant tests passed, close to the 7 expected at 5%<!--calc-->, with no test against power (Fig. 7). The test partition (M12) is the usual within-participant cross-validation. The authors concede that binary classification is far from a real BCI (Discussion), yet their reading that imagined speech is "equally well" decoded from low and cross-frequency features (Introduction) rests on an imagined BHA baseline with 1 passing pair.
 
 ## Against the field, component by component
 
@@ -18,7 +18,7 @@ Pei et al. fed 8–12 and 18–26 Hz amplitudes to a covert-word decoder [[4]](#
 
 None of the 5 priors feeds coupling to a decoder, and none of 34 full-text coupling hits on imagined or covert speech up to 2021 does (Appendix); Livezey et al. measured beta–high-gamma amplitude coupling in overt speech beside, not inside, their classifier [[8]](#ref-8), and a [concurrent] scalp-EEG study analyses theta–gamma coupling without decoding [[9]](#ref-9).
 
-Verdict: standard. The coupling input is new but fails the repetition condition on protocol grounds: per-participant thresholds uncorrected across 6 combinations, 3 representations and 8 participants (Methods, Decoding); a pass rate of 12 of 144 (8%), below that of power (10 above-chance results over at least 72 tests, 14%) (inference); no CFC-versus-power test or combined decoder; and CFC features z-scored over all trials before the folds (covert_MI/svmClassifier.py:34), a step the power classifier omits.
+Verdict: standard. The coupling input is new but fails the repetition condition on protocol grounds: per-participant thresholds uncorrected across 6 combinations, 3 representations and 8 participants (Methods, Decoding); a pass rate of 12 of 144 (8%), below that of power (10 above-chance results over at least 72 tests, 14%)<!--calc-->; no CFC-versus-power test or combined decoder; and CFC features z-scored over all trials before the folds (covert_MI/svmClassifier.py:34), a step the power classifier omits.
 
 ### M12 Evaluation: test partition
 
@@ -26,7 +26,7 @@ Verdict: standard. The coupling input is new but fails the repetition condition 
 
 **State of the art:** Kunz et al. (2025) [later] decode inner speech online in closed-loop blocks whose sentences never appeared in training blocks, at 24% and 33% word error rate on 50 words for T12 and T16, and 14% for T15, whose decoder was retrained online up to and during the evaluation block (intracortical) [[10]](#ref-10). The paper has no held-out session, subject or online test.
 
-The CFC z-scoring is label-free, but test trials enter the scaling; its effect is unmeasured (inference). Verdict: standard.
+The CFC z-scoring is label-free, but test trials enter the scaling; its effect is unmeasured<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -49,7 +49,7 @@ The CFC z-scoring is label-free, but test trials enter the scaling; its effect i
 ## Where the claims outrun the evidence
 
 - "Equally well" (Introduction) and "did not yield better scores than with other bands" (Results) are measured against imagined BHA with 1 above-chance result in 24 tests, a chance-level baseline [[1]](#ref-1).
-- Counts in Fig. 7 sum above-chance participant–representation–band results; with 144 CFC tests at 5% about 7 pass by chance (P ≈ 0.06 for 12 or more) (inference) [[1]](#ref-1).
+- Counts in Fig. 7 sum above-chance participant–representation–band results; with 144 CFC tests at 5% about 7 pass by chance (P ≈ 0.06 for 12 or more)<!--calc--> [[1]](#ref-1).
 - The 0.60 medians are of passing results only (Fig. 7), so they are selected values.
 - Feature-distance significance uses 200 permutations in the released code (clustering_fisher_grouping.py:54) against 1,000 in the Methods [[1]](#ref-1).
 - The authors concede residual silent mouthing despite three controls and non-specific CFC changes despite their precautions (Discussion) [[1]](#ref-1); the CFC result carries both caveats.

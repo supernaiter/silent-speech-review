@@ -22,7 +22,7 @@ The 2012 paper used the same recipe [[2]](#ref-2); Sec. 2.3, on related HMM-base
 
 **State of the art:** Zheng et al. (2023, [later]) add silent pseudo targets and domain adversarial training, lowering ASR WER on speech from silent tongue and lip articulation from 59.960% (TaLNet) to 43.114% [[10]](#ref-10) (Table 1), with test speakers seen in training; not comparable with listener WAcc.
 
-Phone accuracy falls from 59.3% to 44.3% (Table 3); WAcc falls from 54% to 31% for HMM+dyn and from 60.4% to 29.5% for GMM+dyn (Sec. 4.2.2.1), about 43% and 51% relative (inference). Verdict: standard.
+Phone accuracy falls from 59.3% to 44.3% (Table 3); WAcc falls from 54% to 31% for HMM+dyn and from 60.4% to 29.5% for GMM+dyn (Sec. 4.2.2.1), about 43% and 51% relative<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: listener tests on synthesized speech
 
@@ -52,7 +52,7 @@ The claim of "the very first perceptual evaluation of the entire conversion proc
 
 ## Where the claims outrun the evidence
 
-- The silent consonant gain, 61.5% against 44.5%, is credited to timing modeling (Sec. 4.2.2.2; Sec. 5). Only HMM+dyn passes through a phone decoder, constrained to the carrier template in Sec. 4.2.1 and unstated for these stimuli, so timing and phonetic prior are confounded (inference).
+- The silent consonant gain, 61.5% against 44.5%, is credited to timing modeling (Sec. 4.2.2.2; Sec. 5). Only HMM+dyn passes through a phone decoder, constrained to the carrier template in Sec. 4.2.1 and unstated for these stimuli, so timing and phonetic prior are confounded<!--calc-->.
 - Sec. 4.2.1 cites "688 sentences in the previous experiment"; Sec. 4.1.1 describes 488 modal sentences, 427 per training fold.
 - "8% higher than in our previous work on English" (Sec. 4.1.2), credited by the authors to the acquisition system, also excludes voicing confusions that the English score counted [[6]](#ref-6).
 

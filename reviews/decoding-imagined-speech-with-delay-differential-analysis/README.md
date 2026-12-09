@@ -41,15 +41,15 @@ The paper [[1]](#ref-1) changes the features (M06) to delay differential analysi
 
 ### M06 Processing and decoding: DDA features with an SVM
 
-**Usual approach:** Of 60 prior decoders, 44 use hand-crafted features with a shallow classifier (37 an SVM), 39 a deep network, 7 carry a nonlinear-dynamics term such as entropy (cross-entropy excluded) and 0 DDA (pattern match, upper bounds, overlapping, Appendix). The paper keeps the SVM and swaps the features for a three-term, two-delay DDA model (Sec. 2.2).
+**Usual approach:** Of 60 prior decoders, 44 use hand-crafted features with a shallow classifier (37 an SVM), 39 a deep network, 7 carry a nonlinear-dynamics term such as entropy (cross-entropy excluded) and 0 DDA (upper bounds, overlapping, Appendix). The paper keeps the SVM and swaps the features for a three-term, two-delay DDA model (Sec. 2.2).
 
 **State of the art:** On UNL-CONICET (15 participants), Van Dyck and Van Hulle (2026) [later] ran seven decoders under subject-specific nested 5-fold cross-validation: within-vowel pairs at best 50.6% and within-word pairs 50.1% balanced accuracy (chance 50%), all 11 targets 13.9% (chance 9.1%) [[3]](#ref-3). The best reported five-vowel figure is 65.62%, a CNN on random 70/30 splits (2021) [[4]](#ref-4).
 
-The target's 36.8% is 16.8 points above five-class chance; that needs pairwise discrimination well above 50%, which no decoder of the seven reaches on the same recordings (inference). No same-split control (other features, label permutation) settles it. The authors concede that deep-learning models "appear to perform better" (Sec. 5). Verdict: standard.
+The target's 36.8% is 16.8 points above five-class chance; that needs pairwise discrimination well above 50%, which no decoder of the seven reaches on the same recordings<!--calc-->. No same-split control (other features, label permutation) settles it. The authors concede that deep-learning models "appear to perform better" (Sec. 5). Verdict: standard.
 
 ### M03 Training and adaptation: per-participant delays, no calibration
 
-**Usual approach:** 23 of the 60 priors carry a held-out-subject term (pattern match, upper bound); 37 have none (derived complement, including pooled shuffled splits; Appendix). The paper adds leave-one-participant-out without calibration (Sec. 2.3).
+**Usual approach:** 23 of the 60 priors carry a held-out-subject term (upper bound); 37 have none (derived complement, including pooled shuffled splits; Appendix). The paper adds leave-one-participant-out without calibration (Sec. 2.3).
 
 **State of the art:** On the same five vowels, a CNN trained on 14 participants reached 50.08% on the held-out one (2021, chance 20%) [[4]](#ref-4), a result the target itself reports (Sec. 4). On another 15-subject five-class set, [later] work finds zero-shot transfer near chance and 53.71% after 60 calibration trials per class [[5]](#ref-5).
 
@@ -57,7 +57,7 @@ SI accuracy is 19% and 17% (Table 1), Kara One SI AUC 0.47 to 0.56 (Table 2). Th
 
 ### M12 Evaluation: test partition, metric and comparison tables
 
-**Usual approach:** Of the 60 priors, 45 cross-validate, 37 name chance, 21 seeds or repeats, 16 a validation set and 2 AUC (pattern match, upper bounds, Appendix). The paper holds out time-connected test trials (Sec. 2.3), tests SI against chance (Sec. 3) and reports AUC (Table 2).
+**Usual approach:** Of the 60 priors, 45 cross-validate, 37 name chance, 21 seeds or repeats, 16 a validation set and 2 AUC (upper bounds, Appendix). The paper holds out time-connected test trials (Sec. 2.3), tests SI against chance (Sec. 3) and reports AUC (Table 2).
 
 **State of the art:** Van Dyck and Van Hulle (2026) [later] apply one nested protocol to nine datasets (seven public, both of the target's among them) and show that selection across outer folds "introduces model-selection leakage" [[3]](#ref-3).
 
@@ -72,18 +72,18 @@ AUC follows the authors' warning about majority-class accuracy, and they call fo
 | M03 Training and adaptation | Per-participant delays and SVM; leave-one-participant-out, no calibration | No held-out-subject term (derived complement) | Same vowels, held-out participant: 50.08% [[4]](#ref-4); 53.71% with calibration [[5]](#ref-5) [later] | standard |
 | M04 Use-time action | Cued imagined speech, offline | Cued imagined speech | – | standard |
 | M05 Sensors | 6- and 64-channel scalp EEG | Scalp EEG | – | standard |
-| M06 Processing and decoding | DDA coefficients per channel triple, Gaussian SVM | Hand-crafted features + shallow classifier (pattern match 44) | Nested CV: within-vowel pairs 50.6% (chance 50%) [[3]](#ref-3) [later]; 65.62% on 70/30 splits [[4]](#ref-4) | standard |
+| M06 Processing and decoding | DDA coefficients per channel triple, Gaussian SVM | Hand-crafted features + shallow classifier (44) | Nested CV: within-vowel pairs 50.6% (chance 50%) [[3]](#ref-3) [later]; 65.62% on 70/30 splits [[4]](#ref-4) | standard |
 | M07 Lexicon and LM | None (closed sets) | No lexicon | – | standard |
 | M08 Output | One class label per trial | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Prompt identity | Prompt identity as reference | – | standard |
-| M12 Evaluation | Connected-trial test; SI chance tests; AUC; no seeds | k-fold or leave-one-out CV (pattern match 45) | One nested protocol over nine datasets (seven public) [[3]](#ref-3) [later] | standard |
+| M12 Evaluation | Connected-trial test; SI chance tests; AUC; no seeds | k-fold or leave-one-out CV (45) | One nested protocol over nine datasets (seven public) [[3]](#ref-3) [later] | standard |
 | M13 Device and cost | Speed claimed, no runtime | Offline analysis | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- Section 2.3 separates permuted training from time-connected test trials but not their recordings; if shared, the SD test is not held out (inference).
+- Section 2.3 separates permuted training from time-connected test trials but not their recordings; if shared, the SD test is not held out<!--calc-->.
 - UNL-CONICET SD is 36.8% vowels and 32.0% words (Sec. 3), 36.7% and 33.6% (Sec. 6), 37% and 34% (Table 1); Bakhshali et al. 2020 is 87 and 84 in Table 2, 86 and 83 in Sec. 4.
 - Sec. 2.2 gives a 500 ms Kara One single epoch; Figures 3, 4 and 6 label it 4 s.
 - "Fast" (Abstract, Sec. 2.2) comes with no runtime (M13).
@@ -146,12 +146,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores (M07) and cross-language pretraining (M03) are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
-- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding (M06) and autoencoder guidance (M02) are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
-- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Reaches 2.5% online large-vocabulary WER and 248 h of home use in one participant; rapid calibration is a cross-study claim and the 97.5% conversation accuracy matches the Copy Task figure.
-- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps (M06) is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (M12, behind).
-- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (M03, already in baseline DeWave) and regional encoders (M06) standard; evaluation (M12) behind: generation mode and noise control unstated, baselines teacher-forced.
-- [Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech](../feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech/) (2024). Overt-to-covert ECoG transfer (M03) and an 8-sentence closed set (M04) are standard; overt-trained TER 46.3% is 3.6 points under its shuffled control, and shared on-screen text is uncontrolled.
+- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores and cross-language pretraining are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
+- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding and autoencoder guidance are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
+- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Lowest online large-vocabulary error of any speech neuroprosthesis, then and now: 2.5% WER, with 248 h of home use, in one participant. Rapid calibration is a cross-study claim.
+- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (evaluation, behind).
+- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (training, already in baseline DeWave) and regional encoders standard; evaluation behind: generation mode and noise control unstated, baselines teacher-forced.
+- [Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech](../feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech/) (2024). Overt-to-covert ECoG transfer and an 8-sentence closed set are standard; overt-trained TER 46.3% is 3.6 points under its shuffled control, and shared on-screen text is uncontrolled.
 
 ---
 

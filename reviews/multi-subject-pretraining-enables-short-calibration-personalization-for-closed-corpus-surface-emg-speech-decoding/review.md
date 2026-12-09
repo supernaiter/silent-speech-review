@@ -10,17 +10,17 @@ The paper [[1]](#ref-1) changes training (M03): pretraining on the other members
 
 ### M03 Training: multi-subject pretraining and calibration budget
 
-**Usual approach:** Across all signal types, the most common design is a per-participant model (90 of 379 unique studies, pattern match with full-text-only hits, Appendix). Among 76 sEMG studies on cross-speaker training (64 pattern match plus full-text-only hits, Appendix), 40 test a pooled model on a held-out speaker, 13 adapt to the target speaker and 13 vary the amount of adaptation data; the target adds minute-level calibration budgets combined with a pool-size sweep from 1 to 26 participants.
+**Usual approach:** Across all signal types, the most common design is a per-participant model (90 of 379 unique studies, with full-text-only hits, Appendix). Among 76 sEMG studies on cross-speaker training (64 plus full-text-only hits, Appendix), 40 test a pooled model on a held-out speaker, 13 adapt to the target speaker and 13 vary the amount of adaptation data; the target adds minute-level calibration budgets combined with a pool-size sweep from 1 to 26 participants.
 
 **State of the art:** In 2024, cross-speaker sEMG-to-speech pretraining fine-tuned on one session of a leave-out speaker beat training from scratch (p < 0.01) with four speakers [[4]](#ref-4), [[7]](#ref-7); the target tests 27 participants.
 
 An HMM recognizer trained on all speakers but the test speaker and adapted with MLLR beat the zero-shot system, with no gain beyond 120 words of target data [[2]](#ref-2). A model trained on 28 subjects was fine-tuned on 4 new ones with 1 to 8 sessions over 100 fixed phrases [[3]](#ref-3). A 2023 study by Zhang and colleagues, cited by the target, found that more training speakers raised cross-speaker phrase accuracy, as summarized in [[7]](#ref-7); the pool-size sweep extends that trend to 26 participants. The authors disclaim the paradigm (§1); the claim rests on scale.
 
-The gain over zero-shot transfer is large: 49.3% to 21.7% CER, 27.6 points or 56% relative (inference). The gain over direct checkpoint fine-tuning (68.0% CER) does not isolate pretraining: that control used about 282 target trials, not 263, kept evaluation-sentence repetitions, and starts from a checkpoint with a different montage (§3.2, §5.6). The pool-size curve (74.4% to 21.7% CER, 1 to 26 participants) had not flattened; only 16 of 27 improved at every step (§4.4). Verdict: standard.
+The gain over zero-shot transfer is large: 49.3% to 21.7% CER, 27.6 points or 56% relative<!--calc-->. The gain over direct checkpoint fine-tuning (68.0% CER) does not isolate pretraining: that control used about 282 target trials, not 263, kept evaluation-sentence repetitions, and starts from a checkpoint with a different montage (§3.2, §5.6). The pool-size curve (74.4% to 21.7% CER, 1 to 26 participants) had not flattened; only 16 of 27 improved at every step (§4.4). Verdict: standard.
 
 ### M12 Evaluation: closed corpus versus unseen sentences
 
-**Usual approach:** Of 64 sEMG studies scored with WER or CER (pattern match), 13 name a sentence-disjoint or open-vocabulary test and 9 a closed or repeated sentence set (Appendix); the target's headline sits on the closed side.
+**Usual approach:** Of 64 sEMG studies scored with WER or CER, 13 name a sentence-disjoint or open-vocabulary test and 9 a closed or repeated sentence set (Appendix); the target's headline sits on the closed side.
 
 **State of the art:** On open-vocabulary silent EMG, WER reached 12.2% for one speaker in 2024 [[6]](#ref-6); the target's backbone lineage reported 42.2% in 2021 [[5]](#ref-5). The target's unseen-sentence WER is 99.9% (Table 3).
 
@@ -30,19 +30,19 @@ Starting points differ: hours of one speaker against 21.3 minutes per participan
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Aloud and mimed sentences | Recorded articulation (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Character transcripts (CTC) | Text or paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pretrain on 26, calibrate 1-13 min | Held-out-speaker test of pooled model (pattern match 40) | Leave-out-speaker adaptation beats scratch, 4 speakers [[4]](#ref-4) (2024) | standard |
-| M04 Use-time action | Aloud and mimed | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | 8-channel face and neck sEMG | Sensor montage (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Conv-transformer, CTC, checkpoint | Encoder plus CTC (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | External KenLM, beam 100 | Lexicon or LM (slot-filled 119) | – | standard |
-| M08 Output | Character text | Text or waveform (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | 50 TIMIT sentences, 45/5 split | Corpus references (slot-filled 234) | – | not reported |
-| M12 Evaluation | Closed corpus; unseen test 99.9% WER | Sentence-disjoint test (pattern match 13) | 12.2% WER open vocabulary, one speaker [[6]](#ref-6) (2024) | behind |
-| M13 Device and cost | Laboratory, healthy adults | Laboratory study (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Aloud and mimed sentences | Recorded articulation (3,882) | – | standard |
+| M02 Training-only supervision | Character transcripts (CTC) | Text or paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Pretrain on 26, calibrate 1-13 min | Held-out-speaker test of pooled model (40) | Leave-out-speaker adaptation beats scratch, 4 speakers [[4]](#ref-4) (2024) | standard |
+| M04 Use-time action | Aloud and mimed | Silent or overt (5,595) | – | standard |
+| M05 Sensors | 8-channel face and neck sEMG | Sensor montage (7,329) | – | standard |
+| M06 Processing and decoding | Conv-transformer, CTC, checkpoint | Encoder plus CTC (7,345) | – | standard |
+| M07 Lexicon and LM | External KenLM, beam 100 | Lexicon or LM (119) | – | standard |
+| M08 Output | Character text | Text or waveform (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | 50 TIMIT sentences, 45/5 split | Corpus references (234) | – | not reported |
+| M12 Evaluation | Closed corpus; unseen test 99.9% WER | Sentence-disjoint test (13) | 12.2% WER open vocabulary, one speaker [[6]](#ref-6) (2024) | behind |
+| M13 Device and cost | Laboratory, healthy adults | Laboratory study (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 

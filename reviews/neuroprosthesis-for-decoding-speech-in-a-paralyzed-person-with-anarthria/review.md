@@ -10,23 +10,23 @@ The paper changed who is decoded (M04, anarthria; M13, a chronic implant) and mo
 
 ### M06 Decoding: speech detection plus closed-set word classification
 
-**Usual approach:** Of 355 closed-set classification studies with a model-family record (slot-filled, unique studies), the most frequent named family is CNN (35), then HMM (25); 82 are uncategorised. The paper's detector, 50-word classifier and Viterbi search repeat the 2019 ECoG design [[2]](#ref-2).
+**Usual approach:** Of 355 closed-set classification studies with a model-family record (unique studies), the most frequent named family is CNN (35), then HMM (25); 82 are uncategorised. The paper's detector, 50-word classifier and Viterbi search repeat the 2019 ECoG design [[2]](#ref-2).
 
 **State of the art:** 99.6% on a 50-word vocabulary on day one, intracortical, 2024 [[1]](#ref-1) ([later]).
 
-The prior design reached 61% produced-utterance accuracy (chance 7%) in three speaking epilepsy patients [[2]](#ref-2). The decoder is unchanged in kind and not compared with alternatives on the same data (§ Methods, Modeling). Verdict: standard. The 2024 system used about 44 times less recording time (inference) but differs in sensor, participant and unit, so the gap belongs to the system.
+The prior design reached 61% produced-utterance accuracy (chance 7%) in three speaking epilepsy patients [[2]](#ref-2). The decoder is unchanged in kind and not compared with alternatives on the same data (§ Methods, Modeling). Verdict: standard. The 2024 system used about 44 times less recording time<!--calc--> but differs in sensor, participant and unit, so the gap belongs to the system.
 
 ### M07 Language model: a prior restricted to the test vocabulary
 
-**Usual approach:** In 2021 ECoG work the prior was closed-set [[2]](#ref-2), [[3]](#ref-3). The slot is sparse (119 slot-filled); of 1,162 studies naming a language model (pattern match, unique studies), the largest group, large-vocabulary neural rescoring, has 152 (pattern match), with [later] examples [[1]](#ref-1), [[4]](#ref-4). The paper's 50-word n-gram model matches 2021 practice.
+**Usual approach:** In 2021 ECoG work the prior was closed-set [[2]](#ref-2), [[3]](#ref-3). The slot is sparse (119); of 1,162 studies naming a language model (unique studies), the largest group, large-vocabulary neural rescoring, has 152, with [later] examples [[1]](#ref-1), [[4]](#ref-4). The paper's 50-word n-gram model matches 2021 practice.
 
-**State of the art:** 2.5% WER at 125,000 words in 2024 [[1]](#ref-1) ([later]); within ECoG, 25.5% WER at 1,024 words in 2023 [[4]](#ref-4) ([later]), the same error on a vocabulary about 20 times larger (inference).
+**State of the art:** 2.5% WER at 125,000 words in 2024 [[1]](#ref-1) ([later]); within ECoG, 25.5% WER at 1,024 words in 2023 [[4]](#ref-4) ([later]), the same error on a vocabulary about 20 times larger<!--calc-->.
 
-The deciding prior, an ECoG encoder-decoder in speaking participants, reported WERs as low as 3% with about 250 words, on repetitions of its training sentences [[3]](#ref-3). The paper's gain from its language model (a 58% relative reduction, inference) is measured on a vocabulary five times smaller (inference), with test sentences built from the model's own 50 words; both results are closed-world. Verdict: standard for 2021; it trails [[1]](#ref-1) today and is untested beyond its 50 words.
+The deciding prior, an ECoG encoder-decoder in speaking participants, reported WERs as low as 3% with about 250 words, on repetitions of its training sentences [[3]](#ref-3). The paper's gain from its language model (a 58% relative reduction)<!--calc--> is measured on a vocabulary five times smaller<!--calc-->, with test sentences built from the model's own 50 words; both results are closed-world. Verdict: standard for 2021; it trails [[1]](#ref-1) today and is untested beyond its 50 words.
 
 ### M05 Sensors: chronic ECoG in anarthria
 
-**Usual approach:** ECoG appears in 233 of 246 studies on ECoG speech decoding (slot-filled).
+**Usual approach:** ECoG appears in 233 of 246 studies on ECoG speech decoding.
 
 **State of the art:** 253-channel high-density ECoG in a participant with anarthria, 25.5% WER at 1,024 words, 2023 [[4]](#ref-4) ([later]).
 
@@ -36,19 +36,19 @@ Chronic use is rated under M13. The electrode analysis (Fig. 3A) is attribution,
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued attempted word production, 50 words | Attempted or overt cued speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Cued word identity; no audio | Text-derived labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | 22 h over 48 sessions, cumulative | Supervised training on accumulated sessions (slot-filled 1,608) | 99.6% on 50 words after 30 min of data, 2024 [[1]](#ref-1) | standard |
-| M04 Use-time action | Attempted speech, participant with anarthria | Overt speech by speaking participants (slot-filled 6,538) | – | standard |
-| M05 Sensors | 128-electrode chronic ECoG, sensorimotor cortex | ECoG (slot-filled 233) | 253-channel ECoG, 25.5% WER at 1,024 words, 2023 [[4]](#ref-4) | standard |
-| M06 Processing and decoding | Speech detector + 50-word classifier + Viterbi with LM | CNN, most frequent named family (slot-filled 35) | 99.6% on 50 words, intracortical, 2024 [[1]](#ref-1) | standard |
-| M07 Lexicon and LM | LM restricted to the 50 words | Closed-set priors in 2021; large-vocabulary rescoring later (pattern match 152) | 2.5% WER at 125,000 words, 2024 [[1]](#ref-1) | standard |
-| M08 Output | Text | Text (slot-filled 3,760) | – | standard |
-| M09 Confirmation | Decoded sentence shown on screen; no confirmation | Absent in most studies (slot-filled 82) | – | standard |
-| M10 Correction | None | Absent in most studies (slot-filled 82) | – | standard |
-| M11 Reference construction | Cued target sentence | Cued prompt text (slot-filled 239) | – | standard |
-| M12 Evaluation | Median WER over 15 blocks, words per minute, LM-sampled chance | WER or accuracy on held-out trials (slot-filled 8,381) | – | standard |
-| M13 Device and cost | One chronic implant, percutaneous connector, supervised use, 81 weeks | Acute clinical recordings (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Cued attempted word production, 50 words | Attempted or overt cued speech (4,015) | – | standard |
+| M02 Training-only supervision | Cued word identity; no audio | Text-derived labels (31) | – | standard |
+| M03 Training and adaptation | 22 h over 48 sessions, cumulative | Supervised training on accumulated sessions (1,608) | 99.6% on 50 words after 30 min of data, 2024 [[1]](#ref-1) | standard |
+| M04 Use-time action | Attempted speech, participant with anarthria | Overt speech by speaking participants (6,538) | – | standard |
+| M05 Sensors | 128-electrode chronic ECoG, sensorimotor cortex | ECoG (233) | 253-channel ECoG, 25.5% WER at 1,024 words, 2023 [[4]](#ref-4) | standard |
+| M06 Processing and decoding | Speech detector + 50-word classifier + Viterbi with LM | CNN, most frequent named family (35) | 99.6% on 50 words, intracortical, 2024 [[1]](#ref-1) | standard |
+| M07 Lexicon and LM | LM restricted to the 50 words | Closed-set priors in 2021; large-vocabulary rescoring later (152) | 2.5% WER at 125,000 words, 2024 [[1]](#ref-1) | standard |
+| M08 Output | Text | Text (3,760) | – | standard |
+| M09 Confirmation | Decoded sentence shown on screen; no confirmation | Absent in most studies (82) | – | standard |
+| M10 Correction | None | Absent in most studies (82) | – | standard |
+| M11 Reference construction | Cued target sentence | Cued prompt text (239) | – | standard |
+| M12 Evaluation | Median WER over 15 blocks, words per minute, LM-sampled chance | WER or accuracy on held-out trials (8,381) | – | standard |
+| M13 Device and cost | One chronic implant, percutaneous connector, supervised use, 81 weeks | Acute clinical recordings (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 

@@ -35,58 +35,58 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoder (M06): it regresses Mel spectrograms from trial-locked EEG without the DTW alignment and discriminator of its closest prior, NeuroTalk [[2]](#ref-2), whose spoken-audio targets, HuBERT-CTC loss, HiFi-GAN vocoder and spoken-to-imagined transfer it keeps. Regression is common, 71 of 569 EEG and MEG studies by full-text pattern (Appendix), so M06 is standard. Voice reconstruction from imagined speech is shown only for the ten trained classes under a random split, so the evaluation (M12) is behind: NeuroTalk already held out a word. The strongest confound: one frozen HuBERT recognizer supplies the CTC training loss and scores the output, so the Generator is optimised against its judge (§Pretrained Components). With reproduction of trained class templates (inference), this fits the 2-s result of WER 0.4586 for EEG output against 0.6375 for the recorded speech (Table 4); on CER the inversion vanishes (0.2618 against 0.2566). The DTW-free claim is untested: no run with DTW is reported and timing is fixed by the protocol.
+The paper [[1]](#ref-1) changes the decoder (M06): it regresses Mel spectrograms from trial-locked EEG without the DTW alignment and discriminator of its closest prior, NeuroTalk [[2]](#ref-2), whose spoken-audio targets, HuBERT-CTC loss, HiFi-GAN vocoder and spoken-to-imagined transfer it keeps. Regression is common, 71 of 569 EEG and MEG studies by full-text pattern (Appendix), so M06 is standard. Voice reconstruction from imagined speech is shown only for the ten trained classes under a random split, so the evaluation (M12) is behind: NeuroTalk already held out a word. The strongest confound: one frozen HuBERT recognizer supplies the CTC training loss and scores the output, so the Generator is optimised against its judge (§Pretrained Components). With reproduction of trained class templates<!--calc-->, this fits the 2-s result of WER 0.4586 for EEG output against 0.6375 for the recorded speech (Table 4); on CER the inversion vanishes (0.2618 against 0.2566). The DTW-free claim is untested: no run with DTW is reported and timing is fixed by the protocol.
 
 ## Against the field, component by component
 
 ### M06 Decoder: EEG-to-Mel generator without DTW
 
-**Usual approach:** Of 569 unique EEG and MEG speech decoding studies counted by full-text pattern (538 by ledger pattern match; Appendix), 98 train a classifier, 71 regress an acoustic or feature target and 64 are contrastive. The paper regresses Mel spectrograms with an ASR-CTC loss, as NeuroTalk did [[2]](#ref-2), and removes DTW and the adversarial loss (§Training Loss Term).
+**Usual approach:** Of 569 unique EEG and MEG speech decoding studies counted by full-text pattern (538 by ledger ; Appendix), 98 train a classifier, 71 regress an acoustic or feature target and 64 are contrastive. The paper regresses Mel spectrograms with an ASR-CTC loss, as NeuroTalk did [[2]](#ref-2), and removes DTW and the adversarial loss (§Training Loss Term).
 
-**State of the art:** NeuroTalk (2023, prior) reached imagined CER 68.26% on 11 trained words and 83.06% on a held-out word, with 64 channels and six participants (Table 1) [[2]](#ref-2). The paper reports imagined CER 27.10% at 2 s and 24.74% at 4 s (inference) with 130 channels and no held-out content. Channels, classes and test content all differ, so the gap is no evidence for the design change.
+**State of the art:** NeuroTalk (2023, prior) reached imagined CER 68.26% on 11 trained words and 83.06% on a held-out word, with 64 channels and six participants (Table 1) [[2]](#ref-2). The paper reports imagined CER 27.10% at 2 s and 24.74% at 4 s<!--calc--> with 130 channels and no held-out content. Channels, classes and test content all differ, so the gap is no evidence for the design change.
 
 Alignment moves into the protocol: participants imagined each item by recalling the onset and rate of their spoken trial (§Introduction), the target is that spoken recording (§Dataset), and MCD is scored after DTW (§Evaluation Metrics). Verdict: standard.
 
 ### M12 Evaluation: closed classes, random split
 
-**Usual approach:** Of 145 unique neural text-decoding studies (pattern match, Appendix), 21 name a sentence-disjoint test and 10 repeat training sentences. The paper splits trials 2:1:1 at random and builds every split to include all ten classes "to avoid the presence of unseen classes" (§Dataset).
+**Usual approach:** Of 145 unique neural text-decoding studies (Appendix), 21 name a sentence-disjoint test and 10 repeat training sentences. The paper splits trials 2:1:1 at random and builds every split to include all ten classes "to avoid the presence of unseen classes" (§Dataset).
 
 **State of the art:** Intracortical decoding reached 23.8% WER online on sentences never in training (2023, prior) [[3]](#ref-3), and 2.5% online WER with a 125,000-word vocabulary (2024, prior) [[4]](#ref-4). In EEG, NeuroTalk tested a held-out word, and its authors concede that with few words the model may be classifying EEG into training classes [[2]](#ref-2).
 
-Here, at 2 s the EEG output beats ASR on the recorded speech by 0.18 WER, 28% relative (inference), but not on CER. The authors blame words stretched to fill 2 s (§Evaluation language model correction), but the Generator learns the same stretched targets (inference). At 4 s imagined WER (0.4346) is below spoken WER (0.4893) (Table 2). No chance level or shuffled-EEG baseline is given. Verdict: behind, against the best comparable work.
+Here, at 2 s the EEG output beats ASR on the recorded speech by 0.18 WER, 28% relative<!--calc-->, but not on CER. The authors blame words stretched to fill 2 s (§Evaluation language model correction), but the Generator learns the same stretched targets<!--calc-->. At 4 s imagined WER (0.4346) is below spoken WER (0.4893) (Table 2). No chance level or shuffled-EEG baseline is given. Verdict: behind, against the best comparable work.
 
 ### M07 Language prior: LLM rewrite
 
-**Usual approach:** Of 382 unique decoders with a use-time language prior (pattern match, Appendix), 78 use an n-gram model and 50 an LLM. The paper scores five Llama-3.2-1B candidates by CER similarity and perplexity (§Language Model setting).
+**Usual approach:** Of 382 unique decoders with a use-time language prior (Appendix), 78 use an n-gram model and 50 an LLM. The paper scores five Llama-3.2-1B candidates by CER similarity and perplexity (§Language Model setting).
 
 **State of the art:** An LLM over an ensemble reached 12.2% WER on silent EMG (2024, prior) [[5]](#ref-5).
 
-Correction lowers pooled WER from 0.4586 to 0.4451 at 2 s and from 0.4870 to 0.4658 at 4 s (Tables 4 and 5), 2.9% and 4.4% relative (inference), with spoken and imagined trials pooled and meaning preservation unmeasured. Verdict: standard.
+Correction lowers pooled WER from 0.4586 to 0.4451 at 2 s and from 0.4870 to 0.4658 at 4 s (Tables 4 and 5), 2.9% and 4.4% relative<!--calc-->, with spoken and imagined trials pooled and meaning preservation unmeasured. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued overt and imagined items | Prompted tasks (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Spoken audio as imagined target; ASR-CTC text | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per subject; imagined model from spoken | Within-subject (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Imagined speech timed to spoken trial | Cued production (slot-filled 5,595) | – | standard |
-| M05 Sensors | 130-channel wet EEG | Scalp EEG (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Mel regression plus ASR-CTC, no DTW | Classification (pattern match 98) | Imagined CER 68.26% (2023) [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | LLM rewrite, perplexity scored | n-gram LM (pattern match 78) | Silent-EMG WER 12.2% (2024) [[5]](#ref-5) | standard |
-| M08 Output | Frozen vocoder audio and ASR text | Audio (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Own data, 23 participants | Own recordings (slot-filled 234) | – | standard |
-| M12 Evaluation | Random split, all classes in test | Sentence-disjoint test (pattern match 21) | WER 23.8%, unseen sentences (2023) [[3]](#ref-3); online WER 2.5%, 125,000 words (2024) [[4]](#ref-4) | behind |
-| M13 Device and cost | Wet lab EEG, offline | Lab setting (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Cued overt and imagined items | Prompted tasks (3,882) | – | standard |
+| M02 Training-only supervision | Spoken audio as imagined target; ASR-CTC text | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Per subject; imagined model from spoken | Within-subject (1,526) | – | standard |
+| M04 Use-time action | Imagined speech timed to spoken trial | Cued production (5,595) | – | standard |
+| M05 Sensors | 130-channel wet EEG | Scalp EEG (7,329) | – | standard |
+| M06 Processing and decoding | Mel regression plus ASR-CTC, no DTW | Classification (98) | Imagined CER 68.26% (2023) [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | LLM rewrite, perplexity scored | n-gram LM (78) | Silent-EMG WER 12.2% (2024) [[5]](#ref-5) | standard |
+| M08 Output | Frozen vocoder audio and ASR text | Audio (3,268) | – | standard |
+| M09 Confirmation | None | Offline (82) | – | not applicable |
+| M10 Correction | None | Offline (82) | – | not applicable |
+| M11 Reference construction | Own data, 23 participants | Own recordings (234) | – | standard |
+| M12 Evaluation | Random split, all classes in test | Sentence-disjoint test (21) | WER 23.8%, unseen sentences (2023) [[3]](#ref-3); online WER 2.5%, 125,000 words (2024) [[4]](#ref-4) | behind |
+| M13 Device and cost | Wet lab EEG, offline | Lab setting (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - "Comparable linguistic accuracy" across modes (Abstract) has no statistical test (§Trial-level accurate EEG-to-voice).
 - The 2-s and 4-s conditions differ in participants, stimuli and per-subject loss weights (§Generator Training), so the imagined PCC drop from 0.7484 to 0.5834 (Tables 1 and 2) cannot be attributed to duration.
 - Methods enrol 11 participants for 2 s; Table 1 reports 10.
-- Table 5's pooled 4-s WER before correction (0.4870) differs from the mean of Table 2's per-mode WERs (0.4620), while Table 4 matches Table 1 at 2 s (inference).
+- Table 5's pooled 4-s WER before correction (0.4870) differs from the mean of Table 2's per-mode WERs (0.4620), while Table 4 matches Table 1 at 2 s<!--calc-->.
 - Test-split use, seeds and the fit of the min-max extrema are not stated (§Dataset, §Neural signal processing).
 
 ## What the field needs next
@@ -138,12 +138,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG (M06) is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
-- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard (M02, M06, M07); test-time segmentation is not stated (M12, not reported).
+- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
+- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard; test-time segmentation is not stated (evaluation, not reported).
 - [An instantaneous voice-synthesis neuroprosthesis](../an-instantaneous-voice-synthesis-neuroprosthesis/) (2025). Closed-loop sentence voice from intracortical arrays holds for one participant; the design is standard, forced-choice and proxy-target metrics overstate intelligibility.
-- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action (M04) was ahead for MEG/EEG in 2025; keystroke-locked decoding (M06) and an n-gram LM (M07) are standard, and decoding needs known keystroke times.
+- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action was ahead for MEG/EEG in 2025; keystroke-locked decoding and an n-gram LM are standard, and decoding needs known keystroke times.
 - [Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined](../distinct-theta-synchrony-across-speech-modes-perceived-spoken-whispered-and-imagined/) (2025). Exploratory comparison of EEG theta-band functional connectivity across perceived, spoken, whispered and imagined speech in ten healthy subjects; no recognition performance is measured.
-- [Inner speech in motor cortex and implications for speech neuroprostheses](../inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/) (2025). Online inner-speech sentence decoding (M04) and silence-labelled inner-speech training (M03, offline) are ahead; the keyword gate (M09) is standard; uneven evaluation and no speed or effort data.
+- [Inner speech in motor cortex and implications for speech neuroprostheses](../inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/) (2025). Online inner-speech sentence decoding and silence-labelled inner-speech training (training, offline) are ahead; the keyword gate is standard; uneven evaluation and no speed or effort data.
 
 ---
 

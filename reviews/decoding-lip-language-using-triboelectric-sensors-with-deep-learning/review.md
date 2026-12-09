@@ -22,7 +22,7 @@ Series wiring discards the left-right difference to raise amplitude; the two are
 
 **State of the art:** in 2026 a prototypical network pretrained on other participants' vocabulary classifies 20 new user-defined silent EMG words per participant at 82.85% from one example and 90.17% from three [[7]](#ref-7) [later].
 
-Nearest-sample rules are old, as in DTW [[8]](#ref-8); new is learning class centres with the encoder. The full-data gain is 2.75 points, about 11 of 400 test samples (inference), with no spread, yet is called "significantly higher" (Fig. 4e). The 85.23% against 31.46% at 20% of the data (Fig. 4g) does not isolate the head: the hyperparameter sweeps cover only the prototype model, on test accuracy (Supplementary Fig. 9d-f), while softmax models keep 60.00% (CNN) and 83.06% (CNN-LSTM) at that fraction on 30 words, 120 samples per class plus window augmentation, against 20 and 100 here [[3]](#ref-3) [later] (inference). Verdict: standard.
+Nearest-sample rules are old, as in DTW [[8]](#ref-8); new is learning class centres with the encoder. The full-data gain is 2.75 points, about 11 of 400 test samples<!--calc-->, with no spread, yet is called "significantly higher" (Fig. 4e). The 85.23% against 31.46% at 20% of the data (Fig. 4g) does not isolate the head: the hyperparameter sweeps cover only the prototype model, on test accuracy (Supplementary Fig. 9d-f), while softmax models keep 60.00% (CNN) and 83.06% (CNN-LSTM) at that fraction on 30 words, 120 samples per class plus window augmentation, against 20 and 100 here [[3]](#ref-3) [later]<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: test split
 
@@ -30,7 +30,7 @@ Nearest-sample rules are old, as in DTW [[8]](#ref-8); new is learning class cen
 
 **State of the art:** in 2026, subject-independent folds give 85.8% on 26 words from 6 participants [[10]](#ref-10) [later].
 
-The split hides session effects: on 65 mouthed sEMG words from nine speakers (MFCC), 80.77% under a within-session repetition split fell to 38.85% on a held-out session, about 52% relative (inference) [[11]](#ref-11); [[5]](#ref-5) reuses the 80/20 protocol [later]. No spread or chance level is given (5%, inference). Verdict: behind, typical of the field: fewer speakers than most priors, without AlterEgo's repeated runs.
+The split hides session effects: on 65 mouthed sEMG words from nine speakers (MFCC), 80.77% under a within-session repetition split fell to 38.85% on a held-out session, about 52% relative<!--calc--> [[11]](#ref-11); [[5]](#ref-5) reuses the 80/20 protocol [later]. No spread or chance level is given (5%)<!--calc-->. Verdict: behind, typical of the field: fewer speakers than most priors, without AlterEgo's repeated runs.
 
 ## The 13 components
 
@@ -40,21 +40,21 @@ The split hides session effects: on 65 mouthed sEMG words from nine speakers (MF
 | M02 Training-only supervision | Word class labels | Class labels | – | standard |
 | M03 Training and adaptation | Trained on one described participant | Per-speaker training | – | standard |
 | M04 Use-time action | Spoken words, voicing not stated | Stated production mode | – | not reported |
-| M05 Sensors | 2 triboelectric films, in series | Surface EMG; prior n = 21 (pattern match 20) | 95.83%, 30 words, 2026 [[3]](#ref-3) | standard |
+| M05 Sensors | 2 triboelectric films, in series | Surface EMG; prior n = 21 (20) | 95.83%, 30 words, 2026 [[3]](#ref-3) | standard |
 | M06 Processing and decoding | Dilated GRU, learned prototypes | No single rule; prior n = 21 | 82.85%, 20 new words, one-shot, 2026 [[7]](#ref-7) | standard |
 | M07 Lexicon and LM | None, 20-way closed set | None (closed set) | – | not applicable |
 | M08 Output | Word class; sound or text in demos | Word class | – | standard |
 | M09 Confirmation | None offline | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Prompted fruit names | Prompted labels | – | standard |
-| M12 Evaluation | Shuffled 80/20, one described speaker | Within-recording split; prior n = 21 (pattern match 10) | 85.8%, 26 words, subject-independent, 2026 [[10]](#ref-10) | behind |
+| M12 Evaluation | Shuffled 80/20, one described speaker | Within-recording split; prior n = 21 (10) | 85.8%, 26 words, subject-independent, 2026 [[10]](#ref-10) | behind |
 | M13 Device and cost | Mask-held sensors, bench electrometer | Laboratory prototype | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Proving that the lip motion for silent speech equals that of voiced speech" (Discussion) rests on one phrase (Fig. 3c); the classified words are "spoken" (Fig. 4h), so 94.50% may be voiced.
 - Supplementary note 8 records 150 repetitions per word, the main text 100 per category (Fig. 4e); which 100 were kept is not stated.
-- Standardization precedes the split behind Fig. 4e (Supplementary note 9); if computed on all 2,000 samples, test data set the input scale (inference).
+- Standardization precedes the split behind Fig. 4e (Supplementary note 9); if computed on all 2,000 samples, test data set the input scale<!--calc-->.
 - Identity verification rests on two people's waveforms, with no error rate (Fig. 5a-c).
 - The authors note that deep models are "data hungry" and that signals differ across people (Fig. 3e).
 

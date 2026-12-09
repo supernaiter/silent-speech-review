@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) is ahead on its decoding target, imagined-to-listened ME
 
 ### M06 Decoding target: imagined-to-listened mapping
 
-**Usual approach:** transfer a decoder between conditions: cross-condition generalization (8 of 112 unique studies, pattern match) or training on perception and applying to imagery (6), as in MEG melody classifiers trained on imagery and tested on listening [[3]](#ref-3) or an overt-speech ECoG Transformer applied to covert speech [[4]](#ref-4).
+**Usual approach:** transfer a decoder between conditions: cross-condition generalization (8 of 112 unique studies) or training on perception and applying to imagery (6), as in MEG melody classifiers trained on imagery and tested on listening [[3]](#ref-3) or an overt-speech ECoG Transformer applied to covert speech [[4]](#ref-4).
 
 **State of the art:** the [later] follow-up (2026) keeps all six mapping models above a pairing-only null on unseen subjects without held-out-subject data; the leave-one-subject-out paired t is 9.59 (RNN) and 5.63 (linear) (Table 2 of [[2]](#ref-2)). This paper is superseded by its own successor.
 
-None of the 112 pattern-match studies maps imagined into perceived neural responses before this paper (Appendix); the other hits are [later] or [concurrent], the [concurrent] one mapping fMRI visual imagery into a decoder's conditioning space [[5]](#ref-5). An earlier overt-trained ECoG decoder aligns covert reconstructions to overt audio by time warping, not to neural responses [[6]](#ref-6), so it does not decide the claim. Verdict: ahead on design, repeated over held-out subjects (all but two above null); the effect is small and the null lenient (M12).
+None of the 112 matching studies maps imagined into perceived neural responses before this paper (Appendix); the other hits are [later] or [concurrent], the [concurrent] one mapping fMRI visual imagery into a decoder's conditioning space [[5]](#ref-5). An earlier overt-trained ECoG decoder aligns covert reconstructions to overt audio by time warping, not to neural responses [[6]](#ref-6), so it does not decide the claim. Verdict: ahead on design, repeated over held-out subjects (all but two above null); the effect is small and the null lenient (M12).
 
 ### M03 Training: pooled backbone, per-subject calibration
 
-**Usual approach:** one model per participant (90 of 379 unique studies, pattern match, Appendix). The calibration layer, a kernel-size-1 convolution mixing channels (Sec. V-B), is the per-subject 1x1 subject layer of [[7]](#ref-7), cited but not related to the design.
+**Usual approach:** one model per participant (90 of 379 unique studies, Appendix). The calibration layer, a kernel-size-1 convolution mixing channels (Sec. V-B), is the per-subject 1x1 subject layer of [[7]](#ref-7), cited but not related to the design.
 
 **State of the art:** other-subject pre-training plus target-subject fine-tuning reaches 61.3% Top-10 of a 1024-segment retrieval set on 3-subject Armeni 2022 MEG (2026, [later]; Tables I, III of [[8]](#ref-8)).
 
@@ -26,7 +26,7 @@ Verdict: standard. Refitting on the held-out subject is calibration, not general
 
 ### M11 Recording: paired listened and imagined MEG
 
-**Usual approach:** paired imagery-perception recordings mostly use speech (83 of 112, pattern match); music appears in 9, MEG in 26.
+**Usual approach:** paired imagery-perception recordings mostly use speech (83 of 112); music appears in 9, MEG in 26.
 
 **State of the art:** listened and imagined melodies were recorded with MEG in 71 participants (2023, prior) [[3]](#ref-3), against 11 here.
 
@@ -34,7 +34,7 @@ Verdict: standard; four stimuli cap decoding at four classes.
 
 ### M12 Evaluation: null model
 
-**Usual approach:** permute labels or trial pairings (45 of 132 unique studies, pattern match); channel shuffling appears in 10. The paper adds a channel shuffle, which weakens the null.
+**Usual approach:** permute labels or trial pairings (45 of 132 unique studies); channel shuffling appears in 10. The paper adds a channel shuffle, which weakens the null.
 
 **State of the art:** no stronger null exists in this line: the [later] follow-up (2026) returns to the usual pairing-only shuffle, channels intact, across six models [[2]](#ref-2).
 
@@ -44,25 +44,25 @@ Verdict: not reported: shuffle count, seeds, calibration size and correlation ax
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Listen and imagine four memorized stimuli | Cued task (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Listened MEG of the same stimulus | Paired-condition target (slot-filled 31) | – | not reported |
-| M03 Training and adaptation | Pooled backbone + per-subject 1x1 calibration | Per-subject model (90) (pattern match 379) | 61.3% Top-10 of 1024, MEG, fine-tuned [[8]](#ref-8) | standard |
-| M04 Use-time action | Silent imagery with visual metronome | Imagined production (slot-filled 6,538) | – | standard |
-| M05 Sensors | KIT MEG, 157 gradiometers | Per-study sensor (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | CNN mapping imagined to listened MEG | Cross-condition transfer (8) (pattern match 112) | Six mappings above null, no calibration (LOSO t 9.59 RNN, 5.63 linear) [[2]](#ref-2) | ahead |
-| M07 Lexicon and LM | None | No language model (slot-filled 120) | – | not applicable |
-| M08 Output | Estimated listened MEG | Text, audio or label (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | MEG, 11 musicians, 4 stimuli | Speech imagery (83) (pattern match 112) | 71 participants, MEG [[3]](#ref-3) | standard |
-| M12 Evaluation | LOSO r vs trial and channel shuffle | Label or trial permutation (45) (pattern match 132) | Usual pairing-only null, six models [[2]](#ref-2) | not reported |
-| M13 Device and cost | Laboratory MEG | Laboratory (slot-filled 6,721) | – | not applicable |
+| M01 Training-time action | Listen and imagine four memorized stimuli | Cued task (4,015) | – | standard |
+| M02 Training-only supervision | Listened MEG of the same stimulus | Paired-condition target (31) | – | not reported |
+| M03 Training and adaptation | Pooled backbone + per-subject 1x1 calibration | Per-subject model (90) (of 379) | 61.3% Top-10 of 1024, MEG, fine-tuned [[8]](#ref-8) | standard |
+| M04 Use-time action | Silent imagery with visual metronome | Imagined production (6,538) | – | standard |
+| M05 Sensors | KIT MEG, 157 gradiometers | Per-study sensor (8,898) | – | standard |
+| M06 Processing and decoding | CNN mapping imagined to listened MEG | Cross-condition transfer (8) (of 112) | Six mappings above null, no calibration (LOSO t 9.59 RNN, 5.63 linear) [[2]](#ref-2) | ahead |
+| M07 Lexicon and LM | None | No language model (120) | – | not applicable |
+| M08 Output | Estimated listened MEG | Text, audio or label (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | MEG, 11 musicians, 4 stimuli | Speech imagery (83) (of 112) | 71 participants, MEG [[3]](#ref-3) | standard |
+| M12 Evaluation | LOSO r vs trial and channel shuffle | Label or trial permutation (45) (of 132) | Usual pairing-only null, six models [[2]](#ref-2) | not reported |
+| M13 Device and cost | Laboratory MEG | Laboratory (6,721) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - "Substantially improving prediction performance on unseen subjects" (Sec. I) has no linear or uncalibrated number to improve on (Fig. 3, 7).
 - The null destroys channel structure that the channel-mixing calibration layer can exploit (Sec. V-B); a pairing-only null [[2]](#ref-2) isolates the stimulus mapping.
-- With one true/null pair per held-out subject (Sec. V-B), 11 subjects and two below null, an exact two-sided Wilcoxon p is at least 5/1024 ≈ 0.0049 (inference): "p ≪ 0.01" is loose rather than false (Fig. 7).
+- With one true/null pair per held-out subject (Sec. V-B), 11 subjects and two below null, an exact two-sided Wilcoxon p is at least 5/1024 ≈ 0.0049<!--calc-->: "p ≪ 0.01" is loose rather than false (Fig. 7).
 - The CNN takes 155 of 157 recorded channels; Sec. III removes faulty channels without a count (Sec. II, Fig. 5).
 
 ## What the field needs next

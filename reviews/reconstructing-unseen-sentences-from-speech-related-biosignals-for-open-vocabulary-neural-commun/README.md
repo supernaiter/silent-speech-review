@@ -41,15 +41,15 @@ The paper [[1]](#ref-1) changes two components: it adds 10 face and neck EMG cha
 
 ### M05 Sensors: EEG with surface EMG
 
-**Usual approach:** Of 30 unique studies whose ledger lists both scalp EEG and surface EMG (pattern match, Appendix), 11 treat EMG as an artifact source and 10 fuse the two. The paper concatenates channels (§III-C).
+**Usual approach:** Of 30 unique studies that list both scalp EEG and surface EMG (Appendix), 11 treat EMG as an artifact source and 10 fuse the two. The paper concatenates channels (§III-C).
 
 **State of the art:** Decision-level fusion of 57 EEG and 5 sEMG channels gave 7.22% CER over eight speakers in 2023, against 38.85% for EEG only and 10.52% for sEMG only (Table 3) [[2]](#ref-2); its test items are held-out repeats of training sentences, so its numbers do not transfer to unseen sentences.
 
-In that prior, EMG carries most of the information: adding EEG to sEMG lowers CER from 10.52% to 7.22%, 3.30 points or 31% relative (inference); its own "31.63% reduction" is the drop from EEG only. Here the only comparison is EEG versus EEG+EMG (Fig. 3; §IV-A): overt phoneme accuracy rises from 36.83% to 48.58% and whispered from 30.54% to 40.97%, with whispered RMSE unchanged (0.58) and whispered MCD 4.73 with EMG vs 4.71 without. Without an EMG-only arm these gains cannot be credited to fusion rather than to EMG. Verdict: standard.
+In that prior, EMG carries most of the information: adding EEG to sEMG lowers CER from 10.52% to 7.22%, 3.30 points or 31% relative<!--calc-->; its own "31.63% reduction" is the drop from EEG only. Here the only comparison is EEG versus EEG+EMG (Fig. 3; §IV-A): overt phoneme accuracy rises from 36.83% to 48.58% and whispered from 30.54% to 40.97%, with whispered RMSE unchanged (0.58) and whispered MCD 4.73 with EMG vs 4.71 without. Without an EMG-only arm these gains cannot be credited to fusion rather than to EMG. Verdict: standard.
 
 ### M02 Training-only supervision: overt audio transferred to whispered and imagined inputs
 
-**Usual approach:** 15 confirmed studies (of 52 unique, pattern match, Appendix) train silent signals on targets transferred from a vocalized recording; DTW transfer is the default on the open EMG corpus. The paper uses a phoneme-weighted DTW cost plus CTC (§III-B).
+**Usual approach:** 15 confirmed studies (of 52 unique, Appendix) train silent signals on targets transferred from a vocalized recording; DTW transfer is the default on the open EMG corpus. The paper uses a phoneme-weighted DTW cost plus CTC (§III-B).
 
 **State of the art:** On silent EMG, a [later] 2026 synthesizer with DTW-transferred targets reaches 11.89% WER scored by Whisper-medium (21.32% by DeepSpeech) [[6]](#ref-6), guided by a 2024 text recognizer at 12.2% WER with language-model rescoring [[7]](#ref-7); for EEG, NeuroTalk (2023) trained imagined EEG on DTW-aligned spoken audio with CTC, on 12 words [[4]](#ref-4).
 
@@ -57,29 +57,29 @@ The phoneme term in the DTW cost and the forced-aligner labels come from [[3]](#
 
 ### M12 Evaluation: unseen sentences without a text error rate
 
-**Usual approach:** Of 145 unique neural text-decoding studies (pattern match, Appendix), 21 name a sentence-disjoint test and 10 repeated training sentences; the 444/30 split (§II-A) follows the majority.
+**Usual approach:** Of 145 unique neural text-decoding studies (Appendix), 21 name a sentence-disjoint test and 10 repeated training sentences; the 444/30 split (§II-A) follows the majority.
 
 **State of the art:** Intracortical decoding reached 2.5% WER over all evaluation sentences with a 125,000-word vocabulary in one participant (2024) [[8]](#ref-8), after 23.8% on never-duplicated held-out sentences (2023) [[9]](#ref-9). The nearest non-invasive yardstick, open-vocabulary silent-EMG voicing scored with the same DeepSpeech recognizer, reported 42.2% WER over its whole test set (2021) [[3]](#ref-3).
 
-The paper gives phoneme accuracy against an 11% majority-class baseline, DTW-aligned RMSE and MCD, and CER for two sentences of one subject (0.18–0.50, Table II). DTW-aligned distances reward a plausible spectral envelope even when content is wrong (inference). Verdict: behind the best comparable work, which reports an error rate over every test sentence [[3]](#ref-3), [[9]](#ref-9), [[8]](#ref-8), [[2]](#ref-2).
+The paper gives phoneme accuracy against an 11% majority-class baseline, DTW-aligned RMSE and MCD, and CER for two sentences of one subject (0.18–0.50, Table II). DTW-aligned distances reward a plausible spectral envelope even when content is wrong<!--calc-->. Verdict: behind the best comparable work, which reports an error rate over every test sentence [[3]](#ref-3), [[9]](#ref-9), [[8]](#ref-8), [[2]](#ref-2).
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Read English sentences cued as text | Cued reading (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Overt audio via phoneme-weighted DTW | DTW target transfer (15) (pattern match 52) | 11.89% WER (Whisper-medium) [[6]](#ref-6) | standard |
-| M03 Training and adaptation | Per-subject models, AdamW, early stopping | Per-subject training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Overt, whispered, imagined; fixed order | Overt or attempted speech (slot-filled 6,538) | – | standard |
-| M05 Sensors | 128-ch EEG + 10-ch face/neck EMG | EMG as artifact source (11) vs fusion (10) (pattern match 30) | 7.22% CER, EEG+sEMG, repeats [[2]](#ref-2) | standard |
-| M06 Processing and decoding | Conv + BiGRU to MFCC and phonemes | Neural sequence model (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | None in decoder; DeepSpeech to score | No language model (slot-filled 120) | – | standard |
-| M08 Output | MFCC voiced by HiFi-GAN; phonemes | Synthesized audio (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Own 474 sentences, 444/30 per subject | Within-corpus splits (slot-filled 239) | – | standard |
-| M12 Evaluation | Phoneme accuracy, DTW-aligned MCD; 2-sentence CER | Sentence-disjoint test (21) (pattern match 145) | 2.5% WER, 125k words, intracortical [[8]](#ref-8) | behind |
-| M13 Device and cost | Laboratory gel EEG and EMG, offline | Laboratory, offline (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Read English sentences cued as text | Cued reading (4,015) | – | standard |
+| M02 Training-only supervision | Overt audio via phoneme-weighted DTW | DTW target transfer (15) (of 52) | 11.89% WER (Whisper-medium) [[6]](#ref-6) | standard |
+| M03 Training and adaptation | Per-subject models, AdamW, early stopping | Per-subject training (1,608) | – | standard |
+| M04 Use-time action | Overt, whispered, imagined; fixed order | Overt or attempted speech (6,538) | – | standard |
+| M05 Sensors | 128-ch EEG + 10-ch face/neck EMG | EMG as artifact source (11) vs fusion (10) (of 30) | 7.22% CER, EEG+sEMG, repeats [[2]](#ref-2) | standard |
+| M06 Processing and decoding | Conv + BiGRU to MFCC and phonemes | Neural sequence model (7,345) | – | standard |
+| M07 Lexicon and LM | None in decoder; DeepSpeech to score | No language model (120) | – | standard |
+| M08 Output | MFCC voiced by HiFi-GAN; phonemes | Synthesized audio (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Own 474 sentences, 444/30 per subject | Within-corpus splits (239) | – | standard |
+| M12 Evaluation | Phoneme accuracy, DTW-aligned MCD; 2-sentence CER | Sentence-disjoint test (21) (of 145) | 2.5% WER, 125k words, intracortical [[8]](#ref-8) | behind |
+| M13 Device and cost | Laboratory gel EEG and EMG, offline | Laboratory, offline (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -141,8 +141,8 @@ Data behind this review. Full texts of the papers are not included.
 - [A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations](../a-silent-speech-decoding-system-from-eeg-and-emg-with-heterogenous-electrode-configurations/) (2025). Pooled EEG/EMG pretraining lifts 64-word accuracy, but each test subject's training sessions, the patient's included, are in pretraining; the coordinate kernel is neither new nor best.
 - [Articulatory Feature Prediction from Surface EMG during Speech Production](../articulatory-feature-prediction-from-surface-emg-during-speech-production/) (2025). Articulatory route works on vocalized EMG but trails the mel baseline on WER; it exists for ECoG since 2019, and the electrode subset is never tested against equal-size alternatives.
 - [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/) (2025). Cross-attention EEG-EMG fusion is new among EEG-EMG decoders but rests on a five-fold ablation with no seed count; no EEG-only result, and the subject adversary adds 0.41 points.
-- [Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling](../confidence-based-self-training-for-emg-to-speech-leveraging-synthetic-emg-for-robust-modeling/) (2025). Synthetic EMG with confidence filtering (M03, standard) gives a small real-EMG gain, 23.30% to 21.87% WER on one speaker; large gains appear only on synthetic test EMG.
-- [emg2speech: Synthesizing speech from electromyography using self-supervised speech models](../emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models/) (2025). Ports a 2023 ECoG recipe (text-to-speech HuBERT units, CTC) to EMG; phoneme guidance (M02) and covariance input (M06) are standard. Table 6 mixes listener and decoder scoring, so it ranks no route.
+- [Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling](../confidence-based-self-training-for-emg-to-speech-leveraging-synthetic-emg-for-robust-modeling/) (2025). Synthetic EMG with confidence filtering (training, standard) gives a small real-EMG gain, 23.30% to 21.87% WER on one speaker; large gains appear only on synthetic test EMG.
+- [emg2speech: Synthesizing speech from electromyography using self-supervised speech models](../emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models/) (2025). Ports a 2023 ECoG recipe (text-to-speech HuBERT units, CTC) to EMG; phoneme guidance and covariance input are standard. Table 6 mixes listener and decoder scoring, so it ranks no route.
 
 ---
 

@@ -4,17 +4,17 @@ Petridis, S., Shen, J., Cetin, D., Pantic, M. · ICASSP 2018 · 2018 · [doi:10.
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: a public lip-video corpus with normal, whispered and silent speech (M11), and training on one mode with testing on all three (M04). The corpus is ahead: earlier three-mode recordings were EMG [[2]](#ref-2), and in 2023 a later study still used it as the only public visual set with normal and silent speech [[3]](#ref-3). The transfer result is standard: the normal-to-silent drop was shown for ultrasound in 2010 [[4]](#ref-4), and the whisper drop for lipreading in 2014 [[5]](#ref-5). The headline 8.3- and 8.5-point drops mix two effects: on a fixed silent test set, silent training gains only 2.5 and 3.2 points over normal training, and whispered training does as well as silent training on silent tests (inference, Tables 1-2). The authors' "significant performance drop" from vocalised-only training (Sec. 5), stated without a significance test, therefore outruns this paper's evidence.
+The paper [[1]](#ref-1) changes two components: a public lip-video corpus with normal, whispered and silent speech (M11), and training on one mode with testing on all three (M04). The corpus is ahead: earlier three-mode recordings were EMG [[2]](#ref-2), and in 2023 a later study still used it as the only public visual set with normal and silent speech [[3]](#ref-3). The transfer result is standard: the normal-to-silent drop was shown for ultrasound in 2010 [[4]](#ref-4), and the whisper drop for lipreading in 2014 [[5]](#ref-5). The headline 8.3- and 8.5-point drops mix two effects: on a fixed silent test set, silent training gains only 2.5 and 3.2 points over normal training, and whispered training does as well as silent training on silent tests (<!--calc-->Tables 1-2). The authors' "significant performance drop" from vocalised-only training (Sec. 5), stated without a significance test, therefore outruns this paper's evidence.
 
 ## Against the field, component by component
 
 ### M11 Evaluation data: three-mode lip-video corpus
 
-**Usual approach:** three-mode recordings of the same material use surface EMG, 14 of 24 studies (pattern match; Appendix), as in EMG-UKA, 8 speakers and 63 sessions with a free trial subset [[2]](#ref-2). The paper records lip video of 53 speakers (Sec. 2).
+**Usual approach:** three-mode recordings of the same material use surface EMG, 14 of 24 studies (Appendix), as in EMG-UKA, 8 speakers and 63 sessions with a free trial subset [[2]](#ref-2). The paper records lip video of 53 speakers (Sec. 2).
 
 **State of the art:** TaL (first public 2020, SLT 2021) released lip video with silent prompts for 82 speakers, but whispered speech for its one TaL1 speaker only [[6]](#ref-6) [later].
 
-Of the 24 three-mode studies (pattern match, Appendix), 5 mention lip or face video, and none of the prior ones is a released lip-video corpus with all three modes, so the "first publicly available" claim (Sec. 1) holds against the Appendix. The closest priors are small or not visual: 4 speakers with ultrasound and lips [[4]](#ref-4), EMG with audio [[2]](#ref-2), and the 40-speaker audiovisual whisper corpus behind [[5]](#ref-5), which has no silent speech and was not public (Sec. 1). A later study followed its phrase split (20/8/11 speakers) [[3]](#ref-3) [later]. Verdict: ahead.
+Of the 24 three-mode studies (Appendix), 5 mention lip or face video, and none of the prior ones is a released lip-video corpus with all three modes, so the "first publicly available" claim (Sec. 1) holds against the Appendix. The closest priors are small or not visual: 4 speakers with ultrasound and lips [[4]](#ref-4), EMG with audio [[2]](#ref-2), and the 40-speaker audiovisual whisper corpus behind [[5]](#ref-5), which has no silent speech and was not public (Sec. 1). A later study followed its phrase split (20/8/11 speakers) [[3]](#ref-3) [later]. Verdict: ahead.
 
 ### M04 Use-time action: train on one mode, test on another
 
@@ -22,34 +22,34 @@ Of the 24 three-mode studies (pattern match, Appendix), 5 mention lip or face vi
 
 **State of the art:** on the target's phrase split, a 2023 viseme model with a pretrained front-end gives 22.55% silent WER trained on normal speech only (Table 1, first row), 12.91% with silent training data added, and 9.97% at best [[3]](#ref-3) [later].
 
-The 2010 ultrasound system fell from 75.3% to 45.7% words correct, a 39% relative loss (inference), against 12.2% relative here for both tasks (inference); 4 speakers with template matching and 53 speakers with a BLSTM start from different points, so the gaps do not rank [[4]](#ref-4). The whisper result repeats [[5]](#ref-5): with 40 speakers held out one at a time, neutral-trained digits fell from 52.93% to 50.87% on whisper, against 3.3 points here.
+The 2010 ultrasound system fell from 75.3% to 45.7% words correct, a 39% relative loss<!--calc-->, against 12.2% relative here for both tasks<!--calc-->; 4 speakers with template matching and 53 speakers with a BLSTM start from different points, so the gaps do not rank [[4]](#ref-4). The whisper result repeats [[5]](#ref-5): with 40 speakers held out one at a time, neutral-trained digits fell from 52.93% to 50.87% on whisper, against 3.3 points here.
 
-On a fixed silent test set, silent training beats normal training by 2.5 points for digits (62.2 against 59.7) and 3.2 for phrases (64.4 against 61.2), with run SDs of 0.9 to 2.3; the other 5.8 and 5.3 points are test-mode difficulty that silent training does not remove (inference). The later 9.64-point WER gain from adding silent data (inference) [[3]](#ref-3) also adds data volume, so mode and amount stay confounded. Verdict: standard.
+On a fixed silent test set, silent training beats normal training by 2.5 points for digits (62.2 against 59.7) and 3.2 for phrases (64.4 against 61.2), with run SDs of 0.9 to 2.3; the other 5.8 and 5.3 points are test-mode difficulty that silent training does not remove<!--calc-->. The later 9.64-point WER gain from adding silent data<!--calc--> [[3]](#ref-3) also adds data volume, so mode and amount stay confounded. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | One speaking mode per training set | Overt speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Utterance class labels | Paired audio or text labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | RBM-pretrained encoder; mean-image subtraction | Supervised training per task (slot-filled 1,608) | – | standard |
+| M01 Training-time action | One speaking mode per training set | Overt speech (4,015) | – | standard |
+| M02 Training-only supervision | Utterance class labels | Paired audio or text labels (31) | – | standard |
+| M03 Training and adaptation | RBM-pretrained encoder; mean-image subtraction | Supervised training per task (1,608) | – | standard |
 | M04 Use-time action | 3 x 3 train-mode by test-mode grid | Overt-trained decoder applied to silent speech (confirmed 23) | Silent WER 22.55 normal-only, 12.91 with silent data, 2023 [[3]](#ref-3) [later] | standard |
-| M05 Sensors | Frontal camera, 32 x 50 mouth ROI | Optical camera (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | End-to-end BLSTM lipreader | End-to-end visual classifier (slot-filled 8,925) | – | standard |
-| M07 Lexicon and LM | None | None for closed sets (slot-filled 120) | – | not applicable |
-| M08 Output | One of 10 digit or phrase classes | Text or class label (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | Absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Public lip-video corpus, 53 speakers, three modes | Surface EMG (pattern match 14) | TaL, 82 speakers, whisper for 1, 2020 [[6]](#ref-6) [later] | ahead |
-| M12 Evaluation | Accuracy, mean and SD over 10 runs | Accuracy or error rate (slot-filled 8,381) | – | standard |
-| M13 Device and cost | Laboratory, offline | Laboratory, offline (slot-filled 6,721) | – | not applicable |
+| M05 Sensors | Frontal camera, 32 x 50 mouth ROI | Optical camera (8,898) | – | standard |
+| M06 Processing and decoding | End-to-end BLSTM lipreader | End-to-end visual classifier (8,925) | – | standard |
+| M07 Lexicon and LM | None | None for closed sets (120) | – | not applicable |
+| M08 Output | One of 10 digit or phrase classes | Text or class label (3,760) | – | standard |
+| M09 Confirmation | None | Absent (82) | – | not applicable |
+| M10 Correction | None | Absent (82) | – | not applicable |
+| M11 Reference construction | Public lip-video corpus, 53 speakers, three modes | Surface EMG (14) | TaL, 82 speakers, whisper for 1, 2020 [[6]](#ref-6) [later] | ahead |
+| M12 Evaluation | Accuracy, mean and SD over 10 runs | Accuracy or error rate (8,381) | – | standard |
+| M13 Device and cost | Laboratory, offline | Laboratory, offline (6,721) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - The "significant performance drop" from vocalised-only training (Sec. 5) comes with no significance test and rests on test-mode differences; the train-mode effect on silent tests is 2.5 to 3.2 points (Table 1, Table 2).
 - "The best performance in all 3 cases" for matched modes (Sec. 5) is not shown: on silent tests whispered training gives 62.8% against 62.2% matched for digits and 65.1% against 64.4% for phrases, inside the run SDs (Tables 1-2).
 - Silent speech is lowest even with matched training (Sec. 1), as reported for EMG in 2014: silent WER 48.29% against 26.90% audible and 28.19% whispered [[2]](#ref-2); the paper cites only the same group's earlier EMG study (Sec. 1).
-- Timestamps were still being manually corrected at publication (footnote 3), so released and scored data may differ; the authors attribute the gap to 91.8% on OuluVS2 phrases to segmentation and cropping (Sec. 5), and segmentation errors that differ by mode would also enter the test-mode gap (inference).
+- Timestamps were still being manually corrected at publication (footnote 3), so released and scored data may differ; the authors attribute the gap to 91.8% on OuluVS2 phrases to segmentation and cropping (Sec. 5), and segmentation errors that differ by mode would also enter the test-mode gap<!--calc-->.
 - Alignment names 6 stable points but lists 7 (Sec. 4.1).
 
 ## What the field needs next

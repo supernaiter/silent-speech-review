@@ -10,53 +10,53 @@ The paper [[1]](#ref-1) changes three components: cross-species self-supervised 
 
 ### M03 Training: cross-species self-supervised pretraining
 
-**Usual approach:** one model per participant; of 370 unique studies on pooled training (pattern match), 90 train per-subject models. The paper pretrains on 366.8 hours of human and monkey data, then fine-tunes per participant.
-**State of the art:** the [concurrent] BrainWhisperer (2026) pools three intracortical datasets; on the Card competition split, pooling cuts its end-to-end WER from 10.2% to 8.7% and its 5-gram WER from 5.9% to 5.2% [[5]](#ref-5), 15% and 12% relative (inference).
+**Usual approach:** one model per participant; of 370 unique studies on pooled training, 90 train per-subject models. The paper pretrains on 366.8 hours of human and monkey data, then fine-tunes per participant.
+**State of the art:** the [concurrent] BrainWhisperer (2026) pools three intracortical datasets; on the Card competition split, pooling cuts its end-to-end WER from 10.2% to 8.7% and its 5-gram WER from 5.9% to 5.2% [[5]](#ref-5), 15% and 12% relative<!--calc-->.
 
 Pretraining helps most for imagined speech, 39–45% lower WER than training from scratch (Sec. 5.1). Monkey data add little: validation PER moves from 15.95% to 14.39% (T12) and from 7.61% to 7.12% (T15), one value per cell without seeds (Table 4), and Sec. 6 credits human data. With the same T12 human data, label-free and supervised cross-task pretraining tie on imagined speech (12.67% against 12.53%, cascaded; Table 9). Verdict: standard.
 
 ### M06 Decoding: audio-LLM end-to-end decoder
 
-**Usual approach:** a CTC phoneme decoder plus a language model; 61 of the 96 slot-filled designs among 97 unique studies (pattern match) use a separate decode step. The paper adds an end-to-end path into Aero1-Audio 1.5B with neural-text contrastive alignment.
+**Usual approach:** a CTC phoneme decoder plus a language model; 61 of the 96 recorded designs among 97 unique studies use a separate decode step. The paper adds an end-to-end path into Aero1-Audio 1.5B with neural-text contrastive alignment.
 **State of the art:** cascaded, 2.5% online WER with a 125,000-word vocabulary (2024) [[4]](#ref-4); end-to-end, BrainWhisperer (2026) at 8.7%, where it lists BIT at 11.1% [[5]](#ref-5).
 
-The earlier end-to-end decoder [[2]](#ref-2) reached 26.3%, which its authors call on par with the 23.8% cascade of [[3]](#ref-3); on the '24 holdout BIT's single model cuts Feng et al.'s 24.69% to 15.67%, 37% relative (inference). Against cascades on the same holdouts it is behind: 15.67% against the 9.76% RNN baseline [[3]](#ref-3), 11.06% against 6.67% [[4]](#ref-4), and its ensemble (10.22%) trails Li et al.'s 5.77% [[6]](#ref-6). The authors concede a remaining gap to cascades (Sec. 5.1). Verdict: behind cascades on the same holdouts (best comparable work), though it improves on the prior end-to-end decoder [[2]](#ref-2).
+The earlier end-to-end decoder [[2]](#ref-2) reached 26.3%, which its authors call on par with the 23.8% cascade of [[3]](#ref-3); on the '24 holdout BIT's single model cuts Feng et al.'s 24.69% to 15.67%, 37% relative<!--calc-->. Against cascades on the same holdouts it is behind: 15.67% against the 9.76% RNN baseline [[3]](#ref-3), 11.06% against 6.67% [[4]](#ref-4), and its ensemble (10.22%) trails Li et al.'s 5.77% [[6]](#ref-6). The authors concede a remaining gap to cascades (Sec. 5.1). Verdict: behind cascades on the same holdouts (best comparable work), though it improves on the prior end-to-end decoder [[2]](#ref-2).
 
 ### M07 Language model: rescoring and LLM merging
 
-**Usual approach:** LLM rescoring, 152 of 1,162 unique studies, n-gram LM in 134 (pattern match; sparse slot). The cascade is exactly this: 5-gram n-best lists rescored by OPT 6.7B (Appendix D).
+**Usual approach:** LLM rescoring, 152 of 1,162 unique studies, n-gram LM in 134 (sparse slot). The cascade is exactly this: 5-gram n-best lists rescored by OPT 6.7B (Appendix D).
 **State of the art:** 2.5% online WER, 125,000 words (2024) [[4]](#ref-4).
 
 The headline ensembles let a fine-tuned GPT-3.5 ('24, 10 models) or GPT-4 ('25, 29 models) pick the final sentence (Appendix H), so the 1.76% (Sec. 5.1) is an offline 29-model figure, not comparable to Card et al.'s online single decoder. Verdict: standard.
 
 ### M12 Evaluation: hidden-label holdouts
 
-**Usual approach:** of 145 neural text-decoding studies, 21 name a sentence-disjoint test and 10 repeated sentences (pattern match). The paper scores attempted speech on hidden-label holdouts (Sec. 5.1).
+**Usual approach:** of 145 neural text-decoding studies, 21 name a sentence-disjoint test and 10 repeated sentences. The paper scores attempted speech on hidden-label holdouts (Sec. 5.1).
 **State of the art:** 23.8% online WER at 125,000 words on sentences never duplicated in training (2023) [[3]](#ref-3); the 2.5% of [[4]](#ref-4) is a Copy Task average.
 
-Pretraining can include the benchmark validation and holdout recordings (Appendix A.4). Removing the fine-tuning participants' speech data from pretraining (Appendix P) raises cascaded WER from 6.35% to 7.24% (T12) and from 4.06% to 4.36% (T15) (Table 8a), 14% and 7% relative (inference); both stay below the RNN baselines (9.76%, 6.67%). Verdict: standard.
+Pretraining can include the benchmark validation and holdout recordings (Appendix A.4). Removing the fine-tuning participants' speech data from pretraining (Appendix P) raises cascaded WER from 6.35% to 7.24% (T12) and from 4.06% to 4.36% (T15) (Table 8a), 14% and 7% relative<!--calc-->; both stay below the RNN baselines (9.76%, 6.67%). Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued attempted and imagined speech | Cued speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Phoneme CTC; contrastive loss | Text-derived labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Cross-species SSL, 366.8 h | Per-subject model (90) (pattern match 370) | 8.7% end-to-end [[5]](#ref-5) | standard |
-| M04 Use-time action | Attempted, imagined | Cued attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Utah arrays, 128/256 electrodes | Intracortical (67) (pattern match 75) | – | standard |
-| M06 Processing and decoding | Audio-LLM end-to-end path | Separate decode step (61 of 96) (pattern match 97) | 8.7% end-to-end [[5]](#ref-5) | behind |
-| M07 Lexicon and LM | 5-gram + OPT; LLM merger | LLM rescoring (152) (pattern match 1,162) | 2.5% online [[4]](#ref-4) | standard |
-| M08 Output | Sentence text | Text output (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Confirmation step (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Correction loop (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Benchmark labels; 50 words | Cued sentence text (slot-filled 234) | – | standard |
-| M12 Evaluation | Hidden-label holdouts | Sentence-disjoint (21) (pattern match 145) | 23.8% online [[3]](#ref-3) | standard |
-| M13 Device and cost | 0.95 s per sentence | Laboratory (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Cued attempted and imagined speech | Cued speech (3,882) | – | standard |
+| M02 Training-only supervision | Phoneme CTC; contrastive loss | Text-derived labels (31) | – | standard |
+| M03 Training and adaptation | Cross-species SSL, 366.8 h | Per-subject model (90) (of 370) | 8.7% end-to-end [[5]](#ref-5) | standard |
+| M04 Use-time action | Attempted, imagined | Cued attempted speech (5,595) | – | standard |
+| M05 Sensors | Utah arrays, 128/256 electrodes | Intracortical (67) (of 75) | – | standard |
+| M06 Processing and decoding | Audio-LLM end-to-end path | Separate decode step (61 of 96) (97) | 8.7% end-to-end [[5]](#ref-5) | behind |
+| M07 Lexicon and LM | 5-gram + OPT; LLM merger | LLM rescoring (152) (of 1,162) | 2.5% online [[4]](#ref-4) | standard |
+| M08 Output | Sentence text | Text output (3,268) | – | standard |
+| M09 Confirmation | None | Confirmation step (82) | – | not applicable |
+| M10 Correction | None | Correction loop (82) | – | not applicable |
+| M11 Reference construction | Benchmark labels; 50 words | Cued sentence text (234) | – | standard |
+| M12 Evaluation | Hidden-label holdouts | Sentence-disjoint (21) (of 145) | 23.8% online [[3]](#ref-3) | standard |
+| M13 Device and cost | 0.95 s per sentence | Laboratory (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- "Cross-species" in the title rests on PER gains of 0.49 to 1.56 points without seeds, Table 4 (inference).
+- "Cross-species" in the title rests on PER gains of 0.49 to 1.56 points without seeds, Table 4<!--calc-->.
 - The abstract's 24.69% to 10.22% uses a 10-model ensemble (Appendix H); the matched single model is 15.67% (Table 1).
 - Ablations give one value per condition, with no seeds or intervals (Table 3, Table 4, Table 6, Table 8, Table 9).
 - Imagined speech is a 50-word task with no chance baseline or test count (Fig. 2).

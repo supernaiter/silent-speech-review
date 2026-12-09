@@ -45,18 +45,18 @@ Without the LLM, C3LS trails AlignDiT offline in WER (17.34% against 16.11%) but
 | M03 Training and adaptation | USR2.0 as is; LTTS from F5-TTS, one seed | Supervised training | – | standard |
 | M04 Use-time action | Voiced speech | Voiced speech | – | standard |
 | M05 Sensors | Face view, mouth crops, landmarks | RGB video | – | standard |
-| M06 Processing and decoding | Lip reader, LLM, lip-and-text TTS; 2-s streaming | Direct, offline; of 151 prior (pattern match 137) | LipVoicer in [[9]](#ref-9) 20.62% LRS3 WER | standard |
-| M07 Lexicon and LM | LLM corrects a minute from window decodes | No LM correction; of 151 prior (pattern match 151) | [[5]](#ref-5) 17.6% LRS3 VSR WER | standard |
+| M06 Processing and decoding | Lip reader, LLM, lip-and-text TTS; 2-s streaming | Direct, offline; of 151 prior (137) | LipVoicer in [[9]](#ref-9) 20.62% LRS3 WER | standard |
+| M07 Lexicon and LM | LLM corrects a minute from window decodes | No LM correction; of 151 prior (151) | [[5]](#ref-5) 17.6% LRS3 VSR WER | standard |
 | M08 Output | Speech in another voice, plus text | Speech | – | standard |
 | M09 Confirmation | Commits never revised | Mostly absent | – | standard |
 | M10 Correction | None | Mostly absent | – | not applicable |
-| M11 Reference construction | 360 one-minute passages | Sentence items, GRID; of 151 prior (pattern match 55) | [[10]](#ref-10) 20.27% CER, audio input | standard |
-| M12 Evaluation | WER plus Fi, C, Fl (LLM judge) | Listener test; of 151 prior (pattern match 81) | V2SFlow in [[9]](#ref-9) SpeechBERTScore 0.8306 | standard |
+| M11 Reference construction | 360 one-minute passages | Sentence items, GRID; of 151 prior (55) | [[10]](#ref-10) 20.27% CER, audio input | standard |
+| M12 Evaluation | WER plus Fi, C, Fl (LLM judge) | Listener test; of 151 prior (81) | V2SFlow in [[9]](#ref-9) SpeechBERTScore 0.8306 | standard |
 | M13 Device and cost | RTF 0.564, hosted LLM | Cost often reported | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The headline ratios (Sec. 1) omit AlignDiT, which meets the baseline rule of Sec. 6.1: offline Fi-loss 9.8 against 5.3 is a ratio of 0.54, not a third (inference); streaming sets it aside as late (Sec. M), yet the 18.4% comparator also misses the deadline (Table 6).
+- The headline ratios (Sec. 1) omit AlignDiT, which meets the baseline rule of Sec. 6.1: offline Fi-loss 9.8 against 5.3 is a ratio of 0.54, not a third<!--calc-->; streaming sets it aside as late (Sec. M), yet the 18.4% comparator also misses the deadline (Table 6).
 - "Short utterances overestimate existing systems" (Sec. 6.3) compares listener ratings on LRS3 with AVOLA-360, confounding length with corpus; content errors fall at one minute for every system (Table 5; Sec. B.7).
 - USR2.0 trains on four corpora, the baselines on LRS2 or LRS3 (Table 9; Sec. B.3), so the no-LLM gap mixes data with design (as Appendix M notes).
 - Settings were chosen on 30 or 90 of the 360 test clips (Table 8; Sec. F); 60 held-out clips confirm the LLM gain (17.48% to 11.99%, Table S15).

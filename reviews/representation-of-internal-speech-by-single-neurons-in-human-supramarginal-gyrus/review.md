@@ -30,7 +30,7 @@ Participant 2 averages 23% over 7 runs (§Results). Not ahead: fNIRS classified 
 
 **State of the art:** [later] In 2026, an HD-ECoG speech-imagery study used video and audio surveillance in nine participants and orofacial EMG in four, at median 80.4% syllable accuracy (chance 16.7%) [[11]](#ref-11).
 
-The authors remove 3 trials with audible speech and state that S1 "served as a control for synchronized face and lip movements" (§Discussion). Their S1 arrays lie in arm and hand cortex and respond to vocalized speech (§Discussion), so they cannot rule out sub-audible articulation (inference). Verdict: standard.
+The authors remove 3 trials with audible speech and state that S1 "served as a control for synchronized face and lip movements" (§Discussion). Their S1 arrays lie in arm and hand cortex and respond to vocalized speech (§Discussion), so they cannot rule out sub-audible articulation<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -52,8 +52,8 @@ The authors remove 3 trials with audible speech and state that S1 "served as a c
 
 ## Where the claims outrun the evidence
 
-- Cue carry-over: participant 1 decodes 46% offline in the cue phase, 31% and 34% in the delays, against 55% in the internal phase (Fig. 5a). The authors argue the internal phase exceeds the delay, so they "did not simply decode sustained activity from the cue phase" (§Discussion), and that cue and internal similarity "may stem from internal speech activation during the silent reading of the cue" (§Results). A higher internal score does not show the cue adds nothing (inference), and no condition shows the cue without internal speech.
-- "We averaged 79%" (§Abstract) covers the 5 runs with 16–20 repetitions per word; the other 8 average 59% (P = 0.029, Fig. 5b); all 13 runs average about 67% (inference).
+- Cue carry-over: participant 1 decodes 46% offline in the cue phase, 31% and 34% in the delays, against 55% in the internal phase (Fig. 5a). The authors argue the internal phase exceeds the delay, so they "did not simply decode sustained activity from the cue phase" (§Discussion), and that cue and internal similarity "may stem from internal speech activation during the silent reading of the cue" (§Results). A higher internal score does not show the cue adds nothing<!--calc-->, and no condition shows the cue without internal speech.
+- "We averaged 79%" (§Abstract) covers the 5 runs with 16–20 repetitions per word; the other 8 average 59% (P = 0.029, Fig. 5b); all 13 runs average about 67%<!--calc-->.
 - "High-performance" (§Abstract) rests on participant 1 (participant 2: 23% online).
 - Strategy robustness rests on a four-word task (94% highest, chance 25%) on one session day and self-report (§Methods).
 

@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the recognition unit (M08), scoring five phoneme
 
 ### M08 Output: viseme inventory as the recognition unit
 
-**Usual approach:** of 95 prior lip-reading decoders (pattern match, mention counts, Appendix), 14 name viseme units, 14 phoneme units, 73 neither; 2 compare unit inventories [[2]](#ref-2), [[3]](#ref-3). The paper scores five maps (Table 6).
+**Usual approach:** of 95 prior lip-reading decoders (mention counts, Appendix), 14 name viseme units, 14 phoneme units, 73 neither; 2 compare unit inventories [[2]](#ref-2), [[3]](#ref-3). The paper scores five maps (Table 6).
 
 **State of the art:** Thangthai et al. (2017) [[7]](#ref-7), TCD-TIMIT speaker-independent (39 training, 17 test talkers): 38 phoneme units reach 42.97% word accuracy against 19.15% for 13 viseme units (CD-DNN, Eigenlips, lexicon and word bigram LM). USR 2.0 Huge (2026; about 2,500 h unlabelled data) reaches 17.6% WER on LRS3 with 1,000 SentencePiece tokens [[8]](#ref-8). No numeric gap is drawn: corpus, metric and class counts differ.
 
@@ -18,7 +18,7 @@ The authors' predecessor [[4]](#ref-4), cited by the target as earlier work, ran
 
 ### M03 Training: selection data for mixture counts
 
-**Usual approach:** most prior decoders name no selection set (7 of 95 do; pattern match, Appendix); the target selects per-class mixture counts by Viterbi recognition "to monitor system performance" (Sec. 4.2) without naming the data.
+**Usual approach:** most prior decoders name no selection set (7 of 95 do; Appendix); the target selects per-class mixture counts by Viterbi recognition "to monitor system performance" (Sec. 4.2) without naming the data.
 
 **State of the art:** Thangthai et al. (2017) use TCD-TIMIT's fixed training and test lists [[7]](#ref-7).
 
@@ -26,11 +26,11 @@ Feature parameters were searched on Jeffers (Sec. 4.2; PCA and optical flow in [
 
 ### M12 Evaluation: scoring maps of different sizes
 
-**Usual approach:** of 95 prior decoders (pattern match, Appendix), 41 name speaker-independent evaluation, 23 speaker-dependent, 44 neither, 24 a spread or significance test, 4 a chance or guessing rate. The target's disjoint-speaker split without spread is common practice.
+**Usual approach:** of 95 prior decoders (Appendix), 41 name speaker-independent evaluation, 23 speaker-dependent, 44 neither, 24 a spread or significance test, 4 a chance or guessing rate. The target's disjoint-speaker split without spread is common practice.
 
 **State of the art:** Thangthai et al. (2017) [[7]](#ref-7): 44.61% speaker-independent viseme accuracy on TCD-TIMIT (Neti visemes, CD-GMM + SAT, Eigenlips), against 34.77% for the corpus's mono-viseme DCT HMM baseline as reported there. Bear et al. (2014) [[5]](#ref-5) call viseme recognition "not a fair test since each viseme set has a different number of visemes" and score words.
 
-The same 113 test sentences give T = 3523 reference labels under Jeffers and T = 3662 under Neti (Figs. 5-6), hence 61.0% versus 51.0% correctness for 3-state optical flow (inference). Jeffers /I and /J cover 31.46% and 21.10% of spoken English (Table 1), 52.56% together (inference). The 2011 guessing rate, the reciprocal of class count (8.33% to 6.25%) [[4]](#ref-4), ignores such skew. Verdict: standard; with class counts differing, this yardstick does not rank maps [[5]](#ref-5).
+The same 113 test sentences give T = 3523 reference labels under Jeffers and T = 3662 under Neti (Figs. 5-6), hence 61.0% versus 51.0% correctness for 3-state optical flow<!--calc-->. Jeffers /I and /J cover 31.46% and 21.10% of spoken English (Table 1), 52.56% together<!--calc-->. The 2011 guessing rate, the reciprocal of class count (8.33% to 6.25%) [[4]](#ref-4), ignores such skew. Verdict: standard; with class counts differing, this yardstick does not rank maps [[5]](#ref-5).
 
 ## The 13 components
 
@@ -43,17 +43,17 @@ The same 113 test sentences give T = 3523 reference labels under Jeffers and T =
 | M05 Sensors | VidTIMIT camera, mouth ROI | Camera mouth ROI | – | standard |
 | M06 Processing and decoding | PCA, DCT or optical flow; HMMs | Hand-crafted features, HMMs | – | standard |
 | M07 Lexicon and LM | None | None | – | standard |
-| M08 Output | Five maps, 11-15 visemes + silence | Viseme units named, 95 prior decoders (pattern match 14) | [[7]](#ref-7) (2017): 42.97% vs 19.15% word accuracy, phonemes vs visemes | standard |
+| M08 Output | Five maps, 11-15 visemes + silence | Viseme units named, 95 prior decoders (14) | [[7]](#ref-7) (2017): 42.97% vs 19.15% word accuracy, phonemes vs visemes | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Map-specific viseme transcriptions | Corpus references | – | standard |
-| M12 Evaluation | Corr, Acc; disjoint speakers; no spread | Speaker-independent named, 95 prior decoders (pattern match 41) | [[7]](#ref-7) (2017): 44.61% SI viseme accuracy | standard |
+| M12 Evaluation | Corr, Acc; disjoint speakers; no spread | Speaker-independent named, 95 prior decoders (41) | [[7]](#ref-7) (2017): 44.61% SI viseme accuracy | standard |
 | M13 Device and cost | Offline laboratory | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - The abstract's "linguistically motivated viseme set" invites a causal reading that the authors' own analysis does not support (Sec. 5.2, Sec. 6); Lee is linguistic only by assumption (Sec. 2).
-- The 2011 predecessor is cited only for settings (Sec. 1, 3, 4.2), not as a four-map comparison with the same ranking. Table 6 says Jeffers clusters 43 phonemes, but Table 1 lists 50 with /ao/ in two classes (inference).
+- The 2011 predecessor is cited only for settings (Sec. 1, 3, 4.2), not as a four-map comparison with the same ranking. Table 6 says Jeffers clusters 43 phonemes, but Table 1 lists 50 with /ao/ in two classes<!--calc-->.
 - One split of 113 test sentences, no spread reported, bar plots only (Figs. 3-4), "significant" without a test (Sec. 5.1), and "little better than a guess rate" (Sec. 5.2) with the rate only implied by class counts (Fig. 4 caption).
 
 ## What the field needs next

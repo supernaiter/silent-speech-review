@@ -4,25 +4,25 @@ Hanwen Liu, Daniel Hajialigol, Benny Antony, Aiguo Han, Xuan Wang. IEEE BigData 
 
 ## Verdict
 
-The paper changed the encoder's training, with masked EEG pre-training (M03), and its processing, with ten regional encoders (M06) [[1]](#ref-1). Both are standard: its own baseline DeWave already pre-trained a raw-EEG encoder by self-reconstruction [[2]](#ref-2), regional encoders appear in none of the 32 prior language decoders (Appendix), and each gain is one row with no spread on an unstated ZuCo split (Tables 3, 5-7). Its evaluation (M12) is behind: no generation mode or noise-input control is stated, both baselines are reprinted teacher-forced results [[3]](#ref-3), [[2]](#ref-2), and the Table 8 output keeps the teacher-forced token pattern (inference). A [concurrent] rerun of the Wang and Ji model falls from 41.2% BLEU-1 with teacher forcing to 11.6% without it, and gives 11.8% when trained and tested on random input [[4]](#ref-4): more than seven times the paper's 3.9-point gain over DeWave (inference). The claimed margin of "up to 5%" does not show that more language is decoded from EEG.
+The paper changed the encoder's training, with masked EEG pre-training (M03), and its processing, with ten regional encoders (M06) [[1]](#ref-1). Both are standard: its own baseline DeWave already pre-trained a raw-EEG encoder by self-reconstruction [[2]](#ref-2), regional encoders appear in none of the 32 prior language decoders (Appendix), and each gain is one row with no spread on an unstated ZuCo split (Tables 3, 5-7). Its evaluation (M12) is behind: no generation mode or noise-input control is stated, both baselines are reprinted teacher-forced results [[3]](#ref-3), [[2]](#ref-2), and the Table 8 output keeps the teacher-forced token pattern<!--calc-->. A [concurrent] rerun of the Wang and Ji model falls from 41.2% BLEU-1 with teacher forcing to 11.6% without it, and gives 11.8% when trained and tested on random input [[4]](#ref-4): more than seven times the paper's 3.9-point gain over DeWave<!--calc-->. The claimed margin of "up to 5%" does not show that more language is decoded from EEG.
 
 ## Against the field, component by component
 
 ### M03 Training: masked EEG pre-training
 
-**Usual approach:** None of the 32 prior language decoders pre-trains its brain encoder self-supervised (no keyword match, Appendix); they train on the labelled task, as in [[5]](#ref-5). The closest prior is the paper's baseline: DeWave pre-trains its raw-EEG encoder by self-reconstruction on ZuCo, 20.51% BLEU-1 against 16.58% without [[2]](#ref-2), uncredited in Sec. 5.
+**Usual approach:** None of the 32 prior language decoders pre-trains its brain encoder self-supervised (no , Appendix); they train on the labelled task, as in [[5]](#ref-5). The closest prior is the paper's baseline: DeWave pre-trains its raw-EEG encoder by self-reconstruction on ZuCo, 20.51% BLEU-1 against 16.58% without [[2]](#ref-2), uncredited in Sec. 5.
 
 **State of the art:** MEG-XL (2026) [later] pre-trains on 2.5-minute MEG contexts with masked tokens and matches supervised word decoding with 1 h instead of 50 h of labelled data (listening MEG, top-10 balanced accuracy) [[6]](#ref-6).
 
-As Sec. 5 notes, MAEEG reconstructed raw EEG earlier; the new step is its use before BART. In the paper's fractions, masked-token prediction adds 0.009 BLEU-1 over no pre-training (0.409 against 0.400; Tables 4-5), re-masking 0.031 (0.431) and image EEG 0.014 more (0.445; Table 6) (inference). Without seeds these gaps are not separable from noise (inference). Standard.
+As Sec. 5 notes, MAEEG reconstructed raw EEG earlier; the new step is its use before BART. In the paper's fractions, masked-token prediction adds 0.009 BLEU-1 over no pre-training (0.409 against 0.400; Tables 4-5), re-masking 0.031 (0.431) and image EEG 0.014 more (0.445; Table 6)<!--calc-->. Without seeds these gaps are not separable from noise<!--calc-->. Standard.
 
 ### M06 Processing: region-grouped multi-view encoder
 
-**Usual approach:** All 32 prior language decoders use one encoder over all channels (no keyword match for regional encoders, Appendix), as the baseline does [[3]](#ref-3).
+**Usual approach:** All 32 prior language decoders use one encoder over all channels (no for regional encoders, Appendix), as the baseline does [[3]](#ref-3).
 
 **State of the art:** No ZuCo text decoder tests regional encoders against one encoder; the closest result is BrainStack (2026) [later]: regional plus global experts reach 41.87% against 35.50% for the global expert alone (24 silent words, 10 subjects, three seeds) [[7]](#ref-7).
 
-The authors say such modelling "has been overlooked in previous work" (Sec. 3.4), true of the 32 language decoders only (Appendix). Multi-view beats single-view by 0.007 BLEU-1 with image EEG (0.452 against 0.445) and 0.011 without (0.442 against 0.431; Table 6) (inference). Frozen, the regional encoders give 0.404 (Table 7), below one pre-trained encoder (0.431; Table 6). No random grouping tests the functional mapping (Sec. 4.2). Standard.
+The authors say such modelling "has been overlooked in previous work" (Sec. 3.4), true of the 32 language decoders only (Appendix). Multi-view beats single-view by 0.007 BLEU-1 with image EEG (0.452 against 0.445) and 0.011 without (0.442 against 0.431; Table 6)<!--calc-->. Frozen, the regional encoders give 0.404 (Table 7), below one pre-trained encoder (0.431; Table 6). No random grouping tests the functional mapping (Sec. 4.2). Standard.
 
 ### M12 Evaluation: generation mode and input controls
 
@@ -30,7 +30,7 @@ The authors say such modelling "has been overlooked in previous work" (Sec. 3.4)
 
 **State of the art:** SemKey (2026) [later] tests ZuCo free-running on a sentence-disjoint split with several seeds and recovers 2.71% of reference content words from EEG against 0.04% from noise [[10]](#ref-10).
 
-The paper states no generation mode, split, seeds or test-set size (Secs. 3-4), and its Table 8 output ("'s a a great romantic movie, but it is it the disaster movie one.") keeps the skeleton of the teacher-forced rerun output for that sentence [[4]](#ref-4) (inference). Both baselines used ZuCo 1.0 and 2.0 [[3]](#ref-3), [[2]](#ref-2), while the paper describes ZuCo 1.0 only (12 subjects, 1,107 sentences; Sec. 4.1); its DeWave row (0.413) is a result DeWave itself labels teacher-forced (Sec. 5) [[2]](#ref-2). Behind on the best comparable work: three earlier autoregressive text decoders, all read, state free-running or beam-search output, and Makin et al. add a noise control [[5]](#ref-5), [[8]](#ref-8), [[9]](#ref-9); the paper does neither.
+The paper states no generation mode, split, seeds or test-set size (Secs. 3-4), and its Table 8 output ("'s a a great romantic movie, but it is it the disaster movie one.") keeps the skeleton of the teacher-forced rerun output for that sentence [[4]](#ref-4)<!--calc-->. Both baselines used ZuCo 1.0 and 2.0 [[3]](#ref-3), [[2]](#ref-2), while the paper describes ZuCo 1.0 only (12 subjects, 1,107 sentences; Sec. 4.1); its DeWave row (0.413) is a result DeWave itself labels teacher-forced (Sec. 5) [[2]](#ref-2). Behind on the best comparable work: three earlier autoregressive text decoders, all read, state free-running or beam-search output, and Makin et al. add a noise control [[5]](#ref-5), [[8]](#ref-8), [[9]](#ref-9); the paper does neither.
 
 ## The 13 components
 
@@ -52,9 +52,9 @@ The paper states no generation mode, split, seeds or test-set size (Secs. 3-4), 
 
 ## Where the claims outrun the evidence
 
-- "Up to 5%" (Abstract): the baselines are reprinted (values equal the original reports; inference), used ZuCo 2.0 data the paper does not describe, and are teacher-forced [[2]](#ref-2), [[4]](#ref-4).
-- Table 3 sets the raw-EEG model against DeWave's eye-fixation row; DeWave's raw-wave score is 20.51% [[2]](#ref-2) against the paper's 0.400 without pre-training, so the protocols differ (inference). Its DeWave ROUGE-1 row swaps DeWave's recall and F (inference).
-- Sec. 4.2's gains over DeWave (+1.8/+1.9/+1.8/+1.6 BLEU-1 to 4) match the row without image EEG (0.431; Tables 5-6), not Table 3's +Pre-training row (0.445) (inference).
+- "Up to 5%" (Abstract): the baselines are reprinted (values equal the original reports)<!--calc-->, used ZuCo 2.0 data the paper does not describe, and are teacher-forced [[2]](#ref-2), [[4]](#ref-4).
+- Table 3 sets the raw-EEG model against DeWave's eye-fixation row; DeWave's raw-wave score is 20.51% [[2]](#ref-2) against the paper's 0.400 without pre-training, so the protocols differ<!--calc-->. Its DeWave ROUGE-1 row swaps DeWave's recall and F<!--calc-->.
+- Sec. 4.2's gains over DeWave (+1.8/+1.9/+1.8/+1.6 BLEU-1 to 4) match the row without image EEG (0.431; Tables 5-6), not Table 3's +Pre-training row (0.445)<!--calc-->.
 - "Coherent, contextually relevant, and high-quality" text (Sec. 4.2) was not measured.
 - Table 2's "optimal" settings come from 3 batch sizes and 17 learning rates (Sec. 4.1).
 

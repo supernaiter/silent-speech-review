@@ -4,29 +4,29 @@ Wang, D., Yang, S., Su, D., Liu, X., Yu, D., Meng, H. · arXiv preprint · 2022 
 
 ## Verdict
 
-VCVTS [[1]](#ref-1) changes three components: lips predict the codebook indices of a voice-conversion content encoder (M02), that system is trained on speech alone and reused as the synthesizer (M03), and its decoder adds an F0 predictor (M06). Unit targets reach video-to-speech here earlier than in any other ledger study (Appendix), F0 decoding from video follows vid2voc [[2]](#ref-2), decoder transfer follows TaLNet [[3]](#ref-3); unit targets became common from 2023 and the other two recur ([later]: [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6)). Each is standard: Table 1 compares whole systems, with no ablation (§3). Evaluation (M12) is behind on protocol: intelligibility is claimed without any word error rate, although both baselines [[7]](#ref-7), [[8]](#ref-8) and the best comparable earlier study [[9]](#ref-9) score output with ASR. With Griffin-Lim on both sides, the GRID listener-test lead over Lip2Wav lies inside the 95% intervals (Table 1). Speaker control (M07) is the usual reference-audio embedding.
+VCVTS [[1]](#ref-1) changes three components: lips predict the codebook indices of a voice-conversion content encoder (M02), that system is trained on speech alone and reused as the synthesizer (M03), and its decoder adds an F0 predictor (M06). Unit targets reach video-to-speech here earlier than in any other study (Appendix), F0 decoding from video follows vid2voc [[2]](#ref-2), decoder transfer follows TaLNet [[3]](#ref-3); unit targets became common from 2023 and the other two recur ([later]: [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6)). Each is standard: Table 1 compares whole systems, with no ablation (§3). Evaluation (M12) is behind on protocol: intelligibility is claimed without any word error rate, although both baselines [[7]](#ref-7), [[8]](#ref-8) and the best comparable earlier study [[9]](#ref-9) score output with ASR. With Griffin-Lim on both sides, the GRID listener-test lead over Lip2Wav lies inside the 95% intervals (Table 1). Speaker control (M07) is the usual reference-audio embedding.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: discrete unit targets
 
-**Usual approach:** Of 54 non-acoustic-to-speech studies with self-supervised speech targets (pattern match, Appendix), 27 name discrete units; every video-to-speech one starts in 2022-12 or later (Appendix). VCVTS trains Lip2Ind as a 200-way classifier over VQCPC indices (§2.2, §3).
+**Usual approach:** Of 54 non-acoustic-to-speech studies with self-supervised speech targets (Appendix), 27 name discrete units; every video-to-speech one starts in 2022-12 or later (Appendix). VCVTS trains Lip2Ind as a 200-way classifier over VQCPC indices (§2.2, §3).
 
 **State of the art:** V2SFlow (2024, [later]) predicts HuBERT tokens from video: 28.5% WER on unseen LRS3 speakers (Table I) [[10]](#ref-10).
 
-The justifying ablation came 15 months later: units cut LRS3 WER from 72.5% to 50.7% (Table 3) [[4]](#ref-4), 30% relative (inference). VCVTS has no such row and no Lip2Ind accuracy (§3). Verdict: standard.
+The justifying ablation came 15 months later: units cut LRS3 WER from 72.5% to 50.7% (Table 3) [[4]](#ref-4), 30% relative<!--calc-->. VCVTS has no such row and no Lip2Ind accuracy (§3). Verdict: standard.
 
 ### M03 Training: speech-trained decoder reused
 
-**Usual approach:** Of 30 studies pre-training the speech generator without the non-acoustic signal (pattern match, Appendix), 9 use only an off-the-shelf vocoder, 4 pre-train a decoder on audio (all 2023 or later) and 2 transfer a TTS decoder, TaLNet among them; VCVTS trains a voice-conversion system on GRID or LRW speech (§2.3).
+**Usual approach:** Of 30 studies pre-training the speech generator without the non-acoustic signal (Appendix), 9 use only an off-the-shelf vocoder, 4 pre-train a decoder on audio (all 2023 or later) and 2 transfer a TTS decoder, TaLNet among them; VCVTS trains a voice-conversion system on GRID or LRW speech (§2.3).
 
 **State of the art:** TaLNet (2021, prior) transfers a Tacotron 2 decoder into tongue-and-lip-to-speech: WER 36.5% with transfer, 55.9% without (Table 1) [[3]](#ref-3).
 
-TaLNet decides the verdict: speech-only decoder transfer predates VCVTS and was ablated, 35% relative (inference); VCVTS ablates neither transfer nor fine-tuning (§3). Verdict: standard.
+TaLNet decides the verdict: speech-only decoder transfer predates VCVTS and was ablated, 35% relative<!--calc-->; VCVTS ablates neither transfer nor fine-tuning (§3). Verdict: standard.
 
 ### M06 Decoding: F0 predictor
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match, Appendix), 54 name adversarial training and 9 a pitch or energy predictor, VCVTS the earliest of the 9 (Appendix), though vid2voc already decoded F0 from video [[2]](#ref-2).
+**Usual approach:** Of 165 video-to-speech studies (Appendix), 54 name adversarial training and 9 a pitch or energy predictor, VCVTS the earliest of the 9 (Appendix), though vid2voc already decoded F0 from video [[2]](#ref-2).
 
 **State of the art:** Faces to Voices (2025, [later]) adds pitch and energy predictors to a flow-matching decoder: 30.45% LRS3 WER (Table 2) [[6]](#ref-6).
 
@@ -34,7 +34,7 @@ The F0 gain credited to the predictor (§3.1) depends on the vocoder: GRID seen 
 
 ### M07 Use-time speaker information
 
-**Usual approach:** 21 of the 165 studies (pattern match, Appendix) name a reference-audio speaker embedding; VCVTS uses a 256-dimensional Resemblyzer embedding (§3), like Lip2Wav's multi-speaker variant [[7]](#ref-7) and XTS's embedding variant [[8]](#ref-8).
+**Usual approach:** 21 of the 165 studies (Appendix) name a reference-audio speaker embedding; VCVTS uses a 256-dimensional Resemblyzer embedding (§3), like Lip2Wav's multi-speaker variant [[7]](#ref-7) and XTS's embedding variant [[8]](#ref-8).
 
 **State of the art:** V2SFlow (2024, [later]): speaker similarity 0.851 from reference audio, 0.664 from video, both at 28.5% WER (Table I) [[10]](#ref-10).
 
@@ -42,7 +42,7 @@ VCVTS scores identity by MOS and t-SNE, XTS by an embedding error rate [[8]](#re
 
 ### M12 Evaluation: no ASR test
 
-**Usual approach:** Of the 165 studies (pattern match, Appendix), 83 name a listener test, 51 unseen speakers, 38 ASR WER; VCVTS's 20-listener MOS is common, but earlier multi-speaker work used WER (below).
+**Usual approach:** Of the 165 studies (Appendix), 83 name a listener test, 51 unseen speakers, 38 ASR WER; VCVTS's 20-listener MOS is common, but earlier multi-speaker work used WER (below).
 
 **State of the art:** Kefalas et al. (2023, [later]) report PESQ, STOI, ESTOI and ASR WER on the speaker-disjoint 33-speaker GRID split and on LRW, recognizer WER on real audio stated (Tables VII, VIII) [[5]](#ref-5); VCVTS holds out four GRID speakers (§3).
 
@@ -52,19 +52,19 @@ Yardstick: protocol, ASR WER on output in the same multi-speaker setting. Lip2Wa
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | GRID, LRW overt speech | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | VQCPC unit indices (200) | Discrete-unit targets (pattern match 27) | [[10]](#ref-10) (2024): LRS3 WER 28.5% | standard |
-| M03 Training and adaptation | Speech-only VC, decoder reused | Off-the-shelf vocoder only (pattern match 9) | [[3]](#ref-3) (2021): WER 36.5% | standard |
-| M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | 96x96 lip crop, 80-bin mel | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Conformer VC decoder, F0 predictor | Adversarial training (pattern match 54) | [[6]](#ref-6) (2025): LRS3 WER 30.45% | standard |
-| M07 Lexicon and LM | Reference-utterance embedding | Audio-reference embedding (pattern match 21) | [[10]](#ref-10) (2024): SECS 0.664 | standard |
-| M08 Output | Griffin-Lim or Parallel WaveGAN | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | GRID 4 held-out speakers; LRW splits | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | PESQ, STOI, MOS; no WER | Listener test (pattern match 83) | [[5]](#ref-5) (2023): WER on disjoint GRID and LRW | behind |
-| M13 Device and cost | No code, runtime or size | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | GRID, LRW overt speech | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | VQCPC unit indices (200) | Discrete-unit targets (27) | [[10]](#ref-10) (2024): LRS3 WER 28.5% | standard |
+| M03 Training and adaptation | Speech-only VC, decoder reused | Off-the-shelf vocoder only (9) | [[3]](#ref-3) (2021): WER 36.5% | standard |
+| M04 Use-time action | Overt speech, audio muted | Silent or overt (5,595) | – | standard |
+| M05 Sensors | 96x96 lip crop, 80-bin mel | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | Conformer VC decoder, F0 predictor | Adversarial training (54) | [[6]](#ref-6) (2025): LRS3 WER 30.45% | standard |
+| M07 Lexicon and LM | Reference-utterance embedding | Audio-reference embedding (21) | [[10]](#ref-10) (2024): SECS 0.664 | standard |
+| M08 Output | Griffin-Lim or Parallel WaveGAN | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | GRID 4 held-out speakers; LRW splits | Corpus references (234) | – | standard |
+| M12 Evaluation | PESQ, STOI, MOS; no WER | Listener test (83) | [[5]](#ref-5) (2023): WER on disjoint GRID and LRW | behind |
+| M13 Device and cost | No code, runtime or size | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 

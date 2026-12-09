@@ -4,13 +4,13 @@ Maghsoudi, Mishra. arXiv preprint, 2026. [arXiv:2602.01247](https://arxiv.org/ab
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component: it explains an sEEG Conv1D-BiGRU decoder (Sec. 4.2) by patching activations between vocalized, mimed and imagined speech (M06). Intervening on internal activations is rare (2 of 38 studies, pattern match, Appendix), but one participant and one architecture give no repetition, so by the verdict rules it is standard, not ahead. The central claim, vocalized-to-imagined transfer through a compact subspace, holds only against random blocks: the kept convolutional subspace beats a matched random block (PCC 0.666 against 0.564) but not the unpatched imagined decoder (0.725; Tables 1 and 3). Full patching gives the same PCC 0.954 and MCD 1.63 for imagined and mimed recipients, above the donor's 0.752 (Table 3), so it reflects the donor, not transfer (inference). The field's own transfer test, an overt-trained decoder applied to covert input (M04), is not reported, and no null model backs any effect (M12).
+The paper [[1]](#ref-1) changes one component: it explains an sEEG Conv1D-BiGRU decoder (Sec. 4.2) by patching activations between vocalized, mimed and imagined speech (M06). Intervening on internal activations is rare (2 of 38 studies, Appendix), but one participant and one architecture give no repetition, so by the verdict rules it is standard, not ahead. The central claim, vocalized-to-imagined transfer through a compact subspace, holds only against random blocks: the kept convolutional subspace beats a matched random block (PCC 0.666 against 0.564) but not the unpatched imagined decoder (0.725; Tables 1 and 3). Full patching gives the same PCC 0.954 and MCD 1.63 for imagined and mimed recipients, above the donor's 0.752 (Table 3), so it reflects the donor, not transfer<!--calc-->. The field's own transfer test, an overt-trained decoder applied to covert input (M04), is not reported, and no null model backs any effect (M12).
 
 ## Against the field, component by component
 
 ### M06 Processing: causal interventions on decoder internals
 
-**Usual approach:** Of 38 ledger studies that explain a trained speech decoder (pattern match, unique studies; Appendix), 32 use input attribution and 6 probe hidden layers (categories overlap), e.g. viseme probes over audio-visual recognizer layers [concurrent] [[2]](#ref-2). Only the target and its [later] version intervene on internal activations (2 of 38, pattern match, Appendix).
+**Usual approach:** Of 38 studies that explain a trained speech decoder (unique studies; Appendix), 32 use input attribution and 6 probe hidden layers (categories overlap), e.g. viseme probes over audio-visual recognizer layers [concurrent] [[2]](#ref-2). Only the target and its [later] version intervene on internal activations (2 of 38, Appendix).
 
 **State of the art:** The [later] version of this study (2026) [[3]](#ref-3) patches decoders trained on the target mode, scores held-out samples in six-fold cross-validation and tests neuron overlap against a permutation null (Sec. 2). The target mentions folds (Fig. 5) but describes no split, no held-out selection and no null (Sec. 5.5, Table 2).
 
@@ -18,7 +18,7 @@ Interventions test what a decoder uses, but the subspaces are selected and score
 
 ### M04 Use-time action: what counts as transfer
 
-**Usual approach:** 23 of 33 ledger studies on overt-to-silent transfer apply a decoder trained on overt speech to silent or covert input without retraining (confirmed; Appendix), e.g. covert ECoG spectrotemporal reconstruction from an overt-trained model [[4]](#ref-4) and an overt-trained ECoG Transformer decoding covert sentences at 46.3% token error rate against 46.6% covert-trained, in 16 participants [[5]](#ref-5). The paper instead injects activations from a paired vocalized recording of the sentence (Sec. 5), which a covert-only user lacks (inference).
+**Usual approach:** 23 of 33 studies on overt-to-silent transfer apply a decoder trained on overt speech to silent or covert input without retraining (confirmed; Appendix), e.g. covert ECoG spectrotemporal reconstruction from an overt-trained model [[4]](#ref-4) and an overt-trained ECoG Transformer decoding covert sentences at 46.3% token error rate against 46.6% covert-trained, in 16 participants [[5]](#ref-5). The paper instead injects activations from a paired vocalized recording of the sentence (Sec. 5), which a covert-only user lacks<!--calc-->.
 
 **State of the art:** On the same VocalMind recordings, a [concurrent] study by the first author (2026) [[6]](#ref-6) retrains the VocalMind convolutional-recurrent decoder per condition, tests across conditions and beats a circular-shift null (Secs. 2.3, 3.4).
 
@@ -26,7 +26,7 @@ Vocalized representations that "can be causally transferred to imagined inputs t
 
 ### M12 Evaluation: null models
 
-**Usual approach:** 45 of 132 ledger studies that build empirical nulls permute labels or trials (pattern match, unique studies; Appendix); the [concurrent] same-data study [[6]](#ref-6) instead circularly shifts the target spectrograms (Sec. 3.4).
+**Usual approach:** 45 of 132 studies that build empirical nulls permute labels or trials (unique studies; Appendix); the [concurrent] same-data study [[6]](#ref-6) instead circularly shifts the target spectrograms (Sec. 3.4).
 
 **State of the art:** A [concurrent] MEG study (2026) [[7]](#ref-7) trains its null identically on mismatched imagined-listened trial pairs and scores model and null leave-one-subject-out (Sec. 2.3); the target has neither.
 
@@ -36,26 +36,26 @@ Matched random blocks (Table 1) control region size, not chance; no significance
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued sentences in three modes | Cued speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Paired mel targets | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Training not reported | Training (slot-filled 1,526) | – | not reported |
+| M01 Training-time action | Cued sentences in three modes | Cued speech (3,882) | – | standard |
+| M02 Training-only supervision | Paired mel targets | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Training not reported | Training (1,526) | – | not reported |
 | M04 Use-time action | Donor activation patching | Overt-trained decoder on covert input (confirmed 23) | Above null across conditions [concurrent] [[6]](#ref-6) | not reported |
-| M05 Sensors | sEEG, one participant | Intracranial or scalp (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Activation patching, scrubbing | Input attribution (pattern match 32) | Held-out patching, permutation null [later] [[3]](#ref-3) | standard |
-| M07 Lexicon and LM | No LM | None (slot-filled 119) | – | not applicable |
-| M08 Output | Mel, HiFi-GAN | Neural vocoder (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Confirmation (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Correction (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Vocalized audio | Paired speech (slot-filled 234) | – | standard |
-| M12 Evaluation | PCC, MCD; random blocks | Label or trial permutation (pattern match 45) | Pairing-shuffle null, leave-one-subject-out [concurrent] [[7]](#ref-7) | not reported |
-| M13 Device and cost | Offline analysis | Device constraints (slot-filled 6,075) | – | not applicable |
+| M05 Sensors | sEEG, one participant | Intracranial or scalp (7,329) | – | standard |
+| M06 Processing and decoding | Activation patching, scrubbing | Input attribution (32) | Held-out patching, permutation null [later] [[3]](#ref-3) | standard |
+| M07 Lexicon and LM | No LM | None (119) | – | not applicable |
+| M08 Output | Mel, HiFi-GAN | Neural vocoder (3,268) | – | standard |
+| M09 Confirmation | None | Confirmation (82) | – | not applicable |
+| M10 Correction | None | Correction (82) | – | not applicable |
+| M11 Reference construction | Vocalized audio | Paired speech (234) | – | standard |
+| M12 Evaluation | PCC, MCD; random blocks | Label or trial permutation (45) | Pairing-shuffle null, leave-one-subject-out [concurrent] [[7]](#ref-7) | not reported |
+| M13 Device and cost | Offline analysis | Device constraints (6,075) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- Kept regions do not carry transfer (inference): imagined from vocalized, KEEP-Conv 0.666 beats RAND-Conv 0.564 (+0.102, +18%) but falls below the unpatched 0.725 (-0.059, -8%), and KEEP-RNN 0.462 is 36% below it (Tables 1 and 3). In the necessity test (vocalized recipient, imagined donor), KEEP-Conv and RAND-Conv tie at 0.575 (Table 1).
-- Full patching gives 0.954 and MCD 1.63 for both vocalized-to-imagined and vocalized-to-mimed (Table 3). In "the same fixed model" (Sec. 5.4) full patching would reproduce the vocalized baseline 0.752, so the checkpoints differ (inference); the [later] version uses per-target-mode decoders [[3]](#ref-3).
-- The convolutional site has 64 channels (Sec. 4.2), yet Table 5 counts 96 to 120 distinct convolutional winner neurons among 200 sentences; channel-level winners cannot exceed 64 (inference).
-- The "shared continuous causal manifold" (Sec. 6.1) has no tabulated values; a continuous decoder interpolates smoothly by construction (inference).
+- Kept regions do not carry transfer<!--calc-->: imagined from vocalized, KEEP-Conv 0.666 beats RAND-Conv 0.564 (+0.102, +18%) but falls below the unpatched 0.725 (-0.059, -8%), and KEEP-RNN 0.462 is 36% below it (Tables 1 and 3). In the necessity test (vocalized recipient, imagined donor), KEEP-Conv and RAND-Conv tie at 0.575 (Table 1).
+- Full patching gives 0.954 and MCD 1.63 for both vocalized-to-imagined and vocalized-to-mimed (Table 3). In "the same fixed model" (Sec. 5.4) full patching would reproduce the vocalized baseline 0.752, so the checkpoints differ<!--calc-->; the [later] version uses per-target-mode decoders [[3]](#ref-3).
+- The convolutional site has 64 channels (Sec. 4.2), yet Table 5 counts 96 to 120 distinct convolutional winner neurons among 200 sentences; channel-level winners cannot exceed 64<!--calc-->.
+- The "shared continuous causal manifold" (Sec. 6.1) has no tabulated values; a continuous decoder interpolates smoothly by construction<!--calc-->.
 - The claim that the gap is "mainly due to how the decoder organizes information, not differences in input signal quality" (Sec. 7) has no input-quality control.
 
 ## What the field needs next

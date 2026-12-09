@@ -10,37 +10,37 @@ The paper [[1]](#ref-1) keeps the Gaddy EMG-to-speech pipeline [[2]](#ref-2) and
 
 ### M07 Use-time language model: LLM correction of the transcript
 
-**Usual approach:** Among 382 text-producing decoders from non-acoustic or neural signals whose ledger mentions a use-time language model (pattern match, unique studies; Appendix), an n-gram language model in beam search is most frequent (78); LLM rescoring or correction appears in 50. Earlier designs give the language model several hypotheses: GPT-2 rescoring of lip-reading beams [[4]](#ref-4), LLM rescoring of 5-gram hypotheses in intracortical decoding [[5]](#ref-5), and an LLM choosing among beams or ensemble outputs from silent EMG [[3]](#ref-3). The paper instead rewrites one ASR output with GPT-2 (Sec. 2.5), although its own related work cites N-best correction (Sec. 1).
+**Usual approach:** Among 382 text-producing decoders from non-acoustic or neural signals whose ledger mentions a use-time language model (unique studies; Appendix), an n-gram language model in beam search is most frequent (78); LLM rescoring or correction appears in 50. Earlier designs give the language model several hypotheses: GPT-2 rescoring of lip-reading beams [[4]](#ref-4), LLM rescoring of 5-gram hypotheses in intracortical decoding [[5]](#ref-5), and an LLM choosing among beams or ensemble outputs from silent EMG [[3]](#ref-3). The paper instead rewrites one ASR output with GPT-2 (Sec. 2.5), although its own related work cites N-best correction (Sec. 1).
 
-**State of the art:** On the same silent-EMG benchmark, Benster et al. (2024) reach 12.2% test WER with an LLM over a 10-model ensemble [[3]](#ref-3); the paper's 30% trails it by 17.8 points (inference).
+**State of the art:** On the same silent-EMG benchmark, Benster et al. (2024) reach 12.2% test WER with an LLM over a 10-model ensemble [[3]](#ref-3); the paper's 30% trails it by 17.8 points<!--calc-->.
 
-The LLM's added effect about equals the earlier one in absolute terms and is smaller in relative terms: 32.5% to 30%, 2.5 points or 7.7% relative (inference), against 20.6% to 18.0%, 2.6 points or 12.6% relative (inference), for LLM rescoring of top-10 beams on validation data in [[3]](#ref-3), from a stronger starting point. The earlier study averaged 5 seeds and chose its test models on validation WER before the first test evaluation [[3]](#ref-3); the paper reports lone runs and states a 0.7 confidence threshold and edit filters without their selection data, checkpoint or prompt (Sec. 2.5). Verdict: behind, against the best comparable work.
+The LLM's added effect about equals the earlier one in absolute terms and is smaller in relative terms: 32.5% to 30%, 2.5 points or 7.7% relative<!--calc-->, against 20.6% to 18.0%, 2.6 points or 12.6% relative<!--calc-->, for LLM rescoring of top-10 beams on validation data in [[3]](#ref-3), from a stronger starting point. The earlier study averaged 5 seeds and chose its test models on validation WER before the first test evaluation [[3]](#ref-3); the paper reports lone runs and states a 0.7 confidence threshold and edit filters without their selection data, checkpoint or prompt (Sec. 2.5). Verdict: behind, against the best comparable work.
 
 ### M06 Processing: recognizer of the synthesized speech
 
-**Usual approach:** Of 16 studies that synthesize speech from silent EMG on this corpus and score it by transcription (pattern match, unique studies; Appendix), 9 score with Whisper and 7 with DeepSpeech. The paper trains its own Transformer ASR (Sec. 2.4) and counts it as part of the system.
+**Usual approach:** Of 16 studies that synthesize speech from silent EMG on this corpus and score it by transcription (unique studies; Appendix), 9 score with Whisper and 7 with DeepSpeech. The paper trains its own Transformer ASR (Sec. 2.4) and counts it as part of the system.
 
 **State of the art:** [later] GETS (2026) reaches 11.89% WER on the silent-EMG test set with Whisper-medium, and 21.32% for the same audio with DeepSpeech [[6]](#ref-6) (Table 1).
 
-That 9.4-point difference from the scorer alone (inference) is larger than the paper's 3.5-point recognizer gain (Table 1). The 36% baseline matches the WER Benster et al. give for Gaddy's route of "directly synthesizing audio" [[3]](#ref-3), so it may be quoted rather than re-run (inference). Verdict: standard.
+That 9.4-point difference from the scorer alone<!--calc--> is larger than the paper's 3.5-point recognizer gain (Table 1). The 36% baseline matches the WER Benster et al. give for Gaddy's route of "directly synthesizing audio" [[3]](#ref-3), so it may be quoted rather than re-run<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Gaddy EMG-to-mel Transformer transducer, session embeddings | Gaddy lineage (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Audio target transfer: DTW/CCA-aligned vocalized audio | Paired audio supervision (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Gaddy corpus; no selection data for checkpoints or the 0.7 threshold | Corpus training (slot-filled 1,526) | – | not reported |
-| M04 Use-time action | Silent articulation of read sentences | Silent or attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | 8-channel facial sEMG | Surface EMG (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Transformer ASR on synthesized audio, replacing DeepSpeech | Whisper (9) or DeepSpeech (7) scoring (pattern match 16) | 11.89% WER, Whisper-medium [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | GPT-2 rewrite of the single ASR transcript, threshold 0.7 | n-gram LM (78); LLM rescoring or correction (50) (pattern match 382) | 12.2% WER, silent EMG, LLM over 10-model ensemble [[3]](#ref-3) | behind |
-| M08 Output | Text via synthesized speech | Text output (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None (offline) | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | Automatic LLM edit, no user correction | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Gaddy corpus transcripts | Read-prompt transcripts (slot-filled 234) | – | standard |
-| M12 Evaluation | WER on about 100 test utterances, no spread; split, seeds and intervals not stated | Whisper-scored WER (9) (pattern match 16) | 11.89% WER [[6]](#ref-6) | not reported |
-| M13 Device and cost | Offline GPU, 0.78 s per utterance; timing endpoints not stated | Offline lab system (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Gaddy EMG-to-mel Transformer transducer, session embeddings | Gaddy lineage (3,882) | – | standard |
+| M02 Training-only supervision | Audio target transfer: DTW/CCA-aligned vocalized audio | Paired audio supervision (31) | – | standard |
+| M03 Training and adaptation | Gaddy corpus; no selection data for checkpoints or the 0.7 threshold | Corpus training (1,526) | – | not reported |
+| M04 Use-time action | Silent articulation of read sentences | Silent or attempted speech (5,595) | – | standard |
+| M05 Sensors | 8-channel facial sEMG | Surface EMG (7,329) | – | standard |
+| M06 Processing and decoding | Transformer ASR on synthesized audio, replacing DeepSpeech | Whisper (9) or DeepSpeech (7) scoring (16) | 11.89% WER, Whisper-medium [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | GPT-2 rewrite of the single ASR transcript, threshold 0.7 | n-gram LM (78); LLM rescoring or correction (50) (of 382) | 12.2% WER, silent EMG, LLM over 10-model ensemble [[3]](#ref-3) | behind |
+| M08 Output | Text via synthesized speech | Text output (3,268) | – | standard |
+| M09 Confirmation | None (offline) | Mostly absent (82) | – | not applicable |
+| M10 Correction | Automatic LLM edit, no user correction | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | Gaddy corpus transcripts | Read-prompt transcripts (234) | – | standard |
+| M12 Evaluation | WER on about 100 test utterances, no spread; split, seeds and intervals not stated | Whisper-scored WER (9) (of 16) | 11.89% WER [[6]](#ref-6) | not reported |
+| M13 Device and cost | Offline GPU, 0.78 s per utterance; timing endpoints not stated | Offline lab system (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 

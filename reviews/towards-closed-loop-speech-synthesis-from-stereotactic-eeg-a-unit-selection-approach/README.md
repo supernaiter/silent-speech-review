@@ -41,11 +41,11 @@ The paper [[1]](#ref-1) changes one component, the decoder (M06): the group's un
 
 ### M06 Decoding: unit selection on sEEG
 
-**Usual approach:** Of 11 prior intracranial synthesizers (pattern match, Appendix), 9 regress or classify acoustic, formant or articulatory features, as in the group's 2016 linear-regression pilot [[4]](#ref-4), LDA [[3]](#ref-3) and DenseNet [[5]](#ref-5) decoders; 2 select recorded audio units by cosine similarity [[2]](#ref-2), [[6]](#ref-6). The paper exchanged "the linear models" of its 2021 pipeline for unit selection (Sec. 2.4).
+**Usual approach:** Of 11 prior intracranial synthesizers (Appendix), 9 regress or classify acoustic, formant or articulatory features, as in the group's 2016 linear-regression pilot [[4]](#ref-4), LDA [[3]](#ref-3) and DenseNet [[5]](#ref-5) decoders; 2 select recorded audio units by cosine similarity [[2]](#ref-2), [[6]](#ref-6). The paper exchanged "the linear models" of its 2021 pipeline for unit selection (Sec. 2.4).
 
 **State of the art:** Chen et al. (2025) [later] reach a mean PCC of 0.798 from sEEG alone in nine participants (subject-specific, offline, 50 target words) [[7]](#ref-7).
 
-The selection rule is Herff et al.'s (Sec. 2.3); sEEG input is new. No regression baseline runs on the five patients (Sec. 3), so the borrowed motive, "high-quality output even when little training data is available" (Sec. 1), stays untested here. On what appear to be the same five patients (same task and 8:20 to 20:00 min of speech, inference), the [concurrent] shaft CNN reports 0.43 to 0.80, above unit selection for each patient, on 40 log-mel coefficients rather than time-frequency bins [[8]](#ref-8). Chen et al.'s 0.798 does not rank against the per-patient means, 0.41 to 0.64 (Sec. 3.1, Fig. 2): protocols differ, and the 2019 unit selection was identifiable at r = 0.246 [[2]](#ref-2). Verdict: standard, because a precedent exists [[2]](#ref-2), [[6]](#ref-6) and no baseline on the same data shows a difference.
+The selection rule is Herff et al.'s (Sec. 2.3); sEEG input is new. No regression baseline runs on the five patients (Sec. 3), so the borrowed motive, "high-quality output even when little training data is available" (Sec. 1), stays untested here. On what appear to be the same five patients (same task and 8:20 to 20:00 min of speech)<!--calc-->, the [concurrent] shaft CNN reports 0.43 to 0.80, above unit selection for each patient, on 40 log-mel coefficients rather than time-frequency bins [[8]](#ref-8). Chen et al.'s 0.798 does not rank against the per-patient means, 0.41 to 0.64 (Sec. 3.1, Fig. 2): protocols differ, and the 2019 unit selection was identifiable at r = 0.246 [[2]](#ref-2). Verdict: standard, because a precedent exists [[2]](#ref-2), [[6]](#ref-6) and no baseline on the same data shows a difference.
 
 ### M06 Decoding: streamed operation and latency
 
@@ -53,7 +53,7 @@ The selection rule is Herff et al.'s (Sec. 2.3); sEEG input is new. No regressio
 
 **State of the art:** Wairagkar et al. (2025) [later] close the loop from intracortical arrays, decoding causally within 10 ms, with 43.75% median WER in open listener transcription (one participant with ALS) [[10]](#ref-10).
 
-The group's sEEG closed loop ran at 7.331 ms per frame on another machine [[3]](#ref-3). Unit selection takes 4.209 ms, about 64% of the 6.565 ms (inference, Table 1), a cost that grows linearly with codebook size (Sec. 3.2), which is not given. The authors call the work preliminary, "before deployment in closed-loop experiments" (Sec. 1). Verdict: standard.
+The group's sEEG closed loop ran at 7.331 ms per frame on another machine [[3]](#ref-3). Unit selection takes 4.209 ms, about 64% of the 6.565 ms (<!--calc-->Table 1), a cost that grows linearly with codebook size (Sec. 3.2), which is not given. The authors call the work preliminary, "before deployment in closed-loop experiments" (Sec. 1). Verdict: standard.
 
 ### M12 Evaluation: intelligibility and acoustic contamination
 
@@ -61,7 +61,7 @@ The group's sEEG closed loop ran at 7.331 ms per frame on another machine [[3]](
 
 **State of the art:** Chen et al. (2025) [later] report STOI+ 0.341 for nine sEEG-only participants (offline, 50 words) [[7]](#ref-7).
 
-Herff et al., the method's origin, ran a four-option test with 55 listeners, 66.1% against 25% chance, and reported STOI 0.15 [[2]](#ref-2). The authors concede the output is "not intelligible" (Sec. 3.1, 4), but "very natural" rests on no listening test, and no STOI is given, although utterances averaging at least 5 s of speech (inference, Sec. 2.1) meet the 400-ms condition that led the group's sEEG study to skip it [[3]](#ref-3). Verdict: behind the best comparable work, the method's own origin, whose test this paper drops. For contamination, 5 of 11 had no control, 1 tested and subtracted it [[6]](#ref-6) and 2 added a non-vocalized condition [[12]](#ref-12), [[3]](#ref-3) (Appendix). Roussel et al. found it in several datasets, "within the high-gamma band and above" [[13]](#ref-13), the target's 70-170 Hz band. The group's [concurrent] sEEG work with the same notebook microphone ran that test [[14]](#ref-14) and found none [[15]](#ref-15); this paper does not.
+Herff et al., the method's origin, ran a four-option test with 55 listeners, 66.1% against 25% chance, and reported STOI 0.15 [[2]](#ref-2). The authors concede the output is "not intelligible" (Sec. 3.1, 4), but "very natural" rests on no listening test, and no STOI is given, although utterances averaging at least 5 s of speech (<!--calc-->Sec. 2.1) meet the 400-ms condition that led the group's sEEG study to skip it [[3]](#ref-3). Verdict: behind the best comparable work, the method's own origin, whose test this paper drops. For contamination, 5 of 11 had no control, 1 tested and subtracted it [[6]](#ref-6) and 2 added a non-vocalized condition [[12]](#ref-12), [[3]](#ref-3) (Appendix). Roussel et al. found it in several datasets, "within the high-gamma band and above" [[13]](#ref-13), the target's 70-170 Hz band. The group's [concurrent] sEEG work with the same notebook microphone ran that test [[14]](#ref-14) and found none [[15]](#ref-15); this paper does not.
 
 ## The 13 components
 
@@ -72,13 +72,13 @@ Herff et al., the method's origin, ran a four-option test with 55 listeners, 66.
 | M03 Training and adaptation | Per patient, 150 features | Per participant | – | standard |
 | M04 Use-time action | Overt speech | Overt speech | – | standard |
 | M05 Sensors | Clinical sEEG | Surface ECoG | – | standard |
-| M06 Processing and decoding | Unit selection, streamed | Feature regression (of 11 prior) (pattern match 9) | [[7]](#ref-7) (2025): PCC 0.798, sEEG | standard |
+| M06 Processing and decoding | Unit selection, streamed | Feature regression (of 11 prior) (9) | [[7]](#ref-7) (2025): PCC 0.798, sEEG | standard |
 | M07 Lexicon and LM | None | None | – | standard |
 | M08 Output | Concatenated audio units | Inversion or vocoder | – | standard |
 | M09 Confirmation | Simulated online | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Recorded utterance audio | Recorded audio | – | standard |
-| M12 Evaluation | Correlation, rotation null | No intelligibility test (of 11 prior) (pattern match 6) | [[7]](#ref-7) (2025): STOI+ 0.341, sEEG | behind |
+| M12 Evaluation | Correlation, rotation null | No intelligibility test (of 11 prior) (6) | [[7]](#ref-7) (2025): STOI+ 0.341, sEEG | behind |
 | M13 Device and cost | Clinical, laptop CPU | Clinical monitoring | – | standard |
 
 ## Where the claims outrun the evidence
@@ -155,12 +155,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention (M06) standard: no attention-free baseline. Channel subset (M05) standard: 4 of 33 priors. Evaluation (M12) behind: 11.11% chance for 13 classes, no spread.
-- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling (M04), closed-lexicon beam search (M07) and a hand-squeeze stop (M09) are standard; one participant, and >9,000 words only offline.
-- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding (M06); CFC effect unshown: 12 of 144 uncorrected tests.
-- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). M06 standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors, pattern match). M12 standard; four-class trial counts exceed the inner-speech trials (inference).
-- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder (M06) and 50,265-token output (M08) standard; evaluation (M12) behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
-- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection (M05), a frozen log-mel stage (M02) and the group's compact network (M06) are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
+- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention standard: no attention-free baseline. Channel subset standard: 4 of 33 priors. Evaluation behind: 11.11% chance for 13 classes, no spread.
+- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling, closed-lexicon beam search and a hand-squeeze stop are standard; one participant, and >9,000 words only offline.
+- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding; CFC effect unshown: 12 of 144 uncorrected tests.
+- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). Decoding standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors). Evaluation standard; four-class trial counts exceed the inner-speech trials.
+- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder and 50,265-token output standard; evaluation behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
+- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection, a frozen log-mel stage and the group's compact network are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
 
 ---
 

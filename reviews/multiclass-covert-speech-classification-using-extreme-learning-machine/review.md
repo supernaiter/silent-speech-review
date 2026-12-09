@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes the classifier (M06) to a Gaussian kernel extrem
 
 **State of the art:** On four Spanish direction words (10 participants; language and montage differ), Van Dyck and Van Hulle (2026) [later] ran seven decoders under subject-specific nested 5×5 cross-validation: 23.0% to 25.2% balanced accuracy at 25.0% chance, none above chance (Supplementary Table 4) [[6]](#ref-6).
 
-The authors report Gaussian-ELM above all comparators (Tukey, §3): 47.92% against 39.42% for polynomial SVM and 38.31% for plain ELM on BA3 (Tables 1, 2). [[2]](#ref-2) ran the RBF-kernel SVM on vowel pairs, where it stayed near 50% chance and the ELM variants scored well above it; here it is missing, so the 8.50-point gain (21.6% relative) is not separated from the Gaussian kernel (inference). Verdict: standard.
+The authors report Gaussian-ELM above all comparators (Tukey, §3): 47.92% against 39.42% for polynomial SVM and 38.31% for plain ELM on BA3 (Tables 1, 2). [[2]](#ref-2) ran the RBF-kernel SVM on vowel pairs, where it stayed near 50% chance and the ELM variants scored well above it; here it is missing, so the 8.50-point gain (21.6% relative) is not separated from the Gaussian kernel<!--calc-->. Verdict: standard.
 
 ### M05 Electrode set: language-area subsets
 
@@ -22,7 +22,7 @@ The authors report Gaussian-ELM above all comparators (Tukey, §3): 47.92% again
 
 **State of the art:** Jahangiri and Sepulveda (prior, online 2018-12), the paper's ref. 22, ranked features over all 64 channels (four covert classes, one class per run, 96.4%) and found prefrontal cortex, Wernicke's area, right IFG and Broca's area most significant [[4]](#ref-4): exactly BA1 (§2).
 
-Table 1 gives 44.35% (BA1), 45.07% (BA2) and 47.92% (BA3), not significantly different (§3); the authors concede a "marginal penalty" for dropping motor cortex (§4) and call language regions "sufficient" (§5). BA3 is highest in all 6 subjects (Table 1), p = 0.031 by sign test (inference), so the subset costs accuracy. Verdict: standard.
+Table 1 gives 44.35% (BA1), 45.07% (BA2) and 47.92% (BA3), not significantly different (§3); the authors concede a "marginal penalty" for dropping motor cortex (§4) and call language regions "sufficient" (§5). BA3 is highest in all 6 subjects (Table 1), p = 0.031 by sign test<!--calc-->, so the subset costs accuracy. Verdict: standard.
 
 ### M12 Evaluation: folds, selection and chance
 
@@ -30,7 +30,7 @@ Table 1 gives 44.35% (BA1), 45.07% (BA2) and 47.92% (BA3), not significantly dif
 
 **State of the art:** Van Dyck and Van Hulle (2026) [later] tune inside training folds and test with permutations [[6]](#ref-6).
 
-On the §3 wording, reported accuracies are the best tenfold cross-validated accuracy over each grid, so selection and scoring share folds (inference); fold construction and session use are not stated (§2, §3). On four direction words, per-subject oracle selection moves seven decoders by −1.0 to +4.0 points over nested selection [[6]](#ref-6); with one setting per algorithm (§3), selection cannot alone account for 47.92% (inference). Verdict: behind (5 read priors state a chance reference on their own accuracies; the paper does not); yardstick, the best comparable work [[5]](#ref-5).
+On the §3 wording, reported accuracies are the best tenfold cross-validated accuracy over each grid, so selection and scoring share folds<!--calc-->; fold construction and session use are not stated (§2, §3). On four direction words, per-subject oracle selection moves seven decoders by −1.0 to +4.0 points over nested selection [[6]](#ref-6); with one setting per algorithm (§3), selection cannot alone account for 47.92%<!--calc-->. Verdict: behind (5 read priors state a chance reference on their own accuracies; the paper does not); yardstick, the best comparable work [[5]](#ref-5).
 
 ## The 13 components
 
@@ -52,10 +52,10 @@ On the §3 wording, reported accuracies are the best tenfold cross-validated acc
 
 ## Where the claims outrun the evidence
 
-- With 50 trials per word, kappa equals (accuracy − 25)/75: 47.92% implies 30.6%, not 33.90% (Table 1), and all 18 Table 1 kappas exceed the implied value (inference).
+- With 50 trials per word, kappa equals (accuracy − 25)/75: 47.92% implies 30.6%, not 33.90% (Table 1), and all 18 Table 1 kappas exceed the implied value<!--calc-->.
 - Both Abstract maxima are single subjects: 49.77% (S4, Table 1) and 85.57%, one subject's best class pair (Table 3); the authors note the article "is focused on multiclass classification" (§3).
 - Gamma-band significance is called possibly new (§4) without band-wise accuracies, but ref. 22 placed the best features at 70–128 Hz and warned that EMG elicits 20–200 Hz oscillations [[4]](#ref-4); here ICA removes ocular components only (§2).
-- The class is the arrow shown and the analysed part of the 15-s trial is unstated (§2), so arrow-evoked responses may drive it (inference).
+- The class is the arrow shown and the analysed part of the 15-s trial is unstated (§2), so arrow-evoked responses may drive it<!--calc-->.
 
 ## What the field needs next
 

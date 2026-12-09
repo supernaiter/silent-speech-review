@@ -4,13 +4,13 @@ Fenghour, Chen, Guo, Xiao. IEEE Access 8, 215516–215530, 2020. [doi:10.1109/AC
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes three components, all standard: 13 viseme classes as the unit (M08), a viseme classifier followed by a word stage (M06), and word choice from the CMU Pronouncing Dictionary by GPT perplexity (M07), shown once without ablation. The 35.4% LRS2 WER beats the cited 50.0% [[2]](#ref-2) by 14.6 points (inference), but the better prior 48.3% [[3]](#ref-3) goes uncited, and front end and encoder are that baseline's weights (§III-D, §III-E), so the gain sits in the viseme head and GPT, unseparated. The strongest confound is test-set selection: Table 6 heads the 1,243 test sentences "Validation Samples", and training stopped when validation loss saturated (§IV). "Lexicon-free" is contradicted by the dictionary that supplies every word (§III-F), and parity in lighting robustness by Table 7. Today's best LRS2 visual-only WER is 12.6% [[4]](#ref-4).
+The paper [[1]](#ref-1) changes three components, all standard: 13 viseme classes as the unit (M08), a viseme classifier followed by a word stage (M06), and word choice from the CMU Pronouncing Dictionary by GPT perplexity (M07), shown once without ablation. The 35.4% LRS2 WER beats the cited 50.0% [[2]](#ref-2) by 14.6 points<!--calc-->, but the better prior 48.3% [[3]](#ref-3) goes uncited, and front end and encoder are that baseline's weights (§III-D, §III-E), so the gain sits in the viseme head and GPT, unseparated. The strongest confound is test-set selection: Table 6 heads the 1,243 test sentences "Validation Samples", and training stopped when validation loss saturated (§IV). "Lexicon-free" is contradicted by the dictionary that supplies every word (§III-F), and parity in lighting robustness by Table 7. Today's best LRS2 visual-only WER is 12.6% [[4]](#ref-4).
 
 ## Against the field, component by component
 
 ### M08 Output: 13 viseme classes
 
-**Usual approach:** Of 93 prior sentence-level decoders, 25 name viseme units, 15 phoneme units and 19 characters; none of the 12 prior LRS2 decoders names viseme units (pattern match, Appendix). The paper predicts 13 Lee–Yook visemes (§III-E).
+**Usual approach:** Of 93 prior sentence-level decoders, 25 name viseme units, 15 phoneme units and 19 characters; none of the 12 prior LRS2 decoders names viseme units (Appendix). The paper predicts 13 Lee–Yook visemes (§III-E).
 
 **State of the art:** USR 2.0 (2026) [[4]](#ref-4) [later] decodes 1,000 subword units to 12.6% LRS2 WER, no external LM (Table 8).
 
@@ -18,27 +18,27 @@ On TCD-TIMIT, speaker independent, 13 Neti visemes gave higher unit accuracy tha
 
 ### M06 Processing: viseme classifier, then a word stage
 
-**Usual approach:** Of the 93 prior decoders, 79 name HMMs and 33 CTC or an attention encoder-decoder; one, LSVSR [[6]](#ref-6), has a separate unit-to-word stage (pattern match, Appendix); the authors' own 2019 LSTM [[7]](#ref-7) (prior, same group) mapped known visemes to words (§II). The target adds a viseme classifier.
+**Usual approach:** Of the 93 prior decoders, 79 name HMMs and 33 CTC or an attention encoder-decoder; one, LSVSR [[6]](#ref-6), has a separate unit-to-word stage (Appendix); the authors' own 2019 LSTM [[7]](#ref-7) (prior, same group) mapped known visemes to words (§II). The target adds a viseme classifier.
 
 **State of the art:** USR 2.0 (2026) [[4]](#ref-4) reaches 12.6% LRS2 WER with 656 labelled and 2,649 unlabelled hours (Table 8).
 
-The same group's [concurrent] converter [[8]](#ref-8), fed the known visemes of the 1,243 test sentences, scores 18.0% WER with word boundaries given and 48.3% without (Table 4) (inference: the word stage alone exceeds today's 12.6%). Verdict: standard; the two-stage layout has priors and no one-stage control on the same encoder.
+The same group's [concurrent] converter [[8]](#ref-8), fed the known visemes of the 1,243 test sentences, scores 18.0% WER with word boundaries given and 48.3% without (Table 4) (the word stage alone exceeds today's 12.6%)<!--calc-->. Verdict: standard; the two-stage layout has priors and no one-stage control on the same encoder.
 
 ### M07 Lexicon and LM: dictionary lookup scored by GPT
 
-**Usual approach:** Of the 93 prior decoders, 15 name an n-gram LM, 14 a pronunciation lexicon and 8 a neural LM; none names GPT, BERT or a pre-trained LM (pattern match, Appendix). The target keeps the 50 lowest-perplexity strings of CMU dictionary words and forces unmatched clusters to the nearest entry (§III-F).
+**Usual approach:** Of the 93 prior decoders, 15 name an n-gram LM, 14 a pronunciation lexicon and 8 a neural LM; none names GPT, BERT or a pre-trained LM (Appendix). The target keeps the 50 lowest-perplexity strings of CMU dictionary words and forces unmatched clusters to the nearest entry (§III-F).
 
 **State of the art:** USR 2.0 (2026) [[4]](#ref-4) uses no external LM; in USR (2024) [[9]](#ref-9) [later] an LM moves LRS2 WER from 16.0% to 15.4% (Table 6).
 
-Of 15 [concurrent] decoders, only the same group's [[8]](#ref-8) names a pre-trained LM (pattern match, Appendix). LSVSR gives 53.6% without and 40.9% with its LM on its own test set (Table 1); the target reports no run without GPT or with a beam other than the "arbitrary" 50 (§III-F). Verdict: standard; no prior lip-reading decoder names a pre-trained LM, but one LRS2 result without ablation is not repetition.
+Of 15 [concurrent] decoders, only the same group's [[8]](#ref-8) names a pre-trained LM (Appendix). LSVSR gives 53.6% without and 40.9% with its LM on its own test set (Table 1); the target reports no run without GPT or with a beam other than the "arbitrary" 50 (§III-F). Verdict: standard; no prior lip-reading decoder names a pre-trained LM, but one LRS2 result without ablation is not repetition.
 
 ### M12 Evaluation: the LRS2 comparison
 
-**Usual approach:** 10 of the 12 prior LRS2 decoders name no run-spread term (pattern match, Appendix); the best prior visual-only WER is 48.3%, with an external LM and LRS3 pre-training [[3]](#ref-3) (Table 2).
+**Usual approach:** 10 of the 12 prior LRS2 decoders name no run-spread term (Appendix); the best prior visual-only WER is 48.3%, with an external LM and LRS3 pre-training [[3]](#ref-3) (Table 2).
 
 **State of the art:** 12.6% (2026) [[4]](#ref-4); with no data beyond LRS2 (223 h), CM-aux reaches 32.9% (Table 3 of [[10]](#ref-10) [later]).
 
-Against 48.3% the gain is 12.9 points (27% relative) (inference); the authors' rerun of [[2]](#ref-2) gives 50.8% (Table 7). Verdict: standard; only [[3]](#ref-3) among the read priors selects on held-out LRS2 data (Sec. 5.4), short of the three that "behind" needs.
+Against 48.3% the gain is 12.9 points (27% relative)<!--calc-->; the authors' rerun of [[2]](#ref-2) gives 50.8% (Table 7). Verdict: standard; only [[3]](#ref-3) among the read priors selects on held-out LRS2 data (Sec. 5.4), short of the three that "behind" needs.
 
 ## The 13 components
 
@@ -49,20 +49,20 @@ Against 48.3% the gain is 12.9 points (27% relative) (inference); the authors' r
 | M03 Training and adaptation | Reused front end and encoder | Supervised training | – | standard |
 | M04 Use-time action | Offline, video only | Offline | – | standard |
 | M05 Sensors | 112x112 mouth crops, 25 fps | Mouth ROI | – | standard |
-| M06 Processing and decoding | Viseme classifier, then word search | HMM (79) or CTC/encoder-decoder (33), 93 prior (pattern match 79) | 12.6% WER [[4]](#ref-4) | standard |
-| M07 Lexicon and LM | CMU lookup, GPT perplexity, beam 50 | n-gram LM, 93 prior (pattern match 15) | LM: 16.0% to 15.4% [[9]](#ref-9) | standard |
-| M08 Output | 13 visemes, 17 classes | Viseme units, 93 prior (pattern match 25) | 12.6% WER, subwords [[4]](#ref-4) | standard |
+| M06 Processing and decoding | Viseme classifier, then word search | HMM (79) or CTC/encoder-decoder (33), 93 prior (79) | 12.6% WER [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | CMU lookup, GPT perplexity, beam 50 | n-gram LM, 93 prior (15) | LM: 16.0% to 15.4% [[9]](#ref-9) | standard |
+| M08 Output | 13 visemes, 17 classes | Viseme units, 93 prior (25) | 12.6% WER, subwords [[4]](#ref-4) | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | LRS2 test, 1,243 sentences | LRS2 test split | – | standard |
-| M12 Evaluation | One WER, 35.4% vs 50.0% | No spread term, 12 prior LRS2 (pattern match 10) | 12.6% WER [[4]](#ref-4) | standard |
+| M12 Evaluation | One WER, 35.4% vs 50.0% | No spread term, 12 prior LRS2 (10) | 12.6% WER [[4]](#ref-4) | standard |
 | M13 Device and cost | Gamma 0.5-1.5 test | Not recorded | – | standard |
 
 ## Where the claims outrun the evidence
 
 - Test-set selection: Table 6 calls the 1,243 test sentences "Validation Samples", the model was taken where "the validation loss started to become saturated" (§IV).
-- §II says no sentence system had decoded "entire sequences of visemes", yet [[5]](#ref-5), filed there as segmented-viseme work, decodes TCD-TIMIT sentences with 13 viseme units (Table 3); 25 of 93 prior decoders name viseme units (pattern match, Appendix).
-- "Lexicon-free" (Abstract, §V): every output word is a CMU dictionary entry (§III-F), so unseen words are reachable only if listed there (inference).
+- §II says no sentence system had decoded "entire sequences of visemes", yet [[5]](#ref-5), filed there as segmented-viseme work, decodes TCD-TIMIT sentences with 13 viseme units (Table 3); 25 of 93 prior decoders name viseme units (Appendix).
+- "Lexicon-free" (Abstract, §V): every output word is a CMU dictionary entry (§III-F), so unseen words are reachable only if listed there<!--calc-->.
 - Lighting: at gamma 0.5, WER rises from 35.4% to 41.5% against 50.8% to 53.9% for the baseline (Table 7); "generally robust ... like that" of the baseline (§IV) overstates parity, though absolute WER stays lower at every gamma.
 - Inconsistencies: word accuracy 64.6% (§IV) against 65.5% (§V); references 27, 30, 37, 38 and 40 point to unrelated works, and Levenshtein is dated 1996 (§II–§III-F).
 

@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes three components: imagined speech event detection from ECoG (M06), detector transfer across speech modes and subjects (M03), and imagined-speech labels timed from performed speech (M11). All three are standard: Martin's 2017 ECoG thesis separated imagined speech from silence in one of two patients [[2]](#ref-2), Soroush et al. detected imagined events from sEEG, transferred detectors across modes and used the same overt-timed labels [[3]](#ref-3), and Sharon and Murthy evaluated an EEG pipeline with a speech-state stage leave-one-subject-out [[4]](#ref-4) (Appendix). The main confound is timing: imagined "speech" labels start after a visual go cue and "no speech" samples come mostly from before it (§Methods); the authors' passive control against visual responses is centred on the earlier task cue, so above-chance detection in 10 of 16 subjects is not separated from go-cue-locked activity (inference). Best-electrode maxima (up to 86.81% imagined) come from the same cross-validation and do not rank against the 69% sEEG median (§Discussion).
+The paper [[1]](#ref-1) changes three components: imagined speech event detection from ECoG (M06), detector transfer across speech modes and subjects (M03), and imagined-speech labels timed from performed speech (M11). All three are standard: Martin's 2017 ECoG thesis separated imagined speech from silence in one of two patients [[2]](#ref-2), Soroush et al. detected imagined events from sEEG, transferred detectors across modes and used the same overt-timed labels [[3]](#ref-3), and Sharon and Murthy evaluated an EEG pipeline with a speech-state stage leave-one-subject-out [[4]](#ref-4) (Appendix). The main confound is timing: imagined "speech" labels start after a visual go cue and "no speech" samples come mostly from before it (§Methods); the authors' passive control against visual responses is centred on the earlier task cue, so above-chance detection in 10 of 16 subjects is not separated from go-cue-locked activity<!--calc-->. Best-electrode maxima (up to 86.81% imagined) come from the same cross-validation and do not rank against the 69% sEEG median (§Discussion).
 
 ## Against the field, component by component
 
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes three components: imagined speech event detectio
 
 **State of the art:** Soroush et al. (2022): imagined events from sEEG, 7 participants, 69% median balanced accuracy (as the target reports it, §Discussion) [[3]](#ref-3); no later intracranial imagined detector (Appendix).
 
-The authors hedge ("To the best of our knowledge", §Introduction), but Martin's thesis classified speech against silence in imagined speech from ECoG, in an unpublished chapter [[2]](#ref-2) (Appendix). Multi-electrode models helped imagined detection in only 2 subjects (§Results). Envelopes pass a zero-phase, non-causal 0.25 Hz low-pass chosen for sentence length, as the authors note (§Methods), so the detector tracks a slow trial-phase signal and is offline only (inference). Verdict: standard.
+The authors hedge ("To the best of our knowledge", §Introduction), but Martin's thesis classified speech against silence in imagined speech from ECoG, in an unpublished chapter [[2]](#ref-2) (Appendix). Multi-electrode models helped imagined detection in only 2 subjects (§Results). Envelopes pass a zero-phase, non-causal 0.25 Hz low-pass chosen for sentence length, as the authors note (§Methods), so the detector tracks a slow trial-phase signal and is offline only<!--calc-->. Verdict: standard.
 
 ### M03 Training: transfer across speech modes and subjects
 
@@ -61,7 +61,7 @@ Soroush et al. already transferred across overt, mouthed and imagined speech [[3
 
 **State of the art:** Soroush et al. (2022): imagined labels from the average overt onset and duration [[3]](#ref-3); the target adopts it (§Methods).
 
-The authors state that the window overestimates onset delay and underestimates offset (§Methods). Yet "no speech" is chosen "to favor the selection of data before the go cue" (§Methods). The passive control, built to reject visual-cue responses (§Methods), is centred on the task cue, whose onset precedes the go cue by 2 to 4 s, so go-cue-specific activity is not tested (inference). The authors concede that covert vocal-tract activity is not ruled out without EMG (§Discussion). Verdict: standard; the main weakness of the imagined results.
+The authors state that the window overestimates onset delay and underestimates offset (§Methods). Yet "no speech" is chosen "to favor the selection of data before the go cue" (§Methods). The passive control, built to reject visual-cue responses (§Methods), is centred on the task cue, whose onset precedes the go cue by 2 to 4 s, so go-cue-specific activity is not tested<!--calc-->. The authors concede that covert vocal-tract activity is not ruled out without EMG (§Discussion). Verdict: standard; the main weakness of the imagined results.
 
 ## The 13 components
 
@@ -69,22 +69,22 @@ The authors state that the window overestimates onset delay and underestimates o
 |---|---|---|---|---|
 | M01 Training-time action | Cued performed, perceived and imagined sentences, 60 trials per mode | Cued task trials | – | standard |
 | M02 Training-only supervision | Forced-aligned audio labels for performed and perceived speech | Audio-derived speech/silence labels | – | standard |
-| M03 Training and adaptation | Transfer across modes and subjects; pooled model | Within-participant, within-mode training (pattern match 15) | EEG, unseen subject AUC 0.619; 0.801 with 10% calibration [[8]](#ref-8) [later] | standard |
+| M03 Training and adaptation | Transfer across modes and subjects; pooled model | Within-participant, within-mode training (15) | EEG, unseen subject AUC 0.619; 0.801 with 10% calibration [[8]](#ref-8) [later] | standard |
 | M04 Use-time action | Imagined, performed and perceived sentences, offline | Cued overt or attempted speech | – | standard |
 | M05 Sensors | Subdural and epidural ECoG, 588 electrodes in 16 participants, 256 Hz | Clinical ECoG grids | – | standard |
-| M06 Processing and decoding | Per-electrode linear model on 7 band envelopes | Overt or attempted speech from ECoG (pattern match 15) | Imagined, sEEG, 7 participants: 69% median balanced accuracy [[3]](#ref-3) | standard |
+| M06 Processing and decoding | Per-electrode linear model on 7 band envelopes | Overt or attempted speech from ECoG (15) | Imagined, sEEG, 7 participants: 69% median balanced accuracy [[3]](#ref-3) | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
 | M08 Output | Speech or silence per frame | Speech/non-speech state | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
-| M11 Reference construction | Imagined labels from average performed timing | Labels from a paired overt or heard condition (pattern match 2) | Overt-timed surrogate labels [[3]](#ref-3) | standard |
+| M11 Reference construction | Imagined labels from average performed timing | Labels from a paired overt or heard condition (2) | Overt-timed surrogate labels [[3]](#ref-3) | standard |
 | M12 Evaluation | Leave-one-trial-out frame accuracy; best electrode per subject; trial-wise permutation | Within-participant cross-validation with a chance level | – | standard |
 | M13 Device and cost | Offline clinical recordings; data and code on request | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - "imagined speech event detection from ECoG has not yet been attempted" (§Introduction): [[2]](#ref-2) reports it (one of two patients, 61%, unpublished chapter).
-- 93.23% performed, 93.98% perceived and 86.81% imagined (§Results) are best electrodes among about 37 per subject (inference); the permutation test ran only on the best electrode (§Statistics).
+- 93.23% performed, 93.98% perceived and 86.81% imagined (§Results) are best electrodes among about 37 per subject<!--calc-->; the permutation test ran only on the best electrode (§Statistics).
 - The recursive multi-electrode selection "should not be considered as rigorous as a held-out test set or nested cross-validation" (§Methods), as the authors say.
 
 ## What the field needs next
@@ -144,12 +144,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores (M07) and cross-language pretraining (M03) are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
-- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding (M06) and autoencoder guidance (M02) are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
-- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Reaches 2.5% online large-vocabulary WER and 248 h of home use in one participant; rapid calibration is a cross-study claim and the 97.5% conversation accuracy matches the Copy Task figure.
-- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps (M06) is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (M12, behind).
-- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). M06 standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. M03 and M12 standard; subject-independent runs at or near chance.
-- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (M03, already in baseline DeWave) and regional encoders (M06) standard; evaluation (M12) behind: generation mode and noise control unstated, baselines teacher-forced.
+- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores and cross-language pretraining are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
+- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding and autoencoder guidance are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
+- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Lowest online large-vocabulary error of any speech neuroprosthesis, then and now: 2.5% WER, with 248 h of home use, in one participant. Rapid calibration is a cross-study claim.
+- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (evaluation, behind).
+- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). Decoding standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. Training and evaluation standard; subject-independent runs at or near chance.
+- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (training, already in baseline DeWave) and regional encoders standard; evaluation behind: generation mode and noise control unstated, baselines teacher-forced.
 
 ---
 

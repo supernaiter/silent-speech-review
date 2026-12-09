@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) changes the decoder (M06), a ReFIT Kalman cursor with an
 
 ### M06 Processing and decoding: cursor-and-click decoder
 
-**Usual approach:** at the time, 9 of the 12 prior studies in the target's Table 1 use an EEG P300 classifier and both intracortical ones an LDA classifier (CLC+LDA, RTI+LDA). Today, click decoders lead among 17 primary intracortical studies (10, pattern match, Appendix). The paper swaps LDA for an HMM click (T6, T5); T7 used dwell only (Table 3).
+**Usual approach:** at the time, 9 of the 12 prior studies in the target's Table 1 use an EEG P300 classifier and both intracortical ones an LDA classifier (CLC+LDA, RTI+LDA). Today, click decoders lead among 17 primary intracortical studies (10, Appendix). The paper swaps LDA for an HMM click (T6, T5); T7 used dwell only (Table 3).
 
-**State of the art:** [later] handwriting decoding plateaued at 90 characters per minute, 5.4% CER, in T5 [[5]](#ref-5) (2021): 2.3× his 39.2 ccpm mean here (inference), with different error counting.
+**State of the art:** [later] handwriting decoding plateaued at 90 characters per minute, 5.4% CER, in T5 [[5]](#ref-5) (2021): 2.3× his 39.2 ccpm mean here<!--calc-->, with different error counting.
 
-Reason for standard: the architecture follows the intracortical priors (Table 1) and the swap is unmeasured. The HMM's evidence is 92.6% (T6) and 97.7% (T5) correct clicks analysed as in Kim et al. 2011, whose values are not restated (Fig. 3—figure supplement 1). In the papers read, the dwell-versus-click contrast is in monkeys, prior to the target: 10.0 to 12.0 and 7.2 to 7.8 wpm on different passages [[6]](#ref-6), +20% and +8% (inference). Kalman plus LDA click also runs in [concurrent] human typing [[7]](#ref-7). T6 and T5 could click or dwell in one block, with no split reported (Video 1 caption).
+Reason for standard: the architecture follows the intracortical priors (Table 1) and the swap is unmeasured. The HMM's evidence is 92.6% (T6) and 97.7% (T5) correct clicks analysed as in Kim et al. 2011, whose values are not restated (Fig. 3—figure supplement 1). In the papers read, the dwell-versus-click contrast is in monkeys, prior to the target: 10.0 to 12.0 and 7.2 to 7.8 wpm on different passages [[6]](#ref-6), +20% and +8%<!--calc-->. Kalman plus LDA click also runs in [concurrent] human typing [[7]](#ref-7). T6 and T5 could click or dwell in one block, with no split reported (Video 1 caption).
 
 ### M12 Evaluation: rate metric and comparison protocol
 
-**Usual approach:** at the time, ITR is reported by 8 of the 12 prior studies in Table 1, ccpm by 4 and achieved bitrate by 2. Today, ccpm and words per minute tie among the 17 primary studies (5 each, pattern match, Appendix). The paper reports all three, at peak after same-session recalibration (Discussion).
+**Usual approach:** at the time, ITR is reported by 8 of the 12 prior studies in Table 1, ccpm by 4 and achieved bitrate by 2. Today, ccpm and words per minute tie among the 17 primary studies (5 each, Appendix). The paper reports all three, at peak after same-session recalibration (Discussion).
 
 **State of the art:** rate with word error rate, 110 characters per minute at 1.6% WER (T18 peak; WER below 7% across blocks) [[4]](#ref-4) (2026). The target's ccpm counts uncorrected errors as correct (§Correct characters per minute).
 
@@ -26,15 +26,15 @@ Reason for standard: the metrics match its priors. The record comparisons are un
 
 ### M04 Use-time action: attempted hand movement to a cursor
 
-**Usual approach:** at the time, 9 of the 12 prior studies in Table 1 use EEG P300 selection; the paper is of the intracortical kind (2 prior). Today, imagined or inner speech leads among 154 neural text-entry studies (68, pattern match, Appendix).
+**Usual approach:** at the time, 9 of the 12 prior studies in Table 1 use EEG P300 selection; the paper is of the intracortical kind (2 prior). Today, imagined or inner speech leads among 154 neural text-entry studies (68, Appendix).
 
 **State of the art:** attempted speech at 62 words per minute with 23.8% WER on 125,000 words [[2]](#ref-2) (2023) and a median 78 words per minute at 25% WER [[3]](#ref-3) (2023); among hand actions, 110 characters per minute at 1.6% WER [[4]](#ref-4) (2026), a peak against the target's means.
 
-Reason for standard: matches its intracortical priors (inference). T6 moved her hand during evaluation; suppressed sessions differed by 0–20% (p>0.2), without EMG (Figure 4).
+Reason for standard: matches its intracortical priors<!--calc-->. T6 moved her hand during evaluation; suppressed sessions differed by 0–20% (p>0.2), without EMG (Figure 4).
 
 ### M07 Lexicon and LM: none, by design
 
-**Usual approach:** at the time, 10 of the 12 prior studies in Table 1 report rates without word prediction or completion; today a language model is named in 6 of the 17 primary studies (pattern match, Appendix).
+**Usual approach:** at the time, 10 of the 12 prior studies in Table 1 report rates without word prediction or completion; today a language model is named in 6 of the 17 primary studies (Appendix).
 
 **State of the art:** a 5-gram LM at 110 characters per minute [[4]](#ref-4) (2026).
 

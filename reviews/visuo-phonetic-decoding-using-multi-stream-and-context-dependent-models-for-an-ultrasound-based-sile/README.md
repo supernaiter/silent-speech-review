@@ -35,31 +35,31 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the visual phone decoder (M06), in two ways, both standard. Tree-tied triphones depart from the context-independent units of 10 of 14 prior non-acoustic recognizers (keyword matches), but tied triphones on articulatory data date from 2000 [[2]](#ref-2), and one speaker is tested. The state-synchronous multi-stream HMM is an AVSR design named by 21 of 53 prior AVSR studies (keyword matches; concatenation 23; Appendix). The 8-point gain starts from a 57.7% baseline (Table 1), 2.3 points below the 60% of the 2008 recognizer the paper cites as its baseline (§1) [[3]](#ref-3), [[4]](#ref-4), with other coefficients and test lists, so the final 65.6% is 5.6 points above the group's own prior figure (inference). Fusion beats concatenation through fewer substitutions (§4), but with no tongue-only or lip-only result neither the gain over the better single stream nor the claim that the tongue carries most of the information (§4) is tested. Evaluation (M12) is standard for 2009: one speaker, uttered speech, no fold spread.
+The paper [[1]](#ref-1) changes one component, the visual phone decoder (M06), in two ways, both standard. Tree-tied triphones depart from the context-independent units of 10 of 14 prior non-acoustic recognizers, but tied triphones on articulatory data date from 2000 [[2]](#ref-2), and one speaker is tested. The state-synchronous multi-stream HMM is an AVSR design named by 21 of 53 prior AVSR studies (concatenation 23; Appendix). The 8-point gain starts from a 57.7% baseline (Table 1), 2.3 points below the 60% of the 2008 recognizer the paper cites as its baseline (§1) [[3]](#ref-3), [[4]](#ref-4), with other coefficients and test lists, so the final 65.6% is 5.6 points above the group's own prior figure<!--calc-->. Fusion beats concatenation through fewer substitutions (§4), but with no tongue-only or lip-only result neither the gain over the better single stream nor the claim that the tongue carries most of the information (§4) is tested. Evaluation (M12) is standard for 2009: one speaker, uttered speech, no fold spread.
 
 ## Against the field, component by component
 
 ### M06 Processing: context-dependent visual triphones
 
-**Usual approach:** Context-independent phone or word units in 10 of 14 prior non-acoustic recognizers (keyword matches, Appendix), e.g. EMG [[5]](#ref-5), and in both prior ultrasound recognizers by the target's group [[6]](#ref-6), [[4]](#ref-4), the 2008 one "monophone only, due to our dataset size". Context-dependent units in 4: tree-tied triphones from articulatory data [[2]](#ref-2), [[7]](#ref-7) and EMG [[8]](#ref-8), [[9]](#ref-9).
+**Usual approach:** Context-independent phone or word units in 10 of 14 prior non-acoustic recognizers (Appendix), e.g. EMG [[5]](#ref-5), and in both prior ultrasound recognizers by the target's group [[6]](#ref-6), [[4]](#ref-4), the 2008 one "monophone only, due to our dataset size". Context-dependent units in 4: tree-tied triphones from articulatory data [[2]](#ref-2), [[7]](#ref-7) and EMG [[8]](#ref-8), [[9]](#ref-9).
 
 **State of the art:** Ultrasound-only phone error rate 28.4% on test, multi-task DNN-HMM with monophone targets and a phone bigram, one Hungarian speaker, 2018 [[10]](#ref-10) [later]; with no language model and the context-dependent HMMs of its baseline, the group reached 68.4% unconstrained accuracy at 60 frames per second, another speaker and 10 sessions, 2012 [[11]](#ref-11) [later].
 
-Context dependency adds 4.9 (open) and 3.2 points (Table 1), beyond the 1.0% intervals. The tree asks about tongue and lip gestures instead of place and manner (§3), but no standard question set is compared, so that choice has no measured effect. Both Gaussian counts were tuned (§2.3, §3), but not equalised: about 7,200 against 3,840 (inference). Tree-bundled EMG features appeared at the same conference [[12]](#ref-12) [concurrent]. Verdict standard: prior on articulatory data and in EMG, one speaker, no spread reported.
+Context dependency adds 4.9 (open) and 3.2 points (Table 1), beyond the 1.0% intervals. The tree asks about tongue and lip gestures instead of place and manner (§3), but no standard question set is compared, so that choice has no measured effect. Both Gaussian counts were tuned (§2.3, §3), but not equalised: about 7,200 against 3,840<!--calc-->. Tree-bundled EMG features appeared at the same conference [[12]](#ref-12) [concurrent]. Verdict standard: prior on articulatory data and in EMG, one speaker, no spread reported.
 
 ### M06 Processing: tongue and lip stream fusion
 
-**Usual approach:** Both prior ultrasound plus lip recognizers concatenate the streams [[4]](#ref-4). In AVSR, the lineage the paper names (§4), 21 of 53 prior studies name multi-stream HMMs or stream weights, 23 concatenation, 12 estimated weights (keyword matches, Appendix); trained model-dependent weights date from 2000 [[13]](#ref-13), weighted EMG streams from 2007 [[14]](#ref-14).
+**Usual approach:** Both prior ultrasound plus lip recognizers concatenate the streams [[4]](#ref-4). In AVSR, the lineage the paper names (§4), 21 of 53 prior studies name multi-stream HMMs or stream weights, 23 concatenation, 12 estimated weights (Appendix); trained model-dependent weights date from 2000 [[13]](#ref-13), weighted EMG streams from 2007 [[14]](#ref-14).
 
-**State of the art:** Pixel-level tongue-lip fusion gives 23.34% WER against 26.33% for lips and 30.93% for tongue alone (TaL1, one speaker, 4-gram language model, 2025) [[15]](#ref-15) [later], 11% relative over the best single stream (inference).
+**State of the art:** Pixel-level tongue-lip fusion gives 23.34% WER against 26.33% for lips and 30.93% for tongue alone (TaL1, one speaker, 4-gram language model, 2025) [[15]](#ref-15) [later], 11% relative over the best single stream<!--calc-->.
 
-Multi-stream modelling adds 3.7 points constrained and 1.8 unconstrained, reported as 2% (Table 1); the open gain comes from 1,180 fewer substitutions while 910 fewer insertions cost 1,488 more deletions (inference). One class-independent weight pair, 0.7 and 0.3, is picked on "a validation set" (§4). If tuned weights mainly normalise score ranges, as for audio and video [[16]](#ref-16) (inference), 0.7 does not show the tongue carries "the most important part" (§4); with another front end, lips alone beat tongue alone [[15]](#ref-15). Verdict standard: AVSR's design, one speaker.
+Multi-stream modelling adds 3.7 points constrained and 1.8 unconstrained, reported as 2% (Table 1); the open gain comes from 1,180 fewer substitutions while 910 fewer insertions cost 1,488 more deletions<!--calc-->. One class-independent weight pair, 0.7 and 0.3, is picked on "a validation set" (§4). If tuned weights mainly normalise score ranges, as for audio and video [[16]](#ref-16)<!--calc-->, 0.7 does not show the tongue carries "the most important part" (§4); with another front end, lips alone beat tongue alone [[15]](#ref-15). Verdict standard: AVSR's design, one speaker.
 
 ### M12 Evaluation: test articulation and speakers
 
 **Usual approach:** One speaker per model and vocalized test speech, as in both prior ultrasound recognizers (2 of 2, Appendix) [[6]](#ref-6), [[4]](#ref-4); the target keeps the 34-list jackknife (§2.3).
 
-**State of the art:** Trained on modal speech, a TaL1 speaker-dependent TDNN-HMM with an in-domain bigram gives 29.59% WER on modal and 38.42% on silent test speech, 2021 [[17]](#ref-17) [later], 30% relative worse on silent speech (inference).
+**State of the art:** Trained on modal speech, a TaL1 speaker-dependent TDNN-HMM with an in-domain bigram gives 29.59% WER on modal and 38.42% on silent test speech, 2021 [[17]](#ref-17) [later], 30% relative worse on silent speech<!--calc-->.
 
 Only uttered speech is scored (§2.1), with no fold spread (Table 1). Verdict standard.
 
@@ -72,7 +72,7 @@ Only uttered speech is scored (§2.1), with no fold spread (Table 1). Verdict st
 | M03 Training and adaptation | Speaker-dependent; two validation lists | Speaker-dependent training | – | standard |
 | M04 Use-time action | Uttered (vocalized) read speech | Vocalized speech | – | standard |
 | M05 Sensors | Ultrasound plus frontal lips, 29.97 Hz, 30+30 PCA | Ultrasound plus frontal lips, 20+15 PCA [[4]](#ref-4) | – | standard |
-| M06 Processing and decoding | Tree-tied triphones; two-stream HMM, weights 0.7/0.3 | CI or word units of 14 prior non-acoustic; streams concatenated (2/2 ultrasound) (pattern match 10) | 28.4% PER, monophone targets, bigram [[10]](#ref-10); 23.34% WER fused [[15]](#ref-15) | standard |
+| M06 Processing and decoding | Tree-tied triphones; two-stream HMM, weights 0.7/0.3 | CI or word units of 14 prior non-acoustic; streams concatenated (2/2 ultrasound) (10) | 28.4% PER, monophone targets, bigram [[10]](#ref-10); 23.34% WER fused [[15]](#ref-15) | standard |
 | M07 Lexicon and LM | 2.5k-word dictionary, no LM | No LM [[4]](#ref-4) | – | standard |
 | M08 Output | Phone sequence | Phone sequence | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
@@ -83,10 +83,10 @@ Only uttered speech is scored (§2.1), with no fold spread (Table 1). Verdict st
 
 ## Where the claims outrun the evidence
 
-- Δ, a 95% confidence interval, is 1.0% in all eight cells with no stated method (Table 1); the unconstrained multi-stream gain of 1.8 points lies within overlapping intervals (inference).
-- Two of the 34 lists leave the test, yet N rises from 33637 [[4]](#ref-4) to 34693 (Table 1), so labels or scoring changed (inference).
+- Δ, a 95% confidence interval, is 1.0% in all eight cells with no stated method (Table 1); the unconstrained multi-stream gain of 1.8 points lies within overlapping intervals<!--calc-->.
+- Two of the 34 lists leave the test, yet N rises from 33637 [[4]](#ref-4) to 34693 (Table 1), so labels or scoring changed<!--calc-->.
 - Whether the insertion penalty was re-tuned per decoder is not stated (§2.3, §4), yet the open multi-stream system shifts insertions to deletions (Table 1).
-- The constrained network allows "all possible word combinations" of a 2.5k dictionary built from the corpus sentences (§2.3): a closed-vocabulary figure (inference).
+- The constrained network allows "all possible word combinations" of a 2.5k dictionary built from the corpus sentences (§2.3): a closed-vocabulary figure<!--calc-->.
 - The authors call the results "still not ideal" (§4).
 
 ## What the field needs next
@@ -153,12 +153,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
-- [Development of a Silent Speech Interface Driven by Ultrasound and Optical Images of the Tongue and Lips](../development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l/) (2010). HMM phone recognizer (M06) standard; recognition-then-unit-selection output (M08) departs from frame-wise mapping, incl. the group's 2007 one, but is tested only on oracle phones.
-- [Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface](../silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface/) (2010). M04 standard: the crossed silent/vocalized test repeats a 2005 EMG design on ultrasound; the loss is confounded with recording block. M05 standard: helmet parity not shown.
-- [Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface](../statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int/) (2011). M06 standard: borrowed GMM and recognition-then-synthesis HMM, ranked against a GMM without output trajectories; M08 standard: image-based voicing at 0.82, below 2018; no listener score.
-- [Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface](../eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface/) (2007). Eigentongues (M06) standard: new to ultrasound but lip reading had image features; 6 vs 20 inputs; M12 behind: one 971-frame split against rotated held-out tests in earlier mappings.
-- [Contour-based 3D tongue motion visualization using ultrasound image sequences](../contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/) (2016). Shape-database coupling of ultrasound contours to a 3D tongue (M06) is standard; evaluation (M11, M12) and runtime (M13) are behind: no error, speakers or frames, and 1.2 s per frame.
-- [Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM](../statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm/) (2016). M06 standard: the full-covariance HMM mapping repeats the authors' uncited 2012 design; M04 standard: modal-trained silent conversion; listeners preferred the GMM baseline on modal speech.
+- [Development of a Silent Speech Interface Driven by Ultrasound and Optical Images of the Tongue and Lips](../development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l/) (2010). HMM phone recognizer standard; recognition-then-unit-selection output departs from frame-wise mapping, incl. the group's 2007 one, but is tested only on oracle phones.
+- [Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface](../silent-vs-vocalized-articulation-for-a-portable-ultrasound-based-silent-speech-interface/) (2010). Use-time action standard: the crossed silent/vocalized test repeats a 2005 EMG design on ultrasound; the loss is confounded with recording block. Sensing standard: helmet parity not shown.
+- [Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface](../statistical-mapping-between-articulatory-and-acoustic-data-for-an-ultrasound-based-silent-speech-int/) (2011). Decoding standard: borrowed GMM and recognition-then-synthesis HMM, ranked against a GMM without output trajectories; output standard: image-based voicing at 0.82, below 2018; no listener score.
+- [Eigentongue Feature Extraction for an Ultrasound-Based Silent Speech Interface](../eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface/) (2007). Eigentongues standard: new to ultrasound but lip reading had image features; 6 vs 20 inputs; evaluation behind: one 971-frame split against rotated held-out tests in earlier mappings.
+- [Contour-based 3D tongue motion visualization using ultrasound image sequences](../contour-based-3d-tongue-motion-visualization-using-ultrasound-image-sequences/) (2016). Shape-database coupling of ultrasound contours to a 3D tongue is standard; evaluation and runtime are behind: no error, speakers or frames, and 1.2 s per frame.
+- [Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM](../statistical-conversion-of-silent-articulation-into-audible-speech-using-full-covariance-hmm/) (2016). The full-covariance HMM mapping repeats the authors' uncited 2012 design; silent conversion from modal-trained models is standard; listeners preferred the GMM baseline on modal speech.
 
 ---
 

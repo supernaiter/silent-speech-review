@@ -35,27 +35,27 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the speaker input and its training (M03: an identity vector or frozen audio speaker embedding, plus an entropy or gradient-reversal speaker classifier stripping identity from the lip encoder) and the voice choice at inference (M08); both are standard. Its gradient-reversal variant is the device Wand and Schmidhuber put on a GRID lipreader in 2017 [[2]](#ref-2), absent from the paper's references, and Lip2Wav fed a speaker embedding to a lip-to-speech model a year earlier [[3]](#ref-3), which the paper calls "concurrent work" (Section II). The Abstract's "first" claim (voice control and unseen identities) therefore rests on adding identity removal, the feature the authors use to set Lip2Wav apart. The strongest confound: speaker control (EER) is scored with the embedding network that also feeds the SE models (Section IV.B). Seven of Table II's 18 speaker-conditioned rows (3-20) exceed baseline B's 41.9% unseen-speaker WER (inference), so "All these variants maintain or improve the content intelligibility" (Section V) is wrong.
+The paper [[1]](#ref-1) changes the speaker input and its training (M03: an identity vector or frozen audio speaker embedding, plus an entropy or gradient-reversal speaker classifier stripping identity from the lip encoder) and the voice choice at inference (M08); both are standard. Its gradient-reversal variant is the device Wand and Schmidhuber put on a GRID lipreader in 2017 [[2]](#ref-2), absent from the paper's references, and Lip2Wav fed a speaker embedding to a lip-to-speech model a year earlier [[3]](#ref-3), which the paper calls "concurrent work" (Section II). The Abstract's "first" claim (voice control and unseen identities) therefore rests on adding identity removal, the feature the authors use to set Lip2Wav apart. The strongest confound: speaker control (EER) is scored with the embedding network that also feeds the SE models (Section IV.B). Seven of Table II's 18 speaker-conditioned rows (3-20) exceed baseline B's 41.9% unseen-speaker WER<!--calc-->, so "All these variants maintain or improve the content intelligibility" (Section V) is wrong.
 
 ## Against the field, component by component
 
 ### M03 Training: speaker identity input
 
-**Usual approach:** Of 42 unique studies conditioning a shared non-acoustic decoder on a speaker embedding (pattern match, Appendix), 20 compute it from reference audio. SE follows them (frozen 512-d embedding projected to 32-d, Sec. III); SI learns an identity vector. Lip-derived speaker vectors came earlier [[4]](#ref-4); x-vector conditioning of ultrasound-to-speech appeared at the same time [[5]](#ref-5) [concurrent].
+**Usual approach:** Of 42 unique studies conditioning a shared non-acoustic decoder on a speaker embedding (Appendix), 20 compute it from reference audio. SE follows them (frozen 512-d embedding projected to 32-d, Sec. III); SI learns an identity vector. Lip-derived speaker vectors came earlier [[4]](#ref-4); x-vector conditioning of ultrasound-to-speech appeared at the same time [[5]](#ref-5) [concurrent].
 
 **State of the art:** In 2024 V2SFlow predicted the embedding from the silent video, reaching LRS3 unseen-speaker SECS 0.664 against 0.587 without its speaker component (Table III) [[6]](#ref-6) [later]. Verdict: standard.
 
 ### M03 Training: adversarial removal of identity
 
-**Usual approach:** Of 18 unique studies naming adversarial or disentangling training on a non-acoustic encoder (pattern match, Appendix), 6 use gradient reversal. Wand and Schmidhuber's GRID lipreader learns "to confuse speakers" this way, gaining about 40% relative accuracy on a new speaker from 15-20 s of untranscribed speech [[2]](#ref-2); the paper moves it, plus an entropy ("dispel") variant, to synthesis.
+**Usual approach:** Of 18 unique studies naming adversarial or disentangling training on a non-acoustic encoder (Appendix), 6 use gradient reversal. Wand and Schmidhuber's GRID lipreader learns "to confuse speakers" this way, gaining about 40% relative accuracy on a new speaker from 15-20 s of untranscribed speech [[2]](#ref-2); the paper moves it, plus an entropy ("dispel") variant, to synthesis.
 
 **State of the art:** In 2023 ZS Lip2Speech's VAE identity split on 13 unseen GRID speakers gave EER 26.57% with a reference-speech embedding, 36.72% with a face-derived one against 43.13% without the split (Table 1) [[7]](#ref-7) [later].
 
-For SE with frame dropping (row 10), dispel-MLP (row 11) cuts EER from 48.6% to 7.1% (85% relative) while WER rises from 31.2% to 41.9% (34% relative) (inference). For SI, EER stays at 6.8-7.5% against 7.1% without (Table II). The authors concede the trade-off (Sec. V). Verdict: standard.
+For SE with frame dropping (row 10), dispel-MLP (row 11) cuts EER from 48.6% to 7.1% (85% relative) while WER rises from 31.2% to 41.9% (34% relative)<!--calc-->. For SI, EER stays at 6.8-7.5% against 7.1% without (Table II). The authors concede the trade-off (Sec. V). Verdict: standard.
 
 ### M08 Output: choosing the voice
 
-**Usual approach:** Of 93 unique studies setting the voice of non-acoustic speech synthesis (pattern match, Appendix), 48 use a speaker label or reference-audio embedding, as the paper does, imposing a seen voice on an unseen speaker's video.
+**Usual approach:** Of 93 unique studies setting the voice of non-acoustic speech synthesis (Appendix), 48 use a speaker label or reference-audio embedding, as the paper does, imposing a seen voice on an unseen speaker's video.
 
 **State of the art:** In 2023 DiffV2S took the voice from video alone: MOS 3.91 for matching the actual voice on LRS3 (Table 2) [[8]](#ref-8) [later].
 
@@ -63,7 +63,7 @@ The most intelligible system in the listening test (Table II row 10, word accura
 
 ### M12 Evaluation: seen and unseen GRID speakers
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 78 run a listener test, 65 score ASR WER, 52 test unseen speakers and 2 repeat runs. The paper has the first three, with no seeds or repeats reported (Sec. IV).
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 78 run a listener test, 65 score ASR WER, 52 test unseen speakers and 2 repeat runs. The paper has the first three, with no seeds or repeats reported (Sec. IV).
 
 **State of the art:** In 2024 V2SFlow reached 28.5% WER on LRS3 unseen speakers [[6]](#ref-6) [later]. The best GRID figure before the paper is Lip2Wav's 14.08% on four seen speakers [[3]](#ref-3).
 
@@ -73,19 +73,19 @@ Table I omits Lip2Wav, below B-spk's 17.8% WER though scored by a cloud ASR, not
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Voiced GRID read speech | Recorded speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Paired-audio Mel regression | Paired audio (slot-filled 258) | – | standard |
-| M03 Training and adaptation | Identity vector or frozen audio embedding; Adversarial speaker removal | Audio embedding (20); gradient reversal (6 of 18) (pattern match 42) | SECS 0.664, video-derived [[6]](#ref-6); VAE split [[7]](#ref-7) | standard |
-| M04 Use-time action | Voiced speech | Voiced speech (slot-filled 6,538) | – | standard |
-| M05 Sensors | Mouth crop, 3D conv + ResNet | Mouth or face crop (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Tacotron2-style decoder, Griffin-Lim | Mel regression and vocoder (slot-filled 8,925) | – | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | standard |
-| M08 Output | Seen identity or audio embedding | Label or audio (48) (pattern match 93) | Voice-matching MOS 3.91 [[8]](#ref-8) | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | GRID; Table II split unstated | Public corpus (slot-filled 239) | – | not reported |
-| M12 Evaluation | Seen and unseen GRID, no spread | Listener test (78) (pattern match 165) | 28.5% WER, LRS3 [[6]](#ref-6) | standard |
-| M13 Device and cost | Offline research system | Offline (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Voiced GRID read speech | Recorded speech (4,015) | – | standard |
+| M02 Training-only supervision | Paired-audio Mel regression | Paired audio (258) | – | standard |
+| M03 Training and adaptation | Identity vector or frozen audio embedding; Adversarial speaker removal | Audio embedding (20); gradient reversal (6 of 18) (42) | SECS 0.664, video-derived [[6]](#ref-6); VAE split [[7]](#ref-7) | standard |
+| M04 Use-time action | Voiced speech | Voiced speech (6,538) | – | standard |
+| M05 Sensors | Mouth crop, 3D conv + ResNet | Mouth or face crop (8,898) | – | standard |
+| M06 Processing and decoding | Tacotron2-style decoder, Griffin-Lim | Mel regression and vocoder (8,925) | – | standard |
+| M07 Lexicon and LM | None | None (120) | – | standard |
+| M08 Output | Seen identity or audio embedding | Label or audio (48) (of 93) | Voice-matching MOS 3.91 [[8]](#ref-8) | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | GRID; Table II split unstated | Public corpus (239) | – | not reported |
+| M12 Evaluation | Seen and unseen GRID, no spread | Listener test (78) (of 165) | 28.5% WER, LRS3 [[6]](#ref-6) | standard |
+| M13 Device and cost | Offline research system | Offline (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -145,12 +145,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Speech Recognition is Worth 32x32x8 Voxels](../audio-visual-speech-recognition-is-worth-32x32x8-voxels/) (2021). Tubelet-transformer lip-reading front end with no prior match (M06, Appendix), but standard: 5.3x baseline parameters, no spread; video-only gain on two test sets, AV gain absent.
-- [End-to-End Audio-Visual Speech Recognition with Conformers](../end-to-end-audio-visual-speech-recognition-with-conformers/) (2021). Conformer back-end on raw inputs (M06) and Transformer LM (M07) are standard: raw-input AVSR predates it, and the Conformer gain is one unrepeated step confounded with a decoder swap.
-- [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master (M02) is new for lip reading but shown on one LRS2 run; confidence curriculum (M03) adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
-- [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention (M06), sync and GAN losses (M02) and evaluation (M12) are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
-- [Lip-reading with Densely Connected Temporal Convolutional Networks](../lip-reading-with-densely-connected-temporal-convolutional-networks/) (2021). Dense temporal back end with SE (M06) is standard: new as a 1-D back end, but its gain is -0.11 to +0.31 points at matched size. The LRW record held over all priors; LRW-1000 did not.
-- [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training (M02, M03) is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
+- [Audio-Visual Speech Recognition is Worth 32x32x8 Voxels](../audio-visual-speech-recognition-is-worth-32x32x8-voxels/) (2021). Tubelet-transformer lip-reading front end with no prior match (decoding, Appendix), but standard: 5.3x baseline parameters, no spread; video-only gain on two test sets, AV gain absent.
+- [End-to-End Audio-Visual Speech Recognition with Conformers](../end-to-end-audio-visual-speech-recognition-with-conformers/) (2021). Conformer back-end on raw inputs and Transformer LM are standard: raw-input AVSR predates it, and the Conformer gain is one unrepeated step confounded with a decoder swap.
+- [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master is new for lip reading but shown on one LRS2 run; confidence curriculum adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
+- [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention, sync and GAN losses and evaluation are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
+- [Lip-reading with Densely Connected Temporal Convolutional Networks](../lip-reading-with-densely-connected-temporal-convolutional-networks/) (2021). Dense temporal back end with SE is standard: new as a 1-D back end, but its gain is -0.11 to +0.31 points at matched size. The LRW record held over all priors; LRW-1000 did not.
+- [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
 
 ---
 

@@ -53,7 +53,7 @@ The NAR control is shuffled acoustic labels in bioRxiv Fig. 3i and no NAR in jou
 
 **State of the art:** Qian et al. 2025 [[8]](#ref-8) [later]: median 69.1% four-tone accuracy (chance 25%) over 394 syllables, one participant, 256-channel ECoG, no language model, against 38.48-52.75% for the paper's 4 participants (Fig. 3I).
 
-Qian used 30 to 60 repetitions per syllable against 3 to 5 here, so the gap of at least 16.35 points (inference) is not like for like. In Zhang et al. [[9]](#ref-9) [concurrent], a decoder trained on eight monosyllables fell to 32% on natural tonal sentences against 58% for a context-using decoder; paced reading here limits how far this transfers (inference). Verdict: standard.
+Qian used 30 to 60 repetitions per syllable against 3 to 5 here, so the gap of at least 16.35 points<!--calc--> is not like for like. In Zhang et al. [[9]](#ref-9) [concurrent], a decoder trained on eight monosyllables fell to 32% on natural tonal sentences against 58% for a context-using decoder; paced reading here limits how far this transfers<!--calc-->. Verdict: standard.
 
 ### M07 Language model: initial-tone 5-gram, Pinyin conversion, LLM selection
 
@@ -61,7 +61,7 @@ Qian used 30 to 60 repetitions per syllable against 3 to 5 here, so the gap of a
 
 **State of the art:** Yuan et al. 2026 [[11]](#ref-11) [later] (sEEG, toneless pinyin into a 7B LLM): best CER 14.71% on sentences from 22 or 66 toneless syllables. Qian et al. 2025 [[8]](#ref-8) [later]: 73.1% character accuracy (61.5% without LM), 3-gram trained on the task sentences.
 
-Participant 1 averages 66.62% character accuracy (CER 33.38%) (inference) over 100 test sentences of 2 to more than 10 characters, open-domain: competitive, not ahead. Unlike [[12]](#ref-12) (WER 60.5% without and 25.6% with the LM), it reports no sentence accuracy without the 5-gram or LLM. Verdict: standard.
+Participant 1 averages 66.62% character accuracy (CER 33.38%)<!--calc--> over 100 test sentences of 2 to more than 10 characters, open-domain: competitive, not ahead. Unlike [[12]](#ref-12) (WER 60.5% without and 25.6% with the LM), it reports no sentence accuracy without the 5-gram or LLM. Verdict: standard.
 
 ### M12 Evaluation: test-time unit boundaries
 
@@ -69,7 +69,7 @@ Participant 1 averages 66.62% character accuracy (CER 33.38%) (inference) over 1
 
 **State of the art:** Yuan et al. 2026 [[11]](#ref-11) [later]: best CER 14.71% with fixed 2-s windows per cued character, no audio; Qian et al. 2025 [[8]](#ref-8) [later] and Zhang et al. [[9]](#ref-9) [concurrent] take onsets from audio.
 
-If test segments are audio-anchored, as the 100-ms pre-acoustic window suggests (Fig. 4E), the paper matches Qian (inference). One window per character, which rules out insertions and deletions, comes from the paced task, as in [[10]](#ref-10). Verdict: not reported.
+If test segments are audio-anchored, as the 100-ms pre-acoustic window suggests (Fig. 4E), the paper matches Qian<!--calc-->. One window per character, which rules out insertions and deletions, comes from the paced task, as in [[10]](#ref-10). Verdict: not reported.
 
 ## The 13 components
 
@@ -91,7 +91,7 @@ If test segments are audio-anchored, as the 100-ms pre-acoustic window suggests 
 
 ## Where the claims outrun the evidence
 
-- "Full character set" (Abstract): 100 sentences, list not given; in Fig. 1H the language model picks the character, so it tests homophone choice (inference).
+- "Full character set" (Abstract): 100 sentences, list not given; in Fig. 1H the language model picks the character, so it tests homophone choice<!--calc-->.
 - The LM corpus is a random 20% of CLUECorpus2020 (Methods §Language model) or "encyclopedia-style question–answer dialogues" (Results §decoder design).
 - "Viable for practical applications" (Fig. 1F): one test day, offline (Discussion).
 - The bioRxiv abstract claims to be "the first"; the journal drops this and adds EEGNet and sentence baselines, 5-fold CV and a contamination check (Methods §Experimental setup).
@@ -162,12 +162,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG (M06) is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
+- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
 - [An instantaneous voice-synthesis neuroprosthesis](../an-instantaneous-voice-synthesis-neuroprosthesis/) (2025). Closed-loop sentence voice from intracortical arrays holds for one participant; the design is standard, forced-choice and proxy-target metrics overstate intelligibility.
-- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action (M04) was ahead for MEG/EEG in 2025; keystroke-locked decoding (M06) and an n-gram LM (M07) are standard, and decoding needs known keystroke times.
+- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action was ahead for MEG/EEG in 2025; keystroke-locked decoding and an n-gram LM are standard, and decoding needs known keystroke times.
 - [Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined](../distinct-theta-synchrony-across-speech-modes-perceived-spoken-whispered-and-imagined/) (2025). Exploratory comparison of EEG theta-band functional connectivity across perceived, spoken, whispered and imagined speech in ten healthy subjects; no recognition performance is measured.
-- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator (M06, standard) but tests only the ten trained classes (M12, behind); one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
-- [Inner speech in motor cortex and implications for speech neuroprostheses](../inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/) (2025). Online inner-speech sentence decoding (M04) and silence-labelled inner-speech training (M03, offline) are ahead; the keyword gate (M09) is standard; uneven evaluation and no speed or effort data.
+- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator, a standard decoder, but tests only the ten trained classes; one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
+- [Inner speech in motor cortex and implications for speech neuroprostheses](../inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/) (2025). Online inner-speech sentence decoding and silence-labelled inner-speech training (training, offline) are ahead; the keyword gate is standard; uneven evaluation and no speed or effort data.
 
 ---
 

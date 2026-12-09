@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) replaces MGC-LSP and a continuous vocoder with an 80-bin mel-spectrogram and a pretrained WaveGlow (M06), leaving excitation implicit in the mel bins (M08). Both are standard: no earlier ultrasound-to-speech study used a neural vocoder (0 of 15, Appendix), but a mel target from ultrasound [[2]](#ref-2) and a predicted logMel rendered by an LJ-Speech WaveNet [[3]](#ref-3) came first, uncited. The gain is small and not attributed: 0.10 dB mean MCD (inference) with no test, and a naturalness gain that bundles four changes with no copy-synthesis condition. Evaluation (M12) is behind the best comparable work, listener transcription of articulation-driven speech [[4]](#ref-4). The authors report, from informal listening only, that F0 changes are lost for male speakers (Sec. 4).
+The paper [[1]](#ref-1) replaces MGC-LSP and a continuous vocoder with an 80-bin mel-spectrogram and a pretrained WaveGlow (M06), leaving excitation implicit in the mel bins (M08). Both are standard: no earlier ultrasound-to-speech study used a neural vocoder (0 of 15, Appendix), but a mel target from ultrasound [[2]](#ref-2) and a predicted logMel rendered by an LJ-Speech WaveNet [[3]](#ref-3) came first, uncited. The gain is small and not attributed: 0.10 dB mean MCD<!--calc--> with no test, and a naturalness gain that bundles four changes with no copy-synthesis condition. Evaluation (M12) is behind the best comparable work, listener transcription of articulation-driven speech [[4]](#ref-4). The authors report, from informal listening only, that F0 changes are lost for male speakers (Sec. 4).
 
 ## Against the field, component by component
 
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) replaces MGC-LSP and a continuous vocoder with an 80-bin
 
 **State of the art:** in 2026, Tongue2Speech [later] predicts mel-spectrograms for HiFi-GAN and reaches 15.93% Whisper-Medium WER on open-vocabulary English from one male TaL1 speaker, Day 1 excluded [[5]](#ref-5). The target reports no intelligibility score to compare.
 
-The authors frame the design as replacing TTS's text-to-spectrogram stage (Sec. 1.1); Angrick et al. had done so from ECoG, with a WaveNet trained on a separate corpus of about 24 h [[3]](#ref-3), the corpus behind WaveGlow-EN. New here are the transfer to ultrasound and a language-matched vocoder, which buys nothing measurable: WaveGlow-EN has the lower mean MCD (5.37 against 5.38 dB, Table 1) and the listener difference is not significant (Sec. 3.3). The MCD gain of WaveGlow-EN over the baseline runs from 0.01 dB for speaker #049 to 0.27 dB for speaker #048 (inference). Verdict: standard.
+The authors frame the design as replacing TTS's text-to-spectrogram stage (Sec. 1.1); Angrick et al. had done so from ECoG, with a WaveNet trained on a separate corpus of about 24 h [[3]](#ref-3), the corpus behind WaveGlow-EN. New here are the transfer to ultrasound and a language-matched vocoder, which buys nothing measurable: WaveGlow-EN has the lower mean MCD (5.37 against 5.38 dB, Table 1) and the listener difference is not significant (Sec. 3.3). The MCD gain of WaveGlow-EN over the baseline runs from 0.01 dB for speaker #049 to 0.27 dB for speaker #048<!--calc-->. Verdict: standard.
 
 ### M08 Output: excitation
 
@@ -61,7 +61,7 @@ SottoVoce [[2]](#ref-2) and Angrick et al. [[3]](#ref-3) had already left excita
 
 **State of the art:** the best comparable prior is EMA-to-speech with 30.1% listener transcription WER on 65 mngu0 sentences, five listeners per sample, in 2018 [[4]](#ref-4). For ultrasound, Hueber and Bailly scored 60.4% word accuracy for one male French speaker, 15 noise-excited sentences per method, 10 listeners [[6]](#ref-6); [later] work reports only an ASR proxy (15.93% Whisper-Medium WER [[5]](#ref-5)).
 
-The yardstick is the setting used across signals, as in the review of the group's 2019 study: 17 prior studies meet a condition the target does not, and the best was read. The best system scores 30 against 93 for natural speech (Fig. 3), under a third (inference); nothing shows whether its words are understood. Verdict: behind.
+The yardstick is the setting used across signals, as in the review of the group's 2019 study: 17 prior studies meet a condition the target does not, and the best was read. The best system scores 30 against 93 for natural speech (Fig. 3), under a third<!--calc-->; nothing shows whether its words are understood. Verdict: behind.
 
 ## The 13 components
 
@@ -84,7 +84,7 @@ The yardstick is the setting used across signals, as in the review of the group'
 ## Where the claims outrun the evidence
 
 - "Significantly more natural" (Abstract) holds for three of four speakers; speaker #102 is rated 26, 25 and 26 (Fig. 3), as Sec. 4 concedes.
-- The vocoder is not isolated: interpolation and Savitzky-Golay smoothing are described only for the proposed path (Sec. 2.4), the baseline splits excitation and spectrum over two CNNs (Sec. 2.5), and no condition resynthesizes natural features. In the group's 2019 test the continuous vocoder alone scored 55.03 against 86.49 for natural speech [[7]](#ref-7); without a WaveGlow copy-synthesis condition the 8-point gain cannot be split between vocoder and mapping (inference).
+- The vocoder is not isolated: interpolation and Savitzky-Golay smoothing are described only for the proposed path (Sec. 2.4), the baseline splits excitation and spectrum over two CNNs (Sec. 2.5), and no condition resynthesizes natural features. In the group's 2019 test the continuous vocoder alone scored 55.03 against 86.49 for natural speech [[7]](#ref-7); without a WaveGlow copy-synthesis condition the 8-point gain cannot be split between vocoder and mapping<!--calc-->.
 - "Clearly better" by MCD (Sec. 3.2) rests on 0.10 dB, no test, and an undefined MCD.
 - "22 native Hungarian speakers (24 females, 2 males)" sums to 26 (Sec. 3.3); rank-sum tests come without p values or multiple-comparison correction, and no spread across training runs is reported.
 
@@ -144,7 +144,7 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Other sensors
 
-- [Structured neuronal encoding and decoding of human speech features](../structured-neuronal-encoding-and-decoding-of-human-speech-features/) (2012). Single units from STG and rAC/MOF (M05) and a sparse linear decoder (M06) are standard; the 93% vowel accuracy pools 606 units over 11 patients, behind per-patient decoding (M12).
+- [Structured neuronal encoding and decoding of human speech features](../structured-neuronal-encoding-and-decoding-of-human-speech-features/) (2012). Single units from STG and rAC/MOF and a sparse linear decoder are standard; the 93% vowel accuracy pools 606 units over 11 patients, behind per-patient decoding.
 
 ---
 

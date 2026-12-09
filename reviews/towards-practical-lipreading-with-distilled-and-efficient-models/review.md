@@ -4,29 +4,29 @@ Pingchuan Ma, Brais Martinez, Stavros Petridis, Maja Pantic. ICASSP 2021. [doi:1
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training targets (M02), network (M06) and cost budget (M13). Self-distillation is ahead: none of the 156 prior lip-reading decoders uses it (Appendix), and all students beat the original teacher on LRW and LRW-1000 (Tables 1-2), in lone runs and, on LRW-1000, by about the gap between two teacher runs. The efficient network is standard: depthwise-separable lip readers predate it [[2]](#ref-2), [[3]](#ref-3), and its separable head is tested differently on each dataset. The cost budget is standard: FLOPs and parameters, no device timing. That intermediate teachers beat the best model (§1, §4) has no reported number. Today it trails work without word boundaries or outside data by 2.5 points on LRW [[4]](#ref-4) (inference).
+The paper [[1]](#ref-1) changes training targets (M02), network (M06) and cost budget (M13). Self-distillation is ahead: none of the 156 prior lip-reading decoders uses it (Appendix), and all students beat the original teacher on LRW and LRW-1000 (Tables 1-2), in lone runs and, on LRW-1000, by about the gap between two teacher runs. The efficient network is standard: depthwise-separable lip readers predate it [[2]](#ref-2), [[3]](#ref-3), and its separable head is tested differently on each dataset. The cost budget is standard: FLOPs and parameters, no device timing. That intermediate teachers beat the best model (§1, §4) has no reported number. Today it trails work without word boundaries or outside data by 2.5 points on LRW [[4]](#ref-4)<!--calc-->.
 
 ## Against the field, component by component
 
 ### M02 Training targets: self-distillation in generations
 
-**Usual approach:** no distillation in 154 of 156 prior lip readers; the two that distil use a speech-recognizer teacher [[5]](#ref-5), [[6]](#ref-6) (pattern match, Appendix), as does an audio-visual student outside the ledger [[7]](#ref-7).
+**Usual approach:** no distillation in 154 of 156 prior lip readers; the two that distil use a speech-recognizer teacher [[5]](#ref-5), [[6]](#ref-6) (Appendix), as does an audio-visual student outside the ledger [[7]](#ref-7).
 
 **State of the art:** in 2020, the paper's 87.9% on LRW (Table 1) and 45.3% on LRW-1000 (Table 2); [concurrent] DC-TCN reached 88.4% on LRW without distillation [[8]](#ref-8). Today, [later] (2022) self-distillation with word boundaries reaches 92.8% single and 93.4% ensemble from a 92.1% teacher [[4]](#ref-4).
 
-It comes from image classification [[9]](#ref-9) and two works the authors credit (§1, §2). In lip reading it has no prior or [concurrent] use, 0 of 156 and 0 of 22, and no hit in 3,897 wiki studies of any signal before 2020-01 (Appendix); the nearest [concurrent] design distils between video branches [[10]](#ref-10). The direction repeats on two datasets: +2.6 points on LRW (85.3 to 87.9, 18% fewer errors) and +2.1 on LRW-1000 against the retrained teacher (43.2 to 45.3), about the 1.8-point gap between that teacher and the cited run of the same network (inference). That [later] gain of 0.6 to 0.7 points [[4]](#ref-4), attributed "probably" to a much better teacher, suggests smaller gains on stronger baselines. Verdict: ahead.
+It comes from image classification [[9]](#ref-9) and two works the authors credit (§1, §2). In lip reading it has no prior or [concurrent] use, 0 of 156 and 0 of 22, and no hit in 3,897 studies of any signal before 2020-01 (Appendix); the nearest [concurrent] design distils between video branches [[10]](#ref-10). The direction repeats on two datasets: +2.6 points on LRW (85.3 to 87.9, 18% fewer errors) and +2.1 on LRW-1000 against the retrained teacher (43.2 to 45.3), about the 1.8-point gap between that teacher and the cited run of the same network<!--calc-->. That [later] gain of 0.6 to 0.7 points [[4]](#ref-4), attributed "probably" to a much better teacher, suggests smaller gains on stronger baselines. Verdict: ahead.
 
 ### M06 Network: lightweight front end and depthwise-separable TCN
 
-**Usual approach:** a full-size 3D-conv + ResNet front end; a depthwise-separable or mobile backbone in 2 of 156 prior decoders [[2]](#ref-2), [[3]](#ref-3), cited by the authors (§1), a separable temporal back end in 0 (pattern match, Appendix).
+**Usual approach:** a full-size 3D-conv + ResNet front end; a depthwise-separable or mobile backbone in 2 of 156 prior decoders [[2]](#ref-2), [[3]](#ref-3), cited by the authors (§1), a separable temporal back end in 0 (Appendix).
 
 **State of the art:** in 2019, MobiVSR-1 gave 70.1% on LRW at 10.75 GFLOPs [[2]](#ref-2) (72.2% in the target's Table 3), against 85.3% at 1.26 here. Today, [later] (2025) MobileNetV4 with a Star-V TCN reaches 88.1% at 14.0 M parameters against 85.3% at 9.3 M [[11]](#ref-11); its FLOPs use another count (ResNet-18 baseline 31.2 G against 10.31 G here).
 
-Channel shuffling was in MobiVSR, spatio-temporal depthwise convolution in MobiLipNet's front end, separable 1D convolution in acoustic recognition [[12]](#ref-12), and a separable temporal head in a [concurrent] lip reader [[13]](#ref-13). On LRW the three-branch separable head cuts FLOPs by 43% at equal accuracy without distillation and 0.2 points lower with it (Table 3); on LRW-1000 only a single-branch head was tested, saving 3% for 1.6 points (1.0 with distillation, Table 4) (inference). The lead over MobiVSR comes mostly from the MS-TCN lineage [[14]](#ref-14), cheaper than MobiVSR-1 as the authors note (§4) (inference). Verdict: standard.
+Channel shuffling was in MobiVSR, spatio-temporal depthwise convolution in MobiLipNet's front end, separable 1D convolution in acoustic recognition [[12]](#ref-12), and a separable temporal head in a [concurrent] lip reader [[13]](#ref-13). On LRW the three-branch separable head cuts FLOPs by 43% at equal accuracy without distillation and 0.2 points lower with it (Table 3); on LRW-1000 only a single-branch head was tested, saving 3% for 1.6 points (1.0 with distillation, Table 4)<!--calc-->. The lead over MobiVSR comes mostly from the MS-TCN lineage [[14]](#ref-14), cheaper than MobiVSR-1 as the authors note (§4)<!--calc-->. Verdict: standard.
 
 ### M13 Cost: FLOPs and parameters without device timing
 
-**Usual approach:** FLOPs in 3 of 156 prior decoders, parameters in 25 (mentions), a lip reader timed on a device in 0 (pattern match, Appendix).
+**Usual approach:** FLOPs in 3 of 156 prior decoders, parameters in 25 (mentions), a lip reader timed on a device in 0 (Appendix).
 
 **State of the art:** in 2019, FLOPs and size [[2]](#ref-2). Today, a [later] (2025) visual speech model runs at over 40 FPS and under 500 MB on a Jetson Xavier NX [[15]](#ref-15).
 
@@ -34,7 +34,7 @@ No hardware timing is added (§1-§5). Verdict: standard.
 
 ### M12 Evaluation: lone runs on LRW
 
-**Usual approach:** 0 of 29 prior LRW decoders report a run spread (pattern match, Appendix).
+**Usual approach:** 0 of 29 prior LRW decoders report a run spread (Appendix).
 
 **State of the art:** [later] (2024) SyncVSR averages three seeds, 93.2 ± 0.1% [[16]](#ref-16), with outside-pretrained audio targets. Without word boundaries or outside data, [later] work gives 90.4% single and 91.6% ensemble [[4]](#ref-4); with LRW audio in training only, 91.7% on LRW and 54.3% on LRW-1000 [[17]](#ref-17).
 
@@ -45,26 +45,26 @@ Verdict: standard.
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | LRW, LRW-1000 video | LRW lineage | – | standard |
-| M02 Training-only supervision | Self-distillation; KD for small students | No distillation, prior n=156 (pattern match 154) | [[4]](#ref-4) (2022): 92.8% LRW (WB) | ahead |
+| M02 Training-only supervision | Self-distillation; KD for small students | No distillation, prior n=156 (154) | [[4]](#ref-4) (2022): 92.8% LRW (WB) | ahead |
 | M03 Training and adaptation | MS-TCN recipe, AdamW, mixup | Unchanged [[14]](#ref-14) | – | standard |
 | M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
 | M05 Sensors | Grayscale 88x88 mouth crop | LRW lineage | – | standard |
-| M06 Processing and decoding | ShuffleNet v2 + separable TCN | Full-size front end, prior n=156 (pattern match 154) | [[11]](#ref-11) (2025): 88.1% LRW, 14.0 M params | standard |
+| M06 Processing and decoding | ShuffleNet v2 + separable TCN | Full-size front end, prior n=156 (154) | [[11]](#ref-11) (2025): 88.1% LRW, 14.0 M params | standard |
 | M07 Lexicon and LM | None (closed softmax) | LRW lineage | – | standard |
 | M08 Output | One word class | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
 | M11 Reference construction | LRW, LRW-1000 labels | LRW lineage | – | standard |
-| M12 Evaluation | Top-1, no spread | Single LRW value, prior n=29 (pattern match 29) | [[16]](#ref-16) (2024): mean ± SD over 3 seeds | standard |
-| M13 Device and cost | FLOPs and parameters; no latency | No FLOPs, prior n=156; parameters in 25 (mentions) (pattern match 153) | [[15]](#ref-15) (2025): >40 FPS on Jetson Xavier NX | standard |
+| M12 Evaluation | Top-1, no spread | Single LRW value, prior n=29 (29) | [[16]](#ref-16) (2024): mean ± SD over 3 seeds | standard |
+| M13 Device and cost | FLOPs and parameters; no latency | No FLOPs, prior n=156; parameters in 25 (mentions) (153) | [[15]](#ref-15) (2025): >40 FPS on Jetson Xavier NX | standard |
 
 ## Where the claims outrun the evidence
 
-- The LRW-1000 gains of 3.9 and 5.2 points (§4) are against the cited 41.4% [[14]](#ref-14), but the retrained teacher scores 43.2% (Table 2): 1.8 of the 3.9 points come from retraining the teacher (§3), not distillation (inference).
+- The LRW-1000 gains of 3.9 and 5.2 points (§4) are against the cited 41.4% [[14]](#ref-14), but the retrained teacher scores 43.2% (Table 2): 1.8 of the 3.9 points come from retraining the teacher (§3), not distillation<!--calc-->.
 - The split that stops generations and picks ensembles is not stated, though reported accuracy falls after the best student (§2, Tables 1-2).
 - No epoch-matched teacher separates distillation from longer training (§3).
 - The sequential-teacher claim (§1, §4) has no row against a best-model teacher; Table 3-4 teachers are not listed.
-- The text claims a 50% FLOPs cut for the separable head and a 1.9-point drop at half width (§4); Table 3 gives 43% and 2.9 (inference).
+- The text claims a 50% FLOPs cut for the separable head and a 1.9-point drop at half width (§4); Table 3 gives 43% and 2.9<!--calc-->.
 
 ## What the field needs next
 

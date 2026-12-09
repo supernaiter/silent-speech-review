@@ -35,31 +35,31 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) adds one new component, M02: joint losses that predict pretrained audio and visual representations from video. This is a standard variant of cross-modal distillation already used by LiRA, ASR-is-all-you-need and Hearing Lips [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4); the ten-run ablation shows it helps, by 2.0 points on LRS3 at 595 h and 1.5 points at 1,459 h (Tables 5, S26; inference). The headline LRS3 gain rests more on the recipe (M03): tuning and an improved language model give 5.8 points (Table S9) and time masking 2.7 (Table 5), against 2.0 for both new losses together (inference). On LRS3 (M12) the 31.5% WER follows the field's usual supervised design and is 14.6 points behind a [later] system trained on public data only [[5]](#ref-5) (inference). The six-language state-of-the-art claim has published baselines only for English and Mandarin; the other four languages are compared only with a baseline the authors trained.
+The paper [[1]](#ref-1) adds one new component, M02: joint losses that predict pretrained audio and visual representations from video. This is a standard variant of cross-modal distillation already used by LiRA, ASR-is-all-you-need and Hearing Lips [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4); the ten-run ablation shows it helps, by 2.0 points on LRS3 at 595 h and 1.5 points at 1,459 h (Tables 5, S26)<!--calc-->. The headline LRS3 gain rests more on the recipe (M03): tuning and an improved language model give 5.8 points (Table S9) and time masking 2.7 (Table 5), against 2.0 for both new losses together<!--calc-->. On LRS3 (M12) the 31.5% WER follows the field's usual supervised design and is 14.6 points behind a [later] system trained on public data only [[5]](#ref-5)<!--calc-->. The six-language state-of-the-art claim has published baselines only for English and Mandarin; the other four languages are compared only with a baseline the authors trained.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: predicting pretrained representations
 
-**Usual approach:** Of 104 studies on this topic (pattern match, unique studies; Appendix), 20 use cross-modal distillation and 5 regress audio features (pattern match); the read priors apply it as pretraining or as distillation from a recognizer [[3]](#ref-3), [[4]](#ref-4). The paper moves the loss into supervised training, at Conformer layer 6 (Supp. Sec. S7).
+**Usual approach:** Of 104 studies on this topic (unique studies; Appendix), 20 use cross-modal distillation and 5 regress audio features; the read priors apply it as pretraining or as distillation from a recognizer [[3]](#ref-3), [[4]](#ref-4). The paper moves the loss into supervised training, at Conformer layer 6 (Supp. Sec. S7).
 
 **State of the art:** The lowest LRS3 figure from public data only is 16.9% (2023), from pseudo-labels plus synthetic video [[5]](#ref-5); the closest teacher-student design reaches 17.6% (2026) adding about 2,500 h of pseudo-labelled video instead of a frozen teacher [[6]](#ref-6). The paper's best is 31.5% (Table 2).
 
-LiRA already predicted PASE+ audio features from video and reached 38.8% on LRS2 [[2]](#ref-2). Over ten runs, removing both auxiliary losses raises LRS2 mean WER from 29.5±0.4 to 33.2±0.5 at 380 h (Table 5). On the LRS3 test set it raises 35.8 to 37.8 at 595 h (Table 5) and 32.1±0.3 to 33.6±0.6 at 1,459 h (Table S26), 5.6% and 4.7% relative (inference); the authors concede the shrinking effect (Supp. Sec. S9.8). Verdict: standard, a known idea in a new position worth 1.5 to 2.0 LRS3 points.
+LiRA already predicted PASE+ audio features from video and reached 38.8% on LRS2 [[2]](#ref-2). Over ten runs, removing both auxiliary losses raises LRS2 mean WER from 29.5±0.4 to 33.2±0.5 at 380 h (Table 5). On the LRS3 test set it raises 35.8 to 37.8 at 595 h (Table 5) and 32.1±0.3 to 33.6±0.6 at 1,459 h (Table S26), 5.6% and 4.7% relative<!--calc-->; the authors concede the shrinking effect (Supp. Sec. S9.8). Verdict: standard, a known idea in a new position worth 1.5 to 2.0 LRS3 points.
 
 ### M03 Training recipe and self-supervised pretraining
 
-**Usual approach:** Self-supervised pretraining is the largest recorded supervision kind, 31 of 75 studies, ahead of paired audio at 17 (slot-filled; Appendix). The paper instead initializes from supervised LRW and LRW+LRS models (Sec. 1.4), with hyperparameters tuned on LRS2 validation data (Sec. 3.4).
+**Usual approach:** Self-supervised pretraining is the largest recorded supervision kind, 31 of 75 studies, ahead of paired audio at 17 (Appendix). The paper instead initializes from supervised LRW and LRW+LRS models (Sec. 1.4), with hyperparameters tuned on LRS2 validation data (Sec. 3.4).
 
 **State of the art:** A [later] Large model reaches 23.7% on LRS3 with 30 h of labels plus unlabelled video (2026) [[6]](#ref-6), below the paper's 31.5% with 1,459 h.
 
-Tuning and an improved language model move LRS3 mean WER from 44.9 to 39.1 (Table S9). Time masking alone is worth 2.7 points on LRS3 and 3.1 on LRS2, both auxiliary losses 2.0 and 3.7 (Table 5; inference). Verdict: standard; the ten-run reporting is better than usual.
+Tuning and an improved language model move LRS3 mean WER from 44.9 to 39.1 (Table S9). Time masking alone is worth 2.7 points on LRS3 and 3.1 on LRS2, both auxiliary losses 2.0 and 3.7 (Table 5)<!--calc-->. Verdict: standard; the ten-run reporting is better than usual.
 
 ### M12 Evaluation: LRS3 visual-only WER
 
-**Usual approach:** Among LRS3 studies the largest recorded supervision kind is transcribed video, 18 of 141, barely ahead of paired audio at 17 (slot-filled; Appendix); the paper follows it and adds 641 h of machine-transcribed video (Sec. 3.1).
+**Usual approach:** Among LRS3 studies the largest recorded supervision kind is transcribed video, 18 of 141, barely ahead of paired audio at 17 (Appendix); the paper follows it and adds 641 h of machine-transcribed video (Sec. 3.1).
 
-**State of the art:** 16.9% (2023) with public data only [[5]](#ref-5); 17.0% (2022) with 90,000 h of non-public video [[7]](#ref-7) [concurrent]. The paper is 14.6 and 14.5 points behind (inference).
+**State of the art:** 16.9% (2023) with public data only [[5]](#ref-5); 17.0% (2022) with 90,000 h of non-public video [[7]](#ref-7) [concurrent]. The paper is 14.6 and 14.5 points behind<!--calc-->.
 
 At matched 595 h its best run (35.1%) beats the unchanged Conformer system [[8]](#ref-8) (43.3%) by 8.2 points (Table 2; Sec. 1.5). Its 1,459 h model (31.5%) beats a 31,000-hour RNN-T at 33.6% [[9]](#ref-9) by 2.1 points. The abstract's "up to 21 times more data" leaves out the 90,000-hour system that beats the paper (disclosed in Sec. 1.5). Verdict: standard, the field's usual supervised design scaled to public data.
 
@@ -67,19 +67,19 @@ At matched 595 h its best run (35.1%) beats the unchanged Conformer system [[8]]
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Voiced video; time masking | Overt speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Joint pretrained-representation prediction | Cross-modal distillation (pattern match 20) | [[5]](#ref-5) 16.9%; [[6]](#ref-6) 17.6% | standard |
-| M03 Training and adaptation | Supervised init; tuned recipe | Self-supervised (slot-filled 31) | [[6]](#ref-6) 23.7% (30 h) | standard |
-| M04 Use-time action | Overt speech video | Overt speech video (slot-filled 6,538) | – | standard |
-| M05 Sensors | 96x96 mouth ROI, 25 fps | Mouth crop (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Conformer, CTC/attention | Hybrid CTC/attention (slot-filled 8,925) | – | standard |
-| M07 Lexicon and LM | Character LM, beam search | LM with beam search (slot-filled 120) | – | standard |
-| M08 Output | Characters; token set unstated | Text output (slot-filled 3,760) | – | not reported |
-| M09 Confirmation | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Benchmark splits; speaker overlap unstated | Benchmark partitions (slot-filled 239) | – | not reported |
-| M12 Evaluation | Ten-run mean and best | Transcribed video (slot-filled 18) | [[5]](#ref-5) 16.9%; [[7]](#ref-7) 17.0% (90,000 h) | standard |
-| M13 Device and cost | Offline; ethics note | Offline benchmark (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Voiced video; time masking | Overt speech (4,015) | – | standard |
+| M02 Training-only supervision | Joint pretrained-representation prediction | Cross-modal distillation (20) | [[5]](#ref-5) 16.9%; [[6]](#ref-6) 17.6% | standard |
+| M03 Training and adaptation | Supervised init; tuned recipe | Self-supervised (31) | [[6]](#ref-6) 23.7% (30 h) | standard |
+| M04 Use-time action | Overt speech video | Overt speech video (6,538) | – | standard |
+| M05 Sensors | 96x96 mouth ROI, 25 fps | Mouth crop (8,898) | – | standard |
+| M06 Processing and decoding | Conformer, CTC/attention | Hybrid CTC/attention (8,925) | – | standard |
+| M07 Lexicon and LM | Character LM, beam search | LM with beam search (120) | – | standard |
+| M08 Output | Characters; token set unstated | Text output (3,760) | – | not reported |
+| M09 Confirmation | None | Mostly absent (82) | – | not applicable |
+| M10 Correction | None | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | Benchmark splits; speaker overlap unstated | Benchmark partitions (239) | – | not reported |
+| M12 Evaluation | Ten-run mean and best | Transcribed video (18) | [[5]](#ref-5) 16.9%; [[7]](#ref-7) 17.0% (90,000 h) | standard |
+| M13 Device and cost | Offline; ethics note | Offline benchmark (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -139,11 +139,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors (M05) and a prototype head (M06) are standard; a shuffled split with one described participant and no spread reported is behind (M12).
-- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory (M02) and multi-head, multi-depth addressing (M06) are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
-- [FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis](../fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis/) (2022). Parallel decoder, learned-feature GAN generator and transformer front end (M06) are standard; 9.14x mel speedup is real, but evaluation (M12) drops the STOI/ESTOI its Lip2Wav baseline reported.
-- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training (M03) was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
-- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends (M03) were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
+- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors and a prototype head are standard; a shuffled split with one described participant and no spread reported is behind.
+- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory and multi-head, multi-depth addressing are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
+- [FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis](../fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis/) (2022). Parallel decoder, learned-feature GAN generator and transformer front end are standard; 9.14x mel speedup is real, but evaluation drops the STOI/ESTOI its Lip2Wav baseline reported.
+- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
+- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
 - [Lip-to-Speech Synthesis for Arbitrary Speakers in the Wild](../lip-to-speech-synthesis-for-arbitrary-speakers-in-the-wild/) (2022). VAE-GAN lip-to-speech with a reference-audio voice: a standard design whose gains are in distribution and sync metrics; no WER is reported, behind its own lineage on evaluation.
 
 ---

@@ -41,15 +41,15 @@ The paper [[1]](#ref-1) changes the recognition unit (M08, 13 Neti visemes again
 
 ### M08 Output: recognition unit
 
-**Usual approach:** before 2017-03, 38 of 162 prior lip-reading decoders name viseme units and 31 phoneme units; 9 compare the two, 7 on continuous speech (pattern match, Appendix). The paper adds a DNN-HMM and speaker-dependent (SD) and speaker-independent (SI) TCD-TIMIT splits, with one viseme map after four same-group unit studies [[6]](#ref-6), [[7]](#ref-7) (Appendix).
+**Usual approach:** before 2017-03, 38 of 162 prior lip-reading decoders name viseme units and 31 phoneme units; 9 compare the two, 7 on continuous speech (Appendix). The paper adds a DNN-HMM and speaker-dependent (SD) and speaker-independent (SI) TCD-TIMIT splits, with one viseme map after four same-group unit studies [[6]](#ref-6), [[7]](#ref-7) (Appendix).
 **State of the art:** later TCD-TIMIT systems model phoneme states, e.g. 53.83% SI word accuracy as a three-fold mean (2018, sMBR) [[5]](#ref-5). Intermediate units beat visemes and phonemes in word correctness on RMAV (2019) [[8]](#ref-8); LRS3 VSR reaches 17.6% WER with 1,000 SentencePiece tokens (2026) [[9]](#ref-9).
 
 Howell et al. found visual word accuracy "about 23% worse" with visemes and unit accuracy "near 10% better" (one RM speaker, Sec. 4.1). The target cites them only for the WFST (Sec. 2.4). Its phoneme Eigenlips rows (28.79/24.57, 48.74/42.97, Table 4) repeat Table 3 of the [concurrent] companion [[10]](#ref-10), which reports 10-fold means, training-text bigrams and all 56 speakers seen in SD (Secs. 5-6), and fixed phonemes as the unit (Sec. 6). Verdict: standard.
 
 ### M06 Processing: visual model
 
-**Usual approach:** an HMM on hand-crafted appearance features, named in 150 and 135 of 162 prior decoders; hybrid DNN-HMM in 16 (pattern match, Appendix). The paper keeps DCT and Eigenlips and replaces GMM states with a 6 x 2048 DNN on fMLLR features (Sec. 2.3.5).
-**State of the art:** on the same SI split a CNN-TDNN reaches 44.86% WER with a training-text bigram (2020) [[11]](#ref-11); if word accuracy is 100 minus WER, the paper's best SI result is 57.03% WER, 12.17 points behind (inference).
+**Usual approach:** an HMM on hand-crafted appearance features, named in 150 and 135 of 162 prior decoders; hybrid DNN-HMM in 16 (Appendix). The paper keeps DCT and Eigenlips and replaces GMM states with a 6 x 2048 DNN on fMLLR features (Sec. 2.3.5).
+**State of the art:** on the same SI split a CNN-TDNN reaches 44.86% WER with a training-text bigram (2020) [[11]](#ref-11); if word accuracy is 100 minus WER, the paper's best SI result is 57.03% WER, 12.17 points behind<!--calc-->.
 
 The same group ran Kaldi CD-DNN-HMM lip-reading in 2015 [[3]](#ref-3) (Sec. 3.1.2), and the target cites earlier fMLLR lip reading [[4]](#ref-4) (Sec. 2.2). Verdict: standard.
 
@@ -62,7 +62,7 @@ Howell et al. trained bigrams on RM text held out from testing but also tuned th
 
 ### M12 Evaluation: speaker partitions and spread
 
-**Usual approach:** SI tests are named in 69 and SD in 54 of 162 prior decoders (SD an upper bound); 56 name a standard deviation, standard error or significance test (pattern match, Appendix). The paper's standard-error bars (Fig. 5) have their basis stated only in the companion.
+**Usual approach:** SI tests are named in 69 and SD in 54 of 162 prior decoders (SD an upper bound); 56 name a standard deviation, standard error or significance test (Appendix). The paper's standard-error bars (Fig. 5) have their basis stated only in the companion.
 **State of the art:** later work keeps this SI split (2020) [[11]](#ref-11); the first author reports three-fold means with standard errors (2018) [[5]](#ref-5) (Sec. 5). Verdict: standard.
 
 ## The 13 components
@@ -74,21 +74,21 @@ Howell et al. trained bigrams on RM text held out from testing but also tuned th
 | M03 Training and adaptation | Kaldi SAT, fMLLR, RBM pretraining | Kaldi recipe | – | standard |
 | M04 Use-time action | Offline, video only | Offline | – | standard |
 | M05 Sensors | Frontal mouth ROI; DCT 44 or Eigenlips 30 | Camera mouth ROI | – | standard |
-| M06 Processing and decoding | CD-DNN-HMM, 6 x 2048, WFST | HMM (150 of 162 prior); hybrid DNN-HMM 16 (pattern match 150) | 44.86% WER, TCD-TIMIT SI [[11]](#ref-11) | standard |
-| M07 Lexicon and LM | TCD-TIMIT lexicon, word bigram, scale 5-15 | Lexicon (22 of 162 prior) with n-gram LM (pattern match 22) | 68.45% SI word accuracy with 4-grams [[5]](#ref-5) | standard |
-| M08 Output | 13 Neti visemes vs 38 phonemes | Viseme units (38 of 162 prior); 9 compare units (pattern match 38) | 53.83% SI word accuracy, phoneme states [[5]](#ref-5) | standard |
+| M06 Processing and decoding | CD-DNN-HMM, 6 x 2048, WFST | HMM (150 of 162 prior); hybrid DNN-HMM 16 (150) | 44.86% WER, TCD-TIMIT SI [[11]](#ref-11) | standard |
+| M07 Lexicon and LM | TCD-TIMIT lexicon, word bigram, scale 5-15 | Lexicon (22 of 162 prior) with n-gram LM (22) | 68.45% SI word accuracy with 4-grams [[5]](#ref-5) | standard |
+| M08 Output | 13 Neti visemes vs 38 phonemes | Viseme units (38 of 162 prior); 9 compare units (38) | 53.83% SI word accuracy, phoneme states [[5]](#ref-5) | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | TCD-TIMIT transcripts and dictionary | Corpus transcripts | – | standard |
-| M12 Evaluation | SD and SI fixed splits, SE bars | SI named (69 of 162 prior) (pattern match 69) | 3-fold means ± SE [[5]](#ref-5) | standard |
+| M12 Evaluation | SD and SI fixed splits, SE bars | SI named (69 of 162 prior) (69) | 3-fold means ± SE [[5]](#ref-5) | standard |
 | M13 Device and cost | No device or latency | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - Sec. 6 claims "a significant improvement in word accuracy from the reduction in homophonic words in a pronunciation dictionary"; the evidence is homophone counts (Sec. 3, Fig. 4), not a test, and Howell et al. tested and rejected it (Sec. 4.1).
-- With Eigenlips the DNN widens the phoneme SD-SI gap in points (4.22 to 5.77) but narrows it relatively (14.7% to 11.8%); visemes go from 4.56 (27.3%) to 13.91 points (42.1%) (inference). The authors concede viseme overfitting (Sec. 6).
+- With Eigenlips the DNN widens the phoneme SD-SI gap in points (4.22 to 5.77) but narrows it relatively (14.7% to 11.8%); visemes go from 4.56 (27.3%) to 13.91 points (42.1%)<!--calc-->. The authors concede viseme overfitting (Sec. 6).
 - The authors attribute lower phoneme unit accuracy to 38 against 13 classes (Sec. 5.3) but give no chance levels.
-- The baseline mixes 12 against 13 visemes and context-independent HMMs against CD-GMM+SAT (Sec. 4.1); the stated SI gain of 10.16% differs from 44.61 minus 34.77, 9.84 points (inference).
+- The baseline mixes 12 against 13 visemes and context-independent HMMs against CD-GMM+SAT (Sec. 4.1); the stated SI gain of 10.16% differs from 44.61 minus 34.77, 9.84 points<!--calc-->.
 
 ## What the field needs next
 
@@ -152,12 +152,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Combining Residual Networks with LSTMs for Lipreading](../combining-residual-networks-with-lstms-for-lipreading/) (2017). 3D-conv + ResNet + Bi-LSTM (M06), which became the field default, and per-step training (M03) are standard only for lack of run counts; 83.0% trails audio-supervised 93.2% today.
-- [Exploring ROI size in deep learning based lipreading](../exploring-roi-size-in-deep-learning-based-lipreading/) (2017). ROI coverage and resolution (M05) are standard: compared before, one corpus, no spread reported; the 27% gain mixes coverage with resolution; 5 of 7 within-row rank gaps are within test noise.
-- [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features (M06) are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
-- [Generating Intelligible Audio Speech From Visual Speech](../generating-intelligible-audio-speech-from-visual-speech/) (2017). Codebook classification (M06) and training-mean excitation (M08) are standard; the controlled gain over windowed regression is 7.2 points, untested, on two speaker-dependent GRID speakers.
-- [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower (M05) and mel-to-linear post-net (M06) are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test (M12); Lip2Wav's re-run: 27.83% vs 14.08% WER.
-- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal (M03) is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
+- [Combining Residual Networks with LSTMs for Lipreading](../combining-residual-networks-with-lstms-for-lipreading/) (2017). 3D-conv + ResNet + Bi-LSTM, which became the field default, and per-step training are standard only for lack of run counts; 83.0% trails audio-supervised 93.2% today.
+- [Exploring ROI size in deep learning based lipreading](../exploring-roi-size-in-deep-learning-based-lipreading/) (2017). ROI coverage and resolution are standard: compared before, one corpus, no spread reported; the 27% gain mixes coverage with resolution; 5 of 7 within-row rank gaps are within test noise.
+- [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
+- [Generating Intelligible Audio Speech From Visual Speech](../generating-intelligible-audio-speech-from-visual-speech/) (2017). Codebook classification and training-mean excitation are standard; the controlled gain over windowed regression is 7.2 points, untested, on two speaker-dependent GRID speakers.
+- [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower and mel-to-linear post-net are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test; Lip2Wav's re-run: 27.83% vs 14.08% WER.
+- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
 
 ---
 

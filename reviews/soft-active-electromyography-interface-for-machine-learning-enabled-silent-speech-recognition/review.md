@@ -10,23 +10,23 @@ The paper [[1]](#ref-1) changes one component, the sensor (M05): dry electrodes 
 
 ### M05 Sensors: hand-worn fingertip dry electrodes
 
-**Usual approach:** Of 21 dry or worn-object sEMG speech studies (pattern match, Appendix; the target's journal version included), 16 mention adhesive or tattoo-like patches (upper bound); 7 use ear-worn and 7 neck-worn mounts.
+**Usual approach:** Of 21 dry or worn-object sEMG speech studies (Appendix; the target's journal version included), 16 mention adhesive or tattoo-like patches (upper bound); 7 use ear-worn and 7 neck-worn mounts.
 
 **State of the art:** 98.7% on five phrases from a textile scarf that decodes radio-frequency phase, with sEMG only as a reference [[6]](#ref-6) [concurrent] (2026). Read sEMG worn objects: 96% on 10 words in headphones [[3]](#ref-3) (2025) and 92.7% on 11 voiced words with 10 dry neck electrodes [[2]](#ref-2) (2024), both on random sample splits.
 
-Under that split the target's 97.2% on 30 words leads (inference), but from per-participant rather than pooled models. The claim that third-party triggering is prevented (§ Results, Design for Intent-Driven SSR) has no trigger or unintended-activation test, and a user-operated switch on an attached sensor gives the same property (inference). Verdict: standard.
+Under that split the target's 97.2% on 30 words leads<!--calc-->, but from per-participant rather than pooled models. The claim that third-party triggering is prevented (§ Results, Design for Intent-Driven SSR) has no trigger or unintended-activation test, and a user-operated switch on an attached sensor gives the same property<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: test split
 
-**Usual approach:** Of 143 word-classification studies with a wearable face or neck sensor (pattern match, Appendix), 65 report a speaker-disjoint and 44 a session- or day-disjoint test; 58 report random or k-fold splits, as the target does (overlapping; none a majority).
+**Usual approach:** Of 143 word-classification studies with a wearable face or neck sensor (Appendix), 65 report a speaker-disjoint and 44 a session- or day-disjoint test; 58 report random or k-fold splits, as the target does (overlapping; none a majority).
 
 **State of the art:** 85.8% on 26 words, subject-independent 5-fold cross-validation, neck strain choker, not EMG [[7]](#ref-7) [concurrent] (2026).
 
-On 8 words, a dry EMG neckband fell from 87% (shuffled cross-validation) to 64% leave-one-session-out for vocalized words and from 68% to 54% for silent words [[4]](#ref-4), 23 and 14 points or 26% and 21% relative (inference); SilentWear fell from 77.5% to 59.3% silent on 8 commands on an unseen recording day [[5]](#ref-5). With no session grouping stated, train and test can share placements. The pooled 92.1% model mixes the same three participants (Supplementary Table 3). Verdict: behind the best comparable work [[4]](#ref-4) and the 44 session-disjoint studies (Appendix), not typical practice, as random splits are common.
+On 8 words, a dry EMG neckband fell from 87% (shuffled cross-validation) to 64% leave-one-session-out for vocalized words and from 68% to 54% for silent words [[4]](#ref-4), 23 and 14 points or 26% and 21% relative<!--calc-->; SilentWear fell from 77.5% to 59.3% silent on 8 commands on an unseen recording day [[5]](#ref-5). With no session grouping stated, train and test can share placements. The pooled 92.1% model mixes the same three participants (Supplementary Table 3). Verdict: behind the best comparable work [[4]](#ref-4) and the 44 session-disjoint studies (Appendix), not typical practice, as random splits are common.
 
 ### M13 Deployment: decoding off the body
 
-**Usual approach:** 24 of 30 speech-wearable studies on the topic decode off the body with no energy, latency or power figure (pattern match, Appendix) [[3]](#ref-3), as the target does on a PC.
+**Usual approach:** 24 of 30 speech-wearable studies on the topic decode off the body with no energy, latency or power figure (Appendix) [[3]](#ref-3), as the target does on a PC.
 
 **State of the art:** On-body inference at 2.47 ms and 63.9 µJ, 20.5 mW in total [[5]](#ref-5) [concurrent] (2026).
 
@@ -36,24 +36,24 @@ The drone demonstration reports no success rate, false-trigger rate or latency, 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued silent words | Recorded articulation (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Cue-derived word labels | Text or paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-participant training; pooled model | Training recorded in ledger (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Silent, fingertips on face | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Hand-worn fingertip dry electrodes | Adhesive or tattoo-like patches (pattern match 16) | 98.7% on 5 phrases, RF-phase scarf, sEMG only as reference [[6]](#ref-6) (2026) | standard |
-| M06 Processing and decoding | Per-channel MFCC into a DNN | Classifier over fixed windows (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | None (closed 30-class decision) | Lexicon or LM (slot-filled 119) | – | standard |
-| M08 Output | Word label; 4 drone commands | Class label (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None; direct command execution | Confirmation step (slot-filled 82) | – | standard |
-| M10 Correction | None | Correction step (slot-filled 82) | – | standard |
-| M11 Reference construction | Prompt-derived labels | Cue or transcript references (slot-filled 234) | – | standard |
-| M12 Evaluation | Random split per participant | Speaker-disjoint test (no majority) (pattern match 65) | 85.8% on 26 words, subject-independent, strain sensor [[7]](#ref-7) (2026) | behind |
-| M13 Device and cost | PC decoding, no latency or power | Off-body, no power figure (pattern match 24) | 20.5 mW with on-body inference [[5]](#ref-5) (2026) | standard |
+| M01 Training-time action | Cued silent words | Recorded articulation (3,882) | – | standard |
+| M02 Training-only supervision | Cue-derived word labels | Text or paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Per-participant training; pooled model | Training recorded in ledger (1,526) | – | standard |
+| M04 Use-time action | Silent, fingertips on face | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Hand-worn fingertip dry electrodes | Adhesive or tattoo-like patches (16) | 98.7% on 5 phrases, RF-phase scarf, sEMG only as reference [[6]](#ref-6) (2026) | standard |
+| M06 Processing and decoding | Per-channel MFCC into a DNN | Classifier over fixed windows (7,345) | – | standard |
+| M07 Lexicon and LM | None (closed 30-class decision) | Lexicon or LM (119) | – | standard |
+| M08 Output | Word label; 4 drone commands | Class label (3,268) | – | standard |
+| M09 Confirmation | None; direct command execution | Confirmation step (82) | – | standard |
+| M10 Correction | None | Correction step (82) | – | standard |
+| M11 Reference construction | Prompt-derived labels | Cue or transcript references (234) | – | standard |
+| M12 Evaluation | Random split per participant | Speaker-disjoint test (no majority) (65) | 85.8% on 26 words, subject-independent, strain sensor [[7]](#ref-7) (2026) | behind |
+| M13 Device and cost | PC decoding, no latency or power | Off-body, no power figure (24) | 20.5 mW with on-body inference [[5]](#ref-5) (2026) | standard |
 
 ## Where the claims outrun the evidence
 
 - The authors read test accuracy above the CV score as showing representative test sets and no overfitting (§ Discussion). With training accuracy of 1.000 (Supplementary Fig. 9) and one fixed split, a test mean above the CV mean of .916 (Supplementary Table 3) says the split is easier than the folds, not that the model generalizes.
-- Exactly 12 test samples per class is 360 of 1,800 (inference), yet the text states N = 300 test. For S02 and S03 (900 raw trials, 1,800 in Supplementary Table 3), 12 unaugmented test trials per word are 40% of the raw data (inference); a split after augmentation puts jittered copies of test trials in training.
+- Exactly 12 test samples per class is 360 of 1,800<!--calc-->, yet the text states N = 300 test. For S02 and S03 (900 raw trials, 1,800 in Supplementary Table 3), 12 unaugmented test trials per word are 40% of the raw data<!--calc-->; a split after augmentation puts jittered copies of test trials in training.
 - "Unaffected even in noisy environments" (§ Results) has no noise level or quiet-versus-noisy comparison.
 - Four channels win (Supplementary Table 1), but only the top three combinations were tuned (footnote); the Conformer comparison (91.1%) states no matched tuning.
 
@@ -65,7 +65,7 @@ The drone demonstration reports no success rate, false-trigger rate or latency, 
 
 ## Questions for the authors
 
-- Was the split made before augmentation for S02 and S03, and why is the test set N = 300 rather than 360 for 12 per class (inference)?
+- Was the split made before augmentation for S02 and S03, and why is the test set N = 300 rather than 360 for 12 per class<!--calc-->?
 - Were trials of one session split across train and test, and was the device re-donned between sessions?
 - Was the test set excluded from the tuner search, and what metric is the "5-fold CV" column?
 - How were normalization statistics fitted, and what is the full 30-word list?

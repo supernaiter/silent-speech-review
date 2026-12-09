@@ -41,19 +41,19 @@ The paper [[1]](#ref-1) changes the visual front-end (M06), pooling a 24×24 fea
 
 ### M06 Processing: spatial pooling of the visual front-end
 
-**Usual approach:** a 3D-convolution plus ResNet trunk averaged to one vector per frame, the largest design count among 1,116 lip-reading, VSR and AVSR studies (254, pattern match, Appendix), as in [[4]](#ref-4). The paper replaces averaging with six attention layers over the map, so pooling can follow the lips across head pose.
+**Usual approach:** a 3D-convolution plus ResNet trunk averaged to one vector per frame, the largest design count among 1,116 lip-reading, VSR and AVSR studies (254, Appendix), as in [[4]](#ref-4). The paper replaces averaging with six attention layers over the map, so pooling can follow the lips across head pose.
 
-**State of the art:** 12.8% visual-only LRS3 WER from a linear projection plus Conformer on 100,000 hours of mined YouTube video [[2]](#ref-2) [later]; with a ResNet-18 trunk, 17.6% in 2026 on 656 labelled plus 2,649 unlabelled hours [[5]](#ref-5) [later] and 19.1% at 3,448 hours in 2023 [[6]](#ref-6) [later]. The paper's best, 30.7% at 2,676 hours, sits 17.9 points above the lowest and 13.1 above the best ResNet-18 result, which are 58% and 43% lower (inference); both gaps mix design with data.
+**State of the art:** 12.8% visual-only LRS3 WER from a linear projection plus Conformer on 100,000 hours of mined YouTube video [[2]](#ref-2) [later]; with a ResNet-18 trunk, 17.6% in 2026 on 656 labelled plus 2,649 unlabelled hours [[5]](#ref-5) [later] and 19.1% at 3,448 hours in 2023 [[6]](#ref-6) [later]. The paper's best, 30.7% at 2,676 hours, sits 17.9 points above the lowest and 13.1 above the best ResNet-18 result, which are 58% and 43% lower<!--calc-->; both gaps mix design with data.
 
-Earlier lip-reading uses of spatial attention fuse two streams for word classification [[7]](#ref-7) or insert CBAM in ResNet blocks while keeping average pooling, which left LRW accuracy at 83.14% against 83.10% [[4]](#ref-4) (Appendix). The paper's ablation is cleaner: WER falls as VTP pools at higher resolution (35.7, 33.8, 30.9%) at about equal front-end size (Table 3). Ahead at the time, then overtaken: on public data the [later] ResNet-18 plus Conformer model reaches 33.0% on LRS3 with 818 hours [[6]](#ref-6) against the paper's 40.6% with 698 hours. The 7.6-point gap comes with a newer recipe and 120 more hours (inference): VTP was not needed for later gains, but averaging is not shown better, since the ResNet plus Conformer of its own generation scored 43.3% at 639 hours [[8]](#ref-8) (Table 1). Averaging front-ends appear in 132 dated [later] studies against 38 for attention pooling (Appendix).
+Earlier lip-reading uses of spatial attention fuse two streams for word classification [[7]](#ref-7) or insert CBAM in ResNet blocks while keeping average pooling, which left LRW accuracy at 83.14% against 83.10% [[4]](#ref-4) (Appendix). The paper's ablation is cleaner: WER falls as VTP pools at higher resolution (35.7, 33.8, 30.9%) at about equal front-end size (Table 3). Ahead at the time, then overtaken: on public data the [later] ResNet-18 plus Conformer model reaches 33.0% on LRS3 with 818 hours [[6]](#ref-6) against the paper's 40.6% with 698 hours. The 7.6-point gap comes with a newer recipe and 120 more hours<!--calc-->: VTP was not needed for later gains, but averaging is not shown better, since the ResNet plus Conformer of its own generation scored 43.3% at 639 hours [[8]](#ref-8) (Table 1). Averaging front-ends appear in 132 dated [later] studies against 38 for attention pooling (Appendix).
 
 ### M08 Output: token unit
 
-**Usual approach:** phonemes or visemes are the most named units among 633 sentence-level studies (120, pattern match, Appendix), but the end-to-end LRS2/LRS3 systems the paper compares with output characters [[8]](#ref-8), 75 graphemes in RNN-T [[9]](#ref-9). The paper uses the 30,522-token BERT WordPiece vocabulary.
+**Usual approach:** phonemes or visemes are the most named units among 633 sentence-level studies (120, Appendix), but the end-to-end LRS2/LRS3 systems the paper compares with output characters [[8]](#ref-8), 75 graphemes in RNN-T [[9]](#ref-9). The paper uses the 30,522-token BERT WordPiece vocabulary.
 
 **State of the art:** sub-word units are now the default, SentencePiece 5,000 in 2023 [[6]](#ref-6) [later] and 1,000 at 17.6% in 2026 [[5]](#ref-5) [later]; sub-word tokens lead the dated [later] studies (56, Appendix).
 
-Not new, hence standard (not ahead): FastLR split LRS2 words into a 1k byte-pair vocabulary and found BPE helped, to 75.7% WER [[3]](#ref-3) (Appendix). The paper adds the clean autoregressive ablation: 41.0 to 37.2% on LRS2, 3.8 points or 9% relative (inference). Its vocabulary size is untested: BPE "performed worse" with no number or vocabulary size given (Sec. 4.2), while the [later] systems cited use 1,000 [[5]](#ref-5) and 5,000 units [[6]](#ref-6).
+Not new, hence standard (not ahead): FastLR split LRS2 words into a 1k byte-pair vocabulary and found BPE helped, to 75.7% WER [[3]](#ref-3) (Appendix). The paper adds the clean autoregressive ablation: 41.0 to 37.2% on LRS2, 3.8 points or 9% relative<!--calc-->. Its vocabulary size is untested: BPE "performed worse" with no number or vocabulary size given (Sec. 4.2), while the [later] systems cited use 1,000 [[5]](#ref-5) and 5,000 units [[6]](#ref-6).
 
 Unchanged components are standard: GPT-2 rescoring (M07) adds 1.1 points; all-n-gram training (M03) equals a curriculum, 30.92 against 30.91% (Sec. 4.4); TEDxext uses YouTube ASR captions (M02), the route [later] work scaled [[6]](#ref-6).
 
@@ -61,19 +61,19 @@ Unchanged components are standard: GPT-2 rescoring (M07) adds 1.1 points; all-n-
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Voiced speech in broadcast/TED video | Same as use time (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Word-aligned transcripts; ASR captions (TEDxext) | Paired transcripts (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Two stages; all n-grams >= 2 words | Length curriculum (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Video only (audio unused) of voiced speech | Overt speech video (slot-filled 5,595) | – | standard |
-| M05 Sensors | Face track, 96x96 crop, 25 fps | Mouth or face crop (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Attention pooling of a 24x24 map (VTP) | ResNet + average pooling (254) (pattern match 1,116) | Linear projection, 12.8% LRS3 [[2]](#ref-2); ResNet-18, 17.6% [[5]](#ref-5) | ahead |
-| M07 Lexicon and LM | GPT-2 rescoring of beams | External LM (slot-filled 119) | – | standard |
-| M08 Output | WordPiece, 30,522 tokens | Phonemes/visemes (120); characters in E2E (pattern match 633) | SentencePiece 1,000 [[5]](#ref-5) | standard |
-| M09 Confirmation | None | None (offline) (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (offline) (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS2/LRS3 test; AVA-ActiveSpeaker | LRS2/LRS3 (slot-filled 234) | – | standard |
-| M12 Evaluation | WER on LRS2/LRS3; seeds, repeats and WER normalisation unstated | WER on LRS2/LRS3 (slot-filled 6,960) | 12.8% LRS3 WER [[2]](#ref-2) | not reported |
-| M13 Device and cost | Offline GPU inference | Offline (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Voiced speech in broadcast/TED video | Same as use time (3,882) | – | standard |
+| M02 Training-only supervision | Word-aligned transcripts; ASR captions (TEDxext) | Paired transcripts (31) | – | standard |
+| M03 Training and adaptation | Two stages; all n-grams >= 2 words | Length curriculum (1,526) | – | standard |
+| M04 Use-time action | Video only (audio unused) of voiced speech | Overt speech video (5,595) | – | standard |
+| M05 Sensors | Face track, 96x96 crop, 25 fps | Mouth or face crop (7,329) | – | standard |
+| M06 Processing and decoding | Attention pooling of a 24x24 map (VTP) | ResNet + average pooling (254) (of 1,116) | Linear projection, 12.8% LRS3 [[2]](#ref-2); ResNet-18, 17.6% [[5]](#ref-5) | ahead |
+| M07 Lexicon and LM | GPT-2 rescoring of beams | External LM (119) | – | standard |
+| M08 Output | WordPiece, 30,522 tokens | Phonemes/visemes (120); characters in E2E (633) | SentencePiece 1,000 [[5]](#ref-5) | standard |
+| M09 Confirmation | None | None (offline) (82) | – | not applicable |
+| M10 Correction | None | None (offline) (82) | – | not applicable |
+| M11 Reference construction | LRS2/LRS3 test; AVA-ActiveSpeaker | LRS2/LRS3 (234) | – | standard |
+| M12 Evaluation | WER on LRS2/LRS3; seeds, repeats and WER normalisation unstated | WER on LRS2/LRS3 (6,960) | 12.8% LRS3 WER [[2]](#ref-2) | not reported |
+| M13 Device and cost | Offline GPU inference | Offline (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -131,11 +131,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors (M05) and a prototype head (M06) are standard; a shuffled split with one described participant and no spread reported is behind (M12).
-- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory (M02) and multi-head, multi-depth addressing (M06) are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
-- [FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis](../fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis/) (2022). Parallel decoder, learned-feature GAN generator and transformer front end (M06) are standard; 9.14x mel speedup is real, but evaluation (M12) drops the STOI/ESTOI its Lip2Wav baseline reported.
-- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training (M03) was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
-- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends (M03) were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
+- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors and a prototype head are standard; a shuffled split with one described participant and no spread reported is behind.
+- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory and multi-head, multi-depth addressing are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
+- [FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis](../fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis/) (2022). Parallel decoder, learned-feature GAN generator and transformer front end are standard; 9.14x mel speedup is real, but evaluation drops the STOI/ESTOI its Lip2Wav baseline reported.
+- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
+- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
 - [Lip-to-Speech Synthesis for Arbitrary Speakers in the Wild](../lip-to-speech-synthesis-for-arbitrary-speakers-in-the-wild/) (2022). VAE-GAN lip-to-speech with a reference-audio voice: a standard design whose gains are in distribution and sync metrics; no WER is reported, behind its own lineage on evaluation.
 
 ---

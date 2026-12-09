@@ -39,7 +39,7 @@ Verdict: behind the best comparable work, Berezutskaya et al. (HD ECoG, overt sm
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Own audio | Own audio | – | standard |
-| M12 Evaluation | MCD vs fixed 8 dB; tone IA; MOS | Decoder-level null, of 12 classified prior (pattern match 10) | [[18]](#ref-18) (2023): r, VAD, STOI vs shift and permutation nulls; 12 words | behind |
+| M12 Evaluation | MCD vs fixed 8 dB; tone IA; MOS | Decoder-level null, of 12 classified prior (10) | [[18]](#ref-18) (2023): r, VAD, STOI vs shift and permutation nulls; 12 words | behind |
 | M13 Device and cost | 5 intraoperative participants | Clinical intracranial | – | standard |
 
 ## Where the claims outrun the evidence

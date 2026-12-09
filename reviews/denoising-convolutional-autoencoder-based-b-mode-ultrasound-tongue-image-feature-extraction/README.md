@@ -35,51 +35,51 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the ultrasound feature extractor (M06), replacing DCT or a fully connected autoencoder with a convolutional autoencoder trained on speckle-corrupted inputs; it is standard. Both halves predate it, speckle denoising of tongue ultrasound [[2]](#ref-2) and CNN features from raw tongue ultrasound [[3]](#ref-3), so the "first attempt" (§4) holds only for their combination. The headline 6.17% against the "state-of-the-art" 6.45% (Abstract) sets length 60 against DCT at length 30; at equal length the margin is 0.41 points at length 60 and 0.21 at length 30, about 4 and 2 words of the 1023-word test [[4]](#ref-4) (inference), on one speaker with the number of runs not reported. Denoising adds 0.05 points over the plain CAE (Table 2): the evidence supports convolution, not denoising. The eight new WERs in Table 2 are not whole error counts over 1023 words, while the two that equal Ji et al.'s published values are (inference), and the paper does not say why.
+The paper [[1]](#ref-1) changes one component, the ultrasound feature extractor (M06), replacing DCT or a fully connected autoencoder with a convolutional autoencoder trained on speckle-corrupted inputs; it is standard. Both halves predate it, speckle denoising of tongue ultrasound [[2]](#ref-2) and CNN features from raw tongue ultrasound [[3]](#ref-3), so the "first attempt" (§4) holds only for their combination. The headline 6.17% against the "state-of-the-art" 6.45% (Abstract) sets length 60 against DCT at length 30; at equal length the margin is 0.41 points at length 60 and 0.21 at length 30, about 4 and 2 words of the 1023-word test [[4]](#ref-4)<!--calc-->, on one speaker with the number of runs not reported. Denoising adds 0.05 points over the plain CAE (Table 2): the evidence supports convolution, not denoising. The eight new WERs in Table 2 are not whole error counts over 1023 words, while the two that equal Ji et al.'s published values are<!--calc-->, and the paper does not say why.
 
 ## Against the field, component by component
 
 ### M06 Processing: convolutional denoising autoencoder features
 
-**Usual approach:** PCA (EigenTongues) or 2D-DCT coefficients, about 30 per stream; of 39 unique ultrasound feature studies (pattern match, Appendix), 32 use PCA, 13 DCT and 13 autoencoders [[5]](#ref-5) [[6]](#ref-6).
+**Usual approach:** PCA (EigenTongues) or 2D-DCT coefficients, about 30 per stream; of 39 unique ultrasound feature studies (Appendix), 32 use PCA, 13 DCT and 13 autoencoders [[5]](#ref-5) [[6]](#ref-6).
 
 **State of the art:** the target's 6.17% (2019) remains the lowest SSC WER in the topic tables (Appendix); the prior reference was 6.45% with 30 DCT coefficients (2018) [[4]](#ref-4). The [later] end-to-end SSC model's best is 20.5% WER (2020), with a 65,000-word language model [[7]](#ref-7).
 
-Convolution moves WER: Deep AE 7.37% to CAE 6.22% at length 60 (Table 2), 16% relative (inference). Against DCT: 6.58% to 6.17% at length 60 (6.2% relative) and 6.45% to 6.24% at length 30 (3.3% relative) (inference). Denoising contributes 0.05 points at length 60 and 0.10 at length 30 (Table 2) (inference). Jaumard-Hakoun et al. added speckle noise to tongue images during training only (Sec. 3.1), the same criterion on stacked-RBM layers [[2]](#ref-2); the target gives no noise distribution or level (§3.1). Tatulli and Hueber's phone-supervised CNN features on raw ultrasound beat PCA [[3]](#ref-3), uncited by the target. Verdict: standard: 2 to 4 words over DCT, one speaker, runs not reported, both halves prior.
+Convolution moves WER: Deep AE 7.37% to CAE 6.22% at length 60 (Table 2), 16% relative<!--calc-->. Against DCT: 6.58% to 6.17% at length 60 (6.2% relative) and 6.45% to 6.24% at length 30 (3.3% relative)<!--calc-->. Denoising contributes 0.05 points at length 60 and 0.10 at length 30 (Table 2)<!--calc-->. Jaumard-Hakoun et al. added speckle noise to tongue images during training only (Sec. 3.1), the same criterion on stacked-RBM layers [[2]](#ref-2); the target gives no noise distribution or level (§3.1). Tatulli and Hueber's phone-supervised CNN features on raw ultrasound beat PCA [[3]](#ref-3), uncited by the target. Verdict: standard: 2 to 4 words over DCT, one speaker, runs not reported, both halves prior.
 
 ### M12 Evaluation: SSC word error rate
 
-**Usual approach:** WER on the 100 WSJ0 test sentences (1023 words) of the single SSC speaker with the closed WSJ0 5k bigram; 3 of 8 unique SSC studies (pattern match, Appendix) use this condition [[6]](#ref-6) [[4]](#ref-4).
+**Usual approach:** WER on the 100 WSJ0 test sentences (1023 words) of the single SSC speaker with the closed WSJ0 5k bigram; 3 of 8 unique SSC studies (Appendix) use this condition [[6]](#ref-6) [[4]](#ref-4).
 
 **State of the art:** 6.17% (2019), the paper's own value; at matched length it is 0.41 points below DCT at length 60, and the length-30 DCAE (6.24%) is 0.21 below the 6.45% reference (Table 2). The two [later] studies recognizing the SSC sentences change the language model (2020) [[7]](#ref-7) or re-record the sentences (2022) [[8]](#ref-8) (Appendix), so no later study tests the closed-bigram number under its own condition.
 
-Ji et al. report 6 insertions, 8 deletions and 52 substitutions over 1023 words for 6.45% (Table 2) [[4]](#ref-4). The target's length-30 DCT (6.45%) and Deep AE (7.72%) equal Ji et al.'s values, but its new values, such as 6.17%, 6.22% and 6.58%, are not whole error counts over 1023 words (inference): averages over runs or another test set, neither stated. The text says the reconstruction images were randomly selected (§3.2), but the public script splits by directory order, the first 10 directories for training, and scores reconstruction on the data it passes as validation during fitting (input data with noise.py), so test and validation coincide. Verdict: standard; as in Ji et al., no seeds, and the run count is not stated.
+Ji et al. report 6 insertions, 8 deletions and 52 substitutions over 1023 words for 6.45% (Table 2) [[4]](#ref-4). The target's length-30 DCT (6.45%) and Deep AE (7.72%) equal Ji et al.'s values, but its new values, such as 6.17%, 6.22% and 6.58%, are not whole error counts over 1023 words<!--calc-->: averages over runs or another test set, neither stated. The text says the reconstruction images were randomly selected (§3.2), but the public script splits by directory order, the first 10 directories for training, and scores reconstruction on the data it passes as validation during fitting (input data with noise.py), so test and validation coincide. Verdict: standard; as in Ji et al., no seeds, and the run count is not stated.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Silent TIMIT reading, one speaker (SSC) | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Unlabelled reconstruction; recognizer labels from Ji et al. | Text or phone labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | 200 epochs; selection data, noise, seeds unstated | Per-speaker training (slot-filled 1,608) | – | not reported |
-| M04 Use-time action | Silent articulation | Overt or silent (slot-filled 6,538) | – | standard |
-| M05 Sensors | Ultrasound plus lip camera, 60 fps, ROI 50x60 | Ultrasound plus lips (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Denoising convolutional AE features | PCA or DCT, about 30 per stream (pattern match 32) | 6.17% WER [[1]](#ref-1) | standard |
-| M07 Lexicon and LM | WSJ language model | Closed WSJ0 5k bigram; SSC studies, M12 tally of 8 (pattern match 3) | – | standard |
-| M08 Output | Word sequence | Text (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | SSC split for WER; random frames for reconstruction | SSC split (slot-filled 239) | – | standard |
-| M12 Evaluation | WER, 1023 words, runs not stated; MSE, CW-SSIM | SSC WER, closed bigram (pattern match 3) | 6.17% WER [[1]](#ref-1) | standard |
-| M13 Device and cost | Offline helmet; no runtime | Laboratory prototype (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | Silent TIMIT reading, one speaker (SSC) | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | Unlabelled reconstruction; recognizer labels from Ji et al. | Text or phone labels (31) | – | standard |
+| M03 Training and adaptation | 200 epochs; selection data, noise, seeds unstated | Per-speaker training (1,608) | – | not reported |
+| M04 Use-time action | Silent articulation | Overt or silent (6,538) | – | standard |
+| M05 Sensors | Ultrasound plus lip camera, 60 fps, ROI 50x60 | Ultrasound plus lips (8,898) | – | standard |
+| M06 Processing and decoding | Denoising convolutional AE features | PCA or DCT, about 30 per stream (32) | 6.17% WER [[1]](#ref-1) | standard |
+| M07 Lexicon and LM | WSJ language model | Closed WSJ0 5k bigram; SSC studies, M12 tally of 8 (3) | – | standard |
+| M08 Output | Word sequence | Text (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | SSC split for WER; random frames for reconstruction | SSC split (239) | – | standard |
+| M12 Evaluation | WER, 1023 words, runs not stated; MSE, CW-SSIM | SSC WER, closed bigram (3) | 6.17% WER [[1]](#ref-1) | standard |
+| M13 Device and cost | Offline helmet; no runtime | Laboratory prototype (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - "Outperforms" the 6.45% "state-of-the-art" (Abstract) crosses feature lengths; at equal length the margin is 0.41 points (length 60) and 0.21 (length 30), with no seeds, run count or significance test (§3).
 - The "first attempt to use denoising CAE" (§4) omits that speckle denoising appears in its reference 13 [[2]](#ref-2), cited only for "competitive results" (§1), and that CNN features on tongue ultrasound predate it [[3]](#ref-3).
 - Robustness to "head movements, variability due to different imaging systems" (§4) is untested; all data come from the single SSC speaker [[4]](#ref-4).
-- DCT reconstruction MSE rises from 86.27 to 89.03 as length grows from 30 to 60 (Table 1); adding orthonormal coefficients cannot raise squared error (inference), so the DCT baseline is not a plain truncation; the authors flag the exception (§3.2) without explaining it.
-- §3.3 calls the inputs "concatenated tongue and lip feature vectors of dimension K = 60 and 30", yet the length-30 row reproduces Ji et al.'s per-stream K=30 values, a 120-component vector with deltas [[4]](#ref-4) (inference).
+- DCT reconstruction MSE rises from 86.27 to 89.03 as length grows from 30 to 60 (Table 1); adding orthonormal coefficients cannot raise squared error<!--calc-->, so the DCT baseline is not a plain truncation; the authors flag the exception (§3.2) without explaining it.
+- §3.3 calls the inputs "concatenated tongue and lip feature vectors of dimension K = 60 and 30", yet the length-30 row reproduces Ji et al.'s per-stream K=30 values, a 120-component vector with deltas [[4]](#ref-4)<!--calc-->.
 
 ## What the field needs next
 
@@ -133,11 +133,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Ultrasound & tongue imaging
 
 - [Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces](../autoencoder-based-articulatory-to-acoustic-mapping-for-ultrasound-silent-speech-interfaces/) (2019). Standard on the encoder: autoencoder features predate it and it is never compared with PCA or DCT; behind on F0, which is copied from the recording, so the listening test is not of a silent system.
-- [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker (M09) is ahead; CNN mapping (M06) and ultrasound-only input (M05) are standard; silent use (M04) and the unreported held-out split (M12) are behind.
+- [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker is ahead; CNN mapping and ultrasound-only input are standard; silent use and the unreported held-out split are behind.
 - [Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder](../ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder/) (2019). Continuous F0 targets from articulation were prior work; MVF carrying voicing instead of a flag is new but unproven: the F0 RMSE gain uses different reference contours and naturalness is not better.
-- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end (M06) is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (M12 behind).
-- [Ultra2Speech - A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images](../ultra2speech-a-deep-learning-framework-for-formant-frequency-estimation-and-tracking-from-ultrasound-tongue-images/) (2020). Formant target and hybrid front end (M06) are standard; evaluation (M12) is behind: random one-second clip split of one speaker, where earlier ultrasound work held out whole utterances.
-- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (M06, M12: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, no spread.
+- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (evaluation behind).
+- [Ultra2Speech - A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images](../ultra2speech-a-deep-learning-framework-for-formant-frequency-estimation-and-tracking-from-ultrasound-tongue-images/) (2020). Formant target and hybrid front end are standard; evaluation is behind: random one-second clip split of one speaker, where earlier ultrasound work held out whole utterances.
+- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (decoding, evaluation: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, no spread.
 
 ---
 

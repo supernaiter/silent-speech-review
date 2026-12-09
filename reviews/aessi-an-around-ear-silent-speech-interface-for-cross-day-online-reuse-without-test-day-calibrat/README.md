@@ -41,7 +41,7 @@ AESSI [[1]](#ref-1) changes how a decoder survives electrode reapplication witho
 
 ### M03 Training and calibration: reuse without test-day data
 
-**Usual approach:** 24 of 26 prior decoders scored on an unseen session train on one user's own sessions only (pattern match, filtered; Appendix), from session-independent EMG [[6]](#ref-6) to radar [[7]](#ref-7) and implants [[8]](#ref-8). AESSI adds 34–41 other-user sessions at sampling weight 1 against 8 for personal data, plus MCRP, a masked student regressing a frozen teacher.
+**Usual approach:** 24 of 26 prior decoders scored on an unseen session train on one user's own sessions only (filtered; Appendix), from session-independent EMG [[6]](#ref-6) to radar [[7]](#ref-7) and implants [[8]](#ref-8). AESSI adds 34–41 other-user sessions at sampling weight 1 against 8 for personal data, plus MCRP, a masked student regressing a frozen teacher.
 
 **State of the art:** Metzger et al. (2023), 96.8% over 19 later sessions with the classifier frozen at day 40 (26 NATO code words plus hand-motor targets, ECoG, one participant) [[4]](#ref-4). The best non-invasive prior is 88.87% inter-session on 50 radar-sensed words, two speakers, offline, chance 2% [[7]](#ref-7); AESSI's 92.24% is on 25 sentences, chance 4%, six participants, three seeds: higher, on a different task.
 
@@ -49,7 +49,7 @@ Pooling is the best-supported result: with one personal session, population data
 
 ### M12 Evaluation: live test on a later day
 
-**Usual approach:** 16 of 17 non-invasive prior decoders of the filtered population score the later session offline (pattern match; Appendix). Live use of an earlier-trained model appears in 8 intracranial decoders and in SilentSpeller: seven participants reached 87% text-entry accuracy (1 − TER) on cued phrases with a word bigram, training collected days or months before [[5]](#ref-5). AlterEgo's recognizer was tested live within the training session [[9]](#ref-9).
+**Usual approach:** 16 of 17 non-invasive prior decoders of the filtered population score the later session offline (Appendix). Live use of an earlier-trained model appears in 8 intracranial decoders and in SilentSpeller: seven participants reached 87% text-entry accuracy (1 − TER) on cued phrases with a word bigram, training collected days or months before [[5]](#ref-5). AlterEgo's recognizer was tested live within the training session [[9]](#ref-9).
 
 **State of the art:** Metzger et al. (2023), 96.8% over 19 later sessions, frozen classifier [[4]](#ref-4); Luo et al. (2023), 90.59% median over 35 online sessions on 6 commands without retraining [[8]](#ref-8). AESSI's 98.00% (245 of 250 trials, five participants, 25 classes) is in range, from one visit, not months.
 
@@ -57,7 +57,7 @@ The protocol is strictly online: fixed 3 s window, weights frozen before the vis
 
 ### M06 Decoder: four-branch classifier (incidental)
 
-**Usual approach:** Among 54 wearable silent-sentence studies (pattern match, all-years mention counts), HMM decoding is named in 30 and whole-sentence classification in 1; AESSI's window classifier departs from the HMM norm.
+**Usual approach:** Among 54 wearable silent-sentence studies (all-years mention counts), HMM decoding is named in 30 and whole-sentence classification in 1; AESSI's window classifier departs from the HMM norm.
 
 **State of the art:** Chen et al. (2023), 97.17% on 33 Chinese phrases with 256-channel HD-sEMG under a random 60/20/20 split [[12]](#ref-12).
 
@@ -69,7 +69,7 @@ Each branch adds 0.13 to 0.58 points, and the authors decline to claim any branc
 |---|---|---|---|---|
 | M01 Training-time action | Silent articulation, Mandarin | Silent task | – | standard |
 | M02 Training-only supervision | Sentence labels | Class labels | – | standard |
-| M03 Training and adaptation | Own plus other users' sessions, MCRP | Own earlier sessions only (pattern match 24) | [[4]](#ref-4) (2023): 96.8%, frozen, ECoG | standard |
+| M03 Training and adaptation | Own plus other users' sessions, MCRP | Own earlier sessions only (24) | [[4]](#ref-4) (2023): 96.8%, frozen, ECoG | standard |
 | M04 Use-time action | Silent, 3 s window | Silent articulation | – | standard |
 | M05 Sensors | cEEGrid, 18 channels | Around-ear arrays | – | standard |
 | M06 Processing and decoding | Four-branch classifier, 25 sentences | HMM named (30 of 54 mentions) | [[12]](#ref-12) (2023): 97.17%, random split | standard |
@@ -78,7 +78,7 @@ Each branch adds 0.13 to 0.58 points, and the authors decline to claim any branc
 | M09 Confirmation | Space bar, 1/0 key | Keyboard | – | standard |
 | M10 Correction | None | None | – | standard |
 | M11 Reference construction | RANDOM.ORG targets, video | Cued targets | – | standard |
-| M12 Evaluation | Holdout plus live test, 21+ days | Offline later session (non-invasive) (pattern match 16) | [[4]](#ref-4) (2023): 96.8%, 19 sessions | standard |
+| M12 Evaluation | Holdout plus live test, 21+ days | Offline later session (non-invasive) (16) | [[4]](#ref-4) (2023): 96.8%, 19 sessions | standard |
 | M13 Device and cost | CPU 31.70 ms | Latency | – | standard |
 
 ## Where the claims outrun the evidence
@@ -155,11 +155,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Surface EMG
 
 - [A 1000-hour EEG-EMG-audio dataset of Japanese speech production](../a-1000-hour-eeg-emg-audio-dataset-of-japanese-speech-production/) (2026). A 1020-hour EEG-EMG-audio dataset of Japanese overt speech from three participants, with signal-quality and physiological validation but no decoding benchmarks.
-- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 ledger studies (M08, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
+- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 studies (output, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
 - [Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features](../comparison-of-semg-encoding-accuracy-across-speech-modes-using-articulatory-and-phoneme-features/) (2026). Applies an ECoG articulatory-versus-phoneme encoding comparison (Chartier 2018) to sEMG in three speech modes; the gain is small, mode contrasts are confounded, and no decoder is tested.
-- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is new to the ledger (M05, ahead); span masking (M03) adds a non-significant clean gain; seen speakers only (M12, behind).
+- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is without precedent (sensing, ahead); span masking adds a non-significant clean gain; seen speakers only (evaluation, behind).
 - [CS-ETS: Chaos-Inspired Samba-Based EMG-To-Speech Synthesis with Nonlinear Chaotic Losses](../cs-ets-chaos-inspired-samba-based-emg-to-speech-synthesis-with-nonlinear-chaotic-losses/) (2026). Smaller chaos-inspired Samba-based EMG-to-speech model with nonlinear losses; WER improves modestly from 42.20% to 41.26% while parameters drop from 54.10M to 32.03M.
-- [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/) (2026). M12 ahead: held-out days, nested selection and a permutation null, combined in no prior study (Appendix); imagined words stay at the 8.13% bound. M04 standard; M05 behind (no EMG); M06 standard.
+- [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/) (2026). Evaluation is ahead: held-out days, nested selection and a permutation null, combined in no prior study. Imagined words stay at the 8.13% chance bound, and no EMG is recorded.
 
 ---
 

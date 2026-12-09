@@ -10,27 +10,27 @@ The paper changes the decoder (M06) and language model (M07) of heard-speech ECo
 
 ### M06 Decoding: phoneme search over high-gamma windows
 
-**Usual approach:** Of 20 intracranial speech decoders first public before 2016-02 (Appendix), 12 have a ledger decoder route: 8 classify segmented trials, 2 reconstruct acoustics, 1 (Herff/Heger) runs HMM search with an n-gram LM (slot-filled); none of the 5 perception-only decoders in the ledger uses an HMM or LM (Appendix). The authors draw the closed-set contrast (§4).
+**Usual approach:** Of 20 intracranial speech decoders first public before 2016-02 (Appendix), 12 have a decoder route: 8 classify segmented trials, 2 reconstruct acoustics, 1 (Herff/Heger) runs HMM search with an n-gram LM; none of the 5 perception-only decoders surveyed uses an HMM or LM (Appendix). The authors draw the closed-set contrast (§4).
 
 **State of the art:** heard speech: Abdelaziz et al. (2019, [later], same group), 56.75% single-speaker PER, ECoG, one subject, HMMs with a biphone LM [[5]](#ref-5), against the paper's 70.47% from pooled, averaged responses (Table 5). Attempted speech, intracortical, not like-for-like: 7.86% PER [[6]](#ref-6).
 
-Herff et al. join ECoG phone models, a dictionary and an n-gram model by Viterbi search [[2]](#ref-2), [[3]](#ref-3). Abdelaziz et al. enhance "our recently published framework" [[5]](#ref-5), which suggests reference 10 already covered single-speaker heard speech (inference). The group later returned to closed sets: ten heard sentences, 98% with an HMM phoneme scheme offline, one subject [[7]](#ref-7). HGWs beat single time points (p < 0.005, §3.2; the "temporal information" claim, §4), but multi-lag features were not new: 100 lags of 10 ms in Pasley et al. [[4]](#ref-4), 200 ms context per side in Herff et al. [[2]](#ref-2), 8 of 20 prior decoders (pattern match, Appendix). Verdict: standard.
+Herff et al. join ECoG phone models, a dictionary and an n-gram model by Viterbi search [[2]](#ref-2), [[3]](#ref-3). Abdelaziz et al. enhance "our recently published framework" [[5]](#ref-5), which suggests reference 10 already covered single-speaker heard speech<!--calc-->. The group later returned to closed sets: ten heard sentences, 98% with an HMM phoneme scheme offline, one subject [[7]](#ref-7). HGWs beat single time points (p < 0.005, §3.2; the "temporal information" claim, §4), but multi-lag features were not new: 100 lags of 10 ms in Pasley et al. [[4]](#ref-4), 200 ms context per side in Herff et al. [[2]](#ref-2), 8 of 20 prior decoders (Appendix). Verdict: standard.
 
 ### M07 Language model: phoneme 4-gram from subtitles
 
-**Usual approach:** 18 of the 20 prior decoders name no LM (pattern match, Appendix); Herff/Heger use word bigrams from the read texts [[2]](#ref-2), [[3]](#ref-3). The paper's phoneme 4-gram uses about 4.3 million SUBTLEX-US sentences, removing sequences that exactly match a Gump stimulus (§2.2.2).
+**Usual approach:** 18 of the 20 prior decoders name no LM (Appendix); Herff/Heger use word bigrams from the read texts [[2]](#ref-2), [[3]](#ref-3). The paper's phoneme 4-gram uses about 4.3 million SUBTLEX-US sentences, removing sequences that exactly match a Gump stimulus (§2.2.2).
 
-**State of the art:** heard speech: a biphone LM, effect not isolated [[5]](#ref-5); decoded questions as priors on answers "significantly improves answer decoding" (2019, [later]) [[8]](#ref-8). Attempted speech, intracortical: a 6-gram phoneme LM lowers PER from 10.62% to 9.98%, about 6% relative (inference) [[6]](#ref-6).
+**State of the art:** heard speech: a biphone LM, effect not isolated [[5]](#ref-5); decoded questions as priors on answers "significantly improves answer decoding" (2019, [later]) [[8]](#ref-8). Attempted speech, intracortical: a 6-gram phoneme LM lowers PER from 10.62% to 9.98%, about 6% relative<!--calc--> [[6]](#ref-6).
 
 Decoding lowers PER for pooled averaged HGWs from 142.96% to 70.47%, against a baseline the authors set aside (§3.1.1); confusion accuracy moves from 24.02% to 25.03%, posteriogram accuracy from 28.36% to 29.26% (Table 5). The authors call temporal smoothing "the primary benefit" (§4). L = 0 lost the TIMIT grid for every feature set (L = 2 or 3, Table 4), so the LM helps on tuning data; no Gump PER at L = 0 is reported. Verdict: standard.
 
 ### M12 Evaluation: stimulus folds, selection on test data
 
-**Usual approach:** 11 of the 20 prior decoders use k-fold cross-validation (pattern match, Appendix), as do the paper's ten Gump folds (§2.1.5); TIMIT is a separate tuning set (§2.1.6).
+**Usual approach:** 11 of the 20 prior decoders use k-fold cross-validation (Appendix), as do the paper's ten Gump folds (§2.1.5); TIMIT is a separate tuning set (§2.1.6).
 
 **State of the art:** Chen et al. (2024, [later]) test on held-out participants, produced speech (spectrogram PCC 0.765) [[9]](#ref-9); the paper holds out stimuli and, in §3.4, each of its two Gump speakers in turn.
 
-Electrodes (95, 89 and 74 per subject) were selected by a speech-versus-silence t-test on the whole Gump set (§2.1.4); Herff et al. and the same group's Chang et al. select features inside training folds [[2]](#ref-2), [[10]](#ref-10). The labels mark speech presence, not phonemes, and one electrode set serves every comparison, so the overlap bears on absolute PER only (inference). Verdict: standard.
+Electrodes (95, 89 and 74 per subject) were selected by a speech-versus-silence t-test on the whole Gump set (§2.1.4); Herff et al. and the same group's Chang et al. select features inside training folds [[2]](#ref-2), [[10]](#ref-10). The labels mark speech presence, not phonemes, and one electrode set serves every comparison, so the overlap bears on absolute PER only<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -41,13 +41,13 @@ Electrodes (95, 89 and 74 per subject) were selected by a speech-versus-silence 
 | M03 Training and adaptation | Per-subject LDA; pooled upper bound | Per-subject | – | standard |
 | M04 Use-time action | Heard speech | Production or perception | – | standard |
 | M05 Sensors | 256-electrode ECoG, 70-150 Hz | High-gamma ECoG | – | standard |
-| M06 Processing and decoding | LDA, HMM/Viterbi, multi-lag windows | Closed-set classification (of 12 routes) (slot-filled 8) | [[5]](#ref-5) (2019): PER 56.75%, heard speech, ECoG, one subject, biphone LM | standard |
-| M07 Lexicon and LM | Phoneme 4-gram, exact Gump sequences excluded | No LM (pattern match 18) | [[6]](#ref-6) (2026): PER 10.62% to 9.98% with 6-gram LM, attempted speech, intracortical | standard |
+| M06 Processing and decoding | LDA, HMM/Viterbi, multi-lag windows | Closed-set classification (of 12 routes) (8) | [[5]](#ref-5) (2019): PER 56.75%, heard speech, ECoG, one subject, biphone LM | standard |
+| M07 Lexicon and LM | Phoneme 4-gram, exact Gump sequences excluded | No LM (18) | [[6]](#ref-6) (2026): PER 10.62% to 9.98% with 6-gram LM, attempted speech, intracortical | standard |
 | M08 Output | Phoneme sequence | Label or acoustics | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | TIMIT; Gump, two speakers | Corpora | – | standard |
-| M12 Evaluation | 10 stimulus folds; cross-speaker test; electrodes chosen on Gump | k-fold CV (pattern match 11) | [[9]](#ref-9) (2024): held-out subjects, produced speech, PCC 0.765 | standard |
+| M12 Evaluation | 10 stimulus folds; cross-speaker test; electrodes chosen on Gump | k-fold CV (11) | [[9]](#ref-9) (2024): held-out subjects, produced speech, PCC 0.765 | standard |
 | M13 Device and cost | Clinical grids | Implanted arrays | – | standard |
 
 ## Where the claims outrun the evidence

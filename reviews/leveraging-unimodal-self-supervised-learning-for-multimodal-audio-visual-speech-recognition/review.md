@@ -12,13 +12,13 @@ The paper [[1]](#ref-1) changes training (M03): audio and visual front ends pre-
 
 **Usual approach:** Before 2021-09, 0 of 99 prior AVSR studies (0 of the 13 on LRS2) used self-supervised pre-training (the 2 pattern hits are citations, Appendix); the visual front end was bootstrapped by word classification on LRW or MV-LRS and, in [[7]](#ref-7), a curriculum. The paper swaps the initialisation for two unimodal checkpoints and keeps the LRW stage (Sec. 4.1).
 
-**State of the art:** In 2026 USR 2.0 reaches 1.3% audio-visual and 12.6% visual-only LRS2 WER without an external LM, from 656 labelled and 2,649 unlabelled hours [[8]](#ref-8) [later]. USR gives 1.9% and 16.0% from 223 labelled hours, against the target's 224 h of LRS2 plus 157 h of LRW and 2.6% and 43.2%: 27% and 63% lower WER from 34 times fewer, but in-domain audio-visual, unlabelled hours [[6]](#ref-6) [later] (inference).
+**State of the art:** In 2026 USR 2.0 reaches 1.3% audio-visual and 12.6% visual-only LRS2 WER without an external LM, from 656 labelled and 2,649 unlabelled hours [[8]](#ref-8) [later]. USR gives 1.9% and 16.0% from 223 labelled hours, against the target's 224 h of LRS2 plus 157 h of LRW and 2.6% and 43.2%: 27% and 63% lower WER from 34 times fewer, but in-domain audio-visual, unlabelled hours [[6]](#ref-6) [later]<!--calc-->.
 
 Self-supervised visual pre-training for LRS2 predates the paper: LiRA reached 38.8% with a Transformer LM (39.1% for its supervised baseline) [[4]](#ref-4), and audio-visual contrastive video pre-training 45.0% without an LM, with a video-frame MoCo baseline at 71.5% [[5]](#ref-5). The paper cites neither and names [[9]](#ref-9) (Sec. 1). Its claim (Sec. 1, Appendix), "To our best knowledge, this is the first work that successfully applies unimodal pre-trained models in the multimodal setting of AVSR", holds in that form: 0 of 99 prior and 0 of 12 [concurrent] AVSR studies transfer separate audio and image front ends (Appendix). The authors concede the visual gain is smaller and lacks temporal pre-training (Sec. 4.5). Standard.
 
 ### M12 Evaluation: comparability, noise and spread
 
-**Usual approach:** 12 of 13 prior LRS2 AVSR studies report one WER per condition (pattern match, read, Appendix); [[10]](#ref-10) repeated each experiment five times with 95% intervals. The paper follows the majority.
+**Usual approach:** 12 of 13 prior LRS2 AVSR studies report one WER per condition (read, Appendix); [[10]](#ref-10) repeated each experiment five times with 95% intervals. The paper follows the majority.
 
 **State of the art:** In 2026 the best LRS2 audio-visual WER is 1.3% without an external LM and without spread; its authors give mean and SD over three seeds only for LRS3 low-resource models [[8]](#ref-8) [later].
 
@@ -30,7 +30,7 @@ Table 3 sets a no-LM system against LM-decoded rows, as the authors flag (Sec. 4
 |---|---|---|---|---|
 | M01 Training-time action | Voiced BBC speech video (LRS2, LRW) | Voiced speech recorded for training | – | standard |
 | M02 Training-only supervision | Character transcripts; LRW word labels for the visual front end | Text labels; word-level visual pre-training | – | standard |
-| M03 Training and adaptation | wav2vec 2.0 and MoCo v2 front ends, then LRW, AO/VO and fusion stages | No self-supervised pre-training: 0 of 99 prior AVSR studies use it; read (pattern match 99) | [[8]](#ref-8) 1.3% LRS2 AVSR WER, no LM | standard |
+| M03 Training and adaptation | wav2vec 2.0 and MoCo v2 front ends, then LRW, AO/VO and fusion stages | No self-supervised pre-training: 0 of 99 prior AVSR studies use it; read (99) | [[8]](#ref-8) 1.3% LRS2 AVSR WER, no LM | standard |
 | M04 Use-time action | Voiced speech, clean or with babble or speech noise | Voiced speech at use time | – | standard |
 | M05 Sensors | Raw 16 kHz audio; 112x112 mouth crop | Camera mouth region plus microphone | – | standard |
 | M06 Processing and decoding | wav2vec 2.0, ResNet-50; TM-CTC back-ends; CTC/attention | CNN front end plus sequence model | – | standard |
@@ -39,12 +39,12 @@ Table 3 sets a no-LM system against LM-decoded rows, as the authors flag (Sec. 4
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS2 test set; partition and size not named | Public benchmark split | – | standard |
-| M12 Evaluation | One WER per condition; babble at 0 and 5 dB | One WER per condition, no WER spread; of 13 prior LRS2 AVSR studies (pattern match 12) | [[8]](#ref-8) 1.3%, no spread (seeds only for LRS3 low-resource models) | standard |
+| M12 Evaluation | One WER per condition; babble at 0 and 5 dB | One WER per condition, no WER spread; of 13 prior LRS2 AVSR studies (12) | [[8]](#ref-8) 1.3%, no spread (seeds only for LRS3 low-resource models) | standard |
 | M13 Device and cost | Four A100 GPUs, one week | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The abstract's 30% gain "even without an external language model", from front ends that "cooperate well", comes from audio: audio-visual 2.6% against audio-only 2.7%, 3.7% relative (Table 3) (inference). At 0 dB babble vision cuts WER by 24.6% (32.5% to 24.5%), against 38.1% (TM-seq2seq, 58.0% to 35.9%) or 48.2% (TM-CTC, 64.7% to 33.5%) in [[7]](#ref-7) (inference); the target's Table 8 pairs TM-seq2seq audio-only with TM-CTC audio-visual. Fusion trains on cached back-end outputs (Sec. 3.6).
+- The abstract's 30% gain "even without an external language model", from front ends that "cooperate well", comes from audio: audio-visual 2.6% against audio-only 2.7%, 3.7% relative (Table 3)<!--calc-->. At 0 dB babble vision cuts WER by 24.6% (32.5% to 24.5%), against 38.1% (TM-seq2seq, 58.0% to 35.9%) or 48.2% (TM-CTC, 64.7% to 33.5%) in [[7]](#ref-7)<!--calc-->; the target's Table 8 pairs TM-seq2seq audio-only with TM-CTC audio-visual. Fusion trains on cached back-end outputs (Sec. 3.6).
 - "self-supervised learning is actually functioning" (Sec. 4.4) rests on MoCo v2 against random weights; supervised ImageNet initialisation had already helped word-level lip reading [[11]](#ref-11) and is not tested (Tables 5, 7).
 - The low-resource claim (Sec. 4.4) holds for audio only: 28 labelled hours raise audio-only WER from 2.7% to 3.4% but visual-only from 43.2% to 68.9% (Table 9), as the authors concede (Sec. 4.4).
 - "the overall training time has been decreased" (Sec. 1; repeated without figures in Sec. 4.4) is not measured.

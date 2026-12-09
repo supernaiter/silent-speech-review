@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper changes the neural input of an imagined-speech decoder (M06), adding low-frequency power and phase-amplitude coupling (CFC) to broadband high-frequency activity (BHA) [[1]](#ref-1). Low-frequency power has precedent in 2 of the 5 earlier intracranial imagined-speech decoders (Appendix), one of them uncited here [[2]](#ref-2). CFC input appears in none of the five (Appendix), but its effect is not shown: 12 of 144 uncorrected per-participant tests passed, close to the 7 expected at 5% (inference), with no test against power (Fig. 7). The test partition (M12) is the usual within-participant cross-validation. The authors concede that binary classification is far from a real BCI (Discussion), yet their reading that imagined speech is "equally well" decoded from low and cross-frequency features (Introduction) rests on an imagined BHA baseline with 1 passing pair.
+The paper changes the neural input of an imagined-speech decoder (M06), adding low-frequency power and phase-amplitude coupling (CFC) to broadband high-frequency activity (BHA) [[1]](#ref-1). Low-frequency power has precedent in 2 of the 5 earlier intracranial imagined-speech decoders (Appendix), one of them uncited here [[2]](#ref-2). CFC input appears in none of the five (Appendix), but its effect is not shown: 12 of 144 uncorrected per-participant tests passed, close to the 7 expected at 5%<!--calc-->, with no test against power (Fig. 7). The test partition (M12) is the usual within-participant cross-validation. The authors concede that binary classification is far from a real BCI (Discussion), yet their reading that imagined speech is "equally well" decoded from low and cross-frequency features (Introduction) rests on an imagined BHA baseline with 1 passing pair.
 
 ## Against the field, component by component
 
@@ -49,7 +49,7 @@ Pei et al. fed 8–12 and 18–26 Hz amplitudes to a covert-word decoder [[4]](#
 
 None of the 5 priors feeds coupling to a decoder, and none of 34 full-text coupling hits on imagined or covert speech up to 2021 does (Appendix); Livezey et al. measured beta–high-gamma amplitude coupling in overt speech beside, not inside, their classifier [[8]](#ref-8), and a [concurrent] scalp-EEG study analyses theta–gamma coupling without decoding [[9]](#ref-9).
 
-Verdict: standard. The coupling input is new but fails the repetition condition on protocol grounds: per-participant thresholds uncorrected across 6 combinations, 3 representations and 8 participants (Methods, Decoding); a pass rate of 12 of 144 (8%), below that of power (10 above-chance results over at least 72 tests, 14%) (inference); no CFC-versus-power test or combined decoder; and CFC features z-scored over all trials before the folds (covert_MI/svmClassifier.py:34), a step the power classifier omits.
+Verdict: standard. The coupling input is new but fails the repetition condition on protocol grounds: per-participant thresholds uncorrected across 6 combinations, 3 representations and 8 participants (Methods, Decoding); a pass rate of 12 of 144 (8%), below that of power (10 above-chance results over at least 72 tests, 14%)<!--calc-->; no CFC-versus-power test or combined decoder; and CFC features z-scored over all trials before the folds (covert_MI/svmClassifier.py:34), a step the power classifier omits.
 
 ### M12 Evaluation: test partition
 
@@ -57,7 +57,7 @@ Verdict: standard. The coupling input is new but fails the repetition condition 
 
 **State of the art:** Kunz et al. (2025) [later] decode inner speech online in closed-loop blocks whose sentences never appeared in training blocks, at 24% and 33% word error rate on 50 words for T12 and T16, and 14% for T15, whose decoder was retrained online up to and during the evaluation block (intracortical) [[10]](#ref-10). The paper has no held-out session, subject or online test.
 
-The CFC z-scoring is label-free, but test trials enter the scaling; its effect is unmeasured (inference). Verdict: standard.
+The CFC z-scoring is label-free, but test trials enter the scaling; its effect is unmeasured<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -80,7 +80,7 @@ The CFC z-scoring is label-free, but test trials enter the scaling; its effect i
 ## Where the claims outrun the evidence
 
 - "Equally well" (Introduction) and "did not yield better scores than with other bands" (Results) are measured against imagined BHA with 1 above-chance result in 24 tests, a chance-level baseline [[1]](#ref-1).
-- Counts in Fig. 7 sum above-chance participant–representation–band results; with 144 CFC tests at 5% about 7 pass by chance (P ≈ 0.06 for 12 or more) (inference) [[1]](#ref-1).
+- Counts in Fig. 7 sum above-chance participant–representation–band results; with 144 CFC tests at 5% about 7 pass by chance (P ≈ 0.06 for 12 or more)<!--calc--> [[1]](#ref-1).
 - The 0.60 medians are of passing results only (Fig. 7), so they are selected values.
 - Feature-distance significance uses 200 permutations in the released code (clustering_fisher_grouping.py:54) against 1,000 in the Methods [[1]](#ref-1).
 - The authors concede residual silent mouthing despite three controls and non-specific CFC changes despite their precautions (Discussion) [[1]](#ref-1); the CFC result carries both caveats.
@@ -141,12 +141,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention (M06) standard: no attention-free baseline. Channel subset (M05) standard: 4 of 33 priors. Evaluation (M12) behind: 11.11% chance for 13 classes, no spread.
-- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling (M04), closed-lexicon beam search (M07) and a hand-squeeze stop (M09) are standard; one participant, and >9,000 words only offline.
-- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). M06 standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors, pattern match). M12 standard; four-class trial counts exceed the inner-speech trials (inference).
-- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder (M06) and 50,265-token output (M08) standard; evaluation (M12) behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
-- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection (M05), a frozen log-mel stage (M02) and the group's compact network (M06) are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
-- [Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework](../synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework/) (2022). Attention encoder-decoder for sEEG (M06) is standard: the design preceded it in EEG and video and the baseline is handicapped; evaluation (M12) is behind, with no null for r or MSE.
+- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention standard: no attention-free baseline. Channel subset standard: 4 of 33 priors. Evaluation behind: 11.11% chance for 13 classes, no spread.
+- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling, closed-lexicon beam search and a hand-squeeze stop are standard; one participant, and >9,000 words only offline.
+- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). Decoding standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors). Evaluation standard; four-class trial counts exceed the inner-speech trials.
+- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder and 50,265-token output standard; evaluation behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
+- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection, a frozen log-mel stage and the group's compact network are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
+- [Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework](../synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework/) (2022). Attention encoder-decoder for sEEG is standard: the design preceded it in EEG and video and the baseline is handicapped; evaluation is behind, with no null for r or MSE.
 
 ---
 

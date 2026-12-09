@@ -4,13 +4,13 @@ Zhu, M., Zhang, H., Wang, X., Wang, X., Yang, Z., Wang, C., Samuel, O. W., Chen,
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, sensing (M05): a 120-electrode face and neck grid cut per subject by greedy sequential forward selection (SFS). That is standard: search over trained models is the commonest prior subset design (4 of 9, Appendix), and all 2,047 subsets of 11 sensors had been scored in [[2]](#ref-2), which the target cites only for its 91.1% rate and feasibility (Sec. 1, Sec. 4). New is the bilingual comparison; a grid start was preceded by [[3]](#ref-3) (Appendix), and the saturation repeats [[4]](#ref-4) (Sec. 4). The strongest confound is selection: SFS keeps the channel with the highest CA (Sec. 2.5), CA is defined as test-fold accuracy over overlapping 200 ms windows of one trial per word (Eq. 10) and no selection set is named, so ten selected electrodes likely face fixed 40-electrode groups on a test-chosen maximum (inference). Evaluation (M12) is not reported: fold unit, selection data and sessions are missing; a session-independent test halved accuracy in [[5]](#ref-5). Neck over face holds in the Fig. 5 example on equal counts; the placement guideline does not.
+The paper [[1]](#ref-1) changes one component, sensing (M05): a 120-electrode face and neck grid cut per subject by greedy sequential forward selection (SFS). That is standard: search over trained models is the commonest prior subset design (4 of 9, Appendix), and all 2,047 subsets of 11 sensors had been scored in [[2]](#ref-2), which the target cites only for its 91.1% rate and feasibility (Sec. 1, Sec. 4). New is the bilingual comparison; a grid start was preceded by [[3]](#ref-3) (Appendix), and the saturation repeats [[4]](#ref-4) (Sec. 4). The strongest confound is selection: SFS keeps the channel with the highest CA (Sec. 2.5), CA is defined as test-fold accuracy over overlapping 200 ms windows of one trial per word (Eq. 10) and no selection set is named, so ten selected electrodes likely face fixed 40-electrode groups on a test-chosen maximum<!--calc-->. Evaluation (M12) is not reported: fold unit, selection data and sessions are missing; a session-independent test halved accuracy in [[5]](#ref-5). Neck over face holds in the Fig. 5 example on equal counts; the placement guideline does not.
 
 ## Against the field, component by component
 
 ### M05 Sensing: high-density grid and greedy channel subset
 
-**Usual approach:** Of 9 surface-EMG speech studies before 2020-05 that evaluate electrode subsets (pattern match, unique studies, Appendix), 4 search over trained models, all from one group [[6]](#ref-6), [[7]](#ref-7), [[4]](#ref-4), [[2]](#ref-2), 3 rank single channels, 1 ranks by mutual information [[8]](#ref-8) and 1 is unresolved [[3]](#ref-3).
+**Usual approach:** Of 9 surface-EMG speech studies before 2020-05 that evaluate electrode subsets (unique studies, Appendix), 4 search over trained models, all from one group [[6]](#ref-6), [[7]](#ref-7), [[4]](#ref-4), [[2]](#ref-2), 3 rank single channels, 1 ranks by mutual information [[8]](#ref-8) and 1 is unresolved [[3]](#ref-3).
 
 **State of the art:** Without reduction, 64 HD-sEMG electrodes in four arrays, about half the target's grid, give 97.17 ± 1.53% on 33 silent Chinese phrases, 15 subjects, subject-specific 60/20/20 split (2023) [[9]](#ref-9) [later]. For reduction, all 70 four-of-eight subsets were scored on single-speaker EMG-to-speech (best 47.2% WER, no separate selection set), and at least 10 beat the greedy subset (2026) [[10]](#ref-10) [later].
 
@@ -18,11 +18,11 @@ Meltzner et al. ran all 2,047 subsets because algorithmic search "may not guaran
 
 ### M12 Evaluation: split, selection data and sessions
 
-**Usual approach:** Of 18 closed-set sEMG classifiers before 2020-05 (pattern match, unique studies, Appendix), 7 state a within-session or pooled split, 2 hold out a session and 9 leave it unresolved; the paper is among the unresolved: fold unit, SFS selection data and session count are not stated (Sec. 2.2, Sec. 2.4).
+**Usual approach:** Of 18 closed-set sEMG classifiers before 2020-05 (unique studies, Appendix), 7 state a within-session or pooled split, 2 hold out a session and 9 leave it unresolved; the paper is among the unresolved: fold unit, SFS selection data and session count are not stated (Sec. 2.2, Sec. 2.4).
 
-**State of the art:** 8 silent commands plus rest (9 classes), 4 subjects, 14 dry channels: 77.5 ± 6.6% with sessions shared, 59.3 ± 2.2% on an unseen day (2026) [[11]](#ref-11) [later]. At the target's time, 9 speakers on 65 mouthed words fell from 80.77% session-dependent to 38.85% session-independent (2010) [[5]](#ref-5), a 52% relative loss (inference).
+**State of the art:** 8 silent commands plus rest (9 classes), 4 subjects, 14 dry channels: 77.5 ± 6.6% with sessions shared, 59.3 ± 2.2% on an unseen day (2026) [[11]](#ref-11) [later]. At the target's time, 9 speakers on 65 mouthed words fell from 80.77% session-dependent to 38.85% session-independent (2010) [[5]](#ref-5), a 52% relative loss<!--calc-->.
 
-Each word's 28 repetitions form one trial (Sec. 2.2), so class equals recording block. With 200 ms windows at a 100 ms step (Sec. 2.4), random folds split overlapping halves (inference). Rest is one of 11 classes; chance, about 9.1% (inference), is unreported (Sec. 3.1). Fig. 5 spread is across patterns, not subjects; the ANOVA unit is unstated (Sec. 2.6). Verdict: not reported.
+Each word's 28 repetitions form one trial (Sec. 2.2), so class equals recording block. With 200 ms windows at a 100 ms step (Sec. 2.4), random folds split overlapping halves<!--calc-->. Rest is one of 11 classes; chance, about 9.1%<!--calc-->, is unreported (Sec. 3.1). Fig. 5 spread is across patterns, not subjects; the ANOVA unit is unstated (Sec. 2.6). Verdict: not reported.
 
 ## The 13 components
 
@@ -32,19 +32,19 @@ Each word's 28 repetitions form one trial (Sec. 2.2), so class equals recording 
 | M02 Training-only supervision | Digit and rest labels only | Class labels | – | standard |
 | M03 Training and adaptation | Per-subject LDA; per-subject SFS | Per-subject training | – | standard |
 | M04 Use-time action | Silent articulation, microphone check | Silent or overt | – | standard |
-| M05 Sensors | 120-electrode grid; greedy SFS subsets | Search over trained models, of 9 priors (pattern match 4) | 97.17%, 33 phrases, 64 electrodes [[9]](#ref-9) (2023); greedy subset beaten [[10]](#ref-10) (2026) | standard |
+| M05 Sensors | 120-electrode grid; greedy SFS subsets | Search over trained models, of 9 priors (4) | 97.17%, 33 phrases, 64 electrodes [[9]](#ref-9) (2023); greedy subset beaten [[10]](#ref-10) (2026) | standard |
 | M06 Processing and decoding | Four time-domain features + LDA | Handcrafted features + linear classifier | – | standard |
 | M07 Lexicon and LM | None; closed set | None for closed sets | – | standard |
 | M08 Output | Digit or rest label per window | Class label | – | standard |
 | M09 Confirmation | Offline | Offline studies | – | not applicable |
 | M10 Correction | Offline | Offline studies | – | not applicable |
 | M11 Reference construction | Prompted digits 0-9 plus rest | Closed word set | – | standard |
-| M12 Evaluation | Five-fold CV over windows; unit unstated | Within-session or unresolved, of 18 priors (pattern match 16) | 59.3% on an unseen day, 9 classes, 4 subjects [[11]](#ref-11) (2026) | not reported |
+| M12 Evaluation | Five-fold CV over windows; unit unstated | Within-session or unresolved, of 18 priors (16) | 59.3% on an unseen day, 9 classes, 4 subjects [[11]](#ref-11) (2026) | not reported |
 | M13 Device and cost | Lab grid; subsets simulated offline | Laboratory recording | – | standard |
 
 ## Where the claims outrun the evidence
 
-- **"40 non-optimized electrodes" (Abstract).** The 86% and 94% headline is the Fig. 5 example, called typical with no subject named (Sec. 3.1). English S_10ch gives 86.1%, between F_40ch 73.6% and N_40ch 90.2%; against All_120ch (96.8%) error rises from 3.2% to 13.9% (inference). No random ten-electrode subset is shown (Sec. 3.1).
+- **"40 non-optimized electrodes" (Abstract).** The 86% and 94% headline is the Fig. 5 example, called typical with no subject named (Sec. 3.1). English S_10ch gives 86.1%, between F_40ch 73.6% and N_40ch 90.2%; against All_120ch (96.8%) error rises from 3.2% to 13.9%<!--calc-->. No random ten-electrode subset is shown (Sec. 3.1).
 - **"Placed empirically without prior quantitative analysis" (Abstract).** [[2]](#ref-2), [[4]](#ref-4), [[7]](#ref-7) and [[8]](#ref-8) chose subsets quantitatively, and the paper cites the first two.
 - **Placement guidelines (Abstract, Sec. 5).** The authors concede that more subjects are needed before guidelines (Sec. 4), yet offer them: the mean count needed rises from 6.3 to 25.3 (English) and 5.5 to 22.8 (Chinese) between 80% and 95% (Fig. 8), and the most frequent electrode recurs 7 or 8 times across 12 subjects (Fig. 9).
 - **Language effect (Abstract, Sec. 5).** The authors attribute part of the gap to fluency of native Chinese speakers (Sec. 4), yet state it as a finding with no test on channel counts (Fig. 8: 25.3 vs 22.8 at 95%).

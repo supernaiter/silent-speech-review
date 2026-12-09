@@ -35,51 +35,51 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the ultrasound encoder (M06): a one-layer autoencoder bottleneck, stacked over up to 17 frames, replaces raw pixels as input to a spectral DNN. M06 is standard: autoencoder features of tongue images predate it [[2]](#ref-2), [[3]](#ref-3), and the only baseline is raw pixels, not the PCA or DCT coefficients the field usually feeds. The headline 25-29% NMSE reduction sets multi-frame autoencoder inputs against a pixel baseline that gained almost nothing from context (test NMSE 0.534 to 0.530, Table I); at one frame each the gain is 13.5-19.7% relative (inference). Where the field compared them, in word recognition on the Silent Speech Challenge, dense autoencoder features trailed DCT [[3]](#ref-3), [[4]](#ref-4); the target runs no such comparison for synthesis, so nothing shows the bottleneck beats the usual compression. M08 is behind the best comparable work: 12 prior studies predict F0 from the articulatory signal, while synthesis here copies F0 from the recording, so the listening test scores a system no silent user could run.
+The paper [[1]](#ref-1) changes the ultrasound encoder (M06): a one-layer autoencoder bottleneck, stacked over up to 17 frames, replaces raw pixels as input to a spectral DNN. M06 is standard: autoencoder features of tongue images predate it [[2]](#ref-2), [[3]](#ref-3), and the only baseline is raw pixels, not the PCA or DCT coefficients the field usually feeds. The headline 25-29% NMSE reduction sets multi-frame autoencoder inputs against a pixel baseline that gained almost nothing from context (test NMSE 0.534 to 0.530, Table I); at one frame each the gain is 13.5-19.7% relative<!--calc-->. Where the field compared them, in word recognition on the Silent Speech Challenge, dense autoencoder features trailed DCT [[3]](#ref-3), [[4]](#ref-4); the target runs no such comparison for synthesis, so nothing shows the bottleneck beats the usual compression. M08 is behind the best comparable work: 12 prior studies predict F0 from the articulatory signal, while synthesis here copies F0 from the recording, so the listening test scores a system no silent user could run.
 
 ## Against the field, component by component
 
 ### M06 Encoder: ultrasound image features
 
-**Usual approach:** PCA (EigenTongues) or 2D-DCT coefficients, 30 per stream in the Silent Speech Challenge setup [[3]](#ref-3): of 39 unique studies on ultrasound image features (pattern match), 32 use PCA/EigenTongues and 13 DCT; autoencoders appear in 13. The paper learns a 64-512 unit bottleneck with no further hidden layers (§III-D) and compares it only with 8,192 raw pixels (Table I).
+**Usual approach:** PCA (EigenTongues) or 2D-DCT coefficients, 30 per stream in the Silent Speech Challenge setup [[3]](#ref-3): of 39 unique studies on ultrasound image features, 32 use PCA/EigenTongues and 13 DCT; autoencoders appear in 13. The paper learns a 64-512 unit bottleneck with no further hidden layers (§III-D) and compares it only with 8,192 raw pixels (Table I).
 
 **State of the art:** a denoising convolutional autoencoder, 6.17% WER on the Silent Speech Challenge (60 features) against 6.45% for 30-element DCT, 2019 [[4]](#ref-4) [concurrent]. That is recognition; the target reports neither recognition nor a shared corpus, so the gap is one of design: its encoder is the dense kind that trailed DCT there.
 
-On that single-speaker benchmark, 30-element DCT gave 6.45% WER and a dense deep autoencoder 7.72%, about 20% relative worse (inference), and DCT stayed ahead at 20 and 10 elements (Table 4) [[3]](#ref-3); at 60 elements the concurrent study found DCT 6.58% against 7.37% for the dense autoencoder (Table 2) [[4]](#ref-4). Whether a recognition ranking carries over to spectral regression is open (inference); the target uses the weakest of these designs and never names PCA or DCT. What it shows is that a compact input lets a five-layer DNN use more context: the pixel baseline barely gained from five frames (§IV), while the autoencoder input ran to 17. The advantage the field had found for autoencoders, robustness at tiny size (10.07% against 99.51% WER at five features [[3]](#ref-3)), is not tested; the smallest bottleneck is 64. Verdict: standard.
+On that single-speaker benchmark, 30-element DCT gave 6.45% WER and a dense deep autoencoder 7.72%, about 20% relative worse<!--calc-->, and DCT stayed ahead at 20 and 10 elements (Table 4) [[3]](#ref-3); at 60 elements the concurrent study found DCT 6.58% against 7.37% for the dense autoencoder (Table 2) [[4]](#ref-4). Whether a recognition ranking carries over to spectral regression is open<!--calc-->; the target uses the weakest of these designs and never names PCA or DCT. What it shows is that a compact input lets a five-layer DNN use more context: the pixel baseline barely gained from five frames (§IV), while the autoencoder input ran to 17. The advantage the field had found for autoencoders, robustness at tiny size (10.07% against 99.51% WER at five features [[3]](#ref-3)), is not tested; the smallest bottleneck is 64. Verdict: standard.
 
 ### M08 Output: F0 source
 
-**Usual approach:** among 138 unique studies that predict or evaluate F0 of speech from a non-acoustic signal (pattern match), the commonest explicit design is a voiced/unvoiced decision plus F0 regression, 31 (12 prior), including the authors' own ultrasound work [[5]](#ref-5); 53 predict F0 implicitly through mel spectrograms or neural vocoders, 35 of them later. The paper copies F0 from the parallel audio, calling it standard practice and citing four earlier SSI studies (§III-B).
+**Usual approach:** among 138 unique studies that predict or evaluate F0 of speech from a non-acoustic signal, the commonest explicit design is a voiced/unvoiced decision plus F0 regression, 31 (12 prior), including the authors' own ultrasound work [[5]](#ref-5); 53 predict F0 implicitly through mel spectrograms or neural vocoders, 35 of them later. The paper copies F0 from the parallel audio, calling it standard practice and citing four earlier SSI studies (§III-B).
 
 **State of the art:** 10.49 Hz F0 RMSE and 10.32% voicing error from EMA, one male speaker, 2018 [[6]](#ref-6), not directly comparable with ultrasound; from ultrasound, a 0.74 correlation with the original F0, which listeners could not tell apart [[5]](#ref-5).
 
-Copying F0 isolates the spectral estimator, and earlier SSI studies did the same, but the MUSHRA scores (Fig. 6) are the paper's only perceptual evidence, and every sample carries the speaker's true intonation and voicing. The same group had predicted F0 from ultrasound a year earlier [[5]](#ref-5), so this gap had a known remedy. Verdict: behind (best comparable work; 12 prior studies, pattern match, Appendix).
+Copying F0 isolates the spectral estimator, and earlier SSI studies did the same, but the MUSHRA scores (Fig. 6) are the paper's only perceptual evidence, and every sample carries the speaker's true intonation and voicing. The same group had predicted F0 from ultrasound a year earlier [[5]](#ref-5), so this gap had a known remedy. Verdict: behind (best comparable work; 12 prior studies, Appendix).
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Read sentences, vocalized | Overt speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | MGC-LSP from parallel audio | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | One speaker | Speaker-dependent (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Vocalized reading | Overt speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Midsagittal ultrasound, 82 fps | Ultrasound imaging (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | One-layer AE, 1-17 frames | PCA (EigenTongues); DCT in 13 (pattern match 32) | 6.17% SSC WER, 2019 [[4]](#ref-4) [concurrent] | standard |
-| M07 Lexicon and LM | None | None (slot-filled 119) | – | not applicable |
-| M08 Output | MGC-LSP; F0 copied | V/UV plus F0 regression (commonest explicit) (pattern match 31) | 10.49 Hz F0 RMSE, 2018 [[6]](#ref-6) | behind |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Parallel speech | Recorded speech (slot-filled 234) | – | standard |
-| M12 Evaluation | NMSE, r, MUSHRA | Error vs reference (slot-filled 6,960) | – | standard |
-| M13 Device and cost | Offline laboratory | Offline (slot-filled 6,075) | – | not applicable |
+| M01 Training-time action | Read sentences, vocalized | Overt speech (3,882) | – | standard |
+| M02 Training-only supervision | MGC-LSP from parallel audio | Paired audio (31) | – | standard |
+| M03 Training and adaptation | One speaker | Speaker-dependent (1,526) | – | standard |
+| M04 Use-time action | Vocalized reading | Overt speech (5,595) | – | standard |
+| M05 Sensors | Midsagittal ultrasound, 82 fps | Ultrasound imaging (7,329) | – | standard |
+| M06 Processing and decoding | One-layer AE, 1-17 frames | PCA (EigenTongues); DCT in 13 (32) | 6.17% SSC WER, 2019 [[4]](#ref-4) [concurrent] | standard |
+| M07 Lexicon and LM | None | None (119) | – | not applicable |
+| M08 Output | MGC-LSP; F0 copied | V/UV plus F0 regression (commonest explicit) (31) | 10.49 Hz F0 RMSE, 2018 [[6]](#ref-6) | behind |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Parallel speech | Recorded speech (234) | – | standard |
+| M12 Evaluation | NMSE, r, MUSHRA | Error vs reference (6,960) | – | standard |
+| M13 Device and cost | Offline laboratory | Offline (6,075) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- The 30-33% correlation improvement (§IV) is a reduction of 1 - r; raw r rises from 0.680 to 0.787, 15.7% relative (inference).
+- The 30-33% correlation improvement (§IV) is a reduction of 1 - r; raw r rises from 0.680 to 0.787, 15.7% relative<!--calc-->.
 - The best configuration (N = 256, 13 frames) is named as best "for both subsets", development and test together, with no selection rule on development data alone (§IV).
 - "Definitely significant" (§IV) rests on no stated test, seed or repeated run; the authors say bottleneck sizes (N = 64-512) differ significantly only without context frames (§IV).
 - Naturalness rises from 16.58 (pixels) to 40.98 (best autoencoder) but stays far below 75.16 for vocoded speech (Fig. 6), as the authors concede; no intelligibility test was run, and all 87 test sentences come from the training speaker (§III-A).
-- The size argument sets 8.7M weights, encoder included, against a 46.2M five-frame pixel network (Table I, §IV); a PCA or DCT front end would cost almost nothing (inference).
+- The size argument sets 8.7M weights, encoder included, against a 46.2M five-frame pixel network (Table I, §IV); a PCA or DCT front end would cost almost nothing<!--calc-->.
 
 ## What the field needs next
 
@@ -126,12 +126,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
-- [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/) (2019). Convolutional denoising AE features (M06) are standard: denoising and CNN features predate it; DCT margin 0.21-0.41 points (2-4 of 1023 words), one speaker, runs unstated.
-- [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker (M09) is ahead; CNN mapping (M06) and ultrasound-only input (M05) are standard; silent use (M04) and the unreported held-out split (M12) are behind.
+- [Denoising Convolutional Autoencoder Based B-mode Ultrasound Tongue Image Feature Extraction](../denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction/) (2019). Convolutional denoising AE features are standard: denoising and CNN features predate it; DCT margin 0.21-0.41 points (2-4 of 1023 words), one speaker, runs unstated.
+- [SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks](../sottovoce/) (2019). Audio route into an unmodified smart speaker is ahead; CNN mapping and ultrasound-only input are standard; silent use and the unreported held-out split are behind.
 - [Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder](../ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder/) (2019). Continuous F0 targets from articulation were prior work; MVF carrying voicing instead of a flag is new but unproven: the F0 RMSE gain uses different reference contours and naturalness is not better.
-- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end (M06) is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (M12 behind).
-- [Ultra2Speech - A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images](../ultra2speech-a-deep-learning-framework-for-formant-frequency-estimation-and-tracking-from-ultrasound-tongue-images/) (2020). Formant target and hybrid front end (M06) are standard; evaluation (M12) is behind: random one-second clip split of one speaker, where earlier ultrasound work held out whole utterances.
-- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (M06, M12: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, no spread.
+- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (evaluation behind).
+- [Ultra2Speech - A Deep Learning Framework for Formant Frequency Estimation and Tracking from Ultrasound Tongue Images](../ultra2speech-a-deep-learning-framework-for-formant-frequency-estimation-and-tracking-from-ultrasound-tongue-images/) (2020). Formant target and hybrid front end are standard; evaluation is behind: random one-second clip split of one speaker, where earlier ultrasound work held out whole utterances.
+- [Updating the Silent Speech Challenge benchmark with deep learning](../updating-the-silent-speech-challenge-benchmark-with-deep-learning/) (2018). Kaldi DNN-HMM cuts SSC WER from 17.4% to 6.45% (decoding, evaluation: standard), but with the same bigram its own GMM gives 12.71%, so the DNN halves WER; one speaker, no spread.
 
 ---
 

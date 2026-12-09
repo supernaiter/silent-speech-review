@@ -4,13 +4,13 @@ Ramsey, Salari, Aarnoutse, Vansteensel, Bleichner, Freudenburg. NeuroImage 180(P
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoder (M06): it departs from the usual trained decoder but is standard, because the same group published the class-mean spatiotemporal template classifier for hand gestures [[2]](#ref-2) and a linear SVM equals it (p>0.3, Sec. 3.1). Its sensors (M05) are standard: micro- or HD arrays appear in 5 of 16 earlier intracranial speech decoders (pattern match, Appendix), and the credit to HD grids rests on no density test (Sec. 3.2). Evaluation (M12) is standard for 2017. The strongest confound is timing: each phoneme trial is cut on its own audio-marked voice onset and each rest trial on its midpoint (Sec. 2.3), and the group's gesture paper names systematic onset differences between classes as a source of inflated accuracy [[2]](#ref-2). The temporal gain is significant for five classes but not four in the 1-s window (p=0.046, p=0.064), and for both in the 0.5-s window (Sec. 3.3). The pre-onset result does not separate decoding from feedback, since plosive closure precedes voice onset (inference).
+The paper [[1]](#ref-1) changes the decoder (M06): it departs from the usual trained decoder but is standard, because the same group published the class-mean spatiotemporal template classifier for hand gestures [[2]](#ref-2) and a linear SVM equals it (p>0.3, Sec. 3.1). Its sensors (M05) are standard: micro- or HD arrays appear in 5 of 16 earlier intracranial speech decoders (Appendix), and the credit to HD grids rests on no density test (Sec. 3.2). Evaluation (M12) is standard for 2017. The strongest confound is timing: each phoneme trial is cut on its own audio-marked voice onset and each rest trial on its midpoint (Sec. 2.3), and the group's gesture paper names systematic onset differences between classes as a source of inflated accuracy [[2]](#ref-2). The temporal gain is significant for five classes but not four in the 1-s window (p=0.046, p=0.064), and for both in the 0.5-s window (Sec. 3.3). The pre-onset result does not separate decoding from feedback, since plosive closure precedes voice onset<!--calc-->.
 
 ## Against the field, component by component
 
 ### M06 Processing and decoding: spatiotemporal template correlation
 
-**Usual approach:** 14 of 16 intracranial speech decoders first public before 2017-04 train a discriminative, generative or regression decoder (pattern match, Appendix), for example LDA over time bins [[3]](#ref-3); Kellis et al. alone use a nearest centroid [[4]](#ref-4). The target picks the best-correlated class-mean HFB trace, with no fitted weights (Sec. 2.4).
+**Usual approach:** 14 of 16 intracranial speech decoders first public before 2017-04 train a discriminative, generative or regression decoder (Appendix), for example LDA over time bins [[3]](#ref-3); Kellis et al. alone use a nearest centroid [[4]](#ref-4). The target picks the best-correlated class-mean HFB trace, with no fitted weights (Sec. 2.4).
 
 **State of the art:** Zhao et al. (2026) [later], median 78.3% overt syllables, six or eight classes, 256-channel HD-ECoG in nine tumour-surgery patients [[5]](#ref-5); the target: 71.9% on four phonemes (chance 29.4%).
 
@@ -18,7 +18,7 @@ Branco et al. labelled each left-out gesture trial by its highest Pearson correl
 
 ### M05 Sensors: electrode scale
 
-**Usual approach:** clinical grids over 4 mm in 10 of 16 prior studies (7 alone, 3 with an HD or micro array in some participants), intracortical or depth microelectrodes in 4 (pattern match, Appendix), for example 1-cm grids [[3]](#ref-3); the target uses 3–4 mm grids, 32–72 analysed electrodes (Sec. 2.1).
+**Usual approach:** clinical grids over 4 mm in 10 of 16 prior studies (7 alone, 3 with an HD or micro array in some participants), intracortical or depth microelectrodes in 4 (Appendix), for example 1-cm grids [[3]](#ref-3); the target uses 3–4 mm grids, 32–72 analysed electrodes (Sec. 2.1).
 
 **State of the art:** Duraivel et al. (2023) [later] decode four-way vowels at 71% from micro-ECoG against 36.7% from ECoG (chance 25%), and nine-way phonemes at a mean 49.9% (chance 11.11%) [[6]](#ref-6).
 
@@ -26,7 +26,7 @@ Kellis et al. used 1-mm micro-ECoG [[4]](#ref-4); the authors cite Blakely 2008 
 
 ### M12 Evaluation: trial-level leave-one-out
 
-**Usual approach:** within-subject k-fold cross-validation in 11 of 16 prior studies, leave-one-out in 2, held-out session or subject in none (pattern match, Appendix), for example [[3]](#ref-3). The target uses leave-one-trial-out and 500 label shuffles (120 for the SVM).
+**Usual approach:** within-subject k-fold cross-validation in 11 of 16 prior studies, leave-one-out in 2, held-out session or subject in none (Appendix), for example [[3]](#ref-3). The target uses leave-one-trial-out and 500 label shuffles (120 for the SVM).
 
 **State of the art:** leave-one-subject-out speech synthesis, spectrogram PCC 0.765 on unseen participants, Chen et al. (2024) [later] [[7]](#ref-7). Verdict: standard for 2017.
 
@@ -38,22 +38,22 @@ Kellis et al. used 1-mm micro-ECoG [[4]](#ref-4); the authors cite Blakely 2008 
 | M02 Training-only supervision | None; acoustically verified cue labels | None | – | standard |
 | M03 Training and adaptation | Per-participant templates | Per-subject training | – | standard |
 | M04 Use-time action | Overt isolated phonemes or rest | Overt speech | – | standard |
-| M05 Sensors | HD-ECoG, 3–4 mm, 32–72 electrodes | Clinical grid, base 16 prior studies (pattern match 10) | [[6]](#ref-6) (2023): vowels 71% micro-ECoG vs 36.7% ECoG | standard |
-| M06 Processing and decoding | Spatiotemporal template correlation | Trained decoder, base 16 prior studies (pattern match 14) | [[5]](#ref-5) (2026): 78.3% overt syllables, 6-8 classes | standard |
+| M05 Sensors | HD-ECoG, 3–4 mm, 32–72 electrodes | Clinical grid, base 16 prior studies (10) | [[6]](#ref-6) (2023): vowels 71% micro-ECoG vs 36.7% ECoG | standard |
+| M06 Processing and decoding | Spatiotemporal template correlation | Trained decoder, base 16 prior studies (14) | [[5]](#ref-5) (2026): 78.3% overt syllables, 6-8 classes | standard |
 | M07 Lexicon and LM | Closed set, no LM | No LM, closed set | – | standard |
 | M08 Output | Class label, offline | Class label | – | standard |
 | M09 Confirmation | None (offline) | Offline study | – | not applicable |
 | M10 Correction | None (offline) | Offline study | – | not applicable |
 | M11 Reference construction | Cued label; VOT from audio; rest at midpoint | Prompt or hand labels | – | standard |
-| M12 Evaluation | Leave-one-trial-out, permutation chance | k-fold CV, base 16 prior studies (pattern match 11) | [[7]](#ref-7) (2024): unseen subjects, synthesis PCC 0.765 | standard |
+| M12 Evaluation | Leave-one-trial-out, permutation chance | k-fold CV, base 16 prior studies (11) | [[7]](#ref-7) (2024): unseen subjects, synthesis PCC 0.765 | standard |
 | M13 Device and cost | Clinical monitoring, offline | Offline clinical recording | – | standard |
 
 ## Where the claims outrun the evidence
 
-- Timing (M06, M11). The authors attribute R1's missing temporal gain to "less accurate VOT determinations" and propose HFB-based alignment (Sec. 4). The review adds the direction: the marker is a burst for /p/ and /k/ but voicing onset for /u/ and /a:/ (inference), so class-specific latencies enter the templates, which Branco et al. name as inflating accuracy [[2]](#ref-2); Wilson et al. [later] found onset differences "modestly increased decoding accuracy" [[8]](#ref-8).
-- Rest anchoring. Rest trials are centred on event-free midpoints (Sec. 2.3), so part of the 87.6% active-versus-rest STMF score can reflect anchoring (inference); the authors flag rest dominance (Sec. 4).
-- Feedback. The authors concede "a certain degree of confound due to somatosensory feedback activity" (Sec. 4). The pre-onset 58.3% (four phonemes, chance 28.8%, Table 2) does not remove it: plosive closure precedes voice onset (inference).
-- Acoustics. Roussel et al. [later] show that high-gamma power overlaps voice F0 and found contamination at three of five centres [[9]](#ref-9); the paper never discusses it. Four of five recordings were band-limited at 134.4 Hz (Sec. 2.1), and the post-onset window scores below the centred one (65.3% vs 72.4%, Table 2): contamination is untested but does not carry the result (inference).
+- Timing (M06, M11). The authors attribute R1's missing temporal gain to "less accurate VOT determinations" and propose HFB-based alignment (Sec. 4). The review adds the direction: the marker is a burst for /p/ and /k/ but voicing onset for /u/ and /a:/<!--calc-->, so class-specific latencies enter the templates, which Branco et al. name as inflating accuracy [[2]](#ref-2); Wilson et al. [later] found onset differences "modestly increased decoding accuracy" [[8]](#ref-8).
+- Rest anchoring. Rest trials are centred on event-free midpoints (Sec. 2.3), so part of the 87.6% active-versus-rest STMF score can reflect anchoring<!--calc-->; the authors flag rest dominance (Sec. 4).
+- Feedback. The authors concede "a certain degree of confound due to somatosensory feedback activity" (Sec. 4). The pre-onset 58.3% (four phonemes, chance 28.8%, Table 2) does not remove it: plosive closure precedes voice onset<!--calc-->.
+- Acoustics. Roussel et al. [later] show that high-gamma power overlaps voice F0 and found contamination at three of five centres [[9]](#ref-9); the paper never discusses it. Four of five recordings were band-limited at 134.4 Hz (Sec. 2.1), and the post-onset window scores below the centred one (65.3% vs 72.4%, Table 2): contamination is untested but does not carry the result<!--calc-->.
 
 ## What the field needs next
 

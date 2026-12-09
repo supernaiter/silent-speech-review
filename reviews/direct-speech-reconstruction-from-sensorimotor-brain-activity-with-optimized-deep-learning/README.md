@@ -41,9 +41,9 @@ The paper [[1]](#ref-1) changes how the decoder is chosen (M06): a 100-trial per
 
 ### M06 Processing and decoding: per-subject search over pipeline and architecture
 
-**Usual approach:** Of 13 acoustic decoders from neural recordings first public before 2022-02, 12 fix their settings from earlier work, set them manually or do not say, one grid-searches only the learning rate on one participant [[5]](#ref-5), and none searches preprocessing, target and architecture per participant (pattern match, designs checked in text, Appendix).
+**Usual approach:** Of 13 acoustic decoders from neural recordings first public before 2022-02, 12 fix their settings from earlier work, set them manually or do not say, one grid-searches only the learning rate on one participant [[5]](#ref-5), and none searches preprocessing, target and architecture per participant (designs checked in text, Appendix).
 
-**State of the art:** Chen et al. (2024) [later] reach a mean spectrogram PCC of 0.806 with a non-causal ResNet over 48 ECoG participants, per-participant models, 50 overt words, 350 training and 50 test trials each, against 0.745 for an LSTM in the same pipeline [[6]](#ref-6). The target states no r; its Fig. 4b median near 0.6 (optimized DenseNet, 12 words) is lower, with less data (inference).
+**State of the art:** Chen et al. (2024) [later] reach a mean spectrogram PCC of 0.806 with a non-causal ResNet over 48 ECoG participants, per-participant models, 50 overt words, 350 training and 50 test trials each, against 0.745 for an LSTM in the same pipeline [[6]](#ref-6). The target states no r; its Fig. 4b median near 0.6 (optimized DenseNet, 12 words) is lower, with less data<!--calc-->.
 
 The authors' claim that "no comprehensive study on optimization of deep learning models for speech reconstruction has been performed" (Sec. 1) holds for neural decoders (0 of 13, Appendix), not for speech synthesis: random search over layers, units, learning rate and dropout chose video-to-speech networks in 2017 [[2]](#ref-2) and 2021 [[3]](#ref-3). ECoG syllable classifiers already used architecture search [[4]](#ref-4).
 
@@ -51,11 +51,11 @@ There is no test leakage: the search scored one validation repetition per word, 
 
 ### M12 Evaluation: nulls, ceiling and word identification
 
-**Usual approach:** 8 of 13 earlier neural acoustic decoders (8 of 10 intracranial) score the acoustic metric against a decoder-level null, the closest retrained on time-swapped data [[7]](#ref-7), [[8]](#ref-8); 3 of 13 add listener tests (pattern match, Appendix). The target matches with 1,000 non-speech shifts and 1,000 word-label permutations, unretrained, plus an audio ceiling (Sec. 5.3).
+**Usual approach:** 8 of 13 earlier neural acoustic decoders (8 of 10 intracranial) score the acoustic metric against a decoder-level null, the closest retrained on time-swapped data [[7]](#ref-7), [[8]](#ref-8); 3 of 13 add listener tests (Appendix). The target matches with 1,000 non-speech shifts and 1,000 word-label permutations, unretrained, plus an audio ceiling (Sec. 5.3).
 
 **State of the art:** Wairagkar et al. (2025) [later] report median open-transcription WER of 43.75% by naive listeners (one participant with ALS, intracortical, attempted speech), beside 94.34% mean accuracy when listeners matched sentences among six (chance 1 in 6) [[9]](#ref-9). The target uses two options only.
 
-Speech-only scoring (Sec. 5.2.1) is a strength. Word identification is not: in the released code (commit eee03d7) classify_words by default replaces reconstruction features with target features (eval_word_classification.py:44), and the Fig. 5a–c scripts read its outputs (figure5a.py:47 ← eval_alt_word_classification.py:114); the speaker classifier keeps the reconstructions. This fits three oddities: no accuracy difference between optimized and random models, architectures or subjects; median confidence of 1; and no loss with added noise (Sec. 2.3.1), which Sec. 5.4.1 and the code (eval_noise_study_word_classification.py:116) add in training only. With 12 test trials per subject, 92% is 11 of 12 (inference). Verdict: standard.
+Speech-only scoring (Sec. 5.2.1) is a strength. Word identification is not: in the released code (commit eee03d7) classify_words by default replaces reconstruction features with target features (eval_word_classification.py:44), and the Fig. 5a–c scripts read its outputs (figure5a.py:47 ← eval_alt_word_classification.py:114); the speaker classifier keeps the reconstructions. This fits three oddities: no accuracy difference between optimized and random models, architectures or subjects; median confidence of 1; and no loss with added noise (Sec. 2.3.1), which Sec. 5.4.1 and the code (eval_noise_study_word_classification.py:116) add in training only. With 12 test trials per subject, 92% is 11 of 12<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -66,13 +66,13 @@ Speech-only scoring (Sec. 5.2.1) is a strength. Word identification is not: in t
 | M03 Training and adaptation | Per subject, a lone run per setting | Per participant | – | standard |
 | M04 Use-time action | Overt, offline | Overt speech | – | standard |
 | M05 Sensors | HD ECoG, 128 contacts, HFB | ECoG (intracranial priors) | – | standard |
-| M06 Processing and decoding | Per-subject search; MLP, DN, S2S | Fixed or hand-set (of 13 prior) (pattern match 12) | [[6]](#ref-6) (2024): PCC 0.806, 48 participants, 50 words | standard |
+| M06 Processing and decoding | Per-subject search; MLP, DN, S2S | Fixed or hand-set (of 13 prior) (12) | [[6]](#ref-6) (2024): PCC 0.806, 48 participants, 50 words | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
 | M08 Output | Pretrained Parallel WaveGAN | Mixed vocoders | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Simultaneous audio, hand-denoised | Recorded audio | – | standard |
-| M12 Evaluation | Shift and word nulls; 2-option tests | Decoder-level null (of 13 prior) (pattern match 8) | [[9]](#ref-9) (2025): open-transcription WER 43.75% | standard |
+| M12 Evaluation | Shift and word nulls; 2-option tests | Decoder-level null (of 13 prior) (8) | [[9]](#ref-9) (2025): open-transcription WER 43.75% | standard |
 | M13 Device and cost | Offline | Offline | – | standard |
 
 ## Where the claims outrun the evidence
@@ -151,11 +151,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A high-performance neuroprosthesis for speech decoding and avatar control](../a-high-performance-neuroprosthesis-for-speech-decoding-and-avatar-control/) (2023). Text, voice and avatar from ECoG in one participant hold as a demonstration; sensor and decoder are standard, and an LM trained on the test pool inflates the text result.
-- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). Large-vocabulary attempted-speech decoding in one participant holds; sensor, decoder and LM were already in the field, and the resolution attribution and cross-study ratios outrun the evidence.
-- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams (M06) are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation (M12) is behind: no decoder-level null.
+- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). First online large-vocabulary decoder of attempted speech: 23.8% WER on 125,000 words, one participant; the same design now reaches 2.5%. Its credit to spiking resolution is untested.
+- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation is behind: no decoder-level null.
 - [Decoding of the speech envelope from EEG using the VLAAI deep neural network](../decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network/) (2023). Deep decoder, pooled training with fine-tuning, and unseen-subject and second-corpus tests are all standard; nonlinearity helps at equal span, but the block gain mixes depth with a longer EEG span.
-- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding (M06) and subject-layer pooling (M03) were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
-- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but M06 is standard: one split, one seed, script selects test epochs. Reconstruction loss (M02) standard. Evaluation (M12) behind cross-validated priors.
+- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding and subject-layer pooling were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
+- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but decoding is standard: one split, one seed, script selects test epochs. Reconstruction loss standard. Evaluation behind cross-validated priors.
 
 ---
 

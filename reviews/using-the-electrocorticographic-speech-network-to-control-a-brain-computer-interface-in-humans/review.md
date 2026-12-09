@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) changes the control action (M04), screened vowels drivin
 
 ### M04 Use-time action: speech task as the closed-loop control signal
 
-**Usual approach:** one earlier closed-loop speech-cortex study (pattern match, Appendix), attempted vowels decoded into formants [[2]](#ref-2), is too few to define one. The comparable ECoG design in the target's citations is task-versus-rest band power driving a 1-D cursor, with tasks including single-word articulation (Sec. 4, four works, including [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5)); auditory cortex also drove a cursor [[6]](#ref-6).
+**Usual approach:** one earlier closed-loop speech-cortex study (Appendix), attempted vowels decoded into formants [[2]](#ref-2), is too few to define one. The comparable ECoG design in the target's citations is task-versus-rest band power driving a 1-D cursor, with tasks including single-word articulation (Sec. 4, four works, including [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5)); auditory cortex also drove a cursor [[6]](#ref-6).
 
-**State of the art:** [later] attempted-speech BCIs decode words online: 99.6% on a 50-word vocabulary on day one, intracortical, one participant with ALS (2024) [[7]](#ref-7). The target's Wolpaw bits per trial are 0.56 at 91% and 0.11 at 69% (inference); bits per second need trial durations, which are not reported (Sec. 2.4).
+**State of the art:** [later] attempted-speech BCIs decode words online: 99.6% on a 50-word vocabulary on day one, intracortical, one participant with ALS (2024) [[7]](#ref-7). The target's Wolpaw bits per trial are 0.56 at 91% and 0.11 at 69%<!--calc-->; bits per second need trial durations, which are not reported (Sec. 2.4).
 
 The claims, quoted against the Appendix priors: "for the first time that ECoG signals associated with different overt and imagined phoneme articulation can enable" cursor control (Abstract); "for the first time that the electrocorticographic signals associated with speech can be effectively used to select from one of two choices" (Sec. 1); "first demonstration that neural correlates of different actual and imagined phoneme articulations" (Sec. 4). [Concurrent] works classify speech units offline [[8]](#ref-8), [[9]](#ref-9). Repetition: 4 patients, one pairing each, 61-139 trials (Sec. 2.4). Verdict: standard.
 
 ### M05 Sensors: electrode scale for device control
 
-**Usual approach:** clinical epilepsy grids at 10 mm, used by the target in all four patients (Sec. 2.2) and, by its own account, by ECoG work to date (Sec. 4). Prior intracranial speech decoders number 2, no majority (pattern match, Appendix): a penetrating electrode in closed loop [[2]](#ref-2) and 1-mm micro-ECoG offline, 85.0% mean over 45 word pairs [[10]](#ref-10).
+**Usual approach:** clinical epilepsy grids at 10 mm, used by the target in all four patients (Sec. 2.2) and, by its own account, by ECoG work to date (Sec. 4). Prior intracranial speech decoders number 2, no majority (Appendix): a penetrating electrode in closed loop [[2]](#ref-2) and 1-mm micro-ECoG offline, 85.0% mean over 45 word pairs [[10]](#ref-10).
 
 **State of the art:** [later] micro-ECoG thin films reach up to 57% nine-way phoneme accuracy offline (chance 11.11%) in four intraoperative patients (2023) [[11]](#ref-11); microscale device control is now intracortical [[7]](#ref-7).
 
@@ -26,11 +26,11 @@ None of the 2 prior decoders used micro-ECoG for device control (Appendix), so t
 
 ### M12 Evaluation: online accuracy and its chance floor
 
-**Usual approach:** the one prior online study reports per-block hit rate over 25 sessions [[2]](#ref-2) (pattern match, 1 unique study, Appendix); the target reports final accuracy against a white-noise floor.
+**Usual approach:** the one prior online study reports per-block hit rate over 25 sessions [[2]](#ref-2) (1 unique study, Appendix); the target reports final accuracy against a white-noise floor.
 
 **State of the art:** [later] 99.6% word accuracy on 50 words on day one, with bootstrap 95% confidence intervals from 10,000 resamples and no chance floor (2024) [[7]](#ref-7).
 
-White noise lacks ECoG's temporal structure; a constant cursor bias would score about 50% (inference). Patient 4's 69% over 69 trials is 3.8 binomial standard errors above 46.2% and about 3.2 above 50% (inference), if final accuracy covers all 69 trials; the paper does not say whether it means the last block or the run (Sec. 2.4). Verdict: standard.
+White noise lacks ECoG's temporal structure; a constant cursor bias would score about 50%<!--calc-->. Patient 4's 69% over 69 trials is 3.8 binomial standard errors above 46.2% and about 3.2 above 50%<!--calc-->, if final accuracy covers all 69 trials; the paper does not say whether it means the last block or the run (Sec. 2.4). Verdict: standard.
 
 ## The 13 components
 

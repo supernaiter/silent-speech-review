@@ -4,30 +4,30 @@ Willett, Kunz, Fan, Avansino, Wilson, Choi, Kamdar, Glasser, Hochberg, Druckmann
 
 ## Verdict
 
-The paper [[1]](#ref-1) changed three components: intracortical arrays in area 6v (M05), a GRU phoneme decoder trained with CTC (M06) and an online 125,000-word language model (M07). Each was already in use before 2023 (ledger years, Appendix), so each is standard; a [later] system on the same design confirmed it at 2.5% WER [[2]](#ref-2). The main claim holds for one participant: 23.8% online WER at 62 words per minute on a large vocabulary was new for attempted speech, as a combination. The Abstract's credit to "these high-resolution recordings" is untested within the study, and the [concurrent] ECoG result [[3]](#ref-3) is on a vocabulary about 120 times smaller (inference). The 2.7x and 3.4x margins are untested cross-study ratios, and the online numbers lack seeds and selection data.
+At publication the paper [[1]](#ref-1) was the first online large-vocabulary decoder of attempted speech: 23.8% WER at 62 words per minute on 125,000 words, in one participant; a [later] system on the same design reaches 2.5% [[2]](#ref-2). The nearest results of its time were a [concurrent] ECoG decoder on a vocabulary about 120 times smaller<!--calc--> [[3]](#ref-3) and earlier speech BCIs limited to 50 words [[4]](#ref-4) or about 250 [[5]](#ref-5). It changed three components: intracortical arrays in area 6v (M05), a GRU phoneme decoder trained with CTC (M06) and an online 125,000-word language model (M07). Sensor and decoder were in use before 2023 (Appendix) and are standard; running a 125,000-word language model online for attempted speech is ahead, a first demonstration. The Abstract's credit to "these high-resolution recordings" is untested within the study. The 2.7x and 3.4x margins are untested cross-study ratios, and the online numbers lack seeds and selection data.
 
 ## Against the field, component by component
 
 ### M05 Sensors: intracortical arrays for speech
 
-**Usual approach:** 67 of 75 intracortical speech studies record microelectrodes (slot-filled within pattern match), 20 of them dated 2022 or earlier (Appendix). Before this paper, sentence decoding from speech cortex was an ECoG result, in a paralysed participant [[4]](#ref-4) and in overt speech of epilepsy patients [[5]](#ref-5).
-**State of the art:** 2.5% WER on 125,000 words in 2024 [[2]](#ref-2), about a tenth of this paper's 23.8% (inference), at 31.6 words per minute, half its rate.
+**Usual approach:** 67 of 75 intracortical speech studies record microelectrodes, 20 of them dated 2022 or earlier (Appendix). Before this paper, sentence decoding from speech cortex was an ECoG result, in a paralysed participant [[4]](#ref-4) and in overt speech of epilepsy patients [[5]](#ref-5).
+**State of the art:** 2.5% WER on 125,000 words in 2024 [[2]](#ref-2), about a tenth of this paper's 23.8%<!--calc-->, at 31.6 words per minute, half its rate.
 
 Adding the dorsal 6v array cut offline WER from 32% to 21%, and WER fell by a factor of 0.57 per electrode doubling over ten seeds (Fig. 4b). The [concurrent] 253-channel ECoG decoder reached 25% median WER on 1,024 words at 78 words per minute [[3]](#ref-3); with vocabularies two orders of magnitude apart, neither paper ranks the sensors. Verdict: standard.
 
 ### M06 Decoding: RNN phoneme decoder with CTC
 
-**Usual approach:** of 97 unique studies pairing phoneme or CTC output with a language model (pattern match), 79 use CTC and 76 a recurrent network; the GRU with day-specific input layers comes from the handwriting BCI [[6]](#ref-6).
+**Usual approach:** of 97 unique studies pairing phoneme or CTC output with a language model, 79 use CTC and 76 a recurrent network; the GRU with day-specific input layers comes from the handwriting BCI [[6]](#ref-6).
 **State of the art:** on this paper's data, the [later] Brain-to-Text Benchmark '24 reached 5.8% offline WER in 2024 (RNN baseline 9.7%) by merging decoders with a fine-tuned large language model, not by new architectures [[7]](#ref-7). The online 2.5% of [[2]](#ref-2) differs in participant, data and language model.
 
-Raw phoneme error was 19.7% (125,000 words) and 21.4% (50 words), yet word error was 23.8% and 9.1% (Table 1): on different sentence sets, similar phoneme error gives a 2.6-fold difference in word error, pointing to the vocabulary and language model (inference; Fig. 4a fixes the neural data). The "not overly reliant" claim (Sec. 3) rests on readable phoneme strings, not a measured no-model word error, which the ECoG predecessor reported (60.5% without, 25.6% with [[4]](#ref-4)). Verdict: standard.
+Raw phoneme error was 19.7% (125,000 words) and 21.4% (50 words), yet word error was 23.8% and 9.1% (Table 1): on different sentence sets, similar phoneme error gives a 2.6-fold difference in word error, pointing to the vocabulary and language model (<!--calc-->Fig. 4a fixes the neural data). The "not overly reliant" claim (Sec. 3) rests on readable phoneme strings, not a measured no-model word error, which the ECoG predecessor reported (60.5% without, 25.6% with [[4]](#ref-4)). Verdict: standard.
 
 ### M07 Language model: 125,000 words online
 
-**Usual approach:** among 1,162 unique studies naming a vocabulary or language model (pattern match), n-gram (146) and neural rescoring (152) lead, though most name neither; earlier neural BCIs used 50 words [[4]](#ref-4) or about 250 words [[5]](#ref-5).
+**Usual approach:** among 1,162 unique studies naming a vocabulary or language model, n-gram (146) and neural rescoring (152) lead, though most name neither; earlier neural BCIs used 50 words [[4]](#ref-4) or about 250 words [[5]](#ref-5).
 **State of the art:** online 125,000-word decoding at 2.5% WER in 2024, with two further language models rescoring words [[2]](#ref-2).
 
-The trigram model was far from its limit: an improved model alone cut WER on the same data from 23.8% (online) to 17.4% (offline replay; Table 1), 27% relative (inference). Verdict: standard (233 of the 1,162 predate 2023, Appendix); the advance was online use for attempted speech.
+The trigram model was far from its limit: an improved model alone cut WER on the same data from 23.8% (online) to 17.4% (offline replay; Table 1), 27% relative<!--calc-->. Verdict: ahead, a first demonstration: such models were common elsewhere (233 of the 1,162 predate 2023, Appendix), but no earlier speech BCI ran one online beyond about 250 words.
 
 ### M03 and M12: calibration and evaluation
 
@@ -40,19 +40,19 @@ Each day began with 260–480 sentences (Sec. 3; 260–440 in Sec. 4) and about 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Attempted speech, cued sentences | Attempted or overt cued speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Phonemes from text (g2p) | Text-derived labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Daily recalibration, 260–480 sentences | Daily supervised recalibration (slot-filled 1,526) | 30 min calibration [[2]](#ref-2) | standard |
-| M04 Use-time action | Attempted speech, vocal or mouthed | Cued attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Two arrays in 6v, two in area 44 | Intracortical microelectrodes (67) (pattern match 75) | 2.5% WER [[2]](#ref-2) | standard |
-| M06 Processing and decoding | 5-layer GRU, CTC phonemes | CTC (79), recurrent (76) (pattern match 97) | 5.8% offline WER, same data [[7]](#ref-7) | standard |
-| M07 Lexicon and LM | 125,000-word trigram; 50-word LM | n-gram (146), neural rescoring (152) (pattern match 1,162) | 2.5% WER [[2]](#ref-2) | standard |
-| M08 Output | Text, 62 words/min | Text output (slot-filled 3,268) | 78 words/min, 25% WER, 1,024 words [[3]](#ref-3) | standard |
-| M09 Confirmation | Button press to finalize | Confirmation step (slot-filled 82) | – | standard |
-| M10 Correction | None | Correction loop (slot-filled 82) | – | not reported |
-| M11 Reference construction | Cued Switchboard and 50-word sentences | Cued sentence text (slot-filled 234) | – | standard |
-| M12 Evaluation | Online WER, one participant | WER on held-out sentences (slot-filled 6,960) | – | standard |
-| M13 Device and cost | Percutaneous arrays, laboratory | Laboratory evaluation (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Attempted speech, cued sentences | Attempted or overt cued speech (3,882) | – | standard |
+| M02 Training-only supervision | Phonemes from text (g2p) | Text-derived labels (31) | – | standard |
+| M03 Training and adaptation | Daily recalibration, 260–480 sentences | Daily supervised recalibration (1,526) | 30 min calibration [[2]](#ref-2) | standard |
+| M04 Use-time action | Attempted speech, vocal or mouthed | Cued attempted speech (5,595) | – | standard |
+| M05 Sensors | Two arrays in 6v, two in area 44 | Intracortical microelectrodes (67) (of 75) | 2.5% WER [[2]](#ref-2) | standard |
+| M06 Processing and decoding | 5-layer GRU, CTC phonemes | CTC (79), recurrent (76) (of 97) | 5.8% offline WER, same data [[7]](#ref-7) | standard |
+| M07 Lexicon and LM | 125,000-word trigram; 50-word LM | n-gram (146), neural rescoring (152) (of 1,162) | 2.5% WER [[2]](#ref-2) | ahead |
+| M08 Output | Text, 62 words/min | Text output (3,268) | 78 words/min, 25% WER, 1,024 words [[3]](#ref-3) | standard |
+| M09 Confirmation | Button press to finalize | Confirmation step (82) | – | standard |
+| M10 Correction | None | Correction loop (82) | – | not reported |
+| M11 Reference construction | Cued Switchboard and 50-word sentences | Cued sentence text (234) | – | standard |
+| M12 Evaluation | Online WER, one participant | WER on held-out sentences (6,960) | – | standard |
+| M13 Device and cost | Percutaneous arrays, laboratory | Laboratory evaluation (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 

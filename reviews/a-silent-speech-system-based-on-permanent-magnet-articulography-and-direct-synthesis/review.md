@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes the PMA-to-acoustic mapping (M06), a mixture of 
 
 **State of the art:** Same sensor, 2017 [[4]](#ref-4) [later]: 6 healthy speakers, speaker-dependent, Arctic sentences, 21 listeners; 67.07% words correct for GMM-MLE, 69.48% for DNN-MLEGV, 67.69% for an RNN, 95% intervals of about 5 points; EMA results differ in sensor and metric.
 
-No prior articulography synthesiser uses an MFA (Appendix) and only the group's [concurrent] paper does [[5]](#ref-5), but joint-density MFA conversion was published for voice conversion [[3]](#ref-3), [[6]](#ref-6), uncited although §1 says the model "is proposed in this work". GMM and MFA give "more or less the same results" above 15 latent dimensions (§4.4). Long windows help after PLS reduction for GMM and MFA alike (§4.2, Fig. 5), where [[2]](#ref-2) saw GMM accuracy fall beyond 20 ms; the gain is PLS's, not the MFA's (inference). The 2017 authors found mapping families not significantly different [[4]](#ref-4). Verdict: standard.
+No prior articulography synthesiser uses an MFA (Appendix) and only the group's [concurrent] paper does [[5]](#ref-5), but joint-density MFA conversion was published for voice conversion [[3]](#ref-3), [[6]](#ref-6), uncited although §1 says the model "is proposed in this work". GMM and MFA give "more or less the same results" above 15 latent dimensions (§4.4). Long windows help after PLS reduction for GMM and MFA alike (§4.2, Fig. 5), where [[2]](#ref-2) saw GMM accuracy fall beyond 20 ms; the gain is PLS's, not the MFA's<!--calc-->. The 2017 authors found mapping families not significantly different [[4]](#ref-4). Verdict: standard.
 
 ### M08 Output: whispered direct synthesis
 
@@ -30,7 +30,7 @@ Same-group precedents, credited in §1: formants F1 and F2 linearly predicted fr
 
 **State of the art:** PMA, 2017: 74.81% words correct over 6 speakers, 92.00% for the best [[4]](#ref-4) [later]; one laryngectomy patient, sEMG, 2026: 20.2% WER from 5 listeners on 19 closed-domain phrases [[13]](#ref-13) [later]. Neither is like-for-like with 68% of syllables.
 
-The CV test (25 listeners, open responses; §4.5.2) is narrow: one speaker, M1, for whom the device was fitted (§4.1, §5); TIDigits intelligibility was judged informally (§4.4.2); folds are random utterance sets from sessions on different days (§4.1, §4.3), so sessions are mixed (inference). Verdict: standard.
+The CV test (25 listeners, open responses; §4.5.2) is narrow: one speaker, M1, for whom the device was fitted (§4.1, §5); TIDigits intelligibility was judged informally (§4.4.2); folds are random utterance sets from sessions on different days (§4.1, §4.3), so sessions are mixed<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -41,13 +41,13 @@ The CV test (25 listeners, open responses; §4.5.2) is narrow: one speaker, M1, 
 | M03 Training and adaptation | Speaker-dependent EM fit | Speaker-dependent training | – | standard |
 | M04 Use-time action | Overt articulation only | Overt articulation | – | standard |
 | M05 Sensors | PMA headset, 6 magnets, 9 channels | EMA coils | – | standard |
-| M06 Processing and decoding | MFA joint density, MLE or MMSE | Statistical mapping from parallel data (pattern match 7) | 69.48% words correct, DNN-MLEGV, 6 PMA speakers [[4]](#ref-4) | standard |
+| M06 Processing and decoding | MFA joint density, MLE or MMSE | Statistical mapping from parallel data (7) | 69.48% words correct, DNN-MLEGV, 6 PMA speakers [[4]](#ref-4) | standard |
 | M07 Lexicon and LM | None | None | – | standard |
-| M08 Output | Whispered speech, F0 discarded | F0 copied from the recording (pattern match 5) | 74.81% whispered vs 67.69% predicted F0, not significant, 6 PMA speakers [[4]](#ref-4) | standard |
+| M08 Output | Whispered speech, F0 discarded | F0 copied from the recording (5) | 74.81% whispered vs 67.69% predicted F0, not significant, 6 PMA speakers [[4]](#ref-4) | standard |
 | M09 Confirmation | None, offline | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Parallel audio; intended syllable | Parallel audio as reference | – | standard |
-| M12 Evaluation | MCD, XAB, MOS; open transcription, one speaker | Listener test (mention count) (pattern match 6) | 74.81% words correct, 6 PMA speakers, sentences [[4]](#ref-4) | standard |
+| M12 Evaluation | MCD, XAB, MOS; open transcription, one speaker | Listener test (mention count) (6) | 74.81% words correct, 6 PMA speakers, sentences [[4]](#ref-4) | standard |
 | M13 Device and cost | Offline, glued magnets | Laboratory articulography | – | standard |
 
 ## Where the claims outrun the evidence
@@ -55,7 +55,7 @@ The CV test (25 listeners, open responses; §4.5.2) is narrow: one speaker, M1, 
 - "completely intelligible" digits (§4.4.2) rest on informal listening over 11 words; the authors credit vocabulary knowledge for the CV gap (§5).
 - No PMA recogniser [[12]](#ref-12) runs on these data to test the advantages of §5.
 - MFA efficiency (§4.4.1) and real-time use (§1) have no runtime or latency; the authors concede delay from longer windows (§4.4.1) and MLE's real-time difficulty (§3.2.2).
-- Mixture count and window come from the folds that report MCD (the 2017 follow-up holds out 10% for validation [[4]](#ref-4)); the GMM reuses the 64 MFA mixtures, "a fairer comparison" for the authors (§4.4.1), which can favour MFA (inference).
+- Mixture count and window come from the folds that report MCD (the 2017 follow-up holds out 10% for validation [[4]](#ref-4)); the GMM reuses the 64 MFA mixtures, "a fairer comparison" for the authors (§4.4.1), which can favour MFA<!--calc-->.
 
 ## What the field needs next
 

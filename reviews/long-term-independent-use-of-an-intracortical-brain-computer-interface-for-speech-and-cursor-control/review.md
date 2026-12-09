@@ -38,17 +38,17 @@ The group's earlier Transformer predicted voice features, not phonemes [[13]](#r
 |---|---|---|---|---|
 | M01 Training-time action | Copy-task plus confirmed use sentences | Prompted sentences | – | standard |
 | M02 Training-only supervision | CTC phoneme labels from text | Phoneme or character targets | – | standard |
-| M03 Training and adaptation | Speech: day embedding from use data; cursor: daily task | Per-session supervised calibration (pattern match 29) | [[10]](#ref-10) (2023): one month of research sessions, no supervised retraining | standard |
+| M03 Training and adaptation | Speech: day embedding from use data; cursor: daily task | Per-session supervised calibration (29) | [[10]](#ref-10) (2023): one month of research sessions, no supervised retraining | standard |
 | M04 Use-time action | Attempted speech, vocalized then silent | Attempted speech | – | standard |
 | M05 Sensors | Four 64-electrode Utah arrays, vPCG | Intracortical arrays | – | standard |
-| M06 Processing and decoding | Transformer phoneme decoder | Recurrent decoder (pattern match 9) | [[2]](#ref-2) (2024): 2.5% WER, copy task, 125,000 words; target 99.2% accuracy | standard |
+| M06 Processing and decoding | Transformer phoneme decoder | Recurrent decoder (9) | [[2]](#ref-2) (2024): 2.5% WER, copy task, 125,000 words; target 99.2% accuracy | standard |
 | M07 Lexicon and LM | n-gram plus large language model rescoring | n-gram plus LM rescoring | – | standard |
 | M08 Output | Text, speech output, PC input | Text on screen | – | standard |
 | M09 Confirmation | Gaze rating and commit | Researcher-scored sentences | – | standard |
 | M10 Correction | Gaze or cursor correction | Manual correction | – | standard |
 | M11 Reference construction | Copy-task text; self-labels | Prompted text | – | standard |
 | M12 Evaluation | Self-rated accuracy plus copy-task WER | Online WER plus self-ratings | [[2]](#ref-2) (2024): 3.7% WER, 925 confirmed conversation sentences | standard |
-| M13 Device and cost | Independent home use, care-partner setup | Researcher-run sessions (pattern match 34) | [[6]](#ref-6) (2024): 7 years, ECoG click speller | standard |
+| M13 Device and cost | Independent home use, care-partner setup | Researcher-run sessions (34) | [[6]](#ref-6) (2024): 7 years, ECoG click speller | standard |
 
 ## Where the claims outrun the evidence
 
