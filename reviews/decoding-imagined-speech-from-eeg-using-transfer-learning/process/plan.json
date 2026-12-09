@@ -1,0 +1,55 @@
+{
+ "target": "doi-10.1109-access.2021.3116196",
+ "first_public": "2021-09",
+ "window": "prior before 2021-03; [concurrent] 2021-03 to 2022-03; [later] after 2022-03",
+ "setting": "decoders of imagined, covert, inner or silent speech from human electrophysiological recordings (scalp EEG, MEG, ECoG, depth or intracortical); one population for M03, M06 and M12",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "ASU dataset protocol: cued, paced imagery of the prompt, no user training.",
+  "M02": "Class labels with cross-entropy.",
+  "M04": "Cued imagined speech, offline; the word cue stays on screen during imagery (Nguyen et al.).",
+  "M05": "64-channel scalp EEG, 256 Hz, 8-70 Hz band of the public dataset.",
+  "M07": "None (closed set of 2 or 3 prompts).",
+  "M08": "Class label.",
+  "M09": "None (offline).",
+  "M10": "None (offline).",
+  "M11": "Cued prompt identity.",
+  "M13": "Offline analysis; training time on one GPU."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "imagenet-pretrained-vision-backbone-neural-speech",
+   "reuse": "components/M03/imagenet-pretrained-vision-backbone-neural-speech.json",
+   "inclusion_rule": "Topic rule kept: speech or language decoders from EEG, MEG or intracranial recordings that initialize a vision backbone pretrained on natural images and fine-tune it or train a head on it. Target-time count over the shared imagined-speech population.",
+   "metric": "accuracy"
+  },
+  {
+   "slot": "M03",
+   "topic": "neural-signal-training-augmentation",
+   "reuse": "components/M03/neural-signal-training-augmentation.json",
+   "inclusion_rule": "Topic rule kept: speech or language decoders from electrophysiological recordings that perturb or remix real training recordings (shifts and crops included). Target-time count over the shared population: overlapping or sliding windows cut from training trials, or a data-augmentation term.",
+   "metric": "accuracy"
+  },
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-connectivity-feature-decoder",
+   "reuse": "components/M06/imagined-speech-eeg-connectivity-feature-decoder.json",
+   "inclusion_rule": "Topic rule kept: scalp-EEG imagined-speech decoders that feed connectivity estimators to the decoder; for this review, channel covariance counts as connectivity input, as the target itself does (Sec. I).",
+   "metric": "accuracy"
+  },
+  {
+   "slot": "M12",
+   "topic": "imagined-speech-neural-test-partition-and-artifact-controls",
+   "reuse": "components/M12/imagined-speech-neural-test-partition-and-artifact-controls.json",
+   "inclusion_rule": "Topic rule kept: how test data are separated from training data and whether imagery is separated from movement; for this review also the reference to chance (stated level only, or a test).",
+   "metric": "accuracy"
+  }
+ ]
+}
