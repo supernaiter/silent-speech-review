@@ -1,0 +1,56 @@
+{
+ "target": "arxiv-2405.02165",
+ "first_public": "2024-05",
+ "window": "prior before 2023-11; concurrent 2023-11 to 2024-11; later after 2024-11",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "silent reading of ZuCo sentences (ZuCo lineage); image-viewing EEG used only for pre-training",
+  "M02": "displayed sentence text as target (Wang and Ji lineage)",
+  "M04": "silent reading",
+  "M05": "ZuCo 105-channel research EEG, sentence-level raw signal",
+  "M07": "pretrained BART, no external language model (Wang and Ji lineage)",
+  "M08": "BART sub-word tokens (Wang and Ji lineage)",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "displayed sentences as reference",
+  "M13": "offline analysis of public data"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "brain-encoder-self-supervised-pretraining-for-text-decoding",
+   "inclusion_rule": "Brain-signal language decoders (published brain-text population); design compared: self-supervised pre-training of the brain encoder before supervised text decoding. Boundary: output-side pretrained language models and supervised cross-participant transfer do not count.",
+   "pattern": "published brain-text population pattern",
+   "design_regex": [
+    "masked_signal_reconstruction",
+    "self_supervised_pretraining",
+    "other_task_brain_data"
+   ],
+   "metric": "BLEU-1 (higher)"
+  },
+  {
+   "slot": "M06",
+   "topic": "brain-region-grouped-multi-view-encoder",
+   "inclusion_rule": "Brain-signal language decoders (published brain-text population); design compared: separate encoders per scalp or cortical region fused afterwards, versus one encoder over all channels. Boundary: channel selection, attention weights and per-modality encoders do not count.",
+   "pattern": "published brain-text population pattern",
+   "design_regex": [
+    "region_grouped_encoders",
+    "single_encoder_all_channels"
+   ],
+   "metric": "BLEU-1 / retrieval (higher)"
+  },
+  {
+   "slot": "M12",
+   "topic": "brain-text-generation-test-controls",
+   "reuse": "components/M12/brain-text-generation-test-controls.json",
+   "inclusion_rule": "Published rule; prior window moved to the target's time (before 2023-11) and the population screened up to 2023-11.",
+   "metric": "content recall with real EEG vs noise"
+  }
+ ]
+}
