@@ -1,0 +1,85 @@
+{
+ "target": "isca-cai11-lightssi",
+ "versions_merged": [
+  "isca-cai11-lightssi",
+  "isca-cai11_interspeech"
+ ],
+ "first_public": "2011-08",
+ "window": "prior before 2011-02; [concurrent] 2011-02 to 2012-02; [later] after 2012-02",
+ "setting": "Recognizers that output phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (ultrasound with or without lip video, surface EMG, EMA, magnetic sensing, EPG, EEG, ECoG and intracortical recordings); one setting for all slots; versions of one paper and repeat reports of one experiment merged; works the target cites without source text counted and marked.",
+ "slots": {
+  "M01": {
+   "class": "unchanged",
+   "choice": "2,342 TIMIT sentences articulated silently once, one male speaker"
+  },
+  "M02": {
+   "class": "unchanged",
+   "choice": "Prompt text only; audio not used; HMM initialisation not stated"
+  },
+  "M03": {
+   "class": "unchanged",
+   "choice": "Speaker-dependent; multi-session training with interactive re-calibration"
+  },
+  "M04": {
+   "class": "unchanged",
+   "choice": "Silent articulation, non-verbalized punctuation (training and WSJ0 test; Gigaword test mode not stated)"
+  },
+  "M05": {
+   "class": "unchanged",
+   "choice": "Lightweight helmet, Terason t3000 probe, infrared lip camera, 60 fps (group's 2010 portable system)"
+  },
+  "M06": {
+   "class": "changed",
+   "choice": "30+30 DCT coefficients against EigenTongue/EigenLip PCA; tied cross-word triphones, 8 Gaussians",
+   "topics": [
+    {
+     "topic": "ultrasound-tongue-image-features",
+     "inclusion_rule": "topic table rule; at-target-time population: studies first public before 2011-02 that compress ultrasound tongue images into feature vectors for recognition, synthesis or mapping, repeat reports merged, works without source text counted and marked",
+     "metric": "word accuracy on the same test set, PCA against DCT"
+    }
+   ]
+  },
+  "M07": {
+   "class": "changed",
+   "choice": "WSJ0 5k NVP bigram; Gigaword 20k bigram and trigram; word-loop bigram as contrast",
+   "topics": [
+    {
+     "topic": "articulatory-signal-recognizer-vocabulary-and-language-model",
+     "inclusion_rule": "recognizers that output phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (articulatory or neural), with a recognition score; acoustic input at test, lip-video-only recognition, synthesis without a recognizer, acquisition, phonetic and perception studies and reviews excluded; versions and repeat reports merged",
+     "metric": "word error rate or word accuracy on sentences; decoding vocabulary size; use-time language model"
+    }
+   ]
+  },
+  "M08": {
+   "class": "unchanged",
+   "choice": "Word sequence (synthesis not tested)"
+  },
+  "M09": {
+   "class": "unchanged",
+   "choice": "Offline"
+  },
+  "M10": {
+   "class": "unchanged",
+   "choice": "Offline"
+  },
+  "M11": {
+   "class": "unchanged",
+   "choice": "100 short WSJ0 sentences of 330; 200 Gigaword sentences inside the 20k vocabulary"
+  },
+  "M12": {
+   "class": "unchanged",
+   "choice": "Word and phone 'accuracy' (words correct), one speaker, one split, no spread"
+  },
+  "M13": {
+   "class": "changed",
+   "choice": "Laptop-run portable acquisition; Julius decoding real-time factor 0.42-0.66 on stored features",
+   "topics": [
+    {
+     "topic": "articulatory-signal-recognizer-runtime",
+     "inclusion_rule": "same population as M07, classified by whether the main text reports a real-time factor, decoding time or latency of the recognizer",
+     "metric": "real-time factor or latency"
+    }
+   ]
+  }
+ }
+}
