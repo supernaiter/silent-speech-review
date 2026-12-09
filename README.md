@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **343 silent speech interface (SSI) papers** (2003–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-09.
+Reviews of **344 silent speech interface (SSI) papers** (2003–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-09.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (25) · [Surface EMG](#surface-emg) (36) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (126) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (127) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (14) · [Other sensors](#other-sensors) (1)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (25) · [Surface EMG](#surface-emg) (36) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (126) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (5) · [Lip & face video](#lip--face-video) (127) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (14) · [Other sensors](#other-sensors) (2)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 319; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 320; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
 - [A cross-species neural foundation model for end-to-end speech decoding](reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
@@ -449,6 +449,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 
 | Year | Paper | Task | Vocabulary | Speaker | Session | Online | Key result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2020 | [Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis](reviews/ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis/) | Ultrasound tongue images to speech (articulatory-to-acoustic mapping), speaker-dependent | Read Hungarian sentences, 209 per speaker | Speaker-dependent, 4 Hungarian speakers (2 male, 2 female) | Not stated (setup in Csapó et al. 2017) | Vocalized (audible) reading | Mean MCD 5.37 dB (WaveGlow-EN) vs 5.47 dB (continuous vocoder); MUSHRA 28-30 vs 22, natural 93 |
 | 2012 | [Structured neuronal encoding and decoding of human speech features](reviews/structured-neuronal-encoding-and-decoding-of-human-speech-features/) | Overt production of five isolated vowels and CV syllables | 5 vowels | 11 patients, units pooled across patients | 14 sessions, pooled | Overt speech, offline | 93% five-vowel accuracy (chance 20%), sixfold cross-validation on a population pooled across patients |
 
 ## Data
