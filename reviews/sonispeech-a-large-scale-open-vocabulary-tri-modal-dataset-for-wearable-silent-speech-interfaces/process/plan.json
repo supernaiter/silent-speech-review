@@ -1,0 +1,59 @@
+{
+ "target": "arxiv-2608.00803",
+ "changed": [
+  "M05",
+  "M11"
+ ],
+ "incidental": [
+  "M03",
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Voiced and strictly silent reading of the same prompts, one speaker",
+  "M02": "Text transcripts as CTC targets",
+  "M04": "Voiced and silent speech; voiced-only model applied to silent test (overt-to-silent transfer lineage)",
+  "M06": "ResNet-34 encoder with CTC and greedy decoding (EchoSpeech lineage)",
+  "M07": "No lexicon or language model",
+  "M08": "Subword text (SentencePiece, 1,000 units)",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M13": "Glasses prototype tethered to a laptop; no latency or power figures"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "active-acoustic-speech-sensing",
+   "reuse": "components/M05/active-acoustic-speech-sensing.json",
+   "inclusion_rule": "Published rule kept: studies that emit an acoustic signal and decode speech or mouth state from its reflection or Doppler shift; B-mode ultrasound, RF radar, Wi-Fi and laser excluded; reviews and datasets without a decoding result are pattern matches only.",
+   "pattern": "published table pattern",
+   "design_field": "published pattern counts (doppler, FMCW / echo profile, commodity device)",
+   "metric": "WER and vocabulary size"
+  },
+  {
+   "slot": "M11",
+   "topic": "open-vocabulary-silent-speech-corpus",
+   "inclusion_rule": "Studies whose ledger names silent speech, sentence-level or open-vocabulary material and a WER, any signal; design compared is the signal and single-speaker scope (full-text pattern counts); imagined speech and silent reading stay in the upper-bound count; closed command sets excluded; versions once.",
+   "pattern": "ledger lookahead: silent-speech wording AND sentence / open-vocabulary wording AND WER",
+   "design_field": "--design-regex surface_emg, ultrasound_tongue, lip_or_face_video, scalp_eeg, intracranial, active_acoustic_sensing, single_speaker",
+   "metric": "open-vocabulary silent WER, corpus size"
+  },
+  {
+   "slot": "M03",
+   "topic": "overt-silent-joint-training",
+   "reuse": "components/M03/overt-silent-joint-training.json",
+   "inclusion_rule": "Published rule kept: how overt recordings enter the training of a silent-speech decoder (pooled, fine-tuned, target transfer, adversarial, explicit cross-mode distance).",
+   "pattern": "published table pattern",
+   "design_field": "M02/M03 supervision_kind",
+   "metric": "silent WER with and without overt data"
+  },
+  {
+   "slot": "M12",
+   "topic": "acoustic-sensing-test-split",
+   "reuse": "components/M12/acoustic-sensing-test-split.json",
+   "inclusion_rule": "Published rule kept: active-acoustic population; design compared is user-held-out, session-held-out or random test split.",
+   "pattern": "published table pattern",
+   "design_field": "full-text pattern counts of split wording",
+   "metric": "WER on held-out users"
+  }
+ ]
+}
