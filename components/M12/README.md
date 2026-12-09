@@ -54,6 +54,38 @@ Topics searched for this component across the whole field, and the confirmed pap
 | MEG Sensor Selection for Neural Speech Decoding | 2020 |  |
 | The Time Course of Language Production as Revealed by Pattern Classification | 2020 |  |
 
+## articulator-sensor-recognizer-test-protocol
+
+- Table: [`articulator-sensor-recognizer-test-protocol.csv`](articulator-sensor-recognizer-test-protocol.csv) (6960 slot-filled, 92 pattern match, usual design in 5, 8 read in full)
+- Inclusion rule: Recognizers that output phones, vowels, words or phrases as text from sensors that track or touch the articulators: EMA coils, magnets read by magnetometers (PMA), palatal contact (EPG), palatal optical distance (optopalatography or glossometry) or contact plus optical distance (EOS); acoustic input at test, acoustic-to-articulatory inversion, synthesis, talking heads, displays, corpora, tools and reviews excluded; versions merged by title. Prior = first public before 2016-03 (target first public 2016-09, Interspeech 2016, 8-12 September); [concurrent] 2016-03 to 2017-03; [later] after 2017-03. Population for this topic: the word, phrase or command recognizers in the setting (phone- and vowel-level recognizers excluded). Classified by test protocol: number of speakers tested; test folds rotated (cross-validation or jack-knife) or one fixed split; any test after the sensors were removed and re-attached (cross-session); chance level stated.
+- Used in: [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../../reviews/silent-speech-command-word-recognition-using-electro-optical-stomatography/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Speaker-Independent Silent Speech Recognition from Flesh-Point Articulatory Movements Using an LSTM Neural Network | 2017 |  |
+| doi-10.1145-3491102.3502015 |  |  |
+| Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition |  |  |
+| Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph |  |  |
+| Advances in combined electro-optical palatography |  |  |
+| Data Augmentation for End-to-End Silent Speech Recognition for Laryngectomees |  |  |
+| An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces | 2000 |  |
+| Performance of the MVOCA Silent Speech Interface Across Multiple Speakers |  |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition |  |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface | 2025 |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces |  |  |
+| Automatic Speech Recognition Experiments with Articulatory Data | 2006 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces | 2012 |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces |  |  |
+| Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition | 2014 |  |
+| Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition |  |  |
+| Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training | 2015 |  |
+| Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training |  |  |
+| Continuous Speech Recognition Using Articulatory Data | 2000 |  |
+| Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing | 2016 |  |
+
 ## articulatory-inversion-evaluation
 
 - Table: [`articulatory-inversion-evaluation.csv`](articulatory-inversion-evaluation.csv) (6960 slot-filled, 83 pattern match, usual design in 75, 9 read in full)

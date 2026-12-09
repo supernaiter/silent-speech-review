@@ -25,7 +25,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`articulography-recognizer-sensing.csv`](articulography-recognizer-sensing.csv) (7329 slot-filled, 88 pattern match, usual design in 3, 6 read in full)
 - Inclusion rule: Recognizers that output phones or words as text from measured articulator point tracking (EMA coils, or magnets sensed by magnetometers as in PMA); acoustic input at test, acoustic-to-articulatory inversion, synthesis, talking heads, displays, corpora, tools and reviews excluded; versions merged by title. Prior = first public before 2010-03 (target first public 2010-09, Interspeech 2010); [concurrent] 2010-03 to 2011-03; [later] after 2011-03. Classified by how articulator movement is sensed: EMA coil tracking with reconstructed positions, or magnets on the articulators sensed by external magnetometers without position recovery (PMA).
-- Used in: [Evaluation of a Silent Speech Interface Based on Magnetic Sensing](../../reviews/evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing/)
+- Used in: [Evaluation of a Silent Speech Interface Based on Magnetic Sensing](../../reviews/evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing/), [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../../reviews/silent-speech-command-word-recognition-using-electro-optical-stomatography/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -48,6 +48,11 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Continuous Speech Recognition Using Articulatory Data | 2000 |  |
 | Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary | 2017 |  |
 | Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing | 2016 |  |
+| doi-10.1145-3491102.3502015 |  |  |
+| Advances in combined electro-optical palatography |  |  |
+| Multiview Representation Learning via Deep CCA for Silent Speech Recognition | 2017 |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface | 2025 |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces |  |  |
 
 ## attention-weight-eeg-channel-subset
 
