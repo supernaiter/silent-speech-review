@@ -1,0 +1,132 @@
+{
+ "M01": {
+  "choice": "Voiced and silent reading; cloned-voice text",
+  "field": "Recorded production",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "Cloning needs 11.7 h of the wearer’s own voiced speech.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": "CTC plus cross-contrast with speech units",
+  "field": "Transcript targets",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "Cross-contrast loss taken from Benster et al.; removing it costs 3.1 points (25.9% to 29.0%).",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": "104 h synthetic pretraining, real fine-tuning",
+  "field": "Speech-driven generator, of 12",
+  "n": 12,
+  "matched": 8,
+  "matched_tier": "pattern match",
+  "verdict": "ahead",
+  "note": "First raw echo profiles generated from text for silent-speech pretraining; closest prior generates ultrasound features from audio [@hu2023uti]; 25.9% to 23.6% at 140 sessions.",
+  "sota": "27.9% LRS3 with 3,652 h synthetic video [@liu2023synthvsr]"
+ },
+ "M04": {
+  "choice": "Silent articulation",
+  "field": "Silent articulation",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "Same task as the corpus.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": "FMCW echo profiles from eyeglasses",
+  "field": "Corpus device",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "Device and front end unchanged from the corpus.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": "ResNet-18 and Transformer encoder, CTC",
+  "field": "Neural encoder with CTC",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "22.4 M parameters.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": "Training lexicon, 4-gram, rescoring, 5-seed ensemble",
+  "field": "n-gram, grammar or lexicon, of 31",
+  "n": 31,
+  "matched": 17,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "Same ingredients as Benster et al. in a different order; lexicon closed to 4,789 training word forms.",
+  "sota": "12.2% silent EMG [@benster2024crossmodal]"
+ },
+ "M08": {
+  "choice": "Text",
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "Word output after normalization.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": "None",
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": "None",
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": "SoniSpeech, 160 sessions",
+  "field": "One-speaker paired corpus",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "The 20 recovered sessions with channel duplication are worth 1.4 points.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": "1,000 test sentences, one speaker, no spread",
+  "field": "Held-out test set",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "Spread matters for the 0.1-point margin under 15% (see text).",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": "Eyeglasses from the corpus",
+  "field": "Wearable prototype",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match",
+  "verdict": "standard",
+  "note": "Hardware unchanged.",
+  "sota": "–"
+ }
+}

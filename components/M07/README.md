@@ -185,6 +185,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Language or text decoding studies whose ledger names scalp EEG or MEG. The design compared is the use-time language prior: n-gram or character language model with beam search, neural or large language model rescoring or generation, or none. Boundary: a language model used only to build stimuli or embeddings for training targets does not count; closed candidate-set ranking counts as none.
 - Used in: [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../../reviews/brain-to-text-decoding-a-non-invasive-approach-via-typing/), [Continuous Silent Speech Recognition using EEG](../../reviews/continuous-silent-speech-recognition-using-eeg/)
 
+## open-vocabulary-silent-speech-use-time-language-model
+
+- Table: [`open-vocabulary-silent-speech-use-time-language-model.csv`](open-vocabulary-silent-speech-use-time-language-model.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Text recognizers of silently articulated speech, or of speech sensed without a microphone at the articulators (surface EMG, ultrasound or MRI of the vocal tract, depth, throat strain, acoustic or radio sensing), scored by word error rate on sentence-level material. Boundary: recognizers of voiced or whispered audio or audio-visual input, lip reading of voiced video, speech-synthesis decoders without text output, brain-signal decoders, closed command sets, neuroscience studies and reviews are excluded; versions once. The design compared is the use-time language prior (none named; n-gram, grammar or lexicon; a large or neural language model that rescores or rewrites the output). prior = first public before 2026-04; [concurrent] 2026-04 to 2027-04 (target first public 2026-10-11, arXiv:2610.15671v1); [later] after 2027-04; a year without a month in 2026 is date unresolved.
+- Used in: [Synthesizing Ultrasonic Echo Profiles from Text for Open-Vocabulary Silent Speech Recognition](../../reviews/synthesizing-ultrasonic-echo-profiles-from-text-for-open-vocabulary-silent-speech-recognition/)
+
 ## reference-speaker-conditioning-at-inference
 
 - Table: [`reference-speaker-conditioning-at-inference.csv`](reference-speaker-conditioning-at-inference.csv) (119 slot-filled, 165 pattern match, usual design in 21, 3 read in full)
