@@ -10337,6 +10337,41 @@
    "quote": "MoME-23/4-MHSA 12.7M 2.9 3.0 4.2 4.3 3.5M 1.8 1.7 2.9 2.9",
    "by": "adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "Both video encoder and ASR models are kept frozen when performing the latent to latent training.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2312.09727",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "In this process, the audio base remains frozen, with training adjustments made solely to the visual base.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "We also evaluate the performance of a fine-tuned VSP-LLM(FT) with an unfrozen visual encoder.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "USR 2.0 ✓ 23.7 2.3 2.2",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "role": "sota",
+   "loc": "Sec. 1",
+   "quote": "Throughout training, both the SFM and visual encoder remain frozen, while the LLM is efficiently finetuned using low-rank adaptation (LoRA)",
+   "by": "speech-recognition-models-are-strong-lip-readers"
   }
  ],
  "known_item_recall": {
@@ -10400,6 +10435,7 @@
   "adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms",
   "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition",
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
+  "speech-recognition-models-are-strong-lip-readers",
   "whisper-flamingo-integrating-visual-features-into-whisper-for-audio-visual-speech-recognition-and-tr"
  ],
  "tally": {
@@ -11029,5 +11065,82 @@
   "unit": "% WER",
   "timing": "later",
   "confirmed_in_text": true
+ },
+ "inclusion_rule_speech-recognition-models-are-strong-lip-readers": "Topic rule (the VSR/AVSR population classified by the training regime its text names; 739 unique studies without the target), dated against 2024-09. Adds the regime of training only an interface into a frozen pretrained speech-recognition or language model (the prior designs of the M06 classification of this review). Boundary: a study counts under every regime its text names (upper bound); distillation from an ASR teacher without reusing its weights belongs to M02; versions once by study key.",
+ "dated_pattern_counts_speech-recognition-models-are-strong-lip-readers": {
+  "cutoffs": "first public relative to the target (2024-09, Interspeech 2024; no earlier preprint): prior before 2024-03, [concurrent] 2024-03 to 2025-03, [later] after 2025-03; month from the arXiv id, else year (2024 and 2025 without a month: date unresolved); versions grouped by study key; both versions of the target excluded; keyword matches in the main paper text (reference list and appendices after it removed), related-work mentions included (upper bounds)",
+  "population_unique": 739,
+  "source": "regime counts of the same population at the same cutoff (dated_pattern_counts_large-language-models-are-strong-audio-visual-speech-recognition-learners in this table)",
+  "prior": {
+   "population": 407,
+   "end_to_end_or_full_finetune": 193,
+   "frozen_encoder": 17,
+   "adapter_or_prompt": 14,
+   "lora": 3
+  },
+  "prior_frozen_recognizer_with_trained_interface": {
+   "arxiv-2308.06112": "Lip2Vec: video encoder and ASR frozen, prior network only (read)",
+   "arxiv-2312.09727": "LiteVSR: audio base frozen while the visual base is trained, then end-to-end CTC fine-tuning (read)",
+   "arxiv-2402.15151": "VSP-LLM: visual encoder frozen, QLoRA on LLaMA2-7B; FT variant unfreezes the encoder (read)",
+   "arxiv-2306.06410": "OpenSR few-shot: encoder and decoder frozen, cluster-prompt embeddings tuned (read)"
+  }
+ },
+ "usual_approach_speech-recognition-models-are-strong-lip-readers": {
+  "design": "end-to-end training or full fine-tuning named (193 of 407 prior); frozen encoder named 17, adapters or prompt tuning 14, LoRA 3; only an interface trained into frozen models in Lip2Vec and the OpenSR few-shot setting; LiteVSR in pre-training only; VSP-LLM QLoRA-tunes its LLM",
+  "n": 193,
+  "tier": "pattern match",
+  "population_unique": 407,
+  "pids": [
+   "arxiv-2308.06112",
+   "arxiv-2306.06410",
+   "arxiv-2312.09727",
+   "arxiv-2402.15151"
+  ],
+  "note": "prior studies (before 2024-03); mentions included (upper bound)"
+ },
+ "state_of_the_art_speech-recognition-models-are-strong-lip-readers": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER at 30 labelled hours with LRS3+VoxCeleb2 unlabelled (1,759 h), USR 2.0 Large, semi-supervised training of one model, no external LM; frozen-model reuse: UASR-LLM-L 25.3% (2025)",
+  "value": 23.7,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_speech-recognition-models-are-strong-lip-readers": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 740,
+  "population_prior": 407,
+  "usual_approach": {
+   "design": "end-to-end training or full fine-tuning named (193 of 407 prior); frozen encoder named 17, adapters or prompt tuning 14, LoRA 3; only an interface trained into frozen models in Lip2Vec and the OpenSR few-shot setting; LiteVSR in pre-training only; VSP-LLM QLoRA-tunes its LLM",
+   "n": 193,
+   "tier": "pattern match",
+   "population_unique": 407,
+   "pids": [
+    "arxiv-2308.06112",
+    "arxiv-2306.06410",
+    "arxiv-2312.09727",
+    "arxiv-2402.15151"
+   ],
+   "note": "prior studies (before 2024-03); mentions included (upper bound)"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2602.19316",
+   "year": 2026,
+   "metric": "LRS3 VSR WER at 30 labelled hours with LRS3+VoxCeleb2 unlabelled (1,759 h), USR 2.0 Large, semi-supervised training of one model, no external LM; frozen-model reuse: UASR-LLM-L 25.3% (2025)",
+   "value": 23.7,
+   "unit": "% WER",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": [
+   "arxiv-2308.06112",
+   "arxiv-2312.09727",
+   "arxiv-2402.15151",
+   "arxiv-2602.19316",
+   "arxiv-2510.22961",
+   "arxiv-2306.06410"
+  ],
+  "known_item_recall": 1.0
  }
 }

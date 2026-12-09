@@ -10429,6 +10429,62 @@
    "loc": "Sec. 1",
    "quote": "integrate-and-fire (I&F) module to model the correspondence",
    "by": "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2308.06112",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4",
+   "quote": "The generated audio representation is then decoded to text using an off-the-shelf Audio Speech Recognition (ASR) model.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2312.09727",
+   "role": "prior",
+   "loc": "Sec. 1.2",
+   "quote": "our approach directly reuses the top layers of the ASR model, while the lower sections are replicated to infer the intermediate features from visual inputs.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2402.15151",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "(Touvron et al., 2023) and fine-tune it using QLoRA",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "from an ASR model with a teacher-student approach.",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "role": "sota",
+   "loc": "Table I",
+   "quote": "UASR-LLM-L (Ours)✓25.32.5 1.9 39.23.5",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2510.22961",
+   "role": "sota",
+   "loc": "Table II",
+   "quote": "UASR-LLM-L (Ours)✓21.40.87 0.8035.42.7",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2306.06410",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "At the same time, we freeze the parameters of",
+   "by": "speech-recognition-models-are-strong-lip-readers"
+  },
+  {
+   "pid": "arxiv-2207.07036",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "model ﬁne-tuned only on audio can perform well with audio-visual and visual",
+   "by": "speech-recognition-models-are-strong-lip-readers"
   }
  ],
  "known_item_recall": {
@@ -10480,7 +10536,8 @@
   "cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition",
   "large-language-models-are-strong-audio-visual-speech-recognition-learners",
   "lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr",
-  "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens"
+  "mms-llama-efficient-llm-based-audio-visual-speech-recognition-with-minimal-multimodal-speech-tokens",
+  "speech-recognition-models-are-strong-lip-readers"
  ],
  "dated_pattern_counts_large-language-models-are-strong-audio-visual-speech-recognition-learners": {
   "cutoffs": "first public relative to the target (2024-09): prior before 2024-03, [concurrent] 2024-03 to 2025-03, [later] after 2025-03; month from the arXiv id, else year (2024 and 2025 without a month: date unresolved); versions grouped by ledger key; target (both wiki versions) excluded; full-text pattern match, related-work mentions included (upper bounds)",
@@ -10918,5 +10975,158 @@
   "unread": 988,
   "confirmed_unique": 0,
   "known_item_recall": null
+ },
+ "inclusion_rule_speech-recognition-models-are-strong-lip-readers": "Topic rule (VSR/AVSR studies with text output and their decoders; 739 unique studies without the target), dated against 2024-09. Within it, the studies whose text names a pretrained audio speech-recognition model in a lip-reading context (off-the-shelf ASR, frozen ASR, Whisper or wav2vec kept frozen, a pretrained ASR or speech-recognition model or decoder applied to lip or video input, Lip2Vec) are classified by design: the ASR stack, or part of it, decodes video-derived features at test (counted) versus an ASR used only as teacher, pseudo-labeller, scorer or audio branch of an audio-visual recognizer (excluded). Boundary: designs that need audio at test are excluded; a pretrained text LLM as decoder is counted separately; versions once by study key. Known prior designs outside the keyword matches are added: zero-shot modality transfer, where a recognizer trained on audio-text pairs over a shared audio-visual encoder decodes video (u-HuBERT, OpenSR).",
+ "dated_pattern_counts_speech-recognition-models-are-strong-lip-readers": {
+  "cutoffs": "first public relative to the target (2024-09, Interspeech 2024; no earlier preprint): prior before 2024-03, [concurrent] 2024-03 to 2025-03, [later] after 2025-03; month from the arXiv id, else year (2024 and 2025 without a month: date unresolved); versions grouped by study key; both versions of the target excluded; keyword matches in the main paper text (reference list and appendices after it removed), related-work mentions included (upper bounds)",
+  "population_unique": 739,
+  "bins": {
+   "undated": 146,
+   "later": 135,
+   "prior": 407,
+   "concurrent": 51
+  },
+  "design_regex": {
+   "asr_reuse": "Lip2Vec; off-the-shelf ASR or speech recognizer; pretrained ASR or speech-recognition model or decoder within 80 characters of lip/visual/video/VSR; frozen ASR, Whisper or wav2vec; ASR, Whisper or wav2vec kept frozen",
+   "whisper": "Whisper (also matches whispered speech)",
+   "visual_to_audio_mapping": "mapping, projecting or translating visual or lip features into audio, acoustic or ASR feature or latent space"
+  },
+  "counts": {
+   "prior": {
+    "whisper": 20,
+    "asr_reuse": 17,
+    "visual_to_audio_mapping": 1
+   },
+   "concurrent": {
+    "asr_reuse": 13,
+    "whisper": 20,
+    "visual_to_audio_mapping": 3
+   },
+   "later": {
+    "whisper": 61,
+    "asr_reuse": 18,
+    "visual_to_audio_mapping": 2
+   },
+   "undated": {
+    "whisper": 15,
+    "asr_reuse": 4,
+    "visual_to_audio_mapping": 2
+   }
+  },
+  "prior_asr_reuse_classified": {
+   "arxiv-2112.04748": "include: video-to-speech output fine-tuned on a pretrained speech recognizer (cascade lip reader, LipSound2)",
+   "arxiv-2308.06112": "include: frozen off-the-shelf Wav2Vec2.0 ASR decodes visual latents mapped to audio latents; no video-text labels (Lip2Vec, read)",
+   "arxiv-2308.09311": "include: decoder trained on audio-text pairs from audio speech units, cascaded with a visual encoder for lip reading (Kim et al.)",
+   "arxiv-2312.09727": "include: top layers of a trained Conformer-CTC ASR used as the lip-reading head; visual base trained against the frozen audio base, then end-to-end CTC fine-tuning (LiteVSR, read; cited by the target as [27])",
+   "arxiv-1911.12747": "exclude: ASR teacher distillation, no ASR weights in the lip reader (same group: Afouras, Chung, Zisserman)",
+   "arxiv-2204.01725": "exclude: mention of ASR-teacher distillation",
+   "arxiv-2209.01768": "exclude: pretrained ASR as the audio branch of audio-visual recognition (audio at test)",
+   "arxiv-2212.11377": "exclude: off-the-shelf recognizer used to score synthesized speech",
+   "arxiv-2302.08841": "exclude: frozen ASR as a training loss for lip-to-speech synthesis",
+   "arxiv-2303.14307": "exclude: pretrained ASR as pseudo-labeller (Auto-AVSR)",
+   "arxiv-2303.17200": "exclude: mention of ASR pseudo-labelling",
+   "arxiv-2308.07593": "exclude: mention of ASR-teacher distillation; audio knowledge stored in memory, decoder trained with the recognizer",
+   "arxiv-2309.08535": "exclude: Whisper as pseudo-labeller",
+   "arxiv-2311.14063": "exclude: mention of ASR pseudo-labelling; Whisper used for dataset transcripts",
+   "arxiv-2312.13873": "exclude: pretrained ASR extended with an audio-visual fusion module (audio at test)",
+   "doi-10.1038-s41598-022-26155-5": "exclude: two-stage visual recognizer for intensive-care patients; pretrained ASR named in the text without reuse of its weights for video input",
+   "isca-afouras19_lipsconcealed": "exclude: cloud ASR used to score enhanced audio (same group)"
+  },
+  "prior_asr_reuse_designs": 4,
+  "prior_asr_reuse_excluded": 13,
+  "prior_asr_reuse_known_outside_matches": {
+   "arxiv-2207.07036": "include: fine-tuned on audio-text only, then decodes visual input zero-shot through the shared audio-visual encoder (u-HuBERT, read; cited by the target as [21])",
+   "arxiv-2306.06410": "include: decoder trained on audio-text pairs over a frozen AV-HuBERT encoder decodes video zero-shot; few-shot setting tunes cluster-prompt embeddings with text cross-entropy while encoder and decoder stay frozen (OpenSR, ACL 2023, read; not cited by the target)"
+  },
+  "prior_asr_reuse_designs_total": 6,
+  "concurrent_outside_setting": "arxiv-2503.21408 (VALLR, 2025-03): 18.7% LRS3 WER at 30 labelled hours with a LoRA-tuned LLM reconstructing sentences from predicted phonemes, no unlabelled pre-training; no reuse of a pretrained speech model, so outside the state-of-the-art setting",
+  "prior_visual_to_audio_mapping": [
+   "arxiv-2308.06112 (Lip2Vec)"
+  ],
+  "prior_whisper_hits_note": "20 prior keyword matches: Whisper as pseudo-labeller or dataset tool (arxiv-2303.14307, arxiv-2309.08535, arxiv-2311.14063, arxiv-2401.09802), audio-only or audio-visual baselines (arxiv-2303.00628, arxiv-2305.11095, arxiv-2312.13873, arxiv-2401.09759, arxiv-2402.05457), whispered-speech mode (the rest); none feeds video features into Whisper",
+  "concurrent_asr_reuse_classified": {
+   "arxiv-2409.07210": "video-only design reusing ASR parts (LiteVSR follow-up)",
+   "arxiv-2403.18843": "ASR-teacher distillation (JEP-KD)",
+   "arxiv-2502.05766": "distillation from speech foundation models",
+   "arxiv-2409.12370": "audio-visual (audio at test)",
+   "arxiv-2412.19005": "audio-visual (audio at test)",
+   "arxiv-2502.01547": "audio-visual Whisper (audio at test)",
+   "arxiv-2502.01709": "adapters into a pretrained ASR for audio-visual recognition (audio at test)",
+   "acl-2025-mms-llama": "mention",
+   "arxiv-2409.12319": "mention of pseudo-labelling; audio-visual LLM",
+   "arxiv-2410-16438-alignvsr": "cross-modal alignment to audio features during training",
+   "arxiv-2411.02256": "mention",
+   "arxiv-2503.06273": "LLM decoder of language-agnostic speech representations",
+   "arxiv-2503.21408": "LLM second stage on phonemes"
+  },
+  "prior_llm_decoder": "1 of 407 prior studies decodes visual speech with a pretrained LLM (VSP-LLM, arxiv-2402.15151, read), from the dated counts of the same population at the same cutoff"
+ },
+ "usual_approach_speech-recognition-models-are-strong-lip-readers": {
+  "design": "a text decoder trained with the recognizer from video-text pairs (CTC named in 146 of 407 prior studies, attention encoder-decoder 136, hybrid CTC/attention 55; mentions); a pretrained audio speech-recognition stack decodes video-derived features in 6 prior designs (LipSound2, Lip2Vec, Kim et al., LiteVSR from 17 keyword matches; u-HuBERT and OpenSR outside them); a pretrained LLM decoder in 1 (VSP-LLM)",
+  "n": 146,
+  "tier": "pattern match",
+  "population_unique": 407,
+  "pids": [
+   "arxiv-2308.06112",
+   "arxiv-2312.09727",
+   "arxiv-2112.04748",
+   "arxiv-2308.09311",
+   "arxiv-2207.07036",
+   "arxiv-2306.06410",
+   "arxiv-2402.15151"
+  ],
+  "note": "prior studies (before 2024-03); mentions included (upper bound); decoder-family counts from the dated counts of this population at the same cutoff"
+ },
+ "state_of_the_art_speech-recognition-models-are-strong-lip-readers": {
+  "pid": "arxiv-2510.22961",
+  "year": 2025,
+  "metric": "LRS3 VSR WER among decoders reusing a frozen pretrained speech model: frozen speech foundation model (WavLM-large) and frozen visual encoder, LoRA-tuned 7B LLM decoder, 30 labelled and 1,759 unlabelled hours (21.4% with 433 labelled hours)",
+  "value": 25.3,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "tally_speech-recognition-models-are-strong-lip-readers": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 740,
+  "population_prior": 407,
+  "asr_reuse_prior_matches": 17,
+  "asr_reuse_prior_designs": 4,
+  "asr_reuse_prior_designs_with_known": 6,
+  "usual_approach": {
+   "design": "a text decoder trained with the recognizer from video-text pairs (CTC named in 146 of 407 prior studies, attention encoder-decoder 136, hybrid CTC/attention 55; mentions); a pretrained audio speech-recognition stack decodes video-derived features in 6 prior designs (LipSound2, Lip2Vec, Kim et al., LiteVSR from 17 keyword matches; u-HuBERT and OpenSR outside them); a pretrained LLM decoder in 1 (VSP-LLM)",
+   "n": 146,
+   "tier": "pattern match",
+   "population_unique": 407,
+   "pids": [
+    "arxiv-2308.06112",
+    "arxiv-2312.09727",
+    "arxiv-2112.04748",
+    "arxiv-2308.09311",
+    "arxiv-2207.07036",
+    "arxiv-2306.06410",
+    "arxiv-2402.15151"
+   ],
+   "note": "prior studies (before 2024-03); mentions included (upper bound); decoder-family counts from the dated counts of this population at the same cutoff"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2510.22961",
+   "year": 2025,
+   "metric": "LRS3 VSR WER among decoders reusing a frozen pretrained speech model: frozen speech foundation model (WavLM-large) and frozen visual encoder, LoRA-tuned 7B LLM decoder, 30 labelled and 1,759 unlabelled hours (21.4% with 433 labelled hours)",
+   "value": 25.3,
+   "unit": "% WER",
+   "timing": "later",
+   "confirmed_in_text": true
+  },
+  "read": [
+   "arxiv-2308.06112",
+   "arxiv-2312.09727",
+   "arxiv-2402.15151",
+   "arxiv-2510.22961",
+   "arxiv-1911.12747",
+   "arxiv-2306.06410",
+   "arxiv-2207.07036"
+  ],
+  "known_item_recall": 1.0
  }
 }

@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRS3, VoxCeleb2"
+     ],
+     "field": "Voiced corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Voiced TED/YouTube speech, as in the field."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts only"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Lip2Vec regresses audio latents instead [@djilali2023lip2vec]."
+    },
+    "M03": {
+     "choice": [
+      "Mapper into frozen Whisper; encoder tuned 2 epochs"
+     ],
+     "field": "Full fine-tuning; of 407 prior",
+     "n": 407,
+     "matched": 193,
+     "verdict": "standard",
+     "note": "Fig. 1 says only the mapper is trained; Sec. 4.2 also tunes the encoder."
+    },
+    "M04": {
+     "choice": [
+      "Video only at test"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Mouth crops"
+     ],
+     "field": "Mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Frozen Whisper on mapped features"
+     ],
+     "field": "Decoder trained with recognizer (CTC); of 407 prior",
+     "n": 407,
+     "matched": 146,
+     "verdict": "standard",
+     "note": "6 prior ASR-reuse designs, incl. Lip2Vec, LiteVSR, OpenSR (Appendix)."
+    },
+    "M07": {
+     "choice": [
+      "Beam 40, no external LM"
+     ],
+     "field": "Neural LM or none",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The frozen decoder carries its own language prior."
+    },
+    "M08": {
+     "choice": [
+      "Whisper BPE text"
+     ],
+     "field": "Subword text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 transcripts"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No public language-ID benchmark (Sec. 6)."
+    },
+    "M12": {
+     "choice": [
+      "One WER per cell, no spread"
+     ],
+     "field": "No run spread; of 88 prior LRS3",
+     "n": 88,
+     "matched": 86,
+     "verdict": "behind",
+     "note": "Three earlier works report run spread, e.g. ten runs [@ma2022visual]."
+    },
+    "M13": {
+     "choice": [
+      "Training GPUs only"
+     ],
+     "field": "Mixed",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Compute saving claimed without figures (Sec. 1)."
+    }
+   }
+  }
+ ]
+}
