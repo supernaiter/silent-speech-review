@@ -285,6 +285,57 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Cross-brain transfer of high-performance intracortical speech and handwriting decoders |  |  |
 | Teaching Wav2Vec2 the language of the brain | 2025 |  |
 
+## contactless-sensing-word-recognition-split
+
+- Table: [`contactless-sensing-word-recognition-split.csv`](contactless-sensing-word-recognition-split.csv) (6960 slot-filled, 49 pattern match, usual design in 8, 5 read in full)
+- Inclusion rule: Include decoders that recognise speech units (words, commands, phrases, sentences, syllables or phonemes) from radio sensing (impulse or continuous-wave radar, mmWave, Wi-Fi, RFID backscatter, microwave) or active acoustic sensing (ultrasonic Doppler, inaudible echoes) of articulator motion, silent or voiced, with the sensor contactless, worn or skin-attached (marked per study). Boundary: recovery of the acoustic waveform from throat or wall vibration, speech synthesis without recognition, voice activity or mouth-state detection, authentication, physical modelling, reviews and recordings without an evaluated recognizer are excluded; versions of one study are merged by title and count once; studies the target cites that are absent from the collection are included and counted as having no source text; timing against the target's first public month 2025-09: prior before 2025-03, [concurrent] 2025-03 to 2026-03, [later] after 2026-03.
+- Used in: [IR-UWB Radar-Based Contactless Silent Speech Recognition with Attention-Enhanced Temporal Convolutional Networks](../../reviews/ir-uwb-radar-based-contactless-silent-speech-recognition-with-attention-enhanced-temporal-convol/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| End-to-end Silent Speech Recognition with Acoustic Sensing |  |  |
+| A large-scale multimodal dataset of human speech recognition |  |  |
+| IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases |  |  |
+| Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | 2026 |  |
+| Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | 2026 |  |
+| SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces |  |  |
+| Pushing the limits of remote RF sensing by reading lips under the face mask | 2022 |  |
+| A comprehensive multimodal dataset for contactless lip reading and acoustic analysis | 2023 |  |
+| Silent speech command word recognition using stepped frequency continuous wave radar |  |  |
+| Artificial intelligence enabled smart mask for speech recognition for future hearing devices | 2024 |  |
+| IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases | 2023 |  |
+| HPSpeech: Silent Speech Interface for Commodity Headphones |  |  |
+| M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces |  |  |
+| Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar | 2016 |  |
+| Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar |  |  |
+| A user-friendly headset for radar-based silent speech recognition | 2022 |  |
+| A User-Friendly Headset for Radar-Based Silent Speech Recognition |  |  |
+| RaSSpeR: Radar-based Silent Speech Recognition | 2021 |  |
+| RaSSpeR: Radar-based Silent Speech Recognition |  |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface | 2025 |  |
+| Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces |  |  |
+| Evaluation of different antenna types and positions in a stepped frequency continuous-wave radar for silent speech recognition | 2022 |  |
+| Evaluation of Different Antenna Types and Positions in a Stepped Frequency Continuous-Wave Radar-Based Silent Speech Interface |  |  |
+| SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces | 2026 |  |
+| A comprehensive multimodal dataset for contactless lip reading and acoustic analysis | 2023 |  |
+| A comprehensive multimodal dataset for contactless lip reading and acoustic analysis | 2023 |  |
+| Microwave Speech Recognizer Empowered by a Programmable Metasurface | 2024 |  |
+| Artificial intelligence enabled smart mask for speech recognition for future hearing devices | 2024 |  |
+| A large-scale Wi-Fi channel state information dataset for contactless human speech recognition | 2026 |  |
+| Towards contactless silent speech recognition based on detection of active and visible articulators using IR-UWB radar | 2016 |  |
+| Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar | 2022 |  |
+| Silent speech command word recognition using stepped frequency continuous wave radar | 2022 |  |
+| Pushing the limits of remote RF sensing by reading lips under the face mask | 2022 |  |
+| Pushing the limits of remote RF sensing by reading lips under the face mask | 2022 |  |
+| Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar |  |  |
+| Multimodal Speech Recognition with Ultrasonic Sensors |  |  |
+| Enhancing Multimodal Silent Speech Interfaces with Feature Selection |  |  |
+| Word Error Rate Comparison between Single and Double Radar Solutions for Silent Speech Recognition |  |  |
+| SoundLip: Enabling Word and Sentence-level Lip Interaction for Smart Devices |  |  |
+| mSilent: Towards General Corpus Silent Speech Recognition Using COTS mmWave Radar |  |  |
+| TWLip: Exploring Through-Wall Word-Level Lip Reading Based on Coherent SISO Radar |  |  |
+| TWLip-Seq: A Novel Through-Wall Lip-Reading Approach via Sequence-to-Sequence Models and 4-D Radar |  |  |
+
 ## cross-corpus-avsr-generalization
 
 - Table: [`cross-corpus-avsr-generalization.csv`](cross-corpus-avsr-generalization.csv) (6960 slot-filled, 75 pattern match, usual design in 33, 4 read in full)
