@@ -2805,6 +2805,29 @@
    "loc": "Abstract",
    "quote": "3D spatio-temporal encoding with a multi-layer Transformer",
    "added_by": "dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface"
+  },
+  {
+   "pid": "isca-lucey05_avsp",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "The DCT has gained its popularity in AVSR, through its ability to compactly represent visual speech just as effectively as PCA and LDA without requiring supervision",
+   "by": "recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface"
+  },
+  {
+   "pid": "conf-icphs2011-cai-visual-speech-recognition",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "this subset is constructed so as to be phonetically balanced",
+   "by": "recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface",
+   "timing": "concurrent",
+   "note": "concurrent same-group paper (2011-08); role field limited to target, sota or prior"
+  },
+  {
+   "pid": "isca-potamianos01_eurospeech",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "the 24 highest-energy (over all training data) DCT coefﬁcients are retained as static features",
+   "by": "recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface"
   }
  ],
  "known_item_recall": {
@@ -2861,6 +2884,7 @@
   "denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction",
   "dnn-based-ultrasound-to-speech-conversion-for-a-silent-speech-interface",
   "eigentongue-feature-extraction-for-an-ultrasound-based-silent-speech-interface",
+  "recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface",
   "updating-the-silent-speech-challenge-benchmark-with-deep-learning"
  ],
  "ledger_tally_denoising-convolutional-autoencoder-based-b-mode-ultrasound-tongue-image-feature-extraction": {
@@ -3524,5 +3548,137 @@
    "isca-canevari15_interspeech (EMA dataset, excluded)"
   ],
   "result": "no ultrasound-to-speech study first public before 2017-08 outside the population; correlation-ranked selection hits before the target: isca-jaumardhakoun16_interspeech only (ultrasound and lips), plus isca-freitas14-featselect (multimodal word classification, cross-signal)"
+ },
+ "usual_approach_at_target_time_recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface": {
+  "design": "PCA projections (EigenTongues/EigenLips), about 30 coefficients per stream",
+  "n": 7,
+  "tier": "pattern match",
+  "population_unique": 10,
+  "pids": [
+   "icassp2007-hueber-eigentongue-ssi",
+   "isca-hueber07_interspeech",
+   "isca-hueber08b_phonerec",
+   "isca-hueber08_segvocoder",
+   "isca-hueber09_cdms",
+   "doi-10.1016-j.specom.2009.11.004",
+   "isca-florescu10_interspeech"
+  ],
+  "note": "Studies first public before 2011-02 that compress ultrasound tongue images into feature vectors for recognition, synthesis or mapping: 10 unique, all by the target group; 7 with source text, all PCA, 0 DCT (main-text keyword matches; the ICPhS 2007 Ouisper paper reports the same experiment as Interspeech 2007 and is merged with it); 3 without source text in the collection (Denby and Stone, ICASSP 2004; Denby et al., ICASSP 2006; the 2009 thesis, which the group's later papers describe as EigenTongue based), feature type not verified. [Concurrent], same group: Denby et al. ISSP 2011 (DCT and PCA), Cai et al. ICPhS 2011 and Hueber et al. Interspeech 2011 (PCA). Excluded: tongue-contour shape models (Qin et al. 2010), murmur-microphone conversion (Tran et al. 2009), a 2011 thesis without ultrasound features. The DCT of lip images was a common lip-reading front end, e.g. 24 DCT coefficients in 10,400-word visual recognition (Potamianos et al. 2001), and 'has gained its popularity in AVSR' (Lucey et al. 2005)."
+ },
+ "decisions_recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface": [
+  {
+   "pid": "icassp2007-hueber-eigentongue-ssi",
+   "first_public": "2007-04",
+   "decision": "include",
+   "design": "PCA"
+  },
+  {
+   "pid": "isca-hueber07_interspeech",
+   "first_public": "2007-08",
+   "decision": "include",
+   "design": "PCA"
+  },
+  {
+   "pid": "icphs2007-hueber-ouisper",
+   "first_public": "2007-08",
+   "decision": "merged",
+   "design": "PCA; same experiment as isca-hueber07_interspeech, merged"
+  },
+  {
+   "pid": "isca-hueber08b_phonerec",
+   "first_public": "2008-09",
+   "decision": "include",
+   "design": "PCA"
+  },
+  {
+   "pid": "isca-hueber08_segvocoder",
+   "first_public": "2008-09",
+   "decision": "include",
+   "design": "PCA"
+  },
+  {
+   "pid": "isca-hueber09_cdms",
+   "first_public": "2009-09",
+   "decision": "include",
+   "design": "PCA"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.11.004",
+   "first_public": "2009-11",
+   "decision": "include",
+   "design": "PCA"
+  },
+  {
+   "pid": "isca-florescu10_interspeech",
+   "first_public": "2010-09",
+   "decision": "include",
+   "design": "PCA"
+  },
+  {
+   "pid": "issp2011-denby-portable-ssi",
+   "first_public": "2011-06",
+   "decision": "concurrent",
+   "design": "DCT and PCA"
+  },
+  {
+   "pid": "conf-icphs2011-cai-visual-speech-recognition",
+   "first_public": "2011-08",
+   "decision": "concurrent",
+   "design": "PCA"
+  },
+  {
+   "pid": "isca-hueber11-usmapping",
+   "first_public": "2011-08",
+   "decision": "concurrent",
+   "design": "PCA"
+  },
+  {
+   "pid": "isca-qin10b_interspeech",
+   "first_public": "2010-09",
+   "decision": "exclude",
+   "design": "tongue-contour shape model"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-230",
+   "first_public": "2009-09",
+   "decision": "exclude",
+   "design": "murmur microphone and face video, no ultrasound"
+  },
+  {
+   "pid": "w-2246823171",
+   "first_public": "2011-08",
+   "decision": "exclude",
+   "design": "thesis on whispered speech conversion, no ultrasound features"
+  },
+  {
+   "pid": "t:speechsynthesisfromrealtimeultrasoundimagesofthetonguedenbyandstoneicassp2004",
+   "first_public": "2004-05",
+   "decision": "include",
+   "design": "not verified (no source text)"
+  },
+  {
+   "pid": "t:prospectsforasilentspeechinterfaceusingultrasoundimagingdenbyetalicassp2006",
+   "first_public": "2006-05",
+   "decision": "include",
+   "design": "not verified (no source text)"
+  },
+  {
+   "pid": "t:reconstitutiondelaparoleparimagerieultrasonoreetvideodelappareilvocal",
+   "first_public": "2009-12",
+   "decision": "include",
+   "design": "not verified (no source text; target ref. 7)"
+  }
+ ],
+ "known_item_recall_recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface": {
+  "seeds": [
+   "icassp2007-hueber-eigentongue-ssi",
+   "isca-hueber07_interspeech",
+   "isca-hueber09_cdms",
+   "doi-10.1016-j.specom.2009.11.004",
+   "isca-florescu10_interspeech",
+   "issp2011-denby-portable-ssi"
+  ],
+  "found": 6,
+  "recall": 1.0
  }
 }

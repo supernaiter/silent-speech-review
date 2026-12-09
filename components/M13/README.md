@@ -2,6 +2,44 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## articulatory-signal-recognizer-runtime
+
+- Table: [`articulatory-signal-recognizer-runtime.csv`](articulatory-signal-recognizer-runtime.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Same population and boundary as the M07 topic (non-acoustic recognizers from articulatory and neural signals measured on the speaker, dated against 2011-08, prior before 2011-02; [concurrent] 2011-02 to 2012-02; [later] after 2012-02), classified by whether the main text reports the recognizer's speed (real-time factor, decoding or processing time, latency) or an online test. Later candidates are not classified for speed; the state of the art is chosen among later papers read in full, preferring online continuous large-vocabulary decoding as in the target's claim.
+- Used in: [Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface Employing a Language Model](../../reviews/recognition-and-real-time-performances-of-a-lightweight-ultrasound-based-silent-speech-interface/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface |  |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface |  |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface |  |  |
+| Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition |  |  |
+| Impact of Different Speaking Modes on EMG-based Speech Recognition |  |  |
+| A Spectral Mapping Method for EMG-based Recognition of Silent Speech |  |  |
+| Automatic Speech Recognition Experiments with Articulatory Data |  |  |
+| Brain wave recognition of words |  |  |
+| Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture |  |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips |  |  |
+| Continuous Speech Recognition Using Articulatory Data |  |  |
+| Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
+| Disordered Speech Recognition Using Acoustic and sEMG Signals |  |  |
+| Evaluation of a Silent Speech Interface Based on Magnetic Sensing |  |  |
+| Hidden Markov Model Classification of Myoelectric Signals in Speech |  |  |
+| Modeling Coarticulation in EMG-based Continuous Speech Recognition |  |  |
+| Session-Independent EMG-Based Speech Recognition |  |  |
+| Session Independent Non-Audible Speech Recognition Using Surface Electromyography |  |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face |  |  |
+| Speech Recognition Using EMG; Mime Speech Recognition |  |  |
+| Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography |  |  |
+| Towards a Segmental Vocoder Driven by Ultrasound and Optical Images of the Tongu |  |  |
+| Towards Continuous Speech Recognition Using Surface Electromyography |  |  |
+| Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography |  |  |
+| Wavelet-based Front-End for Electromyographic Speech Recognition |  |  |
+| Multi resolution discriminative models for subvocalic speech recognition |  |  |
+| Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition |  |  |
+| Reconstitution de la parole par imagerie ultrasonore et video de l appareil vocal (doctoral thesis, Hueber) |  |  |
+| Decoding spoken words using local field potentials recorded from the cortical surface |  |  |
+
 ## imagined-speech-eeg-online-operation
 
 - Table: [`imagined-speech-eeg-online-operation.csv`](imagined-speech-eeg-online-operation.csv) (6075 slot-filled, 445 pattern match, usual design in 110, 1 read in full)
