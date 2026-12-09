@@ -1,0 +1,43 @@
+{
+ "target": "doi-10.1371-journal.pone.0233282",
+ "aliases": [
+  "pmc7252628_innerspeech"
+ ],
+ "first_public": "2019-09",
+ "window": "prior = first public before 2019-03; [concurrent] = 2019-03 to 2020-03; [later] = after 2020-03",
+ "setting": "Surface-EMG speech decoders first public before 2019-03, one population for M04 and M12; versions merged by title; EMG analyses without a decoder excluded from counts and named as design ancestry; EEG, MEG and intracranial covert-speech work used as cross-signal precedents through the published tables.",
+ "changed": [
+  "M04",
+  "M12"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "Separate training per condition: each random forest is trained on trials of the condition it is tested on.",
+  "M02": "Class labels from the prompted nonword (rounded or spread); no training-only signal.",
+  "M03": "No calibration or adaptation; one model per condition with repeated 10-fold cross-validation inside the training partition.",
+  "M05": "Five bipolar wireless sensors over single muscles (OOI, ZYG, COR, FRO, forearm FCR), placed by psychophysiology guidelines.",
+  "M06": "Per-trial baseline-standardized mean amplitude of four facial muscles into a random forest; Bayesian multilevel models for the confirmatory test.",
+  "M07": "No lexicon or language model; two classes.",
+  "M08": "Binary phonetic class label per one-second trial.",
+  "M09": "Offline study; no confirmation step.",
+  "M10": "Offline study; no correction step.",
+  "M11": "Prompted nonwords designed per class; one item (/ʒiʒi/) flagged by the authors.",
+  "M13": "Laboratory, wired-to-skin wireless sensors with adhesive interfaces, video and microphone monitoring; offline."
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "covert-speech-decoding-with-paired-overt-condition",
+   "reuse": "components/M04/covert-speech-decoding-with-paired-overt-condition.json",
+   "inclusion_rule": "Surface-EMG speech decoders first public before 2019-03, classified by the production modes tested in the same speakers: vocalized only, silent articulation, or a no-movement condition (inner speech, mental rehearsal, sub-auditory reading, internal vocalization without lip movement); for no-movement studies, whether an overt condition on the same items and a listening condition are also recorded. Boundary: EEG, MEG and intracranial decoders are cross-signal precedents only; EMG analyses without a decoder and reviews are excluded; versions count once.",
+   "metric": "classification accuracy in the no-movement condition, with class count and chance"
+  },
+  {
+   "slot": "M12",
+   "topic": "emg-decoder-speaker-and-session-count",
+   "reuse": "components/M12/emg-decoder-speaker-and-session-count.json",
+   "inclusion_rule": "The M04 population, classified by how test data relate to speakers: one speaker; per-speaker or per-session models with per-speaker results; one model pooled over speakers.",
+   "metric": "per-speaker accuracy and chance reference"
+  }
+ ]
+}
