@@ -1,0 +1,64 @@
+{
+ "slug": "ir-uwb-radar-based-contactless-silent-speech-recognition-with-attention-enhanced-temporal-convol",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-09T21:54:40+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": "2026-12-09T21:39:39+00:00"
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-09T21:55:26+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-09T21:43:20+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-09T21:52:41+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-09T21:58:47+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 51 found, 0 missing, 8 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-contactless-sensing-word-recognition-front-end": "ok",
+  "topic counts M12-contactless-sensing-word-recognition-split": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "1298a57fa9aff88df8a5b7bedd5ced4f4ee5916ee720b007bcf8f147ff29852c",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "c3d644629857f473d8547585ad036eb1ba58fcce16bd9b4d163d4064ef589357",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 14991,
+  "final": 15683
+ }
+}

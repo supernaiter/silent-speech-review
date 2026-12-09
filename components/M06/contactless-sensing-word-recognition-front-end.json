@@ -1,0 +1,1822 @@
+{
+ "topic": "contactless-sensing-word-recognition-front-end",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "IR-UWB|impulse[- ]radio|\\bradar\\b|\\bFMCW\\b|\\bSFCW\\b|backscatter|\\bRFID\\b|mmWave|millimet(er|re)[- ]wave|Wi-?Fi|channel state information|ultrasonic Doppler|Doppler sonar|acoustic sensing|inaudible (acoustic|ultrasound|signal)|echo profile|microwave",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Include decoders that recognise speech units (words, commands, phrases, sentences, syllables or phonemes) from radio sensing (impulse or continuous-wave radar, mmWave, Wi-Fi, RFID backscatter, microwave) or active acoustic sensing (ultrasonic Doppler, inaudible echoes) of articulator motion, silent or voiced, with the sensor contactless, worn or skin-attached (marked per study). Boundary: recovery of the acoustic waveform from throat or wall vibration, speech synthesis without recognition, voice activity or mouth-state detection, authentication, physical modelling, reviews and recordings without an evaluated recognizer are excluded; versions of one study are merged by title and count once; studies the target cites that are absent from the collection are included and counted as having no source text; timing against the target's first public month 2025-09: prior before 2025-03, [concurrent] 2025-03 to 2026-03, [later] after 2026-03.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 64,
+  "string_match_unique": 49,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 19,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2601-18177-lipsiri",
+     "doi-10.1002-aisy.70440",
+     "isca-zhang26y-sonispeech",
+     "pmc-13119776-radspeech",
+     "rs-10442598-accssi"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 18,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1002-aisy.70440",
+     "pmc-13119776-radspeech",
+     "doi-10.1007-s00521-024-10456-z",
+     "isca-menezes25-radaropg",
+     "doi-10.1038-s41598-024-81904-y"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 8,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1007-s00521-024-10456-z",
+     "doi-10.1109-access.2023.3344177",
+     "doi-10.1038-s41467-022-32231-1",
+     "arxiv-2509.26409",
+     "arxiv-2608.00803"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1002-aisy.70440",
+     "isca-holzrichter09-radar",
+     "arxiv-2011.11315",
+     "arxiv-2303.08295",
+     "arxiv-2312.09572"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-vitormenezes22-sfcwradar",
+     "doi-10.3390-s16111812",
+     "isca-graciarena04_interspeech",
+     "arxiv-2209.01762",
+     "arxiv-2303.08295"
+    ]
+   },
+   {
+    "design": "decoder_route=closed_set_classification",
+    "n": 6,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1016-j.specom.2009.08.002",
+     "arxiv-2608.27048",
+     "doi-10.1109-tim.2025.3583386",
+     "isca-aminidigehsara22_interspeech",
+     "isca-holzrichter09_interspeech"
+    ]
+   },
+   {
+    "design": "model_family=hmm",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1007-s00521-024-10456-z",
+     "doi-10.1109-access.2023.3344177",
+     "doi-10.1016-j.specom.2009.08.002",
+     "isca-graciarena04_interspeech",
+     "isca-holzrichter09_interspeech"
+    ]
+   },
+   {
+    "design": "model_family=svm",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.1038-s41598-024-81904-y",
+     "doi-10.1016-j.specom.2009.08.002",
+     "doi-10.3390-s22020649",
+     "isca-menezes25_interspeech",
+     "isca-vitormenezes22_interspeech"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2601-18177-lipsiri",
+     "doi-10.1007-s00521-024-10456-z",
+     "arxiv-2509.26409",
+     "arxiv-2608.27048"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=segment",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.3390-s16111812",
+     "arxiv-2312.09572",
+     "arxiv-2411.18266"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accuracy|acc",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "Table1 prop P1 accuracy",
+   "value": 100,
+   "unit": "%",
+   "raw": "100",
+   "pid": "arxiv-2209.01762",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "test accuracy",
+   "value": 98.3,
+   "unit": "percent",
+   "raw": "0.983",
+   "pid": "arxiv-2608.27048",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy %",
+   "value": 98.3,
+   "unit": "%",
+   "raw": "S02 accuracy 98.3%",
+   "pid": "doi-10.1002-aisy.70440",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "word accuracy (%)",
+   "value": 98.0,
+   "unit": "percent",
+   "raw": "98.0",
+   "pid": "arxiv-2601.18177",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "phrase accuracy",
+   "value": 96.88,
+   "unit": "%",
+   "raw": "phrase accuracy 96.88%",
+   "pid": "doi-10.1109-access.2023.3344177",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "10-word accuracy",
+   "value": 96.0,
+   "unit": "percent",
+   "raw": "96.0",
+   "pid": "arxiv-2504.13921",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "overall classification accuracy (1D SE-ResNet, 10 words)",
+   "value": 96,
+   "unit": "percent",
+   "raw": "overall classification accuracy, 1D SE-ResNet, 10 words",
+   "pid": "doi-10.1109-tim.2025.3583386",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "prior 4-sensor 40-word accuracy",
+   "value": 95.58,
+   "unit": "percent",
+   "raw": "95.58 +/- 1.83%",
+   "pid": "rs-10442598-accssi",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "ds lit vowel acc",
+   "value": 95,
+   "unit": "percent",
+   "raw": "95",
+   "pid": "arxiv-2303.08295",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "prior_uwb_acc",
+   "value": 95,
+   "unit": "percent",
+   "raw": "prior UWB vowel 95%",
+   "pid": "pmc-10719268-mmdataset",
+   "year": 2023,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2011.11315",
+   "key": "t:endtoendsilentspeechrecognitionwithacousticsensing",
+   "title": "End-to-end Silent Speech Recognition with Acoustic Sensing",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2011.11315 | title=End-to-end Silent Speech Recognition with Acoustic Sensing | venue=IEEE IoT Journal; v1 | Study.research_objective=Silent lip-reading via smartphone speaker+mic: CW inaudible aco",
+   "decision": "include",
+   "study": "luo20",
+   "first_public": "2020-11",
+   "timing": "prior",
+   "design": {
+    "sensor": "smartphone acoustic sensing",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "speakers and environments held out",
+    "cohort": "10",
+    "vocabulary": "54 sentences, 29 words",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "arxiv-2209.01762",
+   "key": "t:movementdetectionoftongueandrelatedbodypartsusingiruwbradar",
+   "title": "Movement Detection of Tongue and Related Body Parts Using IR-UWB Radar",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2209.01762 | title=Movement Detection of Tongue and Related Body Parts Using IR-UWB Radar | venue=IEEE (arXiv v1) | Study.research_objective=Detect invisible tongue movement (rest vs palate-touch with cl",
+   "decision": "exclude",
+   "reason": "binary tongue rest-versus-touch detection, no speech units"
+  },
+  {
+   "pid": "arxiv-2303.08295",
+   "key": "t:alargescalemultimodaldatasetofhumanspeechrecognition",
+   "title": "A large-scale multimodal dataset of human speech recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cale multimodal dataset of human speech recognition | Study.research_objective=~400min multimodal SSR set: UWB7.5G x2 + mmWave77G FMCW + laser speckle + Kinect landmarks + audio; 20p x {5 vowels,15 words,16 sentences}, distance(60/120/220cm) + 2-",
+   "decision": "include",
+   "study": "rvtall23",
+   "first_public": "2023-03",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB and mmWave radar",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "not stated in component record",
+    "cohort": "20",
+    "vocabulary": "5 vowels, 15 words, 16 sentences",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "arxiv-2312.09572",
+   "key": "t:iruwbradarbasedcontactlesssilentspeechrecognitionofvowelsconsonantswordsandphras",
+   "title": "IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2312.09572 | title=IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases | authors=Sunghwa Lee, Youn",
+   "decision": "include",
+   "study": "lee23",
+   "first_public": "2023-12",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB radar",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "within speaker, leave-one-out",
+    "cohort": "20 (words: 4)",
+    "vocabulary": "8 vowels, 11 consonants, 25 words, 12 phrases",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "arxiv-2411.18266",
+   "key": "t:wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "T 3-class on carotid pulse 5s windows', 'output': 'Seed-TTS voice-matched playback ~1s latency', 'deploy': 'MCU+op-amp, Wi-Fi to server'} | system_name=IT full system (TSA+SEA) | system_name=IT direct TSA output | system_name=token model trained",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "arxiv-2504.13921",
+   "key": "t:wirelesssilentspeechinterfaceusingmultichanneltextileemgsensorsintegratedintohea",
+   "title": "Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ch_objective=Wireless SSI: 4 graphene/PEDOT:PSS textile dry EMG electrodes inside headphone earmuff + ESP32-S3 readout (Wi-Fi); 1D SE-ResNet with squeeze-excitation channel attention for robustness to skin-electrode coupling variation; decode 10",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "arxiv-2508.08468",
+   "key": "t:audiovisualspeechenhancementarchitecturaldesignanddeploymentstrategies",
+   "title": "Audio-Visual Speech Enhancement: Architectural Design and Deployment Strategies",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "e AV streams over real Vodafone 5G public network (3.4-3.6GHz UK mid-band) + Cambridge Wireless private net + Edinburgh Wi-Fi/Ethernet baselines | Representation.transformation_definition=audio -> log-mel/STFT CNN encoder z_a; video -> OpenCV fa",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "arxiv-2509.26409",
+   "key": "p:arxiv-2509.26409",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n | Cohort.recruitment=1 male, 30y, native Korean, 20+ yrs English education | sensor_hardware=Novelda NVA-R661 impulse radar module, 5-10cm from lips | intrusiveness=external_noncontact | model_family=cnn, transformer | TrainingRun.training_obj",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2601-18177-lipsiri",
+   "key": "t:lipsiricontactlessopensentencesilentspeechwithwifibackscatter",
+   "title": "Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | authors=Tian, Du, Gu, Zhang, Wang, Zhou, Hou, Li (USTC) | Study.research_objective=first Wi-Fi backscatte",
+   "decision": "include",
+   "study": "lipsiri26",
+   "first_public": "2026-01",
+   "timing": "concurrent",
+   "design": {
+    "sensor": "Wi-Fi backscatter",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "users held out (3)",
+    "cohort": "15",
+    "vocabulary": "open-vocabulary sentences",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "arxiv-2601.18177",
+   "key": "t:lipsiricontactlessopensentencesilentspeechwithwifibackscatter",
+   "title": "Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2601.18177 | paper_version=2601.18177v1 | title=Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter | authors=Ye Tian; Haohua Du; Chao Gu; Junyang Zhang; Shanyue Wang; Hao Zhou; Jiahui Hou; Xiang-Yang Li | s",
+   "decision": "include",
+   "study": "lipsiri26",
+   "first_public": "2026-01",
+   "timing": "concurrent",
+   "design": {
+    "sensor": "Wi-Fi backscatter",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "users held out (3)",
+    "cohort": "15",
+    "vocabulary": "open-vocabulary sentences",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "arxiv-2603.17109-sense",
+   "key": "t:senseefficienteegtotextviaprivacypreservingsemanticretrieval",
+   "title": "SENSE: Efficient EEG-to-Text via Privacy-Preserving Semantic Retrieval",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "thy_volunteers | Cohort.demographics=6 participants viewing visual stimuli; 128-channel public EEG dataset; per-subject radar-profile consistency of strategy hierarchy | intended_use_cases=assistive_text_entry, private_communication | demonstrat",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "arxiv-2604.19362",
+   "key": "t:articulatorymovementsinfluenceelectromagneticwavetransmissionthroughthevocaltrac",
+   "title": "Articulatory movements influence electromagnetic wave transmission through the vocal tract",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Study.research_objective=Explain how articulation changes RF transmission and validate an MRI-based FEM framework for radar-speech research. | question=How do articulatory configurations alter EM propagation through the head, and can the MRI-b",
+   "decision": "exclude",
+   "reason": "physical modelling of transmission through the vocal tract, no recognizer"
+  },
+  {
+   "pid": "arxiv-2608.00803",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nels.'} | technical_essence=Band-pass the transmitted ultrasound bands; form four independent speaker–microphone paths; FMCW range processing; temporal differentiation removes static reflections; crop to 80 range bins (~27.2 cm). Output is four",
+   "decision": "include",
+   "study": "sonispeech26",
+   "first_public": "2026-08",
+   "timing": "later",
+   "design": {
+    "sensor": "active acoustic sensing",
+    "contact": "worn (eyeglass frame)",
+    "front_end": "learned",
+    "split": "held-out utterances",
+    "cohort": "not stated in component record",
+    "vocabulary": "open vocabulary",
+    "speaking_mode": "silent and voiced"
+   }
+  },
+  {
+   "pid": "arxiv-2608.27048",
+   "key": "t:softactiveemginterfaceformachinelearningenabledsilentspeechrecognition",
+   "title": "Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tem_boundary=Hand-worn electrodes/amplifier → Arduino ADC → PC MFCC/DNN → displayed class; for drone demo PC sends over Wi-Fi/HTTP to Tello. | representation_kind=Four-channel MFCCs; framing, FFT, Mel filterbank and DCT; coefficients 1–6. | deco",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "doi-10.1002-aisy.70440",
+   "key": "t:softactiveelectromyographyinterfaceformachinelearningenabledsilentspeechrecognit",
+   "title": "Soft Active Electromyography Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lex body + AD8607 amp + Arduino -> PC DNN | system_boundary=hand-worn electrodes, Arduino sampling, PC model inference; WiFi command relay to drone | EvaluationProtocol.experimental_design={'design': 'subject-dependent models + combined cross-s",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "key": "t:decodingsilentspeechamachinelearningperspectiveondatamethodsandframeworks",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ur) | system_boundary=survey of SSR systems spanning non-invasive articulatory sensing (EMG, ultrasound, video, strain, WiFi) and neural BCIs; no new system built | SystemConfiguration.system_lifecycle=implemented_evaluated | target_population=",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "key": "t:silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "idth={'bandwidth_khz': 3, 'peak_hz': '500-800', 'prior_stethoscope_khz': 2} | modalities=vibration_sensor, surface_emg, radar, other | Acquisition.signal_bandwidth={'gems_hz': '20-8000', 'terc_deviation_db': 30, 'egg': '1V RMS on 2-3MHz carrier'",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-32231-1",
+   "key": "t:pushingthelimitsofremoterfsensingbyreadinglipsunderthefacemask",
+   "title": "Pushing the limits of remote RF sensing by reading lips under the face mask",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "external_noncontact | model_family=cnn, linear_model | technical_essence=Contactless RF lip-reading through face masks: Wi-Fi CSI amplitude variations + 7.29 GHz radar Doppler spectrograms; NN/SVM/ensemble/NB on CSI, VGG16/VGG19/InceptionV3 on r",
+   "decision": "include",
+   "study": "hameed22",
+   "first_public": "2022-09",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB radar and Wi-Fi",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "random train-test split",
+    "cohort": "3",
+    "vocabulary": "5 vowels and empty",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "doi-10.1038-s41597-023-02793-w",
+   "key": "t:acomprehensivemultimodaldatasetforcontactlesslipreadingandacousticanalysis",
+   "title": "A comprehensive multimodal dataset for contactless lip reading and acoustic analysis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y_design=dataset_resource | Study.research_objective=release a multimodal contactless speech-sensing dataset (UWB CIR + mmWave FMCW + video + audio + laser + lip landmarks) enabling lipreading, SSR and speech enhancement/restoration | Study.unit_",
+   "decision": "include",
+   "study": "rvtall23",
+   "first_public": "2023-03",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB and mmWave radar",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "not stated in component record",
+    "cohort": "20",
+    "vocabulary": "5 vowels, 15 words, 16 sentences",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-07842-9",
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaveradar",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Silent speech command word recognition using stepped frequency continuous wave radar | intended_use_cases=speech_restoration, private_communication, noisy_environment | task_family=isolated_word_recogniti",
+   "decision": "include",
+   "study": "wagner22",
+   "first_public": "2022-03",
+   "timing": "prior",
+   "design": {
+    "sensor": "SFCW radar",
+    "contact": "contact (antennas taped to cheeks and chin)",
+    "front_end": "learned",
+    "split": "sessions pooled; session held out with antennas re-attached",
+    "cohort": "2",
+    "vocabulary": "50 German words",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-81904-y",
+   "key": "t:artificialintelligenceenabledsmartmaskforspeechrecognitionforfuturehearingdevice",
+   "title": "Artificial intelligence enabled smart mask for speech recognition for future hearing devices",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lated_word_recognition | task_encoding=natural_utterance | production_labels=ordinary_voiced_speech | technical_essence=RFID RSSI sensing of lip movements through face mask (UHF tag on mask, reader at 0.5 m); statistical features → RF/k-NN/SVM",
+   "decision": "include",
+   "study": "rfidmask24",
+   "first_public": "2024-12",
+   "timing": "prior",
+   "design": {
+    "sensor": "RFID backscatter",
+    "contact": "worn (face mask)",
+    "front_end": "engineered",
+    "split": "random 80/20 split",
+    "cohort": "4",
+    "vocabulary": "14 classes",
+    "speaking_mode": "voiced and silent"
+   }
+  },
+  {
+   "pid": "doi-10.1039-d4nr05145a",
+   "key": "t:flexiblewearablemechanoacousticsensorsforbodysoundmonitoringapplications",
+   "title": "Flexible, wearable mechano-acoustic sensors for body sound monitoring applications",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "materials': 'PVDF nanofibers, micro-structured piezoelectric, TENG'} | Study.research_objective=survey wearable mechano-acoustic sensing of body sounds: mechanisms, sensor configurations, materials, and monitoring applications | task_encoding=natural_utter",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "doi-10.1044-1092-4388-2009-07-0276",
+   "key": "t:auditoryeventrelatedpotentialserpsinaudiovisualspeechperception",
+   "title": "Auditory event-related potentials (ERPs) in audiovisual speech perception",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Speech, Language, and Hearing Research 52(4):1073-1081 | paper_version=green OA accepted manuscript via Oxford Brookes RADAR repository (publisher version on ASHA paywalled/CF-blocked) | extra.Task.target=whether AV integration occurs pre-categ",
+   "decision": "exclude",
+   "reason": "perception study"
+  },
+  {
+   "pid": "doi-10.1109-access.2023.3344177",
+   "key": "p:doi-10.1109-access.2023.3344177",
+   "title": "IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "13+yr English education | Cohort.consent_scope=protocols exempt from review board approval (self-reported) | dataset_id=IR-UWB radar corpus: 8 CVC + 11 VCV + 25 words + 12 phrases x20 reps | Dataset.collection_protocol=each stimulus repeated 20x",
+   "decision": "include",
+   "study": "lee23",
+   "first_public": "2023-12",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB radar",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "within speaker, leave-one-out",
+    "cohort": "20 (words: 4)",
+    "vocabulary": "8 vowels, 11 consonants, 25 words, 12 phrases",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "doi-10.1109-tim.2025.3583386",
+   "key": "p:doi-10.1109-tim.2025.3583386",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "njection', 'scaling']} | dataset_description=4-ch graphene/PEDOT:PSS textile sEMG in headphone earmuff @1 kHz, ESP32-S3 Wi-Fi; 10 control words ×100 reps ×4 subjects (4000 segments, 3 s each, 20–450 Hz BPF); 1D SE-ResNet 96% overall accuracy vs",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "doi-10.1145-3594738.3611365",
+   "key": "t:hpspeechsilentspeechinterfaceforcommodityheadphones",
+   "title": "HPSpeech: Silent Speech Interface for Commodity Headphones",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ustic_sensing | observed_quantities=air_acoustics, position | sensor_hardware=built-in headphone speakers emit 20-24kHz FMCW (<75dB SPL); mic installed inside earcup; Teensy 4.1 MCU -> microSD; Bose QC45 + Adesso Xtream G1 (+Razer Kraken pilot",
+   "decision": "include",
+   "study": "hpspeech23",
+   "first_public": "2023-10",
+   "timing": "prior",
+   "design": {
+    "sensor": "active acoustic sensing",
+    "contact": "worn (headphones)",
+    "front_end": "learned",
+    "split": "session held out (10-fold over sessions); users held out",
+    "cohort": "not stated in component record",
+    "vocabulary": "commands",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "doi-10.1145-3706598.3714174",
+   "key": "t:m2silentenablingmultiusersilentspeechinteractionsviamultidirectionalspeakersinsh",
+   "title": "M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "te with exaggerated mouth movements; up to 4 users simultaneously facing the speaker | representation_kind=time-shifted FMCW cross-correlation echo profiles (spectrogram-analogous) per user; blind source separation isolates each user feature |",
+   "decision": "include",
+   "study": "m2silent25",
+   "first_public": "2025-04",
+   "timing": "concurrent",
+   "design": {
+    "sensor": "acoustic sensing (directional speakers)",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "within user and users held out",
+    "cohort": "20",
+    "vocabulary": "41 words in sequences",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "doi-10.3390-app12020827",
+   "key": "t:ultrasonicdopplerbasedsilentspeechinterfaceusingperceptualdistance",
+   "title": "Ultrasonic Doppler Based Silent Speech Interface Using Perceptual Distance",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Ultrasonic Doppler Based Silent Speech Interface Using Perceptual Distance | intended_use_cases=speech_restoration, private_communication,",
+   "decision": "exclude",
+   "reason": "ultrasonic Doppler speech synthesis, no recognizer"
+  },
+  {
+   "pid": "doi-10.3390-s16111812",
+   "key": "t:towardscontactlesssilentspeechrecognitionbasedondetectionofactiveandvisibleartic",
+   "title": "Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "11812 | title=Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar | authors=Young Hoon Shin, Jiwon Seo | task_family=isolated_word_recognition | task_family=phoneme_or_character_c",
+   "decision": "include",
+   "study": "shin16",
+   "first_public": "2016-10",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB radar",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "within session, per speaker",
+    "cohort": "5",
+    "vocabulary": "10 digits",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "doi-10.3390-s22020649",
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymodulatedcontinuouswaveradar",
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar | intended_use_cases=private_communication, device_control, speech_restoration | task_family=command_selection | Study.",
+   "decision": "include",
+   "study": "ferreira22",
+   "first_public": "2022-01",
+   "timing": "prior",
+   "design": {
+    "sensor": "FMCW radar",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "within session; session held out (3 months); speaker held out",
+    "cohort": "4",
+    "vocabulary": "13 European Portuguese words",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "doi-10.3390-s23041971",
+   "key": "t:futurespeechinterfaceswithsensorsandmachineintelligence",
+   "title": "Future Speech Interfaces with Sensors and Machine Intelligence",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "otivation (privacy, inclusivity, noise robustness); taxonomy — AVSR (mic+lip video), classical SSI (sEMG/EMA/ultrasound/radar), CNN lipreading architectures, speech-inclusivity tools; notes non-acoustic signal handling lags acoustic ASR | target",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.3390-s26082553",
+   "key": "t:recoveringspeechfromvibrationsprinciplesandalgorithmsinradarandlasersensing",
+   "title": "Recovering Speech from Vibrations: Principles and Algorithms in Radar and Laser Sensing",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s26082553 | title=Recovering Speech from Vibrations: Principles and Algorithms in Radar and Laser Sensing | authors=Bederov et al. | review_state=source_checked | task_family=speech_reconstruction | task_enc",
+   "decision": "exclude",
+   "reason": "review of speech recovery from vibration"
+  },
+  {
+   "pid": "isca-aminidigehsara22-radarheadset",
+   "key": "t:auserfriendlyheadsetforradarbasedsilentspeechrecognition",
+   "title": "A user-friendly headset for radar-based silent speech recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A user-friendly headset for radar-based silent speech recognition | authors=Aminidigehsara, Zimmer, Ferreira, Stubbe, Devanne | venue=Interspeech 2022 |",
+   "decision": "include",
+   "study": "headset22",
+   "first_public": "2022-09",
+   "timing": "prior",
+   "design": {
+    "sensor": "SFCW radar",
+    "contact": "contact (headset)",
+    "front_end": "learned",
+    "split": "session held out",
+    "cohort": "not stated in component record",
+    "vocabulary": "40 words",
+    "speaking_mode": "not stated in component record"
+   }
+  },
+  {
+   "pid": "isca-aminidigehsara22_interspeech",
+   "key": "t:auserfriendlyheadsetforradarbasedsilentspeechrecognition",
+   "title": "A User-Friendly Headset for Radar-Based Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A User-Friendly Headset for Radar-Based Silent Speech Recognition | system_name=paired-cheek SFCW radar (1–6GHz,128 steps,LMX2594 TX→A1/vocal-tract→A2) o",
+   "decision": "include",
+   "study": "headset22",
+   "first_public": "2022-09",
+   "timing": "prior",
+   "design": {
+    "sensor": "SFCW radar",
+    "contact": "contact (headset)",
+    "front_end": "learned",
+    "split": "session held out",
+    "cohort": "not stated in component record",
+    "vocabulary": "40 words",
+    "speaking_mode": "not stated in component record"
+   }
+  },
+  {
+   "pid": "isca-ding26c_interspeech",
+   "key": "t:throughwallradarspeechacquisitionviacascadedattentionfusion",
+   "title": "Through-Wall Radar Speech Acquisition via Cascaded Attention Fusion",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-ding26c_interspeech | title=Through-Wall Radar Speech Acquisition via Cascaded Attention Fusion | authors=Ruotong Ding, Zhi-Wei Tan, V. G. Reju, Andy W. H. Khong | ve",
+   "decision": "exclude",
+   "reason": "speech waveform reconstruction through a wall, no recognizer of articulation"
+  },
+  {
+   "pid": "isca-ferreira21-rassper",
+   "key": "t:rassperradarbasedsilentspeechrecognition",
+   "title": "RaSSpeR: Radar-based Silent Speech Recognition",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=RaSSpeR: Radar-based Silent Speech Recognition | authors=Ferreira, Stubbe, Devanne, Zimmer | venue=Interspeech 2021 | Study.research_o",
+   "decision": "include",
+   "study": "rassper21",
+   "first_public": "2021-08",
+   "timing": "prior",
+   "design": {
+    "sensor": "FMCW radar",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "within session, per speaker (5-fold)",
+    "cohort": "3",
+    "vocabulary": "13 European Portuguese words",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "isca-ferreira21_interspeech",
+   "key": "p:isca-ferreira21_interspeech",
+   "title": "RaSSpeR: Radar-based Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "dent, 26M; (b) psychologist 24F; (c) real-estate manager 50F | extra.Production.scope_note=speakers seated ~15cm facing radar, no chin rest / unfixed head position, instructed only to speak at normal rhythm when cued by beep + screen colour; aut",
+   "decision": "include",
+   "study": "rassper21",
+   "first_public": "2021-08",
+   "timing": "prior",
+   "design": {
+    "sensor": "FMCW radar",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "within session, per speaker (5-fold)",
+    "cohort": "3",
+    "vocabulary": "13 European Portuguese words",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "isca-graciarena04_interspeech",
+   "key": "t:combinationofstandardandthroatmicrophonesforrobustspeechrecognitioninhighlynoisy",
+   "title": "Combination of Standard and Throat Microphones for Robust Speech Recognition in Highly Noisy Environments",
+   "year": 2004,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed_quantities=air_acoustics, tissue_vibration | sensor_hardware=noise-canceling standard mic + throat mic; related GEMS radar sensors noted | intrusiveness=skin_contact | ProcessingStep.architecture=POF piecewise-linear feature compensation per",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "isca-holzrichter09-radar",
+   "key": "t:characterizingsilentandpseudosilentspeechusingradarlikesensors",
+   "title": "Characterizing Silent and Pseudo-Silent Speech using Radar-like Sensors",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Characterizing Silent and Pseudo-Silent Speech using Radar-like Sensors | authors=Holzrichter, Ng, Greene, Engel | venue=Interspeech 2009 | Study.research_objective=characterizin",
+   "decision": "exclude",
+   "reason": "demonstrative recordings, no recognizer evaluated"
+  },
+  {
+   "pid": "isca-holzrichter09_interspeech",
+   "key": "p:isca-holzrichter09_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Study.research_objective=characterize speech articulator conditions (shape changes, contact events) via low-power EM radar-like sensors during silent and pseudo-silent speech for communications/machine control | task_family=intermediate_signa",
+   "decision": "exclude",
+   "reason": "demonstrative recordings, no recognizer evaluated"
+  },
+  {
+   "pid": "isca-holzrichter09_radar",
+   "key": "t:characterizingsilentandpseudosilentspeechusingradarlikesensors",
+   "title": "Characterizing Silent and Pseudo-Silent Speech using Radar-like Sensors",
+   "year": 2009,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-holzrichter09_radar | title=Characterizing Silent and Pseudo-Silent Speech using Radar-like Sensors | authors=John F. Holzrichter | venue=Interspeech 2009 | review_state=source_checked | Study.study_design=",
+   "decision": "exclude",
+   "reason": "demonstrative recordings, no recognizer evaluated"
+  },
+  {
+   "pid": "isca-meltzner13_interspeech",
+   "key": "t:themutesilentspeechrecognitionsystem",
+   "title": "The MUTE Silent Speech Recognition System",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r → receiver module → USB → Android device running Push-To-Talk silent-chat recognizer; 210-word continuous vocabulary; WiFi linked systems | task_family=sentence_recognition | task_encoding=attempted_utterance | intended_use_cases=private_comm",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "isca-menezes25-radaropg",
+   "key": "t:multimodalsilentrecognitionofphonemesusingradarandoptopalatographicsilentspeechi",
+   "title": "Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface | authors=Menezes, et-al | venue=Interspeech 2025 | Study.research_object",
+   "decision": "include",
+   "study": "menezes25",
+   "first_public": "2025-08",
+   "timing": "concurrent",
+   "design": {
+    "sensor": "SFCW radar with optopalatography",
+    "contact": "contact (cheek antennas and palate)",
+    "front_end": "engineered",
+    "split": "nested CV, single and multi-speaker",
+    "cohort": "3",
+    "vocabulary": "phonemes",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "isca-menezes25_interspeech",
+   "key": "t:multimodalsilentrecognitionofphonemesusingradarandoptopalatographicsilentspeechi",
+   "title": "Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interfaces | venue=Proc. Interspeech 2025 | intended_use_cases=research_of_inner_sp",
+   "decision": "include",
+   "study": "menezes25",
+   "first_public": "2025-08",
+   "timing": "concurrent",
+   "design": {
+    "sensor": "SFCW radar with optopalatography",
+    "contact": "contact (cheek antennas and palate)",
+    "front_end": "engineered",
+    "split": "nested CV, single and multi-speaker",
+    "cohort": "3",
+    "vocabulary": "phonemes",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "isca-vitormenezes22-sfcwradar",
+   "key": "t:evaluationofdifferentantennatypesandpositionsinasteppedfrequencycontinuouswavera",
+   "title": "Evaluation of different antenna types and positions in a stepped frequency continuous-wave radar for silent speech recognition",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Evaluation of different antenna types and positions in a stepped frequency continuous-wave radar for silent speech recognition | authors=Vitor-Menezes, Ferreira, Zimmer, Devanne | venue=Interspeech 2022 | Study.resea",
+   "decision": "include",
+   "study": "vmenezes22",
+   "first_public": "2022-09",
+   "timing": "prior",
+   "design": {
+    "sensor": "SFCW radar",
+    "contact": "contact (antennas on the face)",
+    "front_end": "engineered",
+    "split": "not stated in component record",
+    "cohort": "not stated in component record",
+    "vocabulary": "phonemes",
+    "speaking_mode": "not stated in component record"
+   }
+  },
+  {
+   "pid": "isca-vitormenezes22_interspeech",
+   "key": "t:evaluationofdifferentantennatypesandpositionsinasteppedfrequencycontinuouswavera",
+   "title": "Evaluation of Different Antenna Types and Positions in a Stepped Frequency Continuous-Wave Radar-Based Silent Speech Interface",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Evaluation of Different Antenna Types and Positions in a Stepped Frequency Continuous-Wave Radar-Based Silent Speech Interface | system_name=paired cheek SFCW radar (1–6GHz,128 steps,TX→upper-vocal-tract→RX): 3 anten",
+   "decision": "include",
+   "study": "vmenezes22",
+   "first_public": "2022-09",
+   "timing": "prior",
+   "design": {
+    "sensor": "SFCW radar",
+    "contact": "contact (antennas on the face)",
+    "front_end": "engineered",
+    "split": "not stated in component record",
+    "cohort": "not stated in component record",
+    "vocabulary": "phonemes",
+    "speaking_mode": "not stated in component record"
+   }
+  },
+  {
+   "pid": "isca-zhang26y-sonispeech",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "or_hardware=acoustic-sensing eyewear: 2 Ole Wolff OWR-05049T-38D speakers + 2 ultrasonic microphones emitting inaudible FMCW; frontal video | observed_quantities=tissue_vibration, air_acoustics, position, shape | intrusiveness=external_nonconta",
+   "decision": "include",
+   "study": "sonispeech26",
+   "first_public": "2026-08",
+   "timing": "later",
+   "design": {
+    "sensor": "active acoustic sensing",
+    "contact": "worn (eyeglass frame)",
+    "front_end": "learned",
+    "split": "held-out utterances",
+    "cohort": "not stated in component record",
+    "vocabulary": "open vocabulary",
+    "speaking_mode": "silent and voiced"
+   }
+  },
+  {
+   "pid": "pmc-10098804-openbciframe",
+   "key": "t:anovelopenbciframeworkforeegbasedneurophysiologicalexperiments",
+   "title": "A Novel OpenBCI Framework for EEG-Based Neurophysiological Experiments",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ngStep.hyperparameters=OpenBCI-based framework for EEG neurophysiological experiments supporting up to 16 channels with Wi-Fi shield | tested_population=healthy_volunteers | metric",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "pmc-10719268-mmdataset",
+   "key": "t:acomprehensivemultimodaldatasetforcontactlesslipreadingandacousticanalysis",
+   "title": "A comprehensive multimodal dataset for contactless lip reading and acoustic analysis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation=instructed_content | production_labels=ordinary_voiced_speech | tested_population=healthy_volunteers | modalities=radar, optical_camera, microphone, other | body_sites=face, lips, neck | Acquisition.temporal_resolution=NTP-synchronized sen",
+   "decision": "include",
+   "study": "rvtall23",
+   "first_public": "2023-03",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB and mmWave radar",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "not stated in component record",
+    "cohort": "20",
+    "vocabulary": "5 vowels, 15 words, 16 sentences",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "pmc-10719268-rvtall",
+   "key": "t:acomprehensivemultimodaldatasetforcontactlesslipreadingandacousticanalysis",
+   "title": "A comprehensive multimodal dataset for contactless lip reading and acoustic analysis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.research_objective=Introduce RVTALL — a contactless multimodal lip-reading/acoustic corpus combining 7.5 GHz UWB radar CIR, 77 GHz mmWave FMCW radar, laser speckle, Kinect depth/lip-landmark streams, audio and text — to solve SSR and mult",
+   "decision": "include",
+   "study": "rvtall23",
+   "first_public": "2023-03",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB and mmWave radar",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "not stated in component record",
+    "cohort": "20",
+    "vocabulary": "5 vowels, 15 words, 16 sentences",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "pmc-11077686-metasurface",
+   "key": "t:microwavespeechrecognizerempoweredbyaprogrammablemetasurface",
+   "title": "Microwave Speech Recognizer Empowered by a Programmable Metasurface",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11077686-metasurface | title=Microwave Speech Recognizer Empowered by a Programmable Metasurface | authors=Hongyu Zhang, Hang Ruan, Hongqing Zhao, Ziwei Wang,",
+   "decision": "include",
+   "study": "metasurface24",
+   "first_public": "2024",
+   "timing": "prior",
+   "design": {
+    "sensor": "microwave metasurface",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "random 70/30 split",
+    "cohort": "7",
+    "vocabulary": "5 commands",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "pmc-11614889-rfid-smart-mask",
+   "key": "t:artificialintelligenceenabledsmartmaskforspeechrecognitionforfuturehearingdevice",
+   "title": "Artificial intelligence enabled smart mask for speech recognition for future hearing devices",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11614889-rfid-smart-mask | title=Artificial intelligence enabled smart mask for speech recognition for future hearing devices | autho",
+   "decision": "include",
+   "study": "rfidmask24",
+   "first_public": "2024-12",
+   "timing": "prior",
+   "design": {
+    "sensor": "RFID backscatter",
+    "contact": "worn (face mask)",
+    "front_end": "engineered",
+    "split": "random 80/20 split",
+    "cohort": "4",
+    "vocabulary": "14 classes",
+    "speaking_mode": "voiced and silent"
+   }
+  },
+  {
+   "pid": "pmc-12014754-avtracking",
+   "key": "t:neuralspeechtrackinginavirtualacousticenvironmentaudiovisualbenefitforunscripted",
+   "title": "Neural speech tracking in a virtual acoustic environment: audio-visual benefit for unscripted continuous speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eg, optical_camera, microphone | sensor_hardware=wireless head-mounted 24-channel EEG (SMARTING/mBrainTrain); Bluetooth/WiFi logging; TASCAR VE virtual acoustic scenes | EvaluationProtocol.experimental_design=four conditions: AV congruent, audi",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "pmc-13119776-radspeech",
+   "key": "t:recoveringspeechfromvibrationsprinciplesandalgorithmsinradarandlasersensing",
+   "title": "Recovering Speech from Vibrations: Principles and Algorithms in Radar and Laser Sensing.",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Recovering Speech from Vibrations: Principles and Algorithms in Radar and Laser Sensing. | authors=Bederov E; Berdugo B; Cohen I | venue=Sensors (Basel, Switzerland) | Study.study_design=ob",
+   "decision": "exclude",
+   "reason": "review of speech recovery from vibration"
+  },
+  {
+   "pid": "pmc-13382169-wificsi",
+   "key": "t:alargescalewifichannelstateinformationdatasetforcontactlesshumanspeechrecognitio",
+   "title": "A large-scale Wi-Fi channel state information dataset for contactless human speech recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13382169-wificsi | title=A large-scale Wi-Fi channel state information dataset for contactless human speech recognition | authors=Ram",
+   "decision": "include",
+   "study": "wificsi26",
+   "first_public": "2026-07",
+   "timing": "later",
+   "design": {
+    "sensor": "Wi-Fi CSI",
+    "contact": "contactless",
+    "front_end": "engineered (Random Forest baseline)",
+    "split": "random 10-fold, per subject",
+    "cohort": "25",
+    "vocabulary": "30 words and phrases",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "pmc-13534433-bcctel",
+   "key": "t:aneventbasedbodycoupledtransduraltelemetryforintracorticalbraincomputerinterface",
+   "title": "An Event based Body Coupled Transdural Telemetry for Intracortical Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "es (≤1000ch, 10µm pitch)', 'SODA Δ-modulator event packetizer', 'transdural BCC stage-1 link (subdural→intracranial)', 'IR-UWB stage-2 to external processor', 'bench validation on rigid dual-stage PCB']} | EvaluationProtocol.experimental_design=b",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "pmc-3292135-mmwave",
+   "key": "t:anovelradarsensorforthenoncontactdetectionofspeechsignals",
+   "title": "A Novel Radar Sensor for the Non-Contact Detection of Speech Signals",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-3292135-mmwave | title=A Novel Radar Sensor for the Non-Contact Detection of Speech Signals | authors=Mingke Jiao, Guohua Lu, Xijing J",
+   "decision": "exclude",
+   "reason": "radar recovery of the acoustic speech waveform"
+  },
+  {
+   "pid": "pmc-5134471-iruwb",
+   "key": "t:towardscontactlesssilentspeechrecognitionbasedondetectionofactiveandvisibleartic",
+   "title": "Towards contactless silent speech recognition based on detection of active and visible articulators using IR-UWB radar",
+   "year": 2016,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iruwb | title=Towards contactless silent speech recognition based on detection of active and visible articulators using IR-UWB radar | authors=Y. H. Shin, J. Seo | review_state=source_checked | Study.study_design=controlled_experiment | Study.res",
+   "decision": "include",
+   "study": "shin16",
+   "first_public": "2016-10",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB radar",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "within session, per speaker",
+    "cohort": "5",
+    "vocabulary": "10 digits",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "pmc-7614244-galvanicdural",
+   "key": "t:galvaniccoupledtransduraldatatransferforhighbandwidthintracorticalneuralsensing",
+   "title": "Galvanic-coupled Trans-dural Data Transfer for High-bandwidth Intra-cortical Neural Sensing",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ral Data Transfer for High-bandwidth Intra-cortical Neural Sensing | authors=Shi C, Song M | venue=IEEE Transactions on Microwave Theory and Techniques | Study.research_objective=galvanic-coupled trans-dural data transfer for high-bandwidth intracor",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "pmc-8781659-fmcw-radar",
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymodulatedcontinuouswaveradar",
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-8781659-fmcw-radar | title=Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar | authors=D. Ferrei",
+   "decision": "include",
+   "study": "ferreira22",
+   "first_public": "2022-01",
+   "timing": "prior",
+   "design": {
+    "sensor": "FMCW radar",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "within session; session held out (3 months); speaker held out",
+    "cohort": "4",
+    "vocabulary": "13 European Portuguese words",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "pmc-8913675-sfcw-radar",
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaveradar",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-8913675-sfcw-radar | title=Silent speech command word recognition using stepped frequency continuous wave radar | authors=C. Wagner,",
+   "decision": "include",
+   "study": "wagner22",
+   "first_public": "2022-03",
+   "timing": "prior",
+   "design": {
+    "sensor": "SFCW radar",
+    "contact": "contact (antennas taped to cheeks and chin)",
+    "front_end": "learned",
+    "split": "sessions pooled; session held out with antennas re-attached",
+    "cohort": "2",
+    "vocabulary": "50 German words",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "pmc-9452506-rflip",
+   "key": "t:pushingthelimitsofremoterfsensingbyreadinglipsunderthefacemask",
+   "title": "Pushing the limits of remote RF sensing by reading lips under the face mask",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "F sensing by reading lips under the face mask | authors=RF-lip group | venue=Nat. Commun. | Study.research_objective=RF/Wi-Fi lip-reading under face mask 95% | Study.study_design=controlled_experiment | task_family=sentence_recognition | SystemC",
+   "decision": "include",
+   "study": "hameed22",
+   "first_public": "2022-09",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB radar and Wi-Fi",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "random train-test split",
+    "cohort": "3",
+    "vocabulary": "5 vowels and empty",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "pmc-9452506-rflipread",
+   "key": "t:pushingthelimitsofremoterfsensingbyreadinglipsunderthefacemask",
+   "title": "Pushing the limits of remote RF sensing by reading lips under the face mask",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "trate a contactless, privacy-preserving RF lip-reading framework that recognizes lip movements under face masks — using Wi-Fi CSI amplitude patterns and UWB radar Doppler-shift spectrograms to classify spoken vowels where camera-based lipreading",
+   "decision": "include",
+   "study": "hameed22",
+   "first_public": "2022-09",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB radar and Wi-Fi",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "random train-test split",
+    "cohort": "3",
+    "vocabulary": "5 vowels and empty",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "rs-10442598-accssi",
+   "key": "t:efficientsensorconfigurationforaccelerometerbasedsilentspeechinterfaces",
+   "title": "Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n.activity_origin=attempted_speech | sensor_hardware=ten 3-axis IMU accelerometers on face/neck, ESP32+I2C multiplexer, Wi-Fi to PC | observed_quantities=position, other | intrusiveness=external_noncontact | Representation.transformation_definit",
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "pmc-5134471-contactless",
+   "key": "k:pmc-5134471-contactless",
+   "title": "Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "include",
+   "study": "shin16",
+   "first_public": "2016-10",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB radar",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "within session, per speaker",
+    "cohort": "5",
+    "vocabulary": "10 digits",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "isca-zhu07_interspeech",
+   "key": "k:isca-zhu07_interspeech",
+   "title": "Multimodal Speech Recognition with Ultrasonic Sensors",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "include",
+   "study": "zhu07",
+   "first_public": "2007-08",
+   "timing": "prior",
+   "design": {
+    "sensor": "ultrasonic Doppler with audio",
+    "contact": "contactless",
+    "front_end": "engineered",
+    "split": "not stated in component record",
+    "cohort": "not stated",
+    "vocabulary": "digits",
+    "speaking_mode": "voiced"
+   }
+  },
+  {
+   "pid": "isca-freitas14_interspeech",
+   "key": "k:isca-freitas14_interspeech",
+   "title": "Enhancing Multimodal Silent Speech Interfaces with Feature Selection",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "include",
+   "study": "freitas14",
+   "first_public": "2014-09",
+   "timing": "prior",
+   "design": {
+    "sensor": "ultrasonic Doppler, multimodal",
+    "contact": "mixed (contactless ultrasonic Doppler with surface EMG on the skin)",
+    "front_end": "engineered",
+    "split": "not stated in component record",
+    "cohort": "not stated",
+    "vocabulary": "European Portuguese words",
+    "speaking_mode": "silent"
+   }
+  },
+  {
+   "pid": "doi-10.1587-transinf-2019edp7211",
+   "key": "k:doi-10.1587-transinf-2019edp7211",
+   "title": "Silent Speech Interface Using Ultrasonic Doppler Sonar",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "exclude",
+   "reason": "ultrasonic Doppler speech synthesis, no recognizer"
+  },
+  {
+   "pid": "cited:lee-seo-iccas2019",
+   "key": "k:cited:lee-seo-iccas2019",
+   "title": "Word Error Rate Comparison between Single and Double Radar Solutions for Silent Speech Recognition",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "include",
+   "study": "leeseo19",
+   "first_public": "2019-10",
+   "timing": "prior",
+   "design": {
+    "sensor": "IR-UWB radar (single vs double)",
+    "contact": "contactless",
+    "front_end": "no source text",
+    "split": "no source text",
+    "cohort": "no source text",
+    "vocabulary": "words",
+    "speaking_mode": "no source text"
+   },
+   "reason": "cited by the target ([25]); no source text in the collection"
+  },
+  {
+   "pid": "doi-10.1145-3448087",
+   "key": "k:doi-10.1145-3448087",
+   "title": "SoundLip: Enabling Word and Sentence-level Lip Interaction for Smart Devices",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "include",
+   "study": "soundlip21",
+   "first_public": "2021-03",
+   "timing": "prior",
+   "design": {
+    "sensor": "smart-device acoustic sensing",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "users and environments held out",
+    "cohort": "12",
+    "vocabulary": "20 words, 70 sentences",
+    "speaking_mode": "silent"
+   },
+   "reason": "closest acoustic comparator; abstract only, no source text in the collection; excluded from the design counts"
+  },
+  {
+   "pid": "isca-ahmadi13-mouthus",
+   "key": "k:isca-ahmadi13-mouthus",
+   "title": "Human Mouth State Detection Using Low Frequency Ultrasound",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "exclude",
+   "reason": "mouth open or closed detection, no speech units"
+  },
+  {
+   "pid": "isca-ahmadi13_interspeech",
+   "key": "k:isca-ahmadi13_interspeech",
+   "title": "Human Mouth State Detection Using Low Frequency Ultrasound",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "exclude",
+   "reason": "mouth open or closed detection, no speech units"
+  },
+  {
+   "pid": "isca-mcloughlin14-usvad",
+   "key": "k:isca-mcloughlin14-usvad",
+   "title": "The Use of Low-Frequency Ultrasound for Voice Activity Detection",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "exclude",
+   "reason": "voice activity detection"
+  },
+  {
+   "pid": "isca-mcloughlin14_interspeech",
+   "key": "k:isca-mcloughlin14_interspeech",
+   "title": "The Use of Low-Frequency Ultrasound for Voice Activity Detection",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "exclude",
+   "reason": "voice activity detection"
+  },
+  {
+   "pid": "isca-mcloughlin15_interspeech",
+   "key": "k:isca-mcloughlin15_interspeech",
+   "title": "Low Frequency Ultrasonic Voice Activity Detection using Convolutional Neural Networks",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "exclude",
+   "reason": "voice activity detection"
+  },
+  {
+   "pid": "arxiv-2512.16518",
+   "key": "k:arxiv-2512.16518",
+   "title": "Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "exclude",
+   "reason": "user authentication, not speech recognition"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "key": "k:doi-10.1038-s44460-025-00010-2",
+   "title": "Sensing technologies for silent speech interfaces",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "exclude",
+   "reason": "not radio or active acoustic sensing of articulation (keyword in another context)"
+  },
+  {
+   "pid": "doi-10.1145-3580838",
+   "key": "k:doi-10.1145-3580838",
+   "title": "mSilent: Towards General Corpus Silent Speech Recognition Using COTS mmWave Radar",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "include",
+   "study": "msilent23",
+   "first_public": "2023-03",
+   "timing": "prior",
+   "design": {
+    "sensor": "mmWave FMCW radar",
+    "contact": "contactless",
+    "front_end": "learned",
+    "split": "no source text",
+    "cohort": "no source text",
+    "vocabulary": "1,000 sentences",
+    "speaking_mode": "silent"
+   },
+   "reason": "named by Lip-Siri and by the 2023 paper; no source text in the collection; excluded from the design counts"
+  },
+  {
+   "pid": "doi-10.1109-jiot.2024.3427329",
+   "key": "k:doi-10.1109-jiot.2024.3427329",
+   "title": "TWLip: Exploring Through-Wall Word-Level Lip Reading Based on Coherent SISO Radar",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "include",
+   "study": "twlip24",
+   "first_public": "2024-07",
+   "timing": "prior",
+   "design": {
+    "sensor": "coherent SISO radar",
+    "contact": "contactless (through wall)",
+    "front_end": "no source text",
+    "split": "no source text",
+    "cohort": "8",
+    "vocabulary": "20 words",
+    "speaking_mode": "no source text"
+   },
+   "reason": "same group as TWLip-Seq; abstract only; excluded from the design counts"
+  },
+  {
+   "pid": "doi-10.1109-jsen.2025.3601532",
+   "key": "k:doi-10.1109-jsen.2025.3601532",
+   "title": "TWLip-Seq: A Novel Through-Wall Lip-Reading Approach via Sequence-to-Sequence Models and 4-D Radar",
+   "year": null,
+   "via": [
+    "added: cited by the target, closest comparator or keyword miss"
+   ],
+   "decision": "include",
+   "study": "twlipseq25",
+   "first_public": "2025-08",
+   "timing": "concurrent",
+   "design": {
+    "sensor": "4-D radar",
+    "contact": "contactless (through wall)",
+    "front_end": "no source text",
+    "split": "no source text",
+    "cohort": "no source text",
+    "vocabulary": "sentences",
+    "speaking_mode": "no source text"
+   },
+   "reason": "named by Lip-Siri; no source text; first public 2025-08 (online), [concurrent]"
+  }
+ ],
+ "usual_approach": {
+  "design": "engineered features or classical classifier",
+  "n": 8,
+  "tier": "slot-filled",
+  "population_unique": 15,
+  "pids": [
+   "doi-10.3390-s16111812",
+   "doi-10.3390-s22020649",
+   "arxiv-2312.09572"
+  ],
+  "note": "8 of 15 prior studies with source text use engineered features or a classical classifier and 7 feed a minimally processed signal to a learned network; among the 9 contactless prior studies, 4 use a learned network (smartphone acoustic sensing 2020, Hameed et al. 2022 and the 2023 UWB/mmWave corpus on IR-UWB spectrograms, and the 2024 metasurface study); mSilent (2023, contactless mmWave, learned) and SoundLip (2021, contactless acoustic, learned) have no source text and are excluded from the counts, and the IR-UWB word studies of this group used engineered features"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2509.26409",
+   "role": "target",
+   "loc": "Abstract; Sec. II-IV; Table I",
+   "quote": "our approach achieves an average test accuracy of 91.1% compared to 74.0% for the conventional hand-crafted feature method"
+  },
+  {
+   "pid": "arxiv-2312.09572",
+   "role": "prior",
+   "loc": "Table 2; Table 3",
+   "quote": "FERASEC + DNN–HMM Upper 86.47 81.59 88.95 96.88"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-07842-9",
+   "role": "prior",
+   "loc": "Abstract; Methods",
+   "quote": "on this 50-word corpus using a bidirectional long-short term memory network"
+  },
+  {
+   "pid": "pmc-9452506-rflip",
+   "role": "prior",
+   "loc": "Abstract; Results",
+   "quote": "similar accuracy is achieved by VGG16 deep learning model on the collected radar-based dataset"
+  },
+  {
+   "pid": "doi-10.3390-s16111812",
+   "role": "prior",
+   "loc": "Sec. 4-5",
+   "quote": "In the experiments performed with five speakers, our system demonstrated an accuracy of about 85% for 10 isolated words."
+  },
+  {
+   "pid": "doi-10.1145-3706598.3714174",
+   "role": "sota",
+   "loc": "Sec. 5; Fig. 10",
+   "quote": "the mean accuracy of each word is 92.13%"
+  },
+  {
+   "pid": "arxiv-2601.18177",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "Lip-Siri achieves 85.61% accuracy on word prediction and a WER of 36.87% on continuous sentence recognition"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": []
+ },
+ "screen": {
+  "window": "prior = first public before 2025-03; [concurrent] 2025-03 to 2026-03; [later] after 2026-03 (target first public 2025-09, arXiv:2509.26409v1)",
+  "records": 80,
+  "included_studies": 25,
+  "prior_studies": 19,
+  "prior_with_source_text": 15,
+  "concurrent": [
+   "twlipseq25",
+   "m2silent25",
+   "menezes25",
+   "lipsiri26"
+  ],
+  "later": [
+   "wificsi26",
+   "sonispeech26"
+  ],
+  "prior_contactless": 9,
+  "record_decisions": {
+   "include": 42,
+   "exclude": 38
+  },
+  "prior_worn_or_skin_contact": 6
+ },
+ "prior_time_tally": {
+  "population_prior_unique": 15,
+  "design_counts": [
+   {
+    "design": "learned network on minimally processed signal (frames, spectra, spectrograms, echo profiles)",
+    "n": 7,
+    "of": 15,
+    "studies": [
+     "luo20",
+     "wagner22",
+     "headset22",
+     "hameed22",
+     "rvtall23",
+     "hpspeech23",
+     "metasurface24"
+    ]
+   },
+   {
+    "design": "engineered features or classical classifier",
+    "n": 8,
+    "of": 15,
+    "studies": [
+     "zhu07",
+     "freitas14",
+     "shin16",
+     "rassper21",
+     "ferreira22",
+     "vmenezes22",
+     "lee23",
+     "rfidmask24"
+    ]
+   },
+   {
+    "design": "contactless radio or acoustic studies with a learned network",
+    "n": 4,
+    "of": 9,
+    "studies": [
+     "luo20",
+     "hameed22",
+     "rvtall23",
+     "metasurface24"
+    ]
+   }
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2601.18177",
+  "year": 2026,
+  "timing": "concurrent",
+  "metric": "word prediction accuracy within sentences, 3,398-word lexicon, contactless Wi-Fi backscatter, 15 participants",
+  "value": 85.61,
+  "unit": "%"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 49,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "engineered features or classical classifier",
+   "n": 8,
+   "tier": "slot-filled",
+   "population_unique": 15
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2601.18177",
+   "year": 2026,
+   "timing": "concurrent",
+   "metric": "word prediction accuracy within sentences, 3,398-word lexicon, contactless Wi-Fi backscatter, 15 participants",
+   "value": 85.61,
+   "unit": "%"
+  },
+  "read": 7,
+  "read_prior": [
+   "arxiv-2312.09572",
+   "doi-10.1038-s41598-022-07842-9",
+   "doi-10.3390-s16111812",
+   "pmc-9452506-rflip"
+  ],
+  "unread": 0,
+  "confirmed_unique": 29,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "ir-uwb-radar-based-contactless-silent-speech-recognition-with-attention-enhanced-temporal-convol"
+ ]
+}

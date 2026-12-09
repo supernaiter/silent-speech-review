@@ -2,6 +2,6 @@
 
 **This review has moved to [reviews/ir-uwb-radar-based-contactless-silent-speech-recognition-with-attention-enhanced-temporal-convol/](ir-uwb-radar-based-contactless-silent-speech-recognition-with-attention-enhanced-temporal-convol/).**
 
-Contactless IR-UWB radar in front of the lips with an attention-enhanced TCN classifies 50 English words for one user at 91.1% mean accuracy, versus 74.0% for a hand-crafted baseline.
+Level with the best 50-word radar result (91.1%, one person, held-out sessions); learning beats the group's hand-crafted features, but whether words were mouthed or voiced is unstated.
 
 [Read the full review](ir-uwb-radar-based-contactless-silent-speech-recognition-with-attention-enhanced-temporal-convol/) · [All reviews](../README.md)
