@@ -27,12 +27,12 @@
   "choice": [
    "Fusion policy trained by REINFORCE, edit-distance reward"
   ],
-  "field": "Cross-entropy or CTC only (115 of 117 prior)",
+  "field": "No sequence or error criterion (keyword matches, 109 of 117 prior)",
   "n": null,
   "matched": null,
-  "matched_tier": "regex term search (unique studies, mention count, upper bound)",
+  "matched_tier": "pattern match (unique studies, mention count)",
   "verdict": "standard",
-  "note": "Policy gradient with a metric reward: 0 of 117 prior AVSR decoders, prior in lip reading (PCPG) and same-group ASR; no cross-entropy-trained policy control; no spread reported.",
+  "note": "Error- or sequence-criterion training of streams or stream weights: 8 of 117 prior AVSR decoders (MCE, MMI, MPE, 2000-2020); metric-reward policy gradient: 0, prior in lip reading (PCPG); no cross-entropy-trained policy control; no spread reported.",
   "sota": "[@chen2024uadf] training-free: 9.9% vs 10.1% babble"
  },
  "M04": {
@@ -63,12 +63,12 @@
   "choice": [
    "Per-token policy mixing AV decoder and lip reader"
   ],
-  "field": "Concatenation (80 of 117 prior)",
+  "field": "Concatenation (mention count, 80 of 117 prior)",
   "n": null,
   "matched": null,
-  "matched_tier": "regex term search (unique studies, mention count, upper bound)",
+  "matched_tier": "pattern match (unique studies, mention count)",
   "verdict": "standard",
-  "note": "Reliability-weighted fusion of per-stream token posteriors from separately trained models is prior (2002, 2021); new pairing of an audio-visual and a visual-only stream.",
+  "note": "Reliability-weighted fusion of per-stream posteriors from separately trained models is prior (2002, 2021).",
   "sota": "[@chen2024uadf] same models: 9.9% vs 10.1% babble"
  },
  "M07": {
@@ -135,13 +135,13 @@
   "choice": [
    "Five SNRs, seen and unseen noise, no spread"
   ],
-  "field": "Stated-SNR noise (71 of 117 prior)",
+  "field": "Stated-SNR noise (mention count, 71 of 117 prior)",
   "n": null,
   "matched": null,
-  "matched_tier": "regex term search (unique studies, mention count, upper bound)",
+  "matched_tier": "pattern match (unique studies, mention count)",
   "verdict": "standard",
-  "note": "Table 4 mixes copied, re-run and own cells; matched babble gain 21% against the stated 32.5%; no spread reported.",
-  "sota": "[@kim2024temporal]: speech -10 dB 5.4% vs 7.2%"
+  "note": "Table 4 mixes copied, re-run and own cells; matched babble gain 21% (-10 to +5 dB) against the stated 32.5%; 0.1 to 0.3-point margins with no spread.",
+  "sota": "[@haliassos2026usr2]: mean ± SD over three seeds"
  },
  "M13": {
   "choice": [
