@@ -2765,6 +2765,20 @@
    "loc": "Table VIII",
    "quote": "NA NA Video VID 52.3 (16.2)",
    "used_by": "reconstructing-intelligible-audio-speech-from-visual-speech-features"
+  },
+  {
+   "pid": "arxiv-2602.11477",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "V2SFlow 30 3.6939 4.0710 0.8306 27.55 0.851",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
+  },
+  {
+   "pid": "arxiv-2602.11477",
+   "role": "sota",
+   "loc": "Evaluation Metrics",
+   "quote": "Second, we utilize SpeechBERTScore (D-BERT) (Saeki et al. 2024), which",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
   }
  ],
  "known_item_recall": {
@@ -2784,6 +2798,7 @@
  "deciding_priors_note": "Target first public 2019-06 (arXiv 1906.06301). Unseen-speaker hits dated before it: Vid2Speech and Ephrat 2017 name speaker independence as out of scope; Lipper (AAAI 2019, two held-out OuluVS2 speakers, PESQ only) and Hush-Hush (Interspeech 2019) are concurrent. Listener tests before it: Le Cornu and Milner 2015 and 2017, Vid2Speech 2017, Lip2AudSpec 2017.",
  "used_by": [
   "audio-visual-video-to-speech-synthesis-with-synthesized-input-audio",
+  "beyond-intelligibility-minute-long-lip-to-speech",
   "fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis",
   "generating-intelligible-audio-speech-from-visual-speech",
   "harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed",
@@ -6624,5 +6639,78 @@
    "isca-zahner14_interspeech"
   ],
   "known_item_recall": 1.0
+ },
+ "dated_pattern_counts_beyond-intelligibility-minute-long-lip-to-speech": {
+  "cutoffs": "first public relative to the target (2026-12): prior before 2026-06, [concurrent] 2026-06 to 2027-06; month from the arXiv id, else year (2026 without a month: date unresolved); versions grouped once; keyword matches over the text with the reference list removed, related-work mentions included (upper bounds)",
+  "population": "the 165-study video-to-speech population of components/M06/video-to-speech-synthesis (151 prior, 3 [concurrent], 11 date unresolved)",
+  "bins": {
+   "prior": 151,
+   "concurrent": 3,
+   "undated": 11
+  },
+  "counts": {
+   "prior": {
+    "listener_test": 81,
+    "asr_wer": 59,
+    "stoi": 53,
+    "lse": 20,
+    "dnsmos": 9,
+    "utmos": 9,
+    "semantic_metric": 2,
+    "unseen_speaker": 49,
+    "spread": 71,
+    "metric_vs_listener": 5
+   },
+   "concurrent": {
+    "listener_test": 1,
+    "asr_wer": 2,
+    "stoi": 1,
+    "lse": 1,
+    "dnsmos": 1,
+    "utmos": 0,
+    "semantic_metric": 0,
+    "unseen_speaker": 1,
+    "spread": 2,
+    "metric_vs_listener": 0
+   },
+   "undated": {
+    "listener_test": 2,
+    "asr_wer": 4,
+    "stoi": 2,
+    "lse": 1,
+    "dnsmos": 1,
+    "utmos": 0,
+    "semantic_metric": 0,
+    "unseen_speaker": 1,
+    "spread": 4,
+    "metric_vs_listener": 0
+   }
+  },
+  "regex": {
+   "semantic_metric": "BERTScore, SBERT, sentence embedding, semantic similarity, SemDist, NLI, LLM judge",
+   "metric_vs_listener": "correlation within 100 characters of MOS, listener, human rating or subjective",
+   "spread": "standard deviation, confidence interval, plus-minus, bootstrap, runs, random seeds"
+  },
+  "design_checks": "semantic_metric prior matches: arxiv-2602.11477 (SLD-L2S, SpeechBERTScore on LRS3 and LRS2) and arxiv-2211.10999 (a loss formula, false match). metric_vs_listener prior matches: arxiv-2209.00642 asserts that perceptual metrics correlate with human judgement, arxiv-2307.16584-av2acascade states that STOI correlates with listening tests, arxiv-2602.11477 describes UTMOS and SCOREQ, isca-musti13_avsp and isca-theobald08c_interspeech concern visual speech synthesis. Result: 0 of 151 prior video-to-speech studies tests a content measure of the synthesized speech against listener ratings; 1 scores meaning-level similarity (SpeechBERTScore)."
+ },
+ "usual_approach_beyond-intelligibility-minute-long-lip-to-speech": {
+  "design": "listener or opinion test (81 of 151 prior studies) and ASR WER on the synthesized speech (59), STOI/ESTOI (53); meaning-level similarity in 1 (SpeechBERTScore, SLD-L2S); no content measure tested against listener ratings",
+  "n": 81,
+  "tier": "pattern match",
+  "population_unique": 151,
+  "pids": [
+   "arxiv-2602.11477",
+   "arxiv-2306.03258",
+   "arxiv-2209.00642"
+  ],
+  "note": "prior studies only (before 2026-06)"
+ },
+ "state_of_the_art_beyond-intelligibility-minute-long-lip-to-speech": {
+  "pid": "arxiv-2602.11477",
+  "year": 2026,
+  "metric": "LRS3 content scoring by AUTO-AVSR WER plus SpeechBERTScore, with listener tests; best D-BERT V2SFlow",
+  "value": 0.8306,
+  "unit": "D-BERT",
+  "timing": "prior"
  }
 }

@@ -1,0 +1,105 @@
+{
+ "target": "arxiv-2612.12748",
+ "first_public": "2026-12",
+ "window": "prior before 2026-06; [concurrent] 2026-06 to 2027-06",
+ "setting": "lip video to speech (video-to-speech) systems and their test sets; counterexamples sought in lip reading, audio-visual recognition and enhancement, and silent-speech EMG",
+ "slots": {
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "video-to-speech-synthesis",
+     "reuse": "components/M06/video-to-speech-synthesis.json",
+     "inclusion_rule": "Video-to-speech systems (165-study population); compared design: a text interface between lip reading and synthesis, and synthesis from silent video in a streaming regime. Boundary: audio-visual enhancement with noisy audio, talking heads and text-only lip reading excluded; versions once.",
+     "design_regex": [
+      "lipread_text_to_tts",
+      "streaming",
+      "streaming_strict"
+     ],
+     "metric": "LRS3 WER of the synthesized speech"
+    }
+   ]
+  },
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "lip-reader-text-guidance-for-video-to-speech",
+     "reuse": "components/M07/lip-reader-text-guidance-for-video-to-speech.json",
+     "inclusion_rule": "Same population; compared design: a language model that corrects lip-read text at use time before synthesis. Boundary: text used only as a training loss or evaluation reference does not count; counterexamples from lip reading (633-study VSR population) and EMG reported separately.",
+     "design_regex": [
+      "llm_any",
+      "llm_text_correction",
+      "llm_error_correction"
+     ],
+     "metric": "LRS3 VSR WER of the text"
+    }
+   ]
+  },
+  "M11": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "conversational-av-speech-test-corpus",
+     "reuse": "components/M11/conversational-av-speech-test-corpus.json",
+     "inclusion_rule": "Test sets used to score video-to-speech output (165-study population) plus the published conversational (59) and in-the-wild (271) audio-visual benchmark populations; compared design: test-unit length of 30 s or more with human-checked references.",
+     "design_regex": [
+      "grid",
+      "lrs3",
+      "lrs2",
+      "long_form",
+      "manual_ref"
+     ],
+     "metric": "test-unit length; error rate on the long-form set"
+    }
+   ]
+  },
+  "M12": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "video-to-speech-output-evaluation",
+     "reuse": "components/M12/video-to-speech-output-evaluation.json",
+     "inclusion_rule": "Same 165-study population; compared design: how the content of synthesized speech is scored (ASR WER, listener tests, meaning-level similarity) and whether a content measure is tested against listener ratings.",
+     "design_regex": [
+      "listener_test",
+      "asr_wer",
+      "stoi",
+      "semantic_metric",
+      "metric_vs_listener",
+      "spread"
+     ],
+     "metric": "content measure validity against listener ratings"
+    }
+   ]
+  },
+  "M01": {
+   "class": "unchanged"
+  },
+  "M02": {
+   "class": "unchanged",
+   "lineage": "USR2.0 lip reader; LTTS from F5-TTS trained on LRS3"
+  },
+  "M03": {
+   "class": "unchanged"
+  },
+  "M04": {
+   "class": "unchanged"
+  },
+  "M05": {
+   "class": "unchanged"
+  },
+  "M08": {
+   "class": "unchanged"
+  },
+  "M09": {
+   "class": "unchanged"
+  },
+  "M10": {
+   "class": "unchanged"
+  },
+  "M13": {
+   "class": "unchanged"
+  }
+ }
+}

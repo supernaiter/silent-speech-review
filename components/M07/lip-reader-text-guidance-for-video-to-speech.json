@@ -2169,6 +2169,55 @@
    "role": "target",
    "loc": "Table 7",
    "quote": "Ma et al. (2023) 19.1% 21.4% 0.92 3 .11 6 .239 8 .266"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Sec. 1",
+   "quote": "yielding WERs of 17.6% (VSR), 0.9% (ASR), and 0.8% (A VSR) on LRS3",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
+  },
+  {
+   "pid": "isca-ghosh24b-lipger",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we instruct an LLM to predict the transcription from the N-best hypotheses",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
+  },
+  {
+   "pid": "arxiv-2306.03258",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "LipV oicer is the first method to use text inferred by lip-reading",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
+  },
+  {
+   "pid": "arxiv-2509.04507-dualstg",
+   "role": "prior",
+   "loc": "Fig. 1",
+   "quote": "with an LLM -based post -processing stage for linguistic refinement",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
+  },
+  {
+   "pid": "arxiv-2506.02012",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "the preceding 30-second video segment as the input of the LLM,",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "role": "prior",
+   "loc": "Sec. 5",
+   "quote": "lowest WER on the LRS3 dataset at 18.7% without",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "Integrated Scoring Adjustment (LISA) to significantly",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
   }
  ],
  "known_item_recall": {
@@ -2215,6 +2264,93 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "beyond-intelligibility-minute-long-lip-to-speech",
   "lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading"
- ]
+ ],
+ "dated_pattern_counts_beyond-intelligibility-minute-long-lip-to-speech": {
+  "cutoffs": "first public relative to the target (2026-12): prior before 2026-06, [concurrent] 2026-06 to 2027-06; month from the arXiv id, else year (2026 without a month: date unresolved); versions grouped once; keyword matches over the text with the reference list removed, related-work mentions included (upper bounds)",
+  "population": "the 165-study video-to-speech population of components/M06/video-to-speech-synthesis (151 prior, 3 [concurrent], 11 date unresolved)",
+  "bins": {
+   "prior": 151,
+   "concurrent": 3,
+   "undated": 11
+  },
+  "counts": {
+   "prior": {
+    "llm_any": 7,
+    "llm_text_correction": 1
+   },
+   "concurrent": {
+    "llm_any": 1,
+    "llm_text_correction": 0
+   },
+   "undated": {
+    "llm_any": 0,
+    "llm_text_correction": 0
+   }
+  },
+  "regex": {
+   "llm_any": "large language model, LLM, GPT-3/4, LLaMA, Qwen, Vicuna, Gemma",
+   "llm_text_correction": "LLM / large language model / GPT within 120 characters of correct, refine, rewrite, error correction, post-edit or rescore"
+  },
+  "design_checks": "The one prior llm_text_correction match, arxiv-2509.04507-dualstg, is a surface-EMG pipeline whose LLM post-processes the recognized text of synthesized speech (excluded from the count: no lip video). The other llm_any prior matches use an LLM as a generator or name one in related work (DiffV2S, Metis, UniCUE, VSpeechLM, FunCineForge, DiFlowDubber); the [concurrent] match (Watch Your Speech) cites LoRA. Result: 0 of 151 prior video-to-speech studies corrects lip-read text with a language model before synthesis."
+ },
+ "vsr_population_counts_beyond-intelligibility-minute-long-lip-to-speech": {
+  "cutoffs": "first public relative to the target (2026-12): prior before 2026-06, [concurrent] 2026-06 to 2027-06; month from the arXiv id, else year (2026 without a month: date unresolved); versions grouped once; keyword matches over the text with the reference list removed, related-work mentions included (upper bounds)",
+  "population": "the sentence-level lip-reading / VSR / AVSR population of components/M07/use-time-language-model-visual-speech (633 unique studies: 542 prior, 31 [concurrent], 60 date unresolved)",
+  "bins": {
+   "prior": 542,
+   "undated": 60,
+   "concurrent": 31
+  },
+  "counts": {
+   "prior": {
+    "llm_any": 70,
+    "llm_error_correction": 20,
+    "llm_text_correction": 19,
+    "long_form": 18,
+    "streaming": 147
+   },
+   "concurrent": {
+    "llm_any": 23,
+    "llm_error_correction": 2,
+    "llm_text_correction": 4,
+    "long_form": 2,
+    "streaming": 10
+   },
+   "undated": {
+    "llm_any": 10,
+    "llm_error_correction": 3,
+    "llm_text_correction": 2,
+    "long_form": 3,
+    "streaming": 22
+   }
+  },
+  "regex": {
+   "llm_error_correction": "generative error correction, GER, or N-best within 120 characters of LLM / large language model",
+   "llm_text_correction": "as above"
+  },
+  "design_checks": "llm_error_correction prior matches include LLM correction of lip-reading or audio-visual N-best lists (in24-lipger, arxiv-2510-13281-twoheads, arxiv-2512-20032-vallrpin, arxiv-2501.04038, arxiv-2402.05457); arxiv-2301.10180 and doi-10.9766-kimst.2024.27.2.167 match GER as a language label or a grapheme error rate."
+ },
+ "usual_approach_beyond-intelligibility-minute-long-lip-to-speech": {
+  "design": "no language-model correction of lip-read text in video-to-speech (0 of 151 prior studies after the design check); in lip reading, LLM correction of recognizer hypotheses is named in 20 of 542 prior studies (upper bound, before a design check), context-aware LLM decoding with the preceding 30 s of text (Liu et al. 2025) among them; EMG silent speech rescores beams with an LLM (MONA LISA); the review of Read My Lips gives 7 of 539 prior lip-reading studies after its design check, and the llm-transcript-correction table 50 of 382 non-acoustic text decoders",
+  "n": 151,
+  "tier": "pattern match",
+  "population_unique": 151,
+  "pids": [
+   "arxiv-2306.03258",
+   "arxiv-2506.02012",
+   "arxiv-2503.21408",
+   "arxiv-2403.05583"
+  ],
+  "note": "prior studies only (before 2026-06)"
+ },
+ "state_of_the_art_beyond-intelligibility-minute-long-lip-to-speech": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 VSR WER, public data, no external language model (USR 2.0); the target's lip reader",
+  "value": 17.6,
+  "unit": "% WER",
+  "timing": "prior"
+ }
 }
