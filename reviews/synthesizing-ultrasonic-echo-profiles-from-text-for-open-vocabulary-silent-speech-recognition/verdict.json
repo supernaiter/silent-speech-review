@@ -1,0 +1,12 @@
+{
+ "short": "Best result yet on the SoniSpeech eyewear test (26.3% to 14.9% WER); synthetic echo pretraining is new but worth 2.3 points; most of the gain is closed-lexicon decoding and ensembling.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "open-vocabulary silent speech recognition from eyewear echo profiles on the SoniSpeech silent test set: one speaker, 1,000 sentences, 1,684 word types of which 242 are unseen in training",
+  "paper": "14.9% WER with a training-word lexicon, 4-gram, language-model rescoring and a five-seed ensemble on 160 sessions; 23.6% at the baseline's 140 sessions without a language model",
+  "prior_best": "26.3% WER at 140 sessions, greedy CTC, no language model, from the same group two months earlier [@zhang2026sonispeech]",
+  "today": "14.9% WER, still the only result below the corpus baseline on this test set [@liu2026sonigan]",
+  "basis": "The test set was released two months earlier with a single baseline, so the comparison is against that baseline; the matched-data gain is 2.7 points and the rest comes from extra sessions, decoding and ensembling."
+ },
+ "position": "When it appeared the paper [@liu2026sonigan] set the best result on the SoniSpeech silent test set (one speaker, 1,000 sentences): 14.9% WER against the 26.3% the same group reported two months earlier [@zhang2026sonispeech], and 23.6% against that 26.3% at the same 140 training sessions without a language model; it is still the only later result on this test set. The matched gain comes from synthetic pretraining (M03), ahead as a first demonstration: none of the 11 earlier decoders trained on generated or assembled input (Appendix) generates an active acoustic signal. The recipe is assembled from earlier generators [@liu2023synthvsr; @scheck2023stegan] and buys 2.3 points, under a third of the 7.3 points that decoding and ensembling remove<!--calc-->. That decoder (M07) repeats the silent-EMG pipeline [@benster2024crossmodal] and is standard, but its lexicon holds training words only. The claim to be the first wearable interface inside the error range users accept rests on a 0.1-point margin under 15%, with no seed spread, and on a threshold the cited study did not establish [@pandey2021acceptability]<!--calc-->."
+}
