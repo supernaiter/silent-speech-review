@@ -160,7 +160,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Development of sEMG sensors and algorithms for silent speech recognition](../development-of-semg-sensors-and-algorithms-for-silent-speech-recognition/) (2018). Sensors, HMM decoder and class grammar are standard; the 8.9% WER is five of six subjects of the authors' uncited 2014 table (six-subject mean 11.2%).
 - [Can we decode phonetic features in inner speech using surface electromyography?](../can-we-decode-phonetic-features-in-inner-speech-using-surface-electromyography/) (2020). Still-face inner speech with overt and listening pairs is standard; its null rests on one model's prior-sensitive Bayes factors; one pooled forest is behind per-speaker sEMG evaluation.
 - [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer extends a 2016 DTW recipe; the open corpus scored by WER became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
-- [Towards a Practical Silent Speech Recognition System](../towards-a-practical-silent-speech-recognition-system/) (2014). Window and sensor-subset changes are standard; per-speaker window gain conflicts with Table 2; one session per speaker (evaluation, behind); no stated LM.
+- [Enhancing Multimodal Silent Speech Interfaces with Feature Selection](../enhancing-multimodal-silent-speech-interfaces-with-feature-selection/) (2014). Four-sensor digit recognition at 34.3% error, below earlier mouthed-word EMG recognizers; feature selection helps only the video stream, and no reported fusion beats the best single stream.
 
 ---
 

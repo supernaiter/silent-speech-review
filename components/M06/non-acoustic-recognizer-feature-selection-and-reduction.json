@@ -1,0 +1,1607 @@
+{
+ "topic": "non-acoustic-recognizer-feature-selection-and-reduction",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "scope": "whole collection",
+ "pattern": "papers with a non-acoustic speech sensor (sEMG, ultrasound imaging, ultrasonic Doppler, EMA/PMA, EPG, radar, strain, depth) and a word, phone, sentence or command recognition task in their record, first public up to 2015 (1,086 records with such sensors scanned); merged by title; every decoder the target cites added",
+ "fulltext_pattern": "selection: feature selection|features were selected|selection of features|mutual information|Fisher ratio|sequential forward/backward|subset selection; projection: PCA|principal component|LDA|linear discriminant|HiLDA|ICA|MLLT|eigentongue/eigenlip|dimensionality reduction (main text, reference list removed)",
+ "inclusion_rule": "Recognizers or classifiers of words, digits, phones or sentences from non-acoustic speech signals measured on the speaker (surface EMG, ultrasound tongue imaging with or without lip video, ultrasonic Doppler, EMA or permanent-magnet articulography, palatography, depth video) that report a recognition score; the design compared is how the high-dimensional sensor features are reduced before the classifier: projection (PCA, LDA, eigen-images, MLLT), relevance-based selection of original features or sensors, or no reduction step. Dated against the target first public 2014-09: prior before 2014-03, [concurrent] 2014-03 to 2015-03. Boundary: systems that decode with the acoustic signal at test, speech synthesis or mapping without a recognizer, phonetic studies, perception studies, reviews and device papers are excluded; lip-video-only and audio-visual recognizers are excluded from the count and enter only as deciding priors for the video stream, except depth-video recognizers that report video-only or depth-only results (Galatas 2012); versions merged by title; six decoders the target cites are counted with the design the target attributes to them (Secs. 1, 2.1, 3.1).",
+ "counts": {
+  "scanned_folders": 1086,
+  "scanned_unique": 948,
+  "slot_filled_unique": 938,
+  "string_match_folders": 89,
+  "string_match_unique": 63,
+  "cited_without_source": 6,
+  "prior_unique": 38,
+  "concurrent_unique": 8,
+  "later_unique": 6,
+  "excluded_unique": 23
+ },
+ "usual_approach": {
+  "design": "projection of the sensor features (PCA, LDA, eigen-images or MLLT) before the classifier",
+  "n": 23,
+  "tier": "pattern match",
+  "population_unique": 38,
+  "pids": [
+   "conf-icphs2011-cai-visual-speech-recognition",
+   "doi-10.1016-j.specom.2009.11.004",
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.1109-icassp.2006.1660093",
+   "doi-10.1109-icassp.2007.366934",
+   "doi-10.5220-0001549601550162",
+   "doi-10.5220-0002814100220031",
+   "doi-10.5220-0003169702950300",
+   "doi-10.5220-0003786100910100",
+   "doi-10.5281-zenodo.43183",
+   "dtic-ada410037",
+   "isca-cai11-lightssi",
+   "isca-florescu10-silentvocal",
+   "isca-hueber07-uscont",
+   "isca-hueber08b-usphone",
+   "isca-hueber09-visuophon",
+   "isca-janke10-emgfeedback",
+   "isca-jou06_interspeech",
+   "isca-raugas10-subvocal",
+   "isca-uraga06_interspeech",
+   "isca-wand07_emgwav",
+   "issp2011-denby-portable-ssi",
+   "cited:target-ref-5"
+  ],
+  "note": "38 prior unique recognizers: projection 23; no reduction step named 9; design not described in the target citation 4; sensor subset only 1 (Meltzner 2013); relevance-based selection of feature types and sensors by mutual information 1 (Sridhar 2010). Relevance-based selection of individual features had been applied to lip DCT features (Scanlon 2004) and with a redundancy penalty against LDA in audio-visual recognition (Gurban 2009), both excluded from the count."
+ },
+ "state_of_the_art": {
+  "pid": "doi-10.1038-s41598-022-07842-9",
+  "year": 2022,
+  "metric": "speaker-dependent multi-session accuracy on 50 German command words and digits spoken aloud, 2 speakers, stepped-frequency radar spectra, BiLSTM over six fixed feature sets (inter-session 88.87%)",
+  "value": 99.17,
+  "unit": "% accuracy",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "sota_candidates": [
+  {
+   "metric": "accuracy, 50 German words spoken aloud, radar, BiLSTM, 2 speakers, multi-session (inter-session 88.87)",
+   "value": 99.17,
+   "unit": "%",
+   "pid": "doi-10.1038-s41598-022-07842-9",
+   "year": 2022,
+   "tier": "read"
+  },
+  {
+   "metric": "accuracy, 65 mouthed English words, sEMG 11 sensors, MFCC and PCA-reduced wavelet SVMs fused, 9 speakers, speaker- and session-dependent",
+   "value": 95.13,
+   "unit": "%",
+   "pid": "isca-raugas10-subvocal",
+   "year": 2010,
+   "tier": "read"
+  },
+  {
+   "metric": "accuracy, 65 mouthed English words, sEMG, 9 speakers",
+   "value": 86.7,
+   "unit": "%",
+   "pid": "isca-meltzner08-subvocal",
+   "year": 2008,
+   "tier": "read"
+  },
+  {
+   "metric": "accuracy, 8 silently mouthed letters, EMG+piezo fused raw-signal network, random trial split",
+   "value": 95.63,
+   "unit": "%",
+   "pid": "pmc-12031478-emg-pzt-siltext",
+   "year": 2025,
+   "tier": "read"
+  },
+  {
+   "metric": "word accuracy, 50 French words, silent train and test, ultrasound + lip video DTW fusion, 4 speakers, fixed system",
+   "value": 65.3,
+   "unit": "%",
+   "pid": "isca-florescu10-silentvocal",
+   "year": 2010,
+   "tier": "read"
+  },
+  {
+   "metric": "classification error, 10 English digits, sEMG 5 muscles, PCA-reduced wavelet features + LDA, vocalized, 2 speakers",
+   "value": "2.68-10.36",
+   "unit": "% error",
+   "pid": "dtic-ada410037",
+   "year": 2001,
+   "tier": "read"
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "isca-scanlon04_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The highest mutual information components are then selected as visual speech features"
+  },
+  {
+   "pid": "doi-10.1109-tsp.2009.2026513",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "our proposed methods penalize features for their redundancy, achieving more compact feature sets and better performance"
+  },
+  {
+   "pid": "isca-sridhar10_interspeech",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we present a systematic information-theoretic analysis for feature selection and optimal sensor subset selection"
+  },
+  {
+   "pid": "doi-10.5281-zenodo.43183",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Energy based feature selection 36.91% 18.20% Intra-frame LDA 41.51% 19.28% Intra- and inter-frame LDA 43.60% 20.72%"
+  },
+  {
+   "pid": "doi-10.5220-0003786100910100",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "it to 32 coefficients per frame"
+  },
+  {
+   "pid": "dtic-ada410037",
+   "role": "prior",
+   "loc": "Sec. III",
+   "quote": "the LDA classifier has classification errors of 10.36% (S1) and 2.68% (S2)"
+  },
+  {
+   "pid": "isca-florescu10-silentvocal",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "64.5% ± 6.5% (65.3% ± 5.8%)"
+  },
+  {
+   "pid": "isca-raugas10-subvocal",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "a mean accuracy of 95.13% over a set of nine speakers on a 65 word closed vocabulary task"
+  },
+  {
+   "pid": "isca-meltzner08-subvocal",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "mean rates of 92.1% and 86.7% respectively"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-07842-9",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "recognition accuracies of 99.17% and 88.87% for the speaker-dependent multi-session and inter-session"
+  }
+ ],
+ "recall_sample_note": "all 63 matched studies and 6 cited-only decoders carry a decision; the selection keywords hit 6 prior studies, of which only Sridhar 2010 selects by relevance (Raugas 2010 uses the phrase as a section title for segmentation, Jou 2007 names it as future work, Galatas 2012 keeps the highest-energy DCT coefficients before LDA, Deng 2009 and Meltzner 2013 refer to sensor subset selection)",
+ "known_item_recall": {
+  "seeds": [
+   "isca-florescu10-silentvocal",
+   "doi-10.5281-zenodo.43183",
+   "doi-10.5220-0003786100910100",
+   "isca-zhu07_interspeech"
+  ],
+  "found": 3,
+  "recall": 0.75,
+  "note": "cited decoders with a record; the ultrasonic Doppler plus audio recognizer was not reached by the task filter and was added from the target reference list (excluded by the boundary)"
+ },
+ "candidates": [
+  {
+   "key": "t:avisualspeechrecognitionsystemforanultrasoundbasedsilentspee",
+   "pid": "conf-icphs2011-cai-visual-speech-recognition",
+   "pids": [
+    "conf-icphs2011-cai-visual-speech-recognition"
+   ],
+   "title": "A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface",
+   "first_public": "2011",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names eigenlip, eigentongue, pca as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "eigenlip",
+     "eigentongue",
+     "pca"
+    ]
+   }
+  },
+  {
+   "key": "t:currentstateofdigitalsignalprocessinginmyoelectricinterfaces",
+   "pid": "doi-10.1016-j.bspc.2015.02.009",
+   "pids": [
+    "doi-10.1016-j.bspc.2015.02.009"
+   ],
+   "title": "Current state of digital signal processing in myoelectric interfaces and related applications",
+   "first_public": "2015",
+   "decision": "later",
+   "timing": "later",
+   "decision_reason": "first public 2015 or later",
+   "design": null,
+   "keywords": {
+    "selection": [
+     "feature selection",
+     "subset selection"
+    ],
+    "projection": [
+     "dimensionality reduction",
+     "ica",
+     "lda",
+     "linear discriminant",
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:developmentofasilentspeechinterfacedrivenbyultrasoundandopti",
+   "pid": "doi-10.1016-j.specom.2009.11.004",
+   "pids": [
+    "doi-10.1016-j.specom.2009.11.004"
+   ],
+   "title": "Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips",
+   "first_public": "2010",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names dimensionality reduction, eigenlip, eigentongue, pca, principal component as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "dimensionality reduction",
+     "eigenlip",
+     "eigentongue",
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:articulatorydistinctivenessofvowelsandconsonantsadatadrivena",
+   "pid": "doi-10.1044-1092-4388-2013-12-0030",
+   "pids": [
+    "doi-10.1044-1092-4388-2013-12-0030"
+   ],
+   "title": "Articulatory Distinctiveness of Vowels and Consonants: A Data-Driven Approach",
+   "first_public": "2013",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "articulatory distinctiveness analysis, not a recognizer evaluation",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:sessionindependentnonaudiblespeechrecognitionusingsurfaceele",
+   "pid": "doi-10.1109-asru.2005.1566521",
+   "pids": [
+    "doi-10.1109-asru.2005.1566521"
+   ],
+   "title": "Session Independent Non-Audible Speech Recognition Using Surface Electromyography",
+   "first_public": "2005",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names dimensionality reduction, lda, linear discriminant as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "dimensionality reduction",
+     "lda",
+     "linear discriminant"
+    ]
+   }
+  },
+  {
+   "key": "t:articulatoryfeatureclassificationusingsurfaceelectromyograph",
+   "pid": "doi-10.1109-icassp.2006.1660093",
+   "pids": [
+    "doi-10.1109-icassp.2006.1660093"
+   ],
+   "title": "Articulatory Feature Classification Using Surface Electromyography",
+   "first_public": "2006",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names lda, linear discriminant as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda",
+     "linear discriminant"
+    ]
+   }
+  },
+  {
+   "key": "t:continuouselectromyographicspeechrecognitionwithamultistream",
+   "pid": "doi-10.1109-icassp.2007.366934",
+   "pids": [
+    "doi-10.1109-icassp.2007.366934"
+   ],
+   "title": "Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture",
+   "first_public": "2007",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names lda, linear discriminant as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [
+     "feature selection"
+    ],
+    "projection": [
+     "lda",
+     "linear discriminant"
+    ]
+   }
+  },
+  {
+   "key": "t:alternativecommunicationsystemsforpeoplewithseveremotordisab",
+   "pid": "doi-10.1186-1475-925x-10-31",
+   "pids": [
+    "doi-10.1186-1475-925x-10-31"
+   ],
+   "title": "Alternative communication systems for people with severe motor disabilities: a survey",
+   "first_public": "2011",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "survey",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:2015semgphonemestudy",
+   "pid": "doi-10.1371-journal-pone-0127040",
+   "pids": [
+    "doi-10.1371-journal-pone-0127040"
+   ],
+   "title": "(2015 sEMG phoneme study)",
+   "first_public": "2015",
+   "decision": "later",
+   "timing": "later",
+   "decision_reason": "first public 2015 or later",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:determininganoptimalsetoffleshpointsontonguelipsandjawforcon",
+   "pid": "doi-10.18653-v1-w15-5114",
+   "pids": [
+    "doi-10.18653-v1-w15-5114"
+   ],
+   "title": "Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition",
+   "first_public": "2015",
+   "decision": "later",
+   "timing": "later",
+   "decision_reason": "first public 2015 or later",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:preliminarytestofarealtimeinteractivesilentspeechinterfaceba",
+   "pid": "doi-10.3115-v1-w14-1906",
+   "pids": [
+    "doi-10.3115-v1-w14-1906"
+   ],
+   "title": "Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph",
+   "first_public": "2014",
+   "decision": "concurrent",
+   "timing": "concurrent",
+   "decision_reason": "first public 2014, within the window",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:visualspeechdiscriminationandidentificationofnaturalandsynth",
+   "pid": "doi-10.3389-fpsyg.2015.00878",
+   "pids": [
+    "doi-10.3389-fpsyg.2015.00878"
+   ],
+   "title": "Visual speech discrimination and identification of natural and synthetic consonant stimuli",
+   "first_public": "2015",
+   "decision": "later",
+   "timing": "later",
+   "decision_reason": "first public 2015 or later",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:towardsspeakeradaptivespeechrecognitionbasedonsurfaceelectro",
+   "pid": "doi-10.5220-0001549601550162",
+   "pids": [
+    "doi-10.5220-0001549601550162"
+   ],
+   "title": "Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography",
+   "first_public": "2008",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names lda as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda"
+    ]
+   }
+  },
+  {
+   "key": "t:aspectralmappingmethodforemgbasedrecognitionofsilentspeech",
+   "pid": "doi-10.5220-0002814100220031",
+   "pids": [
+    "doi-10.5220-0002814100220031"
+   ],
+   "title": "A Spectral Mapping Method for EMG-based Recognition of Silent Speech",
+   "first_public": "2010",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names lda as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda"
+    ]
+   }
+  },
+  {
+   "key": "t:sessionindependentemgbasedspeechrecognition",
+   "pid": "doi-10.5220-0003169702950300",
+   "pids": [
+    "doi-10.5220-0003169702950300"
+   ],
+   "title": "Session-Independent EMG-Based Speech Recognition",
+   "first_public": "2011",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names lda as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda"
+    ]
+   }
+  },
+  {
+   "key": "t:towardsasilentspeechinterfaceforportuguesesurfaceelectromyog",
+   "pid": "doi-10.5220-0003786100910100",
+   "pids": [
+    "doi-10.5220-0003786100910100"
+   ],
+   "title": "Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge",
+   "first_public": "2012",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names pca as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "pca"
+    ]
+   }
+  },
+  {
+   "key": "t:arraybasedelectromyographicsilentspeechinterface",
+   "pid": "doi-10.5220-0004252400890096",
+   "pids": [
+    "doi-10.5220-0004252400890096"
+   ],
+   "title": "Array-based Electromyographic Silent Speech Interface",
+   "first_public": "2013",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:audiovisualspeechrecognitionincorporatingfacialdepthinformat",
+   "pid": "doi-10.5281-zenodo.43183",
+   "pids": [
+    "doi-10.5281-zenodo.43183"
+   ],
+   "title": "Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect",
+   "first_public": "2012",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "Kinect audio-visual-depth recognizer admitted through its depth-only and video-only results; two-stage LDA projection of DCT features",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [
+     "feature selection"
+    ],
+    "projection": [
+     "lda",
+     "linear discriminant",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:hiddenmarkovmodelclassificationofmyoelectricsignalsinspeech",
+   "pid": "dtic-ada410037",
+   "pids": [
+    "dtic-ada410037"
+   ],
+   "title": "Hidden Markov Model Classification of Myoelectric Signals in Speech",
+   "first_public": "2001",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names feature reduction, lda, linear discriminant, pca as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "feature reduction",
+     "lda",
+     "linear discriminant",
+     "pca"
+    ]
+   }
+  },
+  {
+   "key": "t:advancesincombinedelectroopticalpalatography",
+   "pid": "isca-birkholz12_interspeech",
+   "pids": [
+    "isca-birkholz12_interspeech"
+   ],
+   "title": "Advances in combined electro-optical palatography",
+   "first_public": "2012",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "device paper (electro-optical palatography), no recognizer comparison",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:recognitionandrealtimeperformancesofalightweightultrasoundba",
+   "pid": "isca-cai11-lightssi",
+   "pids": [
+    "isca-cai11-lightssi"
+   ],
+   "title": "Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface",
+   "first_public": "2011",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names eigenlip, eigentongue, pca, principal component as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "eigenlip",
+     "eigentongue",
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:continuousepisodicmemorybasedspeechrecognitionusingarticulat",
+   "pid": "isca-demange11_interspeech",
+   "pids": [
+    "isca-demange11_interspeech"
+   ],
+   "title": "Continuous episodic memory based speech recognition using articulatory dynamics",
+   "first_public": "2011",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "recognizer uses acoustic input with articulatory dynamics",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:disorderedspeechrecognitionusingacousticandsemgsignals",
+   "pid": "isca-deng09-semgdisord",
+   "pids": [
+    "isca-deng09-semgdisord",
+    "isca-deng09_interspeech"
+   ],
+   "title": "Disordered Speech Recognition Using Acoustic and sEMG Signals",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "disordered speech recognition fusing acoustic and sEMG at test",
+   "design": null,
+   "keywords": {
+    "selection": [
+     "subset selection"
+    ],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:towardsapracticalsilentspeechrecognitionsystem",
+   "pid": "isca-deng14b-practicalssi",
+   "pids": [
+    "isca-deng14b-practicalssi",
+    "isca-deng14b_interspeech"
+   ],
+   "title": "Towards a Practical Silent Speech Recognition System",
+   "first_public": "2014",
+   "decision": "concurrent",
+   "timing": "concurrent",
+   "decision_reason": "first public 2014, within the window",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [
+     "subset selection"
+    ],
+    "projection": [
+     "linear discriminant",
+     "mllt"
+    ]
+   }
+  },
+  {
+   "key": "t:silentvsvocalizedarticulationforaportableultrasoundbasedsile",
+   "pid": "isca-florescu10-silentvocal",
+   "pids": [
+    "isca-florescu10-silentvocal",
+    "isca-florescu10_interspeech",
+    "isca-florescu10"
+   ],
+   "title": "Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface",
+   "first_public": "2010",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names eigenlip, eigentongue, pca, principal component as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "eigenlip",
+     "eigentongue",
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:enhancingmultimodalsilentspeechinterfaceswithfeatureselectio",
+   "pid": "isca-freitas14_interspeech",
+   "pids": [
+    "isca-freitas14_interspeech"
+   ],
+   "title": "Enhancing Multimodal Silent Speech Interfaces with Feature Selection",
+   "first_public": "2014",
+   "decision": "target",
+   "timing": "target",
+   "decision_reason": "target",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [
+     "feature selection",
+     "mutual information"
+    ],
+    "projection": [
+     "feature reduction",
+     "lda",
+     "linear discriminant"
+    ]
+   }
+  },
+  {
+   "key": "t:analysisofphoneticsimilarityinasilentspeechinterfacebasedonp",
+   "pid": "isca-gonzalez14-pma",
+   "pids": [
+    "isca-gonzalez14-pma",
+    "isca-gonzalez14_interspeech"
+   ],
+   "title": "Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography",
+   "first_public": "2014",
+   "decision": "concurrent",
+   "timing": "concurrent",
+   "decision_reason": "first public 2014, within the window",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:evaluationofasilentspeechinterfacebasedonmagneticsensing",
+   "pid": "isca-hofe10-magsense",
+   "pids": [
+    "isca-hofe10-magsense",
+    "isca-hofe10_interspeech",
+    "isca-hofe10"
+   ],
+   "title": "Evaluation of a Silent Speech Interface Based on Magnetic Sensing",
+   "first_public": "2010",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:performanceofthemvocasilentspeechinterfaceacrossmultiplespea",
+   "pid": "isca-hofe13_interspeech",
+   "pids": [
+    "isca-hofe13_interspeech"
+   ],
+   "title": "Performance of the MVOCA Silent Speech Interface Across Multiple Speakers",
+   "first_public": "2013",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:continuousspeechphonerecognitionfromultrasoundandopticalimag",
+   "pid": "isca-hueber07-uscont",
+   "pids": [
+    "isca-hueber07-uscont",
+    "isca-hueber07_interspeech",
+    "isca-hueber07_ssiphone"
+   ],
+   "title": "Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips",
+   "first_public": "2007",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names eigenlip, eigentongue, pca as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "eigenlip",
+     "eigentongue",
+     "pca"
+    ]
+   }
+  },
+  {
+   "key": "t:phonerecognitionfromultrasoundandopticalvideosequencesforasi",
+   "pid": "isca-hueber08b-usphone",
+   "pids": [
+    "isca-hueber08b-usphone",
+    "isca-hueber08b_phonerec",
+    "isca-hueber08b_interspeech"
+   ],
+   "title": "Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface",
+   "first_public": "2008",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names eigenlip, eigentongue, pca as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "eigenlip",
+     "eigentongue",
+     "pca"
+    ]
+   }
+  },
+  {
+   "key": "t:visuophoneticdecodingusingmultistreamandcontextdependentmode",
+   "pid": "isca-hueber09-visuophon",
+   "pids": [
+    "isca-hueber09-visuophon",
+    "isca-hueber09_cdms",
+    "isca-hueber09_mshmm",
+    "isca-hueber09_interspeech"
+   ],
+   "title": "Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface",
+   "first_public": "2009",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names dimensionality reduction, eigenlip, eigentongue, pca, principal component as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "dimensionality reduction",
+     "eigenlip",
+     "eigentongue",
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:statisticalmappingbetweenarticulatoryandacousticdataforanult",
+   "pid": "isca-hueber11-usmapping",
+   "pids": [
+    "isca-hueber11-usmapping"
+   ],
+   "title": "Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface",
+   "first_public": "2011",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "articulatory-to-acoustic mapping, no recognition score",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "eigenlip",
+     "eigentongue",
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognit",
+   "pid": "isca-janke10-emgfeedback",
+   "pids": [
+    "isca-janke10-emgfeedback",
+    "isca-janke10_interspeech",
+    "isca-janke10"
+   ],
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "first_public": "2010",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names lda as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda"
+    ]
+   }
+  },
+  {
+   "key": "t:towardscontinuousspeechrecognitionusingsurfaceelectromyograp",
+   "pid": "isca-jou06_interspeech",
+   "pids": [
+    "isca-jou06_interspeech"
+   ],
+   "title": "Towards Continuous Speech Recognition Using Surface Electromyography",
+   "first_public": "2006",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names lda, linear discriminant as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda",
+     "linear discriminant"
+    ]
+   }
+  },
+  {
+   "key": "t:audiovisualphonemeclassificationforpronunciationtrainingappl",
+   "pid": "isca-kjellstrom07_interspeech",
+   "pids": [
+    "isca-kjellstrom07_interspeech"
+   ],
+   "title": "Audio-visual phoneme classification for pronunciation training applications",
+   "first_public": "2007",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "phoneme classification uses the audio stream at test",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "ica",
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:speechrecognitionusingemgmimespeechrecognition",
+   "pid": "isca-manabe03_eurospeech",
+   "pids": [
+    "isca-manabe03_eurospeech"
+   ],
+   "title": "Speech Recognition Using EMG; Mime Speech Recognition",
+   "first_public": "2003",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:speechrecognitionforvocalizedandsubvocalmodesofproductionusi",
+   "pid": "isca-meltzner08-subvocal",
+   "pids": [
+    "isca-meltzner08-subvocal",
+    "isca-meltzner08_semgsubvoc",
+    "isca-meltzner08_interspeech"
+   ],
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "first_public": "2008",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:themutesilentspeechrecognitionsystem",
+   "pid": "isca-meltzner13-mute",
+   "pids": [
+    "isca-meltzner13-mute",
+    "isca-meltzner13_interspeech"
+   ],
+   "title": "The MUTE Silent Speech Recognition System",
+   "first_public": "2013",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "sensor subset only, no feature reduction named",
+   "keywords": {
+    "selection": [
+     "subset selection"
+    ],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:astudyoftheeffectivenessofarticulatorystrokesforphonemicreco",
+   "pid": "isca-molina11_interspeech",
+   "pids": [
+    "isca-molina11_interspeech"
+   ],
+   "title": "A study of the effectiveness of articulatory strokes for phonemic recognition",
+   "first_public": "2011",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "articulatory strokes derived for phonemic recognition with acoustic input",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:exploringvocalizationoflinenglishanepgandemastudy",
+   "pid": "isca-nakamura09c_interspeech",
+   "pids": [
+    "isca-nakamura09c_interspeech"
+   ],
+   "title": "Exploring Vocalization of /l/ in English: an EPG and EMA study",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "phonetic study of /l/ vocalization, no recognizer",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:onacquiringspeechproductionknowledgefromarticulatorymeasurem",
+   "pid": "isca-neiberg09_interspeech",
+   "pids": [
+    "isca-neiberg09_interspeech"
+   ],
+   "title": "On Acquiring Speech Production Knowledge from Articulatory Measurements for Phoneme Recognition",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "phoneme recognition from acoustics with articulatory knowledge",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "pca"
+    ]
+   }
+  },
+  {
+   "key": "t:limitationsofvisualspeechrecognition",
+   "pid": "isca-newman10_avsp",
+   "pids": [
+    "isca-newman10_avsp"
+   ],
+   "title": "Limitations of Visual Speech Recognition",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "lip video only (beyond the non-acoustic sensor boundary)",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:multiresolutiondiscriminativemodelsforsubvocalicspeechrecogn",
+   "pid": "isca-raugas10-subvocal",
+   "pids": [
+    "isca-raugas10-subvocal",
+    "isca-raugas10_interspeech",
+    "isca-raugas10"
+   ],
+   "title": "Multi resolution discriminative models for subvocalic speech recognition",
+   "first_public": "2010",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names dimensionality reduction, feature reduction, linear discriminant, pca, principal component as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [
+     "feature selection"
+    ],
+    "projection": [
+     "dimensionality reduction",
+     "feature reduction",
+     "linear discriminant",
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:acousticheadgesturerecognitionanditsapplications",
+   "pid": "isca-sasou10_avsp",
+   "pids": [
+    "isca-sasou10_avsp"
+   ],
+   "title": "Acoustic head gesture recognition and its applications",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "head-gesture recognition, not speech",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:mutualinformationanalysisforfeatureandsensorsubsetselectioni",
+   "pid": "isca-sridhar10_interspeech",
+   "pids": [
+    "isca-sridhar10_interspeech",
+    "isca-sridhar10"
+   ],
+   "title": "Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition",
+   "first_public": "2010",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "relevance-based selection of feature types or sensors (mutual information)",
+   "keywords": {
+    "selection": [
+     "feature selection",
+     "mutual information",
+     "subset selection"
+    ],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:sparsesmoothingofarticulatoryfeaturesfromgaussianmixturemode",
+   "pid": "isca-sudhakar14_interspeech",
+   "pids": [
+    "isca-sudhakar14_interspeech"
+   ],
+   "title": "Sparse smoothing of articulatory features from Gaussian mixture model based acoustic-to-articulatory inversion: benefit to speech recognition",
+   "first_public": "2014",
+   "decision": "concurrent",
+   "timing": "concurrent",
+   "decision_reason": "first public 2014, within the window",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:perceptionexperimentcombiningaparametricloudspeakerandasynth",
+   "pid": "isca-svanfeldt05_talkhead",
+   "pids": [
+    "isca-svanfeldt05_talkhead"
+   ],
+   "title": "Perception Experiment Combining a Parametric Loudspeaker and a Synthetic Talking Head",
+   "first_public": "2005",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "perception experiment",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:biokitrealtimedecoderforbiosignalprocessing",
+   "pid": "isca-telaar14_interspeech",
+   "pids": [
+    "isca-telaar14_interspeech"
+   ],
+   "title": "BioKIT - real-time decoder for biosignal processing",
+   "first_public": "2014",
+   "decision": "concurrent",
+   "timing": "concurrent",
+   "decision_reason": "first public 2014, within the window",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "linear discriminant"
+    ]
+   }
+  },
+  {
+   "key": "t:synthesizingspeechfromelectromyographyusingvoicetransformati",
+   "pid": "isca-toth09_interspeech",
+   "pids": [
+    "isca-toth09_interspeech"
+   ],
+   "title": "Synthesizing Speech from Electromyography using Voice Transformation Techniques",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "speech synthesis from EMG, no recognition score",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda"
+    ]
+   }
+  },
+  {
+   "key": "t:automaticspeechrecognitionexperimentswitharticulatorydata",
+   "pid": "isca-uraga06_interspeech",
+   "pids": [
+    "isca-uraga06_interspeech"
+   ],
+   "title": "Automatic Speech Recognition Experiments with Articulatory Data",
+   "first_public": "2006",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names feature reduction, pca, principal component as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "feature reduction",
+     "pca",
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:subwordunitbasednonaudiblespeechrecognitionusingsurfaceelect",
+   "pid": "isca-walliczek06_interspeech",
+   "pids": [
+    "isca-walliczek06_interspeech"
+   ],
+   "title": "Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography",
+   "first_public": "2006",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:waveletbasedfrontendforelectromyographicspeechrecognition",
+   "pid": "isca-wand07_emgwav",
+   "pids": [
+    "isca-wand07_emgwav",
+    "isca-wand07_interspeech"
+   ],
+   "title": "Wavelet-based Front-End for Electromyographic Speech Recognition",
+   "first_public": "2007",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names lda as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda"
+    ]
+   }
+  },
+  {
+   "key": "t:impactofdifferentspeakingmodesonemgbasedspeechrecognition",
+   "pid": "isca-wand09_interspeech",
+   "pids": [
+    "isca-wand09_interspeech"
+   ],
+   "title": "Impact of Different Speaking Modes on EMG-based Speech Recognition",
+   "first_public": "2009",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:towardsreallifeapplicationofemgbasedspeechrecognitionbyusing",
+   "pid": "isca-wand14_interspeech",
+   "pids": [
+    "isca-wand14_interspeech"
+   ],
+   "title": "Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation",
+   "first_public": "2014",
+   "decision": "concurrent",
+   "timing": "concurrent",
+   "decision_reason": "first public 2014, within the window",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda"
+    ]
+   }
+  },
+  {
+   "key": "t:theemgukacorpusforelectromyographicspeechprocessing",
+   "pid": "isca-wand14b_interspeech",
+   "pids": [
+    "isca-wand14b_interspeech"
+   ],
+   "title": "The EMG-UKA Corpus for Electromyographic Speech Processing",
+   "first_public": "2014",
+   "decision": "concurrent",
+   "timing": "concurrent",
+   "decision_reason": "first public 2014, within the window",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "lda",
+     "linear discriminant"
+    ]
+   }
+  },
+  {
+   "key": "t:wholewordrecognitionfromarticulatorymovementsforsilentspeech",
+   "pid": "isca-wang12e-wholeword",
+   "pids": [
+    "isca-wang12e-wholeword",
+    "isca-wang12e_interspeech"
+   ],
+   "title": "Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces",
+   "first_public": "2012",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition or classification score",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:contributionoftonguelateraltoconsonantproduction",
+   "pid": "isca-wang14b_interspeech",
+   "pids": [
+    "isca-wang14b_interspeech"
+   ],
+   "title": "Contribution of tongue lateral to consonant production",
+   "first_public": "2014",
+   "decision": "exclude",
+   "timing": "concurrent",
+   "decision_reason": "articulatory phonetics of lateral consonants",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:acrossspeakerarticulatorynormalizationforspeakerindependents",
+   "pid": "isca-wang14g-crossspeaker",
+   "pids": [
+    "isca-wang14g-crossspeaker",
+    "isca-wang14g_interspeech"
+   ],
+   "title": "Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition",
+   "first_public": "2014",
+   "decision": "concurrent",
+   "timing": "concurrent",
+   "decision_reason": "first public 2014, within the window",
+   "design": "no reduction step named",
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:speakerindependentsilentspeechrecognitionwithacrossspeakerar",
+   "pid": "isca-wang15g-spkindep",
+   "pids": [
+    "isca-wang15g-spkindep",
+    "isca-wang15g_interspeech"
+   ],
+   "title": "Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training",
+   "first_public": "2015",
+   "decision": "later",
+   "timing": "later",
+   "decision_reason": "first public 2015 or later",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": []
+   }
+  },
+  {
+   "key": "t:towardsapracticalsilentspeechinterfacebasedonvocaltractimagi",
+   "pid": "issp2011-denby-portable-ssi",
+   "pids": [
+    "issp2011-denby-portable-ssi"
+   ],
+   "title": "Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging",
+   "first_public": "2011",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "non-acoustic speech recognizer with a recognition score; names eigenlip, eigentongue, pca as a reduction step",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "eigenlip",
+     "eigentongue",
+     "pca"
+    ]
+   }
+  },
+  {
+   "key": "t:explorationoflipshapemeasuresandtheirassociationwithtongueco",
+   "pid": "oa-W762097417",
+   "pids": [
+    "oa-W762097417"
+   ],
+   "title": "Exploration of Lip Shape Measures and their Association with Tongue Contact Patterns",
+   "first_public": "2005",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "phonetic analysis of lip shape and tongue contact, no recognizer",
+   "design": null,
+   "keywords": {
+    "selection": [],
+    "projection": [
+     "principal component"
+    ]
+   }
+  },
+  {
+   "key": "t:detectingnasalvowelsinspeechinterfacesbasedonsurfaceelectrom",
+   "pid": "pmc-4466523-emgnasal",
+   "pids": [
+    "pmc-4466523-emgnasal"
+   ],
+   "title": "Detecting Nasal Vowels in Speech Interfaces Based on Surface Electromyography",
+   "first_public": "2015",
+   "decision": "later",
+   "timing": "later",
+   "decision_reason": "first public 2015 or later",
+   "design": null,
+   "keywords": {
+    "selection": [
+     "mutual information"
+    ],
+    "projection": []
+   }
+  },
+  {
+   "key": "c:schultz2010modeling",
+   "pid": "cited:target-ref-5",
+   "pids": [],
+   "title": "Modeling coarticulation in large vocabulary EMG-based speech recognition (Schultz and Wand, Speech Communication 2010)",
+   "first_public": "2009",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "EMG recognizer cited by the target as using LDA (Sec. 1); counted with that design",
+   "design": "projection (PCA, LDA, eigen-images or MLLT)",
+   "keywords": {}
+  },
+  {
+   "key": "c:srinivasan2010ultrasonic",
+   "pid": "cited:target-ref-4",
+   "pids": [],
+   "title": "Ultrasonic sensing for robust speech recognition (Srinivasan, Raj and Ezzat, ICASSP 2010)",
+   "first_public": "2010",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "ultrasonic Doppler digit recognizer cited by the target (Secs. 1, 3.2); counted with the feature chain the target describes (DFT then DCT truncation)",
+   "design": "no reduction step named",
+   "keywords": {}
+  },
+  {
+   "key": "c:freitas2013multimodal",
+   "pid": "cited:target-ref-14",
+   "pids": [],
+   "title": "Multimodal Silent Speech Interface based on Video, Depth, Surface Electromyography and Ultrasonic Doppler: Data Collection and First Recognition Results (Freitas, Teixeira and Dias, SPASR 2013)",
+   "first_public": "2013",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "same group's earlier four-modality recognizer (target Sec. 2.1); the target does not describe its reduction step",
+   "design": "design not described",
+   "keywords": {}
+  },
+  {
+   "key": "c:freitas2012uds",
+   "pid": "cited:target-ref-21",
+   "pids": [],
+   "title": "Automatic Speech Recognition based on Ultrasonic Doppler Sensing for European Portuguese (Freitas, Teixeira, Vaz and Dias, IberSPEECH 2012)",
+   "first_public": "2012",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "same group's UDS recognizer (target Sec. 3.1); the target does not describe its reduction step",
+   "design": "design not described",
+   "keywords": {}
+  },
+  {
+   "key": "c:yau2008classification",
+   "pid": "cited:target-ref-13",
+   "pids": [],
+   "title": "Classification of voiceless speech using facial muscle activity and vision based techniques (Yau, Arjunan and Kumar, TENCON 2008)",
+   "first_public": "2008",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "sEMG vowel and video consonant classifier cited by the target (Sec. 2.1); the target does not describe its reduction step",
+   "design": "design not described",
+   "keywords": {}
+  },
+  {
+   "key": "c:fagan2008development",
+   "pid": "cited:target-ref-2",
+   "pids": [],
+   "title": "Development of a (silent) speech recognition system for patients following laryngectomy (Fagan et al., Med. Eng. Phys. 2008)",
+   "first_public": "2008",
+   "decision": "include",
+   "timing": "prior",
+   "decision_reason": "magnetic-sensing isolated-word recognizer cited by the target (Sec. 1); the target does not describe its reduction step",
+   "design": "design not described",
+   "keywords": {}
+  },
+  {
+   "key": "t:mutualinformationbasedvisualfeatureselectionforlipreading",
+   "pid": "isca-scanlon04_interspeech",
+   "pids": [
+    "isca-scanlon04_interspeech",
+    "isca-scanlon04-interspeech"
+   ],
+   "title": "Mutual Information Based Visual Feature Selection for Lipreading",
+   "first_public": "2004-10",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "lip video only, beyond the non-acoustic sensor boundary; deciding prior for the video stream (cited in the review)",
+   "design": "relevance-based selection of individual DCT features (mutual information)",
+   "keywords": {}
+  },
+  {
+   "key": "t:informationtheoreticfeatureextractionforaudiovisualspeechrecognition",
+   "pid": "doi-10.1109-tsp.2009.2026513",
+   "pids": [
+    "doi-10.1109-tsp.2009.2026513"
+   ],
+   "title": "Information Theoretic Feature Extraction for Audio-Visual Speech Recognition",
+   "first_public": "2009-12",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "audio-visual recognizer, beyond the non-acoustic sensor boundary; cited by the target (ref. 19); deciding prior for the video stream",
+   "design": "relevance-redundancy selection of visual features (mutual information), compared with LDA",
+   "keywords": {}
+  },
+  {
+   "key": "t:multimodalspeechrecognitionwithultrasonicsensors",
+   "pid": "isca-zhu07_interspeech",
+   "pids": [
+    "isca-zhu07_interspeech"
+   ],
+   "title": "Multimodal Speech Recognition with Ultrasonic Sensors",
+   "first_public": "2007-08",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "cited by the target (ref. 22); ultrasonic Doppler added to the audio stream at test",
+   "design": null,
+   "keywords": {}
+  },
+  {
+   "key": "t:improvementtoanamcapturedwhispertospeechsystem",
+   "pid": "isca-tran08_interspeech",
+   "pids": [
+    "isca-tran08_interspeech"
+   ],
+   "title": "Improvement to a NAM captured whisper-to-speech system",
+   "first_public": "2008-09",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "cited by the target (ref. 12); whisper-to-speech conversion, no recognizer",
+   "design": null,
+   "keywords": {}
+  },
+  {
+   "key": "c:denby2004speech",
+   "pid": "cited:target-ref-11",
+   "pids": [],
+   "title": "Speech synthesis from real time ultrasound images of the tongue (Denby and Stone, ICASSP 2004)",
+   "first_public": "2004-05",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "cited by the target (ref. 11); synthesis, no recognizer",
+   "design": null,
+   "keywords": {}
+  },
+  {
+   "key": "t:silentspeechinterfaces",
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "pids": [
+    "doi-10.1016-j.specom.2009.08.002"
+   ],
+   "title": "Silent speech interfaces",
+   "first_public": "2009-11",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "cited by the target (ref. 1); review",
+   "design": null,
+   "keywords": {}
+  },
+  {
+   "key": "t:braincomputerinterfacesforspeechcommunication",
+   "pid": "pmc-2829990-bcispeech",
+   "pids": [
+    "pmc-2829990-bcispeech"
+   ],
+   "title": "Brain-computer interfaces for speech communication",
+   "first_public": "2010-04",
+   "decision": "exclude",
+   "timing": "prior",
+   "decision_reason": "cited by the target (ref. 6); review, neural signals",
+   "design": null,
+   "keywords": {}
+  }
+ ],
+ "used_by": [
+  "enhancing-multimodal-silent-speech-interfaces-with-feature-selection"
+ ]
+}

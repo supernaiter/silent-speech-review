@@ -866,6 +866,53 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices | 2019 |  |
 | Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
 
+## non-acoustic-recognizer-feature-selection-and-reduction
+
+- Table: [`non-acoustic-recognizer-feature-selection-and-reduction.csv`](non-acoustic-recognizer-feature-selection-and-reduction.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Recognizers or classifiers of words, digits, phones or sentences from non-acoustic speech signals measured on the speaker (surface EMG, ultrasound tongue imaging with or without lip video, ultrasonic Doppler, EMA or permanent-magnet articulography, palatography, depth video) that report a recognition score; the design compared is how the high-dimensional sensor features are reduced before the classifier: projection (PCA, LDA, eigen-images, MLLT), relevance-based selection of original features or sensors, or no reduction step. Dated against the target first public 2014-09: prior before 2014-03, [concurrent] 2014-03 to 2015-03. Boundary: systems that decode with the acoustic signal at test, speech synthesis or mapping without a recognizer, phonetic studies, perception studies, reviews and device papers are excluded; lip-video-only and audio-visual recognizers are excluded from the count and enter only as deciding priors for the video stream, except depth-video recognizers that report video-only or depth-only results (Galatas 2012); versions merged by title; six decoders the target cites are counted with the design the target attributes to them (Secs. 1, 2.1, 3.1).
+- Used in: [Enhancing Multimodal Silent Speech Interfaces with Feature Selection](../../reviews/enhancing-multimodal-silent-speech-interfaces-with-feature-selection/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface |  |  |
+| Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
+| Session Independent Non-Audible Speech Recognition Using Surface Electromyography |  |  |
+| Articulatory Feature Classification Using Surface Electromyography |  |  |
+| Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Architecture |  |  |
+| Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography |  |  |
+| A Spectral Mapping Method for EMG-based Recognition of Silent Speech |  |  |
+| Session-Independent EMG-Based Speech Recognition |  |  |
+| Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge |  |  |
+| Array-based Electromyographic Silent Speech Interface |  |  |
+| Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect |  |  |
+| Hidden Markov Model Classification of Myoelectric Signals in Speech |  |  |
+| Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface |  |  |
+| Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface |  |  |
+| Evaluation of a Silent Speech Interface Based on Magnetic Sensing |  |  |
+| Performance of the MVOCA Silent Speech Interface Across Multiple Speakers |  |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips |  |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface |  |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface |  |  |
+| Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition |  |  |
+| Towards Continuous Speech Recognition Using Surface Electromyography |  |  |
+| Speech Recognition Using EMG; Mime Speech Recognition |  |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face |  |  |
+| The MUTE Silent Speech Recognition System |  |  |
+| Multi resolution discriminative models for subvocalic speech recognition |  |  |
+| Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition |  |  |
+| Automatic Speech Recognition Experiments with Articulatory Data |  |  |
+| Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography |  |  |
+| Wavelet-based Front-End for Electromyographic Speech Recognition |  |  |
+| Impact of Different Speaking Modes on EMG-based Speech Recognition |  |  |
+| Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces |  |  |
+| Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging |  |  |
+| Modeling coarticulation in large vocabulary EMG-based speech recognition (Schultz and Wand, Speech Communication 2010) |  |  |
+| Ultrasonic sensing for robust speech recognition (Srinivasan, Raj and Ezzat, ICASSP 2010) |  |  |
+| Multimodal Silent Speech Interface based on Video, Depth, Surface Electromyography and Ultrasonic Doppler: Data Collection and First Recognition Results (Freitas, Teixeira and Dias, SPASR 2013) |  |  |
+| Automatic Speech Recognition based on Ultrasonic Doppler Sensing for European Portuguese (Freitas, Teixeira, Vaz and Dias, IberSPEECH 2012) |  |  |
+| Classification of voiceless speech using facial muscle activity and vision based techniques (Yau, Arjunan and Kumar, TENCON 2008) |  |  |
+| Development of a (silent) speech recognition system for patients following laryngectomy (Fagan et al., Med. Eng. Phys. 2008) |  |  |
+
 ## non-acoustic-speech-activity-detection
 
 - Table: [`non-acoustic-speech-activity-detection.csv`](non-acoustic-speech-activity-detection.csv) (7345 slot-filled, 119 pattern match, usual design in 74, 4 read in full)
