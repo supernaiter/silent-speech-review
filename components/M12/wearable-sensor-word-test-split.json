@@ -2089,6 +2089,13 @@
    "quote": "achieving the best recognition accuracy of 90.76%",
    "used_by": "ultrathin-crystalline-silicon-based-strain-gauges-with-deep-learning-algorithms-for-silent-speech-in",
    "use": "[concurrent] (2022-09-02): six sEMG channels, 100 phrase classes, 28 subjects"
+  },
+  {
+   "pid": "arxiv-2609.21436",
+   "role": "sota",
+   "loc": "Sec. 1",
+   "quote": "AESSI achieved a participant -macro-averaged accuracy of 92.24% without test -",
+   "used_by": "soft-active-electromyography-interface-for-machine-learning-enabled-silent-speech-recognition"
   }
  ],
  "state_of_the_art": {
@@ -3283,5 +3290,96 @@
   "unread": 167,
   "confirmed_unique": 0,
   "known_item_recall": 0.75
+ },
+ "filtered_population_soft-active-electromyography-interface-for-machine-learning-enabled-silent-speech-recognition": {
+  "same_as": "filtered_population_soft-active-electromyography-interface-for-machine-learning-enabled-silent-speech-recognition in M05/wearable-integrated-dry-emg-speech-sensing",
+  "prior_unique": 23,
+  "counts_test_separation": {
+   "held-out recording session": 1,
+   "test trials drawn from the training recordings (random split or cross-validation)": 14,
+   "not resolved": 8
+  },
+  "condition_population": "For the held-out-session condition, surface-EMG speech recognizers of any output are considered, because the session effect belongs to the electrodes, not the decoder. Named examples that test after electrode re-attachment: doi-10.1109-asru.2005.1566521 (2005, deciding prior), doi-10.5220-0003169702950300 (2011) and isca-wand18_interspeech (2018); no size is given for this wider population."
+ },
+ "usual_approach_at_target_time_soft-active-electromyography-interface-for-machine-learning-enabled-silent-speech-recognition": {
+  "design": "test trials drawn from the training recordings (random split or cross-validation)",
+  "n": 14,
+  "tier": "confirmed (unique studies)",
+  "population_unique": 23
+ },
+ "state_of_the_art_soft-active-electromyography-interface-for-machine-learning-enabled-silent-speech-recognition": {
+  "pid": "arxiv-2609.21436",
+  "year": 2026,
+  "metric": "accuracy on 25 Mandarin sentences (chance 4.00%) on held-out final recordings without test-day calibration, around-ear electrode arrays; 98.0% online at least 21 days later",
+  "value": "92.24%",
+  "timing": "later"
+ },
+ "verdict_soft-active-electromyography-interface-for-machine-learning-enabled-silent-speech-recognition": "behind, best comparable work: the deciding prior Maier-Hein et al. 2005 (read) reports 97.3% within session and 76.2% after electrode repositioning, 87.1% with adaptation; session-independent EMG recognition continued in Wand and Schultz 2011 and Wand et al. 2018 (cited examples). Not typical of the field: 1 of 23 prior closed-set classifiers holds out a session. The named conclusion undone is the Discussion sentence that the DNN implicitly learned to accommodate fingertip placement variability.",
+ "known_item_recall_soft-active-electromyography-interface-for-machine-learning-enabled-silent-speech-recognition": {
+  "seeds": [
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0003169702950300",
+   "isca-wand18_interspeech",
+   "doi-10.1038-s41528-021-00119-7"
+  ],
+  "found": [
+   "doi-10.1109-asru.2005.1566521",
+   "doi-10.5220-0003169702950300",
+   "isca-wand18_interspeech"
+  ],
+  "missed": [
+   "doi-10.1038-s41528-021-00119-7"
+  ],
+  "recall": 0.75
+ },
+ "standing_comparison_soft-active-electromyography-interface-for-machine-learning-enabled-silent-speech-recognition": {
+  "prior_best": {
+   "pid": "isca-raugas10",
+   "value": "95.13%",
+   "condition": "65 mouthed words, nine speakers, per-speaker models, token 2 of each word held out from the same two sessions"
+  },
+  "first_public": {
+   "pid": "doi-10.21203-rs.3.rs-7777281-v1",
+   "value": "94.3%",
+   "condition": "30 words, random 1,500/300 split of 1,800 samples, participant count not stated"
+  },
+  "journal": {
+   "pid": "arxiv-2608.27048",
+   "value": "97.2%",
+   "condition": "30 words, three users, per-user models, class-stratified trial split"
+  },
+  "concurrent_and_later": [
+   {
+    "pid": "isca-inoue25b_interspeech",
+    "timing": "concurrent",
+    "value": "95.3%",
+    "condition": "word classification, EEG and EMG, sessions 17 onward held out"
+   },
+   {
+    "pid": "arxiv-2603.02847",
+    "timing": "concurrent",
+    "value": "77.5%",
+    "condition": "8 silent commands, cross-validated"
+   },
+   {
+    "pid": "doi-10.21203-rs.3.rs-10426456",
+    "timing": "later",
+    "value": "90.17%",
+    "condition": "20-way, three-shot, six adhesive EMG electrodes"
+   },
+   {
+    "pid": "doi-10.22214-ijraset.2026.82364",
+    "timing": "later",
+    "value": "94.2%",
+    "condition": "command classification, three electrodes"
+   },
+   {
+    "pid": "arxiv-2609.21436",
+    "timing": "later",
+    "value": "92.24%",
+    "condition": "25 sentences, around-ear mixed electrophysiology, held-out final recordings without calibration"
+   }
+  ],
+  "note": "none of these concurrent or later classifiers reports more than 97.2%"
  }
 }
