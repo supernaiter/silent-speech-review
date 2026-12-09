@@ -5933,6 +5933,27 @@
    "role": "sota",
    "loc": "Table 5",
    "quote": "Tongue + Lips 23.34 10.13"
+  },
+  {
+   "pid": "arxiv-2104.09482",
+   "role": "prior",
+   "loc": "Sec. 6",
+   "quote": "which explicitly combines posterior token probabilities of acoustic and visual models based on time-variant reliability information.",
+   "by": "leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l"
+  },
+  {
+   "pid": "isca-heckmann02_icslp",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "Fusion of the estimated audio and video a-posteriori probabilities follows a Geometric Weighting",
+   "by": "leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l"
+  },
+  {
+   "pid": "arxiv-2402.05457",
+   "role": "sota",
+   "loc": "Table 6 (App. A.4)",
+   "quote": "Avg. 12.8 10.6 17.2% 10.1 21.1% 9.9 22.7%",
+   "by": "leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l"
   }
  ],
  "known_item_recall": {
@@ -6108,6 +6129,7 @@
   "deep-multimodal-learning-for-audio-visual-speech-recognition",
   "how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition",
   "integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition",
+  "leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l",
   "mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition",
   "modality-attention-for-end-to-end-audio-visual-speech-recognition",
   "visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile",
@@ -8803,5 +8825,142 @@
   "timing": "later",
   "confirmed_in_text": true
  },
- "verdict_visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile": "standard: state-synchronous multi-stream HMM with one global weight pair, an AVSR design (multi-stream 21 and concatenation 23 of 53 prior AVSR studies, mention counts); Jou et al. 2007 weighted parallel EMG streams; gain over concatenation from fewer substitutions, no single-stream result"
+ "verdict_visuo-phonetic-decoding-using-multi-stream-and-context-dependent-models-for-an-ultrasound-based-sile": "standard: state-synchronous multi-stream HMM with one global weight pair, an AVSR design (multi-stream 21 and concatenation 23 of 53 prior AVSR studies, mention counts); Jou et al. 2007 weighted parallel EMG streams; gain over concatenation from fewer substitutions, no single-stream result",
+ "inclusion_rule_leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l": "Decoders of the shared AVSR population classified by the fusion design the text names: feature concatenation, reliability or dynamic stream weighting, decision-level fusion of per-stream posteriors or separately trained recognizers. Boundary: designs are mention counts; learned time-variant weighting of per-stream outputs is counted as a design only after its passage is checked; target excluded.",
+ "dated_population_leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l": {
+  "population_unique": 273,
+  "bins": {
+   "later": 122,
+   "concurrent": 23,
+   "prior": 117,
+   "unresolved": 11
+  },
+  "see": "dated_population_leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l in M03/lipreading-sequence-level-metric-training"
+ },
+ "dated_pattern_counts_leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l": {
+  "cutoffs": "first public relative to the target (2022-12, arXiv:2212.05301 v1): prior before 2022-06, [concurrent] 2022-06 to 2023-06, [later] after 2023-06; month from the arXiv id or the venue, else year (2022 or 2023 without a month: date unresolved)",
+  "design_regex": {
+   "concat": "concatenat",
+   "dyn_weight": "reliabilit\\w*|stream weight\\w*|dynamic(?:al)?(?:ly)? (?:stream )?weight\\w*|modality attention|gat(?:ed|ing) (?:fusion|mechanism|unit)|adaptive (?:fusion|weight\\w*|stream)|confidence[- ](?:based|weighted) (?:fusion|weight\\w*)",
+   "decision_fusion": "decision[- ](level )?fusion|late fusion|posterior[- ](level )?fusion|(output|score|probabilit(y|ies)|logit)[- ]level fusion|(model|system) ensembl|ensembl\\w* of (the )?(audio|visual|unimodal|uni-modal)|shallow fusion|rover\\b",
+   "sep_vsr_model": "(separate|independent|pre-?trained|additional)[^.]{0,40}(lip[- ]?reading|visual speech recognition|vsr|visual-only) (model|recogni[sz]er|system|network)"
+  },
+  "counts": {
+   "prior": {
+    "concat": 80,
+    "dyn_weight": 67,
+    "decision_fusion": 42,
+    "sep_vsr_model": 5
+   },
+   "concurrent": {
+    "concat": 14,
+    "dyn_weight": 3,
+    "decision_fusion": 2,
+    "sep_vsr_model": 1
+   },
+   "unresolved": {
+    "concat": 8,
+    "dyn_weight": 4,
+    "decision_fusion": 3,
+    "sep_vsr_model": 1
+   },
+   "later": {
+    "concat": 71,
+    "dyn_weight": 45,
+    "decision_fusion": 21,
+    "sep_vsr_model": 12
+   }
+  }
+ },
+ "decisions_leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l": {
+  "isca-heckmann01_eurospeech": {
+   "decision": "include",
+   "reason": "prior; separately trained audio and video ANNs, posteriors fused with a reliability-controlled weight"
+  },
+  "isca-heckmann02_icslp": {
+   "decision": "include",
+   "reason": "prior; same design, read (geometric weighting of audio and video posteriors)"
+  },
+  "isca-heckmann03_avsp": {
+   "decision": "include",
+   "reason": "prior; same design under image distortions"
+  },
+  "arxiv-2001.01656": {
+   "decision": "exclude",
+   "reason": "prior; separation front end followed by an AVSR recognizer, no separate visual recognizer"
+  },
+  "isca-su18b-crossdomain": {
+   "decision": "exclude",
+   "reason": "prior; separate layers inside one network"
+  },
+  "arxiv-2104.09482": {
+   "decision": "include",
+   "reason": "prior; decision fusion net combining per-stream token posteriors with time-variant reliability; audio and video models trained separately (read)"
+  }
+ },
+ "usual_approach_leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l": {
+  "design": "feature concatenation of audio and visual encodings in one network (mention count)",
+  "n": 80,
+  "tier": "keyword matches",
+  "population_unique": 117,
+  "pids": [
+   "arxiv-1809.02108",
+   "arxiv-2102.06657",
+   "arxiv-2201.01763"
+  ],
+  "note": "117 prior AVSR decoders, mention counts (overlapping): concatenation 80, reliability or dynamic stream weights 67, decision-level fusion 42; reliability-weighted fusion of posteriors from separately trained per-stream models: Heckmann et al. 2001-2003 (3 reports, 1 read) and the decision fusion net arxiv-2104.09482 (read); other learned time-variant weighting designs listed in the published table: arxiv-1811.05250, arxiv-2001.01656, arxiv-2109.04894. [Concurrent] 23: concatenation 14, reliability 3, decision-level fusion 2."
+ },
+ "state_of_the_art_leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l": {
+  "pid": "arxiv-2402.05457",
+  "year": 2024,
+  "timing": "later",
+  "metric": "LRS3 babble WER averaged over -10/-5/0/+5 dB, training-free uncertainty-aware fusion of the same two models as MSRL (MSRL 10.1, per-SNR static weights 10.6, audio-visual model alone 12.8)",
+  "value": 9.9,
+  "unit": "% WER",
+  "confirmed_in_text": true
+ },
+ "known_item_recall_leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l": {
+  "seeds": [
+   "arxiv-2201.01763",
+   "cvf-xu20-aemsr",
+   "arxiv-1809.02108",
+   "arxiv-1911.04890",
+   "arxiv-2102.06657",
+   "arxiv-1802.06424"
+  ],
+  "found": 6,
+  "recall": 1.0,
+  "missed": [],
+  "note": "AVSR decoders cited by the target: 6 of 6; arxiv-2201.02184 (AV-HuBERT) reports lip reading and ASR only and is not an AVSR decoder"
+ },
+ "tally_leveraging-modality-specific-representations-for-audio-visual-speech-recognition-via-reinforcement-l": {
+  "population_prior": 117,
+  "usual_approach": {
+   "design": "feature concatenation of audio and visual encodings in one network (mention count)",
+   "n": 80,
+   "tier": "keyword matches",
+   "population_unique": 117,
+   "pids": [
+    "arxiv-1809.02108",
+    "arxiv-2102.06657",
+    "arxiv-2201.01763"
+   ],
+   "note": "117 prior AVSR decoders, mention counts (overlapping): concatenation 80, reliability or dynamic stream weights 67, decision-level fusion 42; reliability-weighted fusion of posteriors from separately trained per-stream models: Heckmann et al. 2001-2003 (3 reports, 1 read) and the decision fusion net arxiv-2104.09482 (read); other learned time-variant weighting designs listed in the published table: arxiv-1811.05250, arxiv-2001.01656, arxiv-2109.04894. [Concurrent] 23: concatenation 14, reliability 3, decision-level fusion 2."
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2402.05457",
+   "year": 2024,
+   "timing": "later",
+   "metric": "LRS3 babble WER averaged over -10/-5/0/+5 dB, training-free uncertainty-aware fusion of the same two models as MSRL (MSRL 10.1, per-SNR static weights 10.6, audio-visual model alone 12.8)",
+   "value": 9.9,
+   "unit": "% WER",
+   "confirmed_in_text": true
+  },
+  "read": [
+   "arxiv-2104.09482",
+   "isca-heckmann02_icslp",
+   "arxiv-2402.05457"
+  ],
+  "known_item_recall": 1.0
+ }
 }

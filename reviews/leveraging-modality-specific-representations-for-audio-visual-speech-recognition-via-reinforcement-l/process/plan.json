@@ -1,0 +1,46 @@
+{
+ "target": "arxiv-2212.05301",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "lipreading-sequence-level-metric-training",
+   "reuse": "components/M03/lipreading-sequence-level-metric-training.json",
+   "metric": "WER (word error rate), lower is better",
+   "inclusion_rule": "Decoders of the shared AVSR population classified by whether any trained part (recognizer, stream weights or fusion module) is optimised beyond frame- or token-level cross-entropy, CTC or maximum likelihood by (a) a policy-gradient or other reinforcement-learning objective with a recognition-metric reward, or (b) a sequence-level or error criterion (MWER, minimum Bayes risk, sMBR, MPE or fMPE, MMI or LF-MMI, minimum classification error with generalized probabilistic descent, discriminative model combination). Boundary: RL for boundaries or attention without a recognition-metric reward is not (a); grid search of a stream weight on a development error rate and mutual-information feature selection are not (b); mentions in related work, reference entries, toolkit descriptions and baselines of other systems are not uses; keyword matches of every source text in the collection (all signal types) check (a) for speech and text decoders."
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "metric": "WER under babble noise by SNR, lower is better",
+   "inclusion_rule": "Decoders of the shared AVSR population classified by the fusion design the text names: feature concatenation, reliability or dynamic stream weighting, decision-level fusion of per-stream posteriors or separately trained recognizers. Boundary: designs are mention counts; learned time-variant weighting of per-stream outputs is counted as a design only after its passage is checked; target excluded."
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "metric": "WER by noise type and SNR; run spread",
+   "inclusion_rule": "Decoders of the shared AVSR population classified by the evaluation protocol the text names: additive noise at stated SNRs, babble noise, run-to-run or test-set variability (seeds, repeated runs, standard deviations, confidence intervals, significance tests). Boundary: protocols are mention counts; a study counts under every protocol its text names."
+  }
+ ],
+ "unchanged": {
+  "M01": "LRS3 TED/TEDx recordings of speakers speaking aloud naturally, from the AV-HuBERT (Shi et al.) training data lineage.",
+  "M02": "LRS3 transcripts as training labels (AV-HuBERT labelled-data lineage); the edit-distance reward is a training objective under M03.",
+  "M04": "Use-time speaker speaks aloud with face/lips visible (no silent articulation), from AV-HuBERT audio-visual speech recognition.",
+  "M05": "Paired microphone audio and frontal face/lip camera video from LRS3, from AV-HuBERT; no new sensor, channel choice or electrode/camera layout.",
+  "M08": "Autoregressive BPE-token text transcript from a Transformer decoder, from AV-HuBERT.",
+  "M09": "No presentation, confirmation or commit step; offline transcript only, from AV-HuBERT offline ASR/AVSR.",
+  "M10": "No correction, re-entry or action-adjustment mechanism, from AV-HuBERT offline decoding.",
+  "M11": "Reference transcripts and word alignments from LRS3 subtitles (Afouras et al.), via AV-HuBERT.",
+  "M13": "Offline recorded-video benchmark using GPU Transformer models, from AV-HuBERT LRS3 evaluation; no wearable, power, use-time latency or safety constraint is designed for.",
+  "M07": "No external language model or test-time rescoring is stated (AV-HuBERT seq2seq decoding lineage); not reported."
+ },
+ "population": "One shared population for every slot: AVSR decoders named in title or study summary (audio-visual speech recognition, AVSR, multi-modality speech recognition), surveys, datasets without decoders, perception, enhancement or separation without recognition, synthesis and keyword spotting removed on title or reading, versions merged, target excluded: 273 unique studies. Dated against the target first public 2022-12 (arXiv:2212.05301 v1): prior before 2022-06, [concurrent] 2022-06 to 2023-06, [later] after 2023-06; month from the arXiv id or venue, else year (2022 or 2023 without a month: date unresolved)."
+}

@@ -1,0 +1,130 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced LRS3 speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged (AV-HuBERT lineage)."
+    },
+    "M02": {
+     "choice": [
+      "LRS3 transcripts, 30 or 433 h"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged; the edit-distance reward uses the same transcripts."
+    },
+    "M03": {
+     "choice": [
+      "Fusion policy trained by REINFORCE, edit-distance reward"
+     ],
+     "field": "No sequence or error criterion (keyword matches, 109 of 117 prior)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Error- or sequence-criterion training of streams or stream weights: 8 of 117 prior AVSR decoders (MCE, MMI, MPE, 2000-2020); metric-reward policy gradient: 0, prior in lip reading (PCPG); no cross-entropy-trained policy control; no spread reported."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech, face visible"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Microphone and face video"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged (AV-HuBERT input pipeline)."
+    },
+    "M06": {
+     "choice": [
+      "Per-token policy mixing AV decoder and lip reader"
+     ],
+     "field": "Concatenation (mention count, 80 of 117 prior)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Reliability-weighted fusion of per-stream posteriors from separately trained models is prior (2002, 2021)."
+    },
+    "M07": {
+     "choice": [
+      "Not stated"
+     ],
+     "field": "Varies",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Whether an external language model is used is not stated, although Table 4 compares with systems that differ in decoding."
+    },
+    "M08": {
+     "choice": [
+      "BPE transcript"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark study."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 subtitles"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "Five SNRs, seen and unseen noise, no spread"
+     ],
+     "field": "Stated-SNR noise (mention count, 71 of 117 prior)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Table 4 mixes copied, re-run and own cells; matched babble gain 21% (-10 to +5 dB) against the stated 32.5%; 0.1 to 0.3-point margins with no spread."
+    },
+    "M13": {
+     "choice": [
+      "Offline; two large models plus a policy"
+     ],
+     "field": "Offline benchmark",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Inference cost of the second model not reported."
+    }
+   }
+  }
+ ]
+}
