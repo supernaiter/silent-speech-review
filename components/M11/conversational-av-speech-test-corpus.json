@@ -932,6 +932,20 @@
    "role": "prior",
    "loc": "Sec. 3.4.1",
    "quote": "On the LRS3 dataset, the WER of Auto-AVSR in audio-visual modality increases from 0.93% to 33.09%."
+  },
+  {
+   "pid": "acl-2025acl753-misp",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "reducing the character error rate (CER) from 36.60% to 20.27% via guided source separation (GSS), fine-tuning, and audio-visual fusion",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
+  },
+  {
+   "pid": "acl-2025acl753-misp",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "records and annotates 163 real Mandarin meetings, yielding 125.15 hours of multimodal data and labels",
+   "by": "beyond-intelligibility-minute-long-lip-to-speech"
   }
  ],
  "known_item_recall": {
@@ -975,6 +989,102 @@
   "known_item_recall": 1.0
  },
  "used_by": [
-  "avsrbench-a-multi-condition-avsr-benchmark"
- ]
+  "avsrbench-a-multi-condition-avsr-benchmark",
+  "beyond-intelligibility-minute-long-lip-to-speech"
+ ],
+ "dated_pattern_counts_beyond-intelligibility-minute-long-lip-to-speech": {
+  "cutoffs": "first public relative to the target (2026-12): prior before 2026-06, [concurrent] 2026-06 to 2027-06; month from the arXiv id, else year (2026 without a month: date unresolved); versions grouped once; keyword matches over the text with the reference list removed, related-work mentions included (upper bounds)",
+  "video_to_speech": {
+   "population": "the 165-study video-to-speech population of components/M06/video-to-speech-synthesis (151 prior, 3 [concurrent], 11 date unresolved)",
+   "counts": {
+    "prior": {
+     "grid": 55,
+     "lrs3": 33,
+     "lrs2": 21,
+     "long_form": 2
+    },
+    "concurrent": {
+     "grid": 0,
+     "lrs3": 1,
+     "lrs2": 2,
+     "long_form": 0
+    },
+    "undated": {
+     "grid": 4,
+     "lrs3": 1,
+     "lrs2": 1,
+     "long_form": 0
+    }
+   }
+  },
+  "conversational_av": {
+   "population": "the 59-study population of this table (42 prior)",
+   "bins": {
+    "prior": 42,
+    "concurrent": 7,
+    "undated": 10
+   },
+   "counts": {
+    "prior": {
+     "long_form": 3,
+     "manual_ref": 12
+    },
+    "concurrent": {
+     "long_form": 0,
+     "manual_ref": 3
+    },
+    "undated": {
+     "long_form": 2,
+     "manual_ref": 2
+    }
+   }
+  },
+  "in_the_wild_av": {
+   "population": "the 271-study population of components/M11/in-the-wild-sentence-benchmark (226 prior)",
+   "bins": {
+    "undated": 33,
+    "prior": 226,
+    "concurrent": 12
+   },
+   "counts": {
+    "prior": {
+     "long_form": 8,
+     "manual_ref": 34
+    },
+    "concurrent": {
+     "long_form": 2,
+     "manual_ref": 3
+    },
+    "undated": {
+     "long_form": 1,
+     "manual_ref": 2
+    }
+   }
+  },
+  "regex": {
+   "long_form": "long-form, minute-long, one-minute, paragraph-level, passage-level, long utterances, long videos, document-level",
+   "manual_ref": "manual or human transcription, correction, annotation or verification; corrected transcripts"
+  },
+  "design_checks": "video-to-speech long_form prior matches: arxiv-2303.00502 cuts Lip2Wav lectures into chunks of at most 30 s; arxiv-2601.14777 (FunCineForge) concerns speaker diarization in long films: neither scores 60-s test items. conversational long_form prior matches: acl-2025acl753-misp (MISP-Meeting, long-form audio-visual meeting transcription, 163 Mandarin meetings, manual annotations), arxiv-2505.13971 (cites it), isca-campbell09_discsync (telephone activity plot). in-the-wild long_form prior matches (8): mentions of long utterances, long videos or one-minute breaks; none defines a test unit of 30 s or more. Result: 0 of 151 prior video-to-speech studies scores test items of 30 s or more; one prior audio-visual corpus (MISP-Meeting) evaluates long-form transcription with manual references, with audio input."
+ },
+ "usual_approach_beyond-intelligibility-minute-long-lip-to-speech": {
+  "design": "sentence-level test items: GRID named in 55 and LRS3 in 33 of 151 prior video-to-speech studies (LRS2 21); no prior video-to-speech study scores test items of 30 s or more",
+  "n": 55,
+  "tier": "pattern match",
+  "population_unique": 151,
+  "pids": [
+   "arxiv-2306.15464-v2apretrain",
+   "arxiv-2306.03258",
+   "arxiv-2602.11477"
+  ],
+  "note": "prior studies only (before 2026-06)"
+ },
+ "state_of_the_art_beyond-intelligibility-minute-long-lip-to-speech": {
+  "pid": "acl-2025acl753-misp",
+  "year": 2025,
+  "metric": "closest long-form audio-visual test set: MISP-Meeting, long-form meeting transcription with lip cues and manual annotations (Mandarin, audio input), CER with audio-visual fusion",
+  "value": 20.27,
+  "unit": "% CER",
+  "timing": "prior"
+ }
 }
