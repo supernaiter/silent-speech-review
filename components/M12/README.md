@@ -291,6 +291,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that test already trained visual-only or audio-visual sentence recognizers on at least one corpus or recording condition outside the training domain (another corpus, in-the-wild or conversational video, video calls, Lombard speech, non-frontal views) and report WER per condition. Boundary: in-domain tests with only synthetic noise added are excluded; word-level classification (LRW-type) is excluded; benchmark papers built for such testing are included; versions count once.
 - Used in: [AVSRBench: A Multi-Condition AVSR Benchmark](../../reviews/avsrbench-a-multi-condition-avsr-benchmark/)
 
+## degraded-articulatory-input-test
+
+- Table: [`degraded-articulatory-input-test.csv`](degraded-articulatory-input-test.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Include studies in the setting of the M06 topic (decoders that synthesize speech audio or acoustic synthesis parameters from measured articulatory signals: point tracking (EMA, PMA), ultrasound with or without lip video, surface EMG; excluded: acoustic-to-articulatory inversion, talking heads, recognisers, body-conducted acoustic input, articulatory synthesizers driven by targets rather than measurements, corpora and reviews; versions merged by title. Prior = first public before 2014-03 (target first public 2014-09); [concurrent] 2014-03 to 2015-03; [later] after 2015-03.) that test synthesis quality when the articulatory input is degraded at test time: added noise or perturbation, fewer sensors or parameters, or a reduced control space. Boundary: noise in the recorded audio, PCA used only to build input features, articulatory models whose parameter count is fixed by construction without a quality-versus-dimension test, and robustness of recognisers excluded. Later systems that train the acoustic stage on decoded rather than measured articulatory input are counted as the state of the art.
+- Used in: [Robust Articulatory Speech Synthesis using Deep Neural Networks for BCI Applications](../../reviews/robust-articulatory-speech-synthesis-using-deep-neural-networks-for-bci-applications/)
+
 ## dvs-lip-benchmark
 
 - Table: [`dvs-lip-benchmark.csv`](dvs-lip-benchmark.csv) (6960 slot-filled, 6 pattern match, usual design in 6, 4 read in full)

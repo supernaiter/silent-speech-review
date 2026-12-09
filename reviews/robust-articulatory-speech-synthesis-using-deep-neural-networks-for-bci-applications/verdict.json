@@ -1,0 +1,12 @@
+{
+ "short": "Trailed a GMM baseline on phones and matched it for listeners on clean EMA, but degraded far less under added input noise, a first; one speaker and synthetic noise only.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "speech synthesis from EMA of one French speaker (PB2007), clean input, 5-fold cross-validation; HMM phone accuracy and listener identification of vowels and VCV consonants",
+  "paper": "71.13% phone accuracy, 69.77% listener identification",
+  "prior_best": "the authors' run of the trajectory GMM of [@toda2008statistical] on the same folds: 75.68% and 66.59%",
+  "today": "18.5% listener WER from EMA plus F0 estimated from the recorded speech, one English speaker [@wu2022deep]; different corpus and measure",
+  "basis": "Below the GMM on phone accuracy (P < 10^-3) and level for listeners (P > 0.3) on clean input; at SNR 10 the network leads, 58.59% to 44.54% and 59.32% to 32.27%."
+ },
+ "position": "On clean input the network of this paper [@bocquelet2014robust] trailed the best prior method on phones and matched it for listeners, 71.13% and 69.77% against 75.68% and 66.59% for the authors' run of the trajectory GMM of Toda, Black and Tokuda [@toda2008statistical] on one French speaker's EMA (Sec. 3.1.2); today's best listener figure, 18.5% WER from EMA plus recorded F0 for one English speaker [@wu2022deep], uses another corpus and measure. The mapping (M06) is standard, a transfer into this task of deep regression already used for EMA inversion [@uria2012deep]. The degraded-input test (M12) is ahead: none of the 13 earlier decoders checked (Appendix) tests noisy or reduced input, as the authors themselves state (Sec. 1), and at a peak-to-peak SNR of 10 the network kept 58.59% phone accuracy and 59.32% listener identification where the GMM fell to 44.54% and 32.27% (Sec. 3.3). This rests on one speaker and synthetic noise added only at test, so the step to a cortical decoder's structured errors is untested. Real-time use is asserted without timing (Sec. 4)."
+}
