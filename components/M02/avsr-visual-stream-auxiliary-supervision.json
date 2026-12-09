@@ -6339,6 +6339,27 @@
    "loc": "Sec. II-b",
    "quote": "The representations are optimised to minimise\nthe reconstruction error of the acoustic features from the visual\nfeatures. In contrast",
    "by": "how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2104.05418",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "contrast visual features at each time step to the corresponding audio features in a local temporal neighborhood",
+   "by": "cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2202.07428",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "used to recover the corrupted audio & visual embeddings at the frame level. The recovery is evaluated using a contrastive loss [22]",
+   "by": "cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2407.03563",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "we strengthen the video features by learning three temporal dynamics in video data: context order, playback direction, and the speed of video frames.",
+   "by": "cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition"
   }
  ],
  "known_item_recall": {
@@ -6528,6 +6549,7 @@
   "timing": "later"
  },
  "used_by": [
+  "cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition",
   "how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition"
  ],
  "tally": {
@@ -6558,6 +6580,158 @@
   ],
   "unread": 595,
   "confirmed_unique": 0,
+  "known_item_recall": 1.0
+ },
+ "inclusion_rule_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition": "AVSR decoders of the shared population classified by training-only losses that align the audio and visual streams: contrastive (InfoNCE, triplet, NT-Xent) or synchronisation losses between audio and visual features, within one layer or across layers. Boundary: contrastive pre-training of a unimodal front end, contrastive divergence initialisation, reference entries and related-work mentions do not count; a frame-level audio-visual contrastive loss used only in self-supervised pre-training is recorded separately; the whole collection (all signal types) is searched for frame-level audio-visual contrastive terms as counterexamples.",
+ "dated_population_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition": {
+  "population_unique": 274,
+  "bins": {
+   "later": 116,
+   "concurrent": 23,
+   "prior": 124,
+   "unresolved": 11
+  },
+  "see": "dated_population_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition in M06/avsr-stream-fusion-and-weighting"
+ },
+ "dated_pattern_counts_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition": {
+  "cutoffs": "first public relative to the target (2023-05, arXiv:2305.09212 v1): prior before 2022-11, [concurrent] 2022-11 to 2023-11, [later] after 2023-11; month from the arXiv id or the venue, else year (2022 or 2023 without a month: date unresolved)",
+  "design_regex": {
+   "contrastive": "contrastive|InfoNCE|NT-?Xent|triplet loss",
+   "av_contrastive": "contrastive[^.]{0,100}(audio|visual|lip|a-v|\\bav\\b|cross-modal|modalit)|(audio|visual|lip|cross-modal|modalit)[^.]{0,100}contrastive",
+   "sync_align": "(synchroni[sz]ation|alignment) (loss|regulari[sz]ation)|frame[- ]level (alignment|contrastive)|temporal (alignment|consistency) (loss|between)"
+  },
+  "counts": {
+   "prior": {
+    "contrastive": 6,
+    "av_contrastive": 3,
+    "sync_align": 1
+   },
+   "concurrent": {
+    "contrastive": 8,
+    "av_contrastive": 5,
+    "sync_align": 2
+   },
+   "unresolved": {
+    "contrastive": 2,
+    "av_contrastive": 1,
+    "sync_align": 0
+   },
+   "later": {
+    "contrastive": 23,
+    "av_contrastive": 18,
+    "sync_align": 14
+   }
+  }
+ },
+ "decisions_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition": {
+  "arxiv-1810.03414": {
+   "decision": "exclude",
+   "reason": "prior; contrastive divergence initialisation of multimodal units"
+  },
+  "arxiv-2102.06657": {
+   "decision": "exclude",
+   "reason": "prior; reference entry"
+  },
+  "arxiv-2202.07428": {
+   "decision": "include_pretraining",
+   "reason": "prior; frame-level contrastive loss on recovered audio and visual embeddings in self-supervised pre-training, not in decoder training (read)"
+  },
+  "arxiv-2203.07996": {
+   "decision": "exclude",
+   "reason": "prior; related-work mention; unimodal self-supervised front ends"
+  },
+  "arxiv-2207.07036": {
+   "decision": "exclude",
+   "reason": "prior; related-work mention of cross-modal contrastive approaches"
+  },
+  "isca-chen22o-misp": {
+   "decision": "exclude",
+   "reason": "prior; reference entry"
+  },
+  "arxiv-2001.01656": {
+   "decision": "exclude",
+   "reason": "prior; frame-level alignment labels of an acoustic model, not an audio-visual alignment loss"
+  }
+ },
+ "fulltext_step_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition": {
+  "scanned_unique": 7388,
+  "terms": "contrastive within 80 characters of frame-level, frame-wise, temporal or synchronisation wording, with audio and visual or lip wording nearby; every source text in the collection, all signal types, reference lists cut",
+  "matches": {
+   "prior": 5,
+   "concurrent": 2,
+   "later": 12,
+   "unique_total": 19
+  },
+  "classified": "Prior 5: global and local audio-visual contrastive objectives in self-supervised video representation learning, evaluated on lip reading (arxiv-2104.05418, read); frame-level contrastive recovery loss in audio-visual pre-training for AVSR (arxiv-2202.07428, read); synchronisation learning as contrastive learning in a lip-to-speech generator (arxiv-2204.01726); an audio-visual synchronisation model (arxiv-2204.02090); a survey (arxiv-2205.10839). [Concurrent] 2: self-supervised audio-visual representation learning (arxiv-2212.02782, arxiv-2303.17480). [Later] 12 matches (11 unique studies). All 19 matches classified."
+ },
+ "usual_approach_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition": {
+  "design": "no audio-visual contrastive or synchronisation loss in AVSR decoder training",
+  "n": 124,
+  "tier": "keyword matches",
+  "population_unique": 124,
+  "pids": [
+   "arxiv-1809.02108",
+   "arxiv-2102.06657",
+   "arxiv-2201.01763"
+  ],
+  "note": "124 prior AVSR decoders: contrastive terms 6 matches, synchronisation or alignment-loss terms 1 match; 0 decoder-training uses; 1 frame-level contrastive loss in self-supervised pre-training (arxiv-2202.07428); the rest are reference entries, related-work mentions or other senses. [Concurrent] 23: contrastive 8 matches, of which the same group's MIR-GAN (arxiv-2306.10567) trains a contrastive mutual-information term; alignment regularisation of audio and visual encoder outputs in streaming AVSR (arxiv-2211.02133). Cited by the target for frame-level audio-visual contrastive alignment: Korbar et al. 2018, Morgado et al. 2021, Hu et al. 2022a (same group). Whole collection: 5 prior frame-level audio-visual contrastive matches, 2 of them designs in recognition or representation learning for speech video (arxiv-2104.05418, arxiv-2202.07428)."
+ },
+ "state_of_the_art_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition": {
+  "pid": "arxiv-2407.03563",
+  "year": 2024,
+  "timing": "later",
+  "confirmed_in_text": true,
+  "unit": "% N-WER",
+  "metric": "LRS3 N-WER, same protocol as the target, training-only video temporal-dynamics targets (context order, playback direction, speed) with cross-modal attention, on AV-HuBERT Large pre-trained on noise-augmented LRS3 + VoxCeleb2; clean 1.5; no contrastive alignment term",
+  "value": 4.9
+ },
+ "known_item_recall_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition": {
+  "seeds": [
+   "arxiv-1809.02108",
+   "arxiv-1802.06424",
+   "arxiv-1911.04890",
+   "cvf-xu20-aemsr",
+   "arxiv-2001.01656",
+   "arxiv-2102.06657",
+   "arxiv-2203.07996",
+   "arxiv-2201.01763",
+   "arxiv-2207.07036",
+   "arxiv-2212.05301",
+   "arxiv-2211.11275"
+  ],
+  "found": 11,
+  "recall": 1.0,
+  "missed": [],
+  "note": "AVSR decoders cited by the target: 11 of 11 after adding u-HuBERT (arxiv-2207.07036); 10 of 11 before; arxiv-2201.02184 reports lip reading and ASR only"
+ },
+ "tally_cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition": {
+  "population_prior": 124,
+  "usual_approach": {
+   "design": "no audio-visual contrastive or synchronisation loss in AVSR decoder training",
+   "n": 124,
+   "tier": "keyword matches",
+   "population_unique": 124,
+   "pids": [
+    "arxiv-1809.02108",
+    "arxiv-2102.06657",
+    "arxiv-2201.01763"
+   ],
+   "note": "124 prior AVSR decoders: contrastive terms 6 matches, synchronisation or alignment-loss terms 1 match; 0 decoder-training uses; 1 frame-level contrastive loss in self-supervised pre-training (arxiv-2202.07428); the rest are reference entries, related-work mentions or other senses. [Concurrent] 23: contrastive 8 matches, of which the same group's MIR-GAN (arxiv-2306.10567) trains a contrastive mutual-information term; alignment regularisation of audio and visual encoder outputs in streaming AVSR (arxiv-2211.02133). Cited by the target for frame-level audio-visual contrastive alignment: Korbar et al. 2018, Morgado et al. 2021, Hu et al. 2022a (same group). Whole collection: 5 prior frame-level audio-visual contrastive matches, 2 of them designs in recognition or representation learning for speech video (arxiv-2104.05418, arxiv-2202.07428)."
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2407.03563",
+   "year": 2024,
+   "timing": "later",
+   "confirmed_in_text": true,
+   "unit": "% N-WER",
+   "metric": "LRS3 N-WER, same protocol as the target, training-only video temporal-dynamics targets (context order, playback direction, speed) with cross-modal attention, on AV-HuBERT Large pre-trained on noise-augmented LRS3 + VoxCeleb2; clean 1.5; no contrastive alignment term",
+   "value": 4.9
+  },
+  "read": [
+   "arxiv-2104.05418",
+   "arxiv-2202.07428",
+   "arxiv-2407.03563"
+  ],
   "known_item_recall": 1.0
  }
 }

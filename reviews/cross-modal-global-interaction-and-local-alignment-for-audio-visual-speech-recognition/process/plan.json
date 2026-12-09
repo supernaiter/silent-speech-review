@@ -1,0 +1,51 @@
+{
+ "target": "arxiv-2305.09212",
+ "first_public": "2023-05",
+ "window": "prior before 2022-11; [concurrent] 2022-11 to 2023-11; [later] after 2023-11",
+ "population": "AVSR decoders named in the title or study summary (shared AVSR population of the published fusion, noise-protocol and auxiliary-supervision tables), with surveys, datasets without decoders, perception studies, enhancement or separation without recognition, synthesis and keyword spotting removed, versions merged, target excluded; u-HuBERT (arXiv:2207.07036), an AVSR decoder cited by the target whose summary does not name AVSR, added: 274 unique studies (124 prior, 23 [concurrent], 116 [later], 11 date unresolved).",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "voiced LRS3 and LRS2 speech",
+  "M03": "supervised training from random initialisation with the AV-HuBERT fine-tuning recipe and MUSAN noise augmentation; dual clean/noisy loss in the DA rows",
+  "M04": "voiced speech, face visible",
+  "M05": "microphone and face video (26-dim filterbanks, 88x88 mouth crops)",
+  "M07": "no language model, beam width 50",
+  "M08": "1,000 unigram subword units",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS3 and LRS2 transcripts",
+  "M13": "offline; 465M and 529M parameters"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "inclusion_rule": "AVSR decoders of the shared population classified by the fusion design the text names: feature concatenation; cross-modal attention between the audio and visual streams (one stream's features attend to the other's); attention-bottleneck fusion (shared tokens or features that attend to both streams). Mentions and uses are separated by the matched passage; decoder attention over an encoder output, modality-weighting attention and bottleneck features of a single network are not cross-modal attention or bottleneck fusion; versions once; target excluded.",
+   "metric": "N-WER (%) on LRS3, four noise types x five SNRs (Shi et al. 2022b protocol), and clean WER",
+   "better": "lower"
+  },
+  {
+   "slot": "M02",
+   "topic": "avsr-visual-stream-auxiliary-supervision",
+   "reuse": "components/M02/avsr-visual-stream-auxiliary-supervision.json",
+   "inclusion_rule": "AVSR decoders of the shared population classified by training-only losses that align the audio and visual streams: contrastive (InfoNCE, triplet, NT-Xent) or synchronisation losses between audio and visual features, within one layer or across layers. Boundary: contrastive pre-training of a unimodal front end, contrastive divergence initialisation, reference entries and related-work mentions do not count; a frame-level audio-visual contrastive loss used only in self-supervised pre-training is recorded separately; the whole collection (all signal types) is searched for frame-level audio-visual contrastive terms as counterexamples.",
+   "metric": "N-WER (%) on LRS3, same protocol",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "avsr-noise-and-run-variability-protocol",
+   "reuse": "components/M12/avsr-noise-and-run-variability-protocol.json",
+   "inclusion_rule": "AVSR decoders of the shared population classified by the evaluation protocol the text names: additive noise at stated SNRs, MUSAN noise, run or test-set variability (seeds, repeated runs, standard deviations, confidence intervals, significance tests), and results of the backbone trained without pre-training; mention counts.",
+   "metric": "N-WER (%) and clean WER on LRS3",
+   "better": "lower"
+  }
+ ]
+}
