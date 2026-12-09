@@ -1,0 +1,53 @@
+{
+ "target": "doi-10.21437-interspeech.2014-449",
+ "pids": [
+  "doi-10.21437-interspeech.2014-449",
+  "isca-bocquelet14_interspeech"
+ ],
+ "first_public": "2014-09",
+ "window": "prior before 2014-03; [concurrent] 2014-03 to 2015-03; [later] after 2015-03",
+ "setting": "decoders that synthesize speech audio or acoustic synthesis parameters from measured articulatory signals: point tracking (EMA, PMA), ultrasound with or without lip video, surface EMG; excluded: acoustic-to-articulatory inversion, talking heads, recognisers, body-conducted acoustic input (NAM), articulatory synthesizers driven by targets rather than measurements, reviews; versions merged by title",
+ "changed": [
+  "M06",
+  "M12"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "overt read corpus (PB2007), one speaker, parallel audio",
+  "M02": "paired audio regression targets (20 mel-cepstra)",
+  "M03": "speaker-dependent training on 4 of 5 random folds",
+  "M04": "overt speech",
+  "M05": "2D EMA, 6 coils, 12 coordinates",
+  "M07": "none",
+  "M08": "MLSA filter, constant or null pitch",
+  "M09": "none",
+  "M10": "none",
+  "M11": "intended phone or item",
+  "M13": "offline; real-time compatibility asserted, no timing"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "reuse": "components/M06/articulography-to-speech-synthesis.json",
+   "topic": "articulography-to-speech-synthesis",
+   "inclusion_rule": "published rule, widened for this review to the setting above (ultrasound and surface EMG added to point tracking); dated at 2014-09; priors classified by the mapping family from articulatory to acoustic features (lookup or unit selection, GMM or HMM regression, linear, neural network with one hidden layer, network with more than one hidden layer, model-based articulatory synthesizer); the decoders the target cites are included",
+   "metric": "phone recognition accuracy, listener identification, MCD, listener WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "degraded-articulatory-input-test",
+   "inclusion_rule": "studies in the setting that test synthesis quality when the articulatory input is degraded at test time: added noise or perturbation, fewer sensors or parameters, or a reduced control space; boundary: recording noise in audio, PCA used only to build features, and robustness of recognisers excluded",
+   "metric": "accuracy as a function of SNR or retained dimensions"
+  }
+ ],
+ "deciding_priors": [
+  "isca-engwall05_interspeech",
+  "isca-toth09_interspeech",
+  "isca-hueber11-usmapping",
+  "isca-toutios13_interspeech"
+ ],
+ "sota": {
+  "M06": "arxiv-2209.06337",
+  "M12": "doi-10.1038-s41586-019-1119-1"
+ }
+}
