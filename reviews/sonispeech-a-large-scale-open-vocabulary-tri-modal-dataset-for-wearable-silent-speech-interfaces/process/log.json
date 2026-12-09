@@ -1,6 +1,6 @@
 {
  "slug": "sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,30 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-09T12:53:34+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-09T13:04:19+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-09T13:14:20+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 112 found, 0 missing, 26 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-overt-silent-joint-training": "ok",
+  "topic counts M05-active-acoustic-speech-sensing": "ok",
+  "topic counts M11-open-vocabulary-silent-speech-corpus": "ok",
+  "topic counts M12-acoustic-sensing-test-split": "ok"
+ },
  "inputs": {
   "notes_sha256": "842d3ace1e633d3480abae2cb2bac789f73a04b5799748f1bacca1f119c82e05",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +61,6 @@
  },
  "body_chars": {
   "draft": 14890,
-  "final": null
+  "final": 18236
  }
 }
