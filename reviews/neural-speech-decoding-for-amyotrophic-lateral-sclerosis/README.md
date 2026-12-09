@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes who is decoded (M13), three people with mild ALS beside seven controls, and keeps the group's healthy-speaker pipeline [[2]](#ref-2), [[3]](#ref-3). M13 is standard: 30 of 32 prior decoders of imagined or attempted speech recorded intact speakers, but the other 2 decoded attempted speech of a man with locked-in syndrome from an implanted electrode [[4]](#ref-4), [[5]](#ref-5), so the first-demonstration claim (Abstract; Sec. 5) fails as worded; non-invasive decoding in such patients is new (Appendix). Evaluation (M12) is standard: significance above a theoretical 20% is asserted without a stated test, unlike earlier implanted decoders [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7), but the best accuracies would pass one (inference); pooled ALS results and best-of-seven classifier choice are the weak points. The patient-control gap is confounded by posture and fatigue, which the authors raise (Fig. 1; Sec. 4), and by age (Sec. 2; inference).
+The paper [[1]](#ref-1) changes who is decoded (M13), three people with mild ALS beside seven controls, and keeps the group's healthy-speaker pipeline [[2]](#ref-2), [[3]](#ref-3). M13 is standard: 30 of 32 prior decoders of imagined or attempted speech recorded intact speakers, but the other 2 decoded attempted speech of a man with locked-in syndrome from an implanted electrode [[4]](#ref-4), [[5]](#ref-5), so the first-demonstration claim (Abstract; Sec. 5) fails as worded; non-invasive decoding in such patients is new (Appendix). Evaluation (M12) is standard: significance above a theoretical 20% is asserted without a stated test, unlike earlier implanted decoders [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7), but the best accuracies would pass one<!--calc-->; pooled ALS results and best-of-seven classifier choice are the weak points. The patient-control gap is confounded by posture and fatigue, which the authors raise (Fig. 1; Sec. 4), and by age (Sec. 2)<!--calc-->.
 
 ## Against the field, component by component
 
 ### M13 Participants and device: speech-impaired users in laboratory MEG
 
-**Usual approach:** 30 of 32 prior decoders recorded people with intact speech (pattern match, Appendix), as did the group's own MEG studies [[2]](#ref-2), [[3]](#ref-3). The paper adds three people with ALS whose speech was above 90% intelligible but as slow as 132 words per minute, against about 200 for controls (Sec. 2).
+**Usual approach:** 30 of 32 prior decoders recorded people with intact speech (Appendix), as did the group's own MEG studies [[2]](#ref-2), [[3]](#ref-3). The paper adds three people with ALS whose speech was above 90% intelligible but as slow as 132 words per minute, against about 200 for controls (Sec. 2).
 
 **State of the art:** The best decoding in ALS uses four intracortical arrays in a man with severe dysarthria: 99.6% word accuracy online with a language model, 50-word vocabulary, on day 1 after 30 minutes of attempted-speech training data [[8]](#ref-8) ([later], 2024). It sets a ceiling for the population, not a gap to non-invasive five-phrase classification.
 
@@ -49,13 +49,13 @@ Against the authors' statement that earlier studies "are limited to typical spea
 
 ### M12 Evaluation: chance reference and the patient-control comparison
 
-**Usual approach:** 25 of 32 prior decoders name within-subject k-fold, leave-one-out or random splits (pattern match), like the paper's 5-fold and 48/12 sequential splits (Sec. 3.2). A binomial or above-chance test is named in 11 of 32 and a permutation null in 2 (pattern match); the paper gives a theoretical 20% (Sec. 4).
+**Usual approach:** 25 of 32 prior decoders name within-subject k-fold, leave-one-out or random splits, like the paper's 5-fold and 48/12 sequential splits (Sec. 3.2). A binomial or above-chance test is named in 11 of 32 and a permutation null in 2; the paper gives a theoretical 20% (Sec. 4).
 
 **State of the art:** A [later] study of five covert phrases (2026; 64-channel EEG, 57 participants, leave-one-block-out cross-validation) reaches 27.26% against an empirical chance of 20.01% from 1000 within-block label permutations [[9]](#ref-9).
 
-Three earlier decoders, all read and all implanted, test against a null; the closest, in attempted speech, applies a binomial test to overall accuracy [[5]](#ref-5), and two use randomization tests [[6]](#ref-6), [[7]](#ref-7) (the latter on identification rank). With 300 test trials per participant the one-sided 95% binomial bound is about 24% (inference), so the best accuracies would pass; untested are per-participant ALS results and picking the best of seven classifiers over several feature sets (Sec. 3.2; Sec. 4).
+Three earlier decoders, all read and all implanted, test against a null; the closest, in attempted speech, applies a binomial test to overall accuracy [[5]](#ref-5), and two use randomization tests [[6]](#ref-6), [[7]](#ref-7) (the latter on identification rank). With 300 test trials per participant the one-sided 95% binomial bound is about 24%<!--calc-->, so the best accuracies would pass; untested are per-participant ALS results and picking the best of seven classifiers over several feature sets (Sec. 3.2; Sec. 4).
 
-Pipeline moves accuracy more than disease. The group's [concurrent] sensor-selection study, in seven healthy subjects aged 41 ± 14 years, reports 45.46% for imagined phrases [[10]](#ref-10); here healthy imagination reaches 90.10% with the best of seven classifiers after PCA (Sec. 4), 44.64 points higher (inference), against an ALS-control gap of 15.53 points (74.57% vs 90.10%; inference). Posture (Fig. 1), fatigue (Sec. 4) and, by inference, age (52 ± 12 vs 41 ± 14 years; Sec. 2) also differ. The group's 2018 study saw pre-stimulus accuracy rise from memorizing the five stimuli [[2]](#ref-2); no rest-window control is reported here (Sec. 4). Verdict: standard.
+Pipeline moves accuracy more than disease. The group's [concurrent] sensor-selection study, in seven healthy subjects aged 41 ± 14 years, reports 45.46% for imagined phrases [[10]](#ref-10); here healthy imagination reaches 90.10% with the best of seven classifiers after PCA (Sec. 4), 44.64 points higher<!--calc-->, against an ALS-control gap of 15.53 points (74.57% vs 90.10%)<!--calc-->. Posture (Fig. 1), fatigue (Sec. 4) and, by inference, age (52 ± 12 vs 41 ± 14 years; Sec. 2) also differ. The group's 2018 study saw pre-stimulus accuracy rise from memorizing the five stimuli [[2]](#ref-2); no rest-window control is reported here (Sec. 4). Verdict: standard.
 
 ## The 13 components
 
@@ -72,8 +72,8 @@ Pipeline moves accuracy more than disease. The group's [concurrent] sensor-selec
 | M09 Confirmation | Offline | None | – | not applicable |
 | M10 Correction | Offline | None | – | not applicable |
 | M11 Reference construction | Cue-timed segments; 25% of trials rejected | Cue labels | – | standard |
-| M12 Evaluation | 5-fold within-subject CV and 48/12 sequential split; theoretical 20% chance only | Within-subject trial split, 25 of 32 prior (pattern match 25) | [[9]](#ref-9) (2026): 27.26% vs permutation chance 20.01%, 5 covert phrases | standard |
-| M13 Device and cost | 3 mild-ALS patients and 7 controls, laboratory MEG, one session | Intact speech, 30 of 32 prior (pattern match 30) | [[8]](#ref-8) (2024): 99.6%, 50 words, ALS, intracortical | standard |
+| M12 Evaluation | 5-fold within-subject CV and 48/12 sequential split; theoretical 20% chance only | Within-subject trial split, 25 of 32 prior (25) | [[9]](#ref-9) (2026): 27.26% vs permutation chance 20.01%, 5 covert phrases | standard |
+| M13 Device and cost | 3 mild-ALS patients and 7 controls, laboratory MEG, one session | Intact speech, 30 of 32 prior (30) | [[8]](#ref-8) (2024): 99.6%, 50 words, ALS, intracortical | standard |
 
 ## Where the claims outrun the evidence
 
@@ -138,12 +138,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads (M04) and t-CWT band analysis with pseudo-PAC (M06) are standard; evaluation (M12) is behind: no chance level, features chosen on all trials.
+- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads and t-CWT band analysis with pseudo-PAC are standard; evaluation is behind: no chance level, features chosen on all trials.
 - [Brain2Char: a deep architecture for decoding text from brain recordings](../brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings/) (2020). Character CTC decoding from ECoG; all changes are standard. The 7.0-10.6% WER relies on repeated sentences, as the authors concede, and unseen sentences average 80% WER.
-- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
-- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs (M06) and ImageNet weights (M03) were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
-- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays (M06) and overt-speech confound controls (M12) are standard: both have read priors, T5 alone carries them, and folds share words.
-- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
+- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading and CTC decoding; 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
+- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs and ImageNet weights were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
+- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays and overt-speech confound controls are standard: both have read priors, T5 alone carries them, and folds share words.
+- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
 
 ---
 

@@ -14,7 +14,7 @@ Both changed components are standard when judged over any signal, as in the publ
 
 **State of the art:** Kunz et al. (2025) [later] decode inner-speech sentences online from a 50-word vocabulary at 24%, 14% and 33% word error rate in three intracortical participants, in the sessions used for training and with T15's decoder retrained online [[9]](#ref-9).
 
-What is new is the first intracranial whole-word result (Appendix). Its repetition figures: imagined accuracy is significant in 4 of 5 subjects, the fifth at 49.8%; 8 of 15 pairs pass, a count reported right after the subject 4 result with its scope unstated; temporal electrodes alone pass in 4 of 5 subjects at 58.0% [[1]](#ref-1). Each subject test pools 15 pairs sharing trials (inference). Verdict: standard.
+What is new is the first intracranial whole-word result (Appendix). Its repetition figures: imagined accuracy is significant in 4 of 5 subjects, the fifth at 49.8%; 8 of 15 pairs pass, a count reported right after the subject 4 result with its scope unstated; temporal electrodes alone pass in 4 of 5 subjects at 58.0% [[1]](#ref-1). Each subject test pools 15 pairs sharing trials<!--calc-->. Verdict: standard.
 
 ### M06 Processing: temporal alignment inside the decoder
 
@@ -22,7 +22,7 @@ What is new is the first intracranial whole-word result (Appendix). Its repetiti
 
 **State of the art:** Kunz et al. (2025) [later] train their inner-speech decoder with a CTC loss, which needs no per-trial timing labels or alignment [[9]](#ref-9).
 
-The authors credit DTW kernels to speech recognition [[3]](#ref-3); silent-speech EMG also used DTW [[4]](#ref-4). Of 72 full-text DTW hits up to 2016 (pattern match), 8 use neural recordings and none other aligns imagined trials inside a decoder (Appendix). The gain is given only as "p < 0.05; two-sample t-test" for overt and imagined speech, with no stated unit (subjects or pairs), no per-subject result and its size only in Supplementary Fig. S3 [[1]](#ref-1). Verdict: standard.
+The authors credit DTW kernels to speech recognition [[3]](#ref-3); silent-speech EMG also used DTW [[4]](#ref-4). Of 72 full-text DTW hits up to 2016, 8 use neural recordings and none other aligns imagined trials inside a decoder (Appendix). The gain is given only as "p < 0.05; two-sample t-test" for overt and imagined speech, with no stated unit (subjects or pairs), no per-subject result and its size only in Supplementary Fig. S3 [[1]](#ref-1). Verdict: standard.
 
 ### M12 Evaluation: within-participant leave-one-out
 
@@ -56,7 +56,7 @@ Trial counts and fold grouping are not stated [[1]](#ref-1). Verdict: standard.
 - The claim names imagined speech production, but subjects were told to "imagine hearing", explicitly not imagine saying [[1]](#ref-1).
 - Suppes et al. recognised single internal-speech trials of 7 words at 46%, 39% and 43% in three 105-trial blocks for one subject, using prototypes from the same subject and condition [[2]](#ref-2); the target cites neither it nor Leuthardt et al. [[5]](#ref-5).
 - The abstract's 88% is one pair in subject 4 [[1]](#ref-1).
-- Listening and overt accuracy are called significant "in all four subjects" of five, and a repeated-measures ANOVA on 5 subjects reports F(2,12), where 8 error degrees of freedom are expected (inference) [[1]](#ref-1).
+- Listening and overt accuracy are called significant "in all four subjects" of five, and a repeated-measures ANOVA on 5 subjects reports F(2,12), where 8 error degrees of freedom are expected<!--calc--> [[1]](#ref-1).
 - No analysis relates pair accuracy to syllable count or duration [[1]](#ref-1).
 
 ## What the field needs next

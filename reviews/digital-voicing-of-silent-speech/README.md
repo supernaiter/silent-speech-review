@@ -35,23 +35,23 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: silent EMG learns audio targets transferred from a vocalized repetition (M02), and silent-EMG voicing gets an open 18.6-hour corpus scored by word error rate (M12). M02 is standard: Janke's 2016 dissertation already trained EMG-to-speech on silent EMG with DTW-transferred acoustic targets from audible recordings of the same sentences (§6.3.1) [[2]](#ref-2), so the claim to be first to train on silent EMG fails (Appendix, M02). M12 is standard: ASR scoring of EMG-to-speech output predates it [[2]](#ref-2), and its 68.0% WER fell to 42.2% a year later on the same split and recognizer [[3]](#ref-3) and to 11.89% with Whisper by 2026 [[4]](#ref-4). The headline 94% reduction is a 67-word task with 20 clips per system and one evaluator (§4.1); open-vocabulary human WER falls 21% relative (95.1% to 74.8%; inference). CCA and the electrode ranking are lone runs with no reported seed spread, and all 100 released test utterances come from one book.
+The paper [[1]](#ref-1) changes two components: silent EMG learns audio targets transferred from a vocalized repetition (M02), and silent-EMG voicing gets an open 18.6-hour corpus scored by word error rate (M12). M02 is standard: Janke's 2016 dissertation already trained EMG-to-speech on silent EMG with DTW-transferred acoustic targets from audible recordings of the same sentences (§6.3.1) [[2]](#ref-2), so the claim to be first to train on silent EMG fails (Appendix, M02). M12 is standard: ASR scoring of EMG-to-speech output predates it [[2]](#ref-2), and its 68.0% WER fell to 42.2% a year later on the same split and recognizer [[3]](#ref-3) and to 11.89% with Whisper by 2026 [[4]](#ref-4). The headline 94% reduction is a 67-word task with 20 clips per system and one evaluator (§4.1); open-vocabulary human WER falls 21% relative (95.1% to 74.8%)<!--calc-->. CCA and the electrode ranking are lone runs with no reported seed spread, and all 100 released test utterances come from one book.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: audio targets transferred to silent EMG
 
-**Usual approach:** Before 2020, silent-use systems were trained on vocalized recordings (7 prior of 23 confirmed studies, Appendix, M04). Of 15 confirmed studies that train silent signals on targets moved from a vocalized repetition (pattern match 52 unique studies, Appendix), two are prior: phoneme labels mapped by length scaling for recognition [[5]](#ref-5) and audio targets aligned by DTW [[2]](#ref-2).
+**Usual approach:** Before 2020, silent-use systems were trained on vocalized recordings (7 prior of 23 confirmed studies, Appendix, M04). Of 15 confirmed studies that train silent signals on targets moved from a vocalized repetition (52 unique studies, Appendix), two are prior: phoneme labels mapped by length scaling for recognition [[5]](#ref-5) and audio targets aligned by DTW [[2]](#ref-2).
 
 **State of the art:** The best reaches 11.89% WER with Whisper (2026) [[4]](#ref-4). A 2026 alignment loss gives 25.14 ± 0.90 against 26.75 ± 0.99 Whisper-medium WER for the 2021 Gaddy model (98 test utterances, 10 seeds) [[6]](#ref-6).
 
-The difference is evidence, not design. With 5.5 to 8.9 minutes of silent training data per session (Table 4.1), Janke's silent training lowered mel-cepstral distortion from 6.81 to 6.35 (Gaussian mapping, §6.3.1) and 7.14 to 6.65 (LSTM, §8.3.2), but feed-forward DNNs stayed worse than direct transfer (6.81 against 6.6, §8.3.1) [[2]](#ref-2). The target has 3.6 hours of parallel silent data (Table 2). Removing CCA costs 1.8 points (inference) in a lone run (69.8% against 68.0%, Table 5), with no seed spread reported; [[6]](#ref-6) measured about 1 point SD for the 2021 model under another recognizer. Predicted-audio realignment (76.5% without) carries the gain. Verdict: standard.
+The difference is evidence, not design. With 5.5 to 8.9 minutes of silent training data per session (Table 4.1), Janke's silent training lowered mel-cepstral distortion from 6.81 to 6.35 (Gaussian mapping, §6.3.1) and 7.14 to 6.65 (LSTM, §8.3.2), but feed-forward DNNs stayed worse than direct transfer (6.81 against 6.6, §8.3.1) [[2]](#ref-2). The target has 3.6 hours of parallel silent data (Table 2). Removing CCA costs 1.8 points<!--calc--> in a lone run (69.8% against 68.0%, Table 5), with no seed spread reported; [[6]](#ref-6) measured about 1 point SD for the 2021 model under another recognizer. Predicted-audio realignment (76.5% without) carries the gain. Verdict: standard.
 
 ### M12 Evaluation: open corpus and automatic transcription
 
-**Usual approach:** Earlier EMG-to-speech work scored silent output by DTW-aligned mel-cepstral distortion, and audible-EMG output also by ASR WER (§9.1.2) [[2]](#ref-2). On this paper's corpus, 16 unique studies report silent-EMG voicing (pattern match, Appendix): 9 score with Whisper, 7 with DeepSpeech, 3 with listeners (some use more than one).
+**Usual approach:** Earlier EMG-to-speech work scored silent output by DTW-aligned mel-cepstral distortion, and audible-EMG output also by ASR WER (§9.1.2) [[2]](#ref-2). On this paper's corpus, 16 unique studies report silent-EMG voicing (Appendix): 9 score with Whisper, 7 with DeepSpeech, 3 with listeners (some use more than one).
 
-**State of the art:** In 2021 the same split and recognizer gave 42.2% WER against 68.0% [[3]](#ref-3). The best, from 2026, is 11.89% with Whisper [[4]](#ref-4), 5.7 times lower (inference) under a different recognizer.
+**State of the art:** In 2021 the same split and recognizer gave 42.2% WER against 68.0% [[3]](#ref-3). The best, from 2026, is 11.89% with Whisper [[4]](#ref-4), 5.7 times lower<!--calc--> under a different recognizer.
 
 New is the open corpus with a fixed split and ASR protocol, which later work adopted. The recognizer floor is 9.5% WER on vocalized test audio (§4.2.2); the paper names neither the DeepSpeech model nor its scorer (the release loads v0.7.0 files, asr.py). Verdict: standard.
 
@@ -67,19 +67,19 @@ The gap: 88.0% (no-throat direct transfer, the strongest baseline) against 68.0%
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Silent and vocalized reading, one speaker | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | DTW-transferred audio targets, CCA, predicted-audio realignment | Two prior target transfers (pattern match 52) | 11.89% WER, Whisper [[4]](#ref-4) | standard |
-| M03 Training and adaptation | Single-speaker training | Per-speaker training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Silent; direct-transfer baseline | Overt-trained, tested silent (pattern match 33) | – | standard |
-| M05 Sensors | 8-channel surface EMG | Surface EMG (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | BiLSTM to MFCC, WaveNet | Encoder plus vocoder (slot-filled 8,925) | – | standard |
-| M07 Lexicon and LM | No language model | No language model (slot-filled 120) | – | not applicable |
-| M08 Output | Speaker's own voice | Audio output (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Read prompts; 100-utterance test | Within-corpus splits (slot-filled 239) | – | standard |
-| M12 Evaluation | DeepSpeech WER, one transcriber | Whisper ASR WER (9) (pattern match 16) | 11.89% WER, Whisper [[4]](#ref-4) | standard |
-| M13 Device and cost | Laboratory, offline | Laboratory, offline (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Silent and vocalized reading, one speaker | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | DTW-transferred audio targets, CCA, predicted-audio realignment | Two prior target transfers (52) | 11.89% WER, Whisper [[4]](#ref-4) | standard |
+| M03 Training and adaptation | Single-speaker training | Per-speaker training (1,608) | – | standard |
+| M04 Use-time action | Silent; direct-transfer baseline | Overt-trained, tested silent (33) | – | standard |
+| M05 Sensors | 8-channel surface EMG | Surface EMG (8,898) | – | standard |
+| M06 Processing and decoding | BiLSTM to MFCC, WaveNet | Encoder plus vocoder (8,925) | – | standard |
+| M07 Lexicon and LM | No language model | No language model (120) | – | not applicable |
+| M08 Output | Speaker's own voice | Audio output (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Read prompts; 100-utterance test | Within-corpus splits (239) | – | standard |
+| M12 Evaluation | DeepSpeech WER, one transcriber | Whisper ASR WER (9) (of 16) | 11.89% WER, Whisper [[4]](#ref-4) | standard |
+| M13 Device and cost | Laboratory, offline | Laboratory, offline (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -136,12 +136,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Surface EMG
 
-- [Can we decode phonetic features in inner speech using surface electromyography?](../can-we-decode-phonetic-features-in-inner-speech-using-surface-electromyography/) (2020). Still-face inner speech with overt and listening pairs (M04) is standard; its null rests on one model's prior-sensitive Bayes factors; one pooled forest (M12) is behind per-speaker sEMG evaluation.
-- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
+- [Can we decode phonetic features in inner speech using surface electromyography?](../can-we-decode-phonetic-features-in-inner-speech-using-surface-electromyography/) (2020). Still-face inner speech with overt and listening pairs is standard; its null rests on one model's prior-sensitive Bayes factors; one pooled forest is behind per-speaker sEMG evaluation.
+- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder is reused by the 2026 state of the art; the phoneme loss follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
 - [Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language](../sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language/) (2022). Duration-regulated seq2seq with toneme loss voices silent Mandarin EMG; gains rest on the auxiliary loss, not the architecture, and prompt grouping in the utterance split is unreported.
 - [AlterEgo: A Personalized Wearable Silent Speech Interface](../alterego-a-personalized-wearable-silent-speech-interface/) (2018). Wearable headset that recognizes silently articulated words from face and jaw neuromuscular signals and answers through bone-conduction audio; abstract reports 92% median word accuracy in user studies.
 - [Development of sEMG sensors and algorithms for silent speech recognition](../development-of-semg-sensors-and-algorithms-for-silent-speech-recognition/) (2018). Sensors, HMM decoder and class grammar are standard; the 8.9% WER is five of six subjects of the authors' uncited 2014 table (six-subject mean 11.2%).
-- [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/) (2023). Ensemble-to-student distillation (M02, M06, M13) is standard: same-modality distillation predates it; 85.9% is one unseeded split of unstated unit, and 7x smaller is against six models.
+- [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/) (2023). Ensemble-to-student distillation is standard: same-modality distillation predates it; 85.9% is one unseeded split of unstated unit, and 7x smaller is against six models.
 
 ---
 

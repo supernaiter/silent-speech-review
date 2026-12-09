@@ -4,13 +4,13 @@ Pan Zhou, Wenwen Yang, Wei Chen, Yanfeng Wang, Jia Jia. ICASSP 2019. [doi:10.110
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, fusion (M06): the two context vectors of WLAS [[2]](#ref-2) are weighted by a softmax over the modalities instead of concatenated. No prior AVSR decoder of 76 names attention over the modalities (pattern match 0, Appendix), but 41 name stream weights, HMM-based AVSR already learned frame-dependent weights [[3]](#ref-3), and video description already weighted per-modality context vectors by a softmax at each decoder step [[4]](#ref-4); M06 is standard. Of the 36% relative gain over audio-only LAS at 0 dB that the authors report (Sec. 4), 33.8 points come with WLAS concatenation (Sec. 3.3); modality attention adds 0.05 to 0.53 CER points over WLAS (0.7% to 5.8% relative) on one corpus with no spread reported (Table 2) (inference). No experiment tests the claimed tracking of "sudden or unstable noise" (Sec. 2.3): the noise is stationary white Gaussian at fixed SNR and the video is kept unchanged (Sec. 3.1-3.2). Evaluation (M12) is standard for its time: each system is trained at its test SNR, which assumes a known SNR, and the multi-condition MDATT loses to matched WLAS at 0 dB (13.65% against 12.34% CER), the exception the authors note (Sec. 3.3).
+The paper [[1]](#ref-1) changes one component, fusion (M06): the two context vectors of WLAS [[2]](#ref-2) are weighted by a softmax over the modalities instead of concatenated. No prior AVSR decoder of 76 names attention over the modalities (0, Appendix), but 41 name stream weights, HMM-based AVSR already learned frame-dependent weights [[3]](#ref-3), and video description already weighted per-modality context vectors by a softmax at each decoder step [[4]](#ref-4); M06 is standard. Of the 36% relative gain over audio-only LAS at 0 dB that the authors report (Sec. 4), 33.8 points come with WLAS concatenation (Sec. 3.3); modality attention adds 0.05 to 0.53 CER points over WLAS (0.7% to 5.8% relative) on one corpus with no spread reported (Table 2)<!--calc-->. No experiment tests the claimed tracking of "sudden or unstable noise" (Sec. 2.3): the noise is stationary white Gaussian at fixed SNR and the video is kept unchanged (Sec. 3.1-3.2). Evaluation (M12) is standard for its time: each system is trained at its test SNR, which assumes a known SNR, and the multi-condition MDATT loses to matched WLAS at 0 dB (13.65% against 12.34% CER), the exception the authors note (Sec. 3.3).
 
 ## Against the field, component by component
 
 ### M06 Processing: modality attention over decoder context vectors
 
-**Usual approach:** Of 76 prior AVSR decoders, 47 name feature concatenation and 41 stream weights (pattern match, Appendix). WLAS attends to each stream, concatenates the context vectors and samples input types in training against audio dominance [[2]](#ref-2); coupled-HMM systems estimated frame-dependent weights with an MLP from reliability measures, 23.72% average relative error reduction on GRID [[3]](#ref-3). The paper swaps concatenation for a softmax over two LSTM scores (Sec. 2.3).
+**Usual approach:** Of 76 prior AVSR decoders, 47 name feature concatenation and 41 stream weights (Appendix). WLAS attends to each stream, concatenates the context vectors and samples input types in training against audio dominance [[2]](#ref-2); coupled-HMM systems estimated frame-dependent weights with an MLP from reliability measures, 23.72% average relative error reduction on GRID [[3]](#ref-3). The paper swaps concatenation for a softmax over two LSTM scores (Sec. 2.3).
 
 **State of the art:** On LRS3 with 0 dB NoiseX babble a 2024 table lists 1.9% WER (LP Conformer, 100k h, no audio-only value) [[5]](#ref-5) [later]; the best with a same-recipe audio-only value is 2.9% against 6.1% (90k h, audio features concatenated to video features) [[6]](#ref-6) [later]. The paper's Chinese broadcast corpus (about 150 h, no stated release), CER and white noise (Sec. 3.1) allow no stated gap.
 
@@ -18,11 +18,11 @@ Hori et al. compute the modality weights from the decoder state [[4]](#ref-4); t
 
 ### M12 Evaluation: one noise type, matched-SNR models, no spread
 
-**Usual approach:** 43 of 76 prior AVSR decoders name additive noise at stated SNRs with no run-variability match (pattern match, Appendix); white or Gaussian noise is named in 36, babble in 29, and 4 report significance tests, e.g. a paired t-test across speakers [[9]](#ref-9). The paper follows it; noise in both modalities was tested earlier [[10]](#ref-10).
+**Usual approach:** 43 of 76 prior AVSR decoders name additive noise at stated SNRs with no run-variability match (Appendix); white or Gaussian noise is named in 36, babble in 29, and 4 report significance tests, e.g. a paired t-test across speakers [[9]](#ref-9). The paper follows it; noise in both modalities was tested earlier [[10]](#ref-10).
 
 **State of the art:** In 2026 USR 2.0 reports mean and SD over three seeds on clean low-resource LRS3 and tests babble from 10 to -5 dB with no noise in training [[11]](#ref-11) [later]; the [concurrent] hybrid CTC/attention system tests eight noise types besides babble [[12]](#ref-12).
 
-The multi-condition MDATT beats matched WLAS at clean, 10 and 5 dB (6.85%, 8.12%, 9.74% against 7.00%, 9.07%, 10.23%) but at 0 dB moves from 11.93% to 13.65% (14.4% relative) (inference); no multi-condition WLAS is reported. Verdict: standard.
+The multi-condition MDATT beats matched WLAS at clean, 10 and 5 dB (6.85%, 8.12%, 9.74% against 7.00%, 9.07%, 10.23%) but at 0 dB moves from 11.93% to 13.65% (14.4% relative)<!--calc-->; no multi-condition WLAS is reported. Verdict: standard.
 
 ## The 13 components
 
@@ -33,21 +33,21 @@ The multi-condition MDATT beats matched WLAS at clean, 10 and 5 dB (6.85%, 8.12%
 | M03 Training and adaptation | One model per training SNR, plus one multi-condition model | Supervised, noise added in training | – | standard |
 | M04 Use-time action | Voiced speech with lip video, offline | Voiced speech | – | standard |
 | M05 Sensors | Filterbanks; 64x80 RGB mouth crops | Microphone plus camera | – | standard |
-| M06 Processing and decoding | Softmax modality attention over the two decoder context vectors | Concatenation named, among 76 prior (pattern match 47) | [[6]](#ref-6) 2.9% vs 6.1% audio-only LRS3 WER, 0 dB babble, 90k h (2022) | standard |
+| M06 Processing and decoding | Softmax modality attention over the two decoder context vectors | Concatenation named, among 76 prior (47) | [[6]](#ref-6) 2.9% vs 6.1% audio-only LRS3 WER, 0 dB babble, 90k h (2022) | standard |
 | M07 Lexicon and LM | Beam 5, no external LM | Mixed | – | standard |
 | M08 Output | Characters (6,812 stated units) | Characters or words | – | standard |
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Not stated (private corpus, split and speaker overlap) | Public benchmark splits | – | not reported |
-| M12 Evaluation | CER at clean, 10, 5, 0 dB white noise; matched-SNR models; no spread | Stated SNRs named without run variability, among 76 prior (pattern match 43) | [[11]](#ref-11) three seeds (clean); babble 10 to -5 dB unseen in training (2026) | standard |
+| M12 Evaluation | CER at clean, 10, 5, 0 dB white noise; matched-SNR models; no spread | Stated SNRs named without run variability, among 76 prior (43) | [[11]](#ref-11) three seeds (clean); babble 10 to -5 dB unseen in training (2026) | standard |
 | M13 Device and cost | No runtime; asymptotic cost argument | Rarely reported | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "better recognition performance under both clean and noisy conditions" than concatenation (Abstract): the clean gain is 7.00% to 6.95% CER (Table 2), no spread reported.
-- Table 3 weights, averaged over all decoding steps as the authors state (Sec. 3.3), move from 0.641 to 0.607 for audio while MDATT-MC CER doubles, 6.85% to 13.65% (inference). No per-step trace, non-stationary noise or degraded video tests the adaptation claim (Sec. 2.3).
+- Table 3 weights, averaged over all decoding steps as the authors state (Sec. 3.3), move from 0.641 to 0.607 for audio while MDATT-MC CER doubles, 6.85% to 13.65%<!--calc-->. No per-step trace, non-stationary noise or degraded video tests the adaptation claim (Sec. 2.3).
 - WLAS is trained in three stages (Sec. 3.2); whether MDATT is (Sec. 3.3) is not stated, so optimisation is not separated from fusion.
-- The cost argument, O(2Td) against O(TaTv) (Sec. 2.4), counts only the fusion step; both per-modality attentions still run over full encoder memories per step (inference); no runtime is reported.
+- The cost argument, O(2Td) against O(TaTv) (Sec. 2.4), counts only the fusion step; both per-modality attentions still run over full encoder memories per step<!--calc-->; no runtime is reported.
 - The authors defer real-field noise and a larger corpus to future work (Sec. 4).
 
 ## What the field needs next

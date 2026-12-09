@@ -12,21 +12,21 @@ The paper changes the letter-selection action (M04, silently attempted NATO code
 
 **Usual approach:** Of 22 prior spelling and text-entry studies (curated, Appendix), 8 use evoked-potential spellers, 7 decode spoken letter names from lip video, 4 use motor or cursor selection and none uses code words. Lip-reading of spelled letters reached 45-55% visual-only recognition in 1994 on a "highly confusable" vocabulary [[5]](#ref-5).
 
-**State of the art:** Attempted handwriting reached 90 characters per minute at 5.4% raw character error rate without a language model (0.89% with an offline model) in 2021 [[4]](#ref-4). In 2026 attempted finger typing peaked at 110 characters per minute in one participant (the other peaked at 47) [[6]](#ref-6) [later], about 3.6 times the target's best block of 30.79 (inference).
+**State of the art:** Attempted handwriting reached 90 characters per minute at 5.4% raw character error rate without a language model (0.89% with an offline model) in 2021 [[4]](#ref-4). In 2026 attempted finger typing peaked at 110 characters per minute in one participant (the other peaked at 47) [[6]](#ref-6) [later], about 3.6 times the target's best block of 30.79<!--calc-->.
 
 In the paper's own offline test on isolated trials, code words beat letters (z = 3.78, Fig. 4a). Silent sEMG work decoded NATO words only as vocabulary items, not as a letter code [[7]](#ref-7). [Concurrent] silent letter-name spelling with an in-mouth sensor reached 37 words per minute in seven participants [[8]](#ref-8). Repetition spans one participant's trials and sessions (§ Discussion). Verdict: standard.
 
 ### M07 Lexicon and language model: closed-lexicon beam search
 
-**Usual approach:** Among the 22 prior studies, a language model is mentioned in 4 and word prediction in 4, beam search in none (pattern match, mentions, Appendix). A 2016 review found language models raise speller speed and accuracy but word-based ones cannot handle out-of-vocabulary words [[2]](#ref-2).
+**Usual approach:** Among the 22 prior studies, a language model is mentioned in 4 and word prediction in 4, beam search in none (mentions, Appendix). A 2016 review found language models raise speller speed and accuracy but word-based ones cannot handle out-of-vocabulary words [[2]](#ref-2).
 
 **State of the art:** In 2026 a 5-gram model gave 1.6% word error rate at user-regulated speed in finger typing [[6]](#ref-6) [later].
 
-The classifier alone gave 35.1% median character error rate (§ Decoding performance), cut by 82% in the full pipeline (inference). The cost is the closed lexicon the review warned about [[2]](#ref-2): 6 of 39 conversational trials involved out-of-vocabulary words (§ Data exclusions). Verdict: standard.
+The classifier alone gave 35.1% median character error rate (§ Decoding performance), cut by 82% in the full pipeline<!--calc-->. The cost is the closed lexicon the review warned about [[2]](#ref-2): 6 of 39 conversational trials involved out-of-vocabulary words (§ Data exclusions). Verdict: standard.
 
 ### M09 Confirmation: hand squeeze as stop command
 
-**Usual approach:** Among the 22 prior studies, an end-of-sentence command is mentioned in 7, click selection in 6 and dwell or timeout in 3 (pattern match, mentions, Appendix). Intracortical typing already selected keys by a hand squeeze or by dwell [[3]](#ref-3).
+**Usual approach:** Among the 22 prior studies, an end-of-sentence command is mentioned in 7, click selection in 6 and dwell or timeout in 3 (mentions, Appendix). Intracortical typing already selected keys by a hand squeeze or by dwell [[3]](#ref-3).
 
 **State of the art:** In 2023 the same group separated silent code words from finger flexions in 569 of 570 test trials [[9]](#ref-9) [later], against the target's 98.43% hand-command accuracy (§ Discussion).
 
@@ -34,7 +34,7 @@ The authors write "Our approach is the first to combine the two cortical areas t
 
 ### M12 Evaluation: implanted-speller metrics
 
-**Usual approach:** Information transfer rate is mentioned in 7 of the 22 prior studies and characters per minute in 5 (pattern match, mentions, Appendix); that metric is the evoked-potential convention.
+**Usual approach:** Information transfer rate is mentioned in 7 of the 22 prior studies and characters per minute in 5 (mentions, Appendix); that metric is the evoked-potential convention.
 
 **State of the art:** Implanted text entry reports characters per minute with character or word error rate [[4]](#ref-4), and in 2026 110 characters per minute, 22 words per minute and 1.6% word error rate [[6]](#ref-6) [later]. The target uses the same set. Verdict: standard.
 

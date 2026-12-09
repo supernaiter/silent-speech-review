@@ -35,17 +35,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the predictor space of a forward sEMG encoding model (M06, articulatory SPARC features against phoneme one-hots) and how silent EMG gets its features (M02, from paired aloud audio after DTW warping); both are standard. Chartier et al. made the same comparison on ECoG with the same outcome [[2]](#ref-2), so the contribution is the signal and the three speech modes, not the method. The only tabulated effect is small: on single-subject Gaddy data SPARC gains 0.012 in mean r voiced and 0.018 mimed, 2.7% and 5.2% relative (inference), and the 24-participant results are plotted only. Mode contrasts are confounded by 12 silent against 14 aloud features (§II-B) and by a warp to the aloud trial; the authors concede only that the warp can inflate absolute correlations (§III-B). No decoder is trained, so the claim that articulatory targets are better SSI intermediates is untested. Evaluation is within subject, with folds, seeds and sessions unstated (M12).
+The paper [[1]](#ref-1) changes the predictor space of a forward sEMG encoding model (M06, articulatory SPARC features against phoneme one-hots) and how silent EMG gets its features (M02, from paired aloud audio after DTW warping); both are standard. Chartier et al. made the same comparison on ECoG with the same outcome [[2]](#ref-2), so the contribution is the signal and the three speech modes, not the method. The only tabulated effect is small: on single-subject Gaddy data SPARC gains 0.012 in mean r voiced and 0.018 mimed, 2.7% and 5.2% relative<!--calc-->, and the 24-participant results are plotted only. Mode contrasts are confounded by 12 silent against 14 aloud features (§II-B) and by a warp to the aloud trial; the authors concede only that the warp can inflate absolute correlations (§III-B). No decoder is trained, so the claim that articulatory targets are better SSI intermediates is untested. Evaluation is within subject, with folds, seeds and sessions unstated (M12).
 
 ## Against the field, component by component
 
 ### M06 Processing: articulatory versus phoneme predictors of sEMG
 
-**Usual approach:** Of 137 encoding-model studies in the ledger (pattern match, unique studies; Appendix), acoustic predictors such as the speech envelope or spectrogram match 124 (upper bound), phoneme or phonetic features 41 and articulatory features 23; by the same Appendix tally the target is the only surface-EMG study among them.
+**Usual approach:** Of 137 encoding-model studies surveyed (unique studies; Appendix), acoustic predictors such as the speech envelope or spectrogram match 124 (upper bound), phoneme or phonetic features 41 and articulatory features 23; by the same Appendix tally the target is the only surface-EMG study among them.
 
 **State of the art:** Chartier et al. (2018) fitted articulatory, phoneme and acoustic (formant) encoding models to ECoG of 5 participants; the articulatory model won on sentences from separate recording sessions (p<1e-20) [[2]](#ref-2). The target reaches the same ordering for sEMG with a weaker test.
 
-Chartier et al. also inferred kinematics from the produced audio [[2]](#ref-2), so both results carry over an inversion model. In the decoding direction, Lee et al. predicted audio-inverted articulatory features from the 8-electrode Gaddy layout with correlation of about 0.9 for most features, on vocalized speech of one speaker [[3]](#ref-3). Two confounds limit "articulatory beats phoneme". A 12- or 14-dimensional smooth trajectory (silent or aloud) and a 40-dimensional one-hot step train differ in continuity, and a linear filter on a 50 Hz envelope favours the smoother predictor whatever its articulatory content (inference). In the variance partitioning the component both feature sets share dominates across electrodes (§III-A, Fig. 3), so the articulatory-only share is the smaller part. Verdict: standard.
+Chartier et al. also inferred kinematics from the produced audio [[2]](#ref-2), so both results carry over an inversion model. In the decoding direction, Lee et al. predicted audio-inverted articulatory features from the 8-electrode Gaddy layout with correlation of about 0.9 for most features, on vocalized speech of one speaker [[3]](#ref-3). Two confounds limit "articulatory beats phoneme". A 12- or 14-dimensional smooth trajectory (silent or aloud) and a 40-dimensional one-hot step train differ in continuity, and a linear filter on a 50 Hz envelope favours the smoother predictor whatever its articulatory content<!--calc-->. In the variance partitioning the component both feature sets share dominates across electrodes (§III-A, Fig. 3), so the articulatory-only share is the smaller part. Verdict: standard.
 
 ### M02 Training-only supervision: aloud-derived features for silent EMG
 
@@ -53,25 +53,25 @@ Chartier et al. also inferred kinematics from the produced audio [[2]](#ref-2), 
 
 **State of the art:** A decoder trained with DTW-transferred targets (2026) [concurrent] reaches 11.89% WER on silent Gaddy EMG [[5]](#ref-5); the target reports no decoding result.
 
-The warped silent envelope is scored against features timed by the aloud audio, so a good warp raises silent correlations by construction. The authors' defence, one shared path per trial (§III-B), covers the within-mode SPARC-phoneme difference, not the claims that aloud and mimed encoding are comparably high or subvocal above chance: the null shuffles phoneme spans inside each warped utterance (§II-C) and leaves the warp in place (inference). Verdict: standard.
+The warped silent envelope is scored against features timed by the aloud audio, so a good warp raises silent correlations by construction. The authors' defence, one shared path per trial (§III-B), covers the within-mode SPARC-phoneme difference, not the claims that aloud and mimed encoding are comparably high or subvocal above chance: the null shuffles phoneme spans inside each warped utterance (§II-C) and leaves the warp in place<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Read TIMIT sentences | Read speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Aloud-audio features; silent EMG DTW-warped | DTW target transfer (15 confirmed) (pattern match 52) | 11.89% WER, silent EMG [concurrent] [[5]](#ref-5) | standard |
-| M03 Training and adaptation | Per-subject elastic-net mTRF | Per-subject model (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Aloud, mimed, subvocal | Silent or attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | 8 face and neck channels | Fixed face and neck array (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | mTRF: SPARC vs phoneme one-hot | Acoustic predictors (124 of 137) (pattern match 137) | Articulatory beats phoneme on session-held-out ECoG [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | None | None in encoding (slot-filled 119) | – | not applicable |
-| M08 Output | Predicted EMG envelopes | Text or speech output (slot-filled 3,268) | – | not applicable |
-| M09 Confirmation | None | Confirmation step (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Correction loop (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Audio-inverted SPARC; MFA labels | Measured or text references (slot-filled 234) | – | standard |
-| M12 Evaluation | Within-subject CV, span-shuffle null | Held-out correlation or error (slot-filled 6,960) | – | not reported |
-| M13 Device and cost | Offline analysis | Offline evaluation (slot-filled 6,075) | – | not applicable |
+| M01 Training-time action | Read TIMIT sentences | Read speech (3,882) | – | standard |
+| M02 Training-only supervision | Aloud-audio features; silent EMG DTW-warped | DTW target transfer (15 confirmed) (52) | 11.89% WER, silent EMG [concurrent] [[5]](#ref-5) | standard |
+| M03 Training and adaptation | Per-subject elastic-net mTRF | Per-subject model (1,526) | – | standard |
+| M04 Use-time action | Aloud, mimed, subvocal | Silent or attempted speech (5,595) | – | standard |
+| M05 Sensors | 8 face and neck channels | Fixed face and neck array (7,329) | – | standard |
+| M06 Processing and decoding | mTRF: SPARC vs phoneme one-hot | Acoustic predictors (124 of 137) (137) | Articulatory beats phoneme on session-held-out ECoG [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | None | None in encoding (119) | – | not applicable |
+| M08 Output | Predicted EMG envelopes | Text or speech output (3,268) | – | not applicable |
+| M09 Confirmation | None | Confirmation step (82) | – | not applicable |
+| M10 Correction | None | Correction loop (82) | – | not applicable |
+| M11 Reference construction | Audio-inverted SPARC; MFA labels | Measured or text references (234) | – | standard |
+| M12 Evaluation | Within-subject CV, span-shuffle null | Held-out correlation or error (6,960) | – | not reported |
+| M13 Device and cost | Offline analysis | Offline evaluation (6,075) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
@@ -127,11 +127,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Surface EMG
 
 - [A 1000-hour EEG-EMG-audio dataset of Japanese speech production](../a-1000-hour-eeg-emg-audio-dataset-of-japanese-speech-production/) (2026). A 1020-hour EEG-EMG-audio dataset of Japanese overt speech from three participants, with signal-quality and physiological validation but no decoding benchmarks.
-- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse (M03) and a live 21-day test (M12) depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
-- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 ledger studies (M08, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
-- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is new to the ledger (M05, ahead); span masking (M03) adds a non-significant clean gain; seen speakers only (M12, behind).
+- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse and a live 21-day test depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
+- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 studies (output, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
+- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is without precedent (sensing, ahead); span masking adds a non-significant clean gain; seen speakers only (evaluation, behind).
 - [CS-ETS: Chaos-Inspired Samba-Based EMG-To-Speech Synthesis with Nonlinear Chaotic Losses](../cs-ets-chaos-inspired-samba-based-emg-to-speech-synthesis-with-nonlinear-chaotic-losses/) (2026). Smaller chaos-inspired Samba-based EMG-to-speech model with nonlinear losses; WER improves modestly from 42.20% to 41.26% while parameters drop from 54.10M to 32.03M.
-- [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/) (2026). M12 ahead: held-out days, nested selection and a permutation null, combined in no prior study (Appendix); imagined words stay at the 8.13% bound. M04 standard; M05 behind (no EMG); M06 standard.
+- [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/) (2026). Evaluation is ahead: held-out days, nested selection and a permutation null, combined in no prior study. Imagined words stay at the 8.13% chance bound, and no EMG is recorded.
 
 ---
 

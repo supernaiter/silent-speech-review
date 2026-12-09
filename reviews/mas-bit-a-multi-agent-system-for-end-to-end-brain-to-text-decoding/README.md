@@ -35,30 +35,30 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoder (M06), with neural and phonetic specialists and an arbiter exchanging probability-weighted token embeddings on one frozen language model, and drops the external language model (M07). M06 is standard: it is the best end-to-end decoder on both benchmarks, but its repeated gains come from parts with precedents, a signal-reading arbiter (1.33 to 1.60 points, Sec. 5.4) and multi-pass decoding, while the new element, joint training through latent messages, rests on one seed and 0.06 to 0.58 points. M07 is standard: end-to-end single models predate it [[2]](#ref-2), [[3]](#ref-3), and the best LLM-merged cascades stay 1.5 to 1.9 points lower on every split [[4]](#ref-4), [[3]](#ref-3) (inference). M12 is behind: one training seed (App. A.4) where 8 of 17 prior benchmark studies report seed spread. About two thirds of the gain over BIT's end-to-end decoder appears already in a single-agent control (Table 16) (inference).
+The paper [[1]](#ref-1) changes the decoder (M06), with neural and phonetic specialists and an arbiter exchanging probability-weighted token embeddings on one frozen language model, and drops the external language model (M07). M06 is standard: it is the best end-to-end decoder on both benchmarks, but its repeated gains come from parts with precedents, a signal-reading arbiter (1.33 to 1.60 points, Sec. 5.4) and multi-pass decoding, while the new element, joint training through latent messages, rests on one seed and 0.06 to 0.58 points. M07 is standard: end-to-end single models predate it [[2]](#ref-2), [[3]](#ref-3), and the best LLM-merged cascades stay 1.5 to 1.9 points lower on every split [[4]](#ref-4), [[3]](#ref-3)<!--calc-->. M12 is behind: one training seed (App. A.4) where 8 of 17 prior benchmark studies report seed spread. About two thirds of the gain over BIT's end-to-end decoder appears already in a single-agent control (Table 16)<!--calc-->.
 
 ## Against the field, component by component
 
 ### M06 Decoding: specialists and a signal-reading arbiter
 
-**Usual approach:** a phoneme CTC encoder with n-gram or WFST decoding, named in 15 of the 17 prior Brain-to-Text studies, followed by external LLM rescoring or merging in 10 (pattern match) [[5]](#ref-5).
-**State of the art:** 5.01% on T12 and 2.36% on T15 private, a 10-seed mean with LLM merging of seed hypotheses (2026) [[4]](#ref-4), and 1.76% on T15 public from one merged submission of 29 models (2025) [[3]](#ref-3). MAS-BIT (6.929%, 3.892%, 3.606%) is 1.9, 1.5 and 1.8 points higher (inference), with lower WER than every other end-to-end decoder, including BIT's end-to-end ensemble (10.22% / 7.76%, Table 1).
+**Usual approach:** a phoneme CTC encoder with n-gram or WFST decoding, named in 15 of the 17 prior Brain-to-Text studies, followed by external LLM rescoring or merging in 10 [[5]](#ref-5).
+**State of the art:** 5.01% on T12 and 2.36% on T15 private, a 10-seed mean with LLM merging of seed hypotheses (2026) [[4]](#ref-4), and 1.76% on T15 public from one merged submission of 29 models (2025) [[3]](#ref-3). MAS-BIT (6.929%, 3.892%, 3.606%) is 1.9, 1.5 and 1.8 points higher<!--calc-->, with lower WER than every other end-to-end decoder, including BIT's end-to-end ensemble (10.22% / 7.76%, Table 1).
 
 The parts have precedents. The top Brain-to-Text '24 entries merged separately trained decoders with a fine-tuned LLM [[5]](#ref-5), [[6]](#ref-6), the winner also feeding it phonemes [[5]](#ref-5); an LLM that corrects ASR hypotheses while reading the acoustic signal predates it [[7]](#ref-7); the authors cite deliberation with signal access and embedding messages between agents (Sec. 2). Joint training through differentiable messages on neural input appears in 0 of 26 benchmark studies (Appendix), but its effect is small and single-seed: hard text costs 0.23 / 0.58 / 0.52 points, detached messages 0.42 / 0.06 / 0.42. The repeated effects are the signal-reading arbiter (message-only control: 1.52 / 1.33 / 1.60) and multi-pass decoding: against sequential dual-view refinement with matched adapters and passes, view-specific experts add 0.23 / 0.33 / 0.85 points (Table 16). Verdict: standard, with the best end-to-end result.
 
 ### M07 Language model: no external model at use time
 
-**Usual approach:** an external n-gram or WFST model with a lexicon in 15 of 17 prior benchmark studies, LLM rescoring or merging in 10 (pattern match) [[8]](#ref-8). MAS-BIT uses none (Sec. 4.2).
+**Usual approach:** an external n-gram or WFST model with a lexicon in 15 of 17 prior benchmark studies, LLM rescoring or merging in 10 [[8]](#ref-8). MAS-BIT uses none (Sec. 4.2).
 **State of the art:** the per-split best above (2026) [[4]](#ref-4), [[3]](#ref-3); among single models the BIT cascade, 6.35% (T12) and 4.06% (T15 public) [[3]](#ref-3), is 0.58 points better on T12 and 0.454 points worse on T15 public (Sec. 5.2).
 
 End-to-end decoders without an external model precede this paper [[2]](#ref-2), [[3]](#ref-3), [[9]](#ref-9), so the design is standard; the gain is accuracy and cost: the reproduced cascade needs 10.8 to 25.4 times the host RAM (Table 2), and a cascade on MAS-BIT's own encoder trails it by 0.37, 1.09 and 0.74 points (Sec. 5.2). Verdict: standard.
 
 ### M12 Evaluation: one seed on hidden holdouts
 
-**Usual approach:** at most 8 of the 17 prior benchmark studies report spread over training seeds (pattern match): 10 seeds with paired tests [[8]](#ref-8), [[4]](#ref-4), 5 [[10]](#ref-10), 3 per ablation [[5]](#ref-5); BIT's single-model entries use one seed (App. H of [[3]](#ref-3)). MAS-BIT trains every system with seed 42 (App. A.4), one value per cell (Table 16).
+**Usual approach:** at most 8 of the 17 prior benchmark studies report spread over training seeds: 10 seeds with paired tests [[8]](#ref-8), [[4]](#ref-4), 5 [[10]](#ref-10), 3 per ablation [[5]](#ref-5); BIT's single-model entries use one seed (App. H of [[3]](#ref-3)). MAS-BIT trains every system with seed 42 (App. A.4), one value per cell (Table 16).
 **State of the art:** mean ± SEM over 10 seeds with paired t-tests on both holdouts (2026) [[4]](#ref-4).
 
-On the same holdouts a causal Transformer shows SEMs of 0.12 to 0.26 points over 10 seeds [[4]](#ref-4), a seed SD near 0.4 to 0.8 points (inference), and [concurrent] MoDAl reports 18.8 ± 0.5 (95% CI, five seeds; Table 1). The message and expert gaps of Sec. 5.4 are at or below one seed SD. MAS-BIT starts from BIT encoders whose label-free pretraining can include holdout recordings, though BIT's exclusion test leaves its end-to-end WER unchanged [[3]](#ref-3). Verdict: behind the best comparable work [[4]](#ref-4); four earlier studies read report seed spread (Appendix).
+On the same holdouts a causal Transformer shows SEMs of 0.12 to 0.26 points over 10 seeds [[4]](#ref-4), a seed SD near 0.4 to 0.8 points<!--calc-->, and [concurrent] MoDAl reports 18.8 ± 0.5 (95% CI, five seeds; Table 1). The message and expert gaps of Sec. 5.4 are at or below one seed SD. MAS-BIT starts from BIT encoders whose label-free pretraining can include holdout recordings, though BIT's exclusion test leaves its end-to-end WER unchanged [[3]](#ref-3). Verdict: behind the best comparable work [[4]](#ref-4); four earlier studies read report seed spread (Appendix).
 
 ## The 13 components
 
@@ -69,19 +69,19 @@ On the same holdouts a causal Transformer shows SEMs of 0.12 to 0.26 points over
 | M03 Training and adaptation | Joint T12+T15 model | Per-participant model | – | standard |
 | M04 Use-time action | Attempted speech | Attempted speech | – | standard |
 | M05 Sensors | Utah arrays | Intracortical arrays | – | standard |
-| M06 Processing and decoding | Two experts + signal-reading arbiter | n-gram/WFST cascade, 17 prior (pattern match 15) | 5.01% T12 [[4]](#ref-4); 1.76% T15 public [[3]](#ref-3) | standard |
-| M07 Lexicon and LM | No external LM | External n-gram/WFST, 17 prior (pattern match 15) | 5.01% T12 [[4]](#ref-4); 1.76% T15 public [[3]](#ref-3) | standard |
+| M06 Processing and decoding | Two experts + signal-reading arbiter | n-gram/WFST cascade, 17 prior (15) | 5.01% T12 [[4]](#ref-4); 1.76% T15 public [[3]](#ref-3) | standard |
+| M07 Lexicon and LM | No external LM | External n-gram/WFST, 17 prior (15) | 5.01% T12 [[4]](#ref-4); 1.76% T15 public [[3]](#ref-3) | standard |
 | M08 Output | Sentence text | Text output | – | standard |
 | M09 Confirmation | None (offline) | Confirmation step | – | not applicable |
 | M10 Correction | None (offline) | Correction loop | – | not applicable |
 | M11 Reference construction | Benchmark labels | Cued sentence text | – | standard |
-| M12 Evaluation | One seed, hidden holdouts | Seed spread reported, 17 prior (pattern match 8) | 10-seed mean ± SEM [[4]](#ref-4) | behind |
+| M12 Evaluation | One seed, hidden holdouts | Seed spread reported, 17 prior (8) | 10-seed mean ± SEM [[4]](#ref-4) | behind |
 | M13 Device and cost | Offline; one GPU | Laboratory | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The paper scopes "state of the art" to end-to-end decoders (Sec. 4.2), but its cascade references stop at single models: Table 14 omits BIT's merged cascade (5.10%, 1.76%) [[3]](#ref-3), and LightBeam appears without its LLM correction (Table 15) though it reports 5.01% / 2.36% / 2.08% with it [[4]](#ref-4).
-- The single-agent control already cuts T12 WER from 15.67% to 9.988%, 65% of the 8.74-point drop from BIT's end-to-end model, 66% on T15 public (Table 16) (inference); BIT also sampled where MAS-BIT decodes greedily (Appendix D).
+- The single-agent control already cuts T12 WER from 15.67% to 9.988%, 65% of the 8.74-point drop from BIT's end-to-end model, 66% on T15 public (Table 16)<!--calc-->; BIT also sampled where MAS-BIT decodes greedily (Appendix D).
 - The authors concede the hard-text control changes both token content and gradient path (App. A.6); the gradient-only control moves T15 public by 0.06 points (Sec. 5.4).
 
 ## What the field needs next
@@ -148,10 +148,10 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A cross-species neural foundation model for end-to-end speech decoding](../a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
-- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features (M06) and phase vocoder (M08) standard, unablated; no listener test (M12, behind).
+- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features and phase vocoder standard, unablated; no listener test (evaluation, behind).
 - [Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding](../brain2speech-net-intelligible-real-time-brain-to-speech-synthesis-without-text-decoding/) (2026). Text-free synthesis is shown, but its real time is throughput, not causal synthesis, unseen-sentence WER is 2.3 times the cascade, and intelligibility rests on ratings and ASR.
-- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark (M03) confirms earlier reports that LaBraM gains nothing on speech EEG; decoders (M06) sit far below same-corpus results; test-subject early stopping (M12).
-- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder (M06) is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score (M12); no SNN ablation.
+- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark confirms earlier reports that LaBraM gains nothing on speech EEG; decoders sit far below same-corpus results; test-subject early stopping.
+- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score; no SNN ablation.
 - [iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding](../iphoneme-brain-to-text-communication-for-als-using-conformerxl-decoding/) (2026). Behind: 26.61% WER is four times the 6.67% holdout baseline on the same recordings; the T15 best-result claim fails, the scoring split is unnamed and the gaze interface is untested.
 
 ---

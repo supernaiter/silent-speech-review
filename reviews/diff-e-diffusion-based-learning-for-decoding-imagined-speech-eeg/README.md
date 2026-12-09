@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-Diff-E [[1]](#ref-1) puts a denoising diffusion model inside an EEG decoder (M06) and adds a training-only reconstruction loss (M02). No prior EEG study used a diffusion model (0 of 1,026 up to 2023, Appendix), but M06 is standard: the ± unit is unstated, no per-subject paired result is given, and the released script selects epochs on the test set, so the repetition an ahead call needs is not shown. M02 is standard: the same laboratory had trained a reconstruction decoder jointly with a classifier [[2]](#ref-2). M12 is behind: three read prior decoders cross-validate, including the group's own on this word set [[3]](#ref-3), while Diff-E reports one 80/20 split with seed 42. The 14.04-point DDPM gain (Table 2) is measured on test-selected epochs in the released script, so its size is not established, and "significantly higher" (§4.1) has no test behind it (inference).
+Diff-E [[1]](#ref-1) puts a denoising diffusion model inside an EEG decoder (M06) and adds a training-only reconstruction loss (M02). No prior EEG study used a diffusion model (0 of 1,026 up to 2023, Appendix), but M06 is standard: the ± unit is unstated, no per-subject paired result is given, and the released script selects epochs on the test set, so the repetition an ahead call needs is not shown. M02 is standard: the same laboratory had trained a reconstruction decoder jointly with a classifier [[2]](#ref-2). M12 is behind: three read prior decoders cross-validate, including the group's own on this word set [[3]](#ref-3), while Diff-E reports one 80/20 split with seed 42. The 14.04-point DDPM gain (Table 2) is measured on test-selected epochs in the released script, so its size is not established, and "significantly higher" (§4.1) has no test behind it<!--calc-->.
 
 ## Against the field, component by component
 
@@ -43,13 +43,13 @@ Diff-E [[1]](#ref-1) puts a denoising diffusion model inside an EEG decoder (M06
 
 **Usual approach:** No EEG study first public up to 2023 used a diffusion model (0 of 1,026, full-text scan, Appendix); the authors claim the first for imagined-speech EEG (§1). An EEG-to-image diffusion decoder is [concurrent] [[4]](#ref-4).
 
-**State of the art:** The [later] same-group DDPM ensemble (2024) reaches 85.47% on 13-class spoken-speech EEG, 68.12% without the DDPMs, with Diff-E's fixed-seed 20% test [[5]](#ref-5); [later] MultiDiffNet (2025) scores 19.22% (seen subjects) without the DDPM against 15.55% with it on 11-class imagined speech, chance 9.1% (inference) [[6]](#ref-6).
+**State of the art:** The [later] same-group DDPM ensemble (2024) reaches 85.47% on 13-class spoken-speech EEG, 68.12% without the DDPMs, with Diff-E's fixed-seed 20% test [[5]](#ref-5); [later] MultiDiffNet (2025) scores 19.22% (seen subjects) without the DDPM against 15.55% with it on 11-class imagined speech, chance 9.1%<!--calc--> [[6]](#ref-6).
 
-Removing the DDPM drops accuracy from 60.63% to 46.59% (Table 2), 30% relative (inference). The released script scores the 260-trial test set in each of 500 epochs and keeps the best accuracy and, separately, the best AUC, with no validation set (main.py). The ensemble's drop rests on the same single-split protocol and task change (spoken speech) [[5]](#ref-5), so it is not independent repetition. Verdict: standard.
+Removing the DDPM drops accuracy from 60.63% to 46.59% (Table 2), 30% relative<!--calc-->. The released script scores the 260-trial test set in each of 500 epochs and keeps the best accuracy and, separately, the best AUC, with no validation set (main.py). The ensemble's drop rests on the same single-split protocol and task change (spoken speech) [[5]](#ref-5), so it is not independent repetition. Verdict: standard.
 
 ### M02 Training-only supervision: reconstruction of the diffusion residual
 
-**Usual approach:** 27 of 32 prior imagined-speech EEG decoders have no autoencoder, VAE or reconstruction term (pattern match, Appendix). Diff-E adds an L1 loss in which the autoencoder reconstructs the DDPM's error (Eq. 5), class loss weighted by α = 0.1 (§3.3).
+**Usual approach:** 27 of 32 prior imagined-speech EEG decoders have no autoencoder, VAE or reconstruction term (Appendix). Diff-E adds an L1 loss in which the autoencoder reconstructs the DDPM's error (Eq. 5), class loss weighted by α = 0.1 (§3.3).
 
 **State of the art:** In [later] MultiDiffNet (2025), with the DDPM off, adding its reconstruction decoder leaves seen-subject accuracy at 19.22% and raises unseen-subject accuracy from 11.36% to 13.76% (11 classes) [[6]](#ref-6).
 
@@ -57,7 +57,7 @@ DAL (2021, same laboratory) shared one encoder between a classifier and a decode
 
 ### M12 Evaluation: split, repetition and selection
 
-**Usual approach:** 24 of 32 prior imagined-speech EEG decoders mention k-fold or leave-one-out cross-validation or repeated runs; 8 use neither (pattern match, upper bound, Appendix). Diff-E holds out one stratified 20% of each subject's session-1 trials with seed 42 (§3.4; utils.py, main.py).
+**Usual approach:** 24 of 32 prior imagined-speech EEG decoders mention k-fold or leave-one-out cross-validation or repeated runs; 8 use neither (upper bound, Appendix). Diff-E holds out one stratified 20% of each subject's session-1 trials with seed 42 (§3.4; utils.py, main.py).
 
 **State of the art:** [later] MultiDiffNet (2025) separates train, validation, seen-subject and unseen-subject tests and reports three seeds: 15.55% seen, 11.62% unseen on 11-class imagined speech [[6]](#ref-6).
 
@@ -68,17 +68,17 @@ Three read priors from the same laboratory cross-validate: DAL, five folds repea
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Cued imagined speech, 22 participants | Cued imagined speech | – | standard |
-| M02 Training-only supervision | L1 reconstruction of the DDPM residual | No reconstruction term (pattern match 27) | Decoder adds 11.36 to 13.76% unseen, DDPM off [[6]](#ref-6) | standard |
+| M02 Training-only supervision | L1 reconstruction of the DDPM residual | No reconstruction term (27) | Decoder adds 11.36 to 13.76% unseen, DDPM off [[6]](#ref-6) | standard |
 | M03 Training and adaptation | Per-subject, session 1 | Per-subject training | – | standard |
 | M04 Use-time action | Imagined word or phrase | Imagined speech | – | standard |
 | M05 Sensors | 64-channel EEG, high-gamma | Multichannel scalp EEG | – | standard |
-| M06 Processing and decoding | DDPM-conditioned autoencoder; encoder and classifier at test | No diffusion model (pattern match 1,026) | 85.47%, 13-class spoken speech [[5]](#ref-5) | standard |
+| M06 Processing and decoding | DDPM-conditioned autoencoder; encoder and classifier at test | No diffusion model (1,026) | 85.47%, 13-class spoken speech [[5]](#ref-5) | standard |
 | M07 Lexicon and LM | None, closed set | No language model | – | standard |
 | M08 Output | One of 13 classes | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Cue labels | Cue-defined classes | – | standard |
-| M12 Evaluation | One 80/20 split, seed 42; script keeps best test epoch | Cross-validation or repeated runs (pattern match 24) | Validation split, unseen subjects, three seeds [[6]](#ref-6) | behind |
+| M12 Evaluation | One 80/20 split, seed 42; script keeps best test epoch | Cross-validation or repeated runs (24) | Validation split, unseen subjects, three seeds [[6]](#ref-6) | behind |
 | M13 Device and cost | Offline analysis | Offline analysis | – | standard |
 
 ## Where the claims outrun the evidence
@@ -150,11 +150,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A high-performance neuroprosthesis for speech decoding and avatar control](../a-high-performance-neuroprosthesis-for-speech-decoding-and-avatar-control/) (2023). Text, voice and avatar from ECoG in one participant hold as a demonstration; sensor and decoder are standard, and an LM trained on the test pool inflates the text result.
-- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). Large-vocabulary attempted-speech decoding in one participant holds; sensor, decoder and LM were already in the field, and the resolution attribution and cross-study ratios outrun the evidence.
-- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams (M06) are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation (M12) is behind: no decoder-level null.
+- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). First online large-vocabulary decoder of attempted speech: 23.8% WER on 125,000 words, one participant; the same design now reaches 2.5%. Its credit to spiking resolution is untested.
+- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation is behind: no decoder-level null.
 - [Decoding of the speech envelope from EEG using the VLAAI deep neural network](../decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network/) (2023). Deep decoder, pooled training with fine-tuning, and unseen-subject and second-corpus tests are all standard; nonlinearity helps at equal span, but the block gain mixes depth with a longer EEG span.
-- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding (M06) and subject-layer pooling (M03) were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
-- [Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models](../direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning/) (2023). Per-subject pipeline/architecture search (M06) is standard: prior in video-to-speech, gain only vs a random draw. M12 nulls are standard; released code scores 92-100% word ID on target spectrograms.
+- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding and subject-layer pooling were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
+- [Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models](../direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning/) (2023). Per-subject pipeline/architecture search is standard: prior in video-to-speech, gain only vs a random draw. Evaluation nulls are standard; released code scores 92-100% word ID on target spectrograms.
 
 ---
 

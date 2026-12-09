@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) changes the visual input (M05: an optical-flow tower bes
 
 ### M05 Sensors: optical-flow tower
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 76 name a mouth or lip crop, 15 the full face and 7 optical flow. The paper keeps the full face of Vid2speech, where it gave 40% lower test error than the mouth [[2]](#ref-2), and adds a tower over K − 1 = 8 flow fields (Sec. 3.1, Sec. 5).
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 76 name a mouth or lip crop, 15 the full face and 7 optical flow. The paper keeps the full face of Vid2speech, where it gave 40% lower test error than the mouth [[2]](#ref-2), and adds a tower over K − 1 = 8 flow fields (Sec. 3.1, Sec. 5).
 
 **State of the art:** Lip2Wav (2020) [later] uses the face without flow, expecting flow to hurt under "large head pose changes" [[4]](#ref-4). Its GRID WER gap (14.08% against 27.83% for its re-run of this method) compares whole systems, not inputs.
 
-In Table 5 (GRID S3), pixels plus flow score 0.7% lower STOI and 1.4% lower PESQ than pixels alone (inference). The authors' own reading, that pixels carry most of the information (Sec. 6.2), is the right one. Verdict: standard.
+In Table 5 (GRID S3), pixels plus flow score 0.7% lower STOI and 1.4% lower PESQ than pixels alone<!--calc-->. The authors' own reading, that pixels carry most of the information (Sec. 6.2), is the right one. Verdict: standard.
 
 ### M06 Processing: post-net and Griffin-Lim
 
-**Usual approach:** Of the 165 studies (pattern match, Appendix), 49 name a neural vocoder, 41 a parametric vocoder and 16 Griffin-Lim; 15 name a post-net, all but this paper dated 2019 or later. The post-net comes from Tacotron, a text-to-speech system (Sec. 2). Vid2speech used LSP with unvoiced excitation [[2]](#ref-2), Le Cornu and Milner STRAIGHT [[5]](#ref-5).
+**Usual approach:** Of the 165 studies (Appendix), 49 name a neural vocoder, 41 a parametric vocoder and 16 Griffin-Lim; 15 name a post-net, all but this paper dated 2019 or later. The post-net comes from Tacotron, a text-to-speech system (Sec. 2). Vid2speech used LSP with unvoiced excitation [[2]](#ref-2), Le Cornu and Milner STRAIGHT [[5]](#ref-5).
 
 **State of the art:** In a 2023 comparison on four seen GRID speakers, scored by one ASR model (0.1% WER on real audio), the best row is a 2022 end-to-end waveform GAN at 4.07% WER (Table IV) [[6]](#ref-6).
 
@@ -26,33 +26,33 @@ The full-model row of Table 5 is the Table 3 row that takes STOI and ViSQOL from
 
 ### M12 Evaluation: no listeners
 
-**Usual approach:** Of the 165 studies (pattern match, Appendix), 83 name a listener or opinion test and 38 ASR WER. Both comparators ran listener tests. Vid2speech had 23 MTurk workers pick each word from the GRID vocabulary: 82.6% on S4 audio-only, against 40.0% for Le Cornu and Milner (2015) and 19% chance [[2]](#ref-2); Le Cornu and Milner 20 listeners [[5]](#ref-5) and 85% word accuracy [[3]](#ref-3). The paper reports STOI, ESTOI, PESQ and ViSQOL only (Sec. 6).
+**Usual approach:** Of the 165 studies (Appendix), 83 name a listener or opinion test and 38 ASR WER. Both comparators ran listener tests. Vid2speech had 23 MTurk workers pick each word from the GRID vocabulary: 82.6% on S4 audio-only, against 40.0% for Le Cornu and Milner (2015) and 19% chance [[2]](#ref-2); Le Cornu and Milner 20 listeners [[5]](#ref-5) and 85% word accuracy [[3]](#ref-3). The paper reports STOI, ESTOI, PESQ and ViSQOL only (Sec. 6).
 
 **State of the art:** Lip2Wav [later] pairs ASR WER with a 15-rater opinion test and listener error counts [[4]](#ref-4). In the 2023 comparison the best unseen-speaker GRID row is 16.05% WER (Table VII) [[6]](#ref-6).
 
-Lip2Wav's row is its own re-run (its GRID STOI, 0.659, matches no row of Tables 2–3, inference). There, PESQ ranks the two systems the wrong way round (1.825 against 1.772) while WER is about twice as high (27.83% against 14.08%); STOI (0.659 against 0.731) and ESTOI (0.376 against 0.535) do not. Objective-only evaluation is common (82 of 165 name no listener test, inference), but here it replaces the predecessor's listener test. Verdict: standard, a step back from both comparators.
+Lip2Wav's row is its own re-run (its GRID STOI, 0.659, matches no row of Tables 2–3)<!--calc-->. There, PESQ ranks the two systems the wrong way round (1.825 against 1.772) while WER is about twice as high (27.83% against 14.08%); STOI (0.659 against 0.731) and ESTOI (0.376 against 0.535) do not. Objective-only evaluation is common (82 of 165 name no listener test)<!--calc-->, but here it replaces the predecessor's listener test. Verdict: standard, a step back from both comparators.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | None; voiced speech | Speech corpora (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Paired voiced audio | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-speaker training; validation data, seeds unstated | Per-corpus training (slot-filled 1,608) | – | not reported |
-| M04 Use-time action | Voiced speech, video at test | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | Full face plus optical flow | Mouth or lip crop (76) (pattern match 165) | Lip2Wav: no flow; 14.08% vs 27.83% WER, whole systems [[4]](#ref-4) | standard |
-| M06 Processing and decoding | Mel, linear post-net, Griffin-Lim | Neural vocoder (49) (pattern match 165) | 4.07% WER, GRID seen speakers [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | No language model | No language model (slot-filled 120) | – | standard |
-| M08 Output | Griffin-Lim or exemplar | Synthesized audio (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Random 80/20, 90/10 splits; seeds, repeats unstated | Within-corpus splits (slot-filled 239) | – | not reported |
-| M12 Evaluation | Objective scores, no listeners | Listener test (83) (pattern match 165) | ASR WER plus listener ratings [[4]](#ref-4); unseen GRID 16.05% WER [[6]](#ref-6) | standard |
-| M13 Device and cost | Offline, speaker-dependent | Laboratory recording (slot-filled 6,721) | – | standard |
+| M01 Training-time action | None; voiced speech | Speech corpora (4,015) | – | standard |
+| M02 Training-only supervision | Paired voiced audio | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Per-speaker training; validation data, seeds unstated | Per-corpus training (1,608) | – | not reported |
+| M04 Use-time action | Voiced speech, video at test | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | Full face plus optical flow | Mouth or lip crop (76) (of 165) | Lip2Wav: no flow; 14.08% vs 27.83% WER, whole systems [[4]](#ref-4) | standard |
+| M06 Processing and decoding | Mel, linear post-net, Griffin-Lim | Neural vocoder (49) (of 165) | 4.07% WER, GRID seen speakers [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | No language model | No language model (120) | – | standard |
+| M08 Output | Griffin-Lim or exemplar | Synthesized audio (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Random 80/20, 90/10 splits; seeds, repeats unstated | Within-corpus splits (239) | – | not reported |
+| M12 Evaluation | Objective scores, no listeners | Listener test (83) (of 165) | ASR WER plus listener ratings [[4]](#ref-4); unseen GRID 16.05% WER [[6]](#ref-6) | standard |
+| M13 Device and cost | Offline, speaker-dependent | Laboratory recording (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- "Significantly improved quality over existing models" (Abstract) has no interval, seed or test. In Table 3 it trails Le Cornu and Milner on S3 by 8.9% on ESTOI and 3.9% on PESQ and leads on S4 by 6.5% and 14.0% (inference), with comparator splits and data unstated.
+- "Significantly improved quality over existing models" (Abstract) has no interval, seed or test. In Table 3 it trails Le Cornu and Milner on S3 by 8.9% on ESTOI and 3.9% on PESQ and leads on S4 by 6.5% and 14.0%<!--calc-->, with comparator splits and data unstated.
 - The S3 "Ours" row (Table 3) takes the better synthesis mode per metric (Table 2). The authors call it "our best results" (Sec. 6.1), so it is disclosed, but no single system produced it.
 - "Conclusively demonstrates the superiority" (Sec. 6) rests on supplementary videos, not a listener study.
 - The unconstrained-dictionary claim (Abstract) holds for Lipspeaker 3 only (STOI 0.630 against 0.318 and 0.357); the authors concede the speech is "not entirely intelligible" (Sec. 6.1).

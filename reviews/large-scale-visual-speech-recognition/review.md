@@ -4,39 +4,39 @@ Brendan Shillingford, Yannis Assael, Matthew W. Hoffman, Thomas Paine, Cían Hug
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes M02, M06 and M07, all standard. Its YouTube mining is what later work kept: the same line reached 31k hours and 33.6% zero-shot LRS3 WER [[2]](#ref-2) [later]. None of the 59 earlier sentence-level studies names a video corpus of 1,000 hours or more (pattern match, Appendix), yet Table 1 holds the data fixed, so the data effect is never measured. The phoneme-plus-WFST 'first' claim (Sec. 1) holds only for visual-only CTC phonemes; [[3]](#ref-3) and [[4]](#ref-4) built that decoder before (Appendix). The zero-shot LRS3 claim (Table 2) changes data, model, decoder and LM at once, with no stated exclusion of TED talks.
+The paper [[1]](#ref-1) changes M02, M06 and M07, all standard. Its YouTube mining is what later work kept: the same line reached 31k hours and 33.6% zero-shot LRS3 WER [[2]](#ref-2) [later]. None of the 59 earlier sentence-level studies names a video corpus of 1,000 hours or more (Appendix), yet Table 1 holds the data fixed, so the data effect is never measured. The phoneme-plus-WFST 'first' claim (Sec. 1) holds only for visual-only CTC phonemes; [[3]](#ref-3) and [[4]](#ref-4) built that decoder before (Appendix). The zero-shot LRS3 claim (Table 2) changes data, model, decoder and LM at once, with no stated exclusion of TED talks.
 
 ## Against the field, component by component
 
 ### M02 Training supervision: mined corpus scale
 
-**Usual approach:** Earlier corpora span about 7 hours (TCD-TIMIT [[3]](#ref-3)) to 246 hours (LRS [[5]](#ref-5)), with GRID at 28 and IBM ViaVoice at 35 (target Sec. 2); none of the 59 names a single video corpus of 1,000 hours or more (pattern match, hits read, Appendix). LSVSR mines 3,886 hours from public YouTube (Sec. 3).
+**Usual approach:** Earlier corpora span about 7 hours (TCD-TIMIT [[3]](#ref-3)) to 246 hours (LRS [[5]](#ref-5)), with GRID at 28 and IBM ViaVoice at 35 (target Sec. 2); none of the 59 names a single video corpus of 1,000 hours or more (hits read, Appendix). LSVSR mines 3,886 hours from public YouTube (Sec. 3).
 
 **State of the art:** Trained only on 31k hours of YouTube, [[2]](#ref-2) [later] (2019) reaches 33.6% LRS3 visual-only WER against 55.1% here (Table 2), both zero-shot; with 100k hours and LRS3 fine-tuning, [[6]](#ref-6) [later] (2024) reaches 12.8%.
 
-LSVSR is 15.8 times LRS but 8.2 times the [concurrent] LRS3 [[7]](#ref-7) at about 475 hours (inference), so "an order of magnitude greater than any previous dataset" (Sec. 2) holds only against prior corpora. Standard, not ahead: Table 1 retrains every baseline on LSVSR with the same LM, so no comparison varies data alone.
+LSVSR is 15.8 times LRS but 8.2 times the [concurrent] LRS3 [[7]](#ref-7) at about 475 hours<!--calc-->, so "an order of magnitude greater than any previous dataset" (Sec. 2) holds only against prior corpora. Standard, not ahead: Table 1 retrains every baseline on LSVSR with the same LM, so no comparison varies data alone.
 
 ### M06 Processing: CTC phonemes with WFST word decoding
 
-**Usual approach:** 57 of the 59 earlier studies mention HMMs (pattern match, Appendix); the visual-only neural sentence readers emitted characters, by CTC [[8]](#ref-8) or attention [[5]](#ref-5). V2P emits 41 phonemes plus blank (Table 5) into lexicon and word n-gram WFSTs, following Eesen (Sec. 4).
+**Usual approach:** 57 of the 59 earlier studies mention HMMs (Appendix); the visual-only neural sentence readers emitted characters, by CTC [[8]](#ref-8) or attention [[5]](#ref-5). V2P emits 41 phonemes plus blank (Table 5) into lexicon and word n-gram WFSTs, following Eesen (Sec. 4).
 
 **State of the art:** Lexicon-free outputs lead today: characters at 12.8% LRS3 WER after fine-tuning [[6]](#ref-6) [later] (2024), sub-words at 17.6% on public data [[9]](#ref-9) [later] (2026).
 
-[[3]](#ref-3) (prior) decodes visual-only DNN-HMM phoneme models through a Kaldi WFST with a pronunciation dictionary and word bigram (its Sec. 5). [[4]](#ref-4) (prior) decodes CTC phoneme or viseme posteriors through Eesen WFSTs into words, but its video-only results are viseme accuracy (its Table 2). A recall check over 2,209 wiki studies finds no earlier visual-only CTC phoneme model decoded to words (Appendix); that is what survives. Phonemes gain 3.2 WER points in the LipNet pair, 89.8% against 93.0% (Table 1), on one test set. Standard.
+[[3]](#ref-3) (prior) decodes visual-only DNN-HMM phoneme models through a Kaldi WFST with a pronunciation dictionary and word bigram (its Sec. 5). [[4]](#ref-4) (prior) decodes CTC phoneme or viseme posteriors through Eesen WFSTs into words, but its video-only results are viseme accuracy (its Table 2). A recall check over 2,209 studies finds no earlier visual-only CTC phoneme model decoded to words (Appendix); that is what survives. Phonemes gain 3.2 WER points in the LipNet pair, 89.8% against 93.0% (Table 1), on one test set. Standard.
 
 ### M07 Lexicon and LM: word 5-gram
 
-**Usual approach:** 33 of the 59 earlier studies mention a grammar, lexicon, dictionary or pronunciation and 7 an n-gram LM (pattern match, mentions, Appendix). V2P uses a Katz 5-gram with about one million words (Sec. 4).
+**Usual approach:** 33 of the 59 earlier studies mention a grammar, lexicon, dictionary or pronunciation and 7 an n-gram LM (mentions, Appendix). V2P uses a Katz 5-gram with about one million words (Sec. 4).
 
 **State of the art:** [[9]](#ref-9) [later] (2026) reaches 17.6% LRS3 WER, the best on public data, with no external LM.
 
-Replacing the 5-gram by a frequency-weighted 100k-word dictionary, "essentially a uni-gram language model" (Sec. 5), raises WER from 40.9% to 53.6% (Table 1), 31% relative (inference). The vocabulary-extension claim (Sec. 1) is untested: that ablation changes vocabulary and LM at once, and no out-of-vocabulary rate is given. Standard.
+Replacing the 5-gram by a frequency-weighted 100k-word dictionary, "essentially a uni-gram language model" (Sec. 5), raises WER from 40.9% to 53.6% (Table 1), 31% relative<!--calc-->. The vocabulary-extension claim (Sec. 1) is untested: that ablation changes vocabulary and LM at once, and no out-of-vocabulary rate is given. Standard.
 
 ### M12 Evaluation: human readers and uncertainty
 
 **Usual approach:** 5 of the 59 earlier studies match the human-reader pattern and WAS, which it misses, adds a sixth; 3 same-item comparisons are confirmed (Appendix). WAS [[5]](#ref-5) had a professional at 87.6% WER including declined clips (its Table 5).
 
-**State of the art:** [[9]](#ref-9) [later] (2026) reports mean and standard deviation over three random seeds (its Table 13); no later sentence-level study in the ledger table repeats a professional comparison (Appendix).
+**State of the art:** [[9]](#ref-9) [later] (2026) reports mean and standard deviation over three random seeds (its Table 13); no later sentence-level study in the surveyed literature table repeats a professional comparison (Appendix).
 
 The readers' 92.9% and 86.4% WER come from 274- and 153-video subsets, the context subset limited to 12 or more words with the first 6 words, title and category given; readers saw whole heads, the model mouths, and the model's 40.9% is the full test (Sec. 5, Table 1). No repeated training runs are reported (Sec. 5.1). Standard.
 

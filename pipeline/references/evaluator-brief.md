@@ -14,13 +14,14 @@ Check, in this order (at most 25 claims):
 4. **Central claim and position.** Name the strongest confound (different starting point, baseline strength, task, absolute vs relative change) and say whether the review handled it. Is every position backed by a citation, a location in the paper or an Appendix number? Flag any position stronger than that evidence, and any hedged wording where the evidence allows a plain statement.
 5. **Fairness.** Is any work the authors could not have read (within 6 months of the target, or later) treated as prior work or as a missed citation? Does the review present as its own finding something the authors report themselves?
 6. **Absence and novelty claims.** For each "none of the N ledger papers" or "first / only" sentence: does it name the deciding prior works, and do you know of an earlier work with the same design? Report it with year and locator.
-7. **Verdicts.** For each slot verdict that is not `standard`: does it follow the verdict rules in `pipeline/SKILL.md` (for `ahead`: ledger count in the Appendix, deciding priors named, effect repeated)?
+0. **Standing.** Does the first Verdict sentence say where the headline result stood at publication against the best prior comparable result, and today? Is that prior really the best earlier one on a matched condition? If the paper was the best of its time, is at least one component `ahead`? Flag an all-`standard` verdict on such a paper as a required fix.
+7. **Verdicts.** For each slot verdict that is not `standard`: does it follow the verdict rules in `pipeline/SKILL.md` (for `ahead`: against prior work only; by design with the Appendix count and deciding priors named, by result on a matched condition with both numbers, or as a first demonstration; for `behind` on M12: the conclusion it undoes is named)?
 
 Before you call a claim wrong (81 of 971 earlier fixes were wrong):
 - Read the quoted table's column header and row label, and the condition, before saying the review misread it (27 wrong fixes).
 - If a quote looks too thin, say "insufficient quote", not "wrong"; the source may hold it (28).
 - Questions for the authors and the Appendix are part of the text you were given; claims may point there (13).
-- "(inference)" on the reviewer's own arithmetic is required by the skill; do not ask to remove it (8).
+- The reviewer's own arithmetic is marked with `<!--calc-->` (invisible when published); do not ask to remove or to source it, check the arithmetic (8).
 - Appendix ledger counts are exact tallies; equal counts across slots are not by themselves an error (5).
 - Outside knowledge that you cannot locate (year, venue, value) is "unverified", not a required fix (11).
 
@@ -39,6 +40,7 @@ Please check:
 3. Whether each citation number [n] points to a work that actually supports the claim.
 4. Calculation errors (relative change etc.) and internal contradictions (the same quantity given different values in different places).
 5. Chronology: is any work published after the target treated as prior work? Is each [concurrent] / [later] label right?
+0. Where did the paper's headline result stand at publication against the best earlier comparable result, and does the review's first Verdict sentence state that correctly?
 6. For each "Usual approach" and "State of the art" line: is that really the usual design for this task, and is there better or more recent work than the stated state of the art? Give the work, its year, metric and value.
 7. Any judgment in the review that its cited evidence does not support.
 8. For each claim-table row: does the quote (and its location) support the claim as written, including number, unit and condition? Answer match / mismatch / no quote.

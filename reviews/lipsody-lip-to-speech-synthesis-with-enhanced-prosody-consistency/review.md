@@ -4,43 +4,43 @@ Lee, J., Oh, Y., Lee, K. · arXiv preprint, accepted to ICASSP 2026 · 2026 · [
 
 ## Verdict
 
-LipSody [[1]](#ref-1) changes the decoder (M06): pitch and energy predicted from lip content, face identity and a face-video emotion embedding condition a LipVoicer-style diffusion model [[2]](#ref-2). Within video-to-speech the design is standard, not new: 8 earlier studies name a pitch, energy or prosody predictor (pattern match, Appendix), and Faces-to-Voices already predicts pitch and energy from facial expressions next to lips and face identity [[3]](#ref-3); the paper cites neither it nor ImaginTalk [[4]](#ref-4). The prosody gain over the reimplemented baseline holds on the paper's own metrics (global F0 deviation 28.87 to 25.15, Table 2), while WER stays at 22.5% against 22.1% (Table 1). The strongest confound is the switch to speaker-wise waveform normalization (§3.2), which changes the energy targets: the baseline keeps LipVoicer's default training settings (§4.2) and no normalization-only control exists; removing the emotion embedding keeps 93% of the energy-consistency gain (Table 4), so that gain comes from the predictors, the normalization or both (inference). The evaluation (M12) is standard, but the claim of state-of-the-art intelligibility (§1) rests on LipVoicer alone, one ASR scorer and no repeated runs (§4.3).
+LipSody [[1]](#ref-1) changes the decoder (M06): pitch and energy predicted from lip content, face identity and a face-video emotion embedding condition a LipVoicer-style diffusion model [[2]](#ref-2). Within video-to-speech the design is standard, not new: 8 earlier studies name a pitch, energy or prosody predictor (Appendix), and Faces-to-Voices already predicts pitch and energy from facial expressions next to lips and face identity [[3]](#ref-3); the paper cites neither it nor ImaginTalk [[4]](#ref-4). The prosody gain over the reimplemented baseline holds on the paper's own metrics (global F0 deviation 28.87 to 25.15, Table 2), while WER stays at 22.5% against 22.1% (Table 1). The strongest confound is the switch to speaker-wise waveform normalization (§3.2), which changes the energy targets: the baseline keeps LipVoicer's default training settings (§4.2) and no normalization-only control exists; removing the emotion embedding keeps 93% of the energy-consistency gain (Table 4), so that gain comes from the predictors, the normalization or both<!--calc-->. The evaluation (M12) is standard, but the claim of state-of-the-art intelligibility (§1) rests on LipVoicer alone, one ASR scorer and no repeated runs (§4.3).
 
 ## Against the field, component by component
 
 ### M06 Decoder: pitch and energy predictors from video
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match), 54 handle the one-to-many mapping with adversarial training and 22 with a diffusion decoder; 15 name a pitch, energy or prosody predictor, 8 of them prior video-to-speech studies, from the pitch predictor of VCVTS [[5]](#ref-5) to pitch and energy predictors trained against ground-truth contours [[6]](#ref-6). LipSody departs from its lineage, not from the field.
+**Usual approach:** Of 165 video-to-speech studies, 54 handle the one-to-many mapping with adversarial training and 22 with a diffusion decoder; 15 name a pitch, energy or prosody predictor, 8 of them prior video-to-speech studies, from the pitch predictor of VCVTS [[5]](#ref-5) to pitch and energy predictors trained against ground-truth contours [[6]](#ref-6). LipSody departs from its lineage, not from the field.
 
 **State of the art:** The lowest LRS3 WER the paper cites is LipVoicer's 21.9% (§4.2) [[2]](#ref-2), which LipSody does not improve. The best prosody-scored design is Faces-to-Voices (2025), with F0 RMSE 39.013 and 30.45% WER on LRS3-TED (Table 2), WER from another ASR model (§4.4) [[3]](#ref-3). LipSody scores WER with its own ASR (§4.4.1) and pitch as an L1 deviation, so the two cannot be ranked.
 
-Of 5 studies routing a face-derived emotion or expression cue into prosody (pattern match, Appendix), two are prior: Faces-to-Voices [[3]](#ref-3) and ImaginTalk, which aligns speech with semantic content, facial identity and emotional expression from face video (Fig. 1) [[4]](#ref-4); two are [concurrent] [[7]](#ref-7) [[8]](#ref-8); the fifth is LipSody. The claimed novel three-cue prosody estimator (§1) therefore is not new in video-to-speech; what LipSody adds is an ablation: the emotion embedding accounts for 1.96 of the 3.72-point GF0 gain, but only 0.20 of 4.20 for LF0 and 0.026 of 0.353 for energy consistency; removing it lowers WER to 22.0% (Table 4) (inference). Verdict: standard.
+Of 5 studies routing a face-derived emotion or expression cue into prosody (Appendix), two are prior: Faces-to-Voices [[3]](#ref-3) and ImaginTalk, which aligns speech with semantic content, facial identity and emotional expression from face video (Fig. 1) [[4]](#ref-4); two are [concurrent] [[7]](#ref-7) [[8]](#ref-8); the fifth is LipSody. The claimed novel three-cue prosody estimator (§1) therefore is not new in video-to-speech; what LipSody adds is an ablation: the emotion embedding accounts for 1.96 of the 3.72-point GF0 gain, but only 0.20 of 4.20 for LF0 and 0.026 of 0.353 for energy consistency; removing it lowers WER to 22.0% (Table 4)<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: prosody metrics on unseen LRS3 speakers
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match), 78 name a listener test, 65 ASR WER on the output and 52 a held-out-speaker test; LipSody uses all three (§4.1, §4.4.3).
+**Usual approach:** Of 165 video-to-speech studies, 78 name a listener test, 65 ASR WER on the output and 52 a held-out-speaker test; LipSody uses all three (§4.1, §4.4.3).
 
 **State of the art:** Among F0-scored systems, V2SFlow (2024) reaches 28.5% WER on unseen LRS3 speakers with a video-derived speaker embedding (Table I), transcribed by a conformer ASR, and scores pitch as the mean absolute error of normalized F0 (§III-B) [[9]](#ref-9). LipSody excludes V2SFlow for its higher WER (§4.2), though it scores WER with a different ASR (§4.4.1).
 
-An F0 or energy error metric appears in 10 of the 165 studies (pattern match, Appendix), so scoring prosody is not new; GF0 and LF0 are L1 pitch errors and EC an L2 log-mel energy error (§4.4.2), but Tables 2 and 4 give no units, which blocks comparison with [[3]](#ref-3) and [[9]](#ref-9). Listener effects are small: naturalness 3.47 against 3.36, not significant (§5.3), and ABX preference 54.22% against 45.78% (Table 3), which the authors report as significant and above chance (p < 0.05, §5.3), yet 4.22 points over 50% (inference). Repeated runs appear in 2 of the 165 studies; LipSody states no seeds or repeats (§4.3). Verdict: standard.
+An F0 or energy error metric appears in 10 of the 165 studies (Appendix), so scoring prosody is not new; GF0 and LF0 are L1 pitch errors and EC an L2 log-mel energy error (§4.4.2), but Tables 2 and 4 give no units, which blocks comparison with [[3]](#ref-3) and [[9]](#ref-9). Listener effects are small: naturalness 3.47 against 3.36, not significant (§5.3), and ABX preference 54.22% against 45.78% (Table 3), which the authors report as significant and above chance (p < 0.05, §5.3), yet 4.22 points over 50%<!--calc-->. Repeated runs appear in 2 of the 165 studies; LipSody states no seeds or repeats (§4.3). Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRS3 overt TED speech | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Mel plus audio pitch and energy | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Speaker-wise peak normalization | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Mouth crop, face frame, emotion embedding | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Pitch and energy predictors into diffusion | Adversarial training (pattern match 54) | [[3]](#ref-3) (2025): closest design; 30.45% WER, another ASR. Lowest cited WER: LipVoicer 21.9% | standard |
-| M07 Lexicon and LM | Lip-reader text, ASR guidance | Lexicon or LM (slot-filled 119) | – | standard |
-| M08 Output | Mel spectrogram, HiFi-GAN | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS3 reference audio and text | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Unseen LRS3 speakers, listeners, ASR WER, F0 error | Listener test (pattern match 78) | [[9]](#ref-9) (2024): 28.5% WER and F0 error, LRS3 unseen speakers | standard |
-| M13 Device and cost | Not reported | Hardware and cost (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | LRS3 overt TED speech | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | Mel plus audio pitch and energy | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Speaker-wise peak normalization | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt speech, audio muted | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Mouth crop, face frame, emotion embedding | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | Pitch and energy predictors into diffusion | Adversarial training (54) | [[3]](#ref-3) (2025): closest design; 30.45% WER, another ASR. Lowest cited WER: LipVoicer 21.9% | standard |
+| M07 Lexicon and LM | Lip-reader text, ASR guidance | Lexicon or LM (119) | – | standard |
+| M08 Output | Mel spectrogram, HiFi-GAN | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | LRS3 reference audio and text | Corpus references (234) | – | standard |
+| M12 Evaluation | Unseen LRS3 speakers, listeners, ASR WER, F0 error | Listener test (78) | [[9]](#ref-9) (2024): 28.5% WER and F0 error, LRS3 unseen speakers | standard |
+| M13 Device and cost | Not reported | Hardware and cost (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 

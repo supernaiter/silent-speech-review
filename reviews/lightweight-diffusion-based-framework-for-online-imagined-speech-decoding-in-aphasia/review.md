@@ -4,21 +4,21 @@ Eunyeong Ko, Soowon Kim, Ha-Na Jo. arXiv preprint, 2025. [arXiv:2511.07920](http
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoder (M06) and runs it online with one person with aphasia (M13). M06 is standard: the design belongs to the Diff-E lineage, which already classified without reverse sampling [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), and at 14.11 M parameters the network is larger than Diff-E, not lighter (§II-D.3). M13 is standard: online decoding departs from the offline default (112 of 167 imagined-speech EEG studies, pattern match, Appendix), but an earlier online study tested 20 participants over two sessions [[5]](#ref-5) against one participant and 20 trials here. The main problem is M12: the All row of Table I (65% top-1, 70% top-2) does not follow from its class rows. Without baseline or ablation (§III), what diffusion adds is untested. What holds is a working clinical pipeline: about 30 minutes of calibration, about 20 seconds of fitting (§III-A).
+The paper [[1]](#ref-1) changes the decoder (M06) and runs it online with one person with aphasia (M13). M06 is standard: the design belongs to the Diff-E lineage, which already classified without reverse sampling [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), and at 14.11 M parameters the network is larger than Diff-E, not lighter (§II-D.3). M13 is standard: online decoding departs from the offline default (112 of 167 imagined-speech EEG studies, Appendix), but an earlier online study tested 20 participants over two sessions [[5]](#ref-5) against one participant and 20 trials here. The main problem is M12: the All row of Table I (65% top-1, 70% top-2) does not follow from its class rows. Without baseline or ablation (§III), what diffusion adds is untested. What holds is a working clinical pipeline: about 30 minutes of calibration, about 20 seconds of fitting (§III-A).
 
 ## Against the field, component by component
 
 ### M06 Decoding: diffusion-trained encoder
 
-**Usual approach:** Of 13 unique studies that train a diffusion model inside an EEG decoder (pattern match, Appendix), the commonest design outside the target is the Diff-E line, a DDPM with a conditional autoencoder and classifier (3 studies) [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4). The paper uses a conditioned U-Net and one forward pass at noise level 0.5 (§II-D).
+**Usual approach:** Of 13 unique studies that train a diffusion model inside an EEG decoder (Appendix), the commonest design outside the target is the Diff-E line, a DDPM with a conditional autoencoder and classifier (3 studies) [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4). The paper uses a conditioned U-Net and one forward pass at noise level 0.5 (§II-D).
 
 **State of the art:** Diff-E (2023) reports 60.63% on 13 imagined-speech classes, 22 healthy participants, within-subject [[2]](#ref-2); the target's 65% top-1 (4 classes, one participant, 20 online trials) is not comparable.
 
-Skipping reverse sampling at test time is carried over: the lineage already classifies without it [[2]](#ref-2), [[4]](#ref-4), [[3]](#ref-3). Diff-E has about 300,000 plus 400,000 parameters [[2]](#ref-2); 14.11 M is about 20 times more (inference). Two of the three lineage studies ablated the diffusion model: Diff-E fell from 60.63% to 46.59% [[2]](#ref-2), the ensemble from 85.47% to 68.12% on spoken-speech EEG [[3]](#ref-3); the viseme decoder compares only with non-diffusion networks such as EEGNet [[4]](#ref-4). The target reports neither an ablation nor a baseline (Table I). Verdict: standard.
+Skipping reverse sampling at test time is carried over: the lineage already classifies without it [[2]](#ref-2), [[4]](#ref-4), [[3]](#ref-3). Diff-E has about 300,000 plus 400,000 parameters [[2]](#ref-2); 14.11 M is about 20 times more<!--calc-->. Two of the three lineage studies ablated the diffusion model: Diff-E fell from 60.63% to 46.59% [[2]](#ref-2), the ensemble from 85.47% to 68.12% on spoken-speech EEG [[3]](#ref-3); the viseme decoder compares only with non-diffusion networks such as EEGNet [[4]](#ref-4). The target reports neither an ablation nor a baseline (Table I). Verdict: standard.
 
 ### M13 Operation: online closed-loop decoding
 
-**Usual approach:** 112 of 167 unique imagined-speech EEG studies have no online, real-time or closed-loop term (pattern match, Appendix); the paper decodes live (§II-D.3).
+**Usual approach:** 112 of 167 unique imagined-speech EEG studies have no online, real-time or closed-loop term (Appendix); the paper decodes live (§II-D.3).
 
 **State of the art:** Wu et al. (2024) ran online binary syllable imagery with 20 participants in two sessions at least 3 weeks apart: 55.7% control with an adaptive against 52.3% with a static classifier (share of 500-ms windows matching the cue) [[5]](#ref-5). Metric, class count and cohort differ; the gap is not measurable.
 
@@ -26,29 +26,29 @@ The online evidence is 20 trials, about 5 minutes (§III-B). The 2 ms figure is 
 
 ### M12 Evaluation: trial counts and chance reference
 
-**Usual approach:** 95 of 167 unique imagined-speech EEG studies have no "chance" term and 63 state one (pattern match, Appendix); the paper follows the majority.
+**Usual approach:** 95 of 167 unique imagined-speech EEG studies have no "chance" term and 63 state one (Appendix); the paper follows the majority.
 
 **State of the art:** Wu et al. (2024) score trials against a stated 50% chance level and report their effect in 15 of 20 participants [[5]](#ref-5).
 
-Per-class top-2 gains in Table I are 20, 60, 20 and 20 points, so any split of the 20 trials gives an overall gain of at least 20 points, yet the All row shows 5. Each class percentage needs a class size that is a multiple of 5, so the four classes hold five trials each and the class rows give 50% top-1 and 80% top-2 (inference). Class counts and the computed confusion matrices are not shown (§II-A.2, §II-D.2). Against 25% chance, 10 of 20 correct gives a one-sided binomial p of about 0.014 (inference), so above-chance decoding holds; the 65% does not. Verdict: not reported (class counts).
+Per-class top-2 gains in Table I are 20, 60, 20 and 20 points, so any split of the 20 trials gives an overall gain of at least 20 points, yet the All row shows 5. Each class percentage needs a class size that is a multiple of 5, so the four classes hold five trials each and the class rows give 50% top-1 and 80% top-2<!--calc-->. Class counts and the computed confusion matrices are not shown (§II-A.2, §II-D.2). Against 25% chance, 10 of 20 correct gives a one-sided binomial p of about 0.014<!--calc-->, so above-chance decoding holds; the 65% does not. Verdict: not reported (class counts).
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued imagined speech, 400 trials | Recorded training action (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Cue class labels | Mostly not recorded (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-subject fit, about 20 s | Per-subject calibration (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Imagined speech | Recorded use-time action (slot-filled 5,595) | – | standard |
-| M05 Sensors | 64-channel scalp EEG, 500 Hz | Recorded sensor (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | U-Net diffusion encoder, one pass | Diff-E lineage (pattern match 3) | 60.63%, 13 classes [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | No language model | Mostly not recorded (slot-filled 119) | – | standard |
-| M08 Output | Ranked four-class label | Recorded output (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Confidence-scaled feedback | Mostly not recorded (slot-filled 82) | – | standard |
-| M10 Correction | Not described | Mostly not recorded (slot-filled 82) | – | not reported |
-| M11 Reference construction | Cue-defined classes | Recorded reference (slot-filled 234) | – | standard |
-| M12 Evaluation | Top-1/top-2, 20 trials, no class counts | No chance term (pattern match 95) | 50% chance stated [[5]](#ref-5) | not reported |
-| M13 Operation | Online, clinic, Titan XP | Offline analysis (pattern match 112) | 55.7% vs 52.3%, 20 participants [[5]](#ref-5) | standard |
+| M01 Training-time action | Cued imagined speech, 400 trials | Recorded training action (3,882) | – | standard |
+| M02 Training-only supervision | Cue class labels | Mostly not recorded (31) | – | standard |
+| M03 Training and adaptation | Per-subject fit, about 20 s | Per-subject calibration (1,526) | – | standard |
+| M04 Use-time action | Imagined speech | Recorded use-time action (5,595) | – | standard |
+| M05 Sensors | 64-channel scalp EEG, 500 Hz | Recorded sensor (7,329) | – | standard |
+| M06 Processing and decoding | U-Net diffusion encoder, one pass | Diff-E lineage (3) | 60.63%, 13 classes [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | No language model | Mostly not recorded (119) | – | standard |
+| M08 Output | Ranked four-class label | Recorded output (3,268) | – | standard |
+| M09 Confirmation | Confidence-scaled feedback | Mostly not recorded (82) | – | standard |
+| M10 Correction | Not described | Mostly not recorded (82) | – | not reported |
+| M11 Reference construction | Cue-defined classes | Recorded reference (234) | – | standard |
+| M12 Evaluation | Top-1/top-2, 20 trials, no class counts | No chance term (95) | 50% chance stated [[5]](#ref-5) | not reported |
+| M13 Operation | Online, clinic, Titan XP | Offline analysis (112) | 55.7% vs 52.3%, 20 participants [[5]](#ref-5) | standard |
 
 ## Where the claims outrun the evidence
 

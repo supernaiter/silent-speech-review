@@ -4,7 +4,7 @@ Wand, M., Schultz, T. · Proceedings of the International Conference on Bio-insp
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes session handling (M03), cross-modal use (M04) and vocabulary size (M07); all three are standard for its time. M03 carries the held-out-session test, pooling and supervised adaptation the same group showed on ten digits [[2]](#ref-2) over to sentences, yet cites that paper as speaker adaptation (Sec. 2), though [[3]](#ref-3) credits it with the first across-session results. The headline 21.93% WER rests on two speakers, one supplying 24 of 32 sessions (Table 1), without spread; the group's later 7-session systems on an enlarged set give 34.9% [[4]](#ref-4) and 41.4% [[5]](#ref-5) (inference). The silent-speech claim (M04) compares 280 out-of-session sentences with a 40-sentence baseline, with size and session count rising together (Sec. 5.1, Fig. 5). The 2102-word list exceeds every earlier sEMG vocabulary (Appendix) but contains every test word (Sec. 4).
+The paper [[1]](#ref-1) changes session handling (M03), cross-modal use (M04) and vocabulary size (M07); all three are standard for its time. M03 carries the held-out-session test, pooling and supervised adaptation the same group showed on ten digits [[2]](#ref-2) over to sentences, yet cites that paper as speaker adaptation (Sec. 2), though [[3]](#ref-3) credits it with the first across-session results. The headline 21.93% WER rests on two speakers, one supplying 24 of 32 sessions (Table 1), without spread; the group's later 7-session systems on an enlarged set give 34.9% [[4]](#ref-4) and 41.4% [[5]](#ref-5)<!--calc-->. The silent-speech claim (M04) compares 280 out-of-session sentences with a 40-sentence baseline, with size and session count rising together (Sec. 5.1, Fig. 5). The 2102-word list exceeds every earlier sEMG vocabulary (Appendix) but contains every test word (Sec. 4).
 
 ## Against the field, component by component
 
@@ -22,7 +22,7 @@ Against 2005: five channels at the 2005 positions, no array, no placement aid st
 
 **State of the art:** Vocalized-only training gives 88.8% WER on silent EMG against 3.6% when audio targets are transferred (one speaker, closed set) [[11]](#ref-11) [later] (2020).
 
-Against a 40-sentence baseline at 36.21%, SI-280 gives 28.45% and MS-280 19.04% (Sec. 5.3); MS training includes the test session's audible data, SI-40 sits near 78%, and SI sessions rise with size (Sec. 5.1), so session diversity is not isolated; the line drawn near 31% (Fig. 5) would cut SI-280's margin from 7.8 to about 2.6 points (inference). Silent/audible WER is 1.81 (SD-40), 1.82 (MS-280) and 1.30 (SI-280) (inference; 13 silent against 32 audible sessions, Table 1). Verdict: standard: 3 of 18 priors ran this test (Appendix).
+Against a 40-sentence baseline at 36.21%, SI-280 gives 28.45% and MS-280 19.04% (Sec. 5.3); MS training includes the test session's audible data, SI-40 sits near 78%, and SI sessions rise with size (Sec. 5.1), so session diversity is not isolated; the line drawn near 31% (Fig. 5) would cut SI-280's margin from 7.8 to about 2.6 points<!--calc-->. Silent/audible WER is 1.81 (SD-40), 1.82 (MS-280) and 1.30 (SI-280) (<!--calc-->13 silent against 32 audible sessions, Table 1). Verdict: standard: 3 of 18 priors ran this test (Appendix).
 
 ### M07 Lexicon: decoding vocabulary size
 

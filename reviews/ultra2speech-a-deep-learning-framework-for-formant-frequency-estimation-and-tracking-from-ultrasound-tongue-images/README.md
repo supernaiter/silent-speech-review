@@ -35,52 +35,52 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-Ultra2Speech [[1]](#ref-1) changes the processing stage (M06) twice: a factorized spatial, temporal and joint 3D-convolution front end with channel shuffling, and the first two formants as the acoustic target where 35 of 50 ultrasound-to-speech studies name spectral vocoder parameters (pattern match, Appendix). The front end is standard: spatiotemporal convolution is the most frequent ultrasound front end. The formant target departs from the usual target, as no ledger ultrasound-to-speech study first public before it predicts formants (Appendix); it is rated standard because no spectral-target system is trained on its data (Table 1) and the data are vowel sequences only (Sec. 4.1). Evaluation (M12) is behind the best comparable work on protocol: earlier single-speaker ultrasound-to-acoustic studies held out whole utterances [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), while this paper shuffles one-second clips at random and scores only formant regression.
+Ultra2Speech [[1]](#ref-1) changes the processing stage (M06) twice: a factorized spatial, temporal and joint 3D-convolution front end with channel shuffling, and the first two formants as the acoustic target where 35 of 50 ultrasound-to-speech studies name spectral vocoder parameters (Appendix). The front end is standard: spatiotemporal convolution is the most frequent ultrasound front end. The formant target departs from the usual target, as no ultrasound-to-speech study first public before it predicts formants (Appendix); it is rated standard because no spectral-target system is trained on its data (Table 1) and the data are vowel sequences only (Sec. 4.1). Evaluation (M12) is behind the best comparable work on protocol: earlier single-speaker ultrasound-to-acoustic studies held out whole utterances [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), while this paper shuffles one-second clips at random and scores only formant regression.
 
 ## Against the field, component by component
 
 ### M06 Processing: spatiotemporal front end
 
-**Usual approach:** among 148 ultrasound studies, 3D convolution (27) and a CNN followed by a recurrent layer (24) are the common designs (pattern match, Appendix); earlier ultrasound-to-speech work fed 5 or 17 stacked frames to a feed-forward network [[5]](#ref-5). The target only splits each hybrid layer into 1×3×3 spatial, 3×1×1 temporal and 3×3×3 joint branches and shuffles their channels (Sec. 3.2–3.3).
+**Usual approach:** among 148 ultrasound studies, 3D convolution (27) and a CNN followed by a recurrent layer (24) are the common designs (Appendix); earlier ultrasound-to-speech work fed 5 or 17 stacked frames to a feed-forward network [[5]](#ref-5). The target only splits each hybrid layer into 1×3×3 spatial, 3×1×1 temporal and 3×3×3 joint branches and shuffles their channels (Sec. 3.2–3.3).
 **State of the art:** Tongue2Speech (2026) [later] puts a spatiotemporal CNN before a 6-layer Transformer and reaches 15.93% WER of ASR on synthesized speech, single speaker, TaL1 [[6]](#ref-6); the target has no speech-output measure to set against it.
 
-Factorized kernels appeared [concurrent] in ultrasound-to-speech as a (2+1)D CNN [[7]](#ref-7). The reported decreases of 1.88%, 1.44% and 0.84% without spatial kernels, temporal kernels and shuffling (Sec. 4.2) equal absolute drops in joint Mean R2 from 99.96 to 98.08, 98.52 and 99.12 (Table 2); relative to joint MAE .0052, the ablated MAE (.0113, .0161, .0087) rises by 117%, 210% and 67% (inference), with no run count or seed stated. R2 ranks the spatial branch first, MAE the temporal one, so the ranking is unstable (Table 2). Verdict: standard.
+Factorized kernels appeared [concurrent] in ultrasound-to-speech as a (2+1)D CNN [[7]](#ref-7). The reported decreases of 1.88%, 1.44% and 0.84% without spatial kernels, temporal kernels and shuffling (Sec. 4.2) equal absolute drops in joint Mean R2 from 99.96 to 98.08, 98.52 and 99.12 (Table 2); relative to joint MAE .0052, the ablated MAE (.0113, .0161, .0087) rises by 117%, 210% and 67%<!--calc-->, with no run count or seed stated. R2 ranks the spatial branch first, MAE the temporal one, so the ranking is unstable (Table 2). Verdict: standard.
 
 ### M06 Processing: acoustic target (formants)
 
-**Usual approach:** of 50 ultrasound-to-speech studies, 35 name vocoder spectral parameters, 17 a mel-spectrogram and 6 formants (pattern match, Appendix); the read priors predict a 13-dimensional MGC-LSP vector with gain [[3]](#ref-3) or 24-order MGC-LSP with F0 and energy [[8]](#ref-8).
+**Usual approach:** of 50 ultrasound-to-speech studies, 35 name vocoder spectral parameters, 17 a mel-spectrogram and 6 formants (Appendix); the read priors predict a 13-dimensional MGC-LSP vector with gain [[3]](#ref-3) or 24-order MGC-LSP with F0 and energy [[8]](#ref-8).
 **State of the art:** mel-spectrogram targets with a HiFi-GAN vocoder, 15.93% WER on TaL1, single speaker (2026) [[6]](#ref-6) [later].
 
-Of the 6 formant hits, one is the target, two mention formants without predicting them from ultrasound (a 2020 review, a 2018 cortical encoding study), and three are later (Appendix); the five priors read predict spectral parameters [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), [[8]](#ref-8), [[9]](#ref-9). The authors cite poor vowel transitions in 24-order MGC-LSP synthesis (Sec. 2), yet Table 1 scores every method on formants only, so that comparison is never run. F1 and F2 carry vowel quality but no F0 or voicing (inference), and the corpus holds vowel sequences only (Sec. 4.1). Verdict: standard, for lack of repetition and a same-data comparison.
+Of the 6 formant hits, one is the target, two mention formants without predicting them from ultrasound (a 2020 review, a 2018 cortical encoding study), and three are later (Appendix); the five priors read predict spectral parameters [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), [[8]](#ref-8), [[9]](#ref-9). The authors cite poor vowel transitions in 24-order MGC-LSP synthesis (Sec. 2), yet Table 1 scores every method on formants only, so that comparison is never run. F1 and F2 carry vowel quality but no F0 or voicing<!--calc-->, and the corpus holds vowel sequences only (Sec. 4.1). Verdict: standard, for lack of repetition and a same-data comparison.
 
 ### M12 Evaluation: split and speech output
 
-**Usual approach:** of the same 50 studies, 22 name a listening test and 20 mel-cepstral distortion (pattern match, Appendix). Hueber et al. tested on 150 held-out sentences with MCD and listener transcription [[2]](#ref-2); Csapó et al. ran MUSHRA on sentences not used in training [[3]](#ref-3); Gosztolya et al. split 310/41/87 utterances and ran MUSHRA with 14 listeners on test sentences [[4]](#ref-4).
+**Usual approach:** of the same 50 studies, 22 name a listening test and 20 mel-cepstral distortion (Appendix). Hueber et al. tested on 150 held-out sentences with MCD and listener transcription [[2]](#ref-2); Csapó et al. ran MUSHRA on sentences not used in training [[3]](#ref-3); Gosztolya et al. split 310/41/87 utterances and ran MUSHRA with 14 listeners on test sentences [[4]](#ref-4).
 **State of the art:** ASR WER on synthesized speech, 15.93% on TaL1, single speaker (2026) [[6]](#ref-6) [later].
 
-The target reports formant MAE and Mean R2 and one synthesized waveform (Fig. 3). Its 13,082 one-second clips were shuffled into 80/10/10 (Sec. 4.2); window overlap, session membership and the scored partition are not stated. Adjacent clips of one vowel sequence are near-duplicates, so this split favours memorization (inference). The vowel task differs from sentence synthesis, so the verdict rests on the task-independent split: behind the best comparable work, as the three studies above held out whole utterances, most completely Gosztolya et al. [[4]](#ref-4).
+The target reports formant MAE and Mean R2 and one synthesized waveform (Fig. 3). Its 13,082 one-second clips were shuffled into 80/10/10 (Sec. 4.2); window overlap, session membership and the scored partition are not stated. Adjacent clips of one vowel sequence are near-duplicates, so this split favours memorization<!--calc-->. The vowel task differs from sentence synthesis, so the verdict rests on the task-independent split: behind the best comparable work, as the three studies above held out whole utterances, most completely Gosztolya et al. [[4]](#ref-4).
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Vowel sounds produced aloud | Recorded overt speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | LPC f1/f2 from paired audio | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Grid search; one participant | Per-speaker training (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Open-vocal-tract vowels | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Mid-sagittal ultrasound, 30 fps | Ultrasound probe (pattern match 148) | – | standard |
-| M06 Processing and decoding | Hybrid conv + shuffle; f1/f2 target | 3D conv (27); spectral params (35 of 50) (pattern match 27) | [[6]](#ref-6) (2026): WER 15.93% | standard |
-| M07 Lexicon and LM | None | None in direct synthesis (slot-filled 120) | – | not applicable |
-| M08 Output | Klatt vowel synthesis | Vocoder waveform (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LPC formants from audio | Recorded-audio references (slot-filled 234) | – | standard |
-| M12 Evaluation | Random one-second clip split; formant MAE/R2 | Listening test (22 of 50) (pattern match 22) | [[6]](#ref-6) (2026): WER 15.93% | behind |
-| M13 Device and cost | Lab ultrasound, head stabilized | Not evaluated (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Vowel sounds produced aloud | Recorded overt speech (3,882) | – | standard |
+| M02 Training-only supervision | LPC f1/f2 from paired audio | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Grid search; one participant | Per-speaker training (1,526) | – | standard |
+| M04 Use-time action | Open-vocal-tract vowels | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Mid-sagittal ultrasound, 30 fps | Ultrasound probe (148) | – | standard |
+| M06 Processing and decoding | Hybrid conv + shuffle; f1/f2 target | 3D conv (27); spectral params (35 of 50) (27) | [[6]](#ref-6) (2026): WER 15.93% | standard |
+| M07 Lexicon and LM | None | None in direct synthesis (120) | – | not applicable |
+| M08 Output | Klatt vowel synthesis | Vocoder waveform (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | LPC formants from audio | Recorded-audio references (234) | – | standard |
+| M12 Evaluation | Random one-second clip split; formant MAE/R2 | Listening test (22 of 50) (22) | [[6]](#ref-6) (2026): WER 15.93% | behind |
+| M13 Device and cost | Lab ultrasound, head stabilized | Not evaluated (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- "For the first time, we established a successful end-to-end mapping" (Sec. 5) holds in the ledger (Appendix), but "successful" rests on clip-level R2, not on speech.
+- "For the first time, we established a successful end-to-end mapping" (Sec. 5) holds in the surveyed literature (Appendix), but "successful" rests on clip-level R2, not on speech.
 - The Conv-BiLSTM is called the state of the art of its reference 11 (Sec. 4.2), which predicted 24-order MGC-LSP (Sec. 2); retrained on formants it reaches 90.01 joint Mean R2 (Table 1), which does not test the original system.
 - "Despite having fewer parameters" (Sec. 4.2) comes without parameter counts; Table 1 MAE values carry no unit.
 
@@ -138,12 +138,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
-- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end (M06) is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (M12 behind).
-- [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound (M08) is new but unproven: the random frame split shares children between training and validation (M12), so speaker identity can explain the gain.
-- [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss (M02): it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation (M12): no listening test.
+- [3D Convolutional Neural Networks for Ultrasound-Based Silent Speech Interfaces](../3d-convolutional-neural-networks-for-ultrasound-based-silent-speech-interfaces/) (2020). (2+1)D front end is standard: established in lip reading, ported to ultrasound; a 6.3% MSE edge over CNN+LSTM, one speaker, no spread; MSE-only evaluation (evaluation behind).
+- [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound is new but unproven: the random frame split shares children between training and validation, so speaker identity can explain the gain.
+- [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss: it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation: no listening test.
 - [Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces](../neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces/) (2021). Standard on embedding conditioning (2.4% relative MSE gain on seen speakers); behind on speaker recognition, which never separates speaker from recording session.
 - [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on lone runs.
-- [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS (M06) is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
+- [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
 
 ---
 

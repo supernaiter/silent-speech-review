@@ -41,21 +41,21 @@ The paper [[1]](#ref-1) changes the decoder (M06): a temporal CNN feeds two leak
 
 ### M06 Decoder: spiking classifier after a CNN
 
-**Usual approach:** Among 167 imagined-speech EEG studies (pattern match, unique), the commonest ledger decoder families are "other" (48) and CNNs (37, slot-filled); among 29 spiking-network pattern matches, 4 prior studies decode speech: 3 lip reading or audio-visual, 1 inner-speech EEG [[2]](#ref-2) (Appendix). The paper swaps the CNN's dense head for LIF layers with rate decoding.
+**Usual approach:** Among 167 imagined-speech EEG studies (unique), the commonest decoder families are "other" (48) and CNNs (37); among 29 spiking-network matching studies, 4 prior studies decode speech: 3 lip reading or audio-visual, 1 inner-speech EEG [[2]](#ref-2) (Appendix). The paper swaps the CNN's dense head for LIF layers with rate decoding.
 
-**State of the art:** The best imagined-speech EEG classification in the Appendix table is 96.4% on four classes (2018) [[4]](#ref-4), with each recording run holding one class, so class and run coincide. The nearest spiking prior reached 27.66% on four words (2024; 10 participants, 128 channels, chance 25%, inference) [[2]](#ref-2); spiking networks have also decoded non-speech scalp EEG, e.g. limb kinematics (2021) [[5]](#ref-5). The paper's 80.13% on five classes comes from another dataset and split, so neither gap isolates the design.
+**State of the art:** The best imagined-speech EEG classification in the Appendix table is 96.4% on four classes (2018) [[4]](#ref-4), with each recording run holding one class, so class and run coincide. The nearest spiking prior reached 27.66% on four words (2024; 10 participants, 128 channels, chance 25%)<!--calc--> [[2]](#ref-2); spiking networks have also decoded non-speech scalp EEG, e.g. limb kinematics (2021) [[5]](#ref-5). The paper's 80.13% on five classes comes from another dataset and split, so neither gap isolates the design.
 
 The real difference from the 2024 prior is order and training: there a spiking layer encodes and a CNN classifies; here a CNN encodes and a surrogate-gradient LIF network classifies (Sec. III-C). The prior is uncited. A lone run without seeds (Sec. IV), no dense-head control and an unstated spike-encoding rule (Sec. III-C.2) leave the difference untested. Verdict: standard.
 
 ### M12 Evaluation: the 2020 BCI Competition Track 3 data
 
-**Usual approach:** 16 unique studies (pattern match) report on these data; 10 use a subject-independent term and 4 k-fold cross-validation (upper bounds, Appendix). Validation-as-test has precedent: a 2020 study did it with 5-fold cross-validation inside the training subset and per-subject spread, 59.47 ± 6.86% against 58.27 ± 9.62% for EEGNet [[6]](#ref-6). The paper scores the 750 validation trials with neither (Sec. III-A; Sec. IV).
+**Usual approach:** 16 unique studies report on these data; 10 use a subject-independent term and 4 k-fold cross-validation (upper bounds, Appendix). Validation-as-test has precedent: a 2020 study did it with 5-fold cross-validation inside the training subset and per-subject spread, 59.47 ± 6.86% against 58.27 ± 9.62% for EEGNet [[6]](#ref-6). The paper scores the 750 validation trials with neither (Sec. III-A; Sec. IV).
 
-**State of the art:** The competition winner reached 82.6% on the released test trials, second place 75.5% (2022 review) [[3]](#ref-3). The paper is 2.47 points, 3.0% relative, below the winner (inference), but on validation rather than test trials, so the ranking is unknown. Over its best listed comparator, 70.19%, it gains 9.94 points, 14.2% relative (inference), but Table II gives no comparator protocols. Verdict: standard; the protocol has precedent, and the claim of "surpassing existing methods" (Abstract) is not shown.
+**State of the art:** The competition winner reached 82.6% on the released test trials, second place 75.5% (2022 review) [[3]](#ref-3). The paper is 2.47 points, 3.0% relative, below the winner<!--calc-->, but on validation rather than test trials, so the ranking is unknown. Over its best listed comparator, 70.19%, it gains 9.94 points, 14.2% relative<!--calc-->, but Table II gives no comparator protocols. Verdict: standard; the protocol has precedent, and the claim of "surpassing existing methods" (Abstract) is not shown.
 
 ### M13 Device: offline timing and the low-power claim
 
-**Usual approach:** 112 of 167 imagined-speech EEG studies (pattern match) are offline (Appendix); so is this one, as the authors state (Sec. IV).
+**Usual approach:** 112 of 167 imagined-speech EEG studies are offline (Appendix); so is this one, as the authors state (Sec. IV).
 
 **State of the art:** For online operation, syllable-imagery control over 20 participants reached 55.7% with an adaptive classifier against 52.3% static, chance 50% (2024) [[7]](#ref-7). The paper has no online run. For energy, no measured comparator exists in the paper: low power is a property Table I lists for neuromorphic methods, not a measurement. Verdict: standard.
 
@@ -63,26 +63,26 @@ The real difference from the 2024 prior is order and training: there a spiking l
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued imagined words (5) | Instructed content (slot-filled 22) | – | standard |
-| M02 Training-only supervision | Class labels | Class labels (slot-filled 3) | – | standard |
-| M03 Training and adaptation | Subject-dependent (term only) | Subject-dependent (pattern match 30) | – | not reported |
-| M04 Use-time action | Imagined speech | Imagined speech (slot-filled 89) | – | standard |
-| M05 Sensors | 64-channel EEG, 256 Hz | Scalp EEG (slot-filled 146) | – | standard |
-| M06 Processing and decoding | CNN, then 2 LIF layers | CNN (slot-filled 37) | 96.4%, 4 classes, one class per run (2018) [[4]](#ref-4); nearest spiking prior 27.66% (2024) [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | None | None (pattern match 167) | – | not applicable |
-| M08 Output | 5 class labels | Class labels (slot-filled 49) | – | standard |
-| M09 Confirmation | Offline | None (slot-filled 5) | – | not applicable |
-| M10 Correction | Offline | None (slot-filled 5) | – | not applicable |
-| M11 Reference construction | Track 3; validation as test | Track 3 data (pattern match 16) | – | standard |
-| M12 Evaluation | Accuracy, F1; no spread | Subject-independent term (pattern match 10) | 82.6%, test trials (2022) [[3]](#ref-3) | standard |
-| M13 Device and cost | Offline; GPU timing | Offline (pattern match 112) | 55.7% online (2024) [[7]](#ref-7) | standard |
+| M01 Training-time action | Cued imagined words (5) | Instructed content (22) | – | standard |
+| M02 Training-only supervision | Class labels | Class labels (3) | – | standard |
+| M03 Training and adaptation | Subject-dependent (term only) | Subject-dependent (30) | – | not reported |
+| M04 Use-time action | Imagined speech | Imagined speech (89) | – | standard |
+| M05 Sensors | 64-channel EEG, 256 Hz | Scalp EEG (146) | – | standard |
+| M06 Processing and decoding | CNN, then 2 LIF layers | CNN (37) | 96.4%, 4 classes, one class per run (2018) [[4]](#ref-4); nearest spiking prior 27.66% (2024) [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | None | None (167) | – | not applicable |
+| M08 Output | 5 class labels | Class labels (49) | – | standard |
+| M09 Confirmation | Offline | None (5) | – | not applicable |
+| M10 Correction | Offline | None (5) | – | not applicable |
+| M11 Reference construction | Track 3; validation as test | Track 3 data (16) | – | standard |
+| M12 Evaluation | Accuracy, F1; no spread | Subject-independent term (10) | 82.6%, test trials (2022) [[3]](#ref-3) | standard |
+| M13 Device and cost | Offline; GPU timing | Offline (112) | 55.7% online (2024) [[7]](#ref-7) | standard |
 
 ## Where the claims outrun the evidence
 
-- Novelty: the first-use claim (Abstract; Sec. V) is contradicted by [[2]](#ref-2); 1 prior spiking EEG speech study among 29 pattern matches (Appendix).
+- Novelty: the first-use claim (Abstract; Sec. V) is contradicted by [[2]](#ref-2); 1 prior spiking EEG speech study among 29 matching studies (Appendix).
 - Attribution: Sec. IV credits spike-based temporal dynamics for the gain over Table II, with no matched dense-head model [[1]](#ref-1).
-- Selection: the 750 validation trials are the only held-out data (Sec. III-A) and Sec. IV gives no checkpoint or hyperparameter rule for 350 epochs, so the test data may have steered choices [[1]](#ref-1) (inference).
-- Reporting: Sec. IV gives no chance level (20%, inference), per-subject scores, run variance or F1 averaging rule [[1]](#ref-1).
+- Selection: the 750 validation trials are the only held-out data (Sec. III-A) and Sec. IV gives no checkpoint or hyperparameter rule for 350 epochs, so the test data may have steered choices [[1]](#ref-1)<!--calc-->.
+- Reporting: Sec. IV gives no chance level (20%)<!--calc-->, per-subject scores, run variance or F1 averaging rule [[1]](#ref-1).
 - Benchmark: Table II omits the competition test ranking [[3]](#ref-3).
 - Naming: the paper calls the 2020 Track 3 data the "2020 BCI Competition III dataset" (Sec. III-A; Sec. IV), a different, earlier competition [[1]](#ref-1).
 - Efficiency: 98 ± 3 ms per trial is GPU inference (Sec. IV); no energy or operation count supports power-constrained use (Sec. V) [[1]](#ref-1).
@@ -139,11 +139,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A cross-species neural foundation model for end-to-end speech decoding](../a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
-- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features (M06) and phase vocoder (M08) standard, unablated; no listener test (M12, behind).
+- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features and phase vocoder standard, unablated; no listener test (evaluation, behind).
 - [Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding](../brain2speech-net-intelligible-real-time-brain-to-speech-synthesis-without-text-decoding/) (2026). Text-free synthesis is shown, but its real time is throughput, not causal synthesis, unseen-sentence WER is 2.3 times the cascade, and intelligibility rests on ratings and ASR.
-- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark (M03) confirms earlier reports that LaBraM gains nothing on speech EEG; decoders (M06) sit far below same-corpus results; test-subject early stopping (M12).
+- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark confirms earlier reports that LaBraM gains nothing on speech EEG; decoders sit far below same-corpus results; test-subject early stopping.
 - [iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding](../iphoneme-brain-to-text-communication-for-als-using-conformerxl-decoding/) (2026). Behind: 26.61% WER is four times the 6.67% holdout baseline on the same recordings; the T15 best-result claim fails, the scoring split is unnamed and the gaze interface is untested.
-- [Long-term independent use of an intracortical brain–computer interface for speech and cursor control](../long-term-independent-use-of-an-intracortical-brain-computer-interface-for-speech-and-cursor-control/) (2026). Independent home speech use (M13) is a real step but standard (one participant); calibration (M03) and the Transformer decoder (M06) are standard; accuracy rests on unchecked self-ratings.
+- [Long-term independent use of an intracortical brain–computer interface for speech and cursor control](../long-term-independent-use-of-an-intracortical-brain-computer-interface-for-speech-and-cursor-control/) (2026). Independent home speech use is a real step but standard (one participant); calibration and the Transformer decoder are standard; accuracy rests on unchecked self-ratings.
 
 ---
 

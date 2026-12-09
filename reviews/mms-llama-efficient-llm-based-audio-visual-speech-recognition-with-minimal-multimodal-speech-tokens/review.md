@@ -4,27 +4,27 @@ Jeong Hun Yeo, Hyeongseop Rha, Se Jin Park, Yong Man Ro. Findings of ACL 2025. [
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, M06: it shortens the audio-visual token stream an LLM decodes, by frame-wise fusion and a Q-Former whose query count follows duration and predicted speaking rate. Against a same-LLM baseline the compression is real (Table 2). Two parts have precedents: SALMONN's window-level Q-Former [[2]](#ref-2) already yields a token count proportional to duration (Sec. 3–4), although the authors cite it only for fixed-window compression and call their duration allocation novel (Sec. 3.2), and the same group's VSP-LLM [[3]](#ref-3) already shortened LLM lip-reading tokens. The rate-conditioned count is new among 427 prior VSR/AVSR studies (pattern match, Appendix), but it is shown on one benchmark, with no spread and no token-matched control, so M06 is standard, not ahead. The "state of the art" claim rests on 0.72% against 0.76% and 0.77% from systems with different decoders and beams (Table 1), and the noisy comparison pairs Whisper-Flamingo cells from two models and another babble file.
+The paper [[1]](#ref-1) changes one component, M06: it shortens the audio-visual token stream an LLM decodes, by frame-wise fusion and a Q-Former whose query count follows duration and predicted speaking rate. Against a same-LLM baseline the compression is real (Table 2). Two parts have precedents: SALMONN's window-level Q-Former [[2]](#ref-2) already yields a token count proportional to duration (Sec. 3–4), although the authors cite it only for fixed-window compression and call their duration allocation novel (Sec. 3.2), and the same group's VSP-LLM [[3]](#ref-3) already shortened LLM lip-reading tokens. The rate-conditioned count is new among 427 prior VSR/AVSR studies (Appendix), but it is shown on one benchmark, with no spread and no token-matched control, so M06 is standard, not ahead. The "state of the art" claim rests on 0.72% against 0.76% and 0.77% from systems with different decoders and beams (Table 1), and the noisy comparison pairs Whisper-Flamingo cells from two models and another babble file.
 
 ## Against the field, component by component
 
 ### M06 Processing: speech-token compression before an LLM decoder
 
-**Usual approach:** In the VSR/AVSR population, a decoder trained on full-rate features; before 2024-09 only 2 of 427 studies decode with an LLM after reading (pattern match, Appendix): VSP-LLM [[3]](#ref-3), which deduplicates visual speech units (about 50%, Sec. 1), and SynesLM [[4]](#ref-4). No prior study in the population uses a Q-Former (Appendix).
+**Usual approach:** In the VSR/AVSR population, a decoder trained on full-rate features; before 2024-09 only 2 of 427 studies decode with an LLM after reading (Appendix): VSP-LLM [[3]](#ref-3), which deduplicates visual speech units (about 50%, Sec. 1), and SynesLM [[4]](#ref-4). No prior study in the population uses a Q-Former (Appendix).
 
 **State of the art:** DoubleHelix [[5]](#ref-5) [later] (2026), same encoders and LLaMA-3.2-3B, reports 0.68% LRS3 clean WER at 1,759 hours against 0.72% (Sec. 4.2); it changes fusion, gives no token rate and no spread. For token rate, MoME [[6]](#ref-6) [later] serves several rates from one set of weights, cutting TFLOPs "by up to 8x" at 184 tokens (Sec. 4.5).
 
-Of the 0.80T FLOPs saved on the 433-hour ablation (2.24T to 1.44T, Table 2), fusion, which the authors adapt from LLaVA-Mini pre-fusion (Sec. 1), gives 0.43T; the Q-Former and predictor cut tokens a further 72% (12.5 to 3.538 per second) but give 0.37T (inference). Even 0.826 tokens per second costs 1.35T; audio is padded to 30 seconds before Whisper (Sec. 4.2.1). The 35.7% is against the authors' 3B re-implementation of Llama-AVSR [[7]](#ref-7) [concurrent] (Sec. 5.2.1). FLOPs, named in 14 of 427 prior studies (pattern match, Appendix), are given without their scope, and no latency is reported.
+Of the 0.80T FLOPs saved on the 433-hour ablation (2.24T to 1.44T, Table 2), fusion, which the authors adapt from LLaVA-Mini pre-fusion (Sec. 1), gives 0.43T; the Q-Former and predictor cut tokens a further 72% (12.5 to 3.538 per second) but give 0.37T<!--calc-->. Even 0.826 tokens per second costs 1.35T; audio is padded to 30 seconds before Whisper (Sec. 4.2.1). The 35.7% is against the authors' 3B re-implementation of Llama-AVSR [[7]](#ref-7) [concurrent] (Sec. 5.2.1). FLOPs, named in 14 of 427 prior studies (Appendix), are given without their scope, and no latency is reported.
 
-Content-dependent token counts also exist outside the population: SALMONN names speech-recognition-based variable frame-rate reduction (Sec. 2), whose token count follows the recognised content and so speaking rate (inference), and the target cites a Q-Former connector study [[8]](#ref-8) (prior). The rate-conditioned allocation has no counterpart among 427 prior or 60 [concurrent] VSR/AVSR studies (pattern match, Appendix). At query frequency 3 it adds 0.7 tokens per second and moves WER from 0.95% to 0.90% (Table 2); Table 5 gives 0.91% at frequency 4 without it. MoME notes that retraining is needed for each token rate "to match the desired GPU memory usages" (Sec. 2). Verdict: standard.
+Content-dependent token counts also exist outside the population: SALMONN names speech-recognition-based variable frame-rate reduction (Sec. 2), whose token count follows the recognised content and so speaking rate<!--calc-->, and the target cites a Q-Former connector study [[8]](#ref-8) (prior). The rate-conditioned allocation has no counterpart among 427 prior or 60 [concurrent] VSR/AVSR studies (Appendix). At query frequency 3 it adds 0.7 tokens per second and moves WER from 0.95% to 0.90% (Table 2); Table 5 gives 0.91% at frequency 4 without it. MoME notes that retraining is needed for each token rate "to match the desired GPU memory usages" (Sec. 2). Verdict: standard.
 
 ### M12 Evaluation: no spread for SOTA claims; mismatched noisy rows
 
-**Usual approach:** Of 195 prior AVSR studies, at least 153 report no seeds, repeated runs or intervals, and on LRS3 at least 49 of 61 (pattern match, Appendix). MMS-LLaMA reports one WER per cell.
+**Usual approach:** Of 195 prior AVSR studies, at least 153 report no seeds, repeated runs or intervals, and on LRS3 at least 49 of 61 (Appendix). MMS-LLaMA reports one WER per cell.
 
 **State of the art:** USR 2.0 [[9]](#ref-9) [later] (2026) reports LRS3 low-resource AVSR WER as mean and standard deviation over three seeds (2.9 ± 0.1%, App. Table 13).
 
-At 1,759 hours (1,756 by Llama-AVSR's count, Sec. III-B), 0.72% (LLaMA 3.2-3B, beam 5) leads Whisper-Flamingo's 0.76% (Whisper-Large, beam 1) and Llama-AVSR's 0.77% (LLaMA 3.1-8B) by 5 to 7% relative (inference); only the hours match. Verdict: standard.
+At 1,759 hours (1,756 by Llama-AVSR's count, Sec. III-B), 0.72% (LLaMA 3.2-3B, beam 5) leads Whisper-Flamingo's 0.76% (Whisper-Large, beam 1) and Llama-AVSR's 0.77% (LLaMA 3.1-8B) by 5 to 7% relative<!--calc-->; only the hours match. Verdict: standard.
 
 ## The 13 components
 
@@ -35,13 +35,13 @@ At 1,759 hours (1,756 by Llama-AVSR's count, Sec. III-B), 0.72% (LLaMA 3.2-3B, b
 | M03 Training and adaptation | Frozen encoders; QLoRA on LLaMA 3.2 3B | Frozen encoder with LoRA LLM | – | standard |
 | M04 Use-time action | Voiced speech; babble at test | Voiced speech | – | standard |
 | M05 Sensors | Mouth video plus audio | Camera plus microphone | – | standard |
-| M06 Processing and decoding | Frame-wise AV fusion; rate-scaled Q-Former; 3.5 tokens/s | Decoder on full-rate features; LLM decoder in 2 of 427 prior (pattern match 2) | [[5]](#ref-5) 0.68%, same encoders and LLM, 1,759 h, no token rate [later]; [[6]](#ref-6) one model for several token rates [later] | standard |
+| M06 Processing and decoding | Frame-wise AV fusion; rate-scaled Q-Former; 3.5 tokens/s | Decoder on full-rate features; LLM decoder in 2 of 427 prior (2) | [[5]](#ref-5) 0.68%, same encoders and LLM, 1,759 h, no token rate [later]; [[6]](#ref-6) one model for several token rates [later] | standard |
 | M07 Lexicon and LM | No external LM | Neural LM or LLM rescoring | – | standard |
 | M08 Output | Text | Text | – | standard |
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3 test, 1 h; utterance count not stated | Public split | – | standard |
-| M12 Evaluation | No spread reported; comparator rows mixed across models | No spread reported; of 195 prior AVSR (pattern match 153) | [[9]](#ref-9) mean ± SD over three seeds [later] | standard |
+| M12 Evaluation | No spread reported; comparator rows mixed across models | No spread reported; of 195 prior AVSR (153) | [[9]](#ref-9) mean ± SD over three seeds [later] | standard |
 | M13 Device and cost | FLOPs and GPU memory; no latency | FLOPs rarely reported | [[6]](#ref-6) latency on an L40 GPU, 23-s input [later] | standard |
 
 ## Where the claims outrun the evidence

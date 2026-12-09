@@ -12,7 +12,7 @@ The paper [[1]](#ref-1) changes the task (M04), sensors (M05) and validation (M1
 
 **Usual approach:** of 4 prior neural decoders of articulator or orofacial movements, 2 decode orofacial movement sets, cued [[2]](#ref-2) or natural behaviours including speech [[3]](#ref-3), and 2 decode gestures or kinematics during speech (term search, Appendix). None of the 4 classifies discrete directions of one articulator (Appendix); Conant et al. regress tongue position and velocity during vowels [[4]](#ref-4).
 
-**State of the art:** Willett et al. (2023) [later] classify 33 attempted orofacial movements at 92% offline (chance about 3%, inference) from two area-6v arrays in one participant with ALS [[6]](#ref-6); the target reports 92.19% for four actual movements, chance 25% (Fig. 1).
+**State of the art:** Willett et al. (2023) [later] classify 33 attempted orofacial movements at 92% offline (chance about 3%)<!--calc--> from two area-6v arrays in one participant with ALS [[6]](#ref-6); the target reports 92.19% for four actual movements, chance 25% (Fig. 1).
 
 The task was built to "replicate earlier fMRI findings by Bleichner et al." (Methods), at ca. 90% by the target's account (Introduction). The tongue result repeats across three participants (84.58%, Fig. 1), an outside-mouth variant (80.00%, n = 2) and one second run (76.25%), but closed-mouth performance "could not be accurately assessed" (Results). Verdict: standard.
 
@@ -39,22 +39,22 @@ For area, the paper takes the "maximum accuracy score per grid size (best of all
 | M01 Training-time action | Same cued runs of actual movements give templates and test trials | No separate training-time action | – | standard |
 | M02 Training-only supervision | None; instructed cue labels | Class labels only | – | standard |
 | M03 Training and adaptation | Per-participant, per-run templates; electrode selection inside training folds | Per-subject training | – | standard |
-| M04 Use-time action | Four overt non-speech articulator movements; four tongue directions | Orofacial movement sets or speech kinematics, tie (pattern match 2) | [[6]](#ref-6) (2023): 33 attempted orofacial movements, 92%, offline, intracortical | standard |
-| M05 Sensors | HD-ECoG, 3-4 mm, 64 or 128 electrodes; significance filter; patch-size sweep | Data-driven filter before decoding (pattern match 4) | [[8]](#ref-8) (2026): 12 words, 32-electrode subgrid of 325 to 561 mm², 76% | standard |
+| M04 Use-time action | Four overt non-speech articulator movements; four tongue directions | Orofacial movement sets or speech kinematics, tie (2) | [[6]](#ref-6) (2023): 33 attempted orofacial movements, 92%, offline, intracortical | standard |
+| M05 Sensors | HD-ECoG, 3-4 mm, 64 or 128 electrodes; significance filter; patch-size sweep | Data-driven filter before decoding (4) | [[8]](#ref-8) (2026): 12 words, 32-electrode subgrid of 325 to 561 mm², 76% | standard |
 | M06 Processing and decoding | Class-mean HFB template correlation, spatial or spatio-temporal | Group's template classifier lineage | – | standard |
 | M07 Lexicon and LM | None; closed four-class sets | No lexicon | – | standard |
 | M08 Output | One movement class per trial, offline | Class label | – | standard |
 | M09 Confirmation | None (offline) | Offline study | – | not applicable |
 | M10 Correction | None (offline) | Offline study | – | not applicable |
 | M11 Reference construction | Instructed cues; closed-mouth performance unobserved | Cue labels | – | standard |
-| M12 Evaluation | 10-fold CV with fold-internal selection; area maxima over positions on scored trials | Selection kept off scored data or not stated, tie (pattern match 3) | [[9]](#ref-9) (2026): training-set-only MEG selection, 85.8% binary | behind |
+| M12 Evaluation | 10-fold CV with fold-internal selection; area maxima over positions on scored trials | Selection kept off scored data or not stated, tie (3) | [[9]](#ref-9) (2026): training-set-only MEG selection, 85.8% binary | behind |
 | M13 Device and cost | Epilepsy monitoring and one intraoperative session; actual movements | Offline clinical recording | – | standard |
 
 ## Where the claims outrun the evidence
 
 - Area (M05, M12). Methods state best-of-positions; the Abstract's "ca. 1 cm²" drops it (Fig. 3). The 80% tongue area (1.05 cm²) averages the two subjects who reached 80%.
 - BCI extension (M04, M13). The Discussion's extension of a home BCI with these classes rests on offline actual movements (Table 1); the authors call for attempted movements and real-time tests [[1]](#ref-1).
-- Larynx class (M04). "mmm" is the only voiced movement; its fundamental can fall in the 60–130 Hz band for low voices (inference), against the authors' aim to exclude own-speech audition, and no audio control is reported [[1]](#ref-1).
+- Larynx class (M04). "mmm" is the only voiced movement; its fundamental can fall in the 60–130 Hz band for low voices<!--calc-->, against the authors' aim to exclude own-speech audition, and no audio control is reported [[1]](#ref-1).
 
 ## What the field needs next
 

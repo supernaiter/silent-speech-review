@@ -45,17 +45,17 @@ The Discussion sets 20% top-1 among 50 words against 39.5% for an implanted deco
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Reading or listening | Same | – | standard |
-| M02 Training-only supervision | T5 word embeddings, D-SigLIP | Class labels (of 22) (pattern match 11) | 48.9% top-10, 2026 [[8]](#ref-8) | standard |
+| M02 Training-only supervision | T5 word embeddings, D-SigLIP | Class labels (of 22) (11) | 48.9% top-10, 2026 [[8]](#ref-8) | standard |
 | M03 Training and adaptation | Subject layers, per dataset | Same group 2023 | – | standard |
 | M04 Use-time action | Perception only | Perception | – | standard |
 | M05 Sensors | EEG and MEG | EEG or MEG | – | standard |
-| M06 Processing and decoding | CNN plus transformer | Classifier (of 22) (pattern match 11) | 47.19% top-10, 2026 [[5]](#ref-5) | standard |
+| M06 Processing and decoding | CNN plus transformer | Classifier (of 22) (11) | 47.19% top-10, 2026 [[5]](#ref-5) | standard |
 | M07 Lexicon and LM | 250 words, no LM | Closed sets | – | standard |
-| M08 Output | Ranked 250 words | Class labels (of 22) (pattern match 11) | 36.6% WER, 2026 [[2]](#ref-2) | standard |
+| M08 Output | Ranked 250 words | Class labels (of 22) (11) | 36.6% WER, 2026 [[2]](#ref-2) | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Transcripts, WhisperX | Transcripts | – | standard |
-| M12 Evaluation | Nine datasets, top-10 | Class accuracy (of 22) (pattern match 11) | No-brain control, 2026 [[2]](#ref-2) | standard |
+| M12 Evaluation | Nine datasets, top-10 | Class accuracy (of 22) (11) | No-brain control, 2026 [[2]](#ref-2) | standard |
 | M13 Device and cost | Laboratory | Laboratory | – | not applicable |
 
 ## Where the claims outrun the evidence

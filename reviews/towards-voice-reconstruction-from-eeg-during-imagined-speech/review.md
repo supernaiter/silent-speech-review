@@ -4,21 +4,21 @@ Lee, Y.-E., Lee, S.-H., Kim, S.-H., Lee, S.-W. · Proceedings of the AAAI Confer
 
 ## Verdict
 
-NeuroTalk [[1]](#ref-1) voices words from imagined-speech scalp EEG via spoken-EEG pretraining (M03), a CTC loss through a frozen recognizer (M02) and a class-wise CSP embedding feeding a class-supervised GAN (M06). All three are standard: overt data entered imagined decoders in 7 of 20 prior studies [[2]](#ref-2), auxiliary unit losses guided synthesis in 3 prior studies [[3]](#ref-3), and acoustic features were regressed from imagined trials before [[4]](#ref-4), [[5]](#ref-5) (Appendix). The evaluation (M12) is behind the best comparable work, imagined synthesis in one sEEG participant scored against a non-speech null [[6]](#ref-6). The main confound is the class structure: class-wise CSP, a class-supervised discriminator and the spoken recording of the same class as target are all met by a classifier that replays the class recording, as the authors concede. The unseen-word result is not shown: the released code fits CSP on "stop" trials too (vector_embedding.m), and its 83.06% CER lies between always emitting "TV" (60%) and a random trained word (100% on average) (inference).
+NeuroTalk [[1]](#ref-1) voices words from imagined-speech scalp EEG via spoken-EEG pretraining (M03), a CTC loss through a frozen recognizer (M02) and a class-wise CSP embedding feeding a class-supervised GAN (M06). All three are standard: overt data entered imagined decoders in 7 of 20 prior studies [[2]](#ref-2), auxiliary unit losses guided synthesis in 3 prior studies [[3]](#ref-3), and acoustic features were regressed from imagined trials before [[4]](#ref-4), [[5]](#ref-5) (Appendix). The evaluation (M12) is behind the best comparable work, imagined synthesis in one sEEG participant scored against a non-speech null [[6]](#ref-6). The main confound is the class structure: class-wise CSP, a class-supervised discriminator and the spoken recording of the same class as target are all met by a classifier that replays the class recording, as the authors concede. The unseen-word result is not shown: the released code fits CSP on "stop" trials too (vector_embedding.m), and its 83.06% CER lies between always emitting "TV" (60%) and a random trained word (100% on average)<!--calc-->.
 
 ## Against the field, component by component
 
 ### M03 Training and adaptation: spoken-EEG pretraining
 
-**Usual approach:** Of 20 prior imagined-speech decoders with an overt condition (pattern match, screened, Appendix), 13 use imagined trials only, 3 apply an overt-trained model to imagined trials [[4]](#ref-4), [[6]](#ref-6) and 4, like NeuroTalk, bring overt data into imagined training.
+**Usual approach:** Of 20 prior imagined-speech decoders with an overt condition (screened, Appendix), 13 use imagined trials only, 3 apply an overt-trained model to imagined trials [[4]](#ref-4), [[6]](#ref-6) and 4, like NeuroTalk, bring overt data into imagined training.
 
 **State of the art:** DAL (2021, same group) adds overt-speech EEG features to a four-word imagined classifier: 48.41% on 8 subjects, 7.42 points above imagined-only [[2]](#ref-2).
 
-Without adaptation, imagined CER rises from 68.26% to 72.30% (Table 2), 5.9% relative (inference), with RMSE unchanged (0.175), one split. The target cites neither DAL nor Martin et al. Verdict: standard.
+Without adaptation, imagined CER rises from 68.26% to 72.30% (Table 2), 5.9% relative<!--calc-->, with RMSE unchanged (0.175), one split. The target cites neither DAL nor Martin et al. Verdict: standard.
 
 ### M02 Training-only supervision: CTC through a frozen recognizer
 
-**Usual approach:** Of 14 prior studies matching the auxiliary-loss pattern, 3 synthesize speech with an auxiliary unit loss (pattern match, screened, Appendix): ultrasound [[7]](#ref-7), video [[8]](#ref-8) and silent EMG [[3]](#ref-3). NeuroTalk applies CTC through a frozen HuBERT recognizer on its vocoded output (train.py).
+**Usual approach:** Of 14 prior studies matching the auxiliary-loss pattern, 3 synthesize speech with an auxiliary unit loss (screened, Appendix): ultrasound [[7]](#ref-7), video [[8]](#ref-8) and silent EMG [[3]](#ref-3). NeuroTalk applies CTC through a frozen HuBERT recognizer on its vocoded output (train.py).
 
 **State of the art:** Gaddy and Klein (2021): removing the phoneme loss raises open-vocabulary silent-EMG WER from 42.2% to 51.7% for one speaker (Table 1) [[3]](#ref-3). NeuroTalk's removal raises closed-set CER from 68.26% to 76.90% (Table 2).
 
@@ -26,7 +26,7 @@ NeuroTalk trains against and scores with the same frozen HuBERT (train.py), so i
 
 ### M06 Processing and decoding: class-wise CSP and GAN
 
-**Usual approach:** Of 13 prior acoustic decoders from neural recordings (pattern match, screened, Appendix), 12 regress acoustic features, 5 use unit selection and 1 an adversarial generator [[9]](#ref-9); Clayton et al. regressed from imagined-speech EEG, with unintelligible audio (§5.3) [[5]](#ref-5). NeuroTalk's input is "13 classes× 8 CSP features" (§Architectures).
+**Usual approach:** Of 13 prior acoustic decoders from neural recordings (screened, Appendix), 12 regress acoustic features, 5 use unit selection and 1 an adversarial generator [[9]](#ref-9); Clayton et al. regressed from imagined-speech EEG, with unintelligible audio (§5.3) [[5]](#ref-5). NeuroTalk's input is "13 classes× 8 CSP features" (§Architectures).
 
 **State of the art:** Wairagkar et al. (2025) [later]: median listener WER 43.75% from 256 intracortical electrodes, one man with ALS, attempted speech [[10]](#ref-10). For imagined-speech scalp EEG, Xiong et al. (2025) [later] reach 91.23% listener accuracy on four Chinese words in 13 participants, a closed set [[11]](#ref-11).
 
@@ -34,7 +34,7 @@ Verdict: standard.
 
 ### M12 Evaluation: no null or classification baseline
 
-**Usual approach:** Of the same 13 prior decoders, 9 use a chance, randomized or non-speech null, all intracranial; the two scalp-EEG priors score reconstruction without one [[5]](#ref-5), [[9]](#ref-9) (pattern match, Appendix). Martin et al. passed resting data through the same DTW (Fig. 3) [[4]](#ref-4), Herff et al. a randomized baseline [[12]](#ref-12).
+**Usual approach:** Of the same 13 prior decoders, 9 use a chance, randomized or non-speech null, all intracranial; the two scalp-EEG priors score reconstruction without one [[5]](#ref-5), [[9]](#ref-9) (Appendix). Martin et al. passed resting data through the same DTW (Fig. 3) [[4]](#ref-4), Herff et al. a randomized baseline [[12]](#ref-12).
 
 **State of the art:** Kim et al. (2025) [later]: overt-speech phoneme accuracy 36.83% from EEG alone, 30 unseen sentences, 15 participants, chance 11%; no imagined figure [[13]](#ref-13).
 
@@ -45,23 +45,23 @@ Angrick et al., cited by the target, report imagined correlation 0.32 against 0.
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Spoken and imagined words | Production task | – | standard |
-| M02 Training-only supervision | CTC via frozen HuBERT | Aux. unit loss (14 prior) (pattern match 3) | [[3]](#ref-3) (2021): WER 42.2% | standard |
-| M03 Training and adaptation | Spoken pretraining, imagined fine-tuning | Imagined only (of 20 prior) (pattern match 13) | [[2]](#ref-2) (2021): 48.41%, 4 words | standard |
+| M02 Training-only supervision | CTC via frozen HuBERT | Aux. unit loss (14 prior) (3) | [[3]](#ref-3) (2021): WER 42.2% | standard |
+| M03 Training and adaptation | Spoken pretraining, imagined fine-tuning | Imagined only (of 20 prior) (13) | [[2]](#ref-2) (2021): 48.41%, 4 words | standard |
 | M04 Use-time action | Imagined words | Use-time action | – | standard |
 | M05 Sensors | 64-ch scalp EEG, 30-120 Hz | Scalp EEG | – | standard |
-| M06 Processing and decoding | Class-wise CSP, class-supervised GAN | Acoustic regression (of 13 prior) (pattern match 12) | [[10]](#ref-10) (2025): WER 43.75%; [[11]](#ref-11) (2025): 91.23% | standard |
+| M06 Processing and decoding | Class-wise CSP, class-supervised GAN | Acoustic regression (of 13 prior) (12) | [[10]](#ref-10) (2025): WER 43.75%; [[11]](#ref-11) (2025): 91.23% | standard |
 | M07 Lexicon and LM | None | Lexicon | – | not applicable |
 | M08 Output | Mel, HiFi-GAN | Waveform | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
-| M11 Reference construction | Spoken recording, DTW | Overt, time-warped (of 13 prior) (pattern match 3) | [[13]](#ref-13) (2025): overt reference, unseen sentences | standard |
-| M12 Evaluation | ASR CER, MOS; no null | Null reference (of 13 prior) (pattern match 9) | [[13]](#ref-13) (2025): overt phoneme accuracy 36.83% | behind |
+| M11 Reference construction | Spoken recording, DTW | Overt, time-warped (of 13 prior) (3) | [[13]](#ref-13) (2025): overt reference, unseen sentences | standard |
+| M12 Evaluation | ASR CER, MOS; no null | Null reference (of 13 prior) (9) | [[13]](#ref-13) (2025): overt phoneme accuracy 36.83% | behind |
 | M13 Device and cost | Latency not measured | Latency | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - The authors concede the model "may be simply classifying the EEG as one of the training classes" (§Voice Reconstruction of Unseen Words); the abstract claims reconstruction.
-- "much lower CER than chance level" for "stop" has no chance computation (§Voice Reconstruction of Unseen Words); against the label "STOP|", 83.06 ± 14.54% is above the 60% of always emitting "TV" (inference).
+- "much lower CER than chance level" for "stop" has no chance computation (§Voice Reconstruction of Unseen Words); against the label "STOP|", 83.06 ± 14.54% is above the 60% of always emitting "TV"<!--calc-->.
 - Spoken-EEG CER (40.21%) uses 30–120 Hz with EMG removal described for spoken trials only (§Pre-processing); the authors concede movement artifacts.
 - Table 1 and Table 2 come from one 60/20/20 split per class (§Dataset Composition), not cross-validation, so the ± values are not fold spreads.
 

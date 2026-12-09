@@ -35,37 +35,37 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-NeuroTTT [[1]](#ref-1) adds self-supervised losses to EEG foundation-model fine-tuning (M02) and unlabeled test-time updates (M03); both are standard. The M02 design is rare (Appendix), but its effect appears only in a CBraMod figure (Fig. 3). The proposed self-supervised test-time step never beats off-the-shelf Tent on balanced accuracy (Tables 1–3). The state-of-the-art claim rests on internal baselines: if its imagined-speech test trials are the competition's released test set, as Appendix B.1 implies, its best balanced accuracy, 0.5898, is 23.6 points below the 82.6% winner [[2]](#ref-2) (inference). Test-time cost is not reported (M13).
+NeuroTTT [[1]](#ref-1) adds self-supervised losses to EEG foundation-model fine-tuning (M02) and unlabeled test-time updates (M03); both are standard. The M02 design is rare (Appendix), but its effect appears only in a CBraMod figure (Fig. 3). The proposed self-supervised test-time step never beats off-the-shelf Tent on balanced accuracy (Tables 1–3). The state-of-the-art claim rests on internal baselines: if its imagined-speech test trials are the competition's released test set, as Appendix B.1 implies, its best balanced accuracy, 0.5898, is 23.6 points below the 82.6% winner [[2]](#ref-2)<!--calc-->. Test-time cost is not reported (M13).
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: self-supervised losses during fine-tuning
 
-**Usual approach:** Of 40 unique ledger studies that fine-tune a neural foundation model (pattern match, Appendix), 37 show no added self-supervised loss, and the band, jigsaw and flip pretext tasks match only the target. The paper trains stopped-band prediction plus one task transform jointly with the task loss (Sec. 3.1).
+**Usual approach:** Of 40 unique studies that fine-tune a neural foundation model (Appendix), 37 show no added self-supervised loss, and the band, jigsaw and flip pretext tasks match only the target. The paper trains stopped-band prediction plus one task transform jointly with the task loss (Sec. 3.1).
 
 **State of the art:** The two other studies with an added loss are [later] (2026; Appendix); the reference is the paper's MLP-head row, 0.4733 on BCIC2020-III (Table 1).
 
-Every "TTT" row is Stage I plus a test-time method (Sec. 4.1). Imagined-speech runs with the added losses train 150 epochs against 100 for supervised runs (Sec. 4.1), so length and objective are confounded. Verdict: standard, because the effect is not shown in numbers and the ledger holds no prior comparator (Appendix).
+Every "TTT" row is Stage I plus a test-time method (Sec. 4.1). Imagined-speech runs with the added losses train 150 epochs against 100 for supervised runs (Sec. 4.1), so length and objective are confounded. Verdict: standard, because the effect is not shown in numbers and the surveyed literature holds no prior comparator (Appendix).
 
 ### M03 Adaptation: self-supervised test-time training and Tent
 
-**Usual approach:** Among 26 unique ledger studies of unlabeled use-time adaptation (pattern match; 38 with full-text hits, upper bound; Appendix), pseudo-label self-training is named in 11, entropy minimization in 6 and self-supervised test-time training in 6; the last two full-text counts include the target and a [concurrent] sEEG decoder whose design is entropy minimization [[3]](#ref-3).
+**Usual approach:** Among 26 unique studies of unlabeled use-time adaptation (38 with full-text hits, upper bound; Appendix), pseudo-label self-training is named in 11, entropy minimization in 6 and self-supervised test-time training in 6; the last two full-text counts include the target and a [concurrent] sEEG decoder whose design is entropy minimization [[3]](#ref-3).
 
 **State of the art:** On this corpus the reference is fine-tuning without adaptation: a [later] benchmark (2026) reaches 27.7% balanced accuracy with LaBraM-Base and 30.2% with EEGConformer, on the official validation split [[4]](#ref-4); the paper's LaBraM rows are level (0.2720, 0.2742; Table 1).
 
-With the same Stage-I model, Tent exceeds the self-supervised step on CBraMod (0.5898 vs 0.5887 speech, 0.7280 vs 0.7196 stress, 0.5674 vs 0.5435 motor imagery) and on LaBraM (0.2742 vs 0.2720, 0.7269 vs 0.7161, 0.45110 vs 0.43835; Tables 1–3), as the authors note (Sec. 4.2); five of the six gaps are smaller than the reported ±, and none is tested (inference). On speech the authors call the TTT effect modest (Sec. 4.3), so most of the 11.7-point lead over the MLP row comes from the Stage-I objective plus 50 extra epochs (inference). SHOT starts from a classifier trained on a fixed backbone (Appendix B.4). Verdict: standard.
+With the same Stage-I model, Tent exceeds the self-supervised step on CBraMod (0.5898 vs 0.5887 speech, 0.7280 vs 0.7196 stress, 0.5674 vs 0.5435 motor imagery) and on LaBraM (0.2742 vs 0.2720, 0.7269 vs 0.7161, 0.45110 vs 0.43835; Tables 1–3), as the authors note (Sec. 4.2); five of the six gaps are smaller than the reported ±, and none is tested<!--calc-->. On speech the authors call the TTT effect modest (Sec. 4.3), so most of the 11.7-point lead over the MLP row comes from the Stage-I objective plus 50 extra epochs<!--calc-->. SHOT starts from a classifier trained on a fixed backbone (Appendix B.4). Verdict: standard.
 
 ### M12 Evaluation: BCIC2020-III and external comparison
 
-**Usual approach:** Of 16 unique ledger studies on this corpus (pattern match, Appendix), 10 mention a subject-independent or cross-subject term and 4 cross-validation (term counts, not designs). The paper tests within subject on the competition's per-subject split (Appendix B.1).
+**Usual approach:** Of 16 unique studies on this corpus (Appendix), 10 mention a subject-independent or cross-subject term and 4 cross-validation (term counts, not designs). The paper tests within subject on the competition's per-subject split (Appendix B.1).
 
-**State of the art:** The 2020 competition winner (2022) reached 82.6% on the released test data, 10 trials per class [[2]](#ref-2). A [later] study says the official test labels are not public [[4]](#ref-4), and the paper does not name its test trials; if they are the released set, accuracy equals balanced accuracy and the paper's best is 23.6 points (29% relative) lower (inference).
+**State of the art:** The 2020 competition winner (2022) reached 82.6% on the released test data, 10 trials per class [[2]](#ref-2). A [later] study says the official test labels are not public [[4]](#ref-4), and the paper does not name its test trials; if they are the released set, accuracy equals balanced accuracy and the paper's best is 23.6 points (29% relative) lower<!--calc-->.
 
 The paper tabulates no prior result (Tables 1–3). Cross-subject gains rest on test subjects 8–9 (motor imagery) and 33–36 (stress), with no seed count, no definition of ± and no significance test (Secs. 4.1–4.2). Verdict: standard.
 
 ### M13 Operating cost: per-sample updates of a full backbone
 
-**Usual approach:** Of 64 unique ledger studies tying use-time adaptation or inference to cost (pattern match, Appendix), 22 report memory or FLOPs and 19 a latency in ms. The paper calls Stage I free at deployment (Sec. 1) but gives no cost for one Adam step per test sample (Table 7).
+**Usual approach:** Of 64 unique studies tying use-time adaptation or inference to cost (Appendix), 22 report memory or FLOPs and 19 a latency in ms. The paper calls Stage I free at deployment (Sec. 1) but gives no cost for one Adam step per test sample (Table 7).
 
 **State of the art:** A [concurrent] intracortical decoder (2025) adapts to a new session by training under 1% of its parameters on that session's data and infers at about 2.44 ms per chunk on a CPU [[5]](#ref-5) Verdict: not reported.
 
@@ -73,19 +73,19 @@ The paper tabulates no prior result (Tables 1–3). Cross-subject gains rest on 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Benchmark task recordings | Recorded task protocol (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Band-stop and task SSL losses in fine-tuning | Task-label loss only (pattern match 37) | – | standard |
-| M03 Training and adaptation | SSL test-time step per sample, or Tent | Pseudo-label self-training (pattern match 11) | [[4]](#ref-4) (2026): 30.2% BAcc, fine-tuning, no adaptation | standard |
-| M04 Use-time action | Offline benchmark trials | Overt or silent production (slot-filled 5,595) | – | standard |
-| M05 Sensors | Existing scalp EEG | Scalp EEG (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | CBraMod, LaBraM-Base, linear/MLP head | Model per task (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | None | None (slot-filled 119) | – | not applicable |
-| M08 Output | Class labels | Class labels (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | None (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Corpus labels and splits | Corpus labels (slot-filled 234) | – | standard |
-| M12 Evaluation | Within-subject speech; 2-4 test subjects | Subject-independent terms (pattern match 10) | [[2]](#ref-2) (2022): 82.6% | standard |
-| M13 Device and cost | Not reported | Memory or FLOPs reported (pattern match 22) | [[5]](#ref-5) (2025): <1% parameters adapted | not reported |
+| M01 Training-time action | Benchmark task recordings | Recorded task protocol (3,882) | – | standard |
+| M02 Training-only supervision | Band-stop and task SSL losses in fine-tuning | Task-label loss only (37) | – | standard |
+| M03 Training and adaptation | SSL test-time step per sample, or Tent | Pseudo-label self-training (11) | [[4]](#ref-4) (2026): 30.2% BAcc, fine-tuning, no adaptation | standard |
+| M04 Use-time action | Offline benchmark trials | Overt or silent production (5,595) | – | standard |
+| M05 Sensors | Existing scalp EEG | Scalp EEG (7,329) | – | standard |
+| M06 Processing and decoding | CBraMod, LaBraM-Base, linear/MLP head | Model per task (7,345) | – | standard |
+| M07 Lexicon and LM | None | None (119) | – | not applicable |
+| M08 Output | Class labels | Class labels (3,268) | – | standard |
+| M09 Confirmation | Offline | None (82) | – | not applicable |
+| M10 Correction | Offline | None (82) | – | not applicable |
+| M11 Reference construction | Corpus labels and splits | Corpus labels (234) | – | standard |
+| M12 Evaluation | Within-subject speech; 2-4 test subjects | Subject-independent terms (10) | [[2]](#ref-2) (2022): 82.6% | standard |
+| M13 Device and cost | Not reported | Memory or FLOPs reported (22) | [[5]](#ref-5) (2025): <1% parameters adapted | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -146,12 +146,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG (M06) is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
-- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard (M02, M06, M07); test-time segmentation is not stated (M12, not reported).
+- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
+- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard; test-time segmentation is not stated (evaluation, not reported).
 - [An instantaneous voice-synthesis neuroprosthesis](../an-instantaneous-voice-synthesis-neuroprosthesis/) (2025). Closed-loop sentence voice from intracortical arrays holds for one participant; the design is standard, forced-choice and proxy-target metrics overstate intelligibility.
-- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action (M04) was ahead for MEG/EEG in 2025; keystroke-locked decoding (M06) and an n-gram LM (M07) are standard, and decoding needs known keystroke times.
+- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action was ahead for MEG/EEG in 2025; keystroke-locked decoding and an n-gram LM are standard, and decoding needs known keystroke times.
 - [Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined](../distinct-theta-synchrony-across-speech-modes-perceived-spoken-whispered-and-imagined/) (2025). Exploratory comparison of EEG theta-band functional connectivity across perceived, spoken, whispered and imagined speech in ten healthy subjects; no recognition performance is measured.
-- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator (M06, standard) but tests only the ten trained classes (M12, behind); one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
+- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator, a standard decoder, but tests only the ten trained classes; one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
 
 ---
 

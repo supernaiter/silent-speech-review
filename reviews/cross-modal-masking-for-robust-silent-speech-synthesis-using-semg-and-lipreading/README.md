@@ -35,31 +35,31 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensors (M05), synthesizing speech from fused surface EMG and lip video, and the training (M03), masking spans of each stream. The sensor pairing is ahead: both earlier fused sEMG-video decoders in the ledger classify words or sentences (Appendix), and here the pair cuts silent-speech WER from 54.5% (best lip-only model) to 40.5% for six laryngeal speakers (Table III). The masking is standard: span masking added to a video dropout of up to 75% (§IV-D), never compared with whole-stream dropout of both streams, with a clean gain of 3.5 points the authors call not statistically significant (§V-B). The strongest confound is capacity: with sEMG zeroed at test, the unmasked multimodal model still reaches 46.9% WER, so 7.6 of its 10.5-point lead over lip-only needs no sEMG (inference). The evaluation (M12) is behind the best comparable work: test speakers are all seen in training (Table I), with no listener test or repeated runs, and for three laryngectomized speakers the gain is not significant (§V-E).
+The paper [[1]](#ref-1) changes the sensors (M05), synthesizing speech from fused surface EMG and lip video, and the training (M03), masking spans of each stream. The sensor pairing is ahead: both earlier fused sEMG-video decoders surveyed classify words or sentences (Appendix), and here the pair cuts silent-speech WER from 54.5% (best lip-only model) to 40.5% for six laryngeal speakers (Table III). The masking is standard: span masking added to a video dropout of up to 75% (§IV-D), never compared with whole-stream dropout of both streams, with a clean gain of 3.5 points the authors call not statistically significant (§V-B). The strongest confound is capacity: with sEMG zeroed at test, the unmasked multimodal model still reaches 46.9% WER, so 7.6 of its 10.5-point lead over lip-only needs no sEMG<!--calc-->. The evaluation (M12) is behind the best comparable work: test speakers are all seen in training (Table I), with no listener test or repeated runs, and for three laryngectomized speakers the gain is not significant (§V-E).
 
 ## Against the field, component by component
 
 ### M05 Sensors: sEMG fused with lip video
 
-**Usual approach:** Of 20 unique studies whose ledger pairs EMG with video (pattern match), two earlier ones fuse them in one decoder, both to classify digits [[2]](#ref-2) or 100 sentences [[3]](#ref-3); the target synthesizes speech instead.
+**Usual approach:** Of 20 unique studies that pair EMG with video, two earlier ones fuse them in one decoder, both to classify digits [[2]](#ref-2) or 100 sentences [[3]](#ref-3); the target synthesizes speech instead.
 
-**State of the art:** AVE Speech (2025) reaches 95.51% closed-set accuracy over 100 sentences on unseen subjects with three-stream fusion at -10 dB audio, below its visual-only 98.55% [[3]](#ref-3); silent EMG-to-speech reaches 11.89% WER for synthesized speech on the one-speaker English Gaddy corpus in GETS [concurrent] [[4]](#ref-4), against 83.2% for the target's sEMG-only model on Spanish ReSSInt, a gap of corpus as much as method (inference).
+**State of the art:** AVE Speech (2025) reaches 95.51% closed-set accuracy over 100 sentences on unseen subjects with three-stream fusion at -10 dB audio, below its visual-only 98.55% [[3]](#ref-3); silent EMG-to-speech reaches 11.89% WER for synthesized speech on the one-speaker English Gaddy corpus in GETS [concurrent] [[4]](#ref-4), against 83.2% for the target's sEMG-only model on Spanish ReSSInt, a gap of corpus as much as method<!--calc-->.
 
-None of the 20 pattern-match studies besides the target synthesizes speech from the pair (Appendix). Earlier fusion gains were small, 14.5% relative over video and 2.4% over EMG [[2]](#ref-2); the target's 14.0 points (25.7% relative) is larger but measured on speakers seen in training, while AVE Speech tests unseen subjects (inference). AVE Speech's fusion fell below its visual stream once audio degraded [[3]](#ref-3); the unmasked target model repeats this, 92.5% WER with lips removed against 83.2% for sEMG alone (Tables III-IV). Verdict: ahead, for six laryngeal speakers.
+None of the 20 matching studies besides the target synthesizes speech from the pair (Appendix). Earlier fusion gains were small, 14.5% relative over video and 2.4% over EMG [[2]](#ref-2); the target's 14.0 points (25.7% relative) is larger but measured on speakers seen in training, while AVE Speech tests unseen subjects<!--calc-->. AVE Speech's fusion fell below its visual stream once audio degraded [[3]](#ref-3); the unmasked target model repeats this, 92.5% WER with lips removed against 83.2% for sEMG alone (Tables III-IV). Verdict: ahead, for six laryngeal speakers.
 
 ### M03 Training: span masking instead of modality dropout
 
-**Usual approach:** Withholding a whole stream (modality dropout) is the default: 38 of 44 full-text matches (pattern match) use it in recognition, lip reading or audio-visual pre-training [[5]](#ref-5). The target zeroes spans of up to 0.4 of each one-second chunk in each stream (§III-C) and keeps a video dropout of up to 75% (§IV-D).
+**Usual approach:** Withholding a whole stream (modality dropout) is the default: 38 of 44 full-text matches use it in recognition, lip reading or audio-visual pre-training [[5]](#ref-5). The target zeroes spans of up to 0.4 of each one-second chunk in each stream (§III-C) and keeps a video dropout of up to 75% (§IV-D).
 
 **State of the art:** the closest cited prior is AV-HuBERT's modality dropout (2022) [[5]](#ref-5), which drops a whole stream (§II), not run here; masking lowers WER with lips removed from 92.5% to 73.7% and leaves WER with sEMG removed at 48.2% against 46.9% (Table IV).
 
-The frame-rate augmentation baseline costs 13.3 points on clean input (57.3% against 44.0%) (inference). Masking worsens both single-stream models, by about 10 points for sEMG (highly significant) and 2.7 for lips (not significant), and the authors concede they cannot separate masking from exposure to corrupted inputs (§V-B). Verdict: standard, since the clean gain is not significant and lip-reading time masking already exists (§III-C).
+The frame-rate augmentation baseline costs 13.3 points on clean input (57.3% against 44.0%)<!--calc-->. Masking worsens both single-stream models, by about 10 points for sEMG (highly significant) and 2.7 for lips (not significant), and the authors concede they cannot separate masking from exposure to corrupted inputs (§V-B). Verdict: standard, since the clean gain is not significant and lip-reading time masking already exists (§III-C).
 
 ### M12 Evaluation: seen speakers, ASR-only scoring
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match), 78 name a listener test, 65 ASR WER and 52 speakers held out of training, as in the 15/8/10-subject GRID split [[6]](#ref-6); the target scores Whisper WER, phone accuracy and SSIM on text-disjoint, speaker-overlapping splits (§IV-A).
+**Usual approach:** Of 165 video-to-speech studies, 78 name a listener test, 65 ASR WER and 52 speakers held out of training, as in the 15/8/10-subject GRID split [[6]](#ref-6); the target scores Whisper WER, phone accuracy and SSIM on text-disjoint, speaker-overlapping splits (§IV-A).
 
-**State of the art:** V2SFlow (2024) reaches 28.5% WER on the SVTS unseen-speaker split of LRS3 [[7]](#ref-7); the target's 40.5% on seen speakers is not comparable (inference).
+**State of the art:** V2SFlow (2024) reaches 28.5% WER on the SVTS unseen-speaker split of LRS3 [[7]](#ref-7); the target's 40.5% on seen speakers is not comparable<!--calc-->.
 
 Its only cross-speaker step is fine-tuning to three laryngectomized speakers (§V-E). Repeated runs appear in 2 of 165 studies (Appendix), and the target has none; its bootstrap intervals cover test sampling only. Verdict: behind the best comparable work [[6]](#ref-6), [[7]](#ref-7), [[3]](#ref-3), not the typical study (52 of 165 hold speakers out).
 
@@ -67,24 +67,24 @@ Its only cross-speaker step is fine-tuning to three laryngectomized speakers (§
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Paired audible and silent sentences | Recorded articulation (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | DTW-transferred Mel targets, phone loss | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Span masking per stream | Modality dropout (pattern match 38) | Closest prior: [[5]](#ref-5) (2022) | standard |
-| M04 Use-time action | Silent articulation | Silent or overt (slot-filled 5,595) | – | standard |
+| M01 Training-time action | Paired audible and silent sentences | Recorded articulation (3,882) | – | standard |
+| M02 Training-only supervision | DTW-transferred Mel targets, phone loss | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Span masking per stream | Modality dropout (38) | Closest prior: [[5]](#ref-5) (2022) | standard |
+| M04 Use-time action | Silent articulation | Silent or overt (5,595) | – | standard |
 | M05 Sensors | 8-channel sEMG plus lip video | Fusion for classification (confirmed 2) | 95.51% closed-set accuracy [[3]](#ref-3) (2025) | ahead |
-| M06 Processing and decoding | Branchformer, additive fusion | Encoder plus regression (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | None | Lexicon or LM (slot-filled 119) | – | not applicable |
-| M08 Output | Mel spectrogram, HiFTNet | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Reference text, paired audio | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Whisper WER, seen speakers | Listener test (pattern match 78) | 28.5% WER [[7]](#ref-7) (2024) | behind |
-| M13 Device and cost | Lab amplifier, frame-rate loss | Device constraints (slot-filled 6,075) | – | standard |
+| M06 Processing and decoding | Branchformer, additive fusion | Encoder plus regression (7,345) | – | standard |
+| M07 Lexicon and LM | None | Lexicon or LM (119) | – | not applicable |
+| M08 Output | Mel spectrogram, HiFTNet | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Reference text, paired audio | Corpus references (234) | – | standard |
+| M12 Evaluation | Whisper WER, seen speakers | Listener test (78) | 28.5% WER [[7]](#ref-7) (2024) | behind |
+| M13 Device and cost | Lab amplifier, frame-rate loss | Device constraints (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Significantly outperforms single-modality models across evaluation settings" (§V-A) fails for laryngectomized speakers: 68.2% against 75.1% WER, not significant by the authors' account (§V-E).
-- The multimodal model has 101.7M parameters against 55.6M for lip-only (§IV-B), with no size-matched control (inference).
+- The multimodal model has 101.7M parameters against 55.6M for lip-only (§IV-B), with no size-matched control<!--calc-->.
 - Table IV names no test cohort (§V-B).
 - "Low-bitrate" robustness is a frame-rate cut whose bitrate values carry no units (§IV-C).
 - Whisper normalization and decoding are unstated (§IV-D).
@@ -138,11 +138,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Surface EMG
 
 - [A 1000-hour EEG-EMG-audio dataset of Japanese speech production](../a-1000-hour-eeg-emg-audio-dataset-of-japanese-speech-production/) (2026). A 1020-hour EEG-EMG-audio dataset of Japanese overt speech from three participants, with signal-quality and physiological validation but no decoding benchmarks.
-- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse (M03) and a live 21-day test (M12) depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
-- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 ledger studies (M08, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
+- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse and a live 21-day test depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
+- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 studies (output, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
 - [Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features](../comparison-of-semg-encoding-accuracy-across-speech-modes-using-articulatory-and-phoneme-features/) (2026). Applies an ECoG articulatory-versus-phoneme encoding comparison (Chartier 2018) to sEMG in three speech modes; the gain is small, mode contrasts are confounded, and no decoder is tested.
 - [CS-ETS: Chaos-Inspired Samba-Based EMG-To-Speech Synthesis with Nonlinear Chaotic Losses](../cs-ets-chaos-inspired-samba-based-emg-to-speech-synthesis-with-nonlinear-chaotic-losses/) (2026). Smaller chaos-inspired Samba-based EMG-to-speech model with nonlinear losses; WER improves modestly from 42.20% to 41.26% while parameters drop from 54.10M to 32.03M.
-- [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/) (2026). M12 ahead: held-out days, nested selection and a permutation null, combined in no prior study (Appendix); imagined words stay at the 8.13% bound. M04 standard; M05 behind (no EMG); M06 standard.
+- [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/) (2026). Evaluation is ahead: held-out days, nested selection and a permutation null, combined in no prior study. Imagined words stay at the 8.13% chance bound, and no EMG is recorded.
 
 ---
 

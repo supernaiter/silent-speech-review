@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-LTA-L2S [[1]](#ref-1) changes the encoder initialization (M03), unit target (M02) and F0 decoder (M06) of Mandarin lip-to-speech; all three are standard. Its lowest CER (61.2%) and TER (40.9%) on CN-CVS unseen speakers hold against five baselines (Table 1), but random initialization alone returns CER to 74.6%, near Intelligible (74.9%), while tone-specific variants move CER 0.3 to 3.2 points with no repeats reported (Tables 3-4, Sec. 3.2, inference). Removing the pitch predictor leaves TER at 40.9% (Table 3), so its own tone metric supports the unit target (42.8% with HuBERT units, Table 4) but not the pitch predictor. The closest design, V2SFlow [[2]](#ref-2), is not compared, and FA-GAN [[3]](#ref-3), the only other CN-CVS video-to-speech study among the 165 in the M12 population (Appendix), is not cited. Test labels are FunASR transcripts with no real-audio error reported (M11, behind).
+LTA-L2S [[1]](#ref-1) changes the encoder initialization (M03), unit target (M02) and F0 decoder (M06) of Mandarin lip-to-speech; all three are standard. Its lowest CER (61.2%) and TER (40.9%) on CN-CVS unseen speakers hold against five baselines (Table 1), but random initialization alone returns CER to 74.6%, near Intelligible (74.9%), while tone-specific variants move CER 0.3 to 3.2 points with no repeats reported (Tables 3-4, Sec. 3.2)<!--calc-->. Removing the pitch predictor leaves TER at 40.9% (Table 3), so its own tone metric supports the unit target (42.8% with HuBERT units, Table 4) but not the pitch predictor. The closest design, V2SFlow [[2]](#ref-2), is not compared, and FA-GAN [[3]](#ref-3), the only other CN-CVS video-to-speech study among the 165 in the M12 population (Appendix), is not cited. Test labels are FunASR transcripts with no real-audio error reported (M11, behind).
 
 ## Against the field, component by component
 
 ### M03 Training: English-pretrained encoder
 
-**Usual approach:** Of 468 non-English visual-speech studies (pattern match, Appendix), 43 name AV-HuBERT (the most common named design, not a majority), 21 English or cross-lingual transfer, 19 training from scratch; the paper fine-tunes AV-HuBERT Base pretrained on 1,759 hours of English (Sec. 2.1).
+**Usual approach:** Of 468 non-English visual-speech studies (Appendix), 43 name AV-HuBERT (the most common named design, not a majority), 21 English or cross-lingual transfer, 19 training from scratch; the paper fine-tunes AV-HuBERT Base pretrained on 1,759 hours of English (Sec. 2.1).
 
 **State of the art:** In Mandarin CMLR recognition, English-only pretraining gives 16.2% CER, Mandarin-only 22.6%, six-language 15.8% [[4]](#ref-4) (2023).
 
-English pretraining lowers CER from 74.6% with random initialization to 61.2% (Table 4), 18% relative, against 28% in recognition, whose starting point is Mandarin-only pretraining, not random initialization (inference). Multilingual pretraining beat English-only there (Sec. 5.2) [[4]](#ref-4), untested here. Verdict: standard.
+English pretraining lowers CER from 74.6% with random initialization to 61.2% (Table 4), 18% relative, against 28% in recognition, whose starting point is Mandarin-only pretraining, not random initialization<!--calc-->. Multilingual pretraining beat English-only there (Sec. 5.2) [[4]](#ref-4), untested here. Verdict: standard.
 
 ### M02 Supervision: unit target
 
-**Usual approach:** Of 54 non-acoustic-to-speech studies with self-supervised targets (pattern match, Appendix), 23 use HuBERT units, 12 an F0 target, like V2SFlow [[2]](#ref-2); the paper clusters layer 9 of an ASR-fine-tuned wav2vec 2.0 into 2,000 units (Sec. 2.2).
+**Usual approach:** Of 54 non-acoustic-to-speech studies with self-supervised targets (Appendix), 23 use HuBERT units, 12 an F0 target, like V2SFlow [[2]](#ref-2); the paper clusters layer 9 of an ASR-fine-tuned wav2vec 2.0 into 2,000 units (Sec. 2.2).
 
 **State of the art:** V2SFlow (2024): 28.5% WER, LRS3 unseen speakers [[2]](#ref-2).
 
@@ -57,7 +57,7 @@ The ASR-fine-tuned target is in 1 of the 54 studies, the paper (Appendix); HuBER
 
 ### M06 Decoding: flow-matching F0 and postnet
 
-**Usual approach:** Adversarial training leads (54 of 165 video-to-speech studies, pattern match, Appendix); flow decoders appear in 19, pitch predictors in 9, since VCVTS (2022) [[5]](#ref-5). The paper adds rectified-flow F0 and a flow-matching mel postnet (Secs. 2.3-2.5).
+**Usual approach:** Adversarial training leads (54 of 165 video-to-speech studies, Appendix); flow decoders appear in 19, pitch predictors in 9, since VCVTS (2022) [[5]](#ref-5). The paper adds rectified-flow F0 and a flow-matching mel postnet (Secs. 2.3-2.5).
 
 **State of the art:** V2SFlow (2024; content, pitch and speaker from video, rectified-flow decoder): 28.5% WER, LRS3 [[2]](#ref-2). On CN-CVS, FA-GAN (2024) reports 43.19% WER on single-speaker data [[3]](#ref-3).
 
@@ -65,7 +65,7 @@ The paper shares V2SFlow's decomposition with continuous pitch, but not V2SFlow 
 
 ### M11-M12 Evaluation: re-transcribed labels
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match, Appendix), 83 run a listener test, 38 score output by ASR and 20 report the ASR error on real audio; 2, SVTS [[6]](#ref-6) and this paper, use ASR transcripts of real audio as reference. The paper re-labels the CN-CVS test set with FunASR (Sec. 3.1).
+**Usual approach:** Of 165 video-to-speech studies (Appendix), 83 run a listener test, 38 score output by ASR and 20 report the ASR error on real audio; 2, SVTS [[6]](#ref-6) and this paper, use ASR transcripts of real audio as reference. The paper re-labels the CN-CVS test set with FunASR (Sec. 3.1).
 
 **State of the art:** V2SFlow (2024) prints the real-audio ASR error, 2.5% WER on LRS3, beside every system [[2]](#ref-2).
 
@@ -75,19 +75,19 @@ The ground-truth row has no CER or TER (Table 1), so FunASR's error against corp
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | CN-CVS speech video | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | ASR-fine-tuned w2v2 units, F0 | HuBERT units (pattern match 23) | [[2]](#ref-2) (2024): 28.5% WER | standard |
-| M03 Training and adaptation | English AV-HuBERT init | AV-HuBERT encoder (pattern match 43) | [[4]](#ref-4) (2023): 16.2% CER | standard |
-| M04 Use-time action | Overt, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | 96x96 lip crop | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Flow F0, flow postnet | Adversarial training (pattern match 54) | [[2]](#ref-2) (2024): 28.5% WER | standard |
-| M07 Lexicon and LM | Speaker embedding | Lexicon or LM (slot-filled 119) | – | standard |
-| M08 Output | HiFi-GAN | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | FunASR test labels | Real-audio error (pattern match 20) | [[2]](#ref-2) (2024): 2.5% WER | behind |
-| M12 Evaluation | 15 listeners, CER/TER | Listener test (pattern match 83) | [[3]](#ref-3) (2024): 43.19% WER | standard |
-| M13 Device and cost | Two GPUs | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | CN-CVS speech video | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | ASR-fine-tuned w2v2 units, F0 | HuBERT units (23) | [[2]](#ref-2) (2024): 28.5% WER | standard |
+| M03 Training and adaptation | English AV-HuBERT init | AV-HuBERT encoder (43) | [[4]](#ref-4) (2023): 16.2% CER | standard |
+| M04 Use-time action | Overt, audio muted | Silent or overt (5,595) | – | standard |
+| M05 Sensors | 96x96 lip crop | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | Flow F0, flow postnet | Adversarial training (54) | [[2]](#ref-2) (2024): 28.5% WER | standard |
+| M07 Lexicon and LM | Speaker embedding | Lexicon or LM (119) | – | standard |
+| M08 Output | HiFi-GAN | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | FunASR test labels | Real-audio error (20) | [[2]](#ref-2) (2024): 2.5% WER | behind |
+| M12 Evaluation | 15 listeners, CER/TER | Listener test (83) | [[3]](#ref-3) (2024): 43.19% WER | standard |
+| M13 Device and cost | Two GPUs | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -158,12 +158,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates (M06) is standard: a 2020 VSR model already served several frame rates; LoRA layouts (M03) have no consistent winner, and no spread is reported.
-- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (M02, new) and a NAM-video corpus (M05) are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
-- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training (M02), interferer and dialog augmentation (M03) and a recorded test (M12) are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
+- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates is standard: a 2020 VSR model already served several frame rates; LoRA layouts have no consistent winner, and no spread is reported.
+- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (training supervision, new) and a NAM-video corpus are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
+- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training, interferer and dialog augmentation and a recorded test are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
 - [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) (2025). Lip-landmark graph plus pixel fusion is a standard design (2020 precedent); the 0.90-point low-data gain comes from one unseeded run, and LRW 91.69% stays below 95.0%.
 - [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../large-language-models-are-strong-audio-visual-speech-recognition-learners/) (2025). Llama-AVSR is a strong engineering result but not a new design: VSP-LLM already had a frozen-encoder LoRA LLM decoder; SOTA margins have no spread and under 0.1 WER points.
-- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM (M06) and audio-only pretraining (M02) are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
+- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM and audio-only pretraining are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
 
 ---
 

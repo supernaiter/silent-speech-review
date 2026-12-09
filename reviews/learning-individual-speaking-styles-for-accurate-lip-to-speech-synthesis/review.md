@@ -10,7 +10,7 @@ Lip2Wav [[1]](#ref-1) changes the training corpus (M03) and the decoder (M06). T
 
 ### M03 Training data: per-speaker hours of natural speech
 
-**Usual approach:** 7 of the 10 prior synthesizers (pattern match, screened, Appendix) train speaker-dependent GRID models, about 0.8 h per speaker (Table 1); 3 use OuluVS2. Lip2Wav has about 20 h and more than 5,000 words per speaker.
+**Usual approach:** 7 of the 10 prior synthesizers (screened, Appendix) train speaker-dependent GRID models, about 0.8 h per speaker (Table 1); 3 use OuluVS2. Lip2Wav has about 20 h and more than 5,000 words per speaker.
 
 **State of the art:** on the official Chemistry Lectures split, per speaker, RobustL2S (2023) [[4]](#ref-4) [later], with AV-HuBERT pre-training, reaches STOI/ESTOI 0.583/0.397 and the key-value memory model of Hong et al. [later] 0.566/0.429, against Lip2Wav's 0.416/0.284 (Table IV).
 
@@ -18,7 +18,7 @@ Ahead under the rule: 0 of 10 priors share the design, each checked at its corpu
 
 ### M06 Decoder: autoregressive attention over 3-s windows
 
-**Usual approach:** 9 of the 10 prior synthesizers (pattern match, screened, Appendix) regress features non-autoregressively from frame windows or a recurrent encoder, e.g. 9 frames [[5]](#ref-5) or 7 frames plus a GRU [[3]](#ref-3).
+**Usual approach:** 9 of the 10 prior synthesizers (screened, Appendix) regress features non-autoregressively from frame windows or a recurrent encoder, e.g. 9 frames [[5]](#ref-5) or 7 frames plus a GRU [[3]](#ref-3).
 
 **State of the art:** RobustL2S (2023) [[4]](#ref-4) [later] isolates the step: a non-autoregressive mapping of self-supervised features raises Chemistry Lectures STOI from 0.50 to 0.583 (Table I).
 
@@ -26,11 +26,11 @@ The authors say Ephrat et al. and the GAN-based work lack sequence-to-sequence m
 
 ### M12 Evaluation: baseline rows and lone runs
 
-**Usual approach:** 6 of the 10 prior synthesizers run a human listener test and 0 of 10 report a run or seed spread (pattern match, hits inspected, Appendix).
+**Usual approach:** 6 of the 10 prior synthesizers run a human listener test and 0 of 10 report a run or seed spread (hits inspected, Appendix).
 
 **State of the art:** Niu and Mak (2023) [[8]](#ref-8) [later] show Lip2Wav audio and video are out of sync and score with alignment, Whisper-transcript WER and MOS with 95% intervals; on Chemistry Lectures, alignment moves VCA-GAN from STOI 0.543 to a-STOI 0.659 (test-set means, Table 2).
 
-Table 2's GAN-based and Lip2AudSpec WERs (26.64%, 32.51%) match those of Vougioukas et al. (26.6%, 32.5%) to their one decimal, from an ASR trained on GRID (4% on ground truth; §3.2 of [[3]](#ref-3)). Yet the paper uses the Google API and says it ran the authors' code "or re-implement a version ourselves" (§6). STOI of the same rows differs from that source (0.564 against 0.518; 0.513 against 0.446), so the WER cells look copied, STOI re-run (inference). Standard.
+Table 2's GAN-based and Lip2AudSpec WERs (26.64%, 32.51%) match those of Vougioukas et al. (26.6%, 32.5%) to their one decimal, from an ASR trained on GRID (4% on ground truth; §3.2 of [[3]](#ref-3)). Yet the paper uses the Google API and says it ran the authors' code "or re-implement a version ourselves" (§6). STOI of the same rows differs from that source (0.564 against 0.518; 0.513 against 0.446), so the WER cells look copied, STOI re-run<!--calc-->. Standard.
 
 ## The 13 components
 
@@ -38,25 +38,25 @@ Table 2's GAN-based and Lip2AudSpec WERs (26.64%, 32.51%) match those of Vougiou
 |---|---|---|---|---|
 | M01 Training-time action | Voiced face video | Voiced speech | – | standard |
 | M02 Training-only supervision | Paired mel target, no text | Paired audio target | – | standard |
-| M03 Training and adaptation | One model per speaker, about 20 h of natural video, 5 speakers | GRID, about 0.8 h/speaker (7 of 10 prior) (pattern match 7) | [[4]](#ref-4) STOI 0.583 vs 0.416, per speaker | ahead |
+| M03 Training and adaptation | One model per speaker, about 20 h of natural video, 5 speakers | GRID, about 0.8 h/speaker (7 of 10 prior) (7) | [[4]](#ref-4) STOI 0.583 vs 0.416, per speaker | ahead |
 | M04 Use-time action | Silent face video | Voiced video, audio removed | – | standard |
 | M05 Sensors | Face crop 48x48 | Face or mouth crop | – | standard |
-| M06 Processing and decoding | 3D-CNN + attention mel decoder, 3-s windows | Non-autoregressive regression (9 of 10 prior) (pattern match 9) | [[4]](#ref-4) seq2seq step 0.50 to 0.583 STOI | standard |
+| M06 Processing and decoding | 3D-CNN + attention mel decoder, 3-s windows | Non-autoregressive regression (9 of 10 prior) (9) | [[4]](#ref-4) seq2seq step 0.50 to 0.583 STOI | standard |
 | M07 Lexicon and LM | None | None | – | standard |
 | M08 Output | Mel, Griffin-Lim | Spectral features + vocoder | – | standard |
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Video-disjoint splits | Held-out utterances | – | standard |
-| M12 Evaluation | Objective metrics, ASR WER, MOS; no spread | Listener test, no spread (6 of 10 prior) (pattern match 6) | [[8]](#ref-8) VCA-GAN 0.543 to 0.659 a-STOI | standard |
+| M12 Evaluation | Objective metrics, ASR WER, MOS; no spread | Listener test, no spread (6 of 10 prior) (6) | [[8]](#ref-8) VCA-GAN 0.543 to 0.659 a-STOI | standard |
 | M13 Device and cost | Offline GPU | Offline GPU | – | standard |
 
 ## Where the claims outrun the evidence
 
-- "Four times more intelligible" (abstract, Table 4) holds only for ESTOI against Ephrat's model, ratios 3.26 to 4.86 (inference); against the GAN baseline ratios are 1.78 to 2.83, and STOI against Ephrat's model 2.27 to 2.58 (inference).
+- "Four times more intelligible" (abstract, Table 4) holds only for ESTOI against Ephrat's model, ratios 3.26 to 4.86<!--calc-->; against the GAN baseline ratios are 1.78 to 2.83, and STOI against Ephrat's model 2.27 to 2.58<!--calc-->.
 - The claim that no previous lip-to-speech work tackles the multi-speaker case (§6.4) ignores Lipper, speaker-independent and cited [[9]](#ref-9), Hush-Hush Speak [[10]](#ref-10), LipSound's 33-speaker model and the unseen speakers of Vougioukas et al. (WER 40.5%, Table 4 of [[3]](#ref-3)).
 - Table 7 sets ASR WER on generated LRW words (34.2%) against a classifier's error (38.8%).
 - Manual transcripts plus TTS beat Lip2Wav on intelligibility (3.86 against 3.04, Table 6); the authors' case is naturalness (3.63 against 3.15), 15 raters, no interval.
-- "80× more data" per speaker (contributions) exceeds Table 1: 25 times GRID, 40 times TCD-TIMIT (inference).
+- "80× more data" per speaker (contributions) exceeds Table 1: 25 times GRID, 40 times TCD-TIMIT<!--calc-->.
 
 ## What the field needs next
 

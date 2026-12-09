@@ -4,13 +4,13 @@ Mira, R., Haliassos, A., Petridis, S., Schuller, B. W., Pantic, M. · arXiv prep
 
 ## Verdict
 
-SVTS [[1]](#ref-1) changes the synthesis path (M06), a conformer mel predictor before a frozen LibriTTS Parallel WaveGAN, and the training scale (M03), up to 1,556 hours of LRS3 plus VoxCeleb2. Both are standard: a neural vocoder on predicted features is the most common design (49 of 165 studies, pattern match, Appendix), the [concurrent] VCVTS uses the same vocoder [[2]](#ref-2), and the [concurrent] LipSound2 had pre-trained on about 2400 hours of VoxCeleb2 [[3]](#ref-3). The GRID-seen and LRW gains hold when the same group re-scores them in a [later] table (2.37% and 12.90% WER) [[4]](#ref-4). The LRS3 claim does not: the paper gives no LRS3 WER, as the authors note, and a [later] test of the authors' own LRS3 files finds 82.4% WER and intelligibility MOS 2.17 [[5]](#ref-5), with 78.0% in a second [later] test [[6]](#ref-6). Crediting the gains to scalability is unsupported: model size, data and an audio speaker embedding change together.
+SVTS [[1]](#ref-1) changes the synthesis path (M06), a conformer mel predictor before a frozen LibriTTS Parallel WaveGAN, and the training scale (M03), up to 1,556 hours of LRS3 plus VoxCeleb2. Both are standard: a neural vocoder on predicted features is the most common design (49 of 165 studies, Appendix), the [concurrent] VCVTS uses the same vocoder [[2]](#ref-2), and the [concurrent] LipSound2 had pre-trained on about 2400 hours of VoxCeleb2 [[3]](#ref-3). The GRID-seen and LRW gains hold when the same group re-scores them in a [later] table (2.37% and 12.90% WER) [[4]](#ref-4). The LRS3 claim does not: the paper gives no LRS3 WER, as the authors note, and a [later] test of the authors' own LRS3 files finds 82.4% WER and intelligibility MOS 2.17 [[5]](#ref-5), with 78.0% in a second [later] test [[6]](#ref-6). Crediting the gains to scalability is unsupported: model size, data and an audio speaker embedding change together.
 
 ## Against the field, component by component
 
 ### M06 Synthesis path: mel predictor and pretrained vocoder
 
-**Usual approach:** a neural vocoder on predicted acoustic features is the most frequent design (49 of 165 studies, pattern match, Appendix). SVTS follows it, replacing the authors' adversarial waveform GAN [[7]](#ref-7) with a conformer trained on L1 and spectral-convergence losses (§2.1).
+**Usual approach:** a neural vocoder on predicted acoustic features is the most frequent design (49 of 165 studies, Appendix). SVTS follows it, replacing the authors' adversarial waveform GAN [[7]](#ref-7) with a conformer trained on L1 and spectral-convergence losses (§2.1).
 
 **State of the art:** on the SVTS LRS3 test files, LipVoicer (2023) reaches 21.4% WER against 82.4% for SVTS in one table [[5]](#ref-5), and V2SFlow-A (2024) 28.5% against 78.0% [[6]](#ref-6); both replace the whole generator, so this is not a vocoder gap.
 
@@ -18,15 +18,15 @@ On small corpora the predictor holds: GRID-seen WER 2.36% against 4.60% for the 
 
 ### M03 Training scale: model size and added VoxCeleb2
 
-**Usual approach:** one benchmark corpus; GRID is named in 59 of 165 studies, LRS3 in 35, VoxCeleb2 in 16, 1,000 hours or more in 9 (pattern match, upper bound, Appendix). SVTS adds VoxCeleb2 and grows the model from 27.3 to 87.6 million parameters (Table 1).
+**Usual approach:** one benchmark corpus; GRID is named in 59 of 165 studies, LRS3 in 35, VoxCeleb2 in 16, 1,000 hours or more in 9 (upper bound, Appendix). SVTS adds VoxCeleb2 and grows the model from 27.3 to 87.6 million parameters (Table 1).
 
 **State of the art:** V2SFlow (2024), trained on LRS3-TED alone, reaches 28.5% WER on the SVTS split [[6]](#ref-6), without added video.
 
-The [concurrent] LipSound2 had pre-trained on VoxCeleb2 [[3]](#ref-3). The added data moves STOI from 0.507 to 0.530 (+4.5%), ESTOI from 0.271 to 0.313 (+15.5%) and PESQ from 1.25 to 1.26 (+0.8%) (Table 2) (inference), called "the significant boost on all metrics" (§4.1) from a lone run. Verdict: standard.
+The [concurrent] LipSound2 had pre-trained on VoxCeleb2 [[3]](#ref-3). The added data moves STOI from 0.507 to 0.530 (+4.5%), ESTOI from 0.271 to 0.313 (+15.5%) and PESQ from 1.25 to 1.26 (+0.8%) (Table 2)<!--calc-->, called "the significant boost on all metrics" (§4.1) from a lone run. Verdict: standard.
 
 ### M07 Use-time speaker embedding from audio
 
-**Usual approach:** an embedding from reference audio is the most frequent use-time speaker input (21 of 165 studies, pattern match, Appendix). SVTS uses a random same-speaker clip for GRID and LRS3, and for LRW the audio of the same video, following earlier LRW practice (§3.1).
+**Usual approach:** an embedding from reference audio is the most frequent use-time speaker input (21 of 165 studies, Appendix). SVTS uses a random same-speaker clip for GRID and LRS3, and for LRW the audio of the same video, following earlier LRW practice (§3.1).
 
 **State of the art:** V2SFlow (2024) reaches SECS 0.851 against 0.557 for SVTS, and the same 28.5% WER with an embedding predicted from video [[6]](#ref-6).
 
@@ -34,7 +34,7 @@ On LRW the generator hears the test utterance's own audio, and no run drops the 
 
 ### M12 Evaluation: no listener test, no LRS3 WER
 
-**Usual approach:** a listener or opinion-score test is the most frequent protocol (83 of 165 studies; ASR WER on output 38; unseen speakers 51; pattern match, Appendix). SVTS reports objective metrics, WER only for GRID and LRW, and its authors' listening (§4.1); the authors themselves warn that objective metrics do not track perception (§3.4).
+**Usual approach:** a listener or opinion-score test is the most frequent protocol (83 of 165 studies; ASR WER on output 38; unseen speakers 51; Appendix). SVTS reports objective metrics, WER only for GRID and LRW, and its authors' listening (§4.1); the authors themselves warn that objective metrics do not track perception (§3.4).
 
 **State of the art:** LipVoicer (2023) rated the authors' own LRS3 files with 16 annotators per sample: intelligibility 2.17 for SVTS against 3.44 [[5]](#ref-5); V2SFlow (2024) gives 1.49 [[6]](#ref-6).
 
@@ -44,19 +44,19 @@ Earlier listener tests are on GRID (32 listeners [[8]](#ref-8), 20 workers per s
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | GRID, LRW, LRS3 overt speech | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Real-audio log-mel targets, no text | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | LRS3 + VoxCeleb2, 1,556 h | One benchmark corpus (GRID) (pattern match 59) | V2SFlow, LRS3 only, 28.5% WER [[6]](#ref-6) | standard |
-| M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | 96x96 mouth crop, 20 fps | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Conformer mel, frozen Parallel WaveGAN | Neural vocoder on features (pattern match 49) | LipVoicer 21.4% vs SVTS 82.4% LRS3 WER [[5]](#ref-5) | standard |
-| M07 Lexicon and LM | Audio embedding; LRW uses own clip | Reference-audio embedding (pattern match 21) | Video-derived embedding [[6]](#ref-6) | standard |
-| M08 Output | Waveform via vocoder | Speech output (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None (offline) | Presentation step (slot-filled 82) | – | not applicable |
-| M10 Correction | None (offline) | Correction step (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Real-audio ASR transcript as reference | Real-audio ASR error reported (pattern match 20) | Real-audio WER per row [[6]](#ref-6) | standard |
-| M12 Evaluation | Objective metrics; no listener test | Listener test (pattern match 83) | LipVoicer MOS and WER on SVTS files [[5]](#ref-5) | standard |
-| M13 Device and cost | Vocoder speed on one RTX 2080 Ti | Device constraints (slot-filled 6,721) | – | standard |
+| M01 Training-time action | GRID, LRW, LRS3 overt speech | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | Real-audio log-mel targets, no text | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | LRS3 + VoxCeleb2, 1,556 h | One benchmark corpus (GRID) (59) | V2SFlow, LRS3 only, 28.5% WER [[6]](#ref-6) | standard |
+| M04 Use-time action | Overt speech, audio muted | Silent or overt (5,595) | – | standard |
+| M05 Sensors | 96x96 mouth crop, 20 fps | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | Conformer mel, frozen Parallel WaveGAN | Neural vocoder on features (49) | LipVoicer 21.4% vs SVTS 82.4% LRS3 WER [[5]](#ref-5) | standard |
+| M07 Lexicon and LM | Audio embedding; LRW uses own clip | Reference-audio embedding (21) | Video-derived embedding [[6]](#ref-6) | standard |
+| M08 Output | Waveform via vocoder | Speech output (3,760) | – | standard |
+| M09 Confirmation | None (offline) | Presentation step (82) | – | not applicable |
+| M10 Correction | None (offline) | Correction step (82) | – | not applicable |
+| M11 Reference construction | Real-audio ASR transcript as reference | Real-audio ASR error reported (20) | Real-audio WER per row [[6]](#ref-6) | standard |
+| M12 Evaluation | Objective metrics; no listener test | Listener test (83) | LipVoicer MOS and WER on SVTS files [[5]](#ref-5) | standard |
+| M13 Device and cost | Vocoder speed on one RTX 2080 Ti | Device constraints (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 

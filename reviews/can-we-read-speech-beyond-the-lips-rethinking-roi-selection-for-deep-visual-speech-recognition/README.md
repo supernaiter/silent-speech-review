@@ -41,27 +41,27 @@ The paper [[1]](#ref-1) changes the input region (M05) and the training augmenta
 
 ### M05 Sensors: facial region fed to the decoder
 
-**Usual approach:** a mouth or lip RoI, named by 133 of 172 prior decoders (pattern match, mention count, Appendix), as in [[5]](#ref-5); the paper feeds the aligned whole face and, as probes, the upper face or cheeks alone.
+**Usual approach:** a mouth or lip RoI, named by 133 of 172 prior decoders (mention count, Appendix), as in [[5]](#ref-5); the paper feeds the aligned whole face and, as probes, the upper face or cheeks alone.
 
 **State of the art:** face input pays off mainly after self-supervised pretraining: on LRS3 (2022), with the same targets and iteration, 34.6% WER against 40.3% for the lip RoI after AV-HuBERT pretraining, but 57.1% against 57.8% from scratch [[6]](#ref-6).
 
-All three prior region-coverage comparisons (Appendix) favoured the mouth: full-face AAM features lost to mouth-only ones [[2]](#ref-2), whole-face AAM features gave 64.00% WER against 58.14% for mouth DCT features [[3]](#ref-3), and the best mouth-plus-margin RoI had 27% lower relative WER than the lower half face on 11 words [[7]](#ref-7). Video-to-speech had found 40% lower regression error on acoustic features from face input for one GRID speaker [[8]](#ref-8); only [[7]](#ref-7) is cited, against "previously overlooked" (§V). Verdict: standard. New are the reversal with deep front ends and the isolated extraoral probes: the upper face alone gives 48.33% on LRW and 15.84% on LRW-1000 against chance of 0.2% and 0.1% (inference), but LRW-1000 front ends start from LRW (§IV-B) and the GRID upper face (14.4% WER) is LM-decoded. The whole-face gain is +3.07 points on LRW-1000 and −1.6 points WER on GRID but negative on LRW when aligned, blamed by the authors on mouth resolution (§IV-C). In [later] masking with 30 h labelled, hiding the top 30% of the face moves WER only from 42.5% to 42.7% [[6]](#ref-6).
+All three prior region-coverage comparisons (Appendix) favoured the mouth: full-face AAM features lost to mouth-only ones [[2]](#ref-2), whole-face AAM features gave 64.00% WER against 58.14% for mouth DCT features [[3]](#ref-3), and the best mouth-plus-margin RoI had 27% lower relative WER than the lower half face on 11 words [[7]](#ref-7). Video-to-speech had found 40% lower regression error on acoustic features from face input for one GRID speaker [[8]](#ref-8); only [[7]](#ref-7) is cited, against "previously overlooked" (§V). Verdict: standard. New are the reversal with deep front ends and the isolated extraoral probes: the upper face alone gives 48.33% on LRW and 15.84% on LRW-1000 against chance of 0.2% and 0.1%<!--calc-->, but LRW-1000 front ends start from LRW (§IV-B) and the GRID upper face (14.4% WER) is LM-decoded. The whole-face gain is +3.07 points on LRW-1000 and −1.6 points WER on GRID but negative on LRW when aligned, blamed by the authors on mouth resolution (§IV-C). In [later] masking with 30 h labelled, hiding the top 30% of the face moves WER only from 42.5% to 42.7% [[6]](#ref-6).
 
 ### M03 Training: spatial occlusion augmentation
 
-**Usual approach:** no input masking: none of 172 prior decoders masks input patches, the one hit being spatial dropout [[7]](#ref-7), and 11 name crop and flip (pattern match, Appendix) [[5]](#ref-5).
+**Usual approach:** no input masking: none of 172 prior decoders masks input patches, the one hit being spatial dropout [[7]](#ref-7), and 11 name crop and flip (Appendix) [[5]](#ref-5).
 
 **State of the art:** not kept. The best [later] LRW single model of an augmentation study (2022), without word boundaries or self-distillation, reaches 90.4% with crop, flip, mixup and time masking on a mouth RoI, listing the paper as the Cutout entry [[9]](#ref-9); the same group's [later] recipe (2020) returned to aligned lip crops without Cutout, 85.0% on LRW and 48.0% on LRW-1000 [[10]](#ref-10).
 
-On the aligned face, Cutout adds 1.92 points on LRW, 3.53 on LRW-1000 and 0.2 points WER on GRID with the LM (inference); the authors note a slight loss on the hardest pose subset (§IV-D). Verdict: ahead, a first use in lip reading, repeated on two independent datasets with a lone run each. The authors read it as curbing overfitting (Fig. 3); without mouth-plus-Cutout the extraoral mechanism is untested.
+On the aligned face, Cutout adds 1.92 points on LRW, 3.53 on LRW-1000 and 0.2 points WER on GRID with the LM<!--calc-->; the authors note a slight loss on the hardest pose subset (§IV-D). Verdict: ahead, a first use in lip reading, repeated on two independent datasets with a lone run each. The authors read it as curbing overfitting (Fig. 3); without mouth-plus-Cutout the extraoral mechanism is untested.
 
 ### M12 Evaluation: run repetition
 
-**Usual approach:** one LRW figure per system; none of 26 prior LRW decoders reports a spread over training runs (pattern match, checked, Appendix), and the paper follows this.
+**Usual approach:** one LRW figure per system; none of 26 prior LRW decoders reports a spread over training runs (checked, Appendix), and the paper follows this.
 
 **State of the art:** a 2024 model with audio-token targets from a pretrained vq-wav2vec averages three seeds on LRW, standard deviation 0.1 points [[11]](#ref-11).
 
-At a similar spread the unrepeated LRW face-versus-mouth differences (+0.16 and −0.2 points) would lie within about two seed standard deviations (inference). Verdict: standard.
+At a similar spread the unrepeated LRW face-versus-mouth differences (+0.16 and −0.2 points) would lie within about two seed standard deviations<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -69,16 +69,16 @@ At a similar spread the unrepeated LRW face-versus-mouth differences (+0.16 and 
 |---|---|---|---|---|
 | M01 Training-time action | LRW, LRW-1000, GRID video | Recorded speech video | – | standard |
 | M02 Training-only supervision | Word labels, GRID transcripts | Text labels only | – | standard |
-| M03 Training and adaptation | Face Cutout | No input masking, of 172 prior (pattern match 172) | [[9]](#ref-9) (2022): LRW 90.4%, no Cutout | ahead |
+| M03 Training and adaptation | Face Cutout | No input masking, of 172 prior (172) | [[9]](#ref-9) (2022): LRW 90.4%, no Cutout | ahead |
 | M04 Use-time action | Voiced speech, video only | Voiced speech video | – | standard |
-| M05 Sensors | Aligned face; upper face, cheeks | Mouth or lip RoI (mentions), of 172 prior (pattern match 133) | [[6]](#ref-6) (2022): LRS3 34.6% vs 40.3% | standard |
+| M05 Sensors | Aligned face; upper face, cheeks | Mouth or lip RoI (mentions), of 172 prior (133) | [[6]](#ref-6) (2022): LRS3 34.6% vs 40.3% | standard |
 | M06 Processing and decoding | 3D-ResNet18 + Bi-GRU; LipNet | 3D conv + ResNet trunk | – | standard |
 | M07 Lexicon and LM | GRID: character 5-gram LM | LipNet decoding | – | standard |
 | M08 Output | Word class; GRID sentence | Word class or text | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Dataset labels, official splits | Corpus labels | – | standard |
-| M12 Evaluation | No spread | No run spread, of 26 prior (pattern match 26) | [[11]](#ref-11) (2024): 3 seeds, ±0.1 | standard |
+| M12 Evaluation | No spread | No run spread, of 26 prior (26) | [[11]](#ref-11) (2024): 3 seeds, ±0.1 | standard |
 | M13 Device and cost | 2-3 GPUs, offline | Offline benchmark | – | not applicable |
 
 ## Where the claims outrun the evidence
@@ -152,12 +152,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels (M02) replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.
-- [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech (M06) is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
-- [Deformation Flow Based Two-Stream Network for Lip Reading](../deformation-flow-based-two-stream-network-for-lip-reading/) (2020). Learned deformation-flow stream (M06) and two-way distillation (M02): standard; flow ties PWC-Net in a like pipeline; 0.06-point LRW margin omits a prior 84.33%; LRW-1000 +3.74.
-- [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/) (2020). Recognizer-to-lip-reader distillation (M02) is ahead of the prior record and repeats over two datasets and three teachers; the audio rationale is untested and the LRS2 state-of-the-art claim fails.
-- [Learn an Effective Lip Reading Model without Pains](../learn-an-effective-lip-reading-model-without-pains/) (2020). Training tricks (M03), alignment and LRW-1000 window (M05), SE front end (M06): all standard; 85.0% LRW without word boundaries trails a prior 85.3%; most headline gain is word boundaries.
-- [Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis](../learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis/) (2020). Lip2Wav's per-speaker natural corpus (M03) is ahead; its attention decoder (M06) is standard, since LipSound had one in 2019; two Table 2 baseline WERs match another recognizer's values.
+- [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.
+- [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
+- [Deformation Flow Based Two-Stream Network for Lip Reading](../deformation-flow-based-two-stream-network-for-lip-reading/) (2020). Learned deformation-flow stream and two-way distillation: standard; flow ties PWC-Net in a like pipeline; 0.06-point LRW margin omits a prior 84.33%; LRW-1000 +3.74.
+- [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/) (2020). Recognizer-to-lip-reader distillation is ahead of the prior record and repeats over two datasets and three teachers; the audio rationale is untested and the LRS2 state-of-the-art claim fails.
+- [Learn an Effective Lip Reading Model without Pains](../learn-an-effective-lip-reading-model-without-pains/) (2020). Training tricks, alignment and LRW-1000 window, SE front end: all standard; 85.0% LRW without word boundaries trails a prior 85.3%; most headline gain is word boundaries.
+- [Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis](../learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis/) (2020). Lip2Wav's per-speaker natural corpus is ahead; its attention decoder is standard, since LipSound had one in 2019; two Table 2 baseline WERs match another recognizer's values.
 
 ---
 

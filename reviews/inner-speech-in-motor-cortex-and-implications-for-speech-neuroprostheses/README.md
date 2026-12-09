@@ -49,7 +49,7 @@ Deciding priors: eight items online, a one-participant preprint in 2022 and 79% 
 
 ### M03 Training: inner speech labelled as silence
 
-**Usual approach:** Decoders are trained on the target mode only, the imagery-naive training the authors attribute to current BCIs (Results). Alternatives sit outside the decoder: 16 of 80 prior studies name a rest class and 8 an overt-versus-imagined classifier (pattern match, Appendix), such as offline task discrimination in 4 ECoG patients [[10]](#ref-10), per-mode detectors in 7 sEEG participants [[11]](#ref-11) and real-time separation of perception from production [[12]](#ref-12).
+**Usual approach:** Decoders are trained on the target mode only, the imagery-naive training the authors attribute to current BCIs (Results). Alternatives sit outside the decoder: 16 of 80 prior studies name a rest class and 8 an overt-versus-imagined classifier (Appendix), such as offline task discrimination in 4 ECoG patients [[10]](#ref-10), per-mode detectors in 7 sEEG participants [[11]](#ref-11) and real-time separation of perception from production [[12]](#ref-12).
 
 **State of the art:** None of the 80 prior studies labels a non-target mode as silence, and across all years only this paper's two versions do (Appendix); its offline result, public since 2024 (10 seeds, three participants, 30 test sentences each), is the only reference.
 
@@ -57,7 +57,7 @@ Ahead, offline: the closest prior gives perception its own class, without imagin
 
 ### M09 Operation request: inner-speech keyword unlock
 
-**Usual approach:** Closed-loop intracranial speech BCIs cue trials or detect attempts: 9 of 79 prior studies name attempt detection and none gates output with its own keyword (pattern match, before 2025-02, Appendix); a silent attempt started an online speller, a hand attempt ended it [[9]](#ref-9). The paper suppresses output until the language model detects "chittychittybangbang".
+**Usual approach:** Closed-loop intracranial speech BCIs cue trials or detect attempts: 9 of 79 prior studies name attempt detection and none gates output with its own keyword (before 2025-02, Appendix); a silent attempt started an online speller, a hand attempt ended it [[9]](#ref-9). The paper suppresses output until the language model detects "chittychittybangbang".
 
 **State of the art:** A neural wake word was proposed from offline ECoG of overt syllables in 2019 (5 detections, 2 false positives in 60 utterances) [[6]](#ref-6); three decoded enter commands unlocked control in 2023 [[13]](#ref-13); the paper's 98.75% (95% CI 93.23–99.97%) is the only online inner-speech keyword figure among the 79 (Appendix).
 
@@ -70,12 +70,12 @@ It rests on 80 trials in T12 in one session, with 43.45% WER on unlocked trials:
 | M01 Training-time action | Cued inner speech plus earlier attempted speech | Cued imagined trials | – | standard |
 | M02 Training-only supervision | Cued text as CTC phoneme targets | Cued labels | – | standard |
 | M03 Training and adaptation | Inner speech labelled as silence | Imagery-naive (authors) | This paper (preprint 2024), offline | ahead |
-| M04 Use-time action | Inner-speech sentences online, 50 and 125k words | Closed-set classification, 69 of 125 (pattern match 69) | [later] offline, same data: 16.39% / 13.61% WER [[8]](#ref-8) | ahead |
+| M04 Use-time action | Inner-speech sentences online, 50 and 125k words | Closed-set classification, 69 of 125 (69) | [later] offline, same data: 16.39% / 13.61% WER [[8]](#ref-8) | ahead |
 | M05 Sensors | Utah arrays, precentral gyrus | Arrays over speech motor cortex | – | standard |
 | M06 Processing and decoding | GRU RNN with CTC | RNN-CTC decoders | – | standard |
 | M07 Lexicon and LM | n-gram WFST; rescoring for T15 only | n-gram LM | – | standard |
 | M08 Output | Text | Text | – | standard |
-| M09 Confirmation | Inner-speech keyword unlock | Attempt detection, 9 of 79 (pattern match 9) | This paper, online: 98.75%, 80 trials | standard |
+| M09 Confirmation | Inner-speech keyword unlock | Attempt detection, 9 of 79 (9) | This paper, online: 98.75%, 80 trials | standard |
 | M10 Correction | None | None in cued tests | – | not applicable |
 | M11 Reference construction | Cued sentence text | Cued prompt | – | standard |
 | M12 Evaluation | Aggregate WER, bootstrap CI, shuffled chance | Online WER with chance | – | standard |
@@ -87,7 +87,7 @@ It rests on 80 trials in T12 in one session, with 43.45% WER on unlocked trials:
 - The 125,000-word range rests on 15, 29 and 25 sentences, sessions unmatched to its ends (§STAR Methods).
 - Lower effort and normal speaking rates (§Discussion) rest on stated preference (§Results); no rate or effort scale is reported.
 - The decoder is trained with attempted-speech data (§Results) and T15 mixed inner speech with imagined listening (§STAR Methods).
-- Imagery-silenced training is tested on block-wise data after block-wise mean subtraction (§STAR Methods); on interleaved trials, where mean differences survive, it is untested (inference).
+- Imagery-silenced training is tested on block-wise data after block-wise mean subtraction (§STAR Methods); on interleaved trials, where mean differences survive, it is untested<!--calc-->.
 - The keyword language model makes keyword starts as likely as not, matching the test (§STAR Methods); false unlocks in free thought are unmeasured, and the authors call these safeguards "initial explorations" (§Limitations).
 
 ## What the field needs next
@@ -150,12 +150,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG (M06) is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
-- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard (M02, M06, M07); test-time segmentation is not stated (M12, not reported).
+- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
+- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard; test-time segmentation is not stated (evaluation, not reported).
 - [An instantaneous voice-synthesis neuroprosthesis](../an-instantaneous-voice-synthesis-neuroprosthesis/) (2025). Closed-loop sentence voice from intracortical arrays holds for one participant; the design is standard, forced-choice and proxy-target metrics overstate intelligibility.
-- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action (M04) was ahead for MEG/EEG in 2025; keystroke-locked decoding (M06) and an n-gram LM (M07) are standard, and decoding needs known keystroke times.
+- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action was ahead for MEG/EEG in 2025; keystroke-locked decoding and an n-gram LM are standard, and decoding needs known keystroke times.
 - [Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined](../distinct-theta-synchrony-across-speech-modes-perceived-spoken-whispered-and-imagined/) (2025). Exploratory comparison of EEG theta-band functional connectivity across perceived, spoken, whispered and imagined speech in ten healthy subjects; no recognition performance is measured.
-- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator (M06, standard) but tests only the ten trained classes (M12, behind); one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
+- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator, a standard decoder, but tests only the ten trained classes; one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
 
 ---
 

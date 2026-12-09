@@ -10,15 +10,15 @@ Makin et al. [[1]](#ref-1) changed the decoder (M06, encoder–decoder), output 
 
 ### M06 Decoding: autoregressive encoder–decoder
 
-**Usual approach:** Of 145 neural text-decoding studies (pattern match, unique studies), 63 name CTC, 46 an encoder–decoder, 43 HMM or Viterbi; of 29 up to 2019, 1, 0 and 7 (Appendix). Makin et al. leave the 2020 default, decoding greedily without a language model.
+**Usual approach:** Of 145 neural text-decoding studies (unique studies), 63 name CTC, 46 an encoder–decoder, 43 HMM or Viterbi; of 29 up to 2019, 1, 0 and 7 (Appendix). Makin et al. leave the 2020 default, decoding greedily without a language model.
 
 **State of the art:** 2.5% online WER over the final five sessions on predetermined evaluation blocks (train-test sentence overlap unstated), a phoneme every 80 ms, 125,000-word vocabulary from day two (2024) [[6]](#ref-6) [later].
 
-Krishna et al. [[2]](#ref-2) (arXiv 2019-08; the target gives no received date) trained an attention encoder–decoder on EEG: 70% WER on 9 sentences from electrodes T7 and T8 (Sec. 7). So ahead fails, though the gain over HMM is real: about 33% for a phoneme-HMM sentence classifier against about 3% (Fig. 2a), 91% relative (inference). Verdict: standard.
+Krishna et al. [[2]](#ref-2) (arXiv 2019-08; the target gives no received date) trained an attention encoder–decoder on EEG: 70% WER on 9 sentences from electrodes T7 and T8 (Sec. 7). So ahead fails, though the gain over HMM is real: about 33% for a phoneme-HMM sentence classifier against about 3% (Fig. 2a), 91% relative<!--calc-->. Verdict: standard.
 
 ### M08 Output: whole words
 
-**Usual approach:** Of the 145 studies, 63 name phonemes, 49 characters, 25 words or sentence classes; up to 2019, 4, 0 and 3 of 29 (pattern match, Appendix). Makin et al. use a 1,806-word softmax (Methods).
+**Usual approach:** Of the 145 studies, 63 name phonemes, 49 characters, 25 words or sentence classes; up to 2019, 4, 0 and 3 of 29 (Appendix). Makin et al. use a 1,806-word softmax (Methods).
 
 **State of the art:** phonemes combined into words by a language model, 2.5% WER (2024) [[6]](#ref-6) [later], test as in M06.
 
@@ -26,7 +26,7 @@ The softmax covers only the 1,806-word MOCHA-TIMIT vocabulary, and errors often 
 
 ### M02 Training-only targets: MFCC regression
 
-**Usual approach:** 16 studies match auxiliary acoustic or articulatory losses (pattern match, unique studies), 5 dated up to 2019; paired audio in 5 of 11 slot-filled records (Appendix).
+**Usual approach:** 16 studies match auxiliary acoustic or articulatory losses (unique studies), 5 dated up to 2019; paired audio in 5 of 11 slot-filled records (Appendix).
 
 **State of the art:** grapheme-to-phoneme labels, no audio, same lab: 25.5% WER from ECoG on 249 untrained sentences, 1,024 words (2023) [[7]](#ref-7) [later].
 
@@ -34,7 +34,7 @@ Brain2Char [[3]](#ref-3) [concurrent] adds the same MFCC loss to CTC. Without MF
 
 ### M03 Training data: transfer
 
-**Usual approach:** Of 379 studies (pattern match, unique studies; 79 up to 2019), the most frequent design is a per-participant model (90), then leave-one-subject-out tests (75) and subject-specific layers (34).
+**Usual approach:** Of 379 studies (unique studies; 79 up to 2019), the most frequent design is a per-participant model (90), then leave-one-subject-out tests (75) and subject-specific layers (34).
 
 **State of the art:** a sEEG sequence-to-sequence phoneme decoder (25-patient cohort) transferred to a held-out subject: PER 57% within-subject, 49% after transfer, 45% with four sources (2025) [[8]](#ref-8) [later].
 
@@ -42,7 +42,7 @@ For participant a, task transfer cut WER by 31% and participant transfer by abou
 
 ### M12 Evaluation: repeats, not unseen sentences
 
-**Usual approach:** Of the 145 studies, 21 describe a sentence-disjoint test, 10 repeated sentences (pattern match, upper bounds); none of 29 up to 2019 matches either (Appendix). Makin et al. hold out random repeat blocks, about 10% of data.
+**Usual approach:** Of the 145 studies, 21 describe a sentence-disjoint test, 10 repeated sentences (upper bounds); none of 29 up to 2019 matches either (Appendix). Makin et al. hold out random repeat blocks, about 10% of data.
 
 **State of the art:** 23.8% online WER on sentences never duplicated in training, 125,000 words (2023) [[5]](#ref-5) [later]; from ECoG, 25.5% on 249 untrained sentences [[7]](#ref-7) [later].
 
@@ -52,19 +52,19 @@ That majority is later work; behind needs 3 earlier comparable studies, and only
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Overt reading | Cued or overt speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | MFCC loss | Paired audio (5 of 11) (pattern match 16) | No audio target [[7]](#ref-7) | standard |
-| M03 Training and adaptation | Transfer | Per-subject model (90 of 379) (pattern match 379) | Group transfer, 45% PER [[8]](#ref-8) | standard |
-| M04 Use-time action | Overt reading | Cued or overt speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | High-density ECoG, 4 mm | ECoG (233 of 246) (slot-filled 7,329) | 253-electrode ECoG [[7]](#ref-7) | standard |
-| M06 Processing and decoding | Encoder–decoder, no LM | CTC 63 of 145 (pattern match 145) | 2.5% WER [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | None | n-gram or neural LM (slot-filled 119) | – | standard |
-| M08 Output | Words, 1,806 classes | Phonemes 63 of 145 (pattern match 145) | Phonemes, 2.5% WER [[6]](#ref-6) | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Corrected prompt text | Prompt text (slot-filled 234) | – | standard |
-| M12 Evaluation | Held-out repeat blocks | Disjoint 21 of 145 (pattern match 145) | 23.8% unseen [[5]](#ref-5) | standard |
-| M13 Device and cost | Offline clinical | Offline laboratory (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Overt reading | Cued or overt speech (3,882) | – | standard |
+| M02 Training-only supervision | MFCC loss | Paired audio (5 of 11) (16) | No audio target [[7]](#ref-7) | standard |
+| M03 Training and adaptation | Transfer | Per-subject model (90 of 379) (379) | Group transfer, 45% PER [[8]](#ref-8) | standard |
+| M04 Use-time action | Overt reading | Cued or overt speech (5,595) | – | standard |
+| M05 Sensors | High-density ECoG, 4 mm | ECoG (233 of 246) (7,329) | 253-electrode ECoG [[7]](#ref-7) | standard |
+| M06 Processing and decoding | Encoder–decoder, no LM | CTC 63 of 145 (145) | 2.5% WER [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | None | n-gram or neural LM (119) | – | standard |
+| M08 Output | Words, 1,806 classes | Phonemes 63 of 145 (145) | Phonemes, 2.5% WER [[6]](#ref-6) | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Corrected prompt text | Prompt text (234) | – | standard |
+| M12 Evaluation | Held-out repeat blocks | Disjoint 21 of 145 (145) | 23.8% unseen [[5]](#ref-5) | standard |
+| M13 Device and cost | Offline clinical | Offline laboratory (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 

@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05), the speaking mode (M04) and the model transfer (M03); all three are standard, because one male speaker supplied training and test data and nothing is repeated. None of the ledger studies before 2002-10 uses a conducted sensor (Appendix), but multisensor word recognition in high noise dates to 1986 [[2]](#ref-2); the earlier whisper recognizers [[3]](#ref-3), [[4]](#ref-4) and the 1986 work are not cited. The main overreach is noise immunity: the text says music and TV news "did not affect" recognition (§6), while Table 1 shows word error rising from 6.67% to 10.83%, with no noise level and no air-microphone baseline. The 93.33% in quiet sits between the group's later 350-utterance MLLR+MAP results for the stethoscopic (88.9%) and silicone (93.9%) microphones [later] [[5]](#ref-5), which used other initial models and test sentences (inference).
+The paper [[1]](#ref-1) changes the sensor (M05), the speaking mode (M04) and the model transfer (M03); all three are standard, because one male speaker supplied training and test data and nothing is repeated. None of the studies before 2002-10 uses a conducted sensor (Appendix), but multisensor word recognition in high noise dates to 1986 [[2]](#ref-2); the earlier whisper recognizers [[3]](#ref-3), [[4]](#ref-4) and the 1986 work are not cited. The main overreach is noise immunity: the text says music and TV news "did not affect" recognition (§6), while Table 1 shows word error rising from 6.67% to 10.83%, with no noise level and no air-microphone baseline. The 93.33% in quiet sits between the group's later 350-utterance MLLR+MAP results for the stethoscopic (88.9%) and silicone (93.9%) microphones [later] [[5]](#ref-5), which used other initial models and test sentences<!--calc-->.
 
 ## Against the field, component by component
 
 ### M05 Sensors: conducted microphone behind the ear
 
-**Usual approach:** none of 82 ledger studies of conducted-sensor recognition (pattern match, unique studies) is first public before 2002-10 (Appendix); the [concurrent] Graciarena et al. combined a throat microphone with a standard one [[6]](#ref-6), and multisensor input was used for word recognition in 1986 [[2]](#ref-2). The paper uses the conducted channel alone (inference).
+**Usual approach:** none of 82 studies of conducted-sensor recognition (unique studies) is first public before 2002-10 (Appendix); the [concurrent] Graciarena et al. combined a throat microphone with a standard one [[6]](#ref-6), and multisensor input was used for word recognition in 1986 [[2]](#ref-2). The paper uses the conducted channel alone<!--calc-->.
 
 **State of the art:** 93.9% word accuracy, speaker-dependent 20K dictation, silicone NAM microphone, one male speaker, 350 adaptation and 48 test utterances, 2005 [[5]](#ref-5); 88.9% with the stethoscopic microphone.
 
-The site was found by trial and error on vowel and consonant power (§4.4); at the parotid, consonants were hardly recognized (§4.3), and no accuracy per site is reported. The authors expect the best position to vary with head shape (§6). The 5-point gap between builds (inference) shows the build matters. Verdict standard: new, but one speaker.
+The site was found by trial and error on vowel and consonant power (§4.4); at the parotid, consonants were hardly recognized (§4.3), and no accuracy per site is reported. The authors expect the best position to vary with head shape (§6). The 5-point gap between builds<!--calc--> shows the build matters. Verdict standard: new, but one speaker.
 
 ### M04 Use-time action: non-audible murmur
 
-**Usual approach:** whisper through an air microphone in both prior unvoiced-speech recognizers (pattern match, Appendix); the closer one reaches 74% word correct in 20,000-word dictation, speaker-independent, 4 test speakers [[4]](#ref-4).
+**Usual approach:** whisper through an air microphone in both prior unvoiced-speech recognizers (Appendix); the closer one reaches 74% word correct in 20,000-word dictation, speaker-independent, 4 test speakers [[4]](#ref-4).
 
 **State of the art:** murmur dictation at 93.9%, speaker-dependent, one speaker, 2005 [[5]](#ref-5).
 
@@ -57,19 +57,19 @@ Comparing one speaker-dependent speaker (word accuracy) with four speaker-indepe
 
 ### M03 Training: re-estimating ordinary-speech models
 
-**Usual approach:** the only prior study with a stated method trained a whisper model from scratch on 4,000 sentences from 80 speakers, after a normal-speech model gave 27% [[4]](#ref-4) (pattern match, Appendix); the paper re-estimates male-speech monophones on 2,100 NAM files of one speaker (§4.5).
+**Usual approach:** the only prior study with a stated method trained a whisper model from scratch on 4,000 sentences from 80 speakers, after a normal-speech model gave 27% [[4]](#ref-4) (Appendix); the paper re-estimates male-speech monophones on 2,100 NAM files of one speaker (§4.5).
 
 **State of the art:** MLLR+MAP from 3,000-state PTM models with 350 utterances, 93.9%, 2005 [[5]](#ref-5).
 
-The paper gives no result for the unmodified model on NAM (§6). On 72 NAM test utterances the [later] ASRU paper of the group reports -0.81% for unadapted PTM models, 71.09% for monophone MLLR with 200 utterances and 88.62% for PTM MLLR with 350 [[7]](#ref-7), against 90.83% here from 2,100 files: retraining wins against the same model type only (inference). Verdict standard.
+The paper gives no result for the unmodified model on NAM (§6). On 72 NAM test utterances the [later] ASRU paper of the group reports -0.81% for unadapted PTM models, 71.09% for monophone MLLR with 200 utterances and 88.62% for PTM MLLR with 350 [[7]](#ref-7), against 90.83% here from 2,100 files: retraining wins against the same model type only<!--calc-->. Verdict standard.
 
 ### M12 Evaluation: noise without level or baseline
 
-**Usual approach:** no ledger study tests a conducted sensor in noise before 2002-10 (Appendix); a throat-microphone study later reported a standard-microphone baseline [later] [[8]](#ref-8).
+**Usual approach:** no study tests a conducted sensor in noise before 2002-10 (Appendix); a throat-microphone study later reported a standard-microphone baseline [later] [[8]](#ref-8).
 
 **State of the art:** for murmur dictation, noise played at 50 and 60 dBA: 83.7% clean, 66.9% and 53.3% averaged over four noises, silicone microphone, one female speaker, 100 adaptation utterances, 2006 [later] [[9]](#ref-9).
 
-Levels are given only as "the volume which we usually enjoy" (§6). Accuracy falls from 93.33% to 90.00% and 89.17% (Table 1), a 50% and 62% relative rise in word error (inference). With audible speech under TV news, the group's NAM microphone lost 0.6 points and a close-talking microphone 2.7, word error +48% relative [later] [[10]](#ref-10) (inference): the sensor rejects TV noise for audible speech, murmur here does not. Verdict standard: noise is present but uncalibrated.
+Levels are given only as "the volume which we usually enjoy" (§6). Accuracy falls from 93.33% to 90.00% and 89.17% (Table 1), a 50% and 62% relative rise in word error<!--calc-->. With audible speech under TV news, the group's NAM microphone lost 0.6 points and a close-talking microphone 2.7, word error +48% relative [later] [[10]](#ref-10)<!--calc-->: the sensor rejects TV noise for audible speech, murmur here does not. Verdict standard: noise is present but uncalibrated.
 
 ## The 13 components
 
@@ -162,12 +162,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
-- [Non-Audible Murmur (NAM) Recognition](../non-audible-murmur-nam-recognition/) (2006). Sensor, murmur mode and HMM retraining (M05, M04, M03) are the authors' 2003 design, standard for lack of repetition; noise robustness lacks levels and an air baseline.
+- [Non-Audible Murmur (NAM) Recognition](../non-audible-murmur-nam-recognition/) (2006). Sensor, murmur mode and HMM retraining are the authors' 2003 design, standard for lack of repetition; noise robustness lacks levels and an air baseline.
 - [End-to-End Silent Speech Recognition with Acoustic Sensing](../end-to-end-silent-speech-recognition-with-acoustic-sensing/) (2021). Standard on sensing and decoding: phone-sonar phase features and an attention decoder work on 54 mouthed sentences of 29 words; the cross-user claim rests on tuning data that include the test users.
 - [EarCommand: "Hearing" Your Silent Speech Commands In Ear](../earcommand-hearing-your-silent-speech-commands-in-ear/) (2022). Earphone SSI senses ear-canal deformation with inaudible in-ear echoes to recognize silently mouthed commands; abstract reports 10.02% WER on 32 word commands and 12.33% on 25 sentence commands.
-- [Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces](../ultrathin-crystalline-silicon-based-strain-gauges-with-deep-learning-algorithms-for-silent-speech-in/) (2022). Eight silicon strain channels (M05) and a 3D CNN (M06) are standard; two pooled speakers and no seeds put the test (M12) behind; a held-out set reaches 56% before adaptation.
+- [Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces](../ultrathin-crystalline-silicon-based-strain-gauges-with-deep-learning-algorithms-for-silent-speech-in/) (2022). Eight silicon strain channels and a 3D CNN are standard; two pooled speakers and no seeds put the test behind; a held-out set reaches 56% before adaptation.
 - [EchoSpeech: Continuous Silent Speech Recognition on Minimally-obtrusive Eyewear Powered by Acoustic Sensing](../echospeech-continuous-silent-speech-recognition-on-minimally-obtrusive-eyewear-powered-by-acoustic/) (2023). Glasses-mounted inaudible FMCW sonar recognizes silent speech from facial skin echoes: 4.5% WER on 31 commands and 6.1% on connected digits in 12 users, with walking/noise tests and a 73.3 mW demo.
-- [WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions](../wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) (2023). WESPER trains a whisper-to-normal converter with no paired data (M02, ahead); its unit route (M06) is untested against baselines, and its ASR gain trails a recognizer fine-tuned on labelled whisper.
+- [WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions](../wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) (2023). WESPER trains a whisper-to-normal converter with no paired data, ahead of the field; its unit route is untested against baselines, and its ASR gain trails a recognizer fine-tuned on whisper.
 
 ---
 

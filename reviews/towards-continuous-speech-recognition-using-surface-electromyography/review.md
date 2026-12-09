@@ -4,7 +4,7 @@ Jou, S.-C., Schultz, T., Walliczek, M., Kraft, F., Waibel, A. · Proc. Interspee
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the surface-EMG recognizer (M06), from whole-word classifiers to context-independent phone HMMs over time-domain E4 features, and decodes with a trigram LM over 108 words (M07); both are standard. Continuous phone decoding is new to sEMG, where all 7 earlier decoders classify isolated words or phonemes (Appendix), but phone recognition with a bigram from articulatory data came first [[2]](#ref-2), and all results come from one speaker in one session (Sec. 2.1), behind four earlier sEMG decoders that test two or three speakers (M12). The headline 86.8% to 32.0% WER (Abstract) changes features and EMG delay together: 86.8% is plain spectra at 0 ms (Fig. 2, read from figure), while at 50 ms the best spectral-plus-temporal set, SSMR, is about 41% against 32% for E4 (Fig. 5, read from figure), about 9 points (inference). The decoding list holds exactly the words of the 12 test sentences (Sec. 2.3), so 32.0% is a closed-list result.
+The paper [[1]](#ref-1) changes the surface-EMG recognizer (M06), from whole-word classifiers to context-independent phone HMMs over time-domain E4 features, and decodes with a trigram LM over 108 words (M07); both are standard. Continuous phone decoding is new to sEMG, where all 7 earlier decoders classify isolated words or phonemes (Appendix), but phone recognition with a bigram from articulatory data came first [[2]](#ref-2), and all results come from one speaker in one session (Sec. 2.1), behind four earlier sEMG decoders that test two or three speakers (M12). The headline 86.8% to 32.0% WER (Abstract) changes features and EMG delay together: 86.8% is plain spectra at 0 ms (Fig. 2, read from figure), while at 50 ms the best spectral-plus-temporal set, SSMR, is about 41% against 32% for E4 (Fig. 5, read from figure), about 9 points<!--calc-->. The decoding list holds exactly the words of the 12 test sentences (Sec. 2.3), so 32.0% is a closed-list result.
 
 ## Against the field, component by component
 
@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes the surface-EMG recognizer (M06), from whole-wor
 
 **State of the art:** On the one-speaker Gaddy benchmark, a 10-model neural ensemble with LLM rescoring reaches 3.7% WER on vocal EMG, open vocabulary [[7]](#ref-7) [later] (2024), against 32.0% here on audible EMG with a closed 108-word list and 45.9 minutes of training data.
 
-The claim that earlier EMG work "was limited to isolated word recognition" (Abstract) holds for "isolated", not for "word": two priors classify phonemes (Appendix), so units "restrained to a whole utterance" (Sec. 1) overstates. Beyond EMG, speaker-dependent phone recognition from EMA, EPG and laryngograph data with a phone bigram reached 55% accuracy for one speaker in 2000 [[2]](#ref-2). Their own "first phoneme-based system" (Sec. 1) is [concurrent], on the same data, classifying articulatory features [[8]](#ref-8). Only 35 of the 108 decoding words occur in the 415-word training vocabulary (Sec. 2.3); the other 73 are out of reach for word models (inference). Verdict: standard: a new design shown on one speaker and one session.
+The claim that earlier EMG work "was limited to isolated word recognition" (Abstract) holds for "isolated", not for "word": two priors classify phonemes (Appendix), so units "restrained to a whole utterance" (Sec. 1) overstates. Beyond EMG, speaker-dependent phone recognition from EMA, EPG and laryngograph data with a phone bigram reached 55% accuracy for one speaker in 2000 [[2]](#ref-2). Their own "first phoneme-based system" (Sec. 1) is [concurrent], on the same data, classifying articulatory features [[8]](#ref-8). Only 35 of the 108 decoding words occur in the 415-word training vocabulary (Sec. 2.3); the other 73 are out of reach for word models<!--calc-->. Verdict: standard: a new design shown on one speaker and one session.
 
 ### M07 Lexicon and language model: test-word list with a trigram LM
 
@@ -52,7 +52,7 @@ The authors cite variability (Sec. 2.1) from their group's 2005 study, which had
 
 ## Where the claims outrun the evidence
 
-- The authors state that delay modelling helps (Abstract, Secs. 4.1, 5), yet the headline credits the whole drop to the features (Abstract): at 50 ms plain spectra give about 79% (Fig. 5, read from figure), so about 47 of the 54.8 points remain at a common delay (inference).
+- The authors state that delay modelling helps (Abstract, Secs. 4.1, 5), yet the headline credits the whole drop to the features (Abstract): at 50 ms plain spectra give about 79% (Fig. 5, read from figure), so about 47 of the 54.8 points remain at a common delay<!--calc-->.
 - Features, context width and delay are chosen by test-set WER (Figs. 2-5); E4 alone spans about 32% to 38% over delays (Fig. 4, read from figure).
 - "Continuous speech recognition" (title) rests on a decoding list equal to the test words (Sec. 2.3).
 

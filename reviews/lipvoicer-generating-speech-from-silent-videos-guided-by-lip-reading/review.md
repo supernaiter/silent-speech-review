@@ -4,29 +4,29 @@ Yemini, Y., Shamsian, A., Bracha, L., Gannot, S., Fetaya, E. · ICLR 2024 · 202
 
 ## Verdict
 
-LipVoicer [[1]](#ref-1) changes three components: lip-reader text steers synthesis at use time (M07), a CTC recognizer trained on noised mel-spectrograms carries all text supervision (M02), and a video-conditioned diffusion model generates the mel-spectrogram (M06). The authors' claim (Sec. 1) to be the first to condition a video-to-speech synthesizer on lip-reader text holds against 165 ledger studies (Appendix), with [[2]](#ref-2) [concurrent]. M07 is still standard: lip-to-text plus TTS already used such text [[3]](#ref-3), and no gain over it is shown. The words come from the lip reader, not the synthesizer: on LRS3 output WER is 21.4% against the lip reader's 19.1%, 5.4% with ground-truth text, and 86.2% without guidance, worse than the Lip2Speech baseline at 57.4% (Tables 4, 6, 7). No baseline received that text, so "state-of-the-art results" (Sec. 1) pit a 2023 lip reader against text-free synthesizers. M02, M06 and M12 are standard; the main tables score words with an ASR from the same work as the lip reader.
+LipVoicer [[1]](#ref-1) changes three components: lip-reader text steers synthesis at use time (M07), a CTC recognizer trained on noised mel-spectrograms carries all text supervision (M02), and a video-conditioned diffusion model generates the mel-spectrogram (M06). The authors' claim (Sec. 1) to be the first to condition a video-to-speech synthesizer on lip-reader text holds against 165 studies (Appendix), with [[2]](#ref-2) [concurrent]. M07 is still standard: lip-to-text plus TTS already used such text [[3]](#ref-3), and no gain over it is shown. The words come from the lip reader, not the synthesizer: on LRS3 output WER is 21.4% against the lip reader's 19.1%, 5.4% with ground-truth text, and 86.2% without guidance, worse than the Lip2Speech baseline at 57.4% (Tables 4, 6, 7). No baseline received that text, so "state-of-the-art results" (Sec. 1) pit a 2023 lip reader against text-free synthesizers. M02, M06 and M12 are standard; the main tables score words with an ASR from the same work as the lip reader.
 
 ## Against the field, component by component
 
 ### M07 Lexicon and auxiliary information: lip-reader text guidance
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match, Appendix), 15 name predicted or lip-read text and 7 classifier or ASR guidance; earlier hits use text as a training loss or scoring transcript, or run lip-to-text plus TTS as a baseline [[3]](#ref-3).
+**Usual approach:** Of 165 video-to-speech studies (Appendix), 15 name predicted or lip-read text and 7 classifier or ASR guidance; earlier hits use text as a training loss or scoring transcript, or run lip-to-text plus TTS as a baseline [[3]](#ref-3).
 
-**State of the art:** LipVoicer itself (2023): with AUTO-AVSR it is lowest in two [later] LRS3 tables: 20.62% against 27.55% to 30.22% [[4]](#ref-4), and 22.24% against 23.73% for Watch Your Speech [[5]](#ref-5). LipAdapter's 21.2% (Whisper-Large) sits beside LipVoicer's self-reported 21.4%, a cross-evaluator gap (inference) [[6]](#ref-6).
+**State of the art:** LipVoicer itself (2023): with AUTO-AVSR it is lowest in two [later] LRS3 tables: 20.62% against 27.55% to 30.22% [[4]](#ref-4), and 22.24% against 23.73% for Watch Your Speech [[5]](#ref-5). LipAdapter's 21.2% (Whisper-Large) sits beside LipVoicer's self-reported 21.4%, a cross-evaluator gap<!--calc--> [[6]](#ref-6).
 
-Output WER tracks the lip reader: 19.1% to 21.4% with Ma et al. (2023), 32.3% to 38.1% with Ma et al. (2022), 0% to 5.4% with ground truth (Table 7); the synthesizer adds 2.3 to 5.8 points (inference). Lip2Speech ([concurrent]) uses text only in training losses [[7]](#ref-7); Hegde et al. condition a visual TTS on noisy lip-to-text output and report only the lip reader's WER (Table 3) [[2]](#ref-2). Verdict: standard; the gain over a cascade fed the same text is not measured.
+Output WER tracks the lip reader: 19.1% to 21.4% with Ma et al. (2023), 32.3% to 38.1% with Ma et al. (2022), 0% to 5.4% with ground truth (Table 7); the synthesizer adds 2.3 to 5.8 points<!--calc-->. Lip2Speech ([concurrent]) uses text only in training losses [[7]](#ref-7); Hegde et al. condition a visual TTS on noisy lip-to-text output and report only the lip reader's WER (Table 3) [[2]](#ref-2). Verdict: standard; the gain over a cascade fed the same text is not measured.
 
 ### M02 Training-only supervision: noise-conditioned CTC recognizer
 
-**Usual approach:** Paired-audio targets (31 of 64 slot-filled studies with an M03 supervision record); 13 of 165 name a CTC loss and 10 an ASR or text loss on the generator (pattern match), as in Lip2Speech [[7]](#ref-7). LipVoicer keeps MelGen text-free and fine-tunes a time-step-aware ASR by CTC on noised mel-spectrograms (App. A.4).
+**Usual approach:** Paired-audio targets (31 of 64 studies with an M03 supervision record); 13 of 165 name a CTC loss and 10 an ASR or text loss on the generator, as in Lip2Speech [[7]](#ref-7). LipVoicer keeps MelGen text-free and fine-tunes a time-step-aware ASR by CTC on noised mel-spectrograms (App. A.4).
 
 **State of the art:** No later design beats it on LRS3 WER; Watch Your Speech (2026, [later]) trains on ground-truth text without guidance: 23.73% against 22.24% [[5]](#ref-5).
 
-Two of 165 name a noise-conditioned recognizer (pattern match, Appendix), LipVoicer among them; the scheme follows Guided-TTS [[8]](#ref-8) (Sec. 4). Output hinges on the guiding ASR: the same ASR early-stopped at 6.1% instead of 3.6% WER raises output WER from 21.4% to 76.3% (Table 11). Verdict: standard.
+Two of 165 name a noise-conditioned recognizer (Appendix), LipVoicer among them; the scheme follows Guided-TTS [[8]](#ref-8) (Sec. 4). Output hinges on the guiding ASR: the same ASR early-stopped at 6.1% instead of 3.6% WER raises output WER from 21.4% to 76.3% (Table 11). Verdict: standard.
 
 ### M06 Decoder: video-conditioned diffusion
 
-**Usual approach:** Of 165 studies (pattern match, published counts), 54 name adversarial training, 22 a diffusion decoder. MelGen is a 400-step DDPM with classifier-free guidance on face and mouth video (App. A.3).
+**Usual approach:** Of 165 studies (published counts), 54 name adversarial training, 22 a diffusion decoder. MelGen is a 400-step DDPM with classifier-free guidance on face and mouth video (App. A.3).
 
 **State of the art:** V2SFlow (2024, [later]), 28.5% LRS3 WER without text [[9]](#ref-9); DiffV2S is the [concurrent] diffusion design [[10]](#ref-10).
 
@@ -34,29 +34,29 @@ MelGen alone (w2 = 0) scores 86.2% WER at STOI-Net 0.93 and DNSMOS 3.16, against
 
 ### M12 Evaluation: ASR WER and opinion scores
 
-**Usual approach:** Of 165 studies (pattern match, published counts), 83 name a listener test, 51 unseen speakers and 38 ASR WER on the output. LipVoicer has a listener test and ASR WER, with 16 annotators per sample (Sec. 5.1, Appendix G)
+**Usual approach:** Of 165 studies (published counts), 83 name a listener test, 51 unseen speakers and 38 ASR WER on the output. LipVoicer has a listener test and ASR WER, with 16 annotators per sample (Sec. 5.1, Appendix G)
 
 **State of the art:** No later study tests LipVoicer by listener transcription; SLD-L2S (2026, [later]) re-scores it at 20.62% LRS3 WER with AUTO-AVSR [[4]](#ref-4).
 
-The evaluation ASR and the lip reader are both Ma et al. (2023) (Sec. 5), so their errors may correlate (inference). Listener intelligibility is a rating (3.44 against 4.38 for ground truth, Table 2), not transcription. Verdict: standard.
+The evaluation ASR and the lip reader are both Ma et al. (2023) (Sec. 5), so their errors may correlate<!--calc-->. Listener intelligibility is a rating (3.44 against 4.38 for ground truth, Table 2), not transcription. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRS2, LRS3, GRID overt speech | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | CTC on noised mel for guiding ASR | Paired-audio targets (slot-filled 31) | [[5]](#ref-5) (2026): LRS3 WER 23.73% (LipVoicer 22.24%) | standard |
-| M03 Training and adaptation | No spread; weights by listening | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt speech, audio removed | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Face frame, 88x88 mouth crop | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | 400-step DDPM, CFG on video | Adversarial training (pattern match 54) | [[9]](#ref-9) (2024): LRS3 WER 28.5% | standard |
-| M07 Lexicon and LM | Lip-reader text via ASR guidance | Video only, no text (pattern match 150) | [[4]](#ref-4) (2026): LipVoicer re-scored 20.62% | standard |
-| M08 Output | 16 kHz waveform, DiffWave | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Corpus transcripts and splits | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | ASR WER, 16 raters per sample | Listener test (pattern match 83) | [[4]](#ref-4) (2026): LipVoicer re-scored 20.62% | standard |
-| M13 Device and cost | Offline; misuse named | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | LRS2, LRS3, GRID overt speech | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | CTC on noised mel for guiding ASR | Paired-audio targets (31) | [[5]](#ref-5) (2026): LRS3 WER 23.73% (LipVoicer 22.24%) | standard |
+| M03 Training and adaptation | No spread; weights by listening | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt speech, audio removed | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Face frame, 88x88 mouth crop | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | 400-step DDPM, CFG on video | Adversarial training (54) | [[9]](#ref-9) (2024): LRS3 WER 28.5% | standard |
+| M07 Lexicon and LM | Lip-reader text via ASR guidance | Video only, no text (150) | [[4]](#ref-4) (2026): LipVoicer re-scored 20.62% | standard |
+| M08 Output | 16 kHz waveform, DiffWave | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Corpus transcripts and splits | Corpus references (234) | – | standard |
+| M12 Evaluation | ASR WER, 16 raters per sample | Listener test (83) | [[4]](#ref-4) (2026): LipVoicer re-scored 20.62% | standard |
+| M13 Device and cost | Offline; misuse named | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 

@@ -35,33 +35,33 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-AE-MSR [[1]](#ref-1) changes processing (M06): a lip-guided mask enhancer before an audio-visual EleAtt-GRU recogniser, and a pseudo-3D (P3D) front-end; both standard. Using the video to enhance and then to recognise was done with HMMs in 2002 and 2013 [[2]](#ref-2), [[3]](#ref-3). The authors credit the enhancer's 1D ResNet block to My Lips Are Concealed [[4]](#ref-4) and claim the TCN upgrade (§1, §3.1). At 0 dB the second visual pass takes VA 32.5% to VAV 25.5% WER (Table 3), but each system runs once and seven baseline cells equal published values [[5]](#ref-5) from other data and babble (inference). The LRW result clears the closest boundary-free prior, 84.33% [[6]](#ref-6), only if no word boundaries were used, which is unstated; [concurrent] work reports 85.3% [[7]](#ref-7).
+AE-MSR [[1]](#ref-1) changes processing (M06): a lip-guided mask enhancer before an audio-visual EleAtt-GRU recogniser, and a pseudo-3D (P3D) front-end; both standard. Using the video to enhance and then to recognise was done with HMMs in 2002 and 2013 [[2]](#ref-2), [[3]](#ref-3). The authors credit the enhancer's 1D ResNet block to My Lips Are Concealed [[4]](#ref-4) and claim the TCN upgrade (§1, §3.1). At 0 dB the second visual pass takes VA 32.5% to VAV 25.5% WER (Table 3), but each system runs once and seven baseline cells equal published values [[5]](#ref-5) from other data and babble<!--calc-->. The LRW result clears the closest boundary-free prior, 84.33% [[6]](#ref-6), only if no word boundaries were used, which is unstated; [concurrent] work reports 85.3% [[7]](#ref-7).
 
 ## Against the field, component by component
 
 ### M06 Processing: lip-guided enhancement before audio-visual recognition
 
-**Usual approach:** Of 86 AVSR decoders public before 2019-11 (pattern match, Appendix), 54 mention MFCC or filterbank input and 19 any audio enhancement; on reading, 2 feed a visually enhanced signal to an audio-visual recogniser [[2]](#ref-2), [[3]](#ref-3). AE-MSR inserts a separately trained, frozen mask estimator (§3.1, §4.3).
+**Usual approach:** Of 86 AVSR decoders public before 2019-11 (Appendix), 54 mention MFCC or filterbank input and 19 any audio enhancement; on reading, 2 feed a visually enhanced signal to an audio-visual recogniser [[2]](#ref-2), [[3]](#ref-3). AE-MSR inserts a separately trained, frozen mask estimator (§3.1, §4.3).
 
 **State of the art:** [Later] Shi and colleagues (2022) build LRS3 babble from 30 clips following AE-MSR and list AV-HuBERT (433 h labelled, self-supervised pre-training, noise-augmented fine-tuning, no enhancer) at 5.8% WER at 0 dB beside AE-MSR's 25.5% [[8]](#ref-8); the noise draws differ. CMA's 4.4% is tabulated second-hand [[9]](#ref-9).
 
-Read precedents: AVCDCN with audio-visual decoding on connected digits [[2]](#ref-2), twin-HMM enhancement before a speaker-dependent GRID recogniser [[3]](#ref-3), and an audio-visual enhancer feeding an audio-only LSTM phone recogniser [[10]](#ref-10). The AE design (upsampled video, recurrent fusion, sigmoid mask) follows [[4]](#ref-4), not the convolutional fusion of [[11]](#ref-11). Adding the enhancer takes AV 41.1% to VAV 25.5% at 0 dB (Table 3). For retrained HMMs on matched-noise digits, Deligne et al. find audio-visual ASR without enhancement and with AVCDCN "become very similar" [[2]](#ref-2); its transfer to AE-MSR is untested (inference). §4.3 trains the MSR sub-network on clean magnitudes, and the AV column rises from 6.8% clean to 32.2% at 10 dB (Table 3), so no noise-trained AV model is run on AE-MSR's noise. Verdict: standard.
+Read precedents: AVCDCN with audio-visual decoding on connected digits [[2]](#ref-2), twin-HMM enhancement before a speaker-dependent GRID recogniser [[3]](#ref-3), and an audio-visual enhancer feeding an audio-only LSTM phone recogniser [[10]](#ref-10). The AE design (upsampled video, recurrent fusion, sigmoid mask) follows [[4]](#ref-4), not the convolutional fusion of [[11]](#ref-11). Adding the enhancer takes AV 41.1% to VAV 25.5% at 0 dB (Table 3). For retrained HMMs on matched-noise digits, Deligne et al. find audio-visual ASR without enhancement and with AVCDCN "become very similar" [[2]](#ref-2); its transfer to AE-MSR is untested<!--calc-->. §4.3 trains the MSR sub-network on clean magnitudes, and the AV column rises from 6.8% clean to 32.2% at 10 dB (Table 3), so no noise-trained AV model is run on AE-MSR's noise. Verdict: standard.
 
 ### M06 Processing: P3D front-end and EleAtt-GRU decoder
 
-**Usual approach:** Of 17 LRW decoders public before 2019-11 (pattern match, Appendix), 13 mention both a 3D convolution and a ResNet; pseudo-3D appears in 2, neither as the front-end used. AE-MSR uses a 50-layer P3D (§3.1).
+**Usual approach:** Of 17 LRW decoders public before 2019-11 (Appendix), 13 mention both a 3D convolution and a ResNet; pseudo-3D appears in 2, neither as the front-end used. AE-MSR uses a 50-layer P3D (§3.1).
 
 **State of the art:** [Later] SyncVSR (2024) reaches 93.2% LRW top-1 without word boundaries (95.0% with), from 157 h of LRW video with vq-wav2vec audio-token targets, mean of three runs [[12]](#ref-12); AE-MSR reaches 84.8% (Table 1).
 
-Table 1 cites 83.0% as the state of the art (§5.1), yet 84.07% [[13]](#ref-13) and 84.33% without word boundaries (88.08% with) [[6]](#ref-6) came earlier. AE-MSR does not state word-boundary use; 84.8% clears 84.33% by half a point in a lone run (inference). The EleAtt-GRU claim (§3.2) sets EG-seq2seq (LRW-pretrained P3D, LRS3) against TM-seq2seq values pre-trained on MV-LRS, LRS2 and LRS3 [[5]](#ref-5); the visual-only gap (59.9% to 57.8%, Table 2) mixes front-end, data and decoder, and no ablation swaps P3D. Verdict: standard.
+Table 1 cites 83.0% as the state of the art (§5.1), yet 84.07% [[13]](#ref-13) and 84.33% without word boundaries (88.08% with) [[6]](#ref-6) came earlier. AE-MSR does not state word-boundary use; 84.8% clears 84.33% by half a point in a lone run<!--calc-->. The EleAtt-GRU claim (§3.2) sets EG-seq2seq (LRW-pretrained P3D, LRS3) against TM-seq2seq values pre-trained on MV-LRS, LRS2 and LRS3 [[5]](#ref-5); the visual-only gap (59.9% to 57.8%, Table 2) mixes front-end, data and decoder, and no ablation swaps P3D. Verdict: standard.
 
 ### M12 Evaluation: noisy-test protocol and baselines
 
-**Usual approach:** Of the 86 prior AVSR decoders (pattern match, Appendix), 50 mention stated-SNR tests and 32 babble; 5 mention run variability or significance, 3 on reading, all on small-vocabulary corpora. AE-MSR gives one WER per system per condition (§5).
+**Usual approach:** Of the 86 prior AVSR decoders (Appendix), 50 mention stated-SNR tests and 32 babble; 5 mention run variability or significance, 3 on reading, all on small-vocabulary corpora. AE-MSR gives one WER per system per condition (§5).
 
 **State of the art:** [Later] USR 2.0 (2026) reports mean and standard deviation over three seeds on LRS3 [[14]](#ref-14).
 
-Seven baseline cells in Tables 2–3 (TM-seq2seq 9.0%, 59.9%, 8.0%, 60.5%, 44.3%; Google 10.4%, 70.3%) equal the values of [[5]](#ref-5), whose noisy models were fine-tuned with 0 dB babble from 20 LRS2 utterances; AE-MSR says it reproduced and evaluated that model "at different noise levels" (§4.3) and mixes 30 LRS3 utterances, so the 0 dB cells appear reused (inference). Verdict: standard, not behind: the 3 prior variability reports all use small-vocabulary corpora (Appendix).
+Seven baseline cells in Tables 2–3 (TM-seq2seq 9.0%, 59.9%, 8.0%, 60.5%, 44.3%; Google 10.4%, 70.3%) equal the values of [[5]](#ref-5), whose noisy models were fine-tuned with 0 dB babble from 20 LRS2 utterances; AE-MSR says it reproduced and evaluated that model "at different noise levels" (§4.3) and mixes 30 LRS3 utterances, so the 0 dB cells appear reused<!--calc-->. Verdict: standard, not behind: the 3 prior variability reports all use small-vocabulary corpora (Appendix).
 
 ## The 13 components
 
@@ -72,13 +72,13 @@ Seven baseline cells in Tables 2–3 (TM-seq2seq 9.0%, 59.9%, 8.0%, 60.5%, 44.3%
 | M03 Training and adaptation | Frozen LRW front-end; babble p = 0.25; curriculum | Supervised, babble-augmented | – | standard |
 | M04 Use-time action | Noisy voiced speech, lip video | Overt speech | – | standard |
 | M05 Sensors | 16 kHz audio; 112x112 mouth, 25 fps | Mic plus camera | – | standard |
-| M06 Processing and decoding | Lip-guided mask enhancer before AV EleAtt-GRU; P3D front-end | No enhancer; MFCC or filterbank, mentions of 86 prior AVSR (pattern match 54) | [[8]](#ref-8) (2022): 5.8% AV WER, LRS3 0 dB babble | standard |
+| M06 Processing and decoding | Lip-guided mask enhancer before AV EleAtt-GRU; P3D front-end | No enhancer; MFCC or filterbank, mentions of 86 prior AVSR (54) | [[8]](#ref-8) (2022): 5.8% AV WER, LRS3 0 dB babble | standard |
 | M07 Lexicon and LM | No external LM (Table 2) | No LM | – | standard |
 | M08 Output | 41 outputs (listed tokens sum to 40); 500 LRW words | Characters | – | standard |
 | M09 Confirmation | None | Offline | – | not applicable |
 | M10 Correction | None | Offline | – | not applicable |
 | M11 Reference construction | LRS3, LRW splits; test partition not stated | Benchmark splits | – | not reported |
-| M12 Evaluation | No spread, six conditions; seven cells equal published values | Stated-SNR test, mentions of 86 prior AVSR (pattern match 50) | [[14]](#ref-14) (2026): three seeds | standard |
+| M12 Evaluation | No spread, six conditions; seven cells equal published values | Stated-SNR test, mentions of 86 prior AVSR (50) | [[14]](#ref-14) (2026): three seeds | standard |
 | M13 Device and cost | 1 GPU, 15 days; no inference cost | Training cost only | – | standard |
 
 ## Where the claims outrun the evidence
@@ -150,12 +150,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads (M04) and t-CWT band analysis with pseudo-PAC (M06) are standard; evaluation (M12) is behind: no chance level, features chosen on all trials.
+- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads and t-CWT band analysis with pseudo-PAC are standard; evaluation is behind: no chance level, features chosen on all trials.
 - [Brain2Char: a deep architecture for decoding text from brain recordings](../brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings/) (2020). Character CTC decoding from ECoG; all changes are standard. The 7.0-10.6% WER relies on repeated sentences, as the authors concede, and unseen sentences average 80% WER.
-- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
-- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs (M06) and ImageNet weights (M03) were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
-- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays (M06) and overt-speech confound controls (M12) are standard: both have read priors, T5 alone carries them, and folds share words.
-- [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss (M02) is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
+- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading and CTC decoding; 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
+- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs and ImageNet weights were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
+- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays and overt-speech confound controls are standard: both have read priors, T5 alone carries them, and folds share words.
+- [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
 
 ---
 

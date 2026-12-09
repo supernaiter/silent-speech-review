@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05), adaptation (M03), operation (M13) and decoder (M06), and is ahead on none: consumer headsets, imagined-speech user identification and the group's own identification-plus-intention framework came earlier [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4). M03 and M13 are not reported: no identification accuracy, calibration result, latency or online accuracy is given. Table I (62.00% wired, 46.67% wireless, three participants, no stated split) shows neither real-time use nor a benefit of personalisation. The 15.33-point wireless drop, 24.7% relative (inference), mixes device, channel count, EOG input and recordings, so the claim of bridging laboratory and real-world use (§IV) does not hold.
+The paper [[1]](#ref-1) changes the sensor (M05), adaptation (M03), operation (M13) and decoder (M06), and is ahead on none: consumer headsets, imagined-speech user identification and the group's own identification-plus-intention framework came earlier [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4). M03 and M13 are not reported: no identification accuracy, calibration result, latency or online accuracy is given. Table I (62.00% wired, 46.67% wireless, three participants, no stated split) shows neither real-time use nor a benefit of personalisation. The 15.33-point wireless drop, 24.7% relative<!--calc-->, mixes device, channel count, EOG input and recordings, so the claim of bridging laboratory and real-world use (§IV) does not hold.
 
 ## Against the field, component by component
 
 ### M05 Sensors: consumer wireless headset
 
-**Usual approach:** Of 167 imagined-speech EEG studies (pattern match, unique studies), 61 name a research-grade wired amplifier and 21 a consumer headset (Appendix). The paper adds the Emotiv EPOC X to the BrainAmp of its predecessor [[4]](#ref-4) (§II.A.2).
+**Usual approach:** Of 167 imagined-speech EEG studies (unique studies), 61 name a research-grade wired amplifier and 21 a consumer headset (Appendix). The paper adds the Emotiv EPOC X to the BrainAmp of its predecessor [[4]](#ref-4) (§II.A.2).
 
-**State of the art:** In 2026, an EPOC X study reports 98.10% on four commands plus neutral in 15 subjects with inference within 900 ms [[5]](#ref-5) [concurrent], from a random 80/20 sample split, so one recording can feed both sides (inference); neither it nor the paper reports a session hold-out.
+**State of the art:** In 2026, an EPOC X study reports 98.10% on four commands plus neutral in 15 subjects with inference within 900 ms [[5]](#ref-5) [concurrent], from a random 80/20 sample split, so one recording can feed both sides<!--calc-->; neither it nor the paper reports a session hold-out.
 
 Consumer headsets for imagined speech predate 2018: [[2]](#ref-2) uses 20 of 27 subjects from a 14-channel EPOC dataset whose protocol it attributes to a 2013 study. The device effect is not isolated: the wired input adds two EOG channels (§II.B), the paper lists 12 of the EPOC X's 14 electrodes, without AF3 and AF4 [[5]](#ref-5), and EPOC X preprocessing, sampling rate, participants and trials are not given. Verdict: standard.
 
 ### M03 Training and adaptation: user identification and calibration
 
-**Usual approach:** Six studies identify the user from imagined-speech EEG (pattern match, unique studies, target included; Appendix); the paper uses 30 s of resting EEG, then ten-trial-per-class fine-tuning (§II.C.3).
+**Usual approach:** Six studies identify the user from imagined-speech EEG (unique studies, target included; Appendix); the paper uses 30 s of resting EEG, then ten-trial-per-class fine-tuning (§II.C.3).
 
 **State of the art:** Derakhshesh et al. (arXiv 2025) identified 11 subjects at 99.44% accuracy with the last session held out [[3]](#ref-3). The group's 2024 study reports 0.995 [[4]](#ref-4) with all trials permuted, so test and training share sessions.
 
@@ -57,15 +57,15 @@ Without identification accuracy or a no-fine-tuning result, the wired result can
 
 ### M13 Device and cost: real-time application
 
-**Usual approach:** Of the same 167 studies, 112 use no online, real-time or closed-loop term (pattern match; Appendix): offline analysis is the default, and Table I is not labelled online.
+**Usual approach:** Of the same 167 studies, 112 use no online, real-time or closed-loop term (Appendix): offline analysis is the default, and Table I is not labelled online.
 
 **State of the art:** In 2024, Wu et al. reached 55.7% (adaptive) and 52.3% (static) online with two imagined syllables in 20 participants, chance 50% [[6]](#ref-6); the target's department reported 65% top-1 over 20 online trials in one participant, four classes including rest [[7]](#ref-7) [concurrent].
 
-No latency, decision rate or false activation is reported (§II.C.3), and the "outside of a controlled lab" claim (§III.B) names no setting. Because Table I is not labelled online and has no latency or false-activation data, its 46.67% is not evidence of practical use; [[6]](#ref-6), at 50% chance, is no yardstick for a four-class result (inference). Verdict: not reported.
+No latency, decision rate or false activation is reported (§II.C.3), and the "outside of a controlled lab" claim (§III.B) names no setting. Because Table I is not labelled online and has no latency or false-activation data, its 46.67% is not evidence of practical use; [[6]](#ref-6), at 50% chance, is no yardstick for a four-class result<!--calc-->. Verdict: not reported.
 
 ### M06 Processing: dual sequential transformer
 
-**Usual approach:** Of 165 studies with the model slot filled, the commonest named family is CNN (37; 48 are other) (slot-filled; Appendix).
+**Usual approach:** Of 165 studies with the model slot filled, the commonest named family is CNN (37; 48 are other) (Appendix).
 
 **State of the art:** 96.4% on four covert syllables with 1-s trials (94.5% without covert articulation), per-participant cross-validation, one class per recording run, 2019 [[8]](#ref-8).
 
@@ -75,26 +75,26 @@ No baseline or ablation is run; the predecessor's 0.47 [[4]](#ref-4) differs fro
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued speech imagery trials | Speech imagery, as at use time (imagined-speech EEG studies) (pattern match 167) | – | standard |
-| M02 Training-only supervision | Cue labels only | Training-only targets (slot-filled 31) | – | not applicable |
-| M03 Training and adaptation | Identification, then ten-trial fine-tuning | Imagined-speech user identification (pattern match 6) | 99.44%, session held out [[3]](#ref-3) | not reported |
-| M04 Use-time action | Cued imagined commands | Imagined or covert speech (slot-filled 4,015) | – | standard |
-| M05 Sensors | BrainAmp 30 EEG + 2 EOG; EPOC X 12 channels | Research-grade wired amplifier (pattern match 61) | 98.10%, random sample split [[5]](#ref-5) | standard |
-| M06 Processing and decoding | Temporal then spatial transformer | CNN, commonest named family of 165 (slot-filled 37) | 96.4%, four covert syllables [[8]](#ref-8) | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | not applicable |
-| M08 Output | One of four commands | Closed-set labels (slot-filled 3,760) | – | standard |
-| M09 Confirmation | Display of non-rest commands | None (slot-filled 82) | – | not reported |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Cue labels | Cue-defined labels (slot-filled 239) | – | standard |
-| M12 Evaluation | Accuracy, macro-F1; split undefined | Subject-specific accuracy (slot-filled 8,381) | – | not reported |
-| M13 Device and cost | Streaming application, no online results | Offline analysis (pattern match 112) | Online: 55.7% vs 50% chance [[6]](#ref-6) | not reported |
+| M01 Training-time action | Cued speech imagery trials | Speech imagery, as at use time (imagined-speech EEG studies) (167) | – | standard |
+| M02 Training-only supervision | Cue labels only | Training-only targets (31) | – | not applicable |
+| M03 Training and adaptation | Identification, then ten-trial fine-tuning | Imagined-speech user identification (6) | 99.44%, session held out [[3]](#ref-3) | not reported |
+| M04 Use-time action | Cued imagined commands | Imagined or covert speech (4,015) | – | standard |
+| M05 Sensors | BrainAmp 30 EEG + 2 EOG; EPOC X 12 channels | Research-grade wired amplifier (61) | 98.10%, random sample split [[5]](#ref-5) | standard |
+| M06 Processing and decoding | Temporal then spatial transformer | CNN, commonest named family of 165 (37) | 96.4%, four covert syllables [[8]](#ref-8) | standard |
+| M07 Lexicon and LM | None | None (120) | – | not applicable |
+| M08 Output | One of four commands | Closed-set labels (3,760) | – | standard |
+| M09 Confirmation | Display of non-rest commands | None (82) | – | not reported |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Cue labels | Cue-defined labels (239) | – | standard |
+| M12 Evaluation | Accuracy, macro-F1; split undefined | Subject-specific accuracy (8,381) | – | not reported |
+| M13 Device and cost | Streaming application, no online results | Offline analysis (112) | Online: 55.7% vs 50% chance [[6]](#ref-6) | not reported |
 
 ## Where the claims outrun the evidence
 
 - "Significant and meaningful performance" (§III.A) rests on three participants and no statistical test against the 25% chance level the authors cite.
 - Wireless average recall is 0.47±0.00 against 46.67±0.72% accuracy and per-class recall ± up to 0.26 (Table I, §III); ± is undefined.
 - Only commands "other than the 'rest' state" are displayed (§II.C.3), but the decoder has no rest class (Table I).
-- EOG enters the decoder with only a notch filter (§II.A.2, §II.B), so eye activity can carry class information (inference).
+- EOG enters the decoder with only a notch filter (§II.A.2, §II.B), so eye activity can carry class information<!--calc-->.
 - Wireless practicality cites handwriting and crowd-scene papers (§I); the authors' headset caveat (§III.B) is dropped in the conclusion (§IV).
 
 ## What the field needs next
@@ -148,10 +148,10 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A cross-species neural foundation model for end-to-end speech decoding](../a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
-- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features (M06) and phase vocoder (M08) standard, unablated; no listener test (M12, behind).
+- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features and phase vocoder standard, unablated; no listener test (evaluation, behind).
 - [Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding](../brain2speech-net-intelligible-real-time-brain-to-speech-synthesis-without-text-decoding/) (2026). Text-free synthesis is shown, but its real time is throughput, not causal synthesis, unseen-sentence WER is 2.3 times the cascade, and intelligibility rests on ratings and ASR.
-- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark (M03) confirms earlier reports that LaBraM gains nothing on speech EEG; decoders (M06) sit far below same-corpus results; test-subject early stopping (M12).
-- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder (M06) is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score (M12); no SNN ablation.
+- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark confirms earlier reports that LaBraM gains nothing on speech EEG; decoders sit far below same-corpus results; test-subject early stopping.
+- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score; no SNN ablation.
 - [iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding](../iphoneme-brain-to-text-communication-for-als-using-conformerxl-decoding/) (2026). Behind: 26.61% WER is four times the 6.67% holdout baseline on the same recordings; the T15 best-result claim fails, the scoring split is unnamed and the gaze interface is untested.
 
 ---

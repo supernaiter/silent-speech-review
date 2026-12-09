@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) changes the sensor (M05), depth sEEG where 5 of 8 earlie
 
 ### M05 Sensors: depth sEEG shafts
 
-**Usual approach:** Of 8 prior intracranial acoustic decoders, 5 use surface ECoG (one with added depth contacts [[6]](#ref-6)) [[7]](#ref-7), [[8]](#ref-8), [[9]](#ref-9), [[10]](#ref-10), 2 intracortical arrays [[11]](#ref-11), [[12]](#ref-12) and 1 depth sEEG, the group's own [[2]](#ref-2) (pattern match, designs checked in text, Appendix).
+**Usual approach:** Of 8 prior intracranial acoustic decoders, 5 use surface ECoG (one with added depth contacts [[6]](#ref-6)) [[7]](#ref-7), [[8]](#ref-8), [[9]](#ref-9), [[10]](#ref-10), 2 intracortical arrays [[11]](#ref-11), [[12]](#ref-12) and 1 depth sEEG, the group's own [[2]](#ref-2) (designs checked in text, Appendix).
 
 **State of the art:** Chen et al. (2025) [later] compare electrode types in one pipeline but different cohorts: nine sEEG-only participants reach a mean PCC of 0.798 against 0.825 for 43 with 64-contact ECoG grids (P = 0.035), while STOI+ and MCD do not differ significantly (subject-specific, offline, 50 English words) [[5]](#ref-5). The target's Dutch sentences have no matched value.
 
-The earlier sEEG study reached r = 0.62 ± 0.15 for one participant reading 100 Dutch words [[2]](#ref-2); the target's five average 0.654 (inference), range 0.43 to 0.80 (Sec. III), on sentences, so no change is shown. Three [concurrent] same-group sEEG synthesizers exist [[13]](#ref-13), [[14]](#ref-14), [[4]](#ref-4). Verdict: standard.
+The earlier sEEG study reached r = 0.62 ± 0.15 for one participant reading 100 Dutch words [[2]](#ref-2); the target's five average 0.654<!--calc-->, range 0.43 to 0.80 (Sec. III), on sentences, so no change is shown. Three [concurrent] same-group sEEG synthesizers exist [[13]](#ref-13), [[14]](#ref-14), [[4]](#ref-4). Verdict: standard.
 
 ### M06 Processing and decoding: one convolutional branch per shaft
 
-**Usual approach:** Of 11 prior acoustic decoders from neural recordings, 10 feed a flat channel vector and 1, the group's DenseNet, a grid-shaped 3D input [[8]](#ref-8); branches per electrode group: 0 of 11, excluding the group's own [[3]](#ref-3), which the target calls the model for its design (Sec. I) (pattern match, Appendix).
+**Usual approach:** Of 11 prior acoustic decoders from neural recordings, 10 feed a flat channel vector and 1, the group's DenseNet, a grid-shaped 3D input [[8]](#ref-8); branches per electrode group: 0 of 11, excluding the group's own [[3]](#ref-3), which the target calls the model for its design (Sec. I) (Appendix).
 
 **State of the art:** Chen et al. (2025) [later] replace grid-based operations with electrode coordinates, so one decoder takes "any electrode layout" [[5]](#ref-5) (0.798 sEEG-only PCC). The target rebuilds its network per patient (Sec. III).
 
@@ -26,7 +26,7 @@ No single-input CNN, linear or grid-style baseline runs on the same data. The be
 
 ### M12 Evaluation: time-swap null over the whole run
 
-**Usual approach:** 7 of 11 earlier decoders (7 of 8 intracranial) score an acoustic metric against a decoder-level null; the group's DenseNet [[8]](#ref-8) and sEEG study [[2]](#ref-2) retrain on time-swapped audio, as the target does 60 times per participant (Sec. III); 2 of 11 add listener tests [[9]](#ref-9), [[10]](#ref-10) (pattern match, designs checked in text, Appendix).
+**Usual approach:** 7 of 11 earlier decoders (7 of 8 intracranial) score an acoustic metric against a decoder-level null; the group's DenseNet [[8]](#ref-8) and sEEG study [[2]](#ref-2) retrain on time-swapped audio, as the target does 60 times per participant (Sec. III); 2 of 11 add listener tests [[9]](#ref-9), [[10]](#ref-10) (designs checked in text, Appendix).
 
 **State of the art:** Berezutskaya et al. (2023) [later] score r, VAD match and STOI against a data-shift null with an original-audio ceiling, and run listener identification (HD ECoG, five subjects, 12 overt words) [[15]](#ref-15).
 
@@ -40,21 +40,21 @@ The null matches the field, but each run is scored whole (Sec. III), with a 1-s 
 | M02 Training-only supervision | 40 log-mel of own audio | Paired-audio target | – | standard |
 | M03 Training and adaptation | Per participant | Per participant | – | standard |
 | M04 Use-time action | Overt, offline | Overt speech | – | standard |
-| M05 Sensors | Depth sEEG, clinical placement | Surface ECoG (of 8 intracranial prior) (pattern match 5) | [[5]](#ref-5) (2025): PCC 0.798 sEEG vs 0.825 ECoG; STOI+ no gap | standard |
-| M06 Processing and decoding | One CNN branch per shaft, merged | Flat channel vector (of 11 prior) (pattern match 10) | [[5]](#ref-5) (2025): any-layout input; PCC 0.798, sEEG | standard |
+| M05 Sensors | Depth sEEG, clinical placement | Surface ECoG (of 8 intracranial prior) (5) | [[5]](#ref-5) (2025): PCC 0.798 sEEG vs 0.825 ECoG; STOI+ no gap | standard |
+| M06 Processing and decoding | One CNN branch per shaft, merged | Flat channel vector (of 11 prior) (10) | [[5]](#ref-5) (2025): any-layout input; PCC 0.798, sEEG | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
 | M08 Output | Griffin-Lim, 8 iterations | Mixed vocoders | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Simultaneous audio | Recorded audio | – | standard |
-| M12 Evaluation | Per-bin r vs time-swap null | Decoder-level null (of 11 prior) (pattern match 7) | [[15]](#ref-15) (2023): r, VAD, STOI vs null; listener test | standard |
+| M12 Evaluation | Per-bin r vs time-swap null | Decoder-level null (of 11 prior) (7) | [[15]](#ref-15) (2023): r, VAD, STOI vs null; listener test | standard |
 | M13 Device and cost | Clinical sEEG, offline | Clinical monitoring, offline | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The Abstract's "has therefore not been harnessed for speech-related BCIs" exceeds the Introduction's "very limited attention", which cites sEEG perception decoding (Sec. I); the group's sEEG synthesis, first public 2020-12, did so [[2]](#ref-2). Contact sites are not given, so deep contributions are not shown; the authors call for that work (Sec. IV, p. 6048).
 - The claim of results "on par with previous results using ECoG recordings" (Sec. IV, p. 6048) gives no ECoG value or matched protocol; later cohort comparisons partly support it [[5]](#ref-5).
-- Fold construction is not stated (Sec. III, p. 6048). If folds split frames within utterances, neighbouring frames with 200 ms of context each side (Sec. II-B) straddle training and test (inference).
+- Fold construction is not stated (Sec. III, p. 6048). If folds split frames within utterances, neighbouring frames with 200 ms of context each side (Sec. II-B) straddle training and test<!--calc-->.
 
 ## What the field needs next
 

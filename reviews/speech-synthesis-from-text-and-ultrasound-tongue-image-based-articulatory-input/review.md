@@ -4,17 +4,17 @@ Csapó, T. G., Tóth, L., Gosztolya, G., Markó, A. · arXiv preprint · 2021 ·
 
 ## Verdict
 
-The paper changes one component: the acoustic model of a Merlin DNN-TTS receives 128 PCA coefficients of the ultrasound tongue image next to the linguistic features (M06) [[1]](#ref-1). The network is the usual frame-wise fully connected regression, and by the paper's own account EMA served earlier as input to articulatory TTS (Sec. 5), so M06 is standard and new only in its sensor. Test MCD falls for all 8 speakers, by 0.015 to 0.229 dB, about 2% on average (Table 1; inference), on roughly 10 test sentences each (inference), runs not reported. Excitation is mixed: test F0 correlation rises for 6 of 8 speakers (Table 4), BAP error rises for 6 of 8 by at most 0.014 (Table 2) and voicing error rises for all 8 (Table 5; inference). The paper reports no listening test, yet concludes the input "may increase the naturalness" (Sec. 5). The ultrasound comes from the very utterance being scored, and the authors state that needing both inputs makes the system unsuitable for direct TTS or a Silent Speech Interface (Sec. 5).
+The paper changes one component: the acoustic model of a Merlin DNN-TTS receives 128 PCA coefficients of the ultrasound tongue image next to the linguistic features (M06) [[1]](#ref-1). The network is the usual frame-wise fully connected regression, and by the paper's own account EMA served earlier as input to articulatory TTS (Sec. 5), so M06 is standard and new only in its sensor. Test MCD falls for all 8 speakers, by 0.015 to 0.229 dB, about 2% on average (Table 1)<!--calc-->, on roughly 10 test sentences each<!--calc-->, runs not reported. Excitation is mixed: test F0 correlation rises for 6 of 8 speakers (Table 4), BAP error rises for 6 of 8 by at most 0.014 (Table 2) and voicing error rises for all 8 (Table 5)<!--calc-->. The paper reports no listening test, yet concludes the input "may increase the naturalness" (Sec. 5). The ultrasound comes from the very utterance being scored, and the authors state that needing both inputs makes the system unsuitable for direct TTS or a Silent Speech Interface (Sec. 5).
 
 ## Against the field, component by component
 
 ### M06 Acoustic model: text plus ultrasound input
 
-**Usual approach:** The comparison set is ultrasound-to-speech mapping networks, which covers the paper's ultrasound branch, not the fusion. Of 51 such studies (pattern match, Appendix), 37 name a fully connected DNN, 31 a CNN [[2]](#ref-2), [[3]](#ref-3). The paper keeps that design, six hidden layers of 1,024 units (Sec. 2.3), and adds the ultrasound PCA stream, resampled to 200 Hz, to the text input (Sec. 2.2).
+**Usual approach:** The comparison set is ultrasound-to-speech mapping networks, which covers the paper's ultrasound branch, not the fusion. Of 51 such studies (Appendix), 37 name a fully connected DNN, 31 a CNN [[2]](#ref-2), [[3]](#ref-3). The paper keeps that design, six hidden layers of 1,024 units (Sec. 2.3), and adds the ultrasound PCA stream, resampled to 200 Hz, to the text input (Sec. 2.2).
 
 **State of the art:** The Appendix tallies hold no text-plus-ultrasound comparator. For the ultrasound-only task, Tongue2Speech [later] (2026) reaches 15.93% ASR WER on single-speaker TaL1 [[4]](#ref-4); the paper reports no intelligibility to compare.
 
-The paper's EMA predecessors used articulatory data as input, target or internal representation (Sec. 5). Within the ultrasound branch, multi-frame input was established: the group's 2017 DNN took 5 images [[2]](#ref-2), and a 3D CNN cut test MSE by about 21% relative to a 2D CNN [[5]](#ref-5); the paper describes no context window (inference). Text carries most of the result: test MCD is 5.447 to 6.566 dB from text alone, 7.050 to 8.396 dB from ultrasound alone (Table 1). Verdict: standard.
+The paper's EMA predecessors used articulatory data as input, target or internal representation (Sec. 5). Within the ultrasound branch, multi-frame input was established: the group's 2017 DNN took 5 images [[2]](#ref-2), and a 3D CNN cut test MSE by about 21% relative to a 2D CNN [[5]](#ref-5); the paper describes no context window<!--calc-->. Text carries most of the result: test MCD is 5.447 to 6.566 dB from text alone, 7.050 to 8.396 dB from ultrasound alone (Table 1). Verdict: standard.
 
 ### M05 Sensor: probe position (incidental)
 
@@ -22,11 +22,11 @@ The paper's EMA predecessors used articulatory data as input, target or internal
 
 **State of the art:** The misalignment measure, MSE between per-utterance mean images, comes from 2020 work that used it to flag recordings corrupted by misalignment or lack of gel [[7]](#ref-7); this paper relates it to synthesis error.
 
-Speakers whose test images differ from training (01fi, 04me, 05ms, 07me) show higher MCD (Fig. 2), an association the authors concede is unquantified (Sec. 4.2). The combined-system gain averages 0.099 dB for these four and 0.152 dB for the other four, which 4 speakers per group cannot decide (inference). Verdict: standard.
+Speakers whose test images differ from training (01fi, 04me, 05ms, 07me) show higher MCD (Fig. 2), an association the authors concede is unquantified (Sec. 4.2). The combined-system gain averages 0.099 dB for these four and 0.152 dB for the other four, which 4 speakers per group cannot decide<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: objective errors only (incidental)
 
-**Usual approach:** Of the 51 ultrasound-to-speech studies, 21 report MCD and 14 a MUSHRA test (pattern match, Appendix).
+**Usual approach:** Of the 51 ultrasound-to-speech studies, 21 report MCD and 14 a MUSHRA test (Appendix).
 
 **State of the art:** The Appendix tallies hold no text-plus-ultrasound comparator; for ultrasound-only synthesis, Tongue2Speech [later] (2026) reports 31.64% ASR WER on TaL80 [[4]](#ref-4).
 
@@ -36,26 +36,26 @@ The protocol matches usual MCD practice (standard), but the naturalness conclusi
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Read sentences, TaL80 | Recorded read or overt speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | WORLD features of paired audio | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-speaker DNN, runs not stated | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Audible reading, text supplied | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Micro probe, 81.5 fps, PCA 128 | Midsagittal ultrasound (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Text + 1 UTI frame, 6x1024 MLP | Frame-wise DNN or CNN (ultrasound-only set) (pattern match 37) | [[4]](#ref-4) (2026, ultrasound-only): WER 15.93% TaL1 | standard |
-| M07 Lexicon and LM | Merlin text front end | No use-time aid (slot-filled 119) | – | not applicable |
-| M08 Output | WORLD waveform | Waveform (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Synchronous TaL80 audio | Parallel recordings (slot-filled 234) | – | standard |
-| M12 Evaluation | MCD, BAP, F0 errors only | MCD 21; MUSHRA 14 (pattern match 21) | [[4]](#ref-4) (2026, ultrasound-only): WER 31.64% TaL80 | standard |
-| M13 Device and cost | Needs text and ultrasound | Operating constraints (slot-filled 6,075) | – | not applicable |
+| M01 Training-time action | Read sentences, TaL80 | Recorded read or overt speech (3,882) | – | standard |
+| M02 Training-only supervision | WORLD features of paired audio | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Per-speaker DNN, runs not stated | Training records (1,526) | – | standard |
+| M04 Use-time action | Audible reading, text supplied | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Micro probe, 81.5 fps, PCA 128 | Midsagittal ultrasound (7,329) | – | standard |
+| M06 Processing and decoding | Text + 1 UTI frame, 6x1024 MLP | Frame-wise DNN or CNN (ultrasound-only set) (37) | [[4]](#ref-4) (2026, ultrasound-only): WER 15.93% TaL1 | standard |
+| M07 Lexicon and LM | Merlin text front end | No use-time aid (119) | – | not applicable |
+| M08 Output | WORLD waveform | Waveform (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Synchronous TaL80 audio | Parallel recordings (234) | – | standard |
+| M12 Evaluation | MCD, BAP, F0 errors only | MCD 21; MUSHRA 14 (21) | [[4]](#ref-4) (2026, ultrasound-only): WER 31.64% TaL80 | standard |
+| M13 Device and cost | Needs text and ultrasound | Operating constraints (6,075) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- The authors find articulatory input "useful for the spectral and BAP prediction, and in some of the F0 measures" (Sec. 3). The BAP part holds on the development set for 6 of 8 speakers but reverses on test for 6 of 8 (Table 2; inference); the F0 part holds for correlation, 6 of 8 on test (Table 4; inference).
-- Small differences cut both ways (Table 2): with about 10 test sentences and no reported repetitions, test-BAP rises of 0.001 to 0.014 and MCD falls of 0.015 to 0.080 dB are equally unresolved (inference); the MCD claim rests on sign consistency across 8 speakers.
-- The authors say the articulatory input "did not help" voicing (Sec. 3); test voicing error is higher for all 8 speakers (Table 5; inference), so it hurt.
-- Durations are not modelled (Sec. 2.3), so text-only and combined systems share the reference timing (inference). What the ultrasound adds is the within-frame articulation of the scored token; no mismatched-utterance or noise control separates that from articulatory knowledge or extra input capacity.
+- The authors find articulatory input "useful for the spectral and BAP prediction, and in some of the F0 measures" (Sec. 3). The BAP part holds on the development set for 6 of 8 speakers but reverses on test for 6 of 8 (Table 2)<!--calc-->; the F0 part holds for correlation, 6 of 8 on test (Table 4)<!--calc-->.
+- Small differences cut both ways (Table 2): with about 10 test sentences and no reported repetitions, test-BAP rises of 0.001 to 0.014 and MCD falls of 0.015 to 0.080 dB are equally unresolved<!--calc-->; the MCD claim rests on sign consistency across 8 speakers.
+- The authors say the articulatory input "did not help" voicing (Sec. 3); test voicing error is higher for all 8 speakers (Table 5)<!--calc-->, so it hurt.
+- Durations are not modelled (Sec. 2.3), so text-only and combined systems share the reference timing<!--calc-->. What the ultrasound adds is the within-frame articulation of the scored token; no mismatched-utterance or noise control separates that from articulatory knowledge or extra input capacity.
 
 ## What the field needs next
 

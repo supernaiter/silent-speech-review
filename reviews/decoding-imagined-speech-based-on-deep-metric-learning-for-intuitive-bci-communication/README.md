@@ -41,27 +41,27 @@ The paper [[1]](#ref-1) changes the decoder (M06: Siamese contrastive encoder ov
 
 ### M06 Processing and decoding: metric-learning encoder over spectral moments
 
-**Usual approach:** Of 31 prior EEG imagined-speech classifiers (screened for inclusion, design by pattern match, Appendix), 30 train for class prediction (15 shallow, 15 networks); 1, the same group's Siamese encoder [[2]](#ref-2), uses pair-based metric learning. The paper keeps its contrastive loss, margin 0.5 and k = 5 and swaps raw EEG for per-channel spectral moments, a 2 × 520 input (§III.B, Table I).
+**Usual approach:** Of 31 prior EEG imagined-speech classifiers (screened for inclusion, design by , Appendix), 30 train for class prediction (15 shallow, 15 networks); 1, the same group's Siamese encoder [[2]](#ref-2), uses pair-based metric learning. The paper keeps its contrastive loss, margin 0.5 and k = 5 and swaps raw EEG for per-channel spectral moments, a 2 × 520 input (§III.B, Table I).
 
 **State of the art:** On the Coretto words, per-subject 5-fold cross-validation, the best later result read is 34% for delay-differential analysis (2024), 17% across subjects; its tally lists Biswas and Sinha at 41% [[4]](#ref-4) [later].
 
-Against 31.40% in 2020, input, network and batch size all change (inference); the raw-EEG run is only in Supplementary Fig. S2 (§IV.B). On the same input and network, cross-entropy reaches 22.01% (Table III): the paper's own control credits the loss and k-NN, though a near-chance baseline may be untuned (inference). Verdict: standard.
+Against 31.40% in 2020, input, network and batch size all change<!--calc-->; the raw-EEG run is only in Supplementary Fig. S2 (§IV.B). On the same input and network, cross-entropy reaches 22.01% (Table III): the paper's own control credits the loss and k-NN, though a near-chance baseline may be untuned<!--calc-->. Verdict: standard.
 
 ### M03 Training and adaptation: adding a word with 8 trials
 
-**Usual approach:** None of the 41 EEG imagined-speech studies up to the [concurrent] window (31 prior) adds a class to a trained decoder (pattern match, Appendix); each trains per subject on a fixed set. No any-signal vocabulary-enrollment study is prior (Appendix). The authors cite one earlier class addition, a bag-of-features transfer, and fault it for needing many trials (§I) [[3]](#ref-3).
+**Usual approach:** None of the 41 EEG imagined-speech studies up to the [concurrent] window (31 prior) adds a class to a trained decoder (Appendix); each trains per subject on a fixed set. No any-signal vocabulary-enrollment study is prior (Appendix). The authors cite one earlier class addition, a bag-of-features transfer, and fault it for needing many trials (§I) [[3]](#ref-3).
 
-**State of the art:** Across signals, one-shot: 82.85% on 20 new EMG words only (chance 5%, inference; 2026) [[5]](#ref-5) [later]; five-shot: 98.75% on 30 lip commands (2023) [[6]](#ref-6) [later]. Neither is overall imagined-speech accuracy.
+**State of the art:** Across signals, one-shot: 82.85% on 20 new EMG words only (chance 5%, 2026)<!--calc--> [[5]](#ref-5) [later]; five-shot: 98.75% on 30 lip commands (2023) [[6]](#ref-6) [later]. Neither is overall imagined-speech accuracy.
 
-Table IV gives 43.92–44.72% after adding one Coretto word and 46.67–47.52% on Track 3, against 45.00% and 48.10%; subject SDs are 2.41–4.19. The authors' rerun of [[3]](#ref-3) gives 17.54% against 44.50% (Table V), mirroring the base gap (Table III; inference). New-word accuracy appears only in Fig. 4 (0.45, 0.47), and no model is trained from scratch on the same 8 or 14 trials or without rehearsal (§IV.A). Verdict: standard (cited precedent, no control).
+Table IV gives 43.92–44.72% after adding one Coretto word and 46.67–47.52% on Track 3, against 45.00% and 48.10%; subject SDs are 2.41–4.19. The authors' rerun of [[3]](#ref-3) gives 17.54% against 44.50% (Table V), mirroring the base gap (Table III)<!--calc-->. New-word accuracy appears only in Fig. 4 (0.45, 0.47), and no model is trained from scratch on the same 8 or 14 trials or without rehearsal (§IV.A). Verdict: standard (cited precedent, no control).
 
 ### M12 Evaluation: own folds and in-house comparators
 
 **Usual approach:** One earlier Track 3 study (same lab) also validated on released training data [[7]](#ref-7); competition entries were scored on 10 test trials per class [[8]](#ref-8). The paper's folds over all 70 trials are allowed, but it does not score the test trials (§IV.A).
 
-**State of the art:** On those trials the best entry reached 82.6% on five words and phrases (chance 20%, inference) at the 2021 competition [concurrent], reported in 2022 [[8]](#ref-8) [later]; 48.10% on own folds is not comparable.
+**State of the art:** On those trials the best entry reached 82.6% on five words and phrases (chance 20%)<!--calc--> at the 2021 competition [concurrent], reported in 2022 [[8]](#ref-8) [later]; 48.10% on own folds is not comparable.
 
-The Coretto comparators in Table III repeat the 2020 means (17.46, 18.89, 19.81, 21.47%) [[2]](#ref-2); nested cross-validation of three CNNs gave 24.97% [[9]](#ref-9), above the 18.89% credited to it (inference). Verdict: standard.
+The Coretto comparators in Table III repeat the 2020 means (17.46, 18.89, 19.81, 21.47%) [[2]](#ref-2); nested cross-validation of three CNNs gave 24.97% [[9]](#ref-9), above the 18.89% credited to it<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -69,10 +69,10 @@ The Coretto comparators in Table III repeat the 2020 means (17.46, 18.89, 19.81,
 |---|---|---|---|---|
 | M01 Training-time action | Cued imagined words and phrases (public data) | Cued imagery | – | standard |
 | M02 Training-only supervision | Class labels; pair labels derived from them | Class-label supervision | – | standard |
-| M03 Training and adaptation | Word added with 8/14 trials; convolutions frozen, dense layers tuned; rehearsal | Fixed class set, of 31 prior (EEG) (pattern match 31) | 82.85%, 20 new EMG words, one-shot [[5]](#ref-5); 98.75%, 30 lip commands, 5-shot [[6]](#ref-6) [later] | standard |
+| M03 Training and adaptation | Word added with 8/14 trials; convolutions frozen, dense layers tuned; rehearsal | Fixed class set, of 31 prior (EEG) (31) | 82.85%, 20 new EMG words, one-shot [[5]](#ref-5); 98.75%, 30 lip commands, 5-shot [[6]](#ref-6) [later] | standard |
 | M04 Use-time action | Cued imagined speech | Cued imagined speech | – | standard |
 | M05 Sensors | 6-ch (128 Hz) and 64-ch (256 Hz) scalp EEG | Scalp EEG | – | standard |
-| M06 Processing and decoding | Spectral moments, Siamese contrastive encoder, 5-NN | Class-prediction training, of 31 prior (pattern match 30) | DDA 34% (best later read); tally lists 41% and the paper's 45% [[4]](#ref-4) [later] | standard |
+| M06 Processing and decoding | Spectral moments, Siamese contrastive encoder, 5-NN | Class-prediction training, of 31 prior (30) | DDA 34% (best later read); tally lists 41% and the paper's 45% [[4]](#ref-4) [later] | standard |
 | M07 Lexicon and LM | Closed label sets, no language model | No lexicon | – | standard |
 | M08 Output | One class label per trial | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
@@ -84,9 +84,9 @@ The Coretto comparators in Table III repeat the 2020 means (17.46, 18.89, 19.81,
 ## Where the claims outrun the evidence
 
 - "No approach" combining spectral moments with deep metric learning (§I): the metric half is the authors' 2020 design [[2]](#ref-2).
-- "outperformed the state-of-the-art methods by 23.53% to 27.54% in Coretto DB" (§IV.B): those comparators lie within 5 points of chance (inference); Track 3 margins start at 10.86 (Table III). The authors fairly attribute García-Salinas et al.'s own 68.9% to a non-random cue (§II.A).
+- "outperformed the state-of-the-art methods by 23.53% to 27.54% in Coretto DB" (§IV.B): those comparators lie within 5 points of chance<!--calc-->; Track 3 margins start at 10.86 (Table III). The authors fairly attribute García-Salinas et al.'s own 68.9% to a non-random cue (§II.A).
 - The Discussion (§V) gives 22.94%, matching no Table III difference, and 45.00 ± 3.10% for 45.00 ± 3.13%.
-- "44.50 ± 0.26%" (Abstract) is ± 0.27 in Table V (§IV.C); the six Table IV means spread by about 0.27, so the ± is over which word was added, not over subjects (inference).
+- "44.50 ± 0.26%" (Abstract) is ± 0.27 in Table V (§IV.C); the six Table IV means spread by about 0.27, so the ± is over which word was added, not over subjects<!--calc-->.
 - "To infinity" (§IV.C) and "any class the user wants" (§V) rest on adding one word to four or five (Table IV).
 
 ## What the field needs next
@@ -148,12 +148,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/) (2021). Tattoo-like electrodes (M05) and 10-h wear tests (M13) are standard; 92.64% on 110 words is tenfold CV, no participant count or held-out session (M12, behind); all-weather rests on 4-8 word subsets.
-- [Decoding Imagined Speech From EEG Using Transfer Learning](../decoding-imagined-speech-from-eeg-using-transfer-learning/) (2021). M06, M03 standard: cross-channel and coherence input, ImageNet weights (MEG) and trial windows preceded it; none isolated. Comparator rows mistranscribed; grouped re-analysis: short vs long only.
-- [EMA2S: An End-to-End Multimodal Articulatory-to-Speech System](../ema2s-an-end-to-end-multimodal-articulatory-to-speech-system/) (2021). Speech-latent target (M02) has a 2017 precedent and small, mixed gains with no spread reported; spectrogram-loss-only end-to-end loses to WORLD (M06); a preference test replaces listener transcription (M12).
-- [High-performance brain-to-text communication via handwriting](../high-performance-brain-to-text-communication-via-handwriting/) (2021). Attempted handwriting (M04) is a new text-entry action, shown in one participant; label timing (M02) and decoder (M06) are standard and untested against alternatives.
+- [All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics](../all-weather-natural-silent-speech-recognition-via-machine-learning-assisted-tattoo-like-electronics/) (2021). Tattoo-like electrodes and 10-h wear tests are standard; 92.64% on 110 words is tenfold CV, no participant count or held-out session (evaluation, behind); all-weather rests on 4-8 word subsets.
+- [Decoding Imagined Speech From EEG Using Transfer Learning](../decoding-imagined-speech-from-eeg-using-transfer-learning/) (2021). Cross-channel and coherence input, ImageNet weights (MEG) and trial windows all preceded it; none is isolated. Comparator rows are mistranscribed; the grouped re-analysis shows short vs long only.
+- [EMA2S: An End-to-End Multimodal Articulatory-to-Speech System](../ema2s-an-end-to-end-multimodal-articulatory-to-speech-system/) (2021). Speech-latent target has a 2017 precedent and small, mixed gains with no spread reported; spectrogram-loss-only end-to-end loses to WORLD; a preference test replaces listener transcription.
+- [High-performance brain-to-text communication via handwriting](../high-performance-brain-to-text-communication-via-handwriting/) (2021). Attempted handwriting is a new text-entry action, shown in one participant; label timing and decoder are standard and untested against alternatives.
 - [Neuroprosthesis for decoding speech in a paralyzed person with anarthria](../neuroprosthesis-for-decoding-speech-in-a-paralyzed-person-with-anarthria/) (2021). Sentence decoding from a person who cannot speak holds for 50 words and one participant; the decoder is standard for 2021, and an LM restricted to the test vocabulary drives the gain.
-- [Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity](../real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi/) (2021). Closed-loop sEEG word synthesis (M06) and audible-to-imagined transfer (M04) are standard; one participant; imagined output gets no word-content test (M12 behind Martin 2014).
+- [Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity](../real-time-synthesis-of-imagined-speech-processes-from-minimally-invasive-recordings-of-neural-activi/) (2021). Closed-loop sEEG word synthesis and audible-to-imagined transfer are standard; one participant; imagined output gets no word-content test (evaluation behind Martin 2014).
 
 ---
 

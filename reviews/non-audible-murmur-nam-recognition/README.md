@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05), the speaking mode (M04) and the model transfer (M03); the design is the authors' own from their 2003 reports [[2]](#ref-2), [[3]](#ref-3), and before 2004-03 no independent group had used a NAM microphone or recognized murmur (Appendix). All three are standard because one speaker, tested speaker-dependently, gives no repetition. Rows A–C of Table 1 equal the 2003 table to rounding although the described training set grew from 2,100 files to about 4,610 utterances (inference). The noise-robustness claim lacks noise levels and a same-session air-microphone baseline; with noise played live at 60 dBA, a [later] same-group test fell from 83.7% to 53.3% (silicone microphone, one female speaker, 100 adaptation utterances) [[4]](#ref-4). The 93.3% in quiet is close to the best NAM dictation result among the checked studies, 93.9%, first reported in 2005 (Appendix) [[5]](#ref-5).
+The paper [[1]](#ref-1) changes the sensor (M05), the speaking mode (M04) and the model transfer (M03); the design is the authors' own from their 2003 reports [[2]](#ref-2), [[3]](#ref-3), and before 2004-03 no independent group had used a NAM microphone or recognized murmur (Appendix). All three are standard because one speaker, tested speaker-dependently, gives no repetition. Rows A–C of Table 1 equal the 2003 table to rounding although the described training set grew from 2,100 files to about 4,610 utterances<!--calc-->. The noise-robustness claim lacks noise levels and a same-session air-microphone baseline; with noise played live at 60 dBA, a [later] same-group test fell from 83.7% to 53.3% (silicone microphone, one female speaker, 100 adaptation utterances) [[4]](#ref-4). The 93.3% in quiet is close to the best NAM dictation result among the checked studies, 93.9%, first reported in 2005 (Appendix) [[5]](#ref-5).
 
 ## Against the field, component by component
 
 ### M05 Sensors: body site of the conducted microphone
 
-**Usual approach:** there was none at the time: 2 of 4 prior conducted-sensor recognizers are the group's microphone below the mastoid [[2]](#ref-2), [[6]](#ref-6), while independent groups paired a throat microphone [[7]](#ref-7) or an in-ear earplug [[8]](#ref-8) with a standard microphone in noise (pattern match, Appendix). Outside NAM work, 13 of 19 studies with a recorded site use the neck (slot-filled, Appendix).
+**Usual approach:** there was none at the time: 2 of 4 prior conducted-sensor recognizers are the group's microphone below the mastoid [[2]](#ref-2), [[6]](#ref-6), while independent groups paired a throat microphone [[7]](#ref-7) or an in-ear earplug [[8]](#ref-8) with a standard microphone in noise (Appendix). Outside NAM work, 13 of 19 studies with a recorded site use the neck (Appendix).
 
 **State of the art:** 93.9% word accuracy, speaker-dependent 20K dictation, silicone NAM microphone, one male speaker, 48 test utterances, 2005 [[5]](#ref-5); the stethoscopic microphone gave 88.9% in the 2007 repeat [[4]](#ref-4).
 
@@ -49,15 +49,15 @@ The authors state that other sites gave no numerically evaluable rate and that b
 
 ### M04 Use-time action: unvoiced speaking mode
 
-**Usual approach:** of 5 prior unvoiced-speech recognizers (pattern match, Appendix), 3 are verified large-vocabulary dictation: whisper through an air microphone, 74% recognition rate on 4 test speakers, 20,000 words [[9]](#ref-9), and the group's two NAM studies; the others are an earlier whisper recognizer [[10]](#ref-10) and 5 mimed vowels from EMG [[11]](#ref-11). The authors concede the NAM–whisper boundary is vague (§3.1).
+**Usual approach:** of 5 prior unvoiced-speech recognizers (Appendix), 3 are verified large-vocabulary dictation: whisper through an air microphone, 74% recognition rate on 4 test speakers, 20,000 words [[9]](#ref-9), and the group's two NAM studies; the others are an earlier whisper recognizer [[10]](#ref-10) and 5 mimed vowels from EMG [[11]](#ref-11). The authors concede the NAM–whisper boundary is vague (§3.1).
 
 **State of the art:** murmur dictation at 93.9%, speaker-dependent, 2005 [[5]](#ref-5).
 
-The 19.3-point gap to whisper (inference) sets one speaker-dependent speaker against four test speakers and an undefined rate. Verdict standard.
+The 19.3-point gap to whisper<!--calc--> sets one speaker-dependent speaker against four test speakers and an undefined rate. Verdict standard.
 
 ### M03 Training: transfer from normal-speech models
 
-**Usual approach:** 2 of 3 classified prior studies adapt a normal-speech HMM (pattern match, Appendix): retraining with 2,100 files [[2]](#ref-2) and iterative MLLR [[6]](#ref-6); a third trains a whisper model from scratch after the unadapted normal model gave 27% [[9]](#ref-9). The paper names MLLR as an alternative it does not run, and concedes that NAM-specific models cost data (§3.5).
+**Usual approach:** 2 of 3 classified prior studies adapt a normal-speech HMM (Appendix): retraining with 2,100 files [[2]](#ref-2) and iterative MLLR [[6]](#ref-6); a third trains a whisper model from scratch after the unadapted normal model gave 27% [[9]](#ref-9). The paper names MLLR as an alternative it does not run, and concedes that NAM-specific models cost data (§3.5).
 
 **State of the art:** iterative MLLR from 350 utterances, 93.9%, 2005 [[5]](#ref-5).
 
@@ -77,16 +77,16 @@ In the group's [concurrent] test with audible speech, the NAM microphone went fr
 |---|---|---|---|---|
 | M01 Training-time action | One male speaker, read sentences in NAM | Read sentences, one speaker | – | standard |
 | M02 Training-only supervision | Transcripts, no segment times | Transcript labels | – | standard |
-| M03 Training and adaptation | Normal-speech HMM retrained with NAM | Normal-speech HMM retrained or adapted (pattern match 2) | 93.9%, MLLR from 350 utterances, 2005 [[5]](#ref-5) | standard |
-| M04 Use-time action | Non-audible murmur | Unvoiced dictation (whisper, murmur) (pattern match 3) | 93.9%, SD 20K murmur dictation, 2005 [[5]](#ref-5) | standard |
-| M05 Sensors | Stethoscopic microphone below the mastoid | Group's NAM microphone (authors only) (pattern match 2) | 93.9%, silicone NAM microphone, 2005 [[5]](#ref-5) | standard |
+| M03 Training and adaptation | Normal-speech HMM retrained with NAM | Normal-speech HMM retrained or adapted (2) | 93.9%, MLLR from 350 utterances, 2005 [[5]](#ref-5) | standard |
+| M04 Use-time action | Non-audible murmur | Unvoiced dictation (whisper, murmur) (3) | 93.9%, SD 20K murmur dictation, 2005 [[5]](#ref-5) | standard |
+| M05 Sensors | Stethoscopic microphone below the mastoid | Group's NAM microphone (authors only) (2) | 93.9%, silicone NAM microphone, 2005 [[5]](#ref-5) | standard |
 | M06 Processing and decoding | Monophone HMM, Julius | HMM recognizer | – | standard |
 | M07 Lexicon and LM | Toolkit 20K vocabulary and LM | Toolkit LM | – | standard |
 | M08 Output | Text | Text | – | standard |
 | M09 Confirmation | Offline | None | – | not applicable |
 | M10 Correction | Offline | None | – | not applicable |
 | M11 Reference construction | Read sentence text | Prompt text | – | standard |
-| M12 Evaluation | 4 rooms, one speaker, no level, no air baseline | Noise physically present (pattern match 3) | WER mostly <10% at 80 dB(A), 15 fixed whispered phrases [[13]](#ref-13) | standard |
+| M12 Evaluation | 4 rooms, one speaker, no level, no air baseline | Noise physically present (3) | WER mostly <10% at 80 dB(A), 15 fixed whispered phrases [[13]](#ref-13) | standard |
 | M13 Device and cost | Hand-made skin microphone | Skin-contact microphone | – | standard |
 
 ## Where the claims outrun the evidence
@@ -162,12 +162,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
-- [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](../non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/) (2003). Skin-contact NAM microphone, murmur mode and HMM re-estimation (M05, M04, M03) are standard: one speaker; the noise-immunity claim contradicts the paper's own Table 1.
+- [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](../non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/) (2003). Skin-contact NAM microphone, murmur mode and HMM re-estimation are standard: one speaker; the noise-immunity claim contradicts the paper's own Table 1.
 - [End-to-End Silent Speech Recognition with Acoustic Sensing](../end-to-end-silent-speech-recognition-with-acoustic-sensing/) (2021). Standard on sensing and decoding: phone-sonar phase features and an attention decoder work on 54 mouthed sentences of 29 words; the cross-user claim rests on tuning data that include the test users.
 - [EarCommand: "Hearing" Your Silent Speech Commands In Ear](../earcommand-hearing-your-silent-speech-commands-in-ear/) (2022). Earphone SSI senses ear-canal deformation with inaudible in-ear echoes to recognize silently mouthed commands; abstract reports 10.02% WER on 32 word commands and 12.33% on 25 sentence commands.
-- [Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces](../ultrathin-crystalline-silicon-based-strain-gauges-with-deep-learning-algorithms-for-silent-speech-in/) (2022). Eight silicon strain channels (M05) and a 3D CNN (M06) are standard; two pooled speakers and no seeds put the test (M12) behind; a held-out set reaches 56% before adaptation.
+- [Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces](../ultrathin-crystalline-silicon-based-strain-gauges-with-deep-learning-algorithms-for-silent-speech-in/) (2022). Eight silicon strain channels and a 3D CNN are standard; two pooled speakers and no seeds put the test behind; a held-out set reaches 56% before adaptation.
 - [EchoSpeech: Continuous Silent Speech Recognition on Minimally-obtrusive Eyewear Powered by Acoustic Sensing](../echospeech-continuous-silent-speech-recognition-on-minimally-obtrusive-eyewear-powered-by-acoustic/) (2023). Glasses-mounted inaudible FMCW sonar recognizes silent speech from facial skin echoes: 4.5% WER on 31 commands and 6.1% on connected digits in 12 users, with walking/noise tests and a 73.3 mW demo.
-- [WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions](../wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) (2023). WESPER trains a whisper-to-normal converter with no paired data (M02, ahead); its unit route (M06) is untested against baselines, and its ASR gain trails a recognizer fine-tuned on labelled whisper.
+- [WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions](../wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) (2023). WESPER trains a whisper-to-normal converter with no paired data, ahead of the field; its unit route is untested against baselines, and its ASR gain trails a recognizer fine-tuned on whisper.
 
 ---
 

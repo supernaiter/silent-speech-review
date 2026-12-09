@@ -41,51 +41,51 @@ The paper [[1]](#ref-1) changes radar placement (M05, chin, not mouth) and the f
 
 ### M05 Sensors: radar aimed at the chin
 
-**Usual approach:** In the 33 radar or RF studies (pattern match), the recorded sensor values are mostly external non-contact (12) with the face as body site (11) (slot-filled); the 2016 predecessor aimed at lips and jaw from 10–16 cm [[3]](#ref-3), this paper at the chin from 5–10 cm (§II-A).
+**Usual approach:** In the 33 radar or RF studies, the recorded sensor values are mostly external non-contact (12) with the face as body site (11); the 2016 predecessor aimed at lips and jaw from 10–16 cm [[3]](#ref-3), this paper at the chin from 5–10 cm (§II-A).
 
 **State of the art:** [later] (2023) the same group recorded a lip-facing radar at 5–10 cm and a chin-facing one at 10–15 cm together; over 20 participants the lip radar won with every method and task, 86.47% against 70.59% on vowels with FERASEC + DNN–HMM [[2]](#ref-2).
 
-Of 6 studies whose text places a sensor toward or under the chin (pattern match, Appendix), only this paper and its successor aim a contactless radar there; the other 4 describe contact antennas or ultrasound probes below the chin. Its value is untested: the paper argues that skin and teeth weaken tongue echoes for a mouth-facing radar (§I) but records no mouth-facing condition. The successor finds the chin loses lip information and the lips suffer tooth occlusion [[2]](#ref-2): complementary, not better. Verdict: standard.
+Of 6 studies whose text places a sensor toward or under the chin (Appendix), only this paper and its successor aim a contactless radar there; the other 4 describe contact antennas or ultrasound probes below the chin. Its value is untested: the paper argues that skin and teeth weaken tongue echoes for a mouth-facing radar (§I) but records no mouth-facing condition. The successor finds the chin loses lip information and the lips suffer tooth occlusion [[2]](#ref-2): complementary, not better. Verdict: standard.
 
 ### M06 Processing: envelope features into GMM–HMMs
 
-**Usual approach:** Engineered features into a classical classifier (21 of 32 radar studies, pattern match, upper bound); the lineage is two CLEAN features, distance and reflection strength, into MD-DTW [[3]](#ref-3). The paper replaces them with one RMS envelope (400-sample window) into two five-state HMMs with one Gaussian per state (§II-B).
+**Usual approach:** Engineered features into a classical classifier (21 of 32 radar studies, upper bound); the lineage is two CLEAN features, distance and reflection strength, into MD-DTW [[3]](#ref-3). The paper replaces them with one RMS envelope (400-sample window) into two five-state HMMs with one Gaussian per state (§II-B).
 
 **State of the art:** the best learned IR-UWB front end, a [later] (2025) temporal convolutional network on the testbed of [[2]](#ref-2), reaches 91.1% on 50 words against 74.0% for hand-crafted features + DNN–HMM, one participant, leave-one-session-out [[4]](#ref-4).
 
-Table I gives 100, 90, 90 and 90% against 85, 65, 80 and 70% for short-template CLEAN + MD-DTW: mean error falls from 25% to 7.5%, 70% relative (inference). Four of four improving gives a one-sided sign-test p of 0.0625 (inference). Table I never crosses features with classifiers; short-template CLEAN keeps only the nearest echo [[3]](#ref-3), which under the chin is skin that barely moves with the mouth closed (inference). With MD-DTW fixed, the [later] envelope-based FERASEC lifts chin-radar vowels from 40.88% (short-template CLEAN) to 66.91% [[2]](#ref-2). Verdict: standard.
+Table I gives 100, 90, 90 and 90% against 85, 65, 80 and 70% for short-template CLEAN + MD-DTW: mean error falls from 25% to 7.5%, 70% relative<!--calc-->. Four of four improving gives a one-sided sign-test p of 0.0625<!--calc-->. Table I never crosses features with classifiers; short-template CLEAN keeps only the nearest echo [[3]](#ref-3), which under the chin is skin that barely moves with the mouth closed<!--calc-->. With MD-DTW fixed, the [later] envelope-based FERASEC lifts chin-radar vowels from 40.88% (short-template CLEAN) to 66.91% [[2]](#ref-2). Verdict: standard.
 
 ### M12 Evaluation: within-participant leave-one-out
 
-**Usual approach:** Speaker-dependent testing (22 of 32 radar studies, pattern match, against 17 speaker-independent, upper bounds), as in the per-speaker cross-validation of [[3]](#ref-3); here each of 40 frame sets is tested against models trained on the other 39 (§III).
+**Usual approach:** Speaker-dependent testing (22 of 32 radar studies, against 17 speaker-independent, upper bounds), as in the per-speaker cross-validation of [[3]](#ref-3); here each of 40 frame sets is tested against models trained on the other 39 (§III).
 
 **State of the art:** [later] (2026) contactless Wi-Fi backscatter tests three users absent from training at 81.5% to 85.5% word accuracy, on open-vocabulary sentences, not a binary task [[5]](#ref-5).
 
-Pooled, 148 of 160 trials are correct, about 87–96% against 50% chance, ignoring clustering (inference). The 100% participant, P1, is an author (§IV). Verdict: standard.
+Pooled, 148 of 160 trials are correct, about 87–96% against 50% chance, ignoring clustering<!--calc-->. The 100% participant, P1, is an author (§IV). Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | 20 instructed repetitions per state | Prompted repetition; slot total (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Instructed state labels, no audio | Prompt labels; slot total (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-participant models | Speaker-dependent training; slot total (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Closed mouth, rest or palate touch | Silent articulation; slot total (slot-filled 5,595) | – | standard |
-| M05 Sensors | One IR-UWB radar aimed at the chin | Contactless radar at face or mouth (slot-filled 12) | Lip-facing beats chin-facing, 86.47% vs 70.59% vowels [[2]](#ref-2) [later] | standard |
-| M06 Processing and decoding | RMS envelope + class-wise GMM-HMMs | Engineered features (pattern match 21) | 91.1% on 50 words, one participant [[4]](#ref-4) [later] | standard |
-| M07 Lexicon and LM | None | No lexicon or LM; slot total (slot-filled 119) | – | not applicable |
-| M08 Output | Two state labels | Closed-set labels; slot total (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Mostly absent; slot total (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Mostly absent; slot total (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Instructed state | Prompted labels; slot total (slot-filled 234) | – | standard |
-| M12 Evaluation | Within-participant leave-one-out | Speaker-dependent (pattern match 22) | New users 81.5-85.5% words [[5]](#ref-5) [later] | standard |
-| M13 Device and cost | Bench setup | Device constraints; slot total (slot-filled 6,075) | – | not applicable |
+| M01 Training-time action | 20 instructed repetitions per state | Prompted repetition; slot total (3,882) | – | standard |
+| M02 Training-only supervision | Instructed state labels, no audio | Prompt labels; slot total (31) | – | standard |
+| M03 Training and adaptation | Per-participant models | Speaker-dependent training; slot total (1,526) | – | standard |
+| M04 Use-time action | Closed mouth, rest or palate touch | Silent articulation; slot total (5,595) | – | standard |
+| M05 Sensors | One IR-UWB radar aimed at the chin | Contactless radar at face or mouth (12) | Lip-facing beats chin-facing, 86.47% vs 70.59% vowels [[2]](#ref-2) [later] | standard |
+| M06 Processing and decoding | RMS envelope + class-wise GMM-HMMs | Engineered features (21) | 91.1% on 50 words, one participant [[4]](#ref-4) [later] | standard |
+| M07 Lexicon and LM | None | No lexicon or LM; slot total (119) | – | not applicable |
+| M08 Output | Two state labels | Closed-set labels; slot total (3,268) | – | standard |
+| M09 Confirmation | None | Mostly absent; slot total (82) | – | not applicable |
+| M10 Correction | None | Mostly absent; slot total (82) | – | not applicable |
+| M11 Reference construction | Instructed state | Prompted labels; slot total (234) | – | standard |
+| M12 Evaluation | Within-participant leave-one-out | Speaker-dependent (22) | New users 81.5-85.5% words [[5]](#ref-5) [later] | standard |
+| M13 Device and cost | Bench setup | Device constraints; slot total (6,075) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- "IR-UWB radar has the capability to detect the movement of invisible tongue" (§V) rests on a moving-versus-still contrast. The authors say throat muscles moved with the tongue (§IV), and no ultrasound, articulograph or palatograph reference shows what the envelope tracks; head motion would also raise it (inference).
+- "IR-UWB radar has the capability to detect the movement of invisible tongue" (§V) rests on a moving-versus-still contrast. The authors say throat muscles moved with the tongue (§IV), and no ultrasound, articulograph or palatograph reference shows what the envelope tracks; head motion would also raise it<!--calc-->.
 - The 2016 pipeline already detected motion from the variance of frame-to-frame amplitude change [[3]](#ref-3), yet no such motion detector is a baseline for this rest-versus-movement task (Table I).
-- Trials were opened and closed by a GUI click and last 1–3 s "regardless of the state" (§II-A). Per-state durations are not shown, so a duration cue in the HMM likelihoods remains possible (inference).
+- Trials were opened and closed by a GUI click and last 1–3 s "regardless of the state" (§II-A). Per-state durations are not shown, so a duration cue in the HMM likelihoods remains possible<!--calc-->.
 
 ## What the field needs next
 
@@ -143,7 +143,7 @@ Data behind this review. Full texts of the papers are not included.
 - [IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases](../ir-uwb-radar-based-contactless-silent-speech-recognition-of-vowels-consonants-words-and-phrases/) (2023). FERASEC is a standard engineered radar front end with a large gain over 2016 features; phoneme novelty holds only for consonant syllables, and evaluation is within-speaker.
 - [IR-UWB Radar-Based Contactless Silent Speech Recognition with Attention-Enhanced Temporal Convolutional Networks](../ir-uwb-radar-based-contactless-silent-speech-recognition-with-attention-enhanced-temporal-convol/) (2025). Contactless IR-UWB radar in front of the lips with an attention-enhanced TCN classifies 50 English words for one user at 91.1% mean accuracy, versus 74.0% for a hand-crafted baseline.
 - [Articulatory movements influence electromagnetic wave transmission through the vocal tract](../articulatory-movements-influence-electromagnetic-wave-transmission-through-the-vocal-tract/) (2026). Physical modeling and measurement of contact RF transmission through the vocal tract for three sustained vowels in two participants; simulations qualitatively agree with measurements below about 3 GHz.
-- [Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter](../lip-siri-contactless-open-sentence-silent-speech-with-wi-fi-backscatter/) (2026). Wi-Fi backscatter lip sensing (M05) and subword sentence output (M08) are standard; open-sentence decoding is untested, with no sentence-disjoint split and 36.87% WER.
+- [Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter](../lip-siri-contactless-open-sentence-silent-speech-with-wi-fi-backscatter/) (2026). Wi-Fi backscatter lip sensing and subword sentence output are standard; open-sentence decoding is untested, with no sentence-disjoint split and 36.87% WER.
 
 ---
 

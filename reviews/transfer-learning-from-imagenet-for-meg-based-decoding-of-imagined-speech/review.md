@@ -4,29 +4,29 @@ Jhilal S, Martin S, Giraud AL. IEEE International Symposium on Biomedical Imagin
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training (M03), fine-tuning ImageNet-pretrained ResNet-18 and ViT-Tiny on MEG scalograms, and the representation (M06), a learned three-map sensor projection. M03 is standard: ImageNet-pretrained CNNs on MEG Morlet scalograms of imagined phrases came earlier, in work the paper cites only for its decoding result [[2]](#ref-2), as did a frozen ImageNet ResNet50 on imagined-speech EEG [[3]](#ref-3). The new evidence is an ablation over 21 participants with leave-one-subject-out testing: removing pretraining costs 5.7 to 8.9 points of balanced accuracy across the three tasks and both splits of Table 4 (inference). M06 is standard: the projection is tested against PCA-3, not against the earlier sensor mosaic [[2]](#ref-2). The strongest confound is in M12: the binary tasks contrast imagery with rest and with silent reading that always precedes it (Fig. 1), and no EMG separates imagery from movement, unlike [[4]](#ref-4); only the vowel task, 51.7% for held-out participants against 33% chance (Table 3), bears on speech content.
+The paper [[1]](#ref-1) changes training (M03), fine-tuning ImageNet-pretrained ResNet-18 and ViT-Tiny on MEG scalograms, and the representation (M06), a learned three-map sensor projection. M03 is standard: ImageNet-pretrained CNNs on MEG Morlet scalograms of imagined phrases came earlier, in work the paper cites only for its decoding result [[2]](#ref-2), as did a frozen ImageNet ResNet50 on imagined-speech EEG [[3]](#ref-3). The new evidence is an ablation over 21 participants with leave-one-subject-out testing: removing pretraining costs 5.7 to 8.9 points of balanced accuracy across the three tasks and both splits of Table 4<!--calc-->. M06 is standard: the projection is tested against PCA-3, not against the earlier sensor mosaic [[2]](#ref-2). The strongest confound is in M12: the binary tasks contrast imagery with rest and with silent reading that always precedes it (Fig. 1), and no EMG separates imagery from movement, unlike [[4]](#ref-4); only the vowel task, 51.7% for held-out participants against 33% chance (Table 3), bears on speech content.
 
 ## Against the field, component by component
 
 ### M03 Training: ImageNet-pretrained vision backbone
 
-**Usual approach:** Of 8 unique ledger studies on ImageNet backbones for neural speech decoding (pattern match, Appendix), 5 use an ImageNet CNN on time-frequency images and 2 an ImageNet ViT. The paper follows the majority and adds a ViT, training only the last block, head and projection (Sec. 2.5).
+**Usual approach:** Of 8 unique studies on ImageNet backbones for neural speech decoding (Appendix), 5 use an ImageNet CNN on time-frequency images and 2 an ImageNet ViT. The paper follows the majority and adds a ViT, training only the last block, head and projection (Sec. 2.5).
 
 **State of the art:** For five imagined MEG phrases (2020, prior), ImageNet CNNs on sensor-mosaic scalograms reached 93.24% in the imagination stage, within subject on a 70/15/15 split [[2]](#ref-2). The paper's three-vowel task reaches 60.6% pooled and 51.7% held-out (Table 3); tasks and splits differ, so the gap says nothing about the method.
 
-Removing ImageNet weights lowers imagery versus silence from 90.4% to 81.6% pooled and held-out vowels from 51.7% to 46.0% (Table 4), relative drops of 9.7% and 11.0% (inference). The earlier MEG work compared pretrained CNNs only with a shallow network on statistical features [[2]](#ref-2). Verdict: standard; the design is prior, the ablation is the contribution.
+Removing ImageNet weights lowers imagery versus silence from 90.4% to 81.6% pooled and held-out vowels from 51.7% to 46.0% (Table 4), relative drops of 9.7% and 11.0%<!--calc-->. The earlier MEG work compared pretrained CNNs only with a shallow network on statistical features [[2]](#ref-2). Verdict: standard; the design is prior, the ablation is the contribution.
 
 ### M06 Representation: scalograms with a learned sensor projection
 
-**Usual approach:** Among 43 unique ledger studies of imagined-speech MEG decoding (pattern match, Appendix), raw time-series CNNs appear in 8, scalogram inputs in 7 and scalogram images with a pretrained CNN in 3. The paper mixes 248-channel scalograms into three maps with a 1×1 convolution (Sec. 2.4).
+**Usual approach:** Among 43 unique studies of imagined-speech MEG decoding (Appendix), raw time-series CNNs appear in 8, scalogram inputs in 7 and scalogram images with a pretrained CNN in 3. The paper mixes 248-channel scalograms into three maps with a 1×1 convolution (Sec. 2.4).
 
 **State of the art:** Dash et al. (2020, prior) tiled scalograms of 196 sensors into one 14×14 image, which beat per-sensor scalograms in all three task stages [[2]](#ref-2).
 
-The only control, PCA-3, costs 3.9 points pooled for imagery versus silence and 3.5 for vowels, pooled and held-out alike (inference), and full fine-tuning costs 3.0 points pooled with overlapping 95% intervals (Table 4; inference). Verdict: standard; the gain over a fixed layout is untested.
+The only control, PCA-3, costs 3.9 points pooled for imagery versus silence and 3.5 for vowels, pooled and held-out alike<!--calc-->, and full fine-tuning costs 3.0 points pooled with overlapping 95% intervals (Table 4)<!--calc-->. Verdict: standard; the gain over a fixed layout is untested.
 
 ### M12 Evaluation: null model and task confounds
 
-**Usual approach:** Label or trial permutation is the most frequent empirical null (45 of 132 unique studies, pattern match, Appendix), as in the paper's 10,000-iteration tests (Sec. 2.5).
+**Usual approach:** Label or trial permutation is the most frequent empirical null (45 of 132 unique studies, Appendix), as in the paper's 10,000-iteration tests (Sec. 2.5).
 
 **State of the art:** Concurrent MEG work (2026) shuffles only the pairing under test, so the null passes through the full decoder [[5]](#ref-5).
 
@@ -36,26 +36,26 @@ A chance-level null does not remove confounds. Silence comes from inter-trial re
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Imagined and silently read French sentences | Speech production tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Condition and vowel labels only | Paired audio or text labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | ImageNet ResNet-18 / ViT-Tiny, last block tuned | ImageNet CNN on time-frequency images (pattern match 5) | 93.24%, 5 imagined phrases [[2]](#ref-2) | standard |
-| M04 Use-time action | Offline imagined-speech epochs | Overt or silent production (slot-filled 6,538) | – | standard |
-| M05 Sensors | 248-magnetometer MEG, 1 kHz | MEG or EEG (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Scalograms, learned 3-map projection | Raw time-series CNN (pattern match 8) | 14x14 sensor mosaic [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | not applicable |
-| M08 Output | Condition or vowel labels | Class labels (slot-filled 3,760) | – | standard |
-| M09 Confirmation | Offline | None (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Cue timing, 400 ms per syllable | Corpus or cue labels (slot-filled 239) | – | standard |
-| M12 Evaluation | Permutation null; SAP, LOSO | Label or trial permutation (pattern match 45) | Pairing-only shuffle [[5]](#ref-5) | standard |
-| M13 Device and cost | Laboratory MEG, offline | Laboratory (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Imagined and silently read French sentences | Speech production tasks (4,015) | – | standard |
+| M02 Training-only supervision | Condition and vowel labels only | Paired audio or text labels (31) | – | standard |
+| M03 Training and adaptation | ImageNet ResNet-18 / ViT-Tiny, last block tuned | ImageNet CNN on time-frequency images (5) | 93.24%, 5 imagined phrases [[2]](#ref-2) | standard |
+| M04 Use-time action | Offline imagined-speech epochs | Overt or silent production (6,538) | – | standard |
+| M05 Sensors | 248-magnetometer MEG, 1 kHz | MEG or EEG (8,898) | – | standard |
+| M06 Processing and decoding | Scalograms, learned 3-map projection | Raw time-series CNN (8) | 14x14 sensor mosaic [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | None | None (120) | – | not applicable |
+| M08 Output | Condition or vowel labels | Class labels (3,760) | – | standard |
+| M09 Confirmation | Offline | None (82) | – | not applicable |
+| M10 Correction | Offline | None (82) | – | not applicable |
+| M11 Reference construction | Cue timing, 400 ms per syllable | Corpus or cue labels (239) | – | standard |
+| M12 Evaluation | Permutation null; SAP, LOSO | Label or trial permutation (45) | Pairing-only shuffle [[5]](#ref-5) | standard |
+| M13 Device and cost | Laboratory MEG, offline | Laboratory (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The introduction presents image-like TF input for pretrained vision models as the proposal; [[2]](#ref-2) did this on MEG and is cited only for imagined sentences.
-- "Shared neural representations across participants" (Abstract; Table 3): above-chance LOSO on imagery versus rest or reading can reflect task state; only vowels, 18.4 points above chance (inference), speak to content.
-- Pooled ablation gaps of 3.0 to 3.9 points (inference) rest on unreported seeds and no stated selection data (Sec. 2.5).
-- "Imagery-locked" (Sec. 5): syllables last 400 ms but epochs span 800 ms (inference), so windows overlap neighbouring syllables.
+- "Shared neural representations across participants" (Abstract; Table 3): above-chance LOSO on imagery versus rest or reading can reflect task state; only vowels, 18.4 points above chance<!--calc-->, speak to content.
+- Pooled ablation gaps of 3.0 to 3.9 points<!--calc--> rest on unreported seeds and no stated selection data (Sec. 2.5).
+- "Imagery-locked" (Sec. 5): syllables last 400 ms but epochs span 800 ms<!--calc-->, so windows overlap neighbouring syllables.
 
 ## What the field needs next
 

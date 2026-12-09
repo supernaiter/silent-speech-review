@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the visual front end (M06): a transformer over 32×32×8 tubelets replaces a VGG (2+1)D. None of the 581 prior articulator-video studies applies a transformer to pixel patches (term search, Appendix), so the transfer from video classification is new, but it is standard because the swap is not isolated from size (37.2 M against 7.0 M parameters, 5.3 times; inference) and no spread is reported. The video-only gain holds on both test sets (YTDEV18 40.5% to 38.8%; LRS3-TED 28.2% to 25.9%, no LRS3 training, a set the authors call high-variance, §4); most of the distance to the group's earlier 33.6% [[2]](#ref-2) is covered by the convolutional baseline at 90k instead of 31k hours. Audio-visual differences stay within −0.3 to +0.7 points on YTDEV18 (inference). The claimed lip-reading state of the art after fine-tuning has no fine-tuned video-only row, and the matched 2.3% audio-visual result equals an audio-only system trained on 438 hours of LRS3 [[3]](#ref-3). Evaluation (M12) is standard: no interval, though the group's earlier protocol gave 95% confidence intervals.
+The paper [[1]](#ref-1) changes one component, the visual front end (M06): a transformer over 32×32×8 tubelets replaces a VGG (2+1)D. None of the 581 prior articulator-video studies applies a transformer to pixel patches (term search, Appendix), so the transfer from video classification is new, but it is standard because the swap is not isolated from size (37.2 M against 7.0 M parameters, 5.3 times)<!--calc--> and no spread is reported. The video-only gain holds on both test sets (YTDEV18 40.5% to 38.8%; LRS3-TED 28.2% to 25.9%, no LRS3 training, a set the authors call high-variance, §4); most of the distance to the group's earlier 33.6% [[2]](#ref-2) is covered by the convolutional baseline at 90k instead of 31k hours. Audio-visual differences stay within −0.3 to +0.7 points on YTDEV18<!--calc-->. The claimed lip-reading state of the art after fine-tuning has no fine-tuned video-only row, and the matched 2.3% audio-visual result equals an audio-only system trained on 438 hours of LRS3 [[3]](#ref-3). Evaluation (M12) is standard: no interval, though the group's earlier protocol gave 95% confidence intervals.
 
 ## Against the field, component by component
 
@@ -53,7 +53,7 @@ The tubelet design comes from video classification: the target cites prior TimeS
 
 **State of the art:** The group's later VGG-front-end Conformer (2022) reports 1.9% ± 0.36 (95% CI) audio-visual WER on LRS3 with babble at 0 dB, trained on 100k hours, then on LRS3 [[8]](#ref-8) [later]; the best clean LRS3 audio-visual WER is 0.76% (2024) [[9]](#ref-9) [later].
 
-Standard, not behind: of the four AVSR systems with a spread, two are large-vocabulary, below the three the rule needs: the group's predecessor, with 95% confidence intervals [[2]](#ref-2), and [[10]](#ref-10), with five runs. The paper drops intervals while its YTDEV18 front-end differences range from −0.3 to +0.7 points (inference).
+Standard, not behind: of the four AVSR systems with a spread, two are large-vocabulary, below the three the rule needs: the group's predecessor, with 95% confidence intervals [[2]](#ref-2), and [[10]](#ref-10), with five runs. The paper drops intervals while its YTDEV18 front-end differences range from −0.3 to +0.7 points<!--calc-->.
 
 ## The 13 components
 
@@ -64,19 +64,19 @@ Standard, not behind: of the four AVSR systems with a spread, two are large-voca
 | M03 Training and adaptation | LRS3-TED fine-tuning, 50:50 mix (AV only) | Fine-tune on target corpus | – | standard |
 | M04 Use-time action | Overt speech | Overt speech | – | standard |
 | M05 Sensors | 128x128 mouth crop; 80 log-Mel | Camera video and microphone | – | standard |
-| M06 Processing and decoding | 6-layer transformer on 32x32x8 tubelets | 3D convolution front end; 581 prior studies (pattern match 84) | [[5]](#ref-5) (2023): 12.8% LRS3 VSR WER, linear projection, 100k h, LRS3 fine-tuned | standard |
+| M06 Processing and decoding | 6-layer transformer on 32x32x8 tubelets | 3D convolution front end; 581 prior studies (84) | [[5]](#ref-5) (2023): 12.8% LRS3 VSR WER, linear projection, 100k h, LRS3 fine-tuned | standard |
 | M07 Lexicon and LM | No external LM stated | None | – | standard |
 | M08 Output | Characters (RNN-T) | Text | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | YTDEV18; LRS3-TED v0.4 | Corpus references | – | standard |
-| M12 Evaluation | Added noise 20/10/0 dB and overlap; no interval | Stated-SNR noise, no run spread; 105 prior studies (pattern match 54) | [[8]](#ref-8) (2022): 1.9% ± 0.36 LRS3 AVSR WER at 0 dB babble | standard |
+| M12 Evaluation | Added noise 20/10/0 dB and overlap; no interval | Stated-SNR noise, no run spread; 105 prior studies (54) | [[8]](#ref-8) (2022): 1.9% ± 0.36 LRS3 AVSR WER at 0 dB babble | standard |
 | M13 Device and cost | GFLOPS, parameters, TPU latency reported | – | – | standard |
 
 ## Where the claims outrun the evidence
 
 - §5 claims "a new state-of-the-art word error rate on the lip-reading scenario" after fine-tuning, but only the audio-visual model is fine-tuned (§4.2; Tables 1, 3). The unfine-tuned 25.9% beat every prior LRS3-TED figure (Appendix), at 90k hours against 31k [[2]](#ref-2) and 595 [[3]](#ref-3).
-- The "23%" and "40%" gains over [[2]](#ref-2) and [[3]](#ref-3) (§4.1) mix training data, encoder, LM and front end; the authors note the data differ (§4.1). The VGG baseline already gives 28.2% against 33.6%, so 5.4 of the 7.7 points precede the front-end swap (inference).
+- The "23%" and "40%" gains over [[2]](#ref-2) and [[3]](#ref-3) (§4.1) mix training data, encoder, LM and front end; the authors note the data differ (§4.1). The VGG baseline already gives 28.2% against 33.6%, so 5.4 of the 7.7 points precede the front-end swap<!--calc-->.
 - The 2.3% fine-tuned audio-visual result "matching the state of the art" (Table 3) equals the audio-only 2.3% of [[3]](#ref-3) trained on 438 hours of LRS3 alone; with no audio-only row on LRS3-TED, it shows nothing about video. The ViT-over-VGG gap on LRS3-TED (3.6% vs 3.9%, Table 3), a set the authors call high-variance (§4.2), is gone in the authors' [concurrent] extended version, where both rows read 3.3% [[11]](#ref-11).
 - "Fully-transformer" (§5) overstates the design: the audio front end stacks log-mel frames and the decoder is a two-layer LSTM (§3.1).
 
@@ -139,12 +139,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [End-to-End Audio-Visual Speech Recognition with Conformers](../end-to-end-audio-visual-speech-recognition-with-conformers/) (2021). Conformer back-end on raw inputs (M06) and Transformer LM (M07) are standard: raw-input AVSR predates it, and the Conformer gain is one unrepeated step confounded with a decoder swap.
-- [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master (M02) is new for lip reading but shown on one LRS2 run; confidence curriculum (M03) adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
-- [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention (M06), sync and GAN losses (M02) and evaluation (M12) are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
-- [Lip-reading with Densely Connected Temporal Convolutional Networks](../lip-reading-with-densely-connected-temporal-convolutional-networks/) (2021). Dense temporal back end with SE (M06) is standard: new as a 1-D back end, but its gain is -0.11 to +0.31 points at matched size. The LRW record held over all priors; LRW-1000 did not.
-- [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training (M02, M03) is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
-- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is a lone run, and GRID gains are small.
+- [End-to-End Audio-Visual Speech Recognition with Conformers](../end-to-end-audio-visual-speech-recognition-with-conformers/) (2021). Conformer back-end on raw inputs and Transformer LM are standard: raw-input AVSR predates it, and the Conformer gain is one unrepeated step confounded with a decoder swap.
+- [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master is new for lip reading but shown on one LRS2 run; confidence curriculum adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
+- [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention, sync and GAN losses and evaluation are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
+- [Lip-reading with Densely Connected Temporal Convolutional Networks](../lip-reading-with-densely-connected-temporal-convolutional-networks/) (2021). Dense temporal back end with SE is standard: new as a 1-D back end, but its gain is -0.11 to +0.31 points at matched size. The LRW record held over all priors; LRW-1000 did not.
+- [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
+- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is a lone run, and GRID gains are small.
 
 ---
 

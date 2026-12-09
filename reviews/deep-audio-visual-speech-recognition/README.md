@@ -58,7 +58,7 @@ Position: **not reported**. WLAS at least claimed "thousands of different speake
 **Usual approach:** a lone run; only 572 of 7,388 ledgers mention seeds, SD or CI.
 **State of the art:** lone runs remain the norm: the concurrent LSVSR (2018) is an early exception with bootstrap SDs on every WER [[13]](#ref-13); Auto-AVSR reports single values [[8]](#ref-8).
 
-Position: **not reported**. Under a binomial approximation over 6,663 words (ignoring utterance clustering and pairing), one SE near 8.5% is about 0.34 points (inference); the 0.3-point gap is below it, so the clean AV CTC vs seq2seq ordering is unresolved.
+Position: **not reported**. Under a binomial approximation over 6,663 words (ignoring utterance clustering and pairing), one SE near 8.5% is about 0.34 points<!--calc-->; the 0.3-point gap is below it, so the clean AV CTC vs seq2seq ordering is unresolved.
 
 **Unchanged:** others follow WLAS/LRS; the front-end is from [[14]](#ref-14). The curriculum (§5.2), called "a new strategy", repeats the authors' own WLAS curriculum (§3.1 of [[5]](#ref-5)).
 
@@ -66,19 +66,19 @@ Position: **not reported**. Under a binomial approximation over 6,663 words (ign
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time behaviour | Broadcast voiced speech | slot-filled 3,882 / 7,388 | same | standard |
-| M02 Training-only supervision | Force-aligned subtitles | slot-filled 31 (sparse) | same | standard |
-| M03 Training/adaptation | MV-LRS pretraining, curriculum, 0 dB babble | noise augmentation, pattern match 687 | same | standard |
-| M04 Use-time behaviour | Broadcast voiced speech | slot-filled 5,595 | same | standard |
-| M05 Sensing | 25 fps mouth crop, 16 kHz audio | slot-filled 7,329 | same | standard |
+| M01 Training-time behaviour | Broadcast voiced speech | 3,882 / 7,388 | same | standard |
+| M02 Training-only supervision | Force-aligned subtitles | 31 (sparse) | same | standard |
+| M03 Training/adaptation | MV-LRS pretraining, curriculum, 0 dB babble | noise augmentation, 687 | same | standard |
+| M04 Use-time behaviour | Broadcast voiced speech | 5,595 | same | standard |
+| M05 Sensing | 25 fps mouth crop, 16 kHz audio | 7,329 | same | standard |
 | M06 Processing/decoding | Shared encoder, CTC vs seq2seq | one loss; confirmed 3 (0 prior, 1 concurrent, 2 later) | joint CTC/attention [[7]](#ref-7) | standard |
-| M07 Use-time aids | Character LSTM LM, shallow fusion | external LM, pattern match 670 | same | standard |
-| M08 Output | Characters | slot-filled 3,268 | same | standard |
-| M09 Confirmation | None (offline) | slot-filled 82 | online only | not applicable |
-| M10 Correction | None (offline) | slot-filled 82 | online only | not applicable |
+| M07 Use-time aids | Character LSTM LM, shallow fusion | external LM, 670 | same | standard |
+| M08 Output | Characters | 3,268 | same | standard |
+| M09 Confirmation | None (offline) | 82 | online only | not applicable |
+| M10 Correction | None (offline) | 82 | online only | not applicable |
 | M11 Evaluation ground truth | LRS2-BBC, date split, speaker overlap unstated | date/source split; confirmed 5 | low-overlap split [[3]](#ref-3) | not reported |
-| M12 Evaluation | WER, no spread, no seeds | no spread; seeds/SD/CI pattern match 572 | no spread; bootstrap SDs in [[13]](#ref-13) | not reported |
-| M13 Hardware/operation | One GPU, 5–8 days, non-public pretraining | slot-filled 6,075 | same | standard |
+| M12 Evaluation | WER, no spread, no seeds | no spread; seeds/SD/CI 572 | no spread; bootstrap SDs in [[13]](#ref-13) | not reported |
+| M13 Hardware/operation | One GPU, 5–8 days, non-public pretraining | 6,075 | same | standard |
 
 ## Where the claims outrun the evidence
 
@@ -151,10 +151,10 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
+- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
 - [Deep Lip Reading: a comparison of models and an online application](../deep-lip-reading-a-comparison-of-models-and-an-online-application/) (2018). Standard: first CTC and Transformer lip readers side by side on LRS2, but objective and architecture are confounded and runs single; online decoding lacks partial-hypothesis accuracy and ms delay.
-- [End-to-End Audiovisual Speech Recognition](../end-to-end-audiovisual-speech-recognition/) (2018). Raw-waveform front end and BGRU fusion (M06) depart from the usual approach but are standard: they tie MFCC in clean LRW audio (97.7%); noise gains lack repeated runs and use matched babble.
-- [Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed](../harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed/) (2018). Multi-view input (M05) is new for video-to-speech but standard on its evidence: 2 speakers, gains overstated (11.4% in Table 1, 26% in text); PESQ only, no listener test (M12).
+- [End-to-End Audiovisual Speech Recognition](../end-to-end-audiovisual-speech-recognition/) (2018). Raw-waveform front end and BGRU fusion depart from the usual approach but are standard: they tie MFCC in clean LRW audio (97.7%); noise gains lack repeated runs and use matched babble.
+- [Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed](../harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed/) (2018). Multi-view input is new for video-to-speech but standard on its evidence: 2 speakers, gains overstated (11.4% in Table 1, 26% in text); PESQ only, no listener test.
 - [Large-Scale Visual Speech Recognition](../large-scale-visual-speech-recognition/) (2018). Its YouTube mining scaled on in later work, but Table 1 holds data fixed; the phoneme+WFST decoder had 2016-17 priors; zero-shot LRS3 changes everything at once: standard.
 - [LCANet: End-to-End Lipreading with Cascaded Attention-CTC](../lcanet-end-to-end-lipreading-with-cascaded-attention-ctc/) (2018). New attention-before-CTC decoder for lip reading, but one corpus, a lone run and no in-house CTC-only or attention-only baseline make it standard; against LRSW it is a tie.
 

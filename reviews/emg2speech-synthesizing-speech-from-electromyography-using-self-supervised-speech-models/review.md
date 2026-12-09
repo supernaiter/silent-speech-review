@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) ports to surface EMG the ECoG synthesis pipeline it says
 
 ### M02 Training-only supervision: synthetic units, phoneme guidance
 
-**Usual approach:** Synthesis usually uses acoustic targets only: of 34 studies matching an auxiliary phoneme, phone-state or CTC loss (pattern match, recognition and synthesis), 10 are synthesis studies; among 32 slot-filled studies on synthetic or reference-speaker targets, supervision is "other" in 8 and paired audio in 7 (Appendix). The paper uses TTS units and phoneme CTC.
+**Usual approach:** Synthesis usually uses acoustic targets only: of 34 studies matching an auxiliary phoneme, phone-state or CTC loss (recognition and synthesis), 10 are synthesis studies; among 32 recorded studies on synthetic or reference-speaker targets, supervision is "other" in 8 and paired audio in 7 (Appendix). The paper uses TTS units and phoneme CTC.
 
 **State of the art:** Intracortical synthesis on a benchmark with text-synthesized targets [[7]](#ref-7) reaches 5.24% listener WER for one ALS participant in 2026 [[8]](#ref-8) [later], against 50.82% here. On silent EMG with an added training loss, the best is 25.14% WER (ASR-scored, Gaddy split, 10 seeds) [[9]](#ref-9) [later]; GETS (11.89%) [[5]](#ref-5) guides only at inference.
 
-Synthetic targets are prior practice: WaveNet text-to-speech waveforms turned into HuBERT units [[2]](#ref-2), and text-to-speech audio from cued text aligned to neural activity [[7]](#ref-7). The auxiliary phoneme loss for EMG voicing used forced-aligned frame labels [[4]](#ref-4); CTC removes that alignment. The gain holds over five seeds: 56.08% to 51.81% UER (healthy, p < 10^-6, Table 3 caption) and 52.29% to 46.98% (ALS), 4.27 and 5.31 points or 7.6% and 10.2% relative (inference) (Tables 3, 4), but on units only. The healthy participant vocalized (footnote 3), but no table compares TTS units with units from that audio (Tables 1 to 5). They map to phonemes at 0% PER (App. B), so the target carries text in a synthetic voice and timing (inference). Verdict: standard.
+Synthetic targets are prior practice: WaveNet text-to-speech waveforms turned into HuBERT units [[2]](#ref-2), and text-to-speech audio from cued text aligned to neural activity [[7]](#ref-7). The auxiliary phoneme loss for EMG voicing used forced-aligned frame labels [[4]](#ref-4); CTC removes that alignment. The gain holds over five seeds: 56.08% to 51.81% UER (healthy, p < 10^-6, Table 3 caption) and 52.29% to 46.98% (ALS), 4.27 and 5.31 points or 7.6% and 10.2% relative<!--calc--> (Tables 3, 4), but on units only. The healthy participant vocalized (footnote 3), but no table compares TTS units with units from that audio (Tables 1 to 5). They map to phonemes at 0% PER (App. B), so the target carries text in a synthetic voice and timing<!--calc-->. Verdict: standard.
 
 ### M06 Intermediate representation: HuBERT units from covariance input
 
-**Usual approach:** Of 54 surface-EMG synthesis studies (pattern match, Appendix), 37 predict spectral features and 19 self-supervised units; the paper takes units.
+**Usual approach:** Of 54 surface-EMG synthesis studies (Appendix), 37 predict spectral features and 19 self-supervised units; the paper takes units.
 
 **State of the art:** 11.89% WER for silent EMG in 2026 (ASR-scored, Gaddy test split, one speaker) [[5]](#ref-5) [later]; the paper's 62.55% (listeners, vocalized EMG) shows only the direction of the gap (other corpus and scoring).
 
@@ -26,29 +26,29 @@ Units are not shown to help: on the Gaddy benchmark, one method gave 26.55% WER 
 
 ### M12 Evaluation: unseen sentences, one participant per corpus
 
-**Usual approach:** Of 64 surface-EMG studies scored with WER or CER (pattern match), 13 name a sentence-disjoint test against 9 a closed set (Appendix); held-out speakers (21) are another axis. Both corpora here are sentence-disjoint (§3).
+**Usual approach:** Of 64 surface-EMG studies scored with WER or CER, 13 name a sentence-disjoint test against 9 a closed set (Appendix); held-out speakers (21) are another axis. Both corpora here are sentence-disjoint (§3).
 
 **State of the art:** 12.2% WER for one speaker's open-vocabulary silent EMG, decoded to text, in 2024 [[6]](#ref-6); here 50.82% (listeners, 60 ALS sentences).
 
-The group's silent large-vocabulary corpus gave 73.53% mean WER on 1,970 test sentences absent from training [[3]](#ref-3); here the 6,800-word corpus is vocalized, so silent speech is tested only at about 300 words. Vocabulary size, not the ALS condition, may explain 50.82% against 62.55% (inference). One participant per corpus, sessions unstated (§3), and no seed named for the listener audio (Table 5). Verdict: standard.
+The group's silent large-vocabulary corpus gave 73.53% mean WER on 1,970 test sentences absent from training [[3]](#ref-3); here the 6,800-word corpus is vocalized, so silent speech is tested only at about 300 words. Vocabulary size, not the ALS condition, may explain 50.82% against 62.55%<!--calc-->. One participant per corpus, sessions unstated (§3), and no seed named for the listener audio (Table 5). Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Vocalized and silent | Recorded articulation (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | TTS units; phoneme CTC | Acoustic targets only; phoneme loss in 10 (pattern match 10) | 25.14% WER [[9]](#ref-9) (2026) | standard |
-| M03 Training and adaptation | Per participant | Per-participant training (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Vocalized and silent | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | 31-site face and neck sEMG | Sensor montage (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Covariance input, HuBERT units | Spectral acoustic target (pattern match 37) | 11.89% WER [[5]](#ref-5) (2026) | standard |
-| M07 Lexicon and LM | None in synthesis | Lexicon or LM (slot-filled 119) | – | standard |
-| M08 Output | Pretrained Tacotron (unit vocoder) | Text or waveform (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Sentence transcripts | Reference transcripts (slot-filled 234) | – | standard |
-| M12 Evaluation | Sentence-disjoint, 3 listeners | Sentence-disjoint (13) over closed (9) (pattern match 13) | 12.2% WER [[6]](#ref-6) (2024) | standard |
-| M13 Device and cost | Lab; 1 ALS participant, 1 h | Offline lab study (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Vocalized and silent | Recorded articulation (3,882) | – | standard |
+| M02 Training-only supervision | TTS units; phoneme CTC | Acoustic targets only; phoneme loss in 10 (10) | 25.14% WER [[9]](#ref-9) (2026) | standard |
+| M03 Training and adaptation | Per participant | Per-participant training (1,526) | – | standard |
+| M04 Use-time action | Vocalized and silent | Silent or overt (5,595) | – | standard |
+| M05 Sensors | 31-site face and neck sEMG | Sensor montage (7,329) | – | standard |
+| M06 Processing and decoding | Covariance input, HuBERT units | Spectral acoustic target (37) | 11.89% WER [[5]](#ref-5) (2026) | standard |
+| M07 Lexicon and LM | None in synthesis | Lexicon or LM (119) | – | standard |
+| M08 Output | Pretrained Tacotron (unit vocoder) | Text or waveform (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Sentence transcripts | Reference transcripts (234) | – | standard |
+| M12 Evaluation | Sentence-disjoint, 3 listeners | Sentence-disjoint (13) over closed (9) (of 13) | 12.2% WER [[6]](#ref-6) (2024) | standard |
+| M13 Device and cost | Lab; 1 ALS participant, 1 h | Offline lab study (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 

@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the use-time action (M04), silent reading of dis
 
 ### M04 Use-time action: silent reading
 
-**Usual approach:** perception (listening or reading), 784 of 1,477 EEG/MEG language-decoding studies, with imagined or covert speech in 532 (pattern match; Appendix). The paper sits between the two: subjects read each sentence from a screen "in their mind" (Sec. 3).
+**Usual approach:** perception (listening or reading), 784 of 1,477 EEG/MEG language-decoding studies, with imagined or covert speech in 532 (Appendix). The paper sits between the two: subjects read each sentence from a screen "in their mind" (Sec. 3).
 
 **State of the art:** in 2026, MEG decoding of sentences typed by nine subjects, recorded for 10 hours each, reaches 39% average WER [[4]](#ref-4) [later]. That decoder rests on a motor action, typing, not on reading.
 
@@ -18,51 +18,51 @@ The "first" claim (Sec. 7) stands on the Appendix check: of scalp-EEG papers up 
 
 ### M06 Processing: continuous decoding
 
-**Usual approach:** event-locked windows with onsets supplied at test time, 310 of 1,460 studies, against 63 with CTC or asynchronous decoding (pattern match; Appendix). The paper uses character CTC over 20 KPCA components of 155 handcrafted features (Sec. 4, 5).
+**Usual approach:** event-locked windows with onsets supplied at test time, 310 of 1,460 studies, against 63 with CTC or asynchronous decoding (Appendix). The paper uses character CTC over 20 KPCA components of 155 handcrafted features (Sec. 4, 5).
 
 **State of the art:** in 2026, an asynchronous MEG encoder reaches CER 0.25, down from 0.59 with data scale [[4]](#ref-4) [later].
 
-The authors' earlier papers jointly decoded EEG from overt speech and listening with CTC and other end-to-end models (Sec. 1), among them [[2]](#ref-2); only the task is new. Encoder length is feature rate times recording length (Sec. 2), so among 30 sentences of different lengths, duration alone carries sentence identity (inference). Verdict: standard.
+The authors' earlier papers jointly decoded EEG from overt speech and listening with CTC and other end-to-end models (Sec. 1), among them [[2]](#ref-2); only the task is new. Encoder length is feature rate times recording length (Sec. 2), so among 30 sentences of different lengths, duration alone carries sentence identity<!--calc-->. Verdict: standard.
 
 ### M07 Language model
 
-**Usual approach:** a neural LM, 169 studies, against 56 with an n-gram model (pattern match; Appendix).
+**Usual approach:** a neural LM, 169 studies, against 56 with an n-gram model (Appendix).
 
 **State of the art:** in 2026, LLM generation gives WER 0.39 against 0.43 with an n-gram model and 0.55 without one [[4]](#ref-4) [later].
 
-The LM's training text and fusion weight are not given (Sec. 2); the reference cited for it compares LM-integration methods and names no corpus. Trained on the 30 prompts, the LM would reduce decoding to choosing among known sentences (inference). The authors tentatively attribute the 10-sentence set's WER (84.08%), higher than the 15- to 30-sentence sets (79.63% to 83.34%), to words the LM failed to correct (Sec. 6). Verdict: not reported.
+The LM's training text and fusion weight are not given (Sec. 2); the reference cited for it compares LM-integration methods and names no corpus. Trained on the 30 prompts, the LM would reduce decoding to choosing among known sentences<!--calc-->. The authors tentatively attribute the 10-sentence set's WER (84.08%), higher than the 15- to 30-sentence sets (79.63% to 83.34%), to words the LM failed to correct (Sec. 6). Verdict: not reported.
 
 ### M12 Evaluation: sentence overlap
 
-**Usual approach:** a sentence-disjoint test, 21 of 145 neural text-decoding studies, against 10 that test repeats of training sentences; none of the 29 studies up to 2019 matches the sentence-disjoint pattern (pattern match; Appendix).
+**Usual approach:** a sentence-disjoint test, 21 of 145 neural text-decoding studies, against 10 that test repeats of training sentences; none of the 29 studies up to 2019 matches the sentence-disjoint pattern (Appendix).
 
 **State of the art:** in 2024, 2.5% WER with a 125,000-word vocabulary over the final five sessions, intracortical, one participant [[7]](#ref-7) [later]; in 2023, 23.8% online WER on sentences never duplicated in training [[8]](#ref-8) [later].
 
-A random split of 360 recordings (Sec. 2, 3) puts all 30 sentences in the 72 test recordings (Table 1), each repeated in training (inference). [[3]](#ref-3) [concurrent] uses the same protocol on 30-50 sentences, from ECoG during overt speech: standard then, not open decoding today. Verdict: standard.
+A random split of 360 recordings (Sec. 2, 3) puts all 30 sentences in the 72 test recordings (Table 1), each repeated in training<!--calc-->. [[3]](#ref-3) [concurrent] uses the same protocol on 30-50 sentences, from ECoG during overt speech: standard then, not open decoding today. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Silent reading, 30 TIMIT prompts | Overt or task-evoked (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Sentence text labels only | Text labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pooled over four subjects | Per-subject model (pattern match 90) | – | standard |
-| M04 Use-time action | Silent reading of displayed sentence | Perception (listening or reading) (pattern match 784) | 39% WER, typed, MEG, 2026 [[4]](#ref-4) [later] | standard |
-| M05 Sensors | 31-channel wet EEG, KPCA to 20 | Scalp EEG (slot-filled 1,544) | – | standard |
-| M06 Processing and decoding | GRU-TCN character CTC, continuous | Event-locked windows (pattern match 310) | CER 0.25, MEG, 2026 [[4]](#ref-4) [later] | standard |
-| M07 Lexicon and LM | 4-gram LM, corpus not given | Neural LM (pattern match 169) | WER 0.39 with LLM, 2026 [[4]](#ref-4) [later] | not reported |
-| M08 Output | Characters, then words | Phonemes (pattern match 63) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompt text as reference | Prompted text (slot-filled 234) | – | standard |
-| M12 Evaluation | Random split; test sentences repeated in training | Sentence-disjoint test (pattern match 21) | 2.5% WER, 125,000 words, intracortical, 2024 [[7]](#ref-7) [later]; 23.8% on unseen sentences, 2023 [[8]](#ref-8) [later] | standard |
-| M13 Device and cost | Offline lab study | Offline lab study (slot-filled 6,075) | – | not applicable |
+| M01 Training-time action | Silent reading, 30 TIMIT prompts | Overt or task-evoked (3,882) | – | standard |
+| M02 Training-only supervision | Sentence text labels only | Text labels (31) | – | standard |
+| M03 Training and adaptation | Pooled over four subjects | Per-subject model (90) | – | standard |
+| M04 Use-time action | Silent reading of displayed sentence | Perception (listening or reading) (784) | 39% WER, typed, MEG, 2026 [[4]](#ref-4) [later] | standard |
+| M05 Sensors | 31-channel wet EEG, KPCA to 20 | Scalp EEG (1,544) | – | standard |
+| M06 Processing and decoding | GRU-TCN character CTC, continuous | Event-locked windows (310) | CER 0.25, MEG, 2026 [[4]](#ref-4) [later] | standard |
+| M07 Lexicon and LM | 4-gram LM, corpus not given | Neural LM (169) | WER 0.39 with LLM, 2026 [[4]](#ref-4) [later] | not reported |
+| M08 Output | Characters, then words | Phonemes (63) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Prompt text as reference | Prompted text (234) | – | standard |
+| M12 Evaluation | Random split; test sentences repeated in training | Sentence-disjoint test (21) | 2.5% WER, 125,000 words, intracortical, 2024 [[7]](#ref-7) [later]; 23.8% on unseen sentences, 2023 [[8]](#ref-8) [later] | standard |
+| M13 Device and cost | Offline lab study | Offline lab study (6,075) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - "Feasibility" (Abstract, Sec. 7) rests on WER of 74.86% to 84.08% (Table 1) with no chance level, shuffled-label control or LM-only decode.
 - WER is not monotonic in sentence count: the 10-sentence set is worse than the larger sets (Table 1); the authors' LM explanation (Sec. 6) is untested and makes the LM, not EEG, the source of variation.
-- All sensors (83.34%) beat frontal (85.04%) and temporal (86.73%) subsets (Sec. 6) by under 4 points (inference), one split, no seeds: too little to bear on the frontal and temporal involvement cited as motivation (Sec. 6).
+- All sensors (83.34%) beat frontal (85.04%) and temporal (86.73%) subsets (Sec. 6) by under 4 points<!--calc-->, one split, no seeds: too little to bear on the frontal and temporal involvement cited as motivation (Sec. 6).
 - Cross-subject WER of 92.55% (Sec. 6) comes from a lone run holding out the fourth subject, without repetition.
 
 ## What the field needs next

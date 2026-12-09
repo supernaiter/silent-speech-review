@@ -41,15 +41,15 @@ The paper [[1]](#ref-1) places an improved form of the authors' cross-attention 
 
 ### M06 Fusion: cross-attention inside the encoders
 
-**Usual approach:** Of 135 prior AVSR decoders, 90 name concatenation and 11 cross-attention (pattern match, overlapping; the rest not assigned a design), e.g. MLP fusion [[6]](#ref-6) and SLCA [[2]](#ref-2) on encoder outputs; early fusion into a shared encoder also exists (target Sec. 1). In-encoder cross-attention: 1 design on reading (Appendix).
+**Usual approach:** Of 135 prior AVSR decoders, 90 name concatenation and 11 cross-attention (overlapping; the rest not assigned a design), e.g. MLP fusion [[6]](#ref-6) and SLCA [[2]](#ref-2) on encoder outputs; early fusion into a shared encoder also exists (target Sec. 1). In-encoder cross-attention: 1 design on reading (Appendix).
 
-**State of the art:** In 2024 the best MISP2022 session-level single system reaches 28.55% cpCER with 1,000 h, its own diarization and N = 3 fusion layers after the CMFE recipe [[7]](#ref-7) (Sec. 6 of [[5]](#ref-5)) [concurrent]. MLCA's single system (30.57%) trails it by 2.02 points (7.1% relative), and after ROVER (29.13% vs 28.06%) by 1.07 points (3.8%), under a different diarization (inference).
+**State of the art:** In 2024 the best MISP2022 session-level single system reaches 28.55% cpCER with 1,000 h, its own diarization and N = 3 fusion layers after the CMFE recipe [[7]](#ref-7) (Sec. 6 of [[5]](#ref-5)) [concurrent]. MLCA's single system (30.57%) trails it by 2.02 points (7.1% relative), and after ROVER (29.13% vs 28.06%) by 1.07 points (3.8%), under a different diarization<!--calc-->.
 
 The authors claim "To the best of our knowledge, this is the first attempt to integrate the cross-attention module into the intermediate layer of modality encoders and simultaneously conduct modality fusion during representation learning" (Sec. 1). Query Vision put visual cross-attention inside every speech-encoder layer [[3]](#ref-3), and the authors' own VE-KWS paired self- and cross-attention in a single layer per modality [[4]](#ref-4); the paper cites both as fusion of fully encoded representations (Sec. 1, Appendix). New is cross-attention in both directions at several depths; the [concurrent] in-encoder designs are audio-dominated [[7]](#ref-7) or visual-only queries on the audio output [[8]](#ref-8). Standard.
 
 ### M02 Training-only supervision: Inter-CTC on fusion outputs
 
-**Usual approach:** 134 of 135 prior AVSR decoders have no intermediate-CTC match; AVEC adds intermediate CTC [[9]](#ref-9) (pattern match, read, Appendix). On MISP2022 the rank-3 entry [[10]](#ref-10) used it, as tabulated by [[5]](#ref-5).
+**Usual approach:** 134 of 135 prior AVSR decoders have no intermediate-CTC match; AVEC adds intermediate CTC [[9]](#ref-9) (read, Appendix). On MISP2022 the rank-3 entry [[10]](#ref-10) used it, as tabulated by [[5]](#ref-5).
 
 **State of the art:** In 2024 the 28.55% system uses intermediate CTC at layers 3, 6, 9 and 12 [[5]](#ref-5) [concurrent].
 
@@ -57,19 +57,19 @@ Table 3 removes loss and module together and Add and MLP carry no stated interme
 
 ### M07 Use-time combination: ROVER
 
-**Usual approach:** ROVER is named in 3 of 135 prior AVSR decoders (pattern match, Appendix), but MISP2022 ranks 2-3 use it (Table 4); the authors' SLCA fused five systems, three audio-only [[2]](#ref-2).
+**Usual approach:** ROVER is named in 3 of 135 prior AVSR decoders (Appendix), but MISP2022 ranks 2-3 use it (Table 4); the authors' SLCA fused five systems, three audio-only [[2]](#ref-2).
 
 **State of the art:** In 2024, 28.06% cpCER after ROVER over three named systems, one audio-only [[5]](#ref-5) [concurrent].
 
-The rank-1 entry [[11]](#ref-11) used 3,300 h [[5]](#ref-5) (3,498 h in [[8]](#ref-8)) against about 1,300 for MLCA; its 0.45-point deficit to MLCA with ROVER is smaller than its 0.99-point lead over the single MLCA system (inference); diarization differs and the rank-1 combination state is not stated. Standard.
+The rank-1 entry [[11]](#ref-11) used 3,300 h [[5]](#ref-5) (3,498 h in [[8]](#ref-8)) against about 1,300 for MLCA; its 0.45-point deficit to MLCA with ROVER is smaller than its 0.99-point lead over the single MLCA system<!--calc-->; diarization differs and the rank-1 combination state is not stated. Standard.
 
 ### M12 Evaluation: segmentation and the size of the gains
 
-**Usual approach:** One value per condition without spread, in at least 108 of 135 prior AVSR decoders (pattern match, Appendix). The paper follows it (Tables 1-3).
+**Usual approach:** One value per condition without spread, in at least 108 of 135 prior AVSR decoders (Appendix). The paper follows it (Tables 1-3).
 
 **State of the art:** 28.55% single-system cpCER in 2024 (own diarization, far-field) [[5]](#ref-5) [concurrent]; none of 9 [later] MISP matches reports MISP2022 (Appendix).
 
-Every "relative" gain (Abstract, Secs. 3.3.1-3.3.4) is an absolute difference: Eval CER 26.5% to 24.1%, called "2.4% ... relative" (Sec. 3.3.2), is 9.1%; the 3.81 and 3.17 against SLCA are 12.8% and 9.4% (inference). Standard.
+Every "relative" gain (Abstract, Secs. 3.3.1-3.3.4) is an absolute difference: Eval CER 26.5% to 24.1%, called "2.4% ... relative" (Sec. 3.3.2), is 9.1%; the 3.81 and 3.17 against SLCA are 12.8% and 9.4%<!--calc-->. Standard.
 
 ## The 13 components
 
@@ -80,13 +80,13 @@ Every "relative" gain (Abstract, Secs. 3.3.1-3.3.4) is an absolute difference: E
 | M03 Training and adaptation | Enhanced and simulated audio (about 1300 h); ASR/VSR initialisation | Supervised AV training | – | standard |
 | M04 Use-time action | Voiced far-field speech, offline | Voiced speech | – | standard |
 | M05 Sensors | Far-field audio; 112x112 lip crops | Camera plus microphone | – | standard |
-| M06 Processing and decoding | Cross-attention inside both encoders at three depths | Concatenation named, among 135 prior (pattern match 90) | [[5]](#ref-5) 28.55% cpCER (2024) | standard |
+| M06 Processing and decoding | Cross-attention inside both encoders at three depths | Concatenation named, among 135 prior (90) | [[5]](#ref-5) 28.55% cpCER (2024) | standard |
 | M07 Lexicon and LM | ROVER, members not stated | No ROVER match, among 135 prior | [[5]](#ref-5) 28.06% after ROVER (2024) | standard |
 | M08 Output | Mandarin characters | Text | – | standard |
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | MISP2022 transcripts; oracle and diarized segments | Challenge split | – | standard |
-| M12 Evaluation | Oracle Dev/Eval CER, diarized Evalsd cpCER | No spread, among 135 prior (pattern match 108) | [[5]](#ref-5) 28.55% cpCER (2024) | standard |
+| M12 Evaluation | Oracle Dev/Eval CER, diarized Evalsd cpCER | No spread, among 135 prior (108) | [[5]](#ref-5) 28.55% cpCER (2024) | standard |
 | M13 Device and cost | Parameter counts | Rarely reported | – | standard |
 
 ## Where the claims outrun the evidence
@@ -94,8 +94,8 @@ Every "relative" gain (Abstract, Secs. 3.3.1-3.3.4) is an absolute difference: E
 - "first attempt" (Sec. 1): prior in cited works (M06, Appendix).
 - "new SOTA" in Sec. 1 drops the ROVER condition; single system 30.57% vs 29.58% (Table 4).
 - Add and MLP grow to 27 and 12 layers (Sec. 3.3.2) from 24- and 9-layer models (Sec. 3.2); their initialisation is not stated.
-- The gain over SLCA (Table 4) also swaps Branchformer for E-Branchformer (Sec. 2.3), worth 0.6 Evalsd points for audio alone (33.9% vs 33.3%, Table 1) (inference).
-- Over audio-only (Table 1), Add gains 0.8 Evalsd points and MLCA 2.7 (Table 2) (inference).
+- The gain over SLCA (Table 4) also swaps Branchformer for E-Branchformer (Sec. 2.3), worth 0.6 Evalsd points for audio alone (33.9% vs 33.3%, Table 1)<!--calc-->.
+- Over audio-only (Table 1), Add gains 0.8 Evalsd points and MLCA 2.7 (Table 2)<!--calc-->.
 
 ## What the field needs next
 
@@ -162,12 +162,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory (M02) is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
-- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets (M02) and flow post-net (M06) are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (M12 behind).
-- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning (M07) is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
-- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding (M06, M03) is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (M12 behind).
-- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss (M02) is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
-- [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/) (2024). One model for ASR/VSR/AVSR (M03) and in-training EMA pseudo-labels (M02) are standard; it beats separate models on LRS3 VSR. The unqualified abstract SOTA claim is contradicted, as the body concedes.
+- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
+- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets and flow post-net are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (evaluation behind).
+- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
+- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (evaluation behind).
+- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
+- [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/) (2024). One model for ASR/VSR/AVSR and in-training EMA pseudo-labels are standard; it beats separate models on LRS3 VSR. The unqualified abstract SOTA claim is contradicted, as the body concedes.
 
 ---
 

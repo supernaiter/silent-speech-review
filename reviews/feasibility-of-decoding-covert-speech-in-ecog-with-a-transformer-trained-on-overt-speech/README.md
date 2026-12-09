@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) applies an overt-trained ECoG decoder to covert trials (M03) and frames a closed covert task as sentence decoding (M04). Both are standard: overt-to-covert transfer has ECoG and sEEG priors [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), and eight sentences are a closed set. The main claim rests on token error rates (TER) of 46.3% and 46.6%, a few points under the 50% of guessing (inference), equated through a test printed as p = 2.9. Overt and covert trials show the same highlighted text, so reading responses are an uncontrolled route for the transfer. Sixteen participants are a strength; the protocol (M12) lacks analytic chance, fold rules and a session split.
+The paper [[1]](#ref-1) applies an overt-trained ECoG decoder to covert trials (M03) and frames a closed covert task as sentence decoding (M04). Both are standard: overt-to-covert transfer has ECoG and sEEG priors [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), and eight sentences are a closed set. The main claim rests on token error rates (TER) of 46.3% and 46.6%, a few points under the 50% of guessing<!--calc-->, equated through a test printed as p = 2.9. Overt and covert trials show the same highlighted text, so reading responses are an uncontrolled route for the transfer. Sixteen participants are a strength; the protocol (M12) lacks analytic chance, fold rules and a session split.
 
 ## Against the field, component by component
 
 ### M03 Training: overt-trained model on covert trials
 
-**Usual approach:** Of 28 imagined-speech decoders with an overt condition before 2023-08, 17 decode imagined trials only, 5 apply an overt-trained model and 5 add overt data to training (pattern match, Appendix). It does so with 16 participants, against 7 [[2]](#ref-2), [[4]](#ref-4) and 1 [[3]](#ref-3).
+**Usual approach:** Of 28 imagined-speech decoders with an overt condition before 2023-08, 17 decode imagined trials only, 5 apply an overt-trained model and 5 add overt data to training (Appendix). It does so with 16 participants, against 7 [[2]](#ref-2), [[4]](#ref-4) and 1 [[3]](#ref-3).
 
 **State of the art:** In 2025, a decoder trained only on attempted speech decoded inner speech above chance in every participant, offline on 50 words [[5]](#ref-5) [later] (intracortical, paralysed participants).
 
-Proix et al. had argued that transfer to imagined speech "might prove difficult" [[6]](#ref-6). Martin et al.'s overt-trained reconstruction of covert reading beat rest (p < 0.005), but rest shows no text [[2]](#ref-2); Angrick et al. found even audible reconstructions not intelligible [[3]](#ref-3). The paper does not cite Soroush et al., whose overt-trained sEEG speech-activity detectors stayed at chance on imagined trials [[4]](#ref-4). Lee et al. [[7]](#ref-7) read "comparable" transfer from a non-significant test (scalp EEG, five-word accuracy 26.8% against 30.5%, p = 0.0983). Transfer keeps 3.6 of the 19.8 points that overt testing gains over shuffle, 18% (inference). Verdict: standard.
+Proix et al. had argued that transfer to imagined speech "might prove difficult" [[6]](#ref-6). Martin et al.'s overt-trained reconstruction of covert reading beat rest (p < 0.005), but rest shows no text [[2]](#ref-2); Angrick et al. found even audible reconstructions not intelligible [[3]](#ref-3). The paper does not cite Soroush et al., whose overt-trained sEEG speech-activity detectors stayed at chance on imagined trials [[4]](#ref-4). Lee et al. [[7]](#ref-7) read "comparable" transfer from a non-significant test (scalp EEG, five-word accuracy 26.8% against 30.5%, p = 0.0983). Transfer keeps 3.6 of the 19.8 points that overt testing gains over shuffle, 18%<!--calc-->. Verdict: standard.
 
 ### M04 Use-time action: covert reading of eight cued sentences
 
-**Usual approach:** Of 65 imagined-speech decoders before 2023-08, 38 report classification (17 name a closed item set) and 13 synthesis or reconstruction; none decodes imagined sentences to text and 16 match neither (pattern match, Appendix). The nearest prior classifies five imagined phrases from MEG [[8]](#ref-8). The target's 2 × 2 × 2 phrase choices (Fig. 1b) make an eight-class closed set: the framing is new, the task is not.
+**Usual approach:** Of 65 imagined-speech decoders before 2023-08, 38 report classification (17 name a closed item set) and 13 synthesis or reconstruction; none decodes imagined sentences to text and 16 match neither (Appendix). The nearest prior classifies five imagined phrases from MEG [[8]](#ref-8). The target's 2 × 2 × 2 phrase choices (Fig. 1b) make an eight-class closed set: the framing is new, the task is not.
 
 **State of the art:** In 2025, online inner-speech decoding reached 14% to 33% WER on 50 words (3 participants) and 26% to 54% on 125,000 (2) [[5]](#ref-5) [later] (intracortical, paralysed participants, n-gram language model, attempted-speech training plus up to 1 hour of inner speech).
 
@@ -57,11 +57,11 @@ Covert production is not observed: labels are the prompt, segments are cut by th
 
 ### M12 Evaluation: test partition and chance
 
-**Usual approach:** Of 9 intracranial covert-speech decoders before 2023-08, 5 use within-participant cross-validation, 3 test online and 1 applies an overt-trained model to covert trials of the same session [[2]](#ref-2), the design of the target's Overt→Covert test; none holds out a session or participant (pattern match, Appendix).
+**Usual approach:** Of 9 intracranial covert-speech decoders before 2023-08, 5 use within-participant cross-validation, 3 test online and 1 applies an overt-trained model to covert trials of the same session [[2]](#ref-2), the design of the target's Overt→Covert test; none holds out a session or participant (Appendix).
 
 **State of the art:** In 2025, inner speech was decoded online on sentences outside the same-session training blocks [[5]](#ref-5) [later] (intracortical, 50 words). The prior online design classified eight internal-speech items against 12.5% chance, one participant in the 2022 preprint [[9]](#ref-9).
 
-The only floor here is a shuffled-ECoG model (Results); two candidates per phrase put guessing near 50% TER (inference). The margin over shuffle is 3.6 points overt-to-covert and 4.1 covert-to-covert, 7% to 8% relative (inference). Verdict: standard.
+The only floor here is a shuffled-ECoG model (Results); two candidates per phrase put guessing near 50% TER<!--calc-->. The margin over shuffle is 3.6 points overt-to-covert and 4.1 covert-to-covert, 7% to 8% relative<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -69,8 +69,8 @@ The only floor here is a shuffled-ECoG model (Results); two candidates per phras
 |---|---|---|---|---|
 | M01 Training-time action | Overt and covert reading, 80 tracks | Cued production | – | standard |
 | M02 Training-only supervision | MFCC target; covert from perception audio | Paired-audio target | – | standard |
-| M03 Training and adaptation | Overt-trained model on covert trials | Imagined-only, of 28 (pattern match 17) | [[5]](#ref-5) (2025): above chance from attempted speech | standard |
-| M04 Use-time action | 8 cued sentences, silent reading | Classification, of 65 (pattern match 38) | [[5]](#ref-5) (2025): 14-33% WER, 50 words | standard |
+| M03 Training and adaptation | Overt-trained model on covert trials | Imagined-only, of 28 (17) | [[5]](#ref-5) (2025): above chance from attempted speech | standard |
+| M04 Use-time action | 8 cued sentences, silent reading | Classification, of 65 (38) | [[5]](#ref-5) (2025): 14-33% WER, 50 words | standard |
 | M05 Sensors | ECoG, 24-72 electrodes | Clinical ECoG | – | standard |
 | M06 Processing and decoding | Transformer seq2seq [[10]](#ref-10) | Seq2seq lineage | – | standard |
 | M07 Lexicon and LM | None, greedy | None | – | standard |
@@ -78,15 +78,15 @@ The only floor here is a shuffled-ECoG model (Results); two candidates per phras
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Prompt text, trigger timing | Prompt labels | – | standard |
-| M12 Evaluation | 5-fold CV, shuffle control | Within-participant CV, of 9 (pattern match 5) | [[5]](#ref-5) (2025): online, unseen sentences | standard |
+| M12 Evaluation | 5-fold CV, shuffle control | Within-participant CV, of 9 (5) | [[5]](#ref-5) (2025): online, unseen sentences | standard |
 | M13 Device and cost | Offline, epilepsy monitoring | Offline | – | standard |
 
 ## Where the claims outrun the evidence
 
 - “Overt models” can decode text from covert speech (Discussion) rests on 46.3% against 49.9% for shuffle (p = 0.0014, Fig. 2b).
-- Equality of 46.3% and 46.6% (d = 0.07) is inferred from non-significance, with no equivalence test; the printed p = 2.9 is six times the uncorrected 0.49 (inference), so six comparisons were corrected (Methods), not ten (Fig. 2).
+- Equality of 46.3% and 46.6% (d = 0.07) is inferred from non-significance, with no equivalence test; the printed p = 2.9 is six times the uncorrected 0.49<!--calc-->, so six comparisons were corrected (Methods), not ten (Fig. 2).
 - The Methods announce three in-sample patterns, list two, and Covert→Overt is not reported (§Evaluation items).
-- The same text at 5 characters/s, cut by the same trigger, lets an overt-trained model transfer through reading responses (inference). Neither this paper nor Martin et al. [[2]](#ref-2) has a viewing-only control; the authors tie js14's occipital saliency, one of two exceptions among 16, to reading (Discussion).
+- The same text at 5 characters/s, cut by the same trigger, lets an overt-trained model transfer through reading responses<!--calc-->. Neither this paper nor Martin et al. [[2]](#ref-2) has a viewing-only control; the authors tie js14's occipital saliency, one of two exceptions among 16, to reading (Discussion).
 - Results say the Transformer "outperformed the BLSTM in all cases" but not significantly on covert tests (p = 0.068 and 0.11, Fig. 2); the Discussion's "superior performance for all three types of speech" ignores this.
 
 ## What the field needs next
@@ -154,12 +154,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores (M07) and cross-language pretraining (M03) are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
-- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding (M06) and autoencoder guidance (M02) are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
-- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Reaches 2.5% online large-vocabulary WER and 248 h of home use in one participant; rapid calibration is a cross-study claim and the 97.5% conversation accuracy matches the Copy Task figure.
-- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps (M06) is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (M12, behind).
-- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). M06 standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. M03 and M12 standard; subject-independent runs at or near chance.
-- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (M03, already in baseline DeWave) and regional encoders (M06) standard; evaluation (M12) behind: generation mode and noise control unstated, baselines teacher-forced.
+- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores and cross-language pretraining are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
+- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding and autoencoder guidance are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
+- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Lowest online large-vocabulary error of any speech neuroprosthesis, then and now: 2.5% WER, with 248 h of home use, in one participant. Rapid calibration is a cross-study claim.
+- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (evaluation, behind).
+- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). Decoding standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. Training and evaluation standard; subject-independent runs at or near chance.
+- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (training, already in baseline DeWave) and regional encoders standard; evaluation behind: generation mode and noise control unstated, baselines teacher-forced.
 
 ---
 

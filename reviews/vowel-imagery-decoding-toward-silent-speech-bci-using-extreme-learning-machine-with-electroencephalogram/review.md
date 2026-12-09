@@ -4,25 +4,25 @@ Beomjun Min, Jongin Kim, Hyeong-jun Park, Boreom Lee. BioMed Research Internatio
 
 ## Verdict
 
-The paper changes the decoder (M06) to segment statistics, Lasso, an extreme learning machine (ELM) and a 30-segment vote [[1]](#ref-1). ELM is new to imagined-speech EEG, as the authors note (§3.3; 0 of 4 priors, Appendix), though used on other EEG BCIs (their refs. 18, 27); its edge rests on an at-chance SVM and +2.4 points over LDA for ELM-R, with plain ELM below LDA (inference, Table 3), so M06 is standard. Evaluation (M12) is behind the best comparable work: 3 of 4 prior decoders test accuracy against chance, closest Yoshimura et al. [[2]](#ref-2); this paper states 50% chance and tests only classifiers against each other. The strongest results are vowel-versus-mute contrasts, 18 of the 25 top pairs in Table 2 (inference), and the mute cue, the authors' "control condition" (§3.1), carries no sound and nothing to imagine, so these contrast imagery with no imagery, not vowels. The gamma-band signal (§3.3) is not separated from muscle activity.
+The paper changes the decoder (M06) to segment statistics, Lasso, an extreme learning machine (ELM) and a 30-segment vote [[1]](#ref-1). ELM is new to imagined-speech EEG, as the authors note (§3.3; 0 of 4 priors, Appendix), though used on other EEG BCIs (their refs. 18, 27); its edge rests on an at-chance SVM and +2.4 points over LDA for ELM-R, with plain ELM below LDA (<!--calc-->Table 3), so M06 is standard. Evaluation (M12) is behind the best comparable work: 3 of 4 prior decoders test accuracy against chance, closest Yoshimura et al. [[2]](#ref-2); this paper states 50% chance and tests only classifiers against each other. The strongest results are vowel-versus-mute contrasts, 18 of the 25 top pairs in Table 2<!--calc-->, and the mute cue, the authors' "control condition" (§3.1), carries no sound and nothing to imagine, so these contrast imagery with no imagery, not vowels. The gamma-band signal (§3.3) is not separated from muscle activity.
 
 ## Against the field, component by component
 
 ### M06 Decoder: segment statistics, Lasso, ELM and segment vote
 
-**Usual approach:** All 4 prior imagined-speech EEG decoders use hand-crafted features with a shallow classifier (pattern match, Appendix): least-squares prototypes [[3]](#ref-3), LDA [[4]](#ref-4), RF, NB or SVM [[5]](#ref-5), sparse logistic regression [[2]](#ref-2); the paper's reference point is CSP with SVM [[6]](#ref-6), about 82% best and 73% average (§3.3). The paper keeps this template with ELM; none of the 4 priors uses ELM or a segment vote, 1 uses sparse selection (Appendix).
+**Usual approach:** All 4 prior imagined-speech EEG decoders use hand-crafted features with a shallow classifier (Appendix): least-squares prototypes [[3]](#ref-3), LDA [[4]](#ref-4), RF, NB or SVM [[5]](#ref-5), sparse logistic regression [[2]](#ref-2); the paper's reference point is CSP with SVM [[6]](#ref-6), about 82% best and 73% average (§3.3). The paper keeps this template with ELM; none of the 4 priors uses ELM or a segment vote, 1 uses sparse selection (Appendix).
 
 **State of the art:** The best later ELM, a 2020 [later] kernel ELM, reaches 80.17–85.57% on the best word pair per subject (four covert words, 6 subjects, 50 trials per word, settings picked on CV accuracy, chance 50%) [[7]](#ref-7). This paper's best pairs per subject are higher, 86.47–99.02% (Table 2), but mostly vowel versus mute; vowel pairs reach 86.47%, 99.02% and 70.38% for subjects 1–3. On five imagined vowels a 2021 [later] CNN reports 85.66% (50 subjects, chance 20%) on a random 70/30 split of 85%-overlapping windows [[8]](#ref-8).
 
-The comparison does not support "ELM and its variants showed better performance" (§4). SVM and linear SVM did not converge (§3.2) and SVM-R labels 96% of trials positive (inference, Table 3), as the authors note (§3.2), so the remaining comparator is LDA. Pooled over all pairs and subjects, Table 3 gives ELM-R 67.8%, ELM-L 68.5%, LDA 65.4% and plain ELM 63.4% (inference): +2.4 points for ELM-R, −2.0 for ELM. The segmentation gain (§3.3) has no numbers; its explanation is left to future analyses. Credit: test segments come only from test trials (§2.3.1), avoiding the leakage shown in [[9]](#ref-9). Verdict: standard.
+The comparison does not support "ELM and its variants showed better performance" (§4). SVM and linear SVM did not converge (§3.2) and SVM-R labels 96% of trials positive (<!--calc-->Table 3), as the authors note (§3.2), so the remaining comparator is LDA. Pooled over all pairs and subjects, Table 3 gives ELM-R 67.8%, ELM-L 68.5%, LDA 65.4% and plain ELM 63.4%<!--calc-->: +2.4 points for ELM-R, −2.0 for ELM. The segmentation gain (§3.3) has no numbers; its explanation is left to future analyses. Credit: test segments come only from test trials (§2.3.1), avoiding the leakage shown in [[9]](#ref-9). Verdict: standard.
 
 ### M12 Evaluation: within-subject CV and chance
 
-**Usual approach:** 3 of the 4 prior decoders test accuracy against chance (pattern match, Appendix; rule for behind met): significance per word set [[3]](#ref-3), a binomial model [[4]](#ref-4), and permutation tests on covert /a/, /i/ and no-imagery with 50 trials per task [[2]](#ref-2), the closest design. The paper states 50% chance (§3.2), runs t-tests between classifiers only, and itself reports Deng's results as above chance (§1).
+**Usual approach:** 3 of the 4 prior decoders test accuracy against chance (Appendix; rule for behind met): significance per word set [[3]](#ref-3), a binomial model [[4]](#ref-4), and permutation tests on covert /a/, /i/ and no-imagery with 50 trials per task [[2]](#ref-2), the closest design. The paper states 50% chance (§3.2), runs t-tests between classifiers only, and itself reports Deng's results as above chance (§1).
 
 **State of the art:** A 2026 [later] study adds to whole-trial folds a binomial threshold (p < 0.01) and a 500 ms post-imagery window where accuracy should, and does, fall to near chance (pooled median 0.55; 15 subjects, pairwise, chance 50%) [[9]](#ref-9). The paper has neither.
 
-With 100 trials per pair, about 59% is needed to beat chance at 5% one-sided (inference), so pairs such as /e/ versus /u/ at 58.36% for subject 2 (Table 1) are not shown above chance. Verdict: behind; yardstick, the best comparable work [[2]](#ref-2).
+With 100 trials per pair, about 59% is needed to beat chance at 5% one-sided<!--calc-->, so pairs such as /e/ versus /u/ at 58.36% for subject 2 (Table 1) are not shown above chance. Verdict: behind; yardstick, the best comparable work [[2]](#ref-2).
 
 ## The 13 components
 
@@ -33,18 +33,18 @@ With 100 trials per pair, about 59% is needed to beat chance at 5% one-sided (in
 | M03 Training and adaptation | Per subject and pair; λ by CV (§3.3); Lasso fold placement unstated | Per-subject calibration | – | standard |
 | M04 Use-time action | Five vowels plus a silent mute cue; 50 trials per class | Cued imagined speech | – | standard |
 | M05 Sensors | 64-channel EEG, 1–100 Hz; gamma best (§3.3) | Scalp EEG | – | standard |
-| M06 Processing and decoding | Segment statistics + Lasso + ELM variants + segment vote | Hand-crafted features + shallow classifier, of 4 prior (pattern match 4) | Best later ELM: best word pair 85.57% [[7]](#ref-7) [later] | standard |
+| M06 Processing and decoding | Segment statistics + Lasso + ELM variants + segment vote | Hand-crafted features + shallow classifier, of 4 prior (4) | Best later ELM: best word pair 85.57% [[7]](#ref-7) [later] | standard |
 | M07 Lexicon and LM | None (closed set) | No lexicon | – | standard |
 | M08 Output | Binary label per pair | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Cued class label | Cue as reference | – | standard |
-| M12 Evaluation | 10 × 10-fold CV over whole trials, one day; chance stated, not tested | Accuracy tested against chance, of 4 prior (pattern match 3) | Binomial threshold, post-imagery window [[9]](#ref-9) [later] | behind |
+| M12 Evaluation | 10 × 10-fold CV over whole trials, one day; chance stated, not tested | Accuracy tested against chance, of 4 prior (3) | Binomial threshold, post-imagery window [[9]](#ref-9) [later] | behind |
 | M13 Device and cost | Offline laboratory analysis | Offline | – | standard |
 
 ## Where the claims outrun the evidence
 
-- Table 3 cannot be read as labelled: each classifier's rows sum to 3750 trials (15 pairs × 5 subjects × 50), so rows are true classes and the printed "sensitivity" and "specificity" are predictive values (inference). Read so, SVM-R has 98.0% sensitivity and 6.0% specificity (inference), the reverse of "higher specificity" (§3.2).
+- Table 3 cannot be read as labelled: each classifier's rows sum to 3750 trials (15 pairs × 5 subjects × 50), so rows are true classes and the printed "sensitivity" and "specificity" are predictive values<!--calc-->. Read so, SVM-R has 98.0% sensitivity and 6.0% specificity<!--calc-->, the reverse of "higher specificity" (§3.2).
 - 4 of 5 subject-2 entries in Table 2 differ from Table 1 (e.g. /i/ versus mute 99.30% against 99.01%); §3.2 gives 100% for /a/ versus /i/ (Table 1 99.02%); /i/ versus /u/ (97.07%) is missing from the top five.
 - Fig. 6 is subject 1 in §3.3, subject 2 in its caption.
 - Results come from gamma (30–70 Hz), other bands near chance (§3.3), with gamma over both temporal regions (Fig. 4, subject 5 only); no artifact rejection or EMG reference is described (§2.3.1). A prior ruled out muscle with EMG sensors [[3]](#ref-3), and a [later] study reads peripheral high-frequency power as muscle tension [[9]](#ref-9).

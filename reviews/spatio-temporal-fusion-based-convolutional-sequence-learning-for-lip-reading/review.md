@@ -4,23 +4,23 @@ Zhang, X., Cheng, F., Wang, S. · ICCV 2019 · 2019 · [doi:10.1109/ICCV.2019.00
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes M06 twice, both standard: STFM replaces global average pooling, and a convolutional encoder-decoder with width-restricted self-attention replaces the Transformer. Keeping the layout was not new: 7 of 13 prior lip readers stating their reduction use a fully connected layer over the map, one with a direct ablation [[2]](#ref-2) (Appendix); STFM is tested only against average pooling. Its encoder-decoder gains come against baselines the authors call inconsistent with the originals (§4.2); with about half the training video (863 against 1,637.4, Table 4; inference), the final 51.7% and 60.1% WER on LRS2 and LRS3 come within 1.9 and 0.2 points of TM-seq2seq without an LM [[3]](#ref-3), supporting "comparable" (§4.3), not a better sequence model. The state-of-the-art claim (§5) holds on GRID, fails on LRW against an earlier 15.67% error [[2]](#ref-2), and the paper's own LM condition is unstated (§3.5, M07).
+The paper [[1]](#ref-1) changes M06 twice, both standard: STFM replaces global average pooling, and a convolutional encoder-decoder with width-restricted self-attention replaces the Transformer. Keeping the layout was not new: 7 of 13 prior lip readers stating their reduction use a fully connected layer over the map, one with a direct ablation [[2]](#ref-2) (Appendix); STFM is tested only against average pooling. Its encoder-decoder gains come against baselines the authors call inconsistent with the originals (§4.2); with about half the training video (863 against 1,637.4, Table 4)<!--calc-->, the final 51.7% and 60.1% WER on LRS2 and LRS3 come within 1.9 and 0.2 points of TM-seq2seq without an LM [[3]](#ref-3), supporting "comparable" (§4.3), not a better sequence model. The state-of-the-art claim (§5) holds on GRID, fails on LRW against an earlier 15.67% error [[2]](#ref-2), and the paper's own LM condition is unstated (§3.5, M07).
 
 ## Against the field, component by component
 
 ### M06 Processing: spatial reduction before the sequence model
 
-**Usual approach:** Of 120 prior lip-reading decoders, 13 state how the per-frame map is reduced (pattern match, Appendix): a fully connected layer over the map in 7, pooling to a vector in 5, as in the line the paper reproduces [[3]](#ref-3), and pyramid attention in 1 [[4]](#ref-4). STFM keeps the layout (§3.2).
+**Usual approach:** Of 120 prior lip-reading decoders, 13 state how the per-frame map is reduced (Appendix): a fully connected layer over the map in 7, pooling to a vector in 5, as in the line the paper reproduces [[3]](#ref-3), and pyramid attention in 1 [[4]](#ref-4). STFM keeps the layout (§3.2).
 
-**State of the art:** SyncVSR (2024) [[5]](#ref-5) [later] reaches 93.2% LRW top-1 without word boundaries (157 h of LRW video, vq-wav2vec audio tokens as targets, three runs; whole system); the paper's 83.7% (16.3% error, Table 3) is 9.5 points lower (inference).
+**State of the art:** SyncVSR (2024) [[5]](#ref-5) [later] reaches 93.2% LRW top-1 without word boundaries (157 h of LRW video, vq-wav2vec audio tokens as targets, three runs; whole system); the paper's 83.7% (16.3% error, Table 3) is 9.5 points lower<!--calc-->.
 
-Against the claim that average pooling discards "local spatial information" (Abstract), Stafylakis and Tzimiropoulos had replaced it "with a fully connected layer, which is more adequate for face images that are centred" [[6]](#ref-6); the journal version measured 24.71% LRW error with average pooling against 22.51% with the fully connected layer (its Table 3) [[2]](#ref-2). Neither is cited. In Table 2 STFM beats GAP for Conv-seq2seq on LRW (18.7 to 16.3), LRS2 (55.6 to 51.7) and LRS3 (65.5 to 60.1), 13%, 7% and 8% relative (inference), no spread, no fully connected control. Verdict: standard.
+Against the claim that average pooling discards "local spatial information" (Abstract), Stafylakis and Tzimiropoulos had replaced it "with a fully connected layer, which is more adequate for face images that are centred" [[6]](#ref-6); the journal version measured 24.71% LRW error with average pooling against 22.51% with the fully connected layer (its Table 3) [[2]](#ref-2). Neither is cited. In Table 2 STFM beats GAP for Conv-seq2seq on LRW (18.7 to 16.3), LRS2 (55.6 to 51.7) and LRS3 (65.5 to 60.1), 13%, 7% and 8% relative<!--calc-->, no spread, no fully connected control. Verdict: standard.
 
 ### M06 Processing: convolutional sequence model and local self-attention
 
 **Usual approach:** Recurrent models are named by 42 of 120 prior decoders (mention count, Appendix); temporal-convolution back ends are used by 8, three at sentence level, e.g. FC-15 [[7]](#ref-7) and V2P-FullyConv [[8]](#ref-8) (CTC). A convolutional encoder-decoder or width-restricted self-attention appears in 0 of 120 prior and 0 of 25 [concurrent] decoders (Appendix).
 
-**State of the art:** LP Conformer (2024) [[9]](#ref-9) [later] reaches 12.8% LRS3 WER with 100k unreleased hours mined from public YouTube; on LRS2 USR (2024) [[10]](#ref-10) [later] reaches 16.0% without an LM (223 labelled, 1,759 unlabelled hours), 35.7 points below the paper (inference); Auto-AVSR 14.6% with an LM, 3,448 hours.
+**State of the art:** LP Conformer (2024) [[9]](#ref-9) [later] reaches 12.8% LRS3 WER with 100k unreleased hours mined from public YouTube; on LRS2 USR (2024) [[10]](#ref-10) [later] reaches 16.0% without an LM (223 labelled, 1,759 unlabelled hours), 35.7 points below the paper<!--calc-->; Auto-AVSR 14.6% with an LM, 3,448 hours.
 
 Afouras et al. found a fully convolutional lip reader "trains faster than BL and TM", 3.4 against 13 days (front-end training excluded), at 55.0% against 50.0% LRS2 WER with an LM [[7]](#ref-7), uncited. Table 1 reverses the order (55.6% against 60.5%) against a TM-seq2seq reproduction the authors say lacks MV-LRS (§4.2). Restricting a globally trained model at test time to widths above 100 keeps accuracy; training with local attention is 20% faster, width not given (§4.2, Fig. 4). Verdict: standard; no gain against a full-strength baseline.
 
@@ -38,7 +38,7 @@ Table 3's TM-CTC (54.7%, 66.3%) and TM-seq2seq (48.3%, 58.9%) are the "+ extLM" 
 
 **State of the art:** LinProVSR (2026) [[11]](#ref-11) [later] reaches 0.99% GRID WER on a 24,750/8,250 train/test split, not the paper's split.
 
-GRID 1.3% on LipNet's random split, 255 test utterances per speaker (§4.1), beats the omitted LCANet, 2.9% [[12]](#ref-12). On LRW, Stafylakis et al. reported 15.67% without word boundaries [[2]](#ref-2), 0.6 points below the paper (inference); V2P's 55.1% on LRS3 (5-gram LM, 3,886 hours) [[8]](#ref-8) is omitted. Verdict: standard.
+GRID 1.3% on LipNet's random split, 255 test utterances per speaker (§4.1), beats the omitted LCANet, 2.9% [[12]](#ref-12). On LRW, Stafylakis et al. reported 15.67% without word boundaries [[2]](#ref-2), 0.6 points below the paper<!--calc-->; V2P's 55.1% on LRS3 (5-gram LM, 3,886 hours) [[8]](#ref-8) is omitted. Verdict: standard.
 
 ## The 13 components
 
@@ -49,21 +49,21 @@ GRID 1.3% on LipNet's random split, 255 test utterances per speaker (§4.1), bea
 | M03 Training and adaptation | ImageNet, LRW + LRS pre-train, length curriculum | Pretraining, length curriculum | – | standard |
 | M04 Use-time action | Video only at test | Video only at test | – | standard |
 | M05 Sensors | 112x112 lip crops | Mouth crops | – | standard |
-| M06 Processing and decoding | STFM instead of GAP; conv encoder-decoder | Of 13 prior stating it: FC over map 7, pooled 5 (pattern match 7) | [[5]](#ref-5) (2024): LRW 93.2%; [[9]](#ref-9): LRS3 12.8% | standard |
+| M06 Processing and decoding | STFM instead of GAP; conv encoder-decoder | Of 13 prior stating it: FC over map 7, pooled 5 (7) | [[5]](#ref-5) (2024): LRW 93.2%; [[9]](#ref-9): LRS3 12.8% | standard |
 | M07 Lexicon and LM | LM use not stated | LM stated per row | [[10]](#ref-10) (2024): LRS2 16.0%, no LM | not reported |
 | M08 Output | 40 characters | Characters | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Benchmark splits | Benchmark splits | – | standard |
-| M12 Evaluation | One WER per row | Of 5 prior on LRS2/LRS3, no run spread 5 (pattern match 5) | [[11]](#ref-11) (2026): GRID 0.99% | standard |
+| M12 Evaluation | One WER per row | Of 5 prior on LRS2/LRS3, no run spread 5 (5) | [[11]](#ref-11) (2026): GRID 0.99% | standard |
 | M13 Device and cost | Training days only | Training time | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "State-of-the-art results on GRID and LRW" (§5) fails on LRW [[2]](#ref-2).
-- The 12-day saving (Abstract) is Table 4's 19 days for TM-CTC minus 7, not §1's 22 days (inference), across different data, front ends and training (Table 4).
-- §4.2 credits TF-block-b with 2.4% over TM-seq2seq on LRW; Table 1 gives 22.1 against 18.7, 3.4 points (inference).
-- TM-seq2seq with GAP reads 59.5% and 69.8% in Table 2 but 60.5% and 70.8% in Table 1; the TM-CTC and Conv-seq2seq rows agree, so the kernel-1 convolutions added before GAP (§4.2) do not explain it (inference).
+- The 12-day saving (Abstract) is Table 4's 19 days for TM-CTC minus 7, not §1's 22 days<!--calc-->, across different data, front ends and training (Table 4).
+- §4.2 credits TF-block-b with 2.4% over TM-seq2seq on LRW; Table 1 gives 22.1 against 18.7, 3.4 points<!--calc-->.
+- TM-seq2seq with GAP reads 59.5% and 69.8% in Table 2 but 60.5% and 70.8% in Table 1; the TM-CTC and Conv-seq2seq rows agree, so the kernel-1 convolutions added before GAP (§4.2) do not explain it<!--calc-->.
 
 ## What the field needs next
 

@@ -41,43 +41,43 @@ Lip2AudSpec [[1]](#ref-1) changes the training target, a noisy 32-unit autoencod
 
 ### M02 Training-only supervision: speech-latent target
 
-**Usual approach:** Among 40 unique studies that synthesize speech from a non-acoustic signal with paired audio (pattern match, Appendix), direct spectral regression is the most common design (10), against 4 with a deep-feature loss and 3 with an autoencoder latent, Lip2AudSpec among them. Its baseline regressed LSP features directly [[4]](#ref-4).
+**Usual approach:** Among 40 unique studies that synthesize speech from a non-acoustic signal with paired audio (Appendix), direct spectral regression is the most common design (10), against 4 with a deep-feature loss and 3 with an autoencoder latent, Lip2AudSpec among them. Its baseline regressed LSP features directly [[4]](#ref-4).
 
 **State of the art:** In video-to-speech the latent target returned as self-supervised speech units predicted beside the mel-spectrogram; adding them cut LRS3 ASR WER from 72.5% to 50.7% (2023, [[5]](#ref-5) [later]). On the four GRID speakers, Kefalas et al. initialize the audio decoder by audio-only pre-training, reusing a speech decoder as Lip2AudSpec does, at 4.54% ASR WER [[3]](#ref-3) [later].
 
-The only support is an unrepeated ablation on speaker S29, chosen for its wide frequency range (Sec. 4.3.5). The bottleneck gives PESQ 1.76 against 1.69 for the best direct-spectrogram run, with equal Corr2D of 0.89 (Table 7): a 4% PESQ gain on one speaker (inference). Table 8 gives PESQ 1.09 without bottleneck noise (Corr2D 0.46), 1.19 and 1.26 with 16 or 64 units and 1.29 with dropout, all below 1.69. The working ingredient is noise on a 32-unit code, tuned on the evaluated speaker. Verdict: standard.
+The only support is an unrepeated ablation on speaker S29, chosen for its wide frequency range (Sec. 4.3.5). The bottleneck gives PESQ 1.76 against 1.69 for the best direct-spectrogram run, with equal Corr2D of 0.89 (Table 7): a 4% PESQ gain on one speaker<!--calc-->. Table 8 gives PESQ 1.09 without bottleneck noise (Corr2D 0.46), 1.19 and 1.26 with 16 or 64 units and 1.29 with dropout, all below 1.69. The working ingredient is noise on a 32-unit code, tuned on the evaluated speaker. Verdict: standard.
 
 ### M06 Processing: acoustic representation and waveform generation
 
-**Usual approach:** Across the 165 unique studies of video-to-speech synthesis in the ledger (pattern match, Appendix), full texts name neural vocoders in 49, parametric vocoders in 41, Griffin-Lim in 16 and auditory spectrograms in 3. The paper's two prior comparisons were parametric: LSP of LPC [[4]](#ref-4) or an artificially set excitation [[6]](#ref-6).
+**Usual approach:** Across the 165 unique studies of video-to-speech synthesis in the surveyed literature (Appendix), full texts name neural vocoders in 49, parametric vocoders in 41, Griffin-Lim in 16 and auditory spectrograms in 3. The paper's two prior comparisons were parametric: LSP of LPC [[4]](#ref-4) or an artificially set excitation [[6]](#ref-6).
 
-**State of the art:** Re-trained on the same four seen speakers, Lip2AudSpec scores STOI 0.446 and ASR WER 32.5% (2019, [[2]](#ref-2)). On that split Lip2Wav (2020) reaches STOI 0.731 and an end-to-end WGAN (2022) ASR WER 4.07%, both as listed in [[3]](#ref-3): 64% higher STOI and 87% lower WER (inference); the WER scorers start from 4% and 0.1% on real audio, so part of the WER gap is the yardstick, the STOI gap is not.
+**State of the art:** Re-trained on the same four seen speakers, Lip2AudSpec scores STOI 0.446 and ASR WER 32.5% (2019, [[2]](#ref-2)). On that split Lip2Wav (2020) reaches STOI 0.731 and an end-to-end WGAN (2022) ASR WER 4.07%, both as listed in [[3]](#ref-3): 64% higher STOI and 87% lower WER<!--calc-->; the WER scorers start from 4% and 0.1% on real audio, so part of the WER gap is the yardstick, the STOI gap is not.
 
-The pitch argument rests on correct-gender rates of 85.1% against 43.2% and naturalness 1.63 against 1.35 of 5 (Table 5). For the two female speakers the baseline was heard as male in 37% and 51% of answers (Table 5, inference); with its training and excitation unreported (Sec. 4.3.3), the gender gain is no evidence for the auditory spectrogram. Vougioukas et al. found Lip2AudSpec ahead on PESQ (1.82 against 1.71) and behind on STOI and WER [[2]](#ref-2); no test isolates which part causes this. Verdict: standard for 2017.
+The pitch argument rests on correct-gender rates of 85.1% against 43.2% and naturalness 1.63 against 1.35 of 5 (Table 5). For the two female speakers the baseline was heard as male in 37% and 51% of answers (Table 5)<!--calc-->; with its training and excitation unreported (Sec. 4.3.3), the gender gain is no evidence for the auditory spectrogram. Vougioukas et al. found Lip2AudSpec ahead on PESQ (1.82 against 1.71) and behind on STOI and WER [[2]](#ref-2); no test isolates which part causes this. Verdict: standard for 2017.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | No user training action; read GRID sentences | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Noisy 32-unit autoencoder bottleneck as target | Direct spectral regression (10) (pattern match 40) | Speech units: LRS3 WER 72.5% to 50.7% [[5]](#ref-5) | standard |
-| M03 Training and adaptation | Pooled training on four GRID speakers | Per-corpus training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Voiced read speech, video used alone | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | Frontal camera, 128x128 face crop, 5 frames | Mouth or face crop from video (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | 8 kHz auditory spectrogram, iterative inversion | Neural vocoder (49) (pattern match 165) | STOI 0.731 (Lip2Wav), WER 4.07% (WGAN), GRID-4, via [[3]](#ref-3) | standard |
-| M07 Lexicon and LM | None | No language model (slot-filled 120) | – | standard |
-| M08 Output | Waveform in the seen speakers' voices | Synthesized audio (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | GRID, four seen speakers, random split | Within-corpus splits (slot-filled 239) | – | standard |
-| M12 Evaluation | Corr2D, PESQ, STMI; vocabulary-cued MTurk test | Objective scores plus listener test (slot-filled 8,381) | – | standard |
-| M13 Device and cost | Offline; video-chat use proposed | Laboratory recording (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | No user training action; read GRID sentences | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | Noisy 32-unit autoencoder bottleneck as target | Direct spectral regression (10) (of 40) | Speech units: LRS3 WER 72.5% to 50.7% [[5]](#ref-5) | standard |
+| M03 Training and adaptation | Pooled training on four GRID speakers | Per-corpus training (1,608) | – | standard |
+| M04 Use-time action | Voiced read speech, video used alone | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | Frontal camera, 128x128 face crop, 5 frames | Mouth or face crop from video (8,898) | – | standard |
+| M06 Processing and decoding | 8 kHz auditory spectrogram, iterative inversion | Neural vocoder (49) (of 165) | STOI 0.731 (Lip2Wav), WER 4.07% (WGAN), GRID-4, via [[3]](#ref-3) | standard |
+| M07 Lexicon and LM | None | No language model (120) | – | standard |
+| M08 Output | Waveform in the seen speakers' voices | Synthesized audio (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | GRID, four seen speakers, random split | Within-corpus splits (239) | – | standard |
+| M12 Evaluation | Corr2D, PESQ, STMI; vocabulary-cued MTurk test | Objective scores plus listener test (8,381) | – | standard |
+| M13 Device and cost | Offline; video-chat use proposed | Laboratory recording (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- Word accuracy is 55.8% against 50.9% (Table 5), a 9.6% relative gain (inference); the paper calls it "significantly better" for three of four speakers with no test (Sec. 4.3.4), and on S4 the baseline wins on accuracy (57.7 against 54.9) and PESQ (1.79 against 1.61, Table 4). Pooled over speakers, letters score 6.0% against the baseline's 9.1%, chance 4.0% (Table 6).
+- Word accuracy is 55.8% against 50.9% (Table 5), a 9.6% relative gain<!--calc-->; the paper calls it "significantly better" for three of four speakers with no test (Sec. 4.3.4), and on S4 the baseline wins on accuracy (57.7 against 54.9) and PESQ (1.79 against 1.61, Table 4). Pooled over speakers, letters score 6.0% against the baseline's 9.1%, chance 4.0% (Table 6).
 - Listeners had the GRID vocabulary and unlimited replay, with 19% chance (Sec. 4.3.4): closed-set identification, with no clip count or scoring rule.
-- The STMI average is 0.80 while the speaker values average 0.83 (Table 4, inference).
+- The STMI average is 0.80 while the speaker values average 0.83 (Table 4)<!--calc-->.
 - The split is 10 validation and 10 test utterances in Sec. 4.2 but 90/5/5, shared with the autoencoder, in Sec. 4.3.2 and Sec. 4.3.3. The released script keeps the best-validation checkpoint yet writes test predictions every epoch (codes/train_main.py:221-241); the epoch behind Tables 4 to 8 is not stated.
 - Speaker characteristics are shown only for seen speakers (Sec. 4.2); on unseen GRID speakers it gave no intelligible output ([[2]](#ref-2), Sec. 4.2).
 
@@ -126,11 +126,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study in the ledger trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
+- [Audio-Visual Speech Recognition with a Hybrid CTC/Attention Architecture](../audio-visual-speech-recognition-with-a-hybrid-ctc-attention-architecture/) (2018). No earlier sentence-level AVSR study trains hybrid CTC/attention (0 of 32), but no CTC- or attention-only result, LRW under the no-external-data claim, a lone run: standard.
 - [Deep Audio-Visual Speech Recognition](../deep-audio-visual-speech-recognition/) (2018). LRS2-BBC outlasts the models: the CTC vs seq2seq comparison is confounded, the 22-point gain is not attributable to the new architecture, and test speaker overlap is unreported.
 - [Deep Lip Reading: a comparison of models and an online application](../deep-lip-reading-a-comparison-of-models-and-an-online-application/) (2018). Standard: first CTC and Transformer lip readers side by side on LRS2, but objective and architecture are confounded and runs single; online decoding lacks partial-hypothesis accuracy and ms delay.
-- [End-to-End Audiovisual Speech Recognition](../end-to-end-audiovisual-speech-recognition/) (2018). Raw-waveform front end and BGRU fusion (M06) depart from the usual approach but are standard: they tie MFCC in clean LRW audio (97.7%); noise gains lack repeated runs and use matched babble.
-- [Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed](../harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed/) (2018). Multi-view input (M05) is new for video-to-speech but standard on its evidence: 2 speakers, gains overstated (11.4% in Table 1, 26% in text); PESQ only, no listener test (M12).
+- [End-to-End Audiovisual Speech Recognition](../end-to-end-audiovisual-speech-recognition/) (2018). Raw-waveform front end and BGRU fusion depart from the usual approach but are standard: they tie MFCC in clean LRW audio (97.7%); noise gains lack repeated runs and use matched babble.
+- [Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed](../harnessing-ai-for-speech-reconstruction-using-multi-view-silent-video-feed/) (2018). Multi-view input is new for video-to-speech but standard on its evidence: 2 speakers, gains overstated (11.4% in Table 1, 26% in text); PESQ only, no listener test.
 - [Large-Scale Visual Speech Recognition](../large-scale-visual-speech-recognition/) (2018). Its YouTube mining scaled on in later work, but Table 1 holds data fixed; the phoneme+WFST decoder had 2016-17 priors; zero-shot LRS3 changes everything at once: standard.
 
 ---

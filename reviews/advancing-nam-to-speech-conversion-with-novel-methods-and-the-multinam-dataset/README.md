@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) changes the training target (M02) by building it from vi
 
 ### M02 Training-only supervision: source of the training target
 
-**Usual approach:** Of 23 earlier converters of murmur or whisper into speech (pattern match, Appendix), 16 train on recorded speech or whisper time-aligned with the input [[6]](#ref-6), [[7]](#ref-7), 2 on targets synthesized by TTS or resynthesis, both the group's own [concurrent] papers that the target cites as baselines [[2]](#ref-2), [[3]](#ref-3), and none on a target built from video. The paper's own step is Diff-NAM, conditioned on lip video, synthetic-NAM embeddings and ground-truth text (§III-C).
+**Usual approach:** Of 23 earlier converters of murmur or whisper into speech (Appendix), 16 train on recorded speech or whisper time-aligned with the input [[6]](#ref-6), [[7]](#ref-7), 2 on targets synthesized by TTS or resynthesis, both the group's own [concurrent] papers that the target cites as baselines [[2]](#ref-2), [[3]](#ref-3), and none on a target built from video. The paper's own step is Diff-NAM, conditioned on lip video, synthetic-NAM embeddings and ground-truth text (§III-C).
 
 **State of the art:** The group's [later] model (2025) builds targets by TTS from text without alignment and reaches 17.85% WER on MultiNAM S1 and 40.10% on S2, trained on 83.52 h of pairs from both corpora including synthetic ones (whisper-medium, 5% test split) [[4]](#ref-4). Not comparable with Table II: pooled StethoSpeech scores 75.89% and 135.30% there, 26.38% and 32.61% here.
 
@@ -49,7 +49,7 @@ The cited prior Mspec-Net aligns studio speech by DTW [[8]](#ref-8). The video r
 
 ### M05 Sensors: corpus channels
 
-**Usual approach:** Of 23 prior converters and corpora in the same population, 21 record murmur or whisper with an air microphone and no video (pattern match, Appendix); of CSTR NAM TIMIT Plus (one speaker) [[9]](#ref-9), 40 minutes are used here (§II). MultiNAM adds face video and text, 7.96 h from two speakers, with an off-the-shelf stethoscope (§II).
+**Usual approach:** Of 23 prior converters and corpora in the same population, 21 record murmur or whisper with an air microphone and no video (Appendix); of CSTR NAM TIMIT Plus (one speaker) [[9]](#ref-9), 40 minutes are used here (§II). MultiNAM adds face video and text, 7.96 h from two speakers, with an off-the-shelf stethoscope (§II).
 
 **State of the art:** The group's StethoText corpus (2024) [[3]](#ref-3) is larger, 4.38 h and 4.18 h from two speakers plus 7 hours from ten others, no video (sizes from [[4]](#ref-4)); the one audiovisual NAM set in the population has 120 training and 25 test sentences from one speaker [[5]](#ref-5) (Appendix).
 
@@ -57,28 +57,28 @@ The cited prior Mspec-Net aligns studio speech by DTW [[8]](#ref-8). The video r
 
 ### M12 Evaluation: test protocol
 
-**Usual approach:** 14 of the 21 prior converters report a listener rating or dictation test, 4 an ASR error rate (pattern match, Appendix); ten listeners transcribed in [[6]](#ref-6). Here only Whisper WER and CER, model size unstated (§II).
+**Usual approach:** 14 of the 21 prior converters report a listener rating or dictation test, 4 an ASR error rate (Appendix); ten listeners transcribed in [[6]](#ref-6). Here only Whisper WER and CER, model size unstated (§II).
 
 **State of the art:** The [later] same-group paper (2025) states a 5% per-speaker split and whisper-medium and tests unseen speakers, 27.72% WER for StethoText S11 [[4]](#ref-4).
 
-No split, seeds or overlap rule is given (§II–IV), yet AV-HuBERT is fine-tuned on all video–text pairs (§III-C). The per-speaker MFA-TTS rates, 56.65% and 69.45%, equal the speaker-specific StethoSpeech rows of the [later] paper, which suggests its 5% split (inference). HuBERT-HiFi on CSTR gives 23.77% WER and 14.00% CER here (Table I) but 24.73% and 12.43% in the group's earlier paper, whose test set is a random 13% split [[2]](#ref-2); the gap is unexplained. Verdict: not reported.
+No split, seeds or overlap rule is given (§II–IV), yet AV-HuBERT is fine-tuned on all video–text pairs (§III-C). The per-speaker MFA-TTS rates, 56.65% and 69.45%, equal the speaker-specific StethoSpeech rows of the [later] paper, which suggests its 5% split<!--calc-->. HuBERT-HiFi on CSTR gives 23.77% WER and 14.00% CER here (Table I) but 24.73% and 12.43% in the group's earlier paper, whose test set is a random 13% split [[2]](#ref-2); the gap is unexplained. Verdict: not reported.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Two healthy speakers, read sentences | Read sentences | – | standard |
-| M02 Training-only supervision | Video-derived target (Diff-NAM); unchanged MFA-TTS | Recorded, time-aligned target (pattern match 16) | 17.85% WER S1, other training data, 2025 [[4]](#ref-4) | standard |
+| M02 Training-only supervision | Video-derived target (Diff-NAM); unchanged MFA-TTS | Recorded, time-aligned target (16) | 17.85% WER S1, other training data, 2025 [[4]](#ref-4) | standard |
 | M03 Training and adaptation | Per-speaker or pooled; LRS3-pretrained simulators | Per-speaker training | – | standard |
 | M04 Use-time action | Murmur with soft whisper | Murmur or whisper | – | standard |
-| M05 Sensors | Stethoscope; NAM, whisper, video, text; 7.96 h | Air microphone, no video (pattern match 21) | StethoText, 12 speakers [[3]](#ref-3) | standard |
+| M05 Sensors | Stethoscope; NAM, whisper, video, text; 7.96 h | Air microphone, no video (21) | StethoText, 12 speakers [[3]](#ref-3) | standard |
 | M06 Processing and decoding | NAR Seq2Seq to HuBERT space, CTC head | Spectral mapping | – | standard |
 | M07 Lexicon and LM | None at use time | None | – | standard |
 | M08 Output | Speech, one voice | Speech audio | – | standard |
 | M09 Confirmation | Offline | None | – | not applicable |
 | M10 Correction | Offline | None | – | not applicable |
 | M11 Reference construction | Prompt text | Prompt text | – | standard |
-| M12 Evaluation | Whisper ASR only; split unstated | Listener test (pattern match 14) | 5% split, unseen speaker [[4]](#ref-4) | not reported |
+| M12 Evaluation | Whisper ASR only; split unstated | Listener test (14) | 5% split, unseen speaker [[4]](#ref-4) | not reported |
 | M13 Device and cost | Consumer stethoscope; offline | Offline | – | standard |
 
 ## Where the claims outrun the evidence
@@ -147,11 +147,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates (M06) is standard: a 2020 VSR model already served several frame rates; LoRA layouts (M03) have no consistent winner, and no spread is reported.
-- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training (M02), interferer and dialog augmentation (M03) and a recorded test (M12) are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
+- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates is standard: a 2020 VSR model already served several frame rates; LoRA layouts have no consistent winner, and no spread is reported.
+- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training, interferer and dialog augmentation and a recorded test are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
 - [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) (2025). Lip-landmark graph plus pixel fusion is a standard design (2020 precedent); the 0.90-point low-data gain comes from one unseeded run, and LRW 91.69% stays below 95.0%.
 - [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../large-language-models-are-strong-audio-visual-speech-recognition-learners/) (2025). Llama-AVSR is a strong engineering result but not a new design: VSP-LLM already had a frozen-encoder LoRA LLM decoder; SOTA margins have no spread and under 0.1 WER points.
-- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM (M06) and audio-only pretraining (M02) are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
+- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM and audio-only pretraining are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
 - [LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning](../lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear/) (2025). Mandarin lip-to-speech whose gain over Intelligible matches its English-initialization ablation; the tone components move CER little with no repeats reported, and pitch removal leaves TER at 40.9%.
 
 ---

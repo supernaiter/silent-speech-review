@@ -4,7 +4,7 @@ Ibayashi, Kunii, Matsuo, Ishishita, Shimada, Kawai, Saito. Frontiers in Neurosci
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05) and the decoder input (M06): one 7 x 13 mm array records unit spikes and LFP from six microneedles and ECoG from three surface contacts, concatenated into one sparse logistic regression. Neither design appears among 19 prior intracranial speech decoders (Appendix), yet both are standard, not ahead: the evaluation (M12) is behind and the gain is not shown. Selection ran on all trials before the split, a bias the authors concede. The reported "paired" t values reproduce unpaired tests on Table 2; paired, the three-scale decoder does not beat ECoG or LFP alone (inference). The headline 59% averages each subject's best of seven combinations, and against each subject's best single scale the fixed three-scale decoder gains 7.0 points (inference) and loses in two of six subjects (Table 2).
+The paper [[1]](#ref-1) changes the sensor (M05) and the decoder input (M06): one 7 x 13 mm array records unit spikes and LFP from six microneedles and ECoG from three surface contacts, concatenated into one sparse logistic regression. Neither design appears among 19 prior intracranial speech decoders (Appendix), yet both are standard, not ahead: the evaluation (M12) is behind and the gain is not shown. Selection ran on all trials before the split, a bias the authors concede. The reported "paired" t values reproduce unpaired tests on Table 2; paired, the three-scale decoder does not beat ECoG or LFP alone<!--calc-->. The headline 59% averages each subject's best of seven combinations, and against each subject's best single scale the fixed three-scale decoder gains 7.0 points<!--calc--> and loses in two of six subjects (Table 2).
 
 ## Against the field, component by component
 
@@ -22,13 +22,13 @@ Penetrating-electrode priors decoded spikes only, e.g. from a stream filtered "b
 
 **State of the art:** by this rule Willett et al. (2023) [later] fuse threshold crossings and spike band power: attempted speech, one participant with ALS, 9.1% word error rate on 50 words and 23.8% on 125,000 words with a language model [[5]](#ref-5). Stavisky et al. (2019) [later] classify nine syllables plus silence at 84.6% (chance 10.1%) from threshold crossings and HLFP, one participant [[4]](#ref-4). Neither reports single-scale accuracy.
 
-Spikes, multiunit activity and LFP had been combined for reach and grasp (by its title) [[6]](#ref-6); their claim to be first, scoped to vowels with ECoG, holds (Appendix). Their "paired" tests, uncorrected as they state (p = 0.032 and 0.029), match unpaired ones; paired, all three beat units (p = 0.019) but not ECoG (p = 0.076), LFP (p = 0.100) or each subject's best single scale (p = 0.23) (inference). Verdict: standard.
+Spikes, multiunit activity and LFP had been combined for reach and grasp (by its title) [[6]](#ref-6); their claim to be first, scoped to vowels with ECoG, holds (Appendix). Their "paired" tests, uncorrected as they state (p = 0.032 and 0.029), match unpaired ones; paired, all three beat units (p = 0.019) but not ECoG (p = 0.076), LFP (p = 0.100) or each subject's best single scale (p = 0.23)<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: selection kept off scored trials
 
 **Usual approach:** of 8 prior neural speech decoders with channel or feature selection, 4 keep it off the scored trials, 3 without Tankus et al. (Appendix). Best comparable work: Yoshimura et al. used SLR "without need for advance dimension reduction" with nested cross-validation [[7]](#ref-7); Tankus et al. trained "from the training set only, with no selection of the input neurons or their features" [[2]](#ref-2); Martin selected features in an inner loop [[8]](#ref-8).
 
-**State of the art:** the table's latest entry (2026) selects MEG sensors on the training set only (chronological 70/30 split, binary, 7 participants): 85.8% with 7.4 sensors against 62.1% with all 203 [[9]](#ref-9). The target filters by F-statistic over all trials, then splits; about 110–220 of 2,000–3,900 dimensions would pass F > 2.5 by chance if independent (inference), and selection saw every held-out trial. Verdict: behind.
+**State of the art:** the table's latest entry (2026) selects MEG sensors on the training set only (chronological 70/30 split, binary, 7 participants): 85.8% with 7.4 sensors against 62.1% with all 203 [[9]](#ref-9). The target filters by F-statistic over all trials, then splits; about 110–220 of 2,000–3,900 dimensions would pass F > 2.5 by chance if independent<!--calc-->, and selection saw every held-out trial. Verdict: behind.
 
 ## The 13 components
 
@@ -38,23 +38,23 @@ Spikes, multiunit activity and LFP had been combined for reach and grasp (by its
 | M02 Training-only supervision | None; cue labels | None | – | standard |
 | M03 Training and adaptation | Per subject | Per-subject training | – | standard |
 | M04 Use-time action | Overt, cue-locked 0-600 ms | Overt cued speech | – | standard |
-| M05 Sensors | Hybrid array: 6 microneedles, 3 surface contacts | Surface field potentials only, 19 prior (pattern match 15) | [[2]](#ref-2) (2012): 5 vowels, 606 pooled non-motor units, 93% | standard |
-| M06 Processing and decoding | Spike and band-power features concatenated; SLR | One signal scale per decoder, 19 prior (pattern match 19) | [[5]](#ref-5) (2023): spikes + spike band power, 23.8% WER, 125k words | standard |
+| M05 Sensors | Hybrid array: 6 microneedles, 3 surface contacts | Surface field potentials only, 19 prior (15) | [[2]](#ref-2) (2012): 5 vowels, 606 pooled non-motor units, 93% | standard |
+| M06 Processing and decoding | Spike and band-power features concatenated; SLR | One signal scale per decoder, 19 prior (19) | [[5]](#ref-5) (2023): spikes + spike band power, 23.8% WER, 125k words | standard |
 | M07 Lexicon and LM | None; 5 vowels | None, closed set | – | standard |
 | M08 Output | Vowel label per trial | Class label | – | standard |
 | M09 Confirmation | None (offline) | Offline | – | not applicable |
 | M10 Correction | None (offline) | Offline | – | not applicable |
 | M11 Reference construction | Cue label | Cue label | – | standard |
-| M12 Evaluation | Whole-data selection; best of 7 per subject | Selection off scored trials, 8 prior (pattern match 4) | [[9]](#ref-9) (2026): training-set-only selection, binary MEG, 85.8% | behind |
+| M12 Evaluation | Whole-data selection; best of 7 per subject | Selection off scored trials, 8 prior (4) | [[9]](#ref-9) (2026): training-set-only selection, binary MEG, 85.8% | behind |
 | M13 Device and cost | Acute implant, 6 patients | Acute clinical implant | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The 30% binomial threshold (Fig. 5A) holds for one pre-specified decoder, not the best of seven (Fig. 5C).
-- Per-subject best single scale averages 47.1%; the fixed three-scale 54.1% gains 7.0 points, 15% relative (inference). Subject 1 scores 50.0% with LFP and 42.0% with all three; Subject 2, 50.0% with ECoG and 44.0% (Table 2).
+- Per-subject best single scale averages 47.1%; the fixed three-scale 54.1% gains 7.0 points, 15% relative<!--calc-->. Subject 1 scores 50.0% with LFP and 42.0% with all three; Subject 2, 50.0% with ECoG and 44.0% (Table 2).
 - The authors concede the whole-dataset selection bias and the arbitrary 100-dimension cap [[1]](#ref-1), yet the abstract keeps "simultaneous recording of multi-scale neuronal activities could raise decoding accuracy".
-- The authors concede that hemisphere and unit count are confounded (Discussion); the same confound carries the fusion gain: S3 and S6, two arrays each, give 36 of its 42.3 summed points over the best single scale (Table 2) (inference).
-- Subject 4's array is left in Tables 1–2 and the MNI list, right in the Results text and Fig. 4. Subject 5's accuracies are multiples of 1/45 (Table 2), consistent with mispronunciation exclusion, but the 30% threshold assumes 50 trials (inference).
+- The authors concede that hemisphere and unit count are confounded (Discussion); the same confound carries the fusion gain: S3 and S6, two arrays each, give 36 of its 42.3 summed points over the best single scale (Table 2)<!--calc-->.
+- Subject 4's array is left in Tables 1–2 and the MNI list, right in the Results text and Fig. 4. Subject 5's accuracies are multiples of 1/45 (Table 2), consistent with mispronunciation exclusion, but the 30% threshold assumes 50 trials<!--calc-->.
 
 ## What the field needs next
 

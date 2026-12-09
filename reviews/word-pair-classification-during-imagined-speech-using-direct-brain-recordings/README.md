@@ -45,7 +45,7 @@ Both changed components are standard when judged over any signal, as in the publ
 
 **State of the art:** Kunz et al. (2025) [later] decode inner-speech sentences online from a 50-word vocabulary at 24%, 14% and 33% word error rate in three intracortical participants, in the sessions used for training and with T15's decoder retrained online [[9]](#ref-9).
 
-What is new is the first intracranial whole-word result (Appendix). Its repetition figures: imagined accuracy is significant in 4 of 5 subjects, the fifth at 49.8%; 8 of 15 pairs pass, a count reported right after the subject 4 result with its scope unstated; temporal electrodes alone pass in 4 of 5 subjects at 58.0% [[1]](#ref-1). Each subject test pools 15 pairs sharing trials (inference). Verdict: standard.
+What is new is the first intracranial whole-word result (Appendix). Its repetition figures: imagined accuracy is significant in 4 of 5 subjects, the fifth at 49.8%; 8 of 15 pairs pass, a count reported right after the subject 4 result with its scope unstated; temporal electrodes alone pass in 4 of 5 subjects at 58.0% [[1]](#ref-1). Each subject test pools 15 pairs sharing trials<!--calc-->. Verdict: standard.
 
 ### M06 Processing: temporal alignment inside the decoder
 
@@ -53,7 +53,7 @@ What is new is the first intracranial whole-word result (Appendix). Its repetiti
 
 **State of the art:** Kunz et al. (2025) [later] train their inner-speech decoder with a CTC loss, which needs no per-trial timing labels or alignment [[9]](#ref-9).
 
-The authors credit DTW kernels to speech recognition [[3]](#ref-3); silent-speech EMG also used DTW [[4]](#ref-4). Of 72 full-text DTW hits up to 2016 (pattern match), 8 use neural recordings and none other aligns imagined trials inside a decoder (Appendix). The gain is given only as "p < 0.05; two-sample t-test" for overt and imagined speech, with no stated unit (subjects or pairs), no per-subject result and its size only in Supplementary Fig. S3 [[1]](#ref-1). Verdict: standard.
+The authors credit DTW kernels to speech recognition [[3]](#ref-3); silent-speech EMG also used DTW [[4]](#ref-4). Of 72 full-text DTW hits up to 2016, 8 use neural recordings and none other aligns imagined trials inside a decoder (Appendix). The gain is given only as "p < 0.05; two-sample t-test" for overt and imagined speech, with no stated unit (subjects or pairs), no per-subject result and its size only in Supplementary Fig. S3 [[1]](#ref-1). Verdict: standard.
 
 ### M12 Evaluation: within-participant leave-one-out
 
@@ -87,7 +87,7 @@ Trial counts and fold grouping are not stated [[1]](#ref-1). Verdict: standard.
 - The claim names imagined speech production, but subjects were told to "imagine hearing", explicitly not imagine saying [[1]](#ref-1).
 - Suppes et al. recognised single internal-speech trials of 7 words at 46%, 39% and 43% in three 105-trial blocks for one subject, using prototypes from the same subject and condition [[2]](#ref-2); the target cites neither it nor Leuthardt et al. [[5]](#ref-5).
 - The abstract's 88% is one pair in subject 4 [[1]](#ref-1).
-- Listening and overt accuracy are called significant "in all four subjects" of five, and a repeated-measures ANOVA on 5 subjects reports F(2,12), where 8 error degrees of freedom are expected (inference) [[1]](#ref-1).
+- Listening and overt accuracy are called significant "in all four subjects" of five, and a repeated-measures ANOVA on 5 subjects reports F(2,12), where 8 error degrees of freedom are expected<!--calc--> [[1]](#ref-1).
 - No analysis relates pair accuracy to syllable count or duration [[1]](#ref-1).
 
 ## What the field needs next
@@ -150,12 +150,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/) (2016). Subvocal action (M04) and SVM decoder (M06) are standard; evaluation (M12) is behind: no chance level or per-subject result, and 80–92% is one-vs-rest accuracy (implied 5-class 0.44).
-- [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/) (2016). M06 standard: fMRI-prior EEG source currents, new against 11 prior speech decoders, beat raw sensors in 10 people, with no filtered baseline; own fMRI alone adds nothing over others' (M03).
-- [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/) (2016). Skin-closed ECoG implant used at home without investigators (M13): standard, one user, skin-closed telemetry predates it; main-text 89% spelling accuracy pools inactive steps, no chance level.
-- [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/) (2016). ASR decoding (M06) and phoneme LM (M07) on heard-speech ECoG: standard, with ECoG precedents of 2015. Electrodes chosen on the test set (M12); LM effect not isolated from smoothing.
-- [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/) (2016). Closed-loop EMA synthesis (M06) and linear speaker calibration (M03) extend the authors' uncited one-speaker 2015 pilot to four speakers; closed-loop output is scored only by forced choice (M12).
-- [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../silent-speech-command-word-recognition-using-electro-optical-stomatography/) (2016). EOS palate sensing (M05) is standard and its 52% on 30 words uses the optical sensors alone; one speaker, one split, unstated speaking mode (M04, M12 behind).
+- [A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech](../a-communication-paradigm-using-subvocalized-speech-translating-brain-signals-into-speech/) (2016). Subvocal action and SVM decoder are standard; evaluation is behind: no chance level or per-subject result, and 80–92% is one-vs-rest accuracy (implied 5-class 0.44).
+- [Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents](../decoding-of-covert-vowel-articulation-using-electroencephalography-cortical-currents/) (2016). Decoding standard: fMRI-prior EEG source currents, new against 11 prior speech decoders, beat raw sensors in 10 people, with no filtered baseline; own fMRI alone adds nothing over others'.
+- [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/) (2016). Skin-closed ECoG implant used at home without investigators: standard, one user, skin-closed telemetry predates it; main-text 89% spelling accuracy pools inactive steps, no chance level.
+- [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/) (2016). ASR decoding and phoneme LM on heard-speech ECoG: standard, with ECoG precedents of 2015. Electrodes chosen on the test set; LM effect not isolated from smoothing.
+- [Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces](../real-time-control-of-an-articulatory-based-speech-synthesizer-for-brain-computer-interfaces/) (2016). Closed-loop EMA synthesis and linear speaker calibration extend the authors' uncited one-speaker 2015 pilot to four speakers; closed-loop output is scored only by forced choice.
+- [Silent-Speech Command Word Recognition using Electro-Optical Stomatography](../silent-speech-command-word-recognition-using-electro-optical-stomatography/) (2016). EOS palate sensing is standard and its 52% on 30 words uses the optical sensors alone; one speaker, one split, unstated speaking mode (use-time action, evaluation behind).
 
 ---
 

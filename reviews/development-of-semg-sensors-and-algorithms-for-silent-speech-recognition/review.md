@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) combines an 11-site face and neck sEMG array with an exh
 
 ### M05 Sensors: 11-site array and subset search
 
-**Usual approach:** Of 42 surface-EMG speech studies reporting electrode subsets (pattern match, unique studies, Appendix), a study can name several methods: 21 use attribution or association wording (an upper bound), 10 search over trained models, 5 rank single channels and 3 use random subsets. This paper runs the costliest search: all 2,047 subsets of 11 sensors, best 10.4% WER with 8 (Fig. 6).
+**Usual approach:** Of 42 surface-EMG speech studies reporting electrode subsets (unique studies, Appendix), a study can name several methods: 21 use attribution or association wording (an upper bound), 10 search over trained models, 5 rank single channels and 3 use random subsets. This paper runs the costliest search: all 2,047 subsets of 11 sensors, best 10.4% WER with 8 (Fig. 6).
 
 **State of the art:** Hwang et al. (2026, [later]) test all 70 four-channel subsets of an 8-channel array, best 47.2% WER on EMG-to-speech [[3]](#ref-3), a different task.
 
@@ -18,15 +18,15 @@ Sridhar et al. chose 5 of 11 sensors by mutual information, 80.6% accuracy again
 
 ### M06 Decoder: Kaldi triphone HMM with HLDA, MLLR and SGMM
 
-**Usual approach:** Of 54 wearable silent-sentence studies (pattern match, unique studies, Appendix; a study counts under each decoder it names), 30 name HMM decoding, 16 CTC and 9 attention sequence-to-sequence; the paper follows the HMM majority.
+**Usual approach:** Of 54 wearable silent-sentence studies (unique studies, Appendix; a study counts under each decoder it names), 30 name HMM decoding, 16 CTC and 9 attention sequence-to-sequence; the paper follows the HMM majority.
 
 **State of the art:** 97.17% phrase classification accuracy on 33 closed-set Chinese phrases with 256-channel HD-sEMG and CTC (2023, [later]) [[5]](#ref-5); 12.2% WER on single-speaker open-vocabulary silent EMG, mostly from LLM rescoring (2024, [later]) [[6]](#ref-6).
 
-HLDA cuts Corpus 2 WER from 11.3% to 7.3% (Fig. 5), 35% relative (inference); no separate selection data are stated for the mixture count or dimension (Fig. 4). The 8.9% is not comparable with 12.2%: five speaker-dependent subjects, a grammar and 88 to 167 test words per set [[2]](#ref-2) against one speaker and an open vocabulary. Verdict: standard.
+HLDA cuts Corpus 2 WER from 11.3% to 7.3% (Fig. 5), 35% relative<!--calc-->; no separate selection data are stated for the mixture count or dimension (Fig. 4). The 8.9% is not comparable with 12.2%: five speaker-dependent subjects, a grammar and 88 to 167 test words per set [[2]](#ref-2) against one speaker and an open vocabulary. Verdict: standard.
 
 ### M07 Use-time constraint: natural-language class grammar
 
-**Usual approach:** Of 64 sEMG studies scored with WER or CER (pattern match, sparse slot, Appendix), 21 name an n-gram language model, 14 a neural or large language model, 4 a grammar and 3 none. A grammar is established but rare; the field moved to statistical language models.
+**Usual approach:** Of 64 sEMG studies scored with WER or CER (sparse slot, Appendix), 21 name an n-gram language model, 14 a neural or large language model, 4 a grammar and 3 none. A grammar is established but rare; the field moved to statistical language models.
 
 **State of the art:** 12.2% WER on the open-vocabulary Gaddy benchmark with LLM rescoring (2024, [later]) [[6]](#ref-6).
 
@@ -36,23 +36,23 @@ For Corpus 2 the grammar replaces each word of the corpus's own sentence-constru
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Subject-dependent training, 2-3 h | Training action (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Prompted text only | Training supervision (slot-filled 31) | – | standard |
-| M03 Training and adaptation | No calibration stated | Training and calibration (slot-filled 1,526) | – | not reported |
-| M04 Use-time action | Silently mouthed speech | Use-time action (slot-filled 5,595) | – | standard |
-| M05 Sensors | 11 sites; 2,047-subset search | Search over trained models (one of four designs) (pattern match 10) | [[3]](#ref-3) (2026): 4-channel best 47.2% WER | standard |
-| M06 Processing and decoding | Kaldi triphone HMM + SGMM | HMM decoding (pattern match 30) | [[5]](#ref-5) (2023): 97.17% phrase classification accuracy; [[6]](#ref-6) (2024): 12.2% WER, one speaker | standard |
-| M07 Lexicon and LM | NL class grammar; Corpus 3 build unstated | n-gram LM, most named (pattern match 21) | [[6]](#ref-6) (2024): 12.2% WER, LLM rescoring | standard |
-| M08 Output | Word sequence text | Output (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Confirmation (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Correction (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompted transcripts, TIMIT sets | References (slot-filled 234) | – | not reported |
-| M12 Evaluation | 8.9% WER, 5 subjects, split unstated | Sentence-disjoint test, 13 of 64 name it (pattern match 13) | [[6]](#ref-6) (2024): 12.2% WER, one speaker | not reported |
-| M13 Device and cost | 4-6 h lab sessions; mini sensors | Device constraints (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Subject-dependent training, 2-3 h | Training action (3,882) | – | standard |
+| M02 Training-only supervision | Prompted text only | Training supervision (31) | – | standard |
+| M03 Training and adaptation | No calibration stated | Training and calibration (1,526) | – | not reported |
+| M04 Use-time action | Silently mouthed speech | Use-time action (5,595) | – | standard |
+| M05 Sensors | 11 sites; 2,047-subset search | Search over trained models (one of four designs) (10) | [[3]](#ref-3) (2026): 4-channel best 47.2% WER | standard |
+| M06 Processing and decoding | Kaldi triphone HMM + SGMM | HMM decoding (30) | [[5]](#ref-5) (2023): 97.17% phrase classification accuracy; [[6]](#ref-6) (2024): 12.2% WER, one speaker | standard |
+| M07 Lexicon and LM | NL class grammar; Corpus 3 build unstated | n-gram LM, most named (21) | [[6]](#ref-6) (2024): 12.2% WER, LLM rescoring | standard |
+| M08 Output | Word sequence text | Output (3,268) | – | standard |
+| M09 Confirmation | Offline | Confirmation (82) | – | not applicable |
+| M10 Correction | Offline | Correction (82) | – | not applicable |
+| M11 Reference construction | Prompted transcripts, TIMIT sets | References (234) | – | not reported |
+| M12 Evaluation | 8.9% WER, 5 subjects, split unstated | Sentence-disjoint test, 13 of 64 name it (13) | [[6]](#ref-6) (2024): 12.2% WER, one speaker | not reported |
+| M13 Device and cost | 4-6 h lab sessions; mini sensors | Device constraints (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The 8.9% WER (Table 2) is the five-subject mean of the 2014 table; with all six it is 11.2% [[2]](#ref-2), 26% higher in relative terms (inference). The paper does not say which subject is missing or why.
+- The 8.9% WER (Table 2) is the five-subject mean of the 2014 table; with all six it is 11.2% [[2]](#ref-2), 26% higher in relative terms<!--calc-->. The paper does not say which subject is missing or why.
 - The paper reports no unseen-word count for its "previously unseen words" claim (Table 2); the 2014 report gives 70, 36, 36 and 41 unseen words in the four test sets [[2]](#ref-2).
 - The search ranks 11 sensors (Fig. 6), yet the Discussion calls the final system 8-sensor and the 2014 report recorded these task sets with 8 sensors [[2]](#ref-2); the best searched subset (10.4%) and the final system (8.9%) are not reconciled (Fig. 6, Table 2).
 - No test partition is given for Corpus 2 or 3, and features, grammar, mixture count, HLDA dimension and sensor subset have no stated selection data (Fig. 2 to Fig. 6).

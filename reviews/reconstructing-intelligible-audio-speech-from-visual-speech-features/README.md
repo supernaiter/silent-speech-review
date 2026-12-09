@@ -53,7 +53,7 @@ Filterbank targets give higher R2 than LPC (Tables 2-3), yet the LPC system is m
 
 **State of the art:** Michelsanti et al. (2020) [[9]](#ref-9) [later] predict F0, aperiodicity and voicing from video: ESTOI 0.455 with an auxiliary recognition loss, 0.448 without, on four pooled GRID speakers including s4 (Table 3). This paper reports no ESTOI, so the gap is not numeric.
 
-Oracle excitation adds 8.6 (GMM) and 10.6 (DNN) points audio-only (Table 5, inference); the authors' 7.5 points (Section 5.3) equal the GMM audiovisual difference, 59.4 against 51.9 (inference). The group's [concurrent] paper classifies frames as non-speech, unvoiced or voiced at 88% speaker-dependent and 63% speaker-independent [[10]](#ref-10). Verdict: standard; a choice shown on one speaker.
+Oracle excitation adds 8.6 (GMM) and 10.6 (DNN) points audio-only (Table 5)<!--calc-->; the authors' 7.5 points (Section 5.3) equal the GMM audiovisual difference, 59.4 against 51.9<!--calc-->. The group's [concurrent] paper classifies frames as non-speech, unvoiced or voiced at 88% speaker-dependent and 63% speaker-independent [[10]](#ref-10). Verdict: standard; a choice shown on one speaker.
 
 ### M12 Evaluation: listeners against lip reading
 
@@ -61,7 +61,7 @@ Oracle excitation adds 8.6 (GMM) and 10.6 (DNN) points audio-only (Table 5, infe
 
 **State of the art:** Le Cornu and Milner (2017) [[6]](#ref-6) [later] report 84.5% with SD 7.4 and lip reading at 52.3% (32 listeners, Table VIII).
 
-Of the 5, Hueber et al. give confidence intervals on sentence transcription (Fig. 10) [[4]](#ref-4), Hueber et al. an SD on XAB choices [[11]](#ref-11), Bocquelet et al. a Quade test over 11 listeners [[3]](#ref-3), Toutios and Narayanan the SD of ratings [[8]](#ref-8). Table 5 has no spread, with 60 presentations per configuration (inference), yet Section 5.3 reads 51.9% against 49.4% video-only as a gain. Verdict: behind; the best comparable work, [[4]](#ref-4), gives intervals on open transcription, though with correct phone labels supplied (Section 5.3).
+Of the 5, Hueber et al. give confidence intervals on sentence transcription (Fig. 10) [[4]](#ref-4), Hueber et al. an SD on XAB choices [[11]](#ref-11), Bocquelet et al. a Quade test over 11 listeners [[3]](#ref-3), Toutios and Narayanan the SD of ratings [[8]](#ref-8). Table 5 has no spread, with 60 presentations per configuration<!--calc-->, yet Section 5.3 reads 51.9% against 49.4% video-only as a gain. Verdict: behind; the best comparable work, [[4]](#ref-4), gives intervals on open transcription, though with correct phone labels supplied (Section 5.3).
 
 ## The 13 components
 
@@ -84,7 +84,7 @@ Of the 5, Hueber et al. give confidence intervals on sentence transcription (Fig
 ## Where the claims outrun the evidence
 
 - "over 50 %" (Section 6): no audio-only system reaches 50%; 48.6% with oracle excitation, 40.0% without (Table 5).
-- "similar intelligibility to using just the video" (Section 6): 40.0% against 49.4%, 9.4 points or 19% lower (inference).
+- "similar intelligibility to using just the video" (Section 6): 40.0% against 49.4%, 9.4 points or 19% lower<!--calc-->.
 - The DNN was "stopped once test data R2 values ceased to improve" (Section 4.2), so its Tables 2-3 values and listening system are tuned on test sentences; coefficient counts came from preliminary tests on unnamed data (Section 3.2).
 - The authors call the listening tests "rather constrained" (Section 6).
 - The paper cites none of the 13 earlier synthesis studies (Appendix), contrasting itself only with an articulatory model (Section 6).
@@ -148,12 +148,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-visual speech recognition using deep learning](../audio-visual-speech-recognition-using-deep-learning/) (2015). Both front ends are new to their 2014 populations but transfer outside designs without repetition (M06 standard); stream weights and depth are tuned on the test words (M12 behind).
-- [Deep Multi-Modal Learning for Audio-Visual Speech Recognition](../deep-multimodal-learning-for-audio-visual-speech-recognition/) (2015). Bilinear softmax is new for AVSR (0 of 70 prior decoders) but loses alone; hidden-layer fusion repeats 1990s MLP work (M06 standard); no decoding, unlike earlier IBM work (M12 behind).
-- [Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition](../integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition/) (2015). Per-stream bottleneck features in a multi-stream HMM (M06) follow Noda et al., beat a weak MFCC baseline and lack a hand-crafted multi-stream control; weights tuned on test (M12 behind).
-- [A Silent Speech System based on Permanent Magnet Articulography and Direct Synthesis](../a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis/) (2016). MFA mapping (M06) and whispered direct-synthesis output (M08) are standard; tested only on overt speech of non-impaired speakers, one speaker for intelligibility (M12).
-- [Deep Complementary Bottleneck Features for Visual Speech Recognition](../deep-complementary-bottleneck-features-for-visual-speech-recognition/) (2016). Pixel bottleneck features predate it (Takashima 2015); DCT injection (M06) is new, but its 2-3 point gain has no spread reported and a size tuned on test; 58.1% matches 2009 AVLetters work.
-- [LipNet: End-to-End Sentence-level Lipreading](../lipnet-end-to-end-sentence-level-lipreading/) (2016). A new CTC sentence decoder, but one corpus and a lone run make it standard; the comparisons break: an 86.4% word-level HMM baseline, a 10-minute panel, silent dictation untested.
+- [Audio-visual speech recognition using deep learning](../audio-visual-speech-recognition-using-deep-learning/) (2015). Both front ends are new to their 2014 populations but transfer outside designs without repetition (decoding standard); stream weights and depth are tuned on the test words (evaluation behind).
+- [Deep Multi-Modal Learning for Audio-Visual Speech Recognition](../deep-multimodal-learning-for-audio-visual-speech-recognition/) (2015). Bilinear softmax is new for AVSR (0 of 70 prior decoders) but loses alone; hidden-layer fusion repeats 1990s MLP work (decoding standard); no decoding, unlike earlier IBM work (evaluation behind).
+- [Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition](../integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition/) (2015). Per-stream bottleneck features in a multi-stream HMM follow Noda et al., beat a weak MFCC baseline and lack a hand-crafted multi-stream control; weights tuned on test (evaluation behind).
+- [A Silent Speech System based on Permanent Magnet Articulography and Direct Synthesis](../a-silent-speech-system-based-on-permanent-magnet-articulography-and-direct-synthesis/) (2016). MFA mapping and whispered direct-synthesis output are standard; tested only on overt speech of non-impaired speakers, one speaker for intelligibility.
+- [Deep Complementary Bottleneck Features for Visual Speech Recognition](../deep-complementary-bottleneck-features-for-visual-speech-recognition/) (2016). Pixel bottleneck features predate it (Takashima 2015); DCT injection is new, but its 2-3 point gain has no spread reported and a size tuned on test; 58.1% matches 2009 AVLetters work.
+- [LipNet: End-to-End Sentence-level Lipreading](../lipnet-end-to-end-sentence-level-lipreading/) (2016). First sentence-level lip reader with a CTC decoder, ahead of 67 earlier studies by design; its headline comparisons break: a word-level HMM baseline, a 10-minute panel, silent dictation untested.
 
 ---
 

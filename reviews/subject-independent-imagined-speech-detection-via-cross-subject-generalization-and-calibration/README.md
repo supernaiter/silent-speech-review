@@ -35,37 +35,37 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes only the training regime (M03) of its own earlier EEG speech-versus-idle detector, kept unchanged (§II.A): a subject-cyclic schedule and fine-tuning on 5–15% of the held-out subject's samples. Both are standard. The cyclic schedule has no counterpart among 141 EEG imagined-speech studies (pattern match, Appendix), but only two settings are compared, with no pooled baseline and seeds not reported. Target-subject calibration after source-subject training was described by 2021 [[2]](#ref-2). Without calibration the detector barely separates the classes (MCC 0.044 and 0.123, Table I), so "subject-independent" holds only with the target's labelled data, and 90%-overlapping windows with no stated trial-level split leave the calibrated gains open to leakage (inference). Every label is a surrogate timed from overt speech [[3]](#ref-3), so detection of imagery itself is not shown (inference).
+The paper [[1]](#ref-1) changes only the training regime (M03) of its own earlier EEG speech-versus-idle detector, kept unchanged (§II.A): a subject-cyclic schedule and fine-tuning on 5–15% of the held-out subject's samples. Both are standard. The cyclic schedule has no counterpart among 141 EEG imagined-speech studies (Appendix), but only two settings are compared, with no pooled baseline and seeds not reported. Target-subject calibration after source-subject training was described by 2021 [[2]](#ref-2). Without calibration the detector barely separates the classes (MCC 0.044 and 0.123, Table I), so "subject-independent" holds only with the target's labelled data, and 90%-overlapping windows with no stated trial-level split leave the calibrated gains open to leakage<!--calc-->. Every label is a surrogate timed from overt speech [[3]](#ref-3), so detection of imagery itself is not shown<!--calc-->.
 
 ## Against the field, component by component
 
 ### M03 Training: subject-cyclic schedule and calibration
 
-**Usual approach:** Of 141 EEG imagined-, inner- or covert-speech studies with cross-subject, calibration or transfer terms (pattern match, Appendix), 61 test held-out subjects, 56 train per subject only, 38 use domain adaptation and 25 fine-tune on the target subject.
+**Usual approach:** Of 141 EEG imagined-, inner- or covert-speech studies with cross-subject, calibration or transfer terms (Appendix), 61 test held-out subjects, 56 train per subject only, 38 use domain adaptation and 25 fine-tune on the target subject.
 
 **State of the art:** Belfrouh et al. (2026, [later]), five-class decoding, not detection: 15 subjects, zero-shot LOSO near the 20% chance level, 53.71% after 60 calibration trials per class (about 25 min), 5 seeds [[4]](#ref-4).
 
-Of 4 full-text hits for a subject-cyclic schedule among the 141, three are false positives (Appendix), so the verdict rests on effect, not novelty. N=5, R=6 and N=3, R=10 both give 30 epochs per subject (inference); in strict LOSO, moving from (5, 6) to (3, 10) lowers accuracy from 0.694 to 0.670 while MCC rises from 0.044 to 0.123 (Table I), with overlapping spreads. Calibration follows the inter-subject transfer recipe [[2]](#ref-2); a [concurrent] same-institution system fine-tunes on ten trials per class [[5]](#ref-5). At 10% (N=3, R=10), MCC 0.382 against 0.561 subject-dependent closes 59% of the gap from strict LOSO (3, 10), AUC 0.801 against 0.860 closes 76% (inference). Verdict: standard.
+Of 4 full-text hits for a subject-cyclic schedule among the 141, three are false positives (Appendix), so the verdict rests on effect, not novelty. N=5, R=6 and N=3, R=10 both give 30 epochs per subject<!--calc-->; in strict LOSO, moving from (5, 6) to (3, 10) lowers accuracy from 0.694 to 0.670 while MCC rises from 0.044 to 0.123 (Table I), with overlapping spreads. Calibration follows the inter-subject transfer recipe [[2]](#ref-2); a [concurrent] same-institution system fine-tunes on ten trials per class [[5]](#ref-5). At 10% (N=3, R=10), MCC 0.382 against 0.561 subject-dependent closes 59% of the gap from strict LOSO (3, 10), AUC 0.801 against 0.860 closes 76%<!--calc-->. Verdict: standard.
 
 ### M11 Ground truth: overt-timed surrogate labels
 
-**Usual approach:** Of 49 EEG imagined-speech studies mentioning overt speech or label alignment (pattern match, Appendix), 10 tie labels to overt speech; a [concurrent] comparator labels imagined trials by cue and block [[6]](#ref-6).
+**Usual approach:** Of 49 EEG imagined-speech studies mentioning overt speech or label alignment (Appendix), 10 tie labels to overt speech; a [concurrent] comparator labels imagined trials by cue and block [[6]](#ref-6).
 
 **State of the art:** the cited labeling method (Soroush et al., 2022) sets imagined-speech onset and offset from the same participant's average overt onset and duration (sEEG, 7 participants) [[3]](#ref-3).
 
-Windows are aligned by this method (§II.A), so the "speech" interval is a post-cue window, not an observed event. The detector can learn cue-locked responses rather than imagery (inference). Verdict: standard, and the main confound.
+Windows are aligned by this method (§II.A), so the "speech" interval is a post-cue window, not an observed event. The detector can learn cue-locked responses rather than imagery<!--calc-->. Verdict: standard, and the main confound.
 
 ### M12 Evaluation: strict and calibrated LOSO, six subjects
 
-**Usual approach:** Of 153 EEG studies with held-out-subject terms (pattern match, published table), 46 run leave-one-subject-out over all subjects, as here; EEG speech/non-speech detection under leave-one-subject-out dates from 2020 (about 76% activity-detection accuracy) [[7]](#ref-7).
+**Usual approach:** Of 153 EEG studies with held-out-subject terms (published table), 46 run leave-one-subject-out over all subjects, as here; EEG speech/non-speech detection under leave-one-subject-out dates from 2020 (about 76% activity-detection accuracy) [[7]](#ref-7).
 
 **State of the art:** Attar (2025, [concurrent]): 82.4% accuracy, macro-F1 0.70, eight inner-speech words (classification, not detection), LOSO over four participants [[8]](#ref-8).
 
-Strict LOSO at 0.694 accuracy with MCC 0.044 (Table I) suggests a dominant idle class (inference); no class balance or chance level is given (§II.A). Verdict: standard.
+Strict LOSO at 0.694 accuracy with MCC 0.044 (Table I) suggests a dominant idle class<!--calc-->; no class balance or chance level is given (§II.A). Verdict: standard.
 
 ### M13 Operation: calibration cost
 
-**Usual approach:** Of 445 EEG imagined-speech studies (pattern match, Appendix), 110 name online or closed-loop operation, 15 a latency value and 4 a calibration time.
+**Usual approach:** Of 445 EEG imagined-speech studies (Appendix), 110 name online or closed-loop operation, 15 a latency value and 4 a calibration time.
 
 **State of the art:** Bhadra et al. (2025): binary syllable-imagery EEG BCI, 100 ms mean delay to feedback, offline calibration then control each day [[9]](#ref-9).
 
@@ -75,19 +75,19 @@ Calibration is a share of samples (§II.B); its duration, latency and false acti
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Imagined speech and idle trials, 6 subjects | Recorded task trials (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Binary idle/speech window labels | Class labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Subject-cyclic schedule; 2-epoch fine-tune on 5–15% target samples | Held-out-subject testing; target fine-tuning (pattern match 61) | [[4]](#ref-4) (2026): 53.71% five-class, 60 trials/class | standard |
-| M04 Use-time action | Imagined speech | Imagined or overt speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Scalp EEG, CAR, 0.5–125 Hz | Scalp EEG (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | MRF-EEGNet (CNN + LSTM) | CNN classifier (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | None | None (slot-filled 119) | – | not applicable |
-| M08 Output | Speech/idle state per 500-ms window | Class label (slot-filled 3,268) | [[7]](#ref-7) (2020): ~76% detection | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Surrogate labels timed from overt speech | Overt-speech-tied labels (pattern match 10) | [[3]](#ref-3) (2022): overt-timed surrogate labels | standard |
-| M12 Evaluation | Strict and calibrated LOSO, 6 subjects | LOSO over all subjects (pattern match 46) | [[8]](#ref-8) (2025): 82.4%, 8 words, LOSO | standard |
-| M13 Device and cost | Calibration time and latency not reported | Online or closed-loop (pattern match 110) | [[9]](#ref-9) (2025): online, 100 ms | not reported |
+| M01 Training-time action | Imagined speech and idle trials, 6 subjects | Recorded task trials (3,882) | – | standard |
+| M02 Training-only supervision | Binary idle/speech window labels | Class labels (31) | – | standard |
+| M03 Training and adaptation | Subject-cyclic schedule; 2-epoch fine-tune on 5–15% target samples | Held-out-subject testing; target fine-tuning (61) | [[4]](#ref-4) (2026): 53.71% five-class, 60 trials/class | standard |
+| M04 Use-time action | Imagined speech | Imagined or overt speech (5,595) | – | standard |
+| M05 Sensors | Scalp EEG, CAR, 0.5–125 Hz | Scalp EEG (7,329) | – | standard |
+| M06 Processing and decoding | MRF-EEGNet (CNN + LSTM) | CNN classifier (7,345) | – | standard |
+| M07 Lexicon and LM | None | None (119) | – | not applicable |
+| M08 Output | Speech/idle state per 500-ms window | Class label (3,268) | [[7]](#ref-7) (2020): ~76% detection | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Surrogate labels timed from overt speech | Overt-speech-tied labels (10) | [[3]](#ref-3) (2022): overt-timed surrogate labels | standard |
+| M12 Evaluation | Strict and calibrated LOSO, 6 subjects | LOSO over all subjects (46) | [[8]](#ref-8) (2025): 82.4%, 8 words, LOSO | standard |
+| M13 Device and cost | Calibration time and latency not reported | Online or closed-loop (110) | [[9]](#ref-9) (2025): online, 100 ms | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -95,7 +95,7 @@ Calibration is a share of samples (§II.B); its duration, latency and false acti
 - "All performance metrics improved progressively" with calibration (§III): at N=5, R=6 accuracy is 0.778 at 10% and 0.777 at 15%.
 - MCC 0.358 ± 0.791 (§III, Table I, 10%, N=5, R=6): the ± equals that row's AUC, likely a transcription error.
 - The Fig. 2 caption assigns N=5, R=6 to both curves.
-- 500-ms windows with 50-ms shift share 90% of samples (§II.A, inference).
+- 500-ms windows with 50-ms shift share 90% of samples (§II.A)<!--calc-->.
 - "Scalable, user-adaptive" systems (Abstract) are untested; the authors call the evidence preliminary (§I).
 
 ## What the field needs next
@@ -156,12 +156,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG (M06) is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
-- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard (M02, M06, M07); test-time segmentation is not stated (M12, not reported).
+- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
+- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard; test-time segmentation is not stated (evaluation, not reported).
 - [An instantaneous voice-synthesis neuroprosthesis](../an-instantaneous-voice-synthesis-neuroprosthesis/) (2025). Closed-loop sentence voice from intracortical arrays holds for one participant; the design is standard, forced-choice and proxy-target metrics overstate intelligibility.
-- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action (M04) was ahead for MEG/EEG in 2025; keystroke-locked decoding (M06) and an n-gram LM (M07) are standard, and decoding needs known keystroke times.
+- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action was ahead for MEG/EEG in 2025; keystroke-locked decoding and an n-gram LM are standard, and decoding needs known keystroke times.
 - [Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined](../distinct-theta-synchrony-across-speech-modes-perceived-spoken-whispered-and-imagined/) (2025). Exploratory comparison of EEG theta-band functional connectivity across perceived, spoken, whispered and imagined speech in ten healthy subjects; no recognition performance is measured.
-- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator (M06, standard) but tests only the ten trained classes (M12, behind); one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
+- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator, a standard decoder, but tests only the ten trained classes; one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
 
 ---
 

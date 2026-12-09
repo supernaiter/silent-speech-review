@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the visual input (M05: full-face frames stacked 
 
 ### M05 Sensors: full face over several frames
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 76 name a mouth or lip crop and 15 the full face. The comparator used mouth-centred DCT or lip AAM features [[2]](#ref-2); the paper stacks K grayscale face crops as channels (Sec. 3.1).
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 76 name a mouth or lip crop and 15 the full face. The comparator used mouth-centred DCT or lip AAM features [[2]](#ref-2); the paper stacks K grayscale face crops as channels (Sec. 3.1).
 
 **State of the art:** Lip2Wav (2020) [[3]](#ref-3) [later] also uses face crops, calls this channel-stacked 2D-CNN "very inadequate" for real-world faces (Sec. 2.1), and scores 14.08% GRID WER against 44.92% for its re-run of Vid2speech (Table 2, mean of 4 speakers). The gap compares whole systems, not inputs.
 
@@ -18,44 +18,44 @@ The face-over-mouth result (40% lower test error, both at K = 9, Sec. 3.1) gives
 
 ### M06 Processing: CNN regression to LSP, unvoiced excitation
 
-**Usual approach:** Of the 165 studies (pattern match, Appendix), 49 name a neural vocoder, 41 a parametric vocoder, 35 LPC or LSP, 35 hand-crafted visual features and 6 unvoiced or noise excitation. The paper replaces the comparator's GMM on AAM features with a CNN on raw pixels, but keeps its 8th-order LPC "to isolate the effect of using CNN-learned visual features" (Sec. 2) and its unvoiced Gaussian-noise excitation (Sec. 3.2), matching the comparator's GMM UNV row [[2]](#ref-2).
+**Usual approach:** Of the 165 studies (Appendix), 49 name a neural vocoder, 41 a parametric vocoder, 35 LPC or LSP, 35 hand-crafted visual features and 6 unvoiced or noise excitation. The paper replaces the comparator's GMM on AAM features with a CNN on raw pixels, but keeps its 8th-order LPC "to isolate the effect of using CNN-learned visual features" (Sec. 2) and its unvoiced Gaussian-noise excitation (Sec. 3.2), matching the comparator's GMM UNV row [[2]](#ref-2).
 
-**State of the art:** The lowest WER in Table IV of Kefalas et al. (2023) [[4]](#ref-4) [later] is the end-to-end WGAN (2022) row at 4.07% (four seen GRID speakers, one ASR with 0.1% WER on real audio); their best own row is 4.54%. Its recognizer differs from Lip2Wav's Google ASR, so the WER scales are not comparable. Under Lip2Wav's protocol it trails Lip2Wav by 30.84 points on GRID (68.7% relative) and by 44.26 on TCD-TIMIT (75.52% against 31.26%, Table 3) (inference).
+**State of the art:** The lowest WER in Table IV of Kefalas et al. (2023) [[4]](#ref-4) [later] is the end-to-end WGAN (2022) row at 4.07% (four seen GRID speakers, one ASR with 0.1% WER on real audio); their best own row is 4.54%. Its recognizer differs from Lip2Wav's Google ASR, so the WER scales are not comparable. Under Lip2Wav's protocol it trails Lip2Wav by 30.84 points on GRID (68.7% relative) and by 44.26 on TCD-TIMIT (75.52% against 31.26%, Table 3)<!--calc-->.
 
 The matched target and excitation leave only the front end and estimator different from [[2]](#ref-2). The comparator's DNN on 2D-DCT features scored 26.9% (Tables 4–5). The cost is the excitation: the comparator measured a 7.5-point absolute gain from real voicing (Sec. 5.3), and the paper concedes "unnatural sounding" speech (Sec. 3.2). Verdict: standard.
 
 ### M12 Evaluation: closed-choice listeners and an OOV split
 
-**Usual approach:** Of the 165 studies (pattern match, Appendix), 83 name a listener or opinion test, 51 an unseen-speaker test and 38 ASR WER on the output; 4 name a closed-choice listener format and 5 an out-of-vocabulary word test. The paper has 23 MTurk workers pick each word from the GRID options (Sec. 4.3).
+**Usual approach:** Of the 165 studies (Appendix), 83 name a listener or opinion test, 51 an unseen-speaker test and 38 ASR WER on the output; 4 name a closed-choice listener format and 5 an out-of-vocabulary word test. The paper has 23 MTurk workers pick each word from the GRID options (Sec. 4.3).
 
 **State of the art:** One fixed ASR checked on real audio (0.1% WER), unseen speakers and objective metrics: in Kefalas et al. (2023) [[4]](#ref-4) [later] the lowest unseen-GRID WER is 16.05% (WGAN row; best own row 17.08%, Table VII). Lip2Wav [[3]](#ref-3) [later] adds 15 raters for intelligibility and naturalness.
 
-The 82.6% against 40.0% comparison crosses response formats: forced choice among GRID options here, free entry with replays in [[2]](#ref-2) (Sec. 5.2). Both state 19% chance (Table 2; Sec. 5.2 of [[2]](#ref-2)), but forced choice removes off-vocabulary errors (inference). Verdict: standard.
+The 82.6% against 40.0% comparison crosses response formats: forced choice among GRID options here, free entry with replays in [[2]](#ref-2) (Sec. 5.2). Both state 19% chance (Table 2; Sec. 5.2 of [[2]](#ref-2)), but forced choice removes off-vocabulary errors<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | None; voiced speech | Speech corpora (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Paired voiced audio (LSP target) | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-speaker; normalization, validation, seeds unstated | Per-corpus training (slot-filled 1,608) | – | not reported |
-| M04 Use-time action | Voiced speech, video at test | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | Full-face grayscale crop, K = 9 stacked frames | Mouth or lip crop (76) (pattern match 165) | Lip2Wav: face crop; 14.08% vs 44.92% WER, whole systems [[3]](#ref-3) | standard |
-| M06 Processing and decoding | CNN on raw pixels to LSP (LPC-8), unvoiced excitation | Neural vocoder (49) (pattern match 165) | 4.07% WER, GRID seen speakers [[4]](#ref-4) | standard |
-| M07 Lexicon and LM | No language model | No language model (slot-filled 120) | – | standard |
-| M08 Output | 8 kHz unvoiced LSP waveform | Synthesized audio (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | GRID S4 80/20; five digit hold-outs | Within-corpus splits (slot-filled 239) | – | standard |
-| M12 Evaluation | 23 MTurk workers, forced choice | Listener test (83) (pattern match 165) | Unseen GRID 16.05% WER [[4]](#ref-4); ASR plus raters [[3]](#ref-3) | standard |
-| M13 Device and cost | Offline, speaker-dependent | Laboratory recording (slot-filled 6,721) | – | standard |
+| M01 Training-time action | None; voiced speech | Speech corpora (4,015) | – | standard |
+| M02 Training-only supervision | Paired voiced audio (LSP target) | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Per-speaker; normalization, validation, seeds unstated | Per-corpus training (1,608) | – | not reported |
+| M04 Use-time action | Voiced speech, video at test | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | Full-face grayscale crop, K = 9 stacked frames | Mouth or lip crop (76) (of 165) | Lip2Wav: face crop; 14.08% vs 44.92% WER, whole systems [[3]](#ref-3) | standard |
+| M06 Processing and decoding | CNN on raw pixels to LSP (LPC-8), unvoiced excitation | Neural vocoder (49) (of 165) | 4.07% WER, GRID seen speakers [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | No language model | No language model (120) | – | standard |
+| M08 Output | 8 kHz unvoiced LSP waveform | Synthesized audio (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | GRID S4 80/20; five digit hold-outs | Within-corpus splits (239) | – | standard |
+| M12 Evaluation | 23 MTurk workers, forced choice | Listener test (83) (of 165) | Unseen GRID 16.05% WER [[4]](#ref-4); ASR plus raters [[3]](#ref-3) | standard |
+| M13 Device and cost | Offline, speaker-dependent | Laboratory recording (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Significantly more intelligible" (Sec. 4.4) has no test, interval or per-condition count; 38 distinct sequences are pooled across three clip types (Sec. 4.3).
-- Audio-visual scores 79.9% against 82.6% audio-only on S4 (Table 2): adding the real video cost 2.7 points, while the comparator gained 11.9 (inference); pooled counts give no way to show the two differ.
+- Audio-visual scores 79.9% against 82.6% audio-only on S4 (Table 2): adding the real video cost 2.7 points, while the comparator gained 11.9<!--calc-->; pooled counts give no way to show the two differ.
 - "As done there" (Sec. 4.1) holds for speaker and training size (800 of 1,000 sentences in [[2]](#ref-2)), not for the listener task. Its "best results" are the unvoiced row; oracle voicing gave 48.6% (Table 5).
-- "Vocabulary-agnostic" OOV reconstruction (Sec. 1) is 51.6% in a ten-digit choice against 93.4% with all digits trained (Table 3), a 44.8% relative drop (inference) the authors concede (Sec. 4.4).
+- "Vocabulary-agnostic" OOV reconstruction (Sec. 1) is 51.6% in a ten-digit choice against 93.4% with all digits trained (Table 3), a 44.8% relative drop<!--calc--> the authors concede (Sec. 4.4).
 
 ## What the field needs next
 

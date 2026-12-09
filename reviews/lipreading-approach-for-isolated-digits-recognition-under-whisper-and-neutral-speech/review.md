@@ -4,7 +4,7 @@ Tao, F., Busso, C. · Interspeech 2014 · 2014 · [doi:10.21437/Interspeech.2014
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes whispered testing of a neutral-trained lipreader (M04), MLLR plus MAP adaptation (M03) and lip distances plus DCT (M06). All three are standard: normal-trained visual HMMs were tested on impaired speech and adapted in 2001 [[2]](#ref-2), lips on silent speech in 2010 [[3]](#ref-3), and HMM lip features are the default (Appendix). New is scale: 40 speakers of whispered digits scored separately (Appendix: no prior). The headline 8.9-point whisper drop mixes test sets; on one whisper test set the training mode costs 10.79 points speaker-dependent but 1.47 points speaker-independent (inference, Table 1): speaker variability, not mode, limits lipreading. No result carries spread or a test (Table 1), yet Sec. 4 calls a gain significant.
+The paper [[1]](#ref-1) changes whispered testing of a neutral-trained lipreader (M04), MLLR plus MAP adaptation (M03) and lip distances plus DCT (M06). All three are standard: normal-trained visual HMMs were tested on impaired speech and adapted in 2001 [[2]](#ref-2), lips on silent speech in 2010 [[3]](#ref-3), and HMM lip features are the default (Appendix). New is scale: 40 speakers of whispered digits scored separately (Appendix: no prior). The headline 8.9-point whisper drop mixes test sets; on one whisper test set the training mode costs 10.79 points speaker-dependent but 1.47 points speaker-independent (<!--calc-->Table 1): speaker variability, not mode, limits lipreading. No result carries spread or a test (Table 1), yet Sec. 4 calls a gain significant.
 
 ## Against the field, component by component
 
@@ -14,11 +14,11 @@ The paper [[1]](#ref-1) changes whispered testing of a neutral-trained lipreader
 
 **State of the art:** in 2018 a [later] lipreader (13 test speakers, 10 digits) falls from 68.0% (normal test) to 64.7% (whispered), SD 2.1 and 1.3 over 10 runs [[5]](#ref-5).
 
-The same group ran this mismatch on one speaker (Fan, Busso and Hansen, EUSIPCO 2011): below 71% matched, 55% mismatched (Sec. 4). Lip templates scored 36% vocalized and 26.8% silent, four speakers [[3]](#ref-3); Mandarin acoustic digits (10 training, 10 test speakers) fall from 95.45% to 32.95% [[4]](#ref-4); Lombard speech, a voiced boundary case, cost visual HMMs 9% relative [[6]](#ref-6). The target's speaker-independent drop, 52.93% to 50.87%, is 3.9% relative (inference), the direction of the [later] 4.9% from a 68.0% start. A Dutch lipreader already scored whispered sentences pooled with normal ones [[7]](#ref-7), so the Sec. 1 claim of the first whisper lipreading fails; the multi-speaker claim holds (Appendix: 0 prior). Verdict: standard; the whisper-to-neutral cell is missing.
+The same group ran this mismatch on one speaker (Fan, Busso and Hansen, EUSIPCO 2011): below 71% matched, 55% mismatched (Sec. 4). Lip templates scored 36% vocalized and 26.8% silent, four speakers [[3]](#ref-3); Mandarin acoustic digits (10 training, 10 test speakers) fall from 95.45% to 32.95% [[4]](#ref-4); Lombard speech, a voiced boundary case, cost visual HMMs 9% relative [[6]](#ref-6). The target's speaker-independent drop, 52.93% to 50.87%, is 3.9% relative<!--calc-->, the direction of the [later] 4.9% from a 68.0% start. A Dutch lipreader already scored whispered sentences pooled with normal ones [[7]](#ref-7), so the Sec. 1 claim of the first whisper lipreading fails; the multi-speaker claim holds (Appendix: 0 prior). Verdict: standard; the whisper-to-neutral cell is missing.
 
 ### M03 Training and adaptation: MLLR plus MAP to the test speaker
 
-**Usual approach:** mean normalisation, named in 34 of 125 prior lip-reading decoders; MLLR or MAP in 10 (pattern match, Appendix). The paper uses both.
+**Usual approach:** mean normalisation, named in 34 of 125 prior lip-reading decoders; MLLR or MAP in 10 (Appendix). The paper uses both.
 
 **State of the art:** in 2023, [later] adaptation reaches 90.45% on 500-word LRW-ID, 20 unseen speakers, 5 minutes of data, from 87.91%, sets disjoint [[8]](#ref-8).
 
@@ -26,15 +26,15 @@ Adapted models stay below speaker-dependent ones (77.31 against 80.78 neutral, T
 
 ### M06 Processing and decoding: lip distances plus DCT, word HMMs
 
-**Usual approach:** HMMs over hand-crafted lip features, 115 of 125 prior lip-reading decoders; geometric or shape features 73, DCT 58, both combined 7 (pattern match, Appendix).
+**Usual approach:** HMMs over hand-crafted lip features, 115 of 125 prior lip-reading decoders; geometric or shape features 73, DCT 58, both combined 7 (Appendix).
 
 **State of the art:** in 2026, [later] landmark graphs with appearance patches reach 92.3% ± 0.2 top-1 on 500-word, in-the-wild LRW clips [[10]](#ref-10).
 
-Appearance-only features lose about 40% from speaker-dependent to independent, against about 27% combined (Sec. 4), untabulated. Three alternatives were dropped after preliminary tests (Sec. 3.2); with no validation split, selection on evaluation data is possible (inference). Verdict: standard.
+Appearance-only features lose about 40% from speaker-dependent to independent, against about 27% combined (Sec. 4), untabulated. Three alternatives were dropped after preliminary tests (Sec. 3.2); with no validation split, selection on evaluation data is possible<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: speaker-dependent and speaker-independent folds
 
-**Usual approach:** a speaker-independent test, named in 54 of 125 prior lip-reading decoders; speaker-dependent 32; spread or significance 30 (pattern match, Appendix).
+**Usual approach:** a speaker-independent test, named in 54 of 125 prior lip-reading decoders; speaker-dependent 32; spread or significance 30 (Appendix).
 
 **State of the art:** the best spread-reporting mode-mismatch protocol, 2018 [later]: 13 test speakers, a validation split, SD over 10 runs, 68.0% on 10 digits [[5]](#ref-5).
 
@@ -46,25 +46,25 @@ The 2010 lip study gave 95% intervals [[3]](#ref-3); the target gives means only
 |---|---|---|---|---|
 | M01 Training-time action | Neutral or whispered training set | Read voiced speech | – | standard |
 | M02 Training-only supervision | Digit class labels | Class labels | – | standard |
-| M03 Training and adaptation | MLLR plus MAP, 1-4 samples per digit | Mean normalisation, of 125 (pattern match 34) | [[8]](#ref-8) (2023): LRW-ID 90.45% | standard |
-| M04 Use-time action | Whispered test, neutral-trained models | Normal-trained model tested on unvoiced mode, of 99 (pattern match 4) | [[5]](#ref-5) (2018): 68.0% to 64.7%, 13 test speakers | standard |
+| M03 Training and adaptation | MLLR plus MAP, 1-4 samples per digit | Mean normalisation, of 125 (34) | [[8]](#ref-8) (2023): LRW-ID 90.45% | standard |
+| M04 Use-time action | Whispered test, neutral-trained models | Normal-trained model tested on unvoiced mode, of 99 (4) | [[5]](#ref-5) (2018): 68.0% to 64.7%, 13 test speakers | standard |
 | M05 Sensors | Frontal HD camera, lip ROI | Optical camera, mouth ROI | – | standard |
-| M06 Processing and decoding | Lip distances plus DCT, word HMMs | HMM over hand-crafted features, of 125 (pattern match 115) | [[10]](#ref-10) (2026): LRW 92.3% ± 0.2 | standard |
+| M06 Processing and decoding | Lip distances plus DCT, word HMMs | HMM over hand-crafted features, of 125 (115) | [[10]](#ref-10) (2026): LRW 92.3% ± 0.2 | standard |
 | M07 Lexicon and LM | Closed 11-digit set, no LM | No LM for closed sets | – | not applicable |
 | M08 Output | One of 11 digit labels | Word or digit class | – | standard |
 | M09 Confirmation | Offline | Absent | – | not applicable |
 | M10 Correction | Offline | Absent | – | not applicable |
 | M11 Reference construction | AVW corpus, 40 speakers | Prompted labels with alignment | – | standard |
-| M12 Evaluation | SD and leave-one-speaker-out folds, means only | Speaker-independent test, of 125 (pattern match 54) | [[5]](#ref-5) (2018): 68.0%, SD over 10 runs, 13 test speakers | standard |
+| M12 Evaluation | SD and leave-one-speaker-out folds, means only | Speaker-independent test, of 125 (54) | [[5]](#ref-5) (2018): 68.0%, SD over 10 runs, 13 test speakers | standard |
 | M13 Device and cost | Laboratory, offline | Laboratory, offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- The authors read the 9-point drop as slight visual differences (Sec. 4), but matched whisper beats matched neutral by 1.86 points (inference), no spread; the loss follows training mode.
-- The authors suggest "different whisper strategies" (Sec. 4) from a speaker-dependent-to-independent loss of 30.30 points for whisper against 27.85 for neutral (inference), a 2.45-point gap (inference), no spread.
-- Sec. 1 says over 24% and Sec. 5 over 18%; Table 1 gives 24.38, 23.90 and 17.27 points (inference), so neither floor covers the mismatched row.
+- The authors read the 9-point drop as slight visual differences (Sec. 4), but matched whisper beats matched neutral by 1.86 points<!--calc-->, no spread; the loss follows training mode.
+- The authors suggest "different whisper strategies" (Sec. 4) from a speaker-dependent-to-independent loss of 30.30 points for whisper against 27.85 for neutral<!--calc-->, a 2.45-point gap<!--calc-->, no spread.
+- Sec. 1 says over 24% and Sec. 5 over 18%; Table 1 gives 24.38, 23.90 and 17.27 points<!--calc-->, so neither floor covers the mismatched row.
 - One cited acoustic loss is 71% (Sec. 4) and 63% (Sec. 5).
-- 838 neutral and 809 whisper clips are discarded (Sec. 3.2), 18-19% per mode (inference), not broken down by speaker.
+- 838 neutral and 809 whisper clips are discarded (Sec. 3.2), 18-19% per mode<!--calc-->, not broken down by speaker.
 - "Very competitive" with CUAVE (Sec. 4) omits the 85% speaker-independent CUAVE result cited in Sec. 2; AVW is less controlled, they note. Chance is 9%.
 
 ## What the field needs next

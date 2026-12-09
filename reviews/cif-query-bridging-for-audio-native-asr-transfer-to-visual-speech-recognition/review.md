@@ -4,21 +4,21 @@ Chang Sun, Dongliang Xie, Wanpeng Xie, Bo Qin, Hong Yang. arXiv preprint, 2026. 
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the link from a CMLR-trained visual encoder to a pretrained speech-recognition decoder (M06) and the regime adapting that decoder (M03); both are standard. Reusing speech-recognition weights for video-only recognition predates it [[2]](#ref-2), [[3]](#ref-3), and MMS-LLaMA sets an input-dependent query count [[4]](#ref-4), as Sec. 1 concedes. No pattern match among 72 prior pretrained-decoder studies uses CIF outputs as decoder queries (Appendix); the same group's VALLR-Pin joined a Paraformer-based lip reader to a LoRA-tuned LLM through N-best text, reaching 7.89% CMLR CER against 7.97%, and is absent from Table 1 [[5]](#ref-5). The two bridge layers account for 0.11 of the 3.81-point gain over native Paraformer (inference, Table 2); no run separates the decoder from the CIF-query interface, as the authors concede (Sec. 3.2, Sec. 4). Evaluation (M12) is behind: the 11 test speakers are all training speakers, while three prior CMLR studies test unseen speakers.
+The paper [[1]](#ref-1) changes the link from a CMLR-trained visual encoder to a pretrained speech-recognition decoder (M06) and the regime adapting that decoder (M03); both are standard. Reusing speech-recognition weights for video-only recognition predates it [[2]](#ref-2), [[3]](#ref-3), and MMS-LLaMA sets an input-dependent query count [[4]](#ref-4), as Sec. 1 concedes. No pattern match among 72 prior pretrained-decoder studies uses CIF outputs as decoder queries (Appendix); the same group's VALLR-Pin joined a Paraformer-based lip reader to a LoRA-tuned LLM through N-best text, reaching 7.89% CMLR CER against 7.97%, and is absent from Table 1 [[5]](#ref-5). The two bridge layers account for 0.11 of the 3.81-point gain over native Paraformer (<!--calc-->Table 2); no run separates the decoder from the CIF-query interface, as the authors concede (Sec. 3.2, Sec. 4). Evaluation (M12) is behind: the 11 test speakers are all training speakers, while three prior CMLR studies test unseen speakers.
 
 ## Against the field, component by component
 
 ### M06 Processing: visual-to-decoder interface
 
-**Usual approach:** a projector or adapter into the pretrained decoder, the most frequently named interface (36 of 72 prior VSR/AVSR studies naming a pretrained LLM or ASR decoder; pattern match, mentions, upper bound; Appendix); learnable queries or a Q-Former in 9, among them MMS-LLaMA with a speech-rate predictor setting the query count [[4]](#ref-4). CIF entered lip reading in 2020 as a length predictor [[6]](#ref-6).
+**Usual approach:** a projector or adapter into the pretrained decoder, the most frequently named interface (36 of 72 prior VSR/AVSR studies naming a pretrained LLM or ASR decoder; mentions, upper bound; Appendix); learnable queries or a Q-Former in 9, among them MMS-LLaMA with a speech-rate predictor setting the query count [[4]](#ref-4). CIF entered lip reading in 2020 as a length predictor [[6]](#ref-6).
 
-**State of the art:** the lowest CMLR CER is 7.89% (2025), VALLR-Pin: dual decoding plus pinyin-guided N-best refinement by a LoRA-tuned Qwen3-4B, added to Ma et al.'s 9.10% CMLR model (CMLR-only training inferred from the matching value) [[5]](#ref-5). With audio-visual pretraining, 8.00% is Ma et al.'s best of ten runs, mean 8.1±0.05 [[7]](#ref-7). The paper is 0.08 points behind VALLR-Pin (inference); neither headline value carries a seed spread or interval.
+**State of the art:** the lowest CMLR CER is 7.89% (2025), VALLR-Pin: dual decoding plus pinyin-guided N-best refinement by a LoRA-tuned Qwen3-4B, added to Ma et al.'s 9.10% CMLR model (CMLR-only training inferred from the matching value) [[5]](#ref-5). With audio-visual pretraining, 8.00% is Ma et al.'s best of ten runs, mean 8.1±0.05 [[7]](#ref-7). The paper is 0.08 points behind VALLR-Pin<!--calc-->; neither headline value carries a seed spread or interval.
 
-Zero bridge layers give 8.08% test CER and two give 7.97%, 0.11 points or 1.4% relative (inference), paired bootstrap 95% interval [−0.223, +0.005] (Sec. 3.3). The authors credit the gain "primarily" to the decoder (Sec. 4). Verdict: standard; shown once.
+Zero bridge layers give 8.08% test CER and two give 7.97%, 0.11 points or 1.4% relative<!--calc-->, paired bootstrap 95% interval [−0.223, +0.005] (Sec. 3.3). The authors credit the gain "primarily" to the decoder (Sec. 4). Verdict: standard; shown once.
 
 ### M03 Training: transferring a pretrained speech-recognition decoder
 
-**Usual approach:** LoRA on the pretrained decoder (33 of the 72 prior pretrained-decoder studies, pattern match, Appendix). Lip2Vec decodes mapped visual latents with a frozen off-the-shelf ASR model [[2]](#ref-2); Kim et al. test an ASR-pretrained decoder as a baseline [[8]](#ref-8); UASR-LLM adapts frozen speech foundation models to VSR [[3]](#ref-3); the same group's JEP-KD distils a pretrained ASR model into a VSR encoder [[9]](#ref-9). None of the first three is cited [[1]](#ref-1). The paper keeps the ASR model's own projector and prompt, with rank-16 LoRA.
+**Usual approach:** LoRA on the pretrained decoder (33 of the 72 prior pretrained-decoder studies, Appendix). Lip2Vec decodes mapped visual latents with a frozen off-the-shelf ASR model [[2]](#ref-2); Kim et al. test an ASR-pretrained decoder as a baseline [[8]](#ref-8); UASR-LLM adapts frozen speech foundation models to VSR [[3]](#ref-3); the same group's JEP-KD distils a pretrained ASR model into a VSR encoder [[9]](#ref-9). None of the first three is cited [[1]](#ref-1). The paper keeps the ASR model's own projector and prompt, with rank-16 LoRA.
 
 **State of the art:** 7.89% (2025) [[5]](#ref-5), also with a LoRA-tuned pretrained language model; the data behind its refinement prompts is not stated.
 
@@ -26,7 +26,7 @@ Projector pretraining (8.2196% to 7.9923%) and Stage-3 CTC (−0.0852 points, [�
 
 ### M12 Evaluation: speaker split and run variability
 
-**Usual approach:** the official random 7:1:2 CMLR split [[10]](#ref-10), whose 11 test speakers are all training speakers [[11]](#ref-11); 8 of 14 prior CMLR studies name no unseen-speaker test and 10 no variability term (pattern match, Appendix).
+**Usual approach:** the official random 7:1:2 CMLR split [[10]](#ref-10), whose 11 test speakers are all training speakers [[11]](#ref-11); 8 of 14 prior CMLR studies name no unseen-speaker test and 10 no variability term (Appendix).
 
 **State of the art:** unseen-speaker CMLR CER 32.16% (2025; 20.55% seen) on LipFormer's split [[12]](#ref-12); 38.23% with s2 and s6 held out, a different split [[13]](#ref-13).
 
@@ -38,16 +38,16 @@ The paper uses seed 42 for every variant, with utterance-bootstrap intervals tha
 |---|---|---|---|---|
 | M01 Training-time action | Broadcast news video | Voiced speech corpora | – | not applicable |
 | M02 Training-only supervision | Transcripts; auxiliary CTC in Stage 3 | Text labels | – | standard |
-| M03 Training and adaptation | Qwen3-ASR-1.7B decoder, rank-16 LoRA, three stages | LoRA on a pretrained decoder; of 72 prior (pattern match 33) | [[5]](#ref-5) 7.89% CMLR CER, dual decoder plus LoRA-tuned Qwen3-4B refinement | standard |
+| M03 Training and adaptation | Qwen3-ASR-1.7B decoder, rank-16 LoRA, three stages | LoRA on a pretrained decoder; of 72 prior (33) | [[5]](#ref-5) 7.89% CMLR CER, dual decoder plus LoRA-tuned Qwen3-4B refinement | standard |
 | M04 Use-time action | Voiced speech; video only at test | Voiced speech | – | standard |
 | M05 Sensors | Grayscale 88x88 mouth crops | Mouth crops | – | standard |
-| M06 Processing and decoding | CIF outputs as queries; 2 cross-attention layers; linear adapter | Projector or adapter; of 72 prior (pattern match 36) | [[5]](#ref-5) 7.89% CMLR CER, dual decoder plus LoRA-tuned Qwen3-4B refinement | standard |
+| M06 Processing and decoding | CIF outputs as queries; 2 cross-attention layers; linear adapter | Projector or adapter; of 72 prior (36) | [[5]](#ref-5) 7.89% CMLR CER, dual decoder plus LoRA-tuned Qwen3-4B refinement | standard |
 | M07 Lexicon and LM | Beam 8, no external LM | Neural LM or none | – | standard |
 | M08 Output | Mandarin characters | Characters | – | standard |
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | Official CMLR transcripts, normalized | Corpus transcripts | – | standard |
-| M12 Evaluation | Official split, 11 shared speakers; one seed; bootstrap intervals | Seen-speaker split only; of 14 prior CMLR (pattern match 8) | [[12]](#ref-12) 32.16% CER, unseen speakers (LipFormer split), CMLR | behind |
+| M12 Evaluation | Official split, 11 shared speakers; one seed; bootstrap intervals | Seen-speaker split only; of 14 prior CMLR (8) | [[12]](#ref-12) 32.16% CER, unseen speakers (LipFormer split), CMLR | behind |
 | M13 Device and cost | No parameter count, GPU time or latency | Mixed | – | not reported |
 
 ## Where the claims outrun the evidence

@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training-only supervision (M02): cross-entropy on pretrained vq-wav2vec tokens at every video frame, added to the recognition loss. Against 24 prior studies that bring audio into a video-only model (Appendix) this is standard: video-to-speech systems already use frame-level cross-entropy on discrete audio units [[2]](#ref-2), [[3]](#ref-3), and recognizers already train on all-frame audio-derived targets, frame-wise cross-entropy on ASR posteriors [[4]](#ref-4) and L1 on ASR features [[5]](#ref-5). The authors' own control shows the acoustic tokens are not what helps: frame-aligned ASR character labels reach 93.1% on LRW against 93.2% (Table 1), and they call the indicator type "trivial" (Sec. 4). The LRW result is a three-run mean from LRW video alone, 1.5 points above the best earlier Table 1 row (inference). At about 1,900 h the sentence-level lead shrinks to 2.0 points against the same-size Auto-AVSR row that Table 3 omits [[6]](#ref-6), and the ninefold figure has no stated comparison.
+The paper [[1]](#ref-1) changes training-only supervision (M02): cross-entropy on pretrained vq-wav2vec tokens at every video frame, added to the recognition loss. Against 24 prior studies that bring audio into a video-only model (Appendix) this is standard: video-to-speech systems already use frame-level cross-entropy on discrete audio units [[2]](#ref-2), [[3]](#ref-3), and recognizers already train on all-frame audio-derived targets, frame-wise cross-entropy on ASR posteriors [[4]](#ref-4) and L1 on ASR features [[5]](#ref-5). The authors' own control shows the acoustic tokens are not what helps: frame-aligned ASR character labels reach 93.1% on LRW against 93.2% (Table 1), and they call the indicator type "trivial" (Sec. 4). The LRW result is a three-run mean from LRW video alone, 1.5 points above the best earlier Table 1 row<!--calc-->. At about 1,900 h the sentence-level lead shrinks to 2.0 points against the same-size Auto-AVSR row that Table 3 omits [[6]](#ref-6), and the ninefold figure has no stated comparison.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: frame-level audio-token targets
 
-**Usual approach:** Of 24 prior studies that train a video-only model on targets from the paired audio (pattern match, screened; Appendix), 9 predict discrete audio units, 6 continuous audio features or latents, 5 distil and 4 recall an audio memory; the 5 recognizers among the 9 weight masked frames by default, as Kim et al. do [[7]](#ref-7). SyncVSR predicts four tokens on every frame, jointly with the task loss (Sec. 2).
+**Usual approach:** Of 24 prior studies that train a video-only model on targets from the paired audio (screened; Appendix), 9 predict discrete audio units, 6 continuous audio features or latents, 5 distil and 4 recall an audio memory; the 5 recognizers among the 9 weight masked frames by default, as Kim et al. do [[7]](#ref-7). SyncVSR predicts four tokens on every frame, jointly with the task loss (Sec. 2).
 
 **State of the art:** on LRW, Ma et al. reach 93.5% top-1 with word boundaries and extra pre-training data (2022) [[8]](#ref-8); SyncVSR reports 95.0% with word boundaries and 93.2% without, from LRW alone (Table 1).
 
@@ -49,18 +49,18 @@ VCVTS [[2]](#ref-2) and Choi et al. [[3]](#ref-3) already train lip-video networ
 
 ### M12 Evaluation: run spread and matched comparators
 
-**Usual approach:** 28 of 31 prior LRS3 lip-reading systems report one WER with no spread over training runs (pattern match, screened; Appendix). SyncVSR averages three seeds (Sec. 3), with standard deviations on LRW (Table 1) and a bound below 0.5 for Table 3.
+**Usual approach:** 28 of 31 prior LRS3 lip-reading systems report one WER with no spread over training runs (screened; Appendix). SyncVSR averages three seeds (Sec. 3), with standard deviations on LRW (Table 1) and a bound below 0.5 for Table 3.
 
-**State of the art:** USR 2.0 Huge, 17.6% LRS3 WER without a language model from 3,305 h of public video (2026) [[10]](#ref-10) [later], 5.8 points below SyncVSR's 23.4% without one; lower WERs (SynthVSR 16.9%, LP Conformer 12.8%) use 6,720 to 100,000 h [[10]](#ref-10) (inference). USR reaches 21.5% with a language model (2024) [[11]](#ref-11) [concurrent], equal to SyncVSR with 233 fewer hours and no external-ASR labels (inference).
+**State of the art:** USR 2.0 Huge, 17.6% LRS3 WER without a language model from 3,305 h of public video (2026) [[10]](#ref-10) [later], 5.8 points below SyncVSR's 23.4% without one; lower WERs (SynthVSR 16.9%, LP Conformer 12.8%) use 6,720 to 100,000 h [[10]](#ref-10)<!--calc-->. USR reaches 21.5% with a language model (2024) [[11]](#ref-11) [concurrent], equal to SyncVSR with 233 fewer hours and no external-ASR labels<!--calc-->.
 
-The 1,992 h row includes 1,323 h of VoxCeleb2 with automatic transcriptions (Sec. 3), made with WhisperX in code released in 2024-08; the audio behind that labeller and the vq-wav2vec quantizer is not counted. The matched comparator is Auto-AVSR at 1,902 h, 23.5% with a language model, a 768-dimension Conformer of 250.4 M parameters [[6]](#ref-6): SyncVSR gains 2.0 points (8.5% relative), against 5.1 at 438 h (inference). The sentence configuration released in 2024-10 is that size, against 328 M for RAVEn Large [[12]](#ref-12), so "base-size" beating "large-size" (Sec. 4) compares similar sizes (inference). Verdict: standard; 3 of 31 priors also report run spread (Appendix).
+The 1,992 h row includes 1,323 h of VoxCeleb2 with automatic transcriptions (Sec. 3), made with WhisperX in code released in 2024-08; the audio behind that labeller and the vq-wav2vec quantizer is not counted. The matched comparator is Auto-AVSR at 1,902 h, 23.5% with a language model, a 768-dimension Conformer of 250.4 M parameters [[6]](#ref-6): SyncVSR gains 2.0 points (8.5% relative), against 5.1 at 438 h<!--calc-->. The sentence configuration released in 2024-10 is that size, against 328 M for RAVEn Large [[12]](#ref-12), so "base-size" beating "large-size" (Sec. 4) compares similar sizes<!--calc-->. Verdict: standard; 3 of 31 priors also report run spread (Appendix).
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Voiced speech, public corpora | Voiced speech corpora | – | standard |
-| M02 Training-only supervision | vq-wav2vec tokens, 4 per frame, cross-entropy on all frames, joint loss | Discrete audio-unit prediction, among 24 prior (pattern match 9) | [[8]](#ref-8) LRW 93.5% (word boundaries, extra data, 2022) | standard |
+| M02 Training-only supervision | vq-wav2vec tokens, 4 per frame, cross-entropy on all frames, joint loss | Discrete audio-unit prediction, among 24 prior (9) | [[8]](#ref-8) LRW 93.5% (word boundaries, extra data, 2022) | standard |
 | M03 Training and adaptation | Single-stage joint training; VoxCeleb2 with automatic transcripts at 1,992 h | Supervised benchmark training | – | standard |
 | M04 Use-time action | Voiced speech video | Voiced speech at use time | – | standard |
 | M05 Sensors | MediaPipe mouth ROI, 96x96 crop; landmarks for pointcloud | Camera mouth ROI | – | standard |
@@ -70,12 +70,12 @@ The 1,992 h row includes 1,323 h of VoxCeleb2 with automatic transcriptions (Sec
 | M09 Confirmation | Offline output | No confirmation step | – | not applicable |
 | M10 Correction | Offline output | No correction loop | – | not applicable |
 | M11 Reference construction | Dataset labels; automatic VoxCeleb2 transcripts | Dataset transcripts | – | standard |
-| M12 Evaluation | Three-seed means; rows grouped by video hours | One WER per system without run spread, among 31 prior (pattern match 28) | [[10]](#ref-10) LRS3 17.6%, no LM, 3,305 h (2026) | standard |
+| M12 Evaluation | Three-seed means; rows grouped by video hours | One WER per system without run spread, among 31 prior (28) | [[10]](#ref-10) LRS3 17.6%, no LM, 3,305 h (2026) | standard |
 | M13 Device and cost | Training on 4×A100; inference cost not quantified | Offline benchmark studies | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "Up to ninefold" (Abstract) names no comparison; the nearest ratio in Table 1 is LRW with word boundaries against Training Strategy + CM-Aux, 1,459 h against 157 h, 9.3 times (inference), a row that also differs in backbone.
+- "Up to ninefold" (Abstract) names no comparison; the nearest ratio in Table 1 is LRW with word boundaries against Training Strategy + CM-Aux, 1,459 h against 157 h, 9.3 times<!--calc-->, a row that also differs in backbone.
 - Table 1 has no same-Transformer LRW run without audio-derived targets; the vanilla model appears only as the reference for relative F1 gains in Fig. 3.
 - The landmark gain (75.1% against 62.7%, Table 2) mixes encoder and supervision; the "first instance" of landmark sentence-level recognition (Table 4) is 74.6% WER.
 
@@ -137,12 +137,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory (M02) is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
-- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets (M02) and flow post-net (M06) are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (M12 behind).
-- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning (M07) is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
-- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion (M06) is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
-- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding (M06, M03) is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (M12 behind).
-- [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/) (2024). One model for ASR/VSR/AVSR (M03) and in-training EMA pseudo-labels (M02) are standard; it beats separate models on LRS3 VSR. The unqualified abstract SOTA claim is contradicted, as the body concedes.
+- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
+- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets and flow post-net are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (evaluation behind).
+- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
+- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
+- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (evaluation behind).
+- [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/) (2024). One model for ASR/VSR/AVSR and in-training EMA pseudo-labels are standard; it beats separate models on LRS3 VSR. The unqualified abstract SOTA claim is contradicted, as the body concedes.
 
 ---
 

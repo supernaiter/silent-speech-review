@@ -7,13 +7,13 @@ All three components the paper changes are standard [[1]](#ref-1). Contrastive E
 ## Against the field, component by component
 
 ### M02 Training-only supervision: contrastive alignment with paired audio
-**Usual approach:** decoders learn from transcripts; 1 of 1,260 prior text decoders shows contrastive audio alignment (pattern match, Appendix). crossCon contrasts each 10-ms EMG frame with its simultaneous audio frame (Sec. 4.1).
+**Usual approach:** decoders learn from transcripts; 1 of 1,260 prior text decoders shows contrastive audio alignment (Appendix). crossCon contrasts each 10-ms EMG frame with its simultaneous audio frame (Sec. 4.1).
 **State of the art:** the target's own MONA, 22.2% Gaddy test WER without the LLM step (2024, Table 3), against 28.8% for Gaddy (2022) [[7]](#ref-7).
 
 Ma et al. pretrained a video encoder with local audio-visual contrastive objectives [[2]](#ref-2); Défossez et al. align M/EEG with wav2vec 2.0 features [[8]](#ref-8). New is its use on EMG with paired audio (Appendix). On validation means of five initializations, audio CTC and LibriSpeech take WER from 30.4% to 25.5%, crossCon to 23.3%, and "Without inclusion of the LibriSpeech dataset, crossCon provides no benefit" (Sec. 5). Verdict: standard.
 
 ### M03 Training data: audio-only speech corpus
-**Usual approach:** decoders train only on recordings of the signal; at least 6 of 1,260 prior text decoders add an audio-only corpus, all visual or audio-visual (pattern match, Appendix), among them a 2016 lip reader [[3]](#ref-3).
+**Usual approach:** decoders train only on recordings of the signal; at least 6 of 1,260 prior text decoders add an audio-only corpus, all visual or audio-visual (Appendix), among them a 2016 lip reader [[3]](#ref-3).
 **State of the art:** the best Gaddy silent figure is the target's own system, 8.93% with a LibriSpeech-tuned LLM as re-reported [later] in 2026 [[9]](#ref-9).
 
 LibriSpeech lowers validation WER from 27.6% to 25.5% (Sec. 5); no test ablation exists. Tuning the LLM on 270 LibriSpeech examples gives 9.2% test WER for the selected ensemble, against 12.2% after tuning on silent-EMG validation (Appendix A.3), which the authors attribute to overfitting "the lexicon of the provided predictions" (Sec. 6). Verdict: standard.
@@ -25,7 +25,7 @@ LibriSpeech lowers validation WER from 27.6% to 25.5% (Sec. 5); no test ablation
 LLM selection or rewriting over an N-best list was in use for acoustic ASR before the target [[4]](#ref-4), [[15]](#ref-15); new is drawing the hypotheses from ten seeds. Most beams of one model differ "by only one word" (Sec. 5); ten models give 13.1% validation WER against 18.0% for ten beams of the best one (Table 4). On Brain-to-Text '24 the unfine-tuned merge moved a 14.6% seed average to 13.7%; the 8.9% adds LLM fine-tuning against a one-model baseline [[5]](#ref-5). No ROVER or vote baseline isolates the LLM's share (Table 4). Verdict: standard.
 
 ### M12 Evaluation: test vocabulary, selection and spread
-**Usual approach:** the open-vocabulary test comes with the Gaddy benchmark [[7]](#ref-7); at least 3 of 51 prior sEMG text decoders name one (pattern match, Appendix).
+**Usual approach:** the open-vocabulary test comes with the Gaddy benchmark [[7]](#ref-7); at least 3 of 51 prior sEMG text decoders name one (Appendix).
 **State of the art:** as protocol, the [later] intracortical LightBeam (2026) reports means over 10 seeds with paired t-tests [[14]](#ref-14).
 
 The selection rule chose the ensemble at 7.3% validation WER; on test it scored 12.2%, while two at 7.6% scored 9.1% and 8.0% (Table 6). Across ten MONA runs, validation and test ranks correlate only weakly (rho 0.22, not significant, Table 7). Verdict: standard.
@@ -35,8 +35,8 @@ The selection rule chose the ensemble at 7.3% validation WER; on test it scored 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Book sentences read aloud and mouthed silently (Gaddy & Klein corpus) | Parallel vocalized and silent recordings | – | standard |
-| M02 Training-only supervision | crossCon: frame-level EMG-audio contrast; supTcon; latent DTW | Transcripts; audio contrast in 1 of 1,260 prior (pattern match) | Target's MONA 22.2% (2024); prior 28.8% [[7]](#ref-7) | standard |
-| M03 Training and adaptation | LibriSpeech audio in training; LLM tuned on 100 validation utterances | Signal data only; audio-only corpus in at least 6 of 1,260 prior (pattern match) | Target's own system, 8.93% as re-reported [[9]](#ref-9) (2026) | standard |
+| M02 Training-only supervision | crossCon: frame-level EMG-audio contrast; supTcon; latent DTW | Transcripts; audio contrast in 1 of 1,260 prior | Target's MONA 22.2% (2024); prior 28.8% [[7]](#ref-7) | standard |
+| M03 Training and adaptation | LibriSpeech audio in training; LLM tuned on 100 validation utterances | Signal data only; audio-only corpus in at least 6 of 1,260 prior | Target's own system, 8.93% as re-reported [[9]](#ref-9) (2026) | standard |
 | M04 Use-time action | Silent articulation, offline | Offline decoding | – | standard |
 | M05 Sensors | Face and neck sEMG of the Gaddy corpus | Multi-channel facial sEMG | – | standard |
 | M06 Processing and decoding | ResNet encoders, Transformer, CTC, 4-gram beam 5000 | CTC with n-gram beam search | – | standard |
@@ -45,11 +45,11 @@ The selection rule chose the ensemble at 7.3% validation WER; on test it scored 
 | M09 Confirmation | None | Offline study | – | not applicable |
 | M10 Correction | None | Offline study | – | not applicable |
 | M11 Reference construction | Gaddy (2022) split; two corpus books removed from LibriSpeech | Corpus test split | – | standard |
-| M12 Evaluation | Open-vocabulary Gaddy test, one speaker; selection on validation | Open vocabulary from the Gaddy benchmark; at least 3 of 51 prior sEMG (pattern match) | Protocol, intracortical: [[14]](#ref-14) (2026), 10 seeds, t-tests | standard |
+| M12 Evaluation | Open-vocabulary Gaddy test, one speaker; selection on validation | Open vocabulary from the Gaddy benchmark; at least 3 of 51 prior sEMG | Protocol, intracortical: [[14]](#ref-14) (2026), 10 seeds, t-tests | standard |
 | M13 Device and cost | 10-model ensemble and hosted LLM at use time | Offline benchmark | – | standard |
 
 ## Where the claims outrun the evidence
-- The fine-tuned LLM credited for the record adds 1.0 test point (13.2% to 12.2%, Table 6) (inference).
+- The fine-tuned LLM credited for the record adds 1.0 test point (13.2% to 12.2%, Table 6)<!--calc-->.
 - As the authors note, a LibriSpeech fine-tune transfers poorly to other ensembles, 15.0% and 21.1% (Appendix A.3).
 - As the authors note, the 10.4% Brain-to-Text validation figure is fitted on the same 600 sentences (Sec. 6).
 

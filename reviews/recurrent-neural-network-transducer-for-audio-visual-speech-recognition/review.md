@@ -4,13 +4,13 @@ Takaki Makino, Hank Liao, Yannis Assael, Brendan Shillingford, Basilio Garcia, O
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes three components, all standard. M06: the first neural transducer for visual or audio-visual speech in the ledger (0 of 123 earlier sentence-level studies, Appendix), a design still at 0.9% LRS3 AVSR WER [[2]](#ref-2) [later]; but no CTC or attention baseline on the same data, as [[3]](#ref-3) ran. M02 scales the V2P caption-mining pipeline [[4]](#ref-4) to 31k hours. M03 mixes competing speech into 10% of training utterances, a step from GRID-scale work [[5]](#ref-5) to large-vocabulary training, on a lone run and one test set. The LRS3 claim (Abstract) sets 31k hours against 1.4k and 4k hours (Table 7), confounding data and decoder, as the authors say (Sec. 4.5).
+The paper [[1]](#ref-1) changes three components, all standard. M06: the first neural transducer for visual or audio-visual speech in the surveyed literature (0 of 123 earlier sentence-level studies, Appendix), a design still at 0.9% LRS3 AVSR WER [[2]](#ref-2) [later]; but no CTC or attention baseline on the same data, as [[3]](#ref-3) ran. M02 scales the V2P caption-mining pipeline [[4]](#ref-4) to 31k hours. M03 mixes competing speech into 10% of training utterances, a step from GRID-scale work [[5]](#ref-5) to large-vocabulary training, on a lone run and one test set. The LRS3 claim (Abstract) sets 31k hours against 1.4k and 4k hours (Table 7), confounding data and decoder, as the authors say (Sec. 4.5).
 
 ## Against the field, component by component
 
 ### M06 Processing: transducer decoder and frame-rate alignment
 
-**Usual approach:** The 2018 neural systems used CTC with FSTs [[4]](#ref-4), CTC and seq2seq [[3]](#ref-3), hybrid CTC/attention [[6]](#ref-6) or attention [[7]](#ref-7), which names RNN-T without using it. None of 123 earlier sentence-level studies trains a neural transducer (Appendix). For alignment, 11 of 107 earlier AVSR studies upsample video to the audio rate (pattern match), e.g. to 50 fps [[6]](#ref-6); [[3]](#ref-3) fixes 25 fps. The authors present variable-rate audio as a departure from previous AV-ASR work (Sec. 1); none of the 107 keeps the variable rate (Appendix).
+**Usual approach:** The 2018 neural systems used CTC with FSTs [[4]](#ref-4), CTC and seq2seq [[3]](#ref-3), hybrid CTC/attention [[6]](#ref-6) or attention [[7]](#ref-7), which names RNN-T without using it. None of 123 earlier sentence-level studies trains a neural transducer (Appendix). For alignment, 11 of 107 earlier AVSR studies upsample video to the audio rate, e.g. to 50 fps [[6]](#ref-6); [[3]](#ref-3) fixes 25 fps. The authors present variable-rate audio as a departure from previous AV-ASR work (Sec. 1); none of the 107 keeps the variable rate (Appendix).
 
 **State of the art:** An LSTM RNN-T decoder on 100k hours gives 0.9% LRS3 AVSR WER (2023) [[2]](#ref-2) [later], first reached by a 2022 VGG Conformer (its Table 2); the lowest, 0.76% (2024), uses Whisper's attention decoder [[8]](#ref-8) [later].
 
@@ -18,23 +18,23 @@ Comparison with attention models is deferred (Sec. 6), so the 33.6% LRS3 visual 
 
 ### M02 Training-only supervision: caption-mined corpus scale
 
-**Usual approach:** Of 361 VSR and AVSR studies before the target, 360 use no single video corpus of 1,000 hours or more (pattern match, Appendix); the exception, [[4]](#ref-4), has 3,886 hours from the same Liao et al. (2013) pipeline, and [[3]](#ref-3) combines corpora to 1.4k hours (Table 7). The authors believe their larger yield than V2P comes mainly from wider face pan and tilt angles (Sec. 2).
+**Usual approach:** Of 361 VSR and AVSR studies before the target, 360 use no single video corpus of 1,000 hours or more (Appendix); the exception, [[4]](#ref-4), has 3,886 hours from the same Liao et al. (2013) pipeline, and [[3]](#ref-3) combines corpora to 1.4k hours (Table 7). The authors believe their larger yield than V2P comes mainly from wider face pan and tilt angles (Sec. 2).
 
 **State of the art:** In 2023, 100k hours give 12.8% LRS3 VSR WER [[2]](#ref-2) [later], against 33.6% here (Table 7).
 
-Sec. 2 calls the corpus 5 times the V2P and 10 times the TM-seq2seq data (with a wrong citation); Table 7's 4k and 1.4k hours give about 7.8 and 22 times (inference). Data and models stay unreleased (Sec. 5). Standard.
+Sec. 2 calls the corpus 5 times the V2P and 10 times the TM-seq2seq data (with a wrong citation); Table 7's 4k and 1.4k hours give about 7.8 and 22 times<!--calc-->. Data and models stay unreleased (Sec. 5). Standard.
 
 ### M03 Training: modality dropout and overlapping-speech augmentation
 
-**Usual approach:** Of 107 AVSR studies before the target, at least 80 name no noise, competing speech or modality dropout in training (pattern match, Appendix). Training noise predates it: babble from 20 LRS2 speech signals [[3]](#ref-3), NOISEX babble [[6]](#ref-6), four SNRs [[7]](#ref-7); [[5]](#ref-5) mixed a background speaker into GRID training audio. The target mixes one utterance at 0 to 20 dB into 10% of large-vocabulary training (Sec. 4.4) and credits modality dropout to its reference 32 (Sec. 4.2).
+**Usual approach:** Of 107 AVSR studies before the target, at least 80 name no noise, competing speech or modality dropout in training (Appendix). Training noise predates it: babble from 20 LRS2 speech signals [[3]](#ref-3), NOISEX babble [[6]](#ref-6), four SNRs [[7]](#ref-7); [[5]](#ref-5) mixed a background speaker into GRID training audio. The target mixes one utterance at 0 to 20 dB into 10% of large-vocabulary training (Sec. 4.4) and credits modality dropout to its reference 32 (Sec. 4.2).
 
 **State of the art:** In 2023 [[2]](#ref-2) [later] trains with 50% video dropout and reaches 0.9% AVSR WER (Sec. 5.3).
 
-Overlap mixing cuts A/V WER on competing speech from 37.4% to 25.6% (Tables 5, 6), 32% relative (inference). Audio dropout lowers visual-only WER from 98.8% to 50.3% but raises audio-only from 24.0% to 46.0% (Table 3), which the authors read as non-robust fusion (Sec. 4.2). Standard.
+Overlap mixing cuts A/V WER on competing speech from 37.4% to 25.6% (Tables 5, 6), 32% relative<!--calc-->. Audio dropout lowers visual-only WER from 98.8% to 50.3% but raises audio-only from 24.0% to 46.0% (Table 3), which the authors read as non-robust fusion (Sec. 4.2). Standard.
 
 ### M12 Evaluation: noise protocol and intervals
 
-**Usual approach:** Of 107 AVSR studies before the target, 51 state no SNR test and 50, the largest group, test noise at stated SNRs without a variability estimate (pattern match, Appendix); the 9 with one date from 2017 or earlier. The paper adds 95% test-set intervals (Sec. 4) but no seeds or repeated runs.
+**Usual approach:** Of 107 AVSR studies before the target, 51 state no SNR test and 50, the largest group, test noise at stated SNRs without a variability estimate (Appendix); the 9 with one date from 2017 or earlier. The paper adds 95% test-set intervals (Sec. 4) but no seeds or repeated runs.
 
 **State of the art:** At 0 dB babble on LRS3, [[8]](#ref-8) (2024) [later] lists 1.9% AVSR WER for [[2]](#ref-2) and 5.6% for itself, with different noise sets (Table 3). Here noisy tests use only the non-public YTD EV18. Standard.
 
@@ -43,8 +43,8 @@ Overlap mixing cuts A/V WER on competing speech from 37.4% to 25.6% (Tables 5, 6
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Voiced speech in public YouTube videos | Voiced speech recorded for training | – | standard |
-| M02 Training-only supervision | 31k h YouTube video, ASR-checked captions | No single corpus of 1,000 h or more; of 361 before 2019-11 (pattern match 360) | [[2]](#ref-2) 100k h, 12.8% LRS3 VSR WER | standard |
-| M03 Training and adaptation | Audio dropout; competing speech in 10% of training | No noise, competing speech or modality dropout; of 107 before 2019-11 (pattern match 80) | [[2]](#ref-2) 50% video dropout, 0.9% | standard |
+| M02 Training-only supervision | 31k h YouTube video, ASR-checked captions | No single corpus of 1,000 h or more; of 361 before 2019-11 (360) | [[2]](#ref-2) 100k h, 12.8% LRS3 VSR WER | standard |
+| M03 Training and adaptation | Audio dropout; competing speech in 10% of training | No noise, competing speech or modality dropout; of 107 before 2019-11 (80) | [[2]](#ref-2) 50% video dropout, 0.9% | standard |
 | M04 Use-time action | Voiced speech; noise added at test | Voiced speech at use time | – | standard |
 | M05 Sensors | Mouth crops, 23 to 30 fps; 16 kHz audio | Camera mouth region plus microphone | – | standard |
 | M06 Processing and decoding | RNN-T; audio shift tied to video frame rate | CTC or attention decoders (neural systems, 2018) | [[8]](#ref-8) 0.76% (attention); RNN-T [[2]](#ref-2) 0.9% | standard |
@@ -53,12 +53,12 @@ Overlap mixing cuts A/V WER on competing speech from 37.4% to 25.6% (Tables 5, 6
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Non-public YTD EV18; LRS3-TED test | Public benchmark split | – | standard |
-| M12 Evaluation | Babble, competing speech, 95% CIs; no spread | Largest group: noise at stated SNRs, no variability estimate; of 107 before 2019-11 (pattern match 50) | [[2]](#ref-2) 1.9% at 0 dB babble | standard |
+| M12 Evaluation | Babble, competing speech, 95% CIs; no spread | Largest group: noise at stated SNRs, no variability estimate; of 107 before 2019-11 (50) | [[2]](#ref-2) 1.9% at 0 dB babble | standard |
 | M13 Device and cost | 128 TPU cores; data and models restricted | Offline GPU or TPU training | – | standard |
 
 ## Where the claims outrun the evidence
 
-- "Significantly improves the state-of-the-art on LRS3-TED" (Abstract): 33.6% against 55.1% visual-only is 39% lower (inference), 4.5% against 7.2% A/V 38% lower (inference), with 31k against 4k and 1.4k training hours (Table 7). The 7.2% and 58.9% are external-LM results of [[3]](#ref-3), V2P decodes with FSTs, and the paper states no LM. The authors credit "far more data and a RNN-T model" (Sec. 4.5); neither is isolated.
+- "Significantly improves the state-of-the-art on LRS3-TED" (Abstract): 33.6% against 55.1% visual-only is 39% lower<!--calc-->, 4.5% against 7.2% A/V 38% lower<!--calc-->, with 31k against 4k and 1.4k training hours (Table 7). The 7.2% and 58.9% are external-LM results of [[3]](#ref-3), V2P decodes with FSTs, and the paper states no LM. The authors credit "far more data and a RNN-T model" (Sec. 4.5); neither is isolated.
 - The authors call the clean A/V gain slight (Sec. 6), about 5% relative (Sec. 4.4); at 0 dB babble A/V (57.4%) is worse than visual-only (48.5%), as they report (Sec. 4.4).
 
 ## What the field needs next

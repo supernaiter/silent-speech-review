@@ -4,23 +4,23 @@ Jinzhao Zhou, Zehong Cao, Yiqun Duan, Connor Barkley, Daniel Leong, Xiaowei Jian
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training (M03), pretraining a 22.61M-parameter model with masked and future-prediction objectives on about 105 h of unlabeled EEG from its own 12 participants, and the decoder (M06), a gated Conformer. Both are standard: in-domain masked pretraining for speech decoding, with a from-scratch control and six seeds, was shown earlier in sEEG [[2]](#ref-2), and here the gain over the same model from scratch is 35.3% to 39.6% on 24 words, from one test session per participant with no seed count reported (Table 1, §4.2.1). The headline 7.3-point margin over TCNet (§5.1) adds that gain to a 3.0-point gain from a model about 288 times larger (inference). The strongest confound is articulation: participants mouth the words (Appendix B.1), and the recorded muscle-noise electrodes are not used to separate cortical from facial muscle activity (Appendix B.2). Transfer to new users or datasets, which the "large brain language model" label implies, is not tested.
+The paper [[1]](#ref-1) changes training (M03), pretraining a 22.61M-parameter model with masked and future-prediction objectives on about 105 h of unlabeled EEG from its own 12 participants, and the decoder (M06), a gated Conformer. Both are standard: in-domain masked pretraining for speech decoding, with a from-scratch control and six seeds, was shown earlier in sEEG [[2]](#ref-2), and here the gain over the same model from scratch is 35.3% to 39.6% on 24 words, from one test session per participant with no seed count reported (Table 1, §4.2.1). The headline 7.3-point margin over TCNet (§5.1) adds that gain to a 3.0-point gain from a model about 288 times larger<!--calc-->. The strongest confound is articulation: participants mouth the words (Appendix B.1), and the recorded muscle-noise electrodes are not used to separate cortical from facial muscle activity (Appendix B.2). Transfer to new users or datasets, which the "large brain language model" label implies, is not tested.
 
 ## Against the field, component by component
 
 ### M03 Training: self-supervised pretraining on in-domain EEG
 
-**Usual approach:** Of 123 unique studies on self-supervised pretraining for non-audio speech decoding (pattern match), 75 have the training slot filled and 31 of them pretrain self-supervised (slot-filled; Appendix). The paper adds autoregressive future prediction (ASTP) and pretrains only on the participants, task and cap it tests on (§4.2.1).
+**Usual approach:** Of 123 unique studies on self-supervised pretraining for non-audio speech decoding, 75 have the training slot filled and 31 of them pretrain self-supervised (Appendix). The paper adds autoregressive future prediction (ASTP) and pretrains only on the participants, task and cap it tests on (§4.2.1).
 
-**State of the art:** In neural speech decoding, Du-IN (2024, prior) pretrained on its participants' own sEEG and raised 61-word accuracy from 56.29% to 62.70%, over subjects and six seeds [[2]](#ref-2). That is 6.4 points (11.4% relative) against 4.3 points (12.2% relative) here (inference): similar relative gains on different tasks (61-word sEEG, 24-word EEG) and chance levels, with weaker evidence here.
+**State of the art:** In neural speech decoding, Du-IN (2024, prior) pretrained on its participants' own sEEG and raised 61-word accuracy from 56.29% to 62.70%, over subjects and six seeds [[2]](#ref-2). That is 6.4 points (11.4% relative) against 4.3 points (12.2% relative) here<!--calc-->: similar relative gains on different tasks (61-word sEEG, 24-word EEG) and chance levels, with weaker evidence here.
 
-The gain is uneven: four of 12 participants fall slightly (S01, S03, S04, S06), S09 and S10 gain 18.4 and 14.5 points, and without them the mean gain is 1.9 points (Table 1) (inference). ASTP adds 2.7 word points (36.9% to 39.6%, Table 1) and 2.2 semantic points (44.8% to 47.0%; 42.2% unpretrained, Table 2) over masked prediction alone. These are unrepeated differences. The paper does not cite Du-IN. The generic EEG model LaBraM trails from-scratch models in both: 20.6% here (Table 1) and 11.53% in Du-IN. A [later] benchmark finds large-scale EEG pretraining no better than a 16K-parameter CNN on speech tasks, and all five models at chance on unseen subjects (five-class imagined speech) [[3]](#ref-3). Verdict: standard.
+The gain is uneven: four of 12 participants fall slightly (S01, S03, S04, S06), S09 and S10 gain 18.4 and 14.5 points, and without them the mean gain is 1.9 points (Table 1)<!--calc-->. ASTP adds 2.7 word points (36.9% to 39.6%, Table 1) and 2.2 semantic points (44.8% to 47.0%; 42.2% unpretrained, Table 2) over masked prediction alone. These are unrepeated differences. The paper does not cite Du-IN. The generic EEG model LaBraM trails from-scratch models in both: 20.6% here (Table 1) and 11.53% in Du-IN. A [later] benchmark finds large-scale EEG pretraining no better than a 16K-parameter CNN on speech tasks, and all five models at chance on unseen subjects (five-class imagined speech) [[3]](#ref-3). Verdict: standard.
 
 ### M06 Processing: gated Conformer with spatio-temporal classifier
 
-**Usual approach:** Of 167 unique covert-speech EEG classification studies (pattern match; 165 with the model slot filled), model families are other 48, CNN 37, SVM 17, linear 16, recurrent 16 and transformer 12 (slot-filled; Appendix). Mouthed articulation counts as covert but carries muscle activity that imagined speech lacks.
+**Usual approach:** Of 167 unique covert-speech EEG classification studies (165 with the model), model families are other 48, CNN 37, SVM 17, linear 16, recurrent 16 and transformer 12 (Appendix). Mouthed articulation counts as covert but carries muscle activity that imagined speech lacks.
 
-**State of the art:** The best value read in its source is 96.4% on four covert syllables, 64-channel EEG, 10 participants, published 2019 [[4]](#ref-4), with one class per recording run; with 25% chance there against 4.2% for 24 words here, neither accuracy ranks the other (inference).
+**State of the art:** The best value read in its source is 96.4% on four covert syllables, 64-channel EEG, 10 participants, published 2019 [[4]](#ref-4), with one class per recording run; with 25% chance there against 4.2% for 24 words here, neither accuracy ranks the other<!--calc-->.
 
 From scratch, the backbone reaches 35.3% against 30.5% for EEGNet at 8.54K parameters and 32.3% for TCNet at 78.62K (Table 1): about 3 points from 22.61M parameters. Verdict: standard.
 
@@ -28,24 +28,24 @@ From scratch, the backbone reaches 35.3% against 30.5% for EEGNet at 8.54K param
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued mouthed-word trials | Overt or attempted speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Cue labels only | Training-only targets (slot-filled 31) | – | not applicable |
-| M03 Training and adaptation | Masked + future-prediction pretraining, about 105 h of own participants' EEG | Self-supervised, 31 of 75 (pattern match 123) | sEEG, 61 words: 56.29% to 62.70% [[2]](#ref-2) | standard |
-| M04 Use-time action | Cued silent articulation of 24 words | Cued attempted or imagined speech (slot-filled 6,538) | – | standard |
-| M05 Sensors | 128-channel Neuroscan, 122 EEG, 1000 Hz | Research-grade scalp EEG (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Gated Conformer (22.61M) + spatio-temporal classifier | Other 48, CNN 37, SVM 17, transformer 12 (of 165) (pattern match 167) | 96.4%, four covert syllables [[4]](#ref-4) | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | not applicable |
-| M08 Output | One of 24 words or 6 semantic groups | Closed-set labels (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Cue labels, 12 participants, release promised | Cue-defined labels (slot-filled 239) | – | standard |
-| M12 Evaluation | Per-participant accuracy, one test session; no seeds, chance or test | Subject-specific accuracy (slot-filled 8,381) | Chance, intervals and tests reported [[3]](#ref-3) | not reported |
-| M13 Device and cost | Offline laboratory | Laboratory only (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Cued mouthed-word trials | Overt or attempted speech (4,015) | – | standard |
+| M02 Training-only supervision | Cue labels only | Training-only targets (31) | – | not applicable |
+| M03 Training and adaptation | Masked + future-prediction pretraining, about 105 h of own participants' EEG | Self-supervised, 31 of 75 (123) | sEEG, 61 words: 56.29% to 62.70% [[2]](#ref-2) | standard |
+| M04 Use-time action | Cued silent articulation of 24 words | Cued attempted or imagined speech (6,538) | – | standard |
+| M05 Sensors | 128-channel Neuroscan, 122 EEG, 1000 Hz | Research-grade scalp EEG (8,898) | – | standard |
+| M06 Processing and decoding | Gated Conformer (22.61M) + spatio-temporal classifier | Other 48, CNN 37, SVM 17, transformer 12 (of 165) (167) | 96.4%, four covert syllables [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | None | None (120) | – | not applicable |
+| M08 Output | One of 24 words or 6 semantic groups | Closed-set labels (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Cue labels, 12 participants, release promised | Cue-defined labels (239) | – | standard |
+| M12 Evaluation | Per-participant accuracy, one test session; no seeds, chance or test | Subject-specific accuracy (8,381) | Chance, intervals and tests reported [[3]](#ref-3) | not reported |
+| M13 Device and cost | Offline laboratory | Laboratory only (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Significant improvement of +7.3%" (§5.1): no test, seed count or interval; per-participant accuracy runs from 11.7% to 73.8% (Table 1).
-- §5.1 gives a semantic mean of 42.8%, but the Table 2 per-participant values average to 47.0%, as in the Abstract (inference).
+- §5.1 gives a semantic mean of 42.8%, but the Table 2 per-participant values average to 47.0%, as in the Abstract<!--calc-->.
 - "Large brain language model" (§1): pretraining data come from the 12 test participants (§4.2.1), with no external corpus, unseen participant or second dataset. Test sessions are excluded from pretraining (§4.2.1): no leakage, but no transfer test either.
 - Mouthed articulation (Appendix B.1), a 1–75 Hz band and ICA rejection at 90% confidence (Appendix B.2) leave facial EMG as a source of class information; the six muscle-noise reference electrodes are not used to test it, and no imagined-only condition exists.
 - The priority claim for future EEG prediction (§3.3.4) holds at most for scalp EEG: Du-IN describes Brant, an sEEG model evaluated on forecasting [[2]](#ref-2). The forecasts diverge beyond about 120 ms (§5.3), and the proposed hardware savings (§5.3) are not tested.

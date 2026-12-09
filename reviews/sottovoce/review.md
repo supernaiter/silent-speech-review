@@ -8,9 +8,9 @@ SottoVoce [[1]](#ref-1) changes four components. Playing synthesized audio into 
 
 ### M09 Operation request: decoded speech played into a voice assistant
 **Usual approach:** none of 43 prior decoder studies routes decoded audio into a device; they send output to an application, play it to a listener [[5]](#ref-5), or score offline. SottoVoce plays the waveform from a loudspeaker to an Amazon Echo or Echo Show (Sec. 3.4, Sec. 4).
-**State of the art:** through 2026, no study in the Appendix population reports device success through this route; the target's 65.0% (Table 1, 2 speakers, 4 commands, 5 repetitions, open-vocabulary assistant, chance near zero (inference)) is the only figure.
+**State of the art:** through 2026, no study in the Appendix population reports device success through this route; the target's 65.0% (Table 1, 2 speakers, 4 commands, 5 repetitions, open-vocabulary assistant, chance near zero<!--calc-->) is the only figure.
 
-Full-text search agrees with Sec. 2.1 (Appendix). Mel encoding, Griffin-Lim inversion and playback together lose 10 points (inference): the mel round trip of the original voice reaches 90.0% success and 20.61% Google WER (Table 1, Sec. 4). Ahead, on 2 speakers with 20 utterances each, voiced input only, devices not reported separately.
+Full-text search agrees with Sec. 2.1 (Appendix). Mel encoding, Griffin-Lim inversion and playback together lose 10 points<!--calc-->: the mel round trip of the original voice reaches 90.0% success and 20.61% Google WER (Table 1, Sec. 4). Ahead, on 2 speakers with 20 utterances each, voiced input only, devices not reported separately.
 
 ### M06 Processing: CNN image-to-mel mapping with a refinement network
 **Usual approach:** of 10 prior ultrasound-to-acoustic mapping studies (Appendix), 5 use an MLP or fully connected DNN [[6]](#ref-6), [[7]](#ref-7), [[3]](#ref-3), [[8]](#ref-8), [[9]](#ref-9) and 3 a GMM or HMM [[10]](#ref-10), [[4]](#ref-4); none uses a CNN or a second network.
@@ -43,15 +43,15 @@ Behind the usual design.
 | M01 Training-time action | ~500 voiced commands per speaker | Paired voiced recordings | – | standard |
 | M02 Training-only supervision | 64-band mel from paired audio | Paired-audio targets | – | standard |
 | M03 Training and adaptation | Per-speaker training | Speaker-dependent, validation split | – | not reported |
-| M04 Use-time action | Voiced-trained, used silently; qualitative | Silent drop reported as a number (pattern match 6) | [[14]](#ref-14) (2023): WER 43.114% silent | behind |
-| M05 Sensors | Ultrasound only | Ultrasound plus lip video (pattern match 7) | [[11]](#ref-11) (2026): WER 15.93% | standard |
-| M06 Processing and decoding | 2D CNN to mel + 1D refinement | MLP or fully connected DNN (pattern match 5) | [[11]](#ref-11) (2026): WER 15.93% | standard |
+| M04 Use-time action | Voiced-trained, used silently; qualitative | Silent drop reported as a number (6) | [[14]](#ref-14) (2023): WER 43.114% silent | behind |
+| M05 Sensors | Ultrasound only | Ultrasound plus lip video (7) | [[11]](#ref-11) (2026): WER 15.93% | standard |
+| M06 Processing and decoding | 2D CNN to mel + 1D refinement | MLP or fully connected DNN (5) | [[11]](#ref-11) (2026): WER 15.93% | standard |
 | M07 Lexicon and LM | None | None (direct synthesis) | – | standard |
 | M08 Output | Griffin-Lim waveform | Vocoder or inversion | – | standard |
-| M09 Confirmation | Audio played into unmodified smart speaker | No decoded audio into a device (pattern match 43) | – | ahead |
+| M09 Confirmation | Audio played into unmodified smart speaker | No decoded audio into a device (43) | – | ahead |
 | M10 Correction | Informal practice after listening | No correction step | – | not reported |
 | M11 Reference construction | Mel round trip as ceiling | Resynthesized reference | – | standard |
-| M12 Evaluation | Device success, ASR WER; no held-out split reported | Held-out test sentences (pattern match 8) | [[11]](#ref-11) (2026): WER 15.93% | behind |
+| M12 Evaluation | Device success, ASR WER; no held-out split reported | Held-out test sentences (8) | [[11]](#ref-11) (2026): WER 15.93% | behind |
 | M13 Device and cost | Wired scanner; 2.61 s per command | Lab prototype | – | standard |
 
 ## Where the claims outrun the evidence

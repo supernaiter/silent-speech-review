@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes adaptation to a new electrode session (M03) and 
 
 **State of the art:** The best calibration-free cross-day result in the topic is 92.24% on 25 Mandarin sentences, six participants, three seeds, around-ear electrodes [[6]](#ref-6) [later] (2026). For sEMG, the same group's session-independent recognizer (280 utterances of 7 sessions) reached 21.93% WER on unseen sessions, against 19.96% for a session-dependent system on 40 sentences, and 15.66% after 40 adaptation sentences [[7]](#ref-7) [later].
 
-Jorgensen et al. say their routines "compensate for changes in electrode position", yet test exemplars were "randomly drawn from the data recording sessions" (Sec. II-C) [[4]](#ref-4); the target adds the held-out-session protocol and a measured recovery. The group's 2004 study applied MLLR, FSA and SAT to throat-microphone whisper, with no session test [[5]](#ref-5). The [concurrent] NASA memorandum pooled four sessions with a random split and left placement sensitivity "not addressed" [[8]](#ref-8). Held-out sessions came later: radar [[9]](#ref-9), EEG [[10]](#ref-10), EEG-EMG [[11]](#ref-11), sEMG [[12]](#ref-12), [[13]](#ref-13), all [later]. Pooling at equal data lifts 76.2% to 84.1% (Table 3), 7.9 points or 10.4% relative (inference), in S1, S2 and S3. Verdict: ahead.
+Jorgensen et al. say their routines "compensate for changes in electrode position", yet test exemplars were "randomly drawn from the data recording sessions" (Sec. II-C) [[4]](#ref-4); the target adds the held-out-session protocol and a measured recovery. The group's 2004 study applied MLLR, FSA and SAT to throat-microphone whisper, with no session test [[5]](#ref-5). The [concurrent] NASA memorandum pooled four sessions with a random split and left placement sensitivity "not addressed" [[8]](#ref-8). Held-out sessions came later: radar [[9]](#ref-9), EEG [[10]](#ref-10), EEG-EMG [[11]](#ref-11), sEMG [[12]](#ref-12), [[13]](#ref-13), all [later]. Pooling at equal data lifts 76.2% to 84.1% (Table 3), 7.9 points or 10.4% relative<!--calc-->, in S1, S2 and S3. Verdict: ahead.
 
 ### M04 Use-time action: audible versus non-audible speech
 
@@ -22,7 +22,7 @@ Jorgensen et al. say their routines "compensate for changes in electrode positio
 
 **State of the art:** On one speaker's 67-word closed vocabulary, human transcription of synthesized audio gave 88.8% WER when training only on vocalized EMG and 3.6% for a model pooling both modes with transferred audio targets [[14]](#ref-14) [later] (2020).
 
-The cross-mode drop is 96.8% to 73.8% (Table 5), 23.0 points or 23.8% relative (inference), in all three speakers. The parts were recorded in series with unmoved electrodes (Sec. 3.1) and no same-mode cross-block test exists, so 23.0 points is an upper bound on the mode effect; 73.8% is below the re-attached cross-session 76.2%, so block alone explains little (inference). Mixed training gives 95.3% and 96.0% (Table 5) on an unstated test set. Verdict: standard.
+The cross-mode drop is 96.8% to 73.8% (Table 5), 23.0 points or 23.8% relative<!--calc-->, in all three speakers. The parts were recorded in series with unmoved electrodes (Sec. 3.1) and no same-mode cross-block test exists, so 23.0 points is an upper bound on the mode effect; 73.8% is below the re-attached cross-session 76.2%, so block alone explains little<!--calc-->. Mixed training gives 95.3% and 96.0% (Table 5) on an unstated test set. Verdict: standard.
 
 ### M12 Evaluation: within-session headline and session pairs
 

@@ -4,27 +4,27 @@ Maghsoudi, Chillale, Shamma. arXiv preprint, 2026. [arXiv:2602.22597](https://ar
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components, both standard: it applies each condition-trained sEEG decoder to the other speech modes (M04), the field's usual transfer test (23 of 33 studies, confirmed, Appendix), and adds sentence-rank scoring to correlation (M12), which an overt-to-covert reconstruction study already ran against a 10,000-shuffle null in seven patients [[2]](#ref-2). The hierarchy claim rests on one participant and two repetitions of 100 sentences (Sec. 2.1), and the authors defer its direct test (Sec. 4). The strongest confound is timing: silent trials are scored against vocalized-audio targets (Sec. 2.1) with no stated alignment, where earlier work used dynamic time warping [[2]](#ref-2), [[3]](#ref-3). "Linear better preserves sentence structure" is a slope (Fig. 4), not a level: of six pairs with both AUCs stated, the nonlinear model is higher in three, lower in two, tied in one (Secs. 3.3, 3.4; inference).
+The paper [[1]](#ref-1) changes two components, both standard: it applies each condition-trained sEEG decoder to the other speech modes (M04), the field's usual transfer test (23 of 33 studies, confirmed, Appendix), and adds sentence-rank scoring to correlation (M12), which an overt-to-covert reconstruction study already ran against a 10,000-shuffle null in seven patients [[2]](#ref-2). The hierarchy claim rests on one participant and two repetitions of 100 sentences (Sec. 2.1), and the authors defer its direct test (Sec. 4). The strongest confound is timing: silent trials are scored against vocalized-audio targets (Sec. 2.1) with no stated alignment, where earlier work used dynamic time warping [[2]](#ref-2), [[3]](#ref-3). "Linear better preserves sentence structure" is a slope (Fig. 4), not a level: of six pairs with both AUCs stated, the nonlinear model is higher in three, lower in two, tied in one (Secs. 3.3, 3.4)<!--calc-->.
 
 ## Against the field, component by component
 
 ### M04 Use-time action: cross-mode transfer
 
-**Usual approach:** 23 of 33 ledger studies on overt-to-silent transfer apply an overt-trained decoder to silent or covert input without retraining (confirmed; Appendix), e.g. ECoG reconstruction of covert reading in seven patients [[2]](#ref-2) and synthesis of 58 mimed sentences [[3]](#ref-3). The paper also trains on mimed and imagined speech and tests on the other modes.
+**Usual approach:** 23 of 33 studies on overt-to-silent transfer apply an overt-trained decoder to silent or covert input without retraining (confirmed; Appendix), e.g. ECoG reconstruction of covert reading in seven patients [[2]](#ref-2) and synthesis of 58 mimed sentences [[3]](#ref-3). The paper also trains on mimed and imagined speech and tests on the other modes.
 
 **State of the art:** Among ECoG studies, an overt-trained Transformer decodes covert sentences at 46.3% token error rate against 46.6% covert-trained, in 16 participants (2024) [[4]](#ref-4); the paper has one participant and no error rate (Sec. 2.1).
 
-Both priors realigned silent output to the overt trial before scoring [[2]](#ref-2), [[3]](#ref-3); the paper names missing timing cues as the obstacle (Sec. 1) yet states no alignment, so the transfer ordering may track timing as much as representation (inference). Martin et al. also give the covert loss (r 0.46 against 0.66) and a rest control [[2]](#ref-2); the paper plots cross-mode scores (Figs. 2, 3) but states no relative loss and has no rest control. Verdict: standard; the ordering rests on one participant.
+Both priors realigned silent output to the overt trial before scoring [[2]](#ref-2), [[3]](#ref-3); the paper names missing timing cues as the obstacle (Sec. 1) yet states no alignment, so the transfer ordering may track timing as much as representation<!--calc-->. Martin et al. also give the covert loss (r 0.46 against 0.66) and a rest control [[2]](#ref-2); the paper plots cross-mode scores (Figs. 2, 3) but states no relative loss and has no rest control. Verdict: standard; the ordering rests on one participant.
 
 ### M12 Evaluation: identification beyond correlation
 
-**Usual approach:** Of 173 ledger studies reconstructing acoustic speech from neural recordings (pattern match, unique studies; Appendix), 122 report correlation, 45 a listening test and 20 identification among candidates (full-text pattern match; overlapping). Covert identification rank was 0.55 against chance 0.5 [[2]](#ref-2).
+**Usual approach:** Of 173 studies reconstructing acoustic speech from neural recordings (unique studies; Appendix), 122 report correlation, 45 a listening test and 20 identification among candidates (full-text ; overlapping). Covert identification rank was 0.55 against chance 0.5 [[2]](#ref-2).
 
 **State of the art:** For word identification, a classifier on reconstructions reaches 92-100% accuracy against 8% chance in five subjects, and correlation and identification dissociate (2023) [[5]](#ref-5). The paper's Fig. 4 shows only that AUC rises more steeply with correlation for the linear model, with no classifier or listener test. Verdict: standard.
 
 ### M12 Evaluation: null models
 
-**Usual approach:** 45 of 132 ledger studies with empirical nulls permute labels or trials (pattern match, unique studies; Appendix); the linear decoder does (Sec. 2.2), the nonlinear one circularly shifts targets (Sec. 3.4).
+**Usual approach:** 45 of 132 studies with empirical nulls permute labels or trials (unique studies; Appendix); the linear decoder does (Sec. 2.2), the nonlinear one circularly shifts targets (Sec. 3.4).
 
 **State of the art:** A [concurrent] MEG study by the same group trains nulls identically on mismatched trial pairs, leave-one-subject-out (2026) [[6]](#ref-6).
 
@@ -34,19 +34,19 @@ The paper gives no shuffle count, against 10,000 in [[2]](#ref-2), and with diff
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued sentences in three modes | Cued speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Vocalized-audio targets | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-condition ridge and CNN-RNN | Training (slot-filled 1,526) | – | not reported |
+| M01 Training-time action | Cued sentences in three modes | Cued speech (3,882) | – | standard |
+| M02 Training-only supervision | Vocalized-audio targets | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Per-condition ridge and CNN-RNN | Training (1,526) | – | not reported |
 | M04 Use-time action | Each mode-trained decoder on the others | Overt-trained decoder on covert input (confirmed 23) | Overt-trained Transformer, 16 participants [[4]](#ref-4) | standard |
-| M05 Sensors | sEEG, 110 electrodes, one participant | Intracranial or scalp (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Ridge decoder and CNN-RNN | Neural decoder (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | No LM | No LM (acoustic output) (slot-filled 119) | – | not applicable |
-| M08 Output | Spectrogram and envelope | Spectrogram or vocoder output (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Confirmation (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Correction (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Vocalized audio for silent trials | Paired speech (slot-filled 234) | DTW to the overt trial [[2]](#ref-2) | not reported |
-| M12 Evaluation | Correlation, rank AUC, two nulls | Correlation; trial permutation (pattern match 122) | Word identification [[5]](#ref-5); pairing-shuffle null [concurrent] [[6]](#ref-6) | standard |
-| M13 Device and cost | Offline analysis | Device constraints (slot-filled 6,075) | – | not applicable |
+| M05 Sensors | sEEG, 110 electrodes, one participant | Intracranial or scalp (7,329) | – | standard |
+| M06 Processing and decoding | Ridge decoder and CNN-RNN | Neural decoder (7,345) | – | standard |
+| M07 Lexicon and LM | No LM | No LM (acoustic output) (119) | – | not applicable |
+| M08 Output | Spectrogram and envelope | Spectrogram or vocoder output (3,268) | – | standard |
+| M09 Confirmation | None | Confirmation (82) | – | not applicable |
+| M10 Correction | None | Correction (82) | – | not applicable |
+| M11 Reference construction | Vocalized audio for silent trials | Paired speech (234) | DTW to the overt trial [[2]](#ref-2) | not reported |
+| M12 Evaluation | Correlation, rank AUC, two nulls | Correlation; trial permutation (122) | Word identification [[5]](#ref-5); pairing-shuffle null [concurrent] [[6]](#ref-6) | standard |
+| M13 Device and cost | Offline analysis | Device constraints (6,075) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
@@ -54,8 +54,8 @@ The paper gives no shuffle count, against 10,000 in [[2]](#ref-2), and with diff
 - The Imagined-trained nonlinear model scores Vocalized like Imagined (p = 0.74) and Mimed lower (p = 0.02, d = 0.29; Sec. 3.4), against the hierarchy.
 - Linear against nonlinear confounds model class with target (NSL features against mel-spectrograms, Secs. 2.1, 2.3) and null; the best AUC is 0.59 nonlinear against 0.32 linear (Fig. 3).
 - No seeds or reruns are stated (Sec. 2.3).
-- No split is stated to keep both repetitions of a sentence in one partition (Sec. 2.2); repetition leakage would inflate rank AUC (inference).
-- Vocalized trials add auditory feedback (Sec. 3.2), so the top vocalized scores of every decoder can reflect auditory responses rather than a shared representation (inference); the authors defer a listened-speech control (Sec. 4).
+- No split is stated to keep both repetitions of a sentence in one partition (Sec. 2.2); repetition leakage would inflate rank AUC<!--calc-->.
+- Vocalized trials add auditory feedback (Sec. 3.2), so the top vocalized scores of every decoder can reflect auditory responses rather than a shared representation<!--calc-->; the authors defer a listened-speech control (Sec. 4).
 
 ## What the field needs next
 

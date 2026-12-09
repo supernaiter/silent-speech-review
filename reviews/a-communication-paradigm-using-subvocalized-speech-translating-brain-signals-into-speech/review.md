@@ -4,29 +4,29 @@ Kusuma Mohanchandra, Snehanshu Saha. Augmented Human Research, 1, article 3, 201
 
 ## Verdict
 
-The paper changes the use-time action (M04), called subvocalized speech, and the decoder (M06), channel-covariance eigen-variances with a linear SVM [[1]](#ref-1); both are standard against all 3 ledger priors (Appendix). Its claim that noninvasive teams decode "only the phonemes and syllables" (Related Work) is contradicted by its Table 4, listing silently spoken words [[2]](#ref-2) and five unspoken words [[3]](#ref-3). Evaluation (M12) is behind: all 3 ledger priors report each subject against a stated or tested chance level; the paper gives a qualitative ROC claim (Fig. 7) and pools three subjects (Table 3). The headline "80–92 %" (Conclusion) is one-against-rest accuracy per word, where always answering "not this word" scores 0.80; the implied five-class accuracy is 0.44 against a chance of 0.20 (inference). The speech output (M08) is a block in Fig. 1, and no EMG check separates subvocalization from muscle activity.
+The paper changes the use-time action (M04), called subvocalized speech, and the decoder (M06), channel-covariance eigen-variances with a linear SVM [[1]](#ref-1); both are standard against all 3 priors (Appendix). Its claim that noninvasive teams decode "only the phonemes and syllables" (Related Work) is contradicted by its Table 4, listing silently spoken words [[2]](#ref-2) and five unspoken words [[3]](#ref-3). Evaluation (M12) is behind: all 3 priors report each subject against a stated or tested chance level; the paper gives a qualitative ROC claim (Fig. 7) and pools three subjects (Table 3). The headline "80–92 %" (Conclusion) is one-against-rest accuracy per word, where always answering "not this word" scores 0.80; the implied five-class accuracy is 0.44 against a chance of 0.20<!--calc-->. The speech output (M08) is a block in Fig. 1, and no EMG check separates subvocalization from muscle activity.
 
 ## Against the field, component by component
 
 ### M04 Use-time action: subvocalized speech with a rhythm cue
 
-**Usual approach:** All 3 ledger priors cue covert production of a shown or heard item, 7 of 7 with the 4 priors the paper cites (pattern match, Appendix): a displayed word said silently [[2]](#ref-2), a syllable imagined in a rhythm set by clicks [[4]](#ref-4), five unspoken words [[5]](#ref-5). Its subject "talks silently in his mind" (Data Acquisition Paradigm), as in [[2]](#ref-2).
+**Usual approach:** All 3 priors cue covert production of a shown or heard item, 7 of 7 with the 4 priors the paper cites (Appendix): a displayed word said silently [[2]](#ref-2), a syllable imagined in a rhythm set by clicks [[4]](#ref-4), five unspoken words [[5]](#ref-5). Its subject "talks silently in his mind" (Data Acquisition Paradigm), as in [[2]](#ref-2).
 
 **State of the art:** Zhang et al. (2026) [later] cue five covert phrases and show no audible production by microphone, but record no EMG [[6]](#ref-6); the muscle-level check remains the EMG of [[2]](#ref-2).
 
-"Nobody has reported about decoding a complete meaningful word using EEG signals during subvocalized speech production, so we claim that the present work is novel" (Related Work) fails the Appendix count: 2 of 3 ledger priors decode whole words, one at 91% on seven words, chance 1/7 [[2]](#ref-2). The authors name electromyography as a main technique for studying subvocalization and define it as "subconscious motor activity" (Introduction), yet record none. Verdict: standard.
+"Nobody has reported about decoding a complete meaningful word using EEG signals during subvocalized speech production, so we claim that the present work is novel" (Related Work) fails the Appendix count: 2 of 3 priors decode whole words, one at 91% on seven words, chance 1/7 [[2]](#ref-2). The authors name electromyography as a main technique for studying subvocalization and define it as "subconscious motor activity" (Introduction), yet record none. Verdict: standard.
 
 ### M06 Decoder: covariance eigen-variances and a linear SVM
 
-**Usual approach:** All 3 ledger priors use hand-crafted features with a shallow classifier (pattern match, Appendix): least squares on averaged waveforms [[2]](#ref-2), spectral features after covariance-based source separation [[4]](#ref-4), wavelets with SVM [[5]](#ref-5).
+**Usual approach:** All 3 priors use hand-crafted features with a shallow classifier (Appendix): least squares on averaged waveforms [[2]](#ref-2), spectral features after covariance-based source separation [[4]](#ref-4), wavelets with SVM [[5]](#ref-5).
 
-**State of the art:** Zhang et al. (2026) [later] reach 27.26% ± 6.97% (SD) on five covert phrases with a linear SVM on source-localized time courses (22200 features), leave-one-block-out, chance 20% [[6]](#ref-6); the top ledger value, 99.67% on four words (2022, Table 6) [later], tests on part of each subject after training on all [[7]](#ref-7).
+**State of the art:** Zhang et al. (2026) [later] reach 27.26% ± 6.97% (SD) on five covert phrases with a linear SVM on source-localized time courses (22200 features), leave-one-block-out, chance 20% [[6]](#ref-6); the top value, 99.67% on four words (2022, Table 6) [later], tests on part of each subject after training on all [[7]](#ref-7).
 
-Table 2 Feature 1 means of 143.12 to 807.84 with SDs of 0.09 to 0.34 over 50 trials would separate the words, yet Table 3 recall is 0.20 to 0.60 (inference). Four features were chosen where accuracy stopped rising (Fig. 6, word 1), with no nested folds. Verdict: standard.
+Table 2 Feature 1 means of 143.12 to 807.84 with SDs of 0.09 to 0.34 over 50 trials would separate the words, yet Table 3 recall is 0.20 to 0.60<!--calc-->. Four features were chosen where accuracy stopped rising (Fig. 6, word 1), with no nested folds. Verdict: standard.
 
 ### M08 Output: a word label, not speech
 
-**Usual approach:** All 3 ledger priors output a class label, none audio (pattern match, Appendix); so does Table 3, though the Abstract says the signals "drive a speech synthesizer".
+**Usual approach:** All 3 priors output a class label, none audio (Appendix); so does Table 3, though the Abstract says the signals "drive a speech synthesizer".
 
 **State of the art:** Xiong et al. (2025) [later] synthesize Chinese words from imagined-speech EEG of 13 subjects, within-subject, with listener intelligibility above 90% per word after alignment to reference speech [[8]](#ref-8).
 
@@ -34,11 +34,11 @@ No synthesizer or listening test is reported (Fig. 1). Verdict: standard.
 
 ### M12 Evaluation: chance, subjects and split
 
-**Usual approach:** All 3 ledger priors report each subject against chance (pattern match, Appendix): a test against 1/7, plus prototypes of one subject tested on another [[2]](#ref-2), a binomial bound [[4]](#ref-4), 20% for five words [[5]](#ref-5).
+**Usual approach:** All 3 priors report each subject against chance (Appendix): a test against 1/7, plus prototypes of one subject tested on another [[2]](#ref-2), a binomial bound [[4]](#ref-4), 20% for five words [[5]](#ref-5).
 
 **State of the art:** Zhang et al. (2026) [later] hold out blocks, permute labels (null 20.01%) and test held-out participants, who fall to 20.56% [[6]](#ref-6).
 
-Eq. (19) makes Table 3 one-against-rest accuracy: on a balanced test set the trivial answer scores 0.80, and only word 4 (0.92) exceeds it (inference). Five-class accuracy is mean recall, 0.44 (inference); the authors set 60 to 92% beside five-class rates such as 45.50% [[3]](#ref-3) (Table 4). Random folds pool two sessions; no session is held out. Behind: 3 of 3 ledger priors report per-subject accuracy against chance, which the paper does not; best comparable work [[2]](#ref-2). Verdict: behind.
+Eq. (19) makes Table 3 one-against-rest accuracy: on a balanced test set the trivial answer scores 0.80, and only word 4 (0.92) exceeds it<!--calc-->. Five-class accuracy is mean recall, 0.44<!--calc-->; the authors set 60 to 92% beside five-class rates such as 45.50% [[3]](#ref-3) (Table 4). Random folds pool two sessions; no session is held out. Behind: 3 of 3 priors report per-subject accuracy against chance, which the paper does not; best comparable work [[2]](#ref-2). Verdict: behind.
 
 ## The 13 components
 
@@ -47,15 +47,15 @@ Eq. (19) makes Table 3 one-against-rest accuracy: on a balanced test set the tri
 | M01 Training-time action | Cued trials; subject 1 BCI-trained | Cued trials | – | standard |
 | M02 Training-only supervision | Prompt labels only | Class labels | – | standard |
 | M03 Training and adaptation | Per-subject or pooled training unstated | Per-subject training | – | not reported |
-| M04 Use-time action | Word subvocalized five times to a beep rhythm; no check | Cued covert production, no check, of 3 ledger prior (pattern match 2) | Microphone check, no EMG [[6]](#ref-6) [later] | standard |
+| M04 Use-time action | Word subvocalized five times to a beep rhythm; no check | Cued covert production, no check, of 3 prior (2) | Microphone check, no EMG [[6]](#ref-6) [later] | standard |
 | M05 Sensors | 64-channel EEG, 0.5–40 Hz, blinks removed only | Scalp EEG | – | standard |
-| M06 Processing and decoding | Covariance eigen-variances, linear one-vs-rest SVM | Hand-crafted features + shallow classifier, of 3 ledger prior (pattern match 3) | Five phrases, 27.26%, block folds [[6]](#ref-6) [later] | standard |
+| M06 Processing and decoding | Covariance eigen-variances, linear one-vs-rest SVM | Hand-crafted features + shallow classifier, of 3 prior (3) | Five phrases, 27.26%, block folds [[6]](#ref-6) [later] | standard |
 | M07 Lexicon and LM | None (five words) | None | – | standard |
 | M08 Output | Word label; synthesizer in Fig. 1 only | Class label | Listener intelligibility above 90% [[8]](#ref-8) [later] | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Prompted word | Cue as reference | – | standard |
-| M12 Evaluation | Random folds, subjects pooled, no chance level | Chance and per-subject results, of 3 ledger prior (pattern match 3) | Permutation null 20.01%, held-out participants [[6]](#ref-6) [later] | behind |
+| M12 Evaluation | Random folds, subjects pooled, no chance level | Chance and per-subject results, of 3 prior (3) | Permutation null 20.01%, held-out participants [[6]](#ref-6) [later] | behind |
 | M13 Device and cost | Offline lab analysis | Offline | – | standard |
 
 ## Where the claims outrun the evidence

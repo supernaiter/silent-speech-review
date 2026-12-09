@@ -4,13 +4,13 @@ Natsue Yoshimura, Atsushi Nishimoto, Abdelkader Nasreddine Belkacem, Duk Shin, H
 
 ## Verdict
 
-The paper decodes imagined vowels from EEG cortical currents estimated with an fMRI prior (M06), calibrated per participant with MRI and fMRI (M03) [[1]](#ref-1). M06 is standard: source-space features are new, in 0 of 8 ledger and 0 of 3 cited prior EEG or MEG speech decoders (Appendix), and priors without per-participant selection beat raw 32-channel EEG in 10 participants (Group 55.0%, LOOgroup 48.8%, sensors 39.5%; chance 33.3%), but no spatially filtered sensor baseline is run. M03 is standard: own fMRI alone gains no accuracy over other participants' fMRI (48.5% against 48.8%, p = 0.91). M12 is standard; the headline 58.5% is a per-participant best whose Table 1 parameters disagree with the text. Unsupported: that current estimation, not the label-contrast fMRI prior, drives the gain, and the untested two-class 82.5% and 87.7%.
+The paper decodes imagined vowels from EEG cortical currents estimated with an fMRI prior (M06), calibrated per participant with MRI and fMRI (M03) [[1]](#ref-1). M06 is standard: source-space features are new, in 0 of 8 surveyed and 0 of 3 cited prior EEG or MEG speech decoders (Appendix), and priors without per-participant selection beat raw 32-channel EEG in 10 participants (Group 55.0%, LOOgroup 48.8%, sensors 39.5%; chance 33.3%), but no spatially filtered sensor baseline is run. M03 is standard: own fMRI alone gains no accuracy over other participants' fMRI (48.5% against 48.8%, p = 0.91). M12 is standard; the headline 58.5% is a per-participant best whose Table 1 parameters disagree with the text. Unsupported: that current estimation, not the label-contrast fMRI prior, drives the gain, and the untested two-class 82.5% and 87.7%.
 
 ## Against the field, component by component
 
 ### M06 Representation: fMRI-prior cortical currents instead of sensor signals
 
-**Usual approach:** All 8 ledger and 3 cited prior scalp-EEG or MEG speech decoders used sensor-space features (pattern match, Appendix): 16 sensors [[2]](#ref-2), blind-source components [[3]](#ref-3), four channels [[4]](#ref-4), common spatial patterns in the same lab [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7).
+**Usual approach:** All 8 surveyed and 3 cited prior scalp-EEG or MEG speech decoders used sensor-space features (Appendix): 16 sensors [[2]](#ref-2), blind-source components [[3]](#ref-3), four channels [[4]](#ref-4), common spatial patterns in the same lab [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7).
 
 **State of the art:** [later] Zhang et al. (2026) classify five covert phrases from source-localized EEG at 27.26 ± 6.97% (SD), 57 participants, chance 20% [[8]](#ref-8); classes differ, so no ranking follows.
 
@@ -18,7 +18,7 @@ The Appendix count supports "the first demonstration of covert vowel articulatio
 
 ### M03 Calibration: per-participant fMRI prior
 
-**Usual approach:** All 7 prior imagined-speech decoders calibrate from labelled trials alone (pattern match, Appendix); here MRI, fMRI and tuned prior weights are added.
+**Usual approach:** All 7 prior imagined-speech decoders calibrate from labelled trials alone (Appendix); here MRI, fMRI and tuned prior weights are added.
 
 **State of the art:** [later] Zhang et al. (2026) use head models without an fMRI prior; held-out participants stay at chance, 20.56% [[8]](#ref-8).
 
@@ -26,7 +26,7 @@ LOOgroup (others' fMRI) and Unc001 (own fMRI) do not differ (p = 0.91); Group, a
 
 ### M12 Evaluation: source-versus-sensor protocol and selection
 
-**Usual approach:** Of 7 prior decoders, 5 name random-trial or k-fold splits, 0 a held-out session, 1 EMG during covert speech [[2]](#ref-2), 2 a label-randomization null for accuracy [[13]](#ref-13), [[14]](#ref-14) (pattern match, Appendix). The paper pools 10 sessions into random folds and permutes labels 10,000 times.
+**Usual approach:** Of 7 prior decoders, 5 name random-trial or k-fold splits, 0 a held-out session, 1 EMG during covert speech [[2]](#ref-2), 2 a label-randomization null for accuracy [[13]](#ref-13), [[14]](#ref-14) (Appendix). The paper pools 10 sessions into random folds and permutes labels 10,000 times.
 
 **State of the art:** [later] Zhang et al. (2026) hold out blocks, rerun cross-validation under permuted labels (chance 20.01%) and test held-out participants [[8]](#ref-8).
 
@@ -38,16 +38,16 @@ Nested selection over nine pairs for sources is stricter than the sensors' plain
 |---|---|---|---|---|
 | M01 Training-time action | Cued trials | Cued trials | – | standard |
 | M02 Training-only supervision | Class labels only | Class labels | – | standard |
-| M03 Training and adaptation | Own MRI and fMRI prior | Own labelled trials only (pattern match 9) | Head models without fMRI prior; held-out participants at chance (2026) [[8]](#ref-8) | standard |
+| M03 Training and adaptation | Own MRI and fMRI prior | Own labelled trials only (9) | Head models without fMRI prior; held-out participants at chance (2026) [[8]](#ref-8) | standard |
 | M04 Use-time action | Cued covert /a/, /i/, no-imagery; offline | Cued imagined speech | – | standard |
 | M05 Sensors | 32 scalp EEG channels | Scalp EEG or ECoG | – | standard |
-| M06 Processing and decoding | fMRI-prior cortical currents, sparse logistic regression | Sensor-space features (pattern match 11) | Source-localized EEG, 5 phrases, 27.26%, chance 20% (2026) [[8]](#ref-8) | standard |
+| M06 Processing and decoding | fMRI-prior cortical currents, sparse logistic regression | Sensor-space features (11) | Source-localized EEG, 5 phrases, 27.26%, chance 20% (2026) [[8]](#ref-8) | standard |
 | M07 Lexicon and LM | None; closed set | None (closed set) | – | standard |
 | M08 Output | One of three class labels | Class label | – | standard |
 | M09 Confirmation | None (offline) | None (offline) | – | not applicable |
 | M10 Correction | None (offline) | None (offline) | – | not applicable |
 | M11 Reference construction | Cue-defined labels | Cue-defined labels | – | standard |
-| M12 Evaluation | Random trial groups; permutation null; no EMG reported | Random trial split (pattern match 5) | Block-wise CV, within-block permutation, held-out participants (2026) [[8]](#ref-8) | standard |
+| M12 Evaluation | Random trial groups; permutation null; no EMG reported | Random trial split (5) | Block-wise CV, within-block permutation, held-out participants (2026) [[8]](#ref-8) | standard |
 | M13 Device and cost | Offline; per-user MRI and fMRI | Offline | – | standard |
 
 ## Where the claims outrun the evidence

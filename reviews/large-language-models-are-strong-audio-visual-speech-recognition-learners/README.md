@@ -41,15 +41,15 @@ The paper [[1]](#ref-1) changes two components, both standard. M06 replaces the 
 
 ### M06 Processing: frozen LLM decoder with projectors and token pooling
 
-**Usual approach:** Of 407 VSR/AVSR studies before 2024-03, 146 name CTC, 136 an attention encoder-decoder, 80 a transducer and 55 hybrid CTC/attention, and 180 HMMs (mentions, pattern match, Appendix); an LLM decoder appears in 1, VSP-LLM (read). Llama-AVSR pools tokens at a fixed rate (K = 3, Sec. III-A); VSP-LLM merges them by speech units (about 50%, Sec. 1).
+**Usual approach:** Of 407 VSR/AVSR studies before 2024-03, 146 name CTC, 136 an attention encoder-decoder, 80 a transducer and 55 hybrid CTC/attention, and 180 HMMs (mentions, Appendix); an LLM decoder appears in 1, VSP-LLM (read). Llama-AVSR pools tokens at a fixed rate (K = 3, Sec. III-A); VSP-LLM merges them by speech units (about 50%, Sec. 1).
 
-**State of the art:** On LRS3 clean AVSR, DoubleHelix [[4]](#ref-4) [later] (2026), an LLM decoder on the same frozen encoders, reports 0.68% at 1,759 hours against 0.77% here (Table I), 12% lower (inference). For VSR at 433 labelled hours, DLLM-VSR [[5]](#ref-5) [later] (2026) reaches 21.9% with the same AV-HuBERT encoder and 19.4% with a 3,305-hour pre-trained one, against 25.3% (Table I).
+**State of the art:** On LRS3 clean AVSR, DoubleHelix [[4]](#ref-4) [later] (2026), an LLM decoder on the same frozen encoders, reports 0.68% at 1,759 hours against 0.77% here (Table I), 12% lower<!--calc-->. For VSR at 433 labelled hours, DLLM-VSR [[5]](#ref-5) [later] (2026) reaches 21.9% with the same AV-HuBERT encoder and 19.4% with a 3,305-hour pre-trained one, against 25.3% (Table I).
 
 The authors build on LLM-based ASR (Sec. I) and VSP-LLM. In the [concurrent] window 7 of 50 studies name an LLM decoder (Appendix), e.g. SynesLM [[6]](#ref-6) (OPT, Sec. 3.2) and Personalized Lip Reading [[7]](#ref-7) (LLaMA3-8B, Sec. 4). Verdict: standard; the deciding prior has the design.
 
 ### M03 Training: frozen encoders and LLM, projectors and LoRA only
 
-**Usual approach:** Before 2024-03, 193 of 407 VSR/AVSR studies mention end-to-end training or full fine-tuning (pattern match, upper bound), 17 a frozen encoder and 3 LoRA (Appendix); the one LoRA design inside the boundary is VSP-LLM, a frozen AV-HuBERT with QLoRA on LLaMA2-7B (Sec. 4.2). Llama-AVSR freezes Whisper-medium, AV-HuBERT Large (LoRA on it for VSR only) and the LLM, training about 42M to 57M parameters (Table I).
+**Usual approach:** Before 2024-03, 193 of 407 VSR/AVSR studies mention end-to-end training or full fine-tuning (upper bound), 17 a frozen encoder and 3 LoRA (Appendix); the one LoRA design inside the boundary is VSP-LLM, a frozen AV-HuBERT with QLoRA on LLaMA2-7B (Sec. 4.2). Llama-AVSR freezes Whisper-medium, AV-HuBERT Large (LoRA on it for VSR only) and the LLM, training about 42M to 57M parameters (Table I).
 
 **State of the art:** DoubleHelix [[4]](#ref-4) [later] (2026) keeps the encoders frozen under a LoRA-tuned LLaMA-3.2-3B: 0.68% LRS3 clean AVSR at 1,759 hours (Sec. 4); MMS-LLaMA [[8]](#ref-8) [concurrent] reported 0.72% with QLoRA on LLaMA 3.2 3B (Table 1).
 
@@ -57,11 +57,11 @@ Table I's "Labeled Hours" gives 433 for a model whose audio encoder saw 680k wea
 
 ### M12 Evaluation: unrepeated SOTA claims on LRS3
 
-**Usual approach:** Of 182 AVSR studies before 2024-03, at least 143 report no seeds, repeated runs or intervals, on LRS3 at least 42 of 51 (pattern match, Appendix). Llama-AVSR reports one WER per cell and copies other rows from their papers (Table I).
+**Usual approach:** Of 182 AVSR studies before 2024-03, at least 143 report no seeds, repeated runs or intervals, on LRS3 at least 42 of 51 (Appendix). Llama-AVSR reports one WER per cell and copies other rows from their papers (Table I).
 
 **State of the art:** USR 2.0 [[9]](#ref-9) [later] (2026) reports LRS3 low-resource AVSR WER as mean and standard deviation over three seeds (2.9 ± 0.1%, App. Table 13).
 
-Verdict: standard, but margins are small: as the authors note, video moves 0.79% to 0.77% at 1,756 hours (Sec. III-B), about 2.5% relative (inference); the v1 ASR cell was 0.81% [[3]](#ref-3) (Table 3).
+Verdict: standard, but margins are small: as the authors note, video moves 0.79% to 0.77% at 1,756 hours (Sec. III-B), about 2.5% relative<!--calc-->; the v1 ASR cell was 0.81% [[3]](#ref-3) (Table 3).
 
 ## The 13 components
 
@@ -69,21 +69,21 @@ Verdict: standard, but margins are small: as the authors note, video moves 0.79%
 |---|---|---|---|---|
 | M01 Training-time action | Voiced TED speech; VoxCeleb2 at 1,756 h | Voiced speech | – | standard |
 | M02 Training-only supervision | Transcripts; Whisper pseudo-labels (VoxCeleb2) | Text labels | – | standard |
-| M03 Training and adaptation | Frozen encoders (VSR: LoRA on AV-HuBERT) and LLM; projectors and LoRA trained | End-to-end or full fine-tuning named; of 407 prior (pattern match 193) | [[4]](#ref-4) 0.68%, frozen encoders, LoRA 3B LLM [later] | standard |
+| M03 Training and adaptation | Frozen encoders (VSR: LoRA on AV-HuBERT) and LLM; projectors and LoRA trained | End-to-end or full fine-tuning named; of 407 prior (193) | [[4]](#ref-4) 0.68%, frozen encoders, LoRA 3B LLM [later] | standard |
 | M04 Use-time action | Voiced speech; babble at test | Voiced speech | – | standard |
 | M05 Sensors | Mouth ROI video plus audio | Camera plus microphone | – | standard |
-| M06 Processing and decoding | Frozen Llama3.1-8B; projectors; pooled tokens | CTC or attention decoder trained with the encoder; of 407 prior (pattern match 146) | [[4]](#ref-4) 0.68% AVSR, 1,759 h [later] | standard |
+| M06 Processing and decoding | Frozen Llama3.1-8B; projectors; pooled tokens | CTC or attention decoder trained with the encoder; of 407 prior (146) | [[4]](#ref-4) 0.68% AVSR, 1,759 h [later] | standard |
 | M07 Lexicon and LM | No external LM | Neural LM or LLM rescoring | – | standard |
 | M08 Output | Text | Text | – | standard |
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3 test; size not written | Public split | – | standard |
-| M12 Evaluation | A lone run per cell; copied rows | No spread; of 182 prior AVSR (pattern match 143) | [[9]](#ref-9) mean ± SD over three seeds [later] | standard |
+| M12 Evaluation | A lone run per cell; copied rows | No spread; of 182 prior AVSR (143) | [[9]](#ref-9) mean ± SD over three seeds [later] | standard |
 | M13 Device and cost | Trainable parameters only | Cost often reported | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- Table I lists VSP-LLM at 26.7% (frozen encoder), not 25.4% unfrozen [[2]](#ref-2) (Table 1), the closest configuration (it also trains translation, beam 20, Sec. 4.2): "outstrips VSP-LLM" (§III-B) holds by 0.1 points at 433 hours, and at 30 hours by 1.4 (inference; 28.4% against 29.8%, omitted).
+- Table I lists VSP-LLM at 26.7% (frozen encoder), not 25.4% unfrozen [[2]](#ref-2) (Table 1), the closest configuration (it also trains translation, beam 20, Sec. 4.2): "outstrips VSP-LLM" (§III-B) holds by 0.1 points at 433 hours, and at 30 hours by 1.4 (<!--calc-->28.4% against 29.8%, omitted).
 - "Two new SOTA" (§III-B): the 2025 revision keeps Whisper-Flamingo at 1.5% (433 hours, Table I), not its November 2024 1,759-hour rows [[3]](#ref-3) (Table 3): 0.86% noise-trained, which 0.77% beats, and 0.76% clean-trained, less comparable.
 - "Outperforms methods that exploit tens of thousands of hours" (§III-B): at 433 hours 0.95% beats ViT3D-CM (1.6%, 90K hours) but not LP Conformer (0.9%, 100K hours; Table I).
 - §III-B pairs 433 hours with 1.5% and 30 hours with 1.1% for ASR, the reverse of Table I.
@@ -149,11 +149,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates (M06) is standard: a 2020 VSR model already served several frame rates; LoRA layouts (M03) have no consistent winner, and no spread is reported.
-- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (M02, new) and a NAM-video corpus (M05) are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
-- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training (M02), interferer and dialog augmentation (M03) and a recorded test (M12) are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
+- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates is standard: a 2020 VSR model already served several frame rates; LoRA layouts have no consistent winner, and no spread is reported.
+- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (training supervision, new) and a NAM-video corpus are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
+- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training, interferer and dialog augmentation and a recorded test are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
 - [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) (2025). Lip-landmark graph plus pixel fusion is a standard design (2020 precedent); the 0.90-point low-data gain comes from one unseeded run, and LRW 91.69% stays below 95.0%.
-- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM (M06) and audio-only pretraining (M02) are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
+- [LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models](../lipdiffuser-lip-to-speech-generation-with-conditional-diffusion-models/) (2025). Diffusion decoder with per-frame MP-FiLM and audio-only pretraining are standard; quality and speaker-similarity leads rest on enhanced targets and a clean-reference enrollment.
 - [LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning](../lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear/) (2025). Mandarin lip-to-speech whose gain over Intelligible matches its English-initialization ablation; the tone components move CER little with no repeats reported, and pitch removal leaves TER at 40.9%.
 
 ---

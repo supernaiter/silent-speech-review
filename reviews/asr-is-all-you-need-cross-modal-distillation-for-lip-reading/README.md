@@ -35,34 +35,34 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the training labels (M02): an audio-only ASR teacher supplies transcripts and frame posteriors for untranscribed video. Earlier lip readers took audio-derived frame targets only from transcribed data [[2]](#ref-2); none of 77 matches ASR labels or distillation (pattern match, Appendix). On LRS2 the no-label arm matches ground truth (58.2% against 58.5%, Table 3), which supports the authors' parity claim. It stays standard, not ahead: the label effect differs across datasets (0.3 points on LRS2, 3.2 on LRS3), each one WER with no run count, and no row separates distillation from CTC on ASR labels. The public-data state-of-the-art claim (M12) rests on 0.3- and 0.4-point margins over the [concurrent] Conv-seq2seq [[3]](#ref-3) (inference).
+The paper [[1]](#ref-1) changes the training labels (M02): an audio-only ASR teacher supplies transcripts and frame posteriors for untranscribed video. Earlier lip readers took audio-derived frame targets only from transcribed data [[2]](#ref-2); none of 77 matches ASR labels or distillation (Appendix). On LRS2 the no-label arm matches ground truth (58.2% against 58.5%, Table 3), which supports the authors' parity claim. It stays standard, not ahead: the label effect differs across datasets (0.3 points on LRS2, 3.2 on LRS3), each one WER with no run count, and no row separates distillation from CTC on ASR labels. The public-data state-of-the-art claim (M12) rests on 0.3- and 0.4-point margins over the [concurrent] Conv-seq2seq [[3]](#ref-3)<!--calc-->.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: ASR-teacher labels on untranscribed video
 
-**Usual approach:** Before 2019-05, none of 77 sentence-level studies matches ASR-generated labels or teacher distillation (pattern match, absence count, Appendix). The closest designs take frame targets from an audio ASR's forced alignment on transcribed data: Sari et al. for a visual CNN [[2]](#ref-2), Tatulli and Hueber for video and ultrasound [[4]](#ref-4). The paper drops the transcript and uses soft posteriors.
+**Usual approach:** Before 2019-05, none of 77 sentence-level studies matches ASR-generated labels or teacher distillation (absence count, Appendix). The closest designs take frame targets from an audio ASR's forced alignment on transcribed data: Sari et al. for a visual CNN [[2]](#ref-2), Tatulli and Hueber for video and ultrasound [[4]](#ref-4). The paper drops the transcript and uses soft posteriors.
 
-**State of the art:** USR 2.0 (2026) [[5]](#ref-5) [later] reaches 17.6% LRS3 visual-only WER with 656 h human-labelled and 2,649 h self-labelled video, the best without an external LM or synthetic video; Auto-AVSR (2023) [[6]](#ref-6) [later] reaches 19.1% with external-ASR labels. The paper's 61.7% without human labels (LRS3, Table 3) is 44.1 points higher, a gap that mixes label regime, model and data scale (inference).
+**State of the art:** USR 2.0 (2026) [[5]](#ref-5) [later] reaches 17.6% LRS3 visual-only WER with 656 h human-labelled and 2,649 h self-labelled video, the best without an external LM or synthetic video; Auto-AVSR (2023) [[6]](#ref-6) [later] reaches 19.1% with external-ASR labels. The paper's 61.7% without human labels (LRS3, Table 3) is 44.1 points higher, a gap that mixes label regime, model and data scale<!--calc-->.
 
-No wiki study before 2019-05 (2,648 with full text) distils an audio or ASR teacher into a decoder for another signal (Appendix). LIBS [[7]](#ref-7) [concurrent] distils a recognizer into a lip reader but aligns it with "the ground truth sentence", so it needs transcripts (65.29% LRS2 WER); a throat-microphone student of a close-talk teacher [[8]](#ref-8) [concurrent] is adjacent, as its student is acoustic. The authors call Wei et al.'s AVSR distillation "the closest work to ours"; its teacher is trained on the student's labelled data, so it "does not apply naturally to unlabelled audio-visual data" (§1.1).
+No study before 2019-05 (2,648 with full text) distils an audio or ASR teacher into a decoder for another signal (Appendix). LIBS [[7]](#ref-7) [concurrent] distils a recognizer into a lip reader but aligns it with "the ground truth sentence", so it needs transcripts (65.29% LRS2 WER); a throat-microphone student of a close-talk teacher [[8]](#ref-8) [concurrent] is adjacent, as its student is acoustic. The authors call Wei et al.'s AVSR distillation "the closest work to ours"; its teacher is trained on the student's labelled data, so it "does not apply naturally to unlabelled audio-visual data" (§1.1).
 
-The authors report "similar performance on LRS2 (58.2%) and even better on LRS3 (65.6%)" against 58.5% and 68.8% for CTC on ground truth (§5, Table 3): 0.5% and 4.7% relative (inference). Both arms change labels and loss; CTC on ASR transcripts (§1) has no WER. Clean VoxCeleb2 lowers LRS3 WER from 65.6% to 61.7% (5.9% relative) (inference); the LRS2 drop to 54.2% also adds ASR-labelled LRS3 (Table 3). Verdict: standard, as inconsistent single-WER effects do not reach ahead.
+The authors report "similar performance on LRS2 (58.2%) and even better on LRS3 (65.6%)" against 58.5% and 68.8% for CTC on ground truth (§5, Table 3): 0.5% and 4.7% relative<!--calc-->. Both arms change labels and loss; CTC on ASR transcripts (§1) has no WER. Clean VoxCeleb2 lowers LRS3 WER from 65.6% to 61.7% (5.9% relative)<!--calc-->; the LRS2 drop to 54.2% also adds ASR-labelled LRS3 (Table 3). Verdict: standard, as inconsistent single-WER effects do not reach ahead.
 
 ### M12 Evaluation: public-data claim without run counts
 
-**Usual approach:** Neither of 2 earlier LRS3 visual-only studies states seeds or repeated runs (pattern match, Appendix); V2P adds bootstrap test errors [[9]](#ref-9). The paper gives one WER per row, no run count, and no comparator decoders or language models (Table 3).
+**Usual approach:** Neither of 2 earlier LRS3 visual-only studies states seeds or repeated runs (Appendix); V2P adds bootstrap test errors [[9]](#ref-9). The paper gives one WER per row, no run count, and no comparator decoders or language models (Table 3).
 
 **State of the art:** USR 2.0 (2026) [[5]](#ref-5) [later] 17.6% without external LM or synthetic video; SynthVSR 16.9% with both (its Table 7); LP Conformer (arXiv 2023; ICASSP 2024) [[10]](#ref-10) [later] 12.8% with 100k h of non-public video.
 
-The authors claim: "we obtain state-of-the-art results on the challenging LRS2 and LRS3 datasets for training only on publicly available data" (Abstract), and concede that proprietary-data systems remain better and that Conv-seq2seq is "very close to ours" (§6). The margins, 0.4 points on LRS2 (51.3% against 51.7%) and 0.3 on LRS3 (59.8% against 60.1%), are smaller than the bootstrap standard error of one system on the full LRS3 test set reported by V2P, ±0.9 [[9]](#ref-9) (inference). TM-seq2seq, trained with non-public MV-LRS, gives 59.9% without and 58.9% with its external LM [[11]](#ref-11); the paper's 59.8% uses a 6-gram LM. Verdict: standard.
+The authors claim: "we obtain state-of-the-art results on the challenging LRS2 and LRS3 datasets for training only on publicly available data" (Abstract), and concede that proprietary-data systems remain better and that Conv-seq2seq is "very close to ours" (§6). The margins, 0.4 points on LRS2 (51.3% against 51.7%) and 0.3 on LRS3 (59.8% against 60.1%), are smaller than the bootstrap standard error of one system on the full LRS3 test set reported by V2P, ±0.9 [[9]](#ref-9)<!--calc-->. TM-seq2seq, trained with non-public MV-LRS, gives 59.9% without and 58.9% with its external LM [[11]](#ref-11); the paper's 59.8% uses a 6-gram LM. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Overt speech video with paired audio | Recorded speech video | – | standard |
-| M02 Training-only supervision | ASR-teacher transcripts + frame-wise KD, untranscribed VoxCeleb2 | No ASR labels or distillation (absence count) (pattern match 77) | [[5]](#ref-5) (2026): LRS3 VSR 17.6%, no external LM or synthetic video | standard |
+| M02 Training-only supervision | ASR-teacher transcripts + frame-wise KD, untranscribed VoxCeleb2 | No ASR labels or distillation (absence count) (77) | [[5]](#ref-5) (2026): LRS3 VSR 17.6%, no external LM or synthetic video | standard |
 | M03 Training and adaptation | Two ASR-based filters on VoxCeleb2; GT fine-tuning; no run count | – | – | standard |
 | M04 Use-time action | Overt speech; video only at test | Overt speech video | – | standard |
 | M05 Sensors | Face video via public lip-reading front end | Camera video | – | standard |
@@ -72,7 +72,7 @@ The authors claim: "we obtain state-of-the-art results on the challenging LRS2 a
 | M09 Confirmation | Offline study | Offline | – | not applicable |
 | M10 Correction | Offline study | Offline | – | not applicable |
 | M11 Reference construction | LRS2/LRS3 test transcripts; no overlap statement | Corpus transcripts | – | standard |
-| M12 Evaluation | LRS2/LRS3 WER, no run count or spread | One WER per system, no run count (pattern match 2) | [[5]](#ref-5) (2026): 17.6% public, no LM; [[10]](#ref-10) (2023/2024): 12.8% non-public | standard |
+| M12 Evaluation | LRS2/LRS3 WER, no run count or spread | One WER per system, no run count (2) | [[5]](#ref-5) (2026): 17.6% public, no LM; [[10]](#ref-10) (2023/2024): 12.8% non-public | standard |
 | M13 Device and cost | Public data; four 11 GB GPUs | Device and cost | – | standard |
 
 ## Where the claims outrun the evidence
@@ -140,12 +140,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech (M06) is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
-- [Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition](../can-we-read-speech-beyond-the-lips-rethinking-roi-selection-for-deep-visual-speech-recognition/) (2020). Face Cutout (M03) is ahead but untested on mouth crops; the face RoI (M05) is standard, as face and mouth were compared before; the GRID 2.9% claim relies on an LM.
-- [Deformation Flow Based Two-Stream Network for Lip Reading](../deformation-flow-based-two-stream-network-for-lip-reading/) (2020). Learned deformation-flow stream (M06) and two-way distillation (M02): standard; flow ties PWC-Net in a like pipeline; 0.06-point LRW margin omits a prior 84.33%; LRW-1000 +3.74.
-- [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/) (2020). Recognizer-to-lip-reader distillation (M02) is ahead of the prior record and repeats over two datasets and three teachers; the audio rationale is untested and the LRS2 state-of-the-art claim fails.
-- [Learn an Effective Lip Reading Model without Pains](../learn-an-effective-lip-reading-model-without-pains/) (2020). Training tricks (M03), alignment and LRW-1000 window (M05), SE front end (M06): all standard; 85.0% LRW without word boundaries trails a prior 85.3%; most headline gain is word boundaries.
-- [Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis](../learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis/) (2020). Lip2Wav's per-speaker natural corpus (M03) is ahead; its attention decoder (M06) is standard, since LipSound had one in 2019; two Table 2 baseline WERs match another recognizer's values.
+- [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
+- [Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition](../can-we-read-speech-beyond-the-lips-rethinking-roi-selection-for-deep-visual-speech-recognition/) (2020). Face Cutout is ahead but untested on mouth crops; the face RoI is standard, as face and mouth were compared before; the GRID 2.9% claim relies on an LM.
+- [Deformation Flow Based Two-Stream Network for Lip Reading](../deformation-flow-based-two-stream-network-for-lip-reading/) (2020). Learned deformation-flow stream and two-way distillation: standard; flow ties PWC-Net in a like pipeline; 0.06-point LRW margin omits a prior 84.33%; LRW-1000 +3.74.
+- [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/) (2020). Recognizer-to-lip-reader distillation is ahead of the prior record and repeats over two datasets and three teachers; the audio rationale is untested and the LRS2 state-of-the-art claim fails.
+- [Learn an Effective Lip Reading Model without Pains](../learn-an-effective-lip-reading-model-without-pains/) (2020). Training tricks, alignment and LRW-1000 window, SE front end: all standard; 85.0% LRW without word boundaries trails a prior 85.3%; most headline gain is word boundaries.
+- [Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis](../learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis/) (2020). Lip2Wav's per-speaker natural corpus is ahead; its attention decoder is standard, since LipSound had one in 2019; two Table 2 baseline WERs match another recognizer's values.
 
 ---
 

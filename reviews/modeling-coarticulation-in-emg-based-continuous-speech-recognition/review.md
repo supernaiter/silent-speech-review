@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the EMG acoustic model (M06): nine phonetic-feat
 
 ### M06 Processing: phonetic-feature streams and their bundling
 
-**Usual approach:** At the target's time, 10 of 14 prior non-acoustic-signal recognizers (pattern match, unique studies; Appendix) name no feature stream; [[3]](#ref-3) uses monophones; feature streams match 4, confirmed only in [[4]](#ref-4), and bundling matches none. In EMG the group had tried the ingredients separately: feature streams beside phones, 33.9% to 29.9% WER on one speaker, streams chosen on halves of the test set [[4]](#ref-4); tree-clustered triphones pooled with the test speaker, 68.92% to 60.97% [[5]](#ref-5); clustered units in [[6]](#ref-6). From acoustic ASR the target takes feature streams (Kirchhoff 1999; Metze and Waibel 2002), the clustering (Bahl et al. 1991) and names Yu and Schultz (2003) as similar to one bundled stream (§3.1–3.4, §4). The departure is several bundled streams over EMG: one stream gives 42.16% WER, nine 31.49% (§3.4).
+**Usual approach:** At the target's time, 10 of 14 prior non-acoustic-signal recognizers (unique studies; Appendix) name no feature stream; [[3]](#ref-3) uses monophones; feature streams match 4, confirmed only in [[4]](#ref-4), and bundling matches none. In EMG the group had tried the ingredients separately: feature streams beside phones, 33.9% to 29.9% WER on one speaker, streams chosen on halves of the test set [[4]](#ref-4); tree-clustered triphones pooled with the test speaker, 68.92% to 60.97% [[5]](#ref-5); clustered units in [[6]](#ref-6). From acoustic ASR the target takes feature streams (Kirchhoff 1999; Metze and Waibel 2002), the clustering (Bahl et al. 1991) and names Yu and Schultz (2003) as similar to one bundled stream (§3.1–3.4, §4). The departure is several bundled streams over EMG: one stream gives 42.16% WER, nine 31.49% (§3.4).
 
 **State of the art:** In 2024 [later], 3.7% WER on vocal and 12.2% on silent EMG, open vocabulary, single-speaker benchmark, with an LLM-rescored ensemble of neural models [[7]](#ref-7), against the target's 31.49% on audible EMG with 101 test words and a trigram LM. That gain comes from the decoder, not the units.
 
@@ -39,7 +39,7 @@ The "about 28%" reduction claimed for the speaker-independent system (§5) is po
 | M03 Training and adaptation | Per-speaker; pooled, same speakers tested | No held-out speaker, 1 confirmed prior with one | Left-out-speaker adaptation, synthesis [[8]](#ref-8) | standard |
 | M04 Use-time action | Audible scored; silent unscored | Overt speech | – | standard |
 | M05 Sensors | 5 channels, TD15 + LDA | TD features | – | standard |
-| M06 Processing and decoding | Bundled phonetic-feature streams | Phone units without feature streams, of 14 prior studies (pattern match 10) | 3.7% vocal, 12.2% silent WER, open vocabulary [[7]](#ref-7) | standard |
+| M06 Processing and decoding | Bundled phonetic-feature streams | Phone units without feature streams, of 14 prior studies (10) | 3.7% vocal, 12.2% silent WER, open vocabulary [[7]](#ref-7) | standard |
 | M07 Lexicon and LM | Trigram, 101 test words | Trigram, test words | – | standard |
 | M08 Output | Words; lattices | Words | – | standard |
 | M09 Confirmation | Offline | None | – | not applicable |
@@ -51,10 +51,10 @@ The "about 28%" reduction claimed for the speaker-independent system (§5) is po
 ## Where the claims outrun the evidence
 
 - **Silent speech.** §5 places 31.49% WER "within useful range for silent speech applications" with no silent score. In the [concurrent] 108-word silent test most pilot speakers exceed 80% WER, two are "in a reasonable range", and 30.10% is an extra, silent-experienced speaker [[2]](#ref-2).
-- **Bundling gain.** Table 3 credits bundling with 14.8% against the context-dependent feature row it is not built on; against context-independent features it is 21.4% (inference), and §3.3 gives 24.1% against the baseline.
+- **Bundling gain.** Table 3 credits bundling with 14.8% against the context-dependent feature row it is not built on; against context-independent features it is 21.4%<!--calc-->, and §3.3 gives 24.1% against the baseline.
 - **Priority.** §4 claims priority for context-dependent phones on EMG [[5]](#ref-5), after [[6]](#ref-6) had trained them.
 - **Significance.** α = 0.7% (§3.2) against α ≤ 0.07% (Table 3) for the same comparison.
-- **Lattice.** Table 3 lists the 18.76% lattice WER as a system row, though it is an oracle bound (inference).
+- **Lattice.** Table 3 lists the 18.76% lattice WER as a system row, though it is an oracle bound<!--calc-->.
 
 ## What the field needs next
 

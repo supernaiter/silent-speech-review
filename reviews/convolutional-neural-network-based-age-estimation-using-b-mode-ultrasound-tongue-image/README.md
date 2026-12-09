@@ -35,29 +35,29 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper changes one component, the output (M08): a speaker's age regressed by a CNN from single B-mode tongue frames [[1]](#ref-1). The output is new (none of the 99 paralinguistic studies in the Appendix matches an age-estimation pattern), but the verdict is standard because the evidence does not show that age is decoded. The 80/20 split is random over frames with no grouping by child (§4.1), so frames of the same children almost certainly fall on both sides (inference), and a network that recognises the child returns that child's age; a 0.25 s ultrasound segment identifies 50 speakers with 3.16% error in [concurrent] work [[2]](#ref-2). Evaluation (M12) is standard but weaker than the best comparable work, which tests held-out children on the same UXTD corpus and finds them well below seen children [[3]](#ref-3). The abstract's "MAE" values are validation MSE in the body (§4.4), and the speech-therapy use is untested. The claim that tongue images carry age information beyond speaker identity (§4.4) is unsupported.
+The paper changes one component, the output (M08): a speaker's age regressed by a CNN from single B-mode tongue frames [[1]](#ref-1). The output is new (none of the 99 paralinguistic studies in the Appendix matches an age-estimation pattern), but the verdict is standard because the evidence does not show that age is decoded. The 80/20 split is random over frames with no grouping by child (§4.1), so frames of the same children almost certainly fall on both sides<!--calc-->, and a network that recognises the child returns that child's age; a 0.25 s ultrasound segment identifies 50 speakers with 3.16% error in [concurrent] work [[2]](#ref-2). Evaluation (M12) is standard but weaker than the best comparable work, which tests held-out children on the same UXTD corpus and finds them well below seen children [[3]](#ref-3). The abstract's "MAE" values are validation MSE in the body (§4.4), and the speech-therapy use is untested. The claim that tongue images carry age information beyond speaker identity (§4.4) is unsupported.
 
 ## Against the field, component by component
 
 ### M08 Output: speaker age from tongue images
 
-**Usual approach:** Among 99 studies that infer a paralinguistic property from a non-acoustic production signal (pattern match, published table, Appendix), the labels are emotion (50) or speaker identity (7); none matches an age-estimation pattern (0, Appendix).
+**Usual approach:** Among 99 studies that infer a paralinguistic property from a non-acoustic production signal (published table, Appendix), the labels are emotion (50) or speaker identity (7); none matches an age-estimation pattern (0, Appendix).
 
 **State of the art:** Diener et al. (2020, [concurrent]) identify speakers from EMG at 73% UAR (chance 12.5%) on held-out sessions [[4]](#ref-4).
 
-Diener et al. hold out sessions to isolate speaker characteristics [[4]](#ref-4); the target has no such control. Its support is validation MSE 2.03 against 3.64 for a mean-age predictor on UXTD (§4.4), 44% lower (inference), and 4.87 against 5.35 on UPX (§4.5), only 9% lower (inference) even before leakage. Speaker recognition alone could produce both gaps (M12). The authors call the work a proof of concept with a narrow age range (§5). Verdict: standard; no speaker-controlled, repeated effect shows the new output works.
+Diener et al. hold out sessions to isolate speaker characteristics [[4]](#ref-4); the target has no such control. Its support is validation MSE 2.03 against 3.64 for a mean-age predictor on UXTD (§4.4), 44% lower<!--calc-->, and 4.87 against 5.35 on UPX (§4.5), only 9% lower<!--calc--> even before leakage. Speaker recognition alone could produce both gaps (M12). The authors call the work a proof of concept with a narrow age range (§5). Verdict: standard; no speaker-controlled, repeated effect shows the new output works.
 
 ### M12 Evaluation: children shared between training and validation
 
-**Usual approach:** Of 148 ultrasound studies (pattern match, upper bounds, Appendix), 48 mention a held-out-speaker test and 43 a speaker-dependent setup, about equally common. Pooled seen-speaker conditions exist, but beside a held-out one [[3]](#ref-3); the target reports only the pooled random 80/20 frame split, with no grouping by child, session or utterance and no test set (§4.1).
+**Usual approach:** Of 148 ultrasound studies (upper bounds, Appendix), 48 mention a held-out-speaker test and 43 a speaker-dependent setup, about equally common. Pooled seen-speaker conditions exist, but beside a held-out one [[3]](#ref-3); the target reports only the pooled random 80/20 frame split, with no grouping by child, session or utterance and no test set (§4.1).
 
-**State of the art:** On the 58 UXTD children, Ribeiro et al. (2019) compare seen speakers with leave-one-speaker-out testing: their raw-image CNN falls from 74.70% to 59.42% (Table 1) [[3]](#ref-3), 20% relative (inference); Al Ani et al. (2024, [later]) still find 82.32% precision for held-out speakers against 92.12% on nine UXTD children [[5]](#ref-5).
+**State of the art:** On the 58 UXTD children, Ribeiro et al. (2019) compare seen speakers with leave-one-speaker-out testing: their raw-image CNN falls from 74.70% to 59.42% (Table 1) [[3]](#ref-3), 20% relative<!--calc-->; Al Ani et al. (2024, [later]) still find 82.32% precision for held-out speakers against 92.12% on nine UXTD children [[5]](#ref-5).
 
-Eshky et al. (2019) also hold out UXTD and UPX speakers [[6]](#ref-6), and Fabre et al. (2015) a speaker in tongue-contour tracking [[7]](#ref-7). For age the leak is worse than for phonetic classes (inference): each UXTD child carries one label, so any speaker cue is an age cue, and ultrasound tongue videos are very speaker-specific [[2]](#ref-2). The 2.03 is a minimum validation MSE (§4.4) after the rotation setting was chosen among nine Table 3 rows on the same data (§4.3), with no seeds. Verdict: standard. Only two earlier studies hold out speakers on the same child corpora [[3]](#ref-3), [[6]](#ref-6), short of the three the behind rule needs, but the target falls below both.
+Eshky et al. (2019) also hold out UXTD and UPX speakers [[6]](#ref-6), and Fabre et al. (2015) a speaker in tongue-contour tracking [[7]](#ref-7). For age the leak is worse than for phonetic classes<!--calc-->: each UXTD child carries one label, so any speaker cue is an age cue, and ultrasound tongue videos are very speaker-specific [[2]](#ref-2). The 2.03 is a minimum validation MSE (§4.4) after the rotation setting was chosen among nine Table 3 rows on the same data (§4.3), with no seeds. Verdict: standard. Only two earlier studies hold out speakers on the same child corpora [[3]](#ref-3), [[6]](#ref-6), short of the three the behind rule needs, but the target falls below both.
 
 ### M06 Decoder: single-frame CNN
 
-**Usual approach:** Of the 148 ultrasound studies (pattern match, published table), 27 integrate frames by 3D convolution and 24 by a CNN with a recurrent layer. The target scores one frame from every 150 (§4.1) with a 2D CNN.
+**Usual approach:** Of the 148 ultrasound studies (published table), 27 integrate frames by 3D convolution and 24 by a CNN with a recurrent layer. The target scores one frame from every 150 (§4.1) with a 2D CNN.
 
 **State of the art:** Tongue2Speech (2026, [later]) reaches 15.93% WER with a 3D CNN and Transformer [[8]](#ref-8), a speech task; no age estimator exists to compare.
 
@@ -67,19 +67,19 @@ A frame-level model suits a static trait, but the paper neither pools a child's 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | UltraSuite child recordings | Recorded speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Age label only; audio unused | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pooled children, RMSprop, no seeds | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt child speech | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | B-mode frame 63×412 | Ultrasound tongue imaging (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | 2D CNN on one frame | 3D convolution over frames (pattern match 27) | [[8]](#ref-8) (2026): WER 15.93% (speech task) | standard |
-| M07 Lexicon and LM | None | None (slot-filled 119) | – | not applicable |
-| M08 Output | Scalar age | Emotion label (pattern match 50) | [[4]](#ref-4) (2020): speaker ID 73% UAR | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Child age from cohort data | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Random 80/20 frame split | Held-out (48) or speaker-dependent (43) (pattern match 48) | [[3]](#ref-3) (2019, same corpus): held-out 59.42% vs seen 74.70%; [[5]](#ref-5) (2024): 82.32% held-out | standard |
-| M13 Device and cost | Training GPU only | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | UltraSuite child recordings | Recorded speech (3,882) | – | standard |
+| M02 Training-only supervision | Age label only; audio unused | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Pooled children, RMSprop, no seeds | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt child speech | Silent or overt (5,595) | – | standard |
+| M05 Sensors | B-mode frame 63×412 | Ultrasound tongue imaging (7,329) | – | standard |
+| M06 Processing and decoding | 2D CNN on one frame | 3D convolution over frames (27) | [[8]](#ref-8) (2026): WER 15.93% (speech task) | standard |
+| M07 Lexicon and LM | None | None (119) | – | not applicable |
+| M08 Output | Scalar age | Emotion label (50) | [[4]](#ref-4) (2020): speaker ID 73% UAR | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Child age from cohort data | Corpus references (234) | – | standard |
+| M12 Evaluation | Random 80/20 frame split | Held-out (48) or speaker-dependent (43) (of 48) | [[3]](#ref-3) (2019, same corpus): held-out 59.42% vs seen 74.70%; [[5]](#ref-5) (2024): 82.32% held-out | standard |
+| M13 Device and cost | Training GPU only | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -145,12 +145,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
-- [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss (M02): it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation (M12): no listening test.
+- [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss: it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation: no listening test.
 - [Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces](../neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces/) (2021). Standard on embedding conditioning (2.4% relative MSE gain on seen speakers); behind on speaker recognition, which never separates speaker from recording session.
 - [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on lone runs.
-- [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS (M06) is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
-- [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/) (2021). Frame-wise ultrasound CNN VAD (M06) and audio-VAD labels (M02) are standard; one-speaker file-split test (M12) is behind held-out-speaker VAD work; 85% is 11 points over majority.
-- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (M12 behind).
+- [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
+- [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/) (2021). Frame-wise ultrasound CNN VAD and audio-VAD labels are standard; one-speaker file-split test is behind held-out-speaker VAD work; 85% is 11 points over majority.
+- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (evaluation behind).
 
 ---
 

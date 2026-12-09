@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor site (M05), a microphone plus vibration sensor in the nose pad of glasses, and the fusion model (M06), a dual-input enhancer trained against a frozen recognizer (§4.1). Both are standard: talker-worn conducted sensors paired with an air microphone were in use by 2004 [[2]](#ref-2), [[3]](#ref-3), and fusing the two channels for recognition [[2]](#ref-2) and for whispered-murmur enhancement in noise [[4]](#ref-4) predates it, refuting the §2 claim of no prior fusion for recognition. With one site measured, the §1 claim that throat or skull sensors miss whisper is untested, and for the throat it is contradicted by soft-whisper recognition with a throat microphone [[3]](#ref-3). The strongest confound is the noise protocol (M12): every quantitative test adds noise to the microphone only and feeds the vibration channel clean (Eq. 1, Fig. 6), building part of the credited robustness into the test. M12 is behind the field, where 44 of 123 studies name physically present noise against 15 digital (pattern match, Appendix) and the closest works expose the conducted sensor to noise [[2]](#ref-2), [[4]](#ref-4), [[5]](#ref-5).
+The paper [[1]](#ref-1) changes the sensor site (M05), a microphone plus vibration sensor in the nose pad of glasses, and the fusion model (M06), a dual-input enhancer trained against a frozen recognizer (§4.1). Both are standard: talker-worn conducted sensors paired with an air microphone were in use by 2004 [[2]](#ref-2), [[3]](#ref-3), and fusing the two channels for recognition [[2]](#ref-2) and for whispered-murmur enhancement in noise [[4]](#ref-4) predates it, refuting the §2 claim of no prior fusion for recognition. With one site measured, the §1 claim that throat or skull sensors miss whisper is untested, and for the throat it is contradicted by soft-whisper recognition with a throat microphone [[3]](#ref-3). The strongest confound is the noise protocol (M12): every quantitative test adds noise to the microphone only and feeds the vibration channel clean (Eq. 1, Fig. 6), building part of the credited robustness into the test. M12 is behind the field, where 44 of 123 studies name physically present noise against 15 digital (Appendix) and the closest works expose the conducted sensor to noise [[2]](#ref-2), [[4]](#ref-4), [[5]](#ref-5).
 
 ## Against the field, component by component
 
 ### M05 Sensors: conducted sensor site and whispered input
 
-**Usual approach:** Of 123 unique studies pairing a conducted sensor with an air microphone (pattern match, Appendix), 71 place it on the neck (slot-filled) and 23 at the ear; 82 name whispered or murmured input. None of the 123 names a nose-pad site (Appendix), but the paper concedes a 2018 nose-pad vibration sensor on glasses [[6]](#ref-6), which it describes as improving SNR over an air microphone (§2); the departure is fusing it with a co-located microphone.
+**Usual approach:** Of 123 unique studies pairing a conducted sensor with an air microphone (Appendix), 71 place it on the neck and 23 at the ear; 82 name whispered or murmured input. None of the 123 names a nose-pad site (Appendix), but the paper concedes a 2018 nose-pad vibration sensor on glasses [[6]](#ref-6), which it describes as improving SNR over an air microphone (§2); the departure is fusing it with a co-located microphone.
 
 **State of the art:** In 2025 an in-ear microphone kept bone-conducted whispered WER mostly below 10% with noise played at up to about 80 dB(A), for one speaker [[5]](#ref-5). The paper gives no WER under physical noise, so the gap cannot be sized.
 
@@ -49,15 +49,15 @@ A throat microphone recognized soft whisper in 2004, from 99.3% to 32.9% WER aft
 
 ### M06 Processing: fusion of air and conducted channels
 
-**Usual approach:** Of 68 unique studies feeding both channels into one model (pattern match, Appendix), 42 name recognition, 32 enhancement or conversion and 23 deep-network fusion.
+**Usual approach:** Of 68 unique studies feeding both channels into one model (Appendix), 42 name recognition, 32 enhancement or conversion and 23 deep-network fusion.
 
-**State of the art:** For recognition, the best confirmed result is from 2004: a standard plus a throat microphone cut WER at 0 dB SNR from 95.6% to 52.6% (45% relative, inference) [[2]](#ref-2). Deep fusion that the paper cites beat single-sensor enhancement [[7]](#ref-7), [[8]](#ref-8) (§2). The paper gives WER only as curves (Fig. 7), so no figure compares.
+**State of the art:** For recognition, the best confirmed result is from 2004: a standard plus a throat microphone cut WER at 0 dB SNR from 95.6% to 52.6% (45% relative)<!--calc--> [[2]](#ref-2). Deep fusion that the paper cites beat single-sensor enhancement [[7]](#ref-7), [[8]](#ref-8) (§2). The paper gives WER only as curves (Fig. 7), so no figure compares.
 
 For murmur, a two-channel model gave 32.9% U/V error at -11.4 dB against 38.1% (conducted only) and 52.7% (air only), with one speaker [[4]](#ref-4). No control runs the same enhancer on the microphone alone, so the fusion gain is not separated from enhancement itself; under the strongest noise the vibration channel alone beats the fused output on PESQ and STOI (§5.2). Verdict: standard.
 
 ### M12 Evaluation: noise protocol
 
-**Usual approach:** Of the same 123 studies, 44 name noise physically present while recording and 15 noise added digitally (pattern match, Appendix).
+**Usual approach:** Of the same 123 studies, 44 name noise physically present while recording and 15 noise added digitally (Appendix).
 
 **State of the art:** Noise played around the wearer with WER per level in 2025 [[5]](#ref-5); noise recorded through both sensors in 2015 [[4]](#ref-4).
 
@@ -67,26 +67,26 @@ In a vehicle at about 100 dB SPL the throat microphone itself was corrupted by n
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Read English corpus text | Recorded speech production (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Clean mic audio target; frozen-recognizer distillation | Paired clean-audio target (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pooled 45 speakers, 104 h; noise mixed -10 to 10 dB | Pooled training with simulated noise (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Normal and whispered speech | Overt or whispered speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Mic plus vibration sensor on nose pad | Conducted sensor on the neck (slot-filled 71) | Whispered WER mostly below 10% at 80 dB(A), one speaker [[5]](#ref-5) (2025) | standard |
-| M06 Processing and decoding | Dual-input enhancer before recognizer | Two-channel fusion for recognition (pattern match 42) | 0 dB WER 95.6% to 52.6% with throat mic [[2]](#ref-2) (2004) | standard |
-| M07 Lexicon and LM | Off-the-shelf recognizer, settings unstated | Recognizer with lexicon or LM (slot-filled 119) | – | standard |
-| M08 Output | Enhanced audio and recognized text | Audio or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Not described | No field-practice count (slot rarely filled) (slot-filled 82) | – | not applicable |
-| M10 Correction | Not described | No field-practice count (slot rarely filled) (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Clean references stated; test transcripts not | No field-practice count (slot rarely filled) (slot-filled 234) | – | not reported |
-| M12 Evaluation | Digital noise on mic only; field tests qualitative | Noise physically present (pattern match 44) | Played noise up to 80 dB(A) with WER [[5]](#ref-5) (2025) | behind |
-| M13 Device and cost | Glasses prototype, not streaming | Laboratory prototype (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Read English corpus text | Recorded speech production (3,882) | – | standard |
+| M02 Training-only supervision | Clean mic audio target; frozen-recognizer distillation | Paired clean-audio target (31) | – | standard |
+| M03 Training and adaptation | Pooled 45 speakers, 104 h; noise mixed -10 to 10 dB | Pooled training with simulated noise (1,526) | – | standard |
+| M04 Use-time action | Normal and whispered speech | Overt or whispered speech (5,595) | – | standard |
+| M05 Sensors | Mic plus vibration sensor on nose pad | Conducted sensor on the neck (71) | Whispered WER mostly below 10% at 80 dB(A), one speaker [[5]](#ref-5) (2025) | standard |
+| M06 Processing and decoding | Dual-input enhancer before recognizer | Two-channel fusion for recognition (42) | 0 dB WER 95.6% to 52.6% with throat mic [[2]](#ref-2) (2004) | standard |
+| M07 Lexicon and LM | Off-the-shelf recognizer, settings unstated | Recognizer with lexicon or LM (119) | – | standard |
+| M08 Output | Enhanced audio and recognized text | Audio or text (3,268) | – | standard |
+| M09 Confirmation | Not described | No field-practice count (slot rarely filled) (82) | – | not applicable |
+| M10 Correction | Not described | No field-practice count (slot rarely filled) (82) | – | not applicable |
+| M11 Reference construction | Clean references stated; test transcripts not | No field-practice count (slot rarely filled) (234) | – | not reported |
+| M12 Evaluation | Digital noise on mic only; field tests qualitative | Noise physically present (44) | Played noise up to 80 dB(A) with WER [[5]](#ref-5) (2025) | behind |
+| M13 Device and cost | Glasses prototype, not streaming | Laboratory prototype (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Reliably recognize whispered speech even under noisy conditions" (§5.1) rests on digital noise with no point values, dispersion or test (Fig. 7).
 - The 1,000 evaluation items (§5) are not reconciled with four speakers at 200 utterances each, 800 (§5.1).
 - Axes run 20 to -10 dB SNR (Figs. 7, 8) while the prose calls 10 dB very strong noise (§5.2, §5.3).
-- The MUSHRA gain at 0 dB (68.7 versus 37.6, 50 raters, Fig. 9), +31.1 points (inference), is against the microphone signal with added noise (Fig. 9 caption), not single-channel enhancement.
+- The MUSHRA gain at 0 dB (68.7 versus 37.6, 50 raters, Fig. 9), +31.1 points<!--calc-->, is against the microphone signal with added noise (Fig. 9 caption), not single-channel enhancement.
 - "Always-available" use is not shown: streaming is future work (§4).
 
 ## What the field needs next
@@ -139,11 +139,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
-- [Evaluating the Intelligibility-Articulatory Fidelity Trade-Off in Speaker-Dependent Articulatory Copy Synthesis](../evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop/) (2026). Decoder acoustic loss (M02) and joint WER/EMA scoring (M12) are standard; best EMA r 0.291 matches the reimplemented baseline 0.289, and the trade-off rests on one seed.
-- [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](../sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/) (2026). Open-vocabulary acoustic sensing on glasses (M05) and a one-speaker paired corpus (M11) are standard; voiced-data gains follow 2020 EMG work; one-speaker tests without spread lag the field (M12).
-- [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](../poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/) (2025). Sensing, shared model and joint word-plus-identity output are each standard; whisper adds nothing over the 91.4% ultrasonic-only baseline, and impostors are training participants (M12 behind).
-- [Silent Speech Sentence Recognition with Six-Axis Accelerometers using Conformer and CTC Algorithm](../silent-speech-sentence-recognition-with-six-axis-accelerometers-using-conformer-and-ctc-algorith/) (2025). CTC decoder (M06), concatenated training sentences (M03) and six IMUs (M05) are standard: CTC silent-phrase decoding predates it; 97.17% is a word ratio on 4 people, split unstated.
-- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor (M05) and decoder (M06): one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
+- [Evaluating the Intelligibility-Articulatory Fidelity Trade-Off in Speaker-Dependent Articulatory Copy Synthesis](../evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop/) (2026). Decoder acoustic loss and joint WER/EMA scoring are standard; best EMA r 0.291 matches the reimplemented baseline 0.289, and the trade-off rests on one seed.
+- [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](../sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/) (2026). Open-vocabulary acoustic sensing on glasses and a one-speaker paired corpus are standard; voiced-data gains follow 2020 EMG work; one-speaker tests without spread lag the field.
+- [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](../poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/) (2025). Sensing, shared model and joint word-plus-identity output are each standard; whisper adds nothing over the 91.4% ultrasonic-only baseline, and impostors are training participants (evaluation behind).
+- [Silent Speech Sentence Recognition with Six-Axis Accelerometers using Conformer and CTC Algorithm](../silent-speech-sentence-recognition-with-six-axis-accelerometers-using-conformer-and-ctc-algorith/) (2025). CTC decoder, concatenated training sentences and six IMUs are standard: CTC silent-phrase decoding predates it; 97.17% is a word ratio on 4 people, split unstated.
+- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor and decoder: one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
 - [Unvoiced: Designing an LLM-assisted Unvoiced User Interface using Earables](../unvoiced-designing-an-llm-assisted-unvoiced-user-interface-using-earables/) (2024). Twin-IMU earable captures jaw motion during unvoiced speech; spectrograms are transcribed by Whisper and gaps filled by GPT-4, giving 93-99% task completion and 0.07-0.14 WER across 19 users.
 
 ---

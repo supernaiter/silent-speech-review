@@ -4,13 +4,13 @@ Wand, M., Koutník, J., Schmidhuber, J. · ICASSP 2016 · 2016 · [DOI:10.1109/I
 
 ## Verdict
 
-The paper changes decoding (M06): a feed-forward layer and two LSTM layers trained jointly on mouth crops replace hand-crafted features and a separate classifier [[1]](#ref-1). Joint training of a gated recurrent model with a pixel-input front end is ahead of its field: of 159 lip-reading studies first public before 2015-07, 113 name an HMM and 2 a recurrent network (pattern match, mentions included, Appendix), and no read prior trains its recurrent model with the front end. Neither pixel input nor recurrent word models are new: a 1994 time-delay network learned from gray-level lip pixels [[2]](#ref-2), and diffusion networks modelled whole words over lip-contour features [[3]](#ref-3). The gain holds across the 10 evaluation speakers of one corpus with no seeds, and it is a gain over linear SVMs on a six-frame vector, not over the HMM pipeline of the time, so it shows a new design, not a better one. Pre-cut word clips (M04) and per-speaker splits (M12) are standard, since both alternatives were in common use. The 11.6% gain is relative, 8.3 points absolute (inference).
+The paper changes decoding (M06): a feed-forward layer and two LSTM layers trained jointly on mouth crops replace hand-crafted features and a separate classifier [[1]](#ref-1). Joint training of a gated recurrent model with a pixel-input front end is ahead of its field: of 159 lip-reading studies first public before 2015-07, 113 name an HMM and 2 a recurrent network (mentions included, Appendix), and no read prior trains its recurrent model with the front end. Neither pixel input nor recurrent word models are new: a 1994 time-delay network learned from gray-level lip pixels [[2]](#ref-2), and diffusion networks modelled whole words over lip-contour features [[3]](#ref-3). The gain holds across the 10 evaluation speakers of one corpus with no seeds, and it is a gain over linear SVMs on a six-frame vector, not over the HMM pipeline of the time, so it shows a new design, not a better one. Pre-cut word clips (M04) and per-speaker splits (M12) are standard, since both alternatives were in common use. The 11.6% gain is relative, 8.3 points absolute<!--calc-->.
 
 ## Against the field, component by component
 
 ### M06 Decoding: recurrent network trained jointly on mouth pixels
 
-**Usual approach:** Of 159 lip-reading studies first public before 2015-07 (pattern match, mentions included, Appendix), 113 name an HMM, 98 hand-crafted features, 4 learned deep features and 2 a recurrent network. The paper uses one network on 40 × 40 mouth crops (Sec. 3, Sec. 5.1).
+**Usual approach:** Of 159 lip-reading studies first public before 2015-07 (mentions included, Appendix), 113 name an HMM, 98 hand-crafted features, 4 learned deep features and 2 a recurrent network. The paper uses one network on 40 × 40 mouth crops (Sec. 3, Sec. 5.1).
 
 **State of the art:** SyncVSR (2024) reaches 93.2% top-1 accuracy on the 500-word, speaker-independent LRW test, mean of three runs [[4]](#ref-4); the speaker-dependent GRID word task has no current counterpart. Recurrent networks are named in 417 of 662 [later] studies (Appendix).
 
@@ -18,7 +18,7 @@ The two recurrent priors train on pre-extracted features: one diffusion network 
 
 ### M04 Use-time input: word clips cut from corpus alignments
 
-**Usual approach:** Both designs were common: of the 159 prior studies (pattern match, mentions included, Appendix), 65 name continuous or sentence-level decoding and 41 isolated or pre-segmented word input. The paper classifies clips cut with GRID's frame-level alignments (Sec. 3), so word boundaries are given, not found.
+**Usual approach:** Both designs were common: of the 159 prior studies (mentions included, Appendix), 65 name continuous or sentence-level decoding and 41 isolated or pre-segmented word input. The paper classifies clips cut with GRID's frame-level alignments (Sec. 3), so word boundaries are given, not found.
 
 **State of the art:** On the paper's own GRID split, Chung et al. (2016) decode whole sentences without alignments at 3.0% WER, after pre-training on LRS, and list this paper at 20.4% WER [[9]](#ref-9).
 
@@ -26,7 +26,7 @@ Pre-cut clips were common, e.g. hand-cut CUAVE digits [[10]](#ref-10). Verdict: 
 
 ### M12 Evaluation: per-speaker splits with speaker variability
 
-**Usual approach:** Both designs were common: of the 159 prior studies (pattern match, mentions included, Appendix), 52 name speaker-independent and 37 speaker-dependent evaluation, and 76 a standard deviation, confidence interval or significance test. The paper trains and tests within each speaker, as the authors state (Sec. 3).
+**Usual approach:** Both designs were common: of the 159 prior studies (mentions included, Appendix), 52 name speaker-independent and 37 speaker-dependent evaluation, and 76 a standard deviation, confidence interval or significance test. The paper trains and tests within each speaker, as the authors state (Sec. 3).
 
 **State of the art:** Chung et al. (2016) adopt this split as "the standard protocol" and reach 3.0% sentence WER on it [[9]](#ref-9).
 
@@ -39,15 +39,15 @@ Examples: within-speaker [[7]](#ref-7), [[10]](#ref-10), held-out speakers [[3]]
 | M01 Training-time action | GRID read sentences | Read speech | – | standard |
 | M02 Training-only supervision | GRID labels, alignments | Corpus labels | – | standard |
 | M03 Training and adaptation | Per-speaker training | Per-speaker training | – | standard |
-| M04 Use-time action | Word clips cut from corpus alignments | Both common: continuous decoding named (pattern match 65) | [[9]](#ref-9) (2016): GRID sentence WER 3.0%, same split | standard |
+| M04 Use-time action | Word clips cut from corpus alignments | Both common: continuous decoding named (65) | [[9]](#ref-9) (2016): GRID sentence WER 3.0%, same split | standard |
 | M05 Sensors | 40 x 40 gray mouth crop | Camera video | – | standard |
-| M06 Processing and decoding | FF + 2 LSTM layers, joint training | HMM named (mentions included) (pattern match 113) | [[4]](#ref-4) (2024): LRW top-1 93.2% | ahead |
+| M06 Processing and decoding | FF + 2 LSTM layers, joint training | HMM named (mentions included) (113) | [[4]](#ref-4) (2024): LRW top-1 93.2% | ahead |
 | M07 Lexicon and LM | None, 51-way softmax | No LM | – | standard |
 | M08 Output | 51 word classes | Word classes | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | GRID labels | Corpus references | – | standard |
-| M12 Evaluation | Per-speaker split, SDs, t-test | Both common: speaker-independent named (pattern match 52) | [[9]](#ref-9) (2016): GRID WER 3.0% on this split | standard |
+| M12 Evaluation | Per-speaker split, SDs, t-test | Both common: speaker-independent named (52) | [[9]](#ref-9) (2016): GRID WER 3.0% on this split | standard |
 | M13 Device and cost | Offline lab study | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
@@ -56,7 +56,7 @@ Examples: within-speaker [[7]](#ref-7), [[10]](#ref-10), held-out speakers [[3]]
 - **Speakers.** The abstract reports 79.6% "on held-out evaluation speakers"; they were held out from tuning only, and all experiments are speaker-dependent (Sec. 3).
 - **Gain.** "Improves the accuracy by 11.6%" (Sec. 5.2) is relative.
 - **Significance.** The one-tailed t-test "with p = 0.05" (Sec. 5.2) has no sample unit, pairing or statistic.
-- **Preprocessing.** Standardization over "the complete dataset" (Sec. 3) shares only pooled statistics with test clips, a small leak (inference); Duchnowski et al. fitted PCA and LDA on training data only [[2]](#ref-2).
+- **Preprocessing.** Standardization over "the complete dataset" (Sec. 3) shares only pooled statistics with test clips, a small leak<!--calc-->; Duchnowski et al. fitted PCA and LDA on training data only [[2]](#ref-2).
 - **CNN layers.** That they did not help (Sec. 6) rests on unreported experiments.
 
 ## What the field needs next

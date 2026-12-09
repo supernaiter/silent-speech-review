@@ -16,7 +16,7 @@ VSP-LLM [[1]](#ref-1) changes two components: an LLM decodes AV-HuBERT features 
 
 The authors credit the decoder to Fathullah et al., who "employed LLaMA as a speech recognition decoder" (Sec. 2.2); a pretrained LM had decoded EEG features before [[6]](#ref-6). The new step is averaging AV-HuBERT features within runs of one of 200 k-means units (Sec. 4.2); the same group's AV2AV [[7]](#ref-7) [concurrent] drops repeated units instead. Self-trained RAVEn, needing no "extra data for the self-training phase" (Sec. 4.3), beats VSP-LLM (26.7% at 433 h, 29.8% at 30 h; Table 1) with the same human labels plus pseudo-labels.
 
-Deduplication keeps average BLEU at 14.5 against 14.6 and cuts training FLOPs per epoch from 62.4 P to 45.6 P (Table 3). Sec. 1 claims "minimal performance degradation", but App. C concludes "without degrading performance" from z = -0.001, p = 0.9992 on En-Fr alone; a non-significant difference does not show equivalence (inference). Jain and Harte [[8]](#ref-8) [later], without deduplication, get 25.7% (13B) against 28.7% for AV-HuBERT (433 h, Table 2) and conclude that LLM decoders "primarily enhance contextual reasoning rather than visual representations" (Sec. 4.1). Verdict: standard.
+Deduplication keeps average BLEU at 14.5 against 14.6 and cuts training FLOPs per epoch from 62.4 P to 45.6 P (Table 3). Sec. 1 claims "minimal performance degradation", but App. C concludes "without degrading performance" from z = -0.001, p = 0.9992 on En-Fr alone; a non-significant difference does not show equivalence<!--calc-->. Jain and Harte [[8]](#ref-8) [later], without deduplication, get 25.7% (13B) against 28.7% for AV-HuBERT (433 h, Table 2) and conclude that LLM decoders "primarily enhance contextual reasoning rather than visual representations" (Sec. 4.1). Verdict: standard.
 
 ### M08 Output: one instruction-driven model for transcription and En-X translation
 
@@ -49,7 +49,7 @@ Section 1 claims "the first to work to develop a unified visual speech processin
 - "State-of-the-art performances in both VSR and VST when using the LRS3" (Sec. 1): at 30 h, Table 1's own AKVSR [[14]](#ref-14) [concurrent] at 29.1% beats VSP-LLM at 29.8%, as do MixSpeech at 28.6% and self-trained RAVEn at 24.8%, both left out of Table 1 (Sec. 4.3.1 claims only parity at 30 h).
 - The 15 h model's 32.8% WER is set against Makino et al. [[15]](#ref-15) "achieving a WER of 33.6%, by using 31k hours of labeled data" (Sec. 4.3.4), ignoring VSP-LLM's 1,759 h of pre-training.
 - Sec. 4.3.3 says 200 units cut the length "by 53%"; Table 3's relative length of 0.53 matches "about 46.62%" (Sec. 3.2) instead.
-- Table 3's 200-unit row repeats Table 4's 10 h row, so deduplication is tested only at 10 h on BLEU (inference); Table 4 prints that row's mean, 14.5, as 12.8, and AV-HuBERT's 1 h mean, 0.05, as 0.5.
+- Table 3's 200-unit row repeats Table 4's 10 h row, so deduplication is tested only at 10 h on BLEU<!--calc-->; Table 4 prints that row's mean, 14.5, as 12.8, and AV-HuBERT's 1 h mean, 0.05, as 0.5.
 - The authors concede "longer inference times" (App. G): 1.51 s per sample against 0.15 s for AV-HuBERT (Table 9).
 
 ## What the field needs next

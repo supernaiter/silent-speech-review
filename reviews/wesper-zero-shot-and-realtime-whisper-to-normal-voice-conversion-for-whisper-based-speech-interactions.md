@@ -2,6 +2,6 @@
 
 **This review has moved to [reviews/wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/](wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/).**
 
-WESPER trains a whisper-to-normal converter with no paired data (M02, ahead); its unit route (M06) is untested against baselines, and its ASR gain trails a recognizer fine-tuned on labelled whisper.
+WESPER trains a whisper-to-normal converter with no paired data, ahead of the field; its unit route is untested against baselines, and its ASR gain trails a recognizer fine-tuned on whisper.
 
 [Read the full review](wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) · [All reviews](../README.md)

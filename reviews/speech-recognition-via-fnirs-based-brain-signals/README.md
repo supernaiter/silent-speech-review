@@ -41,9 +41,9 @@ Liu and Ayaz [[1]](#ref-1) decode heard speech: 19 listeners heard two English s
 
 ### M05 Sensors: fNIRS for heard speech
 
-**Usual approach:** Of 15 earlier heard-speech decoders from non-invasive recordings (pattern match, each study classified, Appendix), 9 use scalp EEG, 4 fMRI, 1 MEG and 1 fNIRS. The paper reuses the authors' listening data: 37 of 40 prefrontal and parietal locations, no temporal cortex.
+**Usual approach:** Of 15 earlier heard-speech decoders from non-invasive recordings (each study classified, Appendix), 9 use scalp EEG, 4 fMRI, 1 MEG and 1 fNIRS. The paper reuses the authors' listening data: 37 of 40 prefrontal and parietal locations, no temporal cortex.
 
-**State of the art:** [later] (2025) high-density diffuse optical tomography: 26.7 ± 4.5% (mean ± SEM) among 32 slices of 15 s (chance 3.13%), three participants, templates and test from separate viewings of audiovisual clips [[4]](#ref-4). The paper's 43.6% over four 25 s classes is 1.7 times chance against 8.5 (inference), but single hearing against repetition is no like-for-like gap.
+**State of the art:** [later] (2025) high-density diffuse optical tomography: 26.7 ± 4.5% (mean ± SEM) among 32 slices of 15 s (chance 3.13%), three participants, templates and test from separate viewings of audiovisual clips [[4]](#ref-4). The paper's 43.6% over four 25 s classes is 1.7 times chance against 8.5<!--calc-->, but single hearing against repetition is no like-for-like gap.
 
 Hong and Santosa classified English speech, non-English speech and two non-speech sounds from fNIRS in 18 listeners, 46.17% over four classes (chance 25%) as the group restated it in [later] 2021 [[5]](#ref-5). Verdict: standard: a departure from the scalp-EEG norm, but fNIRS classification of heard speech categories predates it.
 
@@ -53,7 +53,7 @@ Hong and Santosa classified English speech, non-English speech and two non-speec
 
 **State of the art:** [later] (2023) one MEG and EEG model across participants with a per-participant layer reaches 41.3% top-1 [[9]](#ref-9).
 
-The binary gain of 11.5 points, 18% relative (inference), is significant; the four-class gain is not, and no GCCA-SRM difference is significant (§Results). For a "new subject not in the pool" (§Abstract) the filters are fit on that listener's own data for the other eight segments of the same stories (Fig. 2), as in the earlier model. Verdict: standard.
+The binary gain of 11.5 points, 18% relative<!--calc-->, is significant; the four-class gain is not, and no GCCA-SRM difference is significant (§Results). For a "new subject not in the pool" (§Abstract) the filters are fit on that listener's own data for the other eight segments of the same stories (Fig. 2), as in the earlier model. Verdict: standard.
 
 ### M08 Output: time segment of a known story
 
@@ -77,16 +77,16 @@ With one hearing, class equals time; the authors name single hearing as a limit 
 |---|---|---|---|---|
 | M01 Training-time action | Passive listening | No training-time action | – | standard |
 | M02 Training-only supervision | Slice-position labels | Class labels | – | standard |
-| M03 Training and adaptation | GCCA or SRM filters | Own-listener training (pattern match 8) | [[9]](#ref-9) (2023): one model across participants, 41.3% top-1 | standard |
+| M03 Training and adaptation | GCCA or SRM filters | Own-listener training (8) | [[9]](#ref-9) (2023): one model across participants, 41.3% top-1 | standard |
 | M04 Use-time action | Listening, stories heard once | Listening | – | standard |
-| M05 Sensors | fNIRS, 37 prefrontal and parietal locations | Scalp EEG (pattern match 9) | [[4]](#ref-4) (2025): 26.7%, 32 slices of 15 s (chance 3.13%) | standard |
+| M05 Sensors | fNIRS, 37 prefrontal and parietal locations | Scalp EEG (9) | [[4]](#ref-4) (2025): 26.7%, 32 slices of 15 s (chance 3.13%) | standard |
 | M06 Processing and decoding | PCA and logistic regression | Closed-set classifier | – | standard |
 | M07 Lexicon and LM | None (closed class set) | – | – | not applicable |
-| M08 Output | Which 50 s half or 25 s quarter | Content class (pattern match 8) | [[9]](#ref-9) (2023): 41.3% top-1 among >1,000 segments of 3 s | standard |
+| M08 Output | Which 50 s half or 25 s quarter | Content class (8) | [[9]](#ref-9) (2023): 41.3% top-1 among >1,000 segments of 3 s | standard |
 | M09 Confirmation | None | – | – | not applicable |
 | M10 Correction | None | – | – | not applicable |
 | M11 Reference construction | Playback timing | Stimulus timing | – | standard |
-| M12 Evaluation | One hearing; slices as classes | Repeated content trials (pattern match 9) | [[4]](#ref-4) (2025): separate test viewing | behind |
+| M12 Evaluation | One hearing; slices as classes | Repeated content trials (9) | [[4]](#ref-4) (2025): separate test viewing | behind |
 | M13 Device and cost | Two laboratory fNIRS systems, offline | Laboratory recording | – | standard |
 
 ## Where the claims outrun the evidence
@@ -160,12 +160,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex](../decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human/) (2018). Hybrid unit/LFP/ECoG array (M05) and fused decoder (M06) are new among intracranial speech decoders but standard: whole-data selection (M12, behind); paired tests show no gain.
-- [Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG grids](../decoding-spoken-phonemes-from-sensorimotor-cortex-with-high-density-ecog-grids/) (2018). Spatiotemporal templates on HD-ECoG (M06, M05) reuse the group's gesture decoder; the density claim is untested: standard. Voice-onset and rest anchoring confound the temporal gain.
-- [Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features](../inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features/) (2018). Covariance tangent-space + RVM (M06) is new to imagined-speech EEG but beats only at-chance baselines; evaluation is behind: no test against chance, which 3 of 7 priors ran.
-- [Real-time classification of auditory sentences using evoked cortical activity in humans](../real-time-classification-of-auditory-sentences-using-evoked-cortical-activity/) (2018). First online sentence classifier from brain signals (M13), standard across signals; template and phone-scoring decoders (M06) standard; tests only re-identify ten training recordings.
-- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text (M11) is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers (M12).
-- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes (M04) and patch sweep (M05) are standard; the ca. 1 cm² area picks and scores positions on the same trials (M12 behind).
+- [Decoding Speech With Integrated Hybrid Signals Recorded From the Human Ventral Motor Cortex](../decoding-speech-with-integrated-hybrid-signals-recorded-from-the-human/) (2018). Hybrid unit/LFP/ECoG array and fused decoder are new among intracranial speech decoders but standard: whole-data selection (evaluation, behind); paired tests show no gain.
+- [Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG grids](../decoding-spoken-phonemes-from-sensorimotor-cortex-with-high-density-ecog-grids/) (2018). Spatiotemporal templates on HD-ECoG reuse the group's gesture decoder; the density claim is untested: standard. Voice-onset and rest anchoring confound the temporal gain.
+- [Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features](../inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features/) (2018). Covariance tangent-space + RVM is new to imagined-speech EEG but beats only at-chance baselines; evaluation is behind: no test against chance, which 3 of 7 priors ran.
+- [Real-time classification of auditory sentences using evoked cortical activity in humans](../real-time-classification-of-auditory-sentences-using-evoked-cortical-activity/) (2018). First online sentence classifier from brain signals, standard across signals; template and phone-scoring decoders standard; tests only re-identify ten training recordings.
+- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers.
+- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes and patch sweep are standard; the ca. 1 cm² area picks and scores positions on the same trials (evaluation behind).
 
 ---
 

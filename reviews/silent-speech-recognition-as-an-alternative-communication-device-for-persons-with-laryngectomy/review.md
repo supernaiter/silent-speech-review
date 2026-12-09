@@ -22,7 +22,7 @@ The [concurrent] Kim et al. test two patients with EMA models trained on 12 heal
 
 **State of the art:** Hwang et al. (2026, [later]) rank all 70 four-channel subsets of an 8-channel array by WER of synthesized speech, best 47.2%, one healthy speaker, open vocabulary [[7]](#ref-7).
 
-Four sensors cost 3.3 points, 10.27% to 13.59% (Table 1, Table 2), +32% relative (inference); the healthy speakers of 2014 lost 4 points, 11.2% to 15.2%, +36% (inference), on other data [[3]](#ref-3). Sites 3 and 4 near the surgery add little (Sec. IV). Verdict: standard: the design predates it in the same group and the site finding rests on the selection data.
+Four sensors cost 3.3 points, 10.27% to 13.59% (Table 1, Table 2), +32% relative<!--calc-->; the healthy speakers of 2014 lost 4 points, 11.2% to 15.2%, +36%<!--calc-->, on other data [[3]](#ref-3). Sites 3 and 4 near the surgery add little (Sec. IV). Verdict: standard: the design predates it in the same group and the site finding rests on the selection data.
 
 ### M07 Use-time constraint: a grammar of the test sentences
 
@@ -30,7 +30,7 @@ Four sensors cost 3.3 points, 10.27% to 13.59% (Table 1, Table 2), +32% relative
 
 **State of the art:** 12.2% WER on silent EMG, open vocabulary, one healthy speaker, a 10-model ensemble with LLM rescoring (2024, [later]) [[10]](#ref-10).
 
-A grammar over the 430 test sentences (Sec. II.A) admits only those word sequences (inference). The closest prior, a trigram model, gives 20.5% WER session-dependent on the 108 test words and 56% to 67% session-independent on a 2,102-word list [[11]](#ref-11); the target decodes one session under a far tighter constraint. Verdict: behind (best comparable work): 13 priors use a statistical language model, and the best of them was read (Appendix). The 10.3% is therefore not comparable with 12.2%.
+A grammar over the 430 test sentences (Sec. II.A) admits only those word sequences<!--calc-->. The closest prior, a trigram model, gives 20.5% WER session-dependent on the 108 test words and 56% to 67% session-independent on a 2,102-word list [[11]](#ref-11); the target decodes one session under a far tighter constraint. Verdict: behind (best comparable work): 13 priors use a statistical language model, and the best of them was read (Appendix). The 10.3% is therefore not comparable with 12.2%.
 
 ## The 13 components
 

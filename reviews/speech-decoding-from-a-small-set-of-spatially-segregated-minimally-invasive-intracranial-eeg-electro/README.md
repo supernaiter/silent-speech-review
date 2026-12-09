@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) changes three components, each standard: the contact sub
 
 ### M05 Sensors: one shaft or strip chosen by mutual information
 
-**Usual approach:** Of 24 prior channel-subset speech decoders from neural recordings, 10 filter channels on data, 6 take an anatomical subset, 5 rank single channels, 2 search with the decoder, 1 uses sparsity (pattern match, Appendix). Mutual information with the 60-100 Hz envelope (Sec. 4.2) is such a filter, limited to one implant, as Kellis et al. kept five of 16 electrodes within one micro-ECoG grid [[7]](#ref-7).
+**Usual approach:** Of 24 prior channel-subset speech decoders from neural recordings, 10 filter channels on data, 6 take an anatomical subset, 5 rank single channels, 2 search with the decoder, 1 uses sparsity (Appendix). Mutual information with the 60-100 Hz envelope (Sec. 4.2) is such a filter, limited to one implant, as Kellis et al. kept five of 16 electrodes within one micro-ECoG grid [[7]](#ref-7).
 
 **State of the art:** BrainStratify (2025) [later] reaches 66.44 ± 3.65% top-1 on 61 Chinese words read aloud, 12 sEEG subjects, subject-dependent, about 11 channels grouped without labels and then selected by decoding performance [[6]](#ref-6);
 
@@ -49,7 +49,7 @@ Angrick et al. [[8]](#ref-8), whom the target contrasts itself with (Sec. 1), se
 
 ### M02 Training-only supervision: frozen log-mel stage
 
-**Usual approach:** Of 3 prior decoders with a training-only acoustic target, 2 use a joint auxiliary loss [[2]](#ref-2), [[3]](#ref-3) and 1 pretrains the regression to initialise the recognizer [[4]](#ref-4) (pattern match, Appendix). The target fixes a 40-coefficient log-mel decoder and classifies its hidden state (Sec. 3.3.1).
+**Usual approach:** Of 3 prior decoders with a training-only acoustic target, 2 use a joint auxiliary loss [[2]](#ref-2), [[3]](#ref-3) and 1 pretrains the regression to initialise the recognizer [[4]](#ref-4) (Appendix). The target fixes a 40-coefficient log-mel decoder and classifies its hidden state (Sec. 3.3.1).
 
 **State of the art:** The best later intracranial text decoder drops the acoustic target (2023): 25.5% median WER, one participant with anarthria, attempted silent sentences, real time, language model, 1,024 words [[9]](#ref-9); context only.
 
@@ -57,7 +57,7 @@ The staging gain (Conclusion) has no value. Fig. 12b compares six acoustic targe
 
 ### M06 Decoder: compact network with weight patterns
 
-**Usual approach:** All 4 prior speech decoders whose trained model is interpreted use input attribution, including per-electrode loss gradients [[2]](#ref-2) (pattern match, Appendix). The target turns filter weights into spatial and frequency patterns (Fig. 11) by the method of its ref. 40 [[5]](#ref-5) (Sec. 4.3.1).
+**Usual approach:** All 4 prior speech decoders whose trained model is interpreted use input attribution, including per-electrode loss gradients [[2]](#ref-2) (Appendix). The target turns filter weights into spatial and frequency patterns (Fig. 11) by the method of its ref. 40 [[5]](#ref-5) (Sec. 4.3.1).
 
 **State of the art:** Maghsoudi et al. (2026) [later] patch sEEG decoder activations on held-out samples against a permutation null [[10]](#ref-10).
 
@@ -65,7 +65,7 @@ The patterns are matched to physiology qualitatively (Sec. 4.3.1) with no null, 
 
 ### M12 Evaluation: acoustic-contamination test
 
-**Usual approach:** No contamination test: of at least 26 prior intracranial overt-speech decoders, 3 ran one after Roussel et al. [[11]](#ref-11) [[12]](#ref-12), [[13]](#ref-13), [[14]](#ref-14) (pattern match, Appendix). The target's 10,000 audio permutations with false-discovery-rate control (Sec. 4.1) match those three: standard, not ahead.
+**Usual approach:** No contamination test: of at least 26 prior intracranial overt-speech decoders, 3 ran one after Roussel et al. [[11]](#ref-11) [[12]](#ref-12), [[13]](#ref-13), [[14]](#ref-14) (Appendix). The target's 10,000 audio permutations with false-discovery-rate control (Sec. 4.1) match those three: standard, not ahead.
 
 **State of the art:** Peterson et al. (2024) [later] remove speech artifacts by spatial filtering with consonant accuracy kept [[15]](#ref-15).
 
@@ -76,24 +76,24 @@ The weakness is one 20-minute test block per patient (Sec. 3.4); later sEEG work
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Overt sentence reading | Prompted overt speech | – | standard |
-| M02 Training-only supervision | Frozen log-mel stage | Joint auxiliary loss (of 3 prior) (pattern match 2) | – | standard |
+| M02 Training-only supervision | Frozen log-mel stage | Joint auxiliary loss (of 3 prior) (2) | – | standard |
 | M03 Training and adaptation | Per patient, first 70% of data | Per participant | – | standard |
 | M04 Use-time action | Overt, causal, offline | Overt speech | – | standard |
-| M05 Sensors | One shaft or strip, MI-chosen | Data-driven filter (of 24 prior) (pattern match 10) | [[6]](#ref-6) (2025): 66.44%, 61 words, 12 subjects | standard |
-| M06 Processing and decoding | Compact CNN, weight patterns | Input attribution (of 4 prior) (pattern match 4) | [[10]](#ref-10) (2026): held-out patching, null | standard |
+| M05 Sensors | One shaft or strip, MI-chosen | Data-driven filter (of 24 prior) (10) | [[6]](#ref-6) (2025): 66.44%, 61 words, 12 subjects | standard |
+| M06 Processing and decoding | Compact CNN, weight patterns | Input attribution (of 4 prior) (4) | [[10]](#ref-10) (2026): held-out patching, null | standard |
 | M07 Lexicon and LM | None | None | – | standard |
 | M08 Output | 26 words plus silence | Closed word set | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Manual plus DTW alignment | Prompt labels | – | standard |
-| M12 Evaluation | Contamination test; one test block | No contamination test (of 26 prior) (pattern match 23) | [[15]](#ref-15) (2024): artifact removal | standard |
+| M12 Evaluation | Contamination test; one test block | No contamination test (of 26 prior) (23) | [[15]](#ref-15) (2024): artifact removal | standard |
 | M13 Device and cost | Drill-hole clinical implants | Clinical monitoring, offline | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "[T]he first attempt to achieve acceptable individual words decoding accuracy from cortical activity sampled with the compact non-intracortical probes" (Sec. 1) leaves "acceptable" undefined and rests on one sEEG patient.
 - "This ensures that the observed accuracy will transfer to real patients with speech" deficits (Sec. 5) rests on overt speech of two epilepsy patients; the authors add that transfer depends on the case and needs patient training (Sec. 5).
-- Fig. 12d's groups do not match the Sec. 2 montage, and its best (about 0.69 and 0.59) do not reproduce 58% and 72% (inference).
+- Fig. 12d's groups do not match the Sec. 2 montage, and its best (about 0.69 and 0.59) do not reproduce 58% and 72%<!--calc-->.
 - Sec. 4.2 compares its correlations with ref. 4 as a multi-shaft sEEG study; ref. 4 is an ECoG study [[17]](#ref-17), the sEEG work is ref. 5 [[8]](#ref-8).
 - Standardization (Sec. 3.1) and contact selection (Sec. 4.2) do not name their data, so test leakage is open.
 
@@ -166,12 +166,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention (M06) standard: no attention-free baseline. Channel subset (M05) standard: 4 of 33 priors. Evaluation (M12) behind: 11.11% chance for 13 classes, no spread.
-- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling (M04), closed-lexicon beam search (M07) and a hand-squeeze stop (M09) are standard; one participant, and >9,000 words only offline.
-- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding (M06); CFC effect unshown: 12 of 144 uncorrected tests.
-- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). M06 standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors, pattern match). M12 standard; four-class trial counts exceed the inner-speech trials (inference).
-- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder (M06) and 50,265-token output (M08) standard; evaluation (M12) behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
-- [Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework](../synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework/) (2022). Attention encoder-decoder for sEEG (M06) is standard: the design preceded it in EEG and video and the baseline is handicapped; evaluation (M12) is behind, with no null for r or MSE.
+- [EEG-Transformer: Self-attention from Transformer Architecture for Decoding EEG of Imagined Speech](../eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech/) (2022). Self-attention standard: no attention-free baseline. Channel subset standard: 4 of 33 priors. Evaluation behind: 11.11% chance for 13 classes, no spread.
+- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling, closed-lexicon beam search and a hand-squeeze stop are standard; one participant, and >9,000 words only offline.
+- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding; CFC effect unshown: 12 of 144 uncorrected tests.
+- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). Decoding standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors). Evaluation standard; four-class trial counts exceed the inner-speech trials.
+- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder and 50,265-token output standard; evaluation behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
+- [Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework](../synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework/) (2022). Attention encoder-decoder for sEEG is standard: the design preceded it in EEG and video and the baseline is handicapped; evaluation is behind, with no null for r or MSE.
 
 ---
 

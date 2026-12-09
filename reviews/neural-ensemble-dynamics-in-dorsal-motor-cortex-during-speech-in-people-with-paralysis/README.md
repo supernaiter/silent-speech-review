@@ -41,15 +41,15 @@ The decoding component [[1]](#ref-1) changes the recording site (M05) and is ahe
 
 ### M05 Sensors: recording site
 
-**Usual approach:** 16 of the 21 prior decoders use surface grids (slot-filled, Appendix), typically ECoG over ventral sensorimotor cortex [[3]](#ref-3), [[4]](#ref-4). The five penetrating-electrode reports use three implants: ventral premotor [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7), temporal and medial frontal microwires with none in motor or premotor cortex [[8]](#ref-8), and microneedles over ventral sensorimotor cortex [[9]](#ref-9). The paper reads two Utah arrays in the hand knob, placed for arm and hand BCI use (Introduction).
+**Usual approach:** 16 of the 21 prior decoders use surface grids (Appendix), typically ECoG over ventral sensorimotor cortex [[3]](#ref-3), [[4]](#ref-4). The five penetrating-electrode reports use three implants: ventral premotor [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7), temporal and medial frontal microwires with none in motor or premotor cortex [[8]](#ref-8), and microneedles over ventral sensorimotor cortex [[9]](#ref-9). The paper reads two Utah arrays in the hand knob, placed for arm and hand BCI use (Introduction).
 
 **State of the art:** Willett et al. (2023) [later] decode 50 attempted words at 94% from area 6v in one participant with ALS, better from the ventral than the dorsal 6v array, with area 44 below 12% [[10]](#ref-10): the ventral site the authors predicted (Discussion).
 
-The only dorsal precedent is a surface microgrid over dorsal premotor cortex in one patient [[11]](#ref-11); one ECoG grid excluded hand-knob electrodes [[4]](#ref-4). Whole-wiki full-text searches find no decoder near the hand knob or dorsal premotor cortex before 2019 besides the target (Appendix); the group's conference report is [concurrent] [[12]](#ref-12). The repetition rule is met by two participants × two tasks, every sound above shuffle chance (Fig. 3), with one session per task; later pre-voice decoding on the same T5 arrays, 34.8% over 18 classes [[2]](#ref-2), supports the signal's existence. The authors note worse decoding in T8 and judge remapping after tetraplegia unlikely but open (Discussion). Verdict: ahead, on existence, not accuracy.
+The only dorsal precedent is a surface microgrid over dorsal premotor cortex in one patient [[11]](#ref-11); one ECoG grid excluded hand-knob electrodes [[4]](#ref-4). Whole-full-text searches find no decoder near the hand knob or dorsal premotor cortex before 2019 besides the target (Appendix); the group's conference report is [concurrent] [[12]](#ref-12). The repetition rule is met by two participants × two tasks, every sound above shuffle chance (Fig. 3), with one session per task; later pre-voice decoding on the same T5 arrays, 34.8% over 18 classes [[2]](#ref-2), supports the signal's existence. The authors note worse decoding in T8 and judge remapping after tetraplegia unlikely but open (Discussion). Verdict: ahead, on existence, not accuracy.
 
 ### M06 Processing and decoding: classifier
 
-**Usual approach:** a trained linear classifier: SVM and LDA are each mentioned in 9 of the 21 prior decoders (pattern match, Appendix). Read priors classify ten words at 48% by nearest centroid [[13]](#ref-13), five vowels at 93% from pooled units [[8]](#ref-8) or 59% [[9]](#ref-9), and four phonemes plus rest at 75.5% (chance 26.4%) [[4]](#ref-4). The paper's SVM stays in this family.
+**Usual approach:** a trained linear classifier: SVM and LDA are each mentioned in 9 of the 21 prior decoders (Appendix). Read priors classify ten words at 48% by nearest centroid [[13]](#ref-13), five vowels at 93% from pooled units [[8]](#ref-8) or 59% [[9]](#ref-9), and four phonemes plus rest at 75.5% (chance 26.4%) [[4]](#ref-4). The paper's SVM stays in this family.
 
 **State of the art:** Willett et al. (2023) [later] decode 50 isolated attempted words at 94% with Gaussian naive Bayes on threshold crossings 0–1000 ms after the go cue [[10]](#ref-10), against 83.5% on eleven word classes in T5. The classifier is simpler, so the gap reflects site, participant and task (M05, M04), not M06.
 
@@ -57,7 +57,7 @@ Against the one prior of similar size, ten words at 48% [[13]](#ref-13), both pa
 
 ### M12 Evaluation: test partition
 
-**Usual approach:** k-fold cross-validation within one dataset, mentioned in 11 of the 21 prior decoders, leave-one-out in 4 (pattern match, Appendix). The three mentioning sessions cross-validate within a recording date [[7]](#ref-7), pool units from sessions on different days [[8]](#ref-8), or test continuous formants online [[5]](#ref-5); none tests a closed-set classifier across sessions. The paper's leave-one-trial-out, chance from 101 label shuffles, is the usual design.
+**Usual approach:** k-fold cross-validation within one dataset, mentioned in 11 of the 21 prior decoders, leave-one-out in 4 (Appendix). The three mentioning sessions cross-validate within a recording date [[7]](#ref-7), pool units from sessions on different days [[8]](#ref-8), or test continuous formants online [[5]](#ref-5); none tests a closed-set classifier across sessions. The paper's leave-one-trial-out, chance from 101 label shuffles, is the usual design.
 
 **State of the art:** Willett et al. (2023) [later] cross-validate isolated words too, and test real-time sentences never seen in training [[10]](#ref-10).
 
@@ -71,14 +71,14 @@ Two later T5 five-word sessions feed only the condition-invariant analysis (Fig.
 | M02 Training-only supervision | None | None | – | standard |
 | M03 Training and adaptation | Per-participant SVM fit | Per-participant fit | – | standard |
 | M04 Use-time action | Overt speech | Overt speech | – | standard |
-| M05 Sensors | Two Utah arrays, dorsal hand knob | Surface ECoG (of 21 decoders) (slot-filled 16) | [[10]](#ref-10) (2023): area 6v, 50 words 94% | ahead |
-| M06 Processing and decoding | Linear SVM, 10-11 classes | Linear SVM/LDA (SVM mentions, of 21) (pattern match 9) | [[10]](#ref-10) (2023): 50 words 94% (site, not classifier) | standard |
+| M05 Sensors | Two Utah arrays, dorsal hand knob | Surface ECoG (of 21 decoders) (16) | [[10]](#ref-10) (2023): area 6v, 50 words 94% | ahead |
+| M06 Processing and decoding | Linear SVM, 10-11 classes | Linear SVM/LDA (SVM mentions, of 21) (9) | [[10]](#ref-10) (2023): 50 words 94% (site, not classifier) | standard |
 | M07 Lexicon and LM | None, closed set | None, closed set | – | standard |
 | M08 Output | Class label | Class label | – | standard |
 | M09 Confirmation | None (offline) | Offline | – | not applicable |
 | M10 Correction | None (offline) | Offline | – | not applicable |
 | M11 Reference construction | Hand-marked acoustic onsets | Acoustic onsets | – | standard |
-| M12 Evaluation | Leave-one-trial-out, one session | k-fold in one dataset (mentions, of 21) (pattern match 11) | [[10]](#ref-10) (2023): held-out sentences online | standard |
+| M12 Evaluation | Leave-one-trial-out, one session | k-fold in one dataset (mentions, of 21) (11) | [[10]](#ref-10) (2023): held-out sentences online | standard |
 | M13 Device and cost | Chronic arrays, offline | Offline implant data | – | standard |
 
 ## Where the claims outrun the evidence
@@ -150,12 +150,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text (M11) is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers (M12).
-- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes (M04) and patch sweep (M05) are standard; the ca. 1 cm² area picks and scores positions on the same trials (M12 behind).
-- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote (M06) is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation (M12) is behind: no chance, spread or separate selection data.
-- [Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts](../deep-learning-the-eeg-manifold-for-phonological-categorization-from-active-thoughts/) (2019). Decoder (M06) standard: covariance input and CNN-LSTM-autoencoder hierarchy are the group's AAAI-19 design. Evaluation (M12) behind: no chance reference for the LOSO results.
-- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection (M06) and own-voice concatenation (M08) are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test (M12) on 30 best words; naturalness unmeasured.
-- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). M06 standard: deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input. M12 behind: one validation split vs copied 10-fold baselines, no spread or chance.
+- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers.
+- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes and patch sweep are standard; the ca. 1 cm² area picks and scores positions on the same trials (evaluation behind).
+- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation is behind: no chance, spread or separate selection data.
+- [Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts](../deep-learning-the-eeg-manifold-for-phonological-categorization-from-active-thoughts/) (2019). Decoder standard: covariance input and CNN-LSTM-autoencoder hierarchy are the group's AAAI-19 design. Evaluation behind: no chance reference for the LOSO results.
+- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection and own-voice concatenation are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test on 30 best words; naturalness unmeasured.
+- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). A deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input; one validation split against copied 10-fold baselines, no spread or chance level.
 
 ---
 

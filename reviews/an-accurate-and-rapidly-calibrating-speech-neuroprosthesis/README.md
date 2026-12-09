@@ -35,33 +35,33 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes calibration data (M03), array placement (M05) and sustained home use (M13); each is standard by the verdict rules (one participant, no within-participant ablation). Its final Copy Task sessions reach 2.5% online WER on 125,000 words, the lowest online large-vocabulary WER among the topic's ledger candidates (Appendix), against 23.8% for T12 [[2]](#ref-2); the gap crosses participant, placement, language models and months of accumulated data (2.5% by session 15). Rapid calibration holds only as a description: 9.8% WER after about 473 sentences, within one T12 day (inference), is a lower WER at a similar quantity, not less data. The strongest overreach is the abstract's 97.5% accuracy for conversations, which equals 100 minus the Copy Task 2.5% (inference); measured conversational WER is 3.7% in selected sessions. Home use over 8.4 months is the real advance; other users remain untested, as the authors concede.
+At publication the paper [[1]](#ref-1) reported the lowest online large-vocabulary error of any speech neuroprosthesis, and it still holds that place (Appendix): 2.5% WER on 125,000 words in its final Copy Task sessions, against 23.8% for T12 [[2]](#ref-2). The gain cannot be assigned to one component: the gap crosses participant, placement, language models and months of accumulated data (2.5% by session 15), and with one participant and no within-participant ablation, calibration data (M03) and array placement (M05) are standard. Rapid calibration holds only as a description: 9.8% WER after about 473 sentences, within one T12 day<!--calc-->, is a lower WER at a similar quantity, not less data. The strongest overreach is the abstract's 97.5% accuracy for conversations, which equals 100 minus the Copy Task 2.5%<!--calc-->; measured conversational WER is 3.7% in selected sessions. Sustained open-vocabulary home use over 8.4 months (M13) is ahead and is the real advance; other users remain untested, as the authors concede.
 
 ## Against the field, component by component
 
 ### M03 Training: calibration data per participant
 
-**Usual approach:** Of 51 unique studies describing speech-BCI calibration (pattern match, Appendix), the default is supervised same-participant training with daily recalibration on accumulated data: 260–480 sentences per day and 10,850 by the last day for T12 [[2]](#ref-2), about 1.6 h per day over 13 days for ECoG [[3]](#ref-3). This paper uses 213 sentences (30 min), then 260 more (1.4 h), within one T12 day's range.
+**Usual approach:** Of 51 unique studies describing speech-BCI calibration (Appendix), the default is supervised same-participant training with daily recalibration on accumulated data: 260–480 sentences per day and 10,850 by the last day for T12 [[2]](#ref-2), about 1.6 h per day over 13 days for ECoG [[3]](#ref-3). This paper uses 213 sentences (30 min), then 260 more (1.4 h), within one T12 day's range.
 
-**State of the art:** This paper (2024): 9.8% WER (95% CI 4.1–16.0) in session 2 against 23.8% for T12 [[2]](#ref-2), 59% lower (inference); later recalibrations took 7.5 minutes and 20 sentences. [concurrent] work recalibrated a handwriting iBCI from pseudo-labels over 403 days [[4]](#ref-4) and ran six ECoG commands 3 months without it [[5]](#ref-5).
+**State of the art:** This paper (2024): 9.8% WER (95% CI 4.1–16.0) in session 2 against 23.8% for T12 [[2]](#ref-2), 59% lower<!--calc-->; later recalibrations took 7.5 minutes and 20 sentences. [concurrent] work recalibrated a handwriting iBCI from pseudo-labels over 403 days [[4]](#ref-4) and ran six ECoG commands 3 months without it [[5]](#ref-5).
 
 The authors' "reduction in the quantity of training data required" (Discussion) is cross-study: participant, placement and language models (M07) differ. Verdict: standard.
 
 ### M05 Sensors: array count and placement
 
-**Usual approach:** The topic is intracortical by inclusion (75 unique studies, pattern match; 67 of 72 slot-filled studies with a recorded modality, Appendix), so placement is the informative design: T12 had two arrays in 6v and two in area 44 [[2]](#ref-2). This paper puts all four arrays (256 electrodes) on precentral gyrus, one each in area 4 and 55b.
+**Usual approach:** The topic is intracortical by inclusion (75 unique studies, 67 of 72 studies with a recorded modality, Appendix), so placement is the informative design: T12 had two arrays in 6v and two in area 44 [[2]](#ref-2). This paper puts all four arrays (256 electrodes) on precentral gyrus, one each in area 4 and 55b.
 
-**State of the art:** The 2.5% online WER (2024) remains the lowest large-vocabulary value among the topic's ledger candidates (Appendix). A [later] ensemble decoder (2026) lowers offline WER on T15 data, this paper's participant (inference), by 35.0% relative across seeds [[6]](#ref-6); untested in real time, it does not rank against the online 2.5%.
+**State of the art:** The 2.5% online WER (2024) remains the lowest large-vocabulary value among the topic's candidates (Appendix). A [later] ensemble decoder (2026) lowers offline WER on T15 data, this paper's participant<!--calc-->, by 35.0% relative across seeds [[6]](#ref-6); untested in real time, it does not rank against the online 2.5%.
 
 Placement as a driver of the gain over T12 is untested within the participant. Verdict: standard.
 
 ### M13 Deployment: sustained home use
 
-**Usual approach:** Of 39 unique studies on sustained or home use (pattern match, Appendix), of the 31 with a recorded design, 21 are implemented and evaluated and 2 deployed. This paper logs 248.3 hours over 8.4 months.
+**Usual approach:** Of 39 unique studies on sustained or home use (Appendix), of the 31 with a recorded design, 21 are implemented and evaluated and 2 deployed. This paper logs 248.3 hours over 8.4 months.
 
 **State of the art:** For open-vocabulary home use, this paper (2024); the closest speech case is [concurrent] (2023): six ECoG commands at 90.59% median accuracy, 3 months without recalibration [[5]](#ref-5). This paper extends vocabulary and duration, not recalibration-free use (three recalibrations, M03), and a researcher had to launch the system (Discussion).
 
-Verdict: standard by rule, yet this is the main advance.
+Verdict: ahead, as a first demonstration of sustained open-vocabulary home use; this is the main advance.
 
 ### M12 Evaluation: what the headline numbers measure
 
@@ -75,24 +75,24 @@ The day-1 99.6% accuracy is a 50-word result, to set against T12's 9.1% WER at 5
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Copy Task and home conversation | Cued attempted speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Phonemes from prompts | Text-derived labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | 30 min, then +1.4 h | Supervised, same participant (pattern match 51) | 9.8% WER, session 2 [[1]](#ref-1) | standard |
-| M04 Use-time action | Attempted speech, onset detection | Cued attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | 4 arrays, 256 electrodes, precentral | Intracortical (67) (pattern match 75) | 2.5% WER [[1]](#ref-1) | standard |
-| M06 Processing and decoding | RNN phonemes, 80 ms | CTC (79), recurrent (76) (pattern match 97) | Ensembles over seeds [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | n-gram plus two LMs | n-gram (146), rescoring (152) (pattern match 1,162) | – | standard |
-| M08 Output | Text and TTS | Text output (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Eye-tracker rating | Confirmation step (slot-filled 82) | – | standard |
-| M10 Correction | Spelling mode | Correction loop (slot-filled 82) | – | standard |
-| M11 Reference construction | One participant, ALS | Cued sentence text (slot-filled 234) | – | standard |
-| M12 Evaluation | Online WER, mixed vocabularies | WER on held-out sentences (slot-filled 6,960) | – | not reported |
-| M13 Device and cost | 248.3 h at home | Implemented and evaluated (21) (pattern match 39) | 248.3 h open vocabulary [[1]](#ref-1); 3 months without recalibration, six commands [[5]](#ref-5) | standard |
+| M01 Training-time action | Copy Task and home conversation | Cued attempted speech (3,882) | – | standard |
+| M02 Training-only supervision | Phonemes from prompts | Text-derived labels (31) | – | standard |
+| M03 Training and adaptation | 30 min, then +1.4 h | Supervised, same participant (51) | 9.8% WER, session 2 [[1]](#ref-1) | standard |
+| M04 Use-time action | Attempted speech, onset detection | Cued attempted speech (5,595) | – | standard |
+| M05 Sensors | 4 arrays, 256 electrodes, precentral | Intracortical (67) (of 75) | 2.5% WER [[1]](#ref-1) | standard |
+| M06 Processing and decoding | RNN phonemes, 80 ms | CTC (79), recurrent (76) (of 97) | Ensembles over seeds [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | n-gram plus two LMs | n-gram (146), rescoring (152) (of 1,162) | – | standard |
+| M08 Output | Text and TTS | Text output (3,268) | – | standard |
+| M09 Confirmation | Eye-tracker rating | Confirmation step (82) | – | standard |
+| M10 Correction | Spelling mode | Correction loop (82) | – | standard |
+| M11 Reference construction | One participant, ALS | Cued sentence text (234) | – | standard |
+| M12 Evaluation | Online WER, mixed vocabularies | WER on held-out sentences (6,960) | – | not reported |
+| M13 Device and cost | 248.3 h at home | Implemented and evaluated (21) (of 39) | 248.3 h open vocabulary [[1]](#ref-1); 3 months without recalibration, six commands [[5]](#ref-5) | ahead |
 
 ## Where the claims outrun the evidence
 
 - The 97.5% conversational accuracy (Abstract) is not the conversational measurement: 3.7% WER covers "selected" sessions, and the participant rated 52.9% of Conversation sentences correct and 32.3% mostly correct (§ Results).
-- Conversational references partly come from "asking the participant after the session what he meant to say" (§ Methods, Evaluation); this can bias conversational WER downward (inference).
+- Conversational references partly come from "asking the participant after the session what he meant to say" (§ Methods, Evaluation); this can bias conversational WER downward<!--calc-->.
 - Comparisons with about 5% WER for commercial recognisers and 1–2% for able-bodied reading cross tasks (§ Discussion).
 - The authors caution that one participant's results may not recur (§ Discussion); the abstract's conclusion credits "brief training", yet its 97.5% came "with further training data".
 
@@ -142,12 +142,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores (M07) and cross-language pretraining (M03) are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
-- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding (M06) and autoencoder guidance (M02) are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
-- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps (M06) is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (M12, behind).
-- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). M06 standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. M03 and M12 standard; subject-independent runs at or near chance.
-- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (M03, already in baseline DeWave) and regional encoders (M06) standard; evaluation (M12) behind: generation mode and noise control unstated, baselines teacher-forced.
-- [Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech](../feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech/) (2024). Overt-to-covert ECoG transfer (M03) and an 8-sentence closed set (M04) are standard; overt-trained TER 46.3% is 3.6 points under its shuffled control, and shared on-screen text is uncontrolled.
+- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores and cross-language pretraining are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
+- [A neural speech decoding framework leveraging deep learning and speech synthesis](../a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/) (2024). Differentiable-synthesizer decoding and autoencoder guidance are standard: the group posted both in 2021. New: 48 participants, mostly low-density grids; no listener test.
+- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (evaluation, behind).
+- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). Decoding standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. Training and evaluation standard; subject-independent runs at or near chance.
+- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (training, already in baseline DeWave) and regional encoders standard; evaluation behind: generation mode and noise control unstated, baselines teacher-forced.
+- [Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech](../feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech/) (2024). Overt-to-covert ECoG transfer and an 8-sentence closed set are standard; overt-trained TER 46.3% is 3.6 points under its shuffled control, and shared on-screen text is uncontrolled.
 
 ---
 

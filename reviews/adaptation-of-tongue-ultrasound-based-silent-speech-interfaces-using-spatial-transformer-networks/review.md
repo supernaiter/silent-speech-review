@@ -4,21 +4,21 @@ Tóth L, Shandiz AH, Gosztolya G, Csapó TG. Interspeech 2023. [doi:10.21437/Int
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes speaker and session adaptation (M03) by retraining only a learned affine transform of the input image (a spatial transformer, STN) placed before the usual CNN regressor (M06). The design is new for articulatory-to-speech adaptation (Appendix), but M03 is standard: the obvious baseline, the same group's lower-layer adaptation [[2]](#ref-2), is never run. M06 is standard: in matched conditions the STN moves development MSE by at most 0.021 (session 5: 0.504 without, 0.483 with; Table 1; inference). M12 is behind: one regression error on an unnamed split, without the held-out passage and listening test of the prior study. The abstract overstates: it credits "adapting just the STN module" with 88%, which in Table 2 is the average of the "STN + out" column and a share of the no-adaptation-to-full-retraining gap, not an MSE reduction; the STN alone closes 75–76%.
+The paper [[1]](#ref-1) changes speaker and session adaptation (M03) by retraining only a learned affine transform of the input image (a spatial transformer, STN) placed before the usual CNN regressor (M06). The design is new for articulatory-to-speech adaptation (Appendix), but M03 is standard: the obvious baseline, the same group's lower-layer adaptation [[2]](#ref-2), is never run. M06 is standard: in matched conditions the STN moves development MSE by at most 0.021 (session 5: 0.504 without, 0.483 with; Table 1)<!--calc-->. M12 is behind: one regression error on an unnamed split, without the held-out passage and listening test of the prior study. The abstract overstates: it credits "adapting just the STN module" with 88%, which in Table 2 is the average of the "STN + out" column and a share of the no-adaptation-to-full-retraining gap, not an MSE reduction; the STN alone closes 75–76%.
 
 ## Against the field, component by component
 
 ### M03 Adaptation: what is adapted to a new speaker or session
 
-**Usual approach:** Among 93 unique studies adapting articulatory or visual speech models to a new speaker or session (pattern match, Appendix), 17 match feature- or input-space transforms (fMLLR, Procrustes), 10 speaker prompts, padding or embeddings, 5 layer subsets. For ultrasound the prior adapts lower layers: 10 sentences (about 20–25 s) gave roughly the same averaged correlation as 20 sentences of training from scratch after remounting [[2]](#ref-2). The target instead retrains a per-frame affine localizer holding about 10% of the weights.
+**Usual approach:** Among 93 unique studies adapting articulatory or visual speech models to a new speaker or session (Appendix), 17 match feature- or input-space transforms (fMLLR, Procrustes), 10 speaker prompts, padding or embeddings, 5 layer subsets. For ultrasound the prior adapts lower layers: 10 sentences (about 20–25 s) gave roughly the same averaged correlation as 20 sentences of training from scratch after remounting [[2]](#ref-2). The target instead retrains a per-frame affine localizer holding about 10% of the weights.
 
-**State of the art:** In lip reading (preprint 2024, AAAI 2025, [later]), 0.74M trainable parameters reach 40.9% WER against 47.3% unadapted and 39.6% after full fine-tuning over 20 speakers [[3]](#ref-3), about 83% of the full-tuning gain (inference), not comparable with an MSE gap.
+**State of the art:** In lip reading (preprint 2024, AAAI 2025, [later]), 0.74M trainable parameters reach 40.9% WER against 47.3% unadapted and 39.6% after full fine-tuning over 20 speakers [[3]](#ref-3), about 83% of the full-tuning gain<!--calc-->, not comparable with an MSE gap.
 
-None of the 93 adaptation studies (pattern match, Appendix) other than the target's own versions learns an image-space transform for adaptation; probe misalignment was documented without an automatic fix [[4]](#ref-4). Frozen-backbone, input-side adaptation already existed in lip reading, where user-dependent padding cut GRID WER from 11.12% to 6.80% with 1 min of data [[5]](#ref-5). Gaps remain: for speaker 049, STN-only MSE is 0.588 against 0.400 after full adaptation, 47% higher; for session 2, 0.646 against 0.503, 28% higher (inference). A mean θ per target closes only 35% (speakers) and 26% (sessions) on average, 11–42% per target (Table 2). Verdict: standard.
+None of the 93 adaptation studies (Appendix) other than the target's own versions learns an image-space transform for adaptation; probe misalignment was documented without an automatic fix [[4]](#ref-4). Frozen-backbone, input-side adaptation already existed in lip reading, where user-dependent padding cut GRID WER from 11.12% to 6.80% with 1 min of data [[5]](#ref-5). Gaps remain: for speaker 049, STN-only MSE is 0.588 against 0.400 after full adaptation, 47% higher; for session 2, 0.646 against 0.503, 28% higher<!--calc-->. A mean θ per target closes only 35% (speakers) and 26% (sessions) on average, 11–42% per target (Table 2). Verdict: standard.
 
 ### M06 Processing: spatial transformer front end
 
-**Usual approach:** Frame-wise regression from ultrasound to vocoder or mel features, fully connected DNN (37) or CNN (31) among 51 unique studies (pattern match, Appendix). The target keeps 2D and 3D CNNs and adds the STN.
+**Usual approach:** Frame-wise regression from ultrasound to vocoder or mel features, fully connected DNN (37) or CNN (31) among 51 unique studies (Appendix). The target keeps 2D and 3D CNNs and adds the STN.
 
 **State of the art:** A 3D CNN plus Transformer (2026, [later]) reaches 15.93% ASR WER on synthesized speech for one TaL speaker [[6]](#ref-6), the setting that matches the target's per-speaker models; the target reports no recognition or intelligibility score.
 
@@ -26,29 +26,29 @@ The authors find no significant STN benefit in matched conditions (§5); the 3D 
 
 ### M12 Evaluation: output measure and test split
 
-**Usual approach:** Spectral distance (MCD, 21 of 51 unique studies, pattern match, Appendix), often with MUSHRA (14). The prior session study used a held-out passage, 1 to 50 adaptation sentences and MUSHRA [[2]](#ref-2).
+**Usual approach:** Spectral distance (MCD, 21 of 51 unique studies, Appendix), often with MUSHRA (14). The prior session study used a held-out passage, 1 to 50 adaptation sentences and MUSHRA [[2]](#ref-2).
 
 **State of the art:** ASR WER on synthesized speech, 31.64% on TaL80 multi-speaker (2026) [[6]](#ref-6), the multi-speaker setting closest to cross-speaker use.
 
-The target reports mel-spectrogram MSE only, on a development set (Table 1) or an unnamed partition (Tables 2–3), without seeds or variance. Verdict: behind, measured against typical practice (MUSHRA in 14 and MCD in 21 of 51 studies, pattern match, Appendix) and against the group's own prior.
+The target reports mel-spectrogram MSE only, on a development set (Table 1) or an unnamed partition (Tables 2–3), without seeds or variance. Verdict: behind, measured against typical practice (MUSHRA in 14 and MCD in 21 of 51 studies, Appendix) and against the group's own prior.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Read Hungarian sentences | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Mel targets from parallel audio | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Retrain STN localizer (~10% of weights), optionally output layer | Weight or feature-space adaptation [[2]](#ref-2) (pattern match 93) | 40.9% WER, lip reading [[3]](#ref-3) | standard |
-| M04 Use-time action | Voiced read speech | Overt or silent (slot-filled 6,538) | – | standard |
-| M05 Sensors | Midsagittal Micro ultrasound, headset | Ultrasound imaging (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | STN before frame-wise 2D or 3D CNN | Frame-wise DNN or CNN (pattern match 51) | 15.93% WER [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | not applicable |
-| M08 Output | 80-band mel spectrogram | Vocoder features (slot-filled 3,760) | – | standard |
-| M09 Confirmation | Offline | None (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Parallel audio; random 85:10:5 split | Parallel audio (slot-filled 239) | – | standard |
-| M12 Evaluation | Dev or unnamed-split MSE | MCD, often MUSHRA (pattern match 51) | 31.64% WER, TaL80 [[6]](#ref-6) | behind |
-| M13 Device and cost | Laboratory; speed claimed, not measured | Laboratory (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | Read Hungarian sentences | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | Mel targets from parallel audio | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Retrain STN localizer (~10% of weights), optionally output layer | Weight or feature-space adaptation [[2]](#ref-2) (93) | 40.9% WER, lip reading [[3]](#ref-3) | standard |
+| M04 Use-time action | Voiced read speech | Overt or silent (6,538) | – | standard |
+| M05 Sensors | Midsagittal Micro ultrasound, headset | Ultrasound imaging (8,898) | – | standard |
+| M06 Processing and decoding | STN before frame-wise 2D or 3D CNN | Frame-wise DNN or CNN (51) | 15.93% WER [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | None | None (120) | – | not applicable |
+| M08 Output | 80-band mel spectrogram | Vocoder features (3,760) | – | standard |
+| M09 Confirmation | Offline | None (82) | – | not applicable |
+| M10 Correction | Offline | None (82) | – | not applicable |
+| M11 Reference construction | Parallel audio; random 85:10:5 split | Parallel audio (239) | – | standard |
+| M12 Evaluation | Dev or unnamed-split MSE | MCD, often MUSHRA (51) | 31.64% WER, TaL80 [[6]](#ref-6) | behind |
+| M13 Device and cost | Laboratory; speed claimed, not measured | Laboratory (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 

@@ -4,25 +4,25 @@ Xing Zhao, Shuang Yang, Shiguang Shan, Xilin Chen. IEEE International Conference
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training-only supervision (M02), adding label-conditioned mutual-information discriminators on front-end patches and the pooled sequence, and visual processing (M06), adding learned frame weights; both are standard. No prior lip-reading decoder trains a neural MI estimator against the word label (0 of 193, Appendix), but LMIM is the local objective of [[2]](#ref-2) with the label in place of the global feature, label MI was already a lip-reading criterion [[3]](#ref-3), and learned frame weights were already used on LRW [[4]](#ref-4). The gains are 2.27 points on LRW and 0.44 on LRW-1000 (inference), no spread reported, from a baseline 2.19 points below the best prior single stream (inference) [[5]](#ref-5). The LRW state-of-the-art claim rests on 0.08 points over that untabulated 84.33% (inference), about 20 of 25,000 test clips (inference). Today [[6]](#ref-6) [later] reaches 93.2% on LRW without word boundaries, with audio-token targets in training (three seeds).
+The paper [[1]](#ref-1) changes training-only supervision (M02), adding label-conditioned mutual-information discriminators on front-end patches and the pooled sequence, and visual processing (M06), adding learned frame weights; both are standard. No prior lip-reading decoder trains a neural MI estimator against the word label (0 of 193, Appendix), but LMIM is the local objective of [[2]](#ref-2) with the label in place of the global feature, label MI was already a lip-reading criterion [[3]](#ref-3), and learned frame weights were already used on LRW [[4]](#ref-4). The gains are 2.27 points on LRW and 0.44 on LRW-1000<!--calc-->, no spread reported, from a baseline 2.19 points below the best prior single stream<!--calc--> [[5]](#ref-5). The LRW state-of-the-art claim rests on 0.08 points over that untabulated 84.33%<!--calc-->, about 20 of 25,000 test clips<!--calc-->. Today [[6]](#ref-6) [later] reaches 93.2% on LRW without word boundaries, with audio-token targets in training (three seeds).
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: label mutual-information discriminators
 
-**Usual approach:** word-label cross-entropy only; MI named in 0 of 17 prior LRW / LRW-1000 decoders (pattern match, Appendix), as in [[7]](#ref-7), which applies the label at every time step. The paper adds discriminators scoring features with true or shuffled labels (§III-B).
+**Usual approach:** word-label cross-entropy only; MI named in 0 of 17 prior LRW / LRW-1000 decoders (Appendix), as in [[7]](#ref-7), which applies the label at every time step. The paper adds discriminators scoring features with true or shuffled labels (§III-B).
 
-**State of the art:** [[6]](#ref-6) [later] (2024) uses a training-only audio-token target and reaches 93.2% on LRW (three seeds), 8.79 points above the target (inference).
+**State of the art:** [[6]](#ref-6) [later] (2024) uses a training-only audio-token target and reaches 93.2% on LRW (three seeds), 8.79 points above the target<!--calc-->.
 
-Of 193 prior decoders, 5 use label MI (Appendix): for feature selection [[8]](#ref-8) and as the MMI criterion of a visual DNN [[3]](#ref-3); neither is cited. The target takes its estimator from [[2]](#ref-2) and f-GAN (§III-B) and presents per-patch MI as a departure from "most existing work" (§III-B), yet [[2]](#ref-2) already maximizes MI between a representation and every patch with a concatenate-and-1x1-convolve discriminator; the new step is the word label. No auxiliary per-frame cross-entropy control is run (Tables I-IV). LMIM adds 1.19 points on LRW (6.7% relative error reduction) and 0.34 on LRW-1000 (inference). Verdict: standard, because label MI is a prior criterion (5 of 193), the local form comes from the cited source, and the two-dataset gains have no spread.
+Of 193 prior decoders, 5 use label MI (Appendix): for feature selection [[8]](#ref-8) and as the MMI criterion of a visual DNN [[3]](#ref-3); neither is cited. The target takes its estimator from [[2]](#ref-2) and f-GAN (§III-B) and presents per-patch MI as a departure from "most existing work" (§III-B), yet [[2]](#ref-2) already maximizes MI between a representation and every patch with a concatenate-and-1x1-convolve discriminator; the new step is the word label. No auxiliary per-frame cross-entropy control is run (Tables I-IV). LMIM adds 1.19 points on LRW (6.7% relative error reduction) and 0.34 on LRW-1000<!--calc-->. Verdict: standard, because label MI is a prior criterion (5 of 193), the local form comes from the cited source, and the two-dataset gains have no spread.
 
 ### M06 Processing: learned frame weighting with GMIM
 
-**Usual approach:** no learned frame weighting in 13 of 17 prior LRW / LRW-1000 decoders (pattern match, read; Appendix); the target's baseline averages Bi-GRU outputs (§III-C). The paper adds an LSTM weighting each frame, kept at test (Fig. 4).
+**Usual approach:** no learned frame weighting in 13 of 17 prior LRW / LRW-1000 decoders (read; Appendix); the target's baseline averages Bi-GRU outputs (§III-C). The paper adds an LSTM weighting each frame, kept at test (Fig. 4).
 
-**State of the art:** [[6]](#ref-6) [later] (2024): 93.2% on LRW without and 95.0% with word boundaries, so supplied boundaries still add 1.8 points (inference).
+**State of the art:** [[6]](#ref-6) [later] (2024): 93.2% on LRW without and 95.0% with word boundaries, so supplied boundaries still add 1.8 points<!--calc-->.
 
-The authors credit attention that selects key frames to [[9]](#ref-9) (§II-A), but not the frame weights that "select important frames" in [[4]](#ref-4), cited only for its 2D and 3D features. GMIM adds 1.08 points on LRW and 0.10 on LRW-1000 (inference); the authors explain the small LRW-1000 gain by fewer useless frames (§IV-F) and fix the front end "for the sake of fairness" (§IV-E), yet the comparison adds an LSTM and a training stage, with no row training the weighting without GMIM. Verdict: standard.
+The authors credit attention that selects key frames to [[9]](#ref-9) (§II-A), but not the frame weights that "select important frames" in [[4]](#ref-4), cited only for its 2D and 3D features. GMIM adds 1.08 points on LRW and 0.10 on LRW-1000<!--calc-->; the authors explain the small LRW-1000 gain by fewer useless frames (§IV-F) and fix the front end "for the sake of fairness" (§IV-E), yet the comparison adds an LSTM and a training stage, with no row training the weighting without GMIM. Verdict: standard.
 
 ### M12 Evaluation: LRW and LRW-1000 claims
 
@@ -30,31 +30,31 @@ The authors credit attention that selects key frames to [[9]](#ref-9) (§II-A), 
 
 **State of the art:** LRW 93.2% (2024) [[6]](#ref-6) [later]; LRW-1000 48.09% without and 59.41% with word boundaries [[10]](#ref-10) [later], 58.2% with audio-token targets, boundaries not stated [[6]](#ref-6).
 
-The claim is limited to no extra data or pre-trained models (§I), which excludes [[11]](#ref-11), but not the 84.33% of [[5]](#ref-5), which §II-A describes only by its word-boundary variant. The no-MI baseline (82.14%, ResNet-18, 88x88) sits below the 83.0% of [[7]](#ref-7) (ResNet-34, 112x112); the authors concede it "is not the best" (§IV-F). On LRW-1000 the baseline alone beats the prior 38.19% [[12]](#ref-12) by 0.16 points (inference). [Concurrent]: [[13]](#ref-13) 85.3% and 41.4%; same-group mouth-crop [[14]](#ref-14) 83.30% and 38.64%, [[15]](#ref-15) 84.13% and 41.93%, [[16]](#ref-16) 83.5% and 38.7%. Verdict: standard.
+The claim is limited to no extra data or pre-trained models (§I), which excludes [[11]](#ref-11), but not the 84.33% of [[5]](#ref-5), which §II-A describes only by its word-boundary variant. The no-MI baseline (82.14%, ResNet-18, 88x88) sits below the 83.0% of [[7]](#ref-7) (ResNet-34, 112x112); the authors concede it "is not the best" (§IV-F). On LRW-1000 the baseline alone beats the prior 38.19% [[12]](#ref-12) by 0.16 points<!--calc-->. [Concurrent]: [[13]](#ref-13) 85.3% and 41.4%; same-group mouth-crop [[14]](#ref-14) 83.30% and 38.64%, [[15]](#ref-15) 84.13% and 41.93%, [[16]](#ref-16) 83.5% and 38.7%. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | LRW, LRW-1000 video | As in LRW | – | standard |
-| M02 Training-only supervision | Label-conditioned MI discriminators on front-end patches (LMIM) and pooled sequence (GMIM) | Word-label cross-entropy only, no MI term, prior LRW n=17 (pattern match 17) | [[6]](#ref-6) (2024): 93.2% LRW, audio-token training targets | standard |
+| M02 Training-only supervision | Label-conditioned MI discriminators on front-end patches (LMIM) and pooled sequence (GMIM) | Word-label cross-entropy only, no MI term, prior LRW n=17 (17) | [[6]](#ref-6) (2024): 93.2% LRW, audio-token training targets | standard |
 | M03 Training and adaptation | End-to-end Adam; GMIM stage with front end fixed, then joint | As in [[17]](#ref-17) | – | standard |
 | M04 Use-time action | Pre-segmented word clips, no boundary input | As in LRW | – | standard |
 | M05 Sensors | 88x88 mouth crop (LRW) or resized mouth region (LRW-1000) | As in LRW | – | standard |
-| M06 Processing and decoding | ResNet-18 + 3-layer Bi-GRU; LSTM frame weights kept at test | No learned frame weighting, prior LRW n=17 (pattern match 13) | [[6]](#ref-6) (2024): 93.2% LRW without, 95.0% with word boundaries | standard |
+| M06 Processing and decoding | ResNet-18 + 3-layer Bi-GRU; LSTM frame weights kept at test | No learned frame weighting, prior LRW n=17 (13) | [[6]](#ref-6) (2024): 93.2% LRW without, 95.0% with word boundaries | standard |
 | M07 Lexicon and LM | None (closed word classes) | As in LRW | – | standard |
 | M08 Output | One word class per clip | As in LRW | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
 | M11 Reference construction | LRW and LRW-1000 labels and splits | As in LRW | – | standard |
-| M12 Evaluation | One top-1 value per benchmark, no run count | One top-1 value, no run count, prior LRW n=17 (pattern match 17) | [[6]](#ref-6) (2024): 93.2% LRW; [[10]](#ref-10) (2025): 48.09% LRW-1000 without, 59.41% with word boundaries | standard |
+| M12 Evaluation | One top-1 value per benchmark, no run count | One top-1 value, no run count, prior LRW n=17 (17) | [[6]](#ref-6) (2024): 93.2% LRW; [[10]](#ref-10) (2025): 48.09% LRW-1000 without, 59.41% with word boundaries | standard |
 | M13 Device and cost | No cost or latency; weighting LSTM added at test | As in LRW | – | standard |
 
 ## Where the claims outrun the evidence
 
-- "New state-of-the-art" on LRW (§IV-F): 0.08 points over a cited, untabulated prior [[5]](#ref-5), no spread (inference).
+- "New state-of-the-art" on LRW (§IV-F): 0.08 points over a cited, untabulated prior [[5]](#ref-5), no spread<!--calc-->.
 - "Unsupervised way, because we never need any extra data" (§III-B): the same section feeds the one-hot label to the discriminator.
-- Fine-grained features (§IV-D): Table II shows 10 chosen classes; at 50 test clips per class [[7]](#ref-7), each 4-12 point gain is 2-6 clips (inference). The text pairs POLITICAL with POLITICIANS, the table with POLITICS.
+- Fine-grained features (§IV-D): Table II shows 10 chosen classes; at 50 test clips per class [[7]](#ref-7), each 4-12 point gain is 2-6 clips<!--calc-->. The text pairs POLITICAL with POLITICIANS, the table with POLITICS.
 - "About 1.21%" LMIM gain (§IV-F) against 1.19 points in Table III.
 
 ## What the field needs next

@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) changes the use-time language stage (M07), where an LLM 
 
 ### M07 Use-time language information: LLM correction with audible context
 
-**Usual approach:** a neural language model, the most frequently named design (70 of 539 prior sentence-level lip-reading studies, pattern match, Appendix); LLM correction of N-best lists in 7, among them DualHyp, which composes ASR and VSR lists with per-segment reliability prompts [[2]](#ref-2), and LipGER [[3]](#ref-3). The paper's gap placeholder is the nearest analogue to those prompts; none of the 539 fills a silenced span from audible context (Appendix).
+**Usual approach:** a neural language model, the most frequently named design (70 of 539 prior sentence-level lip-reading studies, Appendix); LLM correction of N-best lists in 7, among them DualHyp, which composes ASR and VSR lists with per-segment reliability prompts [[2]](#ref-2), and LipGER [[3]](#ref-3). The paper's gap placeholder is the nearest analogue to those prompts; none of the 539 fills a silenced span from audible context (Appendix).
 
 **State of the art:** the best LRS3 visual-only WER from public data is 17.6% (2026), USR 2.0 Huge, no external language model, 656 h labelled, 2,649 h unlabelled; the same table lists 12.8% for a model trained on 100,000 h of non-public data [[6]](#ref-6). The paper's reader, Auto-AVSR (2023), reports 19.1% with 3,448 h and an external language model [[7]](#ref-7).
 
-The language stage raises pooled exact recovery from 30.7% to 36.2% (Table 24), 18% relative (inference), and from 30.7% to 33.7% on Spanish and French (Table 5b); context alone gives 3.2%. The authors find the LLM chooses among and edits the candidates (App. D.9), the priors' design. Verdict: standard.
+The language stage raises pooled exact recovery from 30.7% to 36.2% (Table 24), 18% relative<!--calc-->, and from 30.7% to 33.7% on Spanish and French (Table 5b); context alone gives 3.2%. The authors find the LLM chooses among and edits the candidates (App. D.9), the priors' design. Verdict: standard.
 
 ### M06 Decoder: generative restoration and test-time selection
 
-**Usual approach:** a mask or filter on the noisy mixture, the most frequently named design (54 of 84 prior pattern matches, upper bound, Appendix); generative resynthesis in 26; speech-gap inpainting in 3 [[8]](#ref-8), [[9]](#ref-9), none of the 84 conditioned on a transcript. Outside that set, AlignDiT regenerates a marked span from video and transcript [[4]](#ref-4), and SpeechPainter from audio and transcript [[5]](#ref-5), as the authors cite (Sec. 3).
+**Usual approach:** a mask or filter on the noisy mixture, the most frequently named design (54 of 84 prior , upper bound, Appendix); generative resynthesis in 26; speech-gap inpainting in 3 [[8]](#ref-8), [[9]](#ref-9), none of the 84 conditioned on a transcript. Outside that set, AlignDiT regenerates a marked span from video and transcript [[4]](#ref-4), and SpeechPainter from audio and transcript [[5]](#ref-5), as the authors cite (Sec. 3).
 
 **State of the art:** audio-visual inpainting of 160 to 1600 ms gaps on GRID reaches PESQ 2.21 (2023) [[9]](#ref-9), with no word-recovery measure.
 
@@ -26,7 +26,7 @@ Given the same transcript plus the span, AlignDiT recovers 35.7% of spans agains
 
 ### M12 Evaluation and reference construction (M11)
 
-**Usual approach:** in the 84 prior restoration studies, PESQ or STOI (66) rather than ASR WER (17), with an interval in 2; in 5 prior text-and-video-to-speech studies, ASR WER in 5, a listener test in 5, an interval in none (pattern match, Appendix).
+**Usual approach:** in the 84 prior restoration studies, PESQ or STOI (66) rather than ASR WER (17), with an interval in 2; in 5 prior text-and-video-to-speech studies, ASR WER in 5, a listener test in 5, an interval in none (Appendix).
 
 **State of the art:** inpainting is scored by PESQ, STOI and MAE without word recovery [[9]](#ref-9) (2023). The paper adds word recovery, bootstrap intervals over videos, a second recognizer and listener agreement (Spearman 0.71, App. E.1); intervals appear in 2 restoration studies (Appendix), so: standard.
 
@@ -39,21 +39,21 @@ Given the same transcript plus the span, AlignDiT recovers 35.7% of spans agains
 | M03 Training and adaptation | LoRA on pretrained LLM and generator, about 12 h | Supervised fine-tuning | – | standard |
 | M04 Use-time action | Voiced speech | Voiced speech | – | standard |
 | M05 Sensors | RGB video plus one audio track | RGB face video | – | standard |
-| M06 Processing and decoding | Diffusion regeneration conditioned on a transcript; six-way vote | Mask or filter most named; of 84 prior (pattern match 54) | [[9]](#ref-9) PESQ 2.21, GRID, 160-1600 ms gaps | standard |
-| M07 Lexicon and LM | LLM edits a 10-best lip-reading list using audible context | Neural LM most named; of 539 prior (pattern match 70) | [[6]](#ref-6) 17.6% LRS3, public data, no LM | standard |
+| M06 Processing and decoding | Diffusion regeneration conditioned on a transcript; six-way vote | Mask or filter most named; of 84 prior (54) | [[9]](#ref-9) PESQ 2.21, GRID, 160-1600 ms gaps | standard |
+| M07 Lexicon and LM | LLM edits a 10-best lip-reading list using audible context | Neural LM most named; of 539 prior (70) | [[6]](#ref-6) 17.6% LRS3, public data, no LM | standard |
 | M08 Output | Restored speech plus transcript | Text or speech | – | standard |
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | WhisperX references; Whisper-verified cuts | No field count | – | standard |
-| M12 Evaluation | Whisper-scored recovery and WER; bootstrap intervals; listeners | ASR WER; of 5 prior (pattern match 5) | [[9]](#ref-9) PESQ/STOI, no word measure | standard |
+| M12 Evaluation | Whisper-scored recovery and WER; bootstrap intervals; listeners | ASR WER; of 5 prior (5) | [[9]](#ref-9) PESQ/STOI, no word measure | standard |
 | M13 Device and cost | Six passes of about 11 s per window on one H100 | Cost often reported | – | standard |
 
 ## Where the claims outrun the evidence
 
-- Sec. 5.1 claims "the best results across all word-accuracy and span-recovery metrics"; the authors concede the Auto-AVSR version only matches USR 2.0 (Sec. 5.1, App. D.1). With USR 2.0 the gain is 8 points (43.8% against 35.8%, Table 2), 22% relative (inference), with no interval in the main text.
-- The noisy average (25.5% against 52.0%, Table 3) is inflated by the competing talker (104.3% for USR 2.0 with audio); over the other four conditions the means are 26.6% and 38.9% (inference). The authors' own ties with VisualVoice and at −5 dB babble (Sec. 5.2) undercut "outperforming all baselines".
+- Sec. 5.1 claims "the best results across all word-accuracy and span-recovery metrics"; the authors concede the Auto-AVSR version only matches USR 2.0 (Sec. 5.1, App. D.1). With USR 2.0 the gain is 8 points (43.8% against 35.8%, Table 2), 22% relative<!--calc-->, with no interval in the main text.
+- The noisy average (25.5% against 52.0%, Table 3) is inflated by the competing talker (104.3% for USR 2.0 with audio); over the other four conditions the means are 26.6% and 38.9%<!--calc-->. The authors' own ties with VisualVoice and at −5 dB babble (Sec. 5.2) undercut "outperforming all baselines".
 - The Parakeet check holds context and evidence fixed (Appendix D.6), leaving Whisper's in-pipeline role untested.
-- Hard set (Sec. 5.4): 16 of 44 windows are films or animation, where context alone recovers 23.3% against 8.6% (Table 24); LLM pre-training overlap with film dialogue is not discussed (inference).
+- Hard set (Sec. 5.4): 16 of 44 windows are films or animation, where context alone recovers 23.3% against 8.6% (Table 24); LLM pre-training overlap with film dialogue is not discussed<!--calc-->.
 - The generator uses a fixed seed (Appendix B.1): no spread over generator seeds.
 
 ## What the field needs next

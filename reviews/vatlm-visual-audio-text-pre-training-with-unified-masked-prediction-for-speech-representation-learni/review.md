@@ -4,7 +4,7 @@ Qiushi Zhu, Long Zhou, Ziqiang Zhang, Shujie Liu, Binxing Jiao, Jie Zhang, Liron
 
 ## Verdict
 
-The paper [[1]](#ref-1) adds two training components to AV-HuBERT [[2]](#ref-2): unpaired text as unit targets (M02) and an audio-only corpus (M03). The text route is new for lip reading (0 of 266 prior, Appendix), but its loss is worth 0.3 VSR WER points at one budget, no spread reported (inference): standard. M03 is standard: five prior decoders used an audio-only corpus (Appendix), as did u-HuBERT [[3]](#ref-3) [concurrent]. The main confound is labels: the "only 30h labeled LRS3 data" framing (Sec. I) and the "-" under "Extra labeled" in Table I omit 452 h of transcribed TED-LIUM3 audio, whose loss gives 2.6 of the 3.8-point VSR gain at the 433 h budget (Table III, inference). Pseudo-labelling without extra data now reaches 21.5% against VATLM's self-trained 26.2% VSR WER at the same hours (503M against 332M parameters) [[4]](#ref-4) [later].
+The paper [[1]](#ref-1) adds two training components to AV-HuBERT [[2]](#ref-2): unpaired text as unit targets (M02) and an audio-only corpus (M03). The text route is new for lip reading (0 of 266 prior, Appendix), but its loss is worth 0.3 VSR WER points at one budget, no spread reported<!--calc-->: standard. M03 is standard: five prior decoders used an audio-only corpus (Appendix), as did u-HuBERT [[3]](#ref-3) [concurrent]. The main confound is labels: the "only 30h labeled LRS3 data" framing (Sec. I) and the "-" under "Extra labeled" in Table I omit 452 h of transcribed TED-LIUM3 audio, whose loss gives 2.6 of the 3.8-point VSR gain at the 433 h budget (Table III)<!--calc-->. Pseudo-labelling without extra data now reaches 21.5% against VATLM's self-trained 26.2% VSR WER at the same hours (503M against 332M parameters) [[4]](#ref-4) [later].
 
 ## Against the field, component by component
 
@@ -12,7 +12,7 @@ The paper [[1]](#ref-1) adds two training components to AV-HuBERT [[2]](#ref-2):
 
 **Usual approach:** 262 of 266 prior decoders use extra text, if at all, only in an external language model (regex term search, upper bound, Appendix). Four train on text with no recording, three via synthesized lip video such as DualLip [[5]](#ref-5), one via a text-trained viseme stage [[6]](#ref-6). VATLM maps text to AV-HuBERT units with a phoneme-to-unit model credited to SpeechLM [[7]](#ref-7) and SpeechUT [[8]](#ref-8) [concurrent], from overlapping authors (Sec. III-C): 0 of 266 prior and 0 of 37 [concurrent] decoders do this (Appendix).
 
-**State of the art:** In 2026 USR 2.0 [[4]](#ref-4) [later] reaches 21.5% VSR and 1.0% AVSR WER (Large, 503M, LRS3 plus VoxCeleb2 unlabelled, 433 h labelled, CTC-attention beam 40) against 26.2% and 1.2% for VATLM Large with self-training (332M, beam 50, no LM, Table I): 18% and 17% lower (inference).
+**State of the art:** In 2026 USR 2.0 [[4]](#ref-4) [later] reaches 21.5% VSR and 1.0% AVSR WER (Large, 503M, LRS3 plus VoxCeleb2 unlabelled, 433 h labelled, CTC-attention beam 40) against 26.2% and 1.2% for VATLM Large with self-training (332M, beam 50, no LM, Table I): 18% and 17% lower<!--calc-->.
 
 Without the text loss VSR WER moves from 48.0% to 48.3%, AVSR from 3.6% to 3.7% (Table III, Base, 30 h). The authors find extra speech more useful than extra text (Sec. VII). DualLip showed its text gain (GRID CER 10.9% to 2.66% with duration, 10% paired, speaker-dependent) [[5]](#ref-5). Against the 266 prior decoders (Appendix) their hedged claim holds: "To the best of our knowledge, this is the first work to integrate both visual information and textual information into speech representation learning in a unified framework" (Sec. VI). VATT [[9]](#ref-9), which they cite, joined video, audio and text outside speech recognition. Standard.
 
@@ -30,7 +30,7 @@ Without VATLM's audio loss AVSR WER rises from 3.6% to 3.9% (Table III). On LRS2
 
 **State of the art:** In 2026 USR 2.0 reports 36.2±0.5% VSR and 2.9±0.1% AVSR WER over three seeds (86M Base, LRS3 only, 30 h, Table 13) [[4]](#ref-4) [later].
 
-Ma et al. report 0.2- to 0.5-point SDs on LRS3 (Table 2); Table I lists their best-of-ten values (37.9%, 31.5%), not the means (38.6%, 32.1%). VATLM's 0.2- to 0.3-point margins sit inside that spread (inference). On the typical-of-the-field yardstick (18 of 21) M12 is standard.
+Ma et al. report 0.2- to 0.5-point SDs on LRS3 (Table 2); Table I lists their best-of-ten values (37.9%, 31.5%), not the means (38.6%, 32.1%). VATLM's 0.2- to 0.3-point margins sit inside that spread<!--calc-->. On the typical-of-the-field yardstick (18 of 21) M12 is standard.
 
 ## The 13 components
 
@@ -53,7 +53,7 @@ Ma et al. report 0.2- to 0.5-point SDs on LRS3 (Table 2); Table I lists their be
 ## Where the claims outrun the evidence
 
 - §I credits the gain to "only 30h labeled LRS3 data", Table I lists no extra labels; the 452 h audio-text loss alone lowers VSR WER from 51.8% (AV-HuBERT Base, Table I) to 49.2% (§V-D). The text route also rests on these transcripts, a limitation the authors list (§VII).
-- §I gives 8.4% relative VSR reduction for 42.6% against 46.1%, which is 7.6% (inference), and AVSR 3.8% where Table I has 4.0%.
+- §I gives 8.4% relative VSR reduction for 42.6% against 46.1%, which is 7.6%<!--calc-->, and AVSR 3.8% where Table I has 4.0%.
 - §V-D says WER "rises significantly" without both unpaired losses (48.0% to 49.2% VSR), untested.
 - §V-C assigns 24.3 to AVSR and 2.3 to VSR; Table II lists them the other way.
 - Paired audio and LRS3 both come from TED talks (§IV-A); test-talk overlap is not addressed.

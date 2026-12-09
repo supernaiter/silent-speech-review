@@ -41,45 +41,45 @@ The paper [[1]](#ref-1) changes two components: carrier phase on 8 near-ultrason
 
 ### M05 Sensors: phase of near-ultrasonic reflections
 
-**Usual approach:** Doppler-shift features from a continuous-wave carrier, 16 of the 28 studies on active acoustic speech sensing (pattern match with full-text recall; Appendix), back to a 40 kHz ultrasonic emitter [[5]](#ref-5). The paper replaces Doppler with I/Q phase, delta and double-delta on 8 carriers (17–23 kHz) of a commodity phone.
+**Usual approach:** Doppler-shift features from a continuous-wave carrier, 16 of the 28 studies on active acoustic speech sensing (with full-text recall; Appendix), back to a 40 kHz ultrasonic emitter [[5]](#ref-5). The paper replaces Doppler with I/Q phase, delta and double-delta on 8 carriers (17–23 kHz) of a commodity phone.
 
 **State of the art:** in 2026, a dataset baseline on acoustic-sensing eyewear reached 26.3% WER on open-vocabulary silent speech from FMCW echo profiles alone (5,356 word types, one speaker) [[6]](#ref-6) [later]; against 29 words, the two do not rank.
 
-None of the 28 studies in the Appendix uses carrier phase apart from the target; later work moved to FMCW echo profiles (12, pattern match). The authors take the case against Doppler from device-free gesture tracking (Sec. 1) [[2]](#ref-2). The 2007 prior gave 70.5% WER on clean digits in its ultrasonic-only column (Table 1) [[5]](#ref-5), a different task. Within the target, phase delta plus double-delta (11.2%) beats Doppler (29.4%), 62% relative (inference), but raw phase (32.1%) is worse than Doppler, and only phase got deltas (Table 2). One split, no seeds. Verdict: standard.
+None of the 28 studies in the Appendix uses carrier phase apart from the target; later work moved to FMCW echo profiles (12). The authors take the case against Doppler from device-free gesture tracking (Sec. 1) [[2]](#ref-2). The 2007 prior gave 70.5% WER on clean digits in its ultrasonic-only column (Table 1) [[5]](#ref-5), a different task. Within the target, phase delta plus double-delta (11.2%) beats Doppler (29.4%), 62% relative<!--calc-->, but raw phase (32.1%) is worse than Doppler, and only phase got deltas (Table 2). One split, no seeds. Verdict: standard.
 
 ### M06 Decoding: attention encoder-decoder versus CTC
 
-**Usual approach:** hybrid CTC/attention is named in 79 of the 132 studies whose full text names both decoders (pattern match with full-text recall; Appendix), mentions, not use; lip reading used it in 2018 [[4]](#ref-4). The paper tests only the two pure forms.
+**Usual approach:** hybrid CTC/attention is named in 79 of the 132 studies whose full text names both decoders (with full-text recall; Appendix), mentions, not use; lip reading used it in 2018 [[4]](#ref-4). The paper tests only the two pure forms.
 
-**State of the art:** Auto-AVSR (2023) trains with joint CTC/attention and reaches 14.6% visual-only WER on LRS2 [[7]](#ref-7) [later]. The closest controlled comparison of the pure forms is from 2018: Transformer 50.0% against 55.0% WER for the best CTC model (Table 1) on a shared front end, 9% relative (inference), attributed to the attention model learning the corpus [[3]](#ref-3).
+**State of the art:** Auto-AVSR (2023) trains with joint CTC/attention and reaches 14.6% visual-only WER on LRS2 [[7]](#ref-7) [later]. The closest controlled comparison of the pure forms is from 2018: Transformer 50.0% against 55.0% WER for the best CTC model (Table 1) on a shared front end, 9% relative<!--calc-->, attributed to the attention model learning the corpus [[3]](#ref-3).
 
-The target's gaps are 3.7 against 2.6%, 10.5 against 8.4% and 8.8 against 8.1% (bar labels, Fig. 4(c)), 30%, 20% and 8% relative (inference), no spread. Direction and explanation repeat [[3]](#ref-3); 3 studies make this comparison (confirmed; Appendix). Verdict: standard.
+The target's gaps are 3.7 against 2.6%, 10.5 against 8.4% and 8.8 against 8.1% (bar labels, Fig. 4(c)), 30%, 20% and 8% relative<!--calc-->, no spread. Direction and explanation repeat [[3]](#ref-3); 3 studies make this comparison (confirmed; Appendix). Verdict: standard.
 
 ### M12 Evaluation: how test data are separated
 
-**Usual approach:** a user-held-out test, 7 of the 22 ledger matches on acoustic sensing (pattern match; Appendix), as with 5 disjoint test speakers in 2007 [[5]](#ref-5). The paper reports a random split (2.6%), leave-one-domain-out (8.4%) and leave-one-sentence-out (8.1%).
+**Usual approach:** a user-held-out test, 7 of the 22 matches on acoustic sensing (Appendix), as with 5 disjoint test speakers in 2007 [[5]](#ref-5). The paper reports a random split (2.6%), leave-one-domain-out (8.4%) and leave-one-sentence-out (8.1%).
 
 **State of the art:** in 2025, near-ultrasonic FMCW on a 41-word set gave within-user (WER-w) 4.56–8.96% and cross-user (WER-c) 14.22–19.05% WER even after fine-tuning on 10 words per new user [[8]](#ref-8) [later].
 
-The target's cross-domain 8.4% sits at that within-user level (inference); tasks differ, so this is context, not evidence. The test holds out users and environments, matching the usual approach; the defect is tuning on random-split validation data that covers all users (Sec. 4.3). Verdict: standard.
+The target's cross-domain 8.4% sits at that within-user level<!--calc-->; tasks differ, so this is context, not evidence. The test holds out users and environments, matching the usual approach; the defect is tuning on random-split validation data that covers all users (Sec. 4.3). Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Silent mouthing of prompted sentences | Overt or attempted speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Word label sequences from the prompts | Paired audio or text labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | From scratch; time-scaling augmentation | Supervised training per task (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Handheld phone, user-chosen distance | Silent articulation at use (slot-filled 6,538) | – | standard |
-| M05 Sensors | I/Q phase with deltas on 8 carriers (17–23 kHz), phone speaker and microphone | Doppler-shift features (pattern match 16) | 26.3% WER open vocabulary, FMCW eyewear, 2026 [[6]](#ref-6) [later] | standard |
-| M06 Processing and decoding | CNN plus attention encoder-decoder (LSTM) | Hybrid CTC/attention (pattern match 79) | Joint CTC/attention, 14.6% WER visual-only, LRS2, 2023 [[7]](#ref-7) [later] | standard |
-| M07 Lexicon and LM | Beam search; beam width and any external language model not stated | Language model or lexicon (slot-filled 120) | – | not reported |
-| M08 Output | Word sequence | Text (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | Absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Private: 54 sentences, 29 words, 10 volunteers | Study-specific corpus (slot-filled 239) | – | standard |
-| M12 Evaluation | WER: random, leave-one-domain-out, leave-one-sentence-out | User held out (pattern match 7) | Cross-user WER 14.22–19.05%, 41 words, 2025 [[8]](#ref-8) [later] | standard |
-| M13 Device and cost | Commodity phone, deployment claimed | Laboratory, offline (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | Silent mouthing of prompted sentences | Overt or attempted speech (4,015) | – | standard |
+| M02 Training-only supervision | Word label sequences from the prompts | Paired audio or text labels (31) | – | standard |
+| M03 Training and adaptation | From scratch; time-scaling augmentation | Supervised training per task (1,608) | – | standard |
+| M04 Use-time action | Handheld phone, user-chosen distance | Silent articulation at use (6,538) | – | standard |
+| M05 Sensors | I/Q phase with deltas on 8 carriers (17–23 kHz), phone speaker and microphone | Doppler-shift features (16) | 26.3% WER open vocabulary, FMCW eyewear, 2026 [[6]](#ref-6) [later] | standard |
+| M06 Processing and decoding | CNN plus attention encoder-decoder (LSTM) | Hybrid CTC/attention (79) | Joint CTC/attention, 14.6% WER visual-only, LRS2, 2023 [[7]](#ref-7) [later] | standard |
+| M07 Lexicon and LM | Beam search; beam width and any external language model not stated | Language model or lexicon (120) | – | not reported |
+| M08 Output | Word sequence | Text (3,760) | – | standard |
+| M09 Confirmation | None | Absent (82) | – | not applicable |
+| M10 Correction | None | Absent (82) | – | not applicable |
+| M11 Reference construction | Private: 54 sentences, 29 words, 10 volunteers | Study-specific corpus (239) | – | standard |
+| M12 Evaluation | WER: random, leave-one-domain-out, leave-one-sentence-out | User held out (7) | Cross-user WER 14.22–19.05%, 41 words, 2025 [[8]](#ref-8) [later] | standard |
+| M13 Device and cost | Commodity phone, deployment claimed | Laboratory, offline (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -138,10 +138,10 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
 - [EarCommand: "Hearing" Your Silent Speech Commands In Ear](../earcommand-hearing-your-silent-speech-commands-in-ear/) (2022). Earphone SSI senses ear-canal deformation with inaudible in-ear echoes to recognize silently mouthed commands; abstract reports 10.02% WER on 32 word commands and 12.33% on 25 sentence commands.
-- [Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces](../ultrathin-crystalline-silicon-based-strain-gauges-with-deep-learning-algorithms-for-silent-speech-in/) (2022). Eight silicon strain channels (M05) and a 3D CNN (M06) are standard; two pooled speakers and no seeds put the test (M12) behind; a held-out set reaches 56% before adaptation.
+- [Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces](../ultrathin-crystalline-silicon-based-strain-gauges-with-deep-learning-algorithms-for-silent-speech-in/) (2022). Eight silicon strain channels and a 3D CNN are standard; two pooled speakers and no seeds put the test behind; a held-out set reaches 56% before adaptation.
 - [EchoSpeech: Continuous Silent Speech Recognition on Minimally-obtrusive Eyewear Powered by Acoustic Sensing](../echospeech-continuous-silent-speech-recognition-on-minimally-obtrusive-eyewear-powered-by-acoustic/) (2023). Glasses-mounted inaudible FMCW sonar recognizes silent speech from facial skin echoes: 4.5% WER on 31 commands and 6.1% on connected digits in 12 users, with walking/noise tests and a 73.3 mW demo.
-- [WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions](../wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) (2023). WESPER trains a whisper-to-normal converter with no paired data (M02, ahead); its unit route (M06) is untested against baselines, and its ASR gain trails a recognizer fine-tuned on labelled whisper.
-- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor (M05) and decoder (M06): one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
+- [WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions](../wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) (2023). WESPER trains a whisper-to-normal converter with no paired data, ahead of the field; its unit route is untested against baselines, and its ASR gain trails a recognizer fine-tuned on whisper.
+- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor and decoder: one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
 - [Unvoiced: Designing an LLM-assisted Unvoiced User Interface using Earables](../unvoiced-designing-an-llm-assisted-unvoiced-user-interface-using-earables/) (2024). Twin-IMU earable captures jaw motion during unvoiced speech; spectrograms are transcribed by Whisper and gaps filled by GPT-4, giving 93-99% task completion and 0.07-0.14 WER across 19 users.
 
 ---

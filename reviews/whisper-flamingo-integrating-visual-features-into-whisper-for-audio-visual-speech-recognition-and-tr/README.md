@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) changes three components, all standard. M06, gated cross
 
 ### M06 Processing: gated cross-attention into a pretrained decoder
 
-**Usual approach:** Of 159 prior AVSR studies, 97 name concatenation, 14 cross-modal attention, none gated cross-attention (pattern match, Appendix), the common design per the authors (Sec. 2). Whisper-Flamingo adds zero-initialised tanh-gated attention to lip features in each decoder block of a frozen Whisper (Sec. 2).
+**Usual approach:** Of 159 prior AVSR studies, 97 name concatenation, 14 cross-modal attention, none gated cross-attention (Appendix), the common design per the authors (Sec. 2). Whisper-Flamingo adds zero-initialised tanh-gated attention to lip features in each decoder block of a frozen Whisper (Sec. 2).
 
 **State of the art:** DoubleHelix (2026) [later] reports 3.8% WER at 0 dB babble on LRS3 (3B LLM over frozen encoders, 1,759 h, unspecified babble file, no spread), AVGER 3.7% in the same table [[5]](#ref-5); Whisper-Flamingo gives 5.6% at 433 h and 1,759 h (arXiv v3), on another noise file.
 
@@ -49,7 +49,7 @@ TM-seq2seq attended separately to audio and video in each decoder layer [[6]](#r
 
 ### M03 Training: freeze the fine-tuned recognizer, train the new layers
 
-**Usual approach:** Of 359 prior VSR/AVSR studies, 166 name end-to-end or full fine-tuning, 15 a frozen pretrained encoder, 9 adapters or prompt tuning (pattern match, Appendix). Whisper-Flamingo fine-tunes Whisper on noisy audio, freezes it and adds 630M trained parameters (Sec. 3.1).
+**Usual approach:** Of 359 prior VSR/AVSR studies, 166 name end-to-end or full fine-tuning, 15 a frozen pretrained encoder, 9 adapters or prompt tuning (Appendix). Whisper-Flamingo fine-tunes Whisper on noisy audio, freezes it and adds 630M trained parameters (Sec. 3.1).
 
 **State of the art:** DoubleHelix (2026) [later] keeps both encoders frozen and reaches 0.68% clean LRS3 WER with 1,759 h [[5]](#ref-5); the revision's audio-only Whisper also reaches 0.68% (arXiv v3), so clean LRS3 does not rank training regimes.
 
@@ -57,7 +57,7 @@ AVFormer froze the speech model and trained adapters and a projection [[2]](#ref
 
 ### M08 Output: one model for transcription and En-X translation
 
-**Usual approach:** 552 of 570 prior VSR/AVSR studies name no speech translation or BLEU (pattern match, lower bound, Appendix). The 2 prior translation systems are MuAViC's bilingual AV-HuBERT, fine-tuned per pair (Sec. 3.4) [[4]](#ref-4), and MixSpeech, from lip video [[7]](#ref-7). Whisper-Flamingo uses one parameter set (Table 4).
+**Usual approach:** 552 of 570 prior VSR/AVSR studies name no speech translation or BLEU (lower bound, Appendix). The 2 prior translation systems are MuAViC's bilingual AV-HuBERT, fine-tuned per pair (Sec. 3.4) [[4]](#ref-4), and MixSpeech, from lip video [[7]](#ref-7). Whisper-Flamingo uses one parameter set (Table 4).
 
 **State of the art:** MTC-AVSR (2026) [later] also uses one model, for four directions, trained with MUSAN babble; at 0 dB it reports BLEU 25.2, 23.5, 20.3, 20.5 (Es, Fr, It, Pt) against 25.4, 22.4, 19.3, 19.9 for Whisper-Flamingo Large (its table), ahead except Spanish, on non-identical noise [[8]](#ref-8).
 
@@ -65,7 +65,7 @@ AVFormer froze the speech model and trained adapters and a projection [[2]](#ref
 
 ### M12 Evaluation: noise files, beam size, lone runs (incidental)
 
-**Usual approach:** 125 of 159 prior AVSR studies show no run-variability pattern (pattern match, lower bound, Appendix); so does this paper; its code fixes seed 3407.
+**Usual approach:** 125 of 159 prior AVSR studies show no run-variability pattern (lower bound, Appendix); so does this paper; its code fixes seed 3407.
 
 **State of the art:** USR 2.0 (2026) [later] reports mean and standard deviation over three random seeds, for Base low-resource runs [[9]](#ref-9). Verdict: standard.
 
@@ -75,16 +75,16 @@ AVFormer froze the speech model and trained adapters and a projection [[2]](#ref
 |---|---|---|---|---|
 | M01 Training-time action | Voiced TED speech | Voiced speech | – | standard |
 | M02 Training-only supervision | Transcripts, translations | Text labels | – | standard |
-| M03 Training and adaptation | Whisper fine-tuned, then frozen; new layers trained | End-to-end or full fine-tuning; of 359 prior (pattern match 166) | [[5]](#ref-5) 0.68%, frozen encoders [later] | standard |
+| M03 Training and adaptation | Whisper fine-tuned, then frozen; new layers trained | End-to-end or full fine-tuning; of 359 prior (166) | [[5]](#ref-5) 0.68%, frozen encoders [later] | standard |
 | M04 Use-time action | Voiced speech, added noise | Voiced speech | – | standard |
 | M05 Sensors | Mouth crops; log-Mel audio | Camera plus microphone | – | standard |
-| M06 Processing and decoding | Gated cross-attention in Whisper decoder | Concatenation; of 159 prior (pattern match 97) | [[5]](#ref-5) 3.8% at 0 dB, other noise file [later] | standard |
+| M06 Processing and decoding | Gated cross-attention in Whisper decoder | Concatenation; of 159 prior (97) | [[5]](#ref-5) 3.8% at 0 dB, other noise file [later] | standard |
 | M07 Lexicon and LM | No external LM; beam 15 | Neural LM or none | – | standard |
-| M08 Output | One model: transcript and six En-X | No translation named; of 570 prior (pattern match 552) | [[8]](#ref-8) one model, 4 directions, MUSAN babble [later] | standard |
+| M08 Output | One model: transcript and six En-X | No translation named; of 570 prior (552) | [[8]](#ref-8) one model, 4 directions, MUSAN babble [later] | standard |
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3, MuAViC test splits | Public split | – | standard |
-| M12 Evaluation | No spread; recreated noise | No spread; of 159 prior (pattern match 125) | [[9]](#ref-9) three seeds, Base [later] | standard |
+| M12 Evaluation | No spread; recreated noise | No spread; of 159 prior (125) | [[9]](#ref-9) three seeds, Base [later] | standard |
 | M13 Device and cost | 2.5B parameters, GPUs; no latency | Cost often reported | – | standard |
 
 ## Where the claims outrun the evidence
@@ -153,12 +153,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory (M02) is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
-- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets (M02) and flow post-net (M06) are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (M12 behind).
-- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning (M07) is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
-- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion (M06) is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
-- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding (M06, M03) is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (M12 behind).
-- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss (M02) is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
+- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
+- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets and flow post-net are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (evaluation behind).
+- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
+- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
+- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (evaluation behind).
+- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
 
 ---
 

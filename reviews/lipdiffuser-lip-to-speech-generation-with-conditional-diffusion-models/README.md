@@ -41,15 +41,15 @@ LipDiffuser [[1]](#ref-1) changes the decoder (M06), a diffusion denoiser condit
 
 ### M06 Decoder: diffusion with per-frame MP-FiLM conditioning
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match), 54 use adversarial training and 22 a diffusion decoder; 15 upsample video features to the acoustic rate, the earliest from 1999, and FiLM appears in 1, this paper (Appendix). The closest prior, DiffV2S, conditions its denoiser on concatenated visual features and a speaker embedding (Sec. 3.2.1) [[4]](#ref-4).
+**Usual approach:** Of 165 video-to-speech studies, 54 use adversarial training and 22 a diffusion decoder; 15 upsample video features to the acoustic rate, the earliest from 1999, and FiLM appears in 1, this paper (Appendix). The closest prior, DiffV2S, conditions its denoiser on concatenated visual features and a speaker embedding (Sec. 3.2.1) [[4]](#ref-4).
 
-**State of the art:** [concurrent] Faces-to-Voices (2025) [[5]](#ref-5): 30.45% LRS3 WER at 10 steps, speaker embedding from video, Whisper Medium (Table 2). V2SFlow's 28.5% (M12) uses another recognizer, which gives DiffV2S 39.2% against 41.07% under Whisper Medium [[3]](#ref-3); the scales differ. LipDiffuser's 0.38 (QuartzNet, 1,321 LRS3-CHiME3 files, 32 steps, enrollment audio) cannot be read against it; in its own Table 1 it is 0.02 worse than LipVoicer, about 6% relative (inference).
+**State of the art:** [concurrent] Faces-to-Voices (2025) [[5]](#ref-5): 30.45% LRS3 WER at 10 steps, speaker embedding from video, Whisper Medium (Table 2). V2SFlow's 28.5% (M12) uses another recognizer, which gives DiffV2S 39.2% against 41.07% under Whisper Medium [[3]](#ref-3); the scales differ. LipDiffuser's 0.38 (QuartzNet, 1,321 LRS3-CHiME3 files, 32 steps, enrollment audio) cannot be read against it; in its own Table 1 it is 0.02 worse than LipVoicer, about 6% relative<!--calc-->.
 
 No experiment compares MP-FiLM with concatenation or plain FiLM (Secs. 4-5). Verdict: standard.
 
 ### M02 Training targets: audio-only pretraining and enhanced audio
 
-**Usual approach:** Of 165 video-to-speech studies, 9 name audio-only pretraining and 6 enhanced training audio (pattern match, upper bounds; Appendix); the rest train on paired audio-video data. LipDiffuser pretrains on 960 hours of enhanced LibriSpeech and enhances the LRS3 audio (Sec. 4.1).
+**Usual approach:** Of 165 video-to-speech studies, 9 name audio-only pretraining and 6 enhanced training audio (upper bounds; Appendix); the rest train on paired audio-video data. LipDiffuser pretrains on 960 hours of enhanced LibriSpeech and enhances the LRS3 audio (Sec. 4.1).
 
 **State of the art:** Kefalas et al. (2023) [[2]](#ref-2) pretrained decoders on more than 3,500 hours of audio: on unseen GRID speakers (33-speaker split, Table VII) WER fell from 25.75% to 18.57% when the waveform decoder was initialized from the audio-pretrained one; on seen speakers (Table V) a mel model rose from 2.66% to 3.58% with the frozen pretrained decoder.
 
@@ -57,29 +57,29 @@ LipDiffuser calls the pretraining "required" (Sec. 4.1) but gives no number with
 
 ### M12 Evaluation: reference-free quality and a shared speaker reference
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match), 83 name a listener test, 38 ASR WER, 23 a speaker-similarity score, 22 an audio or enrollment speaker reference, 21 a MOS predictor and 40 an interval or significance test (Appendix). LipDiffuser uses 15 listeners and reports means and standard deviations only.
+**Usual approach:** Of 165 video-to-speech studies, 83 name a listener test, 38 ASR WER, 23 a speaker-similarity score, 22 an audio or enrollment speaker reference, 21 a MOS predictor and 40 an interval or significance test (Appendix). LipDiffuser uses 15 listeners and reports means and standard deviations only.
 
 **State of the art:** V2SFlow (2025) [[3]](#ref-3): 28.5% LRS3 WER with a speaker embedding from audio and from video alike, SECS 0.851 against 0.664 (Table I).
 
-SpkSim is the cosine between enrollment and output embeddings (Sec. 4.3); LipDiffuser, Lip2Speech and IL2S are conditioned on that enrollment, DiffV2S and LipVoicer are not (Table 1). Among systems with the enrollment, LipDiffuser still leads IL2S (SSL) by 0.26, about 70% relative (inference). Faces-to-Voices attributed predictor scores above ground truth to noise in real recordings (Sec. 5.2) [[5]](#ref-5); LipDiffuser's targets are denoised (Sec. 4.1). Verdict: standard.
+SpkSim is the cosine between enrollment and output embeddings (Sec. 4.3); LipDiffuser, Lip2Speech and IL2S are conditioned on that enrollment, DiffV2S and LipVoicer are not (Table 1). Among systems with the enrollment, LipDiffuser still leads IL2S (SSL) by 0.26, about 70% relative<!--calc-->. Faces-to-Voices attributed predictor scores above ground truth to noise in real recordings (Sec. 5.2) [[5]](#ref-5); LipDiffuser's targets are denoised (Sec. 4.1). Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRS3 overt speech; LibriSpeech audio | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Audio-only pretraining; enhanced targets | Audio-only pretraining named (pattern match 9) | [[2]](#ref-2) (2023): GRID unseen 18.57% WER | standard |
-| M03 Training and adaptation | No spread; selection unstated | Training records (slot-filled 1,526) | – | not reported |
-| M04 Use-time action | Overt speech, audio replaced | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | 88x88 mouth crop, BRAVEn | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | MP-ADM diffusion, per-frame MP-FiLM | Adversarial training (pattern match 54) | [[5]](#ref-5) (2025): 30.45% WER (Whisper Medium), 10 steps | standard |
-| M07 Lexicon and LM | Enrollment speaker embedding | Use-time auxiliary information (slot-filled 119) | – | standard |
-| M08 Output | Mel to HiFi-GAN waveform | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS3 plus CHiME3 noise | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | DNSMOS, NISQA, SpkSim, WER, 15 listeners | Listener test (pattern match 83) | [[3]](#ref-3) (2025): 28.5% WER both embeddings | standard |
-| M13 Device and cost | 205M parameters, 60 GPU-hours | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | LRS3 overt speech; LibriSpeech audio | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | Audio-only pretraining; enhanced targets | Audio-only pretraining named (9) | [[2]](#ref-2) (2023): GRID unseen 18.57% WER | standard |
+| M03 Training and adaptation | No spread; selection unstated | Training records (1,526) | – | not reported |
+| M04 Use-time action | Overt speech, audio replaced | Silent or overt (5,595) | – | standard |
+| M05 Sensors | 88x88 mouth crop, BRAVEn | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | MP-ADM diffusion, per-frame MP-FiLM | Adversarial training (54) | [[5]](#ref-5) (2025): 30.45% WER (Whisper Medium), 10 steps | standard |
+| M07 Lexicon and LM | Enrollment speaker embedding | Use-time auxiliary information (119) | – | standard |
+| M08 Output | Mel to HiFi-GAN waveform | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | LRS3 plus CHiME3 noise | Corpus references (234) | – | standard |
+| M12 Evaluation | DNSMOS, NISQA, SpkSim, WER, 15 listeners | Listener test (83) | [[3]](#ref-3) (2025): 28.5% WER both embeddings | standard |
+| M13 Device and cost | 205M parameters, 60 GPU-hours | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -140,9 +140,9 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates (M06) is standard: a 2020 VSR model already served several frame rates; LoRA layouts (M03) have no consistent winner, and no spread is reported.
-- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (M02, new) and a NAM-video corpus (M05) are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
-- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training (M02), interferer and dialog augmentation (M03) and a recorded test (M12) are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
+- [Adaptive Audio-Visual Speech Recognition via Matryoshka-Based Multimodal LLMs](../adaptive-audio-visual-speech-recognition-via-matryoshka-based-multimodal-llms/) (2025). One LLM serving several AV token rates is standard: a 2020 VSR model already served several frame rates; LoRA layouts have no consistent winner, and no spread is reported.
+- [Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset](../advancing-nam-to-speech-conversion-with-novel-methods-and-the-multinam-dataset/) (2025). Video-derived training target (training supervision, new) and a NAM-video corpus are standard: Diff-NAM loses to the unchanged pooled NAM-plus-text target; split and recognizer unstated.
+- [Cocktail-Party Audio-Visual Speech Recognition](../cocktail-party-audio-visual-speech-recognition/) (2025). Silent-face <unk> training, interferer and dialog augmentation and a recorded test are standard; the 67% gain is the fixed-chunk column, set by silent-face time.
 - [Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource](../landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource/) (2025). Lip-landmark graph plus pixel fusion is a standard design (2020 precedent); the 0.90-point low-data gain comes from one unseeded run, and LRW 91.69% stays below 95.0%.
 - [Large Language Models are Strong Audio-Visual Speech Recognition Learners](../large-language-models-are-strong-audio-visual-speech-recognition-learners/) (2025). Llama-AVSR is a strong engineering result but not a new design: VSP-LLM already had a frozen-encoder LoRA LLM decoder; SOTA margins have no spread and under 0.1 WER points.
 - [LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning](../lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear/) (2025). Mandarin lip-to-speech whose gain over Intelligible matches its English-initialization ablation; the tone components move CER little with no repeats reported, and pitch removal leaves TER at 40.9%.

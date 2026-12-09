@@ -4,21 +4,21 @@ Lin, Z., Harte, N. · ICASSP 2025 · 2025 · [doi:10.1109/ICASSP49660.2025.10888
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes evaluation (M12) only: effective SNR gain at a 0 dB audio-only reference, lip masks over a third of each word, and word errors against MaFI norms, for three released AVSR systems. M12 is standard: the dB-shift measure of human audio-visual benefit (§II.A.1) was applied to AVSR in 2001 [[2]](#ref-2) and again in 2003 and 2007 [[3]](#ref-3), [[4]](#ref-4), and the masks and MaFI analysis, with 0 precedents among 161 prior AVSR decoders (pattern match, Appendix), run on LRS2 only with no spread reported. "[L]ow WER does not guarantee high SNR gains" (Abstract) holds for AVEC alone, since AV-RelScore and Auto-AVSR swap order between LRS2 and LRS3 (§IV.A). The main confound is unequal systems: AVEC differs in training hours (818 against 3,448, §II.B), objective and overall WER (15.6% against 3.5% audio-visual at 0 dB, Table I), so a larger dB shift need not mean better visual use (inference). The human comparison is the weakest part: no listener heard the test material, unlike the 14 listeners of the 2001 study [[2]](#ref-2).
+The paper [[1]](#ref-1) changes evaluation (M12) only: effective SNR gain at a 0 dB audio-only reference, lip masks over a third of each word, and word errors against MaFI norms, for three released AVSR systems. M12 is standard: the dB-shift measure of human audio-visual benefit (§II.A.1) was applied to AVSR in 2001 [[2]](#ref-2) and again in 2003 and 2007 [[3]](#ref-3), [[4]](#ref-4), and the masks and MaFI analysis, with 0 precedents among 161 prior AVSR decoders (Appendix), run on LRS2 only with no spread reported. "[L]ow WER does not guarantee high SNR gains" (Abstract) holds for AVEC alone, since AV-RelScore and Auto-AVSR swap order between LRS2 and LRS3 (§IV.A). The main confound is unequal systems: AVEC differs in training hours (818 against 3,448, §II.B), objective and overall WER (15.6% against 3.5% audio-visual at 0 dB, Table I), so a larger dB shift need not mean better visual use<!--calc-->. The human comparison is the weakest part: no listener heard the test material, unlike the 14 listeners of the 2001 study [[2]](#ref-2).
 
 ## Against the field, component by component
 
 ### M12 Evaluation: measuring the visual contribution
 
-**Usual approach:** of 161 prior AVSR decoders, 125 compare audio-visual with audio-only error and 79 name stated SNRs; 56 name degraded or occluded video, 13 run variability, 2 effective SNR gain, and 0 a mask inside each word or word-level visual informativeness (pattern match, Appendix).
+**Usual approach:** of 161 prior AVSR decoders, 125 compare audio-visual with audio-only error and 79 name stated SNRs; 56 name degraded or occluded video, 13 run variability, 2 effective SNR gain, and 0 a mask inside each word or word-level visual informativeness (Appendix).
 
 **State of the art:** in 2026 the same group set four video-only models against the MaFI participants' responses on 2,189 isolated words (out of domain, Spearman): LRS3 training frequency predicts model WER better than MaFI (mean |ρ| 0.35 against 0.22), human split-half ceiling 0.74 [[5]](#ref-5) [later]. A same-database human-machine lipreading comparison already existed [[6]](#ref-6), with the gap attributed to "the use of context" rather than mouth appearance.
 
 *Gain.* Human gains of 16 dB were known before 2001; for machines and listeners Potamianos et al. found about 6 dB at a 10 dB reference and warned that "such gains significantly diverge at other SNRs" [[2]](#ref-2); HMM systems later reached 7.5, 9 and about 10 dB [[3]](#ref-3). The 0 dB reference is sound (§IV), and the authors report that no system reaches 6 dB at 10 dB (§IV.A), but each system gets one crossing point per corpus, for pink noise only (Fig. 1).
 
-*Masks.* Earlier tests occluded lip regions in random chunks [[7]](#ref-7), and AV-RelScore alone was trained on occluded lips (§II.B.3), so its flat 65% response is not comparable with the other two. The 58% to 73% relative increases (§V.B) start from different baselines: Auto-AVSR rises 2.6 and 2.4 points from 3.5%, AVEC 9.0 and 11.4 from 15.6% (Table I) (inference). The paper cites the group's AV Align [[8]](#ref-8) as an audio-visual gain (§I), but not the 2020 finding that AV Align and a WLAS-style model gained nothing from video on LRS2, nor its timing of the visual context, 20 ms audio lead to 80 ms video lead [[9]](#ref-9).
+*Masks.* Earlier tests occluded lip regions in random chunks [[7]](#ref-7), and AV-RelScore alone was trained on occluded lips (§II.B.3), so its flat 65% response is not comparable with the other two. The 58% to 73% relative increases (§V.B) start from different baselines: Auto-AVSR rises 2.6 and 2.4 points from 3.5%, AVEC 9.0 and 11.4 from 15.6% (Table I)<!--calc-->. The paper cites the group's AV Align [[8]](#ref-8) as an audio-visual gain (§I), but not the 2020 finding that AV Align and a WLAS-style model gained nothing from video on LRS2, nor its timing of the visual context, 20 ms audio lead to 80 ms video lead [[9]](#ref-9).
 
-*MaFI.* The authors flag that only 593 of 1,697 LRS2 test words have scores (§VI.A); the count left after their more-than-six-occurrences filter is not given. The largest audio-visual correlation, −0.151 (Table II), explains about 2% of IWER variance (inference). MaFI is predicted by lexical frequency, though not only by it [[10]](#ref-10), and LRS3 training frequency predicts VSR errors better than MaFI [[5]](#ref-5) [later]; the filter removes rare words but does not control frequency.
+*MaFI.* The authors flag that only 593 of 1,697 LRS2 test words have scores (§VI.A); the count left after their more-than-six-occurrences filter is not given. The largest audio-visual correlation, −0.151 (Table II), explains about 2% of IWER variance<!--calc-->. MaFI is predicted by lexical frequency, though not only by it [[10]](#ref-10), and LRS3 training frequency predicts VSR errors better than MaFI [[5]](#ref-5) [later]; the filter removes rare words but does not control frequency.
 
 Verdict: standard. The measure is old and the new analyses rest on one corpus; 13 of 161 prior decoders report run variability, too few to make the omission behind the field, though bootstrap intervals over test items were open to the authors.
 
@@ -37,7 +37,7 @@ Verdict: standard. The measure is old and the new analyses rest on one corpus; 1
 | M09 Confirmation | None | Offline study | – | not applicable |
 | M10 Correction | None | Offline study | – | not applicable |
 | M11 Reference construction | Official LRS2/LRS3 test sets; 593 MaFI words | Corpus test sets | – | standard |
-| M12 Evaluation | Effective SNR gain at 0 dB, word-position masks, MaFI-IWER correlation; no spread | Audio-visual against audio-only error, among 161 prior (pattern match 125) | [[5]](#ref-5) [later]: four video-only models against MaFI participants on 2,189 isolated words; LRS3 training frequency rho 0.35 against MaFI 0.22 (2026) | standard |
+| M12 Evaluation | Effective SNR gain at 0 dB, word-position masks, MaFI-IWER correlation; no spread | Audio-visual against audio-only error, among 161 prior (125) | [[5]](#ref-5) [later]: four video-only models against MaFI participants on 2,189 isolated words; LRS3 training frequency rho 0.35 against MaFI 0.22 (2026) | standard |
 | M13 Device and cost | Offline analysis | Offline study | – | not applicable |
 
 ## Where the claims outrun the evidence
@@ -45,7 +45,7 @@ Verdict: standard. The measure is old and the new analyses rest on one corpus; 1
 - "AVEC exploits visual information better" (§VII): AVEC is CTC-only (§II.B.2), its own paper decodes with a 6-gram LM and Transformer rescoring [[11]](#ref-11), and the paper states no decoder or LM for any system (M07); intermediate CTC is offered as a possible cause, never ablated (§VII).
 - §IV.A calls Auto-AVSR's 2.5 dB on LRS3 "the lowest" and then AV-RelScore's 2.3 dB "the lowest", yet §VII says "the best WER had the lowest effective SNR gain", which the LRS3 values contradict.
 - "[A] mismatch with human speech perception" (§VII) rests on other material; masks start at the forced-aligned acoustic word onset (§V.A), so the visual lead before voicing, 400 ms in the example taken from Karas et al. (§II.A.2), stays visible.
-- Table II gives 14 correlations without intervals or multiple-comparison correction (inference); LRS3 masks are omitted "due to space constraints" (§V.B).
+- Table II gives 14 correlations without intervals or multiple-comparison correction<!--calc-->; LRS3 masks are omitted "due to space constraints" (§V.B).
 
 ## What the field needs next
 

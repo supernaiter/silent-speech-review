@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the use-time action (M04), still-face inner speech paired with overt and listening conditions, and the evaluation (M12), one random forest over all participants on a trial-level split. M04 is standard: of 65 earlier sEMG decoders (keyword matches), 2 instruct no articulation, and Meltzner et al. [[2]](#ref-2) had paired that condition with overt speech in the same speakers and found it no better than random (Appendix). M12 is behind the best comparable work: earlier decoders [[3]](#ref-3), [[2]](#ref-2), [[4]](#ref-4) score each speaker, so the pooled 0.472 cannot test the paper's claim for two participants. The Bayesian null is weaker than it looks: both tables' BF01 (64.45 OOI, 532.81 ZYG) come from the Gaussian model (code, Rmd line 795), whose BF01 of 52.11 also accompanies the skew-normal overt OOI class effect of 1.42 (Table 4). The authors trace the gap to AlterEgo's 92% [[4]](#ref-4) to tuned sensor placement (p. 21) and instructions (pp. 21-22), untested (inference).
+The paper [[1]](#ref-1) changes the use-time action (M04), still-face inner speech paired with overt and listening conditions, and the evaluation (M12), one random forest over all participants on a trial-level split. M04 is standard: of 65 earlier sEMG decoders, 2 instruct no articulation, and Meltzner et al. [[2]](#ref-2) had paired that condition with overt speech in the same speakers and found it no better than random (Appendix). M12 is behind the best comparable work: earlier decoders [[3]](#ref-3), [[2]](#ref-2), [[4]](#ref-4) score each speaker, so the pooled 0.472 cannot test the paper's claim for two participants. The Bayesian null is weaker than it looks: both tables' BF01 (64.45 OOI, 532.81 ZYG) come from the Gaussian model (code, Rmd line 795), whose BF01 of 52.11 also accompanies the skew-normal overt OOI class effect of 1.42 (Table 4). The authors trace the gap to AlterEgo's 92% [[4]](#ref-4) to tuned sensor placement (p. 21) and instructions (pp. 21-22), untested<!--calc-->.
 
 ## Against the field, component by component
 
 ### M04 Use-time action: still-face inner speech with overt and listening conditions
 
-**Usual approach:** Silent articulation without a no-movement condition is tested in 26 of 65 earlier sEMG decoders (keyword matches); 2 allow internal articulation without visible movement, 2 instruct none, 1 of them with an overt condition on the same items and speakers [[2]](#ref-2), and 0 with listening (Appendix). The paper keeps that pairing, adds listening, and monitors the face by video (p. 6).
+**Usual approach:** Silent articulation without a no-movement condition is tested in 26 of 65 earlier sEMG decoders; 2 allow internal articulation without visible movement, 2 instruct none, 1 of them with an overt condition on the same items and speakers [[2]](#ref-2), and 0 with listening (Appendix). The paper keeps that pairing, adds listening, and monitors the face by video (p. 6).
 
-**State of the art:** At the time, 92% median word accuracy on 10 digits (chance 10%, inference), per-user 80/20 splits [[4]](#ref-4) (2018). Today, Wang et al. report 0.90 on nine words plus a null class with unequal labels, pooled random split, a task their abstract calls mimed [[5]](#ref-5) [later] (2020); Ahmadi et al. pair overt and covert phases and reach 0.42 on four classes (chance 0.25) in held-out subjects, 0.46 with covert EMG suppressed [[6]](#ref-6) [later] (2026). The target's 0.472 on two classes is at chance.
+**State of the art:** At the time, 92% median word accuracy on 10 digits (chance 10%)<!--calc-->, per-user 80/20 splits [[4]](#ref-4) (2018). Today, Wang et al. report 0.90 on nine words plus a null class with unequal labels, pooled random split, a task their abstract calls mimed [[5]](#ref-5) [later] (2020); Ahmadi et al. pair overt and covert phases and reach 0.42 on four classes (chance 0.25) in held-out subjects, 0.46 with covert EMG suppressed [[6]](#ref-6) [later] (2026). The target's 0.472 on two classes is at chance.
 
-Motor content, which the authors also invoke (pp. 21-22), plausibly separates the positive priors from the nulls (inference): AlterEgo describes "subtle movements of internal speech articulators" [[4]](#ref-4); Wang et al. assert "no articulator motion" without a check (Sec. 2) [[5]](#ref-5); Meltzner et al., with submental and neck sensors (Sec. 2.1.2), found rehearsal flat despite task engagement (Sec. 4). Verdict: standard. Listening is new among sEMG decoders but has EEG and MEG precedents (Appendix).
+Motor content, which the authors also invoke (pp. 21-22), plausibly separates the positive priors from the nulls<!--calc-->: AlterEgo describes "subtle movements of internal speech articulators" [[4]](#ref-4); Wang et al. assert "no articulator motion" without a check (Sec. 2) [[5]](#ref-5); Meltzner et al., with submental and neck sensors (Sec. 2.1.2), found rehearsal flat despite task engagement (Sec. 4). Verdict: standard. Listening is new among sEMG decoders but has EEG and MEG precedents (Appendix).
 
 ### M12 Evaluation: one pooled forest, trial-level split
 
-**Usual approach:** 39 of 65 earlier sEMG decoders train and test within each speaker (keyword matches), 26 unresolved (Appendix): Maier-Hein et al. report accuracy "for each speaker" [[3]](#ref-3), Meltzner et al. per subject (Table 1) [[2]](#ref-2), Kapur et al. split each user's data [[4]](#ref-4). The target drops the participant column and splits trial rows of all participants (code, Rmd line 973).
+**Usual approach:** 39 of 65 earlier sEMG decoders train and test within each speaker, 26 unresolved (Appendix): Maier-Hein et al. report accuracy "for each speaker" [[3]](#ref-3), Meltzner et al. per subject (Table 1) [[2]](#ref-2), Kapur et al. split each user's data [[4]](#ref-4). The target drops the participant column and splits trial rows of all participants (code, Rmd line 973).
 
 **State of the art:** Per-participant 25-fold cross-validation against a 100-repeat label-shuffle chance; facial sEMG alone reaches 39.3% on five emotion classes (chance 20%) in a five-participant imagined-vocalisation subsample [[7]](#ref-7) [later] (2026).
 
@@ -62,7 +62,7 @@ The forest is labelled exploratory (p. 13). Neither Bayesian specification lets 
 | M01 Training-time action | Trained on the tested condition | Training on the tested mode | – | standard |
 | M02 Training-only supervision | Prompted class label | Prompted labels | – | standard |
 | M03 Training and adaptation | One forest per condition | Per-condition training (speaker pooling judged under M12) | – | standard |
-| M04 Use-time action | Inner, overt, listening; same 20 nonwords | Silent articulation as the non-vocalized mode (pattern match 26) | [[5]](#ref-5) (2020): 0.90, 9 words + null class, imagined/mimed, pooled split | standard |
+| M04 Use-time action | Inner, overt, listening; same 20 nonwords | Silent articulation as the non-vocalized mode (26) | [[5]](#ref-5) (2020): 0.90, 9 words + null class, imagined/mimed, pooled split | standard |
 | M05 Sensors | Five single-muscle sensors, four on the face | Several sites around the mouth and neck | – | standard |
 | M06 Processing and decoding | Random forest on mean amplitude | Classifier on per-channel EMG features | – | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
@@ -70,15 +70,15 @@ The forest is labelled exploratory (p. 13). Neither Bayesian specification lets 
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Designed nonword classes | Prompted items | – | standard |
-| M12 Evaluation | One forest over all participants; trial-level 80/20 split | Within-speaker training and test (pattern match 39) | [[7]](#ref-7) (2026): per-participant shuffle chance; 39.3%, 5 classes | behind |
+| M12 Evaluation | One forest over all participants; trial-level 80/20 split | Within-speaker training and test (39) | [[7]](#ref-7) (2026): per-participant shuffle chance; 39.3%, 5 classes | behind |
 | M13 Device and cost | Laboratory, offline | Laboratory, offline | – | standard |
 
 ## Where the claims outrun the evidence
 
-- Tables 5-7 print each forest's out-of-bag confusion on the training partition (code, Rmd lines 1007, 1078, 1130), while 0.847, 0.472 and 0.46 come from the 20% test partition; Table 6 sums to 1,815 trials, against about 450 test trials, the size its exact binomial interval [0.426, 0.52] implies (inference).
+- Tables 5-7 print each forest's out-of-bag confusion on the training partition (code, Rmd lines 1007, 1078, 1130), while 0.847, 0.472 and 0.46 come from the 20% test partition; Table 6 sums to 1,815 trials, against about 450 test trials, the size its exact binomial interval [0.426, 0.52] implies<!--calc-->.
 - The authors say more sensors "could improve the sensitivity of the present approach" (p. 21); the paper tests no larger montage, and AlterEgo also decodes 1.3-50 Hz signals (p. 46) [[4]](#ref-4), below this study's 20 Hz high-pass.
-- "it seems to support the abstraction view" (p. 21): four mean amplitudes per one-second trial (p. 16) measure gross OOI and ZYG activity, not articulatory planning (inference).
-- The 25 participants are those left after the processing script drops S_07, S_11, S_24 and S_28 for a sensor bug (code, R line 27; Rmd line 158), an exclusion the paper does not report although it states that it reports "all data exclusions" (p. 5) (inference).
+- "it seems to support the abstraction view" (p. 21): four mean amplitudes per one-second trial (p. 16) measure gross OOI and ZYG activity, not articulatory planning<!--calc-->.
+- The 25 participants are those left after the processing script drops S_07, S_11, S_24 and S_28 for a sensor bug (code, R line 27; Rmd line 158), an exclusion the paper does not report although it states that it reports "all data exclusions" (p. 5)<!--calc-->.
 
 ## What the field needs next
 
@@ -137,12 +137,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Surface EMG
 
-- [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer (M02) extends a 2016 DTW recipe; the open corpus scored by WER (M12) became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
-- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
+- [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer extends a 2016 DTW recipe; the open corpus scored by WER became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
+- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder is reused by the 2026 state of the art; the phoneme loss follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
 - [Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language](../sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language/) (2022). Duration-regulated seq2seq with toneme loss voices silent Mandarin EMG; gains rest on the auxiliary loss, not the architecture, and prompt grouping in the utterance split is unreported.
 - [AlterEgo: A Personalized Wearable Silent Speech Interface](../alterego-a-personalized-wearable-silent-speech-interface/) (2018). Wearable headset that recognizes silently articulated words from face and jaw neuromuscular signals and answers through bone-conduction audio; abstract reports 92% median word accuracy in user studies.
 - [Development of sEMG sensors and algorithms for silent speech recognition](../development-of-semg-sensors-and-algorithms-for-silent-speech-recognition/) (2018). Sensors, HMM decoder and class grammar are standard; the 8.9% WER is five of six subjects of the authors' uncited 2014 table (six-subject mean 11.2%).
-- [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/) (2023). Ensemble-to-student distillation (M02, M06, M13) is standard: same-modality distillation predates it; 85.9% is one unseeded split of unstated unit, and 7x smaller is against six models.
+- [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/) (2023). Ensemble-to-student distillation is standard: same-modality distillation predates it; 85.9% is one unseeded split of unstated unit, and 7x smaller is against six models.
 
 ---
 

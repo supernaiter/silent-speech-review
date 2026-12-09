@@ -49,15 +49,15 @@ A listening condition analysed against covert speech appears in 7 of 30 priors, 
 
 ### M06 Processing: t-CWT features, band counts, cross-task coupling
 
-**Usual approach:** wavelet features with a shallow per-participant classifier: wavelet terms in 12 and SVM in 10 of the 21 prior decoders (pattern match, Appendix), as in the group's own work [[3]](#ref-3). t-CWT and mRmR appear in 0 of 30 priors (Appendix) but stay inside that family.
+**Usual approach:** wavelet features with a shallow per-participant classifier: wavelet terms in 12 and SVM in 10 of the 21 prior decoders (Appendix), as in the group's own work [[3]](#ref-3). t-CWT and mRmR appear in 0 of 30 priors (Appendix) but stay inside that family.
 
-**State of the art:** Jahangiri and Sepulveda (2018) report 96.4% four-class covert-syllable accuracy, 64-channel EEG, 10-fold CV, one class per run [[7]](#ref-7). The target's binary covert mean is 79.3% (Table 1; inference); neither protocol separates class from block or selection, so the numbers do not compare.
+**State of the art:** Jahangiri and Sepulveda (2018) report 96.4% four-class covert-syllable accuracy, 64-channel EEG, 10-fold CV, one class per run [[7]](#ref-7). The target's binary covert mean is 79.3% (Table 1)<!--calc-->; neither protocol separates class from block or selection, so the numbers do not compare.
 
 Band-resolved results appear in 5 of 9 prior analyses (Appendix), e.g. frontal gamma and theta higher in listening than inner speech [[8]](#ref-8). The within-task PAC figure is from participant 5 (Fig. 7). The authors leave open whether the pseudo-coupling "simply reflects task demands" (Sec. 5.4). Verdict: standard; the coupling lacks repetition across participants.
 
 ### M12 Evaluation: selection on all trials, chance not stated
 
-**Usual approach:** a stated chance level or test against chance, in 13 of the 21 prior decoders (pattern match; passages checked in 6, Appendix).
+**Usual approach:** a stated chance level or test against chance, in 13 of the 21 prior decoders (passages checked in 6, Appendix).
 
 **State of the art:** Moon and Chau (2022) [later] state a 60% chance level and test against permuted class labels [[4]](#ref-4).
 
@@ -72,19 +72,19 @@ Sereshkeh's covert yes-versus-no design (12 participants, two sessions) stated b
 | M03 Training and adaptation | Per participant, two sessions pooled | Per-participant calibration | – | standard |
 | M04 Use-time action | Hear word, then covert rehearsal; rest | No analysed listening condition (confirmed 23) | [[4]](#ref-4) (2022) [later]: 75.3% online ternary, chance 60% | standard |
 | M05 Sensors | 64-ch wet EEG, 58 analysed | Lab EEG cap | – | standard |
-| M06 Processing and decoding | t-CWT + mRmR + RBF SVM; band counts; pseudo-PAC | Wavelet features, shallow classifier (pattern match 12) | [[7]](#ref-7) (2018): 96.4% four-class, one class per run; not comparable with the binary target | standard |
+| M06 Processing and decoding | t-CWT + mRmR + RBF SVM; band counts; pseudo-PAC | Wavelet features, shallow classifier (12) | [[7]](#ref-7) (2018): 96.4% four-class, one class per run; not comparable with the binary target | standard |
 | M07 Lexicon and LM | None | None | – | not applicable |
 | M08 Output | Binary class labels | Class labels | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Prompted condition labels | Prompted labels | – | standard |
-| M12 Evaluation | Selection on all trials; no chance level | Stated chance level or test (pattern match 13) | [[4]](#ref-4) (2022) [later]: 60% chance, permuted-label control | behind |
+| M12 Evaluation | Selection on all trials; no chance level | Stated chance level or test (13) | [[4]](#ref-4) (2022) [later]: 60% chance, permuted-label control | behind |
 | M13 Device and cost | Lab, 10 healthy adults | Laboratory study | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "This study is the first to characterize covert speech in terms of neural oscillatory engagement" (Abstract) is contradicted by earlier EEG work [[2]](#ref-2), [[8]](#ref-8) (Appendix).
-- The authors report pseudo-PAC also across words and relate it to correlated perception theta phase (Sec. 4.2; Fig. 9a); paired trials also share slow state such as arousal (inference).
+- The authors report pseudo-PAC also across words and relate it to correlated perception theta phase (Sec. 4.2; Fig. 9a); paired trials also share slow state such as arousal<!--calc-->.
 - Sec. 4.2 reports significant cross-task gamma power correlations (Fig. 10); Sec. 5.4 says "no gamma-band correlations were observed".
 - Table 1 prints SPO-CSO twice with different values.
 - Apart from the ERSP (Fig. 6, FDR), no correction is stated for the t-CWT masks (Sec. 3.5), per-time-point PAC tests (Sec. 3.8) or Fig. 10.
@@ -150,11 +150,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [Brain2Char: a deep architecture for decoding text from brain recordings](../brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings/) (2020). Character CTC decoding from ECoG; all changes are standard. The 7.0-10.6% WER relies on repeated sentences, as the authors concede, and unseen sentences average 80% WER.
-- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
-- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs (M06) and ImageNet weights (M03) were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
-- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays (M06) and overt-speech confound controls (M12) are standard: both have read priors, T5 alone carries them, and folds share words.
-- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
-- [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss (M02) is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
+- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading and CTC decoding; 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
+- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs and ImageNet weights were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
+- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays and overt-speech confound controls are standard: both have read priors, T5 alone carries them, and folds share words.
+- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
+- [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
 
 ---
 

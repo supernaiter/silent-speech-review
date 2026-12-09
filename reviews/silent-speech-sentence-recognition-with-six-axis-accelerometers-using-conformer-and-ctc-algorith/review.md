@@ -10,7 +10,7 @@ The paper [[1]](#ref-1) changes the decoder (M06, Conformer with CTC), the train
 
 ### M06 Sentence decoder: Conformer with CTC
 
-**Usual approach:** Of 54 silent sentence-recognition studies with body-worn or contact sensors (pattern match, Appendix), 30 name HMM decoding, 16 CTC and 9 attention sequence-to-sequence decoders. The paper takes the CTC route plus a cross-entropy loss (§2.3).
+**Usual approach:** Of 54 silent sentence-recognition studies with body-worn or contact sensors (Appendix), 30 name HMM decoding, 16 CTC and 9 attention sequence-to-sequence decoders. The paper takes the CTC route plus a cross-entropy loss (§2.3).
 
 **State of the art:** for a closed phrase set, Chen et al. (2023): CTC syllable decoding from four 64-channel HD-sEMG arrays, 33 Chinese phrases, 15 subjects, phrase accuracy 97.17 ± 1.53%, character error rate 3.11 ± 1.46% [[3]](#ref-3). The target reports the same number on 4 participants with a word ratio, a different metric.
 
@@ -18,15 +18,15 @@ Luo et al. trained CTC against attention for 54 silent sentences (§4.4) [[5]](#
 
 ### M03 Training data: concatenated words plus noise
 
-**Usual approach:** In the same 54 studies (pattern match, Appendix), 17 name time masking or warping and 4 records match word-concatenation synthesis; one study uses it [[6]](#ref-6). The target adds tenfold concatenation and Gaussian noise (§2.1.2).
+**Usual approach:** In the same 54 studies (Appendix), 17 name time masking or warping and 4 records match word-concatenation synthesis; one study uses it [[6]](#ref-6). The target adds tenfold concatenation and Gaussian noise (§2.1.2).
 
 **State of the art:** Liu et al. (2024): trained only on concatenations of segmented words, 92.0% on 93 spoken fluent sentences (n = 7), 96.4% with individual segmentation parameters, 25.1% without segmentation [[6]](#ref-6).
 
-The target describes no segmentation; dropping it cost Liu et al. 66.9 points, 73% relative (inference). A [later] study shows that concatenation misses coarticulation [[7]](#ref-7). Lengths up to 19 exceed every recorded item in Table 1, so the curve most likely scores concatenations (inference); Liu et al. are not cited. Verdict: standard.
+The target describes no segmentation; dropping it cost Liu et al. 66.9 points, 73% relative<!--calc-->. A [later] study shows that concatenation misses coarticulation [[7]](#ref-7). Lengths up to 19 exceed every recorded item in Table 1, so the curve most likely scores concatenations<!--calc-->; Liu et al. are not cited. Verdict: standard.
 
 ### M05 Sensors: six six-axis IMUs, channel and axis ablation
 
-**Usual approach:** Of 20 inertial silent-speech studies (pattern match, Appendix, mostly reviews), 14 name a sensor-count comparison and 9 a gyroscope. The accelerometer lineage uses acceleration only [[8]](#ref-8); Liu et al. add gyroscopes and a head reference IMU [[6]](#ref-6). The target records both at 50 Hz on the face (Fig. 1).
+**Usual approach:** Of 20 inertial silent-speech studies (Appendix, mostly reviews), 14 name a sensor-count comparison and 9 a gyroscope. The accelerometer lineage uses acceleration only [[8]](#ref-8); Liu et al. add gyroscopes and a head reference IMU [[6]](#ref-6). The target records both at 50 Hz on the face (Fig. 1).
 
 **State of the art:** Choi et al. (2026, [later]): all combinations of ten accelerometers, 100 silent words, 20 participants, subject-dependent; plateau at five sensors, 92.30 ± 4.64% [[8]](#ref-8).
 
@@ -34,29 +34,29 @@ Its useful result is Fig. 4(c): single gyroscope axes 92.39–93.39% against acc
 
 ### M12 Evaluation: split and metric
 
-**Usual approach:** Of 143 wearable-sensor word-classification studies (pattern match, published counts), 65 name a speaker-disjoint test, 58 a random split and 44 a session-disjoint test. The target states neither the unit of its 70:15:15 split nor speaker overlap (§2.1.2); blind scores appear only in Fig. 3(b).
+**Usual approach:** Of 143 wearable-sensor word-classification studies (published counts), 65 name a speaker-disjoint test, 58 a random split and 44 a session-disjoint test. The target states neither the unit of its 70:15:15 split nor speaker overlap (§2.1.2); blind scores appear only in Fig. 3(b).
 
 **State of the art:** Hong et al. (2026, [later]): 85.8% for 26 words, subject-independent 5-fold cross-validation, plus re-attachment after two weeks [[9]](#ref-9).
 
-With 100 repetitions per word (§2.1.2) and training sentences built from word recordings, a sample-level split would put near-identical repetitions on both sides (inference); this is the main obstacle to comparing 97.17%. Accuracy counts correct words (§3.1). Sessions are not reported, though repositioning cut EMG accuracy from 97.3% to 76.2% [[10]](#ref-10). Verdict: not reported.
+With 100 repetitions per word (§2.1.2) and training sentences built from word recordings, a sample-level split would put near-identical repetitions on both sides<!--calc-->; this is the main obstacle to comparing 97.17%. Accuracy counts correct words (§3.1). Sessions are not reported, though repositioning cut EMG accuracy from 97.3% to 76.2% [[10]](#ref-10). Verdict: not reported.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Prompted silent repetitions | Prompted recording (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Text labels, CTC + CE | Text or phoneme labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Word concatenation, noise | Time masking or warping (pattern match 17) | [[6]](#ref-6) (2024): 92.0% on spoken sentences | standard |
-| M04 Use-time action | Silent articulation | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | 6 IMUs, accel + gyro | Sensor-count comparison (pattern match 14) | [[8]](#ref-8) (2026): 92.30%, 5 sensors | standard |
-| M06 Processing and decoding | Conformer + CTC | HMM decoding (pattern match 30) | [[3]](#ref-3) (2023): 97.17%, CER 3.11% | standard |
-| M07 Lexicon and LM | Not stated | Lexicon or LM (slot-filled 119) | – | not reported |
-| M08 Output | Word-sequence text | Text or labels (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Fixed prompt list | Prompt text (slot-filled 234) | – | standard |
-| M12 Evaluation | 70:15:15, unit unstated | Speaker-disjoint test (pattern match 65) | [[9]](#ref-9) (2026): 85.8%, subject-independent | not reported |
-| M13 Device and cost | Portability claimed | Device constraints (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Prompted silent repetitions | Prompted recording (3,882) | – | standard |
+| M02 Training-only supervision | Text labels, CTC + CE | Text or phoneme labels (31) | – | standard |
+| M03 Training and adaptation | Word concatenation, noise | Time masking or warping (17) | [[6]](#ref-6) (2024): 92.0% on spoken sentences | standard |
+| M04 Use-time action | Silent articulation | Silent or overt (5,595) | – | standard |
+| M05 Sensors | 6 IMUs, accel + gyro | Sensor-count comparison (14) | [[8]](#ref-8) (2026): 92.30%, 5 sensors | standard |
+| M06 Processing and decoding | Conformer + CTC | HMM decoding (30) | [[3]](#ref-3) (2023): 97.17%, CER 3.11% | standard |
+| M07 Lexicon and LM | Not stated | Lexicon or LM (119) | – | not reported |
+| M08 Output | Word-sequence text | Text or labels (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Fixed prompt list | Prompt text (234) | – | standard |
+| M12 Evaluation | 70:15:15, unit unstated | Speaker-disjoint test (65) | [[9]](#ref-9) (2026): 85.8%, subject-independent | not reported |
+| M13 Device and cost | Portability claimed | Device constraints (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 

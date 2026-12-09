@@ -71,24 +71,24 @@ EMG quantifies the penalty (MCD 5.54 to 6.81 dB, Fig. 6.6 of [[17]](#ref-17)); t
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training behaviour | Overt reading | voiced (slot-filled 3,882 / 7,388) | same | standard |
+| M01 Training behaviour | Overt reading | voiced (3,882 / 7,388) | same | standard |
 | M02 Training-only targets | Inferred articulation | sparse (31) | same | standard |
-| M03 Training | Per-participant | slot-filled 1,526 | same | standard |
+| M03 Training | Per-participant | 1,526 | same | standard |
 | M04 Use-time behaviour | 58 mimed trials (P1) | audible-trained (confirmed 23) | silent training via transferred targets [[20]](#ref-20) | standard |
-| M05 Sensing | High-density ECoG | slot-filled 7,329 | intracortical [[12]](#ref-12) | standard |
+| M05 Sensing | High-density ECoG | 7,329 | intracortical [[12]](#ref-12) | standard |
 | M06 Decoding | Neural → articulatory → acoustic | direct; articulatory route confirmed 4 | acoustic synthesizer parameters [[7]](#ref-7) | standard |
 | M07 Use-time aids | None | sparse (119) | same | standard |
 | M08 Output | Sentence waveform (MLSA) | acoustic decoding (confirmed 15) | instantaneous voice [[12]](#ref-12) | standard |
-| M09 Confirmation | None (offline) | slot-filled 82 | – | not applicable |
-| M10 Correction | None (offline) | slot-filled 82 | – | not applicable |
+| M09 Confirmation | None (offline) | 82 | – | not applicable |
+| M10 Correction | None (offline) | 82 | – | not applicable |
 | M11 Ground truth | Held-out sessions | sparse (234) | same | standard |
 | M12 Evaluation | MCD, closed-pool MTurk | listener tests (confirmed 29) | open transcription [[12]](#ref-12) | standard |
-| M13 Operation | Clinical ECoG | slot-filled 6,075 | chronic implant [[12]](#ref-12) | standard |
+| M13 Operation | Clinical ECoG | 6,075 | chronic implant [[12]](#ref-12) | standard |
 
 ## Where the claims outrun the evidence
 
 - "Intermediate articulatory dynamics enhanced performance even with limited data" (Abstract): P1 only, no stated seeds; "repeated 5 times" (Fig. 1, 3) is unexplained.
-- Cross-speaker conservation (r>0.8) uses targets from one shared inversion, so part of it is built in (inference; Fig. 4f).
+- Cross-speaker conservation (r>0.8) uses targets from one shared inversion, so part of it is built in (<!--calc-->Fig. 4f).
 - "Immediately meaningful and practical for real world application" rests on median WER 31% (25-word pool) and 53% (50-word pool), P1 only, with no random-choice WER (Fig. 2b).
 - Mimed n is 58 (Fig. 3), but the state-space result gives n=38 in the text, 58 in the Fig. 4e caption; scoring uses DTW to a separate audible trial (Methods).
 - P3/P4 test sizes are 98/82 in Methods, 93/81 in the Fig. 2c, 2d, 4e captions; the Fig. 1 caption cites 5-fold cross-validation, Methods a session-wise split; the 0.54 dB gap is cited to Fig. 3a (mimed spectrograms) but plotted in Fig. 2e.
@@ -174,12 +174,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text (M11) is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers (M12).
-- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes (M04) and patch sweep (M05) are standard; the ca. 1 cm² area picks and scores positions on the same trials (M12 behind).
-- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote (M06) is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation (M12) is behind: no chance, spread or separate selection data.
-- [Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts](../deep-learning-the-eeg-manifold-for-phonological-categorization-from-active-thoughts/) (2019). Decoder (M06) standard: covariance input and CNN-LSTM-autoencoder hierarchy are the group's AAAI-19 design. Evaluation (M12) behind: no chance reference for the LOSO results.
-- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection (M06) and own-voice concatenation (M08) are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test (M12) on 30 best words; naturalness unmeasured.
-- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). M06 standard: deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input. M12 behind: one validation split vs copied 10-fold baselines, no spread or chance.
+- [A Novel Task-Oriented Text Corpus in Silent Speech Recognition and its Natural Language Generation Construction Method](../a-novel-task-oriented-text-corpus-in-silent-speech-recognition-and-its-natural-language-generation-construction-method/) (2019). Needs-oriented prompt text is behind: designed, phoneme-balanced patient corpora with recognition results predate it. The claimed SSR gain has no test set or numbers.
+- [Classification of Articulator Movements and Movement Direction from Sensorimotor Cortex Activity](../classification-of-articulator-movements-and-movement-direction-from-se/) (2019). HD-ECoG articulator and tongue-direction classes and patch sweep are standard; the ca. 1 cm² area picks and scores positions on the same trials (evaluation behind).
+- [Decoding Imagined Speech using Wavelet Features and Deep Neural Networks](../decoding-imagined-speech-using-wavelet-features-and-deep-neural-networks/) (2019). Channel-as-sample DNN with a vote is standard: no ablation, shared with the group's [concurrent] ref. [10]. Evaluation is behind: no chance, spread or separate selection data.
+- [Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts](../deep-learning-the-eeg-manifold-for-phonological-categorization-from-active-thoughts/) (2019). Decoder standard: covariance input and CNN-LSTM-autoencoder hierarchy are the group's AAAI-19 design. Evaluation behind: no chance reference for the LOSO results.
+- [Generating Natural, Intelligible Speech From Brain Activity in Motor, Premotor, and Inferior Frontal Cortices](../generating-natural-intelligible-speech-from-brain-activity-in-motor-premotor-and-inferior-frontal-co/) (2019). Unit selection and own-voice concatenation are standard: an EMG design new to ECoG, never compared on its folds; 4-choice test on 30 best words; naturalness unmeasured.
+- [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/) (2019). A deep CNN+LSTM hierarchy absent from 14 priors but unablated, on the baseline's covariance input; one validation split against copied 10-fold baselines, no spread or chance level.
 
 ---
 

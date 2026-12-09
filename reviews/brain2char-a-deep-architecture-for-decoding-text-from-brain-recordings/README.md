@@ -41,15 +41,15 @@ Brain2Char [[1]](#ref-1) changed the output unit (M08, characters), the decoder 
 
 ### M08 Output: character sequences
 
-**Usual approach:** Of 145 neural text-decoding studies (pattern match, unique studies), 63 name phonemes as the output unit, 49 characters and 25 word or sentence classes (upper bounds, Appendix). Brain2Char emits characters (Sec. 2.3).
+**Usual approach:** Of 145 neural text-decoding studies (unique studies), 63 name phonemes as the output unit, 49 characters and 25 word or sentence classes (upper bounds, Appendix). Brain2Char emits characters (Sec. 2.3).
 
 **State of the art:** Phonemes with a lexicon-constrained language model: 39 phones with CTC from ECoG (2023) [[3]](#ref-3); 2.5% online WER at 125,000 words (2024) [[4]](#ref-4); both [later].
 
-From 2023 on, characters (35) trail phonemes (42) (Appendix). With no same-data unit comparison, verdict: standard. On unseen sentences PER (65–74%) is below WER (mean 80%), which the authors read as phonetic spellings with wrong word boundaries (Sec. 3.3, Table 3); a phoneme unit with a lexicon targets that error (inference).
+From 2023 on, characters (35) trail phonemes (42) (Appendix). With no same-data unit comparison, verdict: standard. On unseen sentences PER (65–74%) is below WER (mean 80%), which the authors read as phonetic spellings with wrong word boundaries (Sec. 3.3, Table 3); a phoneme unit with a lexicon targets that error<!--calc-->.
 
 ### M06 Decoding: CTC with an n-gram language model
 
-**Usual approach:** An RNN or CTC network emitting sub-word units, then an n-gram or neural language model: 97 studies (pattern match, unique studies; decoding step slot-filled in 61 of 96). Brain2Char follows it, with a 3D Inception front end.
+**Usual approach:** An RNN or CTC network emitting sub-word units, then an n-gram or neural language model: 97 studies (unique studies; decoding step in 61 of 96). Brain2Char follows it, with a 3D Inception front end.
 
 **State of the art:** At the time, 3% WER on held-out repeats (2020) [[2]](#ref-2) [concurrent]. Today 2.5% online WER at 125,000 words (2024) [[4]](#ref-4) [later].
 
@@ -57,37 +57,37 @@ The roughly 30% gains over DeepSpeech baselines (Fig. 2a) carry no seeds or test
 
 ### M02 Training-only targets: acoustic and articulatory regression
 
-**Usual approach:** 16 studies match auxiliary acoustic or articulatory losses (pattern match, unique studies), mostly with paired-audio supervision (5 of 11, slot-filled). Brain2Char uses both; its articulatory targets are inverted from the same audio (Sec. 2.1).
+**Usual approach:** 16 studies match auxiliary acoustic or articulatory losses (unique studies), mostly with paired-audio supervision (5 of 11). Brain2Char uses both; its articulatory targets are inverted from the same audio (Sec. 2.1).
 
 **State of the art:** [[2]](#ref-2) [concurrent] used the same MFCC loss (2020); without it, errors rose several-fold. The best ECoG system (2023) [[3]](#ref-3) [later] uses grapheme-to-phoneme labels, no audio.
 
-Gains reach 15% absolute with MFCC plus articulatory targets in P2 and 8% (unit unstated) from MFCC across two participants (Sec. 3.2, Fig. 3b); articulatory targets are called "significantly better" with no test. Both targets come from one audio signal, so the articulatory branch adds little beyond it (inference). Verdict: standard. Both need overt speech, which the authors concede paralyzed users lack (Sec. 4).
+Gains reach 15% absolute with MFCC plus articulatory targets in P2 and 8% (unit unstated) from MFCC across two participants (Sec. 3.2, Fig. 3b); articulatory targets are called "significantly better" with no test. Both targets come from one audio signal, so the articulatory branch adds little beyond it<!--calc-->. Verdict: standard. Both need overt speech, which the authors concede paralyzed users lack (Sec. 4).
 
 ### M12 Evaluation: repeated versus unseen sentences
 
-**Usual approach:** Of the 145 studies, 21 describe a sentence-disjoint test and 10 repeated training sentences (pattern match, upper bounds). The paper does not state the partition behind its headline WER (Sec. 3.1).
+**Usual approach:** Of the 145 studies, 21 describe a sentence-disjoint test and 10 repeated training sentences (upper bounds). The paper does not state the partition behind its headline WER (Sec. 3.1).
 
 **State of the art:** 23.8% online WER on sentences never duplicated in training, 125,000 words (2023) [[5]](#ref-5); from ECoG, 25.5% on 249 unseen sentences (2023) [[3]](#ref-3); both [later].
 
-Stories and interviews were read once (Sec. 2.1), so the 1,200–1,900-word vocabularies describe corpora, not test sets (inference). Disjoint WER spans 25–120% (Fig. 4a); P4 falls from 84% to 10% as test sentences repeat (Fig. 4b). Against [[3]](#ref-3), 80% versus 25.5% is a 68% relative gap (inference) but not like for like: a 1,024-word constrained vocabulary, a 253-electrode array and about 1.6 h of training data per day over 13 days there; 120–200 min of recordings per participant here (Sec. 2.1). Verdict: not reported.
+Stories and interviews were read once (Sec. 2.1), so the 1,200–1,900-word vocabularies describe corpora, not test sets<!--calc-->. Disjoint WER spans 25–120% (Fig. 4a); P4 falls from 84% to 10% as test sentences repeat (Fig. 4b). Against [[3]](#ref-3), 80% versus 25.5% is a 68% relative gap<!--calc--> but not like for like: a 1,024-word constrained vocabulary, a 253-electrode array and about 1.6 h of training data per day over 13 days there; 120–200 min of recordings per participant here (Sec. 2.1). Verdict: not reported.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Overt reading | Cued or overt speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | MFCC + articulatory regression | Paired audio (5 of 11) (pattern match 16) | No audio target [[3]](#ref-3) | standard |
-| M03 Training and adaptation | Per participant, 120–200 min | Per-participant training (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt; silent unmapped | Cued or overt speech (slot-filled 5,595) | – | not reported |
-| M05 Sensors | Clinical ECoG grids | ECoG (233 of 246) (slot-filled 7,329) | 253-electrode ECoG [[3]](#ref-3) | standard |
-| M06 Processing and decoding | CTC + 4-gram beam | RNN/CTC + LM (97) (pattern match 97) | 2.5% WER [[4]](#ref-4) | standard |
-| M07 Lexicon and LM | Task-corpus 4-gram | n-gram or neural LM (slot-filled 119) | – | standard |
-| M08 Output | Characters | Phonemes 63 of 145 (pattern match 145) | Phonemes, 2.5% WER [[4]](#ref-4) | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompt text | Prompt text (slot-filled 234) | – | standard |
-| M12 Evaluation | Partition unstated | Disjoint 21 of 145 (pattern match 145) | 23.8% unseen [[5]](#ref-5) | not reported |
-| M13 Device and cost | Offline, 850 ms context latency | Offline laboratory (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Overt reading | Cued or overt speech (3,882) | – | standard |
+| M02 Training-only supervision | MFCC + articulatory regression | Paired audio (5 of 11) (16) | No audio target [[3]](#ref-3) | standard |
+| M03 Training and adaptation | Per participant, 120–200 min | Per-participant training (1,526) | – | standard |
+| M04 Use-time action | Overt; silent unmapped | Cued or overt speech (5,595) | – | not reported |
+| M05 Sensors | Clinical ECoG grids | ECoG (233 of 246) (7,329) | 253-electrode ECoG [[3]](#ref-3) | standard |
+| M06 Processing and decoding | CTC + 4-gram beam | RNN/CTC + LM (97) (of 97) | 2.5% WER [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | Task-corpus 4-gram | n-gram or neural LM (119) | – | standard |
+| M08 Output | Characters | Phonemes 63 of 145 (145) | Phonemes, 2.5% WER [[4]](#ref-4) | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Prompt text | Prompt text (234) | – | standard |
+| M12 Evaluation | Partition unstated | Disjoint 21 of 145 (145) | 23.8% unseen [[5]](#ref-5) | not reported |
+| M13 Device and cost | Offline, 850 ms context latency | Offline laboratory (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -146,12 +146,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads (M04) and t-CWT band analysis with pseudo-PAC (M06) are standard; evaluation (M12) is behind: no chance level, features chosen on all trials.
-- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
-- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs (M06) and ImageNet weights (M03) were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
-- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays (M06) and overt-speech confound controls (M12) are standard: both have read priors, T5 alone carries them, and folds share words.
-- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
-- [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss (M02) is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
+- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads and t-CWT band analysis with pseudo-PAC are standard; evaluation is behind: no chance level, features chosen on all trials.
+- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading and CTC decoding; 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
+- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs and ImageNet weights were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
+- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays and overt-speech confound controls are standard: both have read priors, T5 alone carries them, and folds share words.
+- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
+- [How to Teach DNNs to Pay Attention to the Visual Modality in Speech Recognition](../how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition/) (2020). Action-unit loss is ahead: no prior decoder regresses action units; gains hold over five LRS2 runs but are not tied to the units, and LRS2 errors stay far above pre-trained systems.
 
 ---
 

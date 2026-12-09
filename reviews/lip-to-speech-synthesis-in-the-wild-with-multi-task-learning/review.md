@@ -4,29 +4,29 @@ Kim, M., Hong, J., Ro, Y. M. · ICASSP 2023 · 2023 · [DOI:10.1109/ICASSP49357.
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training-only supervision (M02), adding a CTC text loss and a pretrained-ASR feature loss; M02 and the speaker embedding (M07) are standard and evaluation (M12) is behind. Both loss types predate it [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4); Sec. 3.1 lists its references 2 and 5 only as depending on the reconstruction loss, omitting their perceptual loss through a pretrained self-supervised speech encoder. Under one named recognizer the LRS2 lead over SVTS falls from 33.37 to 13.6 points against a stronger SVTS model; on LRS3 it is 12.2 ([concurrent] [[5]](#ref-5)) and 25.0 in a re-test ([concurrent] [[6]](#ref-6)) (inference). Listeners do not hear a gain: LRS3 intelligibility is 2.29 against SVTS 2.35 [[5]](#ref-5) and 2.21 against 2.17 [[6]](#ref-6). The speaker clip, disclosed as same-speaker audio (Sec. 4.2.2), is the scored utterance's own first 0.5 s (released test.py), unlike video-only baselines.
+The paper [[1]](#ref-1) changes training-only supervision (M02), adding a CTC text loss and a pretrained-ASR feature loss; M02 and the speaker embedding (M07) are standard and evaluation (M12) is behind. Both loss types predate it [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4); Sec. 3.1 lists its references 2 and 5 only as depending on the reconstruction loss, omitting their perceptual loss through a pretrained self-supervised speech encoder. Under one named recognizer the LRS2 lead over SVTS falls from 33.37 to 13.6 points against a stronger SVTS model; on LRS3 it is 12.2 ([concurrent] [[5]](#ref-5)) and 25.0 in a re-test ([concurrent] [[6]](#ref-6))<!--calc-->. Listeners do not hear a gain: LRS3 intelligibility is 2.29 against SVTS 2.35 [[5]](#ref-5) and 2.21 against 2.17 [[6]](#ref-6). The speaker clip, disclosed as same-speaker audio (Sec. 4.2.2), is the scored utterance's own first 0.5 s (released test.py), unlike video-only baselines.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: CTC on visual features and ASR feature matching
 
-**Usual approach:** Of 24 prior video-to-speech systems (pattern match; 1 same-group system unclassified, Appendix), 20 train on acoustic targets alone, 2 add a text loss on the visual encoder (jointly in vid2voc [[2]](#ref-2), as CTC pretraining in Facetron [[7]](#ref-7)), 2 a feature loss through a pretrained self-supervised speech encoder, none an ASR [[3]](#ref-3), [[4]](#ref-4), and 0 both. The paper combines both, with an ASR as the encoder (Sec. 3.1, 3.2).
+**Usual approach:** Of 24 prior video-to-speech systems (1 same-group system unclassified, Appendix), 20 train on acoustic targets alone, 2 add a text loss on the visual encoder (jointly in vid2voc [[2]](#ref-2), as CTC pretraining in Facetron [[7]](#ref-7)), 2 a feature loss through a pretrained self-supervised speech encoder, none an ASR [[3]](#ref-3), [[4]](#ref-4), and 0 both. The paper combines both, with an ASR as the encoder (Sec. 3.1, 3.2).
 
 **State of the art:** Under one recognizer (Ma et al. 2021, SVTS unseen-speaker LRS3 split), text-free speech-unit targets reach 50.2% WER against this paper's 65.8% ([concurrent]) [[5]](#ref-5); V2SFlow-A, adding an AV-HuBERT encoder and HiFi-GAN, reaches 28.5% (2024, [later]) [[8]](#ref-8).
 
-vid2voc's CTC loss raised speaker-dependent GRID ESTOI only from 0.448 to 0.455 [[2]](#ref-2); here ESTOI rose from 0.291 to 0.312 and WER fell from 93.91% to 76.40% on LRS2 (Table 1). Mira et al. "experimented with multiple ASR models as feature extractors, but we found that they also did not improve results" (Sec. III) [[4]](#ref-4); the paper tests no alternative. Its text-free row (84.27%) also carries the synthesizer and embedding changes, so the "about 10%" credited to output-level supervision (Sec. 4.3) is not isolated (inference). Verdict: standard.
+vid2voc's CTC loss raised speaker-dependent GRID ESTOI only from 0.448 to 0.455 [[2]](#ref-2); here ESTOI rose from 0.291 to 0.312 and WER fell from 93.91% to 76.40% on LRS2 (Table 1). Mira et al. "experimented with multiple ASR models as feature extractors, but we found that they also did not improve results" (Sec. III) [[4]](#ref-4); the paper tests no alternative. Its text-free row (84.27%) also carries the synthesizer and embedding changes, so the "about 10%" credited to output-level supervision (Sec. 4.3) is not isolated<!--calc-->. Verdict: standard.
 
 ### M07 Lexicon and LM: speaker embedding from the scored utterance
 
-**Usual approach:** Of 24 prior systems (pattern match), 18 use no speaker input at use time, 2 a face- or video-derived embedding and 4 reference audio; SVTS takes another clip of the same speaker, but on LRW the test clip's own audio, as earlier LRW systems did (Sec. 3.1) [[9]](#ref-9). The paper trains a three-layer encoder on a 0.5 s clip (Sec. 3.3, 4.2.2).
+**Usual approach:** Of 24 prior systems, 18 use no speaker input at use time, 2 a face- or video-derived embedding and 4 reference audio; SVTS takes another clip of the same speaker, but on LRW the test clip's own audio, as earlier LRW systems did (Sec. 3.1) [[9]](#ref-9). The paper trains a three-layer encoder on a 0.5 s clip (Sec. 3.3, 4.2.2).
 
 **State of the art:** V2SFlow-A reports 0.851 speaker-embedding cosine similarity on LRS3 unseen speakers (2024, [later]) [[8]](#ref-8); this paper reports none.
 
-Sec. 4.2.2 discloses a "random short audio clip of the same speaker"; test.py, and validation for checkpoint choice (train.py), encode the first 50 mel frames of the scored utterance. This favours intrusive metrics over the video-only VCA-GAN baseline, and the 6.52-point gain credited to moving the embedding (Table 1) has no control (inference). Verdict: standard, since audio and test-clip references both have precedent.
+Sec. 4.2.2 discloses a "random short audio clip of the same speaker"; test.py, and validation for checkpoint choice (train.py), encode the first 50 mel frames of the scored utterance. This favours intrusive metrics over the video-only VCA-GAN baseline, and the 6.52-point gain credited to moving the embedding (Table 1) has no control<!--calc-->. Verdict: standard, since audio and test-clip references both have precedent.
 
 ### M12 Evaluation: unnamed WER recognizer, no listener test
 
-**Usual approach:** Of 24 prior systems (pattern match, Appendix), 14 run a listener test, most on constrained corpora such as GRID; Lip2Wav's 15 participants rated unconstrained speech [[10]](#ref-10). 11 report ASR WER (mentions included); 0 repeated runs. The paper's WER recognizer is described only as different from the training ASR (Sec. 4.2.4).
+**Usual approach:** Of 24 prior systems (Appendix), 14 run a listener test, most on constrained corpora such as GRID; Lip2Wav's 15 participants rated unconstrained speech [[10]](#ref-10). 11 report ASR WER (mentions included); 0 repeated runs. The paper's WER recognizer is described only as different from the training ASR (Sec. 4.2.4).
 
 **State of the art:** LipVoicer (2023 preprint, [concurrent]) re-tested this paper with a public ASR (1.0% WER on real LRS3) and 16 annotators per sample: LRS3 WER 57.4% against SVTS 82.4%, intelligibility 2.21 against 2.17 [[6]](#ref-6).
 
@@ -37,17 +37,17 @@ Baselines were retrained on LRS2 (Sec. 4.4); the LRS3 rows' source is not stated
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Overt read speech video, paired audio | Recorded overt speech video | – | standard |
-| M02 Training-only supervision | CTC on visual features + pretrained-ASR feature loss | Acoustic targets only (2 text loss, 2 SSL feature loss) (pattern match 20) | [[8]](#ref-8) (2024): LRS3 WER 28.5% with AV-HuBERT and HiFi-GAN; speech units 50.2% vs 65.8% here, same ASR | standard |
+| M02 Training-only supervision | CTC on visual features + pretrained-ASR feature loss | Acoustic targets only (2 text loss, 2 SSL feature loss) (20) | [[8]](#ref-8) (2024): LRS3 WER 28.5% with AV-HuBERT and HiFi-GAN; speech units 50.2% vs 65.8% here, same ASR | standard |
 | M03 Training and adaptation | Runs not stated; ASR loss switched on late | Single training schedule, runs rarely stated | – | standard |
 | M04 Use-time action | Overt speech, audio muted | Overt speech video | – | standard |
 | M05 Sensors | 112 x 112 grayscale lip crop | Lip or face crop | – | standard |
 | M06 Processing and decoding | ResNet18 + conformer, deeper 1D-conv synthesizer | Encoder plus spectrogram decoder | – | standard |
-| M07 Lexicon and LM | 0.5 s clip of the scored utterance itself | No use-time speaker input (4 audio, 2 face or video) (pattern match 18) | [[8]](#ref-8) (2024): SECS 0.851 (none reported here) | standard |
+| M07 Lexicon and LM | 0.5 s clip of the scored utterance itself | No use-time speaker input (4 audio, 2 face or video) (18) | [[8]](#ref-8) (2024): SECS 0.851 (none reported here) | standard |
 | M08 Output | Mel spectrogram, Griffin-Lim | Spectrogram plus vocoder | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Corpus transcripts and audio | Corpus references | – | standard |
-| M12 Evaluation | STOI, ESTOI, PESQ, WER (unnamed ASR) | Listener test (14 of 24 prior) (pattern match 14) | [[6]](#ref-6) (2023 preprint): LRS3 WER 57.4% vs SVTS 82.4%; LRS3 MOS 2.21 vs 2.17 | behind |
+| M12 Evaluation | STOI, ESTOI, PESQ, WER (unnamed ASR) | Listener test (14 of 24 prior) (14) | [[6]](#ref-6) (2023 preprint): LRS3 WER 57.4% vs SVTS 82.4%; LRS3 MOS 2.21 vs 2.17 | behind |
 | M13 Device and cost | Offline, no hardware stated | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence

@@ -4,29 +4,29 @@ Vorontsova, Menshikov, Zubov, Orlov, Rikunov, Zvereva, Flitman, Lanikin, Sokolov
 
 ## Verdict
 
-The paper changes the decoder (M06), ResNet18 plus two GRU layers on a 256 × 256 EEG tensor, and the training design (M03), a sweep from one to 256 pooled individuals of a 268-participant cohort [[1]](#ref-1). M06 is standard: CNN and recurrent layers were already combined in 5 of 33 prior decoders (Appendix), and with no CNN-only or shallow baseline the GRU is untested. M03 is standard: its 9-class results far above chance (84.51%, 82.34%) come from one or two unidentified individuals with no spread reported; with 32 or more individuals, or on unseen people, accuracy is 10.1–18.91% against 11.1% chance (inference) (Table 4). M12 is behind: no chance level or test is given for any accuracy, yet cross-population transfer is declared confirmed on 51.4–52.3% binary accuracy (Table 4, Sec. 5), which is not shown to exceed chance.
+The paper changes the decoder (M06), ResNet18 plus two GRU layers on a 256 × 256 EEG tensor, and the training design (M03), a sweep from one to 256 pooled individuals of a 268-participant cohort [[1]](#ref-1). M06 is standard: CNN and recurrent layers were already combined in 5 of 33 prior decoders (Appendix), and with no CNN-only or shallow baseline the GRU is untested. M03 is standard: its 9-class results far above chance (84.51%, 82.34%) come from one or two unidentified individuals with no spread reported; with 32 or more individuals, or on unseen people, accuracy is 10.1–18.91% against 11.1% chance<!--calc--> (Table 4). M12 is behind: no chance level or test is given for any accuracy, yet cross-population transfer is declared confirmed on 51.4–52.3% binary accuracy (Table 4, Sec. 5), which is not shown to exceed chance.
 
 ## Against the field, component by component
 
 ### M06 Processing: CNN followed by a recurrent layer
 
-**Usual approach:** before 2021-04, imagined-speech EEG decoders mostly used hand-crafted features with a shallow classifier (22 of 33 prior studies, pattern match, unique studies, Appendix); CNNs 10, recurrent layers 8.
+**Usual approach:** before 2021-04, imagined-speech EEG decoders mostly used hand-crafted features with a shallow classifier (22 of 33 prior studies, unique studies, Appendix); CNNs 10, recurrent layers 8.
 
-**State of the art:** in 2022 the best five-item Track 3 result (words and short phrases, within-subject, chance 20%) was 82.6% [[2]](#ref-2) [later]. The target's 84.51% on 9 classes (chance 11.1%, inference) is about 2 points higher at lower chance, for one person against a 15-subject benchmark (inference). An 82.4% for 8 words, leave-one-subject-out over 4 participants [[3]](#ref-3) [later], is a pilot that dropped one of five participants, used 10 weighted labels, reports macro-F1 0.70 and no chance level.
+**State of the art:** in 2022 the best five-item Track 3 result (words and short phrases, within-subject, chance 20%) was 82.6% [[2]](#ref-2) [later]. The target's 84.51% on 9 classes (chance 11.1%)<!--calc--> is about 2 points higher at lower chance, for one person against a 15-subject benchmark<!--calc-->. An 82.4% for 8 words, leave-one-subject-out over 4 participants [[3]](#ref-3) [later], is a pilot that dropped one of five participants, used 10 weighted labels, reports macro-F1 0.70 and no chance level.
 
 CNN and recurrent layers are combined in 5 prior studies (Appendix): Saha et al. 2019 (three papers), Singh and Gumaste 2019 and Krishna et al. 2020. Saha et al. ablated the pairing on KARA ONE: CNN alone 64.48%, CNN+LSTM 65.89% over five binary tasks (Table 2) [[4]](#ref-4). A CNN,GRU design (Jolly et al. 2019) is listed in Table IV of [[5]](#ref-5) [concurrent]. With only four deep backbones compared (Sec. 3.2), neither the GRU nor the tensor is shown to add anything. Verdict: standard.
 
 ### M03 Training: one individual versus pooled individuals
 
-**Usual approach:** per-subject training and testing with no held-out-subject test (20 of 33 prior studies, pattern match, unique studies, Appendix); Saha et al. already tested on a held-out 14th subject [[4]](#ref-4). The paper doubles the training set from 1 to 256 individuals but reports 1, 2, 32 and 256 (Sec. 2.8, Table 4).
+**Usual approach:** per-subject training and testing with no held-out-subject test (20 of 33 prior studies, unique studies, Appendix); Saha et al. already tested on a held-out 14th subject [[4]](#ref-4). The paper doubles the training set from 1 to 256 individuals but reports 1, 2, 32 and 256 (Sec. 2.8, Table 4).
 
 **State of the art:** in 2026, with 15 subjects and five classes, zero-shot leave-one-subject-out transfer is at chance and 60 calibration trials per class bring 53.71% [[6]](#ref-6) [later].
 
-Pooling fails: 9-class limited-group test accuracy falls from 84.51% (one individual) and 82.34% (two) to 18.91% (32) and 13.39% (256), a 71.12-point (84% relative) drop (inference) (Table 4). The individual behind 84.51% is unnamed, its selection unstated, with no spread reported (Table 4). Verdict: standard.
+Pooling fails: 9-class limited-group test accuracy falls from 84.51% (one individual) and 82.34% (two) to 18.91% (32) and 13.39% (256), a 71.12-point (84% relative) drop<!--calc--> (Table 4). The individual behind 84.51% is unnamed, its selection unstated, with no spread reported (Table 4). Verdict: standard.
 
 ### M12 Evaluation: chance reference and transfer claim
 
-**Usual approach:** a chance term appears in 20 of 33 prior studies (pattern match, unique studies, Appendix); a permutation null in 1.
+**Usual approach:** a chance term appears in 20 of 33 prior studies (unique studies, Appendix); a permutation null in 1.
 
 **State of the art:** in 2026, held-out-subject decoding is reported against an explicit chance floor, which it fails without calibration [[6]](#ref-6) [later].
 
@@ -38,24 +38,24 @@ The target calls 51.4–52.3% out-of-sample binary accuracy (Table 4; 53% in Sec
 |---|---|---|---|---|
 | M01 Training-time action | Cued silent reproduction, no user training | Prompted imagery | – | standard |
 | M02 Training-only supervision | Prompt labels: 8 commands plus pseudoword | Class labels from prompts | – | standard |
-| M03 Training and adaptation | Sweep over 1 to 256 individuals; split unit unstated | Per-subject only; of 33 prior (pattern match 20) | LOSO: zero-shot at chance; 53.71% calibrated [[6]](#ref-6) [later] | standard |
+| M03 Training and adaptation | Sweep over 1 to 256 individuals; split unit unstated | Per-subject only; of 33 prior (20) | LOSO: zero-shot at chance; 53.71% calibrated [[6]](#ref-6) [later] | standard |
 | M04 Use-time action | Cued single-word silent speech, offline | Cued imagined speech | – | standard |
 | M05 Sensors | 40-channel wet EEG, 268 participants | Scalp EEG | – | standard |
-| M06 Processing and decoding | ResNet18 + 2 GRU on a 256 × 256 tensor | Shallow classifier; of 33 prior (pattern match 22) | Track 3, five items, within-subject: 82.6% [[2]](#ref-2) [later] | standard |
+| M06 Processing and decoding | ResNet18 + 2 GRU on a 256 × 256 tensor | Shallow classifier; of 33 prior (22) | Track 3, five items, within-subject: 82.6% [[2]](#ref-2) [later] | standard |
 | M07 Lexicon and LM | None (closed set, Softmax) | No lexicon | – | standard |
 | M08 Output | Class labels | Class label | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Prompt identity, light-sensor onset mark | Prompt identity as reference | – | standard |
-| M12 Evaluation | No chance level or test for any accuracy | Chance term; of 33 prior (pattern match 20) | Held-out subjects at chance [[6]](#ref-6) [later] | behind |
+| M12 Evaluation | No chance level or test for any accuracy | Chance term; of 33 prior (20) | Held-out subjects at chance [[6]](#ref-6) [later] | behind |
 | M13 Device and cost | Offline, healthy adults | Offline | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - "85% accuracy" in the title is one person's limited-data test (Table 4: 84.51%). Binary accuracy is 90.43% (Sec. 3.2), 88% (Abstract) and 87.9% (Sec. 4), but at most 89.5% in Table 4.
 - Hypothesis 1 is declared confirmed (Sec. 5) on separable word distributions (Kolmogorov–Smirnov, Table 3) and out-of-sample binary accuracy the authors call "very modest" (Sec. 3.1); separable distributions do not show transfer to unseen people.
-- The 70/20/10 split (Sec. 2.8) does not name its unit. Inputs are 2048-sample (about 4 s) windows (Sec. 2.7) against 5 s trials (Sec. 2.1); a random window split puts neighbours on both sides (inference).
-- At cardinality 32 binary test accuracy (89.5%) exceeds training (70%) by 19.5 points (Table 4): a very small test set (inference).
+- The 70/20/10 split (Sec. 2.8) does not name its unit. Inputs are 2048-sample (about 4 s) windows (Sec. 2.7) against 5 s trials (Sec. 2.1); a random window split puts neighbours on both sides<!--calc-->.
+- At cardinality 32 binary test accuracy (89.5%) exceeds training (70%) by 19.5 points (Table 4): a very small test set<!--calc-->.
 - The cohort is 270 (Abstract), 268 (Sec. 2.1) and 258 by the Sec. 2.1 subgroup counts; no data or code release is stated.
 
 ## What the field needs next

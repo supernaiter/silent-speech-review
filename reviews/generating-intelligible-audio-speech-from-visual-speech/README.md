@@ -43,13 +43,13 @@ The paper [[1]](#ref-1) changes the estimator (M06: a DNN classifies visual wind
 
 **Usual approach:** Of 20 prior studies (Appendix), 16 regress spectral parameters continuously, as did the authors' 2015 system [[2]](#ref-2); 4 output real audio from an inventory. Two gate the search with a trained classifier: phoneme classification restricting an EMA database lookup [[3]](#ref-3), visual HMM phone recognition driving unit selection [[4]](#ref-4), [[5]](#ref-5). The closest codebook is the k-means audio-and-EMG one of [[6]](#ref-6); here the classifier outputs the entry itself.
 
-**State of the art:** Kefalas et al. (2024) [[7]](#ref-7) [later] re-score systems on four seen GRID speakers (s1, s2, s4, s29) with one recognizer: lowest WER 4.07% for the WGAN of [[8]](#ref-8), best ESTOI 0.535 for Lip2Wav (Table IV); speaker 4 is shared with this paper (ESTOI 0.434, Table II) under another split. Choi et al. (2023) [[9]](#ref-9) [later] predict 200-cluster speech units; 50 of 165 video-to-speech studies name codebooks or discrete units (pattern match, Appendix).
+**State of the art:** Kefalas et al. (2024) [[7]](#ref-7) [later] re-score systems on four seen GRID speakers (s1, s2, s4, s29) with one recognizer: lowest WER 4.07% for the WGAN of [[8]](#ref-8), best ESTOI 0.535 for Lip2Wav (Table IV); speaker 4 is shared with this paper (ESTOI 0.434, Table II) under another split. Choi et al. (2023) [[9]](#ref-9) [later] predict 200-cluster speech units; 50 of 165 video-to-speech studies name codebooks or discrete units (Appendix).
 
 The authors call earlier visual-to-audio work "limited, with our own earlier regression-based method as one example" (Section I) and cite no inventory system (Appendix). Classification beats regression in ESTOI (Tables II-IV), but windows matter more: static 0.169-0.263 (Section VI-B.1) against 0.384-0.437 windowed (Tables II-III). The authors note formant widening from VQ averaging (Section VI-C.3). Verdict: standard.
 
 ### M08 Output: excitation without test audio
 
-**Usual approach:** Of the 20 prior studies (Appendix), 8 use excitation not taken from the test utterance (a training prosody template in [[5]](#ref-5)) and 8 copy F0 from the test recording [[3]](#ref-3), [[6]](#ref-6). The 2015 system was unvoiced, with oracle excitation worth 7.5 points in the authors' summary (Section 5.3 of [[2]](#ref-2)) and 8.6 and 10.6 audio-only from Table 5 (inference). The paper fixes F0 at the training mean (100 Hz male, 207 Hz female) and looks up aperiodicity in an 8-cluster joint codebook (Section V).
+**Usual approach:** Of the 20 prior studies (Appendix), 8 use excitation not taken from the test utterance (a training prosody template in [[5]](#ref-5)) and 8 copy F0 from the test recording [[3]](#ref-3), [[6]](#ref-6). The 2015 system was unvoiced, with oracle excitation worth 7.5 points in the authors' summary (Section 5.3 of [[2]](#ref-2)) and 8.6 and 10.6 audio-only from Table 5<!--calc-->. The paper fixes F0 at the training mean (100 Hz male, 207 Hz female) and looks up aperiodicity in an 8-cluster joint codebook (Section V).
 
 **State of the art:** Michelsanti et al. (2020) [[10]](#ref-10) [later] predict F0, aperiodicity and voicing from video without text supervision: ESTOI 0.448 on four seen GRID speakers, 0.214 on 10 unseen; 0.455 and 0.227 with an auxiliary VSR loss (Table 3).
 
@@ -57,11 +57,11 @@ The 2015 monotone 216 Hz F0 was used only in preliminary tests (Sections 2.1 and
 
 ### M12 Evaluation: listeners, two clear speakers
 
-**Usual approach:** 16 of 20 prior studies name a listener test, 2 a speaker-independent test (pattern match, Appendix); the 2015 prior allowed unlimited replays [[2]](#ref-2). Here 32 listeners type three sentences per configuration; standard deviations, no test (Table VIII).
+**Usual approach:** 16 of 20 prior studies name a listener test, 2 a speaker-independent test (Appendix); the 2015 prior allowed unlimited replays [[2]](#ref-2). Here 32 listeners type three sentences per configuration; standard deviations, no test (Table VIII).
 
 **State of the art:** Kefalas et al. (2024) [[7]](#ref-7) [later] score 33 unseen GRID speakers with one recognizer at 0.1% WER on real audio: lowest 16.05% WER for the WGAN of [[8]](#ref-8), 17.08% for their own (Table VII).
 
-Each configuration rests on 96 sentence presentations pooled over both speakers (inference). As the authors note, real video does not help the best system (83.0% against 84.5%), and speaker-dependent lip reading would likely gain (Section VI-C.1). Vid2speech's 82.6% [[11]](#ref-11) [concurrent] used forced choice, so it does not rank against this. Verdict: standard.
+Each configuration rests on 96 sentence presentations pooled over both speakers<!--calc-->. As the authors note, real video does not help the best system (83.0% against 84.5%), and speaker-dependent lip reading would likely gain (Section VI-C.1). Vid2speech's 82.6% [[11]](#ref-11) [concurrent] used forced choice, so it does not rank against this. Verdict: standard.
 
 ## The 13 components
 
@@ -72,20 +72,20 @@ Each configuration rests on 96 sentence presentations pooled over both speakers 
 | M03 Training and adaptation | Per speaker; validation, seeds unstated | Per-corpus training | – | not reported |
 | M04 Use-time action | Voiced speech, video at test | Voiced articulation | – | standard |
 | M05 Sensors | Mouth AAM, 13 dimensions | Mouth features | – | standard |
-| M06 Processing and decoding | Codebook classifier, windowed | Continuous regression (pattern match 16) | 4.07% WER, GRID seen [[8]](#ref-8) re-scored in [[7]](#ref-7) | standard |
+| M06 Processing and decoding | Codebook classifier, windowed | Continuous regression (16) | 4.07% WER, GRID seen [[8]](#ref-8) re-scored in [[7]](#ref-7) | standard |
 | M07 Lexicon and LM | No language model | No language model | – | standard |
-| M08 Output | Training-mean F0; aperiodicity codebook | Not from test utterance (pattern match 8) | Predicted F0, ESTOI 0.448 [[10]](#ref-10) | standard |
+| M08 Output | Training-mean F0; aperiodicity codebook | Not from test utterance (8) | Predicted F0, ESTOI 0.448 [[10]](#ref-10) | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | GRID speakers 3, 4; 800/200 split | Within-speaker splits | – | standard |
-| M12 Evaluation | 32 listeners, no tests | Listener test (pattern match 16) | 16.05% WER, unseen GRID [[8]](#ref-8) re-scored in [[7]](#ref-7) | standard |
+| M12 Evaluation | 32 listeners, no tests | Listener test (16) | 16.05% WER, unseen GRID [[8]](#ref-8) re-scored in [[7]](#ref-7) | standard |
 | M13 Device and cost | Offline; latency estimated | Laboratory recording | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "intelligible audio speech can be generated solely from visual speech information" (Section VII) [[1]](#ref-1) holds for two clear speakers, each trained and tested on itself (Section VI), in a closed grammar whose test words all occur in training (inference).
+- "intelligible audio speech can be generated solely from visual speech information" (Section VII) [[1]](#ref-1) holds for two clear speakers, each trained and tested on itself (Section VI), in a closed grammar whose test words all occur in training<!--calc-->.
 - Network hyperparameters used cross-validation on training data (Section IV-B), but window, sequence and codebook sizes were "identified" by objective tests (Section VI-C) on unnamed data; only the 200 test sentences are held out (Section VI) [[1]](#ref-1).
-- The 33.0% REG baseline is given only as "the regression only approach" (Section VI-C) [[1]](#ref-1); the 2015 unvoiced systems scored 40.0% and 26.9% [[2]](#ref-2), so the step to 77.3% mixes context, features and possibly excitation (inference).
+- The 33.0% REG baseline is given only as "the regression only approach" (Section VI-C) [[1]](#ref-1); the 2015 unvoiced systems scored 40.0% and 26.9% [[2]](#ref-2), so the step to 77.3% mixes context, features and possibly excitation<!--calc-->.
 - The authors give the latency as about half the visual window (Section VI-C.1); the conclusion's "within the limit" (Section VII) [[1]](#ref-1) drops that qualifier, and no runtime is measured.
 
 ## What the field needs next
@@ -146,12 +146,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Combining Residual Networks with LSTMs for Lipreading](../combining-residual-networks-with-lstms-for-lipreading/) (2017). 3D-conv + ResNet + Bi-LSTM (M06), which became the field default, and per-step training (M03) are standard only for lack of run counts; 83.0% trails audio-supervised 93.2% today.
-- [Comparing Phonemes and Visemes with DNN-based Lipreading](../comparing-phonemes-and-visemes-with-dnn-based-lipreading/) (2017). Phoneme vs viseme units (M08) and DNN-HMM (M06) are standard: Howell 2016 had the same direction and rejected the homophone account used here; word scores rest on an unablated bigram.
-- [Exploring ROI size in deep learning based lipreading](../exploring-roi-size-in-deep-learning-based-lipreading/) (2017). ROI coverage and resolution (M05) are standard: compared before, one corpus, no spread reported; the 27% gain mixes coverage with resolution; 5 of 7 within-row rank gaps are within test noise.
-- [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features (M06) are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
-- [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower (M05) and mel-to-linear post-net (M06) are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test (M12); Lip2Wav's re-run: 27.83% vs 14.08% WER.
-- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal (M03) is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
+- [Combining Residual Networks with LSTMs for Lipreading](../combining-residual-networks-with-lstms-for-lipreading/) (2017). 3D-conv + ResNet + Bi-LSTM, which became the field default, and per-step training are standard only for lack of run counts; 83.0% trails audio-supervised 93.2% today.
+- [Comparing Phonemes and Visemes with DNN-based Lipreading](../comparing-phonemes-and-visemes-with-dnn-based-lipreading/) (2017). Phoneme vs viseme units and DNN-HMM are standard: Howell 2016 had the same direction and rejected the homophone account used here; word scores rest on an unablated bigram.
+- [Exploring ROI size in deep learning based lipreading](../exploring-roi-size-in-deep-learning-based-lipreading/) (2017). ROI coverage and resolution are standard: compared before, one corpus, no spread reported; the 27% gain mixes coverage with resolution; 5 of 7 within-row rank gaps are within test noise.
+- [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
+- [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower and mel-to-linear post-net are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test; Lip2Wav's re-run: 27.83% vs 14.08% WER.
+- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
 
 ---
 

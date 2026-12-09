@@ -12,13 +12,13 @@ The paper [[1]](#ref-1) changes training-only supervision (M02), recalling store
 
 **Usual approach:** Of 4 earlier decoders that transfer audio into a video-only lip reader (Appendix), 3 distil an audio or ASR teacher, as in [[3]](#ref-3), and LiRA [[4]](#ref-4) regresses PASE+ audio features. The paper stores audio in a value memory recalled from video, the design of the same group's ICCV memory [[2]](#ref-2), which it uses as its baseline.
 
-**State of the art:** At the time LiRA (2021) reached 88.1% on LRW after self-supervised pre-training on unlabelled LRS3 (590 h of video in all) [[4]](#ref-4), [[5]](#ref-5), 0.4 points below the paper's 88.5% (inference). Today SyncVSR (2024) [[5]](#ref-5) [later], supervising frames with quantized audio tokens, reaches 93.2% on LRW without word boundaries, LRW video only, mean of three runs: 4.7 points higher, 41% less error (inference). On LRS2 without a language model it gives 22.0% WER from 661 h of video, against the paper's 44.5% from 818 h [[5]](#ref-5).
+**State of the art:** At the time LiRA (2021) reached 88.1% on LRW after self-supervised pre-training on unlabelled LRS3 (590 h of video in all) [[4]](#ref-4), [[5]](#ref-5), 0.4 points below the paper's 88.5%<!--calc-->. Today SyncVSR (2024) [[5]](#ref-5) [later], supervising frames with quantized audio tokens, reaches 93.2% on LRW without word boundaries, LRW video only, mean of three runs: 4.7 points higher, 41% less error<!--calc-->. On LRS2 without a language model it gives 22.0% WER from 661 h of video, against the paper's 44.5% from 818 h [[5]](#ref-5).
 
-The single memory moves LRW from 86.1% to 86.9% (+0.8, 6% less error), full MVM to 88.5% (17%) (Table 1; inference). Verdict: standard; memory recall is taken from [[2]](#ref-2), and the new value-memory contrastive loss (Sec. 3.2) has no ablation.
+The single memory moves LRW from 86.1% to 86.9% (+0.8, 6% less error), full MVM to 88.5% (17%) (Table 1)<!--calc-->. Verdict: standard; memory recall is taken from [[2]](#ref-2), and the new value-memory contrastive loss (Sec. 3.2) has no ablation.
 
 ### M06 Processing: multi-head keys and multi-depth memory for homophenes
 
-**Usual approach:** Of 41 prior lip-reading decoders whose ledger names homophenes, visemes or one-to-many mapping (mention count, Appendix), 24 name viseme units and 19 a language model, and 0 an audio or multi-head memory; selection by these words favours viseme designs, and the paper's word-level peers (Table 3) vary only the back end. A typical prior resolves viseme ambiguity by language-model perplexity [[6]](#ref-6).
+**Usual approach:** Of 41 prior lip-reading decoders that name homophenes, visemes or one-to-many mapping (mention count, Appendix), 24 name viseme units and 19 a language model, and 0 an audio or multi-head memory; selection by these words favours viseme designs, and the paper's word-level peers (Table 3) vary only the back end. A typical prior resolves viseme ambiguity by language-model perplexity [[6]](#ref-6).
 
 **State of the art:** SyncVSR (2024) scores all LRW word pairs by grapheme edit distance, with close pairs classified better than by a no-audio model (Fig. 3), where the paper scored six [[5]](#ref-5); overall it reaches 93.2% on LRW and 58.2% on LRW-1000 (word boundaries not stated) without a memory.
 
@@ -35,11 +35,11 @@ Heads and depths interact: heads add 0.3 points at one depth (Table 1) and 0.98 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | No user training action; voiced broadcast clips | Recorded speech corpora | – | standard |
-| M02 Training-only supervision | Paired audio stored in a value memory, recalled from video | Knowledge distillation from an audio or ASR teacher (pattern match 3) | LRW 93.2%, audio-token supervision [[5]](#ref-5) | standard |
+| M02 Training-only supervision | Paired audio stored in a value memory, recalled from video | Knowledge distillation from an audio or ASR teacher (3) | LRW 93.2%, audio-token supervision [[5]](#ref-5) | standard |
 | M03 Training and adaptation | End-to-end; LRW-pretrained front end for sentences | Per-corpus supervised training | – | standard |
 | M04 Use-time action | Voiced speech, video alone at test | Voiced articulation | – | standard |
 | M05 Sensors | Lip crop 112x112; mel-spectrogram in training only | Mouth crop from video | – | standard |
-| M06 Processing and decoding | 8 key heads, 112 slots, memory at 4 depths of MS-TCN or Transformer | Viseme intermediate units (pattern match 24) | All-pair homophene analysis by edit distance, audio-token supervision [[5]](#ref-5) | standard |
+| M06 Processing and decoding | 8 key heads, 112 slots, memory at 4 depths of MS-TCN or Transformer | Viseme intermediate units (24) | All-pair homophene analysis by edit distance, audio-token supervision [[5]](#ref-5) | standard |
 | M07 Lexicon and LM | No external language model | No language model in word classification | – | standard |
 | M08 Output | Word class (500 or 1,000); characters on LRS2 | Word class or text | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
@@ -50,10 +50,10 @@ Heads and depths interact: heads add 0.3 points at one depth (Table 1) and 0.98 
 
 ## Where the claims outrun the evidence
 
-- "Sets a new state-of-the-art" (Sec. 4.2) rests on 88.5% against 88.4% for DC-TCN (Table 3), 0.9% less error, a lone run (inference); Table 3 lists that self-distillation work's single model (87.9%, not its 88.5% ensemble), but Table 4 its LRW-1000 ensemble (46.60%, single 45.3%) [[7]](#ref-7).
+- "Sets a new state-of-the-art" (Sec. 4.2) rests on 88.5% against 88.4% for DC-TCN (Table 3), 0.9% less error, a lone run<!--calc-->; Table 3 lists that self-distillation work's single model (87.9%, not its 88.5% ensemble), but Table 4 its LRW-1000 ensemble (46.60%, single 45.3%) [[7]](#ref-7).
 - The 3% LRW-1000 lead over [[2]](#ref-2) (Sec. 4.2) compares an MS-TCN model with a Bi-GRU one, whose memory added 5.89 points over its own baseline [[2]](#ref-2); the paper has no LRW-1000 baseline without memory.
 - The LRS2 baseline is described as the proposed model without MVM (Sec. 4.2), yet Table 5 labels it Afouras et al. 2018 at 49.8%, the value listed for that work's TM-seq2seq [[3]](#ref-3); a prior conformer gives 42.4% with an RNN language model [[9]](#ref-9).
-- Table 6 gives 12 words without denominators (Sec. 4.3); LRW has at least 40 test clips per word [[10]](#ref-10) and all values are even, so +2% is about one clip (inference); two words gain 0 points.
+- Table 6 gives 12 words without denominators (Sec. 4.3); LRW has at least 40 test clips per word [[10]](#ref-10) and all values are even, so +2% is about one clip<!--calc-->; two words gain 0 points.
 - Slots, heads and depths each take their ablation's best score (Table 2); no validation data are named (Sec. 4.1).
 
 ## What the field needs next

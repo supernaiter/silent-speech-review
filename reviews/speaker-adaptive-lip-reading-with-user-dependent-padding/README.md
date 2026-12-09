@@ -41,9 +41,9 @@ The paper [[1]](#ref-1) changes speaker adaptation (M03), tuning only the paddin
 
 ### M03 Training and adaptation: speaker-specific padding in a frozen front end
 
-**Usual approach:** Of 322 prior lip-reading decoders, 273 name no speaker-adaptation design; feature or speaker normalisation is named in 49, MLLR or MAP of visual HMMs in 22 (pattern match, Appendix) [[6]](#ref-6), [[7]](#ref-7); 1 adapts a visual-only lip reader with i-vectors needing training-speaker labels [[2]](#ref-2); adversarial speaker removal (9) retrains the network [[3]](#ref-3). The paper tunes 0.15M padding values per LRW-ID speaker.
+**Usual approach:** Of 322 prior lip-reading decoders, 273 name no speaker-adaptation design; feature or speaker normalisation is named in 49, MLLR or MAP of visual HMMs in 22 (Appendix) [[6]](#ref-6), [[7]](#ref-7); 1 adapts a visual-only lip reader with i-vectors needing training-speaker labels [[2]](#ref-2); adversarial speaker removal (9) retrains the network [[3]](#ref-3). The paper tunes 0.15M padding values per LRW-ID speaker.
 
-**State of the art:** [Later] LSHUC (2023) [[5]](#ref-5) on the same split reaches 90.45% at 5 minutes from 87.91% unadapted, against 87.91% from 85.85% here; 2.06 of the 2.54-point gap predate adaptation (inference).
+**State of the art:** [Later] LSHUC (2023) [[5]](#ref-5) on the same split reaches 90.45% at 5 minutes from 87.91% unadapted, against 87.91% from 85.85% here; 2.06 of the 2.54-point gap predate adaptation<!--calc-->.
 
 The design transplants ASR speaker codes and LHUC (the paper's refs. 1 and 52), which 4 adaptor hits apply with acoustic input (Appendix) [[8]](#ref-8). Against the authors' speaker code the gains are mixed: GRID 6.80% against 6.77% WER at one minute, 5.67% against 6.21% at five; on LRW-ID speaker code drops below the unadapted 85.85% at one minute (85.50%, as the authors note, Sec. 4.3) while padding reaches 87.06% (Table 5). Fine-tuning (LRW-ID only, Fig. 3) has no learning rate or stopping rule; the authors concede it wins above 50% (Sec. 4.3). Verdict ahead for lip reading (Appendix).
 
@@ -53,15 +53,15 @@ The design transplants ASR speaker codes and LHUC (the paper's refs. 1 and 52), 
 
 **State of the art:** [Concurrent] prompt tuning [[4]](#ref-4) and [later] LSHUC (2023) reuse the division, LSHUC without a purity figure (Sec. 4.1) [[5]](#ref-5).
 
-The authors report "multiple clusters of the same speaker" after automatic merging and inspect boundary candidates manually (Sec. 3.2), but give no purity estimate for the final labels; a test-speaker cluster left in training makes that speaker seen; the 20 test speakers, chosen for more than 900 videos, are most exposed (inference). Verdict not reported.
+The authors report "multiple clusters of the same speaker" after automatic merging and inspect boundary candidates manually (Sec. 3.2), but give no purity estimate for the final labels; a test-speaker cluster left in training makes that speaker seen; the 20 test speakers, chosen for more than 900 videos, are most exposed<!--calc-->. Verdict not reported.
 
 ### M12 Evaluation: unseen-speaker adaptation protocol
 
-**Usual approach:** Unseen-speaker testing is named in 139 of 322 priors (pattern match, Appendix); 3 name separate adaptation and test sets, Seko et al. reporting a closed condition (adapt and test on the same data) beside an open one [[7]](#ref-7); 7 name development speakers; the paper has none and reports means only.
+**Usual approach:** Unseen-speaker testing is named in 139 of 322 priors (Appendix); 3 name separate adaptation and test sets, Seko et al. reporting a closed condition (adapt and test on the same data) beside an open one [[7]](#ref-7); 7 name development speakers; the paper has none and reports means only.
 
 **State of the art:** The strongest protocol is prior (2017): separate development and evaluation speakers, paired t-tests [[3]](#ref-3).
 
-The LRW-ID "Mean" is pooled over test videos: weighting Table 4 by the Table 1 test counts reproduces 85.85 and 87.91, while the unweighted 20-speaker mean moves from 82.82 to 85.65 (inference). Five-minute gains range from 0.28 points (S4) to 8.32 (S11) (inference); S19 falls from 90.17% to 89.74% between 3 and 5 minutes (Table 4). With no deviation or test, "robustly enhances" (Sec. 4.3) holds for the pooled mean only. Verdict standard.
+The LRW-ID "Mean" is pooled over test videos: weighting Table 4 by the Table 1 test counts reproduces 85.85 and 87.91, while the unweighted 20-speaker mean moves from 82.82 to 85.65<!--calc-->. Five-minute gains range from 0.28 points (S4) to 8.32 (S11)<!--calc-->; S19 falls from 90.17% to 89.74% between 3 and 5 minutes (Table 4). With no deviation or test, "robustly enhances" (Sec. 4.3) holds for the pooled mean only. Verdict standard.
 
 ## The 13 components
 
@@ -69,7 +69,7 @@ The LRW-ID "Mean" is pooled over test videos: weighting Table 4 by the Table 1 t
 |---|---|---|---|---|
 | M01 Training-time action | GRID sentences, LRW words | Read or broadcast speech | – | standard |
 | M02 Training-only supervision | Text labels only | Text labels | – | standard |
-| M03 Training and adaptation | Per-speaker padding, frozen front end | Normalisation named, of 322 (pattern match 49) | [[5]](#ref-5) (2023): LRW-ID 90.45%, 5 min | ahead |
+| M03 Training and adaptation | Per-speaker padding, frozen front end | Normalisation named, of 322 (49) | [[5]](#ref-5) (2023): LRW-ID 90.45%, 5 min | ahead |
 | M04 Use-time action | Offline clips | Offline clips | – | standard |
 | M05 Sensors | Grayscale mouth crops | Mouth RoI | – | standard |
 | M06 Processing and decoding | LipNet-style CTC; ResNet-18 + MS-TCN | Published backbones | – | standard |
@@ -78,12 +78,12 @@ The LRW-ID "Mean" is pooled over test videos: weighting Table 4 by the Table 1 t
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | LRW labels by face clustering | Recording-protocol labels | – | not reported |
-| M12 Evaluation | Per-speaker adaptation/test halves | Speaker-independent test named, of 322 (pattern match 139) | [[3]](#ref-3) (2017): development speakers, paired t-tests | standard |
+| M12 Evaluation | Per-speaker adaptation/test halves | Speaker-independent test named, of 322 (139) | [[3]](#ref-3) (2017): development speakers, paired t-tests | standard |
 | M13 Device and cost | 0.15M parameters per LRW-ID speaker | Not reported | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The unsupervised result (Table 7) is Seko's closed condition [[7]](#ref-7): "all data from the test speakers are utilized for the test" (Sec. 4.1), as the authors state. Its rows are unadapted models and visual i-vectors (7.3% from an 8.6% baseline) [[2]](#ref-2); 7.2% against 7.3% is a 35% against a 15% relative reduction from different baselines (inference); [later] LSHUC reaches 6.99% in the same setting [[5]](#ref-5).
+- The unsupervised result (Table 7) is Seko's closed condition [[7]](#ref-7): "all data from the test speakers are utilized for the test" (Sec. 4.1), as the authors state. Its rows are unadapted models and visual i-vectors (7.3% from an 8.6% baseline) [[2]](#ref-2); 7.2% against 7.3% is a 35% against a 15% relative reduction from different baselines<!--calc-->; [later] LSHUC reaches 6.99% in the same setting [[5]](#ref-5).
 - "effective and practical even if enough adaptation data is available" (Sec. 4.3) rests on parameter count (43.58M against 811.6M), not accuracy (Fig. 3).
 - Unsupervised GRID speaker adaptation from 15 to 20 seconds of untranscribed data [[3]](#ref-3) is not cited.
 
@@ -144,11 +144,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors (M05) and a prototype head (M06) are standard; a shuffled split with one described participant and no spread reported is behind (M12).
-- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory (M02) and multi-head, multi-depth addressing (M06) are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
-- [FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis](../fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis/) (2022). Parallel decoder, learned-feature GAN generator and transformer front end (M06) are standard; 9.14x mel speedup is real, but evaluation (M12) drops the STOI/ESTOI its Lip2Wav baseline reported.
-- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training (M03) was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
-- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends (M03) were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
+- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors and a prototype head are standard; a shuffled split with one described participant and no spread reported is behind.
+- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory and multi-head, multi-depth addressing are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
+- [FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis](../fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis/) (2022). Parallel decoder, learned-feature GAN generator and transformer front end are standard; 9.14x mel speedup is real, but evaluation drops the STOI/ESTOI its Lip2Wav baseline reported.
+- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
+- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
 - [Lip-to-Speech Synthesis for Arbitrary Speakers in the Wild](../lip-to-speech-synthesis-for-arbitrary-speakers-in-the-wild/) (2022). VAE-GAN lip-to-speech with a reference-audio voice: a standard design whose gains are in distribution and sync metrics; no WER is reported, behind its own lineage on evaluation.
 
 ---

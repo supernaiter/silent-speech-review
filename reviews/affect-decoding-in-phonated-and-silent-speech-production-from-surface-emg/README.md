@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the output (M08): an affect label decoded from facial and neck EMG during silent articulation. That design is ahead: none of the 99 ledger studies on paralinguistic output from speech-production signals decodes affect from silent articulation (Appendix); the closest priors decode speaker identity and speaking mode [[2]](#ref-2), describe emotional articulation without an emotion classifier [[3]](#ref-3), or decode emotion in a silent-speech wearable from carotid pulse rather than articulation [[4]](#ref-4). The cross-mode test (M04) is standard. The claim that affect rides on speech-motor activity is not established: the authors name a brow electrode as the most prominent site and concede that facial expression cannot be separated from articulation (§6.1, §7). Decoding works within subject (AUC 0.845); for unseen speakers EMG AUC is 0.567 to 0.574, close to chance with no chance-level test, and spontaneous affect is decoded better from audio.
+The paper [[1]](#ref-1) changes one component, the output (M08): an affect label decoded from facial and neck EMG during silent articulation. That design is ahead: none of the 99 studies on paralinguistic output from speech-production signals decodes affect from silent articulation (Appendix); the closest priors decode speaker identity and speaking mode [[2]](#ref-2), describe emotional articulation without an emotion classifier [[3]](#ref-3), or decode emotion in a silent-speech wearable from carotid pulse rather than articulation [[4]](#ref-4). The cross-mode test (M04) is standard. The claim that affect rides on speech-motor activity is not established: the authors name a brow electrode as the most prominent site and concede that facial expression cannot be separated from articulation (§6.1, §7). Decoding works within subject (AUC 0.845); for unseen speakers EMG AUC is 0.567 to 0.574, close to chance with no chance-level test, and spontaneous affect is decoded better from audio.
 
 ## Against the field, component by component
 
 ### M08 Output: affect label from silent articulation
 
-**Usual approach:** Of 99 unique studies reporting a paralinguistic property from a non-acoustic speech-production signal (pattern match, Appendix), the most common recorded output is synthesized audio (12, slot-filled); 5 output a class label. In full text, 28 mention affect or emotion, 23 pitch or prosody, 17 speaker identity and 17 speaking mode (pattern match). Emotion work on these signals analyses phonated articulation [[3]](#ref-3) or uses facial EMG without speech, as the 2025 survey by overlapping authors lists [[5]](#ref-5).
+**Usual approach:** Of 99 unique studies reporting a paralinguistic property from a non-acoustic speech-production signal (Appendix), the most common recorded output is synthesized audio (12); 5 output a class label. In full text, 28 mention affect or emotion, 23 pitch or prosody, 17 speaker identity and 17 speaking mode. Emotion work on these signals analyses phonated articulation [[3]](#ref-3) or uses facial EMG without speech, as the 2025 survey by overlapping authors lists [[5]](#ref-5).
 
 **State of the art:** The best earlier affect decoding in a silent-speech system (2024) reaches 83.2% three-class accuracy from carotid pulse, not from the speech-muscle channel [[4]](#ref-4). The best earlier paralinguistic decoding from speech EMG is speaker identification on held-out sessions (2020): 73% UAR against 12.5% chance [[2]](#ref-2).
 
@@ -49,29 +49,29 @@ The effect repeats within subject over 12 speakers (§3.4) and two recording blo
 
 ### M04 Use-time action: phonated-to-silent transfer
 
-**Usual approach:** Of 33 unique studies on overt-to-silent transfer (pattern match; 23 confirmed, Appendix), the usual design trains on overt speech, tests on silent speech without retraining and reports a degradation. The paper does this within subject in both directions (Table 8).
+**Usual approach:** Of 33 unique studies on overt-to-silent transfer (23 confirmed, Appendix), the usual design trains on overt speech, tests on silent speech without retraining and reports a degradation. The paper does this within subject in both directions (Table 8).
 
 **State of the art:** In EMG-to-speech (2020), a vocalized-trained model applied to silent EMG gives 88.8% transcription WER, 64.6% without the throat electrode, against 3.6% when trained on silent EMG [[6]](#ref-6); earlier, MCD rose from 5.54 to 6.81 (2017) [[7]](#ref-7).
 
-Structural features drop from 0.829 (silent to silent) to 0.707 (phonated to silent), 14.7% relative and 37% of the margin above chance; BioCodec drops from 0.792 to 0.763, 3.7% relative and 10% of the margin (inference). Metric and starting points differ from both, so the smaller loss is no evidence that affect transfers better than speech content. Verdict: standard.
+Structural features drop from 0.829 (silent to silent) to 0.707 (phonated to silent), 14.7% relative and 37% of the margin above chance; BioCodec drops from 0.792 to 0.763, 3.7% relative and 10% of the margin<!--calc-->. Metric and starting points differ from both, so the smaller loss is no evidence that affect transfers better than speech content. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Prompted sentences aloud, then silently | Prompted read sentences (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | None; prompted or annotated affect labels | No training-only supervision (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-subject SVM or probe; leave-one-subject-out | Per-subject training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Phonated and silent; cross-mode test | Overt-trained, silent-tested, degradation (pattern match 33) (confirmed 23) | WER 64.6% direct transfer vs 3.6% silent-trained [[6]](#ref-6) | standard |
-| M05 Sensors | Eight bipolar facial and neck sEMG channels | Facial sEMG, Schultz-lab placement (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | TD-0, structural, zero-shot BioCodec; SVM or probe | Time-domain EMG features (slot-filled 8,925) | – | standard |
-| M07 Lexicon and LM | None | No language model (slot-filled 120) | – | standard |
-| M08 Output | Polite vs frustrated label | Synthesized audio (12); class label (5) (pattern match 99) | Emotion 83.2% from carotid pulse [[4]](#ref-4); speaker ID 73% UAR [[2]](#ref-2) | ahead |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | ST-CASE, 12 speakers, not public | Within-corpus labels (slot-filled 239) | – | standard |
-| M12 Evaluation | Sentence-grouped CV; leave-one-subject-out; AUC, BAC | Within- and cross-subject CV (slot-filled 8,381) | – | standard |
-| M13 Device and cost | Laboratory gel electrodes, offline | Laboratory recording (slot-filled 6,721) | – | not applicable |
+| M01 Training-time action | Prompted sentences aloud, then silently | Prompted read sentences (4,015) | – | standard |
+| M02 Training-only supervision | None; prompted or annotated affect labels | No training-only supervision (31) | – | standard |
+| M03 Training and adaptation | Per-subject SVM or probe; leave-one-subject-out | Per-subject training (1,608) | – | standard |
+| M04 Use-time action | Phonated and silent; cross-mode test | Overt-trained, silent-tested, degradation (33) (confirmed 23) | WER 64.6% direct transfer vs 3.6% silent-trained [[6]](#ref-6) | standard |
+| M05 Sensors | Eight bipolar facial and neck sEMG channels | Facial sEMG, Schultz-lab placement (8,898) | – | standard |
+| M06 Processing and decoding | TD-0, structural, zero-shot BioCodec; SVM or probe | Time-domain EMG features (8,925) | – | standard |
+| M07 Lexicon and LM | None | No language model (120) | – | standard |
+| M08 Output | Polite vs frustrated label | Synthesized audio (12); class label (5) (of 99) | Emotion 83.2% from carotid pulse [[4]](#ref-4); speaker ID 73% UAR [[2]](#ref-2) | ahead |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | ST-CASE, 12 speakers, not public | Within-corpus labels (239) | – | standard |
+| M12 Evaluation | Sentence-grouped CV; leave-one-subject-out; AUC, BAC | Within- and cross-subject CV (8,381) | – | standard |
+| M13 Device and cost | Laboratory gel electrodes, offline | Laboratory recording (6,721) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
@@ -131,11 +131,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Surface EMG
 
 - [A 1000-hour EEG-EMG-audio dataset of Japanese speech production](../a-1000-hour-eeg-emg-audio-dataset-of-japanese-speech-production/) (2026). A 1020-hour EEG-EMG-audio dataset of Japanese overt speech from three participants, with signal-quality and physiological validation but no decoding benchmarks.
-- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse (M03) and a live 21-day test (M12) depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
+- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse and a live 21-day test depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
 - [Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features](../comparison-of-semg-encoding-accuracy-across-speech-modes-using-articulatory-and-phoneme-features/) (2026). Applies an ECoG articulatory-versus-phoneme encoding comparison (Chartier 2018) to sEMG in three speech modes; the gain is small, mode contrasts are confounded, and no decoder is tested.
-- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is new to the ledger (M05, ahead); span masking (M03) adds a non-significant clean gain; seen speakers only (M12, behind).
+- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is without precedent (sensing, ahead); span masking adds a non-significant clean gain; seen speakers only (evaluation, behind).
 - [CS-ETS: Chaos-Inspired Samba-Based EMG-To-Speech Synthesis with Nonlinear Chaotic Losses](../cs-ets-chaos-inspired-samba-based-emg-to-speech-synthesis-with-nonlinear-chaotic-losses/) (2026). Smaller chaos-inspired Samba-based EMG-to-speech model with nonlinear losses; WER improves modestly from 42.20% to 41.26% while parameters drop from 54.10M to 32.03M.
-- [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/) (2026). M12 ahead: held-out days, nested selection and a permutation null, combined in no prior study (Appendix); imagined words stay at the 8.13% bound. M04 standard; M05 behind (no EMG); M06 standard.
+- [DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark](../darijaeeg-an-eeg-corpus-of-imagined-and-articulated-speech-in-moroccan-darija-with-a-reproducible-decoding-ben/) (2026). Evaluation is ahead: held-out days, nested selection and a permutation null, combined in no prior study. Imagined words stay at the 8.13% chance bound, and no EMG is recorded.
 
 ---
 

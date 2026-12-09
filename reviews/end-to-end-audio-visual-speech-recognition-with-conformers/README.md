@@ -35,29 +35,29 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the recognition back-end (M06: Conformer encoders trained jointly with ResNet-18 front-ends on raw pixels and waveforms) and the language model (M07: Transformer instead of recurrent). Both are standard. Raw-input end-to-end audio-visual training predates it [[2]](#ref-2), and the Conformer, absent from every dated ledger study before it (Appendix), is credited from one LRS2 visual-only ablation step that also swaps the decoder (Table 2). The recipe became a template: the same group's [later] revision cut LRS3 visual-only WER from 43.3% to 35.1% (best of ten runs) on the same 595 h by changing the recipe [[3]](#ref-3), and [later] Auto-AVSR reached 19.1% from 3,448 h [[4]](#ref-4), so both recipe and data moved the number (inference). The main overreach is crediting the Conformer while the largest measured step is end-to-end training (Table 2); no result reports repeated runs (§4).
+The paper [[1]](#ref-1) changes the recognition back-end (M06: Conformer encoders trained jointly with ResNet-18 front-ends on raw pixels and waveforms) and the language model (M07: Transformer instead of recurrent). Both are standard. Raw-input end-to-end audio-visual training predates it [[2]](#ref-2), and the Conformer, absent from every dated study before it (Appendix), is credited from one LRS2 visual-only ablation step that also swaps the decoder (Table 2). The recipe became a template: the same group's [later] revision cut LRS3 visual-only WER from 43.3% to 35.1% (best of ten runs) on the same 595 h by changing the recipe [[3]](#ref-3), and [later] Auto-AVSR reached 19.1% from 3,448 h [[4]](#ref-4), so both recipe and data moved the number<!--calc-->. The main overreach is crediting the Conformer while the largest measured step is end-to-end training (Table 2); no result reports repeated runs (§4).
 
 ## Against the field, component by component
 
 ### M06 Processing: Conformer encoder and raw-input end-to-end training
 
-**Usual approach:** among 633 sentence-level lip-reading and AVSR studies (pattern match, unique studies), a recurrent encoder is named most often (233), then the Conformer (200), a Transformer encoder (125) and temporal convolution (123); AVSR audio inputs are usually filterbank or MFCC (182 of 349, pattern match).
+**Usual approach:** among 633 sentence-level lip-reading and AVSR studies (unique studies), a recurrent encoder is named most often (233), then the Conformer (200), a Transformer encoder (125) and temporal convolution (123); AVSR audio inputs are usually filterbank or MFCC (182 of 349).
 
 **State of the art:** the best LRS3 visual-only WER is 12.8%, from the [later] LP Conformer on 100k h of non-public video (2024; 0.9% audio-visual) [[5]](#ref-5); the best audio-visual LRS3 WER is 0.76%, from [later] Whisper-Flamingo, initialised from Whisper (2024) [[6]](#ref-6).
 
-None of the 200 Conformer matches is dated before February 2021, and the three deciding priors read use BLSTMs [[7]](#ref-7), a Transformer encoder on frozen visual features [[8]](#ref-8) and LSTMs [[9]](#ref-9) (Appendix). The `ahead` rule also needs the effect repeated across seeds, subjects or datasets, and it is not: the "+ Conformer encoder" step (46.2% to 42.4%, 8.2% relative (inference)) replaces encoder and decoder at once (§5), runs once, on LRS2 visual-only only (Table 2). The larger step is end-to-end training (63.5% to 50.9%, Table 2), shown earlier on LRW words [[2]](#ref-2). Raw waveform ties log-Mel filterbanks on clean LRS2 (4.3% each, Table 3) and leads by at most 7.5 points at -5 dB babble (Fig. 2). Verdict: standard.
+None of the 200 Conformer matches is dated before February 2021, and the three deciding priors read use BLSTMs [[7]](#ref-7), a Transformer encoder on frozen visual features [[8]](#ref-8) and LSTMs [[9]](#ref-9) (Appendix). The `ahead` rule also needs the effect repeated across seeds, subjects or datasets, and it is not: the "+ Conformer encoder" step (46.2% to 42.4%, 8.2% relative<!--calc-->) replaces encoder and decoder at once (§5), runs once, on LRS2 visual-only only (Table 2). The larger step is end-to-end training (63.5% to 50.9%, Table 2), shown earlier on LRW words [[2]](#ref-2). Raw waveform ties log-Mel filterbanks on clean LRS2 (4.3% each, Table 3) and leads by at most 7.5 points at -5 dB babble (Fig. 2). Verdict: standard.
 
 ### M07 Use-time language model: Transformer LM
 
-**Usual approach:** a neural LM or LLM rescoring is the most common use-time design in the same population (143 of 633, against 28 n-gram and 21 explicit no-LM, pattern match; Appendix); the deciding priors decode with a character RNN-LM [[7]](#ref-7) or a 4-layer LSTM LM [[8]](#ref-8).
+**Usual approach:** a neural LM or LLM rescoring is the most common use-time design in the same population (143 of 633, against 28 n-gram and 21 explicit no-LM, Appendix); the deciding priors decode with a character RNN-LM [[7]](#ref-7) or a 4-layer LSTM LM [[8]](#ref-8).
 
 **State of the art:** [later] USR 2.0 reaches 17.6% LRS3 visual-only WER without an external LM (2026) [[10]](#ref-10)
 
-The LM is credited with 4.5 points (42.4% to 37.9%, 10.6% relative (inference)) on LRS2 visual-only only, and Tables 3 and 4 do not mark which rows use it; the Table 2 end point equals the LRW-initialised Table 3 row (37.9%), so that row likely includes it (inference). The "6× fewer training data" comparison (§5) uses the LRS2-only 39.1% against TM-seq2seq's with-LM 48.3% [[8]](#ref-8), without stating the LM status of 39.1%. Verdict: standard.
+The LM is credited with 4.5 points (42.4% to 37.9%, 10.6% relative<!--calc-->) on LRS2 visual-only only, and Tables 3 and 4 do not mark which rows use it; the Table 2 end point equals the LRW-initialised Table 3 row (37.9%), so that row likely includes it<!--calc-->. The "6× fewer training data" comparison (§5) uses the LRS2-only 39.1% against TM-seq2seq's with-LM 48.3% [[8]](#ref-8), without stating the LM status of 39.1%. Verdict: standard.
 
 ### M12 Evaluation: comparison rows and noise protocol (incidental)
 
-**Usual approach:** an additive-noise test at stated SNRs appears in 183 of 349 AVSR studies, babble noise in 128, run-to-run variability in 33 (pattern match; Appendix). The paper follows the majority.
+**Usual approach:** an additive-noise test at stated SNRs appears in 183 of 349 AVSR studies, babble noise in 128, run-to-run variability in 33 (Appendix). The paper follows the majority.
 
 **State of the art:** 0.76% LRS3 audio-visual WER (2024) [[6]](#ref-6); the closest prior, RNN-T, gives 95% confidence intervals for its YouTube test WERs [[9]](#ref-9), and the [later] revision reports ten-run means [[3]](#ref-3).
 
@@ -67,23 +67,23 @@ The RNN-T rows sit in the LRS3 v0.4 table (Table 4), yet RNN-T was scored on an 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | LRS2, LRS3 overt speech; noise and crop augmentation | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Character transcripts | Text labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | A lone run per row; optional LRW init; alpha not given | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt speech, clean or babble noise | Overt speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | 88x88 grayscale mouth crop; raw 16 kHz waveform | Camera video and microphone (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | ResNet-18 front-ends, Conformer encoders, MLP fusion, end-to-end | Recurrent encoder (pattern match 233) | [[5]](#ref-5) (2024): LRS3 VSR WER 12.8% | standard |
-| M07 Lexicon and LM | Transformer LM, shallow fusion | Neural LM or LLM rescoring (pattern match 143) | [[10]](#ref-10) (2026): LRS3 VSR WER 17.6%, no external LM | standard |
-| M08 Output | Characters | Text output (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | LRS2; LRS3 v0.4 and v0.0 | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Unrepeated WER; LRS2 babble sweep in a figure | Noise test at stated SNRs (pattern match 183) | [[6]](#ref-6) (2024): LRS3 AVSR WER 0.76% | standard |
-| M13 Device and cost | Front-end parameter counts; no runtime | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | LRS2, LRS3 overt speech; noise and crop augmentation | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | Character transcripts | Text labels (31) | – | standard |
+| M03 Training and adaptation | A lone run per row; optional LRW init; alpha not given | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt speech, clean or babble noise | Overt speech (5,595) | – | standard |
+| M05 Sensors | 88x88 grayscale mouth crop; raw 16 kHz waveform | Camera video and microphone (7,329) | – | standard |
+| M06 Processing and decoding | ResNet-18 front-ends, Conformer encoders, MLP fusion, end-to-end | Recurrent encoder (233) | [[5]](#ref-5) (2024): LRS3 VSR WER 12.8% | standard |
+| M07 Lexicon and LM | Transformer LM, shallow fusion | Neural LM or LLM rescoring (143) | [[10]](#ref-10) (2026): LRS3 VSR WER 17.6%, no external LM | standard |
+| M08 Output | Characters | Text output (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | LRS2; LRS3 v0.4 and v0.0 | Corpus references (234) | – | standard |
+| M12 Evaluation | Unrepeated WER; LRS2 babble sweep in a figure | Noise test at stated SNRs (183) | [[6]](#ref-6) (2024): LRS3 AVSR WER 0.76% | standard |
+| M13 Device and cost | Front-end parameter counts; no runtime | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- "Outperforms other methods by a large margin while using fewer training data" (§5) is not scoped to public data, yet Table 4 lists RNN-T at 33.6% against 43.3%, a 29% relative WER deficit (inference); the 52× data remark (§5) is attached only to the audio-only and audio-visual rows.
+- "Outperforms other methods by a large margin while using fewer training data" (§5) is not scoped to public data, yet Table 4 lists RNN-T at 33.6% against 43.3%, a 29% relative WER deficit<!--calc-->; the 52× data remark (§5) is attached only to the audio-only and audio-visual rows.
 - The claim that deep speech representations are more robust to noise than log-Mel features (§5) rests on one figure and one noise type also used in training (NOISEX babble, §4).
 - The v0.0 rows (30.4%, 1.3%, 1.2%, Table 4) are called "new state-of-the-art" though the authors concede speaker overlap drives them (§5).
 - LM use per row and the clean or noisy status of results are not stated (Table 3, Table 4).
@@ -146,12 +146,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Speech Recognition is Worth 32x32x8 Voxels](../audio-visual-speech-recognition-is-worth-32x32x8-voxels/) (2021). Tubelet-transformer lip-reading front end with no prior match (M06, Appendix), but standard: 5.3x baseline parameters, no spread; video-only gain on two test sets, AV gain absent.
-- [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master (M02) is new for lip reading but shown on one LRS2 run; confidence curriculum (M03) adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
-- [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention (M06), sync and GAN losses (M02) and evaluation (M12) are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
-- [Lip-reading with Densely Connected Temporal Convolutional Networks](../lip-reading-with-densely-connected-temporal-convolutional-networks/) (2021). Dense temporal back end with SE (M06) is standard: new as a 1-D back end, but its gain is -0.11 to +0.31 points at matched size. The LRW record held over all priors; LRW-1000 did not.
-- [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training (M02, M03) is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
-- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall (M02) is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is a lone run, and GRID gains are small.
+- [Audio-Visual Speech Recognition is Worth 32x32x8 Voxels](../audio-visual-speech-recognition-is-worth-32x32x8-voxels/) (2021). Tubelet-transformer lip-reading front end with no prior match (decoding, Appendix), but standard: 5.3x baseline parameters, no spread; video-only gain on two test sets, AV gain absent.
+- [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master is new for lip reading but shown on one LRS2 run; confidence curriculum adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
+- [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention, sync and GAN losses and evaluation are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
+- [Lip-reading with Densely Connected Temporal Convolutional Networks](../lip-reading-with-densely-connected-temporal-convolutional-networks/) (2021). Dense temporal back end with SE is standard: new as a 1-D back end, but its gain is -0.11 to +0.31 points at matched size. The LRW record held over all priors; LRW-1000 did not.
+- [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
+- [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/) (2021). Audio memory recall is ahead as a design, but the LRW state-of-the-art claim misses a prior 87.9% model, the edge over distillation is a lone run, and GRID gains are small.
 
 ---
 

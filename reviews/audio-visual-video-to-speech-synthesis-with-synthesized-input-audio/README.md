@@ -41,21 +41,21 @@ The paper [[1]](#ref-1) changes the decoder (M06), adding a second synthesis pas
 
 ### M06 Decoding: second pass on synthesized speech
 
-**Usual approach:** A neural vocoder on predicted acoustic features is the most common design, 49 of 165 unique video-to-speech studies (pattern match, Appendix) [[6]](#ref-6), [[5]](#ref-5). Seven of the 165 name teacher forcing or scheduled sampling (pattern match, Appendix), the training schemes of autoregressive decoders that feed their own predicted frames back at inference; LipSound2 is one [[2]](#ref-2), and a memory network recalls audio context from video alone [[7]](#ref-7). The departure is a whole-utterance, non-autoregressive second pass with its own audio encoder.
+**Usual approach:** A neural vocoder on predicted acoustic features is the most common design, 49 of 165 unique video-to-speech studies (Appendix) [[6]](#ref-6), [[5]](#ref-5). Seven of the 165 name teacher forcing or scheduled sampling (Appendix), the training schemes of autoregressive decoders that feed their own predicted frames back at inference; LipSound2 is one [[2]](#ref-2), and a memory network recalls audio context from video alone [[7]](#ref-7). The departure is a whole-utterance, non-autoregressive second pass with its own audio encoder.
 
 **State of the art:** On the paper's own splits, earlier systems lead on WER: 16.05% (first public 2021) on GRID unseen speakers [[4]](#ref-4) against 17.69% for the best second-pass model (Table VI), and 12.90% (first public 2022) on LRW [[5]](#ref-5) against 14.24% (Table VII). On a different benchmark, LRS3 unseen speakers, a [later] flow-based model (2024) reaches 28.5% WER [[8]](#ref-8); this paper does not test there.
 
-The second pass alone does not help: LRW raw-waveform WER rises from 29.79% to 30.73%, and only the variant with ground-truth-audio dropout lowers it to 24.96%, 4.83 points or 16.2% relative (inference), Table VII. On 4-speaker GRID without audio pre-training it rises from 4.68% to 4.84% (Table III). Verdict: standard; no repeated run shows the effect.
+The second pass alone does not help: LRW raw-waveform WER rises from 29.79% to 30.73%, and only the variant with ground-truth-audio dropout lowers it to 24.96%, 4.83 points or 16.2% relative<!--calc-->, Table VII. On 4-speaker GRID without audio pre-training it rises from 4.68% to 4.84% (Table III). Verdict: standard; no repeated run shows the effect.
 
 ### M03 Training: modality dropout
 
-**Usual approach:** Of 44 unique studies using modality dropout (pattern match, Appendix), 38 are audio-visual recognition, lip reading or pre-training, as in AV-HuBERT [[3]](#ref-3). The departure is a variant whose audio-only passes use ground-truth audio while inference uses synthesized audio (§V-C).
+**Usual approach:** Of 44 unique studies using modality dropout (Appendix), 38 are audio-visual recognition, lip reading or pre-training, as in AV-HuBERT [[3]](#ref-3). The departure is a variant whose audio-only passes use ground-truth audio while inference uses synthesized audio (§V-C).
 
-**State of the art:** None is established: 4 of the 165 video-to-speech studies, all 2023 or later, mention modality dropout, the target included (pattern match, Appendix). Inside the paper no variant wins everywhere: the ground-truth-audio variant is best on GRID four speakers (3.67%, Table III) and LRW raw waveform (24.96%), while variants without dropout are best on GRID unseen speakers (17.69%, Table VI) and LRW mel (14.24%, Table VII). Verdict: standard.
+**State of the art:** None is established: 4 of the 165 video-to-speech studies, all 2023 or later, mention modality dropout, the target included (Appendix). Inside the paper no variant wins everywhere: the ground-truth-audio variant is best on GRID four speakers (3.67%, Table III) and LRW raw waveform (24.96%), while variants without dropout are best on GRID unseen speakers (17.69%, Table VI) and LRW mel (14.24%, Table VII). Verdict: standard.
 
 ### M12 Evaluation: listener test and repeated runs
 
-**Usual approach:** 83 of 165 video-to-speech studies run a listener or opinion test (pattern match, Appendix) [[9]](#ref-9), [[10]](#ref-10). The paper reports only PESQ, STOI, ESTOI and ASR WER (§V-D) and concedes that these metrics correlate imperfectly with human perception.
+**Usual approach:** 83 of 165 video-to-speech studies run a listener or opinion test (Appendix) [[9]](#ref-9), [[10]](#ref-10). The paper reports only PESQ, STOI, ESTOI and ASR WER (§V-D) and concedes that these metrics correlate imperfectly with human perception.
 
 **State of the art:** Listener tests date from 2017: listeners reach 85% word accuracy on synthesized speech (2017) [[9]](#ref-9), and Vid2speech (2017) used 23 listeners [[10]](#ref-10). This paper has neither listeners nor repeated runs. Verdict: behind, against the typical study.
 
@@ -63,24 +63,24 @@ The second pass alone does not help: LRW raw-waveform WER rises from 29.79% to 3
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Voiced speech on video; audio muted at test | Ordinary voiced speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Ground-truth audio target; GAN, STFT, MFCC losses | Paired audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Modality dropout, optionally with ground-truth audio | Recognition or pre-training use (pattern match 38) | – | standard |
-| M04 Use-time action | Offline synthesis from silent video | Offline decoding (slot-filled 6,538) | – | standard |
-| M05 Sensors | One frontal camera, mouth crop | Single camera (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Second pass on first-pass speech plus video | Neural vocoder (pattern match 49) | GRID unseen 16.05% WER [[4]](#ref-4); LRW 12.90% [[5]](#ref-5) | standard |
-| M07 Lexicon and LM | None; ASR only as evaluator | None (slot-filled 120) | – | standard |
-| M08 Output | Raw waveform or mel plus HiFi-GAN | Waveform via vocoder (slot-filled 3,760) | – | standard |
-| M09 Confirmation | Offline study | Absent (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline study | Absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | GRID, TCD-TIMIT, LRW | Standard corpora (slot-filled 239) | – | standard |
-| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; no spread | Listener test (pattern match 83) | Listener word accuracy 85% [[9]](#ref-9) | behind |
-| M13 Device and cost | Not evaluated | Not reported (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | Voiced speech on video; audio muted at test | Ordinary voiced speech (4,015) | – | standard |
+| M02 Training-only supervision | Ground-truth audio target; GAN, STFT, MFCC losses | Paired audio targets (31) | – | standard |
+| M03 Training and adaptation | Modality dropout, optionally with ground-truth audio | Recognition or pre-training use (38) | – | standard |
+| M04 Use-time action | Offline synthesis from silent video | Offline decoding (6,538) | – | standard |
+| M05 Sensors | One frontal camera, mouth crop | Single camera (8,898) | – | standard |
+| M06 Processing and decoding | Second pass on first-pass speech plus video | Neural vocoder (49) | GRID unseen 16.05% WER [[4]](#ref-4); LRW 12.90% [[5]](#ref-5) | standard |
+| M07 Lexicon and LM | None; ASR only as evaluator | None (120) | – | standard |
+| M08 Output | Raw waveform or mel plus HiFi-GAN | Waveform via vocoder (3,760) | – | standard |
+| M09 Confirmation | Offline study | Absent (82) | – | not applicable |
+| M10 Correction | Offline study | Absent (82) | – | not applicable |
+| M11 Reference construction | GRID, TCD-TIMIT, LRW | Standard corpora (239) | – | standard |
+| M12 Evaluation | PESQ, STOI, ESTOI, ASR WER; no spread | Listener test (83) | Listener word accuracy 85% [[9]](#ref-9) | behind |
+| M13 Device and cost | Not evaluated | Not reported (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - §I says no earlier method used audio inputs at inference, yet it describes the teacher-forced decoder of LipSound2 [[2]](#ref-2), which feeds its own predicted frames back at inference.
-- The training-set audio comes from a base model fitted to that same set (§V-C), so the second pass trains on better audio than it sees at test (inference); the gap is not measured.
+- The training-set audio comes from a base model fitted to that same set (§V-C), so the second pass trains on better audio than it sees at test<!--calc-->; the gap is not measured.
 - Without an equal-training base, extra fine-tuning explains the gains as well as the audio input does (§V-C3).
 - STOI gains such as 0.690 to 0.698 (GRID four speakers, Table III) are lone runs with no seeds reported (§V-C2). The authors note that WER fluctuates (§VI-A) and that the decoder may suffer from fine-tuning twice (§VI); the text is honest, but "outperforms" overstates Tables IV–VII.
 - On TCD-TIMIT, a 2021 system's STOI of 0.595 [[6]](#ref-6) beats every proposed model, the best of which reaches 0.569 (Table V).
@@ -138,10 +138,10 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC (M02) and Efficient Conformer back-ends (M06): standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
-- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
-- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder (M03): standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
-- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck (M06) and AV contrastive alignment (M02) are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
+- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC and Efficient Conformer back-ends: standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
+- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
+- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder: standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
+- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck and AV contrastive alignment are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 - [Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning](../improving-the-gap-in-visual-speech-recognition-between-normal-and-silent-speech-based-on-metric-learning/) (2023). Joint normal-silent training does most of the gap closing; the viseme KL terms add 0.93 WER points with no run count reported, so the metric-learning gain is not established.
 

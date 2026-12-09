@@ -41,11 +41,11 @@ FastLTS [[1]](#ref-1) changes the decoding path (M06): a parallel acoustic decod
 
 ### M06 Decoding path: parallel decoder, generator on learned features, transformer front end
 
-**Usual approach:** Of 165 video-to-speech studies (pattern match, Appendix), 49 name a neural vocoder on predicted acoustic features and 24 an autoregressive or Tacotron decoder (9 prior). Of 1,342 articulator-video studies, 380 use a 3D-convolution front end (pattern match); FastLTS adds spatial and temporal transformers after a 3D-convolution tokenizer.
+**Usual approach:** Of 165 video-to-speech studies (Appendix), 49 name a neural vocoder on predicted acoustic features and 24 an autoregressive or Tacotron decoder (9 prior). Of 1,342 articulator-video studies, 380 use a 3D-convolution front end; FastLTS adds spatial and temporal transformers after a 3D-convolution tokenizer.
 
 **State of the art:** On the same Lip2Wav speakers the [later] SLTS (2023) reaches STOI 0.757 and ESTOI 0.612 on Chemistry Lectures against 0.416 and 0.284 for Lip2Wav (Table 7) [[5]](#ref-5); FastLTS reports no STOI, so its gap is unknown. It exceeds the [later] RobustL2S, 0.583 (Table IV) [[6]](#ref-6). On GRID FastLTS's PESQ of 1.939 trails the prior VCA-GAN at 2.008 [[7]](#ref-7) (Table 4) and the prior end-to-end GAN of Mira et al. at 2.10 PESQ on four seen speakers (Table III) [[2]](#ref-2); Table 4 lists only that group's 2019 GAN, at 1.684.
 
-Mira et al. already map video to waveform with no intermediate representation or separate vocoder [[2]](#ref-2). On Lip2Wav FastLTS freezes the visual encoder and acoustic module while the generator trains (§4.4), so its generator is a vocoder trained on the model's own features (inference). The Table 2 control lacks this: a HiFi-GAN trained on ground-truth spectrograms fed Lip2Wav's predictions, scoring 1.35 quality MOS on Chess Analysis, a failure Lip2Wav also reported (§5.4). That shows a train-test mismatch, not a need for end-to-end generation (inference).
+Mira et al. already map video to waveform with no intermediate representation or separate vocoder [[2]](#ref-2). On Lip2Wav FastLTS freezes the visual encoder and acoustic module while the generator trains (§4.4), so its generator is a vocoder trained on the model's own features<!--calc-->. The Table 2 control lacks this: a HiFi-GAN trained on ground-truth spectrograms fed Lip2Wav's predictions, scoring 1.35 quality MOS on Chess Analysis, a failure Lip2Wav also reported (§5.4). That shows a train-test mismatch, not a need for end-to-end generation<!--calc-->.
 
 Speed is compared only with Lip2Wav; GlowLTS's 5.337× is quoted from its paper at 30 s (§5.5). Of the 165 studies, 17 report inference speed, 1 prior (Appendix).
 
@@ -53,7 +53,7 @@ Of the 1,342 front-end studies, 102 name a transformer visual front end and 7 ar
 
 ### M12 Evaluation: listener ratings without objective intelligibility
 
-**Usual approach:** Of the 165 studies, 83 run a listener test, 56 report STOI or ESTOI (15 prior) and 38 an ASR WER (pattern match, Appendix). FastLTS uses MTurk MOS, plus PESQ on GRID, arguing that STOI penalizes GAN speech (§5.3).
+**Usual approach:** Of the 165 studies, 83 run a listener test, 56 report STOI or ESTOI (15 prior) and 38 an ASR WER (Appendix). FastLTS uses MTurk MOS, plus PESQ on GRID, arguing that STOI penalizes GAN speech (§5.3).
 
 **State of the art:** SLTS (2023, [later]) gives STOI, ESTOI and PESQ for FastLTS's three Lip2Wav speakers [[5]](#ref-5); the [later] RobustL2S rates FastLTS in a small test (ten raters, five samples, Sec. D) below Lip2Wav on intelligibility (Fig. 3) [[6]](#ref-6).
 
@@ -63,26 +63,26 @@ Lip2Wav reported STOI, ESTOI and PESQ for Chemistry Lectures, Chess Analysis and
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Lecture video, GRID read speech | Recorded speech video (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Mel, then waveform GAN losses | Paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Two stages; upstream frozen on Lip2Wav | Training records (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Overt speech, audio muted | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | S3FD face crop, 96x96 | Camera video (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Parallel decoder, GAN generator, transformer front end | Vocoder on features (pattern match 49) | [[5]](#ref-5) (2023): chem STOI 0.757 | standard |
-| M07 Lexicon and LM | None | None (slot-filled 119) | – | standard |
-| M08 Output | 16 kHz waveform | Waveform or text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Recorded audio; Lip2Wav splits | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | MTurk MOS; GRID PESQ | Listener test (pattern match 83) | [[5]](#ref-5) (2023): chem STOI 0.757 | standard |
-| M13 Device and cost | Params, batch-1 timing | Hardware and cost (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Lecture video, GRID read speech | Recorded speech video (3,882) | – | standard |
+| M02 Training-only supervision | Mel, then waveform GAN losses | Paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Two stages; upstream frozen on Lip2Wav | Training records (1,526) | – | standard |
+| M04 Use-time action | Overt speech, audio muted | Silent or overt (5,595) | – | standard |
+| M05 Sensors | S3FD face crop, 96x96 | Camera video (7,329) | – | standard |
+| M06 Processing and decoding | Parallel decoder, GAN generator, transformer front end | Vocoder on features (49) | [[5]](#ref-5) (2023): chem STOI 0.757 | standard |
+| M07 Lexicon and LM | None | None (119) | – | standard |
+| M08 Output | 16 kHz waveform | Waveform or text (3,268) | – | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Recorded audio; Lip2Wav splits | Corpus references (234) | – | standard |
+| M12 Evaluation | MTurk MOS; GRID PESQ | Listener test (83) | [[5]](#ref-5) (2023): chem STOI 0.757 | standard |
+| M13 Device and cost | Params, batch-1 timing | Hardware and cost (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - Speed (§5.5): warm-up, repetitions and GPU synchronization are not stated, and the "high memory occupancy" of flow models (Abstract) rests on parameter counts, 85.92M against 50.09M (Table 5), not measured memory.
 - GRID (§5.1, Table 4): three unnamed speakers, while Lip2Wav and Mira et al. average four [[4]](#ref-4), [[2]](#ref-2); the provenance of the baseline values is not stated, so the ranking is not a same-protocol comparison.
 - Ablations (Table 6): CMOS has no dataset, rater count or uncertainty, and the "w/o waveform generator" waveform method is not stated, so its −0.274 quality CMOS may measure vocoder choice.
-- Training regime: the small corpus (GRID) appears to train the whole model on sampled windows (inference), Lip2Wav freezes upstream (§4.4); no seeds or repeated runs are reported.
+- Training regime: the small corpus (GRID) appears to train the whole model on sampled windows<!--calc-->, Lip2Wav freezes upstream (§4.4); no seeds or repeated runs are reported.
 
 ## What the field needs next
 
@@ -138,10 +138,10 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors (M05) and a prototype head (M06) are standard; a shuffled split with one described participant and no spread reported is behind (M12).
-- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory (M02) and multi-head, multi-depth addressing (M06) are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
-- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training (M03) was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
-- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends (M03) were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
+- [Decoding lip language using triboelectric sensors with deep learning](../decoding-lip-language-using-triboelectric-sensors-with-deep-learning/) (2022). Triboelectric mouth sensors and a prototype head are standard; a shuffled split with one described participant and no spread reported is behind.
+- [Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading](../distinguishing-homophenes-using-multi-head-visual-audio-memory-for-lip-reading/) (2022). Audio memory and multi-head, multi-depth addressing are standard: the memory is the same group's ICCV design, head and depth gains are single LRW runs, and the LRW SOTA margin is 0.1.
+- [Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction](../learning-audio-visual-speech-representation-by-masked-multimodal-cluster-prediction/) (2022). AV-HuBERT's masked audio-visual cluster pre-training was a large step past distillation, but its LRS3 gains lack repeated runs and later work beats it at matched budgets.
+- [Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition](../leveraging-unimodal-self-supervised-learning-for-multimodal-audio-visual-speech-recognition/) (2022). Unimodal self-supervised front ends were new to AVSR but stay standard: one test set, no spread. The AVSR gain is the audio pipeline's; the visual side lacks an ImageNet control.
 - [Lip-to-Speech Synthesis for Arbitrary Speakers in the Wild](../lip-to-speech-synthesis-for-arbitrary-speakers-in-the-wild/) (2022). VAE-GAN lip-to-speech with a reference-audio voice: a standard design whose gains are in distribution and sync metrics; no WER is reported, behind its own lineage on evaluation.
 - [Lipreading Architecture Based on Multiple Convolutional Neural Networks for Sentence-Level Visual Speech Recognition](../lipreading-architecture-based-on-multiple-convolutional-neural-networks/) (2022). Stacked 3D CNN, 3D DenseNet and fused head on GRID: standard, as D3D (2018) and branch fusion (2019) came first; no spread, dropout and capacity confounds leave the gain unproven.
 

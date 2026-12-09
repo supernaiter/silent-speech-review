@@ -41,23 +41,23 @@ The paper [[1]](#ref-1) changes the pre-training objective (M03), asymmetric cro
 
 ### M03 Training: self-supervised pre-training objective
 
-**Usual approach:** Of 7 in-scope prior studies (pattern match, screened, Appendix), 3 use contrastive audio-visual objectives, 2 regress audio targets, as the authors' LiRA did [[3]](#ref-3), and 2 predict masked cluster labels, as AV-HuBERT did on LRS3 [[2]](#ref-2); none uses a momentum teacher.
+**Usual approach:** Of 7 in-scope prior studies (screened, Appendix), 3 use contrastive audio-visual objectives, 2 regress audio targets, as the authors' LiRA did [[3]](#ref-3), and 2 predict masked cluster labels, as AV-HuBERT did on LRS3 [[2]](#ref-2); none uses a momentum teacher.
 
-**State of the art:** Without pseudo-labels, the best Large, 30 h result is 30.8% (BRAVEn, 2024, as listed in [[4]](#ref-4) [later]), equal to AV-data2vec [[5]](#ref-5) [concurrent]: 1.7 points below 32.5% (inference).
+**State of the art:** Without pseudo-labels, the best Large, 30 h result is 30.8% (BRAVEn, 2024, as listed in [[4]](#ref-4) [later]), equal to AV-data2vec [[5]](#ref-5) [concurrent]: 1.7 points below 32.5%<!--calc-->.
 
 A masked student regressing momentum-teacher outputs is data2vec's recipe in one modality, as the authors state in Sec. 2, where they credit BYOL-style self-distillation and separate their targets from data2vec's. What is new against the read priors is the cross-modal, asymmetric use for audio-visual speech; among 3 [concurrent] studies only AV2vec [[6]](#ref-6) also uses a momentum teacher (Appendix). The asymmetry helps inside the paper (32.9% against 40.8% for cross-modal prediction alone, Table 3), but ablations are Base, validation set, no repeat runs (Sec. 4.4). At Large there is no VSR gain over AV-HuBERT, whose rows use an S2S decoder without external LM [[2]](#ref-2), while RAVEn uses hybrid CTC/attention (Sec. 3.2). Standard.
 
 ### M02 Training-only supervision: audio teacher for the video model
 
-**Usual approach:** Of 9 in-scope prior lip-reading studies that move audio knowledge into a video-only model (pattern match, screened, Appendix), 5 distil from an audio or speech model, as in [[7]](#ref-7); 2 recall an audio memory and 2 regress audio targets [[3]](#ref-3).
+**Usual approach:** Of 9 in-scope prior lip-reading studies that move audio knowledge into a video-only model (screened, Appendix), 5 distil from an audio or speech model, as in [[7]](#ref-7); 2 recall an audio memory and 2 regress audio targets [[3]](#ref-3).
 
 **State of the art:** USR 2.0 (2026) uses EMA-teacher pseudo-labels and reaches 23.7% at the matched Large, 30 h budget [[4]](#ref-4) [later], against 24.8% for RAVEn with self-training.
 
-The deciding prior is AV-HuBERT's self-training: a fine-tuned audio model pseudo-labels the same unlabelled data and no additional data is used [[2]](#ref-2). Along that route RAVEn gains 7.7 points (32.5% to 24.8%) and AV-HuBERT 3.9 (32.5% to 28.6%), leaving RAVEn 3.8 points ahead (Table 1; inference); at 433 h, 24.4% against 26.9% (Table 2). Section 3.2 describes one pass but not how pseudo-labels were decoded (beam, LM, filtering), and the labellers differ, so the extra gain is not attributable to the objective alone. Standard.
+The deciding prior is AV-HuBERT's self-training: a fine-tuned audio model pseudo-labels the same unlabelled data and no additional data is used [[2]](#ref-2). Along that route RAVEn gains 7.7 points (32.5% to 24.8%) and AV-HuBERT 3.9 (32.5% to 28.6%), leaving RAVEn 3.8 points ahead (Table 1)<!--calc-->; at 433 h, 24.4% against 26.9% (Table 2). Section 3.2 describes one pass but not how pseudo-labels were decoded (beam, LM, filtering), and the labellers differ, so the extra gain is not attributable to the objective alone. Standard.
 
 ### M12 Evaluation: LRS3 WER without repeat runs
 
-**Usual approach:** 15 of 20 prior LRS3 lip-reading systems show no run-spread pattern (pattern match, screened, Appendix); the authors' own earlier work reported the mean and standard deviation over ten runs (32.1±0.3) [[8]](#ref-8). This paper reports none.
+**Usual approach:** 15 of 20 prior LRS3 lip-reading systems show no run-spread pattern (screened, Appendix); the authors' own earlier work reported the mean and standard deviation over ten runs (32.1±0.3) [[8]](#ref-8). This paper reports none.
 
 **State of the art:** 12.8% VSR WER from about 100k h of non-public YouTube data [[9]](#ref-9) [concurrent]; on public data, 17.6% (USR 2.0 Huge, 2026, LRS2+LRS3 labelled) [[4]](#ref-4) [later].
 
@@ -68,8 +68,8 @@ The 90,000-hour claim survives without the LM (24.8% against 25.9%, Table 1), bu
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Voiced LRS3 / VoxCeleb2 talking-face video | Voiced speech recorded for training | – | standard |
-| M02 Training-only supervision | Joint audio-teacher latents; ASR pseudo-labels in self-training | Distillation from an audio or speech model (5 of 9 prior) (pattern match 5) | [[4]](#ref-4) EMA-teacher pseudo-labels, 23.7% (Large, 30 h) | standard |
-| M03 Training and adaptation | Asymmetric cross-modal prediction of momentum-teacher latents | Contrastive objectives (3 of 7 prior); none with a momentum teacher (pattern match 3) | BRAVEn 30.8% at Large, 30 h, no pseudo-labels (listed in [[4]](#ref-4)) | standard |
+| M02 Training-only supervision | Joint audio-teacher latents; ASR pseudo-labels in self-training | Distillation from an audio or speech model (5 of 9 prior) (5) | [[4]](#ref-4) EMA-teacher pseudo-labels, 23.7% (Large, 30 h) | standard |
+| M03 Training and adaptation | Asymmetric cross-modal prediction of momentum-teacher latents | Contrastive objectives (3 of 7 prior); none with a momentum teacher (3) | BRAVEn 30.8% at Large, 30 h, no pseudo-labels (listed in [[4]](#ref-4)) | standard |
 | M04 Use-time action | Voiced speech video at test | Voiced speech at use time | – | standard |
 | M05 Sensors | Grayscale mouth ROI, 25 fps; raw 16 kHz audio | Camera mouth ROI plus microphone | – | standard |
 | M06 Processing and decoding | ResNet-18 + Transformer; hybrid CTC/attention | CNN front end + sequence model | – | standard |
@@ -78,7 +78,7 @@ The 90,000-hour claim survives without the LM (24.8% against 25.9%, Table 1), bu
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | LRS3 and LRS2 public test sets | Public benchmark split | – | standard |
-| M12 Evaluation | LRS3 test WER, no spread, no seeds | No run spread (15 of 20 prior LRS3 systems) (pattern match 15) | [[9]](#ref-9) 12.8% (100k h non-public); 17.6% public [[4]](#ref-4) | standard |
+| M12 Evaluation | LRS3 test WER, no spread, no seeds | No run spread (15 of 20 prior LRS3 systems) (15) | [[9]](#ref-9) 12.8% (100k h non-public); 17.6% public [[4]](#ref-4) | standard |
 | M13 Device and cost | 32 / 128 A100 GPUs for pre-training | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence
@@ -86,7 +86,7 @@ The 90,000-hour claim survives without the LM (24.8% against 25.9%, Table 1), bu
 - Sec. 1 hedges ("by a large margin in most settings"), but the abstract's "surpasses all self-supervised methods on VSR" fails at Large with 30 h: 32.5% for both (Table 1).
 - The asymmetric loss is chosen on Base, validation set, no repeat runs (Sec. 4.4, Table 3), then used unablated at Large.
 - "Transcribed data ... can be largely substituted" (Sec. 4.2): the best 30 h result also uses audio pseudo-labels and an LM trained on text including LRS2 and LRS3 (Appendix A.4).
-- The 27.8% against 28.6% margin at 433 h shrinks to 0.4 points with the 28.2% that [[4]](#ref-4) lists for RAVEn (inference).
+- The 27.8% against 28.6% margin at 433 h shrinks to 0.4 points with the 28.2% that [[4]](#ref-4) lists for RAVEn<!--calc-->.
 
 ## What the field needs next
 
@@ -144,11 +144,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC (M02) and Efficient Conformer back-ends (M06): standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
-- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech (M06) and modality dropout (M03) are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
-- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
-- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder (M03): standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
-- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck (M06) and AV contrastive alignment (M02) are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
+- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC and Efficient Conformer back-ends: standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
+- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech and modality dropout are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
+- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
+- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder: standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
+- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck and AV contrastive alignment are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 
 ---

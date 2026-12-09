@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes three components: Roman-text targets made by GPT
 
 **State of the art:** MMS Zero-shot (2024), audio only, has error (CER, 100 unseen languages, lexicon decoding) "only 2.5x higher compared to in-domain supervised baselines" (Abstract).
 
-Zero-AVSR adds lip video; held-out tests cover 8 languages (Sec. 5.2) and 12 Table 4 runs. The GPT-4o-mini cascade averages 40.6% CER against 19.5% when the language is seen; per-language ratios run 1.3–3.8 (inference). The authors report that "both models exhibit comparable performance under clean environment" and that the gain grows as SNR falls (v2 Sec. 5.4, Spanish and Russian, figures only). The unified, "improved" model (Sec. 1) averages 47.5% (inference); it beats only the same-LLM cascade, at 65.7% (inference; v2 Table 7). The authors call the two "not directly comparable due to their different LLMs" (Sec. 5.2) and find "the vast majority of errors stem from mis-romanization stage" (v2 Sec. 5.6). Verdict: standard.
+Zero-AVSR adds lip video; held-out tests cover 8 languages (Sec. 5.2) and 12 Table 4 runs. The GPT-4o-mini cascade averages 40.6% CER against 19.5% when the language is seen; per-language ratios run 1.3–3.8<!--calc-->. The authors report that "both models exhibit comparable performance under clean environment" and that the gain grows as SNR falls (v2 Sec. 5.4, Spanish and Russian, figures only). The unified, "improved" model (Sec. 1) averages 47.5%<!--calc-->; it beats only the same-LLM cascade, at 65.7% (<!--calc-->v2 Table 7). The authors call the two "not directly comparable due to their different LLMs" (Sec. 5.2) and find "the vast majority of errors stem from mis-romanization stage" (v2 Sec. 5.6). Verdict: standard.
 
 ### M07 Lexicon and LM: LLM de-romanization with the language named in the prompt
 
@@ -38,7 +38,7 @@ The authors credit two of these priors [[4]](#ref-4) [[5]](#ref-5) (Sec. 3.1). R
 
 **State of the art:** mWhisper-Flamingo [[12]](#ref-12) [concurrent] (2025), one model on all MuAViC languages, reports 0.88% English and 20.4% non-English average WER on clean audio (Table I).
 
-Zero-AVSR trained on all languages averages 29.9% over the same eight (inference), test noise unstated; Fast Conformer, clean, beats it on all 5 shared languages (inference). No table reports spread. Verdict: standard.
+Zero-AVSR trained on all languages averages 29.9% over the same eight<!--calc-->, test noise unstated; Fast Conformer, clean, beats it on all 5 shared languages<!--calc-->. No table reports spread. Verdict: standard.
 
 ## The 13 components
 

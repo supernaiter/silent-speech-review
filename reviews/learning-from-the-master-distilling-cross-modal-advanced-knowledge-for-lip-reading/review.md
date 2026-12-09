@@ -4,23 +4,23 @@ Ren, S., Du, Y., Lv, J., Han, G., He, S. · CVPR 2021 · 2021 · [doi:10.1109/CV
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the teacher (M02), a trainable audio-visual "master" updated through the loss of a one-step-updated student, and the sample order (M03), a tutor-confidence curriculum. None of 167 prior lip-reading decoders updates a teacher that way (pattern match, Appendix), a mechanism general machine learning already had [[2]](#ref-2); the isolating comparison is one LRS2 value per row, so M02 stays standard. The curriculum is standard: earlier decoders already order by length, contrary to §3.4, and the gain falls to 0.1 WER points on the strongest backend (inference), as the authors concede. The strongest confound: a same-structure video teacher alone gives about half the gain of the best master setting (57.5% to 53.4% WER against 49.6%, Tables 1 and 5; inference). The state-of-the-art claim (M12) holds for public-data sentence rows without an LM, and fails on LRW against born-again distillation [[3]](#ref-3) and on LRS3 against V2P [[4]](#ref-4).
+The paper [[1]](#ref-1) changes the teacher (M02), a trainable audio-visual "master" updated through the loss of a one-step-updated student, and the sample order (M03), a tutor-confidence curriculum. None of 167 prior lip-reading decoders updates a teacher that way (Appendix), a mechanism general machine learning already had [[2]](#ref-2); the isolating comparison is one LRS2 value per row, so M02 stays standard. The curriculum is standard: earlier decoders already order by length, contrary to §3.4, and the gain falls to 0.1 WER points on the strongest backend<!--calc-->, as the authors concede. The strongest confound: a same-structure video teacher alone gives about half the gain of the best master setting (57.5% to 53.4% WER against 49.6%, Tables 1 and 5)<!--calc-->. The state-of-the-art claim (M12) holds for public-data sentence rows without an LM, and fails on LRW against born-again distillation [[3]](#ref-3) and on LRS3 against V2P [[4]](#ref-4).
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: trainable audio-visual master
 
-**Usual approach:** Of 167 prior lip-reading and VSR decoders, 4 distil (pattern match, Appendix): LIBS [[5]](#ref-5) and Afouras et al. [[6]](#ref-6) from a fixed recognizer, born-again distillation from a fixed video model [[3]](#ref-3), and two video branches that distil into each other [[7]](#ref-7). None uses an audio-visual teacher or updates the teacher through the student's task loss after a look-ahead step (Appendix); the master does both (§3.3, Algorithm 1).
+**Usual approach:** Of 167 prior lip-reading and VSR decoders, 4 distil (Appendix): LIBS [[5]](#ref-5) and Afouras et al. [[6]](#ref-6) from a fixed recognizer, born-again distillation from a fixed video model [[3]](#ref-3), and two video branches that distil into each other [[7]](#ref-7). None uses an audio-visual teacher or updates the teacher through the student's task loss after a look-ahead step (Appendix); the master does both (§3.3, Algorithm 1).
 
-**State of the art:** SyncVSR (2024) [[8]](#ref-8) [later] reaches 93.2% LRW top-1 without word boundaries, three runs, LRW video, vq-wav2vec audio tokens as targets, Transformer. The paper's best LRW-only result, 11.8% WER (Table 6), is 88.2%; the 5.0-point gap (inference) mixes backbone and outside audio pretraining.
+**State of the art:** SyncVSR (2024) [[8]](#ref-8) [later] reaches 93.2% LRW top-1 without word boundaries, three runs, LRW video, vq-wav2vec audio tokens as targets, Transformer. The paper's best LRW-only result, 11.8% WER (Table 6), is 88.2%; the 5.0-point gap<!--calc--> mixes backbone and outside audio pretraining.
 
-General precedents exist: Meta Pseudo Labels adapts the teacher "by the feedback of the student's performance" [[2]](#ref-2), as does Learning to Teach [[9]](#ref-9); the authors compare only with online distillation (§2). None of 20 [concurrent] decoders uses the mechanism (Appendix). In Table 4 a master beats its fixed counterpart in every modality: 54.1% to 51.5% WER audio-visual, 54.2% to 52.1% audio, 53.4% to 53.0% video, 4.8%, 3.9% and 0.7% relative (inference), though each master is the weaker recognizer (§4.4). Verdict: standard; new for lip reading, single LRS2 values.
+General precedents exist: Meta Pseudo Labels adapts the teacher "by the feedback of the student's performance" [[2]](#ref-2), as does Learning to Teach [[9]](#ref-9); the authors compare only with online distillation (§2). None of 20 [concurrent] decoders uses the mechanism (Appendix). In Table 4 a master beats its fixed counterpart in every modality: 54.1% to 51.5% WER audio-visual, 54.2% to 52.1% audio, 53.4% to 53.0% video, 4.8%, 3.9% and 0.7% relative<!--calc-->, though each master is the weaker recognizer (§4.4). Verdict: standard; new for lip reading, single LRS2 values.
 
 ### M03 Training: tutor-confidence curriculum
 
-**Usual approach:** 9 of 167 prior decoders use a curriculum, all ordered by length, words or short sequences first [[10]](#ref-10) [[11]](#ref-11) [[12]](#ref-12); 0 order by difficulty or confidence (pattern match, Appendix). The paper ranks samples by tutor confidence with exponential pacing (§3.4).
+**Usual approach:** 9 of 167 prior decoders use a curriculum, all ordered by length, words or short sequences first [[10]](#ref-10) [[11]](#ref-11) [[12]](#ref-12); 0 order by difficulty or confidence (Appendix). The paper ranks samples by tutor confidence with exponential pacing (§3.4).
 
-**State of the art:** No lip-reading study read isolates a difficulty order; the [concurrent] sub-word reader (2021) [[13]](#ref-13) drops length curricula as needing "a complicated tuning process" (§3). The paper's own gain is 1.1, 0.5 and 0.1 WER points over three backends (Table 6), 5.6%, 3.6% and 0.8% relative (inference).
+**State of the art:** No lip-reading study read isolates a difficulty order; the [concurrent] sub-word reader (2021) [[13]](#ref-13) drops length curricula as needing "a complicated tuning process" (§3). The paper's own gain is 1.1, 0.5 and 0.1 WER points over three backends (Table 6), 5.6%, 3.6% and 0.8% relative<!--calc-->.
 
 §3.4 says [1, 7, 27] "randomly sample training data"; all three start on single words [[10]](#ref-10) [[11]](#ref-11) [[12]](#ref-12), so only the criterion is new (difficulty order 0 of 167, Appendix). The authors concede that with an advanced backend CL "mainly helps to accelerate the training" (§4.4). Verdict: standard; a lone run per row, no length-ordered control.
 
@@ -30,15 +30,15 @@ General precedents exist: Meta Pseudo Labels adapts the teacher "by the feedback
 
 **State of the art:** On LRS2, USR (2024) [[14]](#ref-14) [later] reaches 16.0% without an LM (223 labelled, 1,759 unlabelled hours), and Auto-AVSR 14.6% with one (3,448 labelled hours, same table). On LRS3, LP Conformer (2023) [[15]](#ref-15) [later] reaches 12.8% with 100k hours of non-public video.
 
-TM-Seq2Seq's 49.8% and 59.9%, with MV-LRS data as the authors note (§4.3), are no-LM rows; with an LM it gives 48.3% and 58.9% [[11]](#ref-11). TM-CTC-KD's 51.3% and 59.8% use a 6-gram LM and extra data [[6]](#ref-6). Left out: V2P [[4]](#ref-4), 55.1 ± 0.9% on LRS3 (5-gram LM, 3,886 h non-public), 3.9 points better (inference); on LRW, Martinez et al. [[16]](#ref-16), listed at 14.7% in Table 6 against Ours-TM's 14.3%, and born-again distillation at 87.9% top-1 without an LM [[3]](#ref-3). Verdict: standard.
+TM-Seq2Seq's 49.8% and 59.9%, with MV-LRS data as the authors note (§4.3), are no-LM rows; with an LM it gives 48.3% and 58.9% [[11]](#ref-11). TM-CTC-KD's 51.3% and 59.8% use a 6-gram LM and extra data [[6]](#ref-6). Left out: V2P [[4]](#ref-4), 55.1 ± 0.9% on LRS3 (5-gram LM, 3,886 h non-public), 3.9 points better<!--calc-->; on LRW, Martinez et al. [[16]](#ref-16), listed at 14.7% in Table 6 against Ours-TM's 14.3%, and born-again distillation at 87.9% top-1 without an LM [[3]](#ref-3). Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Voiced speech video, paired audio | Voiced speech video | – | standard |
-| M02 Training-only supervision | Trainable audio-visual master updated through a look-ahead student; tutor-weighted loss | Of 167 prior, distillation 4 (fixed teacher 3, video branches 1); look-ahead teacher update 0 (pattern match 4) | [[8]](#ref-8) (2024): LRW 93.2%, vq-wav2vec targets | standard |
-| M03 Training and adaptation | Tutor-confidence curriculum, exponential pacing | Of 167 prior, length-ordered curriculum 9; difficulty order 0 (pattern match 9) | – | standard |
+| M02 Training-only supervision | Trainable audio-visual master updated through a look-ahead student; tutor-weighted loss | Of 167 prior, distillation 4 (fixed teacher 3, video branches 1); look-ahead teacher update 0 (4) | [[8]](#ref-8) (2024): LRW 93.2%, vq-wav2vec targets | standard |
+| M03 Training and adaptation | Tutor-confidence curriculum, exponential pacing | Of 167 prior, length-ordered curriculum 9; difficulty order 0 (9) | – | standard |
 | M04 Use-time action | Voiced speech; video only at test | Video only at test | – | standard |
 | M05 Sensors | 25 fps lip crops 112x112; raw audio for the master | Mouth-region crops | – | standard |
 | M06 Processing and decoding | 3D conv + ResNet-18; TC or TM-seq2seq | CNN front-end, temporal model or seq2seq | – | standard |
@@ -47,12 +47,12 @@ TM-Seq2Seq's 49.8% and 59.9%, with MV-LRS data as the authors note (§4.3), are 
 | M09 Confirmation | Offline study | Offline | – | not applicable |
 | M10 Correction | Offline study | Offline | – | not applicable |
 | M11 Reference construction | LRW, LRS2, LRS3 splits | Corpus splits | – | standard |
-| M12 Evaluation | One WER per row; mixed-LM comparators | Of 17 prior on LRS2, no spread term 11 (pattern match 11) | [[14]](#ref-14) (2024): LRS2 16.0% WER, no LM | standard |
+| M12 Evaluation | One WER per row; mixed-LM comparators | Of 17 prior on LRS2, no spread term 11 (11) | [[14]](#ref-14) (2024): LRS2 16.0% WER, no LM | standard |
 | M13 Device and cost | Training hours only (Table 6) | Not reported | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The 6.7-point LRW gain over "its baseline Temporal Convolution" (§4.3) uses a copied 25.4%; the own 2-layer baseline, 24.3%, sits in Table 6's curriculum row, giving 5.6 points (inference).
+- The 6.7-point LRW gain over "its baseline Temporal Convolution" (§4.3) uses a copied 25.4%; the own 2-layer baseline, 24.3%, sits in Table 6's curriculum row, giving 5.6 points<!--calc-->.
 - Ours-TC's 18.7% appears in Table 6, "only LRW", and in Table 2 after LRS2/LRS3 pretraining (§4.2).
 - Table 1's speech recognizer gives 15.7% WER, Table 4's audio teacher 17.2%, though the teachers share one structure (§1).
 - §3.3 says the master update uses "a validation set"; Algorithm 1 resamples training pairs.

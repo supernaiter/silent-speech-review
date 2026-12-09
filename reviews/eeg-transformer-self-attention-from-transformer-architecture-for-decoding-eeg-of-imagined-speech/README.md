@@ -41,15 +41,15 @@ EEG-Transformer [[1]](#ref-1) adds a self-attention module after an EEGNet-style
 
 ### M06 Decoding: self-attention after an EEGNet-style network
 
-**Usual approach:** Prior imagined-speech EEG decoders used a shallow classifier on hand-crafted features (22 of 33, pattern match, Appendix) or a convolutional or recurrent network (13 of 33); none of the 33 had a self-attention or transformer layer.
+**Usual approach:** Prior imagined-speech EEG decoders used a shallow classifier on hand-crafted features (22 of 33, Appendix) or a convolutional or recurrent network (13 of 33); none of the 33 had a self-attention or transformer layer.
 
-**State of the art:** On the same 13-class word set, the group's [later] Diff-E (2023) reaches 60.63% against 32.78% for EEGNet (22 participants, per subject, one 80/20 split, test-selected epochs in the released code) [[4]](#ref-4); the paper's 35.07% (nine subjects, five folds) is on another protocol. On another 11-class set (14 subjects, chance 9.1%, inference), EEGConformer scores 10.62% against 11.26% for EEGNet over three seeds, both near chance (2025) [[5]](#ref-5).
+**State of the art:** On the same 13-class word set, the group's [later] Diff-E (2023) reaches 60.63% against 32.78% for EEGNet (22 participants, per subject, one 80/20 split, test-selected epochs in the released code) [[4]](#ref-4); the paper's 35.07% (nine subjects, five folds) is on another protocol. On another 11-class set (14 subjects, chance 9.1%)<!--calc-->, EEGConformer scores 10.62% against 11.26% for EEGNet over three seeds, both near chance (2025) [[5]](#ref-5).
 
 A transformer had already decoded EEG recorded during spoken sentences [[6]](#ref-6). Up to 2021 the only other imagined-speech attention decoder is [concurrent] same-laboratory work (Appendix), with the ablation this paper lacks: EEGNet 0.5106, with attention 0.5648 (four words, ten subjects, subject-independent) [[7]](#ref-7). EEG-Transformer claims improved performance (§IV) and aims at fewer parameters (Abstract) with no EEGNet row, parameter count or complexity measure (§III.B); the authors expect gains from tuning the module (§IV). An unmeasured novelty is standard. Verdict: standard.
 
 ### M05 Sensors: a-priori language-area channel subset
 
-**Usual approach:** 16 of 33 prior decoders name a 62-, 64- or 128-channel montage (pattern match, Appendix); 4 used an a-priori anatomical subset, such as language-area sets [[8]](#ref-8) or frontal and temporal electrodes [[9]](#ref-9).
+**Usual approach:** 16 of 33 prior decoders name a 62-, 64- or 128-channel montage (Appendix); 4 used an a-priori anatomical subset, such as language-area sets [[8]](#ref-8) or frontal and temporal electrodes [[9]](#ref-9).
 
 **State of the art:** On five-class Track 3 data, 19 backward-selected channels give 75.2% against 71.2% with all 64 (kNN, 10-fold, 2024) [[10]](#ref-10) [later]; the paper has no full-montage comparison.
 
@@ -57,11 +57,11 @@ The authors had tested the same ten channels one at a time for speaker identific
 
 ### M12 Evaluation: chance level, spread and selection
 
-**Usual approach:** 20 of 33 prior decoders state a chance level or an above-chance term (pattern match, Appendix). The paper meets that count but states 11.11% chance for 13 classes, with means over five folds (§II.C, §III.A).
+**Usual approach:** 20 of 33 prior decoders state a chance level or an above-chance term (Appendix). The paper meets that count but states 11.11% chance for 13 classes, with means over five folds (§II.C, §III.A).
 
-**State of the art:** [later] MultiDiffNet (2025) separates train, validation, seen-subject and unseen-subject tests and reports three seeds: 15.55% seen and 11.62% unseen on 11-class imagined speech, chance 9.1% (inference) [[5]](#ref-5).
+**State of the art:** [later] MultiDiffNet (2025) separates train, validation, seen-subject and unseen-subject tests and reports three seeds: 15.55% seen and 11.62% unseen on 11-class imagined speech, chance 9.1%<!--calc--> [[5]](#ref-5).
 
-Uniform chance for 13 classes of 25 trials each is 7.69%, and 11.11% is 1/9 (inference). The authors' 2021-05 paper gives the same reasoning for nine speakers, where it holds [[3]](#ref-3); the [concurrent] same-group paper states 7.7% for these 13 classes [[11]](#ref-11). Read priors tied chance to the class count: a binomial bound at p = 1/3 [[12]](#ref-12), 33.3% for three classes [[13]](#ref-13), and 16.67% for six words with nested cross-validation [[2]](#ref-2), the best comparable work. EEG-Transformer names no selection data and gives no per-subject accuracy or spread (§III.A). Verdict: behind (best comparable work).
+Uniform chance for 13 classes of 25 trials each is 7.69%, and 11.11% is 1/9<!--calc-->. The authors' 2021-05 paper gives the same reasoning for nine speakers, where it holds [[3]](#ref-3); the [concurrent] same-group paper states 7.7% for these 13 classes [[11]](#ref-11). Read priors tied chance to the class count: a binomial bound at p = 1/3 [[12]](#ref-12), 33.3% for three classes [[13]](#ref-13), and 16.67% for six words with nested cross-validation [[2]](#ref-2), the best comparable work. EEG-Transformer names no selection data and gives no per-subject accuracy or spread (§III.A). Verdict: behind (best comparable work).
 
 ## The 13 components
 
@@ -71,23 +71,23 @@ Uniform chance for 13 classes of 25 trials each is 7.69%, and 11.11% is 1/9 (inf
 | M02 Training-only supervision | Class labels only | Class labels | – | standard |
 | M03 Training and adaptation | Not stated: per subject or pooled | Per-subject training | – | not reported |
 | M04 Use-time action | Imagined or overt word, offline | Imagined speech | – | standard |
-| M05 Sensors | Ten a-priori Broca/Wernicke channels | 62-, 64- or 128-channel montage (pattern match 16) | 19 of 64 channels, 75.2% vs 71.2%, five classes, Track 3 [[10]](#ref-10) | standard |
-| M06 Processing and decoding | EEGNet-style CNN plus self-attention | Shallow classifier (pattern match 22) | 60.63%, 13 classes, per subject, test-selected epochs [[4]](#ref-4) | standard |
+| M05 Sensors | Ten a-priori Broca/Wernicke channels | 62-, 64- or 128-channel montage (16) | 19 of 64 channels, 75.2% vs 71.2%, five classes, Track 3 [[10]](#ref-10) | standard |
+| M06 Processing and decoding | EEGNet-style CNN plus self-attention | Shallow classifier (22) | 60.63%, 13 classes, per subject, test-selected epochs [[4]](#ref-4) | standard |
 | M07 Lexicon and LM | None, closed set | No language model | – | standard |
 | M08 Output | One of 13 classes | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Cue labels; rest source not stated | Cue-defined classes | – | standard |
-| M12 Evaluation | Five folds; 11.11% chance for 13 classes; means only | Any chance term; class-count chance in 3 read priors (pattern match 20) | Validation split, unseen subjects, three seeds, chance 9.1% [[5]](#ref-5) | behind |
+| M12 Evaluation | Five folds; 11.11% chance for 13 classes; means only | Any chance term; class-count chance in 3 read priors (20) | Validation split, unseen subjects, three seeds, chance 9.1% [[5]](#ref-5) | behind |
 | M13 Device and cost | Offline analysis | Offline analysis | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "the proposed method improved the BCI performance" (§IV) has no baseline, parameter count or test of the attention gain (§III).
 - "only single channel EEG or ear-EEG can be used to decode the imagined speech for practical BCIs" (Abstract): §II.D announces single-channel and connectivity tests; §III reports neither. The authors' single-channel results are for speaker identification [[3]](#ref-3).
-- The 11.11% chance overstates chance: 35.07% is 4.6 times 7.69% (inference), not 3.2 times (§II.C).
+- The 11.11% chance overstates chance: 35.07% is 4.6 times 7.69%<!--calc-->, not 3.2 times (§II.C).
 - The Fig. 1 caption describes splitting "an image into fixed-size patches", not the C x T EEG input of §II.C.
-- The overt-imagined gap, 14.43 points or 29% of 49.5% (inference), is "not so huge" (§III.A), with no per-subject values.
+- The overt-imagined gap, 14.43 points or 29% of 49.5%<!--calc-->, is "not so huge" (§III.A), with no per-subject values.
 
 ## What the field needs next
 
@@ -155,12 +155,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling (M04), closed-lexicon beam search (M07) and a hand-squeeze stop (M09) are standard; one participant, and >9,000 words only offline.
-- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding (M06); CFC effect unshown: 12 of 144 uncorrected tests.
-- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). M06 standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors, pattern match). M12 standard; four-class trial counts exceed the inner-speech trials (inference).
-- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder (M06) and 50,265-token output (M08) standard; evaluation (M12) behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
-- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection (M05), a frozen log-mel stage (M02) and the group's compact network (M06) are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
-- [Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework](../synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework/) (2022). Attention encoder-decoder for sEEG (M06) is standard: the design preceded it in EEG and video and the baseline is handicapped; evaluation (M12) is behind, with no null for r or MSE.
+- [Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis](../generalizable-spelling-using-a-speech-neuroprosthesis-in-an-individual-with-severe-limb-and-vocal-pa/) (2022). Silent NATO code-word spelling, closed-lexicon beam search and a hand-squeeze stop are standard; one participant, and >9,000 words only offline.
+- [Imagined speech can be decoded from low- and cross-frequency intracranial EEG features](../imagined-speech-can-be-decoded-from-low-and-cross-frequency-intracranial-eeg-features/) (2022). Adds low-frequency power (precedent: Pei 2011, Ikeda 2014) and phase-amplitude coupling (new) to imagined-speech ECoG decoding; CFC effect unshown: 12 of 144 uncorrected tests.
+- [Inner speech recognition through electroencephalographic signals](../inner-speech-recognition-through-electroencephalographic-signals/) (2022). Decoding standard: LSTM decoders predate it (3 read; recurrent terms in up to 15 of 55 priors). Evaluation standard; four-class trial counts exceed the inner-speech trials.
+- [Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification](../open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification/) (2022). Fine-tuned BART decoder and 50,265-token output standard; evaluation behind: teacher-forced scores, and without it EEG equals random input (BLEU-1 11.6 vs 11.8).
+- [Speech decoding from a small set of spatially segregated minimally invasive intracranial EEG electrodes with a compact and interpretable neural network](../speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro/) (2022). One-shaft MI selection, a frozen log-mel stage and the group's compact network are standard; 58% (bioRxiv v1; 55% in the journal) rests on one sEEG patient.
+- [Synthesizing Speech from Intracranial Depth Electrodes using an Encoder-Decoder Framework](../synthesizing-speech-from-intracranial-depth-electrodes-using-an-encoder-decoder-framework/) (2022). Attention encoder-decoder for sEEG is standard: the design preceded it in EEG and video and the baseline is handicapped; evaluation is behind, with no null for r or MSE.
 
 ---
 

@@ -35,45 +35,45 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper changed the sensor (M05, 253-electrode high-density ECoG), the decoders (M06, CTC recurrent networks) and the output (M08, text, synthesized voice and avatar). M05 and M06 are standard: the text WER matches the [concurrent] intracortical system [[1]](#ref-1) at a higher rate but on a vocabulary about 120 times smaller (inference). M08 is the main addition but has the weakest evidence: listeners got 54.4% of words wrong on the 1,024-word set, and, as the authors state, the real-time avatar is animated from decoded audio. The strongest confound is the language model (M07), trained on the sentence pool that contains the test sentences.
+The paper changed the sensor (M05, 253-electrode high-density ECoG), the decoders (M06, CTC recurrent networks) and the output (M08, text, synthesized voice and avatar). M05 and M06 are standard: the text WER matches the [concurrent] intracortical system [[1]](#ref-1) at a higher rate but on a vocabulary about 120 times smaller<!--calc-->. M08 is the main addition but has the weakest evidence: listeners got 54.4% of words wrong on the 1,024-word set, and, as the authors state, the real-time avatar is animated from decoded audio. The strongest confound is the language model (M07), trained on the sentence pool that contains the test sentences.
 
 ## Against the field, component by component
 
 ### M05 Sensors: high-density ECoG
 
-**Usual approach:** 233 of the 246 studies with a sensor record use ECoG (slot-filled); 253 match the ECoG speech-decoding pattern (unique studies), 90 of them with high-density grids (pattern match). The departure is density.
+**Usual approach:** 233 of the 246 studies with a sensor record use ECoG; 253 match the ECoG speech-decoding pattern (unique studies), 90 of them with high-density grids. The departure is density.
 
-**State of the art:** 2.5% online WER at 125,000 words, intracortical, 2024 [[2]](#ref-2) ([later]). The paper's 25.5% on 1,024 words [[3]](#ref-3) equals the 23.8% of [[1]](#ref-1) ([concurrent]) on 122 times more words (inference).
+**State of the art:** 2.5% online WER at 125,000 words, intracortical, 2024 [[2]](#ref-2) ([later]). The paper's 25.5% on 1,024 words [[3]](#ref-3) equals the 23.8% of [[1]](#ref-1) ([concurrent]) on 122 times more words<!--calc-->.
 
 The density benefit rests on an offline low-density simulation in the same participant (Supplementary Figs. 10–11). Verdict: standard.
 
 ### M06 Decoding: CTC recurrent decoders
 
-**Usual approach:** Phone networks with CTC and an LM are the default for open sentences (97 studies, pattern match; decode step in 61, slot-filled). The paper extends the recipe to HuBERT units (8 studies, pattern match) and gesture codes.
+**Usual approach:** Phone networks with CTC and an LM are the default for open sentences (97 studies, decode step in 61). The paper extends the recipe to HuBERT units (8 studies) and gesture codes.
 
-**State of the art:** In 2024 the same family reached 2.5% WER at 125,000 words [[2]](#ref-2) ([later]), about tenfold lower error (inference).
+**State of the art:** In 2024 the same family reached 2.5% WER at 125,000 words [[2]](#ref-2) ([later]), about tenfold lower error<!--calc-->.
 
 Verdict: standard; no ablation tests the shared recipe.
 
 ### M07 Language model: test sentences in the training pool
 
-**Usual approach:** a use-time LM, most often with neural LLM rescoring (152 of 1,162 studies, pattern match), trained on text outside the test set. Here the 5-gram LM was trained on the 18,284-sentence pool holding the 249 test sentences, the 39,378-word simulation LM on all in-vocabulary corpus sentences.
+**Usual approach:** a use-time LM, most often with neural LLM rescoring (152 of 1,162 studies), trained on text outside the test set. Here the 5-gram LM was trained on the 18,284-sentence pool holding the 249 test sentences, the 39,378-word simulation LM on all in-vocabulary corpus sentences.
 
 **State of the art:** 2.5% WER at 125,000 words in 2024 [[2]](#ref-2) ([later]).
 
-Prior ECoG work had 25.6% on 50 words, 60.5% without the LM [[4]](#ref-4). Removing the LM and vocabulary raises phone error from 18.5% to 29.4%, 59% relative (inference). Verdict: standard LM type; the test-set overlap makes the WER optimistic outside the pool (inference).
+Prior ECoG work had 25.6% on 50 words, 60.5% without the LM [[4]](#ref-4). Removing the LM and vocabulary raises phone error from 18.5% to 29.4%, 59% relative<!--calc-->. Verdict: standard LM type; the test-set overlap makes the WER optimistic outside the pool<!--calc-->.
 
 ### M08 Output: voice and avatar
 
-**Usual approach:** Synthesis outputs audio (11 of 22, slot-filled), from speakers who could talk: listener WER 31% (25-word pool) and 53% (50-word pool) [[5]](#ref-5). The paper moves synthesis to anarthria and adds an avatar (11 studies, pattern match).
+**Usual approach:** Synthesis outputs audio (11 of 22), from speakers who could talk: listener WER 31% (25-word pool) and 53% (50-word pool) [[5]](#ref-5). The paper moves synthesis to anarthria and adds an avatar (11 studies).
 
-**State of the art:** Continuous intracortical synthesis (2025) at 43.75% median listener WER [[6]](#ref-6) ([later]); the paper's 54.4% is 10.7 points worse, on different sentences, with vocalized attempts there (inference).
+**State of the art:** Continuous intracortical synthesis (2025) at 43.75% median listener WER [[6]](#ref-6) ([later]); the paper's 54.4% is 10.7 points worse, on different sentences, with vocalized attempts there<!--calc-->.
 
 Verdict: standard; one participant and one model cannot carry ahead.
 
 ### M12 Evaluation
 
-**Usual approach:** Crowd transcription (15 of 37 studies, pattern match); the paper uses 12 workers per trial and states no listener screening criteria (Methods, Speech synthesis).
+**Usual approach:** Crowd transcription (15 of 37 studies); the paper uses 12 workers per trial and states no listener screening criteria (Methods, Speech synthesis).
 
 **State of the art:** Open transcription plus a six-way closed set (2025) [[6]](#ref-6) ([later]); the avatar test here is two-way (74.3% at 50% chance).
 
@@ -83,19 +83,19 @@ Verdict: not reported: no training seeds or repeated runs; CIs span trials and p
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued attempted silent speech, 13 days | Attempted or overt cued speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | g2p phones; HuBERT units of a reference voice; gesture codes | Text-derived labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Cumulative training, 95/5 development split | Supervised training on accumulated sessions (slot-filled 1,526) | 30 min calibration [[2]](#ref-2) | not reported |
-| M04 Use-time action | Silent attempted speech with pauses | Cued attempted speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | 253-electrode high-density ECoG | ECoG (233 of 246) (pattern match 253) | 2.5% WER, intracortical [[2]](#ref-2) | standard |
-| M06 Processing and decoding | CTC RNNs for phones, HuBERT units, gestures | Phone RNN/CTC with LM (decode step 61) (pattern match 97) | Same family [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | 5-gram LM, 1,024 words | Neural LLM rescoring (152) (pattern match 1,162) | 2.5% WER at 125,000 words [[2]](#ref-2) | standard |
-| M08 Output | Text, synthesized voice, avatar | Audio output (11 of 22) (pattern match 35) | 43.75% listener WER [[6]](#ref-6) | standard |
-| M09 Confirmation | None; finalized text shown | Confirmation step (slot-filled 82) | – | standard |
-| M10 Correction | None | Correction loop (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Cued Twitter and film sentences | Cued sentence text (slot-filled 234) | – | standard |
-| M12 Evaluation | Median over pseudo-blocks; crowd transcription | Crowd listeners (15 of 37) (pattern match 37) | Open and closed-set tests [[6]](#ref-6) | not reported |
-| M13 Device and cost | Percutaneous ECoG, laboratory | Laboratory evaluation (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Cued attempted silent speech, 13 days | Attempted or overt cued speech (3,882) | – | standard |
+| M02 Training-only supervision | g2p phones; HuBERT units of a reference voice; gesture codes | Text-derived labels (31) | – | standard |
+| M03 Training and adaptation | Cumulative training, 95/5 development split | Supervised training on accumulated sessions (1,526) | 30 min calibration [[2]](#ref-2) | not reported |
+| M04 Use-time action | Silent attempted speech with pauses | Cued attempted speech (5,595) | – | standard |
+| M05 Sensors | 253-electrode high-density ECoG | ECoG (233 of 246) (253) | 2.5% WER, intracortical [[2]](#ref-2) | standard |
+| M06 Processing and decoding | CTC RNNs for phones, HuBERT units, gestures | Phone RNN/CTC with LM (decode step 61) (97) | Same family [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | 5-gram LM, 1,024 words | Neural LLM rescoring (152) (of 1,162) | 2.5% WER at 125,000 words [[2]](#ref-2) | standard |
+| M08 Output | Text, synthesized voice, avatar | Audio output (11 of 22) (35) | 43.75% listener WER [[6]](#ref-6) | standard |
+| M09 Confirmation | None; finalized text shown | Confirmation step (82) | – | standard |
+| M10 Correction | None | Correction loop (82) | – | not applicable |
+| M11 Reference construction | Cued Twitter and film sentences | Cued sentence text (234) | – | standard |
+| M12 Evaluation | Median over pseudo-blocks; crowd transcription | Crowd listeners (15 of 37) (37) | Open and closed-set tests [[6]](#ref-6) | not reported |
+| M13 Device and cost | Percutaneous ECoG, laboratory | Laboratory evaluation (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
@@ -163,12 +163,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). Large-vocabulary attempted-speech decoding in one participant holds; sensor, decoder and LM were already in the field, and the resolution attribution and cross-study ratios outrun the evidence.
-- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams (M06) are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation (M12) is behind: no decoder-level null.
+- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). First online large-vocabulary decoder of attempted speech: 23.8% WER on 125,000 words, one participant; the same design now reaches 2.5%. Its credit to spiking resolution is untested.
+- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation is behind: no decoder-level null.
 - [Decoding of the speech envelope from EEG using the VLAAI deep neural network](../decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network/) (2023). Deep decoder, pooled training with fine-tuning, and unseen-subject and second-corpus tests are all standard; nonlinearity helps at equal span, but the block gain mixes depth with a longer EEG span.
-- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding (M06) and subject-layer pooling (M03) were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
-- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but M06 is standard: one split, one seed, script selects test epochs. Reconstruction loss (M02) standard. Evaluation (M12) behind cross-validated priors.
-- [Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models](../direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning/) (2023). Per-subject pipeline/architecture search (M06) is standard: prior in video-to-speech, gain only vs a random draw. M12 nulls are standard; released code scores 92-100% word ID on target spectrograms.
+- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding and subject-layer pooling were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
+- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but decoding is standard: one split, one seed, script selects test epochs. Reconstruction loss standard. Evaluation behind cross-validated priors.
+- [Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models](../direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning/) (2023). Per-subject pipeline/architecture search is standard: prior in video-to-speech, gain only vs a random draw. Evaluation nulls are standard; released code scores 92-100% word ID on target spectrograms.
 
 ---
 

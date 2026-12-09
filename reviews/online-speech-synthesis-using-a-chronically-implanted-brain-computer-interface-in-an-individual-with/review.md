@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) changes two components: a closed-loop decoder that plays
 
 ### M06 Decoding: closed loop, word-level delayed playback
 
-**Usual approach:** Offline reconstruction; 2 of 11 prior intracranial synthesis decoders played audio back in closed loop (pattern match, unique studies; Appendix); one EEG and two articulography loops add to these, all frame by frame during the attempt. The paper plays each decoded word after it ends.
+**Usual approach:** Offline reconstruction; 2 of 11 prior intracranial synthesis decoders played audio back in closed loop (unique studies; Appendix); one EEG and two articulography loops add to these, all frame by frame during the attempt. The paper plays each decoded word after it ends.
 
 **State of the art:** Neural closed loops then gave vowel formants within 50 ms (2009) [[2]](#ref-2), [[4]](#ref-4) or unintelligible words (2021) [[3]](#ref-3). Today, a [later] intracortical system synthesizes sentences causally within 10 ms at 43.75% median listener WER (2025) [[5]](#ref-5), and 5.24% offline with simulated real-time inference (2026) [[6]](#ref-6); on ECoG, a [later] streaming synthesizer decodes in 80-ms increments online in anarthria (2025) [[7]](#ref-7).
 
-The gain over the 2021 loop [[3]](#ref-3) comes from an easier task: the decoder sees the whole word before output (§Approach) and, as the authors state, learned word-specific dynamics and did not synthesize unseen words (§Discussion). It cannot separate synthesis from a six-way classifier plus playback, a baseline not run (inference); the target cites command classification in the same participant from its own work [[8]](#ref-8) ([concurrent]). Verdict: standard.
+The gain over the 2021 loop [[3]](#ref-3) comes from an easier task: the decoder sees the whole word before output (§Approach) and, as the authors state, learned word-specific dynamics and did not synthesize unseen words (§Discussion). It cannot separate synthesis from a six-way classifier plus playback, a baseline not run<!--calc-->; the target cites command classification in the same participant from its own work [[8]](#ref-8) ([concurrent]). Verdict: standard.
 
 ### M13 Device: chronic implant in a speaker with ALS
 
-**Usual approach:** Acute recordings in people with intact speech: 9 of 11 prior intracranial synthesis decoders used epilepsy-monitoring or intraoperative recordings (pattern match, unique studies; Appendix) [[9]](#ref-9), [[10]](#ref-10), [[11]](#ref-11), and the target's cited pilot [[12]](#ref-12); two used chronic implants [[2]](#ref-2), [[13]](#ref-13).
+**Usual approach:** Acute recordings in people with intact speech: 9 of 11 prior intracranial synthesis decoders used epilepsy-monitoring or intraoperative recordings (unique studies; Appendix) [[9]](#ref-9), [[10]](#ref-10), [[11]](#ref-11), and the target's cited pilot [[12]](#ref-12); two used chronic implants [[2]](#ref-2), [[13]](#ref-13).
 
 **State of the art:** A [later] chronic intracortical implant in a man with ALS and severe dysarthria gives closed-loop sentences at 43.75% median open-transcription WER (2025) [[5]](#ref-5); [later] streaming ECoG synthesis runs online in anarthria [[7]](#ref-7); [concurrent] work synthesized cued sentences from chronic ECoG [[14]](#ref-14) and intracortical arrays [[15]](#ref-15).
 
@@ -41,20 +41,20 @@ Single words and same-length sentences differ in cue, so the two six-choice scor
 | M03 Training and adaptation | Trained once; per-day normalization | Supervised training, per-session normalization | – | standard |
 | M04 Use-time action | Overt self-paced words, dysarthric | Overt speech by intact speakers | – | standard |
 | M05 Sensors | 2 ECoG grids, 64 selected channels | Clinical ECoG grids | – | standard |
-| M06 Processing and decoding | Bidirectional decoding, played after each word | Offline; closed loop in 2 of 11 prior intracranial (pattern match 2) | Causal 10 ms closed loop, 43.75% WER [[5]](#ref-5) | standard |
+| M06 Processing and decoding | Bidirectional decoding, played after each word | Offline; closed loop in 2 of 11 prior intracranial (2) | Causal 10 ms closed loop, 43.75% WER [[5]](#ref-5) | standard |
 | M07 Lexicon and LM | None | No lexicon in synthesis | – | standard |
 | M08 Output | LPCNet, own voice | Vocoder from decoded acoustic features | – | standard |
 | M09 Confirmation | None | Confirmation step | – | not applicable |
 | M10 Correction | None | Correction loop | – | not applicable |
 | M11 Reference construction | Own overt speech | Own overt speech | – | standard |
 | M12 Evaluation | Six-choice word identification, 21 listeners | Closed-set identification, 3 of 3 prior intracranial listener tests (confirmed 3) | 94.34% six-choice sentences [[5]](#ref-5) | standard |
-| M13 Device and cost | Chronic ECoG, ALS, 5.5 months after training | Acute, intact speech: 9 of 11 prior (pattern match 9) | ALS implant, closed loop, 43.75% WER [[5]](#ref-5) | standard |
+| M13 Device and cost | Chronic ECoG, ALS, 5.5 months after training | Acute, intact speech: 9 of 11 prior (9) | ALS implant, closed loop, 43.75% WER [[5]](#ref-5) | standard |
 
 ## Where the claims outrun the evidence
 
 - Stability. "Not significantly changed over this time period" (§Discussion) rests on no test: no pre-gap listener score, no statistic, no per-day accuracy; the authors' own call for longer testing (§Discussion) is the right reading.
 - Denominator. Of 180 samples, 2 were excluded for no output and "a few" silent false detections without a count (§Results), so the 80% has no stated denominator or interval.
-- Usefulness. Listeners identified the participant's own keywords at 99.8% and the synthesized ones at 80%, about 100 times the error (inference); "Back" reached 37.3% (Fig. 2C). The case rests on future speech decline (§Introduction), which is not tested.
+- Usefulness. Listeners identified the participant's own keywords at 99.8% and the synthesized ones at 80%, about 100 times the error<!--calc-->; "Back" reached 37.3% (Fig. 2C). The case rests on future speech decline (§Introduction), which is not tested.
 - Lineage. The medRxiv v1 abstract said synthesis had "until now" been only retrospective, in epilepsy-surgery patients, contradicted by [[2]](#ref-2), [[3]](#ref-3); the published text limits this to ECoG (§Discussion) and still omits [[3]](#ref-3) (References).
 
 ## What the field needs next

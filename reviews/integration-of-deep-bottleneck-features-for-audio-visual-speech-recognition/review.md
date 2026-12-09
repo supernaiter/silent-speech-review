@@ -4,21 +4,21 @@ Hiroshi Ninomiya, Norihide Kitaoka, Satoshi Tamura, Yurie Iribe, Kazuya Takeda. 
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoder (M06): HMM-state bottleneck features in each stream, joined by a two-stream GMM-HMM. M06 is standard: learned deep features in a multi-stream HMM are Noda et al.'s design [[2]](#ref-2) (1 of 82 prior AVSR decoders on reading, Appendix), speech-unit bottleneck features appear in [concurrent] AVSR work [[3]](#ref-3), and the gain rests on one corpus with no spread reported. The 68.7% headline is against a multi-condition MFCC system at 60.3% WER (Table 4), far weaker than the corpus's clean-trained audio-only HMM, which averages about 5% and 10% WER on its city and expressway sets (inference; averaging differs) [[4]](#ref-4); the run that isolates the features, a multi-stream HMM on MFCC and eigenface streams as in that baseline, is missing. One weight pair, 0.8/0.2, is chosen on the test sets (Sec. 5), so evaluation (M12) is behind priors that tune weights off the test data [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7). No row of Table 6 matches a mean over the 31 test sets, and the multi-stream 18.9% exceeds both its matched 8.5% and mismatched 17.3% WER (inference).
+The paper [[1]](#ref-1) changes the decoder (M06): HMM-state bottleneck features in each stream, joined by a two-stream GMM-HMM. M06 is standard: learned deep features in a multi-stream HMM are Noda et al.'s design [[2]](#ref-2) (1 of 82 prior AVSR decoders on reading, Appendix), speech-unit bottleneck features appear in [concurrent] AVSR work [[3]](#ref-3), and the gain rests on one corpus with no spread reported. The 68.7% headline is against a multi-condition MFCC system at 60.3% WER (Table 4), far weaker than the corpus's clean-trained audio-only HMM, which averages about 5% and 10% WER on its city and expressway sets (<!--calc-->averaging differs) [[4]](#ref-4); the run that isolates the features, a multi-stream HMM on MFCC and eigenface streams as in that baseline, is missing. One weight pair, 0.8/0.2, is chosen on the test sets (Sec. 5), so evaluation (M12) is behind priors that tune weights off the test data [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7). No row of Table 6 matches a mean over the 31 test sets, and the multi-stream 18.9% exceeds both its matched 8.5% and mismatched 17.3% WER<!--calc-->.
 
 ## Against the field, component by component
 
 ### M06 Features and fusion: per-stream deep bottleneck features, multi-stream HMM
 
-**Usual approach:** Of 82 AVSR decoders first public before 2015-03 (pattern match, mention counts, Appendix), 42 name weighted multi-stream or coupled HMMs, 37 feature concatenation; 5 name learned deep features, 2 on reading [[2]](#ref-2), [[8]](#ref-8), and 1 feeds them to a multi-stream HMM [[2]](#ref-2). Of 130 prior lip-reading, VSR and AVSR decoders, 101 name hand-crafted visual features (65 PCA or eigenface) and 0 take bottleneck features from a network trained on speech units (Appendix); the nearest precedent the authors cite combines mid-level features of single-modality DBNs, not bottlenecks (Huang and Kingsbury 2013, Sec. 1). The paper adds a 40-unit HMM-state bottleneck to the eigenface and MFCC streams (Table 3).
+**Usual approach:** Of 82 AVSR decoders first public before 2015-03 (mention counts, Appendix), 42 name weighted multi-stream or coupled HMMs, 37 feature concatenation; 5 name learned deep features, 2 on reading [[2]](#ref-2), [[8]](#ref-8), and 1 feeds them to a multi-stream HMM [[2]](#ref-2). Of 130 prior lip-reading, VSR and AVSR decoders, 101 name hand-crafted visual features (65 PCA or eigenface) and 0 take bottleneck features from a network trained on speech units (Appendix); the nearest precedent the authors cite combines mid-level features of single-modality DBNs, not bottlenecks (Huang and Kingsbury 2013, Sec. 1). The paper adds a 40-unit HMM-state bottleneck to the eigenface and MFCC streams (Table 3).
 
-**State of the art:** Serdyuk et al. (2022) fall from 6.1% audio-only to 2.9% audio-visual WER on LRS3 with babble at 0 dB [[9]](#ref-9) [later], 52% relative (inference), with about 90k hours of training video, open vocabulary, speaker-independent; corpus and task differ, so no gap is stated. None of the 189 [later] AVSR decoders reports CENSREC-1-AV connected-digit WER (Appendix).
+**State of the art:** Serdyuk et al. (2022) fall from 6.1% audio-only to 2.9% audio-visual WER on LRS3 with babble at 0 dB [[9]](#ref-9) [later], 52% relative<!--calc-->, with about 90k hours of training video, open vocabulary, speaker-independent; corpus and task differ, so no gap is stated. None of the 189 [later] AVSR decoders reports CENSREC-1-AV connected-digit WER (Appendix).
 
-Noda et al. call their deep-feature multi-stream system "a rather simple tandem approach" [[2]](#ref-2); the step here is a tandem bottleneck in both streams. [Concurrent] Takashima et al. take 30-unit bottleneck features from lip images, one speaker and 216 words [[3]](#ref-3). Against hand-crafted streams, as in the corpus baseline [[4]](#ref-4), the features are unmeasured. Single-stream concatenation is 3.2 points worse than DBAF alone (Table 5), 8.9% relative (inference), so the 51.9% gain over it measures stream separation and weighting, not the features; as the authors note, averages hide SNR crossovers (Sec. 5, Fig. 5). The 0.8 weight matches Dean et al.'s 80% [[10]](#ref-10). Verdict: standard.
+Noda et al. call their deep-feature multi-stream system "a rather simple tandem approach" [[2]](#ref-2); the step here is a tandem bottleneck in both streams. [Concurrent] Takashima et al. take 30-unit bottleneck features from lip images, one speaker and 216 words [[3]](#ref-3). Against hand-crafted streams, as in the corpus baseline [[4]](#ref-4), the features are unmeasured. Single-stream concatenation is 3.2 points worse than DBAF alone (Table 5), 8.9% relative<!--calc-->, so the 51.9% gain over it measures stream separation and weighting, not the features; as the authors note, averages hide SNR crossovers (Sec. 5, Fig. 5). The 0.8 weight matches Dean et al.'s 80% [[10]](#ref-10). Verdict: standard.
 
 ### M12 Evaluation: weights chosen on the test sets, trained noise types
 
-**Usual approach:** Of the 82 prior AVSR decoders (pattern match, mention counts, Appendix), 65 name stated SNRs, 29 babble, 14 a held-out or development set and 12 run variability. The corpus defines clean training data [[4]](#ref-4); the paper trains on city, expressway and music noise (Sec. 4.1) and tests on the same types and their mixtures (Table 1).
+**Usual approach:** Of the 82 prior AVSR decoders (mention counts, Appendix), 65 name stated SNRs, 29 babble, 14 a held-out or development set and 12 run variability. The corpus defines clean training data [[4]](#ref-4); the paper trains on city, expressway and music noise (Sec. 4.1) and tests on the same types and their mixtures (Table 1).
 
 **State of the art:** USR 2.0 (2026) reports spread over three random seeds for its low-resource LRS3 runs [[11]](#ref-11) [later]; the paper reports none.
 
@@ -33,20 +33,20 @@ Papandreou et al. choose the audio weight per noise level on a reserved experime
 | M03 Training and adaptation | Multi-condition training (car, music noise) | Per-corpus training | – | standard |
 | M04 Use-time action | Pre-recorded utterances, offline | Offline corpus input | – | standard |
 | M05 Sensors | Microphone; 81 x 55 grayscale lip images | Microphone and camera | – | standard |
-| M06 Processing and decoding | HMM-state bottleneck features per stream, two-stream HMM, weights 0.8/0.2 | Weighted multi-stream HMM, of 82 prior AVSR (pattern match 42) | [[9]](#ref-9) (2022): LRS3, babble 0 dB, AV 2.9% WER, 90k h | standard |
+| M06 Processing and decoding | HMM-state bottleneck features per stream, two-stream HMM, weights 0.8/0.2 | Weighted multi-stream HMM, of 82 prior AVSR (42) | [[9]](#ref-9) (2022): LRS3, babble 0 dB, AV 2.9% WER, 90k h | standard |
 | M07 Lexicon and LM | Ten digits; grammar and LM not stated | Closed vocabulary | – | standard |
 | M08 Output | Digit strings | Words or digits | – | standard |
 | M09 Confirmation | None (offline) | Mostly absent | – | not applicable |
 | M10 Correction | None (offline) | Mostly absent | – | not applicable |
 | M11 Reference construction | Corpus digit transcripts | Corpus references | – | standard |
-| M12 Evaluation | Weights best over test sets; trained noise types; no spread | Stated SNRs, of 82 prior AVSR (pattern match 65) | [[11]](#ref-11) (2026): three seeds, low-resource runs | behind |
+| M12 Evaluation | Weights best over test sets; trained noise types; no spread | Stated SNRs, of 82 prior AVSR (65) | [[11]](#ref-11) (2026): three seeds, low-resource runs | behind |
 | M13 Device and cost | Laboratory corpus; no runtime | Rarely reported | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The authors conclude that "the most effective approach for integrating DBNFs for AVSR tasks is our proposed method" (Sec. 6): only the multi-stream system has a free parameter, set on the test sets (Sec. 5).
 - The system "worked robustly under both matched and mismatched conditions" (Sec. 5): mismatched sets mix trained noise types (Sec. 4.1, Table 1); the corpus's gamma-distorted video [[4]](#ref-4) is unused.
-- Table 6 against Tables 4-5: set-count means over its 19 matched and 12 mismatched sets give 11.9% multi-stream, 51.1% MFCC and 23.8% DBAF, against 18.9%, 60.3% and 36.1% (inference).
+- Table 6 against Tables 4-5: set-count means over its 19 matched and 12 mismatched sets give 11.9% multi-stream, 51.1% MFCC and 23.8% DBAF, against 18.9%, 60.3% and 36.1%<!--calc-->.
 
 ## What the field needs next
 

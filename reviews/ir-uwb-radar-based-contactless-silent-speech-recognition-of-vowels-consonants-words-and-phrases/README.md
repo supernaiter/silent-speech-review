@@ -41,15 +41,15 @@ The paper changes one component, the radar feature front end (M06), and it is st
 
 ### M06 Processing: radar input representation
 
-**Usual approach:** Hand-engineered features are the default in radar speech recognition (21 of 32 unique studies, pattern match, an upper bound); the 2016 IR-UWB baseline fed two CLEAN features to MD-DTW template matching [[2]](#ref-2). FERASEC stays in that design, replacing them with six envelope and derivative features.
+**Usual approach:** Hand-engineered features are the default in radar speech recognition (21 of 32 unique studies, an upper bound); the 2016 IR-UWB baseline fed two CLEAN features to MD-DTW template matching [[2]](#ref-2). FERASEC stays in that design, replacing them with six envelope and derivative features.
 
 **State of the art:** [later] (2025) a temporal convolutional network on minimally processed frames from the target's testbed reaches 91.1% on 50 words against 74.0% for hand-crafted features + DNN–HMM, with fold spread falling from 10.3 to 3.3 points, on one participant [[3]](#ref-3).
 
-The feature effect is well supported: with MD-DTW and the upper radar, FERASEC lifts vowels from 51.59% to 80.56% and consonants from 42.68% to 74.50% (Table 2), 29.0 and 31.8 points, or 56% and 75% relative from a low base (inference). The old features were run only with MD-DTW, so no row isolates the feature gain under the DNN–HMM. The DNN–HMM adds 5.91 points on vowels and 7.09 on consonants and loses on phrases, 96.88% against 98.02% (Table 2) (inference). The argument against learning rests on Table 3, a DNN–HMM on raw or clutter-reduced frames at 44.38% and 48.13% for vowels; a frame-wise network on 256-dimensional frames is a weak test of learned representations, and the [later] result contradicts the conclusion on the same testbed, if only for one participant [[3]](#ref-3). Verdict: standard.
+The feature effect is well supported: with MD-DTW and the upper radar, FERASEC lifts vowels from 51.59% to 80.56% and consonants from 42.68% to 74.50% (Table 2), 29.0 and 31.8 points, or 56% and 75% relative from a low base<!--calc-->. The old features were run only with MD-DTW, so no row isolates the feature gain under the DNN–HMM. The DNN–HMM adds 5.91 points on vowels and 7.09 on consonants and loses on phrases, 96.88% against 98.02% (Table 2)<!--calc-->. The argument against learning rests on Table 3, a DNN–HMM on raw or clutter-reduced frames at 44.38% and 48.13% for vowels; a frame-wise network on 256-dimensional frames is a weak test of learned representations, and the [later] result contradicts the conclusion on the same testbed, if only for one participant [[3]](#ref-3). Verdict: standard.
 
 ### M12 Evaluation: speaker split and uncertainty
 
-**Usual approach:** Speaker-dependent testing is the usual radar design (22 of 32 unique studies, pattern match, against an overlapping 17 speaker-independent, upper bound), as in the per-speaker jackknife of the 2016 baseline [[2]](#ref-2); the paper follows it with per-participant leave-one-out over 20 repetitions (§IV-C).
+**Usual approach:** Speaker-dependent testing is the usual radar design (22 of 32 unique studies, against an overlapping 17 speaker-independent, upper bound), as in the per-speaker jackknife of the 2016 baseline [[2]](#ref-2); the paper follows it with per-participant leave-one-out over 20 repetitions (§IV-C).
 
 **State of the art:** [later] (2026) contactless Wi-Fi backscatter work tests three users absent from training at 81.5% to 85.5% word accuracy and 36.3% to 39.6% sentence WER [[4]](#ref-4).
 
@@ -59,19 +59,19 @@ Table 2 gives means with no spread, seeds or chance level. Words and phrases use
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | 20 prompted silent repetitions | Prompted repetition; slot total (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Prompt labels, no audio | Prompt labels; slot total (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-participant models | Speaker-dependent training; slot total (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Silent, fixed head | Silent articulation; slot total (slot-filled 5,595) | – | standard |
-| M05 Sensors | Two IR-UWB radars, lips and chin | Radar or RF sensing, topic population (pattern match 32) | – | standard |
-| M06 Processing and decoding | FERASEC + MD-DTW or DNN-HMM | Engineered features (pattern match 21) | 91.1% on 50 words, one participant [[3]](#ref-3) [later] | standard |
-| M07 Lexicon and LM | None | No lexicon or LM; slot total (slot-filled 119) | – | not applicable |
-| M08 Output | Vowel and consonant syllables, words, phrases | Closed-set labels; slot total (slot-filled 3,268) | Open-vocabulary sentences [[4]](#ref-4) [later] | standard |
-| M09 Confirmation | None | Mostly absent; slot total (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Mostly absent; slot total (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompted item | Prompted labels; slot total (slot-filled 234) | – | standard |
-| M12 Evaluation | Within-speaker leave-one-out | Speaker-dependent (pattern match 22) | New users 81.5-85.5% words [[4]](#ref-4) [later] | standard |
-| M13 Device and cost | Device use not measured | Device constraints; slot total (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | 20 prompted silent repetitions | Prompted repetition; slot total (3,882) | – | standard |
+| M02 Training-only supervision | Prompt labels, no audio | Prompt labels; slot total (31) | – | standard |
+| M03 Training and adaptation | Per-participant models | Speaker-dependent training; slot total (1,526) | – | standard |
+| M04 Use-time action | Silent, fixed head | Silent articulation; slot total (5,595) | – | standard |
+| M05 Sensors | Two IR-UWB radars, lips and chin | Radar or RF sensing, topic population (32) | – | standard |
+| M06 Processing and decoding | FERASEC + MD-DTW or DNN-HMM | Engineered features (21) | 91.1% on 50 words, one participant [[3]](#ref-3) [later] | standard |
+| M07 Lexicon and LM | None | No lexicon or LM; slot total (119) | – | not applicable |
+| M08 Output | Vowel and consonant syllables, words, phrases | Closed-set labels; slot total (3,268) | Open-vocabulary sentences [[4]](#ref-4) [later] | standard |
+| M09 Confirmation | None | Mostly absent; slot total (82) | – | not applicable |
+| M10 Correction | None | Mostly absent; slot total (82) | – | not applicable |
+| M11 Reference construction | Prompted item | Prompted labels; slot total (234) | – | standard |
+| M12 Evaluation | Within-speaker leave-one-out | Speaker-dependent (22) | New users 81.5-85.5% words [[4]](#ref-4) [later] | standard |
+| M13 Device and cost | Device use not measured | Device constraints; slot total (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -132,7 +132,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Movement Detection of Tongue and Related Body Parts Using IR-UWB Radar](../movement-detection-of-tongue-and-related-body-parts-using-ir-uwb-radar/) (2022). Chin-aimed radar and an envelope + GMM-HMM front end are standard; the binary rest-vs-touch task shows some closed-mouth movement, not tongue-specific sensing.
 - [IR-UWB Radar-Based Contactless Silent Speech Recognition with Attention-Enhanced Temporal Convolutional Networks](../ir-uwb-radar-based-contactless-silent-speech-recognition-with-attention-enhanced-temporal-convol/) (2025). Contactless IR-UWB radar in front of the lips with an attention-enhanced TCN classifies 50 English words for one user at 91.1% mean accuracy, versus 74.0% for a hand-crafted baseline.
 - [Articulatory movements influence electromagnetic wave transmission through the vocal tract](../articulatory-movements-influence-electromagnetic-wave-transmission-through-the-vocal-tract/) (2026). Physical modeling and measurement of contact RF transmission through the vocal tract for three sustained vowels in two participants; simulations qualitatively agree with measurements below about 3 GHz.
-- [Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter](../lip-siri-contactless-open-sentence-silent-speech-with-wi-fi-backscatter/) (2026). Wi-Fi backscatter lip sensing (M05) and subword sentence output (M08) are standard; open-sentence decoding is untested, with no sentence-disjoint split and 36.87% WER.
+- [Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter](../lip-siri-contactless-open-sentence-silent-speech-with-wi-fi-backscatter/) (2026). Wi-Fi backscatter lip sensing and subword sentence output are standard; open-sentence decoding is untested, with no sentence-disjoint split and 36.87% WER.
 
 ---
 

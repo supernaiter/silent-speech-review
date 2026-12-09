@@ -4,13 +4,13 @@ Moses, D. A.; Leonard, M. K.; Makin, J. G.; Chang, E. F. Nature Communications 1
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components. Its use-time context (M07), a soft answer prior from the decoded likelihoods of the perceived question, is ahead: no study among the 36 dialogue-context matches in 1,280 brain-signal decoding studies (pattern match, Appendix) used such a prior earlier, the deciding priors constrain output only with a fixed sentence set or an n-gram model [[2]](#ref-2), [[3]](#ref-3), and the gain is significant in each of three participants. Its decoder (M06), neural speech-event detection plus phone-HMM Viterbi utterance scoring, is standard, extending the group's perception decoders [[4]](#ref-4) to produced speech. The authors state that all results are offline simulations and that online runs differed only in hyperparameters (§Methods, Real-time decoding), but no online accuracy or latency is measured. Set restriction is an untested confound for the context gain, since answers outside the decoded question's set get zero prior.
+The paper [[1]](#ref-1) changes two components. Its use-time context (M07), a soft answer prior from the decoded likelihoods of the perceived question, is ahead: no study among the 36 dialogue-context matches in 1,280 brain-signal decoding studies (Appendix) used such a prior earlier, the deciding priors constrain output only with a fixed sentence set or an n-gram model [[2]](#ref-2), [[3]](#ref-3), and the gain is significant in each of three participants. Its decoder (M06), neural speech-event detection plus phone-HMM Viterbi utterance scoring, is standard, extending the group's perception decoders [[4]](#ref-4) to produced speech. The authors state that all results are offline simulations and that online runs differed only in hyperparameters (§Methods, Real-time decoding), but no online accuracy or latency is measured. Set restriction is an untested confound for the context gain, since answers outside the decoded question's set get zero prior.
 
 ## Against the field, component by component
 
 ### M07 Lexicon and LM: context from a decoded utterance
 
-**Usual approach:** Among 1,280 brain-signal speech decoding studies (pattern match), full texts most often name a language model (341), then a pronunciation lexicon (116) and a grammar or finite-state network (103) [[3]](#ref-3). Speller priors from the user's own previous selections [[5]](#ref-5) are linguistic too; the paper's prior comes from the decoded partner utterance.
+**Usual approach:** Among 1,280 brain-signal speech decoding studies, full texts most often name a language model (341), then a pronunciation lexicon (116) and a grammar or finite-state network (103) [[3]](#ref-3). Speller priors from the user's own previous selections [[5]](#ref-5) are linguistic too; the paper's prior comes from the decoded partner utterance.
 
 **State of the art:** Card et al. (2024) [[6]](#ref-6) [later] reach 90.2% word accuracy with a 125,000-word vocabulary on day 2. The nearest design, Meunier et al. (2024) [[7]](#ref-7) [later], feeds the partner's question as context but transcribes it from audio instead of decoding it from the brain.
 
@@ -18,15 +18,15 @@ All 36 dialogue-context matches were inspected in context; those before July 201
 
 ### M06 Processing and decoding: event detection plus phone-HMM utterance scoring
 
-**Usual approach:** Of 360 closed-vocabulary studies (pattern match), 142 have a recorded model family: "other" 82, CNN 35, HMM 25 (slot-filled). Over the same 360 full texts, deep networks are named in 183 and HMM or Viterbi in 142 (pattern match).
+**Usual approach:** Of 360 closed-vocabulary studies, 142 have a recorded model family: "other" 82, CNN 35, HMM 25. Over the same 360 full texts, deep networks are named in 183 and HMM or Viterbi in 142.
 
-**State of the art:** Card et al. (2024) [[6]](#ref-6) [later] reach 99.6% accuracy on 50 words on the first day of use; the paper's best is 61% over 24 answers, under a different signal, population and task (inference).
+**State of the art:** Card et al. (2024) [[6]](#ref-6) [later] reach 99.6% accuracy on 50 words on the first day of use; the paper's best is 61% over 24 answers, under a different signal, population and task<!--calc-->.
 
 Phone-HMM scoring is taken from [[4]](#ref-4) and the per-sentence HMMs of [[2]](#ref-2); new are a neural event detector, replacing the 2018 audio onset trigger, and produced speech. Phone accuracy is 25.12% over 37 phones against 2.70% chance (pooled, §Results), so utterance accuracy rests on a small closed set. The [later] same-group system replaced phone HMMs with word classifiers [[8]](#ref-8). Verdict: standard.
 
 ### M12 Evaluation: what a real-time claim reports
 
-**Usual approach:** Among 134 intracranial speech studies that mention real-time, online or closed-loop operation (pattern match), no reporting practice dominates: regex counts give an online accuracy figure in 18, a latency figure in 18 and an offline simulation in 12, none of the 18 accuracy hits before the target (Appendix).
+**Usual approach:** Among 134 intracranial speech studies that mention real-time, online or closed-loop operation, no reporting practice dominates: regex counts give an online accuracy figure in 18, a latency figure in 18 and an offline simulation in 12, none of the 18 accuracy hits before the target (Appendix).
 
 **State of the art:** Card et al. (2024) [[6]](#ref-6) [later] report 99.6% accuracy on 50 words from the first day of system use, and Moses et al. (2021) [[8]](#ref-8) [later] a median word error rate of 25.6% at 15.2 words per minute; the group's 2018 system already reported real-time accuracy of 90% or higher for each of two subjects [[2]](#ref-2). Verdict: standard for the field, below the group's 2018 practice.
 
@@ -39,13 +39,13 @@ Phone-HMM scoring is taken from [[4]](#ref-4) and the per-sentence HMMs of [[2]]
 | M03 Training and adaptation | Per-participant; block-wise tuning | Per-subject training | – | standard |
 | M04 Use-time action | Heard questions, overt answers | Overt speech | – | standard |
 | M05 Sensors | Clinical ECoG, high gamma, 3 patients | ECoG | – | standard |
-| M06 Processing and decoding | Neural event detection + phone-HMM Viterbi | Family 'other', of 142 recorded (slot-filled 82) | [[6]](#ref-6) (2024) [later]: 99.6% on 50 words | standard |
-| M07 Lexicon and LM | Answer prior from decoded question | Language model (pattern match 341) | [[6]](#ref-6) (2024) [later]: 90.2% with a 125,000-word vocabulary, day 2 | ahead |
+| M06 Processing and decoding | Neural event detection + phone-HMM Viterbi | Family 'other', of 142 recorded (82) | [[6]](#ref-6) (2024) [later]: 99.6% on 50 words | standard |
+| M07 Lexicon and LM | Answer prior from decoded question | Language model (341) | [[6]](#ref-6) (2024) [later]: 90.2% with a 125,000-word vocabulary, day 2 | ahead |
 | M08 Output | 1 of 9 questions, 1 of 24 answers | Closed-set labels | – | standard |
 | M09 Confirmation | None described | Offline results | – | not applicable |
 | M10 Correction | None described | Offline results | – | not applicable |
 | M11 Reference construction | 9 recordings, one speaker; shown options | Fixed stimulus set | – | standard |
-| M12 Evaluation | Offline simulation; best-participant headline | Online accuracy figure, all later (pattern match 18) | [[6]](#ref-6) (2024) [later]: 99.6% on 50 words, day 1 | standard |
+| M12 Evaluation | Offline simulation; best-participant headline | Online accuracy figure, all later (18) | [[6]](#ref-6) (2024) [later]: 99.6% on 50 words, day 1 | standard |
 | M13 Device and cost | rtNSR on a Linux i7 machine; bedside runs; latency only "negligible" | System described | – | standard |
 
 ## Where the claims outrun the evidence

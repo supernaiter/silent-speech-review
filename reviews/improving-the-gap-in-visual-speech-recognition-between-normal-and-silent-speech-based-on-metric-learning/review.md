@@ -4,17 +4,17 @@ Sara Kashiwagi, Keitaro Tanaka, Qi Feng, Shigeo Morishima. Interspeech 2023, Dub
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training (M03): a lip-video model learns from normal and silent recordings together, with KL terms pulling the viseme posteriors of the two modes toward each other. The verdict is standard: overt recordings already enter silent-speech training as paired-audio supervision (31 of 138 slot-filled studies, Appendix), as in EMG [[2]](#ref-2), and the paper does not show that its loss beats these routes. Most of the reported gap closing comes from adding silent data, not from metric learning: the normal-to-silent WER gap falls from 10.97 to 2.70 points with cross-entropy on both modes and only to 1.77 with the full loss (Table 1) (inference). The headline gain, silent WER from 12.91% to 9.97%, is reported without a run count or spread, after a loss-weight search that does not say which split selected the weights. A later EMG study of the same idea, on a different task, reports a seed-to-seed WER standard deviation of about 1 point and used 10 seeds to show a 1.61-point gain (inference) [[3]](#ref-3); by that analogy the gain is not established, and run variance (M12) is not reported.
+The paper [[1]](#ref-1) changes training (M03): a lip-video model learns from normal and silent recordings together, with KL terms pulling the viseme posteriors of the two modes toward each other. The verdict is standard: overt recordings already enter silent-speech training as paired-audio supervision (31 of 138 studies, Appendix), as in EMG [[2]](#ref-2), and the paper does not show that its loss beats these routes. Most of the reported gap closing comes from adding silent data, not from metric learning: the normal-to-silent WER gap falls from 10.97 to 2.70 points with cross-entropy on both modes and only to 1.77 with the full loss (Table 1)<!--calc-->. The headline gain, silent WER from 12.91% to 9.97%, is reported without a run count or spread, after a loss-weight search that does not say which split selected the weights. A later EMG study of the same idea, on a different task, reports a seed-to-seed WER standard deviation of about 1 point and used 10 seeds to show a 1.61-point gain<!--calc--> [[3]](#ref-3); by that analogy the gain is not established, and run variance (M12) is not reported.
 
 ## Against the field, component by component
 
 ### M03 Training: tying normal and silent recordings
 
-**Usual approach:** overt recordings enter silent-speech training as paired-audio supervision, 31 of 138 slot-filled studies (Appendix), most often as time-aligned target transfer (27 studies, pattern match), as in EMG where vocalized audio is warped onto the silent take [[2]](#ref-2). The paper instead adds a divergence between the modes' outputs.
+**Usual approach:** overt recordings enter silent-speech training as paired-audio supervision, 31 of 138 recorded studies (Appendix), most often as time-aligned target transfer (27 studies), as in EMG where vocalized audio is warped onto the silent take [[2]](#ref-2). The paper instead adds a divergence between the modes' outputs.
 
 **State of the art:** a 2026 silent-voiced alignment loss on parallel EMG lowers silent WER from 26.75% to 25.14% (6.0% relative), mean of 10 seeds, p = 0.002 [[3]](#ref-3) [later].
 
-Of the 5 studies whose full text names a divergence, metric or contrastive loss between modes (pattern match, Appendix), the target is the earliest and the 4 others are [later]; domain-adversarial training [[4]](#ref-4) is [concurrent] and aligns modes through a domain classifier, not a divergence between paired outputs. It stays standard: ahead needs repetition, which Table 1 lacks. Against a baseline already trained on both modes, the metric terms move silent WER by 2.94 points, 22.8% relative (inference), with no run count reported, and silent VER spans only 6.66-7.77% over the 12 two-mode rows (Table 1). Domain-adversarial joint training on ultrasound gains 8.1 points of silent WER (51.199% to 43.114%) (inference) [[4]](#ref-4) [concurrent]; in EMG, dropping non-parallel vocalized data costs 3.6 points [[2]](#ref-2). These open-vocabulary WERs do not rank against 10-phrase WER; no study compares a divergence loss with these alternatives on one task. Verdict: standard.
+Of the 5 studies whose full text names a divergence, metric or contrastive loss between modes (Appendix), the target is the earliest and the 4 others are [later]; domain-adversarial training [[4]](#ref-4) is [concurrent] and aligns modes through a domain classifier, not a divergence between paired outputs. It stays standard: ahead needs repetition, which Table 1 lacks. Against a baseline already trained on both modes, the metric terms move silent WER by 2.94 points, 22.8% relative<!--calc-->, with no run count reported, and silent VER spans only 6.66-7.77% over the 12 two-mode rows (Table 1). Domain-adversarial joint training on ultrasound gains 8.1 points of silent WER (51.199% to 43.114%)<!--calc--> [[4]](#ref-4) [concurrent]; in EMG, dropping non-parallel vocalized data costs 3.6 points [[2]](#ref-2). These open-vocabulary WERs do not rank against 10-phrase WER; no study compares a divergence loss with these alternatives on one task. Verdict: standard.
 
 ### M04 Use-time action: normal-trained model on silent speech
 
@@ -28,25 +28,25 @@ Here the normal-only model nearly doubles its WER on silent speech (11.58% to 22
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | A V Digits and OuluVS2 phrase recordings | Corpus training (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Text to CMU phonemes to 13 visemes | Text-derived labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Joint normal and silent training with inter- and within-mode KL on viseme posteriors | Paired-audio supervision (slot-filled 31) | [[3]](#ref-3) 25.14% silent WER, 10 seeds [later] | standard |
+| M01 Training-time action | A V Digits and OuluVS2 phrase recordings | Corpus training (3,882) | – | standard |
+| M02 Training-only supervision | Text to CMU phonemes to 13 visemes | Text-derived labels (31) | – | standard |
+| M03 Training and adaptation | Joint normal and silent training with inter- and within-mode KL on viseme posteriors | Paired-audio supervision (31) | [[3]](#ref-3) 25.14% silent WER, 10 seeds [later] | standard |
 | M04 Use-time action | Normal-only row tested on silent speech | Overt-trained decoder applied to silent speech (confirmed 23) | [[5]](#ref-5) 61.2% vs 64.4% silent phrase accuracy | standard |
-| M05 Sensors | Single frontal camera, Dlib lip crop, grayscale 112 x 112 | Single RGB camera (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Frozen pretrained 3D-conv ResNet-18, transformer viseme classifier | Visual front-end plus sequence model (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | Attention GRU viseme-to-word model, 10-phrase set | Closed-set language model (slot-filled 119) | – | standard |
-| M08 Output | Phrase text from 10 phrases | Word sequence (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | A V Digits 20/8/11-speaker phrase split | Benchmark labels (slot-filled 234) | – | standard |
-| M12 Evaluation | VER and WER; no run count or spread for Table 1 | Error rate on a held-out set (slot-filled 6,960) | – | not reported |
-| M13 Device and cost | Offline GPU training | Offline compute (slot-filled 6,075) | – | standard |
+| M05 Sensors | Single frontal camera, Dlib lip crop, grayscale 112 x 112 | Single RGB camera (7,329) | – | standard |
+| M06 Processing and decoding | Frozen pretrained 3D-conv ResNet-18, transformer viseme classifier | Visual front-end plus sequence model (7,345) | – | standard |
+| M07 Lexicon and LM | Attention GRU viseme-to-word model, 10-phrase set | Closed-set language model (119) | – | standard |
+| M08 Output | Phrase text from 10 phrases | Word sequence (3,268) | – | standard |
+| M09 Confirmation | None | Offline (82) | – | not applicable |
+| M10 Correction | None | Offline (82) | – | not applicable |
+| M11 Reference construction | A V Digits 20/8/11-speaker phrase split | Benchmark labels (234) | – | standard |
+| M12 Evaluation | VER and WER; no run count or spread for Table 1 | Error rate on a held-out set (6,960) | – | not reported |
+| M13 Device and cost | Offline GPU training | Offline compute (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The title credits metric learning with closing the gap, but the two-mode cross-entropy baseline closes 75% of the 10.97-point gap (to 2.70 points, Table 1), 90% of what the full loss closes (inference); the metric terms add 0.93 points.
-- "Nearly 3%" (Sec. 1) is 2.94 absolute WER points (inference) with no run count or spread; the parameter search kept the best setting (Sec. 4.2) without saying which split selected it, although a validation split exists (Sec. 4.1).
-- Rows disagree across metrics: the normal within-speech term alone gives the best normal WER (7.36%) and the worst two-mode silent WER (13.45%); adding the silent term to the KL loss worsens silent VER (7.17% to 7.35%) but improves silent WER (11.06% to 10.71%) (Table 1). Unreported run-to-run noise explains these as well as any loss (inference).
+- The title credits metric learning with closing the gap, but the two-mode cross-entropy baseline closes 75% of the 10.97-point gap (to 2.70 points, Table 1), 90% of what the full loss closes<!--calc-->; the metric terms add 0.93 points.
+- "Nearly 3%" (Sec. 1) is 2.94 absolute WER points<!--calc--> with no run count or spread; the parameter search kept the best setting (Sec. 4.2) without saying which split selected it, although a validation split exists (Sec. 4.1).
+- Rows disagree across metrics: the normal within-speech term alone gives the best normal WER (7.36%) and the worst two-mode silent WER (13.45%); adding the silent term to the KL loss worsens silent VER (7.17% to 7.35%) but improves silent WER (11.06% to 10.71%) (Table 1). Unreported run-to-run noise explains these as well as any loss<!--calc-->.
 - The data-efficiency claim (Fig. 3) holds normal data at 1,000 utterances, not the 2,560 of Table 1, and plots VER only; the "400 matches 800" statement has no WER and no test.
 - The fine-tuning comparator (Sec. 4.4) has no number.
 

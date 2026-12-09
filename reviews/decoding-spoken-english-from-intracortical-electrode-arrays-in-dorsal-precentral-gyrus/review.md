@@ -10,19 +10,19 @@ The paper [[1]](#ref-1) changes two components, and both are standard. The decod
 
 ### M06 Processing and decoding: full phoneme inventory from dorsal arrays
 
-**Usual approach:** of 29 intracranial speech decoders first public before 2020-01 (20 with full text), 12 mention small unit subsets, 8 a full phoneme inventory and 8 a recurrent, convolutional or deep network (pattern match, mentions, Appendix). Full-inventory precedents, read: 38 attempted phonemes at 16–21% against 2.6% chance [[3]](#ref-3); all phonemes at hand-labelled onsets within words, four ECoG subjects [[4]](#ref-4); deep networks on 57 CV syllables [[7]](#ref-7). Only the signal departs: hand-knob arrays already separated 10 syllables at 84.6% in T5 [[2]](#ref-2) (Sec. 1).
+**Usual approach:** of 29 intracranial speech decoders first public before 2020-01 (20 with full text), 12 mention small unit subsets, 8 a full phoneme inventory and 8 a recurrent, convolutional or deep network (mentions, Appendix). Full-inventory precedents, read: 38 attempted phonemes at 16–21% against 2.6% chance [[3]](#ref-3); all phonemes at hand-labelled onsets within words, four ECoG subjects [[4]](#ref-4); deep networks on 57 CV syllables [[7]](#ref-7). Only the signal departs: hand-knob arrays already separated 10 syllables at 84.6% in T5 [[2]](#ref-2) (Sec. 1).
 
-**State of the art:** Willett et al. (2023) [later], same group, reach 62% on 39 attempted isolated phonemes from area 6v arrays in one participant [[8]](#ref-8); the target's 33.9% (RNN, T5, phonemes within overt words) is 28.1 points lower (inference), with site, task and segmentation differing.
+**State of the art:** Willett et al. (2023) [later], same group, reach 62% on 39 attempted isolated phonemes from area 6v arrays in one participant [[8]](#ref-8); the target's 33.9% (RNN, T5, phonemes within overt words) is 28.1 points lower<!--calc-->, with site, task and segmentation differing.
 
-The closest matched test is the authors': matched words, trial count and a 600-ms window give 36.8% on 24 consonants and 27.7% on 16 vowels against Mugler's best subject at 36.1% and 23.9% [[4]](#ref-4), 2% and 16% relative (inference), with audio-derived against hand-labelled onsets; the authors call such comparisons ballpark estimates (Sec. 4.1). T11 reaches 11.22% against T5's 29.29% on 39 classes, and no matched test was run in T11 (Sec. 3.2). The RNN gain is modest (Sec. 4), after deep networks [[7]](#ref-7). Verdict: standard.
+The closest matched test is the authors': matched words, trial count and a 600-ms window give 36.8% on 24 consonants and 27.7% on 16 vowels against Mugler's best subject at 36.1% and 23.9% [[4]](#ref-4), 2% and 16% relative<!--calc-->, with audio-derived against hand-labelled onsets; the authors call such comparisons ballpark estimates (Sec. 4.1). T11 reaches 11.22% against T5's 29.29% on 39 classes, and no matched test was run in T11 (Sec. 3.2). The RNN gain is modest (Sec. 4), after deep networks [[7]](#ref-7). Verdict: standard.
 
 ### M12 Evaluation: overt-speech confound controls
 
-**Usual approach:** none of the 20 prior decoders with full text mentions a contamination test or artifact removal; 5 mention a mimed condition or auditory feedback, 5 a pre-onset window and 1 a condition-invariant signal [[2]](#ref-2) (pattern match, mentions, Appendix). Anumanchipalli et al. tested their decoder on mimed speech against auditory feedback [[6]](#ref-6); Roussel et al. tested 20 datasets from 5 centres and compared ECoG decoders with and without 90–200 Hz features [[5]](#ref-5). The authors call LRR a "novel use" of a stimulation-artifact procedure (Sec. 4) and the confounds little studied (Sec. 1).
+**Usual approach:** none of the 20 prior decoders with full text mentions a contamination test or artifact removal; 5 mention a mimed condition or auditory feedback, 5 a pre-onset window and 1 a condition-invariant signal [[2]](#ref-2) (mentions, Appendix). Anumanchipalli et al. tested their decoder on mimed speech against auditory feedback [[6]](#ref-6); Roussel et al. tested 20 datasets from 5 centres and compared ECoG decoders with and without 90–200 Hz features [[5]](#ref-5). The authors call LRR a "novel use" of a stimulation-artifact procedure (Sec. 4) and the confounds little studied (Sec. 1).
 
 **State of the art:** Peterson et al. (2024) [later] remove the speech artifact (method applied to 54 patients) and re-test a consonant decoder in three subjects, similar or better than raw, while ICA lowers accuracy [[9]](#ref-9); LRR can likewise remove shared neural signal, as the target concedes (Sec. 3.5).
 
-LRR lowers accuracy from 29.3% to 25.8%, 12% relative (inference), and realignment from 54.9% to 47.8% on first phonemes, 12.9% relative (Sec. 3.4); the pre-voice window gives 34.8% against 54.9% centred (Sec. 3.5), but it also moves the window. Not ahead: the step follows [[5]](#ref-5), realignment covers first phonemes (Sec. 4.1), and all runs in T5. Verdict: standard.
+LRR lowers accuracy from 29.3% to 25.8%, 12% relative<!--calc-->, and realignment from 54.9% to 47.8% on first phonemes, 12.9% relative (Sec. 3.4); the pre-voice window gives 34.8% against 54.9% centred (Sec. 3.5), but it also moves the window. Not ahead: the step follows [[5]](#ref-5), realignment covers first phonemes (Sec. 4.1), and all runs in T5. Verdict: standard.
 
 ## The 13 components
 
@@ -44,9 +44,9 @@ LRR lowers accuracy from 29.3% to 25.8%, 12% relative (inference), and realignme
 
 ## Where the claims outrun the evidence
 
-- Overlapping windows. Leave-one-out over phonemes (Sec. 2.7) keeps a test phoneme's neighbours in training; no word-held-out test bounds this (inference).
+- Overlapping windows. Leave-one-out over phonemes (Sec. 2.7) keeps a test phoneme's neighbours in training; no word-held-out test bounds this<!--calc-->.
 - ECoG comparisons. "Competitive" (Sec. 1) becomes "ballpark estimates" (Sec. 4.1). Synthesis at r = 0.523 is set against Herff et al.'s best participant at 0.574 and mean 0.246 [[10]](#ref-10); most random trials were unintelligible (Sec. 3.7).
-- Inconsistencies. The RNN is 33.4% in Sec. 3.2 but 33.9% in the Abstract and Sec. 4; the matched set is 256 shared plus 64 filled in Sec. 2.2 but in Sec. 3.2 232 shared plus 80 replaced, 312 in all (inference).
+- Inconsistencies. The RNN is 33.4% in Sec. 3.2 but 33.9% in the Abstract and Sec. 4; the matched set is 256 shared plus 64 filled in Sec. 2.2 but in Sec. 3.2 232 shared plus 80 replaced, 312 in all<!--calc-->.
 - Variability. No interval on headline accuracies and no repeated RNN runs (Sec. 2.8).
 
 ## What the field needs next

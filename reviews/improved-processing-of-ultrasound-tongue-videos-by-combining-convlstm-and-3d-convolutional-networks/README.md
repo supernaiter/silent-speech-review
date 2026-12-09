@@ -35,47 +35,47 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component (M06): a unidirectional ConvLSTM replaces the top layers of its group's 3D-CNN ultrasound front end, and test MSE on 80 standardized mel targets falls from 0.293 (3D-CNN) and 0.282 (3D-CNN + BiLSTM) to 0.276, 5.8% and 2.1% relative (inference). M06 is standard: the layer is new to ultrasound-to-speech mapping (9 ConvLSTM pattern matches among 148 ultrasound studies, none an earlier speech-output study; Appendix), but the edge over the BiLSTM is a lone run on one speaker, with dropout raised from 0.3 to 0.35 and pooling changed alongside (Table 1). Later work dropped it [[2]](#ref-2), [[3]](#ref-3). Evaluation (M12) is behind the best comparable work, not the field's typical practice: MSE and mean R² only, although the group's listener-tested studies of this speaker and of the same WaveGlow synthesis stage [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6) predate it. "Smaller and faster" (Abstract) is unmeasured.
+The paper [[1]](#ref-1) changes one component (M06): a unidirectional ConvLSTM replaces the top layers of its group's 3D-CNN ultrasound front end, and test MSE on 80 standardized mel targets falls from 0.293 (3D-CNN) and 0.282 (3D-CNN + BiLSTM) to 0.276, 5.8% and 2.1% relative<!--calc-->. M06 is standard: the layer is new to ultrasound-to-speech mapping (9 ConvLSTM among 148 ultrasound studies, none an earlier speech-output study; Appendix), but the edge over the BiLSTM is a lone run on one speaker, with dropout raised from 0.3 to 0.35 and pooling changed alongside (Table 1). Later work dropped it [[2]](#ref-2), [[3]](#ref-3). Evaluation (M12) is behind the best comparable work, not the field's typical practice: MSE and mean R² only, although the group's listener-tested studies of this speaker and of the same WaveGlow synthesis stage [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6) predate it. "Smaller and faster" (Abstract) is unmeasured.
 
 ## Against the field, component by component
 
 ### M06 Processing: temporal fusion over the ultrasound frame stack
 
-**Usual approach:** Mostly single-frame regression with a fully connected DNN (37) or a CNN (31) among 51 unique ultrasound-to-speech studies (pattern match, Appendix). Across 148 unique ultrasound studies, multi-frame models use 3D convolution (27) or a CNN followed by a recurrent layer (24); ConvLSTM appears in 9, Transformer or Conformer attention in 8 (pattern match, Appendix). The paper keeps the 3D-CNN of [[7]](#ref-7) and swaps the layer fusing its 5 output feature maps (Sec. 4).
+**Usual approach:** Mostly single-frame regression with a fully connected DNN (37) or a CNN (31) among 51 unique ultrasound-to-speech studies (Appendix). Across 148 unique ultrasound studies, multi-frame models use 3D convolution (27) or a CNN followed by a recurrent layer (24); ConvLSTM appears in 9, Transformer or Conformer attention in 8 (Appendix). The paper keeps the 3D-CNN of [[7]](#ref-7) and swaps the layer fusing its 5 output feature maps (Sec. 4).
 
 **State of the art:** Tongue2Speech (2026, [later]) pairs a 3D front end with a multi-layer Transformer: 15.93% WER of ASR on synthesized single-speaker TaL1 speech, against 24.15% for its best 3D-CNN+BiLSTM baseline [[3]](#ref-3). Corpus and metric differ; the field moved to attention fusion, not to ConvLSTM.
 
-The only earlier ledger ConvLSTM on ultrasound predicts tongue images from lip video [[8]](#ref-8). The layer is new here (Appendix), its role is not: over 5 time steps it does what the BiLSTM does in the same table. Against that BiLSTM the gain is 0.006 test MSE (inference), from lone runs (Table 2), with dropout raised from 0.3 to 0.35 and two (1,2,2) pooling layers replaced by one (1,2,1) layer (Table 1); parameter totals were kept similar, uncounted (Sec. 5). More ConvLSTM layers do not help: two Conv3D plus two ConvLSTM layers give test MSE 0.35 (Table 3), above the baseline's 0.293 (Table 2), also from lone runs. Later work dropped it: the group's 2023 study lists ConvLSTM layers but applies the 3D-CNN [[2]](#ref-2), and Tongue2Speech names "ConvLSTM hybrids" in related work but not among its six baselines [[3]](#ref-3). Verdict: standard.
+The only earlier ConvLSTM on ultrasound predicts tongue images from lip video [[8]](#ref-8). The layer is new here (Appendix), its role is not: over 5 time steps it does what the BiLSTM does in the same table. Against that BiLSTM the gain is 0.006 test MSE<!--calc-->, from lone runs (Table 2), with dropout raised from 0.3 to 0.35 and two (1,2,2) pooling layers replaced by one (1,2,1) layer (Table 1); parameter totals were kept similar, uncounted (Sec. 5). More ConvLSTM layers do not help: two Conv3D plus two ConvLSTM layers give test MSE 0.35 (Table 3), above the baseline's 0.293 (Table 2), also from lone runs. Later work dropped it: the group's 2023 study lists ConvLSTM layers but applies the 3D-CNN [[2]](#ref-2), and Tongue2Speech names "ConvLSTM hybrids" in related work but not among its six baselines [[3]](#ref-3). Verdict: standard.
 
 ### M12 Evaluation: output measure and repetition
 
-**Usual approach:** Mel-cepstral distortion in 21 of 51 unique studies, MUSHRA in 14 (pattern match, Appendix); listener tests are a minority practice. Of 31 studies dated before 2021-12, 10 mention MUSHRA (pattern match, Appendix), among them the group's studies of this speaker with 23 listeners [[4]](#ref-4) and 24 listeners on the same 310/41/87 split [[5]](#ref-5).
+**Usual approach:** Mel-cepstral distortion in 21 of 51 unique studies, MUSHRA in 14 (Appendix); listener tests are a minority practice. Of 31 studies dated before 2021-12, 10 mention MUSHRA (Appendix), among them the group's studies of this speaker with 23 listeners [[4]](#ref-4) and 24 listeners on the same 310/41/87 split [[5]](#ref-5).
 
 **State of the art:** ASR WER on synthesized speech (2026, [later]): 15.93% single-speaker, 31.64% multi-speaker; its authors call MSE-type metrics weak indicators of lexical accuracy [[3]](#ref-3).
 
-The target synthesizes with WaveGlow (Sec. 3) but scores neither MCD nor listeners, only mel MSE and R² (Table 2); the same group had put 80-dimensional mel targets and WaveGlow, with a different network, through an online MUSHRA test over four speakers [[6]](#ref-6). Its predecessor also reported only MSE and R² [[7]](#ref-7). In Tongue2Speech, adding a BiLSTM to a 3D-CNN that ends in a linear mel projection moves overall WER from 99.26 to 36.46 (Table 1), and session-level variability reaches 9 absolute WER points [[3]](#ref-3): the fusion layer can decide intelligibility, and a 0.006 MSE gap (inference) cannot show where ConvLSTM falls. Verdict: behind the best comparable work, three earlier listener-tested studies of the same group, one on the same synthesis stage; not behind typical practice.
+The target synthesizes with WaveGlow (Sec. 3) but scores neither MCD nor listeners, only mel MSE and R² (Table 2); the same group had put 80-dimensional mel targets and WaveGlow, with a different network, through an online MUSHRA test over four speakers [[6]](#ref-6). Its predecessor also reported only MSE and R² [[7]](#ref-7). In Tongue2Speech, adding a BiLSTM to a 3D-CNN that ends in a linear mel projection moves overall WER from 99.26 to 36.46 (Table 1), and session-level variability reaches 9 absolute WER points [[3]](#ref-3): the fusion layer can decide intelligibility, and a 0.006 MSE gap<!--calc--> cannot show where ConvLSTM falls. Verdict: behind the best comparable work, three earlier listener-tested studies of the same group, one on the same synthesis stage; not behind typical practice.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Read Hungarian sentences, one speaker | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | 80 standardized mel targets | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Speaker-dependent training | Speaker-dependent training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Voiced read speech | Overt or silent (slot-filled 6,538) | – | standard |
-| M05 Sensors | Micro ultrasound, 64 elements, 82 frames/s | Ultrasound imaging (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | 3D-CNN plus one ConvLSTM over 5 time steps | 3D convolution or CNN plus recurrent layer (pattern match 148) | 15.93% WER [[3]](#ref-3) | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | not applicable |
-| M08 Output | 80-bin mel-spectrogram; waveform by WaveGlow | Vocoder or mel features (slot-filled 3,760) | – | standard |
-| M09 Confirmation | Offline | None (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Parallel audio; 310/41/87 sentence split | Parallel audio (slot-filled 239) | – | standard |
-| M12 Evaluation | MSE and mean R2 of mel targets, no spread | MCD; MUSHRA in a minority (pattern match 51) | 31.64% WER, multi-speaker [[3]](#ref-3) | behind |
-| M13 Device and cost | Laboratory; size and speed not measured | Laboratory (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | Read Hungarian sentences, one speaker | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | 80 standardized mel targets | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Speaker-dependent training | Speaker-dependent training (1,608) | – | standard |
+| M04 Use-time action | Voiced read speech | Overt or silent (6,538) | – | standard |
+| M05 Sensors | Micro ultrasound, 64 elements, 82 frames/s | Ultrasound imaging (8,898) | – | standard |
+| M06 Processing and decoding | 3D-CNN plus one ConvLSTM over 5 time steps | 3D convolution or CNN plus recurrent layer (148) | 15.93% WER [[3]](#ref-3) | standard |
+| M07 Lexicon and LM | None | None (120) | – | not applicable |
+| M08 Output | 80-bin mel-spectrogram; waveform by WaveGlow | Vocoder or mel features (3,760) | – | standard |
+| M09 Confirmation | Offline | None (82) | – | not applicable |
+| M10 Correction | Offline | None (82) | – | not applicable |
+| M11 Reference construction | Parallel audio; 310/41/87 sentence split | Parallel audio (239) | – | standard |
+| M12 Evaluation | MSE and mean R2 of mel targets, no spread | MCD; MUSHRA in a minority (51) | 31.64% WER, multi-speaker [[3]](#ref-3) | behind |
+| M13 Device and cost | Laboratory; size and speed not measured | Laboratory (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "This clearly proves the efficiency of the ConvLSTM layer" (Sec. 5) rests on an unrepeated 0.006 MSE gap (inference) in Table 2.
+- "This clearly proves the efficiency of the ConvLSTM layer" (Sec. 5) rests on an unrepeated 0.006 MSE gap<!--calc--> in Table 2.
 - The abstract calls the hybrid smaller and faster; Sec. 5 says ConvLSTM has "much more trainable parameters" than Conv3D and that totals were kept similar. No count or time is reported (M13). The authors concede that a bidirectional ConvLSTM cost many parameters for a marginal gain (Sec. 5).
 - The introduction promises a comparison with 2D-CNN+LSTM (Sec. 1); Table 2 has no such row.
 - The baseline was retrained with Adam instead of SGD (Sec. 4) and predicts mel bins, so it is not the published 3D-CNN [[7]](#ref-7).
@@ -135,10 +135,10 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
-- [Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks](../adaptation-of-tongue-ultrasound-based-silent-speech-interfaces-using-spatial-transformer-networks/) (2023). STN-only adaptation (M03) closes 75-76% of the retraining gap, not the 88% the abstract states; untested against lower-layer adaptation; dev-set MSE only (M12 behind).
-- [Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training](../speech-reconstruction-from-silent-tongue-and-lip-articulation-by-pseudo-target-generation-and-domain-adversarial-training/) (2023). DTW pseudo targets (M02) follow prior EMG target transfer; the mode discriminator (M03) is untested by its ablation; silent MCD/STOI use self-made references and 18 speakers are dropped.
-- [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound (M08) is new but unproven: the random frame split shares children between training and validation (M12), so speaker identity can explain the gain.
-- [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss (M02): it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation (M12): no listening test.
+- [Adaptation of Tongue Ultrasound-Based Silent Speech Interfaces Using Spatial Transformer Networks](../adaptation-of-tongue-ultrasound-based-silent-speech-interfaces-using-spatial-transformer-networks/) (2023). STN-only adaptation closes 75-76% of the retraining gap, not the 88% the abstract states; untested against lower-layer adaptation; dev-set MSE only (evaluation behind).
+- [Speech Reconstruction from Silent Tongue and Lip Articulation By Pseudo Target Generation and Domain Adversarial Training](../speech-reconstruction-from-silent-tongue-and-lip-articulation-by-pseudo-target-generation-and-domain-adversarial-training/) (2023). DTW pseudo targets follow prior EMG target transfer; the mode discriminator is untested by its ablation; silent MCD/STOI use self-made references and 18 speakers are dropped.
+- [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound is new but unproven: the random frame split shares children between training and validation, so speaker identity can explain the gain.
+- [Improving Neural Silent Speech Interface Models by Adversarial Training](../improving-neural-silent-speech-interface-models-by-adversarial-training/) (2021). Standard on the adversarial loss: it predates the paper in video-to-speech and its gains are small, with no variance reported; behind on evaluation: no listening test.
 - [Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces](../neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces/) (2021). Standard on embedding conditioning (2.4% relative MSE gain on seen speakers); behind on speaker recognition, which never separates speaker from recording session.
 - [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on lone runs.
 

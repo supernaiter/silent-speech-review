@@ -35,48 +35,48 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the training-only supervision (M02): a Patch-GAN discriminator adds an adversarial loss, weighted 0.25 against 0.75 MSE, to an ultrasound-to-mel 3D CNN. M02 is standard: the authors claim a first only for ultrasound (§6), and a critic loss added to a regression loss for speech from a silent signal already existed in video-to-speech [[2]](#ref-2). The effect is not established: no repeated runs or variance are reported, and test STOI rises 0.24% relative in Hungarian and 1.8% in English (Table 3) (inference). The GAN model also has lower test MSE than the model trained on MSE alone (Table 2), which is unexplained: a weak baseline, a regularizing effect of the adversarial term, or the change from 1 to 5 output frames (§4.2) would each produce it (inference). Evaluation (M12) is behind on the group's own earlier practice: its 2020 study ran a MUSHRA test with 22 listeners [[3]](#ref-3), four earlier ultrasound-to-speech studies of the group ran MUSHRA (pattern match, Appendix), and this one runs none, so "improved quality" rests on objective metrics only.
+The paper [[1]](#ref-1) changes one component, the training-only supervision (M02): a Patch-GAN discriminator adds an adversarial loss, weighted 0.25 against 0.75 MSE, to an ultrasound-to-mel 3D CNN. M02 is standard: the authors claim a first only for ultrasound (§6), and a critic loss added to a regression loss for speech from a silent signal already existed in video-to-speech [[2]](#ref-2). The effect is not established: no repeated runs or variance are reported, and test STOI rises 0.24% relative in Hungarian and 1.8% in English (Table 3)<!--calc-->. The GAN model also has lower test MSE than the model trained on MSE alone (Table 2), which is unexplained: a weak baseline, a regularizing effect of the adversarial term, or the change from 1 to 5 output frames (§4.2) would each produce it<!--calc-->. Evaluation (M12) is behind on the group's own earlier practice: its 2020 study ran a MUSHRA test with 22 listeners [[3]](#ref-3), four earlier ultrasound-to-speech studies of the group ran MUSHRA (Appendix), and this one runs none, so "improved quality" rests on objective metrics only.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: adversarial loss on the mapping
 
-**Usual approach:** a regression loss only (MSE, L1 or L2) on spectral or vocoder targets: 129 of 400 unique studies that generate speech from a non-acoustic signal name one (pattern match, Appendix); 50 name adversarial training, an upper bound that includes GAN vocoders. The paper adds a discriminator term to the MSE of the same generator (§3).
+**Usual approach:** a regression loss only (MSE, L1 or L2) on spectral or vocoder targets: 129 of 400 unique studies that generate speech from a non-acoustic signal name one (Appendix); 50 name adversarial training, an upper bound that includes GAN vocoders. The paper adds a discriminator term to the MSE of the same generator (§3).
 
 **State of the art:** EMA-to-speech with HiFi-GAN-style adversarial losses on the mapping, 18.5% transcription WER from 70 listeners, one speaker, 2022 [[4]](#ref-4) [later]. Its input and setup differ, so it does not rank the target's loss design; it shows that such a loss can be judged by listeners.
 
-The closest prior is video-to-waveform synthesis with a Wasserstein critic plus L1, perceptual and smoothness losses [[2]](#ref-2), whose ablation found that without the adversarial term the output was noise (§4.1). No ultrasound study before the target trains the mapping with an adversarial loss (0, pattern match with snippet check, Appendix), so the transfer to ultrasound is new; the design is not. There the critic shaped raw waveforms; here WaveGlow renders the mel output, leaving the discriminator only spectral texture (inference). Test gains are 2.3-2.7% relative for PESQ, 2.5-5.2% for ESTOI and 1.5-4.5% for MCD, with no variance reported (Table 3) (inference). The generator also changed its output from 1 to 5 mel frames for the GAN experiments (§4.2), and the text does not say the MSE baseline did the same. Verdict: standard.
+The closest prior is video-to-waveform synthesis with a Wasserstein critic plus L1, perceptual and smoothness losses [[2]](#ref-2), whose ablation found that without the adversarial term the output was noise (§4.1). No ultrasound study before the target trains the mapping with an adversarial loss (0, with snippet check, Appendix), so the transfer to ultrasound is new; the design is not. There the critic shaped raw waveforms; here WaveGlow renders the mel output, leaving the discriminator only spectral texture<!--calc-->. Test gains are 2.3-2.7% relative for PESQ, 2.5-5.2% for ESTOI and 1.5-4.5% for MCD, with no variance reported (Table 3)<!--calc-->. The generator also changed its output from 1 to 5 mel frames for the GAN experiments (§4.2), and the text does not say the MSE baseline did the same. Verdict: standard.
 
 ### M12 Evaluation: output measures
 
-**Usual approach:** spectral distance (MCD, 21 of 51 unique ultrasound-to-speech studies), often with a MUSHRA naturalness test (14); intelligibility is rarely measured (pattern match, Appendix). The paper reports MSE and R2 (Table 2), STOI, ESTOI, PESQ, SI-SDR, SDR, PMSQE and MCD (Table 3), and no listening test (§5).
+**Usual approach:** spectral distance (MCD, 21 of 51 unique ultrasound-to-speech studies), often with a MUSHRA naturalness test (14); intelligibility is rarely measured (Appendix). The paper reports MSE and R2 (Table 2), STOI, ESTOI, PESQ, SI-SDR, SDR, PMSQE and MCD (Table 3), and no listening test (§5).
 
 **State of the art:** 15.93% WER of speech synthesized from TaL1 ultrasound, the corpus of the paper's English set, 2026 [[5]](#ref-5) [later]; at the time, 2.99 dB MCD and 27.9% WER on TaL1 tongue input [[6]](#ref-6) [concurrent]. The authors cite the 2.99 dB (§5) against their best 3.229 dB (Table 3) and give no WER.
 
-The authors skip MUSHRA as slow (§5). The same group had run one eight months earlier on WaveGlow output from ultrasound: 22 listeners, 16 sentences, 13 minutes per listener [[3]](#ref-3); four prior ultrasound-to-speech studies of the group ran MUSHRA (pattern match, Appendix). SI-SDR of -39.4 to -36.0 dB and SDR of -18.3 to -16.9 dB (Table 3) compare waveforms a vocoder does not phase-align with the reference (inference). Verdict: behind (best comparable work).
+The authors skip MUSHRA as slow (§5). The same group had run one eight months earlier on WaveGlow output from ultrasound: 22 listeners, 16 sentences, 13 minutes per listener [[3]](#ref-3); four prior ultrasound-to-speech studies of the group ran MUSHRA (Appendix). SI-SDR of -39.4 to -36.0 dB and SDR of -18.3 to -16.9 dB (Table 3) compare waveforms a vocoder does not phase-align with the reference<!--calc-->. Verdict: behind (best comparable work).
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Read sentences, vocalized | Overt speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | MSE plus Patch-GAN adversarial loss (0.75/0.25) | Regression loss only (MSE/L1/L2) (pattern match 129) | 18.5% listener WER, EMA, 2022 [[4]](#ref-4) [later] | standard |
-| M03 Training and adaptation | One speaker per corpus | Speaker-dependent (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Vocalized reading | Overt speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Midsagittal ultrasound, 82 fps | Ultrasound imaging (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | 3D CNN, 25-frame input | Frame-wise DNN or CNN regression (pattern match 37) | – | standard |
-| M07 Lexicon and LM | None | None (slot-filled 119) | – | not applicable |
-| M08 Output | 80-band mel, WaveGlow | Parametric vocoder features (pattern match 34) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Parallel speech | Recorded speech (slot-filled 234) | – | standard |
-| M12 Evaluation | MSE, R2, STOI, ESTOI, PESQ, SI-SDR, SDR, PMSQE, MCD; no listeners | MCD, often with MUSHRA (pattern match 21) | 15.93% WER on TaL1, 2026 [[5]](#ref-5) [later] | behind |
-| M13 Device and cost | Offline laboratory | Offline (slot-filled 6,075) | – | not applicable |
+| M01 Training-time action | Read sentences, vocalized | Overt speech (3,882) | – | standard |
+| M02 Training-only supervision | MSE plus Patch-GAN adversarial loss (0.75/0.25) | Regression loss only (MSE/L1/L2) (129) | 18.5% listener WER, EMA, 2022 [[4]](#ref-4) [later] | standard |
+| M03 Training and adaptation | One speaker per corpus | Speaker-dependent (1,526) | – | standard |
+| M04 Use-time action | Vocalized reading | Overt speech (5,595) | – | standard |
+| M05 Sensors | Midsagittal ultrasound, 82 fps | Ultrasound imaging (7,329) | – | standard |
+| M06 Processing and decoding | 3D CNN, 25-frame input | Frame-wise DNN or CNN regression (37) | – | standard |
+| M07 Lexicon and LM | None | None (119) | – | not applicable |
+| M08 Output | 80-band mel, WaveGlow | Parametric vocoder features (34) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Parallel speech | Recorded speech (234) | – | standard |
+| M12 Evaluation | MSE, R2, STOI, ESTOI, PESQ, SI-SDR, SDR, PMSQE, MCD; no listeners | MCD, often with MUSHRA (21) | 15.93% WER on TaL1, 2026 [[5]](#ref-5) [later] | behind |
+| M13 Device and cost | Offline laboratory | Offline (6,075) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- "Consistent improvement in all the evaluated metrics" (§5) comes with no repeated runs or variance; the smallest gain, Hungarian STOI 0.7050 to 0.7067 (Table 3), is within what a reseed could move (inference).
-- Test MSE falls from 0.326 to 0.29 (Hungarian) and 0.317 to 0.293 (English) under the mixed loss (Table 2). A model trained only on MSE should not lose on MSE unless it was under-trained, set up differently or regularized by the adversarial term (inference); the 1-to-5-frame output change (§4.2) also leaves the two MSE values not directly comparable.
+- "Consistent improvement in all the evaluated metrics" (§5) comes with no repeated runs or variance; the smallest gain, Hungarian STOI 0.7050 to 0.7067 (Table 3), is within what a reseed could move<!--calc-->.
+- Test MSE falls from 0.326 to 0.29 (Hungarian) and 0.317 to 0.293 (English) under the mixed loss (Table 2). A model trained only on MSE should not lose on MSE unless it was under-trained, set up differently or regularized by the adversarial term<!--calc-->; the 1-to-5-frame output change (§4.2) also leaves the two MSE values not directly comparable.
 - The 0.75/0.25 weighting is "the best results" (§4.2) with no stated selection set; English test results rest on 24 utterances (§4.1).
 - "Justify the utility of GANs" (§5) rests on metrics the authors say may not reflect perception (§5).
 
@@ -126,12 +126,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Ultrasound & tongue imaging
 
-- [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound (M08) is new but unproven: the random frame split shares children between training and validation (M12), so speaker identity can explain the gain.
+- [Convolutional Neural Network-Based Age Estimation Using B-Mode Ultrasound Tongue Image](../convolutional-neural-network-based-age-estimation-using-b-mode-ultrasound-tongue-image/) (2021). Age output from tongue ultrasound is new but unproven: the random frame split shares children between training and validation, so speaker identity can explain the gain.
 - [Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces](../neural-speaker-embeddings-for-ultrasound-based-silent-speech-interfaces/) (2021). Standard on embedding conditioning (2.4% relative MSE gain on seen speakers); behind on speaker recognition, which never separates speaker from recording session.
 - [Silent versus modal multi-speaker speech recognition from ultrasound and video](../silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video/) (2021). Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on lone runs.
-- [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS (M06) is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
-- [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/) (2021). Frame-wise ultrasound CNN VAD (M06) and audio-VAD labels (M02) are standard; one-speaker file-split test (M12) is behind held-out-speaker VAD work; 85% is 11 points over majority.
-- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer (M06) is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (M12 behind).
+- [Speech Synthesis from Text and Ultrasound Tongue Image-based Articulatory Input](../speech-synthesis-from-text-and-ultrasound-tongue-image-based-articulatory-input/) (2021). Text+ultrasound input to DNN-TTS is standard: test MCD falls 0.015-0.229 dB on 8 speakers; BAP, voicing worsen on test, F0 correlation improves; no listening test.
+- [Voice Activity Detection for Ultrasound-based Silent Speech Interfaces using Convolutional Neural Networks](../voice-activity-detection-for-ultrasound-based-silent-speech-interfaces-using-convolutional-neural-networks/) (2021). Frame-wise ultrasound CNN VAD and audio-VAD labels are standard; one-speaker file-split test is behind held-out-speaker VAD work; 85% is 11 points over majority.
+- [Improved Processing of Ultrasound Tongue Videos by Combining ConvLSTM and 3D Convolutional Networks](../improved-processing-of-ultrasound-tongue-videos-by-combining-convlstm-and-3d-convolutional-networks/) (2022). ConvLSTM top layer is standard: new to ultrasound-to-speech, but a 2.1% MSE edge over BiLSTM, one speaker, no spread; later work dropped it. No MCD or listener test (evaluation behind).
 
 ---
 

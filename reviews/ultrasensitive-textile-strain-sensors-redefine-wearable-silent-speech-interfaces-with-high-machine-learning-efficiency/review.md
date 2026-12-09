@@ -10,50 +10,50 @@ The paper [[1]](#ref-1) changes the sensor (M05), one graphene-textile strain ch
 
 ### M05 Sensors: channel count and placement
 
-**Usual approach:** several channels, 18 of 27 studies with skin-mounted strain, piezo or triboelectric sensors, against 2 with a single channel (pattern match; Appendix); 26 mention face or lip sites and 20 the throat or neck. The paper uses one channel on the throat.
+**Usual approach:** several channels, 18 of 27 studies with skin-mounted strain, piezo or triboelectric sensors, against 2 with a single channel (Appendix); 26 mention face or lip sites and 20 the throat or neck. The paper uses one channel on the throat.
 
 **State of the art:** in 2026 a neck-worn strain choker reaches 85.8% on 26 words with subject-independent folds, and accuracy across graded tightness and vocal effort spans 100% to 29.41% [[3]](#ref-3) [later].
 
-The same group's single graphene gauge on the throat classified 15 words at 54.6%, one subject, one sitting [[2]](#ref-2); what changes is the textile fabrication (gauge factor 317 within 5% strain, Sec. II). The authors place the 420% gain "in silent speech scenarios", but the Fig. 1c comparators are textile strain sensors for motion and health monitoring (References 33-47), not speech sensors. The link from sensitivity to accuracy is asserted, not measured: [[4]](#ref-4) varied channel count, from 49.87% with 2 channels to 87.53% with 8 on 100 words, and showed only waveforms in which a metal gauge gave almost indistinguishable changes. 95.25% on 20 words against 87.53% on 100 says nothing about the sensor (inference). Tightness robustness is read from varying DC offsets of the example waveforms in Fig. 4c; [[3]](#ref-3) [later] measures it across graded tightness. Verdict: standard.
+The same group's single graphene gauge on the throat classified 15 words at 54.6%, one subject, one sitting [[2]](#ref-2); what changes is the textile fabrication (gauge factor 317 within 5% strain, Sec. II). The authors place the 420% gain "in silent speech scenarios", but the Fig. 1c comparators are textile strain sensors for motion and health monitoring (References 33-47), not speech sensors. The link from sensitivity to accuracy is asserted, not measured: [[4]](#ref-4) varied channel count, from 49.87% with 2 channels to 87.53% with 8 on 100 words, and showed only waveforms in which a metal gauge gave almost indistinguishable changes. 95.25% on 20 words against 87.53% on 100 says nothing about the sensor<!--calc-->. Tightness robustness is read from varying DC offsets of the example waveforms in Fig. 4c; [[3]](#ref-3) [later] measures it across graded tightness. Verdict: standard.
 
 ### M06 Decoder: compact CNN
 
-**Usual approach:** no family dominates among 355 closed-vocabulary word classifiers: the ledger's unnamed "other" label covers 82, and the largest named family is CNN with 35 (slot-filled; Appendix), so a 1D CNN is common practice.
+**Usual approach:** no family dominates among 355 closed-vocabulary word classifiers: the ledger's unnamed "other" label covers 82, and the largest named family is CNN with 35 (Appendix), so a 1D CNN is common practice.
 
 **State of the art:** in 2024, 99.6% on 50 words on day one from intracortical arrays [[5]](#ref-5) [later]; a cross-signal ceiling, not a wearable comparator.
 
-The efficiency claim rests on Supplementary Table 1: 0.09 GFLOPs against 1 GFLOPs for a system with 99% on 5 words, a 91% cut (inference) matching the stated 90%. Rows differ in vocabulary, channels and protocol; the only same-data comparison is a figure (Supplementary Fig. 10). No run without noise-window augmentation is reported. Verdict: standard.
+The efficiency claim rests on Supplementary Table 1: 0.09 GFLOPs against 1 GFLOPs for a system with 99% on 5 words, a 91% cut<!--calc--> matching the stated 90%. Rows differ in vocabulary, channels and protocol; the only same-data comparison is a figure (Supplementary Fig. 10). No run without noise-window augmentation is reported. Verdict: standard.
 
 ### M12 Evaluation: test split
 
-**Usual approach:** a speaker-disjoint test, a plurality of 65 of 143 wearable-sensor word-classification studies; 58 report random or k-fold splits and 44 a separate session or day, and a study counts under every split it reports (pattern match; Appendix).
+**Usual approach:** a speaker-disjoint test, a plurality of 65 of 143 wearable-sensor word-classification studies; 58 report random or k-fold splits and 44 a separate session or day, and a study counts under every split it reports (Appendix).
 
 **State of the art:** in 2026, subject-separated folds and a re-test 2 weeks after re-attachment [[3]](#ref-3) [later].
 
-The 80/20 split of 100 samples per word (Sec. II) does not say whether one wearing session falls on both sides; that matches its lineage, one sitting [[2]](#ref-2), and [[4]](#ref-4) used randomly mixed folds. Transfer gives 80% with 15 to 20 samples per class, but the new-user task has 5 words (chance 20%, inference) and an undescribed test set (Fig. 5); [[3]](#ref-3) [later] reaches 80% with LoRA against 76% with fully connected fine-tuning, at 20 samples per class from a new user. Verdict: not reported.
+The 80/20 split of 100 samples per word (Sec. II) does not say whether one wearing session falls on both sides; that matches its lineage, one sitting [[2]](#ref-2), and [[4]](#ref-4) used randomly mixed folds. Transfer gives 80% with 15 to 20 samples per class, but the new-user task has 5 words (chance 20%)<!--calc--> and an undescribed test set (Fig. 5); [[3]](#ref-3) [later] reaches 80% with LoRA against 76% with fully connected fine-tuning, at 20 samples per class from a new user. Verdict: not reported.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Same word task | Same task in training and test (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Word class labels only | Class labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pooled, 3 participants; few-shot fine-tuning | Per-user or pooled training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Not stated (mouthed or voiced) | Stated production mode (slot-filled 6,538) | – | not reported |
-| M05 Sensors | 1 textile strain channel, throat | Multi-channel skin sensor (pattern match 18) | [[3]](#ref-3) [later]: 85.8%, 26 words | standard |
-| M06 Processing and decoding | 1D CNN, 0.09 GFLOPs, noise augmentation | Unnamed "other" label (largest named: CNN 35) (slot-filled 82) | [[5]](#ref-5) [later]: 99.6%, 50 words | standard |
-| M07 Lexicon and LM | None | None (closed-set classification) (slot-filled 120) | – | not applicable |
-| M08 Output | Word class | Word class (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None (offline) | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None (offline) | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompted word | Prompted label (slot-filled 239) | – | standard |
-| M12 Evaluation | 80/20 per word, grouping unstated | Speaker-disjoint test (pattern match 65) | [[3]](#ref-3) [later]: subject-independent | not reported |
-| M13 Device and cost | Textile choker, bench readout | Lab prototype (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Same word task | Same task in training and test (4,015) | – | standard |
+| M02 Training-only supervision | Word class labels only | Class labels (31) | – | standard |
+| M03 Training and adaptation | Pooled, 3 participants; few-shot fine-tuning | Per-user or pooled training (1,608) | – | standard |
+| M04 Use-time action | Not stated (mouthed or voiced) | Stated production mode (6,538) | – | not reported |
+| M05 Sensors | 1 textile strain channel, throat | Multi-channel skin sensor (18) | [[3]](#ref-3) [later]: 85.8%, 26 words | standard |
+| M06 Processing and decoding | 1D CNN, 0.09 GFLOPs, noise augmentation | Unnamed "other" label (largest named: CNN 35) (82) | [[5]](#ref-5) [later]: 99.6%, 50 words | standard |
+| M07 Lexicon and LM | None | None (closed-set classification) (120) | – | not applicable |
+| M08 Output | Word class | Word class (3,760) | – | standard |
+| M09 Confirmation | None (offline) | None (82) | – | not applicable |
+| M10 Correction | None (offline) | None (82) | – | not applicable |
+| M11 Reference construction | Prompted word | Prompted label (239) | – | standard |
+| M12 Evaluation | 80/20 per word, grouping unstated | Speaker-disjoint test (65) | [[3]](#ref-3) [later]: subject-independent | not reported |
+| M13 Device and cost | Textile choker, bench readout | Lab prototype (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "100% unresponsive" to sound (Sec. II) rests on one 100 dB demonstration (Fig. 3a).
-- Supplementary Table 2 lists speaking levels of 54, 47 and 42 dB for the three main participants and 46 dB for the transfer participant, yet no section says the words were mouthed; if voiced, a throat sensor also picks up laryngeal vibration (inference).
+- Supplementary Table 2 lists speaking levels of 54, 47 and 42 dB for the three main participants and 46 dB for the transfer participant, yet no section says the words were mouthed; if voiced, a throat sensor also picks up laryngeal vibration<!--calc-->.
 - "Real-world application scenarios" (Abstract) rest on offline classification of 5 to 20 isolated words from three participants, with no on-device latency or power (Fig. 4, Supplementary Table 1).
 - R-CAM maps (Fig. 4c) are read as attention to word micromovements without a quantitative test.
 - The authors note accuracy had not saturated with training size (Supplementary Fig. 11).

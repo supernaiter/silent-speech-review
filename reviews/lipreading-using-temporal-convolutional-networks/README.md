@@ -35,33 +35,33 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the temporal back end (M06), a multi-scale dilated TCN in place of a BGRU, and the training recipe (M03), a cosine schedule after a 50-word warm-up, with variable-length temporal cropping. Both are standard. With both heads trained on variable-length clips the TCN leads the BGRU 85.30% to 82.40% (Table 2), but there is no fixed-length TCN row, no run count and no dispersion, so head and augmentation are not separated; a [later] matched-recipe test with word boundaries and a four-layer, 1024-unit BGRU gives 90.0% against 89.7% [[2]](#ref-2). As the authors themselves report (§5.3), frame-drop robustness comes from the cropping: the TCN reaches the same robustness as the BGRU trained the same way (Table 2). The 1.2-point LRW and 3.2-point LRW-1000 gains are against literature numbers from other recipes. Today it sits 7.9 points below SyncVSR [[3]](#ref-3) (inference), trained on LRW video with quantized audio-token targets.
+The paper [[1]](#ref-1) changes the temporal back end (M06), a multi-scale dilated TCN in place of a BGRU, and the training recipe (M03), a cosine schedule after a 50-word warm-up, with variable-length temporal cropping. Both are standard. With both heads trained on variable-length clips the TCN leads the BGRU 85.30% to 82.40% (Table 2), but there is no fixed-length TCN row, no run count and no dispersion, so head and augmentation are not separated; a [later] matched-recipe test with word boundaries and a four-layer, 1024-unit BGRU gives 90.0% against 89.7% [[2]](#ref-2). As the authors themselves report (§5.3), frame-drop robustness comes from the cropping: the TCN reaches the same robustness as the BGRU trained the same way (Table 2). The 1.2-point LRW and 3.2-point LRW-1000 gains are against literature numbers from other recipes. Today it sits 7.9 points below SyncVSR [[3]](#ref-3)<!--calc-->, trained on LRW video with quantized audio-token targets.
 
 ## Against the field, component by component
 
 ### M06 Processing: temporal back end
 
-**Usual approach:** a recurrent back end (LSTM or GRU) after a 3D-conv + ResNet front end; 115 of 156 unique word-level LRW / LRW-1000 studies name one (pattern match, Appendix), and 24 of the 26 prior studies do. The paper replaces the BGRU of its baseline [[4]](#ref-4).
+**Usual approach:** a recurrent back end (LSTM or GRU) after a 3D-conv + ResNet front end; 115 of 156 unique word-level LRW / LRW-1000 studies name one (Appendix), and 24 of the 26 prior studies do. The paper replaces the BGRU of its baseline [[4]](#ref-4).
 
 **State of the art:** at the time, 84.1% on LRW from a Kinetics-pretrained two-stream I3D with a Bi-LSTM [[5]](#ref-5), 1.2 points below the paper. Today, SyncVSR [[3]](#ref-3) [later] (2024) reaches 93.2% on LRW without word boundaries (mean of three runs) and 58.2% on CAS-VSR-W1K, against 85.3% and 41.4% here.
 
-Temporal convolution on LRW is older: 7 prior studies (6 by pattern match plus [[5]](#ref-5), Appendix), and the three read found it weaker than a Bi-LSTM on a matched front end: 74.6% against 78.4% [[6]](#ref-6), 22.51% against 17.01% error [[7]](#ref-7), and 70.85% against 78.77% [[5]](#ref-5). Depth is not new either: a 15-layer residual temporal convolution stack was used for sentences [[8]](#ref-8). What the searched pattern finds new is the multi-scale branching: 0 prior hits, 2 [concurrent] (the target and [[9]](#ref-9)) and 38 [later] (Appendix). The paper's own evidence is a 2.9-point lead over a BGRU with the same augmentation (inference), run count not reported. Under one [later] recipe (word boundaries, variable-length cropping, a four-layer 1024-unit BGRU) the gap shrinks to 0.3 points [[2]](#ref-2) (inference). Verdict: standard.
+Temporal convolution on LRW is older: 7 prior studies (6 by pattern match plus [[5]](#ref-5), Appendix), and the three read found it weaker than a Bi-LSTM on a matched front end: 74.6% against 78.4% [[6]](#ref-6), 22.51% against 17.01% error [[7]](#ref-7), and 70.85% against 78.77% [[5]](#ref-5). Depth is not new either: a 15-layer residual temporal convolution stack was used for sentences [[8]](#ref-8). What the searched pattern finds new is the multi-scale branching: 0 prior hits, 2 [concurrent] (the target and [[9]](#ref-9)) and 38 [later] (Appendix). The paper's own evidence is a 2.9-point lead over a BGRU with the same augmentation<!--calc-->, run count not reported. Under one [later] recipe (word boundaries, variable-length cropping, a four-layer 1024-unit BGRU) the gap shrinks to 0.3 points [[2]](#ref-2)<!--calc-->. Verdict: standard.
 
 ### M03 Training: warm-up schedule and variable-length cropping
 
-**Usual approach:** word-boundary indicators are the temporal handling named most often (40 of 156, pattern match), and time masking the common augmentation today (27, all [concurrent] or [later]); prior systems trained in stages [[6]](#ref-6). The paper warms up on the 50 hardest words, then trains all classes with a cosine schedule, cropping each clip at random points around the word (§4.2, §4.3).
+**Usual approach:** word-boundary indicators are the temporal handling named most often (40 of 156), and time masking the common augmentation today (27, all [concurrent] or [later]); prior systems trained in stages [[6]](#ref-6). The paper warms up on the 50 hardest words, then trains all classes with a cosine schedule, cropping each clip at random points around the word (§4.2, §4.3).
 
 **State of the art:** [[2]](#ref-2) [later] (2022) reaches 92.8% from scratch on LRW with a self-distilled single model (93.4% as an ensemble), adding mixup, time masking and word boundaries to the target's own variable-length cropping (Table 2), against 85.3% here.
 
-No prior study names variable-length cropping (0 prior, 2 [concurrent], 7 [later], pattern match, Appendix); the closest prior removes frames outside known word boundaries [[7]](#ref-7). With five frames removed, the fixed-length BGRU falls from 84.60% to 32.94% and the variable-length one from 82.40% to 68.74% (Table 2), at a full-clip cost the authors concede (§5.3). One dataset, one self-designed perturbation and no reported run count do not meet the repetition rule for ahead (Table 2). The Abstract's "one single stage" also overstates the simplification: §4.2 adopts the 50-hardest-word pretraining before full training. Verdict: standard.
+No prior study names variable-length cropping (0 prior, 2 [concurrent], 7 [later], Appendix); the closest prior removes frames outside known word boundaries [[7]](#ref-7). With five frames removed, the fixed-length BGRU falls from 84.60% to 32.94% and the variable-length one from 82.40% to 68.74% (Table 2), at a full-clip cost the authors concede (§5.3). One dataset, one self-designed perturbation and no reported run count do not meet the repetition rule for ahead (Table 2). The Abstract's "one single stage" also overstates the simplification: §4.2 adopts the 50-hardest-word pretraining before full training. Verdict: standard.
 
 ### M12 Evaluation: LRW top-1 accuracy
 
-**Usual approach:** top-1 accuracy on the LRW test set; 90 of 155 LRW studies name the ResNet-18 front end the paper also uses (pattern match). The paper adds LRW-1000.
+**Usual approach:** top-1 accuracy on the LRW test set; 90 of 155 LRW studies name the ResNet-18 front end the paper also uses. The paper adds LRW-1000.
 
 **State of the art:** SyncVSR [[3]](#ref-3) [later] (2024), 93.2% without word boundaries and 95.0% with them, reported as a mean of three runs.
 
-With no seeds, run count or dispersion (§5.1), the 1.2-point margin over [[5]](#ref-5) and the 2.9-point margin over its own BGRU cannot be set against run-to-run variance (inference). Verdict: standard.
+With no seeds, run count or dispersion (§5.1), the 1.2-point margin over [[5]](#ref-5) and the 2.9-point margin over its own BGRU cannot be set against run-to-run variance<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -69,22 +69,22 @@ With no seeds, run count or dispersion (§5.1), the 1.2-point margin over [[5]](
 |---|---|---|---|---|
 | M01 Training-time action | LRW, LRW-1000 broadcast speech | LRW lineage | – | standard |
 | M02 Training-only supervision | Word-class labels only | LRW lineage | – | standard |
-| M03 Training and adaptation | 50-word warm-up, then cosine; variable-length crop | Word-boundary indicators, LRW n=156 (pattern match 40) | [[2]](#ref-2) (2022): 92.8% LRW (WB) | standard |
+| M03 Training and adaptation | 50-word warm-up, then cosine; variable-length crop | Word-boundary indicators, LRW n=156 (40) | [[2]](#ref-2) (2022): 92.8% LRW (WB) | standard |
 | M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
 | M05 Sensors | Grayscale 88x88 mouth crop | ResNet lineage | – | standard |
-| M06 Processing and decoding | Multi-scale dilated TCN | Recurrent back end, LRW n=156 (pattern match 115) | [[3]](#ref-3) (2024): 93.2% LRW | standard |
+| M06 Processing and decoding | Multi-scale dilated TCN | Recurrent back end, LRW n=156 (115) | [[3]](#ref-3) (2024): 93.2% LRW | standard |
 | M07 Lexicon and LM | None (closed softmax) | LRW lineage | – | standard |
 | M08 Output | One word class | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
 | M11 Reference construction | LRW, LRW-1000 labels | LRW lineage | – | standard |
-| M12 Evaluation | LRW, LRW-1000 top-1; runs not reported | ResNet-18 front end, LRW n=155 (pattern match 90) | [[3]](#ref-3) (2024): 95.0% LRW (WB) | standard |
+| M12 Evaluation | LRW, LRW-1000 top-1; runs not reported | ResNet-18 front end, LRW n=155 (90) | [[3]](#ref-3) (2024): 95.0% LRW (WB) | standard |
 | M13 Device and cost | 3 to 1 GPU-weeks; no size | Not compared | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The LRW-1000 result (41.4% vs 38.23% for ResNet + LSTM in [[10]](#ref-10)) has no own BGRU baseline, so back end and recipe are confounded (Table 1).
-- Table 2 has no fixed-length TCN, so the 0.7-point lead over the fixed-length BGRU mixes back end and augmentation (inference).
+- Table 2 has no fixed-length TCN, so the 0.7-point lead over the fixed-length BGRU mixes back end and augmentation<!--calc-->.
 - The babble-noise result (6.53% vs 26.21% error at -5 dB, §5.4) names no corpus, split, sample count or noise source (Fig. 2).
 - The 3-to-1 GPU-week saving (§1) names no hardware; no parameters or FLOPs are given (§5.2).
 
@@ -145,12 +145,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels (M02) replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.
-- [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech (M06) is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
-- [Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition](../can-we-read-speech-beyond-the-lips-rethinking-roi-selection-for-deep-visual-speech-recognition/) (2020). Face Cutout (M03) is ahead but untested on mouth crops; the face RoI (M05) is standard, as face and mouth were compared before; the GRID 2.9% claim relies on an LM.
-- [Deformation Flow Based Two-Stream Network for Lip Reading](../deformation-flow-based-two-stream-network-for-lip-reading/) (2020). Learned deformation-flow stream (M06) and two-way distillation (M02): standard; flow ties PWC-Net in a like pipeline; 0.06-point LRW margin omits a prior 84.33%; LRW-1000 +3.74.
-- [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/) (2020). Recognizer-to-lip-reader distillation (M02) is ahead of the prior record and repeats over two datasets and three teachers; the audio rationale is untested and the LRS2 state-of-the-art claim fails.
-- [Learn an Effective Lip Reading Model without Pains](../learn-an-effective-lip-reading-model-without-pains/) (2020). Training tricks (M03), alignment and LRW-1000 window (M05), SE front end (M06): all standard; 85.0% LRW without word boundaries trails a prior 85.3%; most headline gain is word boundaries.
+- [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.
+- [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
+- [Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition](../can-we-read-speech-beyond-the-lips-rethinking-roi-selection-for-deep-visual-speech-recognition/) (2020). Face Cutout is ahead but untested on mouth crops; the face RoI is standard, as face and mouth were compared before; the GRID 2.9% claim relies on an LM.
+- [Deformation Flow Based Two-Stream Network for Lip Reading](../deformation-flow-based-two-stream-network-for-lip-reading/) (2020). Learned deformation-flow stream and two-way distillation: standard; flow ties PWC-Net in a like pipeline; 0.06-point LRW margin omits a prior 84.33%; LRW-1000 +3.74.
+- [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/) (2020). Recognizer-to-lip-reader distillation is ahead of the prior record and repeats over two datasets and three teachers; the audio rationale is untested and the LRS2 state-of-the-art claim fails.
+- [Learn an Effective Lip Reading Model without Pains](../learn-an-effective-lip-reading-model-without-pains/) (2020). Training tricks, alignment and LRW-1000 window, SE front end: all standard; 85.0% LRW without word boundaries trails a prior 85.3%; most headline gain is word boundaries.
 
 ---
 

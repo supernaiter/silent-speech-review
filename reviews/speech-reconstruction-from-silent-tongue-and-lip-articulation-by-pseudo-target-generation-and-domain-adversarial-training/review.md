@@ -4,13 +4,13 @@ Rui-Chen Zheng, Yang Ai, Zhen-Hua Ling. arXiv preprint, 2023. [arXiv:2304.05574]
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the silent training target (M02) and adds joint silent-vocalized training with a speaking-mode discriminator (M03); both are standard. DTW transfer of vocalized targets to silent articulation was established for silent EMG [[2]](#ref-2), with realignment by the partially trained model [[3]](#ref-3); neither is cited. The read priors aim domain-adversarial training at speakers or sessions [[4]](#ref-4), [[5]](#ref-5), so the speaking-mode label is new, but its unrepeated ablation drops the vocalized loss with the discriminator. Silent MCD and STOI are scored against the method's own vocoded pseudo targets, and 18 of 81 speakers were dropped from the silent test by the same DTW cost (Sec. 4.2). The silent WER gain (59.960% to 43.114%, Table 1) is relatively smaller than the vocalized gain (28% against 36%); the absolute silent-vocalized gap narrows by 7.3 points, but the ratio widens from 2.2 to 2.5 (inference).
+The paper [[1]](#ref-1) changes the silent training target (M02) and adds joint silent-vocalized training with a speaking-mode discriminator (M03); both are standard. DTW transfer of vocalized targets to silent articulation was established for silent EMG [[2]](#ref-2), with realignment by the partially trained model [[3]](#ref-3); neither is cited. The read priors aim domain-adversarial training at speakers or sessions [[4]](#ref-4), [[5]](#ref-5), so the speaking-mode label is new, but its unrepeated ablation drops the vocalized loss with the discriminator. Silent MCD and STOI are scored against the method's own vocoded pseudo targets, and 18 of 81 speakers were dropped from the silent test by the same DTW cost (Sec. 4.2). The silent WER gain (59.960% to 43.114%, Table 1) is relatively smaller than the vocalized gain (28% against 36%); the absolute silent-vocalized gap narrows by 7.3 points, but the ratio widens from 2.2 to 2.5<!--calc-->.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: silent pseudo targets by DTW
 
-**Usual approach:** Silent decoders take targets from the paired vocalized take by time alignment: 15 of 16 confirmed (52 pattern match, Appendix), as in [[2]](#ref-2) and [[3]](#ref-3). The paper aligns encoder outputs instead of signal features (Sec. 3.1), drops high-cost samples (Sec. 4.2), and is the only ultrasound study in the confirmed set (Appendix).
+**Usual approach:** Silent decoders take targets from the paired vocalized take by time alignment: 15 of 16 confirmed (52 , Appendix), as in [[2]](#ref-2) and [[3]](#ref-3). The paper aligns encoder outputs instead of signal features (Sec. 3.1), drops high-cost samples (Sec. 4.2), and is the only ultrasound study in the confirmed set (Appendix).
 
 **State of the art:** The [later] GETS [[6]](#ref-6) (2026) reaches 11.89% WER on the silent EMG test set; the target's 43.114% differs in signal, recognizer and data, so neither ranks the other.
 
@@ -18,7 +18,7 @@ The iterative strategy repeats the prior realignment at a different schedule: Ga
 
 ### M03 Training: joint training with a speaking-mode discriminator
 
-**Usual approach:** The recorded design is paired-audio supervision (31 of 138 slot-filled studies); full-text designs are target transfer 27, domain-adversarial invariance 12, fine-tuning from an overt model 11, a cross-mode divergence 5 (pattern match, Appendix). [[3]](#ref-3) pools both modes but gives vocalized samples their own session embeddings, the opposite of invariance. Domain-adversarial training was earlier aimed at speakers [[4]](#ref-4) and EMG sessions [[5]](#ref-5), and [[7]](#ref-7) adapted TaL recognizers to silent speech with fMLLR; the speaking-mode label is new, but untested alone.
+**Usual approach:** The recorded design is paired-audio supervision (31 of 138 studies); full-text designs are target transfer 27, domain-adversarial invariance 12, fine-tuning from an overt model 11, a cross-mode divergence 5 (Appendix). [[3]](#ref-3) pools both modes but gives vocalized samples their own session embeddings, the opposite of invariance. Domain-adversarial training was earlier aimed at speakers [[4]](#ref-4) and EMG sessions [[5]](#ref-5), and [[7]](#ref-7) adapted TaL recognizers to silent speech with fMLLR; the speaking-mode label is new, but untested alone.
 
 **State of the art:** The [later] [[8]](#ref-8) (2026) aligns silent and voiced representations and lowers silent EMG WER from 26.75% to 25.14% over 10 seeds (p = 0.002), repeated-run evidence this paper lacks.
 
@@ -30,11 +30,11 @@ The iterative strategy repeats the prior realignment at a different schedule: Ga
 
 **State of the art:** Later silent work [[6]](#ref-6), [[8]](#ref-8) (2026) also scores silent output by WER.
 
-Here silent MCD and STOI use PWG waveforms of the test pseudo targets (Sec. 4.3), from an unstated encoder. The proposed model is trained on such targets and TaLNet is not, so both metrics favour it by construction (inference). The reference scores 10.246% WER against 4.110% for natural vocalized recordings (Sec. 4.3). Verdict: standard.
+Here silent MCD and STOI use PWG waveforms of the test pseudo targets (Sec. 4.3), from an unstated encoder. The proposed model is trained on such targets and TaLNet is not, so both metrics favour it by construction<!--calc-->. The reference scores 10.246% WER against 4.110% for natural vocalized recordings (Sec. 4.3). Verdict: standard.
 
 ### M12 Evaluation: test population and protocol
 
-**Usual approach:** Ultrasound-to-speech studies use MCD (21 of 51 unique studies) and MUSHRA (14), rarely ASR on output (3) (pattern match, Appendix); this paper's set is broader.
+**Usual approach:** Ultrasound-to-speech studies use MCD (21 of 51 unique studies) and MUSHRA (14), rarely ASR on output (3) (Appendix); this paper's set is broader.
 
 **State of the art:** The [later] Tongue2Speech [[9]](#ref-9) (2026) reports 31.64% WER on TaL80 with another recognizer and split, so it does not rank the target's 17.309% vocalized WER.
 
@@ -44,25 +44,25 @@ The silent test drops 18 speakers by the method's own first-round DTW cost (Sec.
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | TaL silent and aloud takes | Recorded production (slot-filled 3,882) | – | standard |
+| M01 Training-time action | TaL silent and aloud takes | Recorded production (3,882) | – | standard |
 | M02 Training-only supervision | Encoder-space DTW targets, cost filter | Paired-take target transfer (confirmed 15) | [[6]](#ref-6) (2026): EMG WER 11.89% | standard |
-| M03 Training and adaptation | Joint training, mode discriminator | Paired-audio supervision (slot-filled 31) | [[8]](#ref-8) (2026): EMG WER 25.14% | standard |
-| M04 Use-time action | Silent input, no fine-tuning | Production condition (slot-filled 5,595) | – | standard |
-| M05 Sensors | Ultrasound plus lip video | Ultrasound studies (slot-filled 144) | – | standard |
-| M06 Processing and decoding | TaLNet encoder-decoder | Encoder-decoder (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | None | Lexicon or LM (slot-filled 119) | – | not applicable |
-| M08 Output | Mel to PWG waveform | Waveform (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Vocoded pseudo targets | Transcript (no topic tally) (slot-filled 234) | – | standard |
-| M12 Evaluation | MCD, STOI, WER, MOS; 18 speakers dropped | MCD (pattern match 21) | [[9]](#ref-9) (2026): WER 31.64% | standard |
-| M13 Device and cost | Not reported | Device constraints (slot-filled 6,075) | – | not reported |
+| M03 Training and adaptation | Joint training, mode discriminator | Paired-audio supervision (31) | [[8]](#ref-8) (2026): EMG WER 25.14% | standard |
+| M04 Use-time action | Silent input, no fine-tuning | Production condition (5,595) | – | standard |
+| M05 Sensors | Ultrasound plus lip video | Ultrasound studies (144) | – | standard |
+| M06 Processing and decoding | TaLNet encoder-decoder | Encoder-decoder (7,345) | – | standard |
+| M07 Lexicon and LM | None | Lexicon or LM (119) | – | not applicable |
+| M08 Output | Mel to PWG waveform | Waveform (3,268) | – | standard |
+| M09 Confirmation | None | Mostly absent (82) | – | not applicable |
+| M10 Correction | None | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | Vocoded pseudo targets | Transcript (no topic tally) (234) | – | standard |
+| M12 Evaluation | MCD, STOI, WER, MOS; 18 speakers dropped | MCD (21) | [[9]](#ref-9) (2026): WER 31.64% | standard |
+| M13 Device and cost | Not reported | Device constraints (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - Invariance is asserted, not measured: no discriminator accuracy or cross-mode distance is reported, and the authors say it "may" explain the vocalized gain (Sec. 4.3).
-- The silent-only "w/o DAT" model reaches 25.032% vocalized WER (Table 2): continued training explains about a fifth of the vocalized gain, and Table 2 does not separate the rest (inference).
-- In Table 1 the abstract's "over 15%" silent WER drop is 16.8 points or 28% relative, its "approximately 10%" vocalized drop 9.6 points or 36% relative (inference).
+- The silent-only "w/o DAT" model reaches 25.032% vocalized WER (Table 2): continued training explains about a fifth of the vocalized gain, and Table 2 does not separate the rest<!--calc-->.
+- In Table 1 the abstract's "over 15%" silent WER drop is 16.8 points or 28% relative, its "approximately 10%" vocalized drop 9.6 points or 36% relative<!--calc-->.
 
 ## What the field needs next
 

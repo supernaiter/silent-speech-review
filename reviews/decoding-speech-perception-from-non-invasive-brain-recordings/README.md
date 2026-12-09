@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoding objective (M06, contrastive ranking of segments), the training population (M03, 175 participants in one model with a subject layer) and the target (M02, wav2vec 2.0 features). M06 and M03 were ahead: no earlier M/EEG decoder in the ledger ranks open candidate sets against a pretrained speech representation or uses a subject layer (Appendix); the subject layer helps on all four datasets, the contrastive loss on three (Tables 2–3). M02 is standard by cross-modal precedent from lip reading [[2]](#ref-2), [[3]](#ref-3); on Brennan EEG it gains under one standard deviation over a learned Mel encoder. The evaluation (M12) is standard but never tests the subject layer on a new person. The MEG result holds within this protocol; the EEG headline figures, EEG zero-shot words and the parity with invasive decoders do not.
+The paper [[1]](#ref-1) changes the decoding objective (M06, contrastive ranking of segments), the training population (M03, 175 participants in one model with a subject layer) and the target (M02, wav2vec 2.0 features). M06 and M03 were ahead: no earlier M/EEG decoder in the surveyed literature ranks open candidate sets against a pretrained speech representation or uses a subject layer (Appendix); the subject layer helps on all four datasets, the contrastive loss on three (Tables 2–3). M02 is standard by cross-modal precedent from lip reading [[2]](#ref-2), [[3]](#ref-3); on Brennan EEG it gains under one standard deviation over a learned Mel encoder. The evaluation (M12) is standard but never tests the subject layer on a new person. The MEG result holds within this protocol; the EEG headline figures, EEG zero-shot words and the parity with invasive decoders do not.
 
 ## Against the field, component by component
 
 ### M06 Decoding: contrastive alignment
 
-**Usual approach:** Among 538 scalp-EEG or MEG speech studies (pattern match, unique studies, Appendix), classification into fixed classes leads (98), then regression of an acoustic target (71), as in envelope reconstruction [[4]](#ref-4) or CTC recognition [[5]](#ref-5).
+**Usual approach:** Among 538 scalp-EEG or MEG speech studies (unique studies, Appendix), classification into fixed classes leads (98), then regression of an acoustic target (71), as in envelope reconstruction [[4]](#ref-4) or CTC recognition [[5]](#ref-5).
 
 **State of the art:** A [later] 2024 study reaches 76.0% top-10 of 512 segments with 175 h of EEG from one speaker, against this paper's 70.7% of 1,363 on Gwilliams MEG [[6]](#ref-6).
 
-Of 64 contrastive studies (pattern match, Appendix), the one dated earlier contrasts EEG trials of six fixed words [[7]](#ref-7); earlier EEG match/mismatch picks one of two segments [[8]](#ref-8), whereas the target ranks 190 to 1,842 (Table 1). The contrastive loss lifts top-10 from 12.4% to 55.1% on Gwilliams but only from 6.0 ± 0.9% to 8.0 ± 4.8% on Brennan (Table 2). Verdict: ahead; [later] cross-subject work keeps the same loss [[9]](#ref-9).
+Of 64 contrastive studies (Appendix), the one dated earlier contrasts EEG trials of six fixed words [[7]](#ref-7); earlier EEG match/mismatch picks one of two segments [[8]](#ref-8), whereas the target ranks 190 to 1,842 (Table 1). The contrastive loss lifts top-10 from 12.4% to 55.1% on Gwilliams but only from 6.0 ± 0.9% to 8.0 ± 4.8% on Brennan (Table 2). Verdict: ahead; [later] cross-subject work keeps the same loss [[9]](#ref-9).
 
 ### M03 Training: pooled participants with a subject layer
 
-**Usual approach:** Of 370 cross-subject studies (pattern match, unique studies, Appendix), per-subject models are most frequent (90); subject-specific layers appear in 34, none earlier among decoders (Appendix), though the authors derive theirs from their MEG-encoding subject embedding (§2.2.2). An earlier motor-imagery M/EEG decoder pooled subjects without subject parameters [[10]](#ref-10).
+**Usual approach:** Of 370 cross-subject studies (unique studies, Appendix), per-subject models are most frequent (90); subject-specific layers appear in 34, none earlier among decoders (Appendix), though the authors derive theirs from their MEG-encoding subject embedding (§2.2.2). An earlier motor-imagery M/EEG decoder pooled subjects without subject parameters [[10]](#ref-10).
 
 **State of the art:** A [later] 2026 study pre-trains on other subjects and fine-tunes on the target one: 61.3%, 43.0% and 39.9% top-10 against 17.4%, 20.8% and 17.7% for this paper's model trained on that subject alone [[9]](#ref-9).
 
@@ -57,7 +57,7 @@ Removing the subject layer costs 14.4 top-10 points on average, on all four data
 
 ### M02 Training-only supervision: pretrained speech features
 
-**Usual approach:** In the reused topic table (104 unique studies, pattern match), audio-encoder targets came from lip reading [[2]](#ref-2), [[3]](#ref-3); M/EEG used Mel or envelope targets [[4]](#ref-4).
+**Usual approach:** In the reused topic table (104 unique studies), audio-encoder targets came from lip reading [[2]](#ref-2), [[3]](#ref-3); M/EEG used Mel or envelope targets [[4]](#ref-4).
 
 **State of the art:** A [later] 2024 comparison ranks wav2vec 2.0 first: 76.0% top-10 against 60.4% (Encodec) and 52.9% (Whisper) [[6]](#ref-6).
 
@@ -65,7 +65,7 @@ Against Deep Mel: 70.7% vs 64.4% (Gwilliams), 17.7 ± 0.6% vs 15.4 ± 1.6% (Brod
 
 ### M12 Evaluation: no unseen participants
 
-**Usual approach:** Of the cross-subject studies, 90 use per-subject models and 75 leave-one-subject-out testing (pattern match, Appendix), one earlier in MEG/EEG motor imagery [[10]](#ref-10); here blocks are split inside each recording (code, bm/dataset.py).
+**Usual approach:** Of the cross-subject studies, 90 use per-subject models and 75 leave-one-subject-out testing (Appendix), one earlier in MEG/EEG motor imagery [[10]](#ref-10); here blocks are split inside each recording (code, bm/dataset.py).
 
 **State of the art:** Without target-subject data, a [later] 2026 model is above chance in 21 of 47 subjects [[9]](#ref-9).
 
@@ -75,25 +75,25 @@ Verdict: standard, but no test covers a new person; "zero-shot" means segments a
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Passive listening | Listening datasets (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | wav2vec 2.0 features | Audio-encoder targets (lip reading) (pattern match 104) | wav2vec 2.0 76.0% top-10 [[6]](#ref-6) | standard |
-| M03 Training and adaptation | Pooled, subject layer | Per-subject models (90) (pattern match 370) | 61.3% top-10 after fine-tuning [[9]](#ref-9) | ahead |
-| M04 Use-time action | Perception only | Production (slot-filled 6,538) | – | standard |
-| M05 Sensors | MEG and EEG | EEG/MEG (538) (pattern match 538) | – | standard |
-| M06 Processing and decoding | Contrastive ranking | Classification (98) (pattern match 538) | 76.0% top-10 of 512 [[6]](#ref-6) | ahead |
-| M07 Lexicon and LM | Closed segment set, no LM | Closed sets (slot-filled 120) | – | standard |
-| M08 Output | Ranked segments | Labels or text (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Four public datasets | Within-recording splits (slot-filled 239) | – | standard |
-| M12 Evaluation | Top-10, same participants | Per-subject (90) (pattern match 370) | 21 of 47 unseen subjects above chance [[9]](#ref-9) | standard |
-| M13 Device and cost | Laboratory MEG/EEG | Laboratory (slot-filled 6,721) | – | not applicable |
+| M01 Training-time action | Passive listening | Listening datasets (4,015) | – | standard |
+| M02 Training-only supervision | wav2vec 2.0 features | Audio-encoder targets (lip reading) (104) | wav2vec 2.0 76.0% top-10 [[6]](#ref-6) | standard |
+| M03 Training and adaptation | Pooled, subject layer | Per-subject models (90) (of 370) | 61.3% top-10 after fine-tuning [[9]](#ref-9) | ahead |
+| M04 Use-time action | Perception only | Production (6,538) | – | standard |
+| M05 Sensors | MEG and EEG | EEG/MEG (538) (of 538) | – | standard |
+| M06 Processing and decoding | Contrastive ranking | Classification (98) (of 538) | 76.0% top-10 of 512 [[6]](#ref-6) | ahead |
+| M07 Lexicon and LM | Closed segment set, no LM | Closed sets (120) | – | standard |
+| M08 Output | Ranked segments | Labels or text (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Four public datasets | Within-recording splits (239) | – | standard |
+| M12 Evaluation | Top-10, same participants | Per-subject (90) (of 370) | 21 of 47 unseen subjects above chance [[9]](#ref-9) | standard |
+| M13 Device and cost | Laboratory MEG/EEG | Laboratory (6,721) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- §1 reports 72.5% top-10 of 1,594 segments (MEG) and 19.1% of 2,604 (EEG), matching no dataset in Tables 1–2; the arXiv v1 abstract (2022) has the same figures, so they likely predate the final splits (inference).
-- The text omits EEG chance, given only in Table 2: Brennan's 25.7% is about 4.8 times its 5.3%, Broderick's 17.7% about 33 times its 0.5% (inference).
-- On unseen words, EEG keeps about a quarter of its top-10 accuracy (35.9% to 9.7%, 32.9% to 8.0%) and MEG 91% and 84% (70.0% to 64.0%, 73.4% to 61.6%; Appendix A.7) (inference): zero-shot words work on MEG and largely fail on EEG, as the authors concede.
+- §1 reports 72.5% top-10 of 1,594 segments (MEG) and 19.1% of 2,604 (EEG), matching no dataset in Tables 1–2; the arXiv v1 abstract (2022) has the same figures, so they likely predate the final splits<!--calc-->.
+- The text omits EEG chance, given only in Table 2: Brennan's 25.7% is about 4.8 times its 5.3%, Broderick's 17.7% about 33 times its 0.5%<!--calc-->.
+- On unseen words, EEG keeps about a quarter of its top-10 accuracy (35.9% to 9.7%, 32.9% to 8.0%) and MEG 91% and 84% (70.0% to 64.0%, 73.4% to 61.6%; Appendix A.7)<!--calc-->: zero-shot words work on MEG and largely fail on EEG, as the authors concede.
 - Setting over 72.5% top-1 of 50 candidates against 74% for an invasive decoder (§4.3) compares perception with production, as the authors concede.
 - Without clamping, top-10 falls to 0.5% on Broderick (Table 3) and to 0.7% at a learning rate of 1e-3 (Appendix A.6). Training is fragile, not preprocessing-free.
 
@@ -148,11 +148,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A high-performance neuroprosthesis for speech decoding and avatar control](../a-high-performance-neuroprosthesis-for-speech-decoding-and-avatar-control/) (2023). Text, voice and avatar from ECoG in one participant hold as a demonstration; sensor and decoder are standard, and an LM trained on the test pool inflates the text result.
-- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). Large-vocabulary attempted-speech decoding in one participant holds; sensor, decoder and LM were already in the field, and the resolution attribution and cross-study ratios outrun the evidence.
-- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams (M06) are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation (M12) is behind: no decoder-level null.
+- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). First online large-vocabulary decoder of attempted speech: 23.8% WER on 125,000 words, one participant; the same design now reaches 2.5%. Its credit to spiking resolution is untested.
+- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation is behind: no decoder-level null.
 - [Decoding of the speech envelope from EEG using the VLAAI deep neural network](../decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network/) (2023). Deep decoder, pooled training with fine-tuning, and unseen-subject and second-corpus tests are all standard; nonlinearity helps at equal span, but the block gain mixes depth with a longer EEG span.
-- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but M06 is standard: one split, one seed, script selects test epochs. Reconstruction loss (M02) standard. Evaluation (M12) behind cross-validated priors.
-- [Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models](../direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning/) (2023). Per-subject pipeline/architecture search (M06) is standard: prior in video-to-speech, gain only vs a random draw. M12 nulls are standard; released code scores 92-100% word ID on target spectrograms.
+- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but decoding is standard: one split, one seed, script selects test epochs. Reconstruction loss standard. Evaluation behind cross-validated priors.
+- [Direct speech reconstruction from sensorimotor brain activity with optimized deep learning models](../direct-speech-reconstruction-from-sensorimotor-brain-activity-with-optimized-deep-learning/) (2023). Per-subject pipeline/architecture search is standard: prior in video-to-speech, gain only vs a random draw. Evaluation nulls are standard; released code scores 92-100% word ID on target spectrograms.
 
 ---
 

@@ -69,17 +69,17 @@ The group's earlier Transformer predicted voice features, not phonemes [[13]](#r
 |---|---|---|---|---|
 | M01 Training-time action | Copy-task plus confirmed use sentences | Prompted sentences | – | standard |
 | M02 Training-only supervision | CTC phoneme labels from text | Phoneme or character targets | – | standard |
-| M03 Training and adaptation | Speech: day embedding from use data; cursor: daily task | Per-session supervised calibration (pattern match 29) | [[10]](#ref-10) (2023): one month of research sessions, no supervised retraining | standard |
+| M03 Training and adaptation | Speech: day embedding from use data; cursor: daily task | Per-session supervised calibration (29) | [[10]](#ref-10) (2023): one month of research sessions, no supervised retraining | standard |
 | M04 Use-time action | Attempted speech, vocalized then silent | Attempted speech | – | standard |
 | M05 Sensors | Four 64-electrode Utah arrays, vPCG | Intracortical arrays | – | standard |
-| M06 Processing and decoding | Transformer phoneme decoder | Recurrent decoder (pattern match 9) | [[2]](#ref-2) (2024): 2.5% WER, copy task, 125,000 words; target 99.2% accuracy | standard |
+| M06 Processing and decoding | Transformer phoneme decoder | Recurrent decoder (9) | [[2]](#ref-2) (2024): 2.5% WER, copy task, 125,000 words; target 99.2% accuracy | standard |
 | M07 Lexicon and LM | n-gram plus large language model rescoring | n-gram plus LM rescoring | – | standard |
 | M08 Output | Text, speech output, PC input | Text on screen | – | standard |
 | M09 Confirmation | Gaze rating and commit | Researcher-scored sentences | – | standard |
 | M10 Correction | Gaze or cursor correction | Manual correction | – | standard |
 | M11 Reference construction | Copy-task text; self-labels | Prompted text | – | standard |
 | M12 Evaluation | Self-rated accuracy plus copy-task WER | Online WER plus self-ratings | [[2]](#ref-2) (2024): 3.7% WER, 925 confirmed conversation sentences | standard |
-| M13 Device and cost | Independent home use, care-partner setup | Researcher-run sessions (pattern match 34) | [[6]](#ref-6) (2024): 7 years, ECoG click speller | standard |
+| M13 Device and cost | Independent home use, care-partner setup | Researcher-run sessions (34) | [[6]](#ref-6) (2024): 7 years, ECoG click speller | standard |
 
 ## Where the claims outrun the evidence
 
@@ -153,10 +153,10 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A cross-species neural foundation model for end-to-end speech decoding](../a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
-- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features (M06) and phase vocoder (M08) standard, unablated; no listener test (M12, behind).
+- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features and phase vocoder standard, unablated; no listener test (evaluation, behind).
 - [Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding](../brain2speech-net-intelligible-real-time-brain-to-speech-synthesis-without-text-decoding/) (2026). Text-free synthesis is shown, but its real time is throughput, not causal synthesis, unseen-sentence WER is 2.3 times the cascade, and intelligibility rests on ratings and ASR.
-- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark (M03) confirms earlier reports that LaBraM gains nothing on speech EEG; decoders (M06) sit far below same-corpus results; test-subject early stopping (M12).
-- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder (M06) is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score (M12); no SNN ablation.
+- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark confirms earlier reports that LaBraM gains nothing on speech EEG; decoders sit far below same-corpus results; test-subject early stopping.
+- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score; no SNN ablation.
 - [iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding](../iphoneme-brain-to-text-communication-for-als-using-conformerxl-decoding/) (2026). Behind: 26.61% WER is four times the 6.67% holdout baseline on the same recordings; the T15 best-result claim fails, the scoring split is unnamed and the gaze interface is untested.
 
 ---

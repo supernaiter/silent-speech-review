@@ -4,31 +4,31 @@ Konstantinos Vougioukas, Pingchuan Ma, Stavros Petridis, Maja Pantic. Interspeec
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components, both standard on its evidence: waveform samples straight from a Wasserstein GAN (M06) and a perceptual loss through a pretrained speech encoder (M02). The perceptual loss carries the words: without it WER is 83.3%, near the 81% of random GRID slot choices (inference, for an ASR emitting only GRID words). Waveform output is not shown to help: a WORLD-vocoder system beat it on ESTOI within a year [[2]](#ref-2), and its successor's gain came with new critics and losses (M06). Its unseen-speaker test goes beyond its cited priors, but 40.5% WER is not shown intelligible without a chance level or listeners. Evaluation (M12) is behind: "natural sounding" rests on no listener test.
+The paper [[1]](#ref-1) changes two components, both standard on its evidence: waveform samples straight from a Wasserstein GAN (M06) and a perceptual loss through a pretrained speech encoder (M02). The perceptual loss carries the words: without it WER is 83.3%, near the 81% of random GRID slot choices (<!--calc-->for an ASR emitting only GRID words). Waveform output is not shown to help: a WORLD-vocoder system beat it on ESTOI within a year [[2]](#ref-2), and its successor's gain came with new critics and losses (M06). Its unseen-speaker test goes beyond its cited priors, but 40.5% WER is not shown intelligible without a chance level or listeners. Evaluation (M12) is behind: "natural sounding" rests on no listener test.
 
 ## Against the field, component by component
 
 ### M06 Processing: raw waveform from a Wasserstein GAN
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 49 name a neural vocoder, 41 a parametric vocoder and 16 Griffin-Lim. The paper's cited predecessors pass through LSP [[3]](#ref-3), vocoder features [[4]](#ref-4) or an auditory spectrogram [[5]](#ref-5); it emits 50 kHz samples directly.
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 49 name a neural vocoder, 41 a parametric vocoder and 16 Griffin-Lim. The paper's cited predecessors pass through LSP [[3]](#ref-3), vocoder features [[4]](#ref-4) or an auditory spectrogram [[5]](#ref-5); it emits 50 kHz samples directly.
 
-**State of the art:** On four seen GRID speakers, a 2023 scoring of released samples with one ASR lists this system at 19.94% WER and its raw-waveform successor [[6]](#ref-6) at 4.07% [[7]](#ref-7) [later], 80% lower (inference); a mel-spectrogram system there scores 5.62%.
+**State of the art:** On four seen GRID speakers, a 2023 scoring of released samples with one ASR lists this system at 19.94% WER and its raw-waveform successor [[6]](#ref-6) at 4.07% [[7]](#ref-7) [later], 80% lower<!--calc-->; a mel-spectrogram system there scores 5.62%.
 
-Against Lip2AudSpec the paper reports 18% lower WER and 16% higher STOI but 6% lower PESQ (Table 2) (inference) in a lone run, with network, losses and output rate all different (Sec. 4.1). A WORLD-vocoder system on the same four speakers reached ESTOI 0.455 against 0.329 for this GAN, and 0.227 against 0.198 on unseen speakers [[2]](#ref-2) [later], 38% and 15% higher (inference). The successor also added waveform and power critics and new losses [[6]](#ref-6), so its gain is not one of output type. The other 4 of 5 Wasserstein-GAN studies in the set are from 2021 on (pattern match, Appendix). Verdict: standard.
+Against Lip2AudSpec the paper reports 18% lower WER and 16% higher STOI but 6% lower PESQ (Table 2)<!--calc--> in a lone run, with network, losses and output rate all different (Sec. 4.1). A WORLD-vocoder system on the same four speakers reached ESTOI 0.455 against 0.329 for this GAN, and 0.227 against 0.198 on unseen speakers [[2]](#ref-2) [later], 38% and 15% higher<!--calc-->. The successor also added waveform and power critics and new losses [[6]](#ref-6), so its gain is not one of output type. The other 4 of 5 Wasserstein-GAN studies in the set are from 2021 on (Appendix). Verdict: standard.
 
 ### M02 Training-only supervision: speech-encoder perceptual loss
 
-**Usual approach:** Of 40 unique studies supervising a non-acoustic synthesizer with paired speech (pattern match, Appendix), 10 regress spectra, 4 use a deep-feature loss and 3 an autoencoder latent (Lip2AudSpec [[5]](#ref-5)). The paper matches a pretrained speech encoder's features (Sec. 2.3).
+**Usual approach:** Of 40 unique studies supervising a non-acoustic synthesizer with paired speech (Appendix), 10 regress spectra, 4 use a deep-feature loss and 3 an autoencoder latent (Lip2AudSpec [[5]](#ref-5)). The paper matches a pretrained speech encoder's features (Sec. 2.3).
 
-**State of the art:** Speech-unit targets cut LRS3 ASR WER from 72.5% to 50.7% (2023) [[8]](#ref-8) [later], 30% relative (inference).
+**State of the art:** Speech-unit targets cut LRS3 ASR WER from 72.5% to 50.7% (2023) [[8]](#ref-8) [later], 30% relative<!--calc-->.
 
-Without the perceptual loss seen-speaker WER rises from 26.6% to 83.3% (Table 3): 68% lower with it (inference). Without the adversarial loss the output is noise (Sec. 4.1). GRID's six-slot grammar and open LRS3 start from different points, so the gains are not comparable (inference). The other 6 of 7 video-to-speech studies naming a perceptual or deep-feature loss are from 2021 on (pattern match, Appendix). No spread, no seeds. Verdict: standard.
+Without the perceptual loss seen-speaker WER rises from 26.6% to 83.3% (Table 3): 68% lower with it<!--calc-->. Without the adversarial loss the output is noise (Sec. 4.1). GRID's six-slot grammar and open LRS3 start from different points, so the gains are not comparable<!--calc-->. The other 6 of 7 video-to-speech studies naming a perceptual or deep-feature loss are from 2021 on (Appendix). No spread, no seeds. Verdict: standard.
 
 ### M12 Evaluation: listeners and unseen speakers
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 83 name a listener or opinion test, 51 an unseen-speaker condition and 38 ASR WER on the output. The paper uses ASR WER (4% on real audio) and objective scores only (Sec. 3.2).
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 83 name a listener or opinion test, 51 an unseen-speaker condition and 38 ASR WER on the output. The paper uses ASR WER (4% on real audio) and objective scores only (Sec. 3.2).
 
-**State of the art:** On GRID unseen speakers the best 2023 row is the successor's 16.05% WER, against 32.76% for this paper [[7]](#ref-7) [later], 51% lower (inference).
+**State of the art:** On GRID unseen speakers the best 2023 row is the successor's 16.05% WER, against 32.76% for this paper [[7]](#ref-7) [later], 51% lower<!--calc-->.
 
 ASR WER on the output is a useful addition; naturalness needs listeners, as earlier work used: 85% listener word accuracy on GRID [[4]](#ref-4), 23 MTurk transcribers [[3]](#ref-3), a transcription and naturalness survey [[5]](#ref-5). Earlier systems declare speaker independence out of scope [[3]](#ref-3), [[9]](#ref-9); two speaker-independent OuluVS2 systems are [concurrent], one scored by PESQ only [[10]](#ref-10), one by a four-option listener test [[11]](#ref-11). The scorer matters: 26.6% and 40.5% here, 19.94% and 32.76% later [[7]](#ref-7). Verdict: behind, against its own cited priors.
 
@@ -36,19 +36,19 @@ ASR WER on the output is a useful addition; naturalness needs listeners, as earl
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | No user training action; GRID read sentences | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Perceptual loss on a pretrained speech encoder, plus waveform L1 and TV | Direct spectral regression (10) (pattern match 40) | LRS3 ASR WER 72.5% to 50.7% with speech-unit targets [[8]](#ref-8) | standard |
-| M03 Training and adaptation | Joint WGAN-GP training per split; early stop on validation MCD | Per-corpus training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Voiced read speech, video alone at test | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | Aligned frontal face, bottom half 128x96, 7 frames | Mouth or face crop from video (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | 50 kHz waveform straight from a GAN generator | Neural vocoder (49) (pattern match 165) | GRID-4 WER 4.07% (successor) against 19.94% for this system [[7]](#ref-7) | standard |
-| M07 Lexicon and LM | None | No language model (slot-filled 120) | – | standard |
-| M08 Output | Waveform in the training speakers' voices | Synthesized audio (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | GRID: 4 speakers pooled 90/5/5; 15/8/10 subject split | Within-corpus splits (slot-filled 239) | – | standard |
-| M12 Evaluation | ASR WER, STOI, PESQ, MCD, SyncNet; no listeners | Listener or opinion test (83) (pattern match 165) | GRID unseen WER 16.05% against 32.76% for this system [[7]](#ref-7) | behind |
-| M13 Device and cost | 4 days on one GPU; 60 ms per 3 s clip on GPU | Laboratory or benchmark only (slot-filled 6,721) | – | standard |
+| M01 Training-time action | No user training action; GRID read sentences | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | Perceptual loss on a pretrained speech encoder, plus waveform L1 and TV | Direct spectral regression (10) (of 40) | LRS3 ASR WER 72.5% to 50.7% with speech-unit targets [[8]](#ref-8) | standard |
+| M03 Training and adaptation | Joint WGAN-GP training per split; early stop on validation MCD | Per-corpus training (1,608) | – | standard |
+| M04 Use-time action | Voiced read speech, video alone at test | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | Aligned frontal face, bottom half 128x96, 7 frames | Mouth or face crop from video (8,898) | – | standard |
+| M06 Processing and decoding | 50 kHz waveform straight from a GAN generator | Neural vocoder (49) (of 165) | GRID-4 WER 4.07% (successor) against 19.94% for this system [[7]](#ref-7) | standard |
+| M07 Lexicon and LM | None | No language model (120) | – | standard |
+| M08 Output | Waveform in the training speakers' voices | Synthesized audio (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | GRID: 4 speakers pooled 90/5/5; 15/8/10 subject split | Within-corpus splits (239) | – | standard |
+| M12 Evaluation | ASR WER, STOI, PESQ, MCD, SyncNet; no listeners | Listener or opinion test (83) (of 165) | GRID unseen WER 16.05% against 32.76% for this system [[7]](#ref-7) | behind |
+| M13 Device and cost | 4 days on one GPU; 60 ms per 3 s clip on GPU | Laboratory or benchmark only (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 

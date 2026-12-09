@@ -41,23 +41,23 @@ The paper [[1]](#ref-1) changes deployment (M13), running a 15,489-parameter CNN
 
 ### M13 Deployment: on-body inference and power
 
-**Usual approach:** 24 of 30 speech-wearable studies on the topic (pattern match, Appendix) decode off the body with no energy, latency or power figure [[6]](#ref-6), [[4]](#ref-4).
+**Usual approach:** 24 of 30 speech-wearable studies on the topic (Appendix) decode off the body with no energy, latency or power figure [[6]](#ref-6), [[4]](#ref-4).
 
 **State of the art:** No read prior decodes on the body. Lowest raw streaming: the same neckband at 22.2 mW [[2]](#ref-2) (2025), then 46 mW [[3]](#ref-3) and 76.5 mW [[4]](#ref-4). The target: 20.5 mW, one inference per 100 ms at 63.9 µJ and 2.47 ms (§IV-E).
 
-Against the same hardware the saving is 1.7 mW (inference); inference takes 0.639 mW (§IV-E). Larger gaps mix front ends, radios and sensors. The authors' priority claim for on-device processing at the neck (§IV-F) holds against the read priors (Appendix). Accuracy comes from GPU runs, as the authors state (§III-E). Verdict: standard, as no on-device effect is shown across subjects.
+Against the same hardware the saving is 1.7 mW<!--calc-->; inference takes 0.639 mW (§IV-E). Larger gaps mix front ends, radios and sensors. The authors' priority claim for on-device processing at the neck (§IV-F) holds against the read priors (Appendix). Accuracy comes from GPU runs, as the authors state (§III-E). Verdict: standard, as no on-device effect is shown across subjects.
 
 ### M03 Training: recalibration after repositioning
 
-**Usual approach:** Among 41 sEMG studies with session or re-attachment wording (pattern match, Appendix), the most common design is session-independent training or label-free adaptation (11); 5 fine-tune on labeled new-session data, as the target does.
+**Usual approach:** Among 41 sEMG studies with session or re-attachment wording (Appendix), the most common design is session-independent training or label-free adaptation (11); 5 fine-tune on labeled new-session data, as the target does.
 
 **State of the art:** An around-ear interface reached 92.24% across days without test-day calibration on a 25-class sentence task over three seeds [[7]](#ref-7) [concurrent] (2026). The target needs one labeled round to lift silent accuracy from 58% to 72% at a 1.4 s window (§IV-D).
 
-In 2005, repositioning cut seven-channel EMG accuracy on ten digits from 97.3% to 76.2%, 21.1 points or 21.7% relative (inference), and normalization plus adaptation restored 87.1% [[5]](#ref-5). The target's silent drop from 77.5% to 59.3% is 18.2 points, 23.5% relative (inference), from different starting points (four subjects, 9 classes; three speakers, 10 digits). Verdict: standard.
+In 2005, repositioning cut seven-channel EMG accuracy on ten digits from 97.3% to 76.2%, 21.1 points or 21.7% relative<!--calc-->, and normalization plus adaptation restored 87.1% [[5]](#ref-5). The target's silent drop from 77.5% to 59.3% is 18.2 points, 23.5% relative<!--calc-->, from different starting points (four subjects, 9 classes; three speakers, 10 digits). Verdict: standard.
 
 ### M05 Sensors: dry textile neckband
 
-**Usual approach:** Of 21 dry or worn-object sEMG speech studies (pattern match, Appendix), 16 mention adhesive or tattoo-like patches and 7 a collar, choker, necklace or neckband; a study can match several (16 is an upper bound).
+**Usual approach:** Of 21 dry or worn-object sEMG speech studies (Appendix), 16 mention adhesive or tattoo-like patches and 7 a collar, choker, necklace or neckband; a study can match several (16 is an upper bound).
 
 **State of the art:** 98.7% on five phrases from a textile scarf sensing radio-frequency phase, not sEMG [[8]](#ref-8) [concurrent] (2026). Read sEMG figures: 96% on 10 words, silver-paste electrodes [[6]](#ref-6); 92.7% on 11 voiced words, wet reference [[3]](#ref-3); both random splits; 5-, 10- and 11-class figures are not comparable.
 
@@ -65,7 +65,7 @@ Removing the wet reference dates from the 2025 version [[2]](#ref-2). Verdict: s
 
 ### M12 Evaluation: splits across sessions and speakers
 
-**Usual approach:** Among 143 wearable-sensor word-classification studies (pattern match, Appendix), the most common split is speaker-disjoint (65), then random or k-fold (58) and session-disjoint (44); categories overlap. The target has per-subject batch and session splits, none speaker-disjoint.
+**Usual approach:** Among 143 wearable-sensor word-classification studies (Appendix), the most common split is speaker-disjoint (65), then random or k-fold (58) and session-disjoint (44); categories overlap. The target has per-subject batch and session splits, none speaker-disjoint.
 
 **State of the art:** A neck-worn strain interface reached 85.8% on 26 words under subject-independent cross-validation [[9]](#ref-9) [concurrent] (2026).
 
@@ -75,19 +75,19 @@ Verdict: standard.
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued vocalized and silent commands | Recorded articulation (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Cue-derived class labels | Text or paired-audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Fine-tune on labeled new-session data | Label-free adaptation (pattern match 11) | 92.24% cross-day without calibration [[7]](#ref-7) (2026) | standard |
-| M04 Use-time action | Vocalized or silent, 8 commands | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Dry textile neckband, 14 channels | Adhesive or tattoo-like patches (pattern match 16) | 98.7% on 5 phrases, RF-phase scarf, not sEMG [[8]](#ref-8) (2026) | standard |
-| M06 Processing and decoding | 15k-parameter CNN; Random Forest baseline | Classifier over fixed windows (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | None (closed 9-class decision) | Lexicon or LM (slot-filled 119) | – | standard |
-| M08 Output | Command or rest label | Class label (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Offline | Confirmation step (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Correction step (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Cue-trigger labels | Cue or transcript references (slot-filled 234) | – | standard |
-| M12 Evaluation | Per-subject batch and session splits | Speaker-disjoint test (pattern match 65) | 85.8% on 26 words, subject-independent [[9]](#ref-9) (2026) | standard |
-| M13 Device and cost | On-device CNN, 20.5 mW | Off-body, no power figure (pattern match 24) | No on-body prior; 22.2 mW raw streaming [[2]](#ref-2) (2025) | standard |
+| M01 Training-time action | Cued vocalized and silent commands | Recorded articulation (3,882) | – | standard |
+| M02 Training-only supervision | Cue-derived class labels | Text or paired-audio targets (31) | – | standard |
+| M03 Training and adaptation | Fine-tune on labeled new-session data | Label-free adaptation (11) | 92.24% cross-day without calibration [[7]](#ref-7) (2026) | standard |
+| M04 Use-time action | Vocalized or silent, 8 commands | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Dry textile neckband, 14 channels | Adhesive or tattoo-like patches (16) | 98.7% on 5 phrases, RF-phase scarf, not sEMG [[8]](#ref-8) (2026) | standard |
+| M06 Processing and decoding | 15k-parameter CNN; Random Forest baseline | Classifier over fixed windows (7,345) | – | standard |
+| M07 Lexicon and LM | None (closed 9-class decision) | Lexicon or LM (119) | – | standard |
+| M08 Output | Command or rest label | Class label (3,268) | – | standard |
+| M09 Confirmation | Offline | Confirmation step (82) | – | not applicable |
+| M10 Correction | Offline | Correction step (82) | – | not applicable |
+| M11 Reference construction | Cue-trigger labels | Cue or transcript references (234) | – | standard |
+| M12 Evaluation | Per-subject batch and session splits | Speaker-disjoint test (65) | 85.8% on 26 words, subject-independent [[9]](#ref-9) (2026) | standard |
+| M13 Device and cost | On-device CNN, 20.5 mW | Off-body, no power figure (24) | No on-body prior; 22.2 mW raw streaming [[2]](#ref-2) (2025) | standard |
 
 ## Where the claims outrun the evidence
 
@@ -149,10 +149,10 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Surface EMG
 
 - [A 1000-hour EEG-EMG-audio dataset of Japanese speech production](../a-1000-hour-eeg-emg-audio-dataset-of-japanese-speech-production/) (2026). A 1020-hour EEG-EMG-audio dataset of Japanese overt speech from three participants, with signal-quality and physiological validation but no decoding benchmarks.
-- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse (M03) and a live 21-day test (M12) depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
-- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 ledger studies (M08, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
+- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse and a live 21-day test depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
+- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 studies (output, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
 - [Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features](../comparison-of-semg-encoding-accuracy-across-speech-modes-using-articulatory-and-phoneme-features/) (2026). Applies an ECoG articulatory-versus-phoneme encoding comparison (Chartier 2018) to sEMG in three speech modes; the gain is small, mode contrasts are confounded, and no decoder is tested.
-- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is new to the ledger (M05, ahead); span masking (M03) adds a non-significant clean gain; seen speakers only (M12, behind).
+- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is without precedent (sensing, ahead); span masking adds a non-significant clean gain; seen speakers only (evaluation, behind).
 - [CS-ETS: Chaos-Inspired Samba-Based EMG-To-Speech Synthesis with Nonlinear Chaotic Losses](../cs-ets-chaos-inspired-samba-based-emg-to-speech-synthesis-with-nonlinear-chaotic-losses/) (2026). Smaller chaos-inspired Samba-based EMG-to-speech model with nonlinear losses; WER improves modestly from 42.20% to 41.26% while parameters drop from 54.10M to 32.03M.
 
 ---

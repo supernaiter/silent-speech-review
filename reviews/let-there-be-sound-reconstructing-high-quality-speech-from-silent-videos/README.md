@@ -41,23 +41,23 @@ The paper [[1]](#ref-1) changes the training targets (M02: 200 HuBERT units, pit
 
 ### M02 Training-only supervision: units plus pitch and energy targets
 
-**Usual approach:** Of 54 unique studies that synthesize speech from a non-acoustic signal with self-supervised speech targets (pattern match, Appendix), 53 name speech units and 36 a mel target (M03 supervision: paired audio, 11 of 22, slot-filled). The paper follows this units-plus-mel design, adding pitch and energy.
+**Usual approach:** Of 54 unique studies that synthesize speech from a non-acoustic signal with self-supervised speech targets (Appendix), 53 name speech units and 36 a mel target (M03 supervision: paired audio, 11 of 22). The paper follows this units-plus-mel design, adding pitch and energy.
 
-**State of the art:** In 2023 the [concurrent] Choi et al. predicted 200 HuBERT units beside mel [[7]](#ref-7), listed at 29.8% LRS3 WER by V2SFlow [later], which reaches 28.5% and scores this system at 79.7% [[5]](#ref-5), 51.2 points behind (inference).
+**State of the art:** In 2023 the [concurrent] Choi et al. predicted 200 HuBERT units beside mel [[7]](#ref-7), listed at 29.8% LRS3 WER by V2SFlow [later], which reaches 28.5% and scores this system at 79.7% [[5]](#ref-5), 51.2 points behind<!--calc-->.
 
 ReVISE (2022) predicts 2000 HuBERT units from video [[2]](#ref-2); VCVTS (2022) predicts 200 VQ units and infers F0 with a two-layer convolutional predictor [[3]](#ref-3). The paper repeats this with HuBERT units and cites neither. Removing the units raises Lip2Wav WER from 34.71% to 42.51%, but removing the speaker embedding gives 42.33% and removing energy 40.58% (Table 5), no spread. Verdict: standard; the units are one of five similar contributions.
 
 ### M06 Processing: variance predictors and flow post-net
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 54 name a discriminator, 44 speech-unit conditioning, 22 diffusion, 19 flow decoders and 9 pitch or energy predictors. Unlike VCA-GAN, the paper's loss has no adversarial term (Eq. 7); it uses a variance adaptor and flow post-net from text-to-speech.
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 54 name a discriminator, 44 speech-unit conditioning, 22 diffusion, 19 flow decoders and 9 pitch or energy predictors. Unlike VCA-GAN, the paper's loss has no adversarial term (Eq. 7); it uses a variance adaptor and flow post-net from text-to-speech.
 
-**State of the art:** By 2022 GlowLTS (cited) had a flow-based generator and VCVTS a pitch predictor [[3]](#ref-3). In 2025 Faces-to-Voices [later] reaches LRS3 WER 30.45% and UTMOS 4.031 against 84.08% and 2.417 for this paper's code under the same scorer [[6]](#ref-6), 53.6 points apart (inference).
+**State of the art:** By 2022 GlowLTS (cited) had a flow-based generator and VCVTS a pitch predictor [[3]](#ref-3). In 2025 Faces-to-Voices [later] reaches LRS3 WER 30.45% and UTMOS 4.031 against 84.08% and 2.417 for this paper's code under the same scorer [[6]](#ref-6), 53.6 points apart<!--calc-->.
 
 With and without the pitch predictor, pitch skewness is 0.654 and 0.652 (real 0.696) and standard deviation 101.63 and 102.39 (real 101.84) (Table 2); energy MAE is 3.886 and 3.959 with and without the energy predictor (Table 3). These shifts are small; whether prosody explains the WER effect in Table 5 is not tested. Verdict: standard.
 
 ### M12 Evaluation: seen speakers only
 
-**Usual approach:** Of 165 unique video-to-speech studies (pattern match, Appendix), 78 name a listener test, 65 ASR WER and 52 an unseen-speaker test. The paper has the first two; its GRID test is an 80/10/10 split over all 33 speakers and Lip2Wav has two speakers.
+**Usual approach:** Of 165 unique video-to-speech studies (Appendix), 78 name a listener test, 65 ASR WER and 52 an unseen-speaker test. The paper has the first two; its GRID test is an 80/10/10 split over all 33 speakers and Lip2Wav has two speakers.
 
 **State of the art:** On LRS3 unseen speakers, in 2024 V2SFlow [later] reaches 28.5% WER (real speech 2.5%) [[5]](#ref-5) and in 2025 Faces-to-Voices [later] 30.45% under another scorer (real 2.29%) [[6]](#ref-6).
 
@@ -67,24 +67,24 @@ VCA-GAN reports a GRID unseen-speaker split (15, 8 and 10 subjects) beside the a
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | None; voiced GRID and Lip2Wav speech | Recorded speech corpora (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | HuBERT units, pYIN pitch, mel energy | Units beside mel (53 and 36) (pattern match 54) | V2SFlow: LRS3 WER 28.5% vs 79.7% [[5]](#ref-5) | standard |
-| M03 Training and adaptation | Per-dataset training | Per-corpus training (slot-filled 1,608) | – | not reported |
-| M04 Use-time action | Voiced speech; speaker from embedding table | Voiced articulation (slot-filled 6,538) | – | standard |
-| M05 Sensors | 112x112 grayscale lip crop | Mouth or face crop from video (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Variance predictors, flow post-net | Discriminator training (54) (pattern match 165) | Faces-to-Voices: LRS3 WER 30.45% vs 84.08% [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | No language model | No language model (slot-filled 120) | – | standard |
-| M08 Output | Waveform via pretrained Fre-GAN | Synthesized audio (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | GRID all 33 speakers; Lip2Wav 2 speakers | Within-corpus splits (slot-filled 239) | – | not reported |
-| M12 Evaluation | MOS; Whisper WER; seen speakers | Listener test (78) (pattern match 165) | LRS3 unseen speakers: V2SFlow 28.5% WER [[5]](#ref-5) | behind |
-| M13 Device and cost | Offline | Laboratory recording (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | None; voiced GRID and Lip2Wav speech | Recorded speech corpora (4,015) | – | standard |
+| M02 Training-only supervision | HuBERT units, pYIN pitch, mel energy | Units beside mel (53 and 36) (54) | V2SFlow: LRS3 WER 28.5% vs 79.7% [[5]](#ref-5) | standard |
+| M03 Training and adaptation | Per-dataset training | Per-corpus training (1,608) | – | not reported |
+| M04 Use-time action | Voiced speech; speaker from embedding table | Voiced articulation (6,538) | – | standard |
+| M05 Sensors | 112x112 grayscale lip crop | Mouth or face crop from video (8,898) | – | standard |
+| M06 Processing and decoding | Variance predictors, flow post-net | Discriminator training (54) (of 165) | Faces-to-Voices: LRS3 WER 30.45% vs 84.08% [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | No language model | No language model (120) | – | standard |
+| M08 Output | Waveform via pretrained Fre-GAN | Synthesized audio (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | GRID all 33 speakers; Lip2Wav 2 speakers | Within-corpus splits (239) | – | not reported |
+| M12 Evaluation | MOS; Whisper WER; seen speakers | Listener test (78) (of 165) | LRS3 unseen speakers: V2SFlow 28.5% WER [[5]](#ref-5) | behind |
+| M13 Device and cost | Offline | Laboratory recording (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "Large margin" (Abstract) holds for GRID MOS (4.46 against 3.46 naturalness, 4.63 against 4.10 intelligibility for VCA-GAN), but GRID WER differs by 0.55 points, 3% relative (inference), without an interval (Table 1).
-- "Approaches vocoded speech" holds for GRID MOS (gaps 0.28 and 0.16) but not WER: GRID 17.07% against 12.44% is 37% higher (inference), and Lip2Wav 34.71% against 6.05% (Table 1).
+- "Large margin" (Abstract) holds for GRID MOS (4.46 against 3.46 naturalness, 4.63 against 4.10 intelligibility for VCA-GAN), but GRID WER differs by 0.55 points, 3% relative<!--calc-->, without an interval (Table 1).
+- "Approaches vocoded speech" holds for GRID MOS (gaps 0.28 and 0.16) but not WER: GRID 17.07% against 12.44% is 37% higher<!--calc-->, and Lip2Wav 34.71% against 6.05% (Table 1).
 - The intelligibility MOS gap is 0.16 in the abstract and Table 1 but 0.13 in Sec. Qualitative Results.
 - All baselines are retrained by the authors and SVTS is reproduced on MT's code (Sec. Evaluation Metrics), so Table 1 baselines rest on runs with no reported tuning.
 
@@ -139,12 +139,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory (M02) is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
-- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning (M07) is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
-- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion (M06) is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
-- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding (M06, M03) is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (M12 behind).
-- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss (M02) is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
-- [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/) (2024). One model for ASR/VSR/AVSR (M03) and in-training EMA pseudo-labels (M02) are standard; it beats separate models on LRS3 VSR. The unqualified abstract SOTA claim is contradicted, as the body concedes.
+- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
+- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
+- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
+- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (evaluation behind).
+- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
+- [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/) (2024). One model for ASR/VSR/AVSR and in-training EMA pseudo-labels are standard; it beats separate models on LRS3 VSR. The unqualified abstract SOTA claim is contradicted, as the body concedes.
 
 ---
 

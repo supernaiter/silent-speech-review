@@ -4,58 +4,58 @@ Gaddy D, Klein D. ACL-IJCNLP 2021. [doi:10.18653/v1/2021.acl-short.23](https://d
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components of the 2020 EMG voicing system [[2]](#ref-2): a learned convolution-plus-Transformer encoder over minimally filtered EMG (M06) and an auxiliary phoneme loss (M02). M06 departs from the feature-plus-recurrent designs of its time but is standard, not ahead, as every comparison is a lone run; it lasted: the 2026 state of the art [later] initializes its encoder from it [[3]](#ref-3). M02 is standard: phone-state multi-task training for synthesis was already shown on ultrasound [[4]](#ref-4) (credited in §1), though here it gives the largest ablation effect (51.7% against 42.2%, Table 1). Crediting the drop from 68.0% to 42.2% to the three changes outruns the evidence: if their effects add, the ablations account for 16.3 of the 25.8 points (inference), and a modified alignment and a new batching regularizer are never ablated (§2.3). A later Whisper rerun scores 25.74% [[3]](#ref-3): recognizer and run move the score more than any ablation (inference).
+The paper [[1]](#ref-1) changes two components of the 2020 EMG voicing system [[2]](#ref-2): a learned convolution-plus-Transformer encoder over minimally filtered EMG (M06) and an auxiliary phoneme loss (M02). M06 departs from the feature-plus-recurrent designs of its time but is standard, not ahead, as every comparison is a lone run; it lasted: the 2026 state of the art [later] initializes its encoder from it [[3]](#ref-3). M02 is standard: phone-state multi-task training for synthesis was already shown on ultrasound [[4]](#ref-4) (credited in §1), though here it gives the largest ablation effect (51.7% against 42.2%, Table 1). Crediting the drop from 68.0% to 42.2% to the three changes outruns the evidence: if their effects add, the ablations account for 16.3 of the 25.8 points<!--calc-->, and a modified alignment and a new batching regularizer are never ablated (§2.3). A later Whisper rerun scores 25.74% [[3]](#ref-3): recognizer and run move the score more than any ablation<!--calc-->.
 
 ## Against the field, component by component
 
 ### M06 Processing: EMG input representation and sequence model
 
-**Usual approach:** Before 2021, surface-EMG decoders fed hand-crafted time-domain (TD) features to feed-forward or recurrent nets: DNNs and LSTMs in Janke's EMG-to-speech work [[5]](#ref-5), a bidirectional LSTM in 2020 (§3) [[2]](#ref-2). Among 83 unique surface-EMG speech studies (pattern match, Appendix), 18 mention TD features and 18 LSTMs or GRUs; the 26 with Transformer or Conformer encoders date from 2021 on (inference).
+**Usual approach:** Before 2021, surface-EMG decoders fed hand-crafted time-domain (TD) features to feed-forward or recurrent nets: DNNs and LSTMs in Janke's EMG-to-speech work [[5]](#ref-5), a bidirectional LSTM in 2020 (§3) [[2]](#ref-2). Among 83 unique surface-EMG speech studies (Appendix), 18 mention TD features and 18 LSTMs or GRUs; the 26 with Transformer or Conformer encoders date from 2021 on<!--calc-->.
 
 **State of the art:** GETS (2026) reaches 11.89% WER with Whisper and 21.32% with DeepSpeech on the same test split, against 42.2% here, with an encoder initialized from this model [[3]](#ref-3). The gap rests on use-time text guidance (an 8.93%-WER recognizer refined by GPT-4, Sec. 3): without it GETS scores 32.78% (Table 4), worse than this model's 25.74%.
 
-Against the ablated models, hand-designed features cost 3.0 points (45.2%, 7% relative) and the LSTM 3.8 (46.0%, 8%), a lone run each (inference). Ablated model sizes are not given. Verdict: standard (not ahead: no spread, capacity unmatched).
+Against the ablated models, hand-designed features cost 3.0 points (45.2%, 7% relative) and the LSTM 3.8 (46.0%, 8%), a lone run each<!--calc-->. Ablated model sizes are not given. Verdict: standard (not ahead: no spread, capacity unmatched).
 
 ### M02 Training-only supervision: auxiliary phoneme loss
 
-**Usual approach:** Synthesis is usually trained on acoustic targets alone; 34 unique studies match an auxiliary phoneme, phone-state or CTC loss (pattern match, Appendix), 10 of them for synthesis. The prior design [[4]](#ref-4) trained an ultrasound-to-vocoder network jointly on forced-aligned phone states, half an hour from one speaker reading aloud, for about 7% relative gain with no listening test.
+**Usual approach:** Synthesis is usually trained on acoustic targets alone; 34 unique studies match an auxiliary phoneme, phone-state or CTC loss (Appendix), 10 of them for synthesis. The prior design [[4]](#ref-4) trained an ultrasound-to-vocoder network jointly on forced-aligned phone states, half an hour from one speaker reading aloud, for about 7% relative gain with no listening test.
 
 **State of the art:** A 2026 silent-voiced alignment loss on this model gives 25.14 ± 0.90 against 26.75 ± 0.99 WER over 10 seeds (Whisper) [[6]](#ref-6).
 
-On the same base, the phoneme loss is worth 9.5 points, 18% relative to 51.7% (inference), against about 7% for the ultrasound prior; from different starting points (19 hours of silent EMG scored by WER, half an hour of vocalized ultrasound by correlation) this does not show that EMG benefits more. Verdict: standard (not ahead: the ultrasound prior has the design).
+On the same base, the phoneme loss is worth 9.5 points, 18% relative to 51.7%<!--calc-->, against about 7% for the ultrasound prior; from different starting points (19 hours of silent EMG scored by WER, half an hour of vocalized ultrasound by correlation) this does not show that EMG benefits more. Verdict: standard (not ahead: the ultrasound prior has the design).
 
 ### M12 Evaluation: recognizer-scored WER
 
-**Usual approach:** At the time, DeepSpeech WER, as here; Whisper, which postdates this paper, came later. Of 16 unique studies on Gaddy silent-EMG voicing (pattern match, Appendix), 9 score with Whisper, 7 with DeepSpeech and 3 with listeners, some with several. The paper adds two listeners on 40 samples (§3.1).
+**Usual approach:** At the time, DeepSpeech WER, as here; Whisper, which postdates this paper, came later. Of 16 unique studies on Gaddy silent-EMG voicing (Appendix), 9 score with Whisper, 7 with DeepSpeech and 3 with listeners, some with several. The paper adds two listeners on 40 samples (§3.1).
 
 **State of the art:** 11.89% WER with Whisper (2026) [[3]](#ref-3).
 
-Later reruns score 25.74% [[3]](#ref-3) and 26.75 ± 0.99 over 10 seeds [[6]](#ref-6) under Whisper, against 42.2% under DeepSpeech here: recognizer and run together shift about 16 points (inference). Verdict: standard.
+Later reruns score 25.74% [[3]](#ref-3) and 26.75 ± 0.99 over 10 seeds [[6]](#ref-6) under Whisper, against 42.2% under DeepSpeech here: recognizer and run together shift about 16 points<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Silent and vocalized reading, one speaker | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Auxiliary phoneme loss on forced-aligned labels | Acoustic targets only; aux phoneme/CTC loss in 10 synthesis studies (pattern match 34) | 25.14 ± 0.90% WER, 10 seeds [[6]](#ref-6) | standard |
-| M03 Training and adaptation | Single-speaker training, session embeddings | Per-speaker training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Silent articulation at test | Silent or covert test (slot-filled 6,538) | – | standard |
-| M05 Sensors | 8-channel facial surface EMG | Surface EMG (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Learned convolution on raw EMG plus Transformer | Before 2021: TD features with DNN or LSTM (pattern match 83) | 11.89% WER, encoder from this model [[3]](#ref-3) | standard |
-| M07 Lexicon and LM | No language model | No language model (slot-filled 120) | – | not applicable |
-| M08 Output | MFCC to WaveNet, speaker's own voice | Audio output (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Read prompts; 2020 test split | Within-corpus splits (slot-filled 239) | – | standard |
-| M12 Evaluation | DeepSpeech WER; two listeners, 40 samples | DeepSpeech WER then (7); Whisper later (9) (pattern match 16) | 11.89% WER, Whisper [[3]](#ref-3) | standard |
-| M13 Device and cost | Laboratory, offline | Laboratory, offline (slot-filled 6,721) | – | standard |
+| M01 Training-time action | Silent and vocalized reading, one speaker | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | Auxiliary phoneme loss on forced-aligned labels | Acoustic targets only; aux phoneme/CTC loss in 10 synthesis studies (34) | 25.14 ± 0.90% WER, 10 seeds [[6]](#ref-6) | standard |
+| M03 Training and adaptation | Single-speaker training, session embeddings | Per-speaker training (1,608) | – | standard |
+| M04 Use-time action | Silent articulation at test | Silent or covert test (6,538) | – | standard |
+| M05 Sensors | 8-channel facial surface EMG | Surface EMG (8,898) | – | standard |
+| M06 Processing and decoding | Learned convolution on raw EMG plus Transformer | Before 2021: TD features with DNN or LSTM (83) | 11.89% WER, encoder from this model [[3]](#ref-3) | standard |
+| M07 Lexicon and LM | No language model | No language model (120) | – | not applicable |
+| M08 Output | MFCC to WaveNet, speaker's own voice | Audio output (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Read prompts; 2020 test split | Within-corpus splits (239) | – | standard |
+| M12 Evaluation | DeepSpeech WER; two listeners, 40 samples | DeepSpeech WER then (7); Whisper later (9) (of 16) | 11.89% WER, Whisper [[3]](#ref-3) | standard |
+| M13 Device and cost | Laboratory, offline | Laboratory, offline (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- Attribution (§1, Table 1): the three ablation effects sum to 16.3 of the 25.8 points only if they add (inference); the alignment with "minor aspects improved" and the batching that "acts as a form of dropout regularization" (§2.3) are never ablated.
+- Attribution (§1, Table 1): the three ablation effects sum to 16.3 of the 25.8 points only if they add<!--calc-->; the alignment with "minor aspects improved" and the batching that "acts as a form of dropout regularization" (§2.3) are never ablated.
 - Repetition: no seed or rerun is reported (Appendix D). The only seed spread, 0.99 points SD under Whisper [[6]](#ref-6), is on another scale than the DeepSpeech ablations, so it cannot show that the 3.0-point effect exceeds run noise.
 - Model selection: hyperparameters were tuned on validation WER (Appendix D); the reported model is the last epoch, as the code overwrites and reloads model.pt (transduction_model.py:258-262).
-- Human evaluation: 32.3% is read as confirmation (§3.1) but averages two transcribers at 36.1% and 28.5%, 7.6 points apart (inference), as the authors concede.
+- Human evaluation: 32.3% is read as confirmation (§3.1) but averages two transcribers at 36.1% and 28.5%, 7.6 points apart<!--calc-->, as the authors concede.
 - Split: the test split, taken from [[2]](#ref-2), selects sentences across all sessions (read_emg.py:172-205); the session embeddings (§2.1) are never tested on new sessions.
 
 ## What the field needs next

@@ -4,29 +4,29 @@ Lévy J, Zhang M, Pinet S, Rapin J, Banville H, d’Ascoli S, King J-R. arXiv pr
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the use-time action (M04) to executed typing; no earlier MEG or EEG ledger paper decodes typed text (Appendix), so this was ahead in February 2025. Its decoder (M06) is standard: keystroke-locked windows, whose need for keystroke times the authors acknowledge (Discussion); on the target's data, without a language model, the group's [later] asynchronous encoder gives CER 0.59 against 0.39 locked [[2]](#ref-2). The character n-gram model (M07) is standard but corrects the typists' own errors, so the headline CER mixes decoding with correction. The signal is executed finger movement of healthy typists: the paper shows keystroke decoding, not communication for people who cannot move, as the authors concede (Discussion). A [later] control clears window timing as a label leak: synthetic inputs that keep the aligned windows give 6.8% balanced character accuracy on test against 34.9% with MEG [[3]](#ref-3). The "two-fold" MEG-over-EEG gain compares mostly different people.
+The paper [[1]](#ref-1) changes the use-time action (M04) to executed typing; no earlier MEG or EEG paper decodes typed text (Appendix), so this was ahead in February 2025. Its decoder (M06) is standard: keystroke-locked windows, whose need for keystroke times the authors acknowledge (Discussion); on the target's data, without a language model, the group's [later] asynchronous encoder gives CER 0.59 against 0.39 locked [[2]](#ref-2). The character n-gram model (M07) is standard but corrects the typists' own errors, so the headline CER mixes decoding with correction. The signal is executed finger movement of healthy typists: the paper shows keystroke decoding, not communication for people who cannot move, as the authors concede (Discussion). A [later] control clears window timing as a label leak: synthetic inputs that keep the aligned windows give 6.8% balanced character accuracy on test against 34.9% with MEG [[3]](#ref-3). The "two-fold" MEG-over-EEG gain compares mostly different people.
 
 ## Against the field, component by component
 
 ### M04 Use-time action: executed typing
 
-**Usual approach:** Among 1,477 MEG or EEG language-decoding studies (pattern match with full-text-only additions, unique studies, Appendix), perception is the default (784), then imagined speech (532); non-invasive text entry has meant evoked-potential spellers (164). The paper decodes typing movements.
+**Usual approach:** Among 1,477 MEG or EEG language-decoding studies (with full-text-only additions, unique studies, Appendix), perception is the default (784), then imagined speech (532); non-invasive text entry has meant evoked-potential spellers (164). The paper decodes typing movements.
 
 **State of the art:** In 2026 the [later] Brain2Qwerty v2 decodes typed sentences from real-time MEG at 39% WER, nine subjects × 10 hours [[2]](#ref-2); invasive typing reaches 110 characters per minute at 1.6% WER online [[4]](#ref-4).
 
-Of 95 typing-pattern hits dated before February 2025, the 14 that pair typing with decoding are spellers, handwriting imagery, error potentials or reviews; none decodes executed keystrokes from MEG or EEG (Appendix). The closest earlier design is intracortical attempted handwriting at 90 characters per minute and 94.1% raw online accuracy [[5]](#ref-5). The target carries it to non-invasive sensors in 20 MEG and 20 EEG participants (Sec. 1). Verdict: ahead at the time. The price is the action: healthy typists screened for at least 80% accuracy (Sec. 4.1), a hand signal peaking 40 ms after the keypress, when touch feedback is present (Sec. 2.1; inference), and no route for people unable to type (Discussion).
+Of 95 typing-pattern hits dated before February 2025, the 14 that pair typing with decoding are spellers, handwriting imagery, error potentials or reviews; none decodes executed keystrokes from MEG or EEG (Appendix). The closest earlier design is intracortical attempted handwriting at 90 characters per minute and 94.1% raw online accuracy [[5]](#ref-5). The target carries it to non-invasive sensors in 20 MEG and 20 EEG participants (Sec. 1). Verdict: ahead at the time. The price is the action: healthy typists screened for at least 80% accuracy (Sec. 4.1), a hand signal peaking 40 ms after the keypress, when touch feedback is present (Sec. 2.1)<!--calc-->, and no route for people unable to type (Discussion).
 
 ### M06 Decoding: keystroke-locked windows
 
-**Usual approach:** Windows locked to onsets supplied at test time are the default (310 of 1,460 MEG or EEG studies, pattern match with full-text-only additions, Appendix), against 63 with CTC or asynchronous decoding; the paper follows it with 500-ms keypress windows (Sec. 4.1).
+**Usual approach:** Windows locked to onsets supplied at test time are the default (310 of 1,460 MEG or EEG studies, with full-text-only additions, Appendix), against 63 with CTC or asynchronous decoding; the paper follows it with 500-ms keypress windows (Sec. 4.1).
 
 **State of the art:** In 2026 a [later] asynchronous CTC encoder reaches CER 0.25 without a language model, against 0.23 keystroke-locked (Fig. 1D–E) [[2]](#ref-2).
 
-On the target's recordings, encoders alone, the asynchronous one gives CER 0.59 against 0.39 locked [[2]](#ref-2), so keystroke times remove about a third of the encoder error at this data scale (inference); the target's 32% includes its n-gram model. The timing does not leak labels: synthetic inputs keeping the aligned windows reach 6.8% balanced character accuracy on test against 34.9% with MEG and 3.45% chance (Fig. 10), unlike word-aligned listening, where brain-free inputs score 22.0% against 22.3% [[3]](#ref-3). The EEGNet baseline lacks the subject layer (Sec. 4.2.4), so the 1.14-fold EEG gain over it does not isolate the architecture. Verdict: standard.
+On the target's recordings, encoders alone, the asynchronous one gives CER 0.59 against 0.39 locked [[2]](#ref-2), so keystroke times remove about a third of the encoder error at this data scale<!--calc-->; the target's 32% includes its n-gram model. The timing does not leak labels: synthetic inputs keeping the aligned windows reach 6.8% balanced character accuracy on test against 34.9% with MEG and 3.45% chance (Fig. 10), unlike word-aligned listening, where brain-free inputs score 22.0% against 22.3% [[3]](#ref-3). The EEGNet baseline lacks the subject layer (Sec. 4.2.4), so the 1.14-fold EEG gain over it does not isolate the architecture. Verdict: standard.
 
 ### M07 Language prior: character n-gram
 
-**Usual approach:** Neural or large language models are the most frequent prior in MEG or EEG decoding (169 of 1,458, pattern match, Appendix), ahead of n-gram models (56); the paper uses a 9-gram character KenLM (Sec. 4.2.1).
+**Usual approach:** Neural or large language models are the most frequent prior in MEG or EEG decoding (169 of 1,458, Appendix), ahead of n-gram models (56); the paper uses a 9-gram character KenLM (Sec. 4.2.1).
 
 **State of the art:** In 2026 a [later] LLM pipeline lowers WER from 0.43 with a 6-gram character model to 0.39 but raises CER from 0.26 to 0.31 (Fig. 3A–B; encoder alone 0.28 there, 0.25 in Fig. 1E) [[2]](#ref-2).
 
@@ -36,19 +36,19 @@ The model corrects participants' own typos (Sec. 2.5, Table 1), which were 3.9% 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Typing memorized sentences | Same as use time (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Intended key + keystroke time | Paired labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pooled, subject layer [[6]](#ref-6) | Per-subject models (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Executed typing | Perception (784) (pattern match 1,477) | 39% WER, real-time MEG [[2]](#ref-2) | ahead |
-| M05 Sensors | 306-ch MEG; 64-ch EEG | MEG or EEG (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Keystroke-locked windows | Event-locked (310) (pattern match 1,460) | CTC CER 0.25 vs 0.23 locked [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | Char 9-gram KenLM | Neural LM (169) (pattern match 1,458) | LLM WER 0.39 vs 0.43 n-gram [[2]](#ref-2) | standard |
-| M08 Output | Character string | Text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None (offline) | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None; backspace barred | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Sentence-cluster split | Within-subject splits (slot-filled 234) | – | standard |
-| M12 Evaluation | CER vs intended text; no sentence chance | CER/WER (slot-filled 6,960) | – | not reported |
-| M13 Device and cost | Lab MEG/EEG, offline | Laboratory (slot-filled 6,075) | – | standard |
+| M01 Training-time action | Typing memorized sentences | Same as use time (3,882) | – | standard |
+| M02 Training-only supervision | Intended key + keystroke time | Paired labels (31) | – | standard |
+| M03 Training and adaptation | Pooled, subject layer [[6]](#ref-6) | Per-subject models (1,526) | – | standard |
+| M04 Use-time action | Executed typing | Perception (784) (of 1,477) | 39% WER, real-time MEG [[2]](#ref-2) | ahead |
+| M05 Sensors | 306-ch MEG; 64-ch EEG | MEG or EEG (7,329) | – | standard |
+| M06 Processing and decoding | Keystroke-locked windows | Event-locked (310) (of 1,460) | CTC CER 0.25 vs 0.23 locked [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | Char 9-gram KenLM | Neural LM (169) (of 1,458) | LLM WER 0.39 vs 0.43 n-gram [[2]](#ref-2) | standard |
+| M08 Output | Character string | Text (3,268) | – | standard |
+| M09 Confirmation | None (offline) | Mostly absent (82) | – | not applicable |
+| M10 Correction | None; backspace barred | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | Sentence-cluster split | Within-subject splits (234) | – | standard |
+| M12 Evaluation | CER vs intended text; no sentence chance | CER/WER (6,960) | – | not reported |
+| M13 Device and cost | Lab MEG/EEG, offline | Laboratory (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 

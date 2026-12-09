@@ -4,57 +4,57 @@ Tian, Y., Du, H., Gu, C., Zhang, J., Wang, S., Zhou, H., Hou, J., Li, X.-Y. · a
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05), a passive Wi-Fi backscatter tag near the face, and the output (M08), subword sentences instead of class labels. Both are standard: contactless radio-frequency sensing is already usual, Wi-Fi lip reading predates it [[2]](#ref-2), and face-worn RFID tags already sense speech by backscatter (Table I). The open-sentence claim is untested: 340 scripted sentences, each read at least twice, are split 80/20 at random, so test sentences very likely also appear in training (inference), and no unseen-sentence test exists. The headline 36.87% WER is worse than the visual baseline's 32.3% in the same room (§VI-B), although the text calls the two comparable. The held-out-user test (M12, standard) is the paper's strongest evidence.
+The paper [[1]](#ref-1) changes the sensor (M05), a passive Wi-Fi backscatter tag near the face, and the output (M08), subword sentences instead of class labels. Both are standard: contactless radio-frequency sensing is already usual, Wi-Fi lip reading predates it [[2]](#ref-2), and face-worn RFID tags already sense speech by backscatter (Table I). The open-sentence claim is untested: 340 scripted sentences, each read at least twice, are split 80/20 at random, so test sentences very likely also appear in training<!--calc-->, and no unseen-sentence test exists. The headline 36.87% WER is worse than the visual baseline's 32.3% in the same room (§VI-B), although the text calls the two comparable. The held-out-user test (M12, standard) is the paper's strongest evidence.
 
 ## Against the field, component by component
 
 ### M05 Sensors: passive Wi-Fi backscatter tag off the body
 
-**Usual approach:** of 33 radio-frequency speech-sensing studies (pattern match, Appendix), 21 record radar in the ledger (slot-filled, same 33), as in [[3]](#ref-3); the target uses a tag on a bracket within 50 cm (§VI-A).
+**Usual approach:** of 33 radio-frequency speech-sensing studies (Appendix), 21 record radar in the surveyed literature (same 33), as in [[3]](#ref-3); the target uses a tag on a bracket within 50 cm (§VI-A).
 
-**State of the art:** Wi-Fi lip reading under a face mask reached 95% accuracy on five vowels plus closed lips (2022) [[2]](#ref-2); for sentences, the target's own Table I quotes mmWave radar at 9.5% WER on 1,000 fixed sentences and 4-D radar at 4.55% WER on 30, both closed-set (§VIII-A). The target's 36.87% is 27.37 points above the 9.5% (inference), on a different output, so the gap does not rank the sensors.
+**State of the art:** Wi-Fi lip reading under a face mask reached 95% accuracy on five vowels plus closed lips (2022) [[2]](#ref-2); for sentences, the target's own Table I quotes mmWave radar at 9.5% WER on 1,000 fixed sentences and 4-D radar at 4.55% WER on 30, both closed-set (§VIII-A). The target's 36.87% is 27.37 points above the 9.5%<!--calc-->, on a different output, so the gap does not rank the sensors.
 
 Contact-free operation (§VIII-A) is shared with every remote radar and Wi-Fi system, and backscatter is not new: Table I lists face-worn RFID tags for speech (RFID Tattoo, 86% on 100 words and 20 sentences; HearMe). Only the tag's placement off the body is new. Its low power and cost (§I) go unmeasured on the software-defined radio prototype; commercial Wi-Fi is out of scope (§VI-A). The authors concede that jumping breaks it (§VIII-B). Verdict: standard.
 
 ### M08 Output: subword sentences instead of class labels
 
-**Usual approach:** among the 19 of 33 studies with a ledger output (slot-filled), the most frequent is a class label, 5; full-text counts give sequence decoding 12 and closed-set classification 11 (pattern match, upper bounds, Appendix), so neither output dominates. The deciding priors classify five vowels [[2]](#ref-2) or fixed sentences [[4]](#ref-4); the target decodes subword tokens from a lexicon built on its own corpus (§V-C.1).
+**Usual approach:** among the 19 of 33 studies with a output, the most frequent is a class label, 5; full-text counts give sequence decoding 12 and closed-set classification 11 (upper bounds, Appendix), so neither output dominates. The deciding priors classify five vowels [[2]](#ref-2) or fixed sentences [[4]](#ref-4); the target decodes subword tokens from a lexicon built on its own corpus (§V-C.1).
 
 **State of the art:** SoniSpeech [later] (2026) reports 26.3% open-vocabulary silent WER with acoustic eyewear, one speaker, on 1,000 sentences from a separate split [[5]](#ref-5); the target reports 36.87% on a random split.
 
-One speaker on unseen sentences against 12 users on probably recurring ones (inference): the 10.57-point gap ranks neither system but names the missing control, a sentence-disjoint split. The authors limit the claim to compositions the lexicon covers (§V-C.1). Verdict: standard, because the move to sequences is not tested on new sentences.
+One speaker on unseen sentences against 12 users on probably recurring ones<!--calc-->: the 10.57-point gap ranks neither system but names the missing control, a sentence-disjoint split. The authors limit the claim to compositions the lexicon covers (§V-C.1). Verdict: standard, because the move to sequences is not tested on new sentences.
 
 ### M12 Evaluation: three held-out users
 
-**Usual approach:** of 32 radar and radio-frequency recognition studies (pattern match, Appendix), 22 name a speaker-dependent split and 17 a speaker-independent one (overlapping); the target holds out three users and splits the rest 80/20 at random (§VI-B).
+**Usual approach:** of 32 radar and radio-frequency recognition studies (Appendix), 22 name a speaker-dependent split and 17 a speaker-independent one (overlapping); the target holds out three users and splits the rest 80/20 at random (§VI-B).
 
 **State of the art:** none external; the topic table's best entry is this paper's own new-user result (2026), 81.5–85.5% word accuracy and 36.3–39.6% WER (§VI-F), a baseline rather than a win.
 
-New users fall within about 4 points of the overall 85.61% (inference), the best evidence against per-user memorisation, from three users and one split. Verdict: standard.
+New users fall within about 4 points of the overall 85.61%<!--calc-->, the best evidence against per-user memorisation, from three users and one split. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Energy segments, K-means units | Supervised training (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Cluster pseudo-label pre-training | Paired targets (slot-filled 31) | Lineage: [[6]](#ref-6) (2022) | standard |
-| M03 Training and adaptation | One split, no validation set | Train/test split (slot-filled 1,526) | – | not reported |
-| M04 Use-time action | Silent, manual start/end | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | Wi-Fi backscatter tag, 50 cm | Radar front end (slot-filled 21) | 95%, 5 vowels [[2]](#ref-2) (2022) | standard |
-| M06 Processing and decoding | Transformer encoder-decoder | Neural decoder (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | Corpus subword lexicon | Lexicon or LM (slot-filled 119) | Lineage: [[7]](#ref-7) (2022) | standard |
-| M08 Output | Subword sentences | Class label (slot-filled 5) | 26.3% WER, one speaker [[5]](#ref-5) (2026) | standard |
-| M09 Confirmation | Display only | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompted sentences | Read script (slot-filled 234) | – | standard |
-| M12 Evaluation | 3 held-out users, random split | Speaker-dependent (pattern match 22) | None external; this paper [[1]](#ref-1) (2026) | standard |
-| M13 Device and cost | SDR prototype, 20 dBm | Device constraints (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Energy segments, K-means units | Supervised training (3,882) | – | standard |
+| M02 Training-only supervision | Cluster pseudo-label pre-training | Paired targets (31) | Lineage: [[6]](#ref-6) (2022) | standard |
+| M03 Training and adaptation | One split, no validation set | Train/test split (1,526) | – | not reported |
+| M04 Use-time action | Silent, manual start/end | Silent or overt (5,595) | – | standard |
+| M05 Sensors | Wi-Fi backscatter tag, 50 cm | Radar front end (21) | 95%, 5 vowels [[2]](#ref-2) (2022) | standard |
+| M06 Processing and decoding | Transformer encoder-decoder | Neural decoder (7,345) | – | standard |
+| M07 Lexicon and LM | Corpus subword lexicon | Lexicon or LM (119) | Lineage: [[7]](#ref-7) (2022) | standard |
+| M08 Output | Subword sentences | Class label (5) | 26.3% WER, one speaker [[5]](#ref-5) (2026) | standard |
+| M09 Confirmation | Display only | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Prompted sentences | Read script (234) | – | standard |
+| M12 Evaluation | 3 held-out users, random split | Speaker-dependent (22) | None external; this paper [[1]](#ref-1) (2026) | standard |
+| M13 Device and cost | SDR prototype, 20 dBm | Device constraints (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
 - "Open sentence" (Abstract) is untested: no split holds out sentences or words (§VI-B), and the lexicon comes from the evaluation corpus (§V-C.1).
-- The text calls the system comparable to the visual baseline [[8]](#ref-8), yet its WER is 4.57 points, or 14% relative, higher in the same environment (inference). Whether that baseline was trained on the 340-sentence corpus is not stated (§VI-B); if not, the comparison favours Lip-Siri, which saw the recurring sentences (inference).
-- The voice-assistant test (§VII-B) adds 50 dB audio noise, which drops the assistant from 98% to 31% while Lip-Siri scores 90.5% with a 100-word lexicon; such noise cannot reach a radio sensor, so the test favours it by construction (inference).
+- The text calls the system comparable to the visual baseline [[8]](#ref-8), yet its WER is 4.57 points, or 14% relative, higher in the same environment<!--calc-->. Whether that baseline was trained on the 340-sentence corpus is not stated (§VI-B); if not, the comparison favours Lip-Siri, which saw the recurring sentences<!--calc-->.
+- The voice-assistant test (§VII-B) adds 50 dB audio noise, which drops the assistant from 98% to 31% while Lip-Siri scores 90.5% with a 100-word lexicon; such noise cannot reach a radio sensor, so the test favours it by construction<!--calc-->.
 - The 717.5 ms latency starts at a manual end click (§VI-G), so it is not hands-free.
 - After two months accuracy falls 4.3% and WER rises 5.6% (§VI-E), not saying whether in points or relative terms.
 

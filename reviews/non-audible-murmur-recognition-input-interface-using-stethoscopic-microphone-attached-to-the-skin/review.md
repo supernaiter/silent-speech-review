@@ -4,21 +4,21 @@ Yoshitaka Nakajima, Hideki Kashioka, Kiyohiro Shikano, Nick Campbell. Proc. IEEE
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05), the speaking mode (M04) and the model transfer (M03); all three are standard, because one male speaker supplied training and test data and nothing is repeated. None of the ledger studies before 2002-10 uses a conducted sensor (Appendix), but multisensor word recognition in high noise dates to 1986 [[2]](#ref-2); the earlier whisper recognizers [[3]](#ref-3), [[4]](#ref-4) and the 1986 work are not cited. The main overreach is noise immunity: the text says music and TV news "did not affect" recognition (§6), while Table 1 shows word error rising from 6.67% to 10.83%, with no noise level and no air-microphone baseline. The 93.33% in quiet sits between the group's later 350-utterance MLLR+MAP results for the stethoscopic (88.9%) and silicone (93.9%) microphones [later] [[5]](#ref-5), which used other initial models and test sentences (inference).
+The paper [[1]](#ref-1) changes the sensor (M05), the speaking mode (M04) and the model transfer (M03); all three are standard, because one male speaker supplied training and test data and nothing is repeated. None of the studies before 2002-10 uses a conducted sensor (Appendix), but multisensor word recognition in high noise dates to 1986 [[2]](#ref-2); the earlier whisper recognizers [[3]](#ref-3), [[4]](#ref-4) and the 1986 work are not cited. The main overreach is noise immunity: the text says music and TV news "did not affect" recognition (§6), while Table 1 shows word error rising from 6.67% to 10.83%, with no noise level and no air-microphone baseline. The 93.33% in quiet sits between the group's later 350-utterance MLLR+MAP results for the stethoscopic (88.9%) and silicone (93.9%) microphones [later] [[5]](#ref-5), which used other initial models and test sentences<!--calc-->.
 
 ## Against the field, component by component
 
 ### M05 Sensors: conducted microphone behind the ear
 
-**Usual approach:** none of 82 ledger studies of conducted-sensor recognition (pattern match, unique studies) is first public before 2002-10 (Appendix); the [concurrent] Graciarena et al. combined a throat microphone with a standard one [[6]](#ref-6), and multisensor input was used for word recognition in 1986 [[2]](#ref-2). The paper uses the conducted channel alone (inference).
+**Usual approach:** none of 82 studies of conducted-sensor recognition (unique studies) is first public before 2002-10 (Appendix); the [concurrent] Graciarena et al. combined a throat microphone with a standard one [[6]](#ref-6), and multisensor input was used for word recognition in 1986 [[2]](#ref-2). The paper uses the conducted channel alone<!--calc-->.
 
 **State of the art:** 93.9% word accuracy, speaker-dependent 20K dictation, silicone NAM microphone, one male speaker, 350 adaptation and 48 test utterances, 2005 [[5]](#ref-5); 88.9% with the stethoscopic microphone.
 
-The site was found by trial and error on vowel and consonant power (§4.4); at the parotid, consonants were hardly recognized (§4.3), and no accuracy per site is reported. The authors expect the best position to vary with head shape (§6). The 5-point gap between builds (inference) shows the build matters. Verdict standard: new, but one speaker.
+The site was found by trial and error on vowel and consonant power (§4.4); at the parotid, consonants were hardly recognized (§4.3), and no accuracy per site is reported. The authors expect the best position to vary with head shape (§6). The 5-point gap between builds<!--calc--> shows the build matters. Verdict standard: new, but one speaker.
 
 ### M04 Use-time action: non-audible murmur
 
-**Usual approach:** whisper through an air microphone in both prior unvoiced-speech recognizers (pattern match, Appendix); the closer one reaches 74% word correct in 20,000-word dictation, speaker-independent, 4 test speakers [[4]](#ref-4).
+**Usual approach:** whisper through an air microphone in both prior unvoiced-speech recognizers (Appendix); the closer one reaches 74% word correct in 20,000-word dictation, speaker-independent, 4 test speakers [[4]](#ref-4).
 
 **State of the art:** murmur dictation at 93.9%, speaker-dependent, one speaker, 2005 [[5]](#ref-5).
 
@@ -26,19 +26,19 @@ Comparing one speaker-dependent speaker (word accuracy) with four speaker-indepe
 
 ### M03 Training: re-estimating ordinary-speech models
 
-**Usual approach:** the only prior study with a stated method trained a whisper model from scratch on 4,000 sentences from 80 speakers, after a normal-speech model gave 27% [[4]](#ref-4) (pattern match, Appendix); the paper re-estimates male-speech monophones on 2,100 NAM files of one speaker (§4.5).
+**Usual approach:** the only prior study with a stated method trained a whisper model from scratch on 4,000 sentences from 80 speakers, after a normal-speech model gave 27% [[4]](#ref-4) (Appendix); the paper re-estimates male-speech monophones on 2,100 NAM files of one speaker (§4.5).
 
 **State of the art:** MLLR+MAP from 3,000-state PTM models with 350 utterances, 93.9%, 2005 [[5]](#ref-5).
 
-The paper gives no result for the unmodified model on NAM (§6). On 72 NAM test utterances the [later] ASRU paper of the group reports -0.81% for unadapted PTM models, 71.09% for monophone MLLR with 200 utterances and 88.62% for PTM MLLR with 350 [[7]](#ref-7), against 90.83% here from 2,100 files: retraining wins against the same model type only (inference). Verdict standard.
+The paper gives no result for the unmodified model on NAM (§6). On 72 NAM test utterances the [later] ASRU paper of the group reports -0.81% for unadapted PTM models, 71.09% for monophone MLLR with 200 utterances and 88.62% for PTM MLLR with 350 [[7]](#ref-7), against 90.83% here from 2,100 files: retraining wins against the same model type only<!--calc-->. Verdict standard.
 
 ### M12 Evaluation: noise without level or baseline
 
-**Usual approach:** no ledger study tests a conducted sensor in noise before 2002-10 (Appendix); a throat-microphone study later reported a standard-microphone baseline [later] [[8]](#ref-8).
+**Usual approach:** no study tests a conducted sensor in noise before 2002-10 (Appendix); a throat-microphone study later reported a standard-microphone baseline [later] [[8]](#ref-8).
 
 **State of the art:** for murmur dictation, noise played at 50 and 60 dBA: 83.7% clean, 66.9% and 53.3% averaged over four noises, silicone microphone, one female speaker, 100 adaptation utterances, 2006 [later] [[9]](#ref-9).
 
-Levels are given only as "the volume which we usually enjoy" (§6). Accuracy falls from 93.33% to 90.00% and 89.17% (Table 1), a 50% and 62% relative rise in word error (inference). With audible speech under TV news, the group's NAM microphone lost 0.6 points and a close-talking microphone 2.7, word error +48% relative [later] [[10]](#ref-10) (inference): the sensor rejects TV noise for audible speech, murmur here does not. Verdict standard: noise is present but uncalibrated.
+Levels are given only as "the volume which we usually enjoy" (§6). Accuracy falls from 93.33% to 90.00% and 89.17% (Table 1), a 50% and 62% relative rise in word error<!--calc-->. With audible speech under TV news, the group's NAM microphone lost 0.6 points and a close-talking microphone 2.7, word error +48% relative [later] [[10]](#ref-10)<!--calc-->: the sensor rejects TV noise for audible speech, murmur here does not. Verdict standard: noise is present but uncalibrated.
 
 ## The 13 components
 

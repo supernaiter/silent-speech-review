@@ -76,17 +76,17 @@ The Discussion sets 20% top-1 among 50 words against 39.5% for an implanted deco
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Reading or listening | Same | – | standard |
-| M02 Training-only supervision | T5 word embeddings, D-SigLIP | Class labels (of 22) (pattern match 11) | 48.9% top-10, 2026 [[8]](#ref-8) | standard |
+| M02 Training-only supervision | T5 word embeddings, D-SigLIP | Class labels (of 22) (11) | 48.9% top-10, 2026 [[8]](#ref-8) | standard |
 | M03 Training and adaptation | Subject layers, per dataset | Same group 2023 | – | standard |
 | M04 Use-time action | Perception only | Perception | – | standard |
 | M05 Sensors | EEG and MEG | EEG or MEG | – | standard |
-| M06 Processing and decoding | CNN plus transformer | Classifier (of 22) (pattern match 11) | 47.19% top-10, 2026 [[5]](#ref-5) | standard |
+| M06 Processing and decoding | CNN plus transformer | Classifier (of 22) (11) | 47.19% top-10, 2026 [[5]](#ref-5) | standard |
 | M07 Lexicon and LM | 250 words, no LM | Closed sets | – | standard |
-| M08 Output | Ranked 250 words | Class labels (of 22) (pattern match 11) | 36.6% WER, 2026 [[2]](#ref-2) | standard |
+| M08 Output | Ranked 250 words | Class labels (of 22) (11) | 36.6% WER, 2026 [[2]](#ref-2) | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Transcripts, WhisperX | Transcripts | – | standard |
-| M12 Evaluation | Nine datasets, top-10 | Class accuracy (of 22) (pattern match 11) | No-brain control, 2026 [[2]](#ref-2) | standard |
+| M12 Evaluation | Nine datasets, top-10 | Class accuracy (of 22) (11) | No-brain control, 2026 [[2]](#ref-2) | standard |
 | M13 Device and cost | Laboratory | Laboratory | – | not applicable |
 
 ## Where the claims outrun the evidence
@@ -151,12 +151,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG (M06) is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
-- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard (M02, M06, M07); test-time segmentation is not stated (M12, not reported).
+- [A Convolutional Framework for Mapping Imagined Auditory MEG into Listened Brain Responses](../a-convolutional-framework-for-mapping-imagined-auditory-meg-into-listened-brain-responses/) (2025). Mapping imagined onto listened MEG is ahead in design, but the subject-calibrated CNN gain is unproven: no ablation, a channel-shuffling null, and r 0.0113 against 0.0063.
+- [Acoustic inspired brain-to-sentence decoder for logosyllabic language](../acoustic-inspired-brain-to-sentence-decoder-for-logosyllabic-language/) (2025). Mandarin sEEG sentence decoder: acoustic training targets, separate tone stream and pinyin LM are standard; test-time segmentation is not stated (evaluation, not reported).
 - [An instantaneous voice-synthesis neuroprosthesis](../an-instantaneous-voice-synthesis-neuroprosthesis/) (2025). Closed-loop sentence voice from intracortical arrays holds for one participant; the design is standard, forced-choice and proxy-target metrics overstate intelligibility.
-- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action (M04) was ahead for MEG/EEG in 2025; keystroke-locked decoding (M06) and an n-gram LM (M07) are standard, and decoding needs known keystroke times.
+- [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action was ahead for MEG/EEG in 2025; keystroke-locked decoding and an n-gram LM are standard, and decoding needs known keystroke times.
 - [Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined](../distinct-theta-synchrony-across-speech-modes-perceived-spoken-whispered-and-imagined/) (2025). Exploratory comparison of EEG theta-band functional connectivity across perceived, spoken, whispered and imagined speech in ten healthy subjects; no recognition performance is measured.
-- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator (M06, standard) but tests only the ten trained classes (M12, behind); one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
+- [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/) (2025). Drops DTW from an EEG-to-Mel generator, a standard decoder, but tests only the ten trained classes; one frozen ASR both trains and scores it, and EEG output beats recorded-speech WER.
 
 ---
 

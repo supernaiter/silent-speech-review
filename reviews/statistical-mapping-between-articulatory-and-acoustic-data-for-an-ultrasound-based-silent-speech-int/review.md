@@ -14,7 +14,7 @@ The paper [[1]](#ref-1) changes the mapping (M06), frame-wise GMM regression and
 
 **State of the art:** Tongue2Speech (2026, [later]) reaches 15.93% Whisper-Medium WER, one speaker, vocalized, ultrasound only [[8]](#ref-8). On this corpus, the [later] 2012 paper, noting that "only the decoded state sequence was used", conditioned generation on the articulatory frame: MCD1 6.01 to 5.68 dB unconstrained; 80% XAB preference with original excitation [[9]](#ref-9).
 
-The HMM edge, 5.8 (unconstrained) and 5.6 (constrained) against 6.0 dB MCD without c0 (Sec. 5), is 3% and 7% relative (inference); the visual-only decoder, as the authors note, beats the jointly trained one, 70.8% against 62% and 83.3% against 70% phone accuracy (Sec. 5). Verdict: standard; new on ultrasound (0 of 4, Appendix), in use on EMA, one speaker.
+The HMM edge, 5.8 (unconstrained) and 5.6 (constrained) against 6.0 dB MCD without c0 (Sec. 5), is 3% and 7% relative<!--calc-->; the visual-only decoder, as the authors note, beats the jointly trained one, 70.8% against 62% and 83.3% against 70% phone accuracy (Sec. 5). Verdict: standard; new on ultrasound (0 of 4, Appendix), in use on EMA, one speaker.
 
 ### M08 Output: voicing from images, constant pitch
 
@@ -61,8 +61,8 @@ Verdict: standard.
 ## Where the claims outrun the evidence
 
 - "The best mapping was obtained with the HMM-based method" (Sec. 6) rests on small MCD gaps and a transcription in which, as the authors concede, neither mapping was consistently intelligible (Sec. 5); only the HMM side generates trajectories under a continuity constraint, and only the constrained HMM has lexical constraints.
-- The constrained decoder admits only words of the CMU Arctic sentences (Sec. 4.2), test set included, so its 70% and 5.6 dB use test vocabulary (inference).
-- Under the 2012 37-list cross-validation of the same corpus, the same HMM mapping scored 6.01 dB MCD1 at 68.4% phone accuracy [[9]](#ref-9) (Table 1), against 5.8 dB at 62% here; the protocol alone moves it by as much as its edge over the GMM (inference).
+- The constrained decoder admits only words of the CMU Arctic sentences (Sec. 4.2), test set included, so its 70% and 5.6 dB use test vocabulary<!--calc-->.
+- Under the 2012 37-list cross-validation of the same corpus, the same HMM mapping scored 6.01 dB MCD1 at 68.4% phone accuracy [[9]](#ref-9) (Table 1), against 5.8 dB at 62% here; the protocol alone moves it by as much as its edge over the GMM<!--calc-->.
 - The silent decline (Sec. 6) has no number; the uncited co-authored study measured 75.3% vocalized against 45.7% silent for DTW matching of 50 words by 4 French speakers [[12]](#ref-12) (Table 2).
 
 ## What the field needs next

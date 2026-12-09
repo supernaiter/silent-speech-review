@@ -4,13 +4,13 @@ Nguyen, T.-B., Pham, N. Q., Waibel, A. · Interspeech 2025 · [doi:10.21437/Inte
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes three components, each standard against the field: silent-face clips with <unk> targets (M02), fine-tuning with interfering speech and dialog concatenation (M03), and a recorded English test scored under three segmentations (M12). A non-speaking on-screen face in training came earlier [[2]](#ref-2); a [later] team removed the <unk> labels after "overpredicting <unk> even when the target speaker was active" [[3]](#ref-3). The 67% headline (119.0% to 39.2%, Abstract) is the fixed-chunk column, where 53.7% of the time is silent face (§5) and only AV1 trained on silent faces; under ASD and gold segmentation AV4 gives 35.6% and 26.1% against 22.6% and 18.2% (36.5% and 30.3% relative, inference; Table 2). Table 3's silent-face gain comes mostly with dialog concatenation (1.7 points without, 6.8 with; no spread reported).
+The paper [[1]](#ref-1) changes three components, each standard against the field: silent-face clips with <unk> targets (M02), fine-tuning with interfering speech and dialog concatenation (M03), and a recorded English test scored under three segmentations (M12). A non-speaking on-screen face in training came earlier [[2]](#ref-2); a [later] team removed the <unk> labels after "overpredicting <unk> even when the target speaker was active" [[3]](#ref-3). The 67% headline (119.0% to 39.2%, Abstract) is the fixed-chunk column, where 53.7% of the time is silent face (§5) and only AV1 trained on silent faces; under ASD and gold segmentation AV4 gives 35.6% and 26.1% against 22.6% and 18.2% (36.5% and 30.3% relative, Table 2)<!--calc-->. Table 3's silent-face gain comes mostly with dialog concatenation (1.7 points without, 6.8 with; no spread reported).
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: silent faces with <unk> targets
 
-**Usual approach:** Of 183 AVSR decoders before 2024-12, 181 never train with a visible face that is not speaking (11 pattern matches decided, Appendix); 2 place a non-speaking face beside the speaker among several face tracks [[2]](#ref-2), [[4]](#ref-4), the latter following [[5]](#ref-5), [[6]](#ref-6) (its §4.3). The paper trains a one-face recogniser to emit <unk> when that face is silent (§3.4).
+**Usual approach:** Of 183 AVSR decoders before 2024-12, 181 never train with a visible face that is not speaking (11 decided, Appendix); 2 place a non-speaking face beside the speaker among several face tracks [[2]](#ref-2), [[4]](#ref-4), the latter following [[5]](#ref-5), [[6]](#ref-6) (its §4.3). The paper trains a one-face recogniser to emit <unk> when that face is silent (§3.4).
 
 **State of the art:** [Later] (2026) on the MCoRec development set (ASD front end, MCoRec fine-tuning from one pre-trained model), dropping <unk> labels gives 43.64% WER against 49.90% for the official baseline with them, in separate runs [[3]](#ref-3).
 
@@ -18,11 +18,11 @@ In Table 3 silent faces take 29.4% to 22.6% with dialog concatenation and 30.2% 
 
 ### M03 Training data: interfering speech and dialog concatenation
 
-**Usual approach:** Of the 183 prior AVSR decoders, 163 train without interfering speech and 20 with it (pattern match, decided, Appendix), including the target's baselines AV4, AV5 [[7]](#ref-7), [[8]](#ref-8) and its cited mixtures [[9]](#ref-9). Dialog concatenation has 0 prior AVSR designs (Appendix; audio-only ASR lies outside this boundary); the paper credits the same group's audio-only work [[10]](#ref-10), [[11]](#ref-11) (§3.4).
+**Usual approach:** Of the 183 prior AVSR decoders, 163 train without interfering speech and 20 with it (decided, Appendix), including the target's baselines AV4, AV5 [[7]](#ref-7), [[8]](#ref-8) and its cited mixtures [[9]](#ref-9). Dialog concatenation has 0 prior AVSR designs (Appendix; audio-only ASR lies outside this boundary); the paper credits the same group's audio-only work [[10]](#ref-10), [[11]](#ref-11) (§3.4).
 
 **State of the art:** [Later] (2026) on MCoRec, mixtures following the corpus's overlap templates give 49.76% WER after pre-training against 62.79% for the 0-2 interferer LRS2 recipe, and 42.88% against 43.94% after fine-tuning [[3]](#ref-3).
 
-The largest step in Table 3 is speech noise, 58.8% to 32.5% (44.7% relative, authors): the usual design. The repository's March 2025 commit, before the paper, starts AV1 from an AV-HuBERT Large checkpoint noise-fine-tuned on LRS3 433 h, whose recipe already adds interfering speech [[12]](#ref-12); LRS3 labels thus reach AV1 although Table 1 lists none (inference). Verdict: standard.
+The largest step in Table 3 is speech noise, 58.8% to 32.5% (44.7% relative, authors): the usual design. The repository's March 2025 commit, before the paper, starts AV1 from an AV-HuBERT Large checkpoint noise-fine-tuned on LRS3 433 h, whose recipe already adds interfering speech [[12]](#ref-12); LRS3 labels thus reach AV1 although Table 1 lists none<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: recorded cocktail-party set and LRS2 with interferers
 
@@ -37,8 +37,8 @@ AV1 and AV2 are "trained with in-domain data" (§5); the authors used no LRS3 be
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Voiced speech video | Voiced speech video | – | standard |
-| M02 Training-only supervision | 77 h silent faces, <unk> targets | No silent visible face in training, of 183 (pattern match 181) | [[3]](#ref-3) (2026): 43.64% vs 49.90% WER without vs with <unk> (MCoRec dev, ASD, separate runs) | standard |
-| M03 Training and adaptation | 0-2 LRS2 interferers; dialog concatenation | No interfering speech, of 183 (pattern match 163) | [[3]](#ref-3) (2026): template mixtures 49.76% vs 62.79% WER after pre-training (MCoRec dev) | standard |
+| M02 Training-only supervision | 77 h silent faces, <unk> targets | No silent visible face in training, of 183 (181) | [[3]](#ref-3) (2026): 43.64% vs 49.90% WER without vs with <unk> (MCoRec dev, ASD, separate runs) | standard |
+| M03 Training and adaptation | 0-2 LRS2 interferers; dialog concatenation | No interfering speech, of 183 (163) | [[3]](#ref-3) (2026): template mixtures 49.76% vs 62.79% WER after pre-training (MCoRec dev) | standard |
 | M04 Use-time action | Overt conversational speech | Overt speech plus video | – | standard |
 | M05 Sensors | Mouth ROI video, 16 kHz audio | Microphone plus camera | – | standard |
 | M06 Processing and decoding | AV-HuBERT Large, CTC/attention | AV-HuBERT or Conformer | – | standard |
@@ -47,7 +47,7 @@ AV1 and AV2 are "trained with in-domain data" (§5); the authors used no LRS3 be
 | M09 Confirmation | None | Offline | – | not applicable |
 | M10 Correction | None | Offline | – | not applicable |
 | M11 Reference construction | Human transcripts (AVCocktail) | Manual transcripts | – | standard |
-| M12 Evaluation | AVCocktail; LRS2 with interferers; no spread | Stated-SNR tests, most frequent protocol, of 183 (pattern match 90) | [[16]](#ref-16) (2026): AVCocktail 21.9% WER (ASD), same training data, mean of 10 decodings | standard |
+| M12 Evaluation | AVCocktail; LRS2 with interferers; no spread | Stated-SNR tests, most frequent protocol, of 183 (90) | [[16]](#ref-16) (2026): AVCocktail 21.9% WER (ASD), same training data, mean of 10 decodings | standard |
 | M13 Device and cost | Not stated | Not reported | – | not reported |
 
 ## Where the claims outrun the evidence

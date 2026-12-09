@@ -4,25 +4,25 @@ Helen L. Bear, Richard Harvey, Barry-John Theobald, Yuxuan Lan. ICIP 2014, pp. 1
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes one component, the spatial resolution of the visual input (M05). Its graded sweep read in resting lip pixels is new (0 of 134 prior decoders state lip pixels, Appendix), but resolution had been compared before [[2]](#ref-2), [[3]](#ref-3), so the verdict is standard. The resilience finding holds in [concurrent] CNN [[4]](#ref-4) and [later] HMM work [[5]](#ref-5). The strongest overreach is the abstract's general claim: tracking stays at 1440×1080 (§2), so the sweep degrades appearance under full-resolution tracking, while mouth-region shifts were the most damaging degradation in prior work [[6]](#ref-6). The four-pixel threshold rests on curves for two talkers (Figs. 6–7); the error counts (Table 4) back it for T1, with 6.5% more errors below four pixels, but barely for T2, with 0.4% more (inference). The evaluation (M12) is standard talker-dependent testing.
+The paper [[1]](#ref-1) changes one component, the spatial resolution of the visual input (M05). Its graded sweep read in resting lip pixels is new (0 of 134 prior decoders state lip pixels, Appendix), but resolution had been compared before [[2]](#ref-2), [[3]](#ref-3), so the verdict is standard. The resilience finding holds in [concurrent] CNN [[4]](#ref-4) and [later] HMM work [[5]](#ref-5). The strongest overreach is the abstract's general claim: tracking stays at 1440×1080 (§2), so the sweep degrades appearance under full-resolution tracking, while mouth-region shifts were the most damaging degradation in prior work [[6]](#ref-6). The four-pixel threshold rests on curves for two talkers (Figs. 6–7); the error counts (Table 4) back it for T1, with 6.5% more errors below four pixels, but barely for T2, with 0.4% more<!--calc-->. The evaluation (M12) is standard talker-dependent testing.
 
 ## Against the field, component by component
 
 ### M05 Sensors: input spatial resolution
 
-**Usual approach:** one input resolution throughout: 132 of 134 prior decoders compare none (pattern match, Appendix). The two exceptions, from one group, compare pixel-block sizes on speaker-independent digits: three on Tulips1 [[2]](#ref-2), then 5×5 against 10×5 after location-normalised training, 94.8% against 92.7% on Tulips1 and 74.5% against 74.2% on M2VTS [[3]](#ref-3). Video had been degraded by JPEG quality (40 to 2) and mouth-region shifts [[6]](#ref-6). The paper adds 17 down-sampled copies, read against resting lip height.
+**Usual approach:** one input resolution throughout: 132 of 134 prior decoders compare none (Appendix). The two exceptions, from one group, compare pixel-block sizes on speaker-independent digits: three on Tulips1 [[2]](#ref-2), then 5×5 against 10×5 after location-normalised training, 94.8% against 92.7% on Tulips1 and 74.5% against 74.2% on M2VTS [[3]](#ref-3). Video had been degraded by JPEG quality (40 to 2) and mouth-region shifts [[6]](#ref-6). The paper adds 17 down-sampled copies, read against resting lip height.
 
-**State of the art:** a [later] CNN-BLSTM (2017) on 11-word connected digits (multi-speaker split, no language model) rises from 5.07% WER at a 60×60 mouth crop to 8.702% at 16×16, 72% relative (inference) [[7]](#ref-7); on LRS2 and LRS3 (first public 2023-12), gains are marked from 32 to 64 pixels and diminish at 96 [[8]](#ref-8). Neither reports lip pixels; 0 of 719 [later] decoders outside the authors' group match the lip-pixel pattern (pattern match, mention count, Appendix), so the four-pixel value has no independent test in lip pixels.
+**State of the art:** a [later] CNN-BLSTM (2017) on 11-word connected digits (multi-speaker split, no language model) rises from 5.07% WER at a 60×60 mouth crop to 8.702% at 16×16, 72% relative<!--calc--> [[7]](#ref-7); on LRS2 and LRS3 (first public 2023-12), gains are marked from 32 to 64 pixels and diminish at 96 [[8]](#ref-8). Neither reports lip pixels; 0 of 719 [later] decoders outside the authors' group match the lip-pixel pattern (mention count, Appendix), so the four-pixel value has no independent test in lip pixels.
 
-Resilience was repeated: mean phoneme rates of 43.15% at 16×16 against 47.91% at 64×64 over six speakers, 10% relative (inference), with the word-level effect not prominent [[4]](#ref-4), and no significant differences on Spanish VLRF [[5]](#ref-5). The group's [concurrent] companion paper restates the result as fewer than 10 pixels, provided the tracking was perfect [[9]](#ref-9). T1 and T2 start at 26 and 17 resting lip pixels (§4), so T2 reaches four after about a fourfold reduction (inference). Verdict: standard: resolution had been compared, and the threshold comes from one corpus and fixed tracking.
+Resilience was repeated: mean phoneme rates of 43.15% at 16×16 against 47.91% at 64×64 over six speakers, 10% relative<!--calc-->, with the word-level effect not prominent [[4]](#ref-4), and no significant differences on Spanish VLRF [[5]](#ref-5). The group's [concurrent] companion paper restates the result as fewer than 10 pixels, provided the tracking was perfect [[9]](#ref-9). T1 and T2 start at 26 and 17 resting lip pixels (§4), so T2 reaches four after about a fourfold reduction<!--calc-->. Verdict: standard: resolution had been compared, and the threshold comes from one corpus and fixed tracking.
 
 ### M12 Evaluation: talker dependence and spread
 
-**Usual approach:** speaker-independent testing is named by 56, speaker-dependent by 34 and spread or significance by 36 of 134 prior decoders (pattern match, mention counts, Appendix). The paper trains and tests within each of two talkers, on 42 of 108 lines drawn five times, with error bars of one standard error (§3, Figs. 6–7).
+**Usual approach:** speaker-independent testing is named by 56, speaker-dependent by 34 and spread or significance by 36 of 134 prior decoders (mention counts, Appendix). The paper trains and tests within each of two talkers, on 42 of 108 lines drawn five times, with error bars of one standard error (§3, Figs. 6–7).
 
 **State of the art:** [later] lip reading reports spread over training runs: LRW (500 words, visual only) top-1 accuracy 93.2 ± 0.1% over three seeds (2024) [[10]](#ref-10).
 
-The authors note that visemes cannot be equally represented in all folds (§3) and put the shape-curve variation within an error bar (§4). Yet five folds of 42 lines need 210 of 108 lines, so test sets overlap and the standard error is over correlated holdouts (inference). Two talker-dependent models (§3) leave unseen speakers untested. Verdict: standard: 56 against 34 mentions settle no single partition, and 36 of 134 name spread.
+The authors note that visemes cannot be equally represented in all folds (§3) and put the shape-curve variation within an error bar (§4). Yet five folds of 42 lines need 210 of 108 lines, so test sets overlap and the standard error is over correlated holdouts<!--calc-->. Two talker-dependent models (§3) leave unseen speakers untested. Verdict: standard: 56 against 34 mentions settle no single partition, and 36 of 134 name spread.
 
 ## The 13 components
 
@@ -32,22 +32,22 @@ The authors note that visemes cannot be equally represented in all folds (§3) a
 | M02 Training-only supervision | Viseme labels via CMU dictionary and fixed map | Text-derived labels | – | standard |
 | M03 Training and adaptation | Talker-dependent AAMs and HMMs | Training on the target talkers | – | standard |
 | M04 Use-time action | Voiced recitation, video only | Voiced speech video | – | standard |
-| M05 Sensors | 18 resolutions, 1440x1080 to 42x32; shape fixed | One input resolution, of 134 prior (pattern match 132) | [[7]](#ref-7) (2017): 5.07% WER at 60x60 vs 8.702% at 16x16 | standard |
+| M05 Sensors | 18 resolutions, 1440x1080 to 42x32; shape fixed | One input resolution, of 134 prior (132) | [[7]](#ref-7) (2017): 5.07% WER at 60x60 vs 8.702% at 16x16 | standard |
 | M06 Processing and decoding | AAM features, HTK viseme HMMs | AAM or DCT features with HMMs | – | standard |
 | M07 Lexicon and LM | Unigram or bigram word network | Word grammar or n-gram | – | standard |
 | M08 Output | Viseme strings | Word or unit strings | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Transcripts made by listening | Corpus transcripts | – | standard |
-| M12 Evaluation | Two talkers, talker-dependent, 5 random line folds, SE bars | Both partitions named (SI 56, SD 34 mentions), of 134 prior (pattern match 56) | [[10]](#ref-10) (2024): LRW (500 words) 93.2 ± 0.1%, 3 seeds | standard |
+| M12 Evaluation | Two talkers, talker-dependent, 5 random line folds, SE bars | Both partitions named (SI 56, SD 34 mentions), of 134 prior (56) | [[10]](#ref-10) (2024): LRW (500 words) 93.2 ± 0.1%, 3 seeds | standard |
 | M13 Device and cost | Studio camera, offline | Offline benchmark | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - "Resolution need not be that great" (Abstract) holds under full-resolution tracking: shape features are "unaffected by the downsample" (§2). They concede tracking in §5; the abstract does not.
 - "Not yet a systematic study" (Abstract) holds for resolution (2 of 134 prior decoders compare it, Appendix), but a graded video-degradation study existed, uncited [[6]](#ref-6).
-- "Contrary to common practice" rests on two cited experiments (§5); the companion paper names the belief, "at least a couple of hundred pixels to span the lips" [[9]](#ref-9). High-definition terms appear in 5 of 134 prior decoders (pattern match, mention count, Appendix): the paper shows the belief unneeded for its task, not that the field required it.
-- Table 4 totals rise from 996.4 to 1061.2 errors for T1 but from 866.6 to 870.4 for T2 (inference); the table names no word network and backs T1 but barely T2, so the figures carry the claim for both.
+- "Contrary to common practice" rests on two cited experiments (§5); the companion paper names the belief, "at least a couple of hundred pixels to span the lips" [[9]](#ref-9). High-definition terms appear in 5 of 134 prior decoders (mention count, Appendix): the paper shows the belief unneeded for its task, not that the field required it.
+- Table 4 totals rise from 996.4 to 1061.2 errors for T1 but from 866.6 to 870.4 for T2<!--calc-->; the table names no word network and backs T1 but barely T2, so the figures carry the claim for both.
 - Negative unigram accuracies are blamed on insertions (§4), yet Table 4, which the authors cite for the accuracies, makes insertions the smallest error class (69.8 against 667.0 deletions for T1 above four pixels); "significantly lower" rests on no test.
 - "Appearance never becomes as poor as shape" (§4) compares degraded with undegraded features.
 

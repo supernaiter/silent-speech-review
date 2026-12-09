@@ -10,25 +10,25 @@ The paper [[1]](#ref-1) changes two components: the voice comes from a face imag
 
 ### M08 Output: voice set from a face image
 
-**Usual approach:** Of 93 unique studies that synthesize speech from non-acoustic signals with a controllable voice (pattern match, Appendix), 48 condition on a speaker label, 23 on reference audio and 23 on face-image cues. In EMG, the [concurrent] multi-voice system uses target audio [[5]](#ref-5).
+**Usual approach:** Of 93 unique studies that synthesize speech from non-acoustic signals with a controllable voice (Appendix), 48 condition on a speaker label, 23 on reference audio and 23 on face-image cues. In EMG, the [concurrent] multi-voice system uses target audio [[5]](#ref-5).
 
 **State of the art:** A 2023 video-to-speech model, speaker embedding from video alone, reached 3.91 MOS for voice matching on unseen LRS3 speakers and speaker similarity of 0.625 against 0.770 with the audio embedding [[3]](#ref-3); neither is on the target's scale.
 
-The deciding prior [[2]](#ref-2) prices the choice: EER of 36.72% from the face against 26.57% from reference audio. The target gives no audio upper bound; its silent Flatten similarity of 0.5657 against 0.5521 for a random same-gender speaker (Table II) is 2.5% higher (inference). The "first" claim (§I) holds only for EMG: the paper's references include the 2020 text-to-speech work but neither lip-to-speech precedent. Verdict: standard.
+The deciding prior [[2]](#ref-2) prices the choice: EER of 36.72% from the face against 26.57% from reference audio. The target gives no audio upper bound; its silent Flatten similarity of 0.5657 against 0.5521 for a random same-gender speaker (Table II) is 2.5% higher<!--calc-->. The "first" claim (§I) holds only for EMG: the paper's references include the 2020 text-to-speech work but neither lip-to-speech precedent. Verdict: standard.
 
 ### M02 Training-only supervision: pitch-flattened content target
 
-**Usual approach:** On the Gaddy benchmark the encoder learns spectral targets from the DTW-aligned voiced recording [[6]](#ref-6). Of 54 unique synthesis studies mentioning self-supervised speech representations (pattern match, Appendix), 36 also use mel targets and 4 remove or perturb pitch.
+**Usual approach:** On the Gaddy benchmark the encoder learns spectral targets from the DTW-aligned voiced recording [[6]](#ref-6). Of 54 unique synthesis studies mentioning self-supervised speech representations (Appendix), 36 also use mel targets and 4 remove or perturb pitch.
 
 **State of the art:** The best controlled comparison of target types, a [later] 2026 study with 10 seeds, gives 25.14% WER with mel and 26.55% with unit targets [[7]](#ref-7).
 
-Silent WER improves 3.0% relative, voiced CER worsens 33% (inference), and voiced WER also rises (16.98% to 17.48%). Seed variation on the 98-utterance split is about 1% WER [[7]](#ref-7), the size of the 1.21-point gain (inference), and no repeated training runs are reported (§IV-A3). The authors concede little pitch variation in one-speaker EMG (§V). Verdict: standard; the gain is too small to call.
+Silent WER improves 3.0% relative, voiced CER worsens 33%<!--calc-->, and voiced WER also rises (16.98% to 17.48%). Seed variation on the 98-utterance split is about 1% WER [[7]](#ref-7), the size of the 1.21-point gain<!--calc-->, and no repeated training runs are reported (§IV-A3). The authors concede little pitch variation in one-speaker EMG (§V). Verdict: standard; the gain is too small to call.
 
 ### M12 Evaluation: no external baseline
 
-**Usual approach:** Of 16 unique studies on Gaddy silent-EMG voicing (pattern match, Appendix), 9 score with Whisper and 7 with DeepSpeech, and earlier ones report a published model on the same split: 42.2% against 68.0% WER [[6]](#ref-6).
+**Usual approach:** Of 16 unique studies on Gaddy silent-EMG voicing (Appendix), 9 score with Whisper and 7 with DeepSpeech, and earlier ones report a published model on the same split: 42.2% against 68.0% WER [[6]](#ref-6).
 
-**State of the art:** With the same Whisper medium.en and split, Diff-ETS (2024) reports 30.0% WER for the Gaddy and Klein encoder, in the recorded speaker's voice [[4]](#ref-4); the target's 38.91%, in face-chosen voices, is 30% worse relative (inference). A [later] 2026 model reaches 11.89% on the silent test set [[8]](#ref-8).
+**State of the art:** With the same Whisper medium.en and split, Diff-ETS (2024) reports 30.0% WER for the Gaddy and Klein encoder, in the recorded speaker's voice [[4]](#ref-4); the target's 38.91%, in face-chosen voices, is 30% worse relative<!--calc-->. A [later] 2026 model reaches 11.89% on the silent test set [[8]](#ref-8).
 
 Yardstick: best comparable work. The verdict rests on the missing external baseline [[6]](#ref-6), [[4]](#ref-4), not on the gap, which mixes voice change, an in-the-wild vocoder (conceded, §V) and an unreported n_test. Verdict: behind.
 
@@ -36,26 +36,26 @@ Yardstick: best comparable work. The verdict rests on the missing external basel
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Voiced and silent reading, one speaker | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | ContentVec of pitch-flattened speech | Mel targets (36) (pattern match 54) | 25.14% WER, mel [[7]](#ref-7) | standard |
-| M03 Training and adaptation | Per-speaker EMG encoder | Per-speaker training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Silent articulation, DTW targets | Silent with voiced targets (slot-filled 6,538) | – | standard |
-| M05 Sensors | Surface EMG plus face image | Surface EMG (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | EMG to ContentVec, decoder | Encoder plus vocoder (slot-filled 8,925) | – | standard |
-| M07 Lexicon and LM | No language model | No language model (slot-filled 120) | – | standard |
-| M08 Output | Voice and pitch from a face image | Speaker label (48) (pattern match 93) | 3.91 MOS from video [[3]](#ref-3) | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Gaddy split | Within-corpus splits (slot-filled 239) | – | standard |
-| M12 Evaluation | Base vs Flatten, Whisper | Whisper WER (9) (pattern match 16) | 11.89% WER [[8]](#ref-8) | behind |
-| M13 Device and cost | Laboratory, offline | Laboratory (slot-filled 6,721) | – | not applicable |
+| M01 Training-time action | Voiced and silent reading, one speaker | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | ContentVec of pitch-flattened speech | Mel targets (36) (of 54) | 25.14% WER, mel [[7]](#ref-7) | standard |
+| M03 Training and adaptation | Per-speaker EMG encoder | Per-speaker training (1,608) | – | standard |
+| M04 Use-time action | Silent articulation, DTW targets | Silent with voiced targets (6,538) | – | standard |
+| M05 Sensors | Surface EMG plus face image | Surface EMG (8,898) | – | standard |
+| M06 Processing and decoding | EMG to ContentVec, decoder | Encoder plus vocoder (8,925) | – | standard |
+| M07 Lexicon and LM | No language model | No language model (120) | – | standard |
+| M08 Output | Voice and pitch from a face image | Speaker label (48) (of 93) | 3.91 MOS from video [[3]](#ref-3) | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Gaddy split | Within-corpus splits (239) | – | standard |
+| M12 Evaluation | Base vs Flatten, Whisper | Whisper WER (9) (of 16) | 11.89% WER [[8]](#ref-8) | behind |
+| M13 Device and cost | Laboratory, offline | Laboratory (6,721) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- "Facial cues beyond gender" (§IV-C2) holds for pitch, not timbre: silent Flatten Global F0 errors (24.80, 30.83) are 15% and 18% below a random same-gender voice (29.18 Hz, 37.50 Hz), silent Base errors (28.91, 36.45) only 1% and 3% (inference, Table III); timbre rests on a 0.0136 similarity margin (inference), and the subjective test has no random-face control (§IV-B2).
+- "Facial cues beyond gender" (§IV-C2) holds for pitch, not timbre: silent Flatten Global F0 errors (24.80, 30.83) are 15% and 18% below a random same-gender voice (29.18 Hz, 37.50 Hz), silent Base errors (28.91, 36.45) only 1% and 3% (<!--calc-->Table III); timbre rests on a 0.0136 similarity margin<!--calc-->, and the subjective test has no random-face control (§IV-B2).
 - "Effectiveness of the proposed pitch-disentanglement" (Abstract, §IV-C1): the voiced CER loss of 3.32 points exceeds every silent gain, and no probe shows pitch removed from the content embedding.
-- The test set is "40 times" n_test (§IV-A3): trials resample faces, not EMG utterances or models, and the paired t-tests (§IV-C) give no pairing unit; counting every output inflates the sample (inference).
-- Local F0 deviation, the new pitch metric, uses only the EMG speaker's own face and scores silent output against the voiced repetition stretched by nearest interpolation (§IV-B3), so its silent gain (18.74 to 17.93, 4% relative, inference) rests on prosody the silent utterance never had.
+- The test set is "40 times" n_test (§IV-A3): trials resample faces, not EMG utterances or models, and the paired t-tests (§IV-C) give no pairing unit; counting every output inflates the sample<!--calc-->.
+- Local F0 deviation, the new pitch metric, uses only the EMG speaker's own face and scores silent output against the voiced repetition stretched by nearest interpolation (§IV-B3), so its silent gain (18.74 to 17.93, 4% relative)<!--calc--> rests on prosody the silent utterance never had.
 
 ## What the field needs next
 

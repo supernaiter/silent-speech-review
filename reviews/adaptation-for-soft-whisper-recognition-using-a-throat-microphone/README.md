@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes training-only supervision (M02), using paired close-talking and throat recordings of normal speech to simulate throat-channel training data, and the model transfer (M03), stacking MLLR, FSA, speaker-adaptive training and adaptation pooled over the four test speakers. Both are standard: M03 follows the normal-speech adaptation of 2 of 3 prior studies and ends with the iterative MLLR of [[2]](#ref-2); M02 reverses the direction of prior stereo-trained mappings [[3]](#ref-3), [[4]](#ref-4) but is shown once. The evaluation (M12) is behind: every earlier conducted-sensor recognizer tested noise, while the authors chose the throat microphone for its "potential advantage of noise robustness" (§3.1) and record only in a quiet room (§2.2). The drop from 99.3% to 32.9% WER rests on about 420 test words (inference), with recipes and iteration counts chosen on that test set.
+The paper [[1]](#ref-1) changes training-only supervision (M02), using paired close-talking and throat recordings of normal speech to simulate throat-channel training data, and the model transfer (M03), stacking MLLR, FSA, speaker-adaptive training and adaptation pooled over the four test speakers. Both are standard: M03 follows the normal-speech adaptation of 2 of 3 prior studies and ends with the iterative MLLR of [[2]](#ref-2); M02 reverses the direction of prior stereo-trained mappings [[3]](#ref-3), [[4]](#ref-4) but is shown once. The evaluation (M12) is behind: every earlier conducted-sensor recognizer tested noise, while the authors chose the throat microphone for its "potential advantage of noise robustness" (§3.1) and record only in a quiet room (§2.2). The drop from 99.3% to 32.9% WER rests on about 420 test words<!--calc-->, with recipes and iteration counts chosen on that test set.
 
 ## Against the field, component by component
 
@@ -61,7 +61,7 @@ The last step, iterative MLLR, is the cited prior's recipe (§3.7) [[2]](#ref-2)
 
 **State of the art:** in 2024, a [later] untuned general recognizer scores 18.8% WER on whispered Irish-English read speech, air microphone, 33 utterances per speaker [[8]](#ref-8): a no-adaptation reference, no throat microphone.
 
-After MLLR, soft whisper scores 29.0–30.5% through the close-talking and 58.8–60.0% through the throat microphone (Table 2): the sensor doubles the error (inference). "Soft" is not quantified (§1, footnote 1). Verdict: standard.
+After MLLR, soft whisper scores 29.0–30.5% through the close-talking and 58.8–60.0% through the throat microphone (Table 2): the sensor doubles the error<!--calc-->. "Soft" is not quantified (§1, footnote 1). Verdict: standard.
 
 ### M12 Evaluation: quiet room, closed speakers, selection on test
 
@@ -76,9 +76,9 @@ Verdict: behind; all three read priors test noise [[6]](#ref-6), [[2]](#ref-2), 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | BN corpus; 38 sentences per speaker | Read speech | – | standard |
-| M02 Training-only supervision | Paired-channel phone-wise LMR | Target-mode transcripts only, of 5 prior (pattern match 3) | [[7]](#ref-7) (2019): 12.9% CER | standard |
-| M03 Training and adaptation | MLLR, FSA, SAT, pooled speakers | Normal-speech HMM adapted, of 3 prior with known design (pattern match 2) | [[8]](#ref-8) (2024): 9.22% WER | standard |
-| M04 Use-time action | Soft whisper, throat microphone | Whisper or murmur LVCSR, of 5 prior with known design (pattern match 3) | [[8]](#ref-8) (2024): 18.8% WER untuned, air microphone | standard |
+| M02 Training-only supervision | Paired-channel phone-wise LMR | Target-mode transcripts only, of 5 prior (3) | [[7]](#ref-7) (2019): 12.9% CER | standard |
+| M03 Training and adaptation | MLLR, FSA, SAT, pooled speakers | Normal-speech HMM adapted, of 3 prior with known design (2) | [[8]](#ref-8) (2024): 9.22% WER | standard |
+| M04 Use-time action | Soft whisper, throat microphone | Whisper or murmur LVCSR, of 5 prior with known design (3) | [[8]](#ref-8) (2024): 18.8% WER untuned, air microphone | standard |
 | M05 Sensors | Piezoelectric throat microphone | Air or skin-contact microphone | – | standard |
 | M06 Processing and decoding | JRTk HMM, MFCC, LDA | HMM recognizer | – | standard |
 | M07 Lexicon and LM | 40k lexicon, trigram | Toolkit LM | – | standard |
@@ -86,13 +86,13 @@ Verdict: behind; all three read priors test noise [[6]](#ref-6), [[2]](#ref-2), 
 | M09 Confirmation | Offline | None | – | not applicable |
 | M10 Correction | Offline | None | – | not applicable |
 | M11 Reference construction | Read prompts | Prompt text | – | standard |
-| M12 Evaluation | Quiet room, closed speakers | Noise test, of 5 prior (pattern match 5) | [[10]](#ref-10) (2025): WER mostly <10% at 80 dB(A), 1 speaker | behind |
+| M12 Evaluation | Quiet room, closed speakers | Noise test, of 5 prior (5) | [[10]](#ref-10) (2025): WER mostly <10% at 80 dB(A), 1 speaker | behind |
 | M13 Device and cost | Laboratory, offline | Laboratory | – | standard |
 
 ## Where the claims outrun the evidence
 
-- Every soft-whisper throat WER in Tables 2–10 is a whole number of errors out of 420 words, every Table 3 cell out of 105 (inference): FSA-SAT over FSA (Table 7) is one word, 40 to 50 MLLR iterations (Table 9) two (inference). No spread is reported; the follow-up calls its own smaller gains on this set not significant [[11]](#ref-11).
-- Table 3's diagonal pools to 58.8% (inference): Table 2's supervised-plus-unsupervised MLLR, not its supervised 60.0%.
+- Every soft-whisper throat WER in Tables 2–10 is a whole number of errors out of 420 words, every Table 3 cell out of 105<!--calc-->: FSA-SAT over FSA (Table 7) is one word, 40 to 50 MLLR iterations (Table 9) two<!--calc-->. No spread is reported; the follow-up calls its own smaller gains on this set not significant [[11]](#ref-11).
+- Table 3's diagonal pools to 58.8%<!--calc-->: Table 2's supervised-plus-unsupervised MLLR, not its supervised 60.0%.
 - Feature stage (Table 6), MLLR variant and iteration count (Table 9) are chosen by test WER with no development set (§3); the follow-up concedes this for its own model choice [[11]](#ref-11).
 - The same system is 32.9% here (Table 10) and 33.8% as the follow-up's baseline [[11]](#ref-11), unexplained.
 
@@ -164,12 +164,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [Session Independent Non-Audible Speech Recognition Using Surface Electromyography](../session-independent-non-audible-speech-recognition-using-surface-electromyography/) (2005). Held-out-session sEMG testing with session pooling and adaptation (M03) is ahead for its time; the audible vs non-audible test (M04) is new but confounded with recording block.
-- [Towards Continuous Speech Recognition Using Surface Electromyography](../towards-continuous-speech-recognition-using-surface-electromyography/) (2006). Continuous phone HMMs (M06) and a trigram LM (M07) are new to sEMG but standard; one speaker, one session (M12, behind); 86.8% to 32.0% WER mixes features with a test-tuned delay.
-- [A Wireless Brain-Machine Interface for Real-Time Speech Synthesis](../a-wireless-brain-machine-interface-for-real-time-speech-synthesis/) (2009). Closed-loop formant decoding (M06) and F1/F2 output (M08) are standard: gesture-driven formant synthesis came first; one user learns vowels; hit rate lacks a chance level; no speech measured.
-- [Decoding spoken words using local field potentials recorded from the cortical surface](../decoding-spoken-words-using-local-field-potentials-recorded-from-the-cortical-surface/) (2010). Micro-ECoG closed-set word decoding (M05, M06) departs from 2009 intracortical formant decoding and clinical grids but stays standard: one patient, one split, selection on test data.
-- [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/) (2011). 38-phoneme intracortical classification (M06) is standard: isolated-phoneme sets preceded it in EMG, one participant, no repetition; bins, not trials, were split into folds.
-- [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/) (2011). Paired covert/overt vowel and consonant-class decoding on ECoG (M04) is ahead as a 2011 protocol; best-of-47–64-electrode selection and prompt-only covert labels make its gains upper bounds.
+- [Session Independent Non-Audible Speech Recognition Using Surface Electromyography](../session-independent-non-audible-speech-recognition-using-surface-electromyography/) (2005). Held-out-session sEMG testing with session pooling and adaptation is ahead for its time; the audible vs non-audible test is new but confounded with recording block.
+- [Towards Continuous Speech Recognition Using Surface Electromyography](../towards-continuous-speech-recognition-using-surface-electromyography/) (2006). Continuous phone HMMs and a trigram LM are new to sEMG but standard; one speaker, one session (evaluation, behind); 86.8% to 32.0% WER mixes features with a test-tuned delay.
+- [A Wireless Brain-Machine Interface for Real-Time Speech Synthesis](../a-wireless-brain-machine-interface-for-real-time-speech-synthesis/) (2009). Closed-loop formant decoding and F1/F2 output are standard: gesture-driven formant synthesis came first; one user learns vowels; hit rate lacks a chance level; no speech measured.
+- [Decoding spoken words using local field potentials recorded from the cortical surface](../decoding-spoken-words-using-local-field-potentials-recorded-from-the-cortical-surface/) (2010). Micro-ECoG closed-set word decoding departs from 2009 intracortical formant decoding and clinical grids but stays standard: one patient, one split, selection on test data.
+- [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/) (2011). 38-phoneme intracortical classification is standard: isolated-phoneme sets preceded it in EMG, one participant, no repetition; bins, not trials, were split into folds.
+- [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/) (2011). Paired covert/overt vowel and consonant-class decoding on ECoG is ahead as a 2011 protocol; best-of-47–64-electrode selection and prompt-only covert labels make its gains upper bounds.
 
 ---
 

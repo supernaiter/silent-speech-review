@@ -10,15 +10,15 @@ The paper [[1]](#ref-1) changes the intermediate representation (M06), 18 acoust
 
 ### M06 Processing: differentiable acoustic-parameter synthesis
 
-**Usual approach:** Of 10 intracranial speech-synthesis decoders first public before 2023-03-17 (pattern match, designs checked, Appendix), 4 regress spectrograms, 3 select units, 2 decode vocoder or formant parameters and 1 uses articulatory kinematics [[5]](#ref-5), [[4]](#ref-4). This paper's loss follows a differentiable synthesizer, contrasted with DDSP by the authors (§ Methods).
+**Usual approach:** Of 10 intracranial speech-synthesis decoders first public before 2023-03-17 (designs checked, Appendix), 4 regress spectrograms, 3 select units, 2 decode vocoder or formant parameters and 1 uses articulatory kinematics [[5]](#ref-5), [[4]](#ref-4). This paper's loss follows a differentiable synthesizer, contrasted with DDSP by the authors (§ Methods).
 
 **State of the art:** No study isolates this step. On the same paradigm, [concurrent] SwinTW (2024) reaches PCC 0.817 over 43 grid-only participants (new decoder, causality not stated) [[6]](#ref-6); this paper reaches 0.806 non-causal and 0.797 causal (Fig. 2a).
 
-Wiki full text shows no differentiable synthesizer in neural decoding before the 2021 preprint (Appendix), which already "decodes interpretable speech parameters from cortical signals, which drives a rule-based differentiable speech synthesizer" [[2]](#ref-2). Verdict: standard. That preprint compared causal and non-causal ResNet; new here are Swin and LSTM at 48 participants, with no significant causal loss for ResNet and Swin (P=0.093, P=0.196; not an equivalence test) and a loss for LSTM (P=0.009) (Fig. 2a).
+The full texts surveyed shows no differentiable synthesizer in neural decoding before the 2021 preprint (Appendix), which already "decodes interpretable speech parameters from cortical signals, which drives a rule-based differentiable speech synthesizer" [[2]](#ref-2). Verdict: standard. That preprint compared causal and non-causal ResNet; new here are Swin and LSTM at 48 participants, with no significant causal loss for ResNet and Swin (P=0.093, P=0.196; not an equivalence test) and a loss for LSTM (P=0.009) (Fig. 2a).
 
 ### M02 Training-only supervision: speech-autoencoder targets
 
-**Usual approach:** None of the 10 prior decoders names an autoencoder latent (pattern match, Appendix); they regress paired-audio features directly. Across signals, Lip2AudSpec used speech-autoencoder "bottleneck features" in 2017 [[7]](#ref-7).
+**Usual approach:** None of the 10 prior decoders names an autoencoder latent (Appendix); they regress paired-audio features directly. Across signals, Lip2AudSpec used speech-autoencoder "bottleneck features" in 2017 [[7]](#ref-7).
 
 **State of the art:** No study ablates the guidance loss; the group's [concurrent] 2024 decoder uses the same guidance [[6]](#ref-6).
 
@@ -34,28 +34,28 @@ Verdict: standard. PCC and STOI+ use spectrograms (§ Methods), so "naturalistic
 
 ### M12 Evaluation: test partition
 
-**Usual approach:** Of the 10 prior decoders, 8 mention k-fold cross-validation, 4 random splits, 3 held-out sessions, none held-out subjects, 7 a chance control (pattern match, Appendix) [[5]](#ref-5). This paper adds five folds of 10 withheld words (Fig. 2b) to a random trial split; the PNAS version of [[2]](#ref-2) reports an unseen-word test ([concurrent]).
+**Usual approach:** Of the 10 prior decoders, 8 mention k-fold cross-validation, 4 random splits, 3 held-out sessions, none held-out subjects, 7 a chance control (Appendix) [[5]](#ref-5). This paper adds five folds of 10 withheld words (Fig. 2b) to a random trial split; the PNAS version of [[2]](#ref-2) reports an unseen-word test ([concurrent]).
 
 **State of the art:** PCC 0.765 on unseen participants, five-fold within sex (2024, [concurrent]) [[6]](#ref-6); this paper has no held-out-participant test.
 
-Verdict: standard. Each word occurs eight times (§ Methods), so test trials repeat trained words (inference).
+Verdict: standard. Each word occurs eight times (§ Methods), so test trials repeat trained words<!--calc-->.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Overt words, 5 tasks | Overt production | – | standard |
-| M02 Training-only supervision | Speech-autoencoder targets, Praat labels | Paired-audio targets, of 10 (pattern match 10) | No ablation; [[6]](#ref-6) [concurrent] (2024) same guidance | standard |
+| M02 Training-only supervision | Speech-autoencoder targets, Praat labels | Paired-audio targets, of 10 (10) | No ablation; [[6]](#ref-6) [concurrent] (2024) same guidance | standard |
 | M03 Training and adaptation | Per-participant | Per-participant training | – | standard |
 | M04 Use-time action | Overt speech, offline | Overt, offline | – | standard |
 | M05 Sensors | Clinical ECoG, 43 LD and 5 HB grids | Clinical ECoG grids | – | standard |
-| M06 Processing and decoding | 18 parameters, differentiable synthesizer | Spectrogram regression, of 10 (pattern match 4) | Not isolated; [[6]](#ref-6) [concurrent] (2024): PCC 0.817 | standard |
+| M06 Processing and decoding | 18 parameters, differentiable synthesizer | Spectrogram regression, of 10 (4) | Not isolated; [[6]](#ref-6) [concurrent] (2024): PCC 0.817 | standard |
 | M07 Lexicon and LM | None | None at use time | – | standard |
 | M08 Output | Griffin-Lim waveform | Neural vocoder or units (3 each), of 10 | [[4]](#ref-4) (2019): 66.1%, 4-choice words | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Own recorded audio | Recorded audio | – | standard |
-| M12 Evaluation | Trial split; held-out words | k-fold (mentions), of 10 (pattern match 8) | [[6]](#ref-6) [concurrent] (2024): PCC 0.765, unseen participants | standard |
+| M12 Evaluation | Trial split; held-out words | k-fold (mentions), of 10 (8) | [[6]](#ref-6) [concurrent] (2024): PCC 0.765, unseen participants | standard |
 | M13 Device and cost | Offline; 43.99 ms GPU | Offline | – | standard |
 
 ## Where the claims outrun the evidence

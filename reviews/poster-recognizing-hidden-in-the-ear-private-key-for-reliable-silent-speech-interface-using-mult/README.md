@@ -41,7 +41,7 @@ HEar-ID [[1]](#ref-1) changes the sensing (in-ear ultrasound plus whisper, M05),
 
 ### M05 Sensors: in-ear ultrasound plus whisper
 
-**Usual approach:** Of 28 active-acoustic studies (22 ledger, 6 full-text), 16 use Doppler features from a continuous-wave carrier; of the 22 ledger matches, 12 mount on glasses or a headset, 11 name a fused audio stream and 8 an earphone or ear canal (pattern match, Appendix). HEar-ID uses OFDM (1 of 22, the target) and the earbud microphone for 17.5–23 kHz reflections and 0–11 kHz whisper (§1).
+**Usual approach:** Of 28 active-acoustic studies (22 ledger, 6 full-text), 16 use Doppler features from a continuous-wave carrier; of the 22 matches, 12 mount on glasses or a headset, 11 name a fused audio stream and 8 an earphone or ear canal (Appendix). HEar-ID uses OFDM (1 of 22, the target) and the earbud microphone for 17.5–23 kHz reflections and 0–11 kHz whisper (§1).
 
 **State of the art:** ReHEarSSE [[6]](#ref-6) (2024), run by the authors on their users (Fig. 3a): 91.4% Top-1 on 50 words from ear-canal ultrasound alone. HPSpeech reaches 90.3% on 8 commands [[3]](#ref-3); the [later] SoniSpeech 26.3% WER on open vocabulary [[7]](#ref-7).
 
@@ -49,7 +49,7 @@ Ultrasound cut audio digit WER by 24–29% relative [[2]](#ref-2); a headset fus
 
 ### M06 Processing: shared encoder, contrastive and triplet heads
 
-**Usual approach:** Of 75 verification studies, 37 name HMM or Gaussian-mixture models, 13 cross-modal alignment, 8 metric learning and 6 a shared or multi-task encoder (pattern match, Appendix).
+**Usual approach:** Of 75 verification studies, 37 name HMM or Gaussian-mixture models, 13 cross-modal alignment, 8 metric learning and 6 a shared or multi-task encoder (Appendix).
 
 **State of the art:** Okamoto et al. [[4]](#ref-4) (2007): EER 0.2% from non-audible murmur, impostors disjoint from customers, held-out session; 5.5% (male) under impersonation. The [concurrent] whisper verifier of Gołębiowska and Syga: EER 1.88% [[9]](#ref-9). HEar-ID names EER but reports none (§4.1.2).
 
@@ -57,7 +57,7 @@ The threshold is fixed with Youden's J on unnamed data (§3.4), and a lone run w
 
 ### M03 Training: enrollment and impostor data
 
-**Usual approach:** 27 of the 75 studies use impostor or background data, 9 name enrollment (pattern match, Appendix). HEar-ID enrolls from a few recorded commands (Fig. 1) and trains against other people's data, to be supplied by manufacturers (§3.4).
+**Usual approach:** 27 of the 75 studies use impostor or background data, 9 name enrollment (Appendix). HEar-ID enrolls from a few recorded commands (Fig. 1) and trains against other people's data, to be supplied by manufacturers (§3.4).
 
 **State of the art:** Okamoto et al. [[4]](#ref-4) (2007) test 18 male and 9 female impostors who are not customers, on a held-out session.
 
@@ -65,7 +65,7 @@ Test impostors are training impostors (§4.1.1), so the manufacturer proposal is
 
 ### M08 Output: word and identity together
 
-**Usual approach:** 67 of the 75 studies return identity only; 8 name content and identity together (pattern match, upper bound, Appendix).
+**Usual approach:** 67 of the 75 studies return identity only; 8 name content and identity together (upper bound, Appendix).
 
 **State of the art:** Chetty and Wagner [[5]](#ref-5) (2008): digits at 70–90%, then speaker verification at EER 0.9–1.2% and liveness at 0.6–0.8% (Sec. 4), held-out impostors.
 
@@ -73,7 +73,7 @@ Face authentication plus lip-read silent Arabic digits reaches 96.2% [[10]](#ref
 
 ### M12 Evaluation: test split and impostors
 
-**Usual approach:** Of 22 acoustic-sensing studies, 7 hold out users, 6 split at random, 3 hold out sessions (pattern match, Appendix). HEar-ID holds out one session per user, with user-dependent recognition (§4.1.1).
+**Usual approach:** Of 22 acoustic-sensing studies, 7 hold out users, 6 split at random, 3 hold out sessions (Appendix). HEar-ID holds out one session per user, with user-dependent recognition (§4.1.1).
 
 **State of the art:** M2SILENT [[12]](#ref-12) (2025, [concurrent]): cross-user WER 14.22–19.05% on 41 words after fine-tuning on 10 words per new user.
 
@@ -83,25 +83,25 @@ User-held-out tests predate it [[13]](#ref-13), [[2]](#ref-2), [[3]](#ref-3); bo
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | 50 words spelled, subtle voice | Recorded articulation (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | CTC letter targets | Text or paired-audio labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Few-shot enrollment, others as impostors | Impostor data (pattern match 27) | [[4]](#ref-4) (2007): disjoint impostors | standard |
-| M04 Use-time action | Spell a word, subtle voice | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | In-ear OFDM ultrasound + whisper | CW Doppler carrier (pattern match 16) | [[6]](#ref-6) (2024): 91.4% Top-1 | standard |
-| M06 Processing and decoding | Shared encoder, contrastive + triplet + CTC | HMM or GMM (pattern match 37) | [[4]](#ref-4) (2007): EER 0.2% | standard |
-| M07 Lexicon and LM | Decoder constraint not stated | Lexicon or LM (slot-filled 119) | – | not reported |
-| M08 Output | Word + accept/deny, one model | Identity only (pattern match 67) | [[5]](#ref-5) (2008): EER 0.9–1.2% | standard |
-| M09 Confirmation | Automatic accept or deny | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Fixed 50-word list | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | Session held out, same users | User held out (pattern match 7) | [[12]](#ref-12) (2025): cross-user WER 14.22–19.05% | behind |
-| M13 Device and cost | Modified earbud wired to phone | Hardware stated (slot-filled 6,075) | – | standard |
+| M01 Training-time action | 50 words spelled, subtle voice | Recorded articulation (3,882) | – | standard |
+| M02 Training-only supervision | CTC letter targets | Text or paired-audio labels (31) | – | standard |
+| M03 Training and adaptation | Few-shot enrollment, others as impostors | Impostor data (27) | [[4]](#ref-4) (2007): disjoint impostors | standard |
+| M04 Use-time action | Spell a word, subtle voice | Silent or overt (5,595) | – | standard |
+| M05 Sensors | In-ear OFDM ultrasound + whisper | CW Doppler carrier (16) | [[6]](#ref-6) (2024): 91.4% Top-1 | standard |
+| M06 Processing and decoding | Shared encoder, contrastive + triplet + CTC | HMM or GMM (37) | [[4]](#ref-4) (2007): EER 0.2% | standard |
+| M07 Lexicon and LM | Decoder constraint not stated | Lexicon or LM (119) | – | not reported |
+| M08 Output | Word + accept/deny, one model | Identity only (67) | [[5]](#ref-5) (2008): EER 0.9–1.2% | standard |
+| M09 Confirmation | Automatic accept or deny | Offline (82) | – | not applicable |
+| M10 Correction | None | Offline (82) | – | not applicable |
+| M11 Reference construction | Fixed 50-word list | Corpus references (234) | – | standard |
+| M12 Evaluation | Session held out, same users | User held out (7) | [[12]](#ref-12) (2025): cross-user WER 14.22–19.05% | behind |
+| M13 Device and cost | Modified earbud wired to phone | Hardware stated (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "90.25% over 8 out of 11 participants" (Conclusion) excludes users by ultrasonic performance after testing (§4.1.2); all-user Top-1 is 67.3%.
 - "Robust authentication under real-world conditions" (Conclusion): S3 has FPR 19.20%, S9 and S10 TPR 0.00% (Fig. 3b).
-- Mean TPR 81.76% and FPR 3.2% (§4.1.2) differ from the Fig. 3b means, 80.00% and 3.27% (inference); S5 is 99.9% TPR in text, 98.00% in Fig. 3b.
+- Mean TPR 81.76% and FPR 3.2% (§4.1.2) differ from the Fig. 3b means, 80.00% and 3.27%<!--calc-->; S5 is 99.9% TPR in text, 98.00% in Fig. 3b.
 - "First earable solution to authenticate via silent or whispered speech" (§2.2): murmur [[4]](#ref-4) and silent lip passwords [[10]](#ref-10) came first; the claim rests on "earable".
 
 ## What the field needs next
@@ -169,11 +169,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
-- [Silent Speech Sentence Recognition with Six-Axis Accelerometers using Conformer and CTC Algorithm](../silent-speech-sentence-recognition-with-six-axis-accelerometers-using-conformer-and-ctc-algorith/) (2025). CTC decoder (M06), concatenated training sentences (M03) and six IMUs (M05) are standard: CTC silent-phrase decoding predates it; 97.17% is a word ratio on 4 people, split unstated.
-- [Evaluating the Intelligibility-Articulatory Fidelity Trade-Off in Speaker-Dependent Articulatory Copy Synthesis](../evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop/) (2026). Decoder acoustic loss (M02) and joint WER/EMA scoring (M12) are standard; best EMA r 0.291 matches the reimplemented baseline 0.289, and the trade-off rests on one seed.
-- [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../nasovoce/) (2026). Nose-pad mic plus vibration sensor (M05) and dual-input fusion (M06) are standard; noise is added to the mic only, so the robustness claim is untested in real noise (M12, behind).
-- [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](../sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/) (2026). Open-vocabulary acoustic sensing on glasses (M05) and a one-speaker paired corpus (M11) are standard; voiced-data gains follow 2020 EMG work; one-speaker tests without spread lag the field (M12).
-- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor (M05) and decoder (M06): one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
+- [Silent Speech Sentence Recognition with Six-Axis Accelerometers using Conformer and CTC Algorithm](../silent-speech-sentence-recognition-with-six-axis-accelerometers-using-conformer-and-ctc-algorith/) (2025). CTC decoder, concatenated training sentences and six IMUs are standard: CTC silent-phrase decoding predates it; 97.17% is a word ratio on 4 people, split unstated.
+- [Evaluating the Intelligibility-Articulatory Fidelity Trade-Off in Speaker-Dependent Articulatory Copy Synthesis](../evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop/) (2026). Decoder acoustic loss and joint WER/EMA scoring are standard; best EMA r 0.291 matches the reimplemented baseline 0.289, and the trade-off rests on one seed.
+- [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../nasovoce/) (2026). Nose-pad mic plus vibration sensor and dual-input fusion are standard; noise is added to the mic only, so the robustness claim is untested in real noise (evaluation, behind).
+- [SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces](../sonispeech-a-large-scale-open-vocabulary-tri-modal-dataset-for-wearable-silent-speech-interfaces/) (2026). Open-vocabulary acoustic sensing on glasses and a one-speaker paired corpus are standard; voiced-data gains follow 2020 EMG work; one-speaker tests without spread lag the field.
+- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor and decoder: one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
 - [Unvoiced: Designing an LLM-assisted Unvoiced User Interface using Earables](../unvoiced-designing-an-llm-assisted-unvoiced-user-interface-using-earables/) (2024). Twin-IMU earable captures jaw motion during unvoiced speech; spectrograms are transcribed by Whisper and gaps filled by GPT-4, giving 93-99% task completion and 0.07-0.14 WER across 19 users.
 
 ---

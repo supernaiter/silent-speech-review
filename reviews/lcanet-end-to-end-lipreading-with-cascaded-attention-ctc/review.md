@@ -4,25 +4,25 @@ Xu, K., Li, D., Cassimatis, N., Wang, X. · IEEE FG · 2018 · [arXiv:1803.04988
 
 ## Verdict
 
-LCANet [[1]](#ref-1) changes one component, the decoder (M06): an attention layer placed before a single CTC loss, plus highway layers in the encoder. The design is new in lip reading (Appendix: no cascade or hybrid among 57 sentence-level decoder studies before 2018-03, none wiki-wide before 2018-09), but it is standard, not ahead: one corpus, no spread, no seeds (Sec. 4.C), and no in-house CTC-only or attention-only baseline (Table II). The gain over LipNet holds on GRID with overlapping speakers, 2.9% against 4.8% WER (Table III), and more clearly against LipNet without its language model, 5.6% [[2]](#ref-2). Against LRSW it does not: that system reports only a GRID WER, 3.0% [[3]](#ref-3), so "better CER" has no comparator and 2.9% against 3.0% from lone runs is a tie (inference). The multi-task baseline ranked last (4.9%) is the design of the best later result under this protocol [[4]](#ref-4).
+LCANet [[1]](#ref-1) changes one component, the decoder (M06): an attention layer placed before a single CTC loss, plus highway layers in the encoder. The design is new in lip reading (Appendix: no cascade or hybrid among 57 sentence-level decoder studies before 2018-03, none wiki-wide before 2018-09), but it is standard, not ahead: one corpus, no spread, no seeds (Sec. 4.C), and no in-house CTC-only or attention-only baseline (Table II). The gain over LipNet holds on GRID with overlapping speakers, 2.9% against 4.8% WER (Table III), and more clearly against LipNet without its language model, 5.6% [[2]](#ref-2). Against LRSW it does not: that system reports only a GRID WER, 3.0% [[3]](#ref-3), so "better CER" has no comparator and 2.9% against 3.0% from lone runs is a tie<!--calc-->. The multi-task baseline ranked last (4.9%) is the design of the best later result under this protocol [[4]](#ref-4).
 
 ## Against the field, component by component
 
 ### M06 Decoding: attention cascaded into a single CTC loss
 
-**Usual approach:** Of the 57 sentence-level lip-reading decoder studies first public before 2018-03, 56 mention HMMs; the 5 end-to-end sequence decoders among them train one loss, CTC in 4 (one [concurrent]) and attention in 1 [[3]](#ref-3) (pattern match, read, Appendix). None names a hybrid or cascade (Appendix). The authors' stated precedent, from audio ASR [[5]](#ref-5), trains a shared encoder on CTC and attention losses jointly; cascading avoids tuning the loss weight (Sec. 2.A). In ASR, attention inside CTC appeared that month [[6]](#ref-6) [concurrent].
+**Usual approach:** Of the 57 sentence-level lip-reading decoder studies first public before 2018-03, 56 mention HMMs; the 5 end-to-end sequence decoders among them train one loss, CTC in 4 (one [concurrent]) and attention in 1 [[3]](#ref-3) (read, Appendix). None names a hybrid or cascade (Appendix). The authors' stated precedent, from audio ASR [[5]](#ref-5), trains a shared encoder on CTC and attention losses jointly; cascading avoids tuning the loss weight (Sec. 2.A). In ASR, attention inside CTC appeared that month [[6]](#ref-6) [concurrent].
 
-**State of the art:** on the target's GRID protocol (255 test sentences per speaker, no external language model), 1.83% WER from a hybrid CTC/attention model with the joint loss LCANet ranked last (2024, [later]) [[4]](#ref-4), 37% below LCANet's 2.9% (inference).
+**State of the art:** on the target's GRID protocol (255 test sentences per speaker, no external language model), 1.83% WER from a hybrid CTC/attention model with the joint loss LCANet ranked last (2024, [later]) [[4]](#ref-4), 37% below LCANet's 2.9%<!--calc-->.
 
-The ablation does not test attention without CTC. A-CTC, called "the attention-only model" (Sec. 4.D), still trains on CTC alone (Table II). Attention lowers WER from 4.3% (H-CTC) to 2.9% (Table III), 33% relative (inference), no spread. The joint-loss AH-CTC-CE (4.9%), which follows [[5]](#ref-5) (Sec. 4.C), is worse than the CTC-only H-CTC (4.3%), although the joint training it builds on outperformed both CTC and attention, best at λ = 0.2 [[7]](#ref-7); the λ chosen and its selection data are not stated (Sec. 4.C). The [concurrent] [[8]](#ref-8) trains CTC and Transformer back ends separately; the [concurrent] [[9]](#ref-9) trains the joint loss. Verdict: standard; new, but one corpus and a lone run.
+The ablation does not test attention without CTC. A-CTC, called "the attention-only model" (Sec. 4.D), still trains on CTC alone (Table II). Attention lowers WER from 4.3% (H-CTC) to 2.9% (Table III), 33% relative<!--calc-->, no spread. The joint-loss AH-CTC-CE (4.9%), which follows [[5]](#ref-5) (Sec. 4.C), is worse than the CTC-only H-CTC (4.3%), although the joint training it builds on outperformed both CTC and attention, best at λ = 0.2 [[7]](#ref-7); the λ chosen and its selection data are not stated (Sec. 4.C). The [concurrent] [[8]](#ref-8) trains CTC and Transformer back ends separately; the [concurrent] [[9]](#ref-9) trains the joint loss. Verdict: standard; new, but one corpus and a lone run.
 
 ### M12 Evaluation: GRID with overlapping speakers, no spread
 
-**Usual approach:** Of 14 GRID decoder studies before 2018-03, 8 name an overlapped-speaker and 7 an unseen-speaker split, 6 name a variability or significance measure, and none names seeds or repeated runs (pattern match, mentions, Appendix). LCANet uses its comparators' random 255-per-speaker split (Sec. 4.A) [[2]](#ref-2), [[3]](#ref-3).
+**Usual approach:** Of 14 GRID decoder studies before 2018-03, 8 name an overlapped-speaker and 7 an unseen-speaker split, 6 name a variability or significance measure, and none names seeds or repeated runs (mentions, Appendix). LCANet uses its comparators' random 255-per-speaker split (Sec. 4.A) [[2]](#ref-2), [[3]](#ref-3).
 
 **State of the art:** under the same protocol, 1.83% overlapped and 10.21% unseen-speaker WER (2024, [later]) [[4]](#ref-4); the lowest GRID WER read is 0.99%, CFLip 1.01%, on a 24,750/8,250 split of unnamed speaker condition (2026, [later]) [[10]](#ref-10).
 
-The like-for-like comparator is LipNet's overlapped row, 4.8% with a 5-gram model, 5.6% without [[2]](#ref-2); LCANet describes no language model (Fig. 2), so the gain over the LM-free row is 48% relative (inference). Sec. 4.A takes 255 test sentences from every speaker, so speakers overlap, and no unseen-speaker result is given, the setting where LipNet's WER is 11.4% against 4.8% [[2]](#ref-2). No seeds or intervals are given (Sec. 4.C), and the 255 sentences are a fresh draw. Verdict: standard.
+The like-for-like comparator is LipNet's overlapped row, 4.8% with a 5-gram model, 5.6% without [[2]](#ref-2); LCANet describes no language model (Fig. 2), so the gain over the LM-free row is 48% relative<!--calc-->. Sec. 4.A takes 255 test sentences from every speaker, so speakers overlap, and no unseen-speaker result is given, the setting where LipNet's WER is 11.4% against 4.8% [[2]](#ref-2). No seeds or intervals are given (Sec. 4.C), and the 255 sentences are a fresh draw. Verdict: standard.
 
 ## The 13 components
 
@@ -33,20 +33,20 @@ The like-for-like comparator is LipNet's overlapped row, 4.8% with a 5-gram mode
 | M03 Training/adaptation | Scratch on GRID; no spread | Supervised training | – | standard |
 | M04 Use-time action | Overt speech video | Overt speech video | – | standard |
 | M05 Sensors | RGB camera, 100x50 mouth crop | Mouth crop | – | standard |
-| M06 Decoding | 3D-CNN, highway, Bi-GRU; attention cascaded into CTC | CTC: 4 of 5 end-to-end sequence decoders among 57 studies before 2018-03 (pattern match 4) | [[4]](#ref-4) 1.83% GRID WER, 255 per speaker, no LM, joint loss | standard |
+| M06 Decoding | 3D-CNN, highway, Bi-GRU; attention cascaded into CTC | CTC: 4 of 5 end-to-end sequence decoders among 57 studies before 2018-03 (4) | [[4]](#ref-4) 1.83% GRID WER, 255 per speaker, no LM, joint loss | standard |
 | M07 Lexicon/LM | Not stated | Grammar, lexicon or LM | – | not reported |
 | M08 Output | Character transcript | Text | – | standard |
 | M09 Confirmation | None | Mostly absent | – | not applicable |
 | M10 Correction | None | Mostly absent | – | not applicable |
 | M11 Reference | GRID prompts; own random draw | Benchmark splits | – | standard |
-| M12 Evaluation | CER/WER/BLEU; overlapped speakers; no spread | Overlapped split named: 8 of 14 GRID decoders before 2018-03 (pattern match 8) | [[4]](#ref-4) 1.83% (255 per speaker); [[10]](#ref-10) 0.99% (24,750/8,250 split) | standard |
+| M12 Evaluation | CER/WER/BLEU; overlapped speakers; no spread | Overlapped split named: 8 of 14 GRID decoders before 2018-03 (8) | [[4]](#ref-4) 1.83% (255 per speaker); [[10]](#ref-10) 0.99% (24,750/8,250 split) | standard |
 | M13 Device/cost | Offline GPU; no latency | Offline benchmark | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - "Our method still achieves better CER and WER" than LRSW (Sec. 4.D), which the authors note is pretrained on LRS; its source gives only a GRID WER, 3.0% after one epoch of fine-tuning [[3]](#ref-3), so the CER claim has no comparator and the WER claim rests on 2.9% against 3.0%, no spread.
-- Table III gives 2.9% WER, the abstract 3.0%; the stated 37.5% gain over LipNet and 1.1-point highway gain (Sec. 4.D) both follow from 3.0, so 2.9 is the outlier (inference). The 12.3% gain over "the state-of-the-art methods" names no metric or comparator (Abstract).
-- The LipNet row (Table III) carries LipNet's published LM-decoded figures plus a BLEU of 96.0 that the LipNet paper does not report, while Fig. 6 shows LipNet curves from the authors' own training (inference); no plain CTC model shares LCANet's pipeline.
+- Table III gives 2.9% WER, the abstract 3.0%; the stated 37.5% gain over LipNet and 1.1-point highway gain (Sec. 4.D) both follow from 3.0, so 2.9 is the outlier<!--calc-->. The 12.3% gain over "the state-of-the-art methods" names no metric or comparator (Abstract).
+- The LipNet row (Table III) carries LipNet's published LM-decoded figures plus a BLEU of 96.0 that the LipNet paper does not report, while Fig. 6 shows LipNet curves from the authors' own training<!--calc-->; no plain CTC model shares LCANet's pipeline.
 - The explanation for the weak multi-task variant, "only the shared encoder is jointly updated" (Sec. 4.D), is untested.
 - The speed-up is attributed to the cascade (Sec. 4.E), but Fig. 6 compares against LipNet, not LCANet's variants, and its caption says iterations where the text says epochs; joint CTC-attention training already converged early [[7]](#ref-7).
 - Cross-viseme confusion is called "not statistically significant" without a test (Sec. 4.F). The authors concede the CTC loss itself is not modified (Sec. 5).

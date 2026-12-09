@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) changes training (M03), fusion (M06) and evaluation (M12
 
 ### M03 Training: visual corruption modeling
 
-**Usual approach:** All 134 AVSR decoders first public before 2022-09 train without spatial or pixel corruption of the video (pattern match, checked, Appendix). The paper adds NatOcc lip patches, blur and Gaussian noise to random chunks (Sec. 3.2), as done for face tasks (Sec. 2.2). Patch erasure was routine in lip-reading training, including the authors' own [[6]](#ref-6) and Cutout [[3]](#ref-3); mouth occlusion trained audio-visual enhancement [[2]](#ref-2), uncited.
+**Usual approach:** All 134 AVSR decoders first public before 2022-09 train without spatial or pixel corruption of the video (checked, Appendix). The paper adds NatOcc lip patches, blur and Gaussian noise to random chunks (Sec. 3.2), as done for face tasks (Sec. 2.2). Patch erasure was routine in lip-reading training, including the authors' own [[6]](#ref-6) and Cutout [[3]](#ref-3); mouth occlusion trained audio-visual enhancement [[2]](#ref-2), uncited.
 
 **State of the art:** CAV2vec (2025) [[7]](#ref-7) [later] trains with the paper's corruption and tests unseen hand occlusion: 5.2% against 6.1% N-WER for re-implemented AV-RelScore (Table 1; LRS3, 433 h, no language model, four noise types, -10 to 10 dB).
 
@@ -53,15 +53,15 @@ The authors call corruption modeling "key" (Sec. 1), yet no model trained withou
 
 **State of the art:** DPC-Net (2026) [[13]](#ref-13) [later] leads under the paper's occlusion protocol: 9.1% WER against 10.8% for AV-RelScore re-trained alike (11.3% published; Table VI; LRS2, babble -5 dB, language model not stated).
 
-The gain belongs to the encoder: joint attention cuts WER from 20.15% to 13.70%, scoring then gives 13.36% (Table 2), 2.5% relative, with no run count. Eq. 1, h(a, b) = a + a⊙b, never attenuates a feature: a zero score at most halves its weight relative to a reliable one (inference), unlike softmax modality attention [[9]](#ref-9), although Sec. 3.3 says corrupted representations "are suppressed". Standard.
+The gain belongs to the encoder: joint attention cuts WER from 20.15% to 13.70%, scoring then gives 13.36% (Table 2), 2.5% relative, with no run count. Eq. 1, h(a, b) = a + a⊙b, never attenuates a feature: a zero score at most halves its weight relative to a reliable one<!--calc-->, unlike softmax modality attention [[9]](#ref-9), although Sec. 3.3 says corrupted representations "are suppressed". Standard.
 
 ### M12 Evaluation: joint audio-visual corruption
 
-**Usual approach:** Of the 134 earlier AVSR decoders, 127 test with clean video and 78 add acoustic noise at stated SNRs (pattern match, Appendix). Five corrupted both streams [[14]](#ref-14) [[15]](#ref-15) [[16]](#ref-16) [[4]](#ref-4) [[12]](#ref-12), the last two on LRS2 with blur and salt-and-pepper noise; none occluded the lips in a recognition test (Appendix), though enhancement did [[2]](#ref-2).
+**Usual approach:** Of the 134 earlier AVSR decoders, 127 test with clean video and 78 add acoustic noise at stated SNRs (Appendix). Five corrupted both streams [[14]](#ref-14) [[15]](#ref-15) [[16]](#ref-16) [[4]](#ref-4) [[12]](#ref-12), the last two on LRS2 with blur and salt-and-pepper noise; none occluded the lips in a recognition test (Appendix), though enhancement did [[2]](#ref-2).
 
 **State of the art:** Lin and Harte (2025) [[8]](#ref-8) [later] add effective SNR gain against audio-only WER at 0 dB pink noise, without visual corruption: AVEC leads with 6.1 dB (LRS2) and 4.4 dB (LRS3), AV-RelScore has 4.0 and 2.3 dB; training data differ by system.
 
-The protocol is standard: regenerated test data may differ from the originals, shared on request (README), and its LRS2 audio script stops at 0 dB, although Table 1 reports -5 dB; training and test occluders come from one object folder (released code); and no run count or interval is given, while 12 of the 134 earlier studies report variability (pattern match, Appendix) and the same group averaged 5 folds months earlier [[17]](#ref-17).
+The protocol is standard: regenerated test data may differ from the originals, shared on request (README), and its LRS2 audio script stops at 0 dB, although Table 1 reports -5 dB; training and test occluders come from one object folder (released code); and no run count or interval is given, while 12 of the 134 earlier studies report variability (Appendix) and the same group averaged 5 folds months earlier [[17]](#ref-17).
 
 ## The 13 components
 
@@ -69,7 +69,7 @@ The protocol is standard: regenerated test data may differ from the originals, s
 |---|---|---|---|---|
 | M01 Training-time action | Voiced LRS2/LRS3 video | Voiced speech | – | standard |
 | M02 Training-only supervision | Transcripts; scores unsupervised | Text labels | – | standard |
-| M03 Training and adaptation | Babble plus lip patches, blur, pixel noise | No video corruption; of 134 before 2022-09 (pattern match 134) | [[7]](#ref-7) 5.2% vs 6.1% N-WER, LRS3, unseen hand occlusion | standard |
+| M03 Training and adaptation | Babble plus lip patches, blur, pixel noise | No video corruption; of 134 before 2022-09 (134) | [[7]](#ref-7) 5.2% vs 6.1% N-WER, LRS3, unseen hand occlusion | standard |
 | M04 Use-time action | Voiced speech, chunk-corrupted at test | Voiced speech | – | standard |
 | M05 Sensors | Grayscale lip video, 16 kHz audio | Camera plus microphone | – | standard |
 | M06 Processing and decoding | Sigmoid scores, joint Conformer | Concatenation (mention count) | [[13]](#ref-13) 9.1% vs 10.8%, LRS2 occlusion, -5 dB | standard |
@@ -78,7 +78,7 @@ The protocol is standard: regenerated test data may differ from the originals, s
 | M09 Confirmation | None (offline) | Absent | – | not applicable |
 | M10 Correction | None (offline) | Absent | – | not applicable |
 | M11 Reference construction | LRS2/LRS3 transcripts | Corpus references | – | standard |
-| M12 Evaluation | Joint corruption, lip occlusion; no run count | Clean video at test; of 134 before 2022-09 (pattern match 127) | [[8]](#ref-8) AVEC 6.1 dB effective SNR gain (LRS2) | standard |
+| M12 Evaluation | Joint corruption, lip occlusion; no run count | Clean video at test; of 134 before 2022-09 (127) | [[8]](#ref-8) AVEC 6.1 dB effective SNR gain (LRS2) | standard |
 | M13 Device and cost | 4 RTX 3090 GPUs; no inference cost | Offline GPU training | – | standard |
 
 ## Where the claims outrun the evidence
@@ -161,11 +161,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC (M02) and Efficient Conformer back-ends (M06): standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
-- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech (M06) and modality dropout (M03) are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
-- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels (M02) are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
-- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder (M03): standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
-- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck (M06) and AV contrastive alignment (M02) are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
+- [Audio-Visual Efficient Conformer for Robust Speech Recognition](../audio-visual-efficient-conformer-for-robust-speech-recognition/) (2023). Intermediate CTC and Efficient Conformer back-ends: standard, each shown once; LRS3 1.8% is not state of the art on public data against prior AV-HuBERT 1.4%.
+- [Audio-visual video-to-speech synthesis with synthesized input audio](../audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/) (2023). A second synthesis pass on first-pass speech and modality dropout are standard; gains are small and inconsistent, earlier systems keep lower WER, and no equal-training control exists.
+- [Auto-AVSR: Audio-Visual Speech Recognition with Automatic Labels](../auto-avsr-audio-visual-speech-recognition-with-automatic-labels/) (2023). ASR transcripts as training labels are standard (Afouras 2020, Ma 2022); scale cuts LRS3 VSR WER to 19.1%, but no run spread is reported and USR 2.0 reaches 17.6%.
+- [AV-data2vec: Self-supervised Learning of Audio-Visual Speech Representations with Contextualized Target Representations](../av-data2vec-self-supervised-learning-of-audio-visual-speech-representations-with-contextualized-targ/) (2023). AV-data2vec moves data2vec's EMA-teacher objective into one AV encoder: standard, as concurrent AV2vec matched it; targets are audio-only and an ASR tie undercuts 'all settings'.
+- [Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition](../cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition/) (2023). Cross-attention with a bottleneck and AV contrastive alignment are standard; the Transformer baseline trails the published from-scratch row, cutting its noisy gain to 9.8%.
 - [High-Quality Automatic Voice Over with Accurate Alignment: Supervision through Self-Supervised Discrete Speech Units](../high-quality-automatic-voice-over-with-accurate-alignment-supervision-through-self-supervised-discrete-speech-units/) (2023). An automatic voice-over system that supervises alignment by predicting self-supervised discrete speech units from text and lip video, improving lip-sync and speech quality on a single-speaker dataset. Not an SSI paper.
 
 ---

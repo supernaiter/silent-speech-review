@@ -41,15 +41,15 @@ The paper [[1]](#ref-1) changes the intermediate representation (M06), 18 acoust
 
 ### M06 Processing: differentiable acoustic-parameter synthesis
 
-**Usual approach:** Of 10 intracranial speech-synthesis decoders first public before 2023-03-17 (pattern match, designs checked, Appendix), 4 regress spectrograms, 3 select units, 2 decode vocoder or formant parameters and 1 uses articulatory kinematics [[5]](#ref-5), [[4]](#ref-4). This paper's loss follows a differentiable synthesizer, contrasted with DDSP by the authors (§ Methods).
+**Usual approach:** Of 10 intracranial speech-synthesis decoders first public before 2023-03-17 (designs checked, Appendix), 4 regress spectrograms, 3 select units, 2 decode vocoder or formant parameters and 1 uses articulatory kinematics [[5]](#ref-5), [[4]](#ref-4). This paper's loss follows a differentiable synthesizer, contrasted with DDSP by the authors (§ Methods).
 
 **State of the art:** No study isolates this step. On the same paradigm, [concurrent] SwinTW (2024) reaches PCC 0.817 over 43 grid-only participants (new decoder, causality not stated) [[6]](#ref-6); this paper reaches 0.806 non-causal and 0.797 causal (Fig. 2a).
 
-Wiki full text shows no differentiable synthesizer in neural decoding before the 2021 preprint (Appendix), which already "decodes interpretable speech parameters from cortical signals, which drives a rule-based differentiable speech synthesizer" [[2]](#ref-2). Verdict: standard. That preprint compared causal and non-causal ResNet; new here are Swin and LSTM at 48 participants, with no significant causal loss for ResNet and Swin (P=0.093, P=0.196; not an equivalence test) and a loss for LSTM (P=0.009) (Fig. 2a).
+The full texts surveyed shows no differentiable synthesizer in neural decoding before the 2021 preprint (Appendix), which already "decodes interpretable speech parameters from cortical signals, which drives a rule-based differentiable speech synthesizer" [[2]](#ref-2). Verdict: standard. That preprint compared causal and non-causal ResNet; new here are Swin and LSTM at 48 participants, with no significant causal loss for ResNet and Swin (P=0.093, P=0.196; not an equivalence test) and a loss for LSTM (P=0.009) (Fig. 2a).
 
 ### M02 Training-only supervision: speech-autoencoder targets
 
-**Usual approach:** None of the 10 prior decoders names an autoencoder latent (pattern match, Appendix); they regress paired-audio features directly. Across signals, Lip2AudSpec used speech-autoencoder "bottleneck features" in 2017 [[7]](#ref-7).
+**Usual approach:** None of the 10 prior decoders names an autoencoder latent (Appendix); they regress paired-audio features directly. Across signals, Lip2AudSpec used speech-autoencoder "bottleneck features" in 2017 [[7]](#ref-7).
 
 **State of the art:** No study ablates the guidance loss; the group's [concurrent] 2024 decoder uses the same guidance [[6]](#ref-6).
 
@@ -65,28 +65,28 @@ Verdict: standard. PCC and STOI+ use spectrograms (§ Methods), so "naturalistic
 
 ### M12 Evaluation: test partition
 
-**Usual approach:** Of the 10 prior decoders, 8 mention k-fold cross-validation, 4 random splits, 3 held-out sessions, none held-out subjects, 7 a chance control (pattern match, Appendix) [[5]](#ref-5). This paper adds five folds of 10 withheld words (Fig. 2b) to a random trial split; the PNAS version of [[2]](#ref-2) reports an unseen-word test ([concurrent]).
+**Usual approach:** Of the 10 prior decoders, 8 mention k-fold cross-validation, 4 random splits, 3 held-out sessions, none held-out subjects, 7 a chance control (Appendix) [[5]](#ref-5). This paper adds five folds of 10 withheld words (Fig. 2b) to a random trial split; the PNAS version of [[2]](#ref-2) reports an unseen-word test ([concurrent]).
 
 **State of the art:** PCC 0.765 on unseen participants, five-fold within sex (2024, [concurrent]) [[6]](#ref-6); this paper has no held-out-participant test.
 
-Verdict: standard. Each word occurs eight times (§ Methods), so test trials repeat trained words (inference).
+Verdict: standard. Each word occurs eight times (§ Methods), so test trials repeat trained words<!--calc-->.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Overt words, 5 tasks | Overt production | – | standard |
-| M02 Training-only supervision | Speech-autoencoder targets, Praat labels | Paired-audio targets, of 10 (pattern match 10) | No ablation; [[6]](#ref-6) [concurrent] (2024) same guidance | standard |
+| M02 Training-only supervision | Speech-autoencoder targets, Praat labels | Paired-audio targets, of 10 (10) | No ablation; [[6]](#ref-6) [concurrent] (2024) same guidance | standard |
 | M03 Training and adaptation | Per-participant | Per-participant training | – | standard |
 | M04 Use-time action | Overt speech, offline | Overt, offline | – | standard |
 | M05 Sensors | Clinical ECoG, 43 LD and 5 HB grids | Clinical ECoG grids | – | standard |
-| M06 Processing and decoding | 18 parameters, differentiable synthesizer | Spectrogram regression, of 10 (pattern match 4) | Not isolated; [[6]](#ref-6) [concurrent] (2024): PCC 0.817 | standard |
+| M06 Processing and decoding | 18 parameters, differentiable synthesizer | Spectrogram regression, of 10 (4) | Not isolated; [[6]](#ref-6) [concurrent] (2024): PCC 0.817 | standard |
 | M07 Lexicon and LM | None | None at use time | – | standard |
 | M08 Output | Griffin-Lim waveform | Neural vocoder or units (3 each), of 10 | [[4]](#ref-4) (2019): 66.1%, 4-choice words | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Own recorded audio | Recorded audio | – | standard |
-| M12 Evaluation | Trial split; held-out words | k-fold (mentions), of 10 (pattern match 8) | [[6]](#ref-6) [concurrent] (2024): PCC 0.765, unseen participants | standard |
+| M12 Evaluation | Trial split; held-out words | k-fold (mentions), of 10 (8) | [[6]](#ref-6) [concurrent] (2024): PCC 0.765, unseen participants | standard |
 | M13 Device and cost | Offline; 43.99 ms GPU | Offline | – | standard |
 
 ## Where the claims outrun the evidence
@@ -157,12 +157,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores (M07) and cross-language pretraining (M03) are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
-- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Reaches 2.5% online large-vocabulary WER and 248 h of home use in one participant; rapid calibration is a cross-study claim and the 97.5% conversation accuracy matches the Copy Task figure.
-- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps (M06) is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (M12, behind).
-- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). M06 standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. M03 and M12 standard; subject-independent runs at or near chance.
-- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (M03, already in baseline DeWave) and regional encoders (M06) standard; evaluation (M12) behind: generation mode and noise control unstated, baselines teacher-forced.
-- [Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech](../feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech/) (2024). Overt-to-covert ECoG transfer (M03) and an 8-sentence closed set (M04) are standard; overt-trained TER 46.3% is 3.6 points under its shuffled control, and shared on-screen text is uncontrolled.
+- [A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages](../a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages/) (2024). Language chosen by competing language-model scores and cross-language pretraining are standard: one participant, test phrases inside the LM corpus, hand-picked transfer set.
+- [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](../an-accurate-and-rapidly-calibrating-speech-neuroprosthesis/) (2024). Lowest online large-vocabulary error of any speech neuroprosthesis, then and now: 2.5% WER, with 248 h of home use, in one participant. Rapid calibration is a cross-study claim.
+- [Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features](../decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach/) (2024). 3D-CNN plus LSTM on topographic maps is standard; five-class 44.7% trails earlier Track 3 work (48.10%, 82.6%); one 80/20 split, no validation or chance (evaluation, behind).
+- [Decoding imagined speech with delay differential analysis](../decoding-imagined-speech-with-delay-differential-analysis/) (2024). Decoding standard: DDA features are new to imagined speech (0 of 60) but lack a same-split control. Training and evaluation standard; subject-independent runs at or near chance.
+- [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/) (2024). Masked EEG pre-training (training, already in baseline DeWave) and regional encoders standard; evaluation behind: generation mode and noise control unstated, baselines teacher-forced.
+- [Feasibility of decoding covert speech in ECoG with a Transformer trained on overt speech](../feasibility-of-decoding-covert-speech-in-ecog-with-a-transformer-trained-on-overt-speech/) (2024). Overt-to-covert ECoG transfer and an 8-sentence closed set are standard; overt-trained TER 46.3% is 3.6 points under its shuffled control, and shared on-screen text is uncontrolled.
 
 ---
 

@@ -30,7 +30,7 @@ The claim "this is the first work using open vocabulary setting on brain-to-text
 
 **State of the art:** ZuCo evaluation now runs free-running with a noise test and several seeds: SemKey (2026) [later] falls from 2.71% to 0.04% content recall under noise, while the baseline built on the target's design stays at 2.04% on both [[7]](#ref-7).
 
-The authors note "There is an unintentional bug in the original evaluation code" (p. 1), and Jo et al. mark the original evaluation as teacher-forced (Tables 1-2) [[2]](#ref-2); the sentiment pipeline's only path feeds the reference ids (model_sentiment.py:132-133). Behind on the best comparable work: three earlier text decoders, all read [[3]](#ref-3), [[6]](#ref-6), [[9]](#ref-9), decoded from their own predictions, and Makin et al. added a noise control. The split is by unique sentence within each task (Sec. 4.1), as in 2 of 23 priors (Appendix), but ZuCo repeats sentences across tasks and datasets [[7]](#ref-7), so the pooled training set is not shown to exclude test sentences (inference).
+The authors note "There is an unintentional bug in the original evaluation code" (p. 1), and Jo et al. mark the original evaluation as teacher-forced (Tables 1-2) [[2]](#ref-2); the sentiment pipeline's only path feeds the reference ids (model_sentiment.py:132-133). Behind on the best comparable work: three earlier text decoders, all read [[3]](#ref-3), [[6]](#ref-6), [[9]](#ref-9), decoded from their own predictions, and Makin et al. added a noise control. The split is by unique sentence within each task (Sec. 4.1), as in 2 of 23 priors (Appendix), but ZuCo repeats sentences across tasks and datasets [[7]](#ref-7), so the pooled training set is not shown to exclude test sentences<!--calc-->.
 
 ## The 13 components
 
@@ -52,9 +52,9 @@ The authors note "There is an unintentional bug in the original evaluation code"
 
 ## Where the claims outrun the evidence
 
-- Headline: the rerun falls from 41.2 to 11.6 BLEU-1 without teacher forcing, a 72% relative drop (inference) [[2]](#ref-2).
+- Headline: the rerun falls from 41.2 to 11.6 BLEU-1 without teacher forcing, a 72% relative drop<!--calc--> [[2]](#ref-2).
 - "The model can handle data from various subjects and materials" (Sec. 4.2): test subjects are also in training (Sec. 4.1).
-- Sentiment: "more robust to noisy data" (Sec. 4.3), yet 54.4% of predictions are neutral against 30.0% true (Table 7); with a decoder trained without pretrained weights the pipeline labels every sentence neutral (precision 10.0, recall 33.3, accuracy 30.0; Tables 6-7; inference).
+- Sentiment: "more robust to noisy data" (Sec. 4.3), yet 54.4% of predictions are neutral against 30.0% true (Table 7); with a decoder trained without pretrained weights the pipeline labels every sentence neutral (precision 10.0, recall 33.3, accuracy 30.0; Tables 6-7)<!--calc-->.
 - Word boundaries come from eye-tracking fixations (Appendix B), a use-time eye-tracker requirement the paper does not discuss.
 
 ## What the field needs next

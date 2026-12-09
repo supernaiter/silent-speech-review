@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the sensor (M05), eight channels of biaxial silicon strain gauges near the mouth, and the decoder (M06), a 3D CNN over the 2 × 4 channel layout; both are standard. Its channel ablation (49.87% with 2 channels, 87.53% with 8, on 100 words; Fig. 3d) is its strongest evidence; the sEMG control has the gauges' contact area and half the channels, and conventional-size electrodes are not run on the words (Fig. 5). The end-to-end head adds 1.26 points over an SVM on convolutional features, winning 4 of 5 folds (Supplementary Table 5) (inference). The test (M12) pools two subjects' recording sets at random and reports no seeds, behind the 15 of 24 priors that test three or more speakers (Appendix); a held-out set reaches 56% before adaptation (Supplementary Table 8).
+The paper [[1]](#ref-1) changes the sensor (M05), eight channels of biaxial silicon strain gauges near the mouth, and the decoder (M06), a 3D CNN over the 2 × 4 channel layout; both are standard. Its channel ablation (49.87% with 2 channels, 87.53% with 8, on 100 words; Fig. 3d) is its strongest evidence; the sEMG control has the gauges' contact area and half the channels, and conventional-size electrodes are not run on the words (Fig. 5). The end-to-end head adds 1.26 points over an SVM on convolutional features, winning 4 of 5 folds (Supplementary Table 5)<!--calc-->. The test (M12) pools two subjects' recording sets at random and reports no seeds, behind the 15 of 24 priors that test three or more speakers (Appendix); a held-out set reaches 56% before adaptation (Supplementary Table 8).
 
 ## Against the field, component by component
 
 ### M05 Sensors: strain channel count
 
-**Usual approach:** 20 of 24 prior word classifiers in the setting used surface EMG, 18 on several channels; of 4 mechanical priors, a throat accelerometer [[2]](#ref-2), a throat graphene gauge, 54.6% on 15 classes [[3]](#ref-3), and two triboelectric films in series [[4]](#ref-4) give one output channel each, while E-MASK put eight strain sensors on a mask, 84.4% on 21 commands [[5]](#ref-5) (pattern match, Appendix).
+**Usual approach:** 20 of 24 prior word classifiers in the setting used surface EMG, 18 on several channels; of 4 mechanical priors, a throat accelerometer [[2]](#ref-2), a throat graphene gauge, 54.6% on 15 classes [[3]](#ref-3), and two triboelectric films in series [[4]](#ref-4) give one output channel each, while E-MASK put eight strain sensors on a mask, 84.4% on 21 commands [[5]](#ref-5) (Appendix).
 
 **State of the art:** in 2026 a neck-worn strain choker reaches 85.8% on 26 words under subject-independent folds over 6 participants [[6]](#ref-6) [later], a triboelectric sensor 95.83% on 30 words at its best window overlap [[7]](#ref-7) [later]; neither tests 100 words or the target's mixed folds of two subjects, so the accuracies do not compare.
 
@@ -49,19 +49,19 @@ Eight strain channels predate it: besides E-MASK, the authors list an 18-channel
 
 ### M06 Decoder: 3D CNN over the channel grid
 
-**Usual approach:** no single rule among 24 priors: HMM in 6 (2001–2010), LDA or SVM in 5, neural networks in 6, several compared in 6, nearest stored example in 1 (pattern match, Appendix).
+**Usual approach:** no single rule among 24 priors: HMM in 6 (2001–2010), LDA or SVM in 5, neural networks in 6, several compared in 6, nearest stored example in 1 (Appendix).
 
 **State of the art:** in 2026 a CNN-LSTM on a triboelectric sensor reaches 95.83% on 30 words [[7]](#ref-7) [later].
 
-The text claims "at least 15% higher" than a plain SVM (Fig. 3c), but CONV + SVM reaches 86.27% against 87.53%, with per-fold differences of +0.15, +3.05, +1.35, −0.05 and +1.8 points (Supplementary Table 5) (inference). If CONV + SVM uses the paper's own features (undefined in the table), they carry the gain over the plain SVM (69.23%). Verdict: standard.
+The text claims "at least 15% higher" than a plain SVM (Fig. 3c), but CONV + SVM reaches 86.27% against 87.53%, with per-fold differences of +0.15, +3.05, +1.35, −0.05 and +1.8 points (Supplementary Table 5)<!--calc-->. If CONV + SVM uses the paper's own features (undefined in the table), they carry the gain over the plain SVM (69.23%). Verdict: standard.
 
 ### M12 Evaluation: speakers and test split
 
-**Usual approach:** a random or cross-validated split within recordings, 13 of 24 priors; 15 of 24 test three or more speakers and 2 of 24 hold out a session (pattern match, Appendix), among them [[10]](#ref-10).
+**Usual approach:** a random or cross-validated split within recordings, 13 of 24 priors; 15 of 24 test three or more speakers and 2 of 24 hold out a session (Appendix), among them [[10]](#ref-10).
 
 **State of the art:** in 2026 subject-independent 5-fold tests over 6 participants give 85.8% on 26 words [[6]](#ref-6) [later].
 
-Random folds can split one recording group, such as the A6 sets, across training and test (Fig. 3b, Supplementary Table 8). With B and A1–A5 in training, A6 reaches 56% from scratch, 83% and 88% after one and two A6 sets are added (Supplementary Table 8), 31.53 points below the pooled mean on a subject-A-only test (inference), as in the 80.77% to 38.85% session drop on 65 sEMG words from nine speakers [[10]](#ref-10). The authors call two adaptation sets "manageable customization" (Supplementary Table 8). Verdict: behind, typical of the field: two speakers against three or more in 15 of 24 priors and no seeds (Appendix), as for [[4]](#ref-4); the held-out test, run by 2 of 24 priors, is its strength.
+Random folds can split one recording group, such as the A6 sets, across training and test (Fig. 3b, Supplementary Table 8). With B and A1–A5 in training, A6 reaches 56% from scratch, 83% and 88% after one and two A6 sets are added (Supplementary Table 8), 31.53 points below the pooled mean on a subject-A-only test<!--calc-->, as in the 80.77% to 38.85% session drop on 65 sEMG words from nine speakers [[10]](#ref-10). The authors call two adaptation sets "manageable customization" (Supplementary Table 8). Verdict: behind, typical of the field: two speakers against three or more in 15 of 24 priors and no seeds (Appendix), as for [[4]](#ref-4); the held-out test, run by 2 of 24 priors, is its strength.
 
 ## The 13 components
 
@@ -71,20 +71,20 @@ Random folds can split one recording group, such as the A6 sets, across training
 | M02 Training-only supervision | Word class labels | Class labels | – | standard |
 | M03 Training and adaptation | Pooled over two subjects; transfer tests | Per-speaker or pooled | – | standard |
 | M04 Use-time action | Silent articulation | Stated production mode | – | standard |
-| M05 Sensors | 8 silicon strain-gauge channels | Surface EMG; prior n = 24 (pattern match 20) | 85.8%, 26 words, 2026 [[6]](#ref-6) | standard |
+| M05 Sensors | 8 silicon strain-gauge channels | Surface EMG; prior n = 24 (20) | 85.8%, 26 words, 2026 [[6]](#ref-6) | standard |
 | M06 Processing and decoding | 3D CNN, 2 x 4 channel grid | No single rule; prior n = 24 | 95.83%, 30 words, best window overlap, 2026 [[7]](#ref-7) | standard |
 | M07 Lexicon and LM | None, 100-way closed set | None (closed set) | – | not applicable |
 | M08 Output | Word class | Word class | – | standard |
 | M09 Confirmation | None offline | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Prompted LRW words, cited as LRW-1000 | Prompted labels | – | standard |
-| M12 Evaluation | Random five folds; held-out set A6 | Three or more speakers; prior n = 24 (pattern match 15) | 85.8%, subject-independent, 2026 [[6]](#ref-6) | behind |
+| M12 Evaluation | Random five folds; held-out set A6 | Three or more speakers; prior n = 24 (15) | 85.8%, subject-independent, 2026 [[6]](#ref-6) | behind |
 | M13 Device and cost | Skin gauges, bench DAQ | Laboratory prototype | – | standard |
 
 ## Where the claims outrun the evidence
 
 - Silicon's "more accurate system for SSI" (Results) rests on sensitivity and one word's waveforms against metal (Fig. 2g–i); no metal or organic gauge is classified.
-- The data are "100 LRW words" (Data availability), English as in LRW (Fig. 4b), but the Fig. 1 caption and ref. 48 name LRW-1000, a Mandarin benchmark (inference).
+- The data are "100 LRW words" (Data availability), English as in LRW (Fig. 4b), but the Fig. 1 caption and ref. 48 name LRW-1000, a Mandarin benchmark<!--calc-->.
 - Fig. 3e gives 87.53% as the 3D-convolution average, the text 91.55% for the same Fold 3 matrix (Results).
 - The summary's "eight EMG electrodes" form four channels (Fig. 5g).
 - "Phoneme unit recognition" (Conclusion) rests on word classification only (Fig. 3).
@@ -151,9 +151,9 @@ Data behind this review. Full texts of the papers are not included.
 
 - [EarCommand: "Hearing" Your Silent Speech Commands In Ear](../earcommand-hearing-your-silent-speech-commands-in-ear/) (2022). Earphone SSI senses ear-canal deformation with inaudible in-ear echoes to recognize silently mouthed commands; abstract reports 10.02% WER on 32 word commands and 12.33% on 25 sentence commands.
 - [EchoSpeech: Continuous Silent Speech Recognition on Minimally-obtrusive Eyewear Powered by Acoustic Sensing](../echospeech-continuous-silent-speech-recognition-on-minimally-obtrusive-eyewear-powered-by-acoustic/) (2023). Glasses-mounted inaudible FMCW sonar recognizes silent speech from facial skin echoes: 4.5% WER on 31 commands and 6.1% on connected digits in 12 users, with walking/noise tests and a 73.3 mW demo.
-- [WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions](../wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) (2023). WESPER trains a whisper-to-normal converter with no paired data (M02, ahead); its unit route (M06) is untested against baselines, and its ASR gain trails a recognizer fine-tuned on labelled whisper.
+- [WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions](../wesper-zero-shot-and-realtime-whisper-to-normal-voice-conversion-for-whisper-based-speech-interactions/) (2023). WESPER trains a whisper-to-normal converter with no paired data, ahead of the field; its unit route is untested against baselines, and its ASR gain trails a recognizer fine-tuned on whisper.
 - [End-to-End Silent Speech Recognition with Acoustic Sensing](../end-to-end-silent-speech-recognition-with-acoustic-sensing/) (2021). Standard on sensing and decoding: phone-sonar phase features and an attention decoder work on 54 mouthed sentences of 29 words; the cross-user claim rests on tuning data that include the test users.
-- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor (M05) and decoder (M06): one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
+- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor and decoder: one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
 - [Unvoiced: Designing an LLM-assisted Unvoiced User Interface using Earables](../unvoiced-designing-an-llm-assisted-unvoiced-user-interface-using-earables/) (2024). Twin-IMU earable captures jaw motion during unvoiced speech; spectrograms are transcribed by Whisper and gaps filled by GPT-4, giving 93-99% task completion and 0.07-0.14 WER across 19 users.
 
 ---

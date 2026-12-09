@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper changes the recording design (M04) and the evaluation protocol (M12) [[1]](#ref-1). M12 is ahead: held-out recording days, pipeline selection nested in the training days and a label-permutation null occur together in none of 114 prior scalp-EEG studies (pattern match) nor in the 21 whole-wiki full-text matches (Appendix), and the protocol separates an articulated effect from an imagined null across eight held-out days. M04 is standard: three speakers with overt and covert speech, EEG and facial EMG over many sessions were recorded before it [[2]](#ref-2). M05 is behind three prior imagined-speech studies that record EMG [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5). The main claim holds: the nested imagined estimate, 7.62%, is below the 8.13% bound at 80% power (§3.4, §2.9). Describing each result as generalisation to "a recording day the decoder has not seen" (§2.8) is stronger than the transductive projection the authors disclose (§2.7).
+The paper changes the recording design (M04) and the evaluation protocol (M12) [[1]](#ref-1). M12 is ahead: held-out recording days, pipeline selection nested in the training days and a label-permutation null occur together in none of 114 prior scalp-EEG studies nor in the 21 full-text matches (Appendix), and the protocol separates an articulated effect from an imagined null across eight held-out days. M04 is standard: three speakers with overt and covert speech, EEG and facial EMG over many sessions were recorded before it [[2]](#ref-2). M05 is behind three prior imagined-speech studies that record EMG [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5). The main claim holds: the nested imagined estimate, 7.62%, is below the 8.13% bound at 80% power (§3.4, §2.9). Describing each result as generalisation to "a recording day the decoder has not seen" (§2.8) is stronger than the transductive projection the authors disclose (§2.7).
 
 ## Against the field, component by component
 
 ### M04 Use-time action: deep single-speaker recording
 
-**Usual approach:** no multi-session or held-out-day term in 100 of 114 prior studies (pattern match, Appendix); Nieto et al. record pronounced and inner speech in three sessions on one day [[3]](#ref-3). DarijaEEG records one speaker on eight days (§2.3).
+**Usual approach:** no multi-session or held-out-day term in 100 of 114 prior studies (Appendix); Nieto et al. record pronounced and inner speech in three sessions on one day [[3]](#ref-3). DarijaEEG records one speaker on eight days (§2.3).
 
 **State of the art:** in 2026, three speakers in overt and covert tasks with EEG, facial EMG and audio over many sessions, without a decoder [[2]](#ref-2). The same group's [concurrent] UGR-MINDVOICE, named by citation, pairs overt and covert speech over 1–2 sessions [[6]](#ref-6); ten EEG sessions of one participant exist for inner speech [[4]](#ref-4), not cited by the paper.
 
@@ -49,7 +49,7 @@ Darija adds data, not design. The authors concede the confounds: "the imagined b
 
 ### M05 Measurement: no EMG derivation
 
-**Usual approach:** no EMG term in 71 of 114 (pattern match, Appendix); DarijaEEG records 64 EEG channels and audio (§2.4).
+**Usual approach:** no EMG term in 71 of 114 (Appendix); DarijaEEG records 64 EEG channels and audio (§2.4).
 
 **State of the art:** facial EMG with EEG and audio in every session, overt and covert (2026) [[2]](#ref-2).
 
@@ -57,15 +57,15 @@ The authors read their articulated maps as "consistent with a large peripheral c
 
 ### M06 Decoding: reference pipelines
 
-**Usual approach:** EEGNet-family CNNs are the most frequent named architecture (38 of 114, pattern match), tangent-space features next (25); the paper runs both (§2.7).
+**Usual approach:** EEGNet-family CNNs are the most frequent named architecture (38 of 114), tangent-space features next (25); the paper runs both (§2.7).
 
-**State of the art:** in 2025, MultiDiffNet with Mixup reaches 12.12% (base 11.62%, EEGNet 10.61%) on held-out subjects, 11 classes, near 9.1% chance (inference), normalizing with the scored subjects' own trials (Sec. 3.3) [[7]](#ref-7). Held-out subject and held-out day differ, so the values do not rank.
+**State of the art:** in 2025, MultiDiffNet with Mixup reaches 12.12% (base 11.62%, EEGNet 10.61%) on held-out subjects, 11 classes, near 9.1% chance<!--calc-->, normalizing with the scored subjects' own trials (Sec. 3.3) [[7]](#ref-7). Held-out subject and held-out day differ, so the values do not rank.
 
 The networks are untuned (§2.7); pretrained models are left to the same group's [concurrent] benchmark [[8]](#ref-8). Verdict: standard.
 
 ### M12 Evaluation: partitions, selection and controls
 
-**Usual approach:** random or k-fold split, 56 of 114 (pattern match, Appendix); held-out session 14, nested selection 3, permutation null 7. The paper holds out each of eight days (§2.8).
+**Usual approach:** random or k-fold split, 56 of 114 (Appendix); held-out session 14, nested selection 3, permutation null 7. The paper holds out each of eight days (§2.8).
 
 **State of the art:** in 2026, nested cross-validation on nine datasets left within-category decoding mostly at chance, best 62.7% pairwise [[9]](#ref-9); [concurrent] covert-speech EEG pairs leave-one-block-out with a within-block permutation null (20.01%) over 57 participants [[10]](#ref-10).
 
@@ -78,15 +78,15 @@ Each read prior lacks a part: Csaky et al. pool sessions and could not evaluate 
 | M01 Training-time action | Cued production | Cued trials | – | standard |
 | M02 Training-only supervision | Word labels only | Class labels | – | standard |
 | M03 Training and adaptation | Per-participant training; optional unsupervised recentring | Per-participant training | – | standard |
-| M04 Use-time action | One speaker, eight days, paired conditions | No multi-session term (pattern match 100) | Overt and covert, EEG+EMG, many sessions (2026) [[2]](#ref-2) | standard |
-| M05 Sensors | 64-channel EEG and audio, no EMG | No EMG term (pattern match 71) | Facial EMG with EEG, every session (2026) [[2]](#ref-2) | behind |
-| M06 Processing and decoding | Ten linear pipelines, two CNNs | EEGNet-family CNN (pattern match 38) | 12.12% held-out subjects, 11 classes (2025) [[7]](#ref-7) | standard |
+| M04 Use-time action | One speaker, eight days, paired conditions | No multi-session term (100) | Overt and covert, EEG+EMG, many sessions (2026) [[2]](#ref-2) | standard |
+| M05 Sensors | 64-channel EEG and audio, no EMG | No EMG term (71) | Facial EMG with EEG, every session (2026) [[2]](#ref-2) | behind |
+| M06 Processing and decoding | Ten linear pipelines, two CNNs | EEGNet-family CNN (38) | 12.12% held-out subjects, 11 classes (2025) [[7]](#ref-7) | standard |
 | M07 Lexicon and LM | None; closed set | None | – | not applicable |
 | M08 Output | One of fifteen word labels | Class label | – | standard |
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | Cue labels; audio check | Cue-defined labels | – | standard |
-| M12 Evaluation | Held-out days, nested selection, controls | Random or k-fold split (pattern match 56) | Nested CV, nine datasets, 62.7% pairwise (2026) [[9]](#ref-9) | ahead |
+| M12 Evaluation | Held-out days, nested selection, controls | Random or k-fold split (56) | Nested CV, nine datasets, 62.7% pairwise (2026) [[9]](#ref-9) | ahead |
 | M13 Device and cost | Offline; 64-channel gel cap | Offline laboratory EEG | – | standard |
 
 ## Where the claims outrun the evidence
@@ -164,10 +164,10 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Surface EMG
 
 - [A 1000-hour EEG-EMG-audio dataset of Japanese speech production](../a-1000-hour-eeg-emg-audio-dataset-of-japanese-speech-production/) (2026). A 1020-hour EEG-EMG-audio dataset of Japanese overt speech from three participants, with signal-quality and physiological validation but no decoding benchmarks.
-- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse (M03) and a live 21-day test (M12) depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
-- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 ledger studies (M08, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
+- [AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration](../aessi-an-around-ear-silent-speech-interface-for-cross-day-online-reuse-without-test-day-calibrat/) (2026). Cross-day reuse and a live 21-day test depart from the usual design but have priors, so standard. The live test scores a different model and cannot validate the 92.24% holdout.
+- [Affect Decoding in Phonated and Silent Speech Production from Surface EMG](../affect-decoding-in-phonated-and-silent-speech-production-from-surface-emg/) (2026). Affect decoded from silent-articulation EMG, a design absent from 99 studies (output, ahead); it works within subject, nears chance across speakers, and is not separated from facial expression.
 - [Comparison of sEMG Encoding Accuracy Across Speech Modes Using Articulatory and Phoneme Features](../comparison-of-semg-encoding-accuracy-across-speech-modes-using-articulatory-and-phoneme-features/) (2026). Applies an ECoG articulatory-versus-phoneme encoding comparison (Chartier 2018) to sEMG in three speech modes; the gain is small, mode contrasts are confounded, and no decoder is tested.
-- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is new to the ledger (M05, ahead); span masking (M03) adds a non-significant clean gain; seen speakers only (M12, behind).
+- [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/) (2026). Speech synthesis from fused sEMG and lip video is without precedent (sensing, ahead); span masking adds a non-significant clean gain; seen speakers only (evaluation, behind).
 - [CS-ETS: Chaos-Inspired Samba-Based EMG-To-Speech Synthesis with Nonlinear Chaotic Losses](../cs-ets-chaos-inspired-samba-based-emg-to-speech-synthesis-with-nonlinear-chaotic-losses/) (2026). Smaller chaos-inspired Samba-based EMG-to-speech model with nonlinear losses; WER improves modestly from 42.20% to 41.26% while parameters drop from 54.10M to 32.03M.
 
 ---

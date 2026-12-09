@@ -41,7 +41,7 @@ The paper changes training-only supervision (M02): two lip action units estimate
 
 ### M02 Training-only supervision: action-unit regression
 
-**Usual approach:** 84 of 85 prior AVSR decoders put no auxiliary target on the visual stream (pattern match complement, Appendix); am-LSTM adds class-label losses to speed convergence [[6]](#ref-6). Other visual-stream targets: acoustic-feature reconstruction (§II-b, [[7]](#ref-7)), cross-modal reconstruction [[8]](#ref-8), an adversarial speaker loss [[9]](#ref-9). New is the target type, action units (AU25, AU26, §III-B). LRS2 systems used word-level pre-training [[3]](#ref-3), [[10]](#ref-10) and babble [[10]](#ref-10).
+**Usual approach:** 84 of 85 prior AVSR decoders put no auxiliary target on the visual stream (complement, Appendix); am-LSTM adds class-label losses to speed convergence [[6]](#ref-6). Other visual-stream targets: acoustic-feature reconstruction (§II-b, [[7]](#ref-7)), cross-modal reconstruction [[8]](#ref-8), an adversarial speaker loss [[9]](#ref-9). New is the target type, action units (AU25, AU26, §III-B). LRS2 systems used word-level pre-training [[3]](#ref-3), [[10]](#ref-10) and babble [[10]](#ref-10).
 
 **State of the art:** Of 164 [later] AVSR studies only the authors' group trains with action units (Appendix). With 30 h of labelled LRS3, USR 2.0 (2026) reaches 2.2% AV WER from unlabelled video [[11]](#ref-11); low-label AVSR now leans on unlabelled data, not targets from an external face model.
 
@@ -51,7 +51,7 @@ The [concurrent] Transformer matches audio without the loss (13.06% against 13.6
 
 **Usual approach:** 55 of 85 prior AVSR decoders mention feature concatenation and 3 use one decoder attention per modality, like WLAS [[12]](#ref-12); the 3 cross-modal attention hits are no designs (Appendix); gating is older [[13]](#ref-13). AV Align is from 2018 [[4]](#ref-4); the new variants are insignificant (§IV-G).
 
-**State of the art:** Serdyuk et al. (2022) reach 2.9% LRS3 WER with video against 6.1% audio-only under 0 dB babble [[14]](#ref-14); Whisper-Flamingo lists 1.9% for another system [[15]](#ref-15). The paper's 0 dB gain is 26.7% (inference, [[2]](#ref-2)), on another corpus, noise and metric.
+**State of the art:** Serdyuk et al. (2022) reach 2.9% LRS3 WER with video against 6.1% audio-only under 0 dB babble [[14]](#ref-14); Whisper-Flamingo lists 1.9% for another system [[15]](#ref-15). The paper's 0 dB gain is 26.7% (<!--calc-->[[2]](#ref-2)), on another corpus, noise and metric.
 
 AV Align scored 14.1% against 14.3% CER audio-only on LRS2 [[3]](#ref-3); on Mandarin broadcast speech in white noise, 19.21% against 18.65% at 0 dB while WLAS gained 33.8% relative [[5]](#ref-5). That staged-trained WLAS contradicts a problem "both data and model invariant" (§IV-H); as the authors state, AV Cat omits WLAS pre-training and alternating training (§IV-H), so it does not rank fusions. Verdict: standard.
 
@@ -68,24 +68,24 @@ AV Align scored 14.1% against 14.3% CER audio-only on LRS2 [[3]](#ref-3); on Man
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Voiced speech video | Voiced video | – | standard |
-| M02 Training-only supervision | Action-unit regression (AU25, AU26) | No auxiliary target on the visual stream (prior AVSR, 85) (pattern match 84) | [[11]](#ref-11) (2026): 2.2% LRS3 AV WER, 30 h labelled | ahead |
+| M02 Training-only supervision | Action-unit regression (AU25, AU26) | No auxiliary target on the visual stream (prior AVSR, 85) (84) | [[11]](#ref-11) (2026): 2.2% LRS3 AV WER, 30 h labelled | ahead |
 | M03 Training and adaptation | Noise curriculum, no pre-training | Supervised, noise-augmented | – | standard |
 | M04 Use-time action | Noisy speech with lip video | Overt speech | – | standard |
 | M05 Sensors | Log-mel audio; 36x36 RGB lip crops | Mic plus camera | – | standard |
-| M06 Processing and decoding | AV Align cross-modal attention | Feature concatenation (prior AVSR, 85) (pattern match 55) | [[14]](#ref-14) (2022): 2.9% LRS3 WER, 0 dB babble | standard |
+| M06 Processing and decoding | AV Align cross-modal attention | Feature concatenation (prior AVSR, 85) (55) | [[14]](#ref-14) (2022): 2.9% LRS3 WER, 0 dB babble | standard |
 | M07 Lexicon and LM | No external LM; beam 10 | Mixed | – | standard |
 | M08 Output | Characters | Characters or subwords | – | standard |
 | M09 Confirmation | None | Offline | – | not applicable |
 | M10 Correction | None | Offline | – | not applicable |
 | M11 Reference construction | TCD-TIMIT splits; LRS2 test | Benchmark splits | – | standard |
-| M12 Evaluation | Five runs; one noise type, seen in training | Stated SNRs, no run variability (prior AVSR, 85) (pattern match 47) | [[11]](#ref-11) (2026): 2.9±0.1% LRS3 AV WER, three seeds | standard |
+| M12 Evaluation | Five runs; one noise type, seen in training | Stated SNRs, no run variability (prior AVSR, 85) (47) | [[11]](#ref-11) (2026): 2.9±0.1% LRS3 AV WER, three seeds | standard |
 | M13 Device and cost | No runtime or size figures | Rarely reported | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The claim that AV Align alone models the alignment (§I) is contradicted by §II, which describes Tao and Busso's per-frame visual context vector [[7]](#ref-7).
-- Attention over the full visual memory ignores order (§III-A), so "identical" error after time reversal (§IV-F) follows by construction and cannot separate content from position (inference).
-- The clean gain of 6.4% (§IV-D.3) has overlapping intervals, as the authors note; their [concurrent] table implies 4.9% (inference) [[2]](#ref-2).
+- Attention over the full visual memory ignores order (§III-A), so "identical" error after time reversal (§IV-F) follows by construction and cannot separate content from position<!--calc-->.
+- The clean gain of 6.4% (§IV-D.3) has overlapping intervals, as the authors note; their [concurrent] table implies 4.9%<!--calc--> [[2]](#ref-2).
 - The authors concede the systems "do not fall back to audio-only performance" (§IV-I).
 
 ## What the field needs next
@@ -151,12 +151,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads (M04) and t-CWT band analysis with pseudo-PAC (M06) are standard; evaluation (M12) is behind: no chance level, features chosen on all trials.
+- [A comparison of oscillatory characteristics in covert speech and speech perception](../a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/) (2020). Perception-then-covert dyads and t-CWT band analysis with pseudo-PAC are standard; evaluation is behind: no chance level, features chosen on all trials.
 - [Brain2Char: a deep architecture for decoding text from brain recordings](../brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings/) (2020). Character CTC decoding from ECoG; all changes are standard. The 7.0-10.6% WER relies on repeated sentences, as the authors concede, and unseen sentences average 80% WER.
-- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading (M04) and CTC decoding (M06); 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
-- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs (M06) and ImageNet weights (M03) were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
-- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays (M06) and overt-speech confound controls (M12) are standard: both have read priors, T5 alone carries them, and folds share words.
-- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise (M06) is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
+- [Continuous Silent Speech Recognition using EEG](../continuous-silent-speech-recognition-using-eeg/) (2020). Standard on silent reading and CTC decoding; 83% WER on 30 sentences repeated in training, with an undisclosed 4-gram LM and no chance baseline, does not show EEG decoding.
+- [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/) (2020). Scalogram CNNs and ImageNet weights were new for imagined speech but standard: effects not isolated; 93% imagination sits on a 43.77% pre-stimulus floor (Table 1).
+- [Decoding spoken English from intracortical electrode arrays in dorsal precentral gyrus](../decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus/) (2020). 39-phoneme decoding from dorsal Utah arrays and overt-speech confound controls are standard: both have read priors, T5 alone carries them, and folds share words.
+- [Discriminative Multi-modality Speech Recognition](../discriminative-multi-modality-speech-recognition/) (2020). Enhance-then-AV-recognise is standard: video used twice predates it (2002, 2013); LRS3 0 dB WER 41.1% to 25.5%, but a lone run, a clean-trained AV baseline and copied baselines.
 
 ---
 

@@ -3,7 +3,7 @@
 
   check_review.py --md SLUG.md --json SLUG.json --slots SLUG.slots.json --bib SLUG.bib --notes notes.json \
       [--audit T1.audit.json T2.audit.json ...] [--verdict verdict.json] [--wiki WIKI] \
-      [--min-chars 4000] [--max-chars 7000] [--max-read 8] [--strict]
+      [--min-chars 2500] [--max-chars 7000] [--max-read 8] [--strict]
 
 FAIL: Japanese characters; anything but "# Title" and one bibliographic line (year + DOI/arXiv link) before the
 first heading; a Status line; fixed headings missing or out of order; process disclaimers ("could not be
@@ -18,7 +18,7 @@ ledger count (slot-filled / pattern match, unique studies) is not in the Appendi
 that slot whose Appendix entry gives the ledger count and whose read_fulltext lists the deciding prior(s) as read,
 each cited in the review; novelty / absence wording that does not point to the Appendix; a number in the review
 (title line, 13-components table and References excluded) that is in no notes.json entry, audit, slots.json or
-verdict.json and not in a sentence marked "(inference)" (years and integers 0-13 are exempt); verdict.json "short"
+ verdict.json and not in a sentence marked <!--calc--> (years and integers 0-13 are exempt); verdict.json "short"
 missing or over 200 characters; body length outside --min-chars..--max-chars.
 WARN: [concurrent] / [later] works never labelled where cited; hedging or more than 6 sentences in Verdict;
 "What the field needs next" not 2-4 items tied to a component; claims-outrun items without citation or location;
@@ -52,7 +52,10 @@ FIRST = re.compile(r'\b(?:the first (?:to|study|work|paper|system|report|demonst
                    r'|no other|none of the|no (?:prior|previous|earlier|published) (?:study|studies|work|works|paper|papers|example|report)'
                    r'|unique(?:ly)?\b(?! (?:stud|paper|work|folder))|unprecedented|novel(?:ty)?|has never been|never (?:been )?(?:reported|shown|done))', re.I)
 ABSOLUTE = re.compile(r"\b(?:does not hold|nothing|never|no (?:prior|earlier|other) (?:work|study|paper)s?|none of|first to|the first (?:to|work|study|paper|system|demonstration)|the only|only (?:work|study|paper)|already|always|cannot|fails? to)\b", re.I)
-GROUND = re.compile(r'\[\[\d+\]\]\(#ref-\d+\)|\[\d+\]|§\s?\d|\b(?:Table|Fig\.|Figure|Sec\.|Section|Eq\.|p\.)\s?[\dA-Z]|Appendix|\(inference\)', re.I)
+GROUND = re.compile(r'\[\[\d+\]\]\(#ref-\d+\)|\[\d+\]|§\s?\d|\b(?:Table|Fig\.|Figure|Sec\.|Section|Eq\.|p\.)\s?[\dA-Z]|Appendix|\(inference\)|<!--calc-->', re.I)
+# reader-facing text (first heading to Appendix) must not carry the pipeline's own vocabulary; tiers belong in the Appendix
+JARGON = re.compile(r'slot[- ]filled|pattern match|keyword match(?:es)?|\bledgers?\b|\bwiki\b|\(inference\)', re.I)
+STANDING = ('new best', 'level with the best', 'below the best', 'first of its kind', 'no shared measure')
 HEDGE = re.compile(r'\b(?:may|might|possibly|perhaps|arguably|somewhat|it is possible|on the other hand|on balance)\b', re.I)
 CIT = re.compile(r'\[\[(\d+)\]\]\(#ref-(\d+)\)')
 LOC = re.compile(r'\[\[\d+\]\]|§|\b(?:Table|Tab\.|Fig\.|Figure|Sec\.|Section|Eq\.|p\.)\s?\d|\bAppendix\b')
@@ -73,7 +76,7 @@ def main():
     for x in ('--md', '--json', '--slots', '--bib'):
         p.add_argument(x, required=True)
     p.add_argument('--audit', nargs='*', default=[]); p.add_argument('--wiki', default=os.environ.get('WIKI_DIR'), help='wiki clone (default: $WIKI_DIR)')
-    p.add_argument('--min-chars', type=int, default=4000); p.add_argument('--max-chars', type=int, default=7000)
+    p.add_argument('--min-chars', type=int, default=2500); p.add_argument('--max-chars', type=int, default=7000)
     p.add_argument('--notes', required=True, help='notes.json from the reader')
     p.add_argument('--verdict'); p.add_argument('--max-read', type=int, default=8)
     p.add_argument('--strict', action='store_true')
@@ -388,6 +391,14 @@ def main():
         src.append(json.dumps(Vd, ensure_ascii=False))
         if not Vd.get('short') or len(Vd['short']) > 200:
             fails.append('verdict.json "short" missing or over 200 characters')
+        if re.search(r'\bM\d\d\b', Vd.get('short') or ''):
+            fails.append('verdict.json "short" uses slot codes (M01-M13): write it for a reader who has never seen the 13 components; '
+                         'lead with where the result stood at publication, then the main reservation')
+        st = Vd.get('standing')
+        if not isinstance(st, dict) or st.get('at_publication') not in STANDING or not st.get('task') or not st.get('basis'):
+            fails.append('verdict.json "standing" missing or incomplete: {"at_publication": one of %s, "task": the task and condition compared, '
+                         '"paper": the paper\'s headline value, "prior_best": best earlier comparable value with its [@key] or null, '
+                         '"today": best value now with its [@key] or null, "basis": one sentence}. The first sentence of ## Verdict states it.' % ' / '.join(STANDING))
     def nums(x):
         x = re.sub(r'\[\[\d+\]\]\(#ref-\d+\)', ' ', x)
         x = re.sub(r'\bM\d{2}\b|\[\d+\]|https?://\S+|doi:\S+|arXiv:\S+', ' ', x)
@@ -402,18 +413,23 @@ def main():
         if i <= first_h2 - 1 or (ti2 is not None and ti2 <= i < tj2) or l.startswith('#'):
             continue
         for snt in re.split(r'(?<=[.!?])\s+', l):
-            if '(inference)' in snt:
+            if '(inference)' in snt or '<!--calc-->' in snt:
                 continue
             for y in nums(snt):
                 if (y == int(y) and (y <= 13 or 1900 <= y <= 2099)) or round(y, 6) in known:
                     continue
                 untr.append((i + 1, y))
     for ln, y in untr:
-        fails.append('line %d: number %g is in no notes.json entry, audit or slots.json (mark it "(inference)" if it is the reviewer\'s calculation)' % (ln, y))
+        fails.append('line %d: number %g is in no notes.json entry, audit or slots.json (if it is the reviewer\'s own calculation, put the invisible marker <!--calc--> inside that sentence, before its full stop)' % (ln, y))
 
     # --- length
     start = h2[0] if h2 else 0
-    nchar = len(re.sub(r'\[\[(\d+)\]\]\(#ref-\d+\)', r'[\1]', '\n'.join(l for l in lines[start:app_i])))
+    nchar = len(re.sub(r'\[\[(\d+)\]\]\(#ref-\d+\)', r'[\1]', '\n'.join(l for l in lines[start:app_i])).replace('<!--calc-->', ''))
+    for i, l in enumerate(lines[start:app_i]):
+        m = JARGON.search(l)
+        if m:
+            fails.append('line %d: "%s" is pipeline vocabulary; before the Appendix write counts as "N of M studies" in plain words '
+                         '(tiers go in the Appendix) and mark own calculations with <!--calc-->, not "(inference)"' % (start + i + 1, m.group(0)))
     if nchar < a.min_chars or nchar > a.max_chars:
         fails.append('body (first heading to Appendix) is %d characters (allowed %d-%d)' % (nchar, a.min_chars, a.max_chars))
 

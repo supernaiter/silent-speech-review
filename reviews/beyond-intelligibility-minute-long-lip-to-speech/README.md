@@ -76,18 +76,18 @@ Without the LLM, C3LS trails AlignDiT offline in WER (17.34% against 16.11%) but
 | M03 Training and adaptation | USR2.0 as is; LTTS from F5-TTS, one seed | Supervised training | – | standard |
 | M04 Use-time action | Voiced speech | Voiced speech | – | standard |
 | M05 Sensors | Face view, mouth crops, landmarks | RGB video | – | standard |
-| M06 Processing and decoding | Lip reader, LLM, lip-and-text TTS; 2-s streaming | Direct, offline; of 151 prior (pattern match 137) | LipVoicer in [[9]](#ref-9) 20.62% LRS3 WER | standard |
-| M07 Lexicon and LM | LLM corrects a minute from window decodes | No LM correction; of 151 prior (pattern match 151) | [[5]](#ref-5) 17.6% LRS3 VSR WER | standard |
+| M06 Processing and decoding | Lip reader, LLM, lip-and-text TTS; 2-s streaming | Direct, offline; of 151 prior (137) | LipVoicer in [[9]](#ref-9) 20.62% LRS3 WER | standard |
+| M07 Lexicon and LM | LLM corrects a minute from window decodes | No LM correction; of 151 prior (151) | [[5]](#ref-5) 17.6% LRS3 VSR WER | standard |
 | M08 Output | Speech in another voice, plus text | Speech | – | standard |
 | M09 Confirmation | Commits never revised | Mostly absent | – | standard |
 | M10 Correction | None | Mostly absent | – | not applicable |
-| M11 Reference construction | 360 one-minute passages | Sentence items, GRID; of 151 prior (pattern match 55) | [[10]](#ref-10) 20.27% CER, audio input | standard |
-| M12 Evaluation | WER plus Fi, C, Fl (LLM judge) | Listener test; of 151 prior (pattern match 81) | V2SFlow in [[9]](#ref-9) SpeechBERTScore 0.8306 | standard |
+| M11 Reference construction | 360 one-minute passages | Sentence items, GRID; of 151 prior (55) | [[10]](#ref-10) 20.27% CER, audio input | standard |
+| M12 Evaluation | WER plus Fi, C, Fl (LLM judge) | Listener test; of 151 prior (81) | V2SFlow in [[9]](#ref-9) SpeechBERTScore 0.8306 | standard |
 | M13 Device and cost | RTF 0.564, hosted LLM | Cost often reported | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The headline ratios (Sec. 1) omit AlignDiT, which meets the baseline rule of Sec. 6.1: offline Fi-loss 9.8 against 5.3 is a ratio of 0.54, not a third (inference); streaming sets it aside as late (Sec. M), yet the 18.4% comparator also misses the deadline (Table 6).
+- The headline ratios (Sec. 1) omit AlignDiT, which meets the baseline rule of Sec. 6.1: offline Fi-loss 9.8 against 5.3 is a ratio of 0.54, not a third<!--calc-->; streaming sets it aside as late (Sec. M), yet the 18.4% comparator also misses the deadline (Table 6).
 - "Short utterances overestimate existing systems" (Sec. 6.3) compares listener ratings on LRS3 with AVOLA-360, confounding length with corpus; content errors fall at one minute for every system (Table 5; Sec. B.7).
 - USR2.0 trains on four corpora, the baselines on LRS2 or LRS3 (Table 9; Sec. B.3), so the no-LLM gap mixes data with design (as Appendix M notes).
 - Settings were chosen on 30 or 90 of the 360 test clips (Table 8; Sec. F); 60 held-out clips confirm the LLM gain (17.48% to 11.99%, Table S15).
@@ -155,11 +155,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Lip & face video
 
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](../lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
-- [AVSRBench: A Multi-Condition AVSR Benchmark](../avsrbench-a-multi-condition-avsr-benchmark/) (2026). Zero-shot cross-corpus AVSR testing (M12) and a video-call test set (M11) are standard after WildVSR; each condition mixes several shifts, without repeated runs.
-- [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge (M06) and ASR-decoder transfer (M03) are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
-- [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion (M06) is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
-- [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context (M07) and transcript-conditioned AV regeneration (M06) are standard; the context's increment is never measured and no LRS3 number places it.
-- [SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis](../sld-l2s-hierarchical-subspace-latent-diffusion-for-high-fidelity-lip-to-speech-synthesis/) (2026). Codec-latent flow decoder (M06) is standard: quality lead rests on predictors that rate output above ground truth; WER trails V2SFlow; speaker similarity uses reference audio.
+- [AVSRBench: A Multi-Condition AVSR Benchmark](../avsrbench-a-multi-condition-avsr-benchmark/) (2026). Zero-shot cross-corpus AVSR testing and a video-call test set are standard after WildVSR; each condition mixes several shifts, without repeated runs.
+- [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge and ASR-decoder transfer are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
+- [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
+- [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context and transcript-conditioned AV regeneration are standard; the context's increment is never measured and no LRS3 number places it.
+- [SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis](../sld-l2s-hierarchical-subspace-latent-diffusion-for-high-fidelity-lip-to-speech-synthesis/) (2026). Codec-latent flow decoder is standard: quality lead rests on predictors that rate output above ground truth; WER trails V2SFlow; speaker similarity uses reference audio.
 
 ---
 

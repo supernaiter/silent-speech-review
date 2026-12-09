@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes the production mode (M04), the sensor array (M05
 
 **State of the art:** 95.3% on 64 silent words, eight speakers, held-out sessions, EEG plus EMG, pooled pretraining [[6]](#ref-6) [later] (2025), against 86.7% here.
 
-Unlike [[2]](#ref-2) (73.8% for audible models on non-audible data), the target never crosses modes (Sec. 2.3); the mouthed loss is 5.4 points, word error 7.9% to 13.3% (inference). The authors check attention by respiration and trace the opposite claim [[7]](#ref-7) to its subjects' training and feedback (Sec. 4); yet rehearsal had two training tokens per word against four (Sec. 2.3), and chance, 1.5% (inference), is not given. Verdict: standard.
+Unlike [[2]](#ref-2) (73.8% for audible models on non-audible data), the target never crosses modes (Sec. 2.3); the mouthed loss is 5.4 points, word error 7.9% to 13.3%<!--calc-->. The authors check attention by respiration and trace the opposite claim [[7]](#ref-7) to its subjects' training and feedback (Sec. 4); yet rehearsal had two training tokens per word against four (Sec. 2.3), and chance, 1.5%<!--calc-->, is not given. Verdict: standard.
 
 ### M05 Sensors: 11 neck and face sites
 
@@ -61,7 +61,7 @@ It claims more sensors (Sec. 1) but tests no smaller set. The one earlier compar
 
 **State of the art:** On this corpus and split, fused MFCC and wavelet SVMs reach 95.13% mouthed, against 80.77% for MFCC SVMs [[5]](#ref-5) [later] (2010).
 
-With no feature table (Sec. 2.2.1), the gap to an MFCC HMM on the same corpus and split, 79.7% [[4]](#ref-4), is 7.0 points, confounded by its trigger-based segmentation (inference). Earlier systems cut words by audio [[3]](#ref-3) or push-to-talk [[9]](#ref-9); the EMG detector lowers its threshold until every token is labelled (Sec. 2.2.2), so detection errors go unmeasured. Verdict: standard.
+With no feature table (Sec. 2.2.1), the gap to an MFCC HMM on the same corpus and split, 79.7% [[4]](#ref-4), is 7.0 points, confounded by its trigger-based segmentation<!--calc-->. Earlier systems cut words by audio [[3]](#ref-3) or push-to-talk [[9]](#ref-9); the EMG detector lowers its threshold until every token is labelled (Sec. 2.2.2), so detection errors go unmeasured. Verdict: standard.
 
 ### M12 Evaluation: nine speakers, session-mixed split
 
@@ -69,7 +69,7 @@ With no feature table (Sec. 2.2.1), the gap to an MFCC HMM on the same corpus an
 
 **State of the art:** 95.3% on 64 silent words, eight speakers, held-out sessions, EEG plus EMG [[6]](#ref-6) [later] (2025); on this corpus a held-out session gave 38.85% against 80.77% with MFCC SVMs [[5]](#ref-5) [later] (2010).
 
-Raugas et al. use the target's own training and test sets: instances 1 and 3 of both sessions train, instance 2 of each tests [[5]](#ref-5); their held-out session is also described as training on part of session two. The one prior with a held-out session lost 21.1 points [[2]](#ref-2) and this corpus 41.9 (inference). With 1 of 16 priors holding out a session (Appendix), it is not behind. Verdict: standard.
+Raugas et al. use the target's own training and test sets: instances 1 and 3 of both sessions train, instance 2 of each tests [[5]](#ref-5); their held-out session is also described as training on part of session two. The one prior with a held-out session lost 21.1 points [[2]](#ref-2) and this corpus 41.9<!--calc-->. With 1 of 16 priors holding out a session (Appendix), it is not behind. Verdict: standard.
 
 ## The 13 components
 
@@ -91,9 +91,9 @@ Raugas et al. use the target's own training and test sets: instances 1 and 3 of 
 
 ## Where the claims outrun the evidence
 
-- "These recognition rates exceed those reported in the previous literature" (Sec. 5): no earlier silent test exceeds 32 words [[9]](#ref-9), and the cited 97% for mouthed digits [[2]](#ref-2) is within one of 180 test digits of 96.7% here (inference); the other comparators are 60 vocalized Korean words [[11]](#ref-11) [concurrent] and a 108-word, 68% figure (Sec. 1) that matches continuous sentences in [[12]](#ref-12), not the cited [[13]](#ref-13) (inference).
-- Sec. 3.1 counts two vocalized digit errors; Table 1 lists three subjects at 95.0%, three errors at 20 test digits each (inference).
-- Most of the mouthed loss is assigned to Subject 9 (Sec. 3.1); that 20-point gap is 41% of the summed per-subject loss (Table 1; inference).
+- "These recognition rates exceed those reported in the previous literature" (Sec. 5): no earlier silent test exceeds 32 words [[9]](#ref-9), and the cited 97% for mouthed digits [[2]](#ref-2) is within one of 180 test digits of 96.7% here<!--calc-->; the other comparators are 60 vocalized Korean words [[11]](#ref-11) [concurrent] and a 108-word, 68% figure (Sec. 1) that matches continuous sentences in [[12]](#ref-12), not the cited [[13]](#ref-13)<!--calc-->.
+- Sec. 3.1 counts two vocalized digit errors; Table 1 lists three subjects at 95.0%, three errors at 20 test digits each<!--calc-->.
+- Most of the mouthed loss is assigned to Subject 9 (Sec. 3.1); that 20-point gap is 41% of the summed per-subject loss (Table 1)<!--calc-->.
 - The new-user claim of four repetitions (Sec. 4) rests on session-mixed tests.
 
 ## What the field needs next
@@ -165,11 +165,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Surface EMG
 
-- [Modeling Coarticulation in EMG-based Continuous Speech Recognition](../modeling-coarticulation-in-emg-based-continuous-speech-recognition/) (2010). Bundled phonetic-feature streams (M06) are new among non-acoustic recognizers but transfer acoustic-ASR clustering; test-set tuning inflates the gain; speaker-independent and silent claims untested.
-- [Towards a Practical Silent Speech Recognition System](../towards-a-practical-silent-speech-recognition-system/) (2014). Window and sensor-subset changes are standard (M05, M06); per-speaker window gain conflicts with Table 2; one session per speaker (M12, behind); no stated LM (M07).
-- [Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation](../towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation/) (2014). Unlabelled MLLR session adaptation (M03) is standard, not ahead: Maier-Hein et al. 2005 adapted without labels; confidence weighting is not ablated and the adaptation list comes from corpus text.
-- [EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals](../emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals/) (2017). Only new mapping work (M06) is a BLSTM and a 4-way ranking, standard; direct route (M08) unchanged; no silent test (M04) or listener transcription (M12), behind; identity/mood retention unmeasured.
-- [Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy](../silent-speech-recognition-as-an-alternative-communication-device-for-persons-with-laryngectomy/) (2017). Tests seven laryngectomees where 0 of 35 earlier laryngectomy-motivated decoders did (M12, ahead); subset search standard (M05); 10.3% WER rests on a test-sentence grammar (M07, behind).
+- [Modeling Coarticulation in EMG-based Continuous Speech Recognition](../modeling-coarticulation-in-emg-based-continuous-speech-recognition/) (2010). Bundled phonetic-feature streams are new among non-acoustic recognizers but transfer acoustic-ASR clustering; test-set tuning inflates the gain; speaker-independent and silent claims untested.
+- [Towards a Practical Silent Speech Recognition System](../towards-a-practical-silent-speech-recognition-system/) (2014). Window and sensor-subset changes are standard; per-speaker window gain conflicts with Table 2; one session per speaker (evaluation, behind); no stated LM.
+- [Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation](../towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation/) (2014). Unlabelled MLLR session adaptation is standard, not ahead: Maier-Hein et al. 2005 adapted without labels; confidence weighting is not ablated and the adaptation list comes from corpus text.
+- [EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals](../emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals/) (2017). Only new mapping work is a BLSTM and a 4-way ranking, standard; direct route unchanged; no silent test or listener transcription, behind; identity/mood retention unmeasured.
+- [Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy](../silent-speech-recognition-as-an-alternative-communication-device-for-persons-with-laryngectomy/) (2017). Tests seven laryngectomees where 0 of 35 earlier laryngectomy-motivated decoders did (evaluation, ahead); subset search standard; 10.3% WER rests on a test-sentence grammar (language model, behind).
 - [AlterEgo: A Personalized Wearable Silent Speech Interface](../alterego-a-personalized-wearable-silent-speech-interface/) (2018). Wearable headset that recognizes silently articulated words from face and jaw neuromuscular signals and answers through bone-conduction audio; abstract reports 92% median word accuracy in user studies.
 
 ---

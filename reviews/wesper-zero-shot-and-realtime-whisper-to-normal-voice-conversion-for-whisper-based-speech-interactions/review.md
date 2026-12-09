@@ -10,23 +10,23 @@ WESPER [[1]](#ref-1) changes two components: training without paired recordings 
 
 ### M02 Training-only supervision: whisper and normal pairing
 
-**Usual approach:** Of 60 unique studies converting whispered, murmured or alaryngeal speech to voiced speech, 39 train on time-aligned parallel pairs (pattern match, Appendix). DTW is the usual alignment [[3]](#ref-3). WESPER uses none: its encoder is pretrained on 960 hours of Librispeech, an LPC-simulated whisper copy of it, and 58 hours of wTIMIT (§3.1).
+**Usual approach:** Of 60 unique studies converting whispered, murmured or alaryngeal speech to voiced speech, 39 train on time-aligned parallel pairs (Appendix). DTW is the usual alignment [[3]](#ref-3). WESPER uses none: its encoder is pretrained on 960 hours of Librispeech, an LPC-simulated whisper copy of it, and 58 hours of wTIMIT (§3.1).
 
 **State of the art:** FlowW2N (2026) [[2]](#ref-2) [later] also avoids real pairs, training on synthetic whisper (one of four simulators is WESPER's LPC tool), and reaches 14.0% WER on 1,404 held-out wTIMIT utterances against 26.0% for QuickVC trained on real pairs (NeMo, Table 1); fine-tuning on real pairs fails (102% WER, 79.9% after DTW).
 
-The deciding priors all pair: AGAN-W2SC [[3]](#ref-3) and its GMM, BLSTM and CycleGAN baselines train on DTW-aligned pairs (§III); Niranjan et al. [[4]](#ref-4) train on 18,620 parallel utterances and use non-parallel Librispeech only for pretraining (§4.1, §5.1); the [concurrent] converters of Wagner et al. [[5]](#ref-5) align pairs by DTW. Pre-WESPER studies among the 15 unpaired pattern matches (Appendix) mention non-parallel data only in related work or pretraining. WESPER's converter is tested on three corpora (§5.2–5.4) with 50 raters per study. Verdict: ahead. It shows pairs are unnecessary, not that dropping them is free: no paired baseline uses the same data.
+The deciding priors all pair: AGAN-W2SC [[3]](#ref-3) and its GMM, BLSTM and CycleGAN baselines train on DTW-aligned pairs (§III); Niranjan et al. [[4]](#ref-4) train on 18,620 parallel utterances and use non-parallel Librispeech only for pretraining (§4.1, §5.1); the [concurrent] converters of Wagner et al. [[5]](#ref-5) align pairs by DTW. Pre-WESPER studies among the 15 unpaired matching studies (Appendix) mention non-parallel data only in related work or pretraining. WESPER's converter is tested on three corpora (§5.2–5.4) with 50 raters per study. Verdict: ahead. It shows pairs are unnecessary, not that dropping them is free: no paired baseline uses the same data.
 
 ### M06 Processing: intermediate representation
 
-**Usual approach:** 50 of the 60 studies map frame-level spectral features (pattern match, Appendix). WESPER maps through 100 discrete units and 256-dimensional vectors every 20 ms (§3.1).
+**Usual approach:** 50 of the 60 studies map frame-level spectral features (Appendix). WESPER maps through 100 discrete units and 256-dimensional vectors every 20 ms (§3.1).
 
 **State of the art:** FlowW2N (2026) [later] finds that SSL-unit converters such as WESPER raise WER above the input whisper; with NeMo on wTIMIT, its HuBERT-Soft comparator scores 37.5%, FlowW2N 14.0%, raw whisper 8.3% (Table 1).
 
-Before WESPER, the only study in the population using self-supervised features is the [concurrent] Wagner et al., only for evaluation (Appendix). Verdict: standard. The design departs from spectral mapping, but is never isolated: no spectral baseline, no ablation of unit count or synthetic-whisper share, no repeated runs. Even FlowW2N, the strongest converter in the ledger, loses to raw whisper, 14.0% against 8.3%.
+Before WESPER, the only study in the population using self-supervised features is the [concurrent] Wagner et al., only for evaluation (Appendix). Verdict: standard. The design departs from spectral mapping, but is never isolated: no spectral baseline, no ablation of unit count or synthetic-whisper share, no repeated runs. Even FlowW2N, the strongest converter in the surveyed literature, loses to raw whisper, 14.0% against 8.3%.
 
 ### M12 Evaluation: test conditions
 
-**Usual approach:** Listener ratings appear in 26 of the 60 studies, ASR error in 20, listener transcription in 4 (pattern match, Appendix); WESPER uses ratings plus ASR.
+**Usual approach:** Listener ratings appear in 26 of the 60 studies, ASR error in 20, listener transcription in 4 (Appendix); WESPER uses ratings plus ASR.
 
 **State of the art:** FlowW2N (2026) [later] scores the full wTIMIT US test set with two open recognizers and raw-whisper references [[2]](#ref-2).
 
@@ -36,23 +36,23 @@ WESPER does not state the wTIMIT split, utterance count, recognizer version or t
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Whispered or dysphonic speech | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | No pairs; real and LPC-synthetic whisper | DTW pairs (39) (pattern match 60) | 14.0% WER [[2]](#ref-2) | ahead |
-| M03 Training and adaptation | 26 h decoder training time per target voice | Per-pair training (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Whisper or hoarse voice | Overt speech (slot-filled 6,538) | – | standard |
-| M05 Sensors | Air microphones | Air or body mic (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | 100 SSL units, FastSpeech2-style decoder | Spectral mapping (50) (pattern match 60) | 14.0% WER [[2]](#ref-2) | standard |
-| M07 Lexicon and LM | None; cloud ASR downstream | None (slot-filled 120) | – | standard |
-| M08 Output | One target voice | Fixed voice (slot-filled 3,760) | – | standard |
-| M09 Confirmation | Utterance playback | Rarely reported (slot-filled 82) | – | not reported |
-| M10 Correction | None | Absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Corpus transcripts | Paired references (slot-filled 239) | – | standard |
-| M12 Evaluation | One-sentence ratings; unstated ASR split | Listener ratings (26) (pattern match 60) | 1,404-utterance test set [[2]](#ref-2) | not reported |
-| M13 Device and cost | 1/20 GPU, 1/10 CPU of duration | Offline (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | Whispered or dysphonic speech | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | No pairs; real and LPC-synthetic whisper | DTW pairs (39) (of 60) | 14.0% WER [[2]](#ref-2) | ahead |
+| M03 Training and adaptation | 26 h decoder training time per target voice | Per-pair training (1,608) | – | standard |
+| M04 Use-time action | Whisper or hoarse voice | Overt speech (6,538) | – | standard |
+| M05 Sensors | Air microphones | Air or body mic (8,898) | – | standard |
+| M06 Processing and decoding | 100 SSL units, FastSpeech2-style decoder | Spectral mapping (50) (of 60) | 14.0% WER [[2]](#ref-2) | standard |
+| M07 Lexicon and LM | None; cloud ASR downstream | None (120) | – | standard |
+| M08 Output | One target voice | Fixed voice (3,760) | – | standard |
+| M09 Confirmation | Utterance playback | Rarely reported (82) | – | not reported |
+| M10 Correction | None | Absent (82) | – | not applicable |
+| M11 Reference construction | Corpus transcripts | Paired references (239) | – | standard |
+| M12 Evaluation | One-sentence ratings; unstated ASR split | Listener ratings (26) (of 60) | 1,404-utterance test set [[2]](#ref-2) | not reported |
+| M13 Device and cost | 1/20 GPU, 1/10 CPU of duration | Offline (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- Conversion cuts Google WER by 40% relative, but HuBERT fine-tuned on labelled wTIMIT speech reaches 13.75% without conversion, about half the converted WER (inference); fine-tuned on Librispeech only, it gives 33.06% (Table 2). Recognizers differ, so no row isolates conversion; Niranjan et al. [[4]](#ref-4) had found whisper augmentation beneficial for ASR.
+- Conversion cuts Google WER by 40% relative, but HuBERT fine-tuned on labelled wTIMIT speech reaches 13.75% without conversion, about half the converted WER<!--calc-->; fine-tuned on Librispeech only, it gives 33.06% (Table 2). Recognizers differ, so no row isolates conversion; Niranjan et al. [[4]](#ref-4) had found whisper augmentation beneficial for ASR.
 - wTIMIT whisper is in pretraining (§3.1), in the 13.75% recognizer's fine-tuning and in the ASR test (Table 2), with no stated split.
 - "Natural prosody preserved" rests on 3.43 versus 3.31 for whisper (Table 3), not significant in Fig. 8.
 - "Improved intelligibility" comes from quality ratings, not transcription (§5.3); for hearing-impaired speaker S2′, MUSHRA falls from 20.76 to 20.05 (Table 3), which also labels the converted S5 row WESPER[S4].

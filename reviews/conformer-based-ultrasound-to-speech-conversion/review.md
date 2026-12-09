@@ -10,37 +10,37 @@ The paper [[1]](#ref-1) changes one component, the ultrasound-to-mel network (M0
 
 ### M06 Processing: ultrasound-to-mel network
 
-**Usual approach:** frame-wise regression from ultrasound frames to vocoder or mel features by a fully connected DNN (37 of 51 studies) or a CNN (31) (pattern match; Appendix); since 2020 stronger systems feed several frames to a 3D CNN or ConvLSTM (8 prior studies), as in [[2]](#ref-2). Here the baseline is single-frame and the Conformer's sequence is one frame's beam lines (Sec. 3.3), which the bi-LSTM variant keeps (Sec. 3.4).
+**Usual approach:** frame-wise regression from ultrasound frames to vocoder or mel features by a fully connected DNN (37 of 51 studies) or a CNN (31) (Appendix); since 2020 stronger systems feed several frames to a 3D CNN or ConvLSTM (8 prior studies), as in [[2]](#ref-2). Here the baseline is single-frame and the Conformer's sequence is one frame's beam lines (Sec. 3.3), which the bi-LSTM variant keeps (Sec. 3.4).
 
 **State of the art:** in 2026, 15.93% WER (ASR on synthesized speech) on one TaL1 speaker with a 3D front end and a multi-layer Transformer [[3]](#ref-3) [later]; there a re-implemented Conformer-U2S gives 99.26%, and 2D-CNN+BiLSTM 60.29% against 36.46% for 3D-CNN+BiLSTM. At publication the comparable reference was a multi-frame mapper such as the 2020 3D CNN; the paper cites CNN+LSTM work (Sec. 1) but tests none.
 
-Against the 2D-CNN, Conformer Base has higher MCD for all four speakers, significantly for 01fi, 03mn and 04me (p = 0.001 each; 03mn: 4.133 against 3.641 dB, 13.5% relative (inference)), and higher MSE for 03mn (p = 0.026); the bi-LSTM variant also has higher MCD for all four, significantly for 04me (p = 0.002) (Tables 1-2). In [[2]](#ref-2), with vocoder targets on one speaker, several frames instead of one lowered test MSE from 0.366 to 0.315, 13.9% relative (inference), and the later study finds the same in WER: inter-frame context matters, and neither Conformer has it. The nearest prior "transformer" design is a spatial transformer network, an affine input warp, not attention [[4]](#ref-4). The later study re-implemented the model, reporting no public code although the paper gives a Zenodo link (Sec. 5); its 99.26% is one failed reproduction in another setup. Verdict: behind (best comparable work: multi-frame mappers since 2020).
+Against the 2D-CNN, Conformer Base has higher MCD for all four speakers, significantly for 01fi, 03mn and 04me (p = 0.001 each; 03mn: 4.133 against 3.641 dB, 13.5% relative<!--calc-->), and higher MSE for 03mn (p = 0.026); the bi-LSTM variant also has higher MCD for all four, significantly for 04me (p = 0.002) (Tables 1-2). In [[2]](#ref-2), with vocoder targets on one speaker, several frames instead of one lowered test MSE from 0.366 to 0.315, 13.9% relative<!--calc-->, and the later study finds the same in WER: inter-frame context matters, and neither Conformer has it. The nearest prior "transformer" design is a spatial transformer network, an affine input warp, not attention [[4]](#ref-4). The later study re-implemented the model, reporting no public code although the paper gives a Zenodo link (Sec. 5); its 99.26% is one failed reproduction in another setup. Verdict: behind (best comparable work: multi-frame mappers since 2020).
 
 ### M12 Evaluation: spectral distance and naturalness only
 
-**Usual approach:** MCD (21 of 51 studies), often with MUSHRA naturalness (14) (pattern match; Appendix); listener transcription in 5, ASR on the output in 3. The paper follows it and measures no intelligibility.
+**Usual approach:** MCD (21 of 51 studies), often with MUSHRA naturalness (14) (Appendix); listener transcription in 5, ASR on the output in 3. The paper follows it and measures no intelligibility.
 
 **State of the art:** in 2026, ASR WER on synthesized speech, 15.93% for one TaL1 speaker and 31.64% with all 81 TaL80 speakers pooled [[3]](#ref-3) [later], arguing spectral distortion is a weak indicator of lexical accuracy. Listener transcription tests were in use by 2016 [[5]](#ref-5).
 
-Listeners prefer the bi-LSTM variant (p = 0.037) although its MCD is higher for all four speakers, significantly for 04me; Sec. 5 concedes the discrepancy. The 4-point gain, 14% relative (inference), sits at 28-32 where natural speech scores 96. MCD does not carry across papers even within this group: on the same four speakers [[6]](#ref-6) reported a baseline mean of 2.148 dB with a custom implementation, against 3.009-3.641 dB here. Verdict: standard; the yardstick now is intelligibility, on which the paper is silent.
+Listeners prefer the bi-LSTM variant (p = 0.037) although its MCD is higher for all four speakers, significantly for 04me; Sec. 5 concedes the discrepancy. The 4-point gain, 14% relative<!--calc-->, sits at 28-32 where natural speech scores 96. MCD does not carry across papers even within this group: on the same four speakers [[6]](#ref-6) reported a baseline mean of 2.148 dB with a custom implementation, against 3.009-3.641 dB here. Verdict: standard; the yardstick now is intelligibility, on which the paper is silent.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Speaker-specific, MSE loss, early stopping | Supervised regression (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Paired audio, 80-band mel targets | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Per-speaker models, no adaptation | Per-speaker training (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Audible read speech (TaL80) | Overt speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | Ultrasound, 81.5 fps, 64x128 scanlines | Ultrasound (TaL) (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Conformer over beam lines of one frame (+ bi-LSTM) | Frame-wise DNN or CNN regression; multi-frame 3D CNN since 2020 (pattern match 37) | 15.93% WER, 3D CNN + Transformer, 2026 [[3]](#ref-3) [later] | behind |
-| M07 Lexicon and LM | None | None (slot-filled 119) | – | not applicable |
-| M08 Output | Mel + pre-trained HiFi-GAN (VCTK), not fine-tuned | Neural or parametric vocoder (slot-filled 3,268) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Shared sentences 005-014 held out | Held-out sentences (slot-filled 234) | – | standard |
-| M12 Evaluation | MSE, MCD, MUSHRA naturalness | MCD, often with MUSHRA (pattern match 21) | 31.64% WER on TaL80, 2026 [[3]](#ref-3) [later] | standard |
-| M13 Device and cost | Real-time potential claimed | Device and cost reporting (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Speaker-specific, MSE loss, early stopping | Supervised regression (3,882) | – | standard |
+| M02 Training-only supervision | Paired audio, 80-band mel targets | Paired audio (31) | – | standard |
+| M03 Training and adaptation | Per-speaker models, no adaptation | Per-speaker training (1,526) | – | standard |
+| M04 Use-time action | Audible read speech (TaL80) | Overt speech (5,595) | – | standard |
+| M05 Sensors | Ultrasound, 81.5 fps, 64x128 scanlines | Ultrasound (TaL) (7,329) | – | standard |
+| M06 Processing and decoding | Conformer over beam lines of one frame (+ bi-LSTM) | Frame-wise DNN or CNN regression; multi-frame 3D CNN since 2020 (37) | 15.93% WER, 3D CNN + Transformer, 2026 [[3]](#ref-3) [later] | behind |
+| M07 Lexicon and LM | None | None (119) | – | not applicable |
+| M08 Output | Mel + pre-trained HiFi-GAN (VCTK), not fine-tuned | Neural or parametric vocoder (3,268) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Shared sentences 005-014 held out | Held-out sentences (234) | – | standard |
+| M12 Evaluation | MSE, MCD, MUSHRA naturalness | MCD, often with MUSHRA (21) | 31.64% WER on TaL80, 2026 [[3]](#ref-3) [later] | standard |
+| M13 Device and cost | Real-time potential claimed | Device and cost reporting (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 

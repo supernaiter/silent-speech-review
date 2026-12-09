@@ -35,17 +35,17 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components, both standard: each departs from the single prior speech decoder but is shown in one patient on one split. Its sensors (M05) use 1-mm micro-ECoG where earlier intracranial speech recordings used clinical grids or depth electrodes (2 of 3 prior experiments, Appendix); its decoder (M06) classifies a closed word set where the one prior decoder regressed formants. The strongest confound is selection on the evaluation data: trials were kept only if judged stereotyped, more than half discarded for some words (Sec. 2.2), and the best five FMC electrodes, ranked by overall accuracy with no separate selection set described (Sec. 2.6, 3.3; inference), carry gains of up to 20.0 percentage points. That micro-scale recording matters is untested: the clinical grid in the same patient was not decoded (Sec. 2.1, 2.3).
+The paper [[1]](#ref-1) changes two components, both standard: each departs from the single prior speech decoder but is shown in one patient on one split. Its sensors (M05) use 1-mm micro-ECoG where earlier intracranial speech recordings used clinical grids or depth electrodes (2 of 3 prior experiments, Appendix); its decoder (M06) classifies a closed word set where the one prior decoder regressed formants. The strongest confound is selection on the evaluation data: trials were kept only if judged stereotyped, more than half discarded for some words (Sec. 2.2), and the best five FMC electrodes, ranked by overall accuracy with no separate selection set described (Sec. 2.6, 3.3)<!--calc-->, carry gains of up to 20.0 percentage points. That micro-scale recording matters is untested: the clinical grid in the same patient was not decoded (Sec. 2.1, 2.3).
 
 ## Against the field, component by component
 
 ### M05 Sensors: micro-ECoG against clinical macro-ECoG
 
-**Usual approach:** before 2010-03 the ledger holds 3 intracranial recording experiments during speech production: clinical subdural grids at 10 or 7.5 mm spacing [[2]](#ref-2) and depth electrodes [[3]](#ref-3) (2 of 3, pattern match), and one intracortical decoder [[4]](#ref-4); micro-ECoG 0 (Appendix). The authors blame the size and spacing of clinical electrodes (Sec. 1) and build on non-speech micro-ECoG recordings (refs. 26, 43).
+**Usual approach:** before 2010-03 the surveyed literature holds 3 intracranial recording experiments during speech production: clinical subdural grids at 10 or 7.5 mm spacing [[2]](#ref-2) and depth electrodes [[3]](#ref-3) (2 of 3), and one intracortical decoder [[4]](#ref-4); micro-ECoG 0 (Appendix). The authors blame the size and spacing of clinical electrodes (Sec. 1) and build on non-speech micro-ECoG recordings (refs. 26, 43).
 
 **State of the art:** Duraivel et al. (2023) [later] decode spoken phonemes from thin-film micro-ECoG in four patients, up to 57% against 11.11% chance; subsampled to standard intracranial spacing, median accuracy falls to 20–35% [[5]](#ref-5).
 
-No prior speech study in the ledger records micro-ECoG or high-density ECoG (full-text check, Appendix). Brumberg et al. [later] name Blakely et al. 2008, which the authors cite (ref. 31), and this paper as the earlier micro-ECoG speech work [[6]](#ref-6). Verdict: standard. The scale argument rests on neighbour differences within one array (nearly 30% at 1 mm, Sec. 4.2), with no macro baseline or significance test (Sec. 2.6).
+No prior speech study in the surveyed literature records micro-ECoG or high-density ECoG (full-text check, Appendix). Brumberg et al. [later] name Blakely et al. 2008, which the authors cite (ref. 31), and this paper as the earlier micro-ECoG speech work [[6]](#ref-6). Verdict: standard. The scale argument rests on neighbour differences within one array (nearly 30% at 1 mm, Sec. 4.2), with no macro baseline or significance test (Sec. 2.6).
 
 ### M06 Decoding: closed-set words instead of continuous formants
 
@@ -53,11 +53,11 @@ No prior speech study in the ledger records micro-ECoG or high-density ECoG (ful
 
 **State of the art:** Card et al. (2024) [later] reach 99.6% word accuracy in the first session, decoding attempted sentences from a 50-word vocabulary through a language model, from intracortical arrays [[7]](#ref-7). Task, sensor and language model all differ from the target's isolated words (48% on ten, Sec. 3.3).
 
-The authors themselves set their 500-ms delay against a 30-ms trajectory decoder as a different problem (Sec. 4.4.3). The FMC best-five gain of 13.5 ± 5.2 points is inseparable from selection on decode trials (Sec. 3.3; inference); the same selection on Wernicke's area gained 1.3 ± 0.7 points, and adding the whole Wernicke array 0.40 ± 0.43 (Sec. 3.2–3.3). Verdict: standard: word classification is absent from the prior system (Appendix), but one patient, one split and selection on test data do not support it well enough.
+The authors themselves set their 500-ms delay against a 30-ms trajectory decoder as a different problem (Sec. 4.4.3). The FMC best-five gain of 13.5 ± 5.2 points is inseparable from selection on decode trials (Sec. 3.3)<!--calc-->; the same selection on Wernicke's area gained 1.3 ± 0.7 points, and adding the whole Wernicke array 0.40 ± 0.43 (Sec. 3.2–3.3). Verdict: standard: word classification is absent from the prior system (Appendix), but one patient, one split and selection on test data do not support it well enough.
 
 ### M12 Evaluation: one adjacent split in one patient
 
-**Usual approach:** the only prior system was tested online in closed loop across 25 sessions [[8]](#ref-8), with offline two-fold cross-validation within each session [[4]](#ref-4); held-out subject 0 (pattern match, Appendix). The paper uses one offline 15/15 split of 30 adjacent stereotyped trials per word (Sec. 2.2), with no repeated splits (Sec. 2.6).
+**Usual approach:** the only prior system was tested online in closed loop across 25 sessions [[8]](#ref-8), with offline two-fold cross-validation within each session [[4]](#ref-4); held-out subject 0 (Appendix). The paper uses one offline 15/15 split of 30 adjacent stereotyped trials per word (Sec. 2.2), with no repeated splits (Sec. 2.6).
 
 **State of the art:** Chen et al. (2024) [later] decode speech from ECoG and sEEG in 43 participants and reach a mean spectrogram PCC of 0.765 on participants left out of training [[9]](#ref-9).
 
@@ -71,7 +71,7 @@ Repetition: 1 patient, 1 split, no reruns; power varied between sessions (Sec. 3
 | M02 Training-only supervision | None | None | – | standard |
 | M03 Training and adaptation | Per-patient PCA, 15 trials/word | Per-subject training | – | standard |
 | M04 Use-time action | Overt repetition, 10 words | Attempted speech, one prior system | – | standard |
-| M05 Sensors | Micro-ECoG, 2×16, 1 mm | Clinical grid or depth, 2 of 3 prior (pattern match 2) | [[5]](#ref-5) (2023): 57% phonemes, 4 patients | standard |
+| M05 Sensors | Micro-ECoG, 2×16, 1 mm | Clinical grid or depth, 2 of 3 prior (2) | [[5]](#ref-5) (2023): 57% phonemes, 4 patients | standard |
 | M06 Processing and decoding | PCA + nearest centroid, word set | Formant regression (1 prior experiment) | [[7]](#ref-7) (2024): 99.6%, 50-word sentences with LM | standard |
 | M07 Lexicon and LM | Closed word set | No LM | – | standard |
 | M08 Output | Word label, offline | Formants with feedback, one prior system | – | standard |
@@ -83,7 +83,7 @@ Repetition: 1 patient, 1 split, no reruns; power varied between sessions (Sec. 3
 
 ## Where the claims outrun the evidence
 
-- Selection on test data. The best five electrodes are those "with best overall accuracy" (Sec. 3.3); gains run from 4.0 points (89.6%, two words) to 20.0 points (48%, ten words), so all 16 FMC electrodes gave about 28% on ten words (inference).
+- Selection on test data. The best five electrodes are those "with best overall accuracy" (Sec. 3.3); gains run from 4.0 points (89.6%, two words) to 20.0 points (48%, ten words), so all 16 FMC electrodes gave about 28% on ten words<!--calc-->.
 - Trial curation. Stereotypy was judged on inflection, pitch and duration with no thresholds, rater count or blinding (Sec. 2.2); for "yes", 81 of 166 trials passed (Table 1); the authors flag pitch and inflection as a confound (Sec. 4.3).
 - Local assemblies. The Abstract reads word-specific electrode patterns as independent local processing; the evidence is neighbour differences such as 84.4% versus 56.7% for "hot" 1 mm apart (Sec. 3.5), with 15 decode trials per word and no test against sampling variability (Sec. 2.6).
 
@@ -145,12 +145,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
-- [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/) (2011). 38-phoneme intracortical classification (M06) is standard: isolated-phoneme sets preceded it in EMG, one participant, no repetition; bins, not trials, were split into folds.
-- [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/) (2011). Paired covert/overt vowel and consonant-class decoding on ECoG (M04) is ahead as a 2011 protocol; best-of-47–64-electrode selection and prompt-only covert labels make its gains upper bounds.
-- [Session-Independent EMG-Based Speech Recognition](../session-independent-emg-based-speech-recognition/) (2011). Session pooling with MLLR (M03), cross-modal tests (M04) and a 2102-word list (M07) are standard: the group's 2005 held-out-session design came first; the silent gain mixes size and sessions.
-- [Using the electrocorticographic speech network to control a brain-computer interface in humans](../using-the-electrocorticographic-speech-network-to-control-a-brain-computer-interface-in-humans/) (2011). Speech-task ECoG cursor control (M04) and 1-mm microgrid control (M05) are standard: closed-loop speech-cortex and word-task ECoG BCIs preceded it; imagined vowel pairs were never tested.
-- [A Wireless Brain-Machine Interface for Real-Time Speech Synthesis](../a-wireless-brain-machine-interface-for-real-time-speech-synthesis/) (2009). Closed-loop formant decoding (M06) and F1/F2 output (M08) are standard: gesture-driven formant synthesis came first; one user learns vowels; hit rate lacks a chance level; no speech measured.
-- [Reconstructing Speech from Human Auditory Cortex](../reconstructing-speech-from-human-auditory-cortex/) (2012). M06 ahead for 2012: earliest heard-speech spectrogram reconstruction from human ECoG in the ledger, above zero in all 15 patients; modulation result is a group effect; word readout uses one patient.
+- [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/) (2011). 38-phoneme intracortical classification is standard: isolated-phoneme sets preceded it in EMG, one participant, no repetition; bins, not trials, were split into folds.
+- [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/) (2011). Paired covert/overt vowel and consonant-class decoding on ECoG is ahead as a 2011 protocol; best-of-47–64-electrode selection and prompt-only covert labels make its gains upper bounds.
+- [Session-Independent EMG-Based Speech Recognition](../session-independent-emg-based-speech-recognition/) (2011). Session pooling with MLLR, cross-modal tests and a 2102-word list are standard: the group's 2005 held-out-session design came first; the silent gain mixes size and sessions.
+- [Using the electrocorticographic speech network to control a brain-computer interface in humans](../using-the-electrocorticographic-speech-network-to-control-a-brain-computer-interface-in-humans/) (2011). Speech-task ECoG cursor control and 1-mm microgrid control are standard: closed-loop speech-cortex and word-task ECoG BCIs preceded it; imagined vowel pairs were never tested.
+- [A Wireless Brain-Machine Interface for Real-Time Speech Synthesis](../a-wireless-brain-machine-interface-for-real-time-speech-synthesis/) (2009). Closed-loop formant decoding and F1/F2 output are standard: gesture-driven formant synthesis came first; one user learns vowels; hit rate lacks a chance level; no speech measured.
+- [Reconstructing Speech from Human Auditory Cortex](../reconstructing-speech-from-human-auditory-cortex/) (2012). Decoding ahead for 2012: earliest heard-speech spectrogram reconstruction from human ECoG, above zero in all 15 patients; modulation result is a group effect; word readout uses one patient.
 
 ---
 

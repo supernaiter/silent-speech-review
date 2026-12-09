@@ -49,23 +49,23 @@ Those test unseen users on closed sets, this one speaker on open vocabulary; the
 
 ### M11 Corpus: one-speaker paired voiced and silent sentences
 
-**Usual approach:** Of 110 unique studies with silent sentence material and a WER (pattern match, Appendix), 62 name surface EMG, 54 video, 21 ultrasound tongue imaging and 4 acoustic sensing; 36 name a single speaker, as here (§6).
+**Usual approach:** Of 110 unique studies with silent sentence material and a WER (Appendix), 62 name surface EMG, 54 video, 21 ultrasound tongue imaging and 4 acoustic sensing; 36 name a single speaker, as here (§6).
 
-**State of the art:** On the one-speaker silent EMG benchmark [[4]](#ref-4), WER fell from 28.8% to 12.2% with LLM rescoring, and to 22.2% with a 4-gram language model alone (2024) [[7]](#ref-7). SoniSpeech decodes greedily without a language model (§5.1), so its 4-point gap to 22.2% (inference) mixes sensor, decoder, speaker, corpus and split.
+**State of the art:** On the one-speaker silent EMG benchmark [[4]](#ref-4), WER fell from 28.8% to 12.2% with LLM rescoring, and to 22.2% with a 4-gram language model alone (2024) [[7]](#ref-7). SoniSpeech decodes greedily without a language model (§5.1), so its 4-point gap to 22.2%<!--calc--> mixes sensor, decoder, speaker, corpus and split.
 
-SSR7000 released 7,484 silent utterances from one speaker [[3]](#ref-3); the EMG corpus has 3.6 hours of parallel silent speech and 9,828 word types [[4]](#ref-4). SoniSpeech's 9,000 silent utterances (Table 2) are 1.2 times SSR7000 and, at 5.41 s each, about 13.5 hours, 3.7 times the EMG silent data, with fewer word types (inference). New is the pairing of echoes, audio and video from one wearable. Verdict: standard.
+SSR7000 released 7,484 silent utterances from one speaker [[3]](#ref-3); the EMG corpus has 3.6 hours of parallel silent speech and 9,828 word types [[4]](#ref-4). SoniSpeech's 9,000 silent utterances (Table 2) are 1.2 times SSR7000 and, at 5.41 s each, about 13.5 hours, 3.7 times the EMG silent data, with fewer word types<!--calc-->. New is the pairing of echoes, audio and video from one wearable. Verdict: standard.
 
 ### M03 Training: pooling voiced and silent data
 
-**Usual approach:** Among 354 unique studies naming overt and silent production (pattern match, Appendix), paired audio is the most frequent supervision (31 of 138, slot-filled; text prompts 23); the paper pools both modes with no cross-mode term (§4.2).
+**Usual approach:** Among 354 unique studies naming overt and silent production (Appendix), paired audio is the most frequent supervision (31 of 138, text prompts 23); the paper pools both modes with no cross-mode term (§4.2).
 
 **State of the art:** A [concurrent] silent-voiced alignment loss lowers silent EMG-to-speech WER from 26.75% to 25.14%, over 10 seeds, p = 0.002 (2026) [[8]](#ref-8).
 
-Adding voiced data cuts silent WER from 33.7% to 26.3% (Table 3; 22% relative, inference). EMG showed the direction in 2020 on another metric: without vocalized-only data, ASR WER on synthesized audio rose from 68.0% to 71.6% [[4]](#ref-4). The voiced-only model's 78.4% silent WER against 16.9% voiced sizes a known direct-transfer degradation [[4]](#ref-4). Verdict: standard.
+Adding voiced data cuts silent WER from 33.7% to 26.3% (Table 3; 22% relative)<!--calc-->. EMG showed the direction in 2020 on another metric: without vocalized-only data, ASR WER on synthesized audio rose from 68.0% to 71.6% [[4]](#ref-4). The voiced-only model's 78.4% silent WER against 16.9% voiced sizes a known direct-transfer degradation [[4]](#ref-4). Verdict: standard.
 
 ### M12 Evaluation: test split and repetition
 
-**Usual approach:** Of 22 unique acoustic-sensing studies (pattern match, Appendix), 7 name a user-held-out test (the largest group), 6 a random split and 3 a session-held-out test, as here (§3.3).
+**Usual approach:** Of 22 unique acoustic-sensing studies (Appendix), 7 name a user-held-out test (the largest group), 6 a random split and 3 a session-held-out test, as here (§3.3).
 
 **State of the art:** Cross-user FMCW sensing: 14.22–19.05% WER over 41 words (2025) [[6]](#ref-6).
 
@@ -75,19 +75,19 @@ The three prior acoustic-sensing works cited hold users out: voiced digits from 
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Voiced and silent reading | Recorded production (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | Transcripts as CTC targets | Text or audio targets (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Pooled voiced and silent | Paired audio (slot-filled 31) | 25.14% WER, 10 seeds [[8]](#ref-8) | standard |
-| M04 Use-time action | Voiced-only model on silent | Overt speech (slot-filled 5,595) | – | standard |
-| M05 Sensors | FMCW echoes on glasses | Doppler features (pattern match 16) | 26.3% WER, this paper | standard |
-| M06 Processing and decoding | ResNet-34, CTC, greedy | Neural encoder (slot-filled 7,345) | – | standard |
-| M07 Lexicon and LM | No language model | Language model (slot-filled 119) | 22.2% with 4-gram LM [[7]](#ref-7) | standard |
-| M08 Output | Subword text | Text (slot-filled 3,268) | – | standard |
-| M09 Confirmation | Not described | None (slot-filled 82) | – | not applicable |
-| M10 Correction | Not described | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | One-speaker paired corpus | Surface EMG corpus (pattern match 62) | 12.2% WER [[7]](#ref-7) | standard |
-| M12 Evaluation | Held-out sessions, no spread | User-held-out test (pattern match 7) | 14.22–19.05% cross-user [[6]](#ref-6) | behind |
-| M13 Device and cost | Glasses tethered to laptop | Wearable prototype (slot-filled 6,075) | – | not reported |
+| M01 Training-time action | Voiced and silent reading | Recorded production (3,882) | – | standard |
+| M02 Training-only supervision | Transcripts as CTC targets | Text or audio targets (31) | – | standard |
+| M03 Training and adaptation | Pooled voiced and silent | Paired audio (31) | 25.14% WER, 10 seeds [[8]](#ref-8) | standard |
+| M04 Use-time action | Voiced-only model on silent | Overt speech (5,595) | – | standard |
+| M05 Sensors | FMCW echoes on glasses | Doppler features (16) | 26.3% WER, this paper | standard |
+| M06 Processing and decoding | ResNet-34, CTC, greedy | Neural encoder (7,345) | – | standard |
+| M07 Lexicon and LM | No language model | Language model (119) | 22.2% with 4-gram LM [[7]](#ref-7) | standard |
+| M08 Output | Subword text | Text (3,268) | – | standard |
+| M09 Confirmation | Not described | None (82) | – | not applicable |
+| M10 Correction | Not described | None (82) | – | not applicable |
+| M11 Reference construction | One-speaker paired corpus | Surface EMG corpus (62) | 12.2% WER [[7]](#ref-7) | standard |
+| M12 Evaluation | Held-out sessions, no spread | User-held-out test (7) | 14.22–19.05% cross-user [[6]](#ref-6) | behind |
+| M13 Device and cost | Glasses tethered to laptop | Wearable prototype (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -149,11 +149,11 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Acoustic, whisper & wearable motion sensors
 
-- [Evaluating the Intelligibility-Articulatory Fidelity Trade-Off in Speaker-Dependent Articulatory Copy Synthesis](../evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop/) (2026). Decoder acoustic loss (M02) and joint WER/EMA scoring (M12) are standard; best EMA r 0.291 matches the reimplemented baseline 0.289, and the trade-off rests on one seed.
-- [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../nasovoce/) (2026). Nose-pad mic plus vibration sensor (M05) and dual-input fusion (M06) are standard; noise is added to the mic only, so the robustness claim is untested in real noise (M12, behind).
-- [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](../poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/) (2025). Sensing, shared model and joint word-plus-identity output are each standard; whisper adds nothing over the 91.4% ultrasonic-only baseline, and impostors are training participants (M12 behind).
-- [Silent Speech Sentence Recognition with Six-Axis Accelerometers using Conformer and CTC Algorithm](../silent-speech-sentence-recognition-with-six-axis-accelerometers-using-conformer-and-ctc-algorith/) (2025). CTC decoder (M06), concatenated training sentences (M03) and six IMUs (M05) are standard: CTC silent-phrase decoding predates it; 97.17% is a word ratio on 4 people, split unstated.
-- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor (M05) and decoder (M06): one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
+- [Evaluating the Intelligibility-Articulatory Fidelity Trade-Off in Speaker-Dependent Articulatory Copy Synthesis](../evaluating-the-intelligibility-articulatory-fidelity-trade-off-in-speaker-dependent-articulatory-cop/) (2026). Decoder acoustic loss and joint WER/EMA scoring are standard; best EMA r 0.291 matches the reimplemented baseline 0.289, and the trade-off rests on one seed.
+- [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../nasovoce/) (2026). Nose-pad mic plus vibration sensor and dual-input fusion are standard; noise is added to the mic only, so the robustness claim is untested in real noise (evaluation, behind).
+- [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](../poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/) (2025). Sensing, shared model and joint word-plus-identity output are each standard; whisper adds nothing over the 91.4% ultrasonic-only baseline, and impostors are training participants (evaluation behind).
+- [Silent Speech Sentence Recognition with Six-Axis Accelerometers using Conformer and CTC Algorithm](../silent-speech-sentence-recognition-with-six-axis-accelerometers-using-conformer-and-ctc-algorith/) (2025). CTC decoder, concatenated training sentences and six IMUs are standard: CTC silent-phrase decoding predates it; 97.17% is a word ratio on 4 people, split unstated.
+- [Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency](../ultrasensitive-textile-strain-sensors-redefine-wearable-silent-speech-interfaces-with-high-machine-learning-efficiency/) (2024). Standard sensor and decoder: one throat strain channel, small CNN. 95.25% on 20 words, with split grouping and production mode unstated, does not show silent, session-independent decoding.
 - [Unvoiced: Designing an LLM-assisted Unvoiced User Interface using Earables](../unvoiced-designing-an-llm-assisted-unvoiced-user-interface-using-earables/) (2024). Twin-IMU earable captures jaw motion during unvoiced speech; spectrograms are transcribed by Whisper and gaps filled by GPT-4, giving 93-99% task completion and 0.07-0.14 WER across 19 users.
 
 ---

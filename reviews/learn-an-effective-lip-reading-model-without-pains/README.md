@@ -35,41 +35,41 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the training recipe (M03: mixup, label smoothing, cosine schedule), the input preparation (M05: aligned crops, a 40-frame LRW-1000 window) and the front end (M06: SE-ResNet-18). All three are standard: mixup and SE were absent from the 25 prior LRW / LRW-1000 decoders and label smoothing appears once [[2]](#ref-2) (Appendix), but each adds under a point, and the recipe without word boundaries reaches 85.0% on LRW, below the prior 85.3% of [[3]](#ref-3). The headline LRW-1000 gain starts from a literature 38.2%; from the authors' own 46.5% it is 9.2 points, not 17.5 (inference). Word boundaries alone give 2.8 of the 4.7 LRW points and 7.1 of the 9.2 LRW-1000 points (Table 3, inference). The "first" study and same-conditions back-end claims outrun earlier LRW ablations [[4]](#ref-4) and Table 2.
+The paper [[1]](#ref-1) changes the training recipe (M03: mixup, label smoothing, cosine schedule), the input preparation (M05: aligned crops, a 40-frame LRW-1000 window) and the front end (M06: SE-ResNet-18). All three are standard: mixup and SE were absent from the 25 prior LRW / LRW-1000 decoders and label smoothing appears once [[2]](#ref-2) (Appendix), but each adds under a point, and the recipe without word boundaries reaches 85.0% on LRW, below the prior 85.3% of [[3]](#ref-3). The headline LRW-1000 gain starts from a literature 38.2%; from the authors' own 46.5% it is 9.2 points, not 17.5<!--calc-->. Word boundaries alone give 2.8 of the 4.7 LRW points and 7.1 of the 9.2 LRW-1000 points (Table 3)<!--calc-->. The "first" study and same-conditions back-end claims outrun earlier LRW ablations [[4]](#ref-4) and Table 2.
 
 ## Against the field, component by component
 
 ### M03 Training: mixup, label smoothing, schedule
 
-**Usual approach:** cross-entropy with plateau or step decay: 0 of 25 prior LRW / LRW-1000 decoders name mixup, 1 label smoothing [[2]](#ref-2), 1 a cosine schedule [[3]](#ref-3), 2 feed word-boundary indicators [[5]](#ref-5), [[4]](#ref-4) (pattern match, read; Appendix). The paper adds mixup, label smoothing and cosine (§4.3–4.4).
+**Usual approach:** cross-entropy with plateau or step decay: 0 of 25 prior LRW / LRW-1000 decoders name mixup, 1 label smoothing [[2]](#ref-2), 1 a cosine schedule [[3]](#ref-3), 2 feed word-boundary indicators [[5]](#ref-5), [[4]](#ref-4) (read; Appendix). The paper adds mixup, label smoothing and cosine (§4.3–4.4).
 
-**State of the art:** [[6]](#ref-6) [later] (2022), from scratch with mixup and a DC-TCN: 90.4% without word boundaries, 92.1% with, 5.4 and 3.7 points above the target (inference).
+**State of the art:** [[6]](#ref-6) [later] (2022), from scratch with mixup and a DC-TCN: 90.4% without word boundaries, 92.1% with, 5.4 and 3.7 points above the target<!--calc-->.
 
-The authors credit the schedule to [[3]](#ref-3) (§1) and the indicator to [[4]](#ref-4) (§4.2); mixup appeared four months earlier in [concurrent] work [[7]](#ref-7), and label smoothing in 4 of 212 prior decoders, all trained on sentences [[2]](#ref-2), [[8]](#ref-8), [[9]](#ref-9) (Appendix). Alone, mixup, label smoothing and cosine add 0.3, 0.5 and 0.5 points on LRW, no run count; with SE and alignment the single gains sum to 2.2 points, the combined recipe gains 1.3 (Tables 1, 3–5) (inference). Verdict: standard; mixup is new to LRW, but its 0.3 points are not repeated; [[6]](#ref-6) later found it worth 1.1 points.
+The authors credit the schedule to [[3]](#ref-3) (§1) and the indicator to [[4]](#ref-4) (§4.2); mixup appeared four months earlier in [concurrent] work [[7]](#ref-7), and label smoothing in 4 of 212 prior decoders, all trained on sentences [[2]](#ref-2), [[8]](#ref-8), [[9]](#ref-9) (Appendix). Alone, mixup, label smoothing and cosine add 0.3, 0.5 and 0.5 points on LRW, no run count; with SE and alignment the single gains sum to 2.2 points, the combined recipe gains 1.3 (Tables 1, 3–5)<!--calc-->. Verdict: standard; mixup is new to LRW, but its 0.3 points are not repeated; [[6]](#ref-6) later found it worth 1.1 points.
 
 ### M05 Sensors: aligned crop and LRW-1000 window
 
-**Usual approach:** a mouth crop without alignment in 20 of 25 prior LRW / LRW-1000 decoders; 5 align first, among them [[3]](#ref-3) and [[10]](#ref-10) (pattern match, read; Appendix). The paper aligns with dlib and Procrustes (§4.2) and pads each LRW-1000 word to 40 frames centred on it (§3).
+**Usual approach:** a mouth crop without alignment in 20 of 25 prior LRW / LRW-1000 decoders; 5 align first, among them [[3]](#ref-3) and [[10]](#ref-10) (read; Appendix). The paper aligns with dlib and Procrustes (§4.2) and pads each LRW-1000 word to 40 frames centred on it (§3).
 
 **State of the art:** [[11]](#ref-11) [later] (2024): 58.2% on LRW-1000 (three seeds).
 
-Alignment adds 0.5 points on LRW (Table 3, inference); the same group had lost 0.2 to 0.3 points aligning whole faces [[10]](#ref-10). The authors credit the LRW-1000 gain over the 38.2% row to "our particular setting on LRW-1000 and the learning rate schedule" (§4.1); their 46.5% baseline beats every LRW-1000 entry of Table 5. The released code (2025 commit) places the window from annotated times on all splits and drops words over 40 frames (scripts/prepare_lrw1000.py), though words last up to 2.25 s [[7]](#ref-7): the LRW-1000 rows add context beyond the official extents on a smaller test set (inference). Verdict: standard; alignment follows [[3]](#ref-3), not the majority.
+Alignment adds 0.5 points on LRW (Table 3)<!--calc-->; the same group had lost 0.2 to 0.3 points aligning whole faces [[10]](#ref-10). The authors credit the LRW-1000 gain over the 38.2% row to "our particular setting on LRW-1000 and the learning rate schedule" (§4.1); their 46.5% baseline beats every LRW-1000 entry of Table 5. The released code (2025 commit) places the window from annotated times on all splits and drops words over 40 frames (scripts/prepare_lrw1000.py), though words last up to 2.25 s [[7]](#ref-7): the LRW-1000 rows add context beyond the official extents on a smaller test set<!--calc-->. Verdict: standard; alignment follows [[3]](#ref-3), not the majority.
 
 ### M06 Processing: SE front end, back-end ranking
 
-**Usual approach:** 3D convolution and ResNet co-mentioned in 21 of 25 prior LRW / LRW-1000 decoders, LSTM or GRU in 25 of 25 (mention counts, pattern match; Appendix). The paper adds SE blocks and keeps a 3-layer GRU.
+**Usual approach:** 3D convolution and ResNet co-mentioned in 21 of 25 prior LRW / LRW-1000 decoders, LSTM or GRU in 25 of 25 (mention counts, Appendix). The paper adds SE blocks and keeps a 3-layer GRU.
 
 **State of the art:** [[11]](#ref-11) [later] (2024): 93.2% LRW without boundaries (three seeds), a Transformer with pre-trained audio-tokenizer (vq-wav2vec) targets.
 
-SE blocks are in 0 of 25 prior decoders (Appendix), though the same group's [[12]](#ref-12) had used a SENet-inspired front-end mask; SE adds 0.4 and 0.3 points (Table 1), no run count. The claim that the GRU back end "always performs better" under "exactly the same conditions" (§4.1) fails on Table 2, whose Transformer row is existing work; its 76.2% matches WAS on LRW [[2]](#ref-2) (inference). In [[3]](#ref-3) the BGRU lost 2.2 points (inference) under the variable-length training its TCN used (84.60% vs 82.40%; TCN 85.30%); the regime of the 83.4% MS-TCN is not stated. In [[6]](#ref-6) [later], BGRU trails MS-TCN by 0.3 points in a matched recipe (inference). Verdict: standard.
+SE blocks are in 0 of 25 prior decoders (Appendix), though the same group's [[12]](#ref-12) had used a SENet-inspired front-end mask; SE adds 0.4 and 0.3 points (Table 1), no run count. The claim that the GRU back end "always performs better" under "exactly the same conditions" (§4.1) fails on Table 2, whose Transformer row is existing work; its 76.2% matches WAS on LRW [[2]](#ref-2)<!--calc-->. In [[3]](#ref-3) the BGRU lost 2.2 points<!--calc--> under the variable-length training its TCN used (84.60% vs 82.40%; TCN 85.30%); the regime of the 83.4% MS-TCN is not stated. In [[6]](#ref-6) [later], BGRU trails MS-TCN by 0.3 points in a matched recipe<!--calc-->. Verdict: standard.
 
 ### M12 Evaluation: comparisons
 
 **Usual approach:** one top-1 value per system, no run count, in 25 of 25 prior LRW / LRW-1000 decoders (1 pattern hit, 0 on reading; Appendix).
 
-**State of the art:** [[11]](#ref-11) [later] (2024), 93.2% top-1 on 500-word LRW without boundaries (chance 0.2%, inference), three seeds, pre-trained audio-token targets.
+**State of the art:** [[11]](#ref-11) [later] (2024), 93.2% top-1 on 500-word LRW without boundaries (chance 0.2%)<!--calc-->, three seeds, pre-trained audio-token targets.
 
-Without boundaries 85.0% trails [[3]](#ref-3) by 0.3 points (inference) and the [concurrent] best single model of [[7]](#ref-7), 87.9% (45.3% on LRW-1000; Table 5 lists 87.7% and 43.2%). With boundaries 88.4% is 0.32 points above the 88.08% of [[4]](#ref-4) (inference), which Table 5 lists as 88.8% (11.92% error in the paper). Verdict: standard; on LRW the state-of-the-art claim holds only with boundaries, with no run count.
+Without boundaries 85.0% trails [[3]](#ref-3) by 0.3 points<!--calc--> and the [concurrent] best single model of [[7]](#ref-7), 87.9% (45.3% on LRW-1000; Table 5 lists 87.7% and 43.2%). With boundaries 88.4% is 0.32 points above the 88.08% of [[4]](#ref-4)<!--calc-->, which Table 5 lists as 88.8% (11.92% error in the paper). Verdict: standard; on LRW the state-of-the-art claim holds only with boundaries, with no run count.
 
 ## The 13 components
 
@@ -77,16 +77,16 @@ Without boundaries 85.0% trails [[3]](#ref-3) by 0.3 points (inference) and the 
 |---|---|---|---|---|
 | M01 Training-time action | LRW, LRW-1000 video | As in LRW | – | standard |
 | M02 Training-only supervision | Word labels | As in LRW | – | standard |
-| M03 Training and adaptation | Mixup, label smoothing, cosine schedule | No mixup or label smoothing, prior n=25 (pattern match 24) | [[6]](#ref-6) (2022): 90.4% LRW | standard |
+| M03 Training and adaptation | Mixup, label smoothing, cosine schedule | No mixup or label smoothing, prior n=25 (24) | [[6]](#ref-6) (2022): 90.4% LRW | standard |
 | M04 Use-time action | Overt speech, video only | As in LRW | – | standard |
-| M05 Sensors | Aligned lip crop; 40-frame LRW-1000 window | Mouth crop without alignment, prior n=25 (pattern match 20) | [[11]](#ref-11) (2024): 58.2% LRW-1000 | standard |
-| M06 Processing and decoding | SE-ResNet-18 + 3-layer GRU | 3D conv + ResNet, recurrent, prior n=25 (pattern match 21) | [[11]](#ref-11) (2024): 93.2% LRW | standard |
+| M05 Sensors | Aligned lip crop; 40-frame LRW-1000 window | Mouth crop without alignment, prior n=25 (20) | [[11]](#ref-11) (2024): 58.2% LRW-1000 | standard |
+| M06 Processing and decoding | SE-ResNet-18 + 3-layer GRU | 3D conv + ResNet, recurrent, prior n=25 (21) | [[11]](#ref-11) (2024): 93.2% LRW | standard |
 | M07 Lexicon and LM | Boundary indicator (WB rows); no LM | Indicator of Stafylakis et al. (2018) | – | standard |
 | M08 Output | One word class | As in LRW | – | standard |
 | M09 Confirmation | Offline | Offline | – | not applicable |
 | M10 Correction | Offline | Offline | – | not applicable |
 | M11 Reference construction | Dataset labels, splits | As in LRW | – | standard |
-| M12 Evaluation | Top-1, no run count | One value, no run count, prior n=25 (pattern match 25) | [[11]](#ref-11) (2024): 93.2% LRW | standard |
+| M12 Evaluation | Top-1, no run count | One value, no run count, prior n=25 (25) | [[11]](#ref-11) (2024): 93.2% LRW | standard |
 | M13 Device and cost | No size or FLOPs | Not compared | – | standard |
 
 ## Where the claims outrun the evidence
@@ -159,12 +159,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels (M02) replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.
-- [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech (M06) is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
-- [Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition](../can-we-read-speech-beyond-the-lips-rethinking-roi-selection-for-deep-visual-speech-recognition/) (2020). Face Cutout (M03) is ahead but untested on mouth crops; the face RoI (M05) is standard, as face and mouth were compared before; the GRID 2.9% claim relies on an LM.
-- [Deformation Flow Based Two-Stream Network for Lip Reading](../deformation-flow-based-two-stream-network-for-lip-reading/) (2020). Learned deformation-flow stream (M06) and two-way distillation (M02): standard; flow ties PWC-Net in a like pipeline; 0.06-point LRW margin omits a prior 84.33%; LRW-1000 +3.74.
-- [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/) (2020). Recognizer-to-lip-reader distillation (M02) is ahead of the prior record and repeats over two datasets and three teachers; the audio rationale is untested and the LRS2 state-of-the-art claim fails.
-- [Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis](../learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis/) (2020). Lip2Wav's per-speaker natural corpus (M03) is ahead; its attention decoder (M06) is standard, since LipSound had one in 2019; two Table 2 baseline WERs match another recognizer's values.
+- [ASR is all you need: cross-modal distillation for lip reading](../asr-is-all-you-need-cross-modal-distillation-for-lip-reading/) (2020). ASR-teacher labels replaced transcribed-data alignment targets; standard: LRS2 parity holds, but effects differ across datasets, one WER each, and distillation is not isolated.
+- [Audio-Visual Recognition of Overlapped Speech for the LRS2 Dataset](../audio-visual-recognition-of-overlapped-speech-for-the-lrs2-dataset/) (2020). Gated AV fusion for overlapped speech is standard: AV-driven fusion weights (2006) and mixture recognition with lips (2016) came first; 15.20% to 10.31% WER, no seeds; test interferers unstated.
+- [Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition](../can-we-read-speech-beyond-the-lips-rethinking-roi-selection-for-deep-visual-speech-recognition/) (2020). Face Cutout is ahead but untested on mouth crops; the face RoI is standard, as face and mouth were compared before; the GRID 2.9% claim relies on an LM.
+- [Deformation Flow Based Two-Stream Network for Lip Reading](../deformation-flow-based-two-stream-network-for-lip-reading/) (2020). Learned deformation-flow stream and two-way distillation: standard; flow ties PWC-Net in a like pipeline; 0.06-point LRW margin omits a prior 84.33%; LRW-1000 +3.74.
+- [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/) (2020). Recognizer-to-lip-reader distillation is ahead of the prior record and repeats over two datasets and three teachers; the audio rationale is untested and the LRS2 state-of-the-art claim fails.
+- [Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis](../learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis/) (2020). Lip2Wav's per-speaker natural corpus is ahead; its attention decoder is standard, since LipSound had one in 2019; two Table 2 baseline WERs match another recognizer's values.
 
 ---
 

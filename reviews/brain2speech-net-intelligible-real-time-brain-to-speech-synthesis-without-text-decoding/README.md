@@ -35,13 +35,13 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: a phoneme-logit bottleneck with deep-HMM alignment into a TTS latent space (M06), and a pretrained VITS decoder driven by those latents (M08). M08 is standard, resting on one participant and a lone run. The authors' "real time" is throughput (RTF 0.532, Table 1); judged on causality, M06 is behind the field: the alignment uses evidence from the end of the utterance (Sec. 4), whereas causal intracortical synthesis already played audio within 10 ms [[2]](#ref-2). On unseen sentences the WER is 2.3 times that of the 5-gram plus LLM cascade (0.472 against 0.206, Table 1; inference). Intelligibility rests on a 1–5 rating and Whisper ASR, not the listener transcription used by 29 text-verified synthesis studies (M12, Appendix).
+The paper [[1]](#ref-1) changes two components: a phoneme-logit bottleneck with deep-HMM alignment into a TTS latent space (M06), and a pretrained VITS decoder driven by those latents (M08). M08 is standard, resting on one participant and a lone run. The authors' "real time" is throughput (RTF 0.532, Table 1); judged on causality, M06 is behind the field: the alignment uses evidence from the end of the utterance (Sec. 4), whereas causal intracortical synthesis already played audio within 10 ms [[2]](#ref-2). On unseen sentences the WER is 2.3 times that of the 5-gram plus LLM cascade (0.472 against 0.206, Table 1)<!--calc-->. Intelligibility rests on a 1–5 rating and Whisper ASR, not the listener transcription used by 29 text-verified synthesis studies (M12, Appendix).
 
 ## Against the field, component by component
 
 ### M06 Processing: causal versus utterance-level synthesis
 
-**Usual approach:** Among 87 studies of real-time or causal synthesis (pattern match, unique studies; Appendix), 84 have a slot-filled design value, most often a frame-level generation step (24 of 84, slot-filled) that sounds while the person speaks [[3]](#ref-3), [[4]](#ref-4), [[2]](#ref-2). The paper's forward-backward pass instead accumulates evidence from future observations until the end of the utterance (Sec. 4).
+**Usual approach:** Among 87 studies of real-time or causal synthesis (unique studies; Appendix), 84 have a recorded design value, most often a frame-level generation step (24 of 84) that sounds while the person speaks [[3]](#ref-3), [[4]](#ref-4), [[2]](#ref-2). The paper's forward-backward pass instead accumulates evidence from future observations until the end of the utterance (Sec. 4).
 
 **State of the art:** Causal intracortical synthesis within 10 ms with 43.75% median listener WER on participant T15 (2025) [[2]](#ref-2); [concurrent] brain2voice 2.0 reports 5.24% listener WER on the benchmark dataset of [[2]](#ref-2), with causal outputs every 10 ms in offline simulated real-time inference (2026) [[5]](#ref-5). The target's 0.472 is Whisper-medium WER (Sec. 5) on the participant of the Willett et al. dataset [[6]](#ref-6) (Sec. 3), so the gap is causality, not a measured accuracy difference.
 
@@ -49,13 +49,13 @@ Three prior works in the topic table meet this causal condition: formant feedbac
 
 ### M08 Output: TTS latents instead of a vocoder
 
-**Usual approach:** A pretrained neural vocoder makes the waveform in 51 of 180 intracranial synthesis studies (pattern match, unique studies; Appendix). The paper predicts VITS text-encoder representations for the pretrained VITS decoder (Sec. 4).
+**Usual approach:** A pretrained neural vocoder makes the waveform in 51 of 180 intracranial synthesis studies (unique studies; Appendix). The paper predicts VITS text-encoder representations for the pretrained VITS decoder (Sec. 4).
 
 **State of the art:** 43.75% median listener WER through an LPCNet vocoder (2025) [[2]](#ref-2); [concurrent] 5.24% (2026) [[5]](#ref-5). The TTS prior lowers MCD against DSU (5.522 against 6.181 dB, Table 1) but fixes one voice; with one participant and no seeds (Sec. 5) it cannot be called ahead. Verdict: standard.
 
 ### M02 Training targets: TTS pseudo-speech
 
-**Usual approach:** Targets the user did not produce appear in 56 studies (pattern match, unique studies; Appendix), with no dominant kind (Appendix), e.g. cued-text TTS [[2]](#ref-2) or a reference speaker [[7]](#ref-7). The paper's VITS pseudo-speech (Sec. 3) follows the TTS route of [[2]](#ref-2).
+**Usual approach:** Targets the user did not produce appear in 56 studies (unique studies; Appendix), with no dominant kind (Appendix), e.g. cued-text TTS [[2]](#ref-2) or a reference speaker [[7]](#ref-7). The paper's VITS pseudo-speech (Sec. 3) follows the TTS route of [[2]](#ref-2).
 
 **State of the art:** As for M06, [concurrent] 5.24% (2026) [[5]](#ref-5).
 
@@ -63,34 +63,34 @@ One VITS model supplies targets, decoder and MCD reference, so MCD and the 0.025
 
 ### M12 Evaluation: listener transcription
 
-**Usual approach:** Of 79 candidate studies, 29 are text-verified tests in which listeners transcribe synthesized speech or pick the sentence, most often crowd workers (15 of 79, pattern match; Appendix), e.g. median 31% WER with a 25-word pool [[8]](#ref-8). The paper's 1–5 rating by 20 listeners (Sec. 6) falls outside the topic's inclusion rule.
+**Usual approach:** Of 79 candidate studies, 29 are text-verified tests in which listeners transcribe synthesized speech or pick the sentence, most often crowd workers (15 of 79, Appendix), e.g. median 31% WER with a 25-word pool [[8]](#ref-8). The paper's 1–5 rating by 20 listeners (Sec. 6) falls outside the topic's inclusion rule.
 
 **State of the art:** 43.75% median open-transcription WER (2025) [[2]](#ref-2); [concurrent] 5.24% (2026) [[5]](#ref-5).
 
-MOS 3.34 is read as "intelligible" (Sec. 6), but a rating counts no words, and a Whisper WER of 0.472 means about half the words are wrong (inference). Verdict: behind, against the best comparable work, which counts words heard.
+MOS 3.34 is read as "intelligible" (Sec. 6), but a rating counts no words, and a Whisper WER of 0.472 means about half the words are wrong<!--calc-->. Verdict: behind, against the best comparable work, which counts words heard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued attempted sentences | Cued speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | VITS targets; CTC | TTS or reference speech (pattern match 56) | 5.24% [concurrent] [[5]](#ref-5) | standard |
-| M03 Training and adaptation | Two phases; session embedding | Training (slot-filled 1,526) | – | standard |
-| M04 Use-time action | Attempted speech | Attempted (slot-filled 5,595) | – | standard |
-| M05 Sensors | 256 area-6v features | Intracortical (slot-filled 7,329) | – | standard |
-| M06 Processing and decoding | Phoneme bottleneck, deep-HMM | Frame-level generation (slot-filled 24 of 84) | 43.75% causal [[2]](#ref-2) | behind |
-| M07 Lexicon and LM | No LM | None (slot-filled 119) | – | standard |
-| M08 Output | VITS decoder | Neural vocoder (pattern match 180) | 5.24% [concurrent] [[5]](#ref-5) | standard |
-| M09 Confirmation | None | Confirmation (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Correction (slot-filled 82) | – | not applicable |
-| M11 Reference construction | VITS references | References (slot-filled 234) | – | standard |
+| M01 Training-time action | Cued attempted sentences | Cued speech (3,882) | – | standard |
+| M02 Training-only supervision | VITS targets; CTC | TTS or reference speech (56) | 5.24% [concurrent] [[5]](#ref-5) | standard |
+| M03 Training and adaptation | Two phases; session embedding | Training (1,526) | – | standard |
+| M04 Use-time action | Attempted speech | Attempted (5,595) | – | standard |
+| M05 Sensors | 256 area-6v features | Intracortical (7,329) | – | standard |
+| M06 Processing and decoding | Phoneme bottleneck, deep-HMM | Frame-level generation (24 of 84) | 43.75% causal [[2]](#ref-2) | behind |
+| M07 Lexicon and LM | No LM | None (119) | – | standard |
+| M08 Output | VITS decoder | Neural vocoder (180) | 5.24% [concurrent] [[5]](#ref-5) | standard |
+| M09 Confirmation | None | Confirmation (82) | – | not applicable |
+| M10 Correction | None | Correction (82) | – | not applicable |
+| M11 Reference construction | VITS references | References (234) | – | standard |
 | M12 Evaluation | 1–5 rating; ASR | Listener transcription (confirmed 29 of 79) | 43.75% [[2]](#ref-2) | behind |
-| M13 Device and cost | Offline; RTF | Device constraints (slot-filled 6,075) | – | not reported |
+| M13 Device and cost | Offline; RTF | Device constraints (6,075) | – | not reported |
 
 ## Where the claims outrun the evidence
 
-- "Faster than real time" (Abstract) rests on RTF without hardware (Sec. 6); with acausal alignment, first audio waits for the end of the attempt (inference).
-- Held-out WER is seven times the seen-set WER (0.472 against 0.068), against about fourfold for the 5-gram cascade (0.059 to 0.229, Sec. 6; inference); "generalization, not capacity" (Sec. 6) rests on a lone run.
+- "Faster than real time" (Abstract) rests on RTF without hardware (Sec. 6); with acausal alignment, first audio waits for the end of the attempt<!--calc-->.
+- Held-out WER is seven times the seen-set WER (0.472 against 0.068), against about fourfold for the 5-gram cascade (0.059 to 0.229, Sec. 6)<!--calc-->; "generalization, not capacity" (Sec. 6) rests on a lone run.
 - The released Phase 1 configuration selects the checkpoint on the official test split by default (configs/phase1_content_encoder.yaml, "val: data/test.npz", "best-checkpoint selection"); the README says so; the paper does not say what selected the Table 1 model.
 - λCTC is 0.1 in Sec. 5 and 0.3 in the released configuration, whose comment notes that the paper states 0.1; data are 5.71 h in Sec. 3 and 5.2 h in Sec. 6.
 
@@ -153,11 +153,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A cross-species neural foundation model for end-to-end speech decoding](../a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
-- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features (M06) and phase vocoder (M08) standard, unablated; no listener test (M12, behind).
-- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark (M03) confirms earlier reports that LaBraM gains nothing on speech EEG; decoders (M06) sit far below same-corpus results; test-subject early stopping (M12).
-- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder (M06) is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score (M12); no SNN ablation.
+- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features and phase vocoder standard, unablated; no listener test (evaluation, behind).
+- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark confirms earlier reports that LaBraM gains nothing on speech EEG; decoders sit far below same-corpus results; test-subject early stopping.
+- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score; no SNN ablation.
 - [iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding](../iphoneme-brain-to-text-communication-for-als-using-conformerxl-decoding/) (2026). Behind: 26.61% WER is four times the 6.67% holdout baseline on the same recordings; the T15 best-result claim fails, the scoring split is unnamed and the gaze interface is untested.
-- [Long-term independent use of an intracortical brain–computer interface for speech and cursor control](../long-term-independent-use-of-an-intracortical-brain-computer-interface-for-speech-and-cursor-control/) (2026). Independent home speech use (M13) is a real step but standard (one participant); calibration (M03) and the Transformer decoder (M06) are standard; accuracy rests on unchecked self-ratings.
+- [Long-term independent use of an intracortical brain–computer interface for speech and cursor control](../long-term-independent-use-of-an-intracortical-brain-computer-interface-for-speech-and-cursor-control/) (2026). Independent home speech use is a real step but standard (one participant); calibration and the Transformer decoder are standard; accuracy rests on unchecked self-ratings.
 
 ---
 

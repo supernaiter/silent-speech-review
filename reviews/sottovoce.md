@@ -2,6 +2,6 @@
 
 **This review has moved to [reviews/sottovoce/](sottovoce/).**
 
-Audio route into an unmodified smart speaker (M09) is ahead; CNN mapping (M06) and ultrasound-only input (M05) are standard; silent use (M04) and the unreported held-out split (M12) are behind.
+Audio route into an unmodified smart speaker is ahead; CNN mapping and ultrasound-only input are standard; silent use and the unreported held-out split are behind.
 
 [Read the full review](sottovoce/) · [All reviews](../README.md)

@@ -4,13 +4,13 @@ Pandey, L., Arif, A. S. · SIGGRAPH 2021 (arXiv preprint) · 2021 · [arXiv:2106
 
 ## Verdict
 
-The paper moves the LipNet decoder onto real-time MRI (M06) and makes sentence text the output of a vocal-tract MRI decoder (M08) [[1]](#ref-1). The decoder is standard, the field's most common articulator-video design [[2]](#ref-2). The text output is new among 88 vocal-tract MRI studies (Appendix), beyond HMM sequence recognition of rtMRI speech [[3]](#ref-3), but stays standard: one split without repeats fails the ahead rule. The evaluation (M12) is standard: unseen speakers, unlike that one-speaker prior, but no repeats. The strongest confound: every USC-TIMIT speaker reads the same 460 sentences [[4]](#ref-4), so the 40.6% PER most likely measures speaker transfer on a closed list (inference). The title overreaches: the speech is audible (§4.1), and nothing recognizes emotion (§6).
+The paper moves the LipNet decoder onto real-time MRI (M06) and makes sentence text the output of a vocal-tract MRI decoder (M08) [[1]](#ref-1). The decoder is standard, the field's most common articulator-video design [[2]](#ref-2). The text output is new among 88 vocal-tract MRI studies (Appendix), beyond HMM sequence recognition of rtMRI speech [[3]](#ref-3), but stays standard: one split without repeats fails the ahead rule. The evaluation (M12) is standard: unseen speakers, unlike that one-speaker prior, but no repeats. The strongest confound: every USC-TIMIT speaker reads the same 460 sentences [[4]](#ref-4), so the 40.6% PER most likely measures speaker transfer on a closed list<!--calc-->. The title overreaches: the speech is audible (§4.1), and nothing recognizes emotion (§6).
 
 ## Against the field, component by component
 
 ### M06 Decoder: LipNet on rtMRI
 
-**Usual approach:** Of 1,342 articulator-video decoding studies (pattern match, published table, Appendix), 380 use a 3D convolution front end with a recurrent or temporal back end. The paper uses exactly this, STCNN, Bi-GRUs and CTC (Fig. 1), from LipNet [[2]](#ref-2); only the input, rtMRI at 23.18 frames per second (§4.1), is new.
+**Usual approach:** Of 1,342 articulator-video decoding studies (published table, Appendix), 380 use a 3D convolution front end with a recurrent or temporal back end. The paper uses exactly this, STCNN, Bi-GRUs and CTC (Fig. 1), from LipNet [[2]](#ref-2); only the input, rtMRI at 23.18 frames per second (§4.1), is new.
 
 **State of the art:** Tongue2Speech (2026, [later]) keeps the 3D front end with a Transformer, 15.93% WER (ASR on synthesized speech, one speaker) [[5]](#ref-5); lip reading reaches 19.1% visual-only WER on LRS3 (2023) [[6]](#ref-6); on rtMRI, Otani et al. (2026) use EfficientNetV2 frames and an E-Branchformer [[7]](#ref-7).
 
@@ -18,7 +18,7 @@ The "first end-to-end sentence-level" claim (§1) repeats LipNet's wording [[2]]
 
 ### M08 Output: sentence text from vocal-tract MRI
 
-**Usual approach:** Of 75 vocal-tract MRI studies with an output recorded, the most common output, a descriptive report, appears in 16 (slot-filled); of 88, 21 name class recognition and 18 speech synthesis, and only this paper emits text (pattern match, Appendix).
+**Usual approach:** Of 75 vocal-tract MRI studies with an output recorded, the most common output, a descriptive report, appears in 16; of 88, 21 name class recognition and 18 speech synthesis, and only this paper emits text (Appendix).
 
 **State of the art:** No [later] MRI study outputs text (Appendix); synthesis replaced it: 8.2% to 23.5% dWER on four unseen speakers, against ASR of the original speech (2026) [[7]](#ref-7).
 
@@ -26,17 +26,17 @@ The "first study" claim (Abstract) omits Katsamanis et al., who recognized seque
 
 ### M12 Evaluation: split, repeats and comparison
 
-**Usual approach:** A single split; of 88 vocal-tract MRI studies only 11 name repeated splits or cross-validation, 10 unseen test speakers and 3 sentence-disjoint tests (pattern match, upper bounds, Appendix). The paper holds out two of ten speakers once, with no repeat, seed or interval (§4.1, §5.2).
+**Usual approach:** A single split; of 88 vocal-tract MRI studies only 11 name repeated splits or cross-validation, 10 unseen test speakers and 3 sentence-disjoint tests (upper bounds, Appendix). The paper holds out two of ten speakers once, with no repeat, seed or interval (§4.1, §5.2).
 
 **State of the art:** Otani et al. (2026) also use one split, holding out 4 speakers (43/4/4), and report each, 8.2% to 23.5% dWER, read speech 4.5% to 11.1% [[7]](#ref-7).
 
-The only earlier continuous rtMRI recognizer averaged 10 random splits of one speaker [[3]](#ref-3); other MRI repeats are in different tasks [[9]](#ref-9), [[10]](#ref-10). On the same corpus Csapó held out 10 test sentences per speaker [[4]](#ref-4); the paper's 3,680 videos from eight speakers and 920 from two are 460 per speaker (inference), the full shared list. Table 2 ranks sentence PER against converted accuracies of VCV and phoneme classifiers on another corpus [[8]](#ref-8); the caption concedes the tasks differ, yet the Abstract calls 40.6% "much better". Verdict: standard; ahead of the 2011 prior on speakers, behind it on repetition and sentence-disjointness.
+The only earlier continuous rtMRI recognizer averaged 10 random splits of one speaker [[3]](#ref-3); other MRI repeats are in different tasks [[9]](#ref-9), [[10]](#ref-10). On the same corpus Csapó held out 10 test sentences per speaker [[4]](#ref-4); the paper's 3,680 videos from eight speakers and 920 from two are 460 per speaker<!--calc-->, the full shared list. Table 2 ranks sentence PER against converted accuracies of VCV and phoneme classifiers on another corpus [[8]](#ref-8); the caption concedes the tasks differ, yet the Abstract calls 40.6% "much better". Verdict: standard; ahead of the 2011 prior on speakers, behind it on repetition and sentence-disjointness.
 
 ### M05 Emotion geometry (incidental)
 
-**Usual approach:** Of 88 vocal-tract MRI studies, 14 name emotional speech and 4 compare boundary geometry with a neutral reference (pattern match, Appendix); the NEDM follows the paper's reference 10, Kim et al. 2014 (§6).
+**Usual approach:** Of 88 vocal-tract MRI studies, 14 name emotional speech and 4 compare boundary geometry with a neutral reference (Appendix); the NEDM follows the paper's reference 10, Kim et al. 2014 (§6).
 
-**State of the art:** No [later] ledger study (Appendix); the prior is Lee et al. (2006): one speaker, five productions of "doctor" per emotion, called preliminary [[11]](#ref-11).
+**State of the art:** No [later] study (Appendix); the prior is Lee et al. (2006): one speaker, five productions of "doctor" per emotion, called preliminary [[11]](#ref-11).
 
 With two words, averages only (Table 3) and no test, the gender claim rests on gaps such as 1.00 against 0.91 (lower boundary, angry, velar, "clock"). Verdict: standard.
 
@@ -44,24 +44,24 @@ With two words, averages only (Table 3) and no test, the gender claim rests on g
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | USC-TIMIT read speech | Recorded speech (slot-filled 3,882) | – | standard |
-| M02 Training-only supervision | CTC on transcripts | Transcripts (slot-filled 31) | – | standard |
-| M03 Training and adaptation | Tuning split not named | Training records (slot-filled 1,526) | – | not reported |
-| M04 Use-time action | Audible speech | Silent or overt (slot-filled 5,595) | – | standard |
-| M05 Sensors | rtMRI 23.18 fps; NEDM | Emotional speech named (pattern match 14) | [[11]](#ref-11) (2006): 1 speaker | standard |
-| M06 Processing and decoding | STCNN, Bi-GRU, CTC | 3D conv front end (pattern match 380) | [[6]](#ref-6) (2023): LRS3 VSR WER 19.1% | standard |
-| M07 Lexicon and LM | Character LM, beam 4 | LM in beam search (slot-filled 119) | – | standard |
-| M08 Output | Sentence text | Descriptive report (slot-filled 16) | [[7]](#ref-7) (2026): dWER 8.2-23.5% | standard |
-| M09 Confirmation | Offline | Offline (slot-filled 82) | – | not applicable |
-| M10 Correction | Offline | Offline (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Word transcripts | Corpus references (slot-filled 234) | – | standard |
-| M12 Evaluation | One 8/2 speaker-disjoint split, no repeats | Single split; repeated splits (pattern match 11) | [[7]](#ref-7) (2026): per-speaker dWER | standard |
-| M13 Device and cost | MRI scanner | Laboratory (slot-filled 6,075) | – | standard |
+| M01 Training-time action | USC-TIMIT read speech | Recorded speech (3,882) | – | standard |
+| M02 Training-only supervision | CTC on transcripts | Transcripts (31) | – | standard |
+| M03 Training and adaptation | Tuning split not named | Training records (1,526) | – | not reported |
+| M04 Use-time action | Audible speech | Silent or overt (5,595) | – | standard |
+| M05 Sensors | rtMRI 23.18 fps; NEDM | Emotional speech named (14) | [[11]](#ref-11) (2006): 1 speaker | standard |
+| M06 Processing and decoding | STCNN, Bi-GRU, CTC | 3D conv front end (380) | [[6]](#ref-6) (2023): LRS3 VSR WER 19.1% | standard |
+| M07 Lexicon and LM | Character LM, beam 4 | LM in beam search (119) | – | standard |
+| M08 Output | Sentence text | Descriptive report (16) | [[7]](#ref-7) (2026): dWER 8.2-23.5% | standard |
+| M09 Confirmation | Offline | Offline (82) | – | not applicable |
+| M10 Correction | Offline | Offline (82) | – | not applicable |
+| M11 Reference construction | Word transcripts | Corpus references (234) | – | standard |
+| M12 Evaluation | One 8/2 speaker-disjoint split, no repeats | Single split; repeated splits (11) | [[7]](#ref-7) (2026): per-speaker dWER | standard |
+| M13 Device and cost | MRI scanner | Laboratory (6,075) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Silent speech" and "emotion recognition" (title): the speech is audible (§4.1); no emotion classifier exists (§6).
-- The LM's training text is not stated (§3.2); with a closed list, its 3.5-point PER gain (Table 2) may reflect leaked test text (inference).
+- The LM's training text is not stated (§3.2); with a closed list, its 3.5-point PER gain (Table 2) may reflect leaked test text<!--calc-->.
 - PER is reported apart from CER (§5.2), though the model emits 28 characters (Table 1) with no grapheme-to-phoneme step; Fig. 3 labels letters as phonemes.
 - The LM is a "5-gram" and also a recurrent network of 4 layers of 1,024 LSTM cells (§3.2); §4.2 copies LipNet [[2]](#ref-2).
 - §2 says Saha et al. used the same dataset; Table 2 and their text name another database [[8]](#ref-8).

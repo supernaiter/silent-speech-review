@@ -4,7 +4,7 @@ Ribeiro, M. S., Eshky, A., Richmond, K., Renals, S. · Interspeech 2021 · 2021 
 
 ## Verdict
 
-The paper [[1]](#ref-1) tests an ultrasound-plus-lip recognizer trained on modal speech on silent speech (M04) across 82 speakers, and applies fMLLR and unsupervised test-set adaptation to the mismatch (M03). Both are standard: ultrasound modal-to-silent degradation dates from 2010 [[2]](#ref-2), and fMLLR/SAT is the most frequent adaptation for non-acoustic recognizers (Appendix). The durable result is the size of the gap: with fMLLR, silent WER on TaL80 is 30.42 points (76%) above modal; a later system on the same corpus cuts the gap to 20.28 points but leaves the ratio near 1.75 (inference) [[3]](#ref-3). The adaptation claim rests on lone runs, silent gains of 0.37 to 3.36 points against modal losses up to 2.42 points, adaptation on the scored test set, and no significance test. Every test speaker is in training, so nothing is shown for new users.
+The paper [[1]](#ref-1) tests an ultrasound-plus-lip recognizer trained on modal speech on silent speech (M04) across 82 speakers, and applies fMLLR and unsupervised test-set adaptation to the mismatch (M03). Both are standard: ultrasound modal-to-silent degradation dates from 2010 [[2]](#ref-2), and fMLLR/SAT is the most frequent adaptation for non-acoustic recognizers (Appendix). The durable result is the size of the gap: with fMLLR, silent WER on TaL80 is 30.42 points (76%) above modal; a later system on the same corpus cuts the gap to 20.28 points but leaves the ratio near 1.75<!--calc--> [[3]](#ref-3). The adaptation claim rests on lone runs, silent gains of 0.37 to 3.36 points against modal losses up to 2.42 points, adaptation on the scored test set, and no significance test. Every test speaker is in training, so nothing is shown for new users.
 
 ## Against the field, component by component
 
@@ -12,21 +12,21 @@ The paper [[1]](#ref-1) tests an ultrasound-plus-lip recognizer trained on modal
 
 **Usual approach:** an overt-trained decoder applied to silent or covert speech without retraining, reported as a degradation: 23 studies across neural, EMG, video and ultrasound signals (confirmed, 7 prior; Appendix). The paper follows it (Sec. 3.1).
 
-**State of the art:** in 2023, 47.15% silent and 26.87% modal WER on TaL, fMLLR, voiced-only training, 1,179 filtered test utterances (not 1,374) [[3]](#ref-3) [later]. The closest prior, 4 speakers and DTW isolated-word matching, fell from 75.3% to 45.7% words correct on silent tests [[2]](#ref-2), a 39% relative loss (inference).
+**State of the art:** in 2023, 47.15% silent and 26.87% modal WER on TaL, fMLLR, voiced-only training, 1,179 filtered test utterances (not 1,374) [[3]](#ref-3) [later]. The closest prior, 4 speakers and DTW isolated-word matching, fell from 75.3% to 45.7% words correct on silent tests [[2]](#ref-2), a 39% relative loss<!--calc-->.
 
-The paper cites [[2]](#ref-2) for the degradation (Sec. 3.3); its contribution is scale and continuous speech. The 2010 and 2021 gaps do not rank: isolated-word DTW and a TDNN with a bigram LM start from different points. Against [[3]](#ref-3) the absolute gap falls by a third, from 30.42 to 20.28 points, while the ratio holds only with fMLLR: 1.76 against 1.75, but 1.98 against 1.86 on raw features, and 1.69 after unsupervised adaptation (inference). Better features shrink the absolute gap, not the fMLLR ratio; two systems on different test sets cannot locate the cause. Verdict: standard.
+The paper cites [[2]](#ref-2) for the degradation (Sec. 3.3); its contribution is scale and continuous speech. The 2010 and 2021 gaps do not rank: isolated-word DTW and a TDNN with a bigram LM start from different points. Against [[3]](#ref-3) the absolute gap falls by a third, from 30.42 to 20.28 points, while the ratio holds only with fMLLR: 1.76 against 1.75, but 1.98 against 1.86 on raw features, and 1.69 after unsupervised adaptation<!--calc-->. Better features shrink the absolute gap, not the fMLLR ratio; two systems on different test sets cannot locate the cause. Verdict: standard.
 
 ### M03 Training and adaptation: fMLLR and unsupervised adaptation
 
-**Usual approach:** fMLLR with speaker adaptive training in an HMM recognizer, 27 of 48 studies on adapting non-acoustic recognizers (pattern match; Appendix), as in [[4]](#ref-4); the paper follows it (Sec. 3.3).
+**Usual approach:** fMLLR with speaker adaptive training in an HMM recognizer, 27 of 48 studies on adapting non-acoustic recognizers (Appendix), as in [[4]](#ref-4); the paper follows it (Sec. 3.3).
 
-**State of the art:** in 2023, fMLLR lowered TaL silent WER from 62.60 to 47.15, 15.45 points or 24.7% relative (inference) [[3]](#ref-3) [later]. Here it takes TaL80 silent WER from 77.79 to 70.21, 9.7% relative (inference), and unsupervised adaptation adds 0.37 points (Table 1).
+**State of the art:** in 2023, fMLLR lowered TaL silent WER from 62.60 to 47.15, 15.45 points or 24.7% relative<!--calc--> [[3]](#ref-3) [later]. Here it takes TaL80 silent WER from 77.79 to 70.21, 9.7% relative<!--calc-->, and unsupervised adaptation adds 0.37 points (Table 1).
 
 Unsupervised adaptation is prior work: Wand and Schultz [[5]](#ref-5) weighted audible-EMG adaptation data by lattice confidence, adapted on SPEC sentences and tested on BASE sentences, and reported a paired t-test as WER fell from 34.9% to 30.2%. This paper adapts all parameters on each test set and scores that same set (Sec. 3.3), without confidence weighting, schedule or test. Wang and Hahm [[4]](#ref-4) held out each of 5 silent-articulating speakers; this paper holds out none. Verdict: standard, on a weaker protocol than the 2014 prior.
 
 ### M06 Processing: ultrasound recognizer
 
-**Usual approach:** GMM-HMM on compressed ultrasound and lip features, 15 of 38 ultrasound recognition studies across all years (pattern match; Appendix); later work uses DNN-HMM (8) or end-to-end CTC/attention (13). The paper's Kaldi TDNN is the DNN-HMM line.
+**Usual approach:** GMM-HMM on compressed ultrasound and lip features, 15 of 38 ultrasound recognition studies across all years (Appendix); later work uses DNN-HMM (8) or end-to-end CTC/attention (13). The paper's Kaldi TDNN is the DNN-HMM line.
 
 **State of the art:** in 2019, 6.17% WER on the single-speaker Silent Speech Challenge [[6]](#ref-6), with no mode gap measured. Verdict: standard.
 
@@ -34,26 +34,26 @@ Unsupervised adaptation is prior work: Wand and Schultz [[5]](#ref-5) weighted a
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Modal read prompts, all 82 speakers | Overt speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Audio force-aligned phone labels for a visual bottleneck | Paired audio (slot-filled 31) | – | standard |
-| M03 Training and adaptation | SAT with fMLLR; unsupervised adaptation on each test set | fMLLR/SAT (pattern match 27) | 15.45-point silent WER drop from fMLLR, 2023 [[3]](#ref-3) [later] | standard |
+| M01 Training-time action | Modal read prompts, all 82 speakers | Overt speech (4,015) | – | standard |
+| M02 Training-only supervision | Audio force-aligned phone labels for a visual bottleneck | Paired audio (31) | – | standard |
+| M03 Training and adaptation | SAT with fMLLR; unsupervised adaptation on each test set | fMLLR/SAT (27) | 15.45-point silent WER drop from fMLLR, 2023 [[3]](#ref-3) [later] | standard |
 | M04 Use-time action | Modal-trained decoder tested on silent and modal, prompt-matched | Overt-trained decoder applied to silent speech (confirmed 23) | 47.15% silent, 26.87% modal WER on TaL, 2023 [[3]](#ref-3) [later] | standard |
-| M05 Sensors | Midsagittal ultrasound about 80 fps plus lip video | Ultrasound imaging (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Phone-supervised CNN bottleneck, Kaldi TDNN | GMM-HMM (pattern match 15) | 6.17% WER, single-speaker SSC, 2019 [[6]](#ref-6) | standard |
-| M07 Lexicon and LM | In-domain bigram LM on a prompt superset | None recorded (slot-filled 120) | – | standard |
-| M08 Output | Word sequence | Text (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Prompt text, matched across modes | Prompt or transcript text (slot-filled 239) | – | standard |
-| M12 Evaluation | WER on seen speakers; no spread | WER (slot-filled 8,381) | – | standard |
-| M13 Device and cost | Offline, laboratory probe | Laboratory setup (slot-filled 6,721) | – | not applicable |
+| M05 Sensors | Midsagittal ultrasound about 80 fps plus lip video | Ultrasound imaging (8,898) | – | standard |
+| M06 Processing and decoding | Phone-supervised CNN bottleneck, Kaldi TDNN | GMM-HMM (15) | 6.17% WER, single-speaker SSC, 2019 [[6]](#ref-6) | standard |
+| M07 Lexicon and LM | In-domain bigram LM on a prompt superset | None recorded (120) | – | standard |
+| M08 Output | Word sequence | Text (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Prompt text, matched across modes | Prompt or transcript text (239) | – | standard |
+| M12 Evaluation | WER on seen speakers; no spread | WER (8,381) | – | standard |
+| M13 Device and cost | Offline, laboratory probe | Laboratory setup (6,721) | – | not applicable |
 
 ## Where the claims outrun the evidence
 
 - Training uses all 82 speakers (Sec. 3.1), every test speaker included; the closing remark on speaker-independent recognition (Sec. 4) has no experiment behind it.
 - The abstract credits unsupervised adaptation for silent gains of 0.37 to 3.36 points (Table 1): no spread, no seeds or test, TaL1 sets of 106 utterances. Both techniques raise modal WER in the same table (fMLLR 39.34 to 39.79; adaptation +2.42, +1.58 on TaL80), as the authors concede (Sec. 3.3).
 - The bigram LM uses a superset of the corpus prompts (Sec. 3.3); only acoustic training is said to exclude test prompts.
-- "Do not directly correlate with WER" rests on r = -0.009 and r = -0.1682 across 81 speakers (Fig. 5) without intervals; [[3]](#ref-3) [later] finds trajectory distance explains R² 0.060 of per-utterance WER difference, r about 0.24 (inference): equally weak, it fits the authors' missed-target idea (Sec. 4) without confirming it.
+- "Do not directly correlate with WER" rests on r = -0.009 and r = -0.1682 across 81 speakers (Fig. 5) without intervals; [[3]](#ref-3) [later] finds trajectory distance explains R² 0.060 of per-utterance WER difference, r about 0.24<!--calc-->: equally weak, it fits the authors' missed-target idea (Sec. 4) without confirming it.
 
 ## What the field needs next
 

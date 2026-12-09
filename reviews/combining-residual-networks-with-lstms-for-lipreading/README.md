@@ -35,21 +35,21 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the processing chain (M06), one 3D convolution layer, a per-frame ResNet-34 and a two-layer Bi-LSTM, and the training recipe (M03), three stages with the word loss at every time step. Both are standard solely because no run count or dispersion is reported (§4.5), which ahead requires; nothing can be behind, as the LRW benchmark [[2]](#ref-2) is [concurrent] and the ledger holds 0 prior LRW keys (Appendix). The M06 design descends from this paper: 0 of 4 [concurrent] LRW keys name a ResNet; 106 of 156 keys now name 3D convolution and a ResNet (upper bound; Appendix). The 6.8-point margin over WAS [[3]](#ref-3) [concurrent] is one cross-system comparison with no run count; WAS's extra BBC pretraining favours the comparator. Today 83.0% sits 10.2 points below SyncVSR [[4]](#ref-4) [later], which is trained with quantized-audio targets, so the gap mixes architecture with audio supervision (inference).
+The paper [[1]](#ref-1) changes the processing chain (M06), one 3D convolution layer, a per-frame ResNet-34 and a two-layer Bi-LSTM, and the training recipe (M03), three stages with the word loss at every time step. Both are standard solely because no run count or dispersion is reported (§4.5), which ahead requires; nothing can be behind, as the LRW benchmark [[2]](#ref-2) is [concurrent] and the surveyed literature holds 0 prior LRW keys (Appendix). The M06 design descends from this paper: 0 of 4 [concurrent] LRW keys name a ResNet; 106 of 156 keys now name 3D convolution and a ResNet (upper bound; Appendix). The 6.8-point margin over WAS [[3]](#ref-3) [concurrent] is one cross-system comparison with no run count; WAS's extra BBC pretraining favours the comparator. Today 83.0% sits 10.2 points below SyncVSR [[4]](#ref-4) [later], which is trained with quantized-audio targets, so the gap mixes architecture with audio supervision<!--calc-->.
 
 ## Against the field, component by component
 
 ### M06 Processing: 3D-conv + ResNet front end and Bi-LSTM back end
 
-**Usual approach:** today a 3D convolution plus ResNet: 106 of 156 LRW / LRW-1000 keys (pattern match, upper bound), 103 of the 149 [later] keys against 0 of 4 [concurrent] (Appendix), a default descending from this paper. At the time the benchmark baselines were VGG-M networks [[2]](#ref-2), and WAS [[3]](#ref-3) [concurrent] already fed VGG-M features to an encoder LSTM on LRW; the paper adds the 3D layer, the ResNet trunk and a classification Bi-LSTM without sentence pretraining.
+**Usual approach:** today a 3D convolution plus ResNet: 106 of 156 LRW / LRW-1000 keys (upper bound), 103 of the 149 [later] keys against 0 of 4 [concurrent] (Appendix), a default descending from this paper. At the time the benchmark baselines were VGG-M networks [[2]](#ref-2), and WAS [[3]](#ref-3) [concurrent] already fed VGG-M features to an encoder LSTM on LRW; the paper adds the 3D layer, the ResNet trunk and a classification Bi-LSTM without sentence pretraining.
 
-**State of the art:** at the time, WAS [[3]](#ref-3) [concurrent], 23.8% word error on LRW (76.2% accuracy), 6.8 points below the paper's 83.0%. Today SyncVSR [[4]](#ref-4) [later] (2024), 93.2% without word boundaries (mean of three seeds), trained to predict quantized audio tokens, 10.2 points above with audio supervision the paper lacks (inference); the audio-free [[5]](#ref-5) [later] keeps the 3D convolution plus ResNet encoder.
+**State of the art:** at the time, WAS [[3]](#ref-3) [concurrent], 23.8% word error on LRW (76.2% accuracy), 6.8 points below the paper's 83.0%. Today SyncVSR [[4]](#ref-4) [later] (2024), 93.2% without word boundaries (mean of three seeds), trained to predict quantized audio tokens, 10.2 points above with audio supervision the paper lacks<!--calc-->; the audio-free [[5]](#ref-5) [later] keeps the 3D convolution plus ResNet encoder.
 
-Earlier and [concurrent] work had the parts: a prior GRID lipreader chained two LSTM layers on raw mouth images [[6]](#ref-6), and LipNet [[7]](#ref-7) [concurrent], cited by the authors (§4.2), put spatiotemporal convolutions before a bidirectional GRU. Its 2D-to-3D gain (69.6% to 74.6%, Table 2) runs against the benchmark paper, where whole-network 3D ConvNets trail 2D ones by about 14 points [[2]](#ref-2) [concurrent]; here 3D is one layer before a 2D trunk (inference). The Bi-LSTM beats temporal convolution by 3.8 points (78.4% vs 74.6%, Table 3), but N4 and N5 keep N2's front end frozen and add rather than concatenate the two directions (§5.2). Verdict: standard, solely because no run count or dispersion is reported.
+Earlier and [concurrent] work had the parts: a prior GRID lipreader chained two LSTM layers on raw mouth images [[6]](#ref-6), and LipNet [[7]](#ref-7) [concurrent], cited by the authors (§4.2), put spatiotemporal convolutions before a bidirectional GRU. Its 2D-to-3D gain (69.6% to 74.6%, Table 2) runs against the benchmark paper, where whole-network 3D ConvNets trail 2D ones by about 14 points [[2]](#ref-2) [concurrent]; here 3D is one layer before a 2D trunk<!--calc-->. The Bi-LSTM beats temporal convolution by 3.8 points (78.4% vs 74.6%, Table 3), but N4 and N5 keep N2's front end frozen and add rather than concatenate the two directions (§5.2). Verdict: standard, solely because no run count or dispersion is reported.
 
 ### M03 Training: three-stage recipe and per-time-step word loss
 
-**Usual approach:** word-boundary indicators are the temporal handling named most often (40 of 156 keys, pattern match, upper bound), with time masking 27; a word loss stated at every time step is named in 11 keys (the target's 3, 0 [concurrent], 8 [later]; Appendix). The paper trains a temporal-convolution back end, then the Bi-LSTM for 5 epochs on a frozen front end, then end to end (§4.5); crops and flips are its only augmentation (§4.1).
+**Usual approach:** word-boundary indicators are the temporal handling named most often (40 of 156 keys, upper bound), with time masking 27; a word loss stated at every time step is named in 11 keys (the target's 3, 0 [concurrent], 8 [later]; Appendix). The paper trains a temporal-convolution back end, then the Bi-LSTM for 5 epochs on a frozen front end, then end to end (§4.5); crops and flips are its only augmentation (§4.1).
 
 **State of the art:** [[5]](#ref-5) [later] (2022) reaches 92.8% on LRW from a single model (93.4% as an ensemble) with word-boundary indicators, self-distillation, mixup and time masking.
 
@@ -57,11 +57,11 @@ The paper leaves out temporal augmentation, although the [concurrent] benchmark 
 
 ### M12 Evaluation: LRW top-1 protocol
 
-**Usual approach:** top-1 on the 25,000-clip LRW test set as a single figure: 145 of 155 keys name no repeated-run statistic; the 10 that do are all [later] (pattern match, Appendix). The paper follows it (§4.5).
+**Usual approach:** top-1 on the 25,000-clip LRW test set as a single figure: 145 of 155 keys name no repeated-run statistic; the 10 that do are all [later] (Appendix). The paper follows it (§4.5).
 
 **State of the art:** SyncVSR [[4]](#ref-4) [later] (2024), 93.2% without and 95.0% with word boundaries, each a mean of three seeds, with audio-token targets.
 
-LRW splits by broadcast date, not speaker [[2]](#ref-2), so the missing speaker statement (§3) is the benchmark's gap; the paper's own are no seed, run count or checkpoint rule (§4.5). As the authors note (§3, §5.3), singular/plural and tense pairs are hard: four of the ten top errors in Table 5 are such pairs (SPEND to SPENT 26%), scored as full errors (inference). Verdict: standard.
+LRW splits by broadcast date, not speaker [[2]](#ref-2), so the missing speaker statement (§3) is the benchmark's gap; the paper's own are no seed, run count or checkpoint rule (§4.5). As the authors note (§3, §5.3), singular/plural and tense pairs are hard: four of the ten top errors in Table 5 are such pairs (SPEND to SPENT 26%), scored as full errors<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
@@ -69,22 +69,22 @@ LRW splits by broadcast date, not speaker [[2]](#ref-2), so the missing speaker 
 |---|---|---|---|---|
 | M01 Training-time action | LRW broadcast speech video | LRW lineage | – | standard |
 | M02 Training-only supervision | Word-class labels only | LRW lineage | – | standard |
-| M03 Training and adaptation | Three stages; per-step word loss; crop and flip | Word-boundary indicators, LRW keys n=156 (pattern match 40) | [[5]](#ref-5) (2022): 92.8% LRW (WB) | standard |
+| M03 Training and adaptation | Three stages; per-step word loss; crop and flip | Word-boundary indicators, LRW keys n=156 (40) | [[5]](#ref-5) (2022): 92.8% LRW (WB) | standard |
 | M04 Use-time action | Overt speech, audio unused | LRW lineage | – | standard |
 | M05 Sensors | Grayscale 112x112 mouth crop | LRW lineage | – | standard |
-| M06 Processing and decoding | 3D conv + ResNet-34 + two-layer Bi-LSTM | 3D conv + ResNet (descends from this paper), LRW keys n=156 (pattern match 106) | [[4]](#ref-4) (2024): 93.2% LRW (audio-token targets) | standard |
+| M06 Processing and decoding | 3D conv + ResNet-34 + two-layer Bi-LSTM | 3D conv + ResNet (descends from this paper), LRW keys n=156 (106) | [[4]](#ref-4) (2024): 93.2% LRW (audio-token targets) | standard |
 | M07 Lexicon and LM | None (500-class softmax) | LRW lineage | – | standard |
 | M08 Output | One word class per clip | LRW lineage | – | standard |
 | M09 Confirmation | Offline | Not applicable (offline) | – | not applicable |
 | M10 Correction | Offline | Not applicable (offline) | – | not applicable |
 | M11 Reference construction | LRW labels, date-based splits | LRW lineage | – | standard |
-| M12 Evaluation | LRW top-1; run count not reported | Single top-1 figure, no repeated runs, LRW keys n=155 (pattern match 145) | [[4]](#ref-4) (2024): 93.2% LRW (audio-token targets) | standard |
+| M12 Evaluation | LRW top-1; run count not reported | Single top-1 figure, no repeated runs, LRW keys n=155 (145) | [[4]](#ref-4) (2024): 93.2% LRW (audio-token targets) | standard |
 | M13 Device and cost | One 12 GB GPU | Not compared | – | standard |
 
 ## Where the claims outrun the evidence
 
 - The 6.8-point margin (Abstract, §6) is one comparison against a different system trained on extra BBC sentences [[3]](#ref-3), with no run count on either side; the 74.2% in §5.1 is a misprint, corrected to 76.2% in arXiv v4 and matching WAS's 23.8% word error.
-- Concatenation over addition (83.0% vs 81.5%, Table 4) is a 1.5-point difference with no run count or dispersion reported (inference).
+- Concatenation over addition (83.0% vs 81.5%, Table 4) is a 1.5-point difference with no run count or dispersion reported<!--calc-->.
 
 ## What the field needs next
 
@@ -143,12 +143,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [Comparing Phonemes and Visemes with DNN-based Lipreading](../comparing-phonemes-and-visemes-with-dnn-based-lipreading/) (2017). Phoneme vs viseme units (M08) and DNN-HMM (M06) are standard: Howell 2016 had the same direction and rejected the homophone account used here; word scores rest on an unablated bigram.
-- [Exploring ROI size in deep learning based lipreading](../exploring-roi-size-in-deep-learning-based-lipreading/) (2017). ROI coverage and resolution (M05) are standard: compared before, one corpus, no spread reported; the 27% gain mixes coverage with resolution; 5 of 7 within-row rank gaps are within test noise.
-- [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features (M06) are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
-- [Generating Intelligible Audio Speech From Visual Speech](../generating-intelligible-audio-speech-from-visual-speech/) (2017). Codebook classification (M06) and training-mean excitation (M08) are standard; the controlled gain over windowed regression is 7.2 points, untested, on two speaker-dependent GRID speakers.
-- [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower (M05) and mel-to-linear post-net (M06) are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test (M12); Lip2Wav's re-run: 27.83% vs 14.08% WER.
-- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal (M03) is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
+- [Comparing Phonemes and Visemes with DNN-based Lipreading](../comparing-phonemes-and-visemes-with-dnn-based-lipreading/) (2017). Phoneme vs viseme units and DNN-HMM are standard: Howell 2016 had the same direction and rejected the homophone account used here; word scores rest on an unablated bigram.
+- [Exploring ROI size in deep learning based lipreading](../exploring-roi-size-in-deep-learning-based-lipreading/) (2017). ROI coverage and resolution are standard: compared before, one corpus, no spread reported; the 27% gain mixes coverage with resolution; 5 of 7 within-row rank gaps are within test noise.
+- [Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition](../feature-extraction-using-multimodal-convolutional-neural-networks-for-visual-speech-recognition/) (2017). CNN image features are standard: new to ultrasound recognition but prior in lip and audio-visual work; the gain over PCA confounds supervision, and the joint CNN's edge is within the interval.
+- [Generating Intelligible Audio Speech From Visual Speech](../generating-intelligible-audio-speech-from-visual-speech/) (2017). Codebook classification and training-mean excitation are standard; the controlled gain over windowed regression is 7.2 points, untested, on two speaker-dependent GRID speakers.
+- [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower and mel-to-linear post-net are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test; Lip2Wav's re-run: 27.83% vs 14.08% WER.
+- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
 
 ---
 

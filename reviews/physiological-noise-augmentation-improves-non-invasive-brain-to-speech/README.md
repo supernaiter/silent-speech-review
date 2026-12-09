@@ -41,7 +41,7 @@ The paper [[1]](#ref-1) changes one component, training-set augmentation (M03), 
 
 ### M03 Training: artifact-component augmentation
 
-**Usual approach:** among 45 pattern-matched studies that augment neural training data (Appendix), the commonest designs are masking or channel dropout (12), additive noise (10) and time shift or crop (10); 4 match artifact or reference-signal injection, and two of them, this paper and Sato et al. [[2]](#ref-2), re-inject recorded artifacts. PNA departs from the generic input-level default by drawing perturbations from the recording's own EOG/ECG-correlated ICA components.
+**Usual approach:** among 45 matching studies that augment neural training data (Appendix), the commonest designs are masking or channel dropout (12), additive noise (10) and time shift or crop (10); 4 match artifact or reference-signal injection, and two of them, this paper and Sato et al. [[2]](#ref-2), re-inject recorded artifacts. PNA departs from the generic input-level default by drawing perturbations from the recording's own EOG/ECG-correlated ICA components.
 
 **State of the art:** Sato et al. (2024, prior) mix recorded EOG or EMG from other trials into EEG and then test the invariance directly: top-10 accuracy from EOG input alone falls from 28.8% to 5.02% (chance 2%), at a cost of 76.0% to 72.3% on EEG input [[2]](#ref-2). PNA reports no such test, so the gap is in evidence, not design.
 
@@ -57,25 +57,25 @@ The paper's Related Work says neural augmentations lack draws from the empirical
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | MegNIST screen-cued imagined digits | Cued task (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Digit labels only | Class labels (slot-filled 31) | – | standard |
-| M03 Training and adaptation | ICA artifact components remixed from donor trials | Masking or channel dropout (12) (pattern match 45) | EOG-only top-10 28.8% to 5.02% after mixing [[2]](#ref-2) | standard |
-| M04 Use-time action | 10 imaginings averaged per decision | Single-trial decoding (9) (pattern match 68) | 93.24% single-trial, 5 imagined phrases [[3]](#ref-3) | behind |
-| M05 Sensors | Whole-head MEG with EOG and ECG references | Per-study sensor (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | MLP and EEGNet classifiers | Raw time-series CNN (slot-filled 8,925) | – | standard |
-| M07 Lexicon and LM | None (ten-digit closed set) | Not recorded (slot-filled 120) | – | not applicable |
-| M08 Output | Digit class probabilities | Class label (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M10 Correction | None | Mostly absent (slot-filled 82) | – | not applicable |
-| M11 Reference construction | One subject, 12,000 balanced trials, 10:1:1 | Per-study corpus (slot-filled 239) | – | standard |
-| M12 Evaluation | Accuracy, 5 seeds, unnamed split | Held-out accuracy (slot-filled 8,381) | – | not reported |
-| M13 Device and cost | Laboratory MEG, offline, references required | Laboratory (slot-filled 6,721) | – | standard |
+| M01 Training-time action | MegNIST screen-cued imagined digits | Cued task (4,015) | – | standard |
+| M02 Training-only supervision | Digit labels only | Class labels (31) | – | standard |
+| M03 Training and adaptation | ICA artifact components remixed from donor trials | Masking or channel dropout (12) (of 45) | EOG-only top-10 28.8% to 5.02% after mixing [[2]](#ref-2) | standard |
+| M04 Use-time action | 10 imaginings averaged per decision | Single-trial decoding (9) (of 68) | 93.24% single-trial, 5 imagined phrases [[3]](#ref-3) | behind |
+| M05 Sensors | Whole-head MEG with EOG and ECG references | Per-study sensor (8,898) | – | standard |
+| M06 Processing and decoding | MLP and EEGNet classifiers | Raw time-series CNN (8,925) | – | standard |
+| M07 Lexicon and LM | None (ten-digit closed set) | Not recorded (120) | – | not applicable |
+| M08 Output | Digit class probabilities | Class label (3,760) | – | standard |
+| M09 Confirmation | None | Mostly absent (82) | – | not applicable |
+| M10 Correction | None | Mostly absent (82) | – | not applicable |
+| M11 Reference construction | One subject, 12,000 balanced trials, 10:1:1 | Per-study corpus (239) | – | standard |
+| M12 Evaluation | Accuracy, 5 seeds, unnamed split | Held-out accuracy (8,381) | – | not reported |
+| M13 Device and cost | Laboratory MEG, offline, references required | Laboratory (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
-- The abstract, contributions (Sec. 1) and Discussion (Sec. 5) give +4.7 points for EEGNet, the contributions also 77.6%; Table 1 and Table 2 give 0.730 to 0.763, i.e. +3.3 points (4.5% relative, 12% fewer errors) (inference), and Sec. 4.2 names 76.3% as the best result. None of Tables 1-5 contains 77.6%; 4.7 points over the same 73.0% baseline gives 77.7%, so the two headline numbers agree with each other but with no tabulated run (inference).
+- The abstract, contributions (Sec. 1) and Discussion (Sec. 5) give +4.7 points for EEGNet, the contributions also 77.6%; Table 1 and Table 2 give 0.730 to 0.763, i.e. +3.3 points (4.5% relative, 12% fewer errors)<!--calc-->, and Sec. 4.2 names 76.3% as the best result. None of Tables 1-5 contains 77.6%; 4.7 points over the same 73.0% baseline gives 77.7%, so the two headline numbers agree with each other but with no tabulated run<!--calc-->.
 - Baseline augmentations are tuned on single-trial validation (Table 5) but compared at 10 trials, and are applied after averaging while PNA is applied before it (Table 2 caption): neither ordering nor tuning is matched.
-- EEGNet Raw+PNA leads white noise by 0.016 with standard errors of 0.011 and 0.012 (Table 2), and no test is named (inference).
+- EEGNet Raw+PNA leads white noise by 0.016 with standard errors of 0.011 and 0.012 (Table 2), and no test is named<!--calc-->.
 - Invariance is the stated goal (Sec. 3, Eq. 1), but no experiment decodes from EOG/ECG components alone or measures decoder sensitivity along artifact directions; evidence is accuracy and embeddings (Fig. 4, Appendix C), unlike the direct test in [[2]](#ref-2).
 - One subject and ten digits (Sec. 4); the authors concede this (Sec. 5).
 
@@ -123,10 +123,10 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A cross-species neural foundation model for end-to-end speech decoding](../a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/) (2026). Cascaded decoding with the pretrained encoder is a strong standard result; the end-to-end audio-LLM path beats the prior end-to-end entry but trails RNN cascades, and the cross-species gain is small.
-- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features (M06) and phase vocoder (M08) standard, unablated; no listener test (M12, behind).
+- [Brain-to-Speech: Prosody Feature Engineering and Transformer-Based Reconstruction](../brain-to-speech-prosody-feature-engineering-and-transformer-based-reconstruction/) (2026). Same three parts and same Table 1 values as MiSTR (2025, same first two authors), not cited. Features and phase vocoder standard, unablated; no listener test (evaluation, behind).
 - [Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding](../brain2speech-net-intelligible-real-time-brain-to-speech-synthesis-without-text-decoding/) (2026). Text-free synthesis is shown, but its real time is throughput, not causal synthesis, unseen-sentence WER is 2.3 times the cascade, and intelligibility rests on ratings and ASR.
-- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark (M03) confirms earlier reports that LaBraM gains nothing on speech EEG; decoders (M06) sit far below same-corpus results; test-subject early stopping (M12).
-- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder (M06) is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score (M12); no SNN ablation.
+- [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/) (2026). Benchmark confirms earlier reports that LaBraM gains nothing on speech EEG; decoders sit far below same-corpus results; test-subject early stopping.
+- [EEG-Based Imagined Speech Decoding Using a Hybrid CNN-SNN Architecture](../eeg-based-imagined-speech-decoding-using-a-hybrid-cnn-snn-architecture/) (2026). CNN-to-LIF decoder is standard: a 2024 SNN-CNN inner-speech decoder precedes it; 80.13% on the validation subset is not comparable with the 82.6% competition test score; no SNN ablation.
 - [iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding](../iphoneme-brain-to-text-communication-for-als-using-conformerxl-decoding/) (2026). Behind: 26.61% WER is four times the 6.67% holdout baseline on the same recordings; the T15 best-result claim fails, the scoring split is unnamed and the gaze interface is untested.
 
 ---

@@ -4,21 +4,21 @@ Saravanakumar Duraisamy, Mateusz Dubiel, Maurice Rekrut, Luis A. Leiva. IEEE ICA
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the use-time action (M04, with M01 and M03): a BiLSTM trained on a person's overt-speech EEG is frozen and its output layer re-trained on 15-30% of that person's covert trials; Table II gives 79.82% on five commands against 66.94% from scratch, but not which fraction yields it. Its claim that no one had transferred an overt classifier to imagined speech is wrong: Lee et al. did so in EEG with five words [[2]](#ref-2), and the paper's own dataset study did so on these recordings, 61.78% against 71.48% for silent training [[3]](#ref-3). M04 is not reported: the overt-only condition both studies report is missing, so pretraining is not separated from covert fine-tuning. The 12.88-point gain (inference) is also confounded with an unstated from-scratch data amount and a within-person split. The features and BiLSTM (M06) are standard and never ablated.
+The paper [[1]](#ref-1) changes the use-time action (M04, with M01 and M03): a BiLSTM trained on a person's overt-speech EEG is frozen and its output layer re-trained on 15-30% of that person's covert trials; Table II gives 79.82% on five commands against 66.94% from scratch, but not which fraction yields it. Its claim that no one had transferred an overt classifier to imagined speech is wrong: Lee et al. did so in EEG with five words [[2]](#ref-2), and the paper's own dataset study did so on these recordings, 61.78% against 71.48% for silent training [[3]](#ref-3). M04 is not reported: the overt-only condition both studies report is missing, so pretraining is not separated from covert fine-tuning. The 12.88-point gain<!--calc--> is also confounded with an unstated from-scratch data amount and a within-person split. The features and BiLSTM (M06) are standard and never ablated.
 
 ## Against the field, component by component
 
 ### M04 Use-time action: overt-trained classifier for covert speech (with M01, M03)
 
-**Usual approach:** Of 33 unique studies on overt-to-silent transfer (pattern match), 23 (confirmed tier), 13 of them prior to the paper, apply an overt-trained decoder to silent or covert speech without retraining and report the loss; the only prior scalp-EEG one among them is Lee et al., 7 participants and 5 words [[2]](#ref-2) (Appendix); the dataset study [[3]](#ref-3), not among the 33, ran it on these recordings. The paper skips it (§III.C).
+**Usual approach:** Of 33 unique studies on overt-to-silent transfer, 23 (confirmed tier), 13 of them prior to the paper, apply an overt-trained decoder to silent or covert speech without retraining and report the loss; the only prior scalp-EEG one among them is Lee et al., 7 participants and 5 words [[2]](#ref-2) (Appendix); the dataset study [[3]](#ref-3), not among the 33, ran it on these recordings. The paper skips it (§III.C).
 
-**State of the art:** On these recordings, overt-only transfer reached 61.78% against 71.48% (2022) [[3]](#ref-3); in arXiv 2022, Lee et al. report 26.8% against 30.5% for imagined-only training [[2]](#ref-2). Neither transfer beat covert training. A 2026 technical report testing on held-out sessions found 29.2% (p = 0.04) and 25.4% (p = 0.50) against 25% chance in two subjects, and 6.7% against 6.25% over 21 subjects [[4]](#ref-4) [later]. The paper's 79.82%, 12.88 points (19.2% relative, inference) above its 66.94% from scratch (Tables II, III), mixes transfer with covert training; its from-scratch baseline is below that 71.48% (inference).
+**State of the art:** On these recordings, overt-only transfer reached 61.78% against 71.48% (2022) [[3]](#ref-3); in arXiv 2022, Lee et al. report 26.8% against 30.5% for imagined-only training [[2]](#ref-2). Neither transfer beat covert training. A 2026 technical report testing on held-out sessions found 29.2% (p = 0.04) and 25.4% (p = 0.50) against 25% chance in two subjects, and 6.7% against 6.25% over 21 subjects [[4]](#ref-4) [later]. The paper's 79.82%, 12.88 points (19.2% relative)<!--calc--> above its 66.94% from scratch (Tables II, III), mixes transfer with covert training; its from-scratch baseline is below that 71.48%<!--calc-->.
 
-Fig. 3 rises from about 48% at 15% covert data to about 81% at 30% (inference), and Table III does not state the covert data used from scratch. In [[4]](#ref-4) [later], testing on the training trials inflated transfer through trial identity (9.0% vs 6.7%); here the covert test set is 20% of "unknown" data with no session boundary (§IV.B), so the same leak may apply (inference). Verdict: not reported: the transfer claim needs the overt-only control that prior studies report.
+Fig. 3 rises from about 48% at 15% covert data to about 81% at 30%<!--calc-->, and Table III does not state the covert data used from scratch. In [[4]](#ref-4) [later], testing on the training trials inflated transfer through trial identity (9.0% vs 6.7%); here the covert test set is 20% of "unknown" data with no session boundary (§IV.B), so the same leak may apply<!--calc-->. Verdict: not reported: the transfer claim needs the overt-only control that prior studies report.
 
 ### M06 Processing: Hilbert envelope and fine structure into a BiLSTM
 
-**Usual approach:** Of 167 unique imagined-speech EEG classification studies (pattern match; 165 with the model slot filled), model families are other 48, CNN 37, SVM 17, linear 16, recurrent 16 (Appendix). The paper feeds 1000 x 128 envelope and fine-structure features into a BiLSTM (§III.B).
+**Usual approach:** Of 167 unique imagined-speech EEG classification studies (165 with the model), model families are other 48, CNN 37, SVM 17, linear 16, recurrent 16 (Appendix). The paper feeds 1000 x 128 envelope and fine-structure features into a BiLSTM (§III.B).
 
 **State of the art:** The best value read in its source is 96.4% for four covert syllables, 64-channel EEG, 10 participants, cross-validated within each person, published 2019 [[5]](#ref-5), with one class per recording run, a block design the paper avoids (§III.A.2). In 2025 on this dataset, the same authors' ENV+TFS BiLSTM with this 64-channel input reaches 30.63% with subjects pooled and 18.41% on a held-out subject (59.14% and 27.15% with 42 channels in three bands) [[6]](#ref-6) [concurrent], so the 79.82% holds only within a person.
 
@@ -28,28 +28,28 @@ The paper claims an advantage of ENV and TFS over wavelet, CSP and Riemannian fe
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Overt speech (pretraining), covert (fine-tuning) | Overt or attempted speech (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Cue labels only | Training-only targets (slot-filled 31) | – | not applicable |
-| M03 Training and adaptation | Per subject; recurrent layers frozen, output layer re-trained on 15-30% covert | Per-participant training (slot-filled 1,608) | – | standard |
+| M01 Training-time action | Overt speech (pretraining), covert (fine-tuning) | Overt or attempted speech (4,015) | – | standard |
+| M02 Training-only supervision | Cue labels only | Training-only targets (31) | – | not applicable |
+| M03 Training and adaptation | Per subject; recurrent layers frozen, output layer re-trained on 15-30% covert | Per-participant training (1,608) | – | standard |
 | M04 Use-time action | Covert commands, overt-pretrained model | Overt-trained decoder, no retraining (confirmed 23) | Overt-only on these data: 61.78% vs 71.48% silent-trained [[3]](#ref-3) | not reported |
-| M05 Sensors | 64-channel scalp EEG, 500 Hz | Scalp EEG (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Envelope + fine structure, BiLSTM | Model family other 48, CNN 37 (slot-filled, of 165) (pattern match 167) | 96.4%, four covert syllables [[5]](#ref-5) | standard |
-| M07 Lexicon and LM | None | None (slot-filled 120) | – | not applicable |
-| M08 Output | One of five commands | Closed-set labels (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Cue labels, 15 participants, alternating sessions | Cue-defined labels (slot-filled 239) | – | standard |
-| M12 Evaluation | Per-subject accuracy; fraction and split behind 79.82% not stated | Subject-specific accuracy (slot-filled 8,381) | Same dataset, held-out subject: 18.41% [[6]](#ref-6) | not reported |
-| M13 Device and cost | Offline laboratory | Laboratory only (slot-filled 6,721) | – | standard |
+| M05 Sensors | 64-channel scalp EEG, 500 Hz | Scalp EEG (8,898) | – | standard |
+| M06 Processing and decoding | Envelope + fine structure, BiLSTM | Model family other 48, CNN 37 (of 165) (167) | 96.4%, four covert syllables [[5]](#ref-5) | standard |
+| M07 Lexicon and LM | None | None (120) | – | not applicable |
+| M08 Output | One of five commands | Closed-set labels (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Cue labels, 15 participants, alternating sessions | Cue-defined labels (239) | – | standard |
+| M12 Evaluation | Per-subject accuracy; fraction and split behind 79.82% not stated | Subject-specific accuracy (8,381) | Same dataset, held-out subject: 18.41% [[6]](#ref-6) | not reported |
+| M13 Device and cost | Offline laboratory | Laboratory only (6,721) | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "No research has yet attempted a direct transfer" (§II): see [[2]](#ref-2) and the dataset study [[3]](#ref-3), which Table IV lists at 61.78%.
-- "20 points below" (§IV.B): the tables give a 12.88-point transfer gain; 19.50 points is overt 86.44% minus 66.94% (inference).
-- Recomputed from its 15 rows, the Table II means (§IV.B) are 79.07% covert and 86.07% overt against printed 79.82% and 86.44% (inference).
+- "20 points below" (§IV.B): the tables give a 12.88-point transfer gain; 19.50 points is overt 86.44% minus 66.94%<!--calc-->.
+- Recomputed from its 15 rows, the Table II means (§IV.B) are 79.07% covert and 86.07% overt against printed 79.82% and 86.44%<!--calc-->.
 - "Did not deviate significantly (p<.05)" (§IV.B) states significance and its absence at once.
 - "Outperforms previous methods" (§IV.B) compares 5-, 8- and 12-class tasks, ECoG and EEG, with no shared test set.
-- Overt speech adds muscle activity to the 0.5-80 Hz band kept, and the ICA rule is not given (§III.B), so pretrained layers may carry artefact (inference).
+- Overt speech adds muscle activity to the 0.5-80 Hz band kept, and the ICA rule is not given (§III.B), so pretrained layers may carry artefact<!--calc-->.
 
 ## What the field needs next
 

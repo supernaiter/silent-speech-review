@@ -4,7 +4,7 @@ Csapó TG, Grósz T, Gosztolya G, Tóth L, Markó A. Proc. Interspeech 2017, 367
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the mapping stage (M06): a 5-hidden-layer network regresses 13 vocoder parameters from ultrasound pixels or a correlation-ranked pixel subset. M06 is standard: it departs from the non-network mapping of 6 of the 8 earlier ultrasound-to-speech studies (Appendix), but MLP regression from tongue images [[2]](#ref-2), a deep network on ultrasound vowel images [[3]](#ref-3), correlation-ranked inputs [[4]](#ref-4) and deep regression from articulography [[5]](#ref-5) came first. The gain is small: development-set NMSE 0.384 to 0.380, 1.0% relative (inference), no significant listener difference (Sec. 4.2.2), one speaker. The output (M08) is behind: F0 is copied from the recording, as the authors state (Sec. 2.2), while three earlier systems synthesized without the test utterance's excitation. Evaluation (M12) is behind: scores come from the model-selection set, while four earlier studies scored held-out data. Lip video, used by all 8 earlier studies, is recorded but unused (M05 behind; Sec. 2.1).
+The paper [[1]](#ref-1) changes the mapping stage (M06): a 5-hidden-layer network regresses 13 vocoder parameters from ultrasound pixels or a correlation-ranked pixel subset. M06 is standard: it departs from the non-network mapping of 6 of the 8 earlier ultrasound-to-speech studies (Appendix), but MLP regression from tongue images [[2]](#ref-2), a deep network on ultrasound vowel images [[3]](#ref-3), correlation-ranked inputs [[4]](#ref-4) and deep regression from articulography [[5]](#ref-5) came first. The gain is small: development-set NMSE 0.384 to 0.380, 1.0% relative<!--calc-->, no significant listener difference (Sec. 4.2.2), one speaker. The output (M08) is behind: F0 is copied from the recording, as the authors state (Sec. 2.2), while three earlier systems synthesized without the test utterance's excitation. Evaluation (M12) is behind: scores come from the model-selection set, while four earlier studies scored held-out data. Lip video, used by all 8 earlier studies, is recorded but unused (M05 behind; Sec. 2.1).
 
 ## Against the field, component by component
 
@@ -14,15 +14,15 @@ The paper [[1]](#ref-1) changes the mapping stage (M06): a 5-hidden-layer networ
 
 **State of the art:** Tongue2Speech (2026, [later]) learns a 3D spatio-temporal encoder with a Transformer: 15.93% Whisper-Medium WER for one speaker [[10]](#ref-10); the paper reports no WER.
 
-Across sensors, 3 hidden layers of 100 units had matched a GMM on articulography in 2014 [[5]](#ref-5), and the authors note earlier DNN work (Sec. 1). The correlation-based selection (Sec. 2.4) has a precedent in a paper they cite for vocoder settings (Sec. 3), which ranks autoencoder features by linear correlation with each output [[4]](#ref-4); the target ranks raw pixels once for all 13 outputs. Its separate-network arm, credited to that paper (Sec. 2.6), was already used by [[2]](#ref-2); joint training wins, NMSE 0.384 against 0.409 (6.1% lower; inference).
+Across sensors, 3 hidden layers of 100 units had matched a GMM on articulography in 2014 [[5]](#ref-5), and the authors note earlier DNN work (Sec. 1). The correlation-based selection (Sec. 2.4) has a precedent in a paper they cite for vocoder settings (Sec. 3), which ranks autoencoder features by linear correlation with each output [[4]](#ref-4); the target ranks raw pixels once for all 13 outputs. Its separate-network arm, credited to that paper (Sec. 2.6), was already used by [[2]](#ref-2); joint training wins, NMSE 0.384 against 0.409 (6.1% lower)<!--calc-->.
 
-Five frames of a 20% mask fill the 7616 inputs of one frame. The mask alone raises NMSE to 0.441, 14.8% worse (inference); context brings it to 0.380, and Eigentongues with five frames reach 0.402 (Table 1). Verdict: standard; every ingredient has a prior, with one speaker and no repeat runs reported.
+Five frames of a 20% mask fill the 7616 inputs of one frame. The mask alone raises NMSE to 0.441, 14.8% worse<!--calc-->; context brings it to 0.380, and Eigentongues with five frames reach 0.402 (Table 1). Verdict: standard; every ingredient has a prior, with one speaker and no repeat runs reported.
 
 ### M08 Output: excitation source
 
 **Usual approach:** Three earlier systems synthesize without the test utterance's excitation: a pitch template from another training sentence [[6]](#ref-6), image-predicted voicing with constant pitch [[7]](#ref-7), or white noise [[9]](#ref-9); two copy it, for an XAB comparison [[8]](#ref-8) or from EGG [[4]](#ref-4) (Appendix). The paper uses "the original F0 extracted from the input" (Sec. 2.2).
 
-**State of the art:** Tongue2Speech (2026) predicts mel spectrograms and converts them with HiFi-GAN [[10]](#ref-10), with no reference excitation (inference).
+**State of the art:** Tongue2Speech (2026) predicts mel spectrograms and converts them with HiFi-GAN [[10]](#ref-10), with no reference excitation<!--calc-->.
 
 Natural excitation suits ranking spectral mappings, as Hueber et al. used it [[8]](#ref-8), but not absolute quality. The authors cite voicing prediction (Sec. 5): 0.82 frame accuracy from images [[7]](#ref-7), partly corpus effects by its authors' account. Verdict: behind the best comparable work [[7]](#ref-7); 3 of 8 earlier studies meet the condition; 2 copied excitation.
 

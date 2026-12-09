@@ -35,7 +35,7 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes the decoder (M06) to wavelet scattering transform (WST) features with a three-layer LSTM and the sensors (M05) to a consumer headset's fixed eight channels; both are standard: WST is absent from 50 prior decoders with text (Appendix) but never ablated. Evaluation (M12) is behind the best comparable work [[2]](#ref-2): one 80/20 split of 400 recordings pooled over four participants, no spread and no chance level, where cross-validation is named in 37 of 50 priors (mention count). The strongest confound is recording order: each 60-s recording is one example and up was always imagined first (§4), suggesting command blocks (inference); block recording inflated accuracy to 99.3% for three vowels in one participant with overlapping epochs [[2]](#ref-2). Per-subject models tuned by tenfold cross-validation on the same four English words averaged 47.92% with 64 channels [[3]](#ref-3), and a [later] nested benchmark on the Spanish equivalents gives 23.0% to 25.2% at 25.0% chance [[4]](#ref-4); the 92.50% does not show better decoding.
+The paper [[1]](#ref-1) changes the decoder (M06) to wavelet scattering transform (WST) features with a three-layer LSTM and the sensors (M05) to a consumer headset's fixed eight channels; both are standard: WST is absent from 50 prior decoders with text (Appendix) but never ablated. Evaluation (M12) is behind the best comparable work [[2]](#ref-2): one 80/20 split of 400 recordings pooled over four participants, no spread and no chance level, where cross-validation is named in 37 of 50 priors (mention count). The strongest confound is recording order: each 60-s recording is one example and up was always imagined first (§4), suggesting command blocks<!--calc-->; block recording inflated accuracy to 99.3% for three vowels in one participant with overlapping epochs [[2]](#ref-2). Per-subject models tuned by tenfold cross-validation on the same four English words averaged 47.92% with 64 channels [[3]](#ref-3), and a [later] nested benchmark on the Spanish equivalents gives 23.0% to 25.2% at 25.0% chance [[4]](#ref-4); the 92.50% does not show better decoding.
 
 ## Against the field, component by component
 
@@ -45,7 +45,7 @@ The paper [[1]](#ref-1) changes the decoder (M06) to wavelet scattering transfor
 
 **State of the art:** On four Spanish direction words (10 participants, 128 electrodes), Van Dyck and Van Hulle (2026) [later] test seven decoders with subject-specific nested 5×5 cross-validation: 23.0% to 25.2% balanced accuracy at 25.0% chance, none above it [[4]](#ref-4).
 
-No LSTM without WST and no baseline is trained on these recordings (§2.4–§3); the M12 protocol explains the 92.50% more simply (inference). The output is both one ReLU unit coded 0 to 1.0 and a four-class SoftMax (§2.5). Ref. 29, credited with 98% LSTM inner-speech accuracy (§1), reports no classifier [[6]](#ref-6). Verdict: standard.
+No LSTM without WST and no baseline is trained on these recordings (§2.4–§3); the M12 protocol explains the 92.50% more simply<!--calc-->. The output is both one ReLU unit coded 0 to 1.0 and a four-class SoftMax (§2.5). Ref. 29, credited with 98% LSTM inner-speech accuracy (§1), reports no classifier [[6]](#ref-6). Verdict: standard.
 
 ### M05 Sensors: eight consumer-headset channels
 
@@ -61,7 +61,7 @@ The authors place electrodes "as close to Broca’s and Wernicke’s regions as 
 
 **State of the art:** Van Dyck and Van Hulle (2026) [later] tune inside training folds and test against chance with sign-flip permutations [[4]](#ref-4).
 
-Split rule, seed, validation subset and repetitions are not given (§2.3, §3). Five test recordings per participant and command (Fig. 8) leave 20 of 25 in training (inference). Block-recorded words fall to chance in random order (Porbadnigk et al., as reported by [[2]](#ref-2)). One command fills each 60-s recording; sessions and the order beyond up-first are unreported (§2.2). The one-sided 5% chance bound for 80 recordings is 33.75% (inference); session drift shared by a command's training and test recordings would clear it too. Verdict: behind, as the three read priors above bound or test chance and [[2]](#ref-2) cross-validates; best comparable [[2]](#ref-2), which also tests block order.
+Split rule, seed, validation subset and repetitions are not given (§2.3, §3). Five test recordings per participant and command (Fig. 8) leave 20 of 25 in training<!--calc-->. Block-recorded words fall to chance in random order (Porbadnigk et al., as reported by [[2]](#ref-2)). One command fills each 60-s recording; sessions and the order beyond up-first are unreported (§2.2). The one-sided 5% chance bound for 80 recordings is 33.75%<!--calc-->; session drift shared by a command's training and test recordings would clear it too. Verdict: behind, as the three read priors above bound or test chance and [[2]](#ref-2) cross-validates; best comparable [[2]](#ref-2), which also tests block order.
 
 ## The 13 components
 
@@ -86,7 +86,7 @@ Split rule, seed, validation subset and repetitions are not given (§2.3, §3). 
 - The auditory question "showed that greater accuracy could be achieved" (§3) rests on 80.1% for four imagined tones with 64 channels (ref. 20, as the paper describes it); task, montage and split differ, and no visual cue is run.
 - Preprocessing should remove face-muscle artifacts (§2.3), but a 10–100 Hz bandpass keeps the range where EMG elicits 20–200 Hz oscillations [[14]](#ref-14), with no EMG or ICA step.
 - The authors concede up erred most in all participants and the dataset is potentially flawed, yet call the model "excellent" (§4).
-- Recording time is one hour (§2.2) or 100 min (§3) per participant, against 100 two-minute recordings, 200 min (inference); 80,480 samples at 250 Hz are 321.9 s on one channel or 40.2 s per channel over eight, neither matching (inference). Precision is defined with the recall denominator (§3).
+- Recording time is one hour (§2.2) or 100 min (§3) per participant, against 100 two-minute recordings, 200 min<!--calc-->; 80,480 samples at 250 Hz are 321.9 s on one channel or 40.2 s per channel over eight, neither matching<!--calc-->. Precision is defined with the recall denominator (§3).
 
 ## What the field needs next
 
@@ -151,11 +151,11 @@ Data behind this review. Full texts of the papers are not included.
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
 - [A high-performance neuroprosthesis for speech decoding and avatar control](../a-high-performance-neuroprosthesis-for-speech-decoding-and-avatar-control/) (2023). Text, voice and avatar from ECoG in one participant hold as a demonstration; sensor and decoder are standard, and an LM trained on the test pool inflates the text result.
-- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). Large-vocabulary attempted-speech decoding in one participant holds; sensor, decoder and LM were already in the field, and the resolution attribution and cross-study ratios outrun the evidence.
-- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams (M06) are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation (M12) is behind: no decoder-level null.
+- [A high-performance speech neuroprosthesis](../a-high-performance-speech-neuroprosthesis/) (2023). First online large-vocabulary decoder of attempted speech: 23.8% WER on 125,000 words, one participant; the same design now reaches 2.5%. Its credit to spiking resolution is untested.
+- [Decoding and synthesizing tonal language speech from brain activity](../decoding-and-synthesizing-tonal-language-speech-from-brain-activity/) (2023). Separate tone and syllable streams are standard: tone sub-networks and recognize-then-synthesize exist in earlier interfaces. Synthesis evaluation is behind: no decoder-level null.
 - [Decoding of the speech envelope from EEG using the VLAAI deep neural network](../decoding-of-the-speech-envelope-from-eeg-using-the-vlaai-deep-neural-network/) (2023). Deep decoder, pooled training with fine-tuning, and unseen-subject and second-corpus tests are all standard; nonlinearity helps at equal span, but the block gain mixes depth with a longer EEG span.
-- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding (M06) and subject-layer pooling (M03) were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
-- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but M06 is standard: one split, one seed, script selects test epochs. Reconstruction loss (M02) standard. Evaluation (M12) behind cross-validated priors.
+- [Decoding speech perception from non-invasive brain recordings](../decoding-speech-perception-from-non-invasive-brain-recordings/) (2023). Contrastive M/EEG decoding and subject-layer pooling were ahead in 2022 and are now standard; tests reuse training participants, and EEG headline and EEG zero-shot claims outrun the data.
+- [Diff-E: Diffusion-based Learning for Decoding Imagined Speech EEG](../diff-e-diffusion-based-learning-for-decoding-imagined-speech-eeg/) (2023). No prior EEG study used diffusion, but decoding is standard: one split, one seed, script selects test epochs. Reconstruction loss standard. Evaluation behind cross-validated priors.
 
 ---
 

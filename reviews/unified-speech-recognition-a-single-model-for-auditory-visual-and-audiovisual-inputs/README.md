@@ -41,15 +41,15 @@ USR [[1]](#ref-1) changes training (M03) and training-only supervision (M02); bo
 
 ### M03 Training: one shared model, pre-training plus pseudo-labels
 
-**Usual approach:** Separate models per task, often after self-supervised pre-training (named in 86 of 648 prior VSR/AVSR studies, pattern match, Appendix); with unlabelled video, one offline labelling round [[7]](#ref-7), [[8]](#ref-8). One model for all three inputs exists in Makino et al. [[2]](#ref-2), u-HuBERT [[3]](#ref-3) and AV-CPL [[4]](#ref-4) (Appendix). USR sums per-modality losses instead of dropping modalities and pseudo-labels during fine-tuning.
+**Usual approach:** Separate models per task, often after self-supervised pre-training (named in 86 of 648 prior VSR/AVSR studies, Appendix); with unlabelled video, one offline labelling round [[7]](#ref-7), [[8]](#ref-8). One model for all three inputs exists in Makino et al. [[2]](#ref-2), u-HuBERT [[3]](#ref-3) and AV-CPL [[4]](#ref-4) (Appendix). USR sums per-modality losses instead of dropping modalities and pseudo-labels during fine-tuning.
 
 **State of the art:** USR 2.0 [[6]](#ref-6) [later] (2026): one model, 17.6/0.9/0.8% LRS3 WER (656 labelled, 2,649 unlabelled hours, no external LM).
 
-The authors note that u-HuBERT trails separate models (Sec. 1; 29.1% against BRAVEn's 26.6%, Table 4), against its own "on par or better" claim [[3]](#ref-3); USR reverses this (22.3%). In Table 1a unshared VSR reaches 85.5% against 36.4% shared, which the authors attribute to optimisation problems (Sec. 4.1); separate models normally avoid them with "self-supervised pre-training" or "curriculum learning", so the 57% relative gap measures a shortcut (inference). At 30 hours on Base, pseudo-labels alone give 37.8% VSR and pre-training with supervised fine-tuning 43.9% (Table 17), as the authors note (App. K). Verdict: standard.
+The authors note that u-HuBERT trails separate models (Sec. 1; 29.1% against BRAVEn's 26.6%, Table 4), against its own "on par or better" claim [[3]](#ref-3); USR reverses this (22.3%). In Table 1a unshared VSR reaches 85.5% against 36.4% shared, which the authors attribute to optimisation problems (Sec. 4.1); separate models normally avoid them with "self-supervised pre-training" or "curriculum learning", so the 57% relative gap measures a shortcut<!--calc-->. At 30 hours on Base, pseudo-labels alone give 37.8% VSR and pre-training with supervised fine-tuning 43.9% (Table 17), as the authors note (App. K). Verdict: standard.
 
 ### M02 Training-only supervision: pseudo-labels made during training
 
-**Usual approach:** One offline labelling round by an external or fine-tuned audio model [[7]](#ref-7), [[8]](#ref-8), [[9]](#ref-9), [[10]](#ref-10); 17 of 648 prior studies match external-ASR labelling (pattern match, Appendix). USR labels during training with an EMA teacher, like AV-CPL [[4]](#ref-4), and adds attention targets and a token-wise confidence filter, neither with a pattern hit among the 648 (Appendix).
+**Usual approach:** One offline labelling round by an external or fine-tuned audio model [[7]](#ref-7), [[8]](#ref-8), [[9]](#ref-9), [[10]](#ref-10); 17 of 648 prior studies match external-ASR labelling (Appendix). USR labels during training with an EMA teacher, like AV-CPL [[4]](#ref-4), and adds attention targets and a token-wise confidence filter, neither with a pattern hit among the 648 (Appendix).
 
 **State of the art:** USR 2.0 [[6]](#ref-6) [later] (2026) makes attention targets from greedy CTC labels in one pass, halves training time and lowers VSR WER from 26.9% to 23.7% (Large, 30 labelled hours).
 
@@ -57,7 +57,7 @@ AV-CPL is CTC-only and argues CTC labels "do not require filtering" [[4]](#ref-4
 
 ### M12 Evaluation: state-of-the-art claims and run spread
 
-**Usual approach:** One WER per LRS3 cell: 2 of 124 prior studies naming LRS3 report run spread (pattern match, Appendix), Ma et al. with ten runs [[9]](#ref-9) and Lohrenz et al. with five seeds [[11]](#ref-11); u-HuBERT reports five runs [[3]](#ref-3). USR gives five seeds for Base only (Table 15), none for Large, LRS2 or WildVSR (App. H).
+**Usual approach:** One WER per LRS3 cell: 2 of 124 prior studies naming LRS3 report run spread (Appendix), Ma et al. with ten runs [[9]](#ref-9) and Lohrenz et al. with five seeds [[11]](#ref-11); u-HuBERT reports five runs [[3]](#ref-3). USR gives five seeds for Base only (Table 15), none for Large, LRS2 or WildVSR (App. H).
 
 **State of the art:** USR 2.0 [[6]](#ref-6) [later] (2026), 17.6% VSR without an external LM, with three-seed mean and SD in an ablation (Table 13); LP Conformer [[12]](#ref-12) reaches 12.8% VSR with 100,000 labelled hours (Table 5).
 
@@ -68,8 +68,8 @@ On LRS3, 21.5/1.2/1.1% with an LM trails Auto-AVSR's 19.1/1.0/0.9% [[10]](#ref-1
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | LRS3, LRS2, VoxCeleb2 | Voiced speech corpora | – | standard |
-| M02 Training-only supervision | EMA-teacher CTC and attention pseudo-labels, threshold 0.8 | Offline labels from an audio model, among 648 prior (pattern match 17) | [[6]](#ref-6) (2026): VSR 23.7% at 30 h | standard |
-| M03 Training and adaptation | One model for three inputs; pre-training plus pseudo-labels | Self-supervised pre-training, among 648 prior (pattern match 86) | [[6]](#ref-6) (2026): 17.6/0.9/0.8% | standard |
+| M02 Training-only supervision | EMA-teacher CTC and attention pseudo-labels, threshold 0.8 | Offline labels from an audio model, among 648 prior (17) | [[6]](#ref-6) (2026): VSR 23.7% at 30 h | standard |
+| M03 Training and adaptation | One model for three inputs; pre-training plus pseudo-labels | Self-supervised pre-training, among 648 prior (86) | [[6]](#ref-6) (2026): 17.6/0.9/0.8% | standard |
 | M04 Use-time action | Voiced speech | Voiced speech | – | standard |
 | M05 Sensors | Mouth video, raw audio | Mouth video and microphone | – | standard |
 | M06 Processing and decoding | Hybrid CTC/attention Transformer | Hybrid CTC/attention | – | standard |
@@ -78,7 +78,7 @@ On LRS3, 21.5/1.2/1.1% with an LM trails Auto-AVSR's 19.1/1.0/0.9% [[10]](#ref-1
 | M09 Confirmation | None | Offline study | – | not applicable |
 | M10 Correction | None | Offline study | – | not applicable |
 | M11 Reference construction | LRS3, LRS2, WildVSR tests | Corpus test sets | – | standard |
-| M12 Evaluation | Five seeds, Base only | One WER per LRS3 cell, among 124 prior (pattern match 122) | [[6]](#ref-6) (2026): VSR 17.6%; three seeds | standard |
+| M12 Evaluation | Five seeds, Base only | One WER per LRS3 cell, among 124 prior (122) | [[6]](#ref-6) (2026): VSR 17.6%; three seeds | standard |
 | M13 Device and cost | 86M to 503M parameters | Parameter count | – | standard |
 
 ## Where the claims outrun the evidence
@@ -148,12 +148,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
-- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory (M02) is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
-- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets (M02) and flow post-net (M06) are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (M12 behind).
-- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning (M07) is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
-- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion (M06) is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
-- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding (M06, M03) is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (M12 behind).
-- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss (M02) is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
+- [AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge of a Pretrained Model](../akvsr-audio-knowledge-empowered-visual-speech-recognition-by-compressing-audio-knowledge-of-a-pretrained-model/) (2024). The quantized audio memory is a standard memory-recall design; its gains repeat over a no-memory baseline, but the LRS3 state-of-the-art claim and the edge over distillation do not hold.
+- [Let There Be Sound: Reconstructing High Quality Speech from Silent Videos](../let-there-be-sound-reconstructing-high-quality-speech-from-silent-videos/) (2024). HuBERT-unit, pitch and energy targets and flow post-net are standard, after ReVISE and VCVTS; GRID WER 17.07% vs 17.62%; seen-speaker tests only (evaluation behind).
+- [LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading](../lipvoicer-generating-speech-from-silent-videos-guided-by-lip-reading/) (2024). Lip-reader text conditioning is new but standard: words come from the lip reader (19.1% reading WER becomes 21.4%; 86.2% unguided), and no cascade control is run.
+- [MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition](../mlca-avsr-multi-layer-cross-attention-fusion-based-audio-visual-speech-recognition/) (2024). In-encoder cross-attention fusion is standard: a prior in-encoder AVSR design exists, the gain is confounded with Inter-CTC, and the MISP2022 SOTA claim rests on ROVER, as the Abstract states.
+- [Speech Recognition Models are Strong Lip-readers](../speech-recognition-models-are-strong-lip-readers/) (2024). Frozen-ASR decoding is standard after Lip2Vec, LiteVSR and OpenSR; RAVEn's 24.8% at equal hours undercuts the 5.7-point low-data gain; no run spread (evaluation behind).
+- [SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization](../syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat/) (2024). SyncVSR's frame-level audio-token loss is standard: ASR character targets match it on LRW (93.1% vs 93.2%); its LRS3 lead shrinks to 2.0 points against same-size Auto-AVSR at 1,902 h.
 
 ---
 

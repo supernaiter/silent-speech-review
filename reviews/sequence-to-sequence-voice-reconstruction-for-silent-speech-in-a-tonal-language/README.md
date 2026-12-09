@@ -41,15 +41,15 @@ The paper changes two components of silent-EMG voicing: the timing map from EMG 
 
 ### M06 Decoding: timing map from silent EMG to audio frames
 
-**Usual approach:** frame-synchronous regression on DTW-transferred audio targets, as in [[3]](#ref-3); DTW alignment appears in 28 of 76 EMG synthesis studies (pattern match, unique studies, Appendix). The paper predicts per-frame durations and expands the encoder output to the audio length.
+**Usual approach:** frame-synchronous regression on DTW-transferred audio targets, as in [[3]](#ref-3); DTW alignment appears in 28 of 76 EMG synthesis studies (unique studies, Appendix). The paper predicts per-frame durations and expands the encoder output to the audio length.
 
 **State of the art:** the authors' 2023 follow-up keeps the length regulator and reaches 10.52% CER from sEMG alone over eight Mandarin speakers [[4]](#ref-4) [later] (other speakers and ASR scorer). English best: 11.89% WER (2026), with DTW used only in training [[5]](#ref-5) [later].
 
-Only 3 of the 76 studies mention a duration predictor or length regulator (pattern match, Appendix): this paper, its follow-up and a later thesis describing it. No ablation removes the length regulator. Removing the toneme loss instead changes CER by +132.75 (Table VI); the authors blame lost context after the length regulator (§IV-C.1). In the [concurrent] frame-synchronous Transformer of [[6]](#ref-6), dropping the phoneme loss only moves WER from 42.2% to 51.7%. Verdict standard: rare design, unisolated effect.
+Only 3 of the 76 studies mention a duration predictor or length regulator (Appendix): this paper, its follow-up and a later thesis describing it. No ablation removes the length regulator. Removing the toneme loss instead changes CER by +132.75 (Table VI); the authors blame lost context after the length regulator (§IV-C.1). In the [concurrent] frame-synchronous Transformer of [[6]](#ref-6), dropping the phoneme loss only moves WER from 42.2% to 51.7%. Verdict standard: rare design, unisolated effect.
 
 ### M02 Training-only supervision: toneme classification
 
-**Usual approach:** acoustic targets only; an auxiliary phoneme, phone-state or CTC loss appears in 10 synthesis studies among 34 pattern-match studies (unique studies, Appendix). Here: forced-aligned toneme labels, discarded at inference (§III-D).
+**Usual approach:** acoustic targets only; an auxiliary phoneme, phone-state or CTC loss appears in 10 synthesis studies among 34 matching studies (unique studies, Appendix). Here: forced-aligned toneme labels, discarded at inference (§III-D).
 
 **State of the art:** 25.14 ± 0.90% WER, mean over 10 seeds, with a training-only alignment loss on the English benchmark (2026) [[7]](#ref-7) [later]. The lower 11.89% of [[5]](#ref-5) uses recognition guidance at inference, not training only.
 
@@ -57,29 +57,29 @@ Multi-task synthesis with recognition targets is prior work: ultrasound-to-speec
 
 ### M12 Evaluation: listener transcription
 
-**Usual approach:** transcription by crowd workers, in 15 of 79 listener studies (pattern match in ledger and full text, unique studies, Appendix); here 10 native listeners with 60 samples each (§IV-B.2).
+**Usual approach:** transcription by crowd workers, in 15 of 79 listener studies (in ledger and full text, unique studies, Appendix); here 10 native listeners with 60 samples each (§IV-B.2).
 
 **State of the art:** median open-transcription WER of 43.75% for synthesized speech from an intracortical interface (2025) [[8]](#ref-8) [later], from attempted speech; in silent EMG, two listeners transcribed English voicing at 36.1% and 28.5% WER [[6]](#ref-6) [concurrent].
 
-Listener CER (6.41%) is below the MASR CER of ground-truth audio (11.30%): either the scorer underestimates intelligibility, as [[6]](#ref-6) found for its automatic metric, or the listeners heard a small, repeated prompt set (inference). Listener SDs reach 41.62 points for the baseline (Table V), and "significantly" (§IV-B.1) rests on no statistical test. Verdict standard.
+Listener CER (6.41%) is below the MASR CER of ground-truth audio (11.30%): either the scorer underestimates intelligibility, as [[6]](#ref-6) found for its automatic metric, or the listeners heard a small, repeated prompt set<!--calc-->. Listener SDs reach 41.62 points for the baseline (Table V), and "significantly" (§IV-B.1) rests on no statistical test. Verdict standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Silent and vocal reading, six speakers | Reading tasks (slot-filled 4,015) | – | standard |
-| M02 Training-only supervision | Aux toneme and vocal-EMG losses | Acoustic targets only (pattern match 34) | 25.14% WER, 10 seeds [[7]](#ref-7) | standard |
-| M03 Training and adaptation | Per-speaker; DTW durations | Per-speaker, DTW target transfer (slot-filled 1,608) | – | standard |
-| M04 Use-time action | Silent articulation at test | Silent or covert test (slot-filled 6,538) | – | standard |
-| M05 Sensors | 5-channel facial sEMG, TD+STFT | Surface EMG (slot-filled 8,898) | – | standard |
-| M06 Processing and decoding | Duration predictor and length regulator | DTW-aligned frame regression (28) (pattern match 76) | 10.52% CER [[4]](#ref-4) | standard |
-| M07 Lexicon and LM | No language model | No language model (slot-filled 120) | – | not applicable |
-| M08 Output | Mel to Parallel WaveGAN | Audio output (slot-filled 3,760) | – | standard |
-| M09 Confirmation | None | None (slot-filled 82) | – | not applicable |
-| M10 Correction | None | None (slot-filled 82) | – | not applicable |
-| M11 Reference construction | Per-speaker 8:1:1 utterance split | Not countable (slot-filled 239) | – | not reported |
-| M12 Evaluation | MASR CER, 10 listeners | Crowd-worker transcription (15) (pattern match 79) | 43.75% WER [[8]](#ref-8) | standard |
-| M13 Device and cost | Offline | Offline evaluation (slot-filled 6,721) | – | not reported |
+| M01 Training-time action | Silent and vocal reading, six speakers | Reading tasks (4,015) | – | standard |
+| M02 Training-only supervision | Aux toneme and vocal-EMG losses | Acoustic targets only (34) | 25.14% WER, 10 seeds [[7]](#ref-7) | standard |
+| M03 Training and adaptation | Per-speaker; DTW durations | Per-speaker, DTW target transfer (1,608) | – | standard |
+| M04 Use-time action | Silent articulation at test | Silent or covert test (6,538) | – | standard |
+| M05 Sensors | 5-channel facial sEMG, TD+STFT | Surface EMG (8,898) | – | standard |
+| M06 Processing and decoding | Duration predictor and length regulator | DTW-aligned frame regression (28) (of 76) | 10.52% CER [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | No language model | No language model (120) | – | not applicable |
+| M08 Output | Mel to Parallel WaveGAN | Audio output (3,760) | – | standard |
+| M09 Confirmation | None | None (82) | – | not applicable |
+| M10 Correction | None | None (82) | – | not applicable |
+| M11 Reference construction | Per-speaker 8:1:1 utterance split | Not countable (239) | – | not reported |
+| M12 Evaluation | MASR CER, 10 listeners | Crowd-worker transcription (15) (of 79) | 43.75% WER [[8]](#ref-8) | standard |
+| M13 Device and cost | Offline | Offline evaluation (6,721) | – | not reported |
 
 ## Where the claims outrun the evidence
 
@@ -138,12 +138,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Surface EMG
 
-- [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/) (2023). Ensemble-to-student distillation (M02, M06, M13) is standard: same-modality distillation predates it; 85.9% is one unseeded split of unstated unit, and 7x smaller is against six models.
-- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder (M06) is reused by the 2026 state of the art; the phoneme loss (M02) follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
-- [A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition](../a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition/) (2024). Standard throughout: the LLM merge of ten seeded EMG decoders (M07) follows acoustic N-best LLM correction; crossCon and LibriSpeech gains are validation-only. Headline 12.2% is a selected ensemble.
-- [Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data](../scaling-law-in-neural-data-non-invasive-speech-decoding-with-175-hours-of-eeg-data/) (2024). Scaling curve from one participant without seeds (M03, behind); EOG/EMG fed to the EEG encoder as a contamination test (M12, standard); headline top-10 from the unaugmented model.
-- [Can we decode phonetic features in inner speech using surface electromyography?](../can-we-decode-phonetic-features-in-inner-speech-using-surface-electromyography/) (2020). Still-face inner speech with overt and listening pairs (M04) is standard; its null rests on one model's prior-sensitive Bayes factors; one pooled forest (M12) is behind per-speaker sEMG evaluation.
-- [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer (M02) extends a 2016 DTW recipe; the open corpus scored by WER (M12) became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
+- [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/) (2023). Ensemble-to-student distillation is standard: same-modality distillation predates it; 85.9% is one unseeded split of unstated unit, and 7x smaller is against six models.
+- [An Improved Model for Voicing Silent Speech](../an-improved-model-for-voicing-silent-speech/) (2021). Conv-plus-Transformer EMG encoder is reused by the 2026 state of the art; the phoneme loss follows 2018 ultrasound work. No spread; ablations explain 16.3 of 25.8 points.
+- [A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition](../a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition/) (2024). Standard throughout: the LLM merge of ten seeded EMG decoders follows acoustic N-best LLM correction; crossCon and LibriSpeech gains are validation-only. Headline 12.2% is a selected ensemble.
+- [Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data](../scaling-law-in-neural-data-non-invasive-speech-decoding-with-175-hours-of-eeg-data/) (2024). Scaling curve from one participant without seeds (training, behind); EOG/EMG fed to the EEG encoder as a contamination test (evaluation, standard); headline top-10 from the unaugmented model.
+- [Can we decode phonetic features in inner speech using surface electromyography?](../can-we-decode-phonetic-features-in-inner-speech-using-surface-electromyography/) (2020). Still-face inner speech with overt and listening pairs is standard; its null rests on one model's prior-sensitive Bayes factors; one pooled forest is behind per-speaker sEMG evaluation.
+- [Digital Voicing of Silent Speech](../digital-voicing-of-silent-speech/) (2020). Silent-EMG target transfer extends a 2016 DTW recipe; the open corpus scored by WER became the shared test bed. Headline 94% gain is closed-vocabulary, 20 clips, one evaluator.
 
 ---
 
