@@ -1,0 +1,45 @@
+{
+ "target": "arxiv-2411.19486",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRS3 talking-face recordings, as in SVTS, Intelligible and DiffV2S.",
+  "M03": "Separate supervised training of encoders and decoder, schedule from Intelligible.",
+  "M04": "Silent face video at use time; V2SFlow-A adds reference audio.",
+  "M05": "Frozen AV-HuBERT Large features, as in Intelligible and DiffV2S.",
+  "M07": "Speaker embedding from video (DiffV2S lineage) or from reference audio (SVTS, Intelligible).",
+  "M08": "HiFi-GAN vocoder on mel-spectrograms.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "LRS3 and LRS2 corpus audio and transcripts.",
+  "M13": "Offline research prototype."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "video-to-speech-flow-matching-decoder",
+   "inclusion_rule": "The 54 video-to-speech systems of the shared population, classified in the main text by decoder design for the one-to-many mapping (flow matching or rectified flow, normalizing flow, diffusion, adversarial discriminator, classifier-free guidance); upper bound, mentions included; versions once.",
+   "metric": "UTMOS and ASR WER on LRS3 unseen speakers",
+   "better": "higher (UTMOS)"
+  },
+  {
+   "slot": "M02",
+   "topic": "video-to-speech-decomposed-speech-targets",
+   "inclusion_rule": "The same 54 systems, classified by training targets derived from paired audio (mel-spectrogram, speech units, pitch or F0, speaker embedding).",
+   "metric": "ASR WER on LRS3 unseen speakers",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "video-to-speech-output-evaluation",
+   "reuse": "components/M12/video-to-speech-output-evaluation.json",
+   "inclusion_rule": "The 37 prior systems of the shared population, classified by evaluation of the synthesized speech (listener test, ASR WER, unseen speakers, MOS predictor, repeated runs).",
+   "metric": "protocol"
+  }
+ ]
+}

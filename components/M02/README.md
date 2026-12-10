@@ -726,6 +726,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The same 154-study neural text-entry population, classified by how the decoder obtains per-time-step targets for sentence data when the intended output has no observable timing: alignment-free CTC loss, HMM or forced alignment, labels aligned to simultaneously recorded audio or speech onset, time warping, synthetic neural data augmentation, attention sequence-to-sequence. Boundary: a study counts under every design its full text names (upper bound); M03 supervision_kind gives the slot-filled values because M02 is sparse.
 - Used in: [High-performance brain-to-text communication via handwriting](../../reviews/high-performance-brain-to-text-communication-via-handwriting/)
 
+## video-to-speech-decomposed-speech-targets
+
+- Table: [`video-to-speech-decomposed-speech-targets.csv`](video-to-speech-decomposed-speech-targets.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: The same 54 video-to-speech systems, classified in the main text by the training targets derived from the paired audio: mel-spectrogram, self-supervised speech units (HuBERT, wav2vec, soft units), pitch or F0, and a speaker embedding; a decomposed design predicts content, pitch and speaker targets separately from video. Boundary: targets the model generates itself and reference audio used only at inference are excluded; a system counts under every target its main text names (upper bound); versions once.
+- Used in: [V2SFlow: Video-to-Speech Generation with Speech Decomposition and Rectified Flow](../../reviews/v2sflow-video-to-speech-generation-with-speech-decomposition-and-rectified-flow/)
+
 ## visual-network-frame-training-targets
 
 - Table: [`visual-network-frame-training-targets.csv`](visual-network-frame-training-targets.csv) (31 slot-filled, 975 pattern match, usual design in 8, 4 read in full)
