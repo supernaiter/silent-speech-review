@@ -17,105 +17,99 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 | Component | This paper | Common practice | Papers with this practice | Verdict |
 | --- | --- | --- | --- | --- |
-| M01 Training-time act | Read-aloud sentences, voiced | Reading tasks | 4,015 of 8,995 | ● Standard (Unchanged.) |
-| M02 Teacher signal | Match a spectral encoder's embedding | Direct spectral regression (10) | 40 of 8,995 | ● Standard (2017 precedent [@akbari2018lip2audspec]; mixed.) |
-| M03 Train / calibrate | Pooled speakers; JNAS vocoder | Per-corpus training | 1,608 of 8,995 | ● Standard (Unchanged.) |
-| M04 Use-time act | Voiced speech with EMA | Voiced articulation | 6,538 of 8,995 | ● Standard (Unchanged.) |
-| M05 Sensing | Nine EMA coils; four-coil subset | EMA coils on lips, jaw, tongue | 8,898 of 8,995 | ● Standard (Subset as Fig. 5 bars only.) |
-| M06 Decoding | EMA to spectrogram, Parallel WaveGAN | Parametric vocoder features (40) | 69 of 8,995 | ● Standard (Spectrogram-only system loses to WORLD.) |
-| M07 Runtime aids | None | No language model | 120 of 8,995 | ● Standard (Unchanged.) |
-| M08 Output | Waveform in the recorded voice | Synthesized audio | 3,760 of 8,995 | ● Standard (Unchanged.) |
-| M09 Confirmation | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
-| M10 Correction | None | None | 82 of 8,995 | – Not applicable (Offline study.) |
-| M11 Eval reference | Same-speaker 304/50 split | Within-corpus splits | 239 of 8,995 | ● Standard (No reference row.) |
-| M12 Evaluation | MCD, PESQ, STOI, ASR CCR; A/B preference | Crowd-worker listener test (15) | 79 of 8,995 | ▼ Behind (No listener transcription.) |
-| M13 Hardware & limits | Laboratory EMA, offline | Laboratory recording | 6,721 of 8,995 | – Not applicable (Offline study.) |
+| M01 Training-time act | Read-aloud sentences, voiced | Reading tasks |  | ● Standard (Unchanged.) |
+| M02 Teacher signal | Match a spectral encoder's embedding | Direct regression from paired audio | 8 of 8,995 | ● Standard (Latent targets in lip video since 2017.) |
+| M03 Train / calibrate | Pooled speakers; JNAS vocoder | Per-corpus training |  | ● Standard (Unchanged.) |
+| M04 Use-time act | Voiced speech with EMA | Voiced articulation |  | ● Standard (Unchanged.) |
+| M05 Sensing | Nine EMA coils; four-coil subset | EMA coils on lips, jaw, tongue |  | ● Standard (Four-coil subset shown as bars only (Fig. 5).) |
+| M06 Decoding | EMA to spectrogram, Parallel WaveGAN | Parametric vocoder features | 8 of 8,995 | ● Standard (Neural vocoder used for ECoG in 2018 [@angrick2019speech].) |
+| M07 Runtime aids | None | No language model |  | ● Standard (Unchanged.) |
+| M08 Output | Waveform in the recorded voice | Synthesized audio |  | ● Standard (Unchanged.) |
+| M09 Confirmation | None | None |  | – Not applicable (Offline study.) |
+| M10 Correction | None | None |  | – Not applicable (Offline study.) |
+| M11 Eval reference | Same-speaker 304/50 split | Within-corpus splits |  | ● Standard (Same speakers in training and test.) |
+| M12 Evaluation | MCD, PESQ, STOI, ASR CCR; A/B preference | No listener identification or transcription | 5 of 8,995 | ● Standard (Quality preference only.) |
+| M13 Hardware & limits | Laboratory EMA, offline | Laboratory recording |  | – Not applicable (Offline study.) |
 
 </details>
 
 ## Verdict
 
-EMA2S [[1]](#ref-1) changes two components: a training-only spectral encoder whose embedding the EMA encoder must match (M02), and an end-to-end mapping voiced by a pretrained Parallel WaveGAN instead of WORLD (M06). Both are standard. The speech-latent target already existed in lip-to-speech [[2]](#ref-2), and its increment over the mel-loss variant is 2.2% in MCD and 3.2% in CCR from single training runs (Table I)<!--calc-->. With spectrogram loss only, the end-to-end system loses to the WORLD baseline on all four metrics; adding either the mel loss or the deep feature loss lifts PESQ, STOI and CCR past the baseline, and only the mel loss also lowers MCD below it (Table I). The evaluation (M12) is behind: the baseline paper scored listener transcription [[3]](#ref-3), while EMA2S reports a two-way preference test and an unnamed ASR on a same-speaker split.
+EMA2S [[1]](#ref-1) reached 7.176 dB MCD and a 0.868 ASR character correct rate against 7.815 dB and 0.818 for the authors' re-run of the BLSTM-WORLD system of [[2]](#ref-2) on a three-speaker NTT EMA split that no other EMA-to-speech study reports on (§IV-A), so no matched comparison exists then or now; earlier EMA systems reported 4.801 to 5.59 dB MCD on other corpora [[2]](#ref-2) [[3]](#ref-3), and today's best, 18.5% listener WER for one MNGU0 speaker with F0 from the recorded speech [[4]](#ref-4), differs in corpus, input and measure. The re-run drops the deltas and MLPG of the original (§IV-B), so the 0.64 dB MCD margin is over a weakened baseline<!--calc-->. Both changed components are standard: none of the 8 earlier EMA or PMA synthesizers with source text used a neural vocoder or a speech-latent target (Appendix), but an ECoG decoder voiced its spectrogram with a pretrained WaveNet in 2018 [[5]](#ref-5) and two lip-video systems trained against a speech autoencoder's bottleneck [[6]](#ref-6) [[7]](#ref-7). The spectrogram loss alone loses to WORLD on all four metrics and the mel loss carries most of the gain (Table I); the listening test shows a quality preference, not intelligibility.
 
 ## Against the field, component by component
 
+### M06 Processing: spectrogram mapping with a neural vocoder
+
+**Usual approach:** All 8 earlier EMA or PMA synthesizers with source text (25 earlier studies in all, Appendix) voiced parametric features with STRAIGHT, WORLD or MLSA, as the authors note (§I); the baseline lineage drives WORLD from a BLSTM with deltas and MLPG [[2]](#ref-2). EMA2S turns its 513-bin spectrogram into a mel-spectrogram for a Parallel WaveGAN pretrained on JNAS; no adaptation is reported (§III-A, §IV-A).
+
+**State of the art:** A [later] 2022 HiFi-GAN-based model reaches 18.5% listener WER for one MNGU0 speaker with F0 from the recorded speech [[4]](#ref-4), against 30.1% for BLSTM-WORLD with F0 predicted from EMA [[2]](#ref-2); EMA2S gives no comparable number.
+
+An ECoG decoder voiced a predicted log-mel spectrogram with a WaveNet trained on a much larger corpus in 2018 [[5]](#ref-5); EMA2S carries that design to EMA, and its ablation shows the vocoder is not what wins. S I (spectrogram loss only) is worse than the WORLD baseline on MCD (8.264 vs 7.815 dB, 5.7% worse), PESQ, STOI and CCR (Table I)<!--calc-->. Adding the mel loss (S II) beats the baseline on all four and lowers MCD by 11.3% relative to S I<!--calc-->. Targets, normalization and vocoder all differ from a baseline that also lacks MLPG (§IV-B), so the final 8.2% MCD gain is not the end-to-end design's<!--calc-->. Verdict: standard.
+
 ### M02 Training-only supervision: speech-latent target
 
-**Usual approach:** Of 40 unique non-acoustic-to-speech studies with latent or bottleneck wording (Appendix), 10 regress spectral targets from paired audio, 4 use a deep feature loss and 3 a speech-autoencoder latent. EMA2S matches a speech encoder's embedding plus spectral losses (§III-B).
+**Usual approach:** All 8 earlier EMA or PMA synthesizers with source text regress acoustic features directly, as the baseline does [[2]](#ref-2), and none trains through a speech latent (Appendix). Two earlier lip-video systems predicted a speech autoencoder's bottleneck [[6]](#ref-6) [[7]](#ref-7), as did an ECoG study of listened speech [[8]](#ref-8). EMA2S pulls the EMA embedding toward a jointly trained spectral encoder's embedding while the decoder keeps training (§III-B).
 
-**State of the art:** For this loss, the reference point is a [later] 2024 reuse with an ablation [[4]](#ref-4): tri-modal EMG-to-speech reaches 18.091% WER with it against 18.866% without (Table 4).
+**State of the art:** A [later] 2024 deep feature loss aligns articulatory encoders with each other, not with a speech encoder [[9]](#ref-9); WER falls in three of four pairs (voiced EMG 18.091% vs 18.866%) and rises for tri-modal MRI (41.326% vs 39.005%, Tables 3-4).
 
-Lip2AudSpec (2017) already trained a lip network to predict a spectrogram autoencoder's bottleneck for the pre-trained decoder [[2]](#ref-2). EMA2S claims the cross-modal loss as its contribution (§III-B) and its 44 references do not cite this precedent. Within EMA2S the effect is mixed: S III (deep feature loss, no mel loss) beats S I on PESQ, STOI and CCR (1.303/0.697/0.831 vs 1.259/0.679/0.796) but not MCD (8.445 vs 8.264 dB); added to the mel-loss system it moves MCD from 7.334 to 7.176 dB (-2.2%) and CCR from 0.841 to 0.868 (+3.2%)<!--calc-->. In [[4]](#ref-4) it lowers WER in three of four pairs and raises it for tri-modal MRI-to-speech (41.326% vs 39.005%, Table 3). Verdict: standard.
-
-### M06 Processing: end-to-end spectrogram with a neural vocoder
-
-**Usual approach:** Of 69 unique articulography-to-speech studies (Appendix), 40 mention parametric vocoder features and 20 a neural vocoder; the baseline lineage drives WORLD from a BLSTM [[3]](#ref-3). EMA2S uses Parallel WaveGAN pre-trained on Japanese JNAS, with no adaptation described (§IV-A).
-
-**State of the art:** A [later] 2022 HiFi-GAN-based model reaches 18.5% listener transcription WER on MNGU0 [[5]](#ref-5), against 30.1% for the BLSTM-WORLD lineage [[3]](#ref-3); EMA2S gives no comparable number.
-
-S I (spectrogram loss only) is worse than the WORLD baseline on MCD (8.264 vs 7.815 dB, 5.7% worse), PESQ, STOI and CCR (Table I)<!--calc-->. Adding the mel loss (S II) beats the baseline on all four (MCD 11.3% lower, CCR 5.7% higher than S I)<!--calc-->. Targets, normalization and vocoder all differ from the baseline (§IV-B), so the final 8.2% MCD gain is not the end-to-end design's<!--calc-->. Verdict: standard.
-
-### M12 Evaluation: preference test instead of transcription
-
-**Usual approach:** Of 79 unique studies scoring synthesized speech with listeners (Appendix), 15 use crowd workers and 10 open transcription; the baseline paper had 10 listeners transcribe 65 MNGU0 sentences, with an analysis-synthesis ceiling (30.1% vs 14.3% WER) [[3]](#ref-3).
-
-**State of the art:** For EMA input, 18.5% WER from 70 listeners, 2022 [[5]](#ref-5).
-
-EMA2S offers only an A/B choice against the baseline (10 listeners, 15 pairs each, §IV-C.3) and an ASR character rate from an unnamed recognizer (§IV-A), with no natural or resynthesized reference (Table I). Preference is not intelligibility: in the [later] study listeners agreed on only 28 of 60 A/B pairs, and the authors turned to transcription [[5]](#ref-5). Verdict: behind the 16 prior studies in the topic table that ran a listener intelligibility test (confirmed in text, Appendix), including the baseline paper [[3]](#ref-3).
+EMA2S takes the deep feature loss from speech denoising and cites none of the latent-target studies (Appendix). Its own evidence for the cross-modal loss is thin: added to the mel-loss system it moves MCD from 7.334 to 7.176 dB (2.2%) and CCR from 0.841 to 0.868 (3.2%), one run each<!--calc-->. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Read-aloud sentences, voiced | Reading tasks (4,015) | – | standard |
-| M02 Training-only supervision | Match a spectral encoder's embedding | Direct spectral regression (10) (of 40) | 18.09% WER, EMG, loss reused [[4]](#ref-4) | standard |
-| M03 Training and adaptation | Pooled speakers; JNAS vocoder | Per-corpus training (1,608) | – | standard |
-| M04 Use-time action | Voiced speech with EMA | Voiced articulation (6,538) | – | standard |
-| M05 Sensors | Nine EMA coils; four-coil subset | EMA coils on lips, jaw, tongue (8,898) | – | standard |
-| M06 Processing and decoding | EMA to spectrogram, Parallel WaveGAN | Parametric vocoder features (40) (of 69) | 18.5% listener WER, MNGU0 [[5]](#ref-5) | standard |
-| M07 Lexicon and LM | None | No language model (120) | – | standard |
-| M08 Output | Waveform in the recorded voice | Synthesized audio (3,760) | – | standard |
-| M09 Confirmation | None | None (82) | – | not applicable |
-| M10 Correction | None | None (82) | – | not applicable |
-| M11 Reference construction | Same-speaker 304/50 split | Within-corpus splits (239) | – | standard |
-| M12 Evaluation | MCD, PESQ, STOI, ASR CCR; A/B preference | Crowd-worker listener test (15) (of 79) | 18.5% listener WER, EMA [[5]](#ref-5) | behind |
-| M13 Device and cost | Laboratory EMA, offline | Laboratory recording (6,721) | – | not applicable |
+| M01 Training-time action | Read-aloud sentences, voiced | Reading tasks | – | standard |
+| M02 Training-only supervision | Match a spectral encoder's embedding | Direct regression from paired audio (8) | 18.09% WER, EMG, a related loss [[9]](#ref-9) | standard |
+| M03 Training and adaptation | Pooled speakers; JNAS vocoder | Per-corpus training | – | standard |
+| M04 Use-time action | Voiced speech with EMA | Voiced articulation | – | standard |
+| M05 Sensors | Nine EMA coils; four-coil subset | EMA coils on lips, jaw, tongue | – | standard |
+| M06 Processing and decoding | EMA to spectrogram, Parallel WaveGAN | Parametric vocoder features (8) | 18.5% listener WER, MNGU0, EMA plus F0 [[4]](#ref-4) | standard |
+| M07 Lexicon and LM | None | No language model | – | standard |
+| M08 Output | Waveform in the recorded voice | Synthesized audio | – | standard |
+| M09 Confirmation | None | None | – | not applicable |
+| M10 Correction | None | None | – | not applicable |
+| M11 Reference construction | Same-speaker 304/50 split | Within-corpus splits | – | standard |
+| M12 Evaluation | MCD, PESQ, STOI, ASR CCR; A/B preference | No listener identification or transcription (5) | 18.5% listener WER, MNGU0, EMA plus F0 [[4]](#ref-4) | standard |
+| M13 Device and cost | Laboratory EMA, offline | Laboratory recording | – | not applicable |
 
 ## Where the claims outrun the evidence
 
-- The preference result, 83% vs 17% (§IV-C.3), has no chance level, test or interval.
-- "Multimodal jointly training" as the source of improvement (§IV-C.2) rests on lone runs without variance (Table I), so 2-3% increments over S II cannot be separated from run-to-run variation<!--calc-->.
-- S III adds both a pre-trained spectral encoder and the deep feature loss to S I (§IV-C.2), so its gains cannot be attributed to the loss.
-- The four-sensor result is shown only as bars (§IV-C.4, Fig. 5).
-- The same three speakers appear in training and test (304/50 utterances each), sessions and sentence overlap unstated (§IV-A).
+- The abstract says joint mel-spectrogram and deep feature loss training "can effectively improve system performance"; over S II the gains are 2.2% MCD and 3.2% CCR from one run per system, and S III adds the stage-1 spectral encoder together with the loss, so it cannot isolate the loss (§IV-C.2, Table I)<!--calc-->.
+- "End-to-end" holds for inference only: every training loss is on spectrogram, mel-spectrogram or embeddings, and the pretrained vocoder receives no training signal (§III-B, §IV-A).
+- The A/B test asks which output has better signal quality (§IV-A), so its 83% preference (§IV-C.3) is not intelligibility; Table I has no natural-speech reference and the engine behind the cited SpeechRecognition wrapper is unnamed (§IV-A). Three of the 8 earlier EMA or PMA synthesizers with source text had listeners identify or transcribe output (Appendix), the baseline paper with an analysis-synthesis ceiling (30.1% vs 14.3% WER) [[2]](#ref-2).
+- The same three speakers are in training and test; sessions and sentence overlap are unstated (§IV-A).
 
 ## What the field needs next
 
-- M02: the latent-target ablation over several seeds, with a frozen-decoder variant as in [[2]](#ref-2).
-- M06: the baseline's features voiced by the same neural vocoder, to separate mapping from vocoder.
-- M12: listener transcription with an analysis-synthesis ceiling, as in [[3]](#ref-3).
+- M06: the full baseline, and both systems voiced by one neural vocoder.
+- M02: the deep feature ablation over several seeds, against a frozen-decoder bottleneck target as in [[6]](#ref-6).
+- M12: listener transcription with an analysis-synthesis ceiling on MNGU0, comparable with [[2]](#ref-2) and [[4]](#ref-4).
 
 ## Questions for the authors
 
-- Which ASR engine computed CCR, and what CCR does natural speech reach?
+- Which recognition engine computed CCR, and what CCR does natural speech reach?
 - How were the 50 test utterances per speaker chosen, and do their sentences occur in training?
-- How many training runs were used, and over which data was the EMA maximum for normalization computed?
+- How many training runs were used per system?
 
 ## Appendix: literature search
 
-- M02 speech-latent-target. Inclusion rule: studies that synthesize speech from a non-acoustic signal (articulography, ultrasound, video, EMG, neural recordings) and supervise the encoder with paired speech, by direct spectral regression or by matching the latent of a speech encoder or autoencoder unused at test time; acoustic-input conversion, recognition-only studies and self-generated targets excluded; versions counted once. Slot-filled 31 unique studies; pattern match 40 unique studies. Usual design: direct spectral regression, 10 (pattern match, full text). Design counts (pattern match, full text): direct spectral regression 10, deep feature loss 4, speech-autoencoder latent 3; M03 supervision_kind=paired_audio 9 of 16 (slot-filled). Read in full: [[2]](#ref-2), [[4]](#ref-4), target. Known-item recall 1.0.
-- M06 articulography-to-speech-synthesis. Inclusion rule: studies that synthesize speech audio from measured articulatory kinematics (EMA, PMA or other magnetic tracking) and state how acoustic features become a waveform; acoustic-to-articulatory inversion, talking-head animation and parameter-driven articulatory synthesizers excluded; versions counted once. Slot-filled 7,345 unique studies; pattern match 69 unique studies. Usual design: parametric vocoder features, 40 (pattern match, full text). Design counts: parametric vocoder 40, neural vocoder 20, Griffin-Lim 1. Read in full: [[5]](#ref-5), [[3]](#ref-3), target. Known-item recall 1.0.
-- M12 listener-intelligibility-test (published topic table, appended). Inclusion rule: studies that evaluate speech synthesized from non-acoustic signals with human listeners who transcribe or identify words or sentences; naturalness-, preference- or MOS-only ratings, ASR-only scoring and acoustic-input conversion excluded. Slot-filled 6,960 unique studies; pattern match 79 unique studies. Usual design: crowd workers, 15 (pattern match). Design counts: crowd workers 15, closed-set identification 13, open transcription 10. Prior to the target (first public before 2020-08): 16 unique studies (confirmed in text). Read in full for this review: [[3]](#ref-3), [[5]](#ref-5). Known-item recall 1.0.
+- M06 articulography-to-speech-synthesis. Inclusion rule: studies that synthesize speech audio from measured articulatory kinematics (EMA, PMA or other magnetic tracking) and state how acoustic features become a waveform; acoustic-to-articulatory inversion, talking-head animation, text-to-speech and parameter-driven articulatory synthesizers excluded; versions counted once. Slot-filled 7,345 unique studies; pattern match 69 unique studies (all years; keyword matches, main text: parametric vocoder 40, neural vocoder 20, Griffin-Lim 1). Setting used for M02, M06 and M12 at the target's time: EMA or PMA speech synthesizers first public before 2020-08 ([concurrent] 2020-08 to 2021-08): 25 studies, 8 with source text available, 17 without. Of the 8 (confirmed, method sections): parametric vocoder 8, neural vocoder 0; direct regression of acoustic features 8, speech-latent target 0; listener identification or transcription 3. The 25 add [[3]](#ref-3) and Toda, Black and Tokuda (SSW5 2004; Speech Communication 2008, doi:10.1016/j.specom.2007.09.001) to the dated topic table and drop one text-to-speech study. Keyword check over the main text of every paper in the collection (articulography and neural-vocoder terms): 46 matches, none an EMA or PMA synthesizer first public before 2020-08; the earlier matches are inversion, ultrasound or acoustic-input studies. Cross-signal prior with the same design: [[5]](#ref-5) (2018-11). Same-group work: arXiv 2011.01691 (2020-11, [concurrent]) uses EMA in speech enhancement from acoustic input and is excluded. Read in full: [[5]](#ref-5), [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4), target. Known-item recall in this review's run 0.92 (11 of 12; missed Gonzalez et al. 2017, IEEE/ACM TASLP); the topic table's own seeds 1.0.
+- M02 speech-latent-target. Inclusion rule: studies that synthesize speech from a non-acoustic signal (articulography, ultrasound, video, EMG, neural recordings) and supervise the encoder with paired speech, by direct spectral regression or by matching the latent of a speech encoder or autoencoder unused at test time; acoustic-input conversion, recognition-only studies and self-generated targets excluded; versions counted once. Slot-filled 31 unique studies; pattern match 40 unique studies (all years; keyword matches, main text: direct spectral regression 10, deep feature loss 4, speech-autoencoder latent 3). EMA or PMA setting: see M06 (direct regression 8 of 8). Cross-signal context, production decoders of this topic first public before 2020-08 (confirmed): 6, of which speech-autoencoder latent 2 [[6]](#ref-6) [[7]](#ref-7), direct regression 3, unresolved 1 (no source text available); the listened-speech ECoG study [[8]](#ref-8) is counted apart. The target's 44-entry reference list (References 1-44) does not cite these latent-target studies. Read in full: [[6]](#ref-6), [[8]](#ref-8), [[7]](#ref-7), [[9]](#ref-9), target. Known-item recall in this review's run 1.0 (5 of 5).
 
 ## References
 
 Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
 
-1. <a id="ref-1"></a>Chen, Y., Hung, K., Chuang, S., Sherman, J., Huang, W., Lu, X., et al. “EMA2S: An End-to-End Multimodal Articulatory-to-Speech System.” *2021 IEEE International Symposium on Circuits and Systems (ISCAS)*, 2021, 1-5. doi:[10.1109/ISCAS51556.2021.9401485](https://doi.org/10.1109/ISCAS51556.2021.9401485). arXiv:[2102.03786](https://arxiv.org/abs/2102.03786). Target. Read as arXiv v2 (first page dated 9 Jun 2021). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/ema2s-an-end-to-end-multimodal-articulatory-to-speech-system) [wiki: arxiv-2102.03786](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2102.03786/article.md)
-2. <a id="ref-2"></a>Akbari, H., Arora, H., Cao, L., Mesgarani, N. “Lip2AudSpec: Speech Reconstruction from Silent Lip Movements Video.” *arXiv preprint*, 2017. arXiv:[1710.09798](https://arxiv.org/abs/1710.09798). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/lip2audspec-speech-reconstruction-from-silent-lip-movements-video) [wiki: arxiv-1710.09798](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1710.09798/article.md)
-3. <a id="ref-3"></a>Taguchi, F., Kaburagi, T. “Articulatory-to-Speech Conversion Using Bi-directional Long Short-term Memory.” *Interspeech*, 2018. doi:[10.21437/Interspeech.2018-999](https://doi.org/10.21437/Interspeech.2018-999). [wiki: isca-taguchi18_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-taguchi18_interspeech/article.md)
-4. <a id="ref-4"></a>Wu, P., Yu, B., Scheck, K., Black, A. W., Krishnapriyan, A. S., Chen, I. Y., et al. “Deep Speech Synthesis from Multimodal Articulatory Representations.” *arXiv preprint*, 2024. arXiv:[2412.13387](https://arxiv.org/abs/2412.13387). [later] [wiki: arxiv-2412.13387](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2412.13387/article.md)
-5. <a id="ref-5"></a>Wu, P., Watanabe, S., Goldstein, L., Black, A. W., Anumanchipalli, G. K. “Deep Speech Synthesis from Articulatory Representations.” *Interspeech 2022*, 2022, 779-783. doi:[10.21437/Interspeech.2022-10892](https://doi.org/10.21437/Interspeech.2022-10892). arXiv:[2209.06337](https://arxiv.org/abs/2209.06337). [later] [wiki: arxiv-2209.06337](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2209.06337/article.md)
+1. <a id="ref-1"></a>Chen, Y., Hung, K., Chuang, S., Sherman, J., Huang, W., Lu, X., et al. “EMA2S: An End-to-End Multimodal Articulatory-to-Speech System.” *2021 IEEE International Symposium on Circuits and Systems (ISCAS)*, 2021, 1-5. doi:[10.1109/ISCAS51556.2021.9401485](https://doi.org/10.1109/ISCAS51556.2021.9401485). arXiv:[2102.03786](https://arxiv.org/abs/2102.03786). Versions: arXiv v1 (7 Feb 2021) and v2 (9 Jun 2021), same text. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/ema2s-an-end-to-end-multimodal-articulatory-to-speech-system) [wiki: arxiv-2102.03786](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2102.03786/article.md)
+2. <a id="ref-2"></a>Taguchi, F., Kaburagi, T. “Articulatory-to-Speech Conversion Using Bi-directional Long Short-term Memory.” *Interspeech 2018*, 2018, 2499-2503. doi:[10.21437/Interspeech.2018-999](https://doi.org/10.21437/Interspeech.2018-999). [wiki: isca-taguchi18_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-taguchi18_interspeech/article.md)
+3. <a id="ref-3"></a>Cao, B., Kim, M., Wang, J. R., van Santen, J., Mau, T., Wang, J. “Articulation-to-Speech Synthesis Using Articulatory Flesh Point Sensors' Orientation Information.” *Interspeech 2018*, 2018, 3152-3156. doi:[10.21437/Interspeech.2018-2484](https://doi.org/10.21437/Interspeech.2018-2484).
+4. <a id="ref-4"></a>Wu, P., Watanabe, S., Goldstein, L., Black, A. W., Anumanchipalli, G. K. “Deep Speech Synthesis from Articulatory Representations.” *Interspeech 2022*, 2022, 779-783. doi:[10.21437/Interspeech.2022-10892](https://doi.org/10.21437/Interspeech.2022-10892). arXiv:[2209.06337](https://arxiv.org/abs/2209.06337). [later] [wiki: arxiv-2209.06337](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2209.06337/article.md)
+5. <a id="ref-5"></a>Angrick, M., Herff, C., Mugler, E., Tate, M. C., Slutzky, M. W., Krusienski, D. J., et al. “Speech Synthesis from ECoG using Densely Connected 3D Convolutional Neural Networks.” *Journal of Neural Engineering*, 2019, 16(3), 036019. doi:[10.1088/1741-2552/ab0c59](https://doi.org/10.1088/1741-2552/ab0c59). Preprint bioRxiv doi:10.1101/478644, posted 27 November 2018. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/speech-synthesis-from-ecog-using-densely-connected-3d-convolutional-neural-networks) [wiki: doi-10.1088-1741-2552-ab0c59](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-ab0c59/article.md) [wiki: pmc-6822609-3dcnn](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-6822609-3dcnn/article.md) [wiki: doi-10.1101-478644](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1101-478644/article.md)
+6. <a id="ref-6"></a>Akbari, H., Arora, H., Cao, L., Mesgarani, N. “Lip2AudSpec: Speech Reconstruction from Silent Lip Movements Video.” *2018 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*, 2018, 2516-2520. doi:[10.1109/ICASSP.2018.8461856](https://doi.org/10.1109/ICASSP.2018.8461856). arXiv:[1710.09798](https://arxiv.org/abs/1710.09798). Preprint arXiv:1710.09798 (October 2017). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/lip2audspec-speech-reconstruction-from-silent-lip-movements-video) [wiki: arxiv-1710.09798](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1710.09798/article.md)
+7. <a id="ref-7"></a>Uttam, S., Kumar, Y., Sahrawat, D., Aggarwal, M., Shah, R. R., Mahata, D., et al. “Hush-Hush Speak: Speech Reconstruction Using Silent Videos.” *Interspeech 2019*, 2019, 136-140. doi:[10.21437/Interspeech.2019-3269](https://doi.org/10.21437/Interspeech.2019-3269). [wiki: isca-uttam19_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-uttam19_interspeech/article.md) [wiki: isca-uttam19-hushhush](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-uttam19-hushhush/article.md)
+8. <a id="ref-8"></a>Akbari, H., Khalighinejad, B., Herrero, J. L., Mehta, A. D., Mesgarani, N. “Towards reconstructing intelligible speech from the human auditory cortex.” *Scientific Reports*, 2019, 9, 874. doi:[10.1038/s41598-018-37359-z](https://doi.org/10.1038/s41598-018-37359-z). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/towards-reconstructing-intelligible-speech-from-the-human-auditory-cortex) [wiki: doi-10.1038-s41598-018-37359-z](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41598-018-37359-z/article.md)
+9. <a id="ref-9"></a>Wu, P., Yu, B., Scheck, K., Black, A. W., Krishnapriyan, A. S., Chen, I. Y., et al. “Deep Speech Synthesis from Multimodal Articulatory Representations.” *arXiv preprint*, 2024. arXiv:[2412.13387](https://arxiv.org/abs/2412.13387). [later] [wiki: arxiv-2412.13387](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2412.13387/article.md)
 
 ## Materials
 
@@ -127,6 +121,12 @@ Data behind this review. Full texts of the papers are not included.
 - [`figures.json`](figures.json): figure definitions
 - [`evaluation.md`](evaluation.md): independent evaluation by a second reviewer
 - [`triage.md`](triage.md): how each evaluation finding was checked against the sources and resolved
+- [`process/log.json`](process/log.json): process record: each step, who did it (reader, script, writer, evaluator), when, the checks run and the input versions
+- [`process/notes.json`](process/notes.json): reading notes on the target and comparator papers: claims, numbers, conditions and what is not stated, with locations
+- [`process/plan.json`](process/plan.json): plan: which components the paper changes and the topics it is compared on
+- [`process/draft.md`](process/draft.md): the review as first written, before the independent evaluation
+- [`process/claims-draft.md`](process/claims-draft.md): claim table of the draft: every claim mapped to a note or a count
+- [`process/claims.md`](process/claims.md): claim table of the published review
 - [`components/M02/speech-latent-target.csv`](../../components/M02/speech-latent-target.csv): M02 topic "speech-latent-target", every candidate paper with its decision (31 slot-filled, 40 pattern match, usual design in 10, 4 read in full)
 - [`components/M06/articulography-to-speech-synthesis.csv`](../../components/M06/articulography-to-speech-synthesis.csv): M06 topic "articulography-to-speech-synthesis", every candidate paper with its decision (7345 slot-filled, 69 pattern match, usual design in 40, 3 read in full)
 - [`components/M12/listener-intelligibility-test.csv`](../../components/M12/listener-intelligibility-test.csv): M12 topic "listener-intelligibility-test", every candidate paper with its decision (6960 slot-filled, 37 pattern match, usual design in 15, 5 read in full)

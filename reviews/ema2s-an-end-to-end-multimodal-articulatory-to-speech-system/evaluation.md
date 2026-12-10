@@ -1,86 +1,119 @@
-# Evaluation: EMA2S review
+# Evaluator: a language model separate from the writer
 
-Date: 2026-11-16. Independent evaluator, single pass over the review and its claim table (the table was filled by the writer, so a quote that is missing or cut off counts as unsupported). No sources were re-opened. Calculations were checked by hand.
+Review: EMA2S (Chen et al., IEEE ISCAS 2021, doi:10.1109/ISCAS51556.2021.9401485, arXiv 2102.03786 v1 2021-02-07). Files checked: `<slug>.md`, `compact.md`, `claims.md`, `notes.json`, `<slug>.slots.json`, `verdict.json` / `<slug>.verdict.json` (identical), `<slug>.json`, `<slug>.row.json`, `extra.json`, `refs.json`, `<slug>.refs.json`, `<slug>.plan.json`, `<slug>.audit/*`. Sources: `work-aux/<slug>/src-v1/v1.txt` (v1, sha256 0a184009…, the same text as wiki v2 apart from the stamp), and the source text of Taguchi & Kaburagi 2018, Wu 2022, Wu 2024, Angrick 2018/2019 and Cao 2018 (`work-aux/<slug>/src-cao18`).
 
-## Claim checks
+Gates rerun on a copy: check_review 0 FAIL, 1 WARN (read budget 20, caused by the append-only topic tables); verify_quotes 83 found, 0 missing, 12 unchecked; audit_tally OK on all three audits. Audits compared with `silent-speech-review/components/` at origin/main d9f4840: every published key and every `read_fulltext` entry is kept, the only added keys end with the slug (M02: 2, M06: 3, M12: 0), and there are no null pids. All 8 DOIs resolve to the stated titles. All Table I numbers in the review match v1 exactly (baseline 7.815/1.279/0.696/0.818; S I 8.264/1.259/0.679/0.796; S II 7.334/1.320/0.702/0.841; S III 8.445/1.303/0.697/0.831; EMA2S 7.176/1.350/0.716/0.868). The calc-marked arithmetic is correct: 5.7%, 11.3%, 8.2%, 2.2% and 3.2%. The body is 6,689 characters. `short` is 190 characters and has no slot codes. The Verdict opens with the standing and gives numbers.
 
-| # | Claim | Where checked | Result | Note |
-|---|---|---|---|---|
-| 1 | Latent target adds 2.2% MCD (7.334 to 7.176) and 3.2% CCR (0.841 to 0.868) over the mel-loss system | Claim rows 2, 7, 19; arithmetic | correct | 0.158/7.334 = 2.15%; 0.027/0.841 = 3.21%. |
-| 2 | S I loses to the baseline on all four metrics | Row 11 (baseline 7.815/1.279/0.696/0.818; S I 8.264/1.259/0.679/0.796) | correct | All four are worse. 5.7% MCD is right (0.449/7.815). |
-| 3 | "the gain comes from the mel-spectrogram loss" / "Only the mel-spectrogram loss lifts it past the baseline" | Row 7 (S III 8.445/1.303/0.697/0.831) vs baseline (row 11) | wrong | S III (deep feature loss, no mel loss) beats the baseline on PESQ (1.303 vs 1.279), STOI (0.697 vs 0.696) and CCR (0.831 vs 0.818). It loses only on MCD. |
-| 4 | "The latent target adds little: S III has a higher MCD than S I" | Row 7 | wrong as framed | MCD is the only metric where S III is worse than S I. On PESQ (+0.044), STOI (+0.018) and CCR (+0.035, +4.4%) S III is better. The review picks the one metric that fits. |
-| 5 | S I to S II: MCD 11.3% lower, CCR 5.7% higher | Rows 12, 2 | correct | 0.930/8.264 = 11.25%; 0.045/0.796 = 5.65%. |
-| 6 | Final MCD gain over the baseline is 8.2% | Rows 11, 19 | correct | 0.639/7.815 = 8.18%. |
-| 7 | Baseline and EMA2S differ in targets, normalization and vocoder (§IV-B) | Row 13 | correct (partial quote) | The quote shows the baseline target is mel-cepstrum plus aperiodicity. Normalization is not quoted. |
-| 8 | Lip2AudSpec predicted an autoencoder bottleneck decoded by the pre-trained decoder [2] | Row 6 | correct | Both quotes support it. |
-| 9 | EMA2S claims the cross-modal comparison "without citing this precedent" | Row 6; no quote from the target's reference list | insufficient evidence | Nothing shows the target's reference list was checked for [2] or for other latent-target work. |
-| 10 | [4]: EMG 18.091% WER with deep feature loss vs 18.866% without; MRI 41.326% vs 39.005% | Rows 5, 8 | insufficient evidence | The quoted rows show "18.342 18.091 5.2336" and "26.427 41.326". They do not say which column is WER, and neither 18.866 nor 39.005 is quoted. |
-| 11 | In [4] "the sign of the effect depends on the modality mix" | Rows 5, 8 | insufficient evidence / likely wrong | Both quoted rows are "Tri-modal Encoder-Decoder with Deep Feature Loss". The two tables differ in task or dataset, and the quotes do not show that they differ in modality mix. |
-| 12 | Parallel WaveGAN pre-trained on Japanese JNAS, no adaptation reported | Row 9 | correct (JNAS part) | "no adaptation reported" is an absence claim with no location. |
-| 13 | [3]: BLSTM-WORLD 30.1% WER vs analysis-synthesis 14.3%; 10 listeners, 65 MNGU0 sentences | Rows 3, 14, 23 | 30.1% correct; rest insufficient evidence | The quote stops at "the WER of the target value was". 14.3%, 10 listeners and 65 sentences are not quoted. |
-| 14 | [5]: 18.5% listener WER on MNGU0, HiFi-GAN-based, 70 listeners | Rows 10, 15 | 18.5% correct; 70 listeners insufficient evidence | The listener count is not in any quote. |
-| 15 | [5]: listeners agreed on 28 of 60 pairs "for two models that transcription separated" | Row 17 | partly supported | 28 of 60 is quoted. "that transcription separated" is not supported by any quote. |
-| 16 | A/B test: 10 listeners, 15 pairs each | Row 16 | correct | Both numbers are quoted. |
-| 17 | ASR character rate from an "unnamed" engine | Row 16 (t79) | insufficient evidence | This absence claim has no quote. |
-| 18 | Preference is 83% vs 17% in the prose, 0.80 vs 0.20 in the Fig. 4 bars | Row 18 | 83% correct; Fig. 4 values insufficient evidence | The same prose sentence is quoted twice. No reading of Fig. 4 is given. |
-| 19 | The 2-3% increments are "of a size one retraining could move" | Row 19 | unsupported position | Labelled as inference, but no source on seed variance is cited. |
-| 20 | Four-sensor result shown only as unlabelled bars | Row 20 | insufficient evidence | The quote is the text claim. That the bars are unlabelled is not shown. |
-| 21 | Same three speakers in training and test, 304/50 each | Row 21 | correct | Quoted. |
-| 22 | M05 "Nine EMA coils; four-coil subset" | Table only | insufficient evidence | No claim-table row for nine coils. |
-| 23 | M12 verdict "behind" alongside "Yardstick: typical of the field" | M12 section | contradiction | The section calls the yardstick typical and the verdict behind. The usual approach it reports (crowd-worker tests, 15 of 79) does not show that a 10-listener A/B test is behind the field. Only the comparison with the baseline paper [3] supports "behind". |
-| 24 | M02 state of the art = a 2024 reuse of the EMA2S loss [4] | M02 section | wrong kind of evidence | A later reuse with mixed results is not the best current work for training-only speech-latent supervision. Stronger current lines use self-supervised speech-unit targets: Hsu et al., ReVISE, CVPR 2023; Choi et al., "Intelligible Lip-to-Speech Synthesis with Speech Units", Interspeech 2023. |
-| 25 | Bibliography: target as arXiv preprint; [5] as arXiv preprint | References | likely incomplete | As I recall, EMA2S appeared at IEEE ISCAS 2021 and [5] at Interspeech 2022 (medium confidence). Cite the published versions and keep the arXiv ids. |
+Severity counts: High 3, Medium 8, Low 9 (20 findings).
 
-Chronology: [4] and [5] are correctly labelled [later] and are not treated as prior work or as missed citations. [2] (2017) and [3] (2018) are valid priors. The strongest confound, a reimplemented baseline that differs in targets, normalization and vocoder, is handled in M06. The review does not apply the same caveat to its own S III/S I reading in M02.
+---
 
-## Required fixes (ordered by impact)
+## 1. High: the baseline-strength confound is missing
+- **Location:** Verdict, sentences 1 and 3; M06 section ("so the final 8.2% MCD gain is not the end-to-end design's"); Where the claims outrun the evidence.
+- **Evidence:** In §IV-B the authors state: "Note that we skip the dynamic features (delta features) and maximum likelihood parameter generation algorithm used in [15] because we have already considered the forward and backward time series of the input EMA data." notes.json already records this ("omits delta features and maximum-likelihood parameter generation"), but the review never uses it. The original system reported 4.801 dB mel-cepstrum distortion on mngu0 (Taguchi & Kaburagi 2018, Table 1, 1st–40th order mcep). The authors' re-implementation scores 7.815 dB on the NTT corpus. The only comparator in the standing is therefore a weakened re-implementation, so this is the strongest confound in the paper.
+- **Fix:** In the Verdict, or as the first claims bullet: "The baseline is the authors' re-implementation without the delta features and MLPG of [2] (§IV-B), so the 0.64 dB MCD margin is over a weakened baseline<!--calc-->." Add a question asking for the baseline with MLPG.
 
-1. **Sentences:** Verdict, "With spectrogram loss only, the end-to-end system loses to the WORLD baseline on all four metrics (Table I); the gain comes from the mel-spectrogram loss." M06, "Only the mel-spectrogram loss lifts it past the baseline (S I to S II: MCD 11.3% lower, CCR 5.7% higher) (inference)." M02, "The latent target adds little: S III (deep feature loss, no mel loss) has a higher MCD than S I (8.445 vs 8.264 dB), ..."
-   **What is wrong:** Table I as quoted contradicts these sentences. S III, which has no mel loss, beats S I on PESQ, STOI and CCR (1.303/0.697/0.831 vs 1.259/0.679/0.796). It also beats the baseline on the same three metrics (1.279/0.696/0.818). MCD is the only metric that supports the review's reading.
-   **Fix:** Report all four metrics for S III. Rewrite the Verdict as: "With spectrogram loss only, the end-to-end system loses to the WORLD baseline on all four metrics; adding either the mel loss or the deep feature loss lifts PESQ, STOI and CCR past the baseline, and only the mel loss also lowers MCD below it (Table I)." Replace "adds little" with a statement that matches the mixed sign across metrics. Make the matching change to "Multimodal training is not shown to help beyond the loss-function effect".
+## 2. High: the standing prose says "shared no measure", but MCD is a shared measure
+- **Location:** Verdict, sentence 1 ("so it shared no measure with earlier work at publication and shares none today"); `verdict.json` `standing.basis`.
+- **Evidence:** Earlier speaker-dependent EMA-to-speech work reports MCD. Taguchi & Kaburagi 2018: 4.801 dB on mngu0, with GMM-MMSE at 5.59 dB on MOCHA (their Table 1). Cao et al., Interspeech 2018 (text in `src-cao18`): 4.895 dB with WORLD. Liu et al. 2016 is target reference [14]. What is unshared is the corpus and split, not the measure. The category `no shared measure` can stand, because no matched corpus exists and MCD across corpora (and across MCD definitions; EMA2S does not state its order range) is not like-for-like. Taguchi says this about its own comparison: "more detailed comparison of different estimation methods using a unified articulatory-speech dataset is required". The prose sentence is still false as written. On "today": the review is right that Wu 2022's 18.5% listener WER is not like-for-like. It is on MNGU0, uses F0 extracted from the recorded speech with CREPE (Wu 2022 §4.1), adds palate-distance features and uses a different measure.
+- **Fix:** Rewrite as "on a three-speaker NTT corpus that no other EMA-to-speech study reports on, so no matched comparison exists; earlier speaker-dependent EMA systems reported 4.8–5.6 dB MCD on other corpora [2] (and Cao 2018 if added), which cannot be set against 7.176 dB". Change `basis` to match.
 
-2. **Sentence:** M02 State of the art, "voiced EMG-to-speech reaches 18.091% WER with it against 18.866% without (Table 4), while tri-modal MRI-to-speech gets worse, 41.326% against 39.005% (Table 3)", and "In the [later] reuse the sign of the effect depends on the modality mix [4]."
-   **What is wrong:** 18.866 and 39.005 are not in any quote, and the quoted rows do not say which column is WER. Both quoted rows are "Tri-modal" systems, so the quotes do not support "modality mix" as the variable.
-   **Fix:** Quote the without-loss rows and the column headers. Name the variable that actually differs between Tables 3 and 4 (task or dataset). If that cannot be shown, drop the "modality mix" sentence.
+## 3. High: the M02 "usual approach" tie (3 vs 3 of 7) is an artifact of the candidate pool, and the setting is not the one the audit claims
+- **Location:** M02 Usual approach; 13-components row M02 ("Direct regression, tied with autoencoder latent (3)"); Appendix M02; M06 audit `tally_at_target_time_<slug>.setting`.
+- **Evidence:** The M02 population is limited to candidates matched by latent, bottleneck or autoencoder wording (31 slot-filled, 40 keyword). That gives 7 earlier studies, so direct spectral regression shows up only 3 times. In the review's own M06 population, all 8 earlier EMA/PMA synthesizers with source text regress acoustic features directly and none uses a latent target. Every lip, ultrasound and EMG synthesizer outside the keyword pool does the same. The M06 audit states "Setting (one definition for M02, M06 and M12 in this review): decoders that synthesize speech audio from measured point-tracking articulography (EMA or PMA)". M02 actually uses all non-acoustic signals (video, ECoG, ultrasound) and M12 uses 16 multi-signal studies, so the stated single setting is not applied.
+- **Fix:** Either use the M06 setting for M02 ("direct regression in 8 of 8 earlier EMA/PMA synthesizers with source text; latent target 0"), with cross-signal latent-target precedents named separately as in M06, or justify the wider population in the Appendix and drop the "tied" wording. Correct the `setting` string in the slug-suffixed M06 key to say what each slot really uses.
 
-3. **Sentence:** M02, "the authors present the cross-modal comparison as their contribution (§III-B) without citing this precedent."
-   **What is wrong:** No quote or location shows that the target's reference list lacks [2] or other latent-target work. This is an absence claim with no evidence.
-   **Fix:** Add a claim-table row that names the checked reference list (e.g. "References [1]-[N], no Lip2AudSpec"), or delete "without citing this precedent".
+## 4. Medium: an auditory-perception study is counted as a production-system precedent
+- **Location:** Verdict ("three earlier video and ECoG systems"); M02 Usual approach; Appendix M02 (speech-autoencoder latent 3 [5] [6] [7]).
+- **Evidence:** Akbari et al. 2019 (Sci Rep, [6]) reconstructs speech from auditory cortex while participants listen, which is perception. The rules exclude perception studies when the setting is production, and EMA2S is voiced production. The remaining precedents are two video studies: Lip2AudSpec (arXiv 2017-10) and Uttam et al. (Interspeech 2019-09). The `standard` verdict survives on Lip2AudSpec.
+- **Fix:** "two earlier lip-video systems [5] [7] (and one auditory-perception ECoG study [6], counted apart)". Update the Appendix counts (2 of 6 in production, or label [6]).
 
-4. **Sentences:** M12, "Yardstick: typical of the field. Verdict: behind."
-   **What is wrong:** The section contradicts itself. Its own usual approach (crowd-worker tests) does not establish that a 10-listener A/B test is behind the field. The verdict rests only on the comparison with the baseline paper [3].
-   **Fix:** State the basis directly: "Verdict: behind its own baseline paper [3], which used open transcription with an analysis-synthesis ceiling; EMA2S reports neither." Remove "typical of the field" or explain how it fits with "behind".
+## 5. Medium: the M06 absence claim covers 24 studies but only 8 were classified; two target-cited or fetched priors are missing
+- **Location:** Verdict ("the pretrained neural vocoder (M06) is new among EMA and PMA synthesizers (Appendix)"); Appendix M06.
+- **Evidence:** The Appendix says 8 of 24 have source text and 16 are unclassified. The M06 audit has `fulltext_pattern: null` and an empty `recall_sample`, so the absence was never run as a keyword step over the whole collection with a recall sample. The 24-study list omits Cao et al., Interspeech 2018 (articulation-to-speech from EMA, WORLD; its text is in `work-aux/<slug>/src-cao18`) and Toda, Black & Tokuda 2004 (target reference [11], GMM mapping). Both are parametric, so the verdict does not change. The list does include isca-cao17_interspeech, which is a TTS system that integrates articulatory information. Whether that fits the inclusion rule ("synthesize speech audio from measured articulatory kinematics") is doubtful.
+- **Fix:** "none of the 8 earlier EMA/PMA synthesizers with source text (of 24) used a neural vocoder". Add Cao 2018 and Toda 2004 to the population, or name them as missing priors. Run the main-text keyword step for neural vocoders over the whole collection and record a recall sample before calling it "new".
 
-5. **Sentence:** M12, "listeners agreed on only 28 of 60 pairs for two models that transcription separated [5]", and "18.5% WER from 70 listeners, 2022 [5]."
-   **What is wrong:** "that transcription separated" and "70 listeners" are not in any quote.
-   **Fix:** Quote the [5] passage that gives the transcription WERs of the two models and the listener count, or remove both phrases.
+## 6. Medium: "a three-speaker NTT EMA corpus that no other study reports on" is unbounded
+- **Location:** Verdict, sentence 1; `standing.task`; `standing.basis`.
+- **Evidence:** The corpus comes from NTT (Okadome & Honda 2001, target reference [41]). Kaburagi & Honda, ICSLP 1998 (target reference [10]; the wiki record notes a 9-coil EMA at 250 Hz at NTT with articulatory-to-spectrum mapping) used NTT EMA material from the same laboratory. The authors' own arXiv 2011.01691 (target reference [38], Nov 2020, concurrent) uses EMA in speech enhancement. The sentence does not limit itself to EMA-to-speech results on this split, and nothing in the audits supports a corpus-level absence.
+- **Fix:** "that no other EMA-to-speech study reports results on" (304/50 split), or name [10] as the closest NTT-corpus prior. Name the authors' [concurrent] 2020 study as same-group work.
 
-6. **Sentence:** M12 usual approach, "the baseline paper had 10 listeners transcribe 65 MNGU0 sentences, with an analysis-synthesis ceiling (30.1% vs 14.3% WER) [3]."
-   **What is wrong:** The quote stops before 14.3%. The 10 listeners and 65 sentences are not quoted.
-   **Fix:** Add the full quote, with its location in [3], for 14.3%, the listener count and the sentence count, or drop the numbers that cannot be quoted.
+## 7. Medium: the M12 row contradicts its own verdict, and "16" has no denominator (rule 10 judgment)
+- **Location:** 13-components row M12 ("Listener tests in 16 earlier studies" | standard); `slots.json` M12 (`matched: null`, `matched_tier: "confirmed (prior to target)"`, a count inside `field`); Appendix M12.
+- **Evidence:** On rule 10, removing `behind` is acceptable. The listener-test gap does not undo a conclusion the paper states. The paper's subjective claim is a quality preference: the A/B test is meant "to determine which one brings better signal quality" (§IV-A), and 10 participants chose between baseline and EMA2S on 15 pairs, giving 83% vs 17% (§IV-C.3). The intelligibility claim rests on STOI and CCR (§IV-A), and the review's critique does not reverse the relative ordering on those. The review describes the preference test correctly. The row, however, now says the usual approach is a listener test, which the paper does not run, while the verdict says `standard`. The 16 is also a precedent count from a topic whose inclusion rule admits only studies with listener tests, so it has no denominator and cannot show what is "usual". The Appendix reports 16 under "Prior to the target" with no population, and `field` shows a count although `matched` is null.
+- **Fix:** Rewrite the usual approach so that the verdict follows from it ("objective scores; listener transcription in some earlier EMA/PMA systems, e.g. [2]"), give the EMA/PMA denominator (how many of the 24 ran a listener test), and take the number out of `field`. Keep the critique in "Where the claims outrun the evidence", where it is.
 
-7. **Sentence:** "The preference result is 83% vs 17% in the prose and 0.80 vs 0.20 in the Fig. 4 average bars (§IV-C.3)."
-   **What is wrong:** The claim table quotes only the 83% prose sentence, twice. The 0.80/0.20 reading of Fig. 4 is not supported, and the sentence's point depends on that mismatch.
-   **Fix:** Add the Fig. 4 reading (bar label or value) as its own row, or delete the mismatch clause.
+## 8. Medium: the first claims bullet aims at the wrong comparison and contradicts the second
+- **Location:** Where the claims outrun the evidence, bullets 1–2.
+- **Evidence:** The abstract claims that "joint mel-spectrogram and deep feature loss training can effectively improve system performance". That is EMA2S vs S II, and it improves all four metrics (7.334→7.176, 1.320→1.350, 0.702→0.716, 0.841→0.868). The bullet answers with S III vs S I ("the deep feature loss alone raises MCD from 8.264 to 8.445 dB"). S III has no mel loss and, per §IV-C.2, also adds the stage-1 spectral encoder (L(1)spec), which pretrains the shared decoder. Bullet 2 says exactly this ("its gains are not the loss's alone"), so the MCD loss cannot be the loss's alone either. The objection that holds is one run per system with 2–3% margins.
+- **Fix:** "The joint-loss gain over S II is 2.2% MCD and 3.2% CCR from one run each; without the mel loss, the encoder-plus-deep-feature configuration (S III) is worse than S I on MCD (8.445 vs 8.264 dB)". Drop "alone".
 
-8. **Sentence:** "the 2-3% increments over S II are of a size one retraining could move (inference)."
-   **What is wrong:** No evidence on seed-to-seed variance in MCD or CCR is cited, so the position goes beyond its support.
-   **Fix:** Reword to "no variance is reported, so increments of 2-3% cannot be separated from run-to-run variation", or cite a source for seed variance.
+## 9. Medium: the M02 state of the art is a different loss, superseded in the topic table, and reported selectively
+- **Location:** M02 State of the art; M02 body ("The later reuse raises WER for tri-modal MRI-to-speech"); table row M02; `extra.json` M02 `state_of_the_art`.
+- **Evidence:** In Wu et al. 2024 (§3.4) the deep feature loss aligns unimodal articulatory encoder outputs with each other ("to align unimodal encoder outputs"). The decoder target is HuBERT-Soft. EMA2S instead pulls an EMA embedding toward a spectral encoder's embedding, so calling it "this loss" overstates the match. The published M02 topic table has `state_of_the_art_history` marking this value as superseded by arxiv-2305.19603 (speech-unit targets, 50.7% LRS3 WER). The review restores the old value without saying why. Wu 2024 Table 4 also shows CER worsening with the loss (18.342 vs 17.240), and Table 3 shows it helping bi-modal MRI-to-speech (33.434 vs 39.239 WER). The revision cites only the adverse tri-modal MRI pair. The published version's "three of four pairs" was the balanced summary.
+- **Fix:** Either use the topic table's current state of the art for speech-latent targets, or keep Wu 2024 as "a [later] cross-modal deep feature loss inspired by EMA2S" and report both tables evenly (WER lower in 3 of 4 pairs; CER higher in the tri-modal EMG pair).
 
-9. **Sentence:** M02, "**State of the art:** A [later] 2024 study reuses the EMA2S deep feature loss [4]: ..." (and the M02 row of the component table, "18.09% WER, EMG [4]").
-   **What is wrong:** A later reuse with mixed results is not the state of the art for training-only speech-latent supervision. Current work in this slot uses self-supervised speech-unit targets.
-   **Fix:** Name the current best line (for example ReVISE, Hsu et al., CVPR 2023, or Choi et al., Interspeech 2023, speech-unit targets for lip-to-speech) with its metric and value. Move [4] to the body as evidence about the EMA2S loss itself.
+## 10. Medium: known-item recall is copied from the stored tables and is internally inconsistent
+- **Location:** Appendix M02, M06 and M12 ("Known-item recall 1.0"); `extra.json` `topics.*.known_item_recall`.
+- **Evidence:** No audit has a slug-suffixed known-item key, so all three 1.0 values come from the stored tables. The writer lessons require this review's own run. The stored M02 record reads `recall 1.0` but lists four missed items, including pmc-6822609-3dcnn (Angrick, cited here as [4]). `extra.json` copies the same entry with `missed: []`.
+- **Fix:** Run known-item recall for this review's seeds, store it under slug-suffixed keys, and report what it gives. Make `extra.json` agree.
 
-10. **Sentences:** M12, "an ASR character rate from an unnamed engine (§IV-A)", and M06, "with no adaptation reported (§IV-A)".
-    **What is wrong:** Both are absence claims with no quote.
-    **Fix:** Quote the §IV-A passage that describes the ASR and the vocoder, so the reader can see that no engine name and no adaptation are given.
+## 11. Medium: the legacy row fields contradict the review
+- **Location:** `<slug>.row.json` and `<slug>.json`: `expert_true_value`, `canon_before`, `delta_from_canon`, `position_in_field`, `practical_value`, `axes_moved`.
+- **Evidence:** "Provides a more natural and intelligible ... baseline", "end-to-end neural vocoder architecture", "incremental but well-documented gains", "a significant improved lab baseline". The review finds intelligibility not shown by listeners, a frozen pretrained vocoder, single-run gains and a weakened baseline.
+- **Fix:** Rewrite these fields in English to match the Verdict, or empty them as earlier fix_row runs did.
 
-11. **Sentence:** Reference 1, "*arXiv preprint*, 2021. arXiv:2102.03786", and Reference 5, "*arXiv preprint*, 2022. arXiv:2209.06337."
-    **What is wrong:** Both appear to have peer-reviewed versions (ISCAS 2021 and Interspeech 2022; medium confidence).
-    **Fix:** Check the venues and cite the published versions with their arXiv ids. Also add a claim-table row for "Nine EMA coils" (M05).
+## 12. Low: "unadapted" and "voices a 513-bin spectrogram" go beyond the text
+- **Location:** M06 Usual approach ("EMA2S voices a 513-bin spectrogram with Parallel WaveGAN pretrained on the Japanese JNAS corpus, unadapted (§III-A, §IV-A)").
+- **Evidence:** §IV-A says only "The PWG used in this work was pre-trained under the Japanese corpus JNAS", with no statement either way about adaptation. §III-A says "This spectrogram will be transformed into a mel-spectrogram and then reconstructed back to waveform by the PWG model."
+- **Fix:** "voices the mel-spectrogram derived from its 513-bin output with a Parallel WaveGAN pretrained on JNAS; no adaptation is reported".
 
-## Scores
+## 13. Low: "the recognizer behind CCR is unnamed" needs to be precise
+- **Location:** Where the claims outrun the evidence, bullet 3; Questions, item 1.
+- **Evidence:** §IV-A cites [24], the "Speech recognition (version 3.8)" Python package (a wrapper around several engines). The package is named; the engine is not.
+- **Fix:** "the engine behind the cited SpeechRecognition wrapper [24 of the paper] is unnamed".
 
-- Procedure: 6/10. The arithmetic is correct throughout, chronology labels are right, and the baseline confound is handled. However, several numbers and absence claims have no quote, and the table evidence was read selectively for S III.
-- Final text: 6/10. The positions are clear, but the central "mel loss alone" conclusion contradicts the paper's own Table I on three of four metrics, and the M12 verdict is internally inconsistent.
+## 14. Low: the "end-to-end" overreach is not raised
+- **Location:** Where the claims outrun the evidence.
+- **Evidence:** The title and abstract say the system "directly converts articulatory movements to speech signals", yet every loss (Eq. 1–2) is computed on spectrogram, mel-spectrogram or embeddings, and the PWG is pretrained on JNAS and used as given. §I only says the neural vocoder "allows further development in an end-to-end trainable system".
+- **Fix:** Add one bullet: no training signal passes through the vocoder, so the system is a two-stage mapping and the "end-to-end" label describes inference only.
+
+## 15. Low: reference details
+- **Location:** References [2], [4], [5].
+- **Evidence:** For [2], Crossref gives Interspeech 2018, pp. 2499–2503; the pages are missing. For [4], the text says "in 2018", but the entry gives only the 2019 journal version. The bioRxiv version 478644 was "posted November 27, 2018" (source text). For [5], the key is `akbari2018lip2audspec`, but the entry is arXiv 2017 only. The paper also appeared at ICASSP 2018 (believed pp. 2516–2520, doi:10.1109/ICASSP.2018.8461856; unverified here, so check it).
+- **Fix:** Add the pages to [2], add the preprint line to [4], and add the ICASSP 2018 version to [5] after checking it.
+
+## 16. Low: banned wording and a process note in JSON
+- **Location:** `<slug>.plan.json` (key `inherited`; M12 `inclusion_rule`: "reused from the published topic table"); `extra.json` and `<slug>.json` `verification_status.m02_state_of_the_art` ("Open: ... no value from them is used here").
+- **Evidence:** "inherited" and "reused" are on the banned list, and the brief covers plan.json keys. The `verification_status` entry is a note on the writer's process. The `fig4_bar_order` entry is a fact about the paper and can stay. (The bars are 0.83/0.82/0.88/0.80; mean(0.82, 0.88, 0.80) = 0.833 matches the 83% "average"<!--calc-->, so the order is resolvable.)
+- **Fix:** Rename the key and phrase (e.g. `unchanged`, "topic table carried over"), and delete the "Open:" entry or restate it as a fact.
+
+## 17. Low: "intelligibility untested" in `short` overstates
+- **Location:** `verdict.json` `short`; row `expert_take_short`; `en.summary`.
+- **Evidence:** §IV-A measures intelligibility with STOI and ASR CCR. What is missing is a listener intelligibility test with a natural-speech ceiling.
+- **Fix:** "...; no listener intelligibility test."
+
+## 18. Low: `extra.json` disagrees with the review
+- **Location:** `extra.json` `topics`.
+- **Evidence:** The M06 usual design reads "STRAIGHT, WORLD or MLPG" (MLPG is a parameter-generation algorithm; the review says MLSA). The M12 `state_of_the_art` is 43.75% intracortical (pmc-12369848), while the review's M12 state of the art is 18.5% from Wu 2022. The M12 `read_fulltext` lists four pids, while the Appendix says "Read in full for this review: [2], [3]".
+- **Fix:** Align the three entries with the review.
+
+## 19. Low: the 30.1% vs 18.5% juxtaposition in the M06 state of the art invites a comparison that is not like-for-like
+- **Location:** M06 State of the art ("the BLSTM-WORLD lineage scored 30.1% there [2]").
+- **Evidence:** Taguchi predicts F0 from EMA and tests on a 65-sentence mngu0 subset. Wu 2022 feeds F0 extracted from the recorded speech plus palate-distance features and tests on 60 utterances. Part of the 11.6-point gap comes from the added inputs.
+- **Fix:** Append "with predicted F0" after 30.1%, or say the two differ in F0 source.
+
+## 20. Low: same-group concurrent work is not named
+- **Location:** M02 body or Appendix.
+- **Evidence:** The rules ask for the authors' own earlier papers. Target reference [38] (Chen, Hung, Chuang, Sherman, Lu, Tsao, arXiv 2011.01691, Nov 2020, [concurrent]) adds EMA to speech enhancement, and [35] (electropalatography plus audio enhancement) is from the same group. Neither is in the setting (they take acoustic input), but neither is named or excluded explicitly.
+- **Fix:** Name [38] as [concurrent] same-group work, excluded because it takes acoustic input.
+
+---
+
+## Items checked and found correct
+- M06 deciding prior: Angrick et al. bioRxiv 478644 was "posted November 27, 2018" and decodes 40-bin logMel from ECoG during overt word reading, voiced by "a Wavenet vocoder" that "uses a much larger training corpus" (JNE version §2). Its design matches EMA2S's (spectral prediction plus a neural vocoder pretrained on a larger corpus), and it precedes the target by more than 6 months. The `standard` verdict holds.
+- M02 precedents: Lip2AudSpec (arXiv 2017-10, bottleneck target, pretrained decoder), Akbari 2019 (bioRxiv 2018-06; see finding 4) and Uttam 2019 (2019-09, audio autoencoder decoder) are all earlier than 2020-08, and the quotes are verified. EMA2S's 44 references cite none of them. Its deep feature loss source is Germain et al. 2019 (speech denoising), as stated.
+- Deep feature loss numbers: S I 8.264 → S III 8.445 dB MCD; S III beats S I on PESQ, STOI and CCR (1.303/0.697/0.831 vs 1.259/0.679/0.796). The conditions are as §IV-C.2 states: S III = S I + Espec + L(1)spec + L(2)df, with no mel loss.
+- Wu 2022: 18.5% human WER (Table 3, HiFi-CAR), MNGU0 single speaker, CREPE F0 from the speech, 70 listeners with 120 transcriptions per model. Wu 2024 says it omitted EMA-to-speech "since existing models are already intelligible [3]". No later measured-EMA result with a lower listener WER was found. Systems that resynthesize from articulatory features inverted from audio (e.g. 2024 articulatory codecs) take estimated rather than measured EMA and are not comparable (unverified as a full search).
+- Wu 2024: 18.091 vs 18.866 WER (Table 4) and 41.326 vs 39.005 (Table 3) are exact.
+- No Japanese, no model names, and no "slot-filled", "pattern match", "keyword match", "ledger", "wiki" or "(inference)" before the Appendix in the review text.
