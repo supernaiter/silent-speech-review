@@ -543,6 +543,41 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages | 2024 |  |
 | Imagined Speech detection with EEG and Deep Learning Models | 2026 |  |
 
+## noninvasive-cross-dataset-pooled-training
+
+- Table: [`noninvasive-cross-dataset-pooled-training.csv`](noninvasive-cross-dataset-pooled-training.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening to or reading words, sentences or stories), any decoder type. Boundary: a study that also decodes imagined or spoken items counts when it decodes a perception condition; excluded are production-only tasks (imagined, covert, mimed, spoken, read aloud, typed), reviews, datasets without a decoder, neurophysiology or clinical studies without a language decoder, acoustic or envelope reconstruction, attention decoding, sub-word units or speech detection only, visual-image captioning, selection spellers and other signals (fMRI, fNIRS, intracranial). Versions and further reports of one study are merged. Works the target cites that are absent from the collection are added and decided by the same rule. prior = first public before 2024-11; [concurrent] 2024-11 to 2025-11 (target first public 2025-05, arXiv:2505.13446v1); [later] after 2025-11. Design compared here: M03 training pool. Other designs: M07 language model used at inference (none; pretrained language model as text generator; separate language model scoring brain evidence at inference); M03 training pool (one dataset; corpora pooled from one recording setup; recordings pooled across scanners; self-supervised cross-dataset pre-training only); M12 controls (no-brain input: noise, shuffled, synthetic or language-model-only).
+- Used in: [Unlocking Non-Invasive Brain-to-Text](../../reviews/unlocking-non-invasive-brain-to-text/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| Brain wave recognition of words | 1997 |  |
+| Invariance between subjects of brain wave representations of language | 1999 |  |
+| EEG decoding of spoken words in bilingual listeners | 2015 |  |
+| How are visual words represented? Insights from EEG-based visual word decoding, feature derivation and image reconstruction | 2019 |  |
+| Shared and modality-specific brain regions that mediate auditory and visual word comprehension | 2020 |  |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| A comparison of oscillatory characteristics in covert speech and speech perception tasks | 2020 |  |
+| Voice of Your Brain: Cognitive Representations of Imagined Speech, Overt Speech, and Speech Perception Based on EEG |  |  |
+| Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model | 2021 |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Decoding the temporal dynamics of spoken word and nonword processing from EEG | 2022 |  |
+| Decoding speech perception from non-invasive brain recordings | 2023 |  |
+| Speech recognition from MEG data using covariance filters | 2023 |  |
+| Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries | 2023 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| DeWave: Discrete encoding of EEG waves for EEG to text translation (Duan et al., NeurIPS 2023) | 2023 |  |
+| SI-SD: Sleep Interpreter through awake-guided cross-subject Semantic Decoding | 2023 |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| Decoding Semantics from Dynamic Brain Activation Patterns: From Trials to Task in EEG | 2024 |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data | 2024 |  |
+| Resolving Domain Shift For Representations Of Speech In Non-Invasive Brain Recordings (Ridge and Parker Jones) | 2024 |  |
+
 ## noninvasive-language-decoder-training-data-scale
 
 - Table: [`noninvasive-language-decoder-training-data-scale.csv`](noninvasive-language-decoder-training-data-scale.csv) (1526 slot-filled, 131 pattern match, usual design in 21, 7 read in full)
