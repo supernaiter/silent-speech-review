@@ -15848,6 +15848,35 @@
    "loc": "Table 3",
    "quote": "NestLipGNN (Ours) 92.3 ± 0.2 98.9 ± 0.1",
    "by": "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "role": "prior",
+   "loc": "Sec. III",
+   "quote": "a landmark stream that encodes the trajectory of lip/facial movement of a speaker across the sequence",
+   "by": "phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction"
+  },
+  {
+   "pid": "isca-liu20r-lipgraph",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "Image branch + Graph branch (proposed) 84.25",
+   "by": "phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction"
+  },
+  {
+   "pid": "arxiv-2606.00751",
+   "role": "prior",
+   "timing": "later",
+   "loc": "Table 3",
+   "quote": "PV-ASR [38] ✓ Video+117-Points NLLB(1.3B) - 223 26.9 438 38.7",
+   "by": "phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "loc": "Table 8",
+   "quote": "USR 2.0 656 2,649 ✗ ✓ 12.6 1.3 1.3",
+   "by": "phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction"
   }
  ],
  "known_item_recall": {
@@ -15866,7 +15895,8 @@
  },
  "used_by": [
   "landmark-guided-visual-feature-extractor-for-visual-speech-recognition-with-limited-resource",
-  "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech"
+  "lipreading-approach-for-isolated-digits-recognition-under-whisper-and-neutral-speech",
+  "phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction"
  ],
  "tally": {
   "slot_filled_unique": 7345,
@@ -16427,5 +16457,102 @@
    "cmc-nestlipgnn"
   ],
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction": "Sentence-level population: sentence-level lip-reading / VSR / AVSR population (pattern of M06/sentence-lipreading-sequence-objective): 624 unique studies without the target. Design: facial or lip landmarks enter the recognizer as a feature stream next to pixels, and graph convolution over landmarks. Boundary: landmarks used only to crop or align do not count; related-work mentions count (upper bound).",
+ "dated_pattern_counts_phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction": {
+  "cutoffs": "first public relative to the target (2025-07, arXiv v1): prior before 2025-01, [concurrent] 2025-01 to 2026-01, [later] after 2026-01; month from the arXiv id, else year a year that lies wholly inside one bin goes there; ISCA archive ids give the year; 2026 without a month, or no year: date unresolved); versions grouped by title key and by ISCA archive id; target excluded; keyword matches over main text, related-work mentions included (upper bounds)",
+  "population": "sentence-level lip-reading / VSR / AVSR population (pattern of M06/sentence-lipreading-sequence-objective): 624 unique studies without the target",
+  "bins": {
+   "prior": 429,
+   "undated": 34,
+   "concurrent": 109,
+   "later": 52
+  },
+  "prior": {
+   "pixel_cnn_frontend": 178,
+   "landmark_stream": 30,
+   "landmark_graph": 5
+  },
+  "concurrent": {
+   "pixel_cnn_frontend": 44,
+   "landmark_stream": 5,
+   "landmark_graph": 1
+  },
+  "later": {
+   "pixel_cnn_frontend": 18,
+   "landmark_stream": 1,
+   "landmark_graph": 1
+  },
+  "undated": {
+   "pixel_cnn_frontend": 12,
+   "landmark_stream": 6,
+   "landmark_graph": 1
+  },
+  "prior_pids": {
+   "landmark_graph": [
+    "arxiv-2205.10839",
+    "arxiv-2403.16071",
+    "arxiv-2406.12233",
+    "interspeech-2023-969-pov",
+    "isca-liu20r-lipgraph"
+   ]
+  },
+  "design_checks": "landmark_graph prior matches: isca-liu20r-lipgraph (graph over lip key points fused with an image branch; word-level LRW, audio-visual), interspeech-2023-969-pov (point-cloud graph, landmark-only; word-level LRW), arxiv-2205.10839 (survey), arxiv-2403.16071 and arxiv-2406.12233 (citations of Sheng et al.); the population is sentence-level by its study record, but these two designs are evaluated word-level. Sentence-level landmark-video fusion read: arxiv-2302.02141 (LipFormer, GRID and CMLR). Closest prior on LRS2/LRS3, not in the collection: Sheng et al. 2021 (ASSTGCN, target ref. 15; video + 38-point graph, 55.7% LRS2, 62.7% LRS3 in target Table 1). Concurrent landmark matches (5): doi-10.22452-mjcs.vol38no4.4 (landmark coordinates added to a 3D CNN, GRID; design), doi-10.1038-s41598-025-26303-7 (keypoint multistream network for lip reading and sign language; design, word-level), the rest a survey and related-work mentions",
+  "regex": {
+   "pixel_cnn_frontend": "3D conv / ResNet-18",
+   "landmark_stream": "landmark|key point|lip contour|point cloud|geometric feature within 80 characters of stream|branch|fusion|graph|feature",
+   "landmark_graph": "graph convolution|GCN|ST-GCN within 80 characters of landmark|key point|lip"
+  }
+ },
+ "usual_approach_phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction": {
+  "design": "pixel-only front end (3D convolution or ResNet-18); landmark stream in 30, landmark graph in 5",
+  "n": 178,
+  "tier": "pattern match",
+  "population_unique": 429,
+  "pids": [
+   "arxiv-2303.14307",
+   "arxiv-2202.13084",
+   "arxiv-2102.06657"
+  ],
+  "note": "prior studies (before 2025-01) of the 624-study sentence-level population; mentions"
+ },
+ "state_of_the_art_phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS2 visual-only WER, video only, 656 labelled + 2,649 unlabelled hours, no LM (USR 2.0); no later sentence-level landmark-fusion result on LRS2/LRS3 in the population",
+  "value": 12.6,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "known_item_recall_phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction": {
+  "seeds_in_wiki": 14,
+  "found": 14,
+  "recall": 1.0,
+  "missed": [],
+  "seeds": "decoders and benchmark papers the target cites that are in the collection: arxiv-2110.07603, arxiv-2303.14307, arxiv-2303.17200, arxiv-2308.06112, arxiv-2312.09727, cvf-zhang19-stfcsl, arxiv-2409.00986, arxiv-2503.21408, arxiv-1611.05358, arxiv-1809.00496, arxiv-2102.06657, arxiv-2202.13084, arxiv-2201.10439, isca-liu20r-lipgraph"
+ },
+ "cited_decisions_phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction": {
+  "[1] Prajwal et al. 2022 (VTP)": "include: in population (arxiv-2110.07603, cvf-prajwal22-subword-vtp, cvpr22-prajwal), prior",
+  "[2] Ma et al. 2023 (Auto-AVSR)": "include: arxiv-2303.14307, prior",
+  "[3] Liu et al. 2023 (SynthVSR)": "include: arxiv-2303.17200, prior",
+  "[4] Djilali et al. 2023 (Lip2Vec)": "include: arxiv-2308.06112, prior",
+  "[5] Laux et al. 2024 (LiteVSR)": "include: arxiv-2312.09727, prior",
+  "[6] Zhang et al. 2019 (STFCSL)": "include: cvf-zhang19-stfcsl, prior; not matched by the LRS2 subset pattern",
+  "[7] Yeo et al. 2025 (personalized lip reading)": "include: arxiv-2409.00986 (first public 2024-09), prior",
+  "[8] Thomas et al. 2025 (VALLR)": "include: arxiv-2503.21408, [concurrent]",
+  "[9] NLLB Team 2022": "exclude: machine translation model, not a lip-reading study",
+  "[10] Liu et al. 2020 (lip graph)": "include: isca-liu20r-lipgraph, prior",
+  "[11] Watanabe et al. 2017 (hybrid CTC/attention)": "exclude: audio speech recognition method, not in the collection",
+  "[12] Chung et al. 2017 (LRS)": "include: arxiv-1611.05358, prior",
+  "[13] Afouras et al. 2018 (LRS3)": "include: arxiv-1809.00496, prior (dataset with baselines)",
+  "[14] Chung and Zisserman 2016 (LRW)": "exclude: word-level benchmark (w2594690981-lrw), outside the sentence-level population",
+  "[15] Sheng et al. 2021 (ASSTGCN)": "not in the collection; described from the target Table 1 (video + 38 points, LRS2 55.7%, LRS3 62.7%); prior",
+  "[16] Ma et al. 2021 (conformers)": "include: arxiv-2102.06657, prior",
+  "[17] Ma et al. 2022 (multiple languages)": "include: doi-10.1038-s42256-022-00550-z, arxiv-2202.13084, prior",
+  "[18] Serdyuk et al. 2022 (ViT-3D front ends)": "include: arxiv-2201.10439, prior",
+  "[19] Lugaresi et al. 2019 (MediaPipe)": "exclude: tool",
+  "[20] Zhang et al. 2024 (text normalization)": "exclude: text-processing tool",
+  "[21] Ploujnikov and Ravanelli 2022 (SoundChoice)": "exclude: grapheme-to-phoneme tool",
+  "[22] Jelinek et al. 1975": "exclude: audio decoding theory"
  }
 }
