@@ -743,3 +743,95 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Table: [`word-lipreading-mutual-information-training-objectives.csv`](word-lipreading-mutual-information-training-objectives.csv) (31 slot-filled, 156 pattern match, usual design in 17, 4 read in full)
 - Inclusion rule: Lip-reading, VSR and AVSR decoders of the shared population (610 unique, dated against 2020-03) and its LRW / LRW-1000 subset (99 unique), classified by whether the full text names mutual information, and on reading of the prior and [concurrent] hits by whether MI with the class or word labels is used in training or feature selection, MI is used otherwise (between modalities, between frames, as a feature), or MI is only mentioned. Boundary: MMI sequence-discriminative training counts as a label-MI training criterion; MI used only as an analysis measure does not; reference lists cut; versions merged; target excluded. Full-text step over the whole wiki (all signal types): an MI-objective pattern over 7,388 unique studies, every prior or date-unresolved hit read and classified.
 - Used in: [Mutual Information Maximization for Effective Lip Reading](../../reviews/mutual-information-maximization-for-effective-lip-reading/)
+
+## word-lipreading-phonetic-auxiliary-targets
+
+- Table: [`word-lipreading-phonetic-auxiliary-targets.csv`](word-lipreading-phonetic-auxiliary-targets.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Word-level lip-reading decoders (visual-only or audio-visual) that report top-1 accuracy on English LRW or on LRW-1000, merged by real title, plus every decoder the target cites; each is classified by the supervision used in training besides the word label: phonetic units from a pronunciation dictionary (phonemes, visemes or pinyin, as main or auxiliary targets), audio-derived targets (distillation from audio or ASR models, acoustic features, audio tokens, audio memory), or word labels only. Boundary: sentence-level decoders that use LRW only for pre-training, keyword spotting, synthesis, enhancement, separation, forgery detection, other-language corpora and surveys are excluded; works with no source text are decided on the description in the citing paper.
+- Used in: [LipGen: Viseme-Guided Lip Video Generation for Enhancing Visual Speech Recognition](../../reviews/lipgen-viseme-guided-lip-video-generation-for-enhancing-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Automatic Lip-Reading with Hierarchical Pyramidal Convolution and Self-Attention for Image Sequences with No Word Boundaries |  |  |
+| Lip Reading in the Wild |  |  |
+| Lip Reading Sentences in the Wild |  |  |
+| Deep word embeddings for visual speech recognition |  |  |
+| End-to-End Audiovisual Speech Recognition |  |  |
+| Lip Reading Using Convolutional Auto Encoders as Feature Extractor |  |  |
+| 3D Feature Pyramid Attention Module for Robust Visual Speech Recognition |  |  |
+| LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild |  |  |
+| Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs |  |  |
+| An Empirical Analysis of Deep Audio-Visual Models for Speech Recognition |  |  |
+| Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading |  |  |
+| Lip Reading with Hahn Convolutional Neural Networks |  |  |
+| On the Importance of Video Action Recognition for Visual Lipreading |  |  |
+| Learning from Videos with Deep Convolutional LSTM Networks |  |  |
+| Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading |  |  |
+| MobiVSR: A Visual Speech Recognition Solution for Mobile Devices |  |  |
+| Multi-Grained Spatio-temporal Modeling for Lip-reading |  |  |
+| Towards Pose-invariant Lip-Reading |  |  |
+| Discriminative Multi-modality Speech Recognition |  |  |
+| Lipreading using Temporal Convolutional Networks |  |  |
+| Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition |  |  |
+| Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading |  |  |
+| Deformation Flow Based Two-Stream Network for Lip Reading |  |  |
+| Mutual Information Maximization for Effective Lip Reading |  |  |
+| Synchronous Bidirectional Learning for Multilingual Lip Reading |  |  |
+| SpotFast Networks with Memory Augmented Lateral Transformers for Lipreading |  |  |
+| Towards Practical Lipreading with Distilled and Efficient Models |  |  |
+| Lip-reading with Densely Connected Temporal Convolutional Networks |  |  |
+| Learn an Effective Lip Reading Model without Pains |  |  |
+| Lip-reading with Hierarchical Pyramidal Convolution and Self-Attention |  |  |
+| LiRA: Learning Visual Speech Representations from Audio through Self-supervision |  |  |
+| Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading |  |  |
+| Lip Reading by Alternating between Spatiotemporal and Spatial Convolutions |  |  |
+| Spatio-Temporal Attention Mechanism and Knowledge Distillation for Lip Reading |  |  |
+| Speaker-adaptive Lip Reading with User-dependent Padding |  |  |
+| Learning the Relative Dynamic Features for Word-Level Lipreading |  |  |
+| Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recognition |  |  |
+| Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading |  |  |
+| Lip-Listening: Mixing Senses to Understand Lips using Cross Modality Knowledge Distillation for Word-Based Models |  |  |
+| Training Strategies for Improved Lip-reading |  |  |
+| Audio-Visual Efficient Conformer for Robust Speech Recognition |  |  |
+| Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading |  |  |
+| Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices |  |  |
+| Another Point of View on Visual Speech Recognition |  |  |
+| Research on Robust Audio-Visual Speech Recognition Algorithms |  |  |
+| Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Accuracy |  |  |
+| Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition |  |  |
+| Multi-Temporal Lip-Audio Memory for Visual Speech Recognition |  |  |
+| SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization |  |  |
+| Text Extraction and Translation Through Lip Reading using Deep Learning |  |  |
+| Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep Learning Approach |  |  |
+| SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| Human-Inspired Computing for Robust and Efficient Audio-Visual Speech Recognition |  |  |
+| DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module |  |  |
+| RAL: Redundancy-Aware Lipreading Model Based on Differential Learning with Symmetric Views |  |  |
+| Uncovering the Visual Contribution in Audio-Visual Speech Recognition |  |  |
+| LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using Facial Landmarks |  |  |
+| MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series Modeling |  |  |
+| A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin Transformer 3D Convolutional Model |  |  |
+| Lightweight Operations for Visual Speech Recognition |  |  |
+| SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer |  |  |
+| TD3Net: A temporal densely connected multi-dilated convolutional network for lipreading |  |  |
+| Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction |  |  |
+| InfoSyncNet: Information Synchronization Temporal Convolutional Network for Visual Speech Recognition |  |  |
+| Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource |  |  |
+| End-to-End Audio-Visual Learning for Cochlear Implant Sound Coding Simulations in Noisy Environments |  |  |
+| Designing Practical Models for Isolated Word Visual Speech Recognition |  |  |
+| SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations |  |  |
+| NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition |  |  |
+| The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results |  |  |
+| DeepLip: A Hybrid CNN-RNN-LSTM Framework for End-to-End Visual Speech Recognition using CTC Loss |  |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading |  |  |
+| Head-Pose-Aware Visual Speech Recognition with FiLM Modulation |  |  |
+| Assessing True Generalisability of Audio-Visual Speech Recognisers |  |  |
+| TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading |  |  |
+| Combining Residual Networks with LSTMs for Lipreading |  |  |
+| Learning to lip read words by watching videos (Chung and Zisserman, CVIU 2018) |  |  |
+| Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features |  |  |
+| Lip Graph Assisted Audio-Visual Speech Recognition Using Bidirectional Synchronous Fusion |  |  |
+| Lip reading in profile (Chung and Zisserman, BMVC 2017), cited [27] |  |  |
+| How to use time information effectively? Combining with time shift module for lipreading (Hao et al., ICASSP 2021), cited [29] |  |  |
+| The collaboration of 3D convolutions and CRO-TSM in lipreading (Xiang et al., ICASSP 2024), cited [31] |  |  |
