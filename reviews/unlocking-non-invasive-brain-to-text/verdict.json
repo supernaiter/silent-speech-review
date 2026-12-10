@@ -1,0 +1,12 @@
+{
+ "short": "Best listening-MEG sentence BLEU of its time (.18 vs .13) and the first large gain from pooling datasets, but its language-model gains appear as strongly with noise input as with brain data.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "sentence decoding from listening MEG on the Gwilliams (MEG-MASC) data and the NeuGPT splits; BLEU-1, with CER and BERTScore also compared",
+  "paper": "BLEU-1 .18, CER .71, BERTScore .79-.80 (Table 2)",
+  "prior_best": "BLEU-1 .13 [@yang2024neugpt]; CER .77 for NeuSpeech in the same table; BERTScore .83-.84",
+  "today": "65.6% WER with one observation per word on 100 clinical sentences, 92-word vocabulary, one listener, words decoded independently [@jayalath2026shortcuts]; a different benchmark",
+  "basis": "New best on n-gram overlap and CER against the quoted earlier MEG systems on the same data and splits, below them on BERTScore; no later result on the same split, and the later best result uses a smaller vocabulary and a different decoder input."
+ },
+ "position": "On the one matched comparison (listening MEG, Gwilliams data, NeuGPT splits) the paper's [@jayalath2025unlocking] BLEU-1 of .18 and CER of .71 beat the best earlier values (.13, NeuGPT; CER .77, NeuSpeech), while its BERTScore (.79–.80) stays below theirs (.83–.84) [@yang2024neugpt]; today the same group reports 65.6% WER with one observation per word on a narrower 92-word clinical benchmark [@jayalath2026shortcuts] [later]. Dataset pooling (M03) is ahead: earlier cross-scanner pooling lost 5–7 BLEU-1 points or gained 1.2 top-10 points (Appendix), while selective pooling here multiplies word accuracy on two weak datasets by 2.1–2.3. The language-model stage (M07) is standard: a language-model beam search over word-aligned listening MEG appeared in 2023 [@wang2023megsemantic], and in Table 3 rescoring and in-filling raise BLEU-1 by .06 on real MEG but by .08 on noise input. The headline +.18 BLEU-1 is over random word selection; over the same pipeline fed noise it is .10. The decoder jointly encodes overlapping word windows, which a brain-free synthetic signal can exploit (22.0% against 22.3%) [@jayalath2026shortcuts]; the noise control does not state whether that overlap is kept."
+}
