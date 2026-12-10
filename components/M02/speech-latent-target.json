@@ -1057,5 +1057,153 @@
    }
   ],
   "fulltext_check": "differentiable synthesizer / DDSP searched over the whole wiki full text (reference lists removed); see fulltext_check_differentiable"
+ },
+ "prior_time_tally_ema2s-an-end-to-end-multimodal-articulatory-to-speech-system": {
+  "setting": "Cross-signal context for M02: production decoders of this topic table that synthesize speech from a non-acoustic signal, first public before 2020-08; acoustic-input conversion, inversion, reviews and listened-speech (perception) decoders counted apart. The EMA or PMA population used for the M02 verdict is the M06 setting (tally_at_target_time key of this review in the M06 topic table).",
+  "decisions": [
+   {
+    "pid": "arxiv-1710.09798",
+    "first_public": "2017-10",
+    "decision": "include",
+    "design": "speech_autoencoder_latent"
+   },
+   {
+    "pid": "doi-10.1038-s41598-018-37359-z",
+    "first_public": "2018-06",
+    "decision": "counted apart",
+    "design": "speech_autoencoder_latent",
+    "reason": "decodes listened speech from auditory cortex (perception), outside a production setting"
+   },
+   {
+    "pid": "isca-uttam19_interspeech",
+    "first_public": "2019-09",
+    "decision": "include",
+    "design": "speech_autoencoder_latent",
+    "also": [
+     "isca-uttam19-hushhush"
+    ]
+   },
+   {
+    "pid": "isca-bocquelet14_interspeech",
+    "first_public": "2014-09",
+    "decision": "include",
+    "design": "direct_spectral_regression"
+   },
+   {
+    "pid": "arxiv-1904.05259",
+    "first_public": "2019-04",
+    "decision": "include",
+    "design": "direct_spectral_regression",
+    "reason": "the autoencoder compresses the ultrasound input, not the speech target"
+   },
+   {
+    "pid": "isca-taguchi18_interspeech",
+    "first_public": "2018-09",
+    "decision": "include",
+    "design": "direct_spectral_regression"
+   },
+   {
+    "pid": "isca-hueber08_segvocoder",
+    "first_public": "2008",
+    "decision": "include",
+    "design": null,
+    "reason": "no source text available"
+   },
+   {
+    "pid": "isca-xie15_interspeech",
+    "decision": "exclude",
+    "reason": "acoustic-to-articulatory inversion"
+   },
+   {
+    "pid": "doi-10.1016-j.specom.2009.11.005",
+    "decision": "exclude",
+    "reason": "acoustic input (NAM whisper)"
+   },
+   {
+    "pid": "doi-10.21437-speechprosody.2008-25",
+    "decision": "exclude",
+    "reason": "acoustic input (NAM whisper)"
+   },
+   {
+    "pid": "doi-10.1109-access.2020.3026579",
+    "decision": "exclude",
+    "reason": "review"
+   }
+  ],
+  "population_unique": 6,
+  "design_counts": [
+   {
+    "design": "speech_autoencoder_latent",
+    "n": 2
+   },
+   {
+    "design": "direct_spectral_regression",
+    "n": 3
+   },
+   {
+    "design": "deep_feature_loss",
+    "n": 0
+   },
+   {
+    "design": "unresolved (no source text available)",
+    "n": 1
+   }
+  ],
+  "tier": "confirmed",
+  "concurrent": [
+   "arxiv-2012.15184 (2020-12)",
+   "isca-clayton20_interspeech (2020-10)"
+  ],
+  "usual_design_at_target_time": "EMA or PMA setting: direct regression 8 of 8; across signals 3 of 6 direct, 2 of 6 speech-autoencoder latent; no earlier cross-modal deep feature loss",
+  "perception_apart": {
+   "doi-10.1038-s41598-018-37359-z": "speech_autoencoder_latent"
+  }
+ },
+ "read_fulltext_ema2s-an-end-to-end-multimodal-articulatory-to-speech-system": [
+  {
+   "pid": "arxiv-1710.09798",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.3",
+   "quote": "an autoencoder to extract bottleneck features from the auditory spectrogram which"
+  },
+  {
+   "pid": "doi-10.1038-s41598-018-37359-z",
+   "role": "prior",
+   "loc": "Fig. 1 caption",
+   "quote": "The bottleneck features were then used as the target of reconstruction algorithms."
+  },
+  {
+   "pid": "isca-uttam19_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "the decoder module of audio autoencoder which then outputs a"
+  },
+  {
+   "pid": "arxiv-2412.13387",
+   "role": "sota",
+   "loc": "Sec. 2; Tables 3-4",
+   "quote": "Tri-modal Encoder-Decoder with Deep Feature Loss 18.342 18.091 5.2336"
+  }
+ ],
+ "known_item_recall_ema2s-an-end-to-end-multimodal-articulatory-to-speech-system": {
+  "seeds": [
+   "arxiv-1710.09798",
+   "isca-uttam19_interspeech",
+   "doi-10.1038-s41598-018-37359-z",
+   "arxiv-2412.13387",
+   "arxiv-2102.03786"
+  ],
+  "found": 5,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art_ema2s-an-end-to-end-multimodal-articulatory-to-speech-system": {
+  "pid": "arxiv-2412.13387",
+  "year": 2024,
+  "metric": "Whisper-Large WER of voiced EMG-to-speech output, tri-modal pre-training with a deep feature loss aligning unimodal articulatory encoders (after EMA2S); WER lower in 3 of 4 pairs, CER higher in the tri-modal EMG pair",
+  "value": 18.091,
+  "unit": "%",
+  "timing": "later",
+  "note": "different loss target from EMA2S; the topic table's speech-unit state of the art (lip video, LRS3) is another task"
  }
 }
