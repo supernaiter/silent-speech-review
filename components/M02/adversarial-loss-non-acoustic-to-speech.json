@@ -4977,6 +4977,20 @@
    "loc": "Table IV",
    "quote": "End-to-end WGAN (2022) [20] 1.76 0.662 0.468 4.07",
    "by": "lip-to-speech-synthesis-with-visual-context-attentional-gan"
+  },
+  {
+   "pid": "isca-vougioukas19_ganv2s",
+   "role": "prior",
+   "loc": "Sec. 2.2; Sec. 2.3",
+   "quote": "The critic accepts as input samples of td = 1s and determines whether they come from real or generated audio.",
+   "by": "end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "role": "sota",
+   "loc": "Sec. III",
+   "quote": "we replaced the Wasserstein GAN [44] with a Least Squares GAN",
+   "by": "end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks"
   }
  ],
  "known_item_recall": {
@@ -5022,6 +5036,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks",
   "improving-neural-silent-speech-interface-models-by-adversarial-training",
   "lip-to-speech-synthesis-with-visual-context-attentional-gan"
  ],
@@ -5203,5 +5218,103 @@
   "unread": 468,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks": "The prior video-to-speech population of the M06 topic (12 classified systems first public before 2020-10), classified in the text by the training signal of the mapping network: regression loss only, an adversarial critic or discriminator on the mapping network, the number and views of critics (waveform, spectrogram), and a perceptual loss from a pretrained speech network. Boundary: off-the-shelf GAN vocoders and domain-adversarial speaker removal do not count; versions once.",
+ "prior_time_tally_end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks": {
+  "cutoff": "target first public 2021-04 (arXiv v1, 27 Apr 2021; IEEE Trans. Cybernetics 2023); prior = first public before 2020-10, [concurrent] 2020-10 to 2021-10, [later] after 2021-10; month from the arXiv id or earliest version; versions merged by real title",
+  "population": "the 12 classified prior systems of prior_time_tally_end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks in the M06 joint-end-to-end-lip-to-speech-training topic",
+  "design_counts": [
+   {
+    "design": "regression loss only on spectral, vocoder or LPC targets",
+    "n": 11,
+    "of": 12,
+    "tier": "confirmed"
+   },
+   {
+    "design": "adversarial critic on the mapping network",
+    "n": 1,
+    "of": 12,
+    "tier": "confirmed",
+    "pids": [
+     "isca-vougioukas19_ganv2s"
+    ]
+   },
+   {
+    "design": "two critics on different views of the output (waveform and spectrogram)",
+    "n": 0,
+    "of": 12,
+    "tier": "confirmed"
+   },
+   {
+    "design": "perceptual loss from a pretrained speech network",
+    "n": 1,
+    "of": 12,
+    "tier": "confirmed",
+    "pids": [
+     "isca-vougioukas19_ganv2s"
+    ]
+   }
+  ],
+  "all_signal_note": "Across non-acoustic speech synthesis, the topic table lists no adversarial loss on a mapping network first public before 2020-10 other than isca-vougioukas19_ganv2s.",
+  "later_same_group": "arxiv-2306.15464-v2apretrain replaces the Wasserstein critics with a least-squares GAN and a waveform discriminator"
+ },
+ "usual_approach_at_target_time_end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks": {
+  "design": "regression loss only on spectral, vocoder or LPC targets",
+  "n": 11,
+  "matched": 11,
+  "population": 12,
+  "tier": "confirmed"
+ },
+ "state_of_the_art_end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks": {
+  "pid": "arxiv-2307.16584-av2acascade",
+  "year": 2023,
+  "metric": "ASR WER, GRID 4 seen speakers, GRID recognizer with 0.1% WER on real audio; the generator is trained with a least-squares GAN waveform discriminator (no spectrogram critic), audio-only pre-training and modality dropout with ground-truth audio; this paper 4.07% in the same table",
+  "value": 3.67,
+  "unit": "%",
+  "timing": "later"
+ },
+ "tally_end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks": {
+  "population_unique": 12,
+  "usual_approach": {
+   "design": "regression loss only on spectral, vocoder or LPC targets",
+   "n": 11,
+   "matched": 11,
+   "population": 12,
+   "tier": "confirmed"
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2307.16584-av2acascade",
+   "year": 2023,
+   "metric": "ASR WER, GRID 4 seen speakers, GRID recognizer with 0.1% WER on real audio; the generator is trained with a least-squares GAN waveform discriminator (no spectrogram critic), audio-only pre-training and modality dropout with ground-truth audio; this paper 4.07% in the same table",
+   "value": 3.67,
+   "unit": "%",
+   "timing": "later"
+  },
+  "read": [
+   "isca-vougioukas19_ganv2s",
+   "arxiv-2306.15464-v2apretrain",
+   "arxiv-2307.16584-av2acascade"
+  ],
+  "known_item_recall": 1.0
+ },
+ "known_item_recall_end-to-end-video-to-speech-synthesis-using-generative-adversarial-networks": {
+  "seeds": [
+   "arxiv-1710.09798",
+   "isca-cornu15-v2speech",
+   "doi-10.1109-taslp.2017.2716178",
+   "arxiv-1708.01204",
+   "arxiv-1701.00495",
+   "arxiv-1807.00619",
+   "arxiv-1907.01367",
+   "isca-michelsanti20-vid2voc",
+   "arxiv-2005.08209",
+   "isca-uttam19-hushhush",
+   "isca-vougioukas19_ganv2s"
+  ],
+  "seeds_in_wiki": 11,
+  "found": 11,
+  "recall": 1.0,
+  "missed": [],
+  "note": "seeds = video-to-speech systems cited by the target and present in the collection; found = included in the population"
  }
 }
