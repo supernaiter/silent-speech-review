@@ -1,0 +1,1123 @@
+{
+ "topic": "brain-to-text-benchmark-time-masking",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "brain[- ]to[- ]text[ ’']*(benchmark|competition|’?'?2[45]\\b)|b2t ?[’']?2[45]",
+ "scope": "ledger",
+ "fulltext_pattern": "brain[- ]to[- ]text[ ’']*(benchmark|competition|’ ?2[45]\\b|' ?2[45]\\b)|brain-to-text-2[45]|b2t ?[’']?2[45]\\b",
+ "inclusion_rule": "Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-01; reviews, non-invasive, synthesis-only and analysis papers are excluded, and competition descriptions except for decoders they train and score themselves (the organisers' 8.00% model); versions of one study count once. Timing by first-public month against the target (arXiv v1, 2025-07): prior before 2025-01, [concurrent] 2025-01 to 2026-01, [later] after 2026-01. Design compared: input masking in encoder training: contiguous time masks covering a large share of each trial, random element masking (speckled masking or coordinated dropout), or none (the baseline white-noise and baseline-shift augmentation only); and whether the encoder is causal. Boundary: ECoG speech decoders that apply one temporal mask per trial (Metzger et al., cited in Sec. 2 of the target) decode no benchmark sentences and are named, not counted.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 20,
+  "string_match_unique": 14,
+  "fulltext_only_folders": 21
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.00025",
+     "arxiv-2607-26751-phonchar",
+     "arxiv-2609.33538",
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.64898-2026.07.08.737343",
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.00025",
+     "arxiv-2607-26751-phonchar"
+    ]
+   },
+   {
+    "design": "TrainingRun.selection_data=model selection and hyperparameter tuning use validation per.",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "training_production_ids=condition-attempted",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "TrainingRun.random_seeds={'evaluation_wer_seeds': 5",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "TrainingRun.random_seeds='ablation_seeds': 4",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "TrainingRun.random_seeds='exact_seed_values': 'not stated'}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "TrainingRun.random_seeds={'reported_t15_test_wer_seeds': 5",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "TrainingRun.random_seeds='seed_values': 'not stated'}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "pretraining on other data",
+    "n": 9,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2605.24313",
+     "arxiv-2609-36736-bcreview",
+     "doi-10.64898-2026.02.27.708564",
+     "doi-10.64898-2026.07.23.739430",
+     "isca-huang25j-erroranalysis"
+    ]
+   },
+   {
+    "design": "benchmark training data only",
+    "n": 0,
+    "tier": "pattern match",
+    "pids": []
+   }
+  ],
+  "metric_pattern": "WER|word error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "card WER 50-word",
+   "value": 0.44,
+   "unit": "percent",
+   "raw": "0.44",
+   "pid": "arxiv-2603.12279",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Text WER",
+   "value": 2.1,
+   "unit": "percent",
+   "raw": "0.021",
+   "pid": "arxiv-2609.04455",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Whisper v2 Gaddy audio WER",
+   "value": 2.3,
+   "unit": "percent",
+   "raw": "2.3",
+   "pid": "arxiv-2403.05583",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "oracle word error over the 1,397 cached lists",
+   "value": 2.5,
+   "unit": "percent",
+   "raw": "2.5",
+   "pid": "arxiv-2609.33538",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "latent3 WER",
+   "value": 3.5,
+   "unit": "percent",
+   "raw": "teacher-forced WER, latent model 3",
+   "pid": "doi-10.64898-2026.07.08.737343",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T1 WER5gram bitc comp",
+   "value": 4.1,
+   "unit": "percent",
+   "raw": "4.1",
+   "pid": "arxiv-2603.13321",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T2 pub WER LightBeam-causal 25",
+   "value": 4.44,
+   "unit": "percent",
+   "raw": "4.44",
+   "pid": "arxiv-2603.14002",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "T1 WER TmT+Llama8B (N=1)",
+   "value": 5.68,
+   "unit": "percent",
+   "raw": "5.68",
+   "pid": "arxiv-2507.02800",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "DCoND-LIFT WER",
+   "value": 5.77,
+   "unit": "percent",
+   "raw": "5.77",
+   "pid": "arxiv-2411.10657",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "DCoND-LIFT WER",
+   "value": 5.77,
+   "unit": "percent",
+   "raw": "5.77",
+   "pid": "arxiv-2412.17227",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-13483768-speechnp",
+  "isca-huang25j_interspeech",
+  "pmc-13251988-deepems",
+  "arxiv-2609.04455-brain2speech",
+  "arxiv-2609-04455-b2snet",
+  "arxiv-2609.03231",
+  "arxiv-2510.21038",
+  "doi-10.64898-2026.04.02.715749-cocontrol",
+  "arxiv-2603-12279-icbci",
+  "isca-huang25j-erroranalysis",
+  "arxiv-2609-33538-jevres",
+  "arxiv-2609.04455",
+  "doi-10.64898-2026.02.27.708564",
+  "arxiv-2609-36736-bcreview",
+  "arxiv-2609.36736",
+  "doi-10.64898-2026.07.23.739430",
+  "arxiv-2603.18299-align",
+  "arxiv-2609-36736-speechbcirev",
+  "arxiv-2603.12279",
+  "isca-ody26-khanday",
+  "arxiv-2609-03231-pnpl26"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2403.05583",
+   "key": "t:acrossmodalapproachtosilentspeechwithllmenhancedrecognition",
+   "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tent DTW); LISA: LLM rescore of ensemble beam outputs; silent EMG WER 28.8->12.2%, vocal EMG 23.3->3.7%; LISA also tops Brain-to-Text 24 leaderboard 9.8->8.9%. | task_family=sentence_recognition | extra.Task.scope=Open-vocab silent-articulation EMG->text o",
+   "decision": "include",
+   "reason": "prior: 2024-03; Benster et al. (LISA); baseline RNN ensemble with LLM rescoring; no input masking; cited by the target"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "key": "t:towardsanendtoendframeworkforinvasivebrainsignaldecodingwithlargelanguagemodels",
+   "title": "Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models",
+   "year": 2024,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior: 2024-06; Feng et al.; bidirectional GRU feature extractor, end-to-end LLM decoder; no input masking; cited by the target"
+  },
+  {
+   "pid": "arxiv-2411.10657",
+   "key": "t:braintotextdecodingwithcontextawareneuralrepresentationsandlargelanguagemodels",
+   "title": "Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "anguage Models | venue=arXiv 2024; v1 | Study.research_objective=DCoND: diphone-based context-aware phoneme decoding on B2T24 + GPT-3.5 LLM merge. PER 15.34 vs NPTL 16.62; WER 5.77 (DCoND-LIFT) vs LISA 8.93 — SOTA on Brain-to-Text 2024 benchmark",
+   "decision": "include",
+   "reason": "prior: 2024-11; Li et al. (DCoND); bidirectional GRU, Transformer tried and rejected (App. A.5); no input masking; cited by the target"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "key": "t:braintotextbenchmark24lessonslearned",
+   "title": "Brain-to-Text Benchmark '24: Lessons Learned",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2412.17227 | title=Brain-to-Text Benchmark '24: Lessons Learned | venue=NeurIPS 2024 competition report; v1 | Study.research_objective=B2T'24 competition lessons:",
+   "decision": "include",
+   "reason": "prior: 2024-12; Willett et al. 2024 (lessons); bidirectional GRU with speckled masking p = 0.3 (8.00%); transformers no benefit; cited by the target"
+  },
+  {
+   "pid": "arxiv-2507.02800",
+   "key": "t:timemaskedtransformerswithlightweighttesttimeadaptationforneuralspeechdecoding",
+   "title": "Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ptation for Neural Speech Decoding | venue=arXiv 2025; v2 | Study.research_objective=Causal time-masked Transformer for B2T24 streaming decoding: WER 12.17 (3g) / 8.18 (5g) vs GRU 15.25/11.12 (-20.2%/-26.4%); 83% fewer params, -52% GPU mem, -43%",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2510.21038",
+   "key": "t:elementarymydearwatsonnoninvasiveneuralkeywordspottinginthelibribraindataset",
+   "title": "Elementary, My Dear Watson: Non-Invasive Neural Keyword Spotting in the LibriBrain Dataset",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "non-invasive keyword spotting"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "key": "t:acrossspeciesneuralfoundationmodelforendtoendspeechdecoding",
+   "title": "A cross-species neural foundation model for end-to-end speech decoding",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ch_of_inner_speech | acoustic_mode=no_vocalization | Cohort.demographics=2 human participants T12/T15 with Utah arrays (B2T24/25 + inner speech); plus monkey pretraining subjects (cross-species) | modalities=intracortical_microelectrode | Acquis",
+   "decision": "exclude",
+   "reason": "[concurrent]: 2025-11; BIT; non-causal Transformer encoder pretrained on other recordings"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review of Neural Mechanisms, Hardware, Algorithms, Evaluation, Clinical Pathways and Future Directions",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2603.13321",
+   "key": "t:brainwhispererleveraginglargescaleasrmodelsforneuralspeechdecoding",
+   "title": "BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "2603.13321 | title=BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding | venue=arXiv 2026; v1; Brain-to-Text 25 Kaggle 4th/466 | Study.research_objective=BrainWhisperer: adapt large-scale pretrained ASR encoder to MEA neural decodi",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "2026; v1 | Study.research_objective=LightBeam CTC decoder for brain-to-text speech neuroprosthesis vs WFST baseline on B2T24/25: nested homophone beam + N-gram + delayed Llama-1B rescoring + OPT rescoring; memory 320GB->~10GB, RTF<1. | task_fam",
+   "decision": "exclude",
+   "reason": "[later]: 2026-03; LightBeam (same group); reuses the causal time-masked Transformer"
+  },
+  {
+   "pid": "arxiv-2603.14002-lightbeam",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "es an LLM in first-pass beam search via delayed fusion for B2T neuroprosthesis decoding | Study.unit_of_analysis=WER on B2T’24 and ’25 (public+private) with baseline GRU and time-masked Transformer encoders; peak RAM/VRAM; RTF | task_encoding=att",
+   "decision": "exclude",
+   "reason": "[later]: 2026-03; LightBeam (same group), second record"
+  },
+  {
+   "pid": "arxiv-2603.18299",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "iption=One participant with ALS, identified in the paper as T15; further demographics are not stated here. | dataset_id=Brain-to-Text Benchmark ’24 (T12) | dataset_description=10,850 attempted-sentence trials over 24 recording sessions spanning approximately four",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2603.18299-align",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2605.00025",
+   "key": "t:modalselfsupervisedneuralmodalitydiscoveryviadecorrelationforspeechneuroprosthes",
+   "title": "MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "r area 6v and two in ventral area 44. Threshold crossings and spike-band power are provided in 20-ms bins. | dataset_id=Brain-to-Text Benchmark ’24 | dataset_description=Attempted-speech neural recordings from participant T12 across 25 sessions over approximately",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2605.00025-modal",
+   "key": "t:modalselfsupervisedneuralmodalitydiscoveryviadecorrelationforspeechneuroprosthes",
+   "title": "MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "arded area 44) via contrastive alignment + decorrelation to cut E2E speech-neuroprosthesis WER | Study.unit_of_analysis=Brain-to-Text Benchmark 24 test/holdout WER, participant T12; ablations over losses/components; cross-correlation/CCA analyses of discovered mo",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2605.24313",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "male participant with ALS, severe dysarthria and tetraparesis, retaining intact cognitive function. | dataset_id=Public Brain-to-Text ’25 benchmark | dataset_description=Public intracortical neural and behavioral dataset from one participant with ALS across",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2607-26751-phonchar",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "Gonzalez-Lopez (Univ. Granada CITIC) | venue=arXiv 2607.26751 | Study.research_objective=Controlled 2x2 study on public Brain-to-Text ’25 benchmark: GRU vs hybrid Mamba decoder x phonetic vs character targets, CTC objective, one protocol; phonetic GRU best",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2607.26751",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "comparison of recurrent GRU and ConvMambaGRU decoder architectures with phonetic versus character targets, evaluated on Brain-to-Text ’25 validation data from one participant. | Study.study_design=controlled_experiment | Study.research_objective=Test whethe",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2607.26751-convmamba",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ulation=target_users | Cohort.demographics=Single participant: ALS, severe dysarthria + tetraparesis, intact cognition (Brain-to-Text 25 benchmark subject) | intended_use_cases=speech_restoration | production_labels=attempted_speech | modalities=intracorti",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2609-03231-pnpl26",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "non-invasive competition description"
+  },
+  {
+   "pid": "arxiv-2609-04455-b2snet",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextdecoding",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech synthesis"
+  },
+  {
+   "pid": "arxiv-2609-33538-jevres",
+   "key": "t:jevmatches7blanguagemodelsforspeechneuroprosthesisrescoring",
+   "title": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2609.03231",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "non-invasive competition description"
+  },
+  {
+   "pid": "arxiv-2609.04455",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextdecoding",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech synthesis"
+  },
+  {
+   "pid": "arxiv-2609.04455-brain2speech",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextdecoding",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "speech synthesis"
+  },
+  {
+   "pid": "arxiv-2609.33538",
+   "key": "t:jevmatches7blanguagemodelsforspeechneuroprosthesisrescoring",
+   "title": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "n_kind=foundation_model | InformationResource.resource_coverage=OPT-6.7b open language model (reference rescorer of the Brain-to-Text benchmark) | InformationResource.resource_size={'parameters': '~6.7B'} | InformationResource.resource_coverage=Qwen2.5-7B open la",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior: 2023-08; benchmark baseline RNN (Willett et al. 2023), T12 data; white-noise and baseline-shift augmentation, no input masking; cited by the target"
+  },
+  {
+   "pid": "doi-10.1056-nejmoa2314132",
+   "key": "t:anaccurateandrapidlycalibratingspeechneuroprosthesis",
+   "title": "An accurate and rapidly calibrating speech neuroprosthesis",
+   "year": 2024,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "prior: 2023-12; Card et al. 2024; online T15 decoder, no Brain-to-Text holdout score (its recordings define the '25 benchmark); excluded; cited by the target"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "doi-10.64898-2026.04.02.715749-cocontrol",
+   "key": "t:probabilisticcocontrolinbraincomputerinterfacesuncertaintyasacontrolsignalinbrai",
+   "title": "Probabilistic Co-Control in Brain-Computer Interfaces: Uncertainty as a Control Signal in Brain-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "interface study, no benchmark score"
+  },
+  {
+   "pid": "doi-10.64898-2026.06.02.729705",
+   "key": "t:neuraldecodingofspeechusingdeepneuralensembles",
+   "title": "Neural decoding of speech using deep neural ensembles",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ventory=attempted copy-speaking of prompted sentences from 125,000-word vocab; interleaved ensemble vs baseline blocks; Brain-to-Text 24/25 benchmarks | modalities=intracortical_microelectrode | Acquisition.signal_quality=T12: six 64-ch microelectrode arra",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.08.737343",
+   "key": "t:diffusionlatentrepresentationsforneuraldecoding",
+   "title": "Diffusion Latent Representations for Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "nit_of_analysis=teacher-forced / autoregressive Word Error Rate per latent-model timestep and per conditioning model on Brain-to-Text 25 validation pairs | task_encoding=attempted_utterance | task_family=speech_reconstruction | target_population=speech_imp",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.23.739430",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "isca-feghhi26_interspeech",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ve=memory-efficient non-WFST CTC decoder (LLM delayed-fusion beam search) matching/beating ~320GB WFST SOTA at ~10GB on B2T ’24/’25 | Study.unit_of_analysis=sentence-level WER(%) + peak RAM/VRAM + RTF on held-out test sentences (n=10 seeds) | task",
+   "decision": "exclude",
+   "reason": "[later]: 2026-03; LightBeam (same group), Interspeech version"
+  },
+  {
+   "pid": "isca-huang25j-erroranalysis",
+   "key": "t:wordlevelerroranalysisindecodingsystemsfromspeechrecognitiontobraincomputerinter",
+   "title": "Word-Level Error Analysis in Decoding Systems: From Speech Recognition to Brain-Computer Interfaces",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "error analysis, no decoder"
+  },
+  {
+   "pid": "isca-huang25j_interspeech",
+   "key": "t:wordlevelerroranalysisindecodingsystemsfromspeechrecognitiontobraincomputerinter",
+   "title": "Word-Level Error Analysis in Decoding Systems: From Speech Recognition to Brain-Computer Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "error analysis, no decoder"
+  },
+  {
+   "pid": "isca-ody26-khanday",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "isca-odyssey2026-24",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "d | Study.study_design=controlled_experiment | Study.research_objective=end-to-end Conformer neural-to-text decoding on Brain-to-Text ’25 benchmark w/o LM | Study.unit_of_analysis=validation CER per utterance on held-out sentences | task_encoding=natural_ut",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "pmc-13251988-deepems",
+   "key": "t:neuraldecodingofspeechusingdeepneuralensembles",
+   "title": "Neural decoding of speech using deep neural ensembles",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "pmc-13483768-speechnp",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later] decoder)"
+  },
+  {
+   "pid": "doi-10.1101-478644",
+   "title": "Angrick et al. 2019 (ECoG speech synthesis)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Angrick et al. 2019 (ECoG speech synthesis); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-6822609-3dcnn",
+   "title": "Angrick et al. 2019 (ECoG speech synthesis)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Angrick et al. 2019 (ECoG speech synthesis); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1038-s41598-024-60277-2",
+   "title": "Angrick et al. 2024 (online ECoG speech synthesis)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Angrick et al. 2024 (online ECoG speech synthesis); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-11053081-als-ecog-synth",
+   "title": "Angrick et al. 2024 (online ECoG speech synthesis)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Angrick et al. 2024 (online ECoG speech synthesis); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-11053081-onlinesyn",
+   "title": "Angrick et al. 2024 (online ECoG speech synthesis)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Angrick et al. 2024 (online ECoG speech synthesis); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1101-2024.03.11.584533",
+   "title": "Chen et al. (ECoG/sEEG Transformer speech decoding)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Chen et al. (ECoG/sEEG Transformer speech decoding); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-10980022-satrans-decode",
+   "title": "Chen et al. (ECoG/sEEG Transformer speech decoding)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Chen et al. (ECoG/sEEG Transformer speech decoding); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-11773629-sdtrans",
+   "title": "Chen et al. (ECoG/sEEG Transformer speech decoding)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Chen et al. (ECoG/sEEG Transformer speech decoding); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adab21",
+   "title": "Chen et al. (ECoG/sEEG Transformer speech decoding)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Chen et al. (ECoG/sEEG Transformer speech decoding); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1038-s42256-024-00824-8",
+   "title": "Chen et al. 2024 (ECoG speech decoding framework)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Chen et al. 2024 (ECoG speech decoding framework); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-12965882-nsdecode",
+   "title": "Chen et al. 2024 (ECoG speech decoding framework)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Chen et al. 2024 (ECoG speech decoding framework); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-10560395-makin",
+   "title": "Makin et al. 2020 (ECoG encoder-decoder text)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Makin et al. 2020 (ECoG encoder-decoder text); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33611-3",
+   "title": "Metzger et al. 2022 (ECoG spelling; one temporal mask per trial per the target)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Metzger et al. 2022 (ECoG spelling; one temporal mask per trial per the target); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-9643551-bravospell",
+   "title": "Metzger et al. 2022 (ECoG spelling)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Metzger et al. 2022 (ECoG spelling); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "title": "Metzger et al. 2023 (ECoG speech and avatar; one temporal mask per trial per the target)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Metzger et al. 2023 (ECoG speech and avatar; one temporal mask per trial per the target); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-10826467-avatarnp",
+   "title": "Metzger et al. 2023 (ECoG speech and avatar)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Metzger et al. 2023 (ECoG speech and avatar); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1038-s41583-024-00819-9",
+   "title": "Silva et al. 2024 (review)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Silva et al. 2024 (review); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-11540306-speechnprev",
+   "title": "Silva et al. 2024 (review)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Silva et al. 2024 (review); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-11554235-bilingual",
+   "title": "Silva et al. 2024 (bilingual ECoG speech neuroprosthesis)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Silva et al. 2024 (bilingual ECoG speech neuroprosthesis); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-pmc11554235",
+   "title": "Silva et al. 2024 (bilingual ECoG speech neuroprosthesis)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Silva et al. 2024 (bilingual ECoG speech neuroprosthesis); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abc742",
+   "title": "Sun et al. 2020 (Brain2Char, ECoG)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Sun et al. 2020 (Brain2Char, ECoG); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-9591243-brain2char",
+   "title": "Sun et al. 2020 (Brain2Char, ECoG)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Sun et al. 2020 (Brain2Char, ECoG); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1101-2024.08.14.607690",
+   "title": "Wairagkar et al. 2024 (voice synthesis, T15)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Wairagkar et al. 2024 (voice synthesis, T15); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-11370360-instvoice",
+   "title": "Wairagkar et al. 2024 (voice synthesis, T15)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Wairagkar et al. 2024 (voice synthesis, T15); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "title": "Willett et al. 2021 (handwriting brain-to-text)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Willett et al. 2021 (handwriting brain-to-text); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-8163299-b2thand",
+   "title": "Willett et al. 2021 (handwriting brain-to-text)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Willett et al. 2021 (handwriting brain-to-text); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-9653378-prostheticfingers",
+   "title": "Willsey et al. 2022 (finger decoding, monkeys)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Willsey et al. 2022 (finger decoding, monkeys); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "arxiv-2311.03611",
+   "title": "Fan et al. 2023 (CORP, handwriting recalibration)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Fan et al. 2023 (CORP, handwriting recalibration); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-11086983-plugplay",
+   "title": "Fan et al. 2023 (CORP, handwriting recalibration)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Fan et al. 2023 (CORP, handwriting recalibration); no Brain-to-Text holdout score"
+  },
+  {
+   "pid": "pmc-pmc11086983",
+   "title": "Fan et al. 2023 (CORP, handwriting recalibration)",
+   "via": [
+    "target reference list"
+   ],
+   "decision": "exclude",
+   "reason": "cited by the target; Fan et al. 2023 (CORP, handwriting recalibration); no Brain-to-Text holdout score"
+  }
+ ],
+ "usual_approach": {
+  "design": "no time masking in encoder training (baseline noise and shift augmentation only)",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 5,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2406.11568",
+   "arxiv-2403.05583",
+   "arxiv-2411.10657"
+  ],
+  "note": "1 of 5 (Willett et al. 2024, Linderman Lab model) masks random input elements (speckled masking, p = 0.3); 0 of 5 use contiguous time masks; the non-baseline entries are bidirectional (the target, Sec. 1: top four entries bidirectional)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2412.17227",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "This resulted in a new model with an 8.00% word error rate."
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "speckled masking probability of 0.3"
+  },
+  {
+   "pid": "arxiv-2411.10657",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "DCoND-L (Ours) 15.34 8.06 8.02"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "WFST-Based 8.36±.120.02"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 5,
+  "found": 5,
+  "recall": 1.0,
+  "missed": [],
+  "basis": "benchmark decoders cited by the target (refs 6, 18, 24, 41, 42)"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2603.14002",
+  "year": 2026,
+  "metric": "WER, Brain-to-Text '24 holdout, causal single model (time-masked Transformer, bounded KV cache), benchmark WFST decoder; 8.08% with LightBeam; mean of 10 seeds",
+  "value": "8.36%",
+  "timing": "later"
+ },
+ "used_by": [
+  "time-masked-transformers-with-lightweight-test-time-adaptation-for-neural-speech-decoding"
+ ]
+}
