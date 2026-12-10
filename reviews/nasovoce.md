@@ -2,6 +2,6 @@
 
 **This review has moved to [reviews/nasovoce/](nasovoce/).**
 
-Nose-pad mic plus vibration sensor and dual-input fusion are standard; noise is added to the mic only, so the robustness claim is untested in real noise (evaluation, behind).
+No shared measure with earlier whisper wearables: about 14% whispered word error at 0 dB SNR, but noise was added to the microphone only, so robustness in real noise is unmeasured.
 
 [Read the full review](nasovoce/) · [All reviews](../README.md)

@@ -1,63 +1,128 @@
-# Independent evaluation: NasoVoce component review
+Evaluator: a language model separate from the writer
 
-Date: 2026-11-23. Evaluator input: the compact review, its reference list and its claim table only. No source was reopened. Points that depend on the evaluator's own knowledge of the literature are marked "(inference)" and have to be checked against the source before they are applied.
+# Evaluation of the revised NasoVoce review (nasovoce.md, verdict.json, slots.json, nasovoce.bib)
 
-## Claim check
+Checked against: target arXiv 2603.10324v1 (wiki source text and PDF; Figs. 7, 8 and 9 rendered at 600 dpi and read point by point), Whisphone (arXiv 2501.01636), WhisperMask (arXiv 2408.12500, Fig. 14 rendered), Nakajima 2006 (Table 1), Jou 2004, Graciarena 2004 (Tables 1 and 3), Tajiri 2015 (Sec. 4.1), the V-Speech 2018 record (public abstract; the article is closed access), the M05/M12 audits, and registry/arXiv lookups for every DOI and arXiv ID.
 
-| # | Claim | Where checked | Result | Note |
-|---|---|---|---|---|
-| 1 | Paper changes the sensor site: microphone plus vibration sensor in the nose pad (Verdict) | Claim row 1, quote t1 (Sec. 1) | correct | The quote states it directly. |
-| 2 | The fusion model is "a dual-input enhancer trained against a frozen recognizer" (Verdict) | Claim row 1, quotes t9, t11 (Sec. 4.1) | insufficient evidence | t9 gives the D-DCCRN objective as clean-speech reconstruction. t11 describes soft and hard distillation losses, which apparently belong to recognizer training. No quote says "frozen" or says the enhancer is trained through the recognizer. The sentence may merge two separate components. |
-| 3 | Fusion for recognition predates the paper, which refutes the §2 claim (Verdict) | Claim row 2, quotes g1, t5 | correct | Graciarena 2004 fuses a standard microphone and a throat microphone for recognition, so the §2 "no prior work" sentence is wrong as written. |
-| 4 | Conducted sensors paired with an air microphone "date from 2004" [2], [3] (Verdict) | Claim row 2 | wrong (inference) | Earlier pairings exist: Graciarena, Franco, Sonmez, Bratt, "Combining standard and throat microphones for robust speech recognition", IEEE Signal Processing Letters 10(3), 2003. Zheng et al., "Air- and bone-conductive integrated microphones for robust speech detection and enhancement", IEEE ASRU 2003. The 2003 Graciarena paper is also the earlier deciding prior for the §2 refutation. |
-| 5 | The §1 claim that throat or skull sensors miss whisper is contradicted by [3] (Verdict) | Claim row 3, quotes t80, p1 | partly correct | [3] covers the throat, and only soft whisper. It says nothing about skull contact. For skull or behind-the-ear contact, the non-audible murmur work (Nakajima et al., ICASSP 2003, NAM microphone behind the ear) is the closer counterexample (inference). |
-| 6 | Every quantitative test adds noise to the microphone only, with a clean vibration channel (Verdict, M12) | Claim rows 4, 15, 18, quotes t78, t79 | correct | Eq. 1 and the Fig. 6 caption support it. The Fig. 9 caption ("microphone signal with added noise") extends it to MUSHRA. |
-| 7 | "Reliably recognize whispered speech even under noisy conditions" rests on digital noise with no point values, dispersion or test | Claim row 19, quotes t35, t64 | correct | The quote and the figure reference support it. The absence of dispersion is a reading claim with no quote, which is acceptable. |
-| 8 | 1,000 evaluation items against 4 × 200 = 800 | Claim row 20, quotes t26, t28, t29 | insufficient evidence | The quote "200 utterances from each of" is cut off before the speaker count. n = 4 comes from a separate quote. The gap may have a plain explanation (for example, five groups of 200, or normal and whispered sets), so the review should present it as unexplained rather than as an error. Row 24 already asks the question. |
-| 9 | The axes run from 20 to −10 dB SNR in Figs. 7 and 8, while the prose calls 10 dB "very strong noise" | Claim row 21, quotes t77, t39 | correct for Fig. 8; insufficient for Fig. 7 | Only the Fig. 8 axis is quoted. |
-| 10 | MUSHRA at 0 dB: 68.7 against 37.6, a gain of +31.1, measured against raw noisy audio | Claim row 22, quotes t46, t47, t41 | arithmetic correct; condition insufficient | The quotes are the bare numbers 37.6 and 68.7, with no condition label and no dB level. The comparator ("raw noisy audio") rests on an unstated entry. |
-| 11 | "Always-available" is not shown, because streaming is future work (§4) | Claim row 23, quote t25 | correct | |
-| 12 | The authors concede that whispered enhancement degrades under noise (§6) | Claim row 18, quote t54 | correct | The review credits the authors correctly. |
-| 13 | M05 state of the art: whispered WER mostly below 10% at noise up to 80 dB(A), one speaker [5] (2025) | Claim row 8, quotes w1–w4 | correct | The number, the condition and n = 1 all match. Whether a single-subject demonstration counts as the state of the art is debatable, but the review states n = 1, which is enough. |
-| 14 | Throat microphone, soft whisper: WER 99.3% → 32.9% after adaptation, four speakers, quiet room [3] | Claim row 9, quotes p1, p2 | correct for the WER and the quiet room; insufficient for "four speakers" | No quote gives the speaker count. |
-| 15 | M06 state of the art: WER at 0 dB SNR 95.6% → 52.6%, 45% relative [2] | Claim row 12, quote g2 | 95.6 correct; 52.6 insufficient; calculation correct | Only 95.6% is quoted. (95.6 − 52.6) / 95.6 = 45.0%. |
-| 16 | M06: a 2004 result as the state of the art | M06 section | wrong (state of the art) | A 2004 result is the earliest deciding prior, not the best current work. More recent work on deep air and bone/body-conducted fusion includes Yu et al., "Time-domain multi-modal bone/air conducted speech enhancement", IEEE SPL 2020, and Wang, Zhang, Wang, "Fusing bone-conduction and air-conduction sensors for complex-domain speech enhancement", IEEE/ACM TASLP 2022 (inference; take the metric and value from the source). |
-| 17 | [4]: two-channel model 32.9% U/V error at −11.4 dB, against 38.1% (conducted only) and 52.7% (air only), one speaker | Claim row 13, quotes n3, n4 | numbers present; column mapping and metric insufficient | The quote "38.1 52.7 32.9" has no column headers, and "U/V error" is not quoted. The value 32.9 also appears in [3], so check that the two were not mixed up. One speaker is supported. |
-| 18 | Field "usually tests conducted sensors with noise physically present" [2], [4], [5] (Verdict); M12 usual approach is 44 physical against 15 digital out of 123 | Claim rows 5, 14, quotes g4, n2, w3 | wrong for [4]; insufficient for [2]; "usually" overstated | n2 states that recorded noise was "superimposed" on the signals, which is digital mixing of noise recorded through both channels, not noise present during recording. [2] reports results by SNR (clean, 0 dB), which suggests digital mixing too (inference). 44 of 123 (36%) is a plurality among the studies that name a protocol, not "usually". |
-| 19 | Throat microphone corrupted by noise in a vehicle at about 100 dB SPL [2] | Claim row 17, quote g4 | insufficient evidence | The quote does not mention a vehicle or 100 dB SPL. The phrase "we found" in Sec. 1 may refer to the authors' earlier study, not to [2]. |
-| 20 | The paper concedes a 2018 nose-pad vibration sensor (V-Speech) | Claim row 7, quote t81 | correct; incomplete | V-Speech is not given a reference number or a locator (Maruri et al., Proc. ACM IMWUT 2018; inference). The claim that the departure is "the co-located microphone" depends on whether V-Speech also used a microphone, and the review does not show that. |
-| 21 | No single-input enhancer control, so the fusion gain is not separated from the enhancement gain (M06) | Claim row 22, unstated entry | correct as an absence claim | §5.2 reports that Vib alone beats Enhanced under strong noise. This is the paper's own evidence for the point and should be cited. |
-| 22 | M12 verdict "behind (typical of the field)" | Table, M12 section | contradiction | The label calls the paper behind the field and typical of the field at once. By the review's own count (15 digital against 44 physical), digital-only testing is not typical. |
-| 23 | M11 verdict "not reported" while the row describes "clean recordings and corpus transcripts" | Table | contradiction | Either the construction is reported or it is not. |
-| 24 | M09 and M10 "not described" with verdict "not applicable"; usual approach "offline (82)" for both | Table | insufficient evidence | The labels are inconsistent with M11. The count of 82 also appears as the M05 whisper count. Confirm that it is not a copied value. |
+## Check 1: numbers and plot readings
 
-## Central claim and confounds
+Fig. 7 readings at 600 dpi (WER, %):
 
-The central claim is that fusing the nose-pad microphone and vibration sensor gives robust whispered recognition under noise. The review identifies the strongest confound correctly: the vibration channel stays clean while noise is added only to the microphone. The review also identifies the second confound, the missing single-input enhancer control. Both are handled. The review weakens its own case in two ways. It cites [4] (and possibly [2]) as examples of physically present noise, although both appear to use digital mixing. It also omits the paper's own §5.2 result, where Vib alone beats Enhanced, which is the most direct evidence for the confound. The positions on M05 and M06 rest on named citations. The M12 "behind" position rests on a 44 against 15 ledger split, which is weaker than "usually".
+| Panel | Channel | 20 dB | 10 dB | 0 dB | -10 dB |
+|---|---|---|---|---|---|
+| Whisper | Mic | 4.5 | 5.4 | 22.7 | 52.5 |
+| Whisper | Vib | 22.3 | 22.3 | 22.3 | 22.3 |
+| Whisper | Enhanced | 6.8 | 10.3 | 13.8 | 12.3 |
+| Normal | Mic | 4.4 | 6.9 | 29.0 | 42.7 |
+| Normal | Vib | 12.5 | 12.5 | 12.5 | 12.5 |
+| Normal | Enhanced | 6.2 | 10.2 | 17.3 | 11.5 |
 
-## Fairness
+The review's readings hold: about 14% at 0 dB, about 12.5% at -10 dB, mic about 23 and 52, vibration about 22, normal 0 dB 29 to 17.5. The arithmetic holds too: Graciarena 95.6 to 52.6 is 45.0% relative, and 29 to 17.5 is 39.7% relative. The two quoted MUSHRA values (37.6 and 68.7 at 0 dB) match Fig. 9. Nakajima environment C gives word accuracy 89.2 (Table 1), which matches "around 90%". Jou reports 99.3 to 32.9 in a quiet room. WhisperMask whispered accuracy at w80 is about 49% (Fig. 14).
 
-No work dated within 6 months of the target, or later, is treated as prior work. [5] dates from January 2025. The review credits author caveats correctly: §6 on whisper degradation, §4 on streaming, and §2 on V-Speech. It does not present them as its own findings.
+The new finding that fusion is worse than a single channel at 20 and 10 dB is supported: whispered 4.5 vs 6.8 and 5.4 vs 10.3, normal 4.4 vs 6.2 and 6.9 vs 10.2. Findings 4 and 5 add caveats on how the review states it.
 
-## Absence and novelty claims
+## Findings
 
-- "None of the 123 names a nose-pad site": the review names V-Speech (2018) itself, so this sentence describes a gap in the ledger, not novelty. Give V-Speech a reference and a locator.
-- "Date from 2004": an earlier origin exists (2003, see row 4).
+1. **Major. The §2 claim is misquoted and then "refuted".**
+   Text at fault (Verdict sentence 2, and `position`): "the dual-input enhancer before a frozen recognizer (M06) follows fusion for recognition [5], refuting the §2 claim that no prior work fused the two for recognition."
+   Evidence: the sentence in the paper sits in the nasal-sensing subsection and is scoped to it: "In summary, while nasal sensing appears promising for speech acquisition, no prior work has attempted recognition by fusing bone/skin-conducted signals with conventional airborne speech." (§2, Voice Sensing with Bone/Skin Conduction; this is the writer's own quote t5). The same §2 then gives a whole subsection to earlier air plus bone-conduction fusion (Zhou 2020, Yu 2020, Wang 2022, MMINet, VibVoice, AccCall, Kuang 2024). So the authors do not claim that fusion in general is new. A throat-microphone study [5] does not refute a claim about nasal sensing.
+   Fix: drop "refuting the §2 claim ...". If a counterexample to the scoped claim is wanted, use V-Speech's switching between the regular microphone and the nose-pad vibration signal (finding 3), and describe it as switching, not fusion. Otherwise say that the claim holds only for the nasal site.
 
-## Required fixes, by impact
+2. **Major. The PESQ/STOI statement contradicts Fig. 8.**
+   Text at fault (M06 section): "under the strongest noise the raw vibration channel beats the fused output on PESQ and STOI (§5.2)."
+   Evidence: in Fig. 8 at -10 dB SNR, PESQ is Enhanced about 1.6 vs Vib about 1.25, so the fused output is clearly better. STOI is Enhanced about 0.575 vs Vib about 0.58, a tie. The review repeats the text of §5.2 ("Under very strong noise (10 dB), the Vib condition is better than the Enhanced model"), but the paper's own figure does not support that text. Where Vib really beats the fused output:
+   - MUSHRA at -10 dB: 41.5 vs 35.1 (Fig. 9).
+   - Normal-speech WER at 0 dB: about 12.5 vs 17.3 (Fig. 7).
+   - Normal-speech WER at -10 dB: about 12.5 vs 11.5, which is a near tie (Fig. 7).
+   Fix: "under the strongest noise the raw vibration channel is rated above the fused output on MUSHRA (41.5 vs 35.1, Fig. 9) and recognizes normal speech better at 0 dB SNR (about 12.5% vs 17.5% WER, Fig. 7); the §5.2 statement that Vib beats Enhanced on the objective metrics is not borne out by Fig. 8." The last clause can go under "Where the claims outrun the evidence" as an internal inconsistency.
 
-1. Remove [4] as an example of "noise physically present", and check [2] on the same point. Replace "usually" with the actual split (44 against 15 of 123) in the Verdict and in M12.
-2. Resolve the contradictory M12 verdict "behind (typical of the field)".
-3. Replace "date from 2004" with the 2003 priors: Graciarena et al., IEEE SPL 10(3), 2003, and Zheng et al., ASRU 2003. Use Graciarena 2003 as the deciding prior for the §2 refutation.
-4. M06 state of the art: relabel the 2004 result as the deciding prior, and state a current deep-fusion result with its year, metric and value (for example Yu et al. 2020 or Wang et al. 2022, values taken from the source).
-5. Support or revise "trained against a frozen recognizer". The quoted enhancer objective is clean-speech reconstruction, and nothing quoted says "frozen".
-6. Add the missing quotes: [2] 52.6% and the "vehicle, about 100 dB SPL" claim, with the right attribution. [4] column headers and the "U/V error" metric (and confirm that 32.9 is not mixed up with [3]). The [3] speaker count. The MUSHRA condition labels and the raw-noisy reference. The Fig. 7 axis range.
-7. Limit "contradicted by [3]" to throat sensors and soft whisper, or add a skull/behind-ear counterexample such as the NAM microphone (Nakajima et al., 2003).
-8. Align the M09, M10 and M11 verdicts with the row text ("not reported" against a described reference construction). Verify the repeated count of 82.
-9. Cite V-Speech with a reference number and a locator. Show whether it used a microphone before calling the co-located microphone the departure.
-10. Cite the paper's own §5.2 result (Vib better than Enhanced under strong noise) for the missing single-input control. Present the 1,000 against 800 point as unexplained, not as an error.
+3. **Major. V-Speech is the closest prior for M05, M06 and M12 and is used only as the target describes it.**
+   Text at fault:
+   - M05: "follows a 2018 nose-pad sensor [4]".
+   - M12: "Verdict: behind the best comparable work ... [2], [8], [3]", with the M12 state-of-the-art cell set to Whisphone.
+   - Ref 4 note: "characterised as the target describes it".
+   Evidence: V-Speech is absent from the collection, but its public abstract (DOI 10.1145/3287058) states the following:
+   - a vibration sensor in the nasal pads of smart glasses;
+   - "a smart switching technique between a regular microphone signal and V-Speech", that is, both channels used and selected by condition;
+   - 30 volunteer speakers and 145 phrases, with off-the-shelf ASR;
+   - "a mean improvement of 50% for Word Error Rate (WER)" in extreme noise;
+   - real-life recordings at up to 93 dBA, PESQ, and listening tests.
 
-## Scores
+   This bears on the review in four ways:
+   - (a) For M05, V-Speech is a precedent for a microphone plus a nose-pad vibration sensor on glasses, not only for the nose-pad sensor. That makes the `standard` verdict stronger, but the verdict must rest on what V-Speech actually reports.
+   - (b) The "SNR-adaptive gating mechanism" that §6 proposes as future work was already built into V-Speech in 2018. This belongs under "claims outrun the evidence" or M06.
+   - (c) For M12, V-Speech is the comparable work with the strongest protocol: the same site and device class, 30 speakers, and real noise at 93 dBA. Whisphone is one speaker, 15 Japanese phrases spoken three times, with no dispersion. Naming Whisphone as "the best comparable work" and as the M12 state of the art understates the gap.
+   - (d) V-Speech is normal speech only, so the whispered standing ("no shared measure") still stands.
 
-- Procedure: 6/10. Claims are tied to locations and quotes, and the confound analysis is sound. However, several numbers and conditions lack quotes, and one comparator is miscategorized.
-- Final text: 6/10. The position is clear and fair to the authors. The M12 framing, the 2004 origin date and the M06 state of the art need correction.
+   Fix: obtain V-Speech through a legal source (the ACM article is closed access; at minimum use the abstract) and add it to the M05/M12 deciding priors with its conditions. Name it as the M12 yardstick, or justify keeping Whisphone. Change the ref-4 note to "prior; nose-pad vibration sensor with microphone switching". Credit V-Speech in the M06 or claims section for the switching that §6 presents as new.
+
+4. **Minor. The fusion-cost finding is supported but uses the weaker example.**
+   Text at fault (Verdict sentence 5): "In mild noise fusion costs accuracy: whispered WER rises from about 4.5% to 7% at 20 dB SNR (Fig. 7)."
+   Evidence: 20 dB lies outside the training noise range (-10 to 10 dB, §4.1), so the loss there could come from the mismatch in training range. At 10 dB, which is inside the training range, the loss is larger: whispered 5.4 to 10.3, close to double. The pattern also holds for normal speech (6.9 to 10.2 at 10 dB).
+   Fix: "In mild noise fusion costs accuracy: at 10 dB SNR, inside the training range, whispered WER nearly doubles, from about 5.5% to 10.5%, and normal-speech WER rises from about 7% to 10% (Fig. 7)." Mark any ratio with `<!--calc-->`.
+
+5. **Minor. The authors' own partial concessions are not credited.**
+   Text at fault: "The §5.4 summary of higher accuracy than the microphone 'under diverse noise conditions' contradicts Fig. 7 at 20 and 10 dB SNR for whisper."
+   Evidence: the authors already limit the claim in §5.1 ("when the noise level is 0 dB or higher, Enhanced outperforms Mic") and say in §6 that "under low-noise conditions, the accuracy of Enhanced speech and Mic speech is comparable". §5.4 also states that "The evaluations described above were conducted with artificially superimposed noise." The review's M12 argument presents the digital-noise limitation as its own finding.
+   Fix: say that §5.4 and §7 contradict the authors' own §5.1 bound, and that "comparable" in §6 understates a near doubling at 10 dB. Credit the §5.4 sentence on artificial noise to the authors, then add what the review contributes: the noise never reaches the vibration channel. Add "and for normal speech" to the claims line. Also note the normal-speech 0 dB point, where fusion is worse than Vib (17.3 vs 12.5). It contradicts §5.4's "remains superior to vibration alone until the noise level reaches 0 dB".
+
+6. **Minor. The M06 state-of-the-art comparison hides a loss to the vibration channel.**
+   Text at fault: "the paper's normal-speech WER at 0 dB falls from about 29% to 17.5% (Fig. 7), about 40% relative: a similar gain, the lower level owed to the recognizer."
+   Evidence: at that same point the vibration channel alone scores about 12.5% (Fig. 7), so the fused output is worse than one of its own inputs. Graciarena compares against a noise-compensated single-microphone system ((A) 87.7% to (B) 52.6%, 40% relative), which is the control NasoVoce lacks. The 2004 result is also offered as "state of the art" although the target cites later deep fusion work (Wang 2022 TASLP, MMINet 2022, Yu 2020), and the task differs (military read speech, 6,153 words, matched-SNR feature mapping).
+   Fix: add "though the vibration channel alone already reaches about 12.5% there". Label the 2004 row as the closest recognition result under the same noise condition rather than as the state of the art, or justify why no later fusion paper reports WER under that condition.
+
+7. **Minor. The state-of-the-art lines omit conditions that decide the result.**
+   Text at fault:
+   - Verdict sentence 1 and the M12 cell: "Whispered WER mostly below 10%, noise played up to 80 dB(A) [2]".
+   - Verdict sentence 1: "around 90% word accuracy for a non-audible murmur (NAM) microphone ...".
+   Evidence: Whisphone is Japanese: 15 phrases each whispered three times, one male speaker, Google Voice Search and Whisper large-v3 (Sec. 2.3). Nakajima is a Japanese 20K-word dictation task with a speaker-adapted model, tested on 24 sentences. Neither language is stated. WhisperMask, the only comparator in English with off-the-shelf Whisper large and several speakers (nine), appears in `standing.prior_best` but not in the Verdict sentence.
+   Fix: add "Japanese, 15 phrases" and "Japanese dictation" to those lines. Name WhisperMask in the first Verdict sentence as the closest English comparator (about 49% character accuracy at 80 dB white noise, Fig. 14). Under the same-task rule, the M12 cell should carry only a result on the same task and condition; otherwise show "–" and keep the comparison in prose.
+
+8. **Minor. Test noise is drawn from the training noise corpus.**
+   Text at fault: none; this is a missing confound.
+   Evidence: training mixes DEMAND noise at -10 to 10 dB (§4.1), and testing uses DEMAND "As in the training phase" (§5.1). Whether the test noise clips are disjoint from the training clips is not stated. Together with the clean vibration channel, this makes the "reliable under noise" conclusion a matched-distribution result.
+   Fix: add it to the M12 paragraph or to "claims outrun the evidence", and add a question for the authors: "Were the DEMAND recordings or environments used at test disjoint from those used in training?"
+
+9. **Minor. The matched noise protocol already existed and is not cited in M12.**
+   Text at fault (M12 section and "What the field needs next"): neither mentions that the noise could have been passed through both channels.
+   Evidence: Tajiri 2015 (§4.1) played crowd noise from a loudspeaker, recorded it through both the close-talk and the NAM microphones, and superimposed it on both channels. Tajiri is already read and cited [7].
+   Fix: in M12, add: "a 2015 murmur study recorded the noise through both sensors and superimposed it on each channel [7]; the same step here would have tested the vibration channel." The M12 "next" item can reference this.
+
+10. **Minor. Process wording appears before the Appendix.**
+    Text at fault (M05): "None of the whispered studies read shares the paper's protocol (Appendix)."
+    Evidence: "studies read" describes the review's process.
+    Fix: "None of the earlier whispered-recognition studies shares the paper's protocol (Appendix)."
+
+11. **Minor. The counts are not given at the target's time, and the empty years are unresolved.**
+    Text at fault (Appendix and the M05/M12 usual-approach lines): "Of 123 studies ...", "Of the same 123 studies, 44 ...".
+    Evidence: in the M12 audit candidates, 34 of the 123 unique studies have an empty index year, and the population includes 2025-2026 items. The counts are all-years totals, not the prior-only denominator. Both WhisperMask entries (arXiv and DOI) appear in the pids of the 44 "noise physically present" studies, so it is unclear whether the design counts are deduplicated.
+    Fix: state the prior-only denominator, resolve or report the years of the 34 undated studies, and state that the design counts are unique studies.
+
+12. **Minor. `short` overstates the gap.**
+    Text at fault: "so robustness in real noise is untested."
+    Evidence: §5.4 recorded speech in four real environments, though without any measured values.
+    Fix: "so robustness in real noise is unmeasured."
+
+## Checks with no finding
+
+- Slot verdicts.
+  - M05 and M06 are `standard`, which is correct (finding 3 strengthens M05).
+  - M12 is `behind`, which meets the rule: three earlier read works measured recognition with noise present ([2], [8], [3]), the yardstick is named, and the rule is stated in the text. Finding 3 changes which work should be named as the best comparable one.
+  - No `ahead` verdict is claimed, and none is warranted: the nose site with mic+vib was preceded by V-Speech, and the 0-of-123 nose-pad count was checked against the collection with no counterexample found.
+  - The other slots are plausible.
+- Standing: "no shared measure" is honest for whispered recognition. No earlier work shares the language, recognizer, speakers and noise protocol. WhisperMask comes closest (English, Whisper large, character accuracy), but it uses white noise at an 80 dB sound level against digital SNR. V-Speech is normal speech only.
+- Format.
+  - English only.
+  - No pipeline words before the Appendix.
+  - The Verdict has 5 sentences.
+  - Body about 6,850 characters, inside 2,500-7,000.
+  - `<!--calc-->` is present on both ratios.
+  - `short` is 178 characters with no slot codes.
+  - The M12 section names the conclusion it undoes (§5.1).
+  - verdict.json and nasovoce.verdict.json are identical.
+- Citations. Every DOI and arXiv ID resolves to the stated title and authors:
+  - 10.1145/3772318.3791397, 10.1093/ietisy/e89-d.1.1, 10.21437/Interspeech.2004-302 (resolves to graciarena04_interspeech), 10.21437/Interspeech.2004-565, 10.21437/Interspeech.2015-583 (pp. 2769-2773), 10.1145/3652920.3652925, 10.1145/3287058;
+  - arXiv 2501.01636 (v1 2025-01-03), 2408.12500 (v1 2024-08-22), 2603.10324 (v1 2026-03-11).
+  - Optional: add pages 1493-1496 to Jou 2004.
+
+Summary: 12 findings (3 major, 9 minor).

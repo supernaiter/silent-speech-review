@@ -1,30 +1,18 @@
-# Triage: NasoVoce component review
-
-Date: 2026-11-23. Input: `nasovoce.eval.md` (24 claim rows, 10 required fixes). Each fix was checked against `notes.json` and, where a number, quote or bibliographic fact was at stake, against the source passage in the wiki. Claim-check rows are covered under the fix that addresses them.
-
-Counts: 2 correct, 7 partly correct, 1 wrong, 0 unverifiable as a whole (parts of fixes 3, 4, 7 and 9 that rest on works outside the wiki are unverified and were not adopted). Applied: 9 of 10.
+# Triage of the evaluation of 2026-12-10
 
 | # | Verdict | Evidence | Where applied |
 |---|---|---|---|
-| 1 | partly correct; applied | [2] is not digital mixing: its Experiment 2 played tank noise in the recording booth during speech production (Sec. 4; new entry g7), and its vehicle task recorded at about 100 dB SPL (Sec. 1). [4] recorded noise through both microphones and superimposed it on each channel (Secs. 3, 4.1; n2, n6), so the conducted channel sees noise, but not during speech. "Usually" overstated a 44 against 15 split of 123 (pattern match). | Verdict last sentence now gives the split and says the closest works expose the conducted sensor to noise; verdict.json position; row fields position_in_field and canon_before via fix_row.py. |
-| 2 | partly correct; applied | "typical of the field" named the yardstick required by the verdict rule, not a description of the paper; the label read as a contradiction. | M12 closing line: "Verdict: behind typical practice in the field (44 against 15, Appendix)." |
-| 3 | partly correct; applied in part | "Date from 2004" asserted an origin the ledger does not establish. The suggested 2003 letter and 2003 workshop paper are not in the wiki and were not read, so they are not cited. | Verdict now says such pairs "were in use by 2004"; same in verdict.json and canon_before. The 2003 works are listed under open items in verification_status. |
-| 4 | partly correct; applied in part | The 2004 figure is the best fusion-for-recognition result confirmed in its source (audit state of the art, unchanged), not the best fusion work today. The 2020 and 2022 deep fusion enhancers are cited by the target (Sec. 2; t87, t88) but are not in the wiki, so no metric or value is taken from them. | M06 State of the art: the 2004 result is labelled the best confirmed recognition result; deep fusion beating single-sensor enhancement is added with two new references (bibliographic data from the target's reference list). Audit and topic tally untouched. |
-| 5 | wrong; not applied | Sec. 4.1 states that the recognizer's encoder and decoder are frozen and used solely as an evaluator during enhancement training (t12), alongside the distillation losses (t11). The claim table had not mapped t12. | Locator "(§4.1)" added to the Verdict sentence; claim row 1 now maps t12. |
-| 6 | partly correct; applied | Several quotes already existed but were unmapped (Fig. 7 axis t76; MUSHRA comparator t67). Added and verified: g5 ([2] Table 1, 52.6% WER at 0 dB, combined microphones with compensation), g6 ([2] Sec. 1, vehicle at about 100 dB SPL; a new result of [2], not an earlier study), n5 ([4] Table 1 headers 1ch-BC, 1ch-AC, 2ch; 32.9 is the two-channel U/V error rate and is unrelated to the 32.9% WER of [3]), p3 ([3] Sec. 2.2, four speakers). | notes.json (8 new entries, all quotes found); claim table rows 9, 12, 15, 19, 24, 25; MUSHRA bullet now names the comparator as "the microphone signal with added noise (Fig. 9 caption)". |
-| 7 | partly correct; applied in part | [3] supports the throat only. The suggested behind-the-ear counterexample was not read and is not cited. | Verdict: "untested, and for the throat it is contradicted by soft-whisper recognition with a throat microphone [3]". |
-| 8 | correct; applied | M09 and M10 are filled in 82 ledger papers, too few for a usual approach (slot notes); the 82 is not copied from M05. M11 has no field-practice count, and the paper states the clean reference but not the test transcripts (t75, t60). | slots.json M09, M10, M11 field, choice and note; verdict values unchanged. |
-| 9 | partly correct; applied in part | V-Speech is in the target's reference list (Proc. ACM IMWUT 2(4), Art. 180, 2018) and is described there as a vibration sensor that improves SNR over an air microphone (Sec. 2; t89). Whether it also used a co-located microphone cannot be checked: it is not in the wiki. | M05 Usual approach cites V-Speech and states the departure as fusing it with a co-located microphone, as the target describes it. |
-| 10 | correct; applied | Sec. 5.2 reports that the vibration channel alone beats the fused output under very strong noise (t39). The 1,000 against 800 gap has no stated explanation in the paper (t30). | M06 single-input control sentence cites §5.2; the claims bullet now says the 1,000 items "are not reconciled with" the 800 utterances. |
+| 1 | applied | The §2 sentence is scoped to nasal sensing (t5); the same §2 reviews earlier air plus bone fusion. | Verdict: "refuting" removed; the claim is said to hold only because V-Speech switched rather than fused. |
+| 2 | applied | Fig. 8 at -10 dB: PESQ fused about 1.6 vs vibration 1.25, STOI tie (t100); §5.2 sentence (t101). Vibration exceeds fused on MUSHRA at -10 dB (t43, t49) and normal WER at 0 dB (t91). | M06 section; new bullet under claims outrun the evidence. |
+| 3 | applied in part | V-Speech abstract (DOI 10.1145/3287058): nasal-pad vibration sensor, switching with a regular microphone, 30 speakers, 145 phrases, 50% mean WER improvement, 93 dBA recordings (v1-v3). The abstract does not say whether the ASR noise was physically present, so it is not made the M12 yardstick. | Verdict, M05 usual approach, M06 (gating precedent), standing prior_best, ref note. |
+| 4 | applied | Fig. 7 at 10 dB: whispered 5.5 to 10.5, normal 7 to 10 (t90, t91); training range -10 to 10 dB (t10). | Verdict last sentence. |
+| 5 | applied | §5.1 bound (t94), §6 "comparable" (t97), §5.4 artificial noise (t98). | M12 paragraph credits §5.4; claims bullet rewritten. |
+| 6 | applied in part | Vibration alone about 12.5% at 0 dB normal (t91). The 2004 row is kept as the closest recognition result under the same noise condition, labelled so; no later fusion paper read reports WER under that condition. | M06 state of the art. |
+| 7 | applied | Whisphone Japanese, 15 phrases (w5); NAM Japanese dictation (k5); WhisperMask English, Whisper large (m1, m3). | Verdict sentence 1, M05, standing; M12 table cell set to "–". |
+| 8 | applied | Test noise from DEMAND "as in the training phase" (t99). | M12 paragraph; new question for the authors. |
+| 9 | applied | Tajiri 2015 recorded noise through both sensors (n2, n6). | M12 paragraph. |
+| 10 | applied | Process wording "studies read". | M05 state of the art. |
+| 11 | applied in part | 36 of 134 entries have no index year; design counts are unique studies. Prior-only design denominators are not available per design in the topic tables; the counts serve the usual approach only, and the M12 verdict rests on the named works. | Appendix states all-years, unique studies and the 36 undated entries. |
+| 12 | applied | §5.4 recorded real environments without measured values (t53). | verdict.json short: "unmeasured". |
 
-## Reruns
-
-- Steps 6 to 8 rerun with `reviews.jsonl` taken from origin/main: render_review, build_refs (8 references; 3 WARN for bibliographic data taken from the target's reference list), fill_row, then fix_row.py.
-- check_review: 0 FAIL, 0 WARN; body 6,952 characters. verify_quotes: 93 found, 0 missing, 16 unchecked. audit_tally: 0 FAIL on all three audits; audits and published tallies unchanged.
-- claims.md regenerated and every mapping refilled (40 rows, no unresolved mapping); compact.md regenerated.
-- Row fields rewritten through fix_row.py: canon_before, position_in_field, technical_limits, evaluation_limits. No Japanese or Chinese characters in any output.
-
-## Still open
-
-- The two 2003 priors suggested by the evaluator, and the metrics of the 2020 and 2022 deep fusion enhancers, need sources in the wiki before they can be cited with values.
-- Whether V-Speech used an air microphone alongside its vibration sensor.
+Counts: 12 findings; 9 applied in full, 3 in part, 0 rejected.
