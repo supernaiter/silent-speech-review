@@ -1,0 +1,39 @@
+{
+ "target": "isca-michelsanti20-vid2voc",
+ "aliases": [
+  "isca-michelsanti20-vid2voc",
+  "isca-michelsanti20_interspeech"
+ ],
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "No user training action; GRID read sentences, voiced",
+  "M03": "Joint end-to-end training per split; checkpoint picked by best validation PESQ",
+  "M04": "Voiced read speech, video alone at test",
+  "M05": "Frontal video, aligned face (128x96) or its lower half, 7-frame context",
+  "M07": "No lexicon or language model; best-path CTC decoding",
+  "M08": "WORLD waveform plus character text from the text head",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "GRID: four seen speakers pooled 90/5/5; 15/7/10 unseen-speaker split",
+  "M12": "PESQ, ESTOI, text-head WER; table row, points in the claims section",
+  "M13": "Real time claimed, no latency or hardware reported"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "auxiliary-phoneme-loss-in-speech-synthesis",
+   "inclusion_rule": "speech synthesis from a non-acoustic signal whose training adds a phoneme, phone-state, CTC or text loss on a shared encoder; recognition-only, recognize-then-TTS and regression-only auxiliary targets excluded",
+   "metric": "change in intelligibility (ESTOI, ASR WER) with and without the text loss"
+  },
+  {
+   "slot": "M06",
+   "topic": "video-to-speech-acoustic-route-and-grid-result",
+   "inclusion_rule": "video-to-speech synthesizers first public before 2019-10, classified in the text by acoustic route; audio input at test, face generation, other sensors, text-driven synthesis and surveys excluded",
+   "metric": "ESTOI and shared-recognizer ASR WER on GRID four seen speakers and on unseen speakers"
+  }
+ ]
+}
