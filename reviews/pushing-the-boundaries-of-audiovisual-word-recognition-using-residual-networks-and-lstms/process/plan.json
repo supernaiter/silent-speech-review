@@ -1,0 +1,44 @@
+{
+ "target": "arxiv-1811.01194",
+ "changed": [
+  "M06",
+  "M07"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "LRW benchmark data collection/recording protocol (BBC TV excerpts) inherited; no new training-time user action.",
+  "M02": "Word-label cross-entropy supervision on 500 LRW target words inherited from LRW word-classification baseline line.",
+  "M04": "Pre-segmented LRW word-clip use at test with dataset-provided boundaries inherited from LRW benchmark protocol.",
+  "M05": "LRW grayscale mouth-ROI video and utterance-normalized log-spectral audio inputs inherited from LRW/AVSR baseline setup.",
+  "M08": "Closed-set 500-word argmax posterior output inherited from LRW word-recognition formulation.",
+  "M09": "No presentation/confirmation/commit interface; offline recognition study.",
+  "M10": "No correction/re-entry mechanism; offline recognition study.",
+  "M11": "LRW word labels/boundary annotations and DEMAND noise corpus inherited from benchmark/protocol sources.",
+  "M13": "No device, cost, safety, or operating-constraint contribution reported."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "lrw-audiovisual-word-recognition",
+   "reuse": "components/M06/lrw-audiovisual-word-recognition.json",
+   "inclusion_rule": "The table's LRW audio-visual studies together with the visual-only LRW decoders of the M07 topic lrw-word-boundary-input (one population of 155 unique keyword matches plus the decoders the target cites), re-dated to this target and classified by visual front end, audio front end and fusion.",
+   "metric": "LRW top-1 accuracy or MCR, visual only and audio-visual, with the boundary condition stated"
+  },
+  {
+   "slot": "M07",
+   "topic": "lrw-word-boundary-input",
+   "inclusion_rule": "English LRW (500-word) word-recognition decoders, visual-only or audio-visual, merged by real title, plus every decoder the target cites; each is classified by how target-word boundaries enter the recognizer at test: a binary in/out indicator concatenated to the features, removal of out-of-boundary frames, or no boundary input. Boundary: other-language LRW variants, keyword spotting, synthesis, enhancement, separation, forgery detection and surveys are excluded; corpus boundaries used only to cut clips do not count.",
+   "pattern": "\\bLRW\\b(?!-1000)|lip ?reading in the wild",
+   "design_regex": [
+    "boundary_indicator_input",
+    "out_of_boundary_frame_removal"
+   ],
+   "metric": "LRW top-1 with and without boundary input"
+  }
+ ],
+ "dropped_from_draft": "M03 modality-dropout topic and M12 noisy-protocol topic are kept as table rows (the authors credit modality dropout to WLAS; no conclusion depends on run spread); the draft M07 topic is rebuilt on the LRW population with a boundary design classification.",
+ "table_only": [
+  "M03",
+  "M12"
+ ]
+}

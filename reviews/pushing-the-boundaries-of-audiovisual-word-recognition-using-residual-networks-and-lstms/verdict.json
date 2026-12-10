@@ -1,0 +1,12 @@
+{
+ "short": "Its 88.08% lip-reading accuracy on LRW (word boundaries given) equals the same authors' 2017 result for the same network, presented here as new; the noisy audio-visual results have no shared baseline.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "LRW 500-word word recognition, visual only, test set, top-1 misclassification rate, with target-word boundaries given as input (and without them)",
+  "paper": "11.92% MCR with boundaries (V15); 15.67% without (V16)",
+  "prior_best": "11.92% with and 15.67% without boundaries, the same network in the same authors' earlier paper [@stafylakis2018embeddings]",
+  "today": "95.0% top-1 with and 93.2% without boundaries, mean of three runs, audio-token targets in training [@ahn2024syncvsr]",
+  "basis": "Same benchmark, split, metric and boundary condition; the earlier paper reports identical full-set values (Table 3) thirteen months before this one; the audio-visual noisy results (DEMAND, -10 to 20 dB, boundaries given) have no earlier result under the same protocol."
+ },
+ "position": "The headline lip-reading result of [@stafylakis2018pushing], 11.92% misclassification on LRW with word boundaries given (88.08% top-1), was level with the best at publication, because the same authors had reported the same network with the same 11.92% (15.67% without boundaries) thirteen months earlier [@stafylakis2018embeddings]; today SyncVSR [@ahn2024syncvsr] is 6.92 points higher with boundaries (95.0%) and 8.87 points higher without (93.2%), trained with audio-token targets. Both changed components are standard: the processing chain (M06) reuses that visual network and adds log-spectral audio with intermediate or late fusion, after the audio-visual LRW system of a team including two of the authors [@petridis2018e2e]; the boundary indicator (M07) comes from [@stafylakis2018embeddings] and is extended here to audio with a frame-removal control. The main overreach is framing: §6.1 and §6.5 set V15 and V16 against 17.03% [@stafylakis2017combining] as the state of the art, citing [@stafylakis2018embeddings], which reported both numbers, only as keyword-spotting work (§9). The audio-visual results have no shared measure: Table 8 averages DEMAND noise from -10 to 20 dB with boundaries given, against 98.0% on clean audio without boundaries in [@petridis2018e2e]. What holds is the within-paper evidence: 3D input, BiLSTMs, boundary indicators and late fusion each win against matched rows on the same data and labels."
+}
