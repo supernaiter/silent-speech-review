@@ -1,0 +1,908 @@
+{
+ "topic": "phoneme-error-augmentation-for-text-reconstruction",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?=.*(?:lip[- ]reading|lipreading|visual speech|VSR|LRS2|LRS3))(?=.*(?:phoneme.{0,70}(?:noise|corrupt|insert|delet|substitut|error)|(?:noise|corrupt|insert|delet|substitut|error).{0,70}phoneme))",
+ "scope": "ledger",
+ "fulltext_pattern": "corruption or noisification terms within 80 characters of phoneme or viseme and error|noise|insert|delete|substitute|swap; phoneme or viseme within 40 characters of mask; LLM|GPT|LLaMA|T5|BART|NLLB within 100 characters of phoneme or viseme sequence|string|token|input",
+ "inclusion_rule": "Any decoder in the whole collection (7,274 unique studies) whose phoneme- or viseme-to-text (or -to-word) model is trained on synthetically corrupted unit strings (random insertion, deletion, substitution, swapping, masking) or on recognizer outputs. Boundary: image or audio augmentation, label noise in the recognizer's own targets, and perception studies of phoneme errors are excluded.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 67,
+  "string_match_unique": 47,
+  "fulltext_only_folders": 44,
+  "unique_without_target_merged_by_isca_id": 7274
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.20839",
+     "arxiv-2609.29443",
+     "isca-almajai09_interspeech",
+     "isca-hueber07_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=paired_audio",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2403.01087",
+     "isca-takacs09_interspeech"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2609.20839",
+     "arxiv-2403.01087"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "isca-mattheyses10_interspeech",
+     "avsp-mccotter01_luminance"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=minimize per; exploit cross-modal correlation via bilinear term",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1501.05396"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=measure upper bound of visual speech recognition vs human feasibility",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1704.08028"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=end-to-end l = lasr + lgan*lgan + lrec*lrec + lvar*lvar",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2306.10563"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=unreported",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2306.10563"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=l1 reconstruction ~900k steps",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2403.01087"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=batch 16",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2403.01087"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "\\bWER\\b|word error rate",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "WER on a single-word example; decimal edit-error score",
+   "value": 0.0,
+   "unit": "percent",
+   "raw": "0.0",
+   "pid": "arxiv-2606.07435",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t1 auto3448 LRS2 WER",
+   "value": 14.6,
+   "unit": "percent",
+   "raw": "14.6",
+   "pid": "arxiv-2507.18863",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 14.6,
+   "unit": "percent",
+   "raw": "14.6",
+   "pid": "arxiv-2609.20839",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER↓",
+   "value": 14.6,
+   "unit": "percent",
+   "raw": "14.6",
+   "pid": "arxiv-2609.29443",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "isca-tepperman09_interspeech",
+  "arxiv-2408.05641",
+  "arxiv-2603.20246",
+  "pmc-11217272-tactilespeech",
+  "pmc-8659639-visemeword",
+  "pmc-9137424-facemask2",
+  "arxiv-2506.11862",
+  "arxiv-2512-20032-vallrpin",
+  "doi-10.1101-2025.07.30.667805",
+  "pmc-11486947-wordrepair",
+  "isca-han26f-tapets",
+  "doi-10.1162-nol_a_00034",
+  "pmc-8360503-subphon",
+  "doi-10.25777-yhb9-vq36",
+  "arxiv-2609-36736-bcreview",
+  "doi-10.3389-fnins.2015.00078",
+  "arxiv-2603-21808-mandarin",
+  "arxiv-2411.10657",
+  "doi-10.1111-lang.12281",
+  "pmc-7878427-readingcircuitry",
+  "pmc-9447996-stgspeechcomp",
+  "arxiv-2606-00751-filmhp",
+  "doi-10.26092-elib.5498",
+  "arxiv-2107.00692",
+  "doi-10.3390-s21237890",
+  "pmc-11759098-aadinter",
+  "doi-10.1162-imag_a_00148",
+  "pmc-11584098-phononset",
+  "arxiv-2604.02362",
+  "isca-gemello05_interspeech"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2107.00692",
+   "pids": [
+    "arxiv-2107.00692"
+   ],
+   "title": "Interactive decoding of words from visual speech recognition models",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: corruption"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2207.06020",
+   "pids": [
+    "arxiv-2207.06020",
+    "isca-hong22-viscontext",
+    "isca-hong22_interspeech"
+   ],
+   "title": "Visual Context-driven Audio Feature Enhancement for Robust End-to-End Audio-Visual Speech Recognition",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2403.16078",
+   "pids": [
+    "arxiv-2403.16078"
+   ],
+   "title": "Target Speech Extraction with Pre-trained AV-HuBERT and Mask-And-Recover Strategy",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2408.05641",
+   "pids": [
+    "arxiv-2408.05641"
+   ],
+   "title": "Towards a Quantitative Analysis of Coarticulation with a Phoneme-to-Articulatory Model",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: corruption"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2411.10657",
+   "pids": [
+    "arxiv-2411.10657"
+   ],
+   "title": "Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "prior design (recognizer-output training)"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "pids": [
+    "arxiv-2503.21408",
+    "iccv25-thomas_vallr"
+   ],
+   "title": "VALLR: Visual ASR Language Model for Lip Reading",
+   "timing": "concurrent",
+   "via": [
+    "fulltext keyword: masking",
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "concurrent design (masking)"
+  },
+  {
+   "pid": "arxiv-2506.11862",
+   "pids": [
+    "arxiv-2506.11862"
+   ],
+   "title": "Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling",
+   "timing": "concurrent",
+   "via": [
+    "fulltext keyword: corruption"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2508.00391",
+   "pids": [
+    "arxiv-2508.00391"
+   ],
+   "title": "Cued-Agent: A Collaborative Multi-Agent System for Automatic Cued Speech Recognition",
+   "timing": "concurrent",
+   "via": [
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2509.00030",
+   "pids": [
+    "arxiv-2509.00030"
+   ],
+   "title": "SignBind-LLM: Multi-Stage Modality Fusion for Sign Language Translation",
+   "timing": "concurrent",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "pids": [
+    "arxiv-2511.21740"
+   ],
+   "title": "A cross-species neural foundation model for end-to-end speech decoding",
+   "timing": "concurrent",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2512-20032-vallrpin",
+   "pids": [
+    "arxiv-2512-20032-vallrpin",
+    "arxiv-2512.20032"
+   ],
+   "title": "VALLR-Pin: Uncertainty-Factorized Visual Speech Recognition for Mandarin with Pinyin Guidance",
+   "timing": "concurrent",
+   "via": [
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2603-21808-mandarin",
+   "pids": [
+    "arxiv-2603-21808-mandarin",
+    "arxiv-2603.21808"
+   ],
+   "title": "Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment",
+   "timing": "later",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2603.20246",
+   "pids": [
+    "arxiv-2603.20246"
+   ],
+   "title": "Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding",
+   "timing": "later",
+   "via": [
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2604.02362",
+   "pids": [
+    "arxiv-2604.02362",
+    "arxiv-2604.02362-cipher"
+   ],
+   "title": "CIPHER: Conformer-based Inference of Phonemes from High-density EEG Representations",
+   "timing": "later",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2604.19362",
+   "pids": [
+    "arxiv-2604.19362"
+   ],
+   "title": "Articulatory movements influence electromagnetic wave transmission through the vocal tract",
+   "timing": "later",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2606-00751-filmhp",
+   "pids": [
+    "arxiv-2606-00751-filmhp",
+    "arxiv-2606-00751-hpvsr",
+    "arxiv-2606.00751"
+   ],
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "timing": "later",
+   "via": [
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "arxiv-2609-20839-currnoise",
+   "pids": [
+    "arxiv-2609-20839-currnoise",
+    "arxiv-2609-20839-currvsr",
+    "arxiv-2609.20839",
+    "arxiv-2609.20839-pect"
+   ],
+   "title": "Curriculum-Based Noise Adaptation for Phoneme-to-Text Reconstruction in Visual Speech Recognition",
+   "timing": "later",
+   "via": [
+    "fulltext keyword: corruption",
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "later design (same group)"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "pids": [
+    "arxiv-2609-36736-bcreview",
+    "arxiv-2609-36736-speechbcirev",
+    "arxiv-2609.36736"
+   ],
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "timing": "later",
+   "via": [
+    "fulltext keyword: corruption"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "biorxiv-2026-738583-avtiming",
+   "pids": [
+    "biorxiv-2026-738583-avtiming",
+    "doi-10.64898-2026.07.14.738583",
+    "pmc-13405265-avtiming"
+   ],
+   "title": "Articulatory timing and form support distinct neural benefits during audiovisual speech",
+   "timing": "undated",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "doi-10.1101-2025.07.30.667805",
+   "pids": [
+    "doi-10.1101-2025.07.30.667805"
+   ],
+   "title": "Imagined Speech Reconstruction with 3D Neural Metabolism and Large Language Model Integration",
+   "timing": "concurrent",
+   "via": [
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "doi-10.1111-lang.12281",
+   "pids": [
+    "doi-10.1111-lang.12281"
+   ],
+   "title": "Response Errors in Females' and Males' Sentence Lipreading Necessitate Structurally Different Models for Predicting Lipreading Accuracy",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: corruption"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "doi-10.1162-imag_a_00148",
+   "pids": [
+    "doi-10.1162-imag_a_00148"
+   ],
+   "title": "Improving auditory attention decoding by classifying intracranial responses to glimpsed and masked acoustic events",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "doi-10.1162-nol_a_00034",
+   "pids": [
+    "doi-10.1162-nol_a_00034",
+    "pmc-8360503-meg-subphonemic"
+   ],
+   "title": "Neural Decoding Reveals Concurrent Phonemic and Subphonemic Representations of Speech Across Tasks",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "doi-10.25777-yhb9-vq36",
+   "pids": [
+    "doi-10.25777-yhb9-vq36"
+   ],
+   "title": "Characterization of Language Cortex Activity During Speech Production and Perception",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "pids": [
+    "doi-10.26092-elib.5498"
+   ],
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "timing": "undated",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2015.00078",
+   "pids": [
+    "doi-10.3389-fnins.2015.00078"
+   ],
+   "title": "Functional significance of the electrocorticographic auditory responses in the premotor cortex",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: corruption"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2022.874345",
+   "pids": [
+    "doi-10.3389-fpsyg.2022.874345",
+    "w4286832101-facemasks"
+   ],
+   "title": "Face Masks Impact Auditory and Audiovisual Consonant Recognition in Children With and Without Hearing Loss",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "doi-10.3390-s21237890",
+   "pids": [
+    "doi-10.3390-s21237890",
+    "pmc-8659639-vis2word",
+    "pmc-8659639-viseme2word"
+   ],
+   "title": "An Effective Conversion of Visemes to Words for High-Performance Automatic Lipreading",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: corruption",
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "prior, closest: random viseme corruption applied only at evaluation, not in training"
+  },
+  {
+   "pid": "isca-cvejic08-phonrest",
+   "pids": [
+    "isca-cvejic08-phonrest",
+    "isca-cvejic08_phonrest"
+   ],
+   "title": "Visual Speech Modifies the Phoneme Restoration Effect",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: corruption"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "isca-gemello05_interspeech",
+   "pids": [
+    "isca-gemello05_interspeech"
+   ],
+   "title": null,
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "isca-han26f-tapets",
+   "pids": [
+    "isca-han26f-tapets"
+   ],
+   "title": "TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis",
+   "timing": "undated",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "isca-shao06_interspeech",
+   "pids": [
+    "isca-shao06_interspeech"
+   ],
+   "title": null,
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "isca-tepperman09_interspeech",
+   "pids": [
+    "isca-tepperman09_interspeech"
+   ],
+   "title": "An Articulatory Analysis of Phonological Transfer Using Real-Time MRI",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-10158576-precentralgrapheme",
+   "pids": [
+    "pmc-10158576-precentralgrapheme"
+   ],
+   "title": "The Precentral Gyrus Contributions to the Early Time-Course of Grapheme-to-Phoneme Conversion",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-10243639-glimpsedmask",
+   "pids": [
+    "pmc-10243639-glimpsedmask"
+   ],
+   "title": "Distinct neural encoding of glimpsed and masked speech in multitalker situations",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-11217272-tactilespeech",
+   "pids": [
+    "pmc-11217272-tactilespeech"
+   ],
+   "title": "Improved tactile speech perception and noise robustness using audio-to-tactile sensory substitution with amplitude envelope expansion",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-11486947-wordrepair",
+   "pids": [
+    "pmc-11486947-wordrepair"
+   ],
+   "title": "The Effort of Repairing a Misperceived Word Can Impair Perception of Following Words, Especially for Listeners With Cochlear Implants",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-11584098-phononset",
+   "pids": [
+    "pmc-11584098-phononset"
+   ],
+   "title": "Cortical encoding of phonetic onsets of both attended and ignored speech in hearing-impaired listeners",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-11759098-aadinter",
+   "pids": [
+    "pmc-11759098-aadinter"
+   ],
+   "title": "Improving auditory attention decoding by classifying intracranial resp",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-4974649-frontmotor",
+   "pids": [
+    "pmc-4974649-frontmotor"
+   ],
+   "title": "Increased activity in frontal motor cortex compensates impaired speech",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-5506038-readingshift",
+   "pids": [
+    "pmc-5506038-readingshift"
+   ],
+   "title": "Reading-induced shifts of perceptual speech representations in auditory cortex",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-6724546-sentencelipread",
+   "pids": [
+    "pmc-6724546-sentencelipread"
+   ],
+   "title": "Response Errors in Females' and Males' Sentence Lipreading Necessitate Structural Equation Modeling",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: corruption"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-7878427-readingcircuitry",
+   "pids": [
+    "pmc-7878427-readingcircuitry"
+   ],
+   "title": "Automaticity in the reading circuitry",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-8360503-subphon",
+   "pids": [
+    "pmc-8360503-subphon"
+   ],
+   "title": "Neural Decoding Reveals Concurrent Phonemic and Subphonemic",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-8659639-visemeword",
+   "pids": [
+    "pmc-8659639-visemeword"
+   ],
+   "title": "An Effective Conversion of Visemes to Words for High-Performance Autom",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: corruption",
+    "fulltext keyword: llm_on_units"
+   ],
+   "decision": "prior, closest (second record of doi-10.3390-s21237890): corruption only at evaluation"
+  },
+  {
+   "pid": "pmc-9137424-facemask2",
+   "pids": [
+    "pmc-9137424-facemask2"
+   ],
+   "title": "Face Masks Impact Auditory and Audiovisual Consonant Recognition in",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  },
+  {
+   "pid": "pmc-9447996-stgspeechcomp",
+   "pids": [
+    "pmc-9447996-stgspeechcomp"
+   ],
+   "title": "Speech Computations of the Human Superior Temporal Gyrus",
+   "timing": "prior",
+   "via": [
+    "fulltext keyword: masking"
+   ],
+   "decision": "excluded: keyword match without the design"
+  }
+ ],
+ "usual_approach": {
+  "design": "phoneme- or viseme-to-text stage trained on clean strings converted from text; none of the 6 prior decoders with a separate unit-to-word stage trains on corrupted phonemes",
+  "n": 6,
+  "tier": "pattern match",
+  "population_unique": 13,
+  "pids": [
+   "arxiv-1807.05162",
+   "arxiv-2104.04784",
+   "doi-10.1109-access.2020.3040906",
+   "arxiv-2305.14203"
+  ],
+  "note": "the 13 prior unit-to-word matches of the sentence-level population, 6 of them decoders with the design"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2609.20839",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "HP-VSR-FiLMFuse (L4) [2] ✓ PECT-NLLB (Ours) ✓ – 223 22.2 438 31.3"
+  },
+  {
+   "pid": "arxiv-2609.20839",
+   "role": "prior",
+   "timing": "later",
+   "loc": "Table 2",
+   "quote": "S23 →St [1] 24.91 26.55 33.30 24.68 25.44 23.25 38.62 36.68"
+  },
+  {
+   "pid": "arxiv-2104.04784",
+   "role": "prior",
+   "loc": "Sec. III-B",
+   "quote": "We used the CMU dictionary to convert the word sequence in the OpenSubtitles data into a phoneme sequence."
+  },
+  {
+   "pid": "doi-10.3390-s21237890",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "Once the viseme-to-word detector has been trained, the trained network is evaluated on different incident viseme accuracies ranging from 70% to 100% to examine its robustness to noise."
+  },
+  {
+   "pid": "arxiv-2411.10657",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "We therefore propose to include both the transcription candidates and the corresponding phoneme sequences as inputs to GPT3.5"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": [],
+  "seeds": "arxiv-2503.21408 (masking terms), arxiv-2609.20839 (corruption terms), arxiv-2411.10657 (LLM on phoneme strings); corruption terms alone find 1 of 3; the viseme terms also recover doi-10.3390-s21237890"
+ },
+ "dated_pattern_counts": {
+  "cutoffs": "first public relative to the target (2025-07, arXiv v1): prior before 2025-01, [concurrent] 2025-01 to 2026-01, [later] after 2026-01; month from the arXiv id, else year a year that lies wholly inside one bin goes there; ISCA archive ids give the year; 2026 without a month, or no year: date unresolved); versions grouped by title key and by ISCA archive id; target excluded; keyword matches over main text, related-work mentions included (upper bounds)",
+  "population": "whole collection, 7,274 unique studies without the target",
+  "bins": {
+   "prior": 5787,
+   "undated": 594,
+   "concurrent": 709,
+   "later": 184
+  },
+  "corruption_terms": {
+   "prior": 8,
+   "concurrent": 1,
+   "later": 2,
+   "undated": 0
+  },
+  "corruption_prior_pids": [
+   "arxiv-2107.00692",
+   "arxiv-2408.05641",
+   "doi-10.1111-lang.12281",
+   "doi-10.3389-fnins.2015.00078",
+   "doi-10.3390-s21237890",
+   "isca-cvejic08-phonrest",
+   "pmc-6724546-sentencelipread",
+   "pmc-8659639-visemeword"
+  ],
+  "masking_terms": {
+   "prior": 21,
+   "concurrent": 3,
+   "later": 3,
+   "undated": 3
+  },
+  "masking_prior_pids": [
+   "arxiv-2207.06020",
+   "arxiv-2403.16078",
+   "doi-10.1162-imag_a_00148",
+   "doi-10.1162-nol_a_00034",
+   "doi-10.25777-yhb9-vq36",
+   "doi-10.3389-fpsyg.2022.874345",
+   "isca-gemello05_interspeech",
+   "isca-shao06_interspeech",
+   "isca-tepperman09_interspeech",
+   "pmc-10158576-precentralgrapheme",
+   "pmc-10243639-glimpsedmask",
+   "pmc-11217272-tactilespeech",
+   "pmc-11486947-wordrepair",
+   "pmc-11584098-phononset",
+   "pmc-11759098-aadinter",
+   "pmc-4974649-frontmotor",
+   "pmc-5506038-readingshift",
+   "pmc-7878427-readingcircuitry",
+   "pmc-8360503-subphon",
+   "pmc-9137424-facemask2",
+   "pmc-9447996-stgspeechcomp"
+  ],
+  "masking_concurrent_pids": [
+   "arxiv-2503.21408",
+   "arxiv-2509.00030",
+   "arxiv-2511.21740"
+  ],
+  "llm_on_unit_strings": {
+   "prior": 3,
+   "concurrent": 4,
+   "later": 3,
+   "undated": 0
+  },
+  "design_checks": "none of the 8 prior corruption-term matches and 21 prior masking-term matches trains a unit-to-text model on corrupted strings; closest prior: doi-10.3390-s21237890 (with its second record pmc-8659639-visemeword), Fenghour et al. 2021, which applies random viseme deletion, insertion, substitution and swapping to LRS2 viseme strings only at evaluation, after training (Sec. 3.4, Sec. 4), and names training-time augmentation as future work (Sec. 5); the rest are perception, enhancement or neural-decoding studies; concurrent design: arxiv-2503.21408 (VALLR masks text-derived phonemes); prior recognizer-output training: arxiv-2411.10657 (GPT-3.5 fine-tuned on decoded phonemes and candidates); later: arxiv-2609.20839 (same group, synthetic errors and pseudo-labels). Some studies appear under two records (e.g. doi-10.1111-lang.12281 and pmc-6724546-sentencelipread)."
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2609.20839",
+  "year": 2026,
+  "metric": "LRS2 visual-only WER, head-pose front end with curriculum-trained NLLB, greedy Stage 1 decoding",
+  "value": 22.2,
+  "unit": "% WER",
+  "timing": "later"
+ },
+ "recall_sample_note": "30 of the 44 full-text matches that the record pattern misses, drawn with seed 1; snippets read; only doi-10.3390-s21237890 / pmc-8659639-visemeword corrupts unit strings, and only at evaluation; no match trains on corrupted strings",
+ "used_by": [
+  "phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction"
+ ]
+}

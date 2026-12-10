@@ -693,6 +693,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Vowel decoding from single-trial speech-evoked electrophysiological responses: A feature-based machine learning approach | 2017 |  |
 | Sensorimotor Representation of Speech Perception. Cross-Decoding of Place | 2018 |  |
 
+## phoneme-error-augmentation-for-text-reconstruction
+
+- Table: [`phoneme-error-augmentation-for-text-reconstruction.csv`](phoneme-error-augmentation-for-text-reconstruction.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Any decoder in the whole collection (7,274 unique studies) whose phoneme- or viseme-to-text (or -to-word) model is trained on synthetically corrupted unit strings (random insertion, deletion, substitution, swapping, masking) or on recognizer outputs. Boundary: image or audio augmentation, label noise in the recognizer's own targets, and perception studies of phoneme errors are excluded.
+- Used in: [Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction](../../reviews/phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction/)
+
 ## self-supervised-pretraining
 
 - Table: [`self-supervised-pretraining.csv`](self-supervised-pretraining.csv) (1526 slot-filled, 123 pattern match, usual design in 31, 3 read in full)
