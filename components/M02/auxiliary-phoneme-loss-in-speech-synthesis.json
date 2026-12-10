@@ -635,6 +635,36 @@
    "loc": "Table 1",
    "quote": "Ablation: Remove phoneme loss 51.7",
    "by": "towards-voice-reconstruction-from-eeg-during-imagined-speech"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "role": "target",
+   "loc": "Sec. 2.B",
+   "quote": "We use the connectionist temporal classification (CTC) loss [23] for the phoneme predictor, as defined in Eq. (1)."
+  },
+  {
+   "pid": "isca-lee24c-e2eeeg",
+   "role": "prior",
+   "loc": "Sec. 2.2; Table 1",
+   "quote": "The total loss for the speech module Lspeech is as follows: Lspeech = Lmel + LKL + LGAN (3)"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "role": "sota",
+   "loc": "Sec. 4.3; Table 2",
+   "quote": "Removing ESC degrades semantic metrics, while removing CTC causes an even larger increase in WER, indicating that phoneme-level supervision also preserves intelligibility (Table 2)"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "role": "sota",
+   "loc": "Table 1 (Audio split)",
+   "quote": "FE-Phoneme [13] 10.73 ±0.06 26.53 ±0.30"
+  },
+  {
+   "pid": "uef-20261375-listenss",
+   "role": "prior",
+   "loc": "Sec. 7.4; Table 7.2",
+   "quote": "Full ﬁnetuning gives the best overall MCD for the unseen speech and unseen both test cases, improving from 10.18 to 9.87 and from 10.29 to 10.07 respectively."
   }
  ],
  "known_item_recall": {
@@ -681,6 +711,7 @@
  "used_by": [
   "an-improved-model-for-voicing-silent-speech",
   "emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models",
+  "enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction",
   "sequence-to-sequence-voice-reconstruction-for-silent-speech-in-a-tonal-language",
   "towards-voice-reconstruction-from-eeg-during-imagined-speech",
   "vocoder-based-speech-synthesis-from-silent-videos"
@@ -994,5 +1025,55 @@
   "unit": "%",
   "timing": "later",
   "note": "different corpus from the target (GRID); not used as a table cell"
+ },
+ "inclusion_rule_enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction": "Decoders of listened (heard) speech from non-invasive recordings (scalp EEG or MEG) whose output is generated language (a word, character or phoneme sequence, including sentence text) or acoustic speech (mel spectrogram, MFCC, waveform). Boundary: closed-set classification or retrieval of heard items, envelope-only reconstruction, auditory attention and match-mismatch tasks, reading, production or imagery tasks, intracranial and fMRI recordings, datasets without a decoder, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule, including those with no source text in the collection. One population for M02, M08 and M12. Design compared: an auxiliary phoneme, phone-state or CTC loss on the shared neural encoder of a speech-synthesis decoder; novelty is judged across all signals with the published rule of this topic.",
+ "prior_time_tally_enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction": {
+  "window": "prior = first public before 2024-07; [concurrent] 2024-07 to 2025-07; [later] after 2025-07 (target first public 2025-01, arXiv:2501.04844v1)",
+  "acoustic_output_prior_unique": 5,
+  "acoustic_output_prior": [
+   "arxiv-1908.05743-eegasr",
+   "isca-clayton20_interspeech",
+   "nosrc-arxiv-2401.04965",
+   "nosrc-fang-icassp2024-challenge",
+   "arxiv-2406.08644"
+  ],
+  "design_counts": [
+   {
+    "design": "acoustic targets only",
+    "n": 5,
+    "of": 5,
+    "tier": "confirmed (FESDE read; others by method passage or title)"
+   },
+   {
+    "design": "auxiliary phoneme or CTC loss on the encoder",
+    "n": 0,
+    "of": 5
+   }
+  ],
+  "any_signal_priors_read": [
+   "isca-toth18-multitask",
+   "arxiv-2106.01933"
+  ],
+  "note": "Within the population no earlier synthesis decoder adds phoneme supervision; across signals the design is earlier (ultrasound 2018, EMG 2021), so novelty does not carry the verdict; the matched-condition result does."
+ },
+ "usual_approach_at_target_time_enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction": {
+  "design": "acoustic targets only (mel, KL and adversarial losses)",
+  "n": 5,
+  "tier": "confirmed",
+  "population_unique": 5
+ },
+ "state_of_the_art_enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction": {
+  "pid": "arxiv-2609.37601-sense",
+  "year": 2026,
+  "timing": "later",
+  "metric": "N400 unseen speech (held-out sentences), five seeds, all retrained: SENSE (CTC phoneme head kept) 10.44 dB MCD / 28.50 Mel-Corr; this paper rerun 10.73 / 26.53; FESDE rerun 11.71 / 19.14",
+  "value": 10.44,
+  "unit": "dB MCD",
+  "note": "Kapoor 2026 thesis reports 9.87 / 51.89 on the same split with LaBraM fine-tuning (about 2,500 h of external EEG pretraining), baseline copied from the target, spread undefined; not used as the matched comparison."
+ },
+ "verdict_enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction": {
+  "verdict": "ahead",
+  "rule": "(b) result on a matched condition",
+  "basis": "Same N400 splits and EEG/speech modules as the paper's FESDE retrain: CB-0 10.18 dB MCD and 27.10 Mel-Corr on unseen speech against FESDE best published 11.45 and 14.71 (pretrained modules, two configurations); an independent five-seed rerun on unseen speech keeps the gap (10.73 vs 11.71 dB; 26.53 vs 19.14), and removing the CTC loss from a later model costs 0.57 dB and 4.83 Mel-Corr on held-out subjects."
  }
 }

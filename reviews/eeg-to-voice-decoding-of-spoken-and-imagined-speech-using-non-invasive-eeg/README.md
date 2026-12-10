@@ -143,7 +143,7 @@ Data behind this review. Full texts of the papers are not included.
 - [An instantaneous voice-synthesis neuroprosthesis](../an-instantaneous-voice-synthesis-neuroprosthesis/) (2025). Closed-loop sentence voice from intracortical arrays holds for one participant; the design is standard, forced-choice and proxy-target metrics overstate intelligibility.
 - [Brain-to-Text Decoding: A Non-invasive Approach via Typing](../brain-to-text-decoding-a-non-invasive-approach-via-typing/) (2025). Executed typing as the decoded action was ahead for MEG/EEG in 2025; keystroke-locked decoding and an n-gram LM are standard, and decoding needs known keystroke times.
 - [Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined](../distinct-theta-synchrony-across-speech-modes-perceived-spoken-whispered-and-imagined/) (2025). Exploratory comparison of EEG theta-band functional connectivity across perceived, spoken, whispered and imagined speech in ten healthy subjects; no recognition performance is measured.
-- [Inner speech in motor cortex and implications for speech neuroprostheses](../inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/) (2025). Online inner-speech sentence decoding and silence-labelled inner-speech training (training, offline) are ahead; the keyword gate is standard; uneven evaluation and no speed or effort data.
+- [Enhancing Listened Speech Decoding from EEG via Parallel Phoneme Sequence Prediction](../enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction/) (2025). Best N400 EEG-to-speech result at release (10.18 vs 11.45 dB MCD), later edged out on the same split; the phoneme-head gain holds, but phoneme scores use reference prefixes.
 
 ---
 
