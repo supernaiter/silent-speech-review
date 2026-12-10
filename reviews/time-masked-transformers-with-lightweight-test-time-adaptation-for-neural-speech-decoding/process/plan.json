@@ -1,0 +1,48 @@
+{
+ "target": "arxiv-2507.02800",
+ "first_public": "2025-07",
+ "window": "prior before 2025-01; [concurrent] 2025-01 to 2026-01; [later] after 2026-01",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Brain-to-Text '24 data: one participant attempting cued sentences (Willett et al. 2023).",
+  "M02": "Phoneme CTC targets of the benchmark baseline.",
+  "M04": "Attempted speech of cued sentences.",
+  "M05": "Two 64-channel arrays in area 6v, 256 features.",
+  "M07": "3-gram, or 5-gram with unpruned second pass and OPT 6.7B, from Willett et al.; fine-tuned LLM merger as in the winning entry.",
+  "M08": "Sentence text via beam search.",
+  "M09": "Offline benchmark; no confirmation step.",
+  "M10": "Offline benchmark; no correction loop.",
+  "M11": "Benchmark sentence labels and split.",
+  "M12": "Hidden-label holdout; 10 seeds for the main comparison, 4 for ablations and held-out days.",
+  "M13": "Laboratory GPU training; the network cost cut is discussed under M06, the language-model memory under the claims."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "brain-to-text-benchmark-time-masking",
+   "inclusion_rule": "Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-01; reviews, competition descriptions, non-invasive, synthesis-only and analysis papers are excluded; versions of one study count once. Timing by first-public month against the target (arXiv v1, 2025-07): prior before 2025-01, [concurrent] 2025-01 to 2026-01, [later] after 2026-01. Design compared: input masking in encoder training: contiguous time masks covering a large share of each trial, random element masking (speckled masking or coordinated dropout), or none (the baseline white-noise and baseline-shift augmentation only); and whether the encoder is causal. Boundary: ECoG speech decoders that apply one temporal mask per trial (Metzger et al., cited in Sec. 2 of the target) decode no benchmark sentences and are named, not counted.",
+   "source": "population of the M03/M06 Brain-to-Text topic tables, re-dated to this target",
+   "metric": "WER, '24 holdout, single model, 5-gram + OPT",
+   "better": "lower"
+  },
+  {
+   "slot": "M03",
+   "topic": "implanted-bci-cross-day-recalibration",
+   "reuse": "components/M03/implanted-bci-cross-day-recalibration.json (fresh copy of origin/main; this review only under slug-suffixed keys)",
+   "inclusion_rule": "Population and window as in at_target_time (target first public 2025-07; prior before 2025-01). Design compared for this review: recalibration from data of ordinary use without a calibration task, split by label source: user-confirmed outputs, or language-model pseudo-labels with no confirmation; and the modality decoded. Offline replays of held-out days (as in the target) fall outside the online population and are compared, not counted.",
+   "metric": "stability across days without supervised recalibration"
+  },
+  {
+   "slot": "M06",
+   "topic": "brain-to-text-benchmark-encoder-architecture",
+   "inclusion_rule": "Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-01; reviews, competition descriptions, non-invasive, synthesis-only and analysis papers are excluded; versions of one study count once. Timing by first-public month against the target (arXiv v1, 2025-07): prior before 2025-01, [concurrent] 2025-01 to 2026-01, [later] after 2026-01. Design compared: the neural encoder: recurrent (GRU or LSTM) or Transformer, causal or bidirectional, overlapping or non-overlapping input windows. Transformers tried and reported as worse inside an included study count as tried, not used.",
+   "metric": "WER, '24 holdout",
+   "better": "lower"
+  }
+ ],
+ "rebuilt": "M06 brain-to-text-benchmark-decoder and M12/M13 draft topics replaced: their inclusion rule dated the window to 2026-11 and the published M06 table carries unrelated audio-visual priors; M07 topic dropped (inherited)."
+}
