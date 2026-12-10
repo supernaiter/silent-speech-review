@@ -1,0 +1,45 @@
+{
+ "target": "arxiv-2501.04844",
+ "changed": [
+  "M02",
+  "M08"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "N400 listening lineage (FESDE): synthesized sentences heard during recording.",
+  "M03": "FESDE training regime without pre-training in the reported configurations.",
+  "M04": "Listening at use time, as in FESDE.",
+  "M05": "128-channel scalp EEG of the public N400 set, FESDE preprocessing.",
+  "M06": "FESDE EEG and speech modules (S4 encoder, VITS-style connector, HiFi-GAN); ASR-style conformer and LSTM-attention phoneme head.",
+  "M07": "No language model; EEG2TEXT baseline stripped of its pretrained language model.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Stimulus audio and grapheme-to-phoneme labels of the stimulus text.",
+  "M13": "Offline laboratory setting."
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "auxiliary-phoneme-loss-in-speech-synthesis",
+   "reuse": "components/M02/auxiliary-phoneme-loss-in-speech-synthesis.json",
+   "inclusion_rule": "Decoders of listened (heard) speech from non-invasive recordings (scalp EEG or MEG) whose output is generated language (a word, character or phoneme sequence, including sentence text) or acoustic speech (mel spectrogram, MFCC, waveform). Boundary: closed-set classification or retrieval of heard items, envelope-only reconstruction, auditory attention and match-mismatch tasks, reading, production or imagery tasks, intracranial and fMRI recordings, datasets without a decoder, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule, including those with no source text in the collection. One population for M02, M08 and M12. Design compared: auxiliary phoneme or CTC loss on the shared encoder of a synthesis decoder; novelty across all signals by the published rule.",
+   "metric": "MCD (dB, lower) and Mel-Corr (higher) on the N400 splits; Whisper WER in later reruns"
+  },
+  {
+   "slot": "M08",
+   "topic": "listened-speech-noninvasive-text-and-speech-output",
+   "inclusion_rule": "Decoders of listened (heard) speech from non-invasive recordings (scalp EEG or MEG) whose output is generated language (a word, character or phoneme sequence, including sentence text) or acoustic speech (mel spectrogram, MFCC, waveform). Boundary: closed-set classification or retrieval of heard items, envelope-only reconstruction, auditory attention and match-mismatch tasks, reading, production or imagery tasks, intracranial and fMRI recordings, datasets without a decoder, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule, including those with no source text in the collection. One population for M02, M08 and M12.",
+   "pattern": "see audit",
+   "design_field": "output",
+   "metric": "output modalities per decoder"
+  },
+  {
+   "slot": "M12",
+   "topic": "listened-speech-noninvasive-decoder-test-controls",
+   "inclusion_rule": "Decoders of listened (heard) speech from non-invasive recordings (scalp EEG or MEG) whose output is generated language (a word, character or phoneme sequence, including sentence text) or acoustic speech (mel spectrogram, MFCC, waveform). Boundary: closed-set classification or retrieval of heard items, envelope-only reconstruction, auditory attention and match-mismatch tasks, reading, production or imagery tasks, intracranial and fMRI recordings, datasets without a decoder, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule, including those with no source text in the collection. One population for M02, M08 and M12. Design compared: test decoding with or without reference tokens; input null or noise control.",
+   "metric": "free-running versus teacher-forced scoring; noise control"
+  }
+ ]
+}

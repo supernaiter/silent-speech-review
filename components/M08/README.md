@@ -79,6 +79,55 @@ Topics searched for this component across the whole field, and the confirmed pap
 | --- | --- | --- |
 | Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 | Sec. 4 |
 
+## listened-speech-noninvasive-text-and-speech-output
+
+- Table: [`listened-speech-noninvasive-text-and-speech-output.csv`](listened-speech-noninvasive-text-and-speech-output.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders of listened (heard) speech from non-invasive recordings (scalp EEG or MEG) whose output is generated language (a word, character or phoneme sequence, including sentence text) or acoustic speech (mel spectrogram, MFCC, waveform). Boundary: closed-set classification or retrieval of heard items, envelope-only reconstruction, auditory attention and match-mismatch tasks, reading, production or imagery tasks, intracranial and fMRI recordings, datasets without a decoder, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule, including those with no source text in the collection. One population for M02, M08 and M12.
+- Used in: [Enhancing Listened Speech Decoding from EEG via Parallel Phoneme Sequence Prediction](../../reviews/enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| EEG based Continuous Speech Recognition using Transformers | 2020 |  |
+| Understanding effect of speech perception in EEG based speech recognition systems | 2020 |  |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| EEG-to-words/sentences decoding: AugVAE-EEG pipeline with EMG-adapted transformer | 2025 |  |
+| SSM2Mel: state space model to reconstruct mel spectrogram from the EEG | 2025 |  |
+| Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation |  |  |
+| SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction | 2025 |  |
+| DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction |  |  |
+| A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals | 2025 |  |
+| MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors | 2026 |  |
+| MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors | 2026 |  |
+| Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain Recordings |  |  |
+| Beyond Parallel Tracking: Interactive Multi-Feature Fusion Drives Semantic Reconstruction from Non-invasive Brain Recordings | 2026 |  |
+| Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception | 2026 |  |
+| Contrastive Learning with Variational Regularization for Multi-Session EEG-to-Speech Decoding | 2026 |  |
+| Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text | 2026 |  |
+| Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text | 2026 |  |
+| The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding |  |  |
+| Integrating Language Models into Listened and Imagined Speech Decoding from MEG | 2026 |  |
+| SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding | 2026 |  |
+| Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text | 2026 |  |
+| Non-Invasive Brain-to-Text BCIs: Phoneme-Level Sentence Reconstruction from MEG | 2026 |  |
+| HFFN-ID: A Hierarchical Feature Fusion Network with Bi-Phase Subject ID Modulation for EEG Mel-Spectrogram Reconstruction | 2026 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals |  |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| ConvConcatNet: a deep convolutional neural network to reconstruct mel spectrogram from the EEG | 2024 |  |
+| Cross-attention-guided WaveNet for mel spectrogram reconstruction in the ICASSP 2024 auditory EEG challenge | 2024 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | 2026 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models | 2026 |  |
+
 ## neural-speech-synthesis
 
 - Table: [`neural-speech-synthesis.csv`](neural-speech-synthesis.csv) (3268 slot-filled, 35 pattern match, usual design in 11, 2 read in full)
