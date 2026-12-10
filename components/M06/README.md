@@ -736,7 +736,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`lrw-audiovisual-word-recognition.csv`](lrw-audiovisual-word-recognition.csv) (7345 slot-filled, 44 pattern match, usual design in 29, 3 read in full)
 - Inclusion rule: Studies whose ledger names both the English LRW benchmark (Lip Reading in the Wild, 500 words) and audio-visual recognition, classified by the audio input and the fusion design their full text names: raw waveform into a learned front end, or spectral features (MFCC, log-Mel, filterbank, spectrogram); concatenation followed by a recurrent fusion network, or attention/Transformer fusion; a pre-trained self-supervised or ASR front end. Boundary: LRW-1000 and other-language LRW variants are excluded; a study counts under every design its text names, related-work mentions included (upper bound); versions count once by key.
-- Used in: [End-to-End Audiovisual Speech Recognition](../../reviews/end-to-end-audiovisual-speech-recognition/)
+- Used in: [End-to-End Audiovisual Speech Recognition](../../reviews/end-to-end-audiovisual-speech-recognition/), [Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs](../../reviews/pushing-the-boundaries-of-audiovisual-word-recognition-using-residual-networks-and-lstms/)
 
 ## mandarin-lipreading-phonetic-intermediate
 

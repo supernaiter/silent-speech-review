@@ -129,6 +129,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Text-producing speech decoders from non-acoustic or neural signals (surface EMG, EEG, MEG, ECoG, intracortical, ultrasound, articulography, lip video, fMRI) whose ledger mentions a use-time language model, lexicon, beam search or rescoring. The design compared is the use-time language prior: an n-gram or lexicon-constrained beam search, neural language-model rescoring, or a large language model that rescores or rewrites the decoded transcript. Boundary: language models used only to build training targets or stimuli do not count; acoustic-only ASR is excluded; versions of one study count once.
 - Used in: [A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition](../../reviews/a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition/), [EEG-to-Voice Decoding of Spoken and Imagined speech Using Non-Invasive EEG](../../reviews/eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg/), [From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach](../../reviews/from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach/)
 
+## lrw-word-boundary-input
+
+- Table: [`lrw-word-boundary-input.csv`](lrw-word-boundary-input.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: English LRW (500-word) word-recognition decoders, visual-only or audio-visual, merged by real title, plus every decoder the target cites; each is classified by how target-word boundaries enter the recognizer at test: a binary in/out indicator concatenated to the features, removal of out-of-boundary frames, or no boundary input. Boundary: other-language LRW variants, keyword spotting, synthesis, enhancement, separation, forgery detection and surveys are excluded; corpus boundaries used only to cut clips do not count.
+- Used in: [Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs](../../reviews/pushing-the-boundaries-of-audiovisual-word-recognition-using-residual-networks-and-lstms/)
+
 ## multilingual-output-language-selection
 
 - Table: [`multilingual-output-language-selection.csv`](multilingual-output-language-selection.csv) (119 slot-filled, 0 pattern match, usual design in 16, 4 read in full)
