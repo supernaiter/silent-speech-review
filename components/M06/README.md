@@ -1534,6 +1534,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that synthesize a speech waveform or vocoder/spectral features from ultrasound tongue images (with or without lip video), and name the acoustic representation and the waveform generator. Boundary: exclude ultrasound-to-text recognition without synthesis, tongue contour tracking, ultrasound prediction from other signals, and reviews (they inflate the pattern match, an upper bound); count versions once by key.
 - Used in: [Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis](../../reviews/ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis/), [Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder](../../reviews/ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder/)
 
+## video-to-speech-flow-matching-decoder
+
+- Table: [`video-to-speech-flow-matching-decoder.csv`](video-to-speech-flow-matching-decoder.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: The 54 video-to-speech systems of the shared population (speech synthesized from talking-face or lip video, audio muted at test), classified in the main text by how the acoustic decoder models the one-to-many mapping: flow matching or rectified flow, normalizing flow decoder or post-net, diffusion, adversarial training with a discriminator, classifier-free guidance. Boundary: a system counts under every design its main text names (upper bound, related-work mentions included); audio-visual enhancement with noisy audio at test, talking-head generation and other tasks excluded; versions once.
+- Used in: [V2SFlow: Video-to-Speech Generation with Speech Decomposition and Rectified Flow](../../reviews/v2sflow-video-to-speech-generation-with-speech-decomposition-and-rectified-flow/)
+
 ## video-to-speech-one-to-many-decoder
 
 - Table: [`video-to-speech-one-to-many-decoder.csv`](video-to-speech-one-to-many-decoder.csv) (7345 slot-filled, 165 pattern match, usual design in 54, 4 read in full)
