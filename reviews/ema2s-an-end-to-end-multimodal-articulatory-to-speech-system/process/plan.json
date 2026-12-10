@@ -1,0 +1,53 @@
+{
+ "target": "arxiv-2102.03786",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Read-aloud sentences, voiced, NTT EMA corpus",
+  "M03": "Per-corpus training on three speakers pooled; vocoder pretrained on JNAS",
+  "M04": "Voiced speech with EMA (articulatory-to-speech lineage)",
+  "M05": "Nine-coil EMA at 250 Hz; four-coil subset as a side test",
+  "M07": "No lexicon or language model",
+  "M08": "Single-voice waveform per recorded speaker",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Same-speaker utterance split 304/50",
+  "M13": "Laboratory EMA, offline",
+  "M12": "Objective scores and a quality preference test; compared within the EMA or PMA setting of the M06 topic"
+ },
+ "topics": [
+  {
+   "slot": "M02",
+   "topic": "speech-latent-target",
+   "inclusion_rule": "Include studies that synthesize speech from a non-acoustic signal (articulography, ultrasound, video, EMG, neural recordings) and supervise the signal encoder during training with paired speech, either by direct spectral regression or by matching the latent of a speech encoder or autoencoder that is not used at test time. Boundary: exclude acoustic-input conversion, recognition-only studies and self-generated targets; count versions of one study once; the design of interest is the speech-latent (autoencoder bottleneck or deep feature) target.",
+   "pattern": "to-speech|synthesis AND bottleneck|autoencoder|deep feature loss|shared decoder|latent|embedding loss|spectral encoder",
+   "design_field": "supervision_kind (M03)",
+   "design_regex": [
+    "speech_autoencoder_latent",
+    "deep_feature_loss",
+    "direct_spectral_regression"
+   ],
+   "metric": "WER of synthesized speech, lower better",
+   "prior_time_rule": "first public before 2020-08; include decision for every dated candidate"
+  },
+  {
+   "slot": "M06",
+   "topic": "articulography-to-speech-synthesis",
+   "inclusion_rule": "Include studies that synthesize speech audio from measured articulatory kinematics (EMA, PMA or other magnetic tracking) and report how acoustic features are turned into a waveform. Boundary: exclude acoustic-to-articulatory inversion, talking-head animation and articulatory synthesizers driven by model parameters rather than measurements; count versions once.",
+   "pattern": "EMA|PMA|articulograph AND to-speech|synthesis|vocoder|waveform",
+   "design_field": "vocoder|technical_essence",
+   "design_regex": [
+    "neural_vocoder",
+    "parametric_vocoder",
+    "griffin_lim"
+   ],
+   "metric": "listener transcription WER (MCD is corpus-dependent), lower better",
+   "prior_time_rule": "first public before 2020-08; point-tracking articulography decoders only; vocoder from method sections",
+   "setting": "EMA or PMA speech synthesizers first public before 2020-08; also used for the M02 verdict and the M12 row"
+  }
+ ],
+ "standing_basis": "unshared NTT corpus; compare with the authors' baseline run and with the best later EMA-to-speech result"
+}
