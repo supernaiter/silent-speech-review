@@ -1,0 +1,12 @@
+{
+ "short": "Below the best LRS2 result at release (17.4% vs 14.6%); per the authors' later paper the 16.0% camera-ready figure was teacher-forced, 26.9% free-running. Landmark fusion and NLLB are familiar.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS2 test, visual-only sentence WER (LRS3 in basis)",
+  "paper": "17.4% (arXiv v1, 2025-07); 16.0% in the camera-ready version; 26.9% when re-scored by the authors with free-running decoding (LRS3: 21.0%, 20.3%, 38.7%)",
+  "prior_best": "14.6% at 3,448 h including automatic labels [@ma2023autoavsr]; at 818 h of human labels, 27.6 ± 0.2% over ten runs [@ma2022visual]",
+  "today": "12.6% with 656 labelled and 2,649 unlabelled hours, no language model [@haliassos2026usr2]",
+  "basis": "Same test sets and metric. Every reported figure is above the 14.6% best; the camera-ready 16.0% and 20.3% rest on teacher-forced Stage 1 decoding. Against the authors' own Auto-AVSR baseline fine-tuned from the same weights on the same data [@teng2026hpvsr], the free-running system is 6.1 points better on LRS2 (26.9% vs 33.0%) and 8.9 points worse on LRS3 (38.7% vs 29.8%)."
+ },
+ "position": "At first release the 17.4% LRS2 WER stood below Auto-AVSR's 14.6%, and USR 2.0 now reaches 12.6%. Per the authors' later paper the camera-ready 16.0% used teacher-forced Stage 1 decoding; free-running it is 26.9% on LRS2 and 38.7% on LRS3, against 33.0% and 29.8% for their Auto-AVSR baseline fine-tuned from the same weights. Changed M06 (dense landmark graph fused with video), M07 (NLLB maps phoneme strings to sentences) and M03 (random phoneme errors in text-stage training) are standard: landmark-video fusion and text-trained unit-to-word stages came earlier, and the synthetic-error variant, new in training, shows little or no gain once Stage 1 runs free. M12 is behind: test-time decoding unstated and the noise level chosen on test results, with no run spread. The claim of using only LRS3 data omits the Auto-AVSR initialization, whose checkpoint is not named."
+}

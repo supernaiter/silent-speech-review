@@ -154,7 +154,7 @@ Data behind this review. Full texts of the papers are not included.
 - [AVSRBench: A Multi-Condition AVSR Benchmark](../avsrbench-a-multi-condition-avsr-benchmark/) (2026). Zero-shot cross-corpus AVSR testing and a video-call test set are standard after WildVSR; each condition mixes several shifts, without repeated runs.
 - [Beyond Intelligibility: Minute-Long Lip-to-Speech](../beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction carries the gains; the cascade, one-minute test set and content measures are standard; headline ratios omit AlignDiT.
 - [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
-- [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/) (2026). LLM N-best correction with audible context and transcript-conditioned AV regeneration are standard; the context's increment is never measured and no LRS3 number places it.
+- [Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction](../phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction/) (2026). Below the best LRS2 result at release (17.4% vs 14.6%); per the authors' later paper the 16.0% camera-ready figure was teacher-forced, 26.9% free-running. Landmark fusion and NLLB are familiar.
 
 ---
 
