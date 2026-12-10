@@ -203,6 +203,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient |  | Sec. 5 |
 | Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography | 2008 | Sec. 3.4 |
 
+## emg-speaking-mode-compensation
+
+- Table: [`emg-speaking-mode-compensation.csv`](emg-speaking-mode-compensation.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Include EMG speech recognizers that record silent (mouthed, non-audible, subvocal) speech together with audible or whispered speech from the same speakers and report a recognition measure on the silent EMG; classify each by how the silent recognizer uses the other mode: (A) mode-specific training only, (B) models, alignments or pooled training data from audible or whispered EMG (cross-modal testing, cross-modal labeling, mixed training), (C) signal-level mapping of silent EMG toward the other mode. Boundary: silent-only corpora, audible-only recognizers, EMG-to-speech synthesis without a recognition measure, speaking-mode classification, reviews and neuroscience studies are excluded; versions merged by title; every work the target cites is decided.
+- Used in: [Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition](../../reviews/impact-of-lack-of-acoustic-feedback-in-emg-based-silent-speech-recognition/)
+
 ## few-shot-user-vocabulary-enrollment
 
 - Table: [`few-shot-user-vocabulary-enrollment.csv`](few-shot-user-vocabulary-enrollment.csv) (1526 slot-filled, 30 pattern match, usual design in 7, 3 read in full)
