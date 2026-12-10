@@ -1,0 +1,60 @@
+{
+ "target": "arxiv-2507.18863",
+ "first_public": "2025-07",
+ "population": "Sentence-level lip-reading / VSR / AVSR studies: study record names lip reading, VSR, AVSR or an LRS2/LRS3 benchmark together with sentence-level, continuous or open-vocabulary recognition (pattern of the M06 sentence-lipreading-sequence-objective topic table); 624 unique studies without the target, versions merged by title key and ISCA archive id; dated against 2025-07 (prior before 2025-01, concurrent 2025-01 to 2026-01, later after 2026-01). The LRS2 subset (125 unique studies) is used for M12. Whole collection (7,274 unique studies) for the any-signal searches in M03 and M07.",
+ "changed": [
+  "M03",
+  "M06",
+  "M07"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "LRS2/LRS3 broadcast and TED video lineage.",
+  "M02": "Phoneme labels from transcripts via grapheme-to-phoneme conversion, as in phoneme CTC lip reading (Shillingford et al. 2018); counted under M06.",
+  "M04": "Voiced speech video at test time.",
+  "M05": "Single RGB camera, mouth crops; landmarks are derived from the same frames.",
+  "M08": "Sentence text.",
+  "M09": "Offline benchmark, no confirmation.",
+  "M10": "Offline benchmark, no correction.",
+  "M11": "Official LRS2/LRS3 test transcripts.",
+  "M13": "Offline GPU evaluation."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "lip-landmark-geometric-stream",
+   "reuse": "components/M06/lip-landmark-geometric-stream.json",
+   "inclusion_rule": "Sentence-level population above; design: facial or lip landmarks enter the recognizer as a feature stream next to pixels (fusion), and whether the stream is encoded by graph convolution. Boundary: landmarks used only to crop or align do not count; related-work mentions count (upper bound).",
+   "metric": "LRS2/LRS3 WER with and without the landmark stream"
+  },
+  {
+   "slot": "M06",
+   "topic": "sentence-lipreading-sequence-objective",
+   "reuse": "components/M06/sentence-lipreading-sequence-objective.json",
+   "inclusion_rule": "Sentence-level population above; designs: phoneme training targets, phoneme CTC, and a separate phoneme- or viseme-to-word stage. Boundary: mentions in related work count (upper bound); versions merged.",
+   "metric": "LRS2/LRS3 WER"
+  },
+  {
+   "slot": "M07",
+   "topic": "use-time-language-model-visual-speech",
+   "reuse": "components/M07/use-time-language-model-visual-speech.json",
+   "inclusion_rule": "Sentence-level population above, plus the whole collection for a pretrained language model fed decoded phoneme strings; design: what maps phonetic units to words at use time.",
+   "metric": "LRS2/LRS3 WER"
+  },
+  {
+   "slot": "M03",
+   "topic": "phoneme-error-augmentation-for-text-reconstruction",
+   "inclusion_rule": "Any decoder in the whole collection whose phoneme- or viseme-to-text (or -to-word) model is trained on synthetically corrupted unit strings (random insertion, deletion, substitution, swapping, masking) or on recognizer outputs. Boundary: corruption applied only at evaluation, image or audio augmentation, label noise in the recognizer's own targets, and perception studies of phoneme errors are excluded.",
+   "metric": "WER with and without phoneme-error training"
+  },
+  {
+   "slot": "M12",
+   "topic": "lrs2-visual-only-sentence-evaluation",
+   "reuse": "components/M12/lrs2-visual-only-sentence-evaluation.json",
+   "inclusion_rule": "LRS2 subset of the sentence-level population (visual-only WER or CER on LRS2); classified by whether a run spread is reported, whether selection data are named, and how decoding at test time is stated.",
+   "metric": "LRS2 visual-only WER"
+  }
+ ]
+}
