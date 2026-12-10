@@ -953,5 +953,46 @@
    }
   ],
   "note": "Prior-time population of the published table's ledger pattern (14 unique, 1 date unresolved); screened on content: 3 synthesis studies train with an auxiliary unit loss, 11 excluded."
+ },
+ "known_item_recall_vocoder-based-speech-synthesis-from-silent-videos": {
+  "seeds": [
+   "isca-toth18-multitask",
+   "isca-toth18_interspeech",
+   "isca-toth18_mtlussi",
+   "arxiv-2302.08841"
+  ],
+  "papers": 2,
+  "papers_found": 2,
+  "recall": 1.0,
+  "note": "two known papers: Toth et al. 2018 (three versions, found through isca-toth18_interspeech) and Kim et al. 2023; counted per paper"
+ },
+ "usual_approach_at_target_time_vocoder-based-speech-synthesis-from-silent-videos": {
+  "cutoff": "prior = first public before 2019-10 (target arXiv 2020-04)",
+  "keyword_matched_prior_unique": 6,
+  "keyword_matched_prior": {
+   "isca-toth18_interspeech": "ultrasound-to-speech network with an auxiliary phone-state (HMM state) loss: include",
+   "arxiv-1805.11685": "lip-reading recognition, no synthesis",
+   "arxiv-1807.08469": "visual keyword spotting, no synthesis",
+   "arxiv-1810.00108": "audio-visual recognition, no synthesis",
+   "isca-cisar05_avsp": "audio-visual corpus, no synthesis",
+   "isca-yamamoto98_icslp": "speech-to-lip synthesis, acoustic input"
+  },
+  "video_to_speech_prior": {
+   "population": 10,
+   "with_text_loss_on_shared_encoder": 0,
+   "note": "the 10 classified prior video-to-speech synthesizers of the M06 audit of this review; LipSound trains a CTC lip reader on generated spectrograms as a second stage, Kumar et al. 2018 trains its text classifier separately"
+  },
+  "design": "acoustic targets only",
+  "n_with_aux_unit_loss": 1,
+  "tier": "pattern match, screened in the text"
+ },
+ "state_of_the_art_vocoder-based-speech-synthesis-from-silent-videos": {
+  "pid": "arxiv-2302.08841",
+  "year": 2023,
+  "metric": "LRS2 ASR WER of synthesized speech, with against without the feature-level CTC loss (output-level ASR supervision kept)",
+  "value": 60.54,
+  "unit": "%",
+  "timing": "later",
+  "note": "different corpus from the target (GRID); not used as a table cell"
  }
 }
