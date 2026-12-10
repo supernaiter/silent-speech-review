@@ -790,7 +790,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`multilingual-lipreading-run-spread-and-baselines.csv`](multilingual-lipreading-run-spread-and-baselines.csv) (6960 slot-filled, 9 pattern match, usual design in 5, 1 read in full)
 - Inclusion rule: Video-input lip-reading decoders with text output whose own experiments use two or more languages or transfer across languages: the 7 prior studies of this review's M03 population, the two [concurrent] mTEDx studies read, and the target (excluded from counts). Each is classified from its full text by the uncertainty it reports: run-to-run spread (mean and standard deviation over runs or seeds) or a confidence interval on the test WER. Boundary: a spread across test subsets is not counted; versions counted once.
-- Used in: [Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge](../../reviews/lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua/)
+- Used in: [A Transfer Learning Framework for Cross-Lingual Visual Speech Recognition with Script-Aware Transliteration](../../reviews/a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit/), [Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge](../../reviews/lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

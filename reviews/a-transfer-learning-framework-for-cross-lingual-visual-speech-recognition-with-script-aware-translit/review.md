@@ -4,7 +4,7 @@ Chowdhury Isfatul Karim, Animesh Bhattacharjee, Md Golam Tawhid Fahad, Md Rafid 
 
 ## Verdict
 
-On LRW-AR the headline 79.77% top-1 word accuracy of the paper [[1]](#ref-1) was below the best earlier result on the same split, 85.85% (83.45% from video alone) [[2]](#ref-2), and still is; on LipBengal its 45.83% has no shared measure, the [concurrent] native-script model scoring 21.85% exact match with unrestricted output [[3]](#ref-3). Both changed components are standard: Latin transliteration of labels (M02) follows the Roman-text targets Zero-AVSR used for Arabic [[4]](#ref-4), and English-pretrained transfer (M03) is the design of 17 of 32 earlier cross-lingual lip-reading studies (Appendix). The evaluation (M12) is behind: the from-scratch LRW-AR baseline, 70.76%, sits below all five earlier systems on that split, so the 9.01-point transfer gain starts from a level the field had passed without transfer. The 35.23-point transliteration gain starts from a native-script run at 100.18% WER, a failed run rather than a property of Bengali script.
+On LRW-AR the headline 79.77% top-1 word accuracy of the paper [[1]](#ref-1) was below the best earlier result on the same split, 85.85% (83.45% from video alone) [[2]](#ref-2), which the authors report as context (Sec. 4.2), and still is; on LipBengal its 45.83% has no shared measure, the [concurrent] native-script model scoring 21.85% exact match with unrestricted output [[3]](#ref-3). All three examined components are standard: Latin transliteration of labels (M02) follows the Roman-text targets Zero-AVSR used for Arabic [[4]](#ref-4); English-pretrained transfer (M03) and one run each (M12) are what most earlier cross-lingual lip-reading studies use (Appendix). The from-scratch LRW-AR baseline, 70.76%, sits below all five earlier systems on that split, so the 9.01-point transfer gain starts from a baseline the field had passed with no pretraining described.
 
 ## Against the field, component by component
 
@@ -12,25 +12,25 @@ On LRW-AR the headline 79.77% top-1 word accuracy of the paper [[1]](#ref-1) was
 
 **Usual approach:** 27 of 30 earlier cross-lingual lip-reading studies train on native-script labels or word classes; 3 use a shared Roman or phonetic alphabet (Appendix).
 
-**State of the art:** on LipBengal's speaker-disjoint split the [concurrent] native-script character model reaches 21.85 ± 1.45% exact match over five seeds, unrestricted output, no pretraining [[3]](#ref-3); Zero-AVSR (2025) trains Arabic on Roman text (81.4% WER, MuAViC sentences, audio-visual, Table 2) [[4]](#ref-4).
+**State of the art:** the [concurrent] native-script character model (2026) reaches 21.85 ± 1.45% exact match on LipBengal (five seeds, unrestricted output, no pretraining) [[3]](#ref-3).
 
-Pinyin has served Mandarin lip reading since 2019 [[5]](#ref-5). The evidence for transliteration is one pair of 100-epoch runs, 100.18% to 64.95% WER (Table 2). The authors blame a grapheme inventory that "exceeds practical CTC vocabulary sizes" (Sec. 3.3), yet the inventory is small: up to 73 classes in the dataset's CTC baseline, which reached 84.6% on a random split [[6]](#ref-6), and 58 units in the [concurrent] model, against about 30 Latin symbols here; Ma et al. decode Chinese characters on CMLR at 9.1 ± 0.05% CER [[7]](#ref-7). Verdict: standard.
+Pinyin has served Mandarin lip reading since 2019 [[5]](#ref-5). The 35.23-point transliteration gain rests on one pair of 100-epoch runs, 100.18% to 64.95% WER (Table 2), the first a failed run rather than a property of Bengali script. The authors blame a grapheme inventory that "exceeds practical CTC vocabulary sizes" (Sec. 3.3), yet the inventory is small: up to 73 classes in the dataset's CTC baseline, 84.6% on a random split, not the speaker-disjoint one the target credits to it (Sec. 3.2) [[6]](#ref-6), and 58 units in the [concurrent] model, against about 30 Latin symbols here. Verdict: standard.
 
 ### M03 Training and adaptation: English-pretrained encoder transfer
 
-**Usual approach:** 17 of 32 earlier cross-lingual studies fine-tune an encoder trained on English or external video (Appendix); LRWR compared LRW-pretrained and from-scratch networks on Russian words, 54% against 49% (Table 2) [[8]](#ref-8).
+**Usual approach:** 17 of 32 earlier cross-lingual studies fine-tune an encoder trained on English or external video (Appendix).
 
-**State of the art:** 85.85% top-1 on LRW-AR (Daou et al., 2025, video plus lip landmarks), 83.45% from video alone [[2]](#ref-2).
+**State of the art:** 85.85% top-1 on LRW-AR (video plus lip landmarks, 2000 epochs, Sec. 5.1), 83.45% from video alone [[2]](#ref-2).
 
-The claim of "The first systematic visual-only transfer study (to our knowledge) from an English-pretrained encoder to two typologically distinct non-Latin scripts" (Sec. 1) holds only for this benchmark pair; English-to-Mandarin [[7]](#ref-7) and English-to-Russian transfer [[8]](#ref-8) predate it (Appendix). The learning-rate result is solid: 20.13- and 15.80-point WER swings (Table 7) dwarf the 1.45-point seed spread on LipBengal [[3]](#ref-3). Verdict: standard.
+The authors limit their "first systematic" claim to two benchmarks (Sec. 1); English-to-Mandarin [[7]](#ref-7), English-to-Russian (LRW pretraining 54% against 49% from scratch) [[8]](#ref-8) and English-to-Japanese transfer, the last cited by the target as reference 13 (Sec. 2) yet called "intra-script" (Sec. 1), predate it (Appendix). The best learning-rate multiplier, 1.0× of base 10−4 (Table 7), is twice the 5×10−5 peak rate stated in Table 4 and Sec. 3.4. Verdict: standard.
 
 ### M12 Evaluation: a scratch baseline below earlier work on the same split
 
 **Usual approach:** 24 of 30 earlier cross-lingual studies report no run spread (Appendix); neither does the paper, as its authors state (Sec. 5).
 
-**State of the art:** Ma et al. (2022) report ten-run standard deviations [[7]](#ref-7); on LRW-AR the best earlier video-only network reaches 83.45%, with no pretraining described (Sec. 5.1) [[2]](#ref-2).
+**State of the art:** Ma et al. (2022) report ten-run standard deviations [[7]](#ref-7); on LRW-AR a video-only network reaches 83.45% with no pretraining described [[2]](#ref-2).
 
-The paper's scratch model reaches 70.76% (Table 5); networks after Petridis et al., Zhao et al., Ma et al. and Daou et al. reach 78.60% to 85.85% on the same split (Table 3) [[2]](#ref-2). Five earlier systems, from four earlier designs, exceed this baseline; the strongest is the yardstick. The transferred model still trails three of them by 3.46 to 6.08 points, so the gap to 85.85% does not "isolate the cost of script-agnostic transfer" (Sec. 4.2). Verdict: behind, against the best comparable work.
+The five systems of one earlier study reach 78.60% to 85.85% on the same split (Tables 3 and 7) [[2]](#ref-2), all above the 70.76% scratch model (Table 5); the transferred model trails four, by 0.08 to 6.08 points<!--calc-->, two of them landmark-free video networks (83.23%, 83.45%), so the gap to 85.85% is not what "isolates the cost of script-agnostic transfer" (Sec. 4.2). The within-pipeline 9.01-point gain stands; a gain over a well-trained scratch model is not shown. Verdict: standard.
 
 ## The 13 components
 
@@ -47,35 +47,33 @@ The paper's scratch model reaches 70.76% (Table 5); networks after Petridis et a
 | M09 Confirmation | None (offline) | None | – | not applicable |
 | M10 Correction | None (offline) | None | – | not applicable |
 | M11 Reference construction | LRW-AR 16k/2k/2k; LipBengal 90/30/30 speakers | Dataset labels and splits | – | standard |
-| M12 Evaluation | Single runs; scratch baseline 70.76% on LRW-AR | No spread; of 30 prior (24) | [[2]](#ref-2) 83.45% visual-only LRW-AR | behind |
+| M12 Evaluation | One run each; scratch baseline 70.76% on LRW-AR | No spread; of 30 prior (24) | [[2]](#ref-2) 83.45% visual-only LRW-AR | standard |
 | M13 Device and cost | 3.98 ms per clip, RTX 3060 | Rarely reported | – | standard |
 
 ## Where the claims outrun the evidence
 
-- LipBengal's 363,150 (Table 1) counts phoneme utterances; at 488 words per speaker [[6]](#ref-6) the corpus holds about 73,200 word clips, about 87 training clips per word from the [concurrent] split [[3]](#ref-3)<!--calc-->, not "∼20" (Sec. 1).
-- The 14.87- and 28.90-point top-10 gaps are 74% and 53% of errors on LRW-AR and LipBengal<!--calc-->, not "∼15–30%" (Sec. 4.5); isolated words give a language model no context beyond word frequency.
-- Sec. 3.3 gives retroflex stops their own digraphs for lip shape; Sec. 4.5 calls the contrast "inherently invisible".
-- The best LRW-AR row (20.23%, 600-epoch protocol) equals the 100-epoch learning-rate row (Table 7, Sec. 4.1).
+- LipBengal's 363,150 (Table 1) counts phoneme utterances; 488 words per speaker [[6]](#ref-6) gives about 73,200 word clips, about 87 training clips per word on the [concurrent] split [[3]](#ref-3)<!--calc-->, not "∼20" (Sec. 1).
+- Top-10 gaps of 14.87 and 28.90 points are 74% and 53% of LRW-AR and LipBengal errors<!--calc-->, not "∼15–30%" (Sec. 4.5).
+- Sec. 3.3 and Table 9 give retroflex stops their own digraphs and viseme group; Sec. 4.5 calls the contrast "inherently invisible".
+- The authors equate the best LRW-AR row with the 100-epoch 1.0× run (Sec. 4.2), yet at 0.5× the 100-epoch run (22.58% WER, Table 7) beats the full protocol (22.98%, Table 6), and the freezing ablation peaks at 70.81% top-1 (Sec. 4.3).
 
 ## What the field needs next
 
-1. M12: an LRW-AR scratch baseline at the 83.45% level, then transfer over it, with several seeds.
-2. M02: native-script characters, Latin characters and word-class heads under one budget on LipBengal's speaker-disjoint split.
-3. M03: sentence-level Arabic (MuAViC), where transliteration changes the output space.
+1. M12: transfer over an LRW-AR scratch baseline at the 83.45% level, with several seeds.
+2. M02: native-script, Latin-character and word-class targets under one budget on one LipBengal speaker split.
 
 ## Questions for the authors
 
-- Does top-1 come from the word-classification head or a CTC decode matched to the lexicon?
-- Do LRW-AR test speakers appear in training?
-- Why does the full-protocol best equal the 100-epoch learning-rate row?
+- Which epoch budget produced the 70.76% scratch row, and do LRW-AR test speakers appear in training?
+- Which learning rate produced 20.23%: 10−4 or 5×10−5?
 
 ## Appendix: literature search
 
 Target first public 2026-12 (arXiv v1, 9 Dec 2026); prior means first public before 2026-06, [concurrent] 2026-06 to 2027-06; month from the arXiv id or earliest version, else year. One setting for all three topics: lip-reading, VSR and AVSR decoders with text output that share or transfer a model across languages, merged by real title.
 
 - M02, romanized-and-automatic-label-supervision-multilingual-avsr (topic table, appended). Inclusion rule: the table's setting re-dated to this target, each prior study classified by the script of its target-language training labels; pinyin-named class lists count as word classes. Counts: slot-filled 31, keyword matches 95 unique studies at the table date; all 278 candidate entries keep their decisions and 112 added entries were decided (target references 13 and 18 included without source text, reference 22 excluded, LRW-AR and LipBengal studies excluded as single-language). Population: 32 prior, 1 [concurrent], 1 date unresolved. Native-script or word-class targets 27 of 30 prior with text; Roman or phonetic 3 (Luo et al. 2020, Tujia 2023, Zero-AVSR) of 4 keyword matches. Read in full: [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6), [[3]](#ref-3).
-- M03, cross-lingual-encoder-transfer-to-video-speech (topic table, appended). Inclusion rule: the same 32 prior studies, classified by initialisation of the target-language model. Counts: slot-filled 1,526, keyword matches 468 unique studies in the table; here 20 keyword matches over 30 texts, transfer from another language 17 of 32 after the design check, other designs 15. Read in full: [[2]](#ref-2), [[8]](#ref-8), [[7]](#ref-7).
-- M12, multilingual-lipreading-run-spread-and-baselines (topic table, appended). Inclusion rule: the same population classified by run spread or interval (spread over test subsets excluded), plus every earlier LRW-AR and LipBengal result. Counts: slot-filled 6,960, keyword matches 9 unique studies in the table; here 8 keyword matches, spread or interval 6 of 30, none 24. LRW-AR: one earlier study, five systems, 78.60% to 85.85%. Read in full: [[2]](#ref-2), [[7]](#ref-7).
+- M03, cross-lingual-encoder-transfer-to-video-speech (topic table, appended). Inclusion rule: the same 32 prior studies, classified by initialisation of the target-language model. Counts: slot-filled 1,526, keyword matches 468 unique studies in the table; here 20 keyword matches over 30 texts, transfer from another language 17 of 32 after the design check, other designs 15; the two prior studies without source text are classified by the target's own account of them (Sec. 2), hence 32 here against 30 in M02 and M12. Read in full: [[2]](#ref-2), [[8]](#ref-8), [[7]](#ref-7).
+- M12, multilingual-lipreading-run-spread-and-baselines (topic table, appended). Inclusion rule: the same population classified by run spread or interval (spread over test subsets excluded), plus every earlier LRW-AR and LipBengal result. Counts: slot-filled 6,960, keyword matches 9 unique studies in the table; here 8 keyword matches, spread or interval 6 of 30, none 24. LRW-AR: one earlier study, five systems, 78.60% to 85.85%, too few papers for a behind verdict. Read in full: [[2]](#ref-2), [[7]](#ref-7).
 - Same-group priors: none in the collection.
 
 ## References
