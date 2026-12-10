@@ -1,0 +1,61 @@
+{
+ "target": "arxiv-2602.01879",
+ "changed": [
+  "M08",
+  "M02"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Gaddy open-vocabulary EMG corpus: voiced and silent reading by one speaker",
+  "M03": "Per-speaker training of the EMG encoder (Gaddy lineage); face-voice modules trained on LRS3 (Hear Your Face lineage)",
+  "M04": "Silent articulation with DTW transfer of voiced targets (Gaddy 2020 lineage)",
+  "M05": "Gaddy 8-channel surface EMG; a still face image added for voice only",
+  "M06": "Transformer EMG encoder to ContentVec features, VITS-style decoder with NSF F0 conditioning",
+  "M07": "No lexicon or language model at use time",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Gaddy test split; voiced-paired speech as reference for silent pitch metrics",
+  "M13": "Laboratory recordings, offline"
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "biosignal-to-speech-voice-control",
+   "inclusion_rule": "Include studies that synthesize speech audio from a non-acoustic speech signal (surface EMG, mouth or face video, ultrasound, articulography, neural recordings) and set the output voice through a speaker representation, whether taken from reference audio, a speaker label or a face image. Boundary: exclude single-voice systems that only reproduce the recorded speaker, text-to-speech after text decoding, and conversion from acoustic input (whisper, NAM); count versions of one study once.",
+   "pattern": "(?s)(?=.*(to-speech|speech synthesis|synthesi[sz]ed speech|voicing|vocoder|speech reconstruction))(?=.*(multi-speaker|multi-voice|speaker embedding|target speaker|voice conversion|unseen speaker|zero-shot|voice control|speaker identity))",
+   "design_field": "speaker|voice|identity|output",
+   "design_regex": [
+    "reference_audio=reference (audio|speech|utterance)|speaker embedding (extracted )?from (the |a )?(reference |target )?(audio|speech|utterance)",
+    "face_image=(face|facial) image|from (the )?face|vision-guided speaker|visual speaker embedding|face-based voice",
+    "speaker_label=speaker (id|label|one-hot|lookup)"
+   ],
+   "metric": "WER of synthesized speech (ASR), lower better"
+  },
+  {
+   "slot": "M02",
+   "topic": "ssl-speech-unit-target",
+   "inclusion_rule": "Include studies that synthesize speech from a non-acoustic speech signal and train the signal encoder to predict self-supervised speech representations (HuBERT units, soft units, ContentVec, wav2vec features) derived from paired or aligned audio, instead of or besides spectral targets. Boundary: exclude recognition-only studies, targets the model generates itself, and acoustic-input conversion; count versions once.",
+   "pattern": "(?s)(?=.*(to-speech|speech synthesis|synthesi[sz]ed speech|voicing|vocoder|speech reconstruction))(?=.*(hubert|soft (speech )?unit|speech unit|contentvec|wav2vec|self-supervised speech))",
+   "design_regex": [
+    "mel_target=mel[- ]spectrogram|mel features|mfcc",
+    "ssl_units=hubert|soft (speech )?units?|speech units|contentvec|wav2vec",
+    "pitch_removed=pitch[- ]flatten|flattened pitch|pitch (shift|perturb)|information perturbation|remov\\w* (the )?pitch"
+   ],
+   "metric": "WER of synthesized speech on silent EMG, lower better"
+  },
+  {
+   "slot": "M12",
+   "topic": "silent-emg-voicing-benchmark",
+   "inclusion_rule": "Include studies that synthesize audible speech from silently articulated surface EMG on the Gaddy open-vocabulary corpus and score it by ASR or listener transcription. Boundary: exclude recognition-only (text output) studies, other corpora, and voiced-EMG-only results; count versions once.",
+   "pattern": "(?s)(?=.*(gaddy|digital voicing|open[- ]vocabulary (semg|emg)))(?=.*(to-speech|synthesi|voicing|vocoder))",
+   "design_regex": [
+    "whisper_asr=whisper",
+    "deepspeech_asr=deepspeech|deep speech",
+    "listener_transcription=human transcri|listeners? transcri|manual transcri"
+   ],
+   "metric": "silent-EMG WER of synthesized speech, lower better"
+  }
+ ]
+}
