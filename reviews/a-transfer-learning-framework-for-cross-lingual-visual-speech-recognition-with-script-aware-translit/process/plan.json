@@ -1,0 +1,90 @@
+{
+ "target": "arxiv-2612.14327",
+ "first_public": "2026-12",
+ "window": "prior before 2026-06; [concurrent] 2026-06 to 2027-06",
+ "setting": "cross-lingual lip-reading, VSR and AVSR decoders with text output that share or transfer a model across languages (one setting for M02, M03, M12); same-benchmark comparators on LRW-AR and LipBengal named separately",
+ "slots": {
+  "M02": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "romanized-and-automatic-label-supervision-multilingual-avsr",
+     "reuse": "components/M02/romanized-and-automatic-label-supervision-multilingual-avsr.json",
+     "inclusion_rule": "Cross-lingual decoders re-dated to 2026-12, classified by the script of the target-language training labels: native script or word classes against a shared Roman or phonetic Latin alphabet. Boundary: pinyin-named class lists count as word classes; single-language pinyin cascades are named separately.",
+     "design_regex": [
+      "roman_or_phonetic_target"
+     ],
+     "metric": "word accuracy or WER/CER on the target-language benchmark"
+    }
+   ]
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "cross-lingual-encoder-transfer-to-video-speech",
+     "reuse": "components/M03/cross-lingual-encoder-transfer-to-video-speech.json",
+     "inclusion_rule": "Same population, classified by initialisation of the target-language model: encoder trained on another language or external video then fine-tuned, against other designs. Boundary: related-work mentions do not count.",
+     "design_regex": [
+      "transfer_from_english"
+     ],
+     "metric": "LRW-AR top-1 word accuracy"
+    }
+   ]
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "multilingual-lipreading-run-spread-and-baselines",
+     "reuse": "components/M12/multilingual-lipreading-run-spread-and-baselines.json",
+     "inclusion_rule": "Same population, classified by run spread or confidence interval; plus every earlier result on the LRW-AR split and LipBengal for baseline strength.",
+     "design_regex": [
+      "run_spread"
+     ],
+     "metric": "top-1 word accuracy of from-scratch baselines on LRW-AR"
+    }
+   ]
+  },
+  "M01": {
+   "class": "inherited",
+   "lineage": "public corpora"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "voiced speech video"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "grayscale lip crops (LipBengal preprocessing)"
+  },
+  "M06": {
+   "class": "inherited",
+   "lineage": "Visual Efficient Conformer, Burchi and Timofte 2023"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "no language model"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "closed-vocabulary words (LRW style)"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "none"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "none"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "dataset labels and splits"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "GPU latency"
+  }
+ }
+}
