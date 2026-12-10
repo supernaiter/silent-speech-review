@@ -1,0 +1,12 @@
+{
+ "short": "With word timing given, beat earlier listening-MEG text decoders over their own chance levels (BLEU-1 +.14 vs +.07); the decoder is borrowed, and its language-model gains also appear on noise.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "sentence decoding from listening MEG on the Gwilliams (MEG-MASC) stories shared with NeuGPT; the paper is given word onsets and sentence length, NeuGPT is not; Table 6 row and caption disagree on the test story",
+  "paper": "BLEU-1 .18, CER .71, BERTScore .79-.80 (Table 2); over its own random baseline +.14, -.20, +.02 to +.03",
+  "prior_best": "over its own random baseline: BLEU-1 +.07 [@yang2024neugpt]; CER -.10 (NeuSpeech, same table); BERTScore at most +.003",
+  "today": "no later result on this split; 65.6% WER with one observation per word on a narrower 92-word clinical benchmark [@jayalath2026shortcuts], which also finds joint decoding plus rescoring close to or worse than the language model alone",
+  "basis": "Largest gain over chance on shared data, but with oracle word timing the comparator lacks; without alignment the pipeline is at random selection on BLEU-1 (Table 5)."
+ },
+ "position": "With word onsets and sentence length given, which NeuGPT does not receive, the paper [@jayalath2025unlocking] gains more over its own random baseline on the shared Gwilliams listening data than earlier systems over theirs: BLEU-1 +.14 against +.07 for NeuGPT, CER −.20 against −.10 for NeuSpeech [@yang2024neugpt]; without alignment it is at random on BLEU-1 (.07–.08 against .07, Table 5). The carrier is the word-aligned joint decoder from the [concurrent] d'Ascoli line [@dascoli2025], and decoding with given word timing has a 2023 precedent [@wang2023megsemantic]: standard. Language-model rescoring and in-filling (M07) are standard and add .06 BLEU-1 on MEG but .08 on noise, and [later] work finds joint decoding plus rescoring close to or worse than the language model alone [@jayalath2026shortcuts]. Selective pooling (M03) is standard: a 2.1–2.3-fold top-10 gain from a near-chance start, after a 2024 pooling gain [@ridge2024], with Gwilliams BLEU-1 unchanged (.18, Table 2). On LibriBrain the headline +.18 BLEU-1 over random is .10 over noise."
+}

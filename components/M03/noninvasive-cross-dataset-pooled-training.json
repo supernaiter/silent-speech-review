@@ -1,0 +1,997 @@
+{
+ "topic": "noninvasive-cross-dataset-pooled-training",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(\\bmeg\\b|\\beeg\\b|magnetoenceph|electroenceph).{0,600}(pool(ed|ing)? (data|datasets|across)|joint(ly)? train|multiple datasets|across datasets|cross-dataset|harmoni[sz]|combin(e|ing) datasets)",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening to or reading words, sentences or stories), any decoder type. Boundary: a study that also decodes imagined or spoken items counts when it decodes a perception condition; excluded are production-only tasks (imagined, covert, mimed, spoken, read aloud, typed), reviews, datasets without a decoder, neurophysiology or clinical studies without a language decoder, acoustic or envelope reconstruction, attention decoding, sub-word units or speech detection only, visual-image captioning, selection spellers and other signals (fMRI, fNIRS, intracranial). Versions and further reports of one study are merged. Works the target cites that are absent from the collection are added and decided by the same rule. prior = first public before 2024-11; [concurrent] 2024-11 to 2025-11 (target first public 2025-05, arXiv:2505.13446v1); [later] after 2025-11. Design compared here: M03 training pool. Other designs: M07 language model used at inference (none; pretrained language model as text generator; separate language model scoring brain evidence at inference); M03 training pool (one dataset; corpora pooled from one recording setup; recordings pooled across scanners; self-supervised cross-dataset pre-training only); M12 controls (no-brain input: noise, shuffled, synthetic or language-model-only).",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 20,
+  "string_match_unique": 20,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [],
+  "pattern_counts": [],
+  "metric_pattern": "top-?10|accuracy",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "right command accuracy",
+   "value": 100,
+   "unit": "%",
+   "raw": "20/20 = 100%",
+   "pid": "bioeng-10-00649-imagined-eeg",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "95.3% healthy (vs 70.1%)",
+   "value": 95.3,
+   "unit": "% accuracy",
+   "raw": "healthy-participant word accuracy vs 70.1% single-subject",
+   "pid": "isca-inoue25b_interspeech",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "ASR accuracy",
+   "value": 72.13,
+   "unit": "percent",
+   "raw": "grand-average accuracy with ASR (ns)",
+   "pid": "doi-10.3389-fnins.2022.869426",
+   "year": 2022,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best within-category pairwise accuracy 62.7% (BCI 2020); only Nguyen 2018 + BCI 2020 >60% mean",
+   "value": 62.7,
+   "unit": "percent",
+   "raw": "strongest best-model accuracy reaching 62.7% on the BCI 2020 dataset",
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "cited accuracy",
+   "value": 39.73,
+   "unit": "%",
+   "raw": "39.73",
+   "pid": "doi-10.14569-ijacsa.2024.0150242",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy_variance",
+   "value": 1,
+   "unit": "binary",
+   "raw": "varied accuracies across datasets/methods",
+   "pid": "pmc-11679664-eegrev",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "six-class IS decoding accuracy",
+   "value": 0.165,
+   "unit": "probability",
+   "raw": "six-class EEG IS decoding accuracy 0.165 (F1=0.137) ~chance",
+   "pid": "doi-10.3389-fnhum.2026.1838064",
+   "year": 2026,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2410.20916",
+   "key": "t:neugptunifiedmultimodalneuralgpt",
+   "title": "NeuGPT: Unified multi-modal Neural GPT",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "4). | task_family=semantic_or_intent_decoding | intended_use_cases=research_of_inner_speech | language=English stories (MEG-MASC) | acoustic_mode=no_vocalization | motor_mode=inner_speech_unspecified | Cohort.demographics=27 English-proficient participants listening to stories | dataset_description=MEG-MASC auditory-story MEG; fully separated splits, no sentence overlap, 46% word overlap test-train | split_protocol=sentence_holdout | DataPartition.partition_membership=disjoint train/dev/test segments; 31115 test segments; unique sentences across splits | representation_kind=NeuTokenizer neural-signal",
+   "decision": "include",
+   "reason": "MEG, listening (MEG-MASC); multimodal neural GPT",
+   "first_public": "2024-10",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "t:unlockingnoninvasivebraintotext",
+   "title": "Unlocking Non-Invasive Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation_scope=Ours variants on LibriBrain (greedy/beam+fill/beam+IC fill) | extra.Configuration.configuration_scope=prior MEG B2T baselines (NeuSpeech/MAD/NeuGPT) + ours on NeuGPT splits | extra.Configuration.configuration_scope=random selection + noise inputs + real inputs ablation, 250-word retrieval | extra.Configuration.configuration_scope=selective pooling: joint training target+best auxiliary datasets | EvaluationProtocol.statistical_plan={'metrics': 'WER,CER,BLEU,ROUGE,METEOR,BERTScor",
+   "decision": "target",
+   "reason": "the target",
+   "first_public": "2025-05"
+  },
+  {
+   "pid": "arxiv-2603.26394-catcn",
+   "key": "t:catcnacausalanticausaltemporalconvolutionalnetworkfordirectauditoryattentiondeco",
+   "title": "CA-TCN: A Causal-Anticausal Temporal Convolutional Network for Direct Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s low-frequency correlation between neural response and attended speech | representation_kind=Audio processed causally, EEG anticausally — two streams shifted in opposite temporal directions so each prediction sees stimulus-past and neural-future evidence jointly | ProcessingStep.architecture=TCN with residual connections, depthwise and dilated convolutions; EEG branch recombines channels into stable spatial filters (similar weight distribution across datasets, confirmed by clustering) | EvaluationProtocol.experimental_design=Eight independent trial sets for both SI and SS sche",
+   "decision": "later",
+   "reason": "first public after 2025-11 (2026)",
+   "first_public": "2026"
+  },
+  {
+   "pid": "arxiv-2604.02362",
+   "key": "t:cipherconformerbasedinferenceofphonemesfromhighdensityeegrepresentations",
+   "title": "CIPHER: Conformer-based Inference of Phonemes from High-density EEG Representations",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eview_state=source_checked | Study.study_design=controlled_experiment | Study.research_objective=benchmark dual-pathway EEG phoneme decoding: ERP features vs broadband DDA coefficients through identical Conformer encoders on OpenNeuro ds006104, with strict evidence-tiering and confound controls — positioned as feature-comparison benchmark, not an EEG-to-text system | Study.unit_of_analysis=ds006104 (24 participants, 2 studies, TMS to LipM1/TongueM1/control): six phoneme classification tasks; primary LOSO Study-2 11-class CVC WER; secondary cross-dataset classification flagged confound-vulnerable; ablations + matched-split baselines (EEGNet/ShallowConvNet/LR/LDA) | task_f",
+   "decision": "exclude",
+   "reason": "sub-word units only (phonemes)",
+   "first_public": "2026-04"
+  },
+  {
+   "pid": "arxiv-2606.14120-faconformer",
+   "key": "t:faconformerfrequencyawareconvolutionaltransformerforauditoryattentiondecoding",
+   "title": "FAConformer: Frequency-Aware Convolutional Transformer for Auditory Attention Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "oncentrated — patterns subject-dependent but structured | extra.Output.output_kind=Binary attended-speaker decision per EEG window + interpretable per-band attention weights | Dataset.collection_protocol=Public DTU and KUL corpora; chronological per-subject train/test split (first 90% train), no cross-subject pooling | Claim.claim_scope=EEG bands are not independent features: modeling them as tokens with attention recovers band-specific patterns and cross-band interactions that handcrafted or shallow fusion misses | Claim.claim_scope=Deep band-interaction modeling is worth its added parameters: it lifts accuracy over 12 baselines consistently across datasets and decision windows, and its learned attention maps are interpretable | extra.Limitation.status=acknowledged | extra.L",
+   "decision": "later",
+   "reason": "first public after 2025-11 (2026-06)",
+   "first_public": "2026-06"
+  },
+  {
+   "pid": "arxiv-2608.18114-brain2qwerty2",
+   "key": "t:accuratedecodingofnaturalsentencesfromnoninvasivebrainrecordings",
+   "title": "Accurate Decoding of Natural Sentences from Non-Invasive Brain Recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "0.5-45Hz + 50Hz notch; source reconstruction via watershed BEM on inner skull surface | representation_kind=Continuous MEG windows -> character, word and sentence-level representations; keystroke-onset vs asynchronous alignment | ProcessingStep.architecture=Deep asynchronous encoder (Brain2Qwerty v2) trained on delayed-typing; Joint vs per-subject LoRA adapters; pipeline iteratively refined via AI-agent automated code development | EvaluationProtocol.experimental_design=WER and SemER vs synchronous keystroke classifier baseline (Levy 2025) and prior SOTA; data-scaling curve (log-linear); cross-dataset SpanishBCBL comparison; sentence-count/repetition analyses | EvaluationRun.execution_artifacts=Mean WER 39% (0.39+/-0.0",
+   "decision": "later",
+   "reason": "first public after 2025-11 (2026-08); not prior",
+   "first_public": "2026-08"
+  },
+  {
+   "pid": "arxiv-2610.00397",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rection-AAD, source-AAD and envelope reconstruction via conditional flow matching (ATTUNEFLOW) | Study.unit_of_analysis=EEG segments (1-5s windows) + ~50s trials; attended-envelope identification among candidate streams | task_family=semantic_or_intent_decoding | target_population=general_population | tested_population=healthy_volunteers | Cohort.demographics=55 subjects pooled across KU Leuven, DTU and NJU AAD datasets | intended_use_cases=device_control, other | demonstrated_use_cases=research_of_inn",
+   "decision": "later",
+   "reason": "first public after 2025-11 (2026-10)",
+   "first_public": "2026-10"
+  },
+  {
+   "pid": "bioeng-10-00649-imagined-eeg",
+   "key": "t:imaginedspeechclassificationusingeeganddeeplearning",
+   "title": "Imagined Speech Classification Using EEG and Deep Learning",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.research_objective=imagined speech-based brain wave pattern recognition using deep learning on low-cost 8-channel EEG | task_family=command_selection | intended_use_cases=assistive_text_entry, device_control | production_labels=instructed_imagery | acoustic_mode=no_vocalization | elicitation=instructed_content | linguistic_form=expanded_phonological | tested_population=healthy_volunteers | Cohort.demographics=2F/2M, ages 20-56, native English, no prior BCI experience | Cohort.recruitment=Jackson State University IRB-approved protocol; written consent | dataset_description=400 recordings pooled across 4 participants: 100 per command, 25 per participant per command, ~2min each | DataPartition.split_axes=80% train / 20%",
+   "decision": "exclude",
+   "reason": "imagined, covert, silent or spoken production task (outside the perception setting)",
+   "first_public": "2023"
+  },
+  {
+   "pid": "doi-10.1016-j.bspc.2026.109475",
+   "key": "t:progressivetransferlearningunifiesmulticorpuseegforrobustandscalableimaginedspee",
+   "title": "Progressive transfer learning Unifies Multi-Corpus EEG for robust and scalable Imagined-Speech decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Progressive transfer learning Unifies Multi-Corpus EEG for robust and scalable Imagined-Speech decoding | intended_use_cases=speech_restoration, research_of_inner_speech | observed_quantities=neural_activity | decoder_route=closed_set_classification | tested_population=healthy_volunteers | split_protocol=subject_holdout | vocabulary_regime=closed_lexicon | evidence_relation=supported_within_scope | technical_limits=source-corpus numbers are train-fit not held-out; residual subject tail (S14 F1~76); short per-user calibration still needed; single harmonised front-end; English commands only; validation not official test labels | BCIC2020-IV subject-wise transfer mean 91.37%",
+   "decision": "later",
+   "reason": "first public after 2025-11 (2026-05); not prior",
+   "first_public": "2026-05"
+  },
+  {
+   "pid": "doi-10.1101-2023.12.12.571206",
+   "key": "t:adaptiveldaclassifierenhancesrealtimecontrolofaneegbraincomputerinterfaceforimag",
+   "title": "Adaptive LDA classifier enhances real-time control of an EEG Brain-computer interface for imagined-speech decoding",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "data, then online updates; UC=54 selected via Modulated PA matrix; static baseline trained once | system_name=64ch ANT EEG -> PSD(1-70Hz,500ms) -> static vs adaptive-LDA imagined-syllable classifier in closed-loop BCI control | extra.Protocol.evaluation_target=8-fold CV accuracy offline; online control-phase performance (PA); adaptive vs static PA; Modulated PA / consistency / bias matrices for UC selection | Study.negative_findings=no significant difference in CV accuracy between first vs second session; online accuracies remain low (~50-60%) despite adaptive gain | claim=adaptive LDA outperforms static LDA in real-time BCI control (PA 60.1% vs 55.1%); optimal UC consistent across datasets using the same syllable-imagery task | claim=adaptive classifiers are a viable route to handle EEG non-stationarity + c",
+   "decision": "exclude",
+   "reason": "imagined, covert, silent or spoken production task (outside the perception setting)",
+   "first_public": "2023-12"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.0150242",
+   "key": "t:areviewonapplicationsofelectroencephalogramincludesimaginedspeech",
+   "title": "A Review on Applications of Electroencephalogram: Includes Imagined Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.14569-ijacsa.2024.0150242 | doi=10.14569/IJACSA.2024.0150242 | title=A Review on Applications of Electroencephalogram: Includes Imagined Speech | authors=S. Santhakumari, Kamalakannan J (VIT Vellore) | venue=IJACSA 15(2):390-398 | extra.Task.target=survey EEG applications with focus on imagined speech: review acquisition methods, classifiers (SVM/ELM/RF/LDA/DT/CNN/RNN/DBN/DNN/FFNN), electrode-count tradeoffs, and main challenges; identify future direction for imagined-speech decoding | production_labels=instructed_imagery, task_evoked_inner_speech, spontaneous_inner_speech | Dataset.collection_protocol=survey of prior imagined-speech EEG studies across multiple datasets; references span vowels/consonants/words classification and BCI paradigms; 10-20 placement standard, 1-256 channels | m",
+   "decision": "exclude",
+   "reason": "review, survey or position paper",
+   "first_public": "2024"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "key": "t:thelimitsofimaginedspeechdecodingfromeegacrossdatasetcomparisonandcriticalevalua",
+   "title": "The limits of imagined-speech decoding from EEG: A cross-dataset comparison and critical evaluation",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-9694892-v1 | title=The limits of imagined-speech decoding from EEG: A cross-dataset comparison and critical evaluation | authors=Bob Van Dyck, Marc M. Van Hulle | venue=Research Square (preprint) | review_state=source_checked | task_family=phoneme_or_character_classification | task_encoding=task_evoked_inner | production_labels=task_evoked_inner_speech | observed_quantities=neural_activity | intrusiveness=external_noncontact | model_family=svm, cnn, rnn, transformer | technical_essence=Cross-dataset critical evaluation: 7 public + 2 in-house imagined-speech EEG datasets under uniform subject-specific nested CV + pair",
+   "decision": "exclude",
+   "reason": "imagined, covert, silent or spoken production task",
+   "first_public": "2026"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1838064",
+   "key": "t:thecurrentstatusoffoundationmodelsindecodinginnerspeechfromnoninvasivebrainsigna",
+   "title": "The current status of foundation models in decoding inner speech from non-invasive brain signals: a mini review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n=supported_within_scope | claim=current FM/non-FM non-invasive IS decoding remains near chance to low-lexical (6-class EEG IS acc=0.165, F1=0.137; low lexical accuracy despite moderate semantic similarity) — below clinically viable communication thresholds | claim=path forward: unified frameworks integrating complementary non-invasive modalities; standardized sharing (OpenNeuro), harmonized pipelines and BIDS formats; cross-subject/cross-lingual generalization; privacy/consent frameworks against \"mind read",
+   "decision": "exclude",
+   "reason": "review, survey or position paper",
+   "first_public": "2026"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2018.00531",
+   "key": "t:acomparisonofregularizationmethodsinforwardandbackwardmodelsforauditoryattention",
+   "title": "A Comparison of Regularization Methods in Forward and Backward Models for Auditory Attention Decoding",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ls, downsampled to 64 Hz | Representation.feature_dimensions=slowly-varying speech temporal envelope (<10 Hz) mapped to EEG via TRF; regularized coefficient spaces (L2 ridge, L1 lasso, elastic-net mix, Tikhonov) | model_family=linear_model | ProcessingStep.architecture=TRF estimation with multiple regularizers in forward (EEG ← attended audio) and backward (attended envelope ← EEG) directions; classification from attended/unattended fit differences | EvaluationProtocol.test_material_selection=single standardized Fuglsang dataset, controlled preprocessing/evaluation enabling side-by-side method comparison | system_boundary=single dataset and envelope representation; no cross-dataset generalization; regularizers compared only within linear TRF family | SystemConfiguration.system_lifecycle=implemented_",
+   "decision": "exclude",
+   "reason": "envelope reconstruction and attention decoding, no word, segment or sentence decoder",
+   "first_public": "2018"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2022.869426",
+   "key": "t:eareegmeasuresofauditoryattentiontocontinuousspeech",
+   "title": "Ear-EEG Measures of Auditory Attention to Continuous Speech",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "figuration.system_lifecycle=implemented_evaluated | extra.Output.output_kind=attended_speaker_label | claim=cEEGrid ear-EEG reliably identifies the attended speaker in continuous speech — grand-average 71.3% without correction; individually fitted models further raise accuracy | evidence_relation=supported_within_scope | claim=ISC is higher between same-stream attenders (replicating cap-EEG) and spectral entropy decreases over time — neural markers of sustained attention work at the ear | technical_limits=ASR artifact correction gave no significant gain (72.13% vs 71.3%, ns); 1-min segments; offline analysis of pooled datasets | baseline accuracy | ASR accuracy | cohort size",
+   "decision": "exclude",
+   "reason": "auditory attention decoding, no word, segment or sentence decoder",
+   "first_public": "2022"
+  },
+  {
+   "pid": "doi-10.3390-s25216541",
+   "key": "t:stccaspatialtemporalcoupledcrossattentionthroughhierarchicalnetworkforeegbasedsp",
+   "title": "STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=source_checked | Study.study_design=system_proposal | Study.research_objective=decode imagined/inner speech from scalp EEG by coupling spatial and temporal features via cross-attention | Study.unit_of_analysis=single imagined words/syllables per EEG trial across three datasets (Spanish, English Kara One, Chinese) | task_encoding=imagined_utterance | task_family=isolated_word_recognition | target_population=speech_impairment | intended_use_cases=speech_restoration | tested_population=healthy_volunteers | Cohort.demographics=22 subjects total across datasets: Nieto inner-speech 10 native Spanish speakers; Kara One six subjects; private Chinese dataset with five sessions each",
+   "decision": "exclude",
+   "reason": "imagined, covert, silent, read-aloud or spoken production task (outside the perception setting)",
+   "first_public": "2025"
+  },
+  {
+   "pid": "doi-10.7507-1001-5515.202107018",
+   "key": "t:keytechnologyofbraincomputerinteractionbasedonspeechimagery",
+   "title": "[Key technology of brain-computer interaction based on speech imagery] 基于言语想象的脑机交互关键技术",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ewed comparisons: ELM>LDA and RBF-SVM (Min); Gaussian SVM best with little data (suited online, Matsumoto); ANN best on EEG, regularized LDA best on fNIRS (Sereshkeh); classic CSP+SVM pairing common; no single algorithm wins across datasets; DL needs large data and hampers online deployment | InteractionProtocol.feedback_modalities=cue modalities: auditory,",
+   "decision": "exclude",
+   "reason": "imagined, covert, silent or spoken production task (outside the perception setting)",
+   "first_public": "2022"
+  },
+  {
+   "pid": "isca-inoue25b_interspeech",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| ProductionCondition.activity_origin=attempted_speech | modalities=scalp_eeg, surface_emg | Acquisition.signal_quality=EEG/EMG with heterogeneous electrode configurations across datasets (e.g., g.Pangolin 128-ch); multi-corpus pooling | Dataset.content_inventory=64-word silent-speech vocabulary (patient-s",
+   "decision": "exclude",
+   "reason": "imagined, covert, silent or spoken production task",
+   "first_public": "2025"
+  },
+  {
+   "pid": "pmc-11679664-eegrev",
+   "key": "t:systematicreviewofeegbasedimaginedspeechclassificationmethods",
+   "title": "Systematic Review of EEG-Based Imagined Speech Classification Methods",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ncy decomposition, deep learning), classifiers (SVM/SLR/ELM/LDA vs CNN/RNN/TCN) | representation_kind=frequency-spatial EEG features and learned representations | evaluation_mode=qualitative_only | EvaluationProtocol.experimental_design=inclusion limited to studies on publicly available EEG datasets classifying directional words; PRISMA-style structured review 2018-2023 | claim=classification accuracies varied widely across datasets and methods, reflecting EEG complexity/variability | claim=subject-independent approaches and multiclass scalability re",
+   "decision": "exclude",
+   "reason": "review, survey or position paper",
+   "first_public": "2024"
+  },
+  {
+   "pid": "pmc-12808263-3mcpseed",
+   "key": "t:3mcpseedaneegbaseddatasetforchinesepinyinproductioninovertmouthedandimaginedspee",
+   "title": "3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=3M-CPSEED, An EEG-based Dataset for Chinese Pinyin Production in Overt, Mouthed, and Imagined Speech | authors=Ma Xinyu, Jiang Yi, Jiang Ning (West China Hospital / Sichuan University) | venue=Scientific Data (Nature) 2025 | Study.research_objective=3M-CPSEED public EEG dataset for Chinese Pinyin production across overt/mouthed/imagined speech: 20 participants, 4 blocks in one day, 1,800 validated trials; 32-ch Enobio (sub1-15) + 128-ch Neuracle (sub16-20) harmonized at 500Hz | Study.study_design=dataset_resource | dataset_id=3M-CPSEED (Chinese Pinyin, 3 speech modes) | task_family=",
+   "decision": "exclude",
+   "reason": "imagined, covert, silent or spoken production task",
+   "first_public": "2025"
+  },
+  {
+   "pid": "pmc-25146-brainwave",
+   "key": "t:brainwaverecognitionofwords",
+   "title": "Brain wave recognition of words",
+   "year": 1997,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, heard or read words; closed-set recognition of 7 words by prototype matching (Suppes et al. 1997)",
+   "first_public": "1997",
+   "design": "one dataset"
+  },
+  {
+   "pid": "pmc-23179-invariance",
+   "key": "t:invariancebetweensubjectsofbrainwaverepresentationsoflanguage",
+   "title": "Invariance between subjects of brain wave representations of language",
+   "year": 1999,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, heard or read sentences; closed-set recognition of 24 or 48 sentences, prototypes across subjects (Suppes et al. 1999)",
+   "first_public": "1999",
+   "design": "one dataset"
+  },
+  {
+   "pid": "pmc-4319403-bilingual",
+   "key": "t:eegdecodingofspokenwordsinbilinguallisteners",
+   "title": "EEG decoding of spoken words in bilingual listeners",
+   "year": 2015,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, heard words in two languages; closed-set word classification with cross-language transfer",
+   "first_public": "2015",
+   "design": "one dataset"
+  },
+  {
+   "pid": "pmc-6865374-worddecode",
+   "key": "t:howarevisualwordsrepresentedinsightsfromeegbasedvisualworddecodingfeaturederivat",
+   "title": "How are visual words represented? Insights from EEG-based visual word decoding, feature derivation and image reconstruction",
+   "year": 2019,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, read words; pairwise word discrimination and feature derivation",
+   "first_public": "2019",
+   "design": "one dataset"
+  },
+  {
+   "pid": "doi-10.7554-eLife.56972",
+   "key": "t:sharedandmodalityspecificbrainregionsthatmediateauditoryandvisualwordcomprehensi",
+   "title": "Shared and modality-specific brain regions that mediate auditory and visual word comprehension",
+   "year": 2020,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "MEG, heard and lip-read words; single-trial word-identity classification (Keitel et al.)",
+   "first_public": "2020",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2006.01261-eegsep",
+   "key": "t:understandingeffectofspeechperceptionineegbasedspeechrecognitionsystems",
+   "title": "Understanding effect of speech perception in EEG based speech recognition systems",
+   "year": 2020,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, listen and spoken conditions; CTC speech recognition (Krishna et al.)",
+   "first_public": "2020-06",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2009.02816",
+   "key": "t:acomparisonofoscillatorycharacteristicsincovertspeechandspeechperceptiontasks",
+   "title": "A comparison of oscillatory characteristics in covert speech and speech perception tasks",
+   "year": 2020,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, covert speech and speech perception of the same words; closed-set word classification",
+   "first_public": "2020-09",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2105.14787",
+   "key": "t:voiceofyourbraincognitiverepresentationsofimaginedspeechovertspeechandspeechperc",
+   "title": "Voice of Your Brain: Cognitive Representations of Imagined Speech, Overt Speech, and Speech Perception Based on EEG",
+   "year": null,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, imagined, overt and perceived words; 13-class classification",
+   "first_public": "2021-05",
+   "design": "one dataset"
+  },
+  {
+   "pid": "isca-monesi21_interspeech",
+   "key": "t:extractingdifferentlevelsofspeechinformationfromeegusinganlstmbasedmodel",
+   "title": "Extracting Different Levels of Speech Information from EEG Using an LSTM-Based Model",
+   "year": 2021,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, listening; match/mismatch of speech segments with an LSTM",
+   "first_public": "2021-08",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2112.02690",
+   "key": "t:openvocabularyelectroencephalographytotextdecodingandzeroshotsentimentclassifica",
+   "title": "Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification",
+   "year": null,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, reading (ZuCo); word-level EEG features decoded as a sequence by a pretrained BART",
+   "first_public": "2021-12",
+   "design": "corpora pooled from one setup (ZuCo 1.0 and 2.0)"
+  },
+  {
+   "pid": "osf-6ng2k",
+   "key": "t:decodingthetemporaldynamicsofspokenwordandnonwordprocessingfromeeg",
+   "title": "Decoding the temporal dynamics of spoken word and nonword processing from EEG",
+   "year": 2022,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, heard words and nonwords; time-resolved single-trial classification",
+   "first_public": "2022",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "key": "t:decodingspeechperceptionfromnoninvasivebrainrecordings",
+   "title": "Decoding speech perception from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "MEG and EEG, listening; contrastive retrieval of speech segments against wav2vec 2.0 features, subject layer (Defossez et al., same group)",
+   "first_public": "2022-08",
+   "design": "one dataset"
+  },
+  {
+   "pid": "doi-10.1101-2023.06.22.546174-megcov",
+   "key": "t:speechrecognitionfrommegdatausingcovariancefilters",
+   "title": "Speech recognition from MEG data using covariance filters",
+   "year": 2023,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "MEG, heard words; covariance-based closed-set word recognition",
+   "first_public": "2023-06",
+   "design": "one dataset"
+  },
+  {
+   "pid": "isca-soman23_interspeech",
+   "key": "t:enhancingtheeegspeechmatchmismatchtaskswithwordboundaries",
+   "title": "Enhancing the EEG Speech Match Mismatch Tasks With Word Boundaries",
+   "year": 2023,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, listening; match/mismatch aligned to word boundaries",
+   "first_public": "2023-08",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2309.07701",
+   "key": "t:semanticreconstructionofcontinuouslanguagefrommegsignals",
+   "title": "Semantic reconstruction of continuous language from MEG signals",
+   "year": 2023,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "MEG, listening (Armeni); contrastive reconstruction of GPT word embeddings with a subject layer, segment retrieval and beam search",
+   "first_public": "2023-09",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2309.14030",
+   "key": "t:dewavediscreteencodingofeegwavesforeegtotexttranslation",
+   "title": "DeWave: Discrete encoding of EEG waves for EEG to text translation (Duan et al., NeurIPS 2023)",
+   "year": 2023,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "target ref. [11]; no source text in the collection",
+   "decision": "include",
+   "reason": "scalp EEG, reading (ZuCo); EEG-to-text generation with a pretrained language model (target ref. [11]); no source text",
+   "first_public": "2023-09",
+   "design": "unclassified"
+  },
+  {
+   "pid": "arxiv-2309.16457",
+   "key": "t:sisdsleepinterpreterthroughawakeguidedcrosssubjectsemanticdecoding",
+   "title": "SI-SD: Sleep Interpreter through awake-guided cross-subject Semantic Decoding",
+   "year": 2023,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, heard or read words when awake, decoded in sleep; 15-way semantic category classification on unseen subjects",
+   "first_public": "2023-09",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2312.10987",
+   "key": "t:rethinkingcrosssubjectdatasplittingforbraintotextdecoding",
+   "title": "Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding",
+   "year": null,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, reading (ZuCo); sequence decoders under subject- and sentence-disjoint splits",
+   "first_public": "2023-12",
+   "design": "unclassified"
+  },
+  {
+   "pid": "pmc-10913025-eegsem",
+   "key": "t:decodingsemanticsfromdynamicbrainactivationpatternsfromtrialstotaskineeg",
+   "title": "Decoding Semantics from Dynamic Brain Activation Patterns: From Trials to Task in EEG",
+   "year": 2024,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, read words; five-way semantic category classification (eNeuro 2024)",
+   "first_public": "2024-02",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2403.01748",
+   "key": "t:neuspeechdecodeneuralsignalasspeech",
+   "title": "NeuSpeech: Decode Neural signal as Speech",
+   "year": null,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "MEG, listening (Gwilliams, Schoffelen); pretrained language model decoder",
+   "first_public": "2024-03",
+   "design": "recordings pooled across scanners (Gwilliams and Schoffelen, channel padding)"
+  },
+  {
+   "pid": "arxiv-2405.02165",
+   "key": "t:eeg2textopenvocabularyeegtotextdecodingwitheegpretrainingandmultiviewtransformer",
+   "title": "EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer",
+   "year": null,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, reading (ZuCo); masked pre-training and sequence decoder",
+   "first_public": "2024-05",
+   "design": "self-supervised cross-dataset pre-training only"
+  },
+  {
+   "pid": "pmc-12770527-eegnoise",
+   "key": "t:evaluatingeegtotextmodelsthroughnoisebasedperformanceanalysis",
+   "title": "Evaluating EEG-to-text models through noise-based performance analysis",
+   "year": 2025,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, reading (ZuCo); BART, Pegasus and T5 EEG-to-text decoders retrained and tested on EEG and on noise inputs (Jo et al.; first public as arXiv:2405.06459, target ref. 73; Sci. Rep. version)",
+   "first_public": "2024-05",
+   "design": "corpora pooled from one setup (ZuCo 1.0 and 2.0)"
+  },
+  {
+   "pid": "arxiv-2406.01512",
+   "key": "t:madmultialignmentmegtotextdecoding",
+   "title": "MAD: Multi-Alignment MEG-to-Text Decoding",
+   "year": 2024,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "MEG, listening; multi-alignment MEG-to-text",
+   "first_public": "2024-06",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "key": "t:scalinglawinneuraldatanoninvasivespeechdecodingwith175hoursofeegdata",
+   "title": "Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data",
+   "year": 2024,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "scalp EEG, listening, one participant; contrastive speech-segment retrieval",
+   "first_public": "2024-07",
+   "design": "one dataset"
+  },
+  {
+   "pid": "arxiv-2410.19986",
+   "key": "t:resolvingdomainshiftforrepresentationsofspeechinnoninvasivebrainrecordings",
+   "title": "Resolving Domain Shift For Representations Of Speech In Non-Invasive Brain Recordings (Ridge and Parker Jones)",
+   "year": 2024,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "target ref. [17]; arXiv v1 2024-10-25; no source text in the collection",
+   "decision": "include",
+   "reason": "MEG, listening (Gwilliams, MOUS); brain-audio segment matching with the Défossez model trained across datasets with adversarial harmonisation (target ref. [17])",
+   "first_public": "2024-10",
+   "design": "recordings pooled across scanners (Gwilliams and MOUS, adversarial harmonisation)"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "MEG and EEG, reading and listening, nine datasets; contrastive alignment to T5 word embeddings, retrieval among the 250 most frequent words (d'Ascoli et al.)",
+   "first_public": "2024-12"
+  },
+  {
+   "pid": "arxiv-2501.04359",
+   "key": "t:decodingeegspeechperceptionwithtransformersandvaebaseddataaugmentation",
+   "title": "Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation",
+   "year": null,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "scalp EEG, listening (Brennan); word classifier and sentence decoder with VAE augmentation",
+   "first_public": "2025-01"
+  },
+  {
+   "pid": "arxiv-2501.06326",
+   "key": "t:oncreatingabraintotextdecoder",
+   "title": "On Creating A Brain-To-Text Decoder",
+   "year": null,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "scalp EEG, reading (ZuCo); CTC and language-model decoder",
+   "first_public": "2025-01"
+  },
+  {
+   "pid": "arxiv-2502.17465",
+   "key": "t:bridgingbrainsignalsandlanguageadeeplearningapproachtoeegtotextdecoding",
+   "title": "Bridging Brain Signals and Language: A Deep Learning Approach to EEG-to-Text Decoding",
+   "year": null,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "scalp EEG, reading (ZuCo); subject module and language-model refinement",
+   "first_public": "2025-02"
+  },
+  {
+   "pid": "arxiv-2506.00854",
+   "key": "t:eeg2textcnanexploratorystudyofopenvocabularychinesetexteegalignmentvialargelangu",
+   "title": "EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG",
+   "year": null,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "scalp EEG, reading Chinese; contrastive text-EEG alignment",
+   "first_public": "2025-06"
+  },
+  {
+   "pid": "arxiv-2510.08059",
+   "key": "t:mitigatingsubjectdependencyineegdecodingwithsubjectspecificlowrankadapters",
+   "title": "Mitigating Subject Dependency in EEG Decoding with Subject-Specific Low-Rank Adapters",
+   "year": 2025,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "MEG listening; subject-specific low-rank adapters inside a contrastive speech-segment retrieval decoder",
+   "first_public": "2025-10"
+  },
+  {
+   "pid": "arxiv-2511.04691",
+   "key": "t:apennyforyourthoughtsdecodingspeechfrominexpensivebrainsignals",
+   "title": "A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals",
+   "year": 2025,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "scalp EEG, listening to a narrative; EEG mapped to a pretrained speech model and decoded to a transcript",
+   "first_public": "2025-11"
+  },
+  {
+   "pid": "arxiv-2511.21746",
+   "key": "t:deltalanguagediffusionbasedeegtotextarchitecture",
+   "title": "DELTA: Language Diffusion-based EEG-to-Text Architecture",
+   "year": 2025,
+   "via": [
+    "shared perception population"
+   ],
+   "snippet": "",
+   "decision": "concurrent",
+   "reason": "scalp EEG, reading (ZuCo); discrete EEG tokens and a diffusion language decoder",
+   "first_public": "2025-11"
+  },
+  {
+   "pid": "arxiv-2406.04328",
+   "key": "t:thebrainsbitterlessonscalingspeechdecodingwithselfsupervisedlearning",
+   "title": "The Brain's Bitter Lesson: Scaling Speech Decoding With Self-Supervised Learning (Jayalath et al.)",
+   "year": 2024,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "target ref. [7]; arXiv v1 2024-06-06; no source text in the collection",
+   "decision": "exclude",
+   "reason": "self-supervised MEG pre-training evaluated on speech detection and voicing; no word, segment or sentence decoder (target ref. [7])",
+   "first_public": "2024-06"
+  },
+  {
+   "pid": "arxiv-2410.19838",
+   "key": "t:noninvasiveneuraldecodinginsourcereconstructedbrainspace",
+   "title": "Non-invasive Neural Decoding in Source Reconstructed Brain Space (Gideoni et al.)",
+   "year": 2024,
+   "via": [
+    "target reference list"
+   ],
+   "snippet": "target ref. [16]; arXiv v1 2024-10-20; no source text in the collection",
+   "decision": "exclude",
+   "reason": "source-space decoding; the target describes its tasks as speech presence; no word, segment or sentence decoder (target ref. [16])",
+   "first_public": "2024-10"
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2403.01748",
+   "role": "prior",
+   "loc": "Sec. 3.5.3; Table 6",
+   "quote": "We got 55.13 and 45.12 BLEU-1 scores on GWilliams and Schoffelen respectively, which is 5-7 points lower compared to training solely from scratch."
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "role": "target",
+   "loc": "Sec. 4.2",
+   "quote": "While prior work has not seen significant improvements with pooled data in supervised decoding, we show for the first time that this is possible."
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "role": "sota",
+   "loc": "Sec. 3.1",
+   "quote": "It achieves 47–57% accuracy against a 20% random baseline"
+  }
+ ],
+ "usual_approach": {
+  "design": "one supervised model per dataset (recordings from one corpus)",
+  "n": 19,
+  "tier": "pattern match",
+  "population_unique": 26,
+  "pids": [
+   "arxiv-2006.01261-eegsep",
+   "arxiv-2009.02816",
+   "arxiv-2105.14787",
+   "arxiv-2208.12266-natmi",
+   "arxiv-2309.07701",
+   "arxiv-2309.16457",
+   "arxiv-2406.01512",
+   "arxiv-2407.07595",
+   "arxiv-2410.20916",
+   "doi-10.1101-2023.06.22.546174-megcov",
+   "doi-10.7554-eLife.56972",
+   "isca-monesi21_interspeech",
+   "isca-soman23_interspeech",
+   "osf-6ng2k",
+   "pmc-10913025-eegsem",
+   "pmc-23179-invariance",
+   "pmc-25146-brainwave",
+   "pmc-4319403-bilingual",
+   "pmc-6865374-worddecode"
+  ]
+ },
+ "prior_time_tally": [
+  {
+   "design": "one dataset",
+   "n": 19,
+   "of": 26,
+   "pids": [
+    "arxiv-2006.01261-eegsep",
+    "arxiv-2009.02816",
+    "arxiv-2105.14787",
+    "arxiv-2208.12266-natmi",
+    "arxiv-2309.07701",
+    "arxiv-2309.16457",
+    "arxiv-2406.01512",
+    "arxiv-2407.07595",
+    "arxiv-2410.20916",
+    "doi-10.1101-2023.06.22.546174-megcov",
+    "doi-10.7554-eLife.56972",
+    "isca-monesi21_interspeech",
+    "isca-soman23_interspeech",
+    "osf-6ng2k",
+    "pmc-10913025-eegsem",
+    "pmc-23179-invariance",
+    "pmc-25146-brainwave",
+    "pmc-4319403-bilingual",
+    "pmc-6865374-worddecode"
+   ]
+  },
+  {
+   "design": "corpora pooled from one setup (ZuCo 1.0 and 2.0)",
+   "n": 2,
+   "of": 26,
+   "pids": [
+    "arxiv-2112.02690",
+    "pmc-12770527-eegnoise"
+   ]
+  },
+  {
+   "design": "unclassified",
+   "n": 2,
+   "of": 26,
+   "pids": [
+    "arxiv-2309.14030",
+    "arxiv-2312.10987"
+   ]
+  },
+  {
+   "design": "recordings pooled across scanners (Gwilliams and Schoffelen, channel padding)",
+   "n": 1,
+   "of": 26,
+   "pids": [
+    "arxiv-2403.01748"
+   ]
+  },
+  {
+   "design": "self-supervised cross-dataset pre-training only",
+   "n": 1,
+   "of": 26,
+   "pids": [
+    "arxiv-2405.02165"
+   ]
+  },
+  {
+   "design": "recordings pooled across scanners (Gwilliams and MOUS, adversarial harmonisation)",
+   "n": 1,
+   "of": 26,
+   "pids": [
+    "arxiv-2410.19986"
+   ]
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2602.02494",
+  "year": 2026,
+  "timing": "later",
+  "metric": "balanced top-10 accuracy among the 50 most frequent words after long-context pre-training on pooled MEG, with 13% of the labelled training data (MEG-MASC, Armeni, LibriBrain); random 20%",
+  "value": "47-57",
+  "unit": "%"
+ },
+ "known_item_recall": {
+  "seeds": [
+   "arxiv-2403.01748",
+   "arxiv-2410.19986"
+  ],
+  "found": 2,
+  "recall": 1.0,
+  "note": "2 of 2 cross-scanner pooling studies"
+ },
+ "decision_counts": {
+  "include": 26,
+  "target": 1,
+  "later": 5,
+  "exclude": 15,
+  "concurrent": 8
+ },
+ "read_outside_collection": [
+  {
+   "pid": "arxiv-2410.19986",
+   "role": "prior",
+   "loc": "Sec. 4.1; Table 2",
+   "quote": "when pooling datasets during training we find that adversarial harmonization yields a 2.2% increase in performance evaluating over the Gwilliams test split",
+   "source": "https://arxiv.org/pdf/2410.19986v1",
+   "sha256": "8ea03bbe0443e99a90f55b969097a5b3623fce073b6f65654f22a1d9cd8f4a26"
+  }
+ ],
+ "source_selection_by_quality": {
+  "n": 0,
+  "of": 26,
+  "note": "no prior decoder in the population ranks pooling sources by standalone accuracy or another quality criterion"
+ },
+ "candidate_origin": "20 keyword matches plus the shared perception population (prior and concurrent) and the decoders the target cites",
+ "used_by": [
+  "unlocking-non-invasive-brain-to-text"
+ ]
+}

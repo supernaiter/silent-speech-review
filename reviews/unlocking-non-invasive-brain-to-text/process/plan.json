@@ -1,0 +1,41 @@
+{
+ "target": "arxiv-2505.13446",
+ "first_public": "2025-05",
+ "window": "prior before 2024-11; concurrent 2024-11 to 2025-11; later after 2025-11",
+ "changed": {
+  "M03": {
+   "what": "selective supervised pooling of MEG datasets from three scanners and an EEG dataset, sources ranked by standalone accuracy",
+   "topic": "noninvasive-cross-dataset-pooled-training",
+   "reuse": "new topic",
+   "design_compared": "training pool: one dataset; corpora from one setup; recordings across scanners; self-supervised cross-dataset pre-training only",
+   "metric": "top-10 balanced word accuracy"
+  },
+  "M07": {
+   "what": "language-model beam rescoring of word-class probabilities and out-of-vocabulary in-filling",
+   "topic": "noninvasive-perceived-word-evaluation (shared population; design counts recorded there)",
+   "design_compared": "language model at inference: none; pretrained generator; separate language model scoring brain evidence",
+   "metric": "BLEU-1, CER, WER, BERTScore against noise input"
+  }
+ },
+ "incidental": {
+  "M12": {
+   "what": "random-selection and noise-input controls; noise construction and window overlap not stated; composite best row in Table 1",
+   "topic": "noninvasive-perceived-word-evaluation",
+   "reuse": "components/M12/noninvasive-perceived-word-evaluation.json (append)",
+   "design_compared": "no-brain control (noise, shuffled, synthetic or language-model-only input)"
+  }
+ },
+ "unchanged": {
+  "M01": "listening",
+  "M02": "contrastive alignment to T5 embeddings (d'Ascoli lineage)",
+  "M04": "perception",
+  "M05": "MEG and EEG",
+  "M06": "joint transformer over word-onset windows (d'Ascoli lineage)",
+  "M08": "word sequence at known onsets",
+  "M09": "none",
+  "M10": "none",
+  "M11": "stimulus transcripts",
+  "M13": "laboratory MEG"
+ },
+ "inclusion_rule": "Decoders of words, speech segments or sentences from scalp EEG or MEG during language perception (listening or reading); production-only tasks, reviews, datasets without a decoder, neurophysiology, acoustic or envelope reconstruction, attention decoding, sub-word units or speech detection only, captioning, spellers and other signals excluded; versions merged; cited works absent from the collection added."
+}

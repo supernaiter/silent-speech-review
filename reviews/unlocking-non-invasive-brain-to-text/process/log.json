@@ -1,0 +1,64 @@
+{
+ "slug": "unlocking-non-invasive-brain-to-text",
+ "stage": "final",
+ "steps": [
+  {
+   "step": "reading",
+   "by": "reader (language model)",
+   "output": "notes.json",
+   "what": "claims, numbers, conditions and unstated items of the target and comparator papers, each with a quote and location",
+   "finished": "2026-12-10T01:55:25+00:00"
+  },
+  {
+   "step": "plan",
+   "by": "writer (language model)",
+   "output": "plan.json",
+   "what": "which of the 13 components the paper changes, and the topics to compare on",
+   "finished": "2026-12-10T01:42:43+00:00"
+  },
+  {
+   "step": "field counts",
+   "by": "script",
+   "output": "topic tables under components/",
+   "what": "ledger search per topic: population, usual approach, candidate state of the art",
+   "finished": "2026-12-10T01:56:14+00:00"
+  },
+  {
+   "step": "draft",
+   "by": "writer (language model)",
+   "output": "draft.md, claims-draft.md",
+   "what": "review written from the notes and counts only; every claim mapped to a note or a count",
+   "finished": "2026-12-10T01:45:27+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-10T01:54:26+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "16 applied, 1 partly, 0 rejected.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-10T02:00:47+00:00"
+  }
+ ],
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 113 found, 0 missing, 11 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-noninvasive-cross-dataset-pooled-training": "ok",
+  "topic counts M12-noninvasive-perceived-word-evaluation": "ok"
+ },
+ "inputs": {
+  "notes_sha256": "95b261f6c5055252eb7a8d1712c2e26c6166eff518325bba89a7924fbbde3359",
+  "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+  "method_sha256": "c3d644629857f473d8547585ad036eb1ba58fcce16bd9b4d163d4064ef589357",
+  "method": "pipeline/SKILL.md"
+ },
+ "body_chars": {
+  "draft": 15595,
+  "final": 15723
+ }
+}
