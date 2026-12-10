@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on LRW when published and today (92.8% against 93.2-95.0% for SyncVSR); its generated training faces add 0.2 points, and the claimed lead uses a reported, not reproduced, baseline.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRW 500-word word recognition, visual only, top-1 on the test set; word-boundary use not stated by the paper",
+  "paper": "92.8% (LRW plus 400,000 generated clips) [@hao2025lipgen]",
+  "prior_best": "93.2% without and 95.0% with word boundaries, LRW video only with audio-token targets, mean of three runs [@ahn2024syncvsr]; from word labels alone 92.8% single model and 93.4% ensemble with boundaries [@ma2022training]",
+  "today": "unchanged: 95.0% with and 93.2% without boundaries [@ahn2024syncvsr]",
+  "basis": "Same benchmark, test split and metric, visual-only LRW training labels on both sides; SyncVSR (arXiv June 2024) precedes the target by more than six months and no later LRW result in the population is higher."
+ },
+ "position": "LipGen's 92.8% LRW top-1 accuracy [@hao2025lipgen] was below the best when it appeared and still is: SyncVSR, public seven months earlier, reaches 93.2% without and 95.0% with word boundaries from LRW data alone, with audio-token targets, mean of three runs [@ahn2024syncvsr], and Ma et al. had 92.8% for a single model with boundaries [@ma2022training]; LipGen does not say whether it uses boundaries. Both changed components are standard: generated training faces (M03) follow 9 earlier systems (Appendix), among them SynthVSR [@liu2023synthvsr] and pose re-rendering on LRW [@cheng2020pose], and add 0.2 points; viseme labels (M02) are a fixed function of the word label and add 0.4 points. The strongest overreach is the claimed lead: the \"additional 0.4% improvement over the prior state-of-the-art\" sets 92.8% against the 92.4% reported for [@xiang2024crotsm], while the authors' own baseline scores 89.5% (Table III) and LipGen trains on 400,000 extra clips. The 2.3-point step from that baseline to the undefined \"LipGen w/ LRW\" row (91.8%) exceeds all named components together<!--calc-->. \"Validated on multiple lip reading datasets\" (Sec. IV) rests on LRW and a pose-transformed copy of its test set."
+}
