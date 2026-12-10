@@ -211,6 +211,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Brain-to-Text Benchmark '24: Lessons Learned |  |  |
 | A high-performance speech neuroprosthesis | 2023 |  |
 
+## brain-to-text-benchmark-encoder-architecture
+
+- Table: [`brain-to-text-benchmark-encoder-architecture.csv`](brain-to-text-benchmark-encoder-architecture.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-01; reviews, non-invasive, synthesis-only and analysis papers are excluded, and competition descriptions except for decoders they train and score themselves (the organisers' 8.00% model); versions of one study count once. Timing by first-public month against the target (arXiv v1, 2025-07): prior before 2025-01, [concurrent] 2025-01 to 2026-01, [later] after 2026-01. Design compared: the neural encoder: recurrent (GRU or LSTM) or Transformer, causal or bidirectional, overlapping or non-overlapping input windows. Transformers tried and reported as worse inside an included study count as tried, not used.
+- Used in: [Time-masked transformers with lightweight test-time adaptation for neural speech decoding](../../reviews/time-masked-transformers-with-lightweight-test-time-adaptation-for-neural-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+
 ## causal-closed-loop-speech-synthesis
 
 - Table: [`causal-closed-loop-speech-synthesis.csv`](causal-closed-loop-speech-synthesis.csv) (7345 slot-filled, 87 pattern match, usual design in 24, 3 read in full)

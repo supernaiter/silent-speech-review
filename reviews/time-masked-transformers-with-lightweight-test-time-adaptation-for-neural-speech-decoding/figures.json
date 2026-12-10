@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Cued attempted sentences (benchmark data)"
+     ],
+     "field": "Cued speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Phoneme CTC"
+     ],
+     "field": "Text-derived labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M03": {
+     "choice": [
+      "Time masking, 20 spans per trial; one-step pseudo-label adaptation"
+     ],
+     "field": "No time masking, of 5",
+     "n": 5,
+     "matched": 4,
+     "verdict": "ahead",
+     "note": "Causal single model 8.54% (v1) vs 11.12% for the authors' causal GRU retrain, 10 seeds each; masking carries the gain."
+    },
+    "M04": {
+     "choice": [
+      "Attempted speech"
+     ],
+     "field": "Cued attempted speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Two 64-channel arrays, area 6v"
+     ],
+     "field": "Intracortical arrays",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Causal Transformer, 100 ms patches, 9.4M parameters"
+     ],
+     "field": "GRU encoder, of 5",
+     "n": 5,
+     "matched": 5,
+     "verdict": "ahead",
+     "note": "First Transformer encoder on the benchmark to match the GRU; accuracy level with a masked GRU."
+    },
+    "M07": {
+     "choice": [
+      "3-gram; 5-gram + OPT 6.7B; Llama 3.1 8B merger"
+     ],
+     "field": "n-gram LM, LLM rescoring or merging",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark decoder; merger as in the winning entry."
+    },
+    "M08": {
+     "choice": [
+      "Sentence text, revisable beam"
+     ],
+     "field": "Text output",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Confirmation step",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Correction loop",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M11": {
+     "choice": [
+      "Benchmark labels"
+     ],
+     "field": "Cued sentence text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "Hidden-label holdout; 10 seeds"
+     ],
+     "field": "Held-out test sentences",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Held-out days: 4 seeds, no test."
+    },
+    "M13": {
+     "choice": [
+      "9.4M-parameter network; 3-gram LM about 60 GB"
+     ],
+     "field": "Laboratory GPU and CPU",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Network cost cut; language model dominates."
+    }
+   }
+  }
+ ]
+}

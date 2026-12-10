@@ -58,6 +58,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Brain-to-Text Benchmark '24: Lessons Learned |  |  |
 | A high-performance speech neuroprosthesis | 2023 |  |
 
+## brain-to-text-benchmark-time-masking
+
+- Table: [`brain-to-text-benchmark-time-masking.csv`](brain-to-text-benchmark-time-masking.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-01; reviews, non-invasive, synthesis-only and analysis papers are excluded, and competition descriptions except for decoders they train and score themselves (the organisers' 8.00% model); versions of one study count once. Timing by first-public month against the target (arXiv v1, 2025-07): prior before 2025-01, [concurrent] 2025-01 to 2026-01, [later] after 2026-01. Design compared: input masking in encoder training: contiguous time masks covering a large share of each trial, random element masking (speckled masking or coordinated dropout), or none (the baseline white-noise and baseline-shift augmentation only); and whether the encoder is causal. Boundary: ECoG speech decoders that apply one temporal mask per trial (Metzger et al., cited in Sec. 2 of the target) decode no benchmark sentences and are named, not counted.
+- Used in: [Time-masked transformers with lightweight test-time adaptation for neural speech decoding](../../reviews/time-masked-transformers-with-lightweight-test-time-adaptation-for-neural-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+
 ## cross-language-decoder-training
 
 - Table: [`cross-language-decoder-training.csv`](cross-language-decoder-training.csv) (1526 slot-filled, 0 pattern match, usual design in 12, 4 read in full)
@@ -270,7 +284,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`implanted-bci-cross-day-recalibration.csv`](implanted-bci-cross-day-recalibration.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: Population: primary reports of an implanted BCI (intracortical, ECoG, endovascular or sEEG) used online by people with paralysis or severe speech impairment for communication or computer control (speech decoding or synthesis, spelling, handwriting, typing, cursor or click). Excluded: offline-only decoding, neuroscience analyses, hardware, motor or effector control, non-human subjects, reviews, participants without paralysis (epilepsy monitoring); versions and multiple reports of one experiment merged. Studies known only by citation are kept as prior without text and not classified. Design compared (M03): how decoders are kept calibrated across days: recalibration from data of ordinary use without a calibration task (self-calibration, pseudo-labels, user-confirmed outputs); one fixed decoder for weeks or months; neither term (per-session or daily supervised calibration, or not stated). A second count covers pointer and click decoders only. Boundary: offline stability analyses do not count; an effector-control ECoG study that updates its decoder during free use is a boundary case outside the population.
-- Used in: [Long-term independent use of an intracortical brain–computer interface for speech and cursor control](../../reviews/long-term-independent-use-of-an-intracortical-brain-computer-interface-for-speech-and-cursor-control/)
+- Used in: [Long-term independent use of an intracortical brain–computer interface for speech and cursor control](../../reviews/long-term-independent-use-of-an-intracortical-brain-computer-interface-for-speech-and-cursor-control/), [Time-masked transformers with lightweight test-time adaptation for neural speech decoding](../../reviews/time-masked-transformers-with-lightweight-test-time-adaptation-for-neural-speech-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
