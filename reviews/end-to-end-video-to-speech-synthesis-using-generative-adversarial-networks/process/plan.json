@@ -1,0 +1,52 @@
+{
+ "target": "arxiv-2104.13332",
+ "first_public": "2021-04",
+ "cutoffs": "prior = first public before 2020-10; [concurrent] 2020-10 to 2021-10; [later] after 2021-10",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "GRID, TCD-TIMIT, and LRW corpus collection lineage: participants produce spoken utterances while paired video and audio are recorded.",
+  "M03": "Standard paired-corpus supervised video-to-speech training lineage; no user-specific calibration or adaptation is introduced.",
+  "M04": "Video-to-speech lineage: a video of the talking face or lips is supplied at use time, with no new use-time action protocol.",
+  "M07": "Video-only speech-synthesis lineage: no use-time text, lexicon, or language-model conditioning of the generated speech; the reported ASR decoder is an evaluator.",
+  "M08": "Video-to-speech lineage outputs speech waveforms; the direct waveform-generation mechanism is classified under M06.",
+  "M09": "Offline benchmark lineage; no presentation, confirmation, or commit stage is described.",
+  "M10": "Offline benchmark lineage; no correction, re-entry, or action-adjustment stage is described.",
+  "M11": "GRID, TCD-TIMIT, and LRW benchmark lineage: corpus utterance transcripts provide the reference text; no new reference-construction method is proposed.",
+  "M05": "Mouth-crop video lineage (GRID, TCD-TIMIT, LRW; dlib landmarks); the mouth-versus-face ablation is a table row.",
+  "M13": "Offline benchmark; synthesis time (about 32 ms for 3 s on an RTX 2080 Ti) is reported but no device or operating constraint is studied."
+ },
+ "population": "One video-to-speech population for all topics: 189 decided candidate entries of the video-to-speech topic tables (187 keyword-matched entries, one title match and one further version), merged by real title and dated against this target; plus every video-to-speech system the target cites.",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "joint-end-to-end-lip-to-speech-training",
+   "reuse": "components/M06/joint-end-to-end-lip-to-speech-training.json",
+   "inclusion_rule": "Video-to-speech synthesizers (speech generated from lip or face video alone at test) in the one population, first public before 2020-10, classified by the waveform route: direct waveform output of the jointly trained network versus an intermediate representation (LPC/LSP, STRAIGHT or WORLD parameters, linear, mel or auditory spectrogram) turned into a waveform by a separate algorithm or vocoder. Boundary: audio at test, face or lip generation, other sensors and text-driven synthesis excluded; versions once.",
+   "metric": "ASR WER on GRID 4 seen speakers (speakers 1, 2, 4, 29), GRID 33 unseen speakers and LRW, with the recognizer named; PESQ and STOI"
+  },
+  {
+   "slot": "M02",
+   "topic": "adversarial-loss-non-acoustic-to-speech",
+   "reuse": "components/M02/adversarial-loss-non-acoustic-to-speech.json",
+   "inclusion_rule": "The same prior video-to-speech population, classified by the training signal of the mapping network: regression loss only, an adversarial critic or discriminator on the mapping network, the number and views of critics (waveform, spectrogram), and auxiliary perceptual losses. Boundary: off-the-shelf GAN vocoders and domain-adversarial speaker removal do not count.",
+   "metric": "ablation of the critics on GRID 4 seen and GRID 33 unseen (WER, PESQ)"
+  },
+  {
+   "slot": "M12",
+   "topic": "video-to-speech-output-evaluation",
+   "reuse": "components/M12/video-to-speech-output-evaluation.json",
+   "inclusion_rule": "The same prior video-to-speech population, classified by how the synthesized speech is evaluated: listener or opinion-score test, ASR WER on the output, held-out-speaker test; classified in the text, not by mentions.",
+   "metric": "listener test present; recognizer named for every WER compared"
+  }
+ ],
+ "not_audited": {
+  "M05 video-to-speech-visual-input-stream": "mouth crop, the usual input; the mouth-versus-face ablation is a table row.",
+  "M13 video-to-speech-inference-latency": "latency is reported (about 32 ms for 3 s) but no device or operating constraint is studied; a table row."
+ }
+}
