@@ -1,101 +1,95 @@
 # A cross-species neural foundation model for end-to-end speech decoding
 
-Zhang, He, Fan, Liu, Yu, Le, Li, Linderman, Duncker, Willett, Mesgarani, Paninski. ICLR 2026 (first public 2025). [arXiv:2511.21740](https://arxiv.org/abs/2511.21740)
+Zhang, He, Fan, Liu, Yu, Le, Li, Linderman, Duncker, Willett, Mesgarani, Paninski. ICLR 2026 (first public November 2025). [arXiv:2511.21740](https://arxiv.org/abs/2511.21740)
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes three components: cross-species self-supervised pretraining (M03), an audio-LLM end-to-end decoder (M06) and a cascade feeding the new encoder into the field's 5-gram plus LLM-rescoring decoder (M07). The cascaded claim holds: single-model holdout WER of 6.35% and 4.06% is below every non-ensembled entry in Tables 1 and 2 (previous best 7.98%, Sec. 5.1). M03 is standard because the cross-species gain is small and unseeded, M07 because the cascade is the usual design. The end-to-end decoder improves on the prior one [[2]](#ref-2) but is behind cascades: 15.67% and 11.06% against the RNN baselines on the same holdouts [[3]](#ref-3), [[4]](#ref-4). The abstract's 24.69% to 10.22% sets an LLM-merged ensemble against a non-ensembled prior entry.
+At first public the paper's [[1]](#ref-1) single-model cascade scored 6.35% WER on the Brain-to-Text '24 holdout, against 8.00% for the best earlier single model with the same 5-gram plus OPT-rescoring decoder [[2]](#ref-2); a [later] rerun from the released (not the published) encoders gives 7.877% [[3]](#ref-3), so the lead is unconfirmed. Its '25 public 4.06% was passed end to end, 3.606% [[3]](#ref-3) [later]; best merged ensembles: 5.01% ('24) [[4]](#ref-4) [concurrent], its own 1.76% ('25 public, final version). Most of the gain sits in label-free encoder pretraining (M03), which is ahead: 6.35% and the 7.24% without human speech data in pretraining both clear 8.00% by over twice an earlier same-decoder seed spread<!--calc-->, and none of the 5 earlier benchmark decoders pretrains beyond the benchmark participant (Appendix). The language-model stage (M07) is standard. The end-to-end audio-LLM decoder (M06) is behind: 15.67% against 8.00% [[2]](#ref-2). "Cross-species" overstates: monkey data move validation PER by 0.49 to 1.56 points, with no seed repeats<!--calc-->.
 
 ## Against the field, component by component
 
-### M03 Training: cross-species self-supervised pretraining
+### M03 Training: label-free pretraining on other recordings
 
-**Usual approach:** one model per participant; of 370 unique studies on pooled training, 90 train per-subject models. The paper pretrains on 366.8 hours of human and monkey data, then fine-tunes per participant.
-**State of the art:** the [concurrent] BrainWhisperer (2026) pools three intracortical datasets; on the Card competition split, pooling cuts its end-to-end WER from 10.2% to 8.7% and its 5-gram WER from 5.9% to 5.2% [[5]](#ref-5), 15% and 12% relative<!--calc-->.
+**Usual approach:** all 5 earlier benchmark decoders train the encoder on the participant's recordings only [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8), [[2]](#ref-2) (Appendix); the paper first pretrains on 366.8 hours of human and monkey recordings without labels.
+**State of the art:** this paper's 6.35% (2025), the lowest published single-model '24 value; a [later] rerun from released checkpoints gives 7.877% [[3]](#ref-3).
 
-Pretraining helps most for imagined speech, 39–45% lower WER than training from scratch (Sec. 5.1). Monkey data add little: validation PER moves from 15.95% to 14.39% (T12) and from 7.61% to 7.12% (T15), one value per cell without seeds (Table 4), and Sec. 6 credits human data. With the same T12 human data, label-free and supervised cross-task pretraining tie on imagined speech (12.67% against 12.53%, cascaded; Table 9). Verdict: standard.
+Such pretraining precedes it in motor decoding (NDT, POYO; Sec. 2) and the [concurrent] POSSM [[9]](#ref-9); it is first on benchmark sentences (Appendix). The authors compare with the [concurrent] 7.98% [[10]](#ref-10). DCoND's seed SD of 0.22 over 5 seeds [[8]](#ref-8) implies about 0.31 for a difference of two runs: the 1.65-point lead is five times that, the 0.76-point lead without human speech data in pretraining (7.24%, App. P) 2.4 times<!--calc-->. Limits: the [later] rerun from released encoders sits 0.12 under 8.00% [[3]](#ref-3)<!--calc-->; Table 4 scores validation PER on recordings pretraining may include (App. A.4), and the from-scratch Transformer takes about a third of its 4.28- and 2.52-point gains<!--calc-->, partly "architectural" (Sec. 5.1). A [concurrent] from-scratch Transformer at 8.18% [[10]](#ref-10) suggests architecture alone does not explain the lead. Verdict: ahead, by result on a matched condition.
 
 ### M06 Decoding: audio-LLM end-to-end decoder
 
-**Usual approach:** a CTC phoneme decoder plus a language model; 61 of the 96 recorded designs among 97 unique studies use a separate decode step. The paper adds an end-to-end path into Aero1-Audio 1.5B with neural-text contrastive alignment.
-**State of the art:** cascaded, 2.5% online WER with a 125,000-word vocabulary (2024) [[4]](#ref-4); end-to-end, BrainWhisperer (2026) at 8.7%, where it lists BIT at 11.1% [[5]](#ref-5).
+**Usual approach:** a phoneme CTC encoder decoded with an n-gram language model, 4 of the 5 earlier benchmark decoders; the fifth feeds an LLM end to end [[6]](#ref-6) (Appendix).
+**State of the art:** end to end, the [later] MAS-BIT, 6.929% ('24) and 3.606% ('25 public), one model, no external LM (2026) [[3]](#ref-3).
 
-The earlier end-to-end decoder [[2]](#ref-2) reached 26.3%, which its authors call on par with the 23.8% cascade of [[3]](#ref-3); on the '24 holdout BIT's single model cuts Feng et al.'s 24.69% to 15.67%, 37% relative<!--calc-->. Against cascades on the same holdouts it is behind: 15.67% against the 9.76% RNN baseline [[3]](#ref-3), 11.06% against 6.67% [[4]](#ref-4), and its ensemble (10.22%) trails Li et al.'s 5.77% [[6]](#ref-6). The authors concede a remaining gap to cascades (Sec. 5.1). Verdict: behind cascades on the same holdouts (best comparable work), though it improves on the prior end-to-end decoder [[2]](#ref-2).
+It cuts the earlier end-to-end entry from 24.69% to 15.67% (Table 1), 37% relative<!--calc-->, but the benchmark baseline at 9.76% (Table 1; 9.7% in [[2]](#ref-2)), DCoND at 8.06% [[8]](#ref-8) and 8.00% [[2]](#ref-2) all beat it. A [later] end-to-end decoder on an adapted version of this encoder passes the cascade on '25 public, within 0.58 points on '24 [[3]](#ref-3)<!--calc-->. Verdict: behind the best comparable work [[2]](#ref-2).
 
-### M07 Language model: rescoring and LLM merging
+### M07 Language model: n-gram decoding with LLM rescoring and merging
 
-**Usual approach:** LLM rescoring, 152 of 1,162 unique studies, n-gram LM in 134 (sparse slot). The cascade is exactly this: 5-gram n-best lists rescored by OPT 6.7B (Appendix D).
-**State of the art:** 2.5% online WER, 125,000 words (2024) [[4]](#ref-4).
+**Usual approach:** an n-gram language model, 4 of the 5 earlier benchmark decoders, with LLM rescoring or merging in 3 (Appendix); the paper reuses the 5-gram plus OPT decoder and the '24 winner's LLM merger [[2]](#ref-2).
+**State of the art:** 5.01% on '24, 10 seeds merged by an 8B open model ([concurrent], 2026) [[4]](#ref-4).
 
-The headline ensembles let a fine-tuned GPT-3.5 ('24, 10 models) or GPT-4 ('25, 29 models) pick the final sentence (Appendix H), so the 1.76% (Sec. 5.1) is an offline 29-model figure, not comparable to Card et al.'s online single decoder. Verdict: standard.
-
-### M12 Evaluation: hidden-label holdouts
-
-**Usual approach:** of 145 neural text-decoding studies, 21 name a sentence-disjoint test and 10 repeated sentences. The paper scores attempted speech on hidden-label holdouts (Sec. 5.1).
-**State of the art:** 23.8% online WER at 125,000 words on sentences never duplicated in training (2023) [[3]](#ref-3); the 2.5% of [[4]](#ref-4) is a Copy Task average.
-
-Pretraining can include the benchmark validation and holdout recordings (Appendix A.4). Removing the fine-tuning participants' speech data from pretraining (Appendix P) raises cascaded WER from 6.35% to 7.24% (T12) and from 4.06% to 4.36% (T15) (Table 8a), 14% and 7% relative<!--calc-->; both stay below the RNN baselines (9.76%, 6.67%). Verdict: standard.
+Its ensemble lead, 5.10% against 5.77% [[2]](#ref-2), rides on the encoder. The '25 ensemble was 2.21% (ten models, GPT-3.5 merger) at first public, 1.76% (29, GPT-4) in the final version. Verdict: standard.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
-| M01 Training-time action | Cued attempted and imagined speech | Cued speech (3,882) | – | standard |
-| M02 Training-only supervision | Phoneme CTC; contrastive loss | Text-derived labels (31) | – | standard |
-| M03 Training and adaptation | Cross-species SSL, 366.8 h | Per-subject model (90) (of 370) | 8.7% end-to-end [[5]](#ref-5) | standard |
-| M04 Use-time action | Attempted, imagined | Cued attempted speech (5,595) | – | standard |
-| M05 Sensors | Utah arrays, 128/256 electrodes | Intracortical (67) (of 75) | – | standard |
-| M06 Processing and decoding | Audio-LLM end-to-end path | Separate decode step (61 of 96) (97) | 8.7% end-to-end [[5]](#ref-5) | behind |
-| M07 Lexicon and LM | 5-gram + OPT; LLM merger | LLM rescoring (152) (of 1,162) | 2.5% online [[4]](#ref-4) | standard |
-| M08 Output | Sentence text | Text output (3,268) | – | standard |
-| M09 Confirmation | None | Confirmation step (82) | – | not applicable |
-| M10 Correction | None | Correction loop (82) | – | not applicable |
-| M11 Reference construction | Benchmark labels; 50 words | Cued sentence text (234) | – | standard |
-| M12 Evaluation | Hidden-label holdouts | Sentence-disjoint (21) (of 145) | 23.8% online [[3]](#ref-3) | standard |
-| M13 Device and cost | 0.95 s per sentence | Laboratory (6,075) | – | standard |
+| M01 Training-time action | Cued attempted and imagined speech | Cued speech | – | standard |
+| M02 Training-only supervision | Phoneme CTC; contrastive loss | Text-derived labels | – | standard |
+| M03 Training and adaptation | Label-free pretraining, 366.8 h, human and monkey | Benchmark participant's data only, of 5 (5) | 6.35% '24 single model [[1]](#ref-1); 7.877% rerun [[3]](#ref-3) | ahead |
+| M04 Use-time action | Attempted, imagined | Cued attempted speech | – | standard |
+| M05 Sensors | Utah arrays, 128/256 electrodes | Intracortical arrays | – | standard |
+| M06 Processing and decoding | Audio-LLM end-to-end path | Phoneme CTC + n-gram LM, of 5 (4) | 6.929% '24, 3.606% '25 end to end [[3]](#ref-3) | behind |
+| M07 Lexicon and LM | 5-gram + OPT; LLM merger | n-gram LM at use time, of 5 (4) | 5.01% '24 merged ensemble [[4]](#ref-4) | standard |
+| M08 Output | Sentence text | Text output | – | standard |
+| M09 Confirmation | None | Confirmation step | – | not applicable |
+| M10 Correction | None | Correction loop | – | not applicable |
+| M11 Reference construction | Benchmark labels; 50 words | Cued sentence text | – | standard |
+| M12 Evaluation | Hidden-label holdouts | Held-out test sentences | – | standard |
+| M13 Device and cost | 0.95 s per sentence | Laboratory | – | standard |
 
 ## Where the claims outrun the evidence
 
-- "Cross-species" in the title rests on PER gains of 0.49 to 1.56 points without seeds, Table 4<!--calc-->.
-- The abstract's 24.69% to 10.22% uses a 10-model ensemble (Appendix H); the matched single model is 15.67% (Table 1).
-- Ablations give one value per condition, with no seeds or intervals (Table 3, Table 4, Table 6, Table 8, Table 9).
-- Imagined speech is a 50-word task with no chance baseline or test count (Fig. 2).
-- End-to-end decoding takes 0.95 s per sentence (cascaded 0.24 s) with a bidirectional encoder unsuitable for online decoding (Sec. 6).
+- "Cross-species" rests on PER gains of 1.56 and 0.49 points, with no seed repeats (Table 4)<!--calc-->; 0.49 is near DCoND's 0.46 PER seed SD [[8]](#ref-8), though the [concurrent] POSSM reports SDs under 0.1 [[9]](#ref-9).
+- Sec. 5.1 says label-free cross-subject pretraining "yields larger transfer gains" than supervised; at equal data App. P finds "no substantial performance difference" (Table 9).
+- App. P calls removing human speech data from pretraining "no substantial difference", yet T12 WER rises from 6.35% to 7.24% (Table 8), 14% relative and over half the lead over 8.00%<!--calc-->.
+- The abstract's 24.69% to 10.22% sets a 10-model ensemble against one model; matched, 15.67% (Table 1).
+- Sec. 6 calls end-to-end models "easier to optimize and deploy in real-time applications", yet reports 0.95 s against 0.24 s per sentence and an encoder "unsuitable for online decoding".
 
 ## What the field needs next
 
-1. M03: a seeded cross-species ablation at fixed human-data budget.
-2. M12: benchmark rules that keep holdout recordings out of pretraining.
-3. M06: a causal end-to-end decoder run online against a single-model cascade.
-4. M07: leaderboards that rank single decoders apart from LLM-merged ensembles.
+1. M03: pretraining without scored recordings, over five seeds, with and without monkey data.
+2. M07: leaderboards ranking single models apart from ensembles.
+3. M06: a causal end-to-end decoder run online against a cascade.
 
 ## Questions for the authors
 
-- How many imagined-speech test trials, and what is chance on the 50-word set?
-- Which participant does each Table 8b row report, and why does pretraining without the fine-tuning data lower end-to-end WER (15.67% to 15.34%)?
-- Which vocabulary condition do the Table 1 and Table 2 holdouts use?
+- Will the phoneme-level encoders behind 6.35% and 4.06% be released?
+- What are BIT-TFS's holdout WER, and BIT-All's validation PER without T12 and T15 recordings in pretraining?
+- Does the 7.24% run exclude all human speech data (App. P) or the fine-tuning datasets (Table 8 caption)?
+- How many imagined-speech test trials are there, and what is chance?
 
 ## Appendix: literature search
 
-Ledger at wiki commit 730b0b4: 7,388 unique studies.
+**M03, brain-to-text-benchmark-encoder-pretraining.** Ledger at wiki commit 730b0b4: 7,388 unique studies. Inclusion rule (shared by the three topics): sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-05; reviews, competition descriptions, non-invasive, synthesis-only and analysis papers are excluded, and versions of one study count once. Boundary: the motor-decoding foundation models NDT and POYO (cited in Sec. 2 of [[1]](#ref-1)) and the [concurrent] POSSM [[9]](#ref-9) decode no sentences on this benchmark, so the topics compare designs on one task and test set. Ledger counts: 14 pattern match (unique studies), plus 21 entries matched in the main text only (versions counted separately); 44 candidates, each with a recorded decision. Population: 5 decoders ([[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7), [[8]](#ref-8), [[2]](#ref-2)); [[11]](#ref-11) is excluded, as it reports no holdout score (its recordings define the '25 benchmark). Design compared: encoder trained only on the benchmark participant's recordings, or first pretrained on other participants, tasks or species; language-model pretraining does not count. Usual design: participant only, 5 of 5 (confirmed; Feng et al. pretrain their feature extractor on the same participant's labelled data). Read in full: [[2]](#ref-2), [[6]](#ref-6), [[8]](#ref-8) (prior); [[1]](#ref-1) (this paper); [[10]](#ref-10), [[4]](#ref-4) ([concurrent]); [[3]](#ref-3) ([later]). Known-item recall: 0.86 (6 of 7 seeds).
 
-**M03, cross-subject-pooled-training.** Inclusion rule: speech or language decoders from neural or other biosignals that train one model on data pooled across participants, with or without participant-specific layers or embeddings; a per-participant model that only reports averaged results is excluded; transfer by fine-tuning from another participant counts; versions of one study count once. Ledger counts: 1,526 slot-filled unique studies; 370 pattern match (unique studies). Usual design: per-subject model 90, leave-one-subject-out 75, subject-specific layer 34 (pattern match). Read in full: [[5]](#ref-5) ([concurrent]). Known-item recall: 1.0 (1 of 1 seed).
+**M06, brain-to-text-benchmark-decoder.** Inclusion rule and ledger counts as for M03 (14 pattern match, unique studies). Design compared: phoneme CTC encoder decoded with an n-gram language model, or end to end. Usual design: 4 of 5 (confirmed); Feng et al. decode end to end with an LLM. Read in full: [[2]](#ref-2), [[8]](#ref-8), [[6]](#ref-6) (prior); [[3]](#ref-3) ([later]). Known-item recall: 0.86 (6 of 7 seeds).
 
-**M06, phoneme-rnn-ctc-lm-decoding.** Inclusion rule: neural or articulatory speech decoders that emit phoneme or character probabilities with a recurrent or CTC-trained network and convert them to words with an n-gram or neural language model; sEMG, EEG, ECoG and intracortical, online or offline; closed-set word classifiers and direct audio synthesis are excluded. Ledger counts: 7,345 slot-filled unique studies; 97 pattern match (unique studies). Usual design: separate decode step, 61 of the 96 pattern-match studies with a slot-filled design (slot-filled). Read in full: [[4]](#ref-4) (state of the art), [[2]](#ref-2) (prior), [[5]](#ref-5) ([concurrent]). Known-item recall: 0.5 (1 of 2 seeds).
+**M07, brain-to-text-benchmark-language-model.** Inclusion rule and ledger counts as for M03 (14 pattern match, unique studies). Design compared: the use-time language model. Usual design: n-gram language model, 4 of 5 (confirmed); LLM rescoring or merging in 3 of 5. Read in full: [[2]](#ref-2) (prior); [[4]](#ref-4) ([concurrent]). Known-item recall: 0.86 (6 of 7 seeds).
 
-**M07, large-vocabulary-lm-for-neural-speech.** Inclusion rule: neural speech decoders that constrain output with a vocabulary of at least 1,000 words through an n-gram or neural language model at use time; 50-word or command sets count as small vocabulary; LLM rescoring counts. Ledger counts: 119 slot-filled unique studies (sparse slot); 1,162 pattern match (unique studies). Usual design: LLM rescoring 152, n-gram LM 134 (pattern match). Read in full: [[4]](#ref-4) (state of the art). Known-item recall: 1.0 (2 of 2 seeds).
-
-**M12, neural-text-unseen-sentence-test.** Inclusion rule: neural text decoders; the design compared is whether WER is measured on sentences absent from training (sentence-disjoint) or on repeats of training sentences; a paper counts under each protocol its text names. Ledger counts: 6,960 slot-filled unique studies; 145 pattern match (unique studies). Usual design: sentence-disjoint test 21, repeated training sentences 10 (pattern match). Read in full: [[3]](#ref-3) (state of the art). Known-item recall: 0.8 (4 of 5 seeds).
-
-**Unchanged slots (M01, M02, M04, M05, M08–M11, M13).** Table counts are slot-filled ledger values at the same commit; M05 uses the intracortical-speech-decoding topic table (75 pattern match, unique studies; intracortical in 67, slot-filled). The paper's arrays: 128 electrodes for T12 and 256 for T15 (Sec. 3.1).
+**Unchanged slots (M01, M02, M04, M05, M08–M13).** No topic audit; the table gives no count. M12: hidden-label holdouts, one value per cell. The paper's arrays: 128 electrodes for T12 and 256 for T15 (Sec. 3.1).
 
 ## References
 
 Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
 
-1. <a id="ref-1"></a>Zhang, Y., He, L., Fan, C., Liu, T., Yu, H., Le, T., et al. “A cross-species neural foundation model for end-to-end speech decoding.” *International Conference on Learning Representations (ICLR 2026)*, 2026. arXiv:[2511.21740](https://arxiv.org/abs/2511.21740). arXiv v5 [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding) [wiki: arxiv-2511.21740](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2511.21740/article.md)
-2. <a id="ref-2"></a>Feng, S., Liu, H., Wang, Y., Wang, Y. “Towards an end-to-end framework for invasive brain signal decoding with large language models.” *Interspeech 2024*, 2024, 1495-1499. doi:[10.21437/Interspeech.2024-382](https://doi.org/10.21437/Interspeech.2024-382). arXiv:[2406.11568](https://arxiv.org/abs/2406.11568). [wiki: arxiv-2406.11568](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2406.11568/article.md) [wiki: isca-feng24-invasive](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-feng24-invasive/article.md) [wiki: isca-feng24-ibrainllm](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-feng24-ibrainllm/article.md)
-3. <a id="ref-3"></a>Willett, F. R., Kunz, E. M., Fan, C., Avansino, D. T., Wilson, G. H., Choi, E. Y., et al. “A high-performance speech neuroprosthesis.” *Nature*, 2023, 620(7976), 1031-1036. doi:[10.1038/s41586-023-06377-x](https://doi.org/10.1038/s41586-023-06377-x). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-high-performance-speech-neuroprosthesis) [wiki: doi-10.1038-s41586-023-06377-x](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-023-06377-x/article.md)
-4. <a id="ref-4"></a>Card, N. S., Wairagkar, M., Iacobacci, C., Hou, X., Singer-Clark, T., Willett, F. R., et al. “An accurate and rapidly calibrating speech neuroprosthesis.” *New England Journal of Medicine*, 2024, 391(7), 609-618. doi:[10.1056/NEJMoa2314132](https://doi.org/10.1056/NEJMoa2314132). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/an-accurate-and-rapidly-calibrating-speech-neuroprosthesis) [wiki: doi-10.1056-nejmoa2314132](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1056-nejmoa2314132/article.md) [wiki: pmc-11328962-rapidcal](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-11328962-rapidcal/article.md)
-5. <a id="ref-5"></a>Boccato, T., Olak, M., Ferrante, M. “BrainWhisperer: Leveraging large-scale ASR models for neural speech decoding.” *arXiv*, 2026. arXiv:[2603.13321](https://arxiv.org/abs/2603.13321). [concurrent] [wiki: arxiv-2603.13321](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2603.13321/article.md)
-6. <a id="ref-6"></a>Li, J., Le, T., Fan, C., Chen, M., Shlizerman, E. “Brain-to-text decoding with context-aware neural representations and large language models.” *arXiv*, 2024. arXiv:[2411.10657](https://arxiv.org/abs/2411.10657). [wiki: arxiv-2411.10657](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2411.10657/article.md)
+1. <a id="ref-1"></a>Zhang, Y., He, L., Fan, C., Liu, T., Yu, H., Le, T., et al. “A cross-species neural foundation model for end-to-end speech decoding.” *International Conference on Learning Representations (ICLR 2026)*, 2026. arXiv:[2511.21740](https://arxiv.org/abs/2511.21740). arXiv v5; v1 (2025-11) titled "Decoding inner speech with an end-to-end brain-to-text neural interface" [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding) [wiki: arxiv-2511.21740](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2511.21740/article.md)
+2. <a id="ref-2"></a>Willett, F. R., Li, J., Le, T., Fan, C., Chen, M., Shlizerman, E., et al. “Brain-to-Text Benchmark '24: Lessons learned.” *arXiv preprint*, 2024. arXiv:[2412.17227](https://arxiv.org/abs/2412.17227). [wiki: arxiv-2412.17227](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2412.17227/article.md)
+3. <a id="ref-3"></a>Zhang, X., He, L., Zhang, Y., Ma, Y., Mesgarani, N. “MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding.” *arXiv preprint*, 2026. arXiv:[2611.29457](https://arxiv.org/abs/2611.29457). arXiv v1 [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding)
+4. <a id="ref-4"></a>Feghhi, E., Hu, J., Hadidi, N., Kao, J. C. “LightBeam: An accurate and memory-efficient CTC decoder for speech neuroprostheses.” *Interspeech 2026*, 2026. doi:[10.21437/Interspeech.2026-2947](https://doi.org/10.21437/Interspeech.2026-2947). arXiv:[2603.14002](https://arxiv.org/abs/2603.14002). [concurrent] [wiki: arxiv-2603.14002](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2603.14002/article.md) [wiki: arxiv-2603.14002-lightbeam](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2603.14002-lightbeam/article.md) [wiki: isca-feghhi26_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-feghhi26_interspeech/article.md)
+5. <a id="ref-5"></a>Willett, F. R., Kunz, E. M., Fan, C., Avansino, D. T., Wilson, G. H., Choi, E. Y., et al. “A high-performance speech neuroprosthesis.” *Nature*, 2023, 620(7976), 1031-1036. doi:[10.1038/s41586-023-06377-x](https://doi.org/10.1038/s41586-023-06377-x). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-high-performance-speech-neuroprosthesis) [wiki: doi-10.1038-s41586-023-06377-x](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-023-06377-x/article.md)
+6. <a id="ref-6"></a>Feng, S., Liu, H., Wang, Y., Wang, Y. “Towards an end-to-end framework for invasive brain signal decoding with large language models.” *Interspeech 2024*, 2024, 1495-1499. doi:[10.21437/Interspeech.2024-382](https://doi.org/10.21437/Interspeech.2024-382). arXiv:[2406.11568](https://arxiv.org/abs/2406.11568). [wiki: arxiv-2406.11568](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2406.11568/article.md) [wiki: isca-feng24-invasive](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-feng24-invasive/article.md) [wiki: isca-feng24-ibrainllm](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-feng24-ibrainllm/article.md)
+7. <a id="ref-7"></a>Benster, T., Wilson, G., Elisha, R., Willett, F. R., Druckmann, S. “A cross-modal approach to silent speech with LLM-enhanced recognition.” *arXiv preprint*, 2024. arXiv:[2403.05583](https://arxiv.org/abs/2403.05583). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition) [wiki: arxiv-2403.05583](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2403.05583/article.md)
+8. <a id="ref-8"></a>Li, J., Le, T., Fan, C., Chen, M., Shlizerman, E. “Brain-to-text decoding with context-aware neural representations and large language models.” *arXiv*, 2024. arXiv:[2411.10657](https://arxiv.org/abs/2411.10657). [wiki: arxiv-2411.10657](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2411.10657/article.md)
+9. <a id="ref-9"></a>Ryoo, A. H., Krishna, N. H., Mao, X., Azabou, M., Dyer, E. L., Perich, M. G., et al. “Generalizable, real-time neural decoding with hybrid state-space models.” *Advances in Neural Information Processing Systems (NeurIPS 2025)*, 2025. arXiv:[2506.05320](https://arxiv.org/abs/2506.05320). [concurrent] [wiki: arxiv-2506.05320](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2506.05320/article.md)
+10. <a id="ref-10"></a>Feghhi, E., Kaasyap, S., Hadidi, N., Kao, J. C. “Time-masked transformers with lightweight test-time adaptation for neural speech decoding.” *Advances in Neural Information Processing Systems (NeurIPS 2025)*, 2025, 38. arXiv:[2507.02800](https://arxiv.org/abs/2507.02800). [concurrent] [wiki: arxiv-2507.02800](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2507.02800/article.md)
+11. <a id="ref-11"></a>Card, N. S., Wairagkar, M., Iacobacci, C., Hou, X., Singer-Clark, T., Willett, F. R., et al. “An accurate and rapidly calibrating speech neuroprosthesis.” *New England Journal of Medicine*, 2024, 391(7), 609-618. doi:[10.1056/NEJMoa2314132](https://doi.org/10.1056/NEJMoa2314132). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/an-accurate-and-rapidly-calibrating-speech-neuroprosthesis) [wiki: doi-10.1056-nejmoa2314132](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1056-nejmoa2314132/article.md) [wiki: pmc-11328962-rapidcal](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-11328962-rapidcal/article.md)

@@ -44,6 +44,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The brain-signal language-decoder population of the published brain-text tables (any recording modality; multi-word language output; versions merged). Design compared: whether the brain encoder is pre-trained with a self-supervised objective (masked signal or token reconstruction, contrastive or other label-free objective), on the task data or on other brain recordings, before supervised text decoding. Boundary: a pretrained speech, image or language model used only on the stimulus or output side does not count; supervised transfer from another participant's labelled data does not count; a reconstruction loss trained jointly with the task loss (Krishna et al. 2020 constrained VAE) is not pre-training. Novelty boundary: language decoders, because EEG self-supervised pre-training (BENDR 2021, MAEEG 2022) was public earlier outside them. prior = first public before 2023-11; [concurrent] 2023-11 to 2024-11 (target first public 2024-05, arXiv v1); [later] after 2024-11.
 - Used in: [EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer](../../reviews/eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer/)
 
+## brain-to-text-benchmark-encoder-pretraining
+
+- Table: [`brain-to-text-benchmark-encoder-pretraining.csv`](brain-to-text-benchmark-encoder-pretraining.csv) (1526 slot-filled, 14 pattern match, usual design in 5, 7 read in full)
+- Inclusion rule: Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-05 (prior to the target's ±6-month window); reviews, competition descriptions, non-invasive, synthesis-only and analysis papers are excluded; versions of one study count once. Boundary: cross-subject and cross-species foundation models for motor decoding (NDT, POYO, cited in Sec. 2 of the target) and the concurrent POSSM decode no sentences on this benchmark, so the topic compares designs on the same task and test set. Design compared: encoder trained only on the benchmark participant's recordings, or first pretrained on recordings from other participants, tasks or species (language-model pretraining does not count).
+- Used in: [A cross-species neural foundation model for end-to-end speech decoding](../../reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+
 ## cross-language-decoder-training
 
 - Table: [`cross-language-decoder-training.csv`](cross-language-decoder-training.csv) (1526 slot-filled, 0 pattern match, usual design in 12, 4 read in full)

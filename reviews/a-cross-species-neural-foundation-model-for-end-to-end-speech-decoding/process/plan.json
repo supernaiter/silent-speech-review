@@ -1,0 +1,50 @@
+{
+ "target": "arxiv-2511.21740",
+ "changed": [
+  "M03",
+  "M06",
+  "M07"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "cued attempted and imagined sentence speech (Willett 2023 / Card 2024 benchmark lineage)",
+  "M02": "phoneme (CTC) labels from text, as in the Brain-to-Text lineage; neural-text contrastive alignment is reviewed under M06",
+  "M04": "attempted and imagined speech production",
+  "M05": "Utah arrays in ventral motor cortex (Brain-to-Text benchmark data)",
+  "M08": "sentence text",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "benchmark sentence labels; 50-word imagined set (Kunz 2025 data)",
+  "M13": "laboratory, offline; latency reported",
+  "M12": "hidden-label benchmark holdouts, one value per cell"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "brain-to-text-benchmark-encoder-pretraining",
+   "inclusion_rule": "Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-05 (prior to the target's ±6-month window); reviews, competition descriptions, non-invasive, synthesis-only and analysis papers are excluded; versions of one study count once. Boundary: cross-subject and cross-species foundation models for motor decoding (NDT, POYO, cited in Sec. 2 of the target) and the concurrent POSSM decode no sentences on this benchmark, so the topic compares designs on the same task and test set. Design compared: encoder trained only on the benchmark participant's recordings, or first pretrained on recordings from other participants, tasks or species (language-model pretraining does not count).",
+   "pattern": "brain[- ]to[- ]text[ ’']*(benchmark|competition|’?'?2[45]\\b)|b2t ?[’']?2[45]",
+   "main_text_pattern": "brain[- ]to[- ]text[ ’']*(benchmark|competition|’ ?2[45]\\b|' ?2[45]\\b)|brain-to-text-2[45]|b2t ?[’']?2[45]\\b",
+   "metric_pattern": "WER|word error",
+   "better": "lower"
+  },
+  {
+   "slot": "M06",
+   "topic": "brain-to-text-benchmark-decoder",
+   "inclusion_rule": "Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-05 (prior to the target's ±6-month window); reviews, competition descriptions, non-invasive, synthesis-only and analysis papers are excluded; versions of one study count once. Boundary: cross-subject and cross-species foundation models for motor decoding (NDT, POYO, cited in Sec. 2 of the target) and the concurrent POSSM decode no sentences on this benchmark, so the topic compares designs on the same task and test set. Design compared: phoneme CTC encoder whose output an n-gram language model turns into words, or an end-to-end neural-to-text decoder.",
+   "pattern": "brain[- ]to[- ]text[ ’']*(benchmark|competition|’?'?2[45]\\b)|b2t ?[’']?2[45]",
+   "main_text_pattern": "brain[- ]to[- ]text[ ’']*(benchmark|competition|’ ?2[45]\\b|' ?2[45]\\b)|brain-to-text-2[45]|b2t ?[’']?2[45]\\b",
+   "metric_pattern": "WER|word error",
+   "better": "lower"
+  },
+  {
+   "slot": "M07",
+   "topic": "brain-to-text-benchmark-language-model",
+   "inclusion_rule": "Sentence decoders from intracortical recordings scored on the Brain-to-Text '24 or '25 hidden-label holdouts, or the benchmark baseline scored there, first public before 2025-05 (prior to the target's ±6-month window); reviews, competition descriptions, non-invasive, synthesis-only and analysis papers are excluded; versions of one study count once. Boundary: cross-subject and cross-species foundation models for motor decoding (NDT, POYO, cited in Sec. 2 of the target) and the concurrent POSSM decode no sentences on this benchmark, so the topic compares designs on the same task and test set. Design compared: the use-time language model (n-gram, LLM rescoring of n-gram hypotheses, LLM merging of a seed ensemble, or none).",
+   "pattern": "brain[- ]to[- ]text[ ’']*(benchmark|competition|’?'?2[45]\\b)|b2t ?[’']?2[45]",
+   "main_text_pattern": "brain[- ]to[- ]text[ ’']*(benchmark|competition|’ ?2[45]\\b|' ?2[45]\\b)|brain-to-text-2[45]|b2t ?[’']?2[45]\\b",
+   "metric_pattern": "WER|word error",
+   "better": "lower"
+  }
+ ]
+}
