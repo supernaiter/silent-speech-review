@@ -6006,6 +6006,89 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit",
   "lta-l2s-lexical-tone-aware-lip-to-speech-synthesis-for-mandarin-with-cross-lingual-transfer-lear"
- ]
+ ],
+ "inclusion_rule_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": "The cross-lingual decoder population of the M02 entry for this target (32 prior studies, merged by real title), classified by how the target-language model is initialised: an encoder trained on another language (mostly English) or on external multilingual video and then fine-tuned on the target language, against joint multilingual training, synthetic data, domain adaptation or bilingual training without such an initialisation. Boundary: transfer described only in related work does not count; a study counts once under the design of its own experiments. The two prior studies without source text (Kondo and Tamura 2024; MultiVSR 2025) are classified by the target's own account of them (Sec. 2), so this denominator is 32 while M02 and M12 classify 30.",
+ "dated_population_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": {
+  "cutoffs": "Target first public 2026-12 (arXiv v1, 9 Dec 2026). Prior: first public before 2026-06; [concurrent]: 2026-06 to 2027-06; month from the arXiv id or the earliest version, else year (2026 without a month: date unresolved); versions merged by real title.",
+  "population": "see the M02 entry dated_population for this target",
+  "prior": 32,
+  "classified": 32
+ },
+ "design_counts_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": {
+  "population_prior": 32,
+  "transfer_from_other_language": 17,
+  "other_designs": 15,
+  "transfer_pids": [
+   "arxiv-2109.06692",
+   "doi-10.1109-tnnls.2022.3191677",
+   "arxiv-2202.13084",
+   "arxiv-2202.13403",
+   "ib22-vsr-sat",
+   "arxiv-2303.00628",
+   "arxiv-2303.09455",
+   "doi-10.3390-app13116521",
+   "arxiv-2308.09311",
+   "arxiv-2309.08535",
+   "arxiv-2407.06606",
+   "in24-interleaved-av",
+   "acl-2024emnlp858-audiovsr",
+   "arxiv-2403.14402",
+   "arxiv-2502.10447",
+   "arxiv-2503.06273",
+   "kondo-tamura-2024-sigul"
+  ],
+  "keyword_matches_prior": 20,
+  "keyword_regex": "pretrain/initialise/fine-tune/transfer within six words of English, LRW, LRS2 or LRS3",
+  "design_check": "20 prior keyword matches over 30 texts; Luo 2020, AV-HuBERT, Fast Conformer and mWhisper-Flamingo match only in related work or English-only fine-tuning and count under other designs; Kondo and Tamura 2024 counted as transfer from the target's Sec. 2; MultiVSR counted under other designs (multilingual training, target Sec. 2).",
+  "scratch_vs_transfer_same_paper": "LRWR 2021 compares LRW-pretrained and from-scratch networks on Russian words (D3D 54% against 49%)."
+ },
+ "usual_approach_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": {
+  "design": "encoder trained on English or external video, then fine-tuned on the target language",
+  "n": 17,
+  "tier": "confirmed",
+  "population_unique": 32,
+  "pids": [
+   "arxiv-2109.06692",
+   "arxiv-2202.13084",
+   "arxiv-2202.13403",
+   "arxiv-2308.09311",
+   "arxiv-2309.08535",
+   "arxiv-2503.06273"
+  ],
+  "note": "prior studies (before 2026-06)"
+ },
+ "state_of_the_art_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": {
+  "pid": "arxiv-2402.11520",
+  "year": 2024,
+  "timing": "prior",
+  "metric": "LRW-AR top-1 word accuracy, same 100-word split, visual and landmark streams from the same video (visual-only network 83.45)",
+  "value": 85.85,
+  "unit": "% top-1"
+ },
+ "read_fulltext_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": [
+  {
+   "pid": "arxiv-2402.11520",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "Ours 3D Conv+ResNet-18+GAT+Tx MS-TCN+FusionNet 85.85%"
+  },
+  {
+   "pid": "arxiv-2109.06692",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "D3D[2] LRW pretrained 54%"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Sec. 1.6",
+   "quote": "The WER can be further reduced by 1.1 % by ﬁrst pre-training"
+  }
+ ],
+ "verdict_a-transfer-learning-framework-for-cross-lingual-visual-speech-recognition-with-script-aware-translit": {
+  "M03": "standard",
+  "rule": "English-pretrained transfer is the usual design (17 of 32 prior); scratch-versus-transfer on a non-Latin word benchmark already in LRWR (2021)"
+ }
 }
