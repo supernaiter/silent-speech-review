@@ -4,8 +4,8 @@
    "No user training action; GRID read sentences"
   ],
   "field": "Reading tasks",
-  "n": 7388,
-  "matched": 4015,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
   "note": "Unchanged.",
@@ -13,23 +13,23 @@
  },
  "M02": {
   "choice": [
-   "CTC character head trained jointly with the vocoder-feature decoders"
+   "CTC character head trained with the vocoder-feature decoders"
   ],
-  "field": "Acoustic targets only; text loss in 10 synthesis studies",
-  "n": 7388,
-  "matched": 34,
+  "field": "Acoustic targets only (text loss in 0 of 10 earlier video synthesizers)",
+  "n": null,
+  "matched": null,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "Multi-task idea of a 2018 ultrasound system (HMM states); ESTOI +0.007 to +0.013, no spread.",
-  "sota": "LRS2 ASR WER 84.27% without, 60.54% with the feature-level CTC loss [@kim2023lip]"
+  "note": "Multi-task idea of a 2018 ultrasound system (HMM states); adds transcripts; ESTOI +0.007 to +0.013, no repeated runs reported.",
+  "sota": "–"
  },
  "M03": {
   "choice": [
    "Joint end-to-end training per split; best validation PESQ checkpoint"
   ],
   "field": "Per-corpus training",
-  "n": 7388,
-  "matched": 1608,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
   "note": "Unchanged; no seeds or repeated runs.",
@@ -40,8 +40,8 @@
    "Voiced read speech, video alone at test"
   ],
   "field": "Voiced articulation",
-  "n": 7388,
-  "matched": 6538,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
   "note": "Unchanged.",
@@ -52,8 +52,8 @@
    "Frontal video, aligned face (128x96) or its lower half, 7 frames"
   ],
   "field": "Mouth or face crop from video",
-  "n": 7388,
-  "matched": 8898,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
   "note": "Mouth suffices on seen speakers.",
@@ -61,23 +61,23 @@
  },
  "M06": {
   "choice": [
-   "WORLD features: spectral envelope, aperiodicity, F0, voicing"
+   "GAN's encoder; WORLD-feature decoders (envelope, aperiodicity, F0, voicing)"
   ],
-  "field": "Neural vocoder (49)",
-  "n": 7388,
-  "matched": 165,
-  "matched_tier": "pattern match (unique studies)",
-  "verdict": "standard",
-  "note": "ESTOI 0.455 against 0.329 for the 2019 GAN on seen speakers; unseen: PESQ tie, higher ESTOI.",
-  "sota": "GRID-4 WER 4.07% (WGAN) against 9.29% for this system [@kefalas2023large]"
+  "field": "Parametric vocoder features",
+  "n": 10,
+  "matched": 5,
+  "matched_tier": "confirmed (routes checked in text, prior studies)",
+  "verdict": "ahead",
+  "note": "By result on seen GRID speakers: ESTOI 0.448 without the text head against 0.329; WER lead depends on the scorer; not ahead on unseen speakers.",
+  "sota": "WER 4.07% [@mira2021endtoend] (3.67% with extra pre-training [@kefalas2023av2a]) against 9.29%, GRID seen, one recognizer"
  },
  "M07": {
   "choice": [
    "None; best-path CTC decoding"
   ],
   "field": "No language model",
-  "n": 7388,
-  "matched": 120,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
   "note": "Unchanged.",
@@ -88,8 +88,8 @@
    "Waveform in the seen speakers' voices plus character text"
   ],
   "field": "Synthesized audio",
-  "n": 7388,
-  "matched": 3760,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
   "note": "Text output is a by-product of the PESQ-selected model.",
@@ -100,8 +100,8 @@
    "None"
   ],
   "field": "None",
-  "n": 7388,
-  "matched": 82,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "not_applicable",
   "note": "Offline study.",
@@ -112,8 +112,8 @@
    "None"
   ],
   "field": "None",
-  "n": 7388,
-  "matched": 82,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "not_applicable",
   "note": "Offline study.",
@@ -124,8 +124,8 @@
    "GRID: four seen speakers pooled 90/5/5; 15/7/10 unseen-speaker split"
   ],
   "field": "Within-corpus splits",
-  "n": 7388,
-  "matched": 239,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
   "note": "Utterance split and seed not stated.",
@@ -135,9 +135,9 @@
   "choice": [
    "PESQ, ESTOI; WER of the CTC head, not of the speech"
   ],
-  "field": "Objective scores, no spread",
-  "n": 7388,
-  "matched": 8381,
+  "field": "Objective scores, no repeated runs",
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "standard",
   "note": "No ASR on synthesized speech, no chance level, no spread.",
@@ -148,8 +148,8 @@
    "Real time claimed; no latency or hardware"
   ],
   "field": "Laboratory or benchmark only",
-  "n": 7388,
-  "matched": 6721,
+  "n": null,
+  "matched": null,
   "matched_tier": "slot_filled",
   "verdict": "not_reported",
   "note": "Real-time claim unquantified.",

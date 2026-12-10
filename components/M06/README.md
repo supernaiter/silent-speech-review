@@ -1534,6 +1534,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that synthesize a speech waveform or vocoder/spectral features from ultrasound tongue images (with or without lip video), and name the acoustic representation and the waveform generator. Boundary: exclude ultrasound-to-text recognition without synthesis, tongue contour tracking, ultrasound prediction from other signals, and reviews (they inflate the pattern match, an upper bound); count versions once by key.
 - Used in: [Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis](../../reviews/ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis/), [Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder](../../reviews/ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder/)
 
+## video-to-speech-acoustic-route-and-grid-result
+
+- Table: [`video-to-speech-acoustic-route-and-grid-result.csv`](video-to-speech-acoustic-route-and-grid-result.csv) (7345 slot-filled, 165 pattern match, usual design in 5, 7 read in full)
+- Inclusion rule: Video-to-speech synthesizers (speech generated from lip or face video alone at test) among the 165 keyword-matched studies of the video-to-speech topic, first public before 2019-10 (prior to the target's arXiv v1, 2020-04-06, minus six months; [concurrent] 2019-10 to 2020-10), classified in the text by acoustic route: parametric vocoder features (STRAIGHT, LPC/LSP, WORLD), spectrogram turned into a waveform by a separate algorithm, direct waveform output, or a neural vocoder. Boundary: audio input at test (enhancement, separation, inpainting), face or lip generation, other sensors, text-driven synthesis and surveys excluded; versions of one system counted once; systems cited by the target but absent from the collection counted as prior, unclassified.
+- Used in: [Vocoder-Based Speech Synthesis from Silent Videos](../../reviews/vocoder-based-speech-synthesis-from-silent-videos/)
+
 ## video-to-speech-flow-matching-decoder
 
 - Table: [`video-to-speech-flow-matching-decoder.csv`](video-to-speech-flow-matching-decoder.csv) (0 confirmed, 0 candidates read, 0 unread)

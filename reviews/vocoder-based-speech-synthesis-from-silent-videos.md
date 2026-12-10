@@ -2,6 +2,6 @@
 
 **This review has moved to [reviews/vocoder-based-speech-synthesis-from-silent-videos/](vocoder-based-speech-synthesis-from-silent-videos/).**
 
-WORLD features beat the 2019 GAN on seen GRID speakers; on unseen ones PESQ ties and ESTOI is higher. The CTC text loss adds under 0.015 ESTOI; the WER is the text head's.
+Highest ESTOI on seen GRID speakers in April 2020 (0.448 without text labels against 0.329); its WER lead depends on the scorer, it trails on unseen speakers, and its reported WER is the text head's.
 
 [Read the full review](vocoder-based-speech-synthesis-from-silent-videos/) · [All reviews](../README.md)
