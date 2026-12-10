@@ -1,6 +1,6 @@
 {
  "slug": "a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,29 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-10T13:13:56+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-10T13:26:57+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": null,
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-10T13:44:28+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 159 found, 0 missing, 19 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-brain-to-text-benchmark-encoder-pretraining": "ok",
+  "topic counts M06-brain-to-text-benchmark-decoder": "ok",
+  "topic counts M07-brain-to-text-benchmark-language-model": "ok"
+ },
  "inputs": {
   "notes_sha256": "e2fcbff2c013280b03bfd9f5500f5fa7bc68abe2548dced371de67b4591bcf34",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +60,6 @@
  },
  "body_chars": {
   "draft": 17110,
-  "final": null
+  "final": 16272
  }
 }

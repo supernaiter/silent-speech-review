@@ -163,7 +163,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`brain-to-text-benchmark-decoder.csv`](brain-to-text-benchmark-decoder.csv) (7345 slot-filled, 19 pattern match, usual design in 15, 7 read in full)
 - Inclusion rule: Text decoders (sentence output) from intracortical attempted-speech recordings of the Brain-to-Text benchmark participants: the '24 T12 data (Willett 2023) and the '25 T15 data (Card 2024), any decoder design, online or offline. Excluded: voice synthesis and cursor control from the same recordings, reviews, and studies matched only by full text that do not use the benchmark recordings. Versions of one study count once. Timing by first-public month against the target (2026-11): prior before 2026-05, [concurrent] 2026-05 to 2027-05. Design compared: how the decoder turns neural features into text: phoneme CTC encoder with n-gram or WFST decoding (usually followed by external LLM rescoring or merging), a single end-to-end language-model decoder, or several specialist decoders combined by an arbiter. Novelty check: full-text pattern for multi-agent, arbiter or latent-message decoding, any signal.
-- Used in: [MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding](../../reviews/mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding/)
+- Used in: [A cross-species neural foundation model for end-to-end speech decoding](../../reviews/a-cross-species-neural-foundation-model-for-end-to-end-speech-decoding/), [MAS-BIT: A multi-agent system for end-to-end brain-to-text decoding](../../reviews/mas-bit-a-multi-agent-system-for-end-to-end-brain-to-text-decoding/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -205,6 +205,11 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A generalizable speech neuroprosthesis | 2026 |  |
 | Cross-brain transfer of high-performance intracortical speech and handwriting decoders |  |  |
 | Teaching Wav2Vec2 the language of the brain | 2025 |  |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
 
 ## causal-closed-loop-speech-synthesis
 
