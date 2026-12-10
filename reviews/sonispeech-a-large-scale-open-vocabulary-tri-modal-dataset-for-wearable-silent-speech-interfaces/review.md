@@ -30,7 +30,7 @@ SSR7000 released 7,484 silent utterances from one speaker [[11]](#ref-11). SoniS
 
 **State of the art:** A [concurrent] silent-voiced alignment loss lowers the ASR WER of speech synthesized from silent EMG from 26.75% to 25.14%, over 10 seeds, p = 0.002 (2026) [[12]](#ref-12).
 
-Adding voiced data cuts silent WER from 33.7% to 26.3% (Table 3; 22% relative)<!--calc-->. In silent EMG, dropping vocalized-only data raised ASR WER on synthesized audio from 68.0% to 71.6% in 2020 [[4]](#ref-4). The voiced-only model's 78.4% silent WER (Table 3) repeats the transfer gap known from silent EMG [[4]](#ref-4). Verdict: standard.
+Adding voiced data cuts silent WER from 33.7% to 26.3% (Table 3; 22% relative)<!--calc-->, but the pooled model trains on 280 sessions against 140 and the silent-only curve had not saturated at 140 (§5.2): the gain is not separated from more data. In silent EMG, dropping vocalized-only data raised ASR WER on synthesized audio from 68.0% to 71.6% in 2020 [[4]](#ref-4). The voiced-only model's 78.4% silent WER (Table 3) repeats the transfer gap known from silent EMG [[4]](#ref-4). Verdict: standard.
 
 ## The 13 components
 
@@ -54,7 +54,8 @@ Adding voiced data cuts silent WER from 33.7% to 26.3% (Table 3; 22% relative)<!
 
 - §6 calls open-vocabulary wearable silent speech tractable on the strength of one speaker, an author (§3.3), in one quiet room with sessions, not users, held out; the authors state this scope (§6), so it holds for that wearer, while 5 of the 11 earlier acoustic-sensing decoders hold users out (Appendix) [[14]](#ref-14), [[2]](#ref-2), [[13]](#ref-13).
 - The abstract's 34 hours is session time (34.1 h, Table 2); valid utterances total 26.7 hours (§3.4).
-- Baselines use 140 of 160 training sessions per mode after a microphone channel failed (§3.3); in a [concurrent] system the 20 discarded silent sessions are worth 0.8 points [[3]](#ref-3).
+- Baselines use 140 of 160 training sessions per mode: one microphone channel was noisy in the last 20 silent and last 11 voiced sessions (§3.3).
+- §5.1 reads the 16.9% voiced WER as articulatory information "even without any audible components", yet says voiced speech puts energy into the 18–39 kHz sensing band.
 - No WER is given on the 242 unseen test word types (Table 2, Table 3).
 - Robustness to walking and noise is cited from EchoSpeech (§6), not measured.
 

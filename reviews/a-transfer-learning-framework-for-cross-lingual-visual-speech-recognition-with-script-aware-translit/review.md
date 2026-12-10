@@ -14,7 +14,7 @@ On LRW-AR the headline 79.77% top-1 word accuracy of the paper [[1]](#ref-1) was
 
 **State of the art:** the [concurrent] native-script character model (2026) reaches 21.85 ± 1.45% exact match on LipBengal (five seeds, unrestricted output, no pretraining) [[3]](#ref-3).
 
-Pinyin has served Mandarin lip reading since 2019 [[5]](#ref-5). The 35.23-point transliteration gain rests on one pair of 100-epoch runs, 100.18% to 64.95% WER (Table 2), the first a failed run rather than a property of Bengali script. The authors blame a grapheme inventory that "exceeds practical CTC vocabulary sizes" (Sec. 3.3), yet the inventory is small: up to 73 classes in the dataset's CTC baseline, 84.6% on a random split, not the speaker-disjoint one the target credits to it (Sec. 3.2) [[6]](#ref-6), and 58 units in the [concurrent] model, against about 30 Latin symbols here. Verdict: standard.
+Pinyin has served Mandarin lip reading since 2019 [[5]](#ref-5). The 35.23-point transliteration gain rests on one pair of 100-epoch runs, 100.18% to 64.95% WER (Table 2), the first a failed run rather than a property of Bengali script. The authors blame a grapheme inventory that "exceeds practical CTC vocabulary sizes" (Sec. 3.3), yet the inventory is small: up to 73 classes in the dataset's CTC baseline, 84.6% on a 60/20/20 partition made within each speaker's data, not the speaker-disjoint one the target credits to it (Sec. 3.2) [[6]](#ref-6), and 58 units in the [concurrent] model, against about 30 Latin symbols here. Verdict: standard.
 
 ### M03 Training and adaptation: English-pretrained encoder transfer
 
@@ -52,10 +52,10 @@ The five systems of one earlier study reach 78.60% to 85.85% on the same split (
 
 ## Where the claims outrun the evidence
 
-- LipBengal's 363,150 (Table 1) counts phoneme utterances; 488 words per speaker [[6]](#ref-6) gives about 73,200 word clips, about 87 training clips per word on the [concurrent] split [[3]](#ref-3)<!--calc-->, not "∼20" (Sec. 1).
+- LipBengal's 363,150 (Table 1) counts phoneme utterances; the [concurrent] speaker-disjoint partition holds 72,910 word clips, 43,749 for training, about 87 per word [[3]](#ref-3)<!--calc-->, not "∼20" (Sec. 1).
 - Top-10 gaps of 14.87 and 28.90 points are 74% and 53% of LRW-AR and LipBengal errors<!--calc-->, not "∼15–30%" (Sec. 4.5).
 - Sec. 3.3 and Table 9 give retroflex stops their own digraphs and viseme group; Sec. 4.5 calls the contrast "inherently invisible".
-- The authors equate the best LRW-AR row with the 100-epoch 1.0× run (Sec. 4.2), yet at 0.5× the 100-epoch run (22.58% WER, Table 7) beats the full protocol (22.98%, Table 6), and the freezing ablation peaks at 70.81% top-1 (Sec. 4.3).
+- The authors equate the best LRW-AR row with the 100-epoch 1.0× run (Sec. 4.2), yet at 0.5× the 100-epoch run (22.58% WER, Table 7) beats the full protocol (22.98%, Table 6), and the best freezing setting reaches 70.81% top-1 (Sec. 4.3), level with scratch (70.76%, Table 5); the best rows also lose top-5 accuracy to plain frontend transfer on both datasets (91.49% against 92.34%, 60.42% against 61.56%, Table 5).
 
 ## What the field needs next
 
@@ -64,7 +64,7 @@ The five systems of one earlier study reach 78.60% to 85.85% on the same split (
 
 ## Questions for the authors
 
-- Which epoch budget produced the 70.76% scratch row, and do LRW-AR test speakers appear in training?
+- Which epoch budget produced the 70.76% scratch row, and since the LRW-AR split is by sample [[2]](#ref-2), how many test clips come from speakers seen in training?
 - Which learning rate produced 20.23%: 10−4 or 5×10−5?
 
 ## Appendix: literature search

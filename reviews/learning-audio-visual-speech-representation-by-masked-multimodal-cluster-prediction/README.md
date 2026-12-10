@@ -35,25 +35,25 @@ Verdicts compare the paper's choice for each component with common practice acro
 
 ## Verdict
 
-The paper [[1]](#ref-1) changes two components: the pre-training objective (M03), masked prediction of audio-visual cluster labels refined iteratively, and audio as training-only supervision (M02), with video alone at test. The M03 gain over the paper's own scratch baseline is large (92.3% to 32.5% WER at 30 h of labels, 62.3% to 28.6% at 433 h), but that baseline is weak: a supervised conformer in Table 1 reaches 43.3% at 433 h, so the 33.7-point gain overstates the gain over a tuned system, and the margin over distillation [[2]](#ref-2) mixes data, model and decoder<!--calc-->. Both components remain standard: one test set, no repeated runs (Table 1). Later work beats the design at matched budgets: 23.7% against 32.5% at 30 h, and 21.5% against 26.9% at 433 h even after this paper's self-training [[3]](#ref-3) [later]. The 1/1000-of-the-labels headline rests on a 1.1-point gap (32.5% against 33.6% [[4]](#ref-4), no variance); the firmer result is the self-trained 26.9% at 433 h, 6.7 points lower<!--calc-->.
+When it appeared, AV-HuBERT [[1]](#ref-1) set the LRS3 lip-reading record: 26.9% WER with 433 h of labels, and 32.5% with 30 h, against a prior best of 33.6% from 31,000 transcribed hours (Table 1). The gain comes from the pre-training objective (M03), with audio used only in training (M02); the objective is ahead, beating the re-implemented audio-regression objective at matched backbone and data (51.8% against 71.9% at 30 h, 34.8% against 49.6% at 433 h, Table 1), and M02 is standard. The gain over the paper's own scratch baseline (62.3% to 28.6% at 433 h) overstates it: a supervised conformer with the same 433 h of sentence labels reaches 46.9% (Table 1), 18.3 points above 28.6%<!--calc-->, and the margin over distillation [[2]](#ref-2) survives removing VoxCeleb2 (41.6% against 59.8%, Table 1); model and decoder still differ. Later work beats the design at matched budgets: 23.7% against 32.5% at 30 h, and 21.5% against 26.9% at 433 h even after this paper's self-training [[3]](#ref-3) [later]. The 1/1000-of-the-labels headline rests on a 1.1-point gap (32.5% against 33.6% [[4]](#ref-4), no variance); the firmer result is the self-trained 26.9% at 433 h, 6.7 points lower<!--calc-->.
 
 ## Against the field, component by component
 
 ### M03 Training: self-supervised pre-training objective
 
-**Usual approach:** Among the 141 LRS3 papers with M03 recorded, the supervision kind is tagged text_prompt in 18, paired_audio in 17 and self_supervised in 6 (Appendix); in the 75 studies of the pre-training topic with the field recorded, self_supervised leads with 31 (Appendix). The prior unlabelled-video route was distillation from an audio recogniser [[2]](#ref-2); audio-feature regression [[5]](#ref-5) is [concurrent]. This paper makes the targets audio-visual and refines them from its own encoder.
+**Usual approach:** Before 2022, LRS3 lip readers were trained on transcripts; of the 141 LRS3 studies that record their training, 6 use self-supervision (Appendix); in the 75 studies of the pre-training topic that record it, self-supervision leads with 31 (Appendix). The prior unlabelled-video route was distillation from an audio recogniser [[2]](#ref-2); audio-feature regression [[5]](#ref-5) is [concurrent]. This paper makes the targets audio-visual and refines them from its own encoder.
 
 **State of the art:** In 2026, with the same model size and unlabelled data, a pseudo-labelling model reaches 23.7% against 32.5% here at 30 h, 27% relative lower<!--calc-->, and 21.5% against 28.6% at 433 h [[3]](#ref-3) [later]. Against the fairer comparator, this paper's self-trained 26.9%, the gap is still 5.4 points, 20% relative<!--calc-->.
 
-Distillation reached 59.8% [[2]](#ref-2) from 334 h of ASR-transcribed VoxCeleb2 with a CNN-CTC model and 157 h of word-level plus 433 h of sentence-level labels (Table 1), against 1,759 h, 30 h and a Transformer-LARGE S2S here. Audio-feature regression gained only 39.1% to 38.8% on LRS2 [[5]](#ref-5), another dataset. Standard: one test set, no repeated runs (Table 1), and the NMI gain over audio-only clusters (44.2% against 39.7%, Table E.1) is a proxy, not a recognition result.
+Distillation reached 59.8% [[2]](#ref-2) from 334 h of ASR-transcribed VoxCeleb2 with a CNN-CTC model and 157 h of word-level plus 433 h of sentence-level labels (Table 1), against 1,759 h, 30 h and a Transformer-LARGE S2S here. Audio-feature regression gained only 39.1% to 38.8% on LRS2 [[5]](#ref-5), another dataset. Ahead, by result at matched backbone and data (Table 1); one test set and no repeated runs leave the margin without a spread. The NMI gain over audio-only clusters (44.2% against 39.7%, Table E.1) is a proxy, not a recognition result.
 
 ### M02 Training-only supervision: audio as target, video at test
 
-**Usual approach:** Audio used only in training is common: paired_audio is the supervision kind in 258 of 941 wiki entries with that M03 field (versions counted separately; M02 is sparse), as features [[5]](#ref-5) or ASR transcripts [[2]](#ref-2). Here audio is masked input and part of the cluster targets.
+**Usual approach:** Audio used only in training is common: 258 of the 941 studies that record their supervision train from paired audio (Appendix), as features [[5]](#ref-5) or ASR transcripts [[2]](#ref-2). Here audio is masked input and part of the cluster targets.
 
 **State of the art:** Later work (2026) keeps audio in training via an audio-visual teacher and is lower in all five groups of its Table 2: 36.2/51.8, 26.4/46.1 and 23.7/32.5 at 30 h; 24.8/34.8 and 21.5/28.6 at 433 h [[3]](#ref-3) [later].
 
-The audio-only result (1.3% against 2.3% ASR WER) sets a model without a language model against one with it (Table 4). Standard.
+The ASR result (1.3% against 2.3% WER, Table 4) is reached without the language model the prior system uses; the matched gain from audio-visual targets is 1.5% to 1.3%, and the text quotes 1.4% where Table 4 gives 1.3%. Standard.
 
 ### M12 Evaluation: LRS3 visual-only WER
 
@@ -69,7 +69,7 @@ The 1.1-point margin over 33.6% is 3.3% relative, with no repeated runs<!--calc-
 |---|---|---|---|---|
 | M01 Training-time action | Voiced TED/YouTube speech | Voiced speech recorded for training (4,015) | – | standard |
 | M02 Training-only supervision | Audio as training-only target and input; Video-only test | Paired audio as training-only supervision (258) | [[3]](#ref-3) unified pseudo-labels | standard |
-| M03 Training and adaptation | Masked prediction of refined audio-visual clusters | LRS3 papers (141): text_prompt most frequent; self-supervised 6 (18) | [[3]](#ref-3) 23.7% at 30 h | standard |
+| M03 Training and adaptation | Masked prediction of refined audio-visual clusters | Supervised on transcripts; self-supervised 6 (of 141) | [[3]](#ref-3) 23.7% at 30 h | ahead |
 | M04 Use-time action | Voiced speech video at test | Voiced speech at use time (6,538) | – | standard |
 | M05 Sensors | Mouth ROI 96x96, 25 Hz; filterbank audio | Camera mouth ROI plus microphone (8,898) | – | standard |
 | M06 Processing and decoding | ResNet-18 + Transformer; CTC or S2S | CNN front end + sequence model (8,925) | – | standard |

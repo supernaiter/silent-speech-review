@@ -1,159 +1,159 @@
 {
- "M01": {
-  "choice": [
-   "Voiced TED/YouTube speech"
-  ],
-  "field": "Voiced speech recorded for training",
-  "n": 8995,
-  "matched": 4015,
-  "matched_tier": "slot_filled (folders)",
-  "verdict": "standard",
-  "note": "Taken from the LRS3 / VoxCeleb2 pipeline.",
-  "sota": "–"
- },
- "M02": {
-  "choice": [
-   "Audio as training-only target and input",
-   "Video-only test"
-  ],
-  "field": "Paired audio as training-only supervision",
-  "n": 941,
-  "matched": 258,
-  "matched_tier": "slot_filled (wiki entries with M03 supervision_kind recorded, versions counted separately; M02 sparse)",
-  "verdict": "standard",
-  "note": "Audio-as-teacher is common: paired_audio is the second most frequent supervision_kind tag (258 of 941 entries; other 437). Later work is lower in all five Table 2 groups of [@haliassos2026usr2]: 36.2/51.8, 26.4/46.1, 23.7/32.5 at 30 h; 24.8/34.8, 21.5/28.6 at 433 h.",
-  "sota": "[@haliassos2026usr2] unified pseudo-labels"
- },
- "M03": {
-  "choice": [
-   "Masked prediction of refined audio-visual clusters"
-  ],
-  "field": "LRS3 papers (141): text_prompt most frequent; self-supervised 6",
-  "n": 141,
-  "matched": 18,
-  "matched_tier": "slot_filled (LRS3 population, unique; most frequent supervision_kind tag)",
-  "verdict": "standard",
-  "note": "Large gain over a weak scratch baseline (62.3% at 433 h against 43.3% for the supervised conformer in Table 1). Distillation comparator [@afouras2020asr]: CNN-CTC, 157 h word-level + 433 h labelled, 334 h unlabelled, 59.8% (Table 1). One test set and no repeated runs. Self-trained 26.9% at 433 h against 21.5% of the later pseudo-labelling model.",
-  "sota": "[@haliassos2026usr2] 23.7% at 30 h"
- },
- "M04": {
-  "choice": [
-   "Voiced speech video at test"
-  ],
-  "field": "Voiced speech at use time",
-  "n": 8995,
-  "matched": 6538,
-  "matched_tier": "slot_filled (folders)",
-  "verdict": "standard",
-  "note": "Unchanged",
-  "sota": "–"
- },
- "M05": {
-  "choice": [
-   "Mouth ROI 96x96, 25 Hz; filterbank audio"
-  ],
-  "field": "Camera mouth ROI plus microphone",
-  "n": 8995,
-  "matched": 8898,
-  "matched_tier": "slot_filled (folders)",
-  "verdict": "standard",
-  "note": "Unchanged LRS3 preprocessing.",
-  "sota": "–"
- },
- "M06": {
-  "choice": [
-   "ResNet-18 + Transformer; CTC or S2S"
-  ],
-  "field": "CNN front end + sequence model",
-  "n": 8995,
-  "matched": 8925,
-  "matched_tier": "slot_filled (folders)",
-  "verdict": "standard",
-  "note": "Unchanged front end",
-  "sota": "–"
- },
- "M07": {
-  "choice": [
-   "4-gram LM (CTC); none (S2S)"
-  ],
-  "field": "LM in decoding (sparse slot)",
-  "n": 8995,
-  "matched": 120,
-  "matched_tier": "slot_filled (folders, sparse)",
-  "verdict": "standard",
-  "note": "4-gram LRS3 LM for CTC; no external LM for S2S (Appendix B.4).",
-  "sota": "–"
- },
- "M08": {
-  "choice": [
-   "Text"
-  ],
-  "field": "Text output",
-  "n": 8995,
-  "matched": 3760,
-  "matched_tier": "slot_filled (folders)",
-  "verdict": "standard",
-  "note": "Unchanged.",
-  "sota": "–"
- },
- "M09": {
-  "choice": [
-   "None (offline)"
-  ],
-  "field": "Mostly absent",
-  "n": 8995,
-  "matched": 82,
-  "matched_tier": "slot_filled (folders)",
-  "verdict": "not_applicable",
-  "note": "Offline benchmark.",
-  "sota": "–"
- },
- "M10": {
-  "choice": [
-   "None (offline)"
-  ],
-  "field": "Mostly absent",
-  "n": 8995,
-  "matched": 82,
-  "matched_tier": "slot_filled (folders)",
-  "verdict": "not_applicable",
-  "note": "Offline benchmark.",
-  "sota": "–"
- },
- "M11": {
-  "choice": [
-   "LRS3 open-speaker test"
-  ],
-  "field": "Public benchmark split",
-  "n": 8995,
-  "matched": 239,
-  "matched_tier": "slot_filled (folders, sparse)",
-  "verdict": "standard",
-  "note": "Unchanged LRS3 split",
-  "sota": "–"
- },
- "M12": {
-  "choice": [
-   "LRS3 test WER, no repeated runs"
-  ],
-  "field": "LRS3 visual-only WER",
-  "n": 8995,
-  "matched": 258,
-  "matched_tier": "pattern match (unique)",
-  "verdict": "standard",
-  "note": "Usual metric. Best semi-supervised: 17.6% (Huge, 656 h labelled, 2,649 h unlabelled); best supervised listed in the same comparison: LP Conformer 12.8% with 100,000 h transcribed. Headline margin 1.1 points at 30 h; self-trained 26.9% at 433 h. Sec. C.2 cites an open-speaker value absent from Table 1.",
-  "sota": "[@haliassos2026usr2] 17.6%; 12.8% supervised"
- },
- "M13": {
-  "choice": [
-   "32-64 V100 GPUs"
-  ],
-  "field": "Offline GPU training",
-  "n": 8995,
-  "matched": 6721,
-  "matched_tier": "slot_filled (folders)",
-  "verdict": "standard",
-  "note": "Inference cost not reported",
-  "sota": "–"
- }
+  "M01": {
+    "choice": [
+      "Voiced TED/YouTube speech"
+    ],
+    "field": "Voiced speech recorded for training",
+    "n": 8995,
+    "matched": 4015,
+    "matched_tier": "slot_filled (folders)",
+    "verdict": "standard",
+    "note": "Taken from the LRS3 / VoxCeleb2 pipeline.",
+    "sota": "–"
+  },
+  "M02": {
+    "choice": [
+      "Audio as training-only target and input",
+      "Video-only test"
+    ],
+    "field": "Paired audio as training-only supervision",
+    "n": 941,
+    "matched": 258,
+    "matched_tier": "slot_filled (wiki entries with M03 supervision_kind recorded, versions counted separately; M02 sparse)",
+    "verdict": "standard",
+    "note": "Audio-as-teacher is common: paired_audio is the second most frequent supervision_kind tag (258 of 941 entries; other 437). Later work is lower in all five Table 2 groups of [@haliassos2026usr2]: 36.2/51.8, 26.4/46.1, 23.7/32.5 at 30 h; 24.8/34.8, 21.5/28.6 at 433 h.",
+    "sota": "[@haliassos2026usr2] unified pseudo-labels"
+  },
+  "M03": {
+    "choice": [
+      "Masked prediction of refined audio-visual clusters"
+    ],
+    "field": "LRS3 lip reading: supervised on transcripts; self-supervised in 6 of 141",
+    "n": 141,
+    "matched": 6,
+    "matched_tier": "slot_filled (LRS3 population, unique; most frequent supervision_kind tag)",
+    "verdict": "ahead",
+    "note": "Result at matched backbone and data: 34.8% against 49.6% for re-implemented audio-feature regression (433 h, Table 1); system 26.9% against the prior best 33.6% [@makino2019rnnt]. Scratch baseline 62.3% at 433 h against 46.9% for the label-matched supervised conformer (43.3% with 157 h of word labels added). One test set, no repeated runs.",
+    "sota": "[@haliassos2026usr2] 23.7% at 30 h"
+  },
+  "M04": {
+    "choice": [
+      "Voiced speech video at test"
+    ],
+    "field": "Voiced speech at use time",
+    "n": 8995,
+    "matched": 6538,
+    "matched_tier": "slot_filled (folders)",
+    "verdict": "standard",
+    "note": "Unchanged",
+    "sota": "–"
+  },
+  "M05": {
+    "choice": [
+      "Mouth ROI 96x96, 25 Hz; filterbank audio"
+    ],
+    "field": "Camera mouth ROI plus microphone",
+    "n": 8995,
+    "matched": 8898,
+    "matched_tier": "slot_filled (folders)",
+    "verdict": "standard",
+    "note": "Unchanged LRS3 preprocessing.",
+    "sota": "–"
+  },
+  "M06": {
+    "choice": [
+      "ResNet-18 + Transformer; CTC or S2S"
+    ],
+    "field": "CNN front end + sequence model",
+    "n": 8995,
+    "matched": 8925,
+    "matched_tier": "slot_filled (folders)",
+    "verdict": "standard",
+    "note": "Unchanged front end",
+    "sota": "–"
+  },
+  "M07": {
+    "choice": [
+      "4-gram LM (CTC); none (S2S)"
+    ],
+    "field": "LM in decoding (sparse slot)",
+    "n": 8995,
+    "matched": 120,
+    "matched_tier": "slot_filled (folders, sparse)",
+    "verdict": "standard",
+    "note": "4-gram LRS3 LM for CTC; no external LM for S2S (Appendix B.4).",
+    "sota": "–"
+  },
+  "M08": {
+    "choice": [
+      "Text"
+    ],
+    "field": "Text output",
+    "n": 8995,
+    "matched": 3760,
+    "matched_tier": "slot_filled (folders)",
+    "verdict": "standard",
+    "note": "Unchanged.",
+    "sota": "–"
+  },
+  "M09": {
+    "choice": [
+      "None (offline)"
+    ],
+    "field": "Mostly absent",
+    "n": 8995,
+    "matched": 82,
+    "matched_tier": "slot_filled (folders)",
+    "verdict": "not_applicable",
+    "note": "Offline benchmark.",
+    "sota": "–"
+  },
+  "M10": {
+    "choice": [
+      "None (offline)"
+    ],
+    "field": "Mostly absent",
+    "n": 8995,
+    "matched": 82,
+    "matched_tier": "slot_filled (folders)",
+    "verdict": "not_applicable",
+    "note": "Offline benchmark.",
+    "sota": "–"
+  },
+  "M11": {
+    "choice": [
+      "LRS3 open-speaker test"
+    ],
+    "field": "Public benchmark split",
+    "n": 8995,
+    "matched": 239,
+    "matched_tier": "slot_filled (folders, sparse)",
+    "verdict": "standard",
+    "note": "Unchanged LRS3 split",
+    "sota": "–"
+  },
+  "M12": {
+    "choice": [
+      "LRS3 test WER, no repeated runs"
+    ],
+    "field": "LRS3 visual-only WER",
+    "n": 8995,
+    "matched": 258,
+    "matched_tier": "pattern match (unique)",
+    "verdict": "standard",
+    "note": "Usual metric. Best semi-supervised: 17.6% (Huge, 656 h labelled, 2,649 h unlabelled); best supervised listed in the same comparison: LP Conformer 12.8% with 100,000 h transcribed. Headline margin 1.1 points at 30 h; self-trained 26.9% at 433 h. Sec. C.2 cites an open-speaker value absent from Table 1.",
+    "sota": "[@haliassos2026usr2] 17.6%; 12.8% supervised"
+  },
+  "M13": {
+    "choice": [
+      "32-64 V100 GPUs"
+    ],
+    "field": "Offline GPU training",
+    "n": 8995,
+    "matched": 6721,
+    "matched_tier": "slot_filled (folders)",
+    "verdict": "standard",
+    "note": "Inference cost not reported",
+    "sota": "–"
+  }
 }
