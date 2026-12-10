@@ -9744,6 +9744,41 @@
    "loc": "Results: DenseNet speech decoding",
    "quote": "consonant classification accuracy is similar or better when PCD is applied as compared with classification on raw data",
    "by": "towards-closed-loop-speech-synthesis-from-stereotactic-eeg-a-unit-selection-approach"
+  },
+  {
+   "pid": "pmc-8293867-dorsal",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Microphonic contamination and phoneme onset differences modestly increased decoding accuracy, but could be mitigated by acoustic artifact subtraction and using a neural speech onset marker, respectively.",
+   "by": "decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human"
+  },
+  {
+   "pid": "doi-10.1038-s41467-021-27725-3",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "Trials with overt speech were checked for acoustic contamination by correlating the recorded audio signal and the neural data",
+   "by": "decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human"
+  },
+  {
+   "pid": "pmc-9714519-speechsynth",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "to simulate a setting where subjects do not overtly vocalize, we tested our decoder on silently mimed speech.",
+   "by": "decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human"
+  },
+  {
+   "pid": "doi-10.1038-s41562-024-01867-y",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "during an online internal speech BMI task, we averaged 79% and 23% accuracy, respectively.",
+   "by": "decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human"
+  },
+  {
+   "pid": "pmc-6954053-t5t8",
+   "role": "prior",
+   "loc": "Results, Figure 1E",
+   "quote": "the neural population firing rate change compared to the silent condition was 4.03 times higher after the go cue compared to after the audio prompt for the T5-syllables dataset",
+   "by": "decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human"
   }
  ],
  "known_item_recall": {
@@ -9913,6 +9948,7 @@
  },
  "deciding_priors_note": "Roussel et al. (bioRxiv 2019-08) tested contamination in human ECoG and intracortical recordings (20 datasets, 5 centres) and compared ECoG decoding with and without 90-200 Hz features; it is the deciding prior for the contamination step and is cited by the target. Stavisky et al. 2019 (same group) used the condition-invariant signal that the target uses for neural onset alignment. Anumanchipalli et al. 2019 (in the population) tested the decoder on silently mimed speech to rule out auditory feedback: a prior overt-speech confound control of another kind.",
  "used_by": [
+  "decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human",
   "decoding-spoken-english-from-intracortical-electrode-arrays-in-dorsal-precentral-gyrus",
   "speech-decoding-from-a-small-set-of-spatially-segregated-minimally-invasive-intracranial-eeg-electro",
   "towards-closed-loop-speech-synthesis-from-stereotactic-eeg-a-unit-selection-approach"
@@ -11008,5 +11044,83 @@
   "zenodo-21672819": "exclude: later than the concurrent window",
   "doi-10.1109-embc.2016.7591004": "include: prior (Herff 2016 (EMBC, same group; design as described by Angrick 2020)), added from the population",
   "doi-10.1016-j.neucom.2018.10.080": "include: prior (Angrick 2019 Neurocomputing (same group)), added from the population"
+ },
+ "inclusion_rule_decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human": "Same population and window as M05/intracranial-speech-recording-site for this target (39 prior decoders, first public before 2021-05). Design compared: a control showing that decoded overt speech is not carried by sound: an audio-neural contamination test or artifact removal, or a decoded condition without vocal output (imagined or covert speech, silently mimed speech, or attempted speech by a participant without voice). Boundary: contamination named only in related work does not count; a study counts once under 'either control'. Comparisons of speaking with listening to the prompt (Stavisky 2019) are outside this design and named separately.",
+ "prior_tally_decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human": {
+  "cutoff": "first public before 2021-05",
+  "population_unique": 39,
+  "with_source_text": 39,
+  "design_counts": {
+   "contamination test or removal": 2,
+   "condition without vocal output decoded": 12,
+   "attempted speech without voice": 3,
+   "imagined or covert speech": 8,
+   "silently mimed speech": 1,
+   "both (Proix 2022)": 1,
+   "either control": 13,
+   "neither control": 24,
+   "unclassified": 2
+  },
+  "members": {
+   "contamination test or removal": [
+    "P37 Wilson 2020",
+    "P41 Proix 2022 (bioRxiv 2021-01)"
+   ],
+   "attempted speech without voice": [
+    "P01 Guenther 2009",
+    "P03 Brumberg 2011",
+    "P07 Matthews 2012 thesis"
+   ],
+   "imagined or covert speech": [
+    "P04 Leuthardt 2011",
+    "P05 Pei 2011",
+    "P08 Martin 2014",
+    "P09 Ikeda 2014",
+    "P17 Martin 2016",
+    "P19 Martin 2017 thesis",
+    "P40 Angrick 2021",
+    "P41 Proix 2022"
+   ],
+   "silently mimed speech": [
+    "P29 Anumanchipalli 2019"
+   ],
+   "unclassified": [
+    "P16 ODU thesis 2015",
+    "P25 ODU thesis 2018 (imagined-speech terms appear, decoding condition not settled)"
+   ]
+  },
+  "listening_comparison_outside_design": "Stavisky 2019: modulation 4.03 times higher after the go cue than after the audio prompt (T5 syllables)",
+  "basis": "keyword matches (contamination, microphonic, mimed, imagined, covert, listening terms) over all 39 prior texts, then the matching passages read; imagined-speech members cross-checked with the intracranial imagined-speech topic tables"
+ },
+ "usual_approach_decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human": {
+  "design": "overt speech evaluated without a contamination test or a silent condition",
+  "n": 24,
+  "tier": "pattern match",
+  "population_unique": 39,
+  "pids": [
+   "pmc-4097188-mugler",
+   "doi-10.7554-elife.46015",
+   "doi-10.1038-s41593-020-0608-8",
+   "pmc-6433278-hdecog",
+   "doi-10.1088-1741-2560-7-5-056007"
+  ]
+ },
+ "state_of_the_art_decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human": {
+  "pid": "doi-10.1038-s41562-024-01867-y",
+  "year": 2024,
+  "metric": "nearest later result, different condition: internal speech (no vocal output) of eight items decoded online from SMG arrays in two participants who can speak, chance 12.5%; no later study repeats spoken-word decoding from SMG with a contamination or silent control",
+  "value": "79 and 23",
+  "unit": "%",
+  "timing": "later"
+ },
+ "known_item_recall_decoding-grasp-and-speech-signals-from-the-cortical-grasp-circuit-in-a-tetraplegic-human": {
+  "seeds": [
+   "doi-10.1088-1741-2552-abbfef",
+   "doi-10.1038-s41467-021-27725-3",
+   "doi-10.1038-s41586-019-1119-1"
+  ],
+  "found": 3,
+  "recall": 1.0,
+  "seed_basis": "the overt-speech controls named by the contamination-control topic table"
  }
 }
