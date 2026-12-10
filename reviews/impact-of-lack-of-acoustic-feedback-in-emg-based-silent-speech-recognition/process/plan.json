@@ -1,0 +1,35 @@
+{
+ "target": "isca-janke10-emgfeedback",
+ "pids": [
+  "isca-janke10-emgfeedback",
+  "isca-janke10",
+  "isca-janke10_interspeech"
+ ],
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Prompted reading of 50 English sentences per session in audible, whispered and silent modes (EMG-UKA protocol of the same group).",
+  "M02": "Silent-EMG time alignment from an audible- or whisper-trained recognizer of the same session (cross-modal labeling, Wand et al. 2009).",
+  "M04": "Silently mouthed speech, recorded after audible and whispered repetitions of the same sentences.",
+  "M05": "Six-channel facial surface EMG, 600 Hz, electrode layout of Maier-Hein et al. 2005.",
+  "M06": "TD15 time-domain features, LDA to 32 dimensions, bundled-phonetic-feature HMMs (Schultz and Wand 2010).",
+  "M07": "Trigram Broadcast News language model, test perplexity 24.24, decoding vocabulary restricted to the 108 test words.",
+  "M08": "Word sequence.",
+  "M09": "Offline, no presentation or confirmation.",
+  "M10": "Offline, no correction.",
+  "M11": "Prompt text of parallel BASE/SPEC sentence sets.",
+  "M13": "Wired laboratory recording, quiet room."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "emg-speaking-mode-compensation",
+   "inclusion_rule": "Include EMG speech recognizers that record silent (mouthed, non-audible, subvocal) speech together with audible or whispered speech from the same speakers and report a recognition measure on the silent EMG; classify each by how the silent recognizer uses the other mode: (A) mode-specific training only, (B) models, alignments or pooled training data from audible or whispered EMG (cross-modal testing, cross-modal labeling, mixed training), (C) signal-level mapping of silent EMG toward the other mode. Boundary: silent-only corpora, audible-only recognizers, EMG-to-speech synthesis without a recognition measure, speaking-mode classification, reviews and neuroscience studies are excluded; versions merged by title; every work the target cites is decided.",
+   "metric": "word error rate on silent EMG (%), session-dependent, BASE test set, 108-word test vocabulary where available"
+  }
+ ]
+}
