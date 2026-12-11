@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Overt reading of 61 Chinese words; 15 h per subject for pretraining (12 h of other recordings plus the 3 h of task recordings)"
+     ],
+     "field": "Cued overt word reading trials",
+     "matched": null,
+     "verdict": "standard",
+     "note": "12 epilepsy patients."
+    },
+    "M02": {
+     "choice": [
+      "Word labels for fine-tuning; pretraining without labels"
+     ],
+     "field": "Class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No audio or text targets."
+    },
+    "M03": {
+     "choice": [
+      "Per-subject VQ autoencoder, then masked code prediction (15 h), then fine-tuning"
+     ],
+     "field": "Labelled-trial training only",
+     "n": 188,
+     "matched": 185,
+     "verdict": "ahead",
+     "note": "60.02% without task recordings vs Neuro-BERT 49.51% re-run; +6.4 points over scratch on 12 of 12 subjects."
+    },
+    "M04": {
+     "choice": [
+      "Overt reading at a visual cue; offline"
+     ],
+     "field": "Cued overt word reading",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Offline."
+    },
+    "M05": {
+     "choice": [
+      "Top 10 channels by a trained decoder's contribution scores"
+     ],
+     "field": "Data-driven filter before decoding",
+     "n": 32,
+     "matched": 14,
+     "verdict": "standard",
+     "note": "First single-electrode claim pre-empted (Petrosyan 2022); top-10 sets 80% from one electrode."
+    },
+    "M06": {
+     "choice": [
+      "Channels fused per 100 ms patch, Transformer, 61-way head"
+     ],
+     "field": "Multi-channel convolutional or Transformer encoders",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Carries 10.5 of the 16.9-point lead; not ablated against EEG-Conformer's shared kernel."
+    },
+    "M07": {
+     "choice": [
+      "None (closed set of 61 words)"
+     ],
+     "field": "No lexicon or language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed-set classification."
+    },
+    "M08": {
+     "choice": [
+      "One word label per trial"
+     ],
+     "field": "Word label",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No text or audio output."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Prompted word identity"
+     ],
+     "field": "Prompt identity",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Labels from the visual prompt."
+    },
+    "M12": {
+     "choice": [
+      "Per-subject 80/10/10 trial split, six seeds; baselines re-run"
+     ],
+     "field": "Per-subject trial split",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Test-accuracy tie-break in code."
+    },
+    "M13": {
+     "choice": [
+      "Clinical sEEG; offline"
+     ],
+     "field": "Offline analysis of clinical recordings",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No real-time test."
+    }
+   }
+  }
+ ]
+}
