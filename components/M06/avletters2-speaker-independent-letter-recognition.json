@@ -1,0 +1,772 @@
+{
+ "topic": "avletters2-speaker-independent-letter-recognition",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "population: every record whose main text or component text names AVLetters2 (AVL2, AVletters 2), merged by real title, plus AVLetters2 decoders cited by the target and earlier AVLetters2 results listed in the comparison table of the closest prior; each labelled by front-end and back-end design and by evaluation protocol",
+ "scope": "main text of every record in the collection, reference lists cut",
+ "fulltext_pattern": "a ?v ?letters ?-?2|avl2 (case-insensitive) over the source text of every record",
+ "inclusion_rule": "Recognizers that report a visual-only test result on AVLetters2 (any protocol, the A-F subset included), merged by real title, plus every AVLetters2 decoder the target cites and every earlier AVLetters2 result listed in the comparison table of the closest prior; each labelled by design (hand-engineered features with HMM, kernel or forest classifier; learned features; CNN with a recurrent back end; attention) and by protocol (five-fold speaker-held-out 26-letter accuracy as defined by Cox et al. 2008, or another split). Boundary: audio at test, unsupervised-only use of the corpus, related-work or corpus-overview mentions, theses that collect included papers, and surveys are excluded; dated against 2026-03 (prior before 2025-09, [concurrent] 2025-09 to 2026-09, [later] after).",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 37,
+  "string_match_unique": 34,
+  "fulltext_only_folders": 0,
+  "note": "string_match_unique = 34 candidate studies in the collection after merging versions by real title, every one decided (10 included with the target, 24 excluded), plus 4 works cited outside the collection (3 included, 1 excluded)"
+ },
+ "dated_population": {
+  "prior": 9,
+  "prior_with_cited_outside": 12,
+  "concurrent": 0,
+  "later": 0,
+  "unresolved": 0,
+  "total": 12
+ },
+ "design_counts": {
+  "prior": {
+   "population": 12,
+   "hand-engineered features with HMM, kernel or forest classifier": 8,
+   "learned features (RBM, deep fusion, fully connected encoder + BLSTM, CNN on moment images)": 4,
+   "CNN with a recurrent back end": 0,
+   "attention over the sequence": 0,
+   "five-fold speaker-held-out 26-letter protocol": 4,
+   "five-fold protocol results above 14.3%": 4,
+   "identical split (3 train / 1 validation / 1 test)": 1,
+   "speaker held out under looser protocols": 3
+  },
+  "concurrent": {
+   "population": 0
+  },
+  "later": {
+   "population": 0
+  }
+ },
+ "usual_approach": {
+  "design": "hand-engineered visual features (AAM, sieves, LBP-TOP, manifold features) with an HMM, kernel or random-forest classifier: 8 of 12 prior AVLetters2 recognizers; learned features in 4 of 12; a CNN with a recurrent back end in 0 of 12; speaker-held-out 26-letter accuracy in 4 of 12: 1 on the identical split (Petridis 2019), 3 under looser protocols (Cox 2008, Hu 2016, Frisky 2015), all above 14.3%",
+  "n": 8,
+  "tier": "pattern match",
+  "population_unique": 12,
+  "pids": [
+   "isca-cox08_avsp",
+   "isca-hilder09_avsp",
+   "isca-bear15b_avsp",
+   "arxiv-1805.02934",
+   "arxiv-1904.01954"
+  ],
+  "note": "labels assigned per study from the read result passages; 9 studies in the collection plus 3 cited outside it (Pei 2013, Frisky 2015, Hu 2016). Cox 2008 counts above 14.3% by its Sec. 3 value (0.21); its Table 2 held-out column averages 0.083."
+ },
+ "recall_sample": {
+  "rule": "every record in the collection whose source text matches the keyword pattern; all read at the matching passage",
+  "n": 34,
+  "with_design": 0,
+  "pids": []
+ },
+ "known_item_recall": {
+  "items": "AVLetters2 decoders cited by the target and present in the collection (Cox 2008, Petridis 2019)",
+  "found": 2,
+  "of": 2,
+  "recall": 1.0
+ },
+ "sota_candidates": [
+  {
+   "pid": "arxiv-1904.01954",
+   "year": 2019,
+   "metric": "AVLetters2 five-fold speaker-held-out accuracy, video only, mean of ten runs",
+   "value": 36.8,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "year": 2018,
+   "metric": "AVLetters2 accuracy, video-only input after audio-visual training, four speakers train",
+   "value": 75.87,
+   "unit": "%"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "year": 2025,
+   "metric": "AVLetters2 accuracy, split not stated as speaker-held-out",
+   "value": 98.65,
+   "unit": "%"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-1904.01954",
+  "year": 2019,
+  "metric": "AVLetters2 26-letter accuracy, five-fold speaker-held-out (3 train / 1 validation / 1 test speaker), video only in training and test, mean (s.d. 2.9) of ten runs, max 42.6",
+  "value": 36.8,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "read_fulltext": [
+  {
+   "pid": "bguir-2026-makarvsr",
+   "role": "target",
+   "loc": "Abstract",
+   "quote": "an average recognition accuracy of 14.3 % was achieved"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "End-to-End (Raw Image) 36.8 (2.9) 42.6"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "role": "prior",
+   "loc": "Table 4",
+   "quote": "RTMRBM (Hu et al., 2016) - 31.2 LBP-TOP + KSRC (Frisky et al., 2015) - 25.9 AAM + HMM (Cox et al., 2008) - 8.3"
+  },
+  {
+   "pid": "isca-cox08_avsp",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "eters, Sieve features and MFCCs is (0.21, 0.05), (0.06, 0.01)"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "we use the letters spoken by four people for training and the rest for testing"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "role": "prior",
+   "loc": "Fig. 1",
+   "quote": "The attention vectors are used to select the appropriate period of the input visual and audio sequences"
+  },
+  {
+   "pid": "hu2016temporal",
+   "role": "prior",
+   "loc": "Sec. 4.1, 4.3; Table 2",
+   "quote": "letters spoken by four people are for training and the rest one is for testing"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "isca-cox08_avsp",
+   "versions": [
+    "isca-cox08_avsp"
+   ],
+   "title": "The challenge of multispeaker lip-reading",
+   "first_public": [
+    2008,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "hand-engineered features (AAM, sieves) + HMM; one speaker held out per fold, four train, no validation speaker; 0.21 best mean over settings (Sec. 3), Table 2 held-out column mean 0.083",
+   "key": "t:thechallengeofmultispeakerlipreading"
+  },
+  {
+   "pid": "isca-hilder09_avsp",
+   "versions": [
+    "isca-hilder09_avsp"
+   ],
+   "title": "Comparison of human and machine-based lip-reading",
+   "first_public": [
+    2009,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "hand-engineered features (AAM) + HMM; letters A-F only, repetitions as folds; not the speaker-held-out 26-letter protocol",
+   "key": "t:comparisonofhumanandmachinebasedlipreading"
+  },
+  {
+   "pid": "arxiv-1710.01093",
+   "versions": [
+    "arxiv-1710.01093"
+   ],
+   "title": "Which phoneme-to-viseme maps best improve visual-only computer lip-reading?",
+   "first_public": [
+    2014,
+    12
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "hand-engineered features (AAM) + viseme HMMs; speaker-dependent; correctness metric",
+   "key": "t:whichphonemetovisememapsbestimprovevisualonlycomputerlipreading"
+  },
+  {
+   "pid": "isca-bear15b_avsp",
+   "versions": [
+    "isca-bear15b_avsp",
+    "arxiv-1710.01122"
+   ],
+   "title": "Speaker-independent machine lip-reading with speaker-dependent viseme classifiers",
+   "first_public": [
+    2015,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "hand-engineered features (AAM) + viseme HMMs; speaker-dependent classifiers with cross-speaker viseme maps; correctness metric; two records merged; one training speaker and word correctness, so not used for standing (15.2 as listed in Hu et al. 2016 Table 2)",
+   "key": "t:speakerindependentmachinelipreadingwithspeakerdependentvisemeclassifiers"
+  },
+  {
+   "pid": "arxiv-1710.01288",
+   "versions": [
+    "arxiv-1710.01288"
+   ],
+   "title": "Decoding visemes: improving machine lipreading (PhD thesis)",
+   "first_public": [
+    2016,
+    7
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "doctoral thesis collecting the authors' AVLetters2 viseme papers (counted once through those papers)",
+   "key": "t:decodingvisemesimprovingmachinelipreadingphdthesis"
+  },
+  {
+   "pid": "arxiv-1805.02934",
+   "versions": [
+    "arxiv-1805.02934"
+   ],
+   "title": "Phoneme-to-viseme mappings: the good, the bad, and the ugly",
+   "first_public": [
+    2017,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "hand-engineered features (AAM) + viseme HMMs; speaker-dependent; correctness metric",
+   "key": "t:phonemetovisememappingsthegoodthebadandtheugly"
+  },
+  {
+   "pid": "arxiv-1805.02948",
+   "versions": [
+    "arxiv-1805.02948"
+   ],
+   "title": "Comparing heterogeneous visual gestures for measuring the diversity of visual speech signals",
+   "first_public": [
+    2018,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "hand-engineered features (AAM) + HMMs; speaker-dependent recognizers",
+   "key": "t:comparingheterogeneousvisualgesturesformeasuringthediversityofvisualspeechsignals"
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "versions": [
+    "arxiv-1810.03414"
+   ],
+   "title": "Dense Multimodal Fusion for Hierarchically Joint Representation",
+   "first_public": [
+    2018,
+    10
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "learned deep fusion features + SVM; audio-visual training, video-only test input; four speakers train, one test; 75.87",
+   "key": "t:densemultimodalfusionforhierarchicallyjointrepresentation"
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "versions": [
+    "arxiv-1904.01954"
+   ],
+   "title": "End-to-End Visual Speech Recognition for Small-Scale Datasets",
+   "first_public": [
+    2019,
+    4
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "learned features: fully connected encoder + BLSTM, end to end; five-fold speaker-held-out protocol (3 train / 1 validation / 1 test); 36.8 mean of ten runs",
+   "key": "t:endtoendvisualspeechrecognitionforsmallscaledatasets"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "versions": [
+    "doi-10.23939-mmc2025.01.090"
+   ],
+   "title": "Automatic lipreading using convolutional neural networks and orthogonal moments",
+   "first_public": [
+    2025,
+    1
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "orthogonal-moment images + CNN, no recurrent back end; split not stated as speaker-held-out; 98.65",
+   "key": "t:automaticlipreadingusingconvolutionalneuralnetworksandorthogonalmoments"
+  },
+  {
+   "pid": "pei2013unsupervised",
+   "versions": [],
+   "title": "Unsupervised Random Forest Manifold Alignment for Lipreading",
+   "first_public": [
+    2013,
+    12
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "hand-engineered features + random-forest manifold alignment; speaker-dependent split (91.2 as listed by Petridis et al.); cited by the target, absent from the collection",
+   "key": "t:unsupervisedrandomforestmanifoldalignmentforlipreading"
+  },
+  {
+   "pid": "frisky2015lip",
+   "versions": [],
+   "title": "Lip-based visual speech recognition system",
+   "first_public": [
+    2015,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "hand-engineered LBP-TOP features + kernel sparse representation classifier; speaker-held-out, split known only from Petridis et al. Table 4 (25.9, max column); absent from the collection",
+   "key": "t:lipbasedvisualspeechrecognitionsystem"
+  },
+  {
+   "pid": "hu2016temporal",
+   "versions": [],
+   "title": "Temporal Multimodal Learning in Audiovisual Speech Recognition",
+   "first_public": [
+    2016,
+    6
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "learned features: recurrent temporal multimodal RBM initialised from an audio-visual autoencoder; four speakers train, one test (Sec. 4.1); 31.21 visual (Table 2), listed as 31.2 max by Petridis et al.",
+   "key": "t:temporalmultimodallearninginaudiovisualspeechrecognition"
+  },
+  {
+   "pid": "bguir-2026-makarvsr",
+   "versions": [
+    "bguir-2026-makarvsr",
+    "w7133723049-doklady"
+   ],
+   "title": "Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition",
+   "first_public": [
+    2026,
+    3
+   ],
+   "timing": "target",
+   "decision": "include",
+   "design": "CNN encoder + bidirectional GRU + attention pooling; five-fold speaker-held-out protocol; 14.3; two records merged",
+   "key": "t:neuralnetworkbasedonconvolutionalrecurrentlayersandanattentionmechanismforvisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-1701.04224",
+   "versions": [
+    "arxiv-1701.04224"
+   ],
+   "title": "Auxiliary Multimodal LSTM for Audio-visual Speech Recognition and Lipreading",
+   "first_public": [
+    2017,
+    1
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "AVLetters2 used for audio-visual recognition with audio at test",
+   "key": "t:auxiliarymultimodallstmforaudiovisualspeechrecognitionandlipreading"
+  },
+  {
+   "pid": "w2076462394-ngiamavsr",
+   "versions": [
+    "w2076462394-ngiamavsr"
+   ],
+   "title": "Multimodal Deep Learning",
+   "first_public": [
+    2011,
+    6
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "AVLetters2 used for unsupervised training only",
+   "key": "t:multimodaldeeplearning"
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "versions": [
+    "arxiv-1704.03152"
+   ],
+   "title": "Deep Multimodal Representation Learning from Temporal Data",
+   "first_public": [
+    2017,
+    4
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "names AVLetters2 only in related work",
+   "key": "t:deepmultimodalrepresentationlearningfromtemporaldata"
+  },
+  {
+   "pid": "w4400733400-turkish24",
+   "versions": [
+    "w4400733400-turkish24",
+    "ijai-2024-turkish"
+   ],
+   "title": "Lip reading using deep learning in Turkish language",
+   "first_public": [
+    2024,
+    9
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "names AVLetters2 only in a corpus overview",
+   "key": "t:lipreadingusingdeeplearninginturkishlanguage"
+  },
+  {
+   "pid": "arxiv-2110.07879",
+   "versions": [
+    "arxiv-2110.07879"
+   ],
+   "title": "Advances and Challenges in Deep Lip Reading",
+   "first_public": [
+    2021,
+    10
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "survey",
+   "key": "t:advancesandchallengesindeeplipreading"
+  },
+  {
+   "pid": "arxiv-2306.08314",
+   "versions": [
+    "arxiv-2306.08314"
+   ],
+   "title": "Automated Speaker Independent Visual Speech Recognition: A Comprehensive Survey",
+   "first_public": [
+    2023,
+    6
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "survey",
+   "key": "t:automatedspeakerindependentvisualspeechrecognitionacomprehensivesurvey"
+  },
+  {
+   "pid": "ieee-9522117-alrsurvey",
+   "versions": [
+    "ieee-9522117-alrsurvey"
+   ],
+   "title": "Automatic lip-reading survey record",
+   "first_public": [
+    2021,
+    8
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "survey",
+   "key": "t:automaticlipreadingsurveyrecord"
+  },
+  {
+   "pid": "arxiv-1710.01297",
+   "versions": [
+    "arxiv-1710.01297"
+   ],
+   "title": "Visual gesture variability between talkers in continuous visual speech",
+   "first_public": [
+    2017,
+    9
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "no AVLetters2 result in the main text",
+   "key": "t:visualgesturevariabilitybetweentalkersincontinuousvisualspeech"
+  },
+  {
+   "pid": "arxiv-1601.05861",
+   "versions": [
+    "arxiv-1601.05861"
+   ],
+   "title": "Manifold-Kernels Comparison in MKPLS for Visual Speech Recognition",
+   "first_public": [
+    2016,
+    1
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "original AVLetters and OuluVS only",
+   "key": "t:manifoldkernelscomparisoninmkplsforvisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-1709.00572",
+   "versions": [
+    "arxiv-1709.00572"
+   ],
+   "title": "XFlow: Cross-modal Deep Neural Networks for Audiovisual Classification",
+   "first_public": [
+    2017,
+    9
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "original AVLetters and CUAVE only",
+   "key": "t:xflowcrossmodaldeepneuralnetworksforaudiovisualclassification"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "versions": [
+    "w3082193865-hahncnn"
+   ],
+   "title": "Lip Reading with Hahn Convolutional Neural Networks",
+   "first_public": [
+    2019,
+    4
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "original AVLetters, OuluVS2 and LRW only",
+   "key": "t:lipreadingwithhahnconvolutionalneuralnetworks"
+  },
+  {
+   "pid": "w2944749979-turkishcnn",
+   "versions": [
+    "w2944749979-turkishcnn"
+   ],
+   "title": "Lip Reading Using Convolutional Neural Networks with and without Data Augmentation",
+   "first_public": [
+    2019,
+    1
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "original AVLetters only",
+   "key": "t:lipreadingusingconvolutionalneuralnetworkswithandwithoutdataaugmentation"
+  },
+  {
+   "pid": "w2812118123-iasiss",
+   "versions": [
+    "w2812118123-iasiss"
+   ],
+   "title": "Lip-Reading via Deep Neural Networks Using Hybrid Visual Features",
+   "first_public": [
+    2018,
+    1
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "CUAVE only",
+   "key": "t:lipreadingviadeepneuralnetworksusinghybridvisualfeatures"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472088",
+   "versions": [
+    "doi-10.1109-icassp.2016.7472088"
+   ],
+   "title": "Deep Complementary Bottleneck Features for Visual Speech Recognition",
+   "first_public": [
+    2016,
+    3
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "original AVLetters and OuluVS only",
+   "key": "t:deepcomplementarybottleneckfeaturesforvisualspeechrecognition"
+  },
+  {
+   "pid": "isca-lucey01_eurospeech",
+   "versions": [
+    "isca-lucey01_eurospeech"
+   ],
+   "title": "An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition",
+   "first_public": [
+    2001,
+    9
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "original AVLetters only",
+   "key": "t:aninvestigationofhmmclassifiercombinationstrategiesforimprovedaudiovisualspeechrecognition"
+  },
+  {
+   "pid": "intech2011_avsr",
+   "versions": [
+    "intech2011_avsr",
+    "doi-10.5772-36466"
+   ],
+   "title": "Automatic Visual Speech Recognition",
+   "first_public": [
+    2011,
+    1
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "book chapter on its own corpus; two records merged (doi-10.5772-36466)",
+   "key": "t:automaticvisualspeechrecognition"
+  },
+  {
+   "pid": "isca-lan09_avsp",
+   "versions": [
+    "isca-lan09_avsp"
+   ],
+   "title": "Comparing Visual Features for Lipreading",
+   "first_public": [
+    2009,
+    9
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "GRID only",
+   "key": "t:comparingvisualfeaturesforlipreading"
+  },
+  {
+   "pid": "matthews2002extraction",
+   "versions": [],
+   "title": "Extraction of Visual Features for Lipreading",
+   "first_public": [
+    2002,
+    2
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "original AVLetters only; cited by the target, absent from the collection",
+   "key": "t:extractionofvisualfeaturesforlipreading"
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "versions": [
+    "arxiv-1611.01599"
+   ],
+   "title": "LipNet: End-to-End Sentence-level Lipreading",
+   "first_public": [
+    2016,
+    11
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "names AVLetters2 only in a corpus overview",
+   "key": "t:lipnetendtoendsentencelevellipreading"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3036865",
+   "versions": [
+    "doi-10.1109-access.2020.3036865"
+   ],
+   "title": "A Survey of Research on Lipreading Technology",
+   "first_public": [
+    2020,
+    11
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "survey",
+   "key": "t:asurveyofresearchonlipreadingtechnology"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3107946",
+   "versions": [
+    "doi-10.1109-access.2021.3107946"
+   ],
+   "title": "Deep Learning-Based Automated Lip-Reading: A Survey",
+   "first_public": [
+    2021,
+    8
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "survey",
+   "key": "t:deeplearningbasedautomatedlipreadingasurvey"
+  },
+  {
+   "pid": "doi-10.1609-aaai.v33i01.33019211",
+   "versions": [
+    "doi-10.1609-aaai.v33i01.33019211"
+   ],
+   "title": "Understanding Pictograph with Facial Features: End-to-End Sentence-Level Lip Reading of Chinese",
+   "first_public": [
+    2019,
+    7
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "names AVLetters2 only in related work",
+   "key": "t:understandingpictographwithfacialfeaturesendtoendsentencelevellipreadingofchinese"
+  },
+  {
+   "pid": "doi-10.3390-ai6090222",
+   "versions": [
+    "doi-10.3390-ai6090222"
+   ],
+   "title": "Dual-Stream Former: A Dual-Branch Transformer Architecture for Visual Speech Recognition",
+   "first_public": [
+    2025,
+    9
+   ],
+   "timing": "concurrent",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "names AVLetters2 only in a corpus overview",
+   "key": "t:dualstreamformeradualbranchtransformerarchitectureforvisualspeechrecognition"
+  },
+  {
+   "pid": "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021",
+   "versions": [
+    "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021"
+   ],
+   "title": "A Novel Task-Oriented Approach Toward Automated Lip-Reading System Implementation",
+   "first_public": [
+    2021,
+    4
+   ],
+   "timing": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "names AVLetters2 only in a corpus overview",
+   "key": "t:anoveltaskorientedapproachtowardautomatedlipreadingsystemimplementation"
+  }
+ ],
+ "used_by": [
+  "neural-network-based-on-convolutional-recurrent-layers-and-an-attention-mechanism-for-visual-spe"
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 34,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "hand-engineered visual features (AAM, sieves, LBP-TOP, manifold features) with an HMM, kernel or random-forest classifier: 8 of 12 prior AVLetters2 recognizers; learned features in 4 of 12; a CNN with a recurrent back end in 0 of 12; speaker-held-out 26-letter accuracy in 4 of 12: 1 on the identical split (Petridis 2019), 3 under looser protocols (Cox 2008, Hu 2016, Frisky 2015), all above 14.3%",
+   "n": 8,
+   "tier": "pattern match",
+   "population_unique": 12
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-1904.01954",
+   "year": 2019,
+   "metric": "AVLetters2 26-letter accuracy, five-fold speaker-held-out (3 train / 1 validation / 1 test speaker), video only in training and test, mean (s.d. 2.9) of ten runs, max 42.6",
+   "value": 36.8,
+   "unit": "%",
+   "timing": "prior"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-1611.05358",
+   "arxiv-1810.03414",
+   "arxiv-1904.01954",
+   "hu2016temporal",
+   "isca-cox08_avsp"
+  ],
+  "unread": 0,
+  "confirmed_unique": 13,
+  "known_item_recall": 1.0
+ }
+}
