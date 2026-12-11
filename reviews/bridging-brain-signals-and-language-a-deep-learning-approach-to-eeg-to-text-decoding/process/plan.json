@@ -1,0 +1,38 @@
+{
+ "target": "arxiv-2502.17465",
+ "first_public": "2025-02",
+ "window": "prior before 2024-08; concurrent 2024-08 to 2025-08; later after 2025-08",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "silent reading of ZuCo 1.0 and 2.0 sentences (inherited from Wang and Ji / Amrani et al.)",
+  "M02": "displayed sentence text as targets",
+  "M03": "two-stage training: MSE alignment to frozen BART token embeddings, then cross-entropy fine-tuning; learned subject vector (Amrani et al.)",
+  "M04": "silent reading",
+  "M05": "ZuCo 105-channel EEG, word-level segments by eye fixation",
+  "M07": "GPT-4 rewriting of the decoded sentence (Amrani et al.)",
+  "M08": "sentence text; web page plays it through gTTS (not evaluated)",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "displayed sentences",
+  "M13": "offline analysis of public data; web demo of uploaded files"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-text-decoder-language-model-conditioning",
+   "inclusion_rule": "Scalp EEG or MEG decoders with open-vocabulary multi-word text output, first public before 2024-08 for the prior count; studies the target cites included without source text; design compared: which pretrained language model decodes the brain features and whether several backbones are compared.",
+   "metric": "BLEU-1 under teacher-forced and free-running test; N-way retrieval"
+  },
+  {
+   "slot": "M12",
+   "topic": "brain-text-generation-test-controls",
+   "inclusion_rule": "Same population; design compared: stated generation mode at test and random-, noise- or shuffled-input controls.",
+   "metric": "BLEU-1 with EEG vs random input; content recall EEG vs noise"
+  }
+ ]
+}

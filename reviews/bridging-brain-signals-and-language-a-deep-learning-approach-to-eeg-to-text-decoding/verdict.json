@@ -1,0 +1,12 @@
+{
+ "short": "Below the best earlier EEG-to-text scores on ZuCo (42.34% vs 42.75% BLEU-1 for the model it copies); no test split, decoding mode or random-input control, so EEG use is not shown.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "ZuCo open-vocabulary sentence decoding from reading EEG (SR v1.0, NR v1.0, NR v2.0), BLEU-1/BLEU-4, generation mode and split unstated (teacher-forced-era protocol)",
+  "paper": "42.34% BLEU-1, 8.88% BLEU-4 (BART, Table IV)",
+  "prior_best": "Amrani et al. 42.75% / 9.56% as reprinted in Table V [@amrani2024deep]; EEG2TEXT 45.2% / 14.1% [@liu2024eeg2text]",
+  "today": "protocol discredited: random-input BART scores 41.6% / 8.4% with teacher forcing [@jo2024eegtotext]; free-running ZuCo decoding 21.93% BLEU-1 (DELTA) [@jeon2025delta]",
+  "basis": "Amrani et al. is the same architecture on the same ZuCo tasks and is the authors' own comparator; Jo et al. reran this decoder family on the same tasks with random input and without teacher forcing."
+ },
+ "position": "At 42.34% BLEU-1 and 8.88% BLEU-4 on ZuCo (Table IV), the paper stood below the best earlier results: Amrani et al., whose architecture it copies (42.75% and 9.56%, reprinted in Table V), and EEG2TEXT (45.2% and 14.1%); today such numbers rank nothing, since a BART decoder trained and tested on random input scores 41.6% and 8.4% with teacher forcing, while free-running ZuCo decoding reaches 21.93% BLEU-1 (DELTA [later]). The one changed component, the decoder language model (T5 and ProphetNet in place of BART), is standard: Jo et al. had already compared backbones on the same ZuCo tasks, with spreads and random input. Evaluation is behind: no split, generation mode, seeds or input control is stated (Secs. III-V), while 3 of the 10 earlier open-vocabulary EEG or MEG text decoders ran a random-, noise- or shuffled-input control (Appendix). The abstract's claim of higher scores \"when compared to current methods\" is contradicted by Tables IV and V, where every BART score sits below the reprinted Amrani et al. values."
+}
