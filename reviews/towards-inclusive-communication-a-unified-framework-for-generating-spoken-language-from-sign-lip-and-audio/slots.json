@@ -13,7 +13,7 @@
  },
  "M02": {
   "choice": [
-   "Transcripts and translations; LRS3 lip-reading loss aids translation"
+   "Transcripts, translations; LRS3 lip-reading loss"
   ],
   "field": "Text labels",
   "n": null,
@@ -27,13 +27,13 @@
   "choice": [
    "One LoRA-tuned LLaMA 3.2-3B for four tasks; two stages"
   ],
-  "field": "Separate models; 5 earlier one-model designs, none with sign input or an LLM",
+  "field": "No shared model across speech inputs; the 5 exceptions lack sign input and an LLM",
   "n": 549,
-  "matched": 5,
-  "matched_tier": "pattern match (unique studies)",
+  "matched": 544,
+  "matched_tier": "confirmed",
   "verdict": "ahead",
   "note": "First shared model across sign translation and speech recognition; 15.2 BLEU-4 How2Sign; 25.9/0.79/0.93% LRS3.",
-  "sota": "[@haliassos2024usr] 22.3/1.2/1.1%, same pre-training hours; [@zhang2025uasrllm] 21.4/0.87/0.80% [concurrent]"
+  "sota": "[@haliassos2024usr] 22.3/1.2/1.1%, also VoxCeleb2 pseudo-labels; [@zhang2025uasrllm] 21.4/0.87/0.80% [concurrent]"
  },
  "M04": {
   "choice": [
@@ -49,19 +49,19 @@
  },
  "M05": {
   "choice": [
-   "Sign video plus a separate lip crop (AV-HuBERT Large); lip video and audio"
+   "Sign video plus a lip crop (AV-HuBERT Large); lip video, audio"
   ],
-  "field": "One visual stream in sign translation; 2 of 14 add a mouth stream",
-  "n": 14,
-  "matched": 2,
-  "matched_tier": "pattern match (unique studies)",
+  "field": "One visual stream in sign translation, of 17 earlier; 5 add a mouth or face stream",
+  "n": 17,
+  "matched": 11,
+  "matched_tier": "confirmed",
   "verdict": "standard",
   "note": "+1.5 BLEU-4 from the lip stream (Table III), not separated from encoder pre-training.",
   "sota": "[@thomas2025signbind] 23.1 BLEU-4 with YouTube-ASL, 13.7 How2Sign only [concurrent]"
  },
  "M06": {
   "choice": [
-   "Length adapters, channel concatenation, MLP into the LLM"
+   "Length adapters, concatenation, MLP into the LLM"
   ],
   "field": "Encoders projected into an LLM",
   "n": null,
