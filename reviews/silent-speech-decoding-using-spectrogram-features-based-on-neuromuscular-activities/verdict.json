@@ -1,0 +1,12 @@
+{
+ "short": "Below the 97.3% on ten silent digits of 2005 at publication (90%, ten classes); first image-pretrained features for speech EMG, but never tested against training from scratch.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "closed-set classification of silent words from facial and neck surface EMG, ten classes, test trials drawn from the training recordings",
+  "paper": "90% test accuracy, ten classes (nine Chinese words and a null class), seven subjects pooled, one random 7:2:1 sample split",
+  "prior_best": "97.3% on ten non-audibly articulated English digits, seven channels, three speakers, per-speaker models, within session [@maierhein2005session]; 95.13% on 65 mouthed words over nine speakers [@raugas2010]",
+  "today": "97.2% on 30 silent words with per-user models over three subjects [@kurotaki2026softactive]",
+  "basis": "Same task family, metric and within-recordings testing at the same class count, provided the target's words were mouthed as its abstract says (Sec. 2.1 describes imagined speech with no articulator motion, which would leave no shared measure); the earlier result uses per-speaker models, the target a pooled split."
+ },
+ "position": "At publication the paper's 90% test accuracy on ten classes (nine Chinese command words and a null class), from seven subjects pooled under a random 7:2:1 sample split [@wang2020spectrogram], sat below the best earlier comparable surface-EMG result if the words were mouthed, as the abstract says: 97.3% on ten non-audibly articulated English digits with seven channels, within session, per-speaker models over three speakers [@maierhein2005session]; today per-user models reach 97.2% on 30 silent words [@kurotaki2026softactive]. Training (M03) is ahead by design among speech sEMG classifiers: none of 23 earlier closed-set ones uses features from a network pretrained on natural images (Appendix), but the pipeline itself was used for sEMG action classification in 2019 [@demir2019semg], and no decoder is trained without it, so the gain is untested. The decoder (M06) is standard: spectrograms of microphone plus sEMG fed to a convolutional and bidirectional recurrent network date from 2017 [@elmahdy2017subvocal]. The strongest overreach is the \"synergic information\" conclusion (Sec. 6), which no comparison isolates."
+}

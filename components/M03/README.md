@@ -1786,6 +1786,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Neural Speech Decoding for Amyotrophic Lateral Sclerosis |  |  |
 | Lightweight Diffusion-based Framework for Online Imagined Speech Decoding in Aph |  |  |
 
+## image-pretrained-network-in-emg-speech-classifier
+
+- Table: [`image-pretrained-network-in-emg-speech-classifier.csv`](image-pretrained-network-in-emg-speech-classifier.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Surface-EMG closed-set classifiers of isolated words, phrases, syllables, vowels or commands (silent or voiced), first public before 2020-01; the design compared is the training source of the decoder's features: a network pretrained on natural images (ImageNet or a named vision backbone) versus learning only from the study's own EMG. Boundary: same population as the M06 topic emg-command-classifier-family of this review; image-pretrained decoders of non-speech sEMG and of MEG or EEG are outside the population and named in the text.
+- Used in: [Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities](../../reviews/silent-speech-decoding-using-spectrogram-features-based-on-neuromuscular-activities/)
+
 ## imagenet-pretrained-vision-backbone-neural-speech
 
 - Table: [`imagenet-pretrained-vision-backbone-neural-speech.csv`](imagenet-pretrained-vision-backbone-neural-speech.csv) (1526 slot-filled, 8 pattern match, usual design in 5, 3 read in full)
