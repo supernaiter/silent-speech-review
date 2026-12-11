@@ -1,0 +1,96 @@
+# DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets
+
+Scheck, K., Dombeck, T., Ren, Z., Wu, P., Wand, M., Schultz, T. · Interspeech 2025 · 2025 · [doi:10.21437/Interspeech.2025-1914](https://doi.org/10.21437/Interspeech.2025-1914)
+
+## Verdict
+
+On its new one-speaker silent-EMG corpus, the paper [[1]](#ref-1) set the best similarity to unseen voices: .842 speaker cosine similarity and 3.5 similarity MOS against .809 and 2.9 for the best earlier system, SU-E2S [[2]](#ref-2), re-run on the same split and targets (Tables 2, 3); no later study reports on this corpus, and the group's streaming successor only comes "close to" it [[3]](#ref-3). Two components are ahead: open-vocabulary EMG synthesis trained on text-to-speech targets with no voice recording tied to the EMG (a first for EMG; the recipe came from ECoG [[4]](#ref-4)), and a diffusion voice-conversion decoder that beats SU-E2S on similarity and naturalness at p < 0.05, though no ablation isolates diffusion. Intelligibility did not move: 45.8% CER against 46.4%, a gap the authors call not significant (§4.1), and they concede it "is comparably low" (§5). The strongest confound is domain: target voice, voice-conversion training data and test voices all come from LibriTTS or LibriTTS-R, so the MOS advantage of synthetic over same-speaker targets is partly in-domain, as the authors suggest (§4.2).
+
+## Against the field, component by component
+
+### M02 Training-only supervision: text-to-speech targets for silent EMG
+
+**Usual approach:** 15 of 16 earlier surface-EMG synthesis systems train on the wearer's own audio (Appendix), recorded with the EMG [[5]](#ref-5) or vocalized and aligned to silent EMG [[6]](#ref-6); the exception used auxiliary human speakers on a closed vocabulary [[7]](#ref-7), "requiring that also auxiliary speakers record EMG" (§1). The paper trains on StyleTTS2 speech of the prompted sentences (§3.1).
+
+**State of the art:** No later study reports on this corpus (Appendix), so 45.8% CER with synthetic targets (2025) stands. Text-to-speech targets came first in ECoG [[4]](#ref-4) and intracortical synthesis [[8]](#ref-8); a [concurrent] EMG study also drops subject audio [[9]](#ref-9), and a [later] pilot applies it after laryngectomy [[10]](#ref-10).
+
+The matched comparison is the strength: wearer's audio, auxiliary VCTK speakers and synthetic speech give 46.0%, 51.7% and 45.8% CER (Table 2), so dropping the wearer's audio costs nothing here. Verdict: ahead as a first demonstration: none of the 16 earlier EMG systems (Appendix) trained open-vocabulary synthesis without voice recordings tied to the EMG; SU-E2S used the same speaker's audible speech [[3]](#ref-3). Encoders are still pretrained on other speakers' EMG and audio (§3.3).
+
+### M06 Decoding: diffusion voice conversion on EMG-predicted soft units
+
+**Usual approach:** 15 of 16 earlier systems map EMG to spectral features or select units in one voice (Appendix), e.g. [[11]](#ref-11); soft units appear once, in SU-E2S [[2]](#ref-2), and a diffusion stage once, in Diff-ETS, refining one speaker's mel spectrograms [[12]](#ref-12). The paper keeps the SU-E2S encoder and replaces its decoder with transformer diffusion models and a speaker-conditional BigVGAN (§2).
+
+**State of the art:** this paper's scores (2025) remain the best on EMG-VCTK (Appendix); a [concurrent] streaming model comes close [[3]](#ref-3).
+
+Against SU-E2S with the same encoder, data and targets, naturalness MOS rises from 2.3 to 3.0 and similarity as above (Tables 2, 3), all at p < 0.05; CER stays level. Verdict: ahead on result for similarity and naturalness. System D also changes mel frames (80 ms / 20 ms against 64 ms / 10 ms) and conditions the vocoder on the speaker (§2.2, §3.3), so the gain is not shown to come from diffusion.
+
+### M08 Output: selectable voice from reference audio
+
+**Usual approach:** 15 of 16 earlier EMG systems speak in one voice (Appendix); SU-E2S introduced reference-audio voice selection for EMG in 2023 [[2]](#ref-2). The paper keeps it.
+
+**State of the art:** On EMG, the paper's scores above (2025) are the best reported.
+
+Verdict: standard. Wearer-voice scores use over 20 seconds of the wearer's own audio as prompt (§3.4).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Silent articulation; audible session recordings | Recorded articulation | – | standard |
+| M02 Training-only supervision | Text-to-speech targets, no wearer audio | Wearer's own audio (15) | – | ahead |
+| M03 Training and adaptation | EMG-Vox pretraining (3 speakers), one-speaker training | Per-speaker training | – | standard |
+| M04 Use-time action | Silent articulation plus voice prompt | Silent or overt articulation | – | standard |
+| M05 Sensors | 8-channel monopolar sEMG, 800 Hz | Facial sEMG montage | – | standard |
+| M06 Processing and decoding | Soft units to DiT diffusion VC, conditional BigVGAN | Spectral target, one voice (15) | – | ahead |
+| M07 Lexicon and LM | Reference audio of target voice | Reference audio (SU-E2S) | – | standard |
+| M08 Output | Selectable voice from reference audio | One output voice (15) | – | standard |
+| M09 Confirmation | Offline | Offline | – | not applicable |
+| M10 Correction | Offline | Offline | – | not applicable |
+| M11 Reference construction | VCTK prompts, held-out sentences | Prompted transcripts | – | standard |
+| M12 Evaluation | One speaker; ASR CER, SBS, cosine, MOS | One-speaker EMG synthesis test | – | standard |
+| M13 Device and cost | Lab recording, healthy speaker | Offline lab study | – | standard |
+
+## Where the claims outrun the evidence
+
+- "ETS systems trained with synthetic targets can out[perform]" same-speaker ones (§1): for system D the CER gap is 0.2 points (46.0 against 45.8, Table 2), untested and from one run each<!--calc-->, while the naturalness score and wearer-voice similarity fall (.772 to .741, .817 to .784).
+- The higher MOS for synthetic targets (3.0 and 3.5 against 2.5 and 3.2, Table 3) is rated on LibriTTS-R voices, while the target voice is LibriTTS-R speaker 27 and voice conversion trained on LibriTTS-R train-clean (§3.1, §3.2).
+- A CER rise from 46.7 to 50.3 for German-accented targets is read as showing accent mismatch does not hurt (§4.3, Table 4), but CER comes from an English ASR model (§3.4) that may score accented synthesis worse regardless of EMG content.
+- "no audio recordings are needed for ETS training" (§5) is shown for one healthy speaker who could phonate (§3.1).
+
+## What the field needs next
+
+- M02: text-to-speech targets with EMG from speakers who cannot phonate (planned, §5), and target voices disjoint from test voices.
+- M06: ablate diffusion decoder, vocoder conditioning and mel framing against SU-E2S.
+- M12: listener transcription and repeated runs; the intelligibility claims rest on CER gaps of 0.2 to 0.6 points<!--calc-->.
+
+## Questions for the authors
+
+- Was the SU-E2S decoder trained on the same voice-conversion corpus as DiffMV-ETS?
+- Were CER, SBS and wearer-voice similarity computed on all 476 silent test utterances?
+- Which LibriTTS-R speakers were the unseen voices, and how was training overlap checked?
+- How many training runs per system, with which seeds?
+
+## Appendix: literature search
+
+- Population for M02, M06 and M08: surface-EMG speech synthesis systems first public before 2025-02 (target first public 2025-08), versions merged by title; 16 included, 25 candidates excluded (non-synthesis, other signals, reviews, speech-to-EMG); cited studies outside the collection added by DOI ([[2]](#ref-2), [[7]](#ref-7) and the 2024 cross-speaker study of the same group). Training target: wearer's own audio 15, auxiliary human speakers 1, text-to-speech 0. Intermediate: spectral or unit selection 15, soft units 1; diffusion stage 1. Output voice: one voice 15, reference-audio selection 1. Search for the corpus and model names over all source texts: 7 texts, none with a new result on the corpus. Known-item recall of this population: 1.0 (5 of 5 EMG systems the target cites that are in the collection).
+- M02 synthetic-speech-target (topic table). Inclusion rule: decoders of speech acoustics or units from a non-acoustic signal trained on target speech the user did not produce (text-to-speech, a reference speaker, a converted voice); paired or DTW-transferred own audio and text-only targets excluded; versions once. Slot-filled 31 unique studies; pattern match 56 unique studies; topic-table usual design supervision recorded as other, 8 of 32 (slot-filled). Topic-table known-item recall 0.0. Read in full: [[3]](#ref-3), [[6]](#ref-6), [[12]](#ref-12), [[4]](#ref-4), [[8]](#ref-8), target.
+- M06 emg-to-speech-intermediate-target (topic table). Inclusion rule: surface-EMG speech synthesis classified by the intermediate target before the waveform (spectral, self-supervised units, articulatory features, text or phonemes); recognition-only, auxiliary-EMG and review studies excluded; versions once. Slot-filled 7,345 unique studies; pattern match 54 unique studies; all-years usual design spectral, 37 of 54 (pattern match). Topic-table known-item recall 1.0. Read in full: [[3]](#ref-3), [[12]](#ref-12), [[11]](#ref-11), [[13]](#ref-13) [concurrent], target.
+- M08 biosignal-to-speech-voice-control (topic table). Inclusion rule: speech synthesis from a non-acoustic speech signal with the output voice set by a speaker representation (reference audio, speaker label, face image); single-voice systems, text-to-speech after text decoding and acoustic-input conversion excluded; versions once. Slot-filled 3,268 unique studies; pattern match 93 unique studies; all-years usual design speaker label or reference-audio embedding, 48 (pattern match). Topic-table known-item recall 1.0. Read in full: [[3]](#ref-3), target.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Scheck, K., Dombeck, T., Ren, Z., Wu, P., Wand, M., Schultz, T. “DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets.” *Proc. Interspeech 2025*, 2025, 5573–5577. doi:[10.21437/Interspeech.2025-1914](https://doi.org/10.21437/Interspeech.2025-1914). Target. [wiki: isca-scheck25_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-scheck25_interspeech/article.md)
+2. <a id="ref-2"></a>Scheck, K., Schultz, T. “Multi-Speaker Speech Synthesis from Electromyographic Signals by Soft Speech Unit Prediction.” *Proc. ICASSP 2023*, 2023. doi:[10.1109/ICASSP49357.2023.10097120](https://doi.org/10.1109/ICASSP49357.2023.10097120). Prior; SU-E2S.
+3. <a id="ref-3"></a>Scheck, K. “Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control.” *University of Bremen (dissertation)*, 2026. doi:[10.26092/elib/5498](https://doi.org/10.26092/elib/5498). Reprints SU-E2S; describes MyoVoicer. [concurrent] [wiki: doi-10.26092-elib.5498](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.26092-elib.5498/article.md)
+4. <a id="ref-4"></a>Metzger, S. L., Littlejohn, K. T., Silva, A. B., Moses, D. A., Chang, E. F. “A high-performance neuroprosthesis for speech decoding and avatar control.” *Nature*, 2023, 620. doi:[10.1038/s41586-023-06443-4](https://doi.org/10.1038/s41586-023-06443-4). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/a-high-performance-neuroprosthesis-for-speech-decoding-and-avatar-control) [wiki: doi-10.1038-s41586-023-06443-4](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-023-06443-4/article.md) [wiki: pmc-10826467-avatarnp](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10826467-avatarnp/article.md)
+5. <a id="ref-5"></a>Janke, M., Diener, L. “EMG-to-Speech: Direct Generation of Speech From Facial Electromyographic Signals.” *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 2017, 25(12), 2375–2385. doi:[10.1109/TASLP.2017.2738568](https://doi.org/10.1109/TASLP.2017.2738568). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/emg-to-speech-direct-generation-of-speech-from-facial-electromyographic-signals) [wiki: doi-10.1109-taslp-2017-2738568](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-taslp-2017-2738568/article.md)
+6. <a id="ref-6"></a>Gaddy, D., Klein, D. “An Improved Model for Voicing Silent Speech.” *Proc. ACL-IJCNLP 2021 (Short Papers)*, 2021, 175–181. doi:[10.18653/v1/2021.acl-short.23](https://doi.org/10.18653/v1/2021.acl-short.23). arXiv:[2106.01933](https://arxiv.org/abs/2106.01933). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/an-improved-model-for-voicing-silent-speech) [wiki: arxiv-2106.01933](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2106.01933/article.md) [wiki: doi-10.18653-v1-2021.acl-short.23](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.18653-v1-2021.acl-short.23/article.md)
+7. <a id="ref-7"></a>Li, H., Liang, Y., Gao, H., Liu, L., Wang, Y., Chen, D., et al. “Silent Speech Interface With Vocal Speaker Assistance Based on Convolution-Augmented Transformer.” *IEEE Transactions on Instrumentation and Measurement*, 2023, 72, 1–11. doi:[10.1109/TIM.2023.3273660](https://doi.org/10.1109/TIM.2023.3273660). Prior; cited by the target as [9].
+8. <a id="ref-8"></a>Wairagkar, M., Card, N. S., Singer-Clark, T. “An instantaneous voice-synthesis neuroprosthesis.” *Nature*, 2025. doi:[10.1038/s41586-025-09127-3](https://doi.org/10.1038/s41586-025-09127-3). bioRxiv preprint 10.1101/2024.08.14.607690 (2024-08). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/an-instantaneous-voice-synthesis-neuroprosthesis) [wiki: doi-10.1101-2024.08.14.607690](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1101-2024.08.14.607690/article.md) [wiki: pmc-12369848-voice-synth-np](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12369848-voice-synth-np/article.md)
+9. <a id="ref-9"></a>Gowda, H. T., Comstock, D. C., Miller, L. M. “emg2speech: Synthesizing speech from electromyography using self-supervised speech models.” *arXiv preprint*, 2025. doi:[10.48550/arXiv.2510.23969](https://doi.org/10.48550/arXiv.2510.23969). arXiv:[2510.23969](https://arxiv.org/abs/2510.23969). [concurrent] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/emg2speech-synthesizing-speech-from-electromyography-using-self-supervised-speech-models) [wiki: arxiv-2510.23969](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2510.23969/article.md)
+10. <a id="ref-10"></a>Kaushal, N. K., Comstock, D. C., Belafsky, P. C., Ramirez-Aristizabal, A., Miller, L. M. “Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study.” *Laryngoscope Investigative Otolaryngology*, 2026. doi:[10.1002/lio2.70559](https://doi.org/10.1002/lio2.70559). [later] [wiki: doi-10.1002-lio2.70559](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1002-lio2.70559/article.md) [wiki: pmc-13537912-semglar](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-13537912-semglar/article.md) [wiki: pmc-13537912-larysemg](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-13537912-larysemg/article.md) [wiki: pmc-13537912-semg-larynx](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-13537912-semg-larynx/article.md) [wiki: pmc-13537912-semg_laryngectomy](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-13537912-semg_laryngectomy/article.md) [wiki: pmc-13537912-laryngsemg](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-13537912-laryngsemg/article.md)
+11. <a id="ref-11"></a>Wu, P., Yu, B., Scheck, K., Black, A. W., Krishnapriyan, A. S., Chen, I. Y., et al. “Deep Speech Synthesis from Multimodal Articulatory Representations.” *arXiv preprint*, 2024. doi:[10.48550/arXiv.2412.13387](https://doi.org/10.48550/arXiv.2412.13387). arXiv:[2412.13387](https://arxiv.org/abs/2412.13387). [wiki: arxiv-2412.13387](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2412.13387/article.md)
+12. <a id="ref-12"></a>Ren, Z., Scheck, K., Hou, Q., van Gogh, S., Wand, M., Schultz, T. “Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion.” *Proc. IEEE EMBC 2024*, 2024. doi:[10.1109/EMBC53108.2024.10781553](https://doi.org/10.1109/EMBC53108.2024.10781553). arXiv:[2405.08021](https://arxiv.org/abs/2405.08021). [wiki: arxiv-2405.08021](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2405.08021/article.md)
+13. <a id="ref-13"></a>Gowda, H. T., Miller, L. M. “Non-invasive electromyographic speech neuroprosthesis: a geometric perspective.” *arXiv preprint*, 2025. doi:[10.48550/arXiv.2502.05762](https://doi.org/10.48550/arXiv.2502.05762). arXiv:[2502.05762](https://arxiv.org/abs/2502.05762). [concurrent] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/non-invasive-electromyographic-speech-neuroprosthesis-a-geometric-perspective) [wiki: arxiv-2502.05762](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2502.05762/article.md)
