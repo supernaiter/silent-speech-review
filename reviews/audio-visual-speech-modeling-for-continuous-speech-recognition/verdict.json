@@ -1,0 +1,12 @@
+{
+ "short": "Best result of its time on continuous M2VTS digits (1.2% clean error vs 2.6% before), but the margin comes from a stronger acoustic model, not from fusion or the asynchrony modelling of the title.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Multispeaker continuous French digit strings (M2VTS, 37 speakers, five jack-knife cuts), clean speech, audio-visual word error rate",
+  "paper": "1.2% WER (0.3 SD over five cuts), MODEL 1, Table I; 2.5% at 15 dB white noise with a weight tuned on same-noise development data (Sec. IV-E)",
+  "prior_best": "2.6% WER clean, MODEL 2 with Gaussian-mixture HMMs, the authors' own 1998 experiment [@luettin1998eccv; @dupont1998multistream]",
+  "today": "1.2% from this paper for clean speech with the digit count known; the one later continuous M2VTS study reports no clean value (4.8% at 15 dB Noisex noise, digit count free) [@bengio2002ahmm]",
+  "basis": "Same corpus, task, five-cut jack-knife design and metric as the 1998 experiment; the margin comes from the acoustic model (audio alone 3.4% to 1.4%), with vision adding a non-significant 0.2 points on clean speech."
+ },
+ "position": "On multispeaker continuous French digit strings from M2VTS with the digit count known, the paper's clean audio-visual error of 1.2% WER (Table I) [@dupont2000avmodel] more than halves the 2.6% of the authors' own 1998 experiment [@luettin1998eccv; @dupont1998multistream], the one earlier result on this task (Appendix), and still stands: the one later continuous M2VTS study gives no clean value (4.8% at 15 dB with the digit count free) [@bengio2002ahmm]. The changed component, the decoder with its stream integration (M06), is ahead on that result, but the margin over 1998 comes from the hybrid MLP/HMM acoustic model, not from fusion or from the asynchrony modelling of the title: audio alone fell from 3.4% to 1.4% between versions, and vision adds a non-significant 0.2 points on clean speech (§IV-C)<!--calc-->. Learned asynchrony is new, absent from all 11 earlier audio-visual recognizers (Appendix), but with noise-robust features the out-of-step variants are no better than in-step MODEL 1 (5.1% and 4.8% against 4.3% mean WER, not significantly different, Table II). The claim that earlier conditional-independence systems addressed isolated words does not hold: 6 of the 8 earlier recognizers that model the streams separately test connected or continuous strings, 5 of them from other groups (Appendix)<!--calc--> [@jourlin1997weights; @andreobrecht1997masterslave]."
+}

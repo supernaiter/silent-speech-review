@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **634 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **635 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (49) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (269) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (234) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (21) · [Other sensors](#other-sensors) (17)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (49) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (269) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (235) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (21) · [Other sensors](#other-sensors) (17)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 612; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 613; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -696,6 +696,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2008 | [The challenge of multispeaker lip-reading](reviews/the-challenge-of-multispeaker-lip-reading/) | Visual-only and audio-only isolated letter recognition (AVletters2) | 26 alphabet letters | Five speakers; speaker-dependent, multi-speaker and five-fold speaker-held-out tests | One sitting per speaker | Offline, manually segmented words | Speaker-held-out accuracy AAM 0.21, Sieve 0.06, MFCC 0.87 (Sec. 3); Table 2 held-out column 0.044 to 0.132, MLLR 0.324 to 0.894 |
 | 2005 | [Audio-Visual Speech Recognition with a Hybrid SVM-HMM System](reviews/audio-visual-speech-recognition-with-a-hybrid-svm-hmm-system/) | Audio-visual isolated-digit recognition (Tulips1, 4 words) with white noise added to the audio | 4 words | Speaker-independent (leave one speaker out, 12 speakers) | Single corpus session | Offline | 91% word accuracy at 10 dB with audio and video about 80% each; fusion falls to video-only level at low SNR |
 | 2005 | [Problems associated with current area-based visual speech feature extraction techniques](reviews/problems-associated-with-current-area-based-visual-speech-feature-extraction-techniques/) | Visual-only isolated-digit recognition, CUAVE individual speakers (normal section) | Ten digits | 36 speakers; four repetitions per speaker for training, the fifth for testing; test speakers in training | One recording per speaker | Offline isolated-word recognition with HTK | Mean-removed DCT 42.74% WER without adaptation, 21.03% with per-speaker MLLR (Table 1) |
+| 2000 | [Audio-Visual Speech Modeling for Continuous Speech Recognition](reviews/audio-visual-speech-modeling-for-continuous-speech-recognition/) | Audio-visual recognition of continuous French digit strings in noise (M2VTS) | ten French digits | Multispeaker: same 37 speakers in training and test | Test recording from a session not used in training | Offline |  |
 
 ## Acoustic, whisper & wearable motion sensors
 
