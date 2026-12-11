@@ -3652,6 +3652,17 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders that classify imagined, covert, inner or internal speech from human electrophysiological recordings (scalp EEG, MEG, ECoG, depth, intracortical); design compared is the decoder input and classifier: time-frequency images (scalograms or spectrograms) fed to a CNN, an ImageNet-pretrained CNN, any CNN, or hand-crafted features with a shallow classifier. Boundary: fMRI and fNIRS, reviews, listening-only or overt-only decoding and analyses without a decoder are excluded; a design term used only in related work does not count; versions once.
 - Used in: [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../../reviews/decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/)
 
+## inner-speech-yes-no-decoder-features
+
+- Table: [`inner-speech-yes-no-decoder-features.csv`](inner-speech-yes-no-decoder-features.csv) (6960 slot-filled, 7 pattern match, usual design in 3, 2 read in full)
+- Inclusion rule: Same population as the M12 topic on yes/no inner-speech decoders (3 distinct prior studies with source text, one group; 2 without source text). Design compared: the feature extractor and classifier, and whether a representation is pretrained on other participants without labels.
+- Used in: [Remote optical decoding of inner speech in Broca's area via AI-based speckle pattern analysis](../../reviews/remote-optical-decoding-of-inner-speech-in-broca-s-area-via-ai-based-speckle-pattern-analysis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+
 ## intracortical-attempted-speech-phoneme-encoder
 
 - Table: [`intracortical-attempted-speech-phoneme-encoder.csv`](intracortical-attempted-speech-phoneme-encoder.csv) (7345 slot-filled, 29 pattern match, usual design in 4, 6 read in full)
