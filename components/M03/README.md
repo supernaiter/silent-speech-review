@@ -586,6 +586,41 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Brain-to-Text Benchmark '24: Lessons Learned |  |  |
 | A high-performance speech neuroprosthesis | 2023 |  |
 
+## continuous-spanish-lipreading-training-regime
+
+- Table: [`continuous-spanish-lipreading-training-regime.csv`](continuous-spanish-lipreading-training-regime.csv) (1526 slot-filled, 17 pattern match, usual design in 6, 6 read in full)
+- Inclusion rule: Continuous (sentence-level) visual speech recognition systems that report a video-only word error or word recognition rate on any Spanish corpus (VLRF, LIP-RTVE, AV@CAR, CMU-MOSEAS Spanish, Multilingual TEDx or MuAViC Spanish), any year; design label = how the Spanish visual model is trained: on Spanish data only, by fine-tuning a pre-trained visual speech model, by self-supervised or automatically labelled multilingual pretraining, or with synthetic video. Boundary: audio-only or audio-visual Spanish rows without a video-only row, word-level classification, synthesis and translation, corpora without a decoder, surveys, human lipreading, Spanish mentioned only in related work; versions of one study count once; the target's cited Spanish end-to-end system without a record (Fernandez-Lopez and Sukno 2022, VLRF, about 72% WER) is counted as a prior trained on Spanish data only.
+- Used in: [Evaluation of End-to-End Continuous Spanish Lipreading in Different Data Conditions](../../reviews/evaluation-of-end-to-end-continuous-spanish-lipreading-in-different-data-conditions/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Towards Estimating the Upper Bound of Visual-Speech Recognition: The Visual Lip-Reading Feasibility Database (FG 2017) |  |  |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge |  |  |
+| Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels from Whisper |  |  |
+| LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild |  |  |
+| Analysis of Visual Features for Continuous Lipreading in Spanish |  |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish |  |  |
+| Efficient Training for Multilingual Visual Speech Recognition: Pre-training with Discretized Visual Speech Representation |  |  |
+| Comparison of Conventional Hybrid and CTC/Attention Decoders for Continuous Visual Speech Recognition |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| Evaluation of End-to-End Continuous Spanish Lipreading in Different Data Conditions |  |  |
+| Improving Audiovisual Speech Recognition through Synthetic Visual Data Augmentation | 2026 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge and Language-specific Knowledge | 2023 |  |
+| doi-10.1186-s13636-024-00345-7 | 2024 |  |
+| Visual Speech Recognition for Multiple Languages in the Wild | 2022 |  |
+| Analysis of Visual Features for Continuous Lipreading in Spanish | 2021 |  |
+| doi-10.3390-app13116521 | 2023 |  |
+| Continuous lipreading based on acoustic temporal alignments | 2024 |  |
+| Speaker-Adapted End-to-End Visual Speech Recognition for Continuous Spanish | 2022 |  |
+| LIP-RTVE: An Audiovisual Database for Continuous Spanish in the Wild | 2022 |  |
+| Comparing Speaker Adaptation Methods for Visual Speech Recognition for Continuous Spanish | 2023 |  |
+| Automatic Viseme Vocabulary Construction to Enhance Continuous Lip-reading | 2017 |  |
+
 ## cross-language-decoder-training
 
 - Table: [`cross-language-decoder-training.csv`](cross-language-decoder-training.csv) (1526 slot-filled, 0 pattern match, usual design in 12, 4 read in full)
