@@ -3714,6 +3714,7 @@
   "evaluation-of-hyperparameter-optimization-in-machine-and-deep-learning-methods-for-decoding-imagined",
   "hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg",
   "imagined-speech-classification-using-eeg-and-deep-learning",
+  "imagined-speech-detection-with-eeg-and-deep-learning-models",
   "inner-speech-recognition-through-electroencephalographic-signals"
  ],
  "inclusion_rule_hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg": "Shared setting; design compared: repeated partitions (k-fold or leave-one-out cross-validation, repeated runs) with a spread, against one fixed split; selection data named apart from test data. Boundary: pattern counts are upper bounds; a term in related work counts.",
@@ -6211,5 +6212,74 @@
   "metric": "subject-specific nested 5x5 cross-validation on UNL-CONICET, within-word pairwise balanced accuracy, seven decoders (chance 50%)",
   "value": 50.1,
   "unit": "% balanced accuracy (best model)"
+ },
+ "inclusion_rule_imagined-speech-detection-with-eeg-and-deep-learning-models": "Same population as the published table (imagined, covert or inner speech decoders from scalp EEG), prior = first public before 2025-11. The design compared is how test data are used: accuracy averaged over k folds, nested or leave-one-out cross-validation, or repeated runs, against one fixed split; and whether every tuned choice (hyperparameters, time window, channel set) is selected on data apart from the test data. Boundary: reviews, datasets without a decoder and intracranial recordings are excluded; versions count once.",
+ "decisions_imagined-speech-detection-with-eeg-and-deep-learning-models": {
+  "doi-10.1109-tnsre.2021.3096874": "include: prior (2021-07), six Coretto words, per-subject 5-fold CV, 45.00%",
+  "arxiv-2210.06472": "include: prior (2022-10), six Coretto words, per-subject nested CV, 25.1%; cited by the target",
+  "pmc-4853397-covertvowel": "include: prior (2016-05), covert vowels, hyperparameters by nested CV",
+  "pmc-7472624-hpopt": "include: prior (2020-08), six Coretto words, nested CV within subjects (selection across outer folds)",
+  "doi-10.21203-rs.3.rs-9694892-v1": "include: [concurrent] (2026-05), nested 5x5 CV benchmark over nine datasets",
+  "sut-warren26_thesis": "target: one fixed 90/10 split per participant (seed 42), hyperparameters by 10-fold CV inside the 90%, window and electrode set chosen from pooled results with no stated separation from the test part"
+ },
+ "usual_approach_imagined-speech-detection-with-eeg-and-deep-learning-models": {
+  "design": "accuracy averaged over k folds or nested cross-validation within participants",
+  "n": null,
+  "tier": "pattern match (keyword population; no design share stated)",
+  "population_unique": 167,
+  "pids": [
+   "doi-10.1109-tnsre.2021.3096874",
+   "arxiv-2210.06472",
+   "pmc-4853397-covertvowel",
+   "pmc-7472624-hpopt"
+  ],
+  "note": "Four earlier read studies meet the condition the target lacks (fold-averaged test accuracy); best comparable: Gasparini 2022 (six words, nested CV, 25.1%)."
+ },
+ "state_of_the_art_imagined-speech-detection-with-eeg-and-deep-learning-models": {
+  "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+  "year": 2026,
+  "metric": "subject-specific nested 5x5 cross-validation over nine imagined-speech datasets; within-category decoding at or near chance",
+  "value": 5,
+  "unit": "outer folds",
+  "timing": "concurrent"
+ },
+ "read_fulltext_imagined-speech-detection-with-eeg-and-deep-learning-models": [
+  {
+   "pid": "doi-10.1109-tnsre.2021.3096874",
+   "role": "prior",
+   "loc": "Abstract; Sec. II-D",
+   "quote": "We evaluated the performance on each subject using 5-fold cross-validation"
+  },
+  {
+   "pid": "arxiv-2210.06472",
+   "role": "prior",
+   "loc": "Sec. 4.2; Sec. 5",
+   "quote": "each subject individually, using nested cross-validation"
+  },
+  {
+   "pid": "pmc-4853397-covertvowel",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "We determined the best hyper-parameters using a nested cross-validation method"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9694892-v1",
+   "role": "sota",
+   "loc": "Abstract; Methods",
+   "quote": "Within-category imagined-speech decoding was mostly at or near chance"
+  }
+ ],
+ "known_item_recall_imagined-speech-detection-with-eeg-and-deep-learning-models": {
+  "items": [
+   "doi-10.1109-tnsre.2021.3096874",
+   "arxiv-2210.06472",
+   "pmc-4853397-covertvowel",
+   "pmc-7472624-hpopt"
+  ],
+  "found": 3,
+  "recall": 0.75,
+  "missed": [
+   "pmc-4853397-covertvowel"
+  ]
  }
 }

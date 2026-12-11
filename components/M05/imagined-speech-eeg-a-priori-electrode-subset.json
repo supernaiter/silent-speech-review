@@ -3030,6 +3030,7 @@
   "decoding-imagined-speech-from-eeg-data-a-hybrid-deep-learning-approach",
   "eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech",
   "imagined-speech-classification-using-eeg-and-deep-learning",
+  "imagined-speech-detection-with-eeg-and-deep-learning-models",
   "multiclass-covert-speech-classification-using-extreme-learning-machine"
  ],
  "ledger_tally_eeg-transformer-self-attention-from-transformer-architecture-for-decoding-eeg-of-imagined-speech": {
@@ -5207,5 +5208,72 @@
   "value": "75.2 vs 71.2",
   "unit": "% accuracy",
   "timing": "later"
+ },
+ "inclusion_rule_imagined-speech-detection-with-eeg-and-deep-learning-models": "Same population as the published table (imagined, covert or inner speech closed-set decoders from scalp EEG), first public before 2025-11 for prior work; the design compared is the electrode set fed to the decoder: the full recorded montage, a data-driven channel selection, or an a-priori anatomical subset. Boundary: subsets used only for plotting do not count; reviews and datasets without a decoder are excluded; versions count once.",
+ "decisions_imagined-speech-detection-with-eeg-and-deep-learning-models": {
+  "doi-10.1007-s11571-019-09558-5": "include: prior (2019-10), a-priori subset (frontal and temporal electrodes only)",
+  "doi-10.1007-s13534-020-00152-x": "include: prior (2020-03), a-priori anatomical channel groups (Broca, Wernicke, prefrontal)",
+  "arxiv-2105.14787": "include: prior (2021-05), channels over Broca and Wernicke areas tested one at a time",
+  "doi-10.1016-j.imu.2024.101491": "include: prior (2024-04), data-driven backward channel selection against all 64 channels on the 2020 competition data",
+  "sut-warren26_thesis": "target: four a-priori sets (minimal, review-highlighted 15, left 26, all 64)"
+ },
+ "usual_approach_imagined-speech-detection-with-eeg-and-deep-learning-models": {
+  "design": "full recorded montage, with a-priori anatomical subsets as a recurring alternative",
+  "n": null,
+  "tier": "pattern match (keyword population; no design share stated)",
+  "population_unique": 167,
+  "pids": [
+   "doi-10.1007-s11571-019-09558-5",
+   "doi-10.1007-s13534-020-00152-x",
+   "arxiv-2105.14787"
+  ],
+  "note": "Design labels assigned only to the read priors; the review states no field share."
+ },
+ "state_of_the_art_imagined-speech-detection-with-eeg-and-deep-learning-models": {
+  "pid": "doi-10.1016-j.imu.2024.101491",
+  "year": 2024,
+  "metric": "2020 BCI Competition imagined-speech data, five words/phrases, kNN, 10-fold CV; 19 backward-selected channels against all 64",
+  "value": "75.2 vs 71.2",
+  "unit": "% accuracy",
+  "timing": "prior"
+ },
+ "read_fulltext_imagined-speech-detection-with-eeg-and-deep-learning-models": [
+  {
+   "pid": "doi-10.1016-j.imu.2024.101491",
+   "role": "sota",
+   "loc": "Table 2; Sec. 4",
+   "quote": "the k-nearest neighbors (kNN) classifier had the highest classification accuracy, at 71.2%"
+  },
+  {
+   "pid": "doi-10.1007-s11571-019-09558-5",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "The frontal and temporal lobe electrodes were analyzed exclusively"
+  },
+  {
+   "pid": "doi-10.1007-s13534-020-00152-x",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "BA1 consists of prefrontal cortex, Wernicke"
+  },
+  {
+   "pid": "arxiv-2105.14787",
+   "role": "prior",
+   "loc": "Sec. 2.2.3",
+   "quote": "For the optimal single channel selection, we tested each channel located in the Broca"
+  }
+ ],
+ "known_item_recall_imagined-speech-detection-with-eeg-and-deep-learning-models": {
+  "items": [
+   "doi-10.1007-s11571-019-09558-5",
+   "doi-10.1007-s13534-020-00152-x",
+   "arxiv-2105.14787",
+   "doi-10.1016-j.imu.2024.101491"
+  ],
+  "found": 3,
+  "recall": 0.75,
+  "missed": [
+   "doi-10.1016-j.imu.2024.101491"
+  ]
  }
 }
