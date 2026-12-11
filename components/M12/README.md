@@ -784,6 +784,26 @@ Topics searched for this component across the whole field, and the confirmed pap
 | isca-hilder09_avsp |  | Abstract, §3.3 Table 1 |
 | Human Audio-Visual Consonant Recognition Analyzed with Three Bimodal Integration Models | 2009 | §4, Fig. 3 |
 
+## imagined-speech-class-order-and-test-split
+
+- Table: [`imagined-speech-class-order-and-test-split.csv`](imagined-speech-class-order-and-test-split.csv) (6960 slot-filled, 7 pattern match, usual design in 4, 5 read in full)
+- Inclusion rule: Decoders of imagined or covert speech items from scalp EEG, fNIRS or both that the target cites (its Introduction and Sections 4.2-4.3), first public before 2025-08 (prior); versions once. Boundary: perception-only decoders (Kim et al. 2014; Moinnereau et al. 2018), intracranial (Martin et al. 2016), MEG (Orpella et al. 2022), fMRI and datasets cited only for a channel finding (Nieto et al. 2022) are excluded; cited decoders without source text in the collection are listed as unclassified. Design compared: whether all classes are interleaved within each block or run, or each block holds one class; and the unit that separates test from training trials (random trial split or k-fold; later blocks or sessions held out; held-out subjects).
+- Used in: [Hybrid EEG-fNIRS phoneme classification based on imagined and perceived speech](../../reviews/hybrid-eeg-fnirs-phoneme-classification-based-on-imagined-and-perceived-speech/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data | 2018 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Decoding Imagined Speech From EEG Using Transfer Learning |  |  |
+| Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods |  |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages | 2018 |  |
+| Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals | 2020 |  |
+| Recognition of EEG Signals from Imagined Vowels Using Deep Learning Methods | 2021 |  |
+| Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features | 2018 |  |
+| A Bimodal Deep Learning Architecture for EEG-fNIRS Decoding of Overt and Imagined Speech | 2022 |  |
+
 ## imagined-speech-eeg-chance-reference
 
 - Table: [`imagined-speech-eeg-chance-reference.csv`](imagined-speech-eeg-chance-reference.csv) (6960 slot-filled, 167 pattern match, usual design in 95, 2 read in full)
