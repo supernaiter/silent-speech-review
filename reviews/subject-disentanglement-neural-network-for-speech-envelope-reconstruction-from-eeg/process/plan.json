@@ -1,0 +1,46 @@
+{
+ "target": "arxiv-2501.08693-sdnnet",
+ "aliases": [
+  "doi:10.1109/BIBM62325.2024.10821973"
+ ],
+ "first_public": "2024-12",
+ "window": "prior = first public before 2024-06; [concurrent] 2024-06 to 2025-06; [later] after 2025-06",
+ "setting": "Decoder components judged across signals for M03 (identity removal in non-acoustic speech decoders) and within neural-network speech regression from listening scalp EEG for M06 and M12.",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "Listening.",
+  "M02": "Stimulus envelope; subject labels.",
+  "M04": "Perception only.",
+  "M05": "64-channel scalp EEG.",
+  "M07": "None.",
+  "M08": "Envelope.",
+  "M09": "None.",
+  "M10": "None.",
+  "M11": "Stimulus envelope, Pearson r.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "adversarial-speaker-removal-from-signal-encoder",
+   "inclusion_rule": "Non-acoustic speech decoders whose signal encoder is trained against a speaker, subject or session classifier (adversary, gradient reversal, MI penalty, VAE identity split); talking-face generation and EEG attention classifiers excluded; versions merged.",
+   "pattern": "published topic pattern",
+   "design_field": "identity removal device",
+   "metric": "unseen-speaker error with and without the device"
+  },
+  {
+   "slot": "M06",
+   "topic": "eeg-speech-envelope-decoder-architecture",
+   "inclusion_rule": "Neural networks regressing a continuous speech representation from listening scalp EEG; linear decoders, classifiers, encoding models, MEG/fMRI/intracranial and production excluded.",
+   "pattern": "published topic pattern",
+   "design_field": "network architecture; unseen-subject test",
+   "metric": "Pearson r on held-out subjects"
+  }
+ ]
+}
