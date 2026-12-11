@@ -145,12 +145,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Brain signals (EEG, MEG, intracortical)
 
+- [EEG classification of imagined syllable rhythm using Hilbert spectrum methods](../eeg-classification-of-imagined-syllable-rhythm-using-hilbert-spectrum-methods/) (2010). First held-out decoding of imagined syllable rhythm from EEG (58% for three rhythms, chance 33%); its borrowed Hilbert-spectrum features beat simpler methods on only one hand-picked subject.
 - [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/) (2011). 38-phoneme intracortical classification is standard: isolated-phoneme sets preceded it in EMG, one participant, no repetition; bins, not trials, were split into folds.
 - [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/) (2011). Paired covert/overt vowel and consonant-class decoding on ECoG is ahead as a 2011 protocol; best-of-47–64-electrode selection and prompt-only covert labels make its gains upper bounds.
 - [Session-Independent EMG-Based Speech Recognition](../session-independent-emg-based-speech-recognition/) (2011). Session pooling with MLLR, cross-modal tests and a 2102-word list are standard: the group's 2005 held-out-session design came first; the silent gain mixes size and sessions.
 - [Using the electrocorticographic speech network to control a brain-computer interface in humans](../using-the-electrocorticographic-speech-network-to-control-a-brain-computer-interface-in-humans/) (2011). Speech-task ECoG cursor control and 1-mm microgrid control are standard: closed-loop speech-cortex and word-task ECoG BCIs preceded it; imagined vowel pairs were never tested.
 - [A Wireless Brain-Machine Interface for Real-Time Speech Synthesis](../a-wireless-brain-machine-interface-for-real-time-speech-synthesis/) (2009). Closed-loop formant decoding and F1/F2 output are standard: gesture-driven formant synthesis came first; one user learns vowels; hit rate lacks a chance level; no speech measured.
-- [Reconstructing Speech from Human Auditory Cortex](../reconstructing-speech-from-human-auditory-cortex/) (2012). Decoding ahead for 2012: earliest heard-speech spectrogram reconstruction from human ECoG, above zero in all 15 patients; modulation result is a group effect; word readout uses one patient.
 
 ---
 

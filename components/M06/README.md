@@ -3572,6 +3572,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
 | Multiclass covert speech classification using extreme learning machine | 2020 |  |
 
+## imagined-speech-eeg-hilbert-huang-time-frequency-features
+
+- Table: [`imagined-speech-eeg-hilbert-huang-time-frequency-features.csv`](imagined-speech-eeg-hilbert-huang-time-frequency-features.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Include scalp-EEG decoders that classify imagined, covert, inner, unspoken or subvocalized speech units (vowels, syllables, words, rhythms) and report a classification result; classify each by its feature family: (A) empirical mode decomposition or Hilbert spectrum (Hilbert-Huang transform), (B) band envelopes or Fourier/band-pass waveforms with template or matched-filter matching, (C) spatial filters such as common spatial patterns with a classifier, (D) other hand-crafted features with HMM, kNN, SVM or LDA, (E) learned deep features. Boundary: reviews, datasets without a decoder, perception-only and overt-only studies, non-speech imagery (imagined beats, motor imagery) are excluded; versions merged by title; every decoder the target cites is decided, and priors the collection lacks are added from their own text or abstract.
+- Used in: [EEG classification of imagined syllable rhythm using Hilbert spectrum methods](../../reviews/eeg-classification-of-imagined-syllable-rhythm-using-hilbert-spectrum-methods/)
+
 ## imagined-speech-eeg-metric-learning-encoder
 
 - Table: [`imagined-speech-eeg-metric-learning-encoder.csv`](imagined-speech-eeg-metric-learning-encoder.csv) (7345 slot-filled, 377 pattern match, usual design in 30, 3 read in full)
