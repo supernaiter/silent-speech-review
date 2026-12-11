@@ -1449,6 +1449,7 @@
  },
  "used_by": [
   "cascade-free-mandarin-visual-speech-recognition-via-semantic-guided-cross-representation-alignment",
+  "cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading",
   "linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition"
  ],
  "inclusion_rule_linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition": "Published rule, dated against 2026-03 (the same window as the table): CMLR lip-reading decoders, here also labelled by whether a CMLR comparison lists the strongest earlier CMLR-only results (Ma et al. 2022, 9.1 full model and 10.7 video-only; SIFLip 2025, 20.55 on another division). The target's homophene-specific metric is set against earlier homophene-specific evaluations (Kim et al. 2022, per-word homophene accuracy; SyncVSR 2024, F1 by grapheme edit distance) and its LRS2 claim against the cited Prajwal et al. 2022.",
@@ -1482,5 +1483,317 @@
   "value": 20.55,
   "unit": "% CER",
   "timing": "prior"
- }
+ },
+ "inclusion_rule_cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading": "Published rule, re-dated to the target (first public 2026-09; prior before 2026-03): VALLR-Pin (2025-12) and MA-LipNet (2026-01) count as prior and classified; LinProVSR and the cascade-free model (2026-03) and LoopVSR (2026-08) as concurrent; WPELip and D2M2Lip, cited by the target with CMLR results and no source text, are added as unclassified prior. Each comparison is also checked for the earlier CMLR results below the target's 22.79.",
+ "target_first_public_cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading": "2026-09 (Research Square v1, 2 September 2026)",
+ "population_cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading": {
+  "target_first_public": "2026-09",
+  "window": {
+   "prior": "before 2026-03",
+   "concurrent": "2026-03 to 2027-03",
+   "later": "after 2027-03"
+  },
+  "prior": 19,
+  "prior_classified": 12,
+  "prior_unclassified": 7,
+  "prior_unclassified_titles": [
+   "CTCH (2020), no source text",
+   "CALLip (2021), no source text",
+   "CT-MIR-Net (2022), no source text",
+   "LCSNet (2023), no source text",
+   "GUSLip (2024), no source text",
+   "WPELip (2025), no source text",
+   "D2M2Lip (2025), no source text"
+  ],
+  "concurrent": [
+   {
+    "title": "LinProVSR",
+    "pid": "aaai-38133-linprovsr",
+    "first_public": "2026-03"
+   },
+   {
+    "title": "Cascade-free Mandarin VSR",
+    "pid": "arxiv-2603.21808",
+    "first_public": "2026-03"
+   },
+   {
+    "title": "LoopVSR (repairs Ma et al.'s pipeline; no new recognizer)",
+    "pid": "arxiv-2608.13610",
+    "first_public": "2026-08"
+   }
+  ],
+  "records": [
+   {
+    "title": "CSSMCM",
+    "pids": [
+     "arxiv-1908.04917",
+     "doi-10.1145-3338533.3366579"
+    ],
+    "first_public": "2019-08",
+    "bin": "prior",
+    "labels": {
+     "decoder": "attention decoder, one token per step",
+     "use_time_lm": "none stated",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": null,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "LIBS",
+    "pids": [
+     "arxiv-1911.11502",
+     "doi-10.1609-aaai.v34i04.6174"
+    ],
+    "first_public": "2019-11",
+    "bin": "prior",
+    "labels": {
+     "decoder": "attention decoder, one token per step",
+     "use_time_lm": "none stated",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": null,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "LipSound2",
+    "pids": [
+     "arxiv-2112.04748",
+     "doi-10.1109-tnnls.2022.3191677"
+    ],
+    "first_public": "2021-12",
+    "bin": "prior",
+    "labels": {
+     "decoder": "CTC recognizer on reconstructed audio",
+     "use_time_lm": "n-gram (6-gram KenLM)",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": null,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "Ma et al. 2022",
+    "pids": [
+     "arxiv-2202.13084",
+     "doi-10.1038-s42256-022-00550-z",
+     "doi-10.21203-rs.3.rs-1386805-v1"
+    ],
+    "first_public": "2022-02",
+    "bin": "prior",
+    "labels": {
+     "decoder": "hybrid CTC/attention",
+     "use_time_lm": "neural language model",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": null,
+     "run_spread": true
+    }
+   },
+   {
+    "title": "LipFormer",
+    "pids": [
+     "arxiv-2302.02141",
+     "doi-10.1109-tcsvt.2023.3282224"
+    ],
+    "first_public": "2023-02",
+    "bin": "prior",
+    "labels": {
+     "decoder": "attention decoder, one token per step",
+     "use_time_lm": "none stated",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": false,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "MixSpeech",
+    "pids": [
+     "arxiv-2303.05309",
+     "cvf23-cheng_mixspeech"
+    ],
+    "first_public": "2023-03",
+    "bin": "prior",
+    "labels": {
+     "decoder": "attention decoder, one token per step",
+     "use_time_lm": "none stated",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": false,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "Learning Cross-Lingual Visual Speech Representations",
+    "pids": [
+     "arxiv-2303.09455"
+    ],
+    "first_public": "2023-03",
+    "bin": "prior",
+    "labels": {
+     "decoder": "hybrid CTC/attention",
+     "use_time_lm": "none stated",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": false,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "JEP-KD",
+    "pids": [
+     "arxiv-2403.18843"
+    ],
+    "first_public": "2024-03",
+    "bin": "prior",
+    "labels": {
+     "decoder": "attention decoder, one token per step",
+     "use_time_lm": "none stated",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": true,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "AudioVSR",
+    "pids": [
+     "acl-2024emnlp858-audiovsr"
+    ],
+    "first_public": "2024-11",
+    "bin": "prior",
+    "labels": {
+     "decoder": "attention decoder, one token per step",
+     "use_time_lm": "none stated",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": false,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "SIFLip",
+    "pids": [
+     "arxiv-2506.07572"
+    ],
+    "first_public": "2025-06",
+    "bin": "prior",
+    "labels": {
+     "decoder": "attention decoder, one token per step",
+     "use_time_lm": "none stated",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": false,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "VALLR-Pin",
+    "pids": [
+     "arxiv-2512.20032",
+     "arxiv-2512-20032-vallrpin"
+    ],
+    "first_public": "2025-12",
+    "bin": "prior",
+    "labels": {
+     "decoder": "hybrid CTC/attention",
+     "use_time_lm": "LLM N-best refinement",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": true,
+     "run_spread": false
+    }
+   },
+   {
+    "title": "MA-LipNet",
+    "pids": [
+     "arxiv-2601.20881",
+     "arxiv-2601-20881-malipnet",
+     "arxiv-2601.20881-malipnet"
+    ],
+    "first_public": "2026-01",
+    "bin": "prior",
+    "labels": {
+     "decoder": "attention decoder, one token per step",
+     "use_time_lm": "none stated",
+     "lm_gated_on_visual_confidence": false,
+     "future_token_heads": false,
+     "lists_ma2022": false,
+     "run_spread": false
+    }
+   }
+  ],
+  "target": {
+   "pid": "doi-10.21203-rs.3.rs-10510743-v1",
+   "decoder": "Transformer decoder with two cascaded future-token heads",
+   "use_time_lm": "3-gram, gated on visual confidence",
+   "lists_ma2022": false,
+   "run_spread": false
+  }
+ },
+ "dated_counts_cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading": {
+  "prior_classified": 12,
+  "prior_unclassified": 7,
+  "run_spread_reported": 1,
+  "after_ma2022_classified": 8,
+  "lists_ma2022": 2,
+  "target_lists_ma2022": false,
+  "target_lists_siflip": false,
+  "target_lists_malipnet": false,
+  "target_lists_vallrpin": false,
+  "prior_below_target_cmlr": [
+   "arxiv-2202.13084 (9.1; 10.7 video-only)",
+   "arxiv-2512.20032 (7.89)",
+   "arxiv-2506.07572 (20.55)",
+   "arxiv-2601.20881 (21.49)",
+   "CTCH 2020 (22.0 as reported in Ma et al. Table 3; no source text)",
+   "arxiv-2403.18843 (19.92; 14.26 with an external speech-recognition teacher)",
+   "CT-MIR-Net 2022 (21.45 as reported in JEP-KD Table I; no source text)"
+  ],
+  "prior_below_target_systems": 7
+ },
+ "usual_approach_cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading": {
+  "design": "one CER per system with no run-to-run spread",
+  "n": 11,
+  "tier": "confirmed",
+  "population_unique": 12,
+  "note": "run spread 1 of 12 prior classified; after Ma et al. (2022-02) 6 of 8 classified comparisons leave out its CMLR result"
+ },
+ "state_of_the_art_cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading": {
+  "pid": "arxiv-2202.13084",
+  "year": 2022,
+  "metric": "CMLR CER, CMLR-only training, mean of ten runs, standard deviation 0.05; video-only model 10.7; best value today 7.89 with LLM refinement (arxiv-2512.20032)",
+  "value": 9.1,
+  "unit": "% CER",
+  "timing": "prior"
+ },
+ "read_fulltext_cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading": [
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "sota",
+   "loc": "Table S6",
+   "quote": "Ours CMLR 9.1±0.05 10.7±0.06 2.5 ±0.03"
+  },
+  {
+   "pid": "arxiv-2512.20032",
+   "role": "sota",
+   "loc": "Table (CMLR)",
+   "quote": "Ma’s model 9.10 + Pinyin-Guided Refinement 7.89"
+  },
+  {
+   "pid": "arxiv-2601.20881",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "MA-LipNet (Ours) 21.49 1.09"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "SIFLip 20.55 32.16 0.79 6.23"
+  }
+ ]
 }

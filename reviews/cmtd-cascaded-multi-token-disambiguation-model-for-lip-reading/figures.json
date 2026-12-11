@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech video (CMLR broadcast news, GRID)"
+     ],
+     "field": "Voiced speech corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No participant action at training time."
+    },
+    "M02": {
+     "choice": [
+      "Cross-entropy on characters / words, decayed weights per head"
+     ],
+     "field": "Cross-entropy on the next token",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Decayed head weights scored under M06."
+    },
+    "M03": {
+     "choice": [
+      "Supervised training per corpus, Adam"
+     ],
+     "field": "Supervised training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; video only at test"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "Dlib mouth crops, 64x128"
+     ],
+     "field": "Mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Encoder-decoder with two cascaded future-token heads"
+     ],
+     "field": "Next-token decoder; of 12 prior CMLR decoders",
+     "n": 12,
+     "matched": 12,
+     "verdict": "ahead",
+     "note": "First transfer to lip reading of a language-model and speech-recognition design; parallel heads give most of the gain."
+    },
+    "M07": {
+     "choice": [
+      "3-gram reranking gated on visual confidence (gap below 0.3)"
+     ],
+     "field": "No language model stated; of 12 prior CMLR decoders",
+     "n": 12,
+     "matched": 9,
+     "verdict": "standard",
+     "note": "Gate new among the 12 but never tested alone."
+    },
+    "M08": {
+     "choice": [
+      "Characters (CMLR), words (GRID)"
+     ],
+     "field": "Characters / words",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline recognition."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline recognition."
+    },
+    "M11": {
+     "choice": [
+      "Speaker condition and partition not named"
+     ],
+     "field": "Seen-speaker CMLR partition",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Unseen-speaker methods mixed into Table 1."
+    },
+    "M12": {
+     "choice": [
+      "One result per system, no spread; omits four lower CMLR results"
+     ],
+     "field": "One result per system, no spread; of 12 prior CMLR decoders",
+     "n": 12,
+     "matched": 11,
+     "verdict": "standard",
+     "note": "Common omission, but it undoes the state-of-the-art claim."
+    },
+    "M13": {
+     "choice": [
+      "Relative decoding speed only"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No latency or parameter count."
+    }
+   }
+  }
+ ]
+}

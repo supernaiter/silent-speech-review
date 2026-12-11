@@ -1103,6 +1103,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
 | A generalizable speech neuroprosthesis | 2026 |  |
 
+## cmlr-lipreading-use-time-language-model
+
+- Table: [`cmlr-lipreading-use-time-language-model.csv`](cmlr-lipreading-use-time-language-model.csv) (119 slot-filled, 20 pattern match, usual design in 9, 3 read in full)
+- Inclusion rule: The same CMLR population as M06/cmlr-lipreading-decoder-future-token-prediction (prior before 2026-03), each prior decoder with source text labelled by the language information it uses at test time (none stated; n-gram; neural language model; LLM refinement) and by whether that use is gated on visual confidence. Language-model mentions in related work, BLEU and tone-attention described as a language model are not counted.
+- Used in: [CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading](../../reviews/cmtd-cascaded-multi-token-disambiguation-model-for-lip-reading/)
+
 ## emg-recognition-grammar-and-language-model
 
 - Table: [`emg-recognition-grammar-and-language-model.csv`](emg-recognition-grammar-and-language-model.csv) (119 slot-filled, 64 pattern match, usual design in 21, 2 read in full)
