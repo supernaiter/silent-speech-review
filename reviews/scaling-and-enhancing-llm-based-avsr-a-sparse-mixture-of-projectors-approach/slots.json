@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced LRS3 speech"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts; task prompt"
+  ],
+  "field": "Text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Frozen encoders; LoRA on the LLM; projector trained with load-balancing and router z-loss"
+  ],
+  "field": "LoRA on a frozen LLM, as in Llama-AVSR",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Recipe as in [@cappellazzo2025llamaavsr].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced; babble noise at test only"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No training noise listed (Sec. 3.1).",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth video plus audio; Whisper-base or -medium, AV-HuBERT Large"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Routed expert projectors (top-2), one pool and router per modality"
+  ],
+  "field": "One dense projector (linear or MLP)",
+  "n": 5,
+  "matched": 5,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "ahead",
+  "note": "Lower WER than matched baselines with 1B and 3B LLMs (Table 1), repeated across two LLM sizes and five noise levels on one dataset; level with published Llama-AVSR at 8B.",
+  "sota": "[@cheng2026doublehelix] 0.83% LRS3 AVSR, 433 h, 3B LLM"
+ },
+ "M07": {
+  "choice": [
+   "No external LM; beam width 15"
+  ],
+  "field": "No external LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 test set"
+  ],
+  "field": "Public split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "No seeds or intervals; 8B baseline rerun below its source"
+  ],
+  "field": "No spread reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Rerun baseline 1.09% against 0.95% published.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "No parameter, FLOPs, latency or memory figures"
+  ],
+  "field": "FLOPs and latency rarely reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Efficiency is the stated premise (Abstract).",
+  "sota": "–"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best earlier LLM-based LRS3 result at publication (0.96% vs 0.95% WER), now behind 0.83%; expert projectors help 1B and 3B LLMs, but the 8B gain rests on a weakened baseline.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "LRS3 test AVSR WER with 433 h of LRS3 labels, frozen pretrained audio and video encoders and an LLM decoder",
+  "paper": "0.96% (SMoP-3 DEDR, Whisper-medium, AV-HuBERT Large, Llama 3.1-8B; Table 1)",
+  "prior_best": "0.95% Llama-AVSR [@cappellazzo2025llamaavsr]",
+  "today": "0.83% DoubleHelix [@cheng2026doublehelix] (Llama 3.2-3B, same encoders, 433 h)",
+  "basis": "Same encoders, LLM and labelled data as Llama-AVSR, which used compression 4 and 2 and noise-augmented training where the target uses 3 and 3; [concurrent] MMS-LLaMA reports 0.9% [@yeo2025mmsllama], and a fine-tuned Whisper large-v2 without an LLM reports 0.56% [@yang2025avwhisper]."
+ },
+ "position": "At publication Llama-SMoP [@cappellazzo2025smop] was level with the best earlier LLM-based result on LRS3 audio-visual recognition with 433 h of labels, 0.96% WER (Whisper-medium, AV-HuBERT Large, Llama 3.1-8B; Table 1) against 0.95% for Llama-AVSR [@cappellazzo2025llamaavsr] with the same encoders and LLM, and today it trails the [later] DoubleHelix [@cheng2026doublehelix], 0.83% with a 3B LLM on the same data. The paper changes one component, the projector into the LLM (M06), replacing one MLP with routed expert projectors per modality, and it is ahead for small LLMs: with Llama 3.2-1B and 3.2-3B it lowers WER by 13% and 18% relative against the authors' matched Llama-AVSR baseline and beats two multi-layer feature methods under identical conditions, and none of the five earlier VSR or AVSR systems that feed a language-model decoder routes tokens among expert projectors (Appendix). At 8B the 1.09% baseline (Table 1) is weaker than its source's 0.95%, so \"outperforming previous methods\" there rests on a rerun, and the efficiency premise, \"minimal additional inference overhead\" (Sec. 4), is not measured in any table."
+}
