@@ -1,0 +1,555 @@
+{
+ "topic": "noninvasive-perceived-speech-test-time-sentence-context",
+ "slot": "M07",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*(\\bscalp_eeg\\b|modalities=[^|]*\\b(meg|opm)\\b|\\bmeg\\b|magnetoencephalograph\\w*|\\beeg\\b|electroencephalograph\\w*))(?=.*(\\bwords?\\b[^|]{0,60}(decod\\w*|classif\\w*|retriev\\w*|identif\\w*|recogni\\w*|predict\\w*)|(decod\\w*|classif\\w*|retriev\\w*|identif\\w*|recogni\\w*)[^|]{0,60}\\bwords?\\b|word[- ](level|embedding|retrieval|decoding|classification)|speech[- ]segment|segment retrieval|top-?10|vocabulary|imagined[- ]speech|inner[- ]speech|covert[- ]speech|brain-to-text|eeg-to-text|meg-to-text|language decod\\w*|semantic decod\\w*|sentence decod\\w*))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Same population as the M12 topic noninvasive-perceived-word-evaluation (decoders of words, speech segments or sentences from scalp EEG or MEG during perception of language). Design compared: what a decoder uses at test beyond the current window: nothing (each window, word or trial on its own), the whole sentence or passage recording as one input (sentence boundaries taken from the stimulus), or per-word outputs combined across a sentence (trained context model or beam search with a language model). Boundary: language-model priors used only in training and averaging over repeated presentations of the same item do not count as sentence context. prior = first public before 2025-11; [concurrent] 2025-11 to 2026-11 (target first public 2026-05, arXiv:2605.24524v1, 23 May 2026); [later] after 2026-11; year-only 2026 dates are date unresolved",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8381,
+  "slot_filled_unique": 6960,
+  "string_match_folders": 691,
+  "string_match_unique": 503,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": null,
+ "usual_approach": {
+  "design": "each window, word or trial decoded on its own",
+  "n": 18,
+  "tier": "pattern match",
+  "population_unique": 35,
+  "tier_detail": "pattern match population, 35 prior studies classified per study (34 with source text in the collection, MEGformer from its open-access proceedings PDF); 6 cited studies without source text not classified",
+  "pids": [
+   "arxiv-2208.12266-natmi",
+   "arxiv-2510.08059",
+   "arxiv-2511.04691"
+  ],
+  "note": "each window, word or trial on its own 18 of 35; whole sentence or passage as one input 14 of 35; per-word outputs pooled across a sentence at test 3 of 35 (d'Ascoli et al. 2024, trained transformer; Jayalath et al. 2025, beam search with LLM rescoring; 2023 MEG semantic reconstruction, beam search with a language model)"
+ },
+ "prior_time_tally": {
+  "window": "prior = first public before 2025-11; [concurrent] 2025-11 to 2026-11 (target first public 2026-05, arXiv:2605.24524v1, 23 May 2026); [later] after 2026-11; year-only 2026 dates are date unresolved",
+  "population_prior_unique": 41,
+  "classified": 35,
+  "design_counts": [
+   {
+    "design": "each window, word or trial decoded on its own",
+    "n": 18,
+    "of": 35,
+    "pids": [
+     "arxiv-2009.02816",
+     "arxiv-2105.14787",
+     "arxiv-2208.12266-natmi",
+     "arxiv-2309.16457",
+     "doi-10.1101-2023.06.22.546174-megcov",
+     "doi-10.7554-eLife.56972",
+     "osf-6ng2k",
+     "pmc-10913025-eegsem",
+     "pmc-23179-invariance",
+     "pmc-25146-brainwave",
+     "pmc-4319403-bilingual",
+     "pmc-6865374-worddecode",
+     "arxiv-2510.08059",
+     "arxiv-2511.04691",
+     "isca-monesi21_interspeech",
+     "isca-soman23_interspeech",
+     "arxiv-2407.07595",
+     "cited-megformer"
+    ]
+   },
+   {
+    "design": "whole sentence or passage recording as one input",
+    "n": 14,
+    "of": 35,
+    "pids": [
+     "arxiv-1908.05743-eegasr",
+     "arxiv-2006.01261-eegsep",
+     "arxiv-2112.02690",
+     "arxiv-2312.10987",
+     "arxiv-2403.01748",
+     "arxiv-2405.02165",
+     "arxiv-2406.01512",
+     "arxiv-2410.20916",
+     "arxiv-2412.06695",
+     "arxiv-2501.04359",
+     "arxiv-2501.06326",
+     "arxiv-2502.17465",
+     "arxiv-2506.00854",
+     "pmc-12770527-eegnoise"
+    ]
+   },
+   {
+    "design": "per-word outputs combined across a sentence at test",
+    "n": 3,
+    "of": 35,
+    "pids": [
+     "pmc-12658044-word-meg",
+     "arxiv-2505.13446",
+     "arxiv-2309.07701"
+    ]
+   },
+   {
+    "design": "not classified (no source text)",
+    "n": 6,
+    "of": 41
+   }
+  ]
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2610.08229",
+  "year": 2026,
+  "timing": "concurrent",
+  "metric": "top-1 retrieval among 1,464 Gwilliams (MEG-MASC) and 825 MOUS audio candidates with a history-aggregation prior on the same local scores and split",
+  "value": "58.82 / 29.98",
+  "unit": "% R@1"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2605.24524",
+   "role": "target",
+   "loc": "Sec. 3.4",
+   "quote": "Query windows are grouped by the presented sentence",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "role": "prior",
+   "loc": "Table A.1",
+   "quote": "+ wav2vec 2.0 5.2±0.8 5.0±0.4 41.3±0.1 36.8±0.4",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+  },
+  {
+   "pid": "arxiv-2510.08059",
+   "role": "prior",
+   "loc": "Sec. 5.1 results",
+   "quote": "41.94% top-1, 63.20% top-5, and 71.18% top-10 accuracy",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "role": "prior",
+   "loc": "Methods, Transformer",
+   "quote": "we split the text into sentences, each word of the sentence is fed to the CNN independently, and the outputs are stacked to form the input sequence of the transformer",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "we extend recent word-classification models with LLM-based rescoring, transforming single-word predictors into closed-vocabulary B2T systems",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-29587-x",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "We introduce a novel methodology that compares model performance on EEG data with that on noise inputs.",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+  },
+  {
+   "pid": "arxiv-2412.06695",
+   "role": "prior",
+   "loc": "Sec. 5.1",
+   "quote": "Precision@5 reaching 12.39% compared to 4.13% for the noise baseline",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+  },
+  {
+   "pid": "cited-megformer",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "MEGF ormer (ours) 83.99 55.08 70.49 39.43",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval",
+   "note": "MICCAI 2024 open-access PDF, https://papers.miccai.org/miccai-2024/paper/1369_paper.pdf, sha256 198d0abff3382a27518de661751b3e74d7a16904acef29e10ec02f01e745b0b6, retrieved 2026-12-11; Gwilliams and Schoffelen top-10/top-1 at 3 s segments, own 70/20/10 split and sound-block segmentation"
+  },
+  {
+   "pid": "arxiv-2609-40359-shortcuts",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "the method reaches 22.0% balanced accuracy on synthetic signals containing no brain information, compared with 22.3% on real brain recordings",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+  },
+  {
+   "pid": "arxiv-2610.08229",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "MEG-MASC English 27 208 56.2 1,464 44.42 58.82",
+   "by": "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "arxiv-1908.05743-eegasr",
+   "key": "p:arxiv-1908.05743-eegasr",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2006.01261-eegsep",
+   "key": "p:arxiv-2006.01261-eegsep",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2009.02816",
+   "key": "p:arxiv-2009.02816",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "arxiv-2105.14787",
+   "key": "p:arxiv-2105.14787",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "arxiv-2112.02690",
+   "key": "p:arxiv-2112.02690",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "key": "p:arxiv-2208.12266-natmi",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "arxiv-2309.07701",
+   "key": "p:arxiv-2309.07701",
+   "decision": "include",
+   "design": "per-word outputs combined across a sentence at test"
+  },
+  {
+   "pid": "arxiv-2309.16457",
+   "key": "p:arxiv-2309.16457",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "arxiv-2312.10987",
+   "key": "p:arxiv-2312.10987",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2403.01748",
+   "key": "p:arxiv-2403.01748",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2405.02165",
+   "key": "p:arxiv-2405.02165",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2406.01512",
+   "key": "p:arxiv-2406.01512",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "key": "p:arxiv-2407.07595",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "arxiv-2410.20916",
+   "key": "p:arxiv-2410.20916",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2412.06695",
+   "key": "p:arxiv-2412.06695",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2501.04359",
+   "key": "p:arxiv-2501.04359",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2501.06326",
+   "key": "p:arxiv-2501.06326",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2502.17465",
+   "key": "p:arxiv-2502.17465",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "key": "p:arxiv-2505.13446",
+   "decision": "include",
+   "design": "per-word outputs combined across a sentence at test"
+  },
+  {
+   "pid": "arxiv-2506.00854",
+   "key": "p:arxiv-2506.00854",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "arxiv-2510.08059",
+   "key": "p:arxiv-2510.08059",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "arxiv-2511.04691",
+   "key": "p:arxiv-2511.04691",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "doi-10.1101-2023.06.22.546174-megcov",
+   "key": "p:doi-10.1101-2023.06.22.546174-megcov",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "doi-10.7554-eLife.56972",
+   "key": "p:doi-10.7554-eLife.56972",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "isca-monesi21_interspeech",
+   "key": "p:isca-monesi21_interspeech",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "isca-soman23_interspeech",
+   "key": "p:isca-soman23_interspeech",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "osf-6ng2k",
+   "key": "p:osf-6ng2k",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "pmc-10913025-eegsem",
+   "key": "p:pmc-10913025-eegsem",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "key": "p:pmc-12658044-word-meg",
+   "decision": "include",
+   "design": "per-word outputs combined across a sentence at test"
+  },
+  {
+   "pid": "pmc-12770527-eegnoise",
+   "key": "p:pmc-12770527-eegnoise",
+   "decision": "include",
+   "design": "whole sentence or passage recording as one input"
+  },
+  {
+   "pid": "pmc-23179-invariance",
+   "key": "p:pmc-23179-invariance",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "pmc-25146-brainwave",
+   "key": "p:pmc-25146-brainwave",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "pmc-4319403-bilingual",
+   "key": "p:pmc-4319403-bilingual",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "pmc-6865374-worddecode",
+   "key": "p:pmc-6865374-worddecode",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own"
+  },
+  {
+   "pid": "cited-megformer",
+   "key": "cited:megformer",
+   "decision": "include",
+   "design": "each window, word or trial decoded on its own",
+   "first_public": "2024-10",
+   "note": "MICCAI 2024 open-access PDF"
+  },
+  {
+   "pid": "cited-dewave",
+   "key": "cited:dewave",
+   "title": "DeWave: Discrete encoding of EEG waves for EEG-to-text translation",
+   "decision": "include",
+   "design": "not classified (no source text)",
+   "first_public": "2023-09"
+  },
+  {
+   "pid": "cited-unicorn",
+   "key": "cited:unicorn",
+   "title": "UniCoRN: Unified cognitive signal reconstruction bridging cognitive signals and human language",
+   "decision": "include",
+   "design": "not classified (no source text)",
+   "first_public": "2023-07"
+  },
+  {
+   "pid": "cited-feng2023",
+   "key": "cited:feng2023",
+   "title": "Aligning semantic in brain and language: a curriculum contrastive method for EEG-to-text generation",
+   "decision": "include",
+   "design": "not classified (no source text)",
+   "first_public": "2023"
+  },
+  {
+   "pid": "cited-belt",
+   "key": "cited:belt",
+   "title": "BELT: bootstrapped EEG-to-language training by natural language supervision",
+   "decision": "include",
+   "design": "not classified (no source text)",
+   "first_public": "2023-09"
+  },
+  {
+   "pid": "cited-zhou2024",
+   "key": "cited:zhou2024",
+   "title": "Towards linguistic neural representation learning and sentence retrieval from electroencephalogram recordings",
+   "decision": "include",
+   "design": "not classified (no source text)",
+   "first_public": "2024-08"
+  },
+  {
+   "pid": "cited-brainecho",
+   "key": "cited:brainecho",
+   "title": "BrainECHO: semantic brain signal decoding through vector-quantized spectrogram reconstruction for Whisper-enhanced text generation",
+   "decision": "include",
+   "design": "not classified (no source text)",
+   "first_public": "2024-10"
+  },
+  {
+   "pid": "cited-bitterlesson",
+   "key": "cited:bitterlesson",
+   "title": "The brain's bitter lesson: scaling speech decoding with self-supervised learning",
+   "decision": "exclude",
+   "reason": "speech detection and voicing units only, no word, segment or sentence decoder"
+  },
+  {
+   "pid": "cited-brookshire",
+   "key": "cited:brookshire",
+   "title": "Data leakage in deep learning studies of translational EEG",
+   "decision": "exclude",
+   "reason": "non-language EEG classification (methods critique)"
+  },
+  {
+   "pid": "cited-benchetrit",
+   "key": "cited:benchetrit",
+   "title": "Brain decoding: toward real-time reconstruction of visual perception",
+   "decision": "exclude",
+   "reason": "visual image decoding, not language"
+  },
+  {
+   "pid": "cited-song2023",
+   "key": "cited:song2023",
+   "title": "Decoding natural images from EEG for object recognition",
+   "decision": "exclude",
+   "reason": "visual image decoding, not language"
+  },
+  {
+   "pid": "cited-rajabi2025",
+   "key": "cited:rajabi2025",
+   "title": "Human-aligned image models improve visual decoding from the brain",
+   "decision": "exclude",
+   "reason": "visual image decoding, not language"
+  },
+  {
+   "pid": "cited-datasets",
+   "key": "cited:datasets",
+   "title": "MEG-MASC, MOUS (Schoffelen et al.), Brennan and Hale datasets",
+   "decision": "exclude",
+   "reason": "datasets without a decoder"
+  },
+  {
+   "pid": "cited-neurophys",
+   "key": "cited:neurophys",
+   "title": "Slaats et al. 2023; Brodbeck et al. 2022; Raghavan and Parra 2025; Broderick et al. 2018",
+   "decision": "exclude",
+   "reason": "neurophysiology without a language decoder"
+  },
+  {
+   "pid": "arxiv-2511.21746",
+   "key": "p:arxiv-2511.21746",
+   "decision": "concurrent"
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "key": "p:arxiv-2602.02494",
+   "decision": "concurrent"
+  },
+  {
+   "pid": "arxiv-2602.20932",
+   "key": "p:arxiv-2602.20932",
+   "decision": "concurrent"
+  },
+  {
+   "pid": "arxiv-2603.03312",
+   "key": "p:arxiv-2603.03312",
+   "decision": "concurrent"
+  },
+  {
+   "pid": "arxiv-2604.16370",
+   "key": "p:arxiv-2604.16370",
+   "decision": "concurrent"
+  },
+  {
+   "pid": "arxiv-2609-40359-shortcuts",
+   "key": "p:arxiv-2609-40359-shortcuts",
+   "decision": "concurrent",
+   "first_public": "2026-09",
+   "note": "timing-shortcut audit of sentence-level word decoding (closest concurrent design)"
+  },
+  {
+   "pid": "arxiv-2610.08229",
+   "key": "p:arxiv-2610.08229",
+   "decision": "concurrent",
+   "first_public": "2026-10",
+   "note": "same group; history prior on the same pools"
+  },
+  {
+   "pid": "arxiv-2608.01481-megmasc",
+   "key": "p:arxiv-2608.01481-megmasc",
+   "decision": "concurrent",
+   "first_public": "2026-08",
+   "note": "Gwilliams segment retrieval, 1005 candidates"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 8,
+  "found": 8,
+  "recall": 1.0,
+  "missed": [],
+  "note": "same seeds as the M12 topic"
+ },
+ "screen": {
+  "window": "prior = first public before 2025-11; [concurrent] 2025-11 to 2026-11 (target first public 2026-05, arXiv:2605.24524v1, 23 May 2026); [later] after 2026-11; year-only 2026 dates are date unresolved",
+  "records": 56,
+  "included_prior_unique": 41,
+  "classified_prior_unique": 35,
+  "unclassified": 0
+ },
+ "used_by": [
+  "what-are-we-actually-decoding-source-attribution-for-non-invasive-brain-to-language-retrieval"
+ ]
+}
