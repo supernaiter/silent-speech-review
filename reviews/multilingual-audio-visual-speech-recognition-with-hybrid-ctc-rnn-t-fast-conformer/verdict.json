@@ -1,0 +1,12 @@
+{
+ "short": "Set a new LRS3 audio-visual best by 0.1 point (0.8% vs 0.9%), now 0.68%; Whisper-generated labels halve multilingual MuAViC error, but babble robustness trails the earlier Auto-AVSR.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 test, clean audio, audio-visual WER",
+  "paper": "0.8% (3,116 h, Table 2)",
+  "prior_best": "0.9% Auto-AVSR, 3,448 h public data [@ma2023autoavsr]; 0.9% LP Conformer on 100k non-public hours (target Table 2)",
+  "today": "0.68% DoubleHelix, LLM decoder, 1,759 h [@cheng2026doublehelix]",
+  "basis": "Same public test; the lead is 0.1 point from one run per model and audio-only reaches 0.7%; on clean MuAViC (Spanish, French, Portuguese, Italian, German) the multilingual audio-visual model averages 12.5% against 24.4% for the earlier AV-HuBERT baseline [@anwar2023muavic], matched by the later mWhisper-Flamingo at 12.5% [@rouditchenko2025mwhisper]."
+ },
+ "position": "On clean LRS3 the paper's [@burchi2024multilingual] 0.8% audio-visual word error rate (WER) was a new best by 0.1 point over the 0.9% of Auto-AVSR [@ma2023autoavsr] (Table 2) and is now behind the [later] DoubleHelix at 0.68% [@cheng2026doublehelix]; on clean MuAViC its multilingual audio-visual model cut the average over Spanish, French, Portuguese, Italian and German from 24.4% to 12.5% (Table 4), which the [later] mWhisper-Flamingo matches at 12.5% [@rouditchenko2025mwhisper] <!--calc-->. The component that carries the multilingual result is the training labels (M02), ahead: with the model fixed, generated transcriptions move the multilingual average from 18.1% to 12.5% and German from 46.8% to 23.6% (Table 4), and none of 16 earlier multilingual lip-reading and audio-visual recognizers trains on automatic transcripts in the target language (Appendix). The hybrid CTC/RNN-T objective (M06) is new to lip reading but gains 0.2 points from one run per setting (Table 5): standard. The strongest overreach is noise robustness: under babble, the training noise, it trails Auto-AVSR at every SNR (6.7% against 5.6% at -7.5 dB, Table 3). On clean MuAViC the Whisper labeller itself scores 11.5%, below every Fast Conformer row (Table 4)."
+}
