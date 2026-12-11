@@ -1,0 +1,51 @@
+{
+ "target": "arxiv-2501-04359-augvae",
+ "pids": [
+  "arxiv-2501-04359-augvae",
+  "arxiv-2501.04359"
+ ],
+ "first_public": "2025-01",
+ "window": "prior = first public before 2024-07-08; [concurrent] 2024-07-08 to 2025-07-08; [later] after 2025-07-08",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "passive listening to an audiobook chapter (Brennan and Hale)",
+  "M02": "word labels and character transcripts; the EMG lineage's audio targets dropped",
+  "M04": "perception only",
+  "M05": "61-channel laboratory EEG",
+  "M07": "closed 601-word set; CTC beam search without a language model",
+  "M08": "word labels; character strings",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "public dataset, random 8:1:1 split",
+  "M13": "offline laboratory"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "noninvasive-perceived-word-decoder-architecture",
+   "reuse": "components/M06/noninvasive-perceived-word-decoder-architecture.json",
+   "inclusion_rule": "as in the topic table: decoders of words, segments or sentences from scalp EEG or MEG during language perception",
+   "metric": "top-k word or segment accuracy; WER for generated text; higher accuracy, lower WER"
+  },
+  {
+   "slot": "M12",
+   "topic": "noninvasive-perceived-word-evaluation",
+   "reuse": "components/M12/noninvasive-perceived-word-evaluation.json",
+   "inclusion_rule": "same population; design compared: brain-free or null input control",
+   "metric": "presence of a chance level, frequency baseline or brain-free control"
+  },
+  {
+   "slot": "M03",
+   "topic": "synthetic-biosignal-training-data",
+   "reuse": "components/M03/synthetic-biosignal-training-data.json",
+   "inclusion_rule": "neural-signal speech or language decoders using a generative model of the neural signal (added samples or feature transform), first public before 2024-07-08",
+   "metric": "gain from generated training samples"
+  }
+ ]
+}

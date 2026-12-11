@@ -1,0 +1,12 @@
+{
+ "short": "Its 26.82% top-10 over 601 words has no matched earlier result on these EEG data, matches a ten-commonest-words guess (about 26.6%), and comes with no chance level or test split.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Brennan 2019 listening EEG: identifying heard words or segments, and generating heard sentences",
+  "paper": "26.82% top-10 (4.1% top-1) over 601 word classes, validation split sharing sentences with training, 10 listeners; sentence decoder 93.23% validation WER",
+  "prior_best": "nearest: word-level top-10 35.9% (seen words) and 9.7% (unseen), 148-word test vocabulary, sentence-disjoint splits; 25.7 ± 2.9% top-10 among 190 test segments, random model 5.3% [@defossez2023decoding]",
+  "today": "no later result above these; a [later] re-run with fixed-length windows finds near-chance retrieval on these data, R@10 7.21% against 2.58% chance among 388 candidates [@zhang2026what]",
+  "basis": "Vocabulary, split and decoder differ from the nearest earlier word-level result, so no number is matched; the target's top-10 matches, within a point, an always-most-frequent-words baseline of about 26.6% computed from the chapter text."
+ },
+ "position": "On the Brennan listening EEG the paper's 26.82% top-10 over 601 word classes, on a validation split sharing sentences with training [@chen2025eeg], has no matched earlier result: the nearest is word-level top-10 of 35.9% for seen and 9.7% for unseen words (148-word test vocabulary, sentence-disjoint splits) beside 25.7 ± 2.9% top-10 among 190 segments [@defossez2023decoding], and a [later] controlled re-run is near chance [@zhang2026what]; the 26.82% also matches, within a point, always guessing the chapter's ten most frequent words, about 26.6%<!--calc-->. Both changed components are standard: an EMG-derived encoder with a closed-set classifier and a CTC sentence decoder (11 and 9 of 24 earlier studies, Appendix), and VAE-generated EEG that changed nothing at 50% or 90% replacement (Sec. 7.3). The evaluation is behind: 5 of 24 earlier perception decoders tested a brain-free or null input (Appendix) [@jo2024eegtotext], while this paper gives validation values with no chance level, frequency baseline or test result. That gap undoes the agreement with \"Meta's benchmark\" (Sec. 7.2) and the inference that \"a meaningful signal exists in the data\" (Sec. 10)."
+}
