@@ -2,6 +2,20 @@
 
 Topics searched for this component across the whole field, and the confirmed papers. Each table lists every candidate found in the ledgers and full texts, read and marked include or exclude.
 
+## articulatory-measurement-driven-singing-synthesis
+
+- Table: [`articulatory-measurement-driven-singing-synthesis.csv`](articulatory-measurement-driven-singing-synthesis.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Systems that synthesize singing, or decode sung output, from a model of articulation or from measured physiological signals; prior = first public before 2016-03, [concurrent] 2016-03 to 2017-03 (target 2016-09). Design compared: whether the singing is driven by measured articulation (images or sensors recorded during singing) or by a symbolic score. Boundary: perception of music or song, singing analysis without synthesis, audio separation, lip reading and speech-only systems excluded; versions counted once.
+- Used in: [An Articulatory-Based Singing Voice Synthesis Using Tongue and Lips Imaging](../../reviews/an-articulatory-based-singing-voice-synthesis-using-tongue-and-lips-imaging/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Articulatory Synthesis of Singing | 2007 |  |
+| An Articulatory-Based Singing Voice Synthesis Using Tongue and Lips Imaging |  |  |
+| Reconstruction of Imagined Melody with Relative Pitch Decoding in Electrocorticography | 2026 |  |
+| Creating Song From Lip and Tongue Videos With a Convolutional Vocoder | 2021 |  |
+
 ## audible-and-murmur-mode-integration
 
 - Table: [`audible-and-murmur-mode-integration.csv`](audible-and-murmur-mode-integration.csv) (0 confirmed, 0 candidates read, 0 unread)
