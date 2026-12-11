@@ -1,0 +1,36 @@
+{
+ "target": "aaai-29882-lips-occlusion-avsr",
+ "first_public": "2024-03",
+ "window": "prior before 2023-09; [concurrent] 2023-09 to 2024-09; [later] after 2024-09",
+ "population": "AVSR decoders of the shared topic population plus recognisers cited by the target, versions merged by title, target excluded: 278 unique studies (160 prior, 26 [concurrent], 92 [later]).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "unchanged": {
+  "M01": "voiced speech, LRS2/LRS3 sentences",
+  "M02": "clean frames, occlusion masks and transcripts (through a frozen lip reader) supervise the restorer",
+  "M03": "restorer trained on LRS2 with simulated occluders; recognisers trained on clean video",
+  "M04": "voiced speech",
+  "M05": "face video and microphone; occluders pasted on about 30% of frames",
+  "M07": "no language model",
+  "M08": "transcript; restored video",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "LRS2/LRS3 transcripts"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "occluded-lip-video-restoration-for-avsr",
+   "reuse": null,
+   "inclusion_rule": "Audio-visual speech recognition decoders (systems that output a transcript from audio and lip video) from the shared AVSR topic population, versions merged by title, plus every audio-visual recogniser the target cites (P&U net added; four cited recognisers with no source text counted as such), target excluded; dated by first public month against 2024-03 (AAAI-24 proceedings): prior before 2023-09, [concurrent] 2023-09 to 2024-09, [later] after. Each study labelled by how it handles occluded lip frames at recognition time: (a) restoration of the occluded frames before recognition, with or without the audio; (b) evaluation under lip or face occlusion handled inside the recogniser (corruption training, reliability weighting); (c) none named. Boundary: frame dropping or zeroing for missing video, modality dropout, test-only blurring for privacy, pose frontalization and related-work mentions do not count; speech enhancement or extraction systems are outside the population and decided in the recall set.",
+   "pattern": "audio-visual speech recognition | AVSR (study record); restoration wording near occlusion wording (main text)",
+   "metric": "AVSR WER under lip occlusion and audio noise",
+   "better": "lower"
+  }
+ ]
+}
