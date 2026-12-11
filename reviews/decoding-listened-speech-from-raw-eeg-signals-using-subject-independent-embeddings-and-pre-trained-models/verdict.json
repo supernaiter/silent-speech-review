@@ -1,0 +1,12 @@
+{
+ "short": "New best reported N400 EEG-to-speech result (9.87 vs 10.18 dB), from an EEG foundation model, but against a copied baseline; the 41% gain is on subjects who heard the training sentences.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "Listened-speech decoding on the N400 EEG set, held-out sentences (MCD dB)",
+  "paper": "9.87 dB (LaBraM, full fine-tuning, unseen speech)",
+  "prior_best": "10.18 dB [@lee2025phoneme], copied by the thesis",
+  "today": "No later result below 9.87 dB; SENSE [concurrent] 10.44 dB with retrained baselines over five seeds, rerunning the prior system at 10.73 dB [@park2026sense]",
+  "basis": "Same split and metric on reported numbers; the 0.31 dB lead exceeds the 0.06 dB five-seed spread on this split, but the baseline was copied, one run is reported and the Mel-Corr anomaly puts the scoring code in doubt."
+ },
+ "position": "On the N400 held-out-sentence split the thesis reports 9.87 dB MCD with a fine-tuned LaBraM encoder (Table 7.2) [@kapoor2026thesis] against 10.18 dB for the best prior system [@lee2025phoneme], a new best on reported numbers by more than the ±0.06 dB five-seed spread measured on that split; today no later result is lower, the [concurrent] SENSE reporting 10.44 dB with retrained baselines [@park2026sense]. That gain belongs to the foundation-model encoder (M03), ahead: none of 17 classified earlier listened-speech decoders starts from a checkpoint pretrained on other neural recordings, and none of the 9 earlier speech decoders built on such a checkpoint outputs audio (Appendix) [@wang2025neurottt; @zhou2025lblm; @zhang2025bit]. The subject adversary in the same component is standard, used on lip, EMG and EEG-EMG speech encoders since 2017 [@wand2017dat; @zhuang2025catnet]. The lead rests on a baseline copied rather than retrained, one reported run and a Mel-Corr that rises 1.6 to 2.6 times in every variant, which casts doubt on the scoring code. The headline 41% MCD reduction (Abstract) comes from held-out subjects who heard the training sentences, while the subject-adversary model is 0.69 dB worse than the baseline on new sentences (Table 6.2), so the claim that subject entanglement is \"the primary bottleneck\" (Sec. 8.2) is unsupported."
+}

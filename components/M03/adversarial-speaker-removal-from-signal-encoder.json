@@ -904,6 +904,7 @@
  },
  "used_by": [
   "cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding",
+  "decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models",
   "improving-speaker-independent-lipreading-with-domain-adversarial-training",
   "speaker-disentanglement-in-video-to-speech-conversion",
   "subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg",
@@ -1269,5 +1270,337 @@
   "value": 0.1301,
   "unit": "Pearson r"
  },
- "deciding_priors_note_subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg": "Target first public 2024-12. Deciding prior: Wu et al. (arXiv 2024-03, LREC-COLING 2024): identity module trained jointly in Stage I, frozen in Stage II while vCLUB minimisation (with a JSD maximisation term) is applied between content and identity features; the target freezes a separately pre-trained EEG subject classifier and applies CLUB to the reconstructed envelope; not cited by the target. No ahead verdict."
+ "deciding_priors_note_subject-disentanglement-neural-network-for-speech-envelope-reconstruction-from-eeg": "Target first public 2024-12. Deciding prior: Wu et al. (arXiv 2024-03, LREC-COLING 2024): identity module trained jointly in Stage I, frozen in Stage II while vCLUB minimisation (with a JSD maximisation term) is applied between content and identity features; the target freezes a separately pre-trained EEG subject classifier and applies CLUB to the reconstructed envelope; not cited by the target. No ahead verdict.",
+ "inclusion_rule_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": "Studies that decode speech or text from a non-acoustic speech signal (lip or face video, articulatory imaging, EMG, EEG/ECoG/intracortical) and train the signal encoder against a speaker, subject or session classifier (gradient reversal, entropy-maximising or confusion loss, mutual-information penalty, or a VAE split of identity and content) to remove identity from the content representation. Boundary: GAN discriminators on the generated audio, plain multi-speaker training, and speaker classifiers used only for evaluation are excluded; versions count once; the pattern match is an upper bound. For this target: dated against 2026-06; Setting population: decoders of listened (heard) speech from scalp EEG or MEG whose output is generated language (word, character or phoneme sequence) or acoustic speech (mel spectrogram, MFCC, waveform). Closed-set classification or retrieval, envelope-only reconstruction, attention and match-mismatch tasks, reading, production or imagery tasks, intracranial and fMRI recordings, datasets, reviews and neurophysiology studies are excluded; versions merged; the population of the topic table listened-speech-noninvasive-text-and-speech-output (245 records screened, 28 unique studies) re-dated to this target, plus 2 EEG-to-speech works the target cites (Guo et al. 2021, Ma et al. 2024), screened by the same rule.",
+ "prior_time_tally_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "window": "prior = first public before 2025-12; [concurrent] 2025-12 to 2026-12; [later] after 2026-12 (target first public 2026-06, UEF eRepo record issued 2026-06-28)",
+  "topic_table_studies_naming_the_design_prior": {
+   "n": 8,
+   "pids": [
+    "isca-wand17-domainadv",
+    "isca-wand18_interspeech",
+    "arxiv-2105.09652-spkdisent",
+    "arxiv-2304.05574",
+    "arxiv-2403.16071",
+    "arxiv-2505.13784",
+    "arxiv-2506.07572",
+    "arxiv-2511.10935-catnet"
+   ],
+   "signals": "lip video 5, EMG 1, ultrasound and lip 1, EEG-EMG 1",
+   "tier": "pattern match (keyword matches in the main text, dated from the topic table)"
+  },
+  "concurrent": [
+   "arxiv-2603.18299-align",
+   "arxiv-2608.22420",
+   "arxiv-2609.30832"
+  ],
+  "setting_population": {
+   "prior_unique": 20,
+   "concurrent_unique": 10,
+   "later_unique": 0,
+   "design_counts": [
+    {
+     "design": "subject-adversarial loss on the brain encoder",
+     "n": 0,
+     "of": 17,
+     "note": "17 prior studies with source text, main text checked for gradient reversal, subject or domain discriminator, adversarial subject terms"
+    },
+    {
+     "design": "subject-specific module (subject layer, embedding or modulator)",
+     "n": 5,
+     "of": 17,
+     "pids": [
+      "arxiv-2309.07701",
+      "arxiv-2501.10402",
+      "arxiv-2505.13446",
+      "arxiv-2507.07526",
+      "arxiv-2511.04691"
+     ]
+    },
+    {
+     "design": "neither",
+     "n": 12,
+     "of": 17
+    }
+   ],
+   "unclassified": 3,
+   "unclassified_pids": [
+    "nosrc-arxiv-2110.06634",
+    "nosrc-arxiv-2401.04965",
+    "nosrc-doi-10.1016-j.neucom.2024.128916"
+   ],
+   "studies": {
+    "K19": {
+     "pids": [
+      "arxiv-1908.05743-eegasr"
+     ],
+     "first_public": "2019-08",
+     "subject_handling": "none"
+    },
+    "K20a": {
+     "pids": [
+      "arxiv-2001.00501-eegtransformer"
+     ],
+     "first_public": "2019-12",
+     "subject_handling": "none"
+    },
+    "K20b": {
+     "pids": [
+      "arxiv-2006.01261-eegsep"
+     ],
+     "first_public": "2020-05",
+     "subject_handling": "none"
+    },
+    "CL20": {
+     "pids": [
+      "isca-clayton20_interspeech"
+     ],
+     "first_public": "2020-10",
+     "subject_handling": "none"
+    },
+    "GUO21": {
+     "pids": [
+      "nosrc-arxiv-2110.06634"
+     ],
+     "first_public": "2021-10",
+     "subject_handling": "unclassified (no source text; cited by the target)"
+    },
+    "SR23": {
+     "pids": [
+      "arxiv-2309.07701"
+     ],
+     "first_public": "2023-09",
+     "subject_handling": "subject-specific module"
+    },
+    "CCN24": {
+     "pids": [
+      "nosrc-arxiv-2401.04965"
+     ],
+     "first_public": "2024-01",
+     "subject_handling": "unclassified (no source text)"
+    },
+    "NS24": {
+     "pids": [
+      "arxiv-2403.01748"
+     ],
+     "first_public": "2024-03",
+     "subject_handling": "none"
+    },
+    "FANG24": {
+     "pids": [
+      "nosrc-fang-icassp2024-challenge",
+      "isca-li24ga_interspeech",
+      "isca-li24ga-eeg2mel"
+     ],
+     "first_public": "2024-04",
+     "subject_handling": "none"
+    },
+    "MAD24": {
+     "pids": [
+      "arxiv-2406.01512"
+     ],
+     "first_public": "2024-06",
+     "subject_handling": "none"
+    },
+    "FESDE24": {
+     "pids": [
+      "arxiv-2406.08644",
+      "isca-lee24c-e2eeeg",
+      "isca-lee24c_interspeech"
+     ],
+     "first_public": "2024-06",
+     "subject_handling": "none"
+    },
+    "NGPT24": {
+     "pids": [
+      "arxiv-2410.20916"
+     ],
+     "first_public": "2024-10",
+     "subject_handling": "none"
+    },
+    "MA24": {
+     "pids": [
+      "nosrc-doi-10.1016-j.neucom.2024.128916"
+     ],
+     "first_public": "2024-11",
+     "subject_handling": "unclassified (no source text; cited by the target)"
+    },
+    "ICASSP25": {
+     "pids": [
+      "arxiv-2501.04844"
+     ],
+     "first_public": "2025-01",
+     "subject_handling": "none"
+    },
+    "AVAE25": {
+     "pids": [
+      "arxiv-2501.04359",
+      "arxiv-2501-04359-augvae"
+     ],
+     "first_public": "2025-01",
+     "subject_handling": "none"
+    },
+    "SSM25": {
+     "pids": [
+      "arxiv-2501.10402",
+      "arxiv-2501-10402-ssm2mel"
+     ],
+     "first_public": "2025-01",
+     "subject_handling": "subject-specific module"
+    },
+    "UNL25": {
+     "pids": [
+      "arxiv-2505.13446"
+     ],
+     "first_public": "2025-05",
+     "subject_handling": "subject-specific module"
+    },
+    "MMM25": {
+     "pids": [
+      "arxiv-2505.10356"
+     ],
+     "first_public": "2025-05",
+     "subject_handling": "none"
+    },
+    "DMF25": {
+     "pids": [
+      "arxiv-2507.07526",
+      "arxiv-2507-07526-dmf2mel"
+     ],
+     "first_public": "2025-07",
+     "subject_handling": "subject-specific module"
+    },
+    "PEN25": {
+     "pids": [
+      "arxiv-2511.04691"
+     ],
+     "first_public": "2025-11",
+     "subject_handling": "subject-specific module"
+    }
+   },
+   "concurrent_studies": {
+    "MV26": {
+     "pids": [
+      "arxiv-2605.31173-mindvoice",
+      "arxiv-2605-31173-mindvoice"
+     ],
+     "first_public": "2026-05"
+    },
+    "XAT26": {
+     "pids": [
+      "arxiv-2607.12071",
+      "arxiv-2607.12071-xattnfuse"
+     ],
+     "first_public": "2026-07"
+    },
+    "CJ26": {
+     "pids": [
+      "arxiv-2607.25626-eegalign"
+     ],
+     "first_public": "2026-07"
+    },
+    "APS26": {
+     "pids": [
+      "arxiv-2608.16360"
+     ],
+     "first_public": "2026-08"
+    },
+    "SENSE26": {
+     "pids": [
+      "arxiv-2609.37601-sense"
+     ],
+     "first_public": "2026-09"
+    },
+    "SB26": {
+     "pids": [
+      "arxiv-2609.10296"
+     ],
+     "first_public": "2026-09"
+    },
+    "TS26": {
+     "pids": [
+      "arxiv-2609-40359-shortcuts",
+      "arxiv-2609-40359-timingshort",
+      "arxiv-2609.40359-b2t-shortcuts"
+     ],
+     "first_public": "2026-09"
+    },
+    "LM26": {
+     "pids": [
+      "arxiv-2609.31997"
+     ],
+     "first_public": "2026-09"
+    },
+    "HFF26": {
+     "pids": [
+      "ijcai-2026-402-hffnid"
+     ],
+     "first_public": "2026"
+    },
+    "PH26": {
+     "pids": [
+      "doi-10.21203-rs.3.rs-9916752.v1"
+     ],
+     "first_public": "2026"
+    }
+   }
+  }
+ },
+ "usual_approach_at_target_time_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "design": "no subject adversary in listened-speech EEG/MEG decoders (0 of 17 classified prior studies); 5 of 17 add subject-specific modules instead; across signals the gradient-reversal speaker or subject classifier is established (8 prior studies, earliest 2017)",
+  "n": 0,
+  "tier": "pattern match",
+  "population_unique": 17
+ },
+ "state_of_the_art_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "pid": "arxiv-2609.37601-sense",
+  "year": 2026,
+  "metric": "N400 held-out sentences (unseen speech), MCD, baselines retrained, mean of five seeds; Mel-Corr 28.50",
+  "value": 10.44,
+  "unit": "dB MCD",
+  "timing": "concurrent",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": [
+  {
+   "pid": "arxiv-2501.04844",
+   "role": "prior",
+   "loc": "Table II; Sec. III.A-B",
+   "quote": "CB-0 10.18 ± 0.11 9.58 ± 0.16 10.29 ± 0.35 27.10 ± 1.05 32.03 ± 1.48 28.34 ± 3.17"
+  },
+  {
+   "pid": "arxiv-2406.08644",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "720 and 800 of them are unseen audio and subject, respectively, and 80 are unseen in both audio and subject"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "role": "sota",
+   "loc": "Table 1; Sec. 4",
+   "quote": "Audio FESDE [17] 11.71 ±0.04 19.14 ±0.47 0.2792 1.2125 0.0289 0.7601 FE-Phoneme [13] 10.73 ±0.06 26.53 ±0.30 0.3918 1.1360 0.0602 0.7554 SENSE 10.44 ±0.01 28.50 ±0.24 0.4039 1.0375"
+  },
+  {
+   "pid": "arxiv-2511.10935",
+   "role": "prior",
+   "loc": "Methods; Abstract",
+   "quote": "passed through a gradient reversal layer to a domain discriminator that encourages subject-invariant feature learning"
+  }
+ ],
+ "verdict_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "slot": "M03",
+  "verdict": "standard",
+  "reason": "design established across signals (8 prior studies, EEG-EMG CAT-Net 2025-11 closest); gain confined to held-out subjects, whose sentences are in training"
+ },
+ "known_item_recall_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "items": [
+   "arxiv-2511.10935-catnet",
+   "isca-wand17-domainadv"
+  ],
+  "found": [
+   "arxiv-2511.10935-catnet",
+   "isca-wand17-domainadv"
+  ],
+  "recall": 1.0
+ }
 }

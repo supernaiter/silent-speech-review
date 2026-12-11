@@ -797,6 +797,7 @@
  },
  "deciding_priors_note": "Prior studies read that fine-tune a general EEG checkpoint for speech EEG against compact or from-scratch baselines: arxiv-2504.21214 (2025-04, LaBraM-Base vs EEGNet, TCNet, EEGConformer on 24-word silent speech) and arxiv-2509-26301-neurottt (2025-09, LaBraM-Base and CBraMod on BCIC2020-III).",
  "used_by": [
+  "decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models",
   "do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding",
   "eeg-prime-prototype-aligned-representation-learning-with-multi-level-conditioning-for-eeg-decoding",
   "towards-unified-neural-decoding-with-brain-functional-network-modeling"
@@ -1223,5 +1224,291 @@
   "found": 2,
   "recall": 1.0,
   "missed": []
+ },
+ "inclusion_rule_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": "Speech or language decoders from EEG, MEG or intracranial recordings that initialize from a checkpoint pretrained on large neural corpora (a neural foundation model) and fine-tune it for word, phrase, sentence or speech-feature decoding. Boundary: speech-audio or video foundation models are excluded; reviews and dataset papers that only mention foundation models still count as pattern matches (upper bound); versions of one study count once. For this target: dated against 2026-06 (prior before 2025-12); output type of each prior recorded; Setting population: decoders of listened (heard) speech from scalp EEG or MEG whose output is generated language (word, character or phoneme sequence) or acoustic speech (mel spectrogram, MFCC, waveform). Closed-set classification or retrieval, envelope-only reconstruction, attention and match-mismatch tasks, reading, production or imagery tasks, intracranial and fMRI recordings, datasets, reviews and neurophysiology studies are excluded; versions merged; the population of the topic table listened-speech-noninvasive-text-and-speech-output (245 records screened, 28 unique studies) re-dated to this target, plus 2 EEG-to-speech works the target cites (Guo et al. 2021, Ma et al. 2024), screened by the same rule.",
+ "prior_time_tally_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "window": "prior = first public before 2025-12; [concurrent] 2025-12 to 2026-12; [later] after 2026-12 (target first public 2026-06, UEF eRepo record issued 2026-06-28)",
+  "topic_prior_unique": 9,
+  "topic_prior_pids": [
+   "arxiv-2405.11459",
+   "arxiv-2501.06326",
+   "arxiv-2504.21214",
+   "arxiv-2505.20480",
+   "arxiv-2506.12055",
+   "arxiv-2509.26301",
+   "arxiv-2509.24302",
+   "arxiv-2511.21740",
+   "pmc-13521586-barista"
+  ],
+  "topic_prior_design": {
+   "single-dataset fine-tuning of the pretrained checkpoint": 8,
+   "multi-dataset instruction tuning, then per-dataset fine-tuning": 1
+  },
+  "topic_prior_output": {
+   "word, phrase or class label": 6,
+   "text sequence": 2,
+   "acoustic speech": 0,
+   "unlisted task heads": 1
+  },
+  "acoustic_output_check": "main text of all 9 checked for mel spectrogram, vocoder, speech synthesis, MCD: no acoustic output (one hit is a reference title)",
+  "topic_concurrent": [
+   "arxiv-2601.21148",
+   "arxiv-2602.02494",
+   "arxiv-2602.20932",
+   "arxiv-2607.27268",
+   "arxiv-2607.18749",
+   "arxiv-2607.25626",
+   "arxiv-2608.13072",
+   "arxiv-2608.22420",
+   "arxiv-2609.03231",
+   "cmcl-2026-akama-brain2text",
+   "doi-10.1162-imag.a.1301",
+   "isca-duraisamy26_interspeech"
+  ],
+  "setting_population": {
+   "prior_unique": 20,
+   "design_counts": [
+    {
+     "design": "brain encoder initialised from a checkpoint pretrained on other neural recordings",
+     "n": 0,
+     "of": 17
+    },
+    {
+     "design": "brain encoder initialised from a speech model (Whisper)",
+     "n": 2,
+     "of": 17,
+     "pids": [
+      "arxiv-2403.01748",
+      "arxiv-2406.01512"
+     ]
+    },
+    {
+     "design": "brain encoder trained on the target corpus only",
+     "n": 15,
+     "of": 17
+    }
+   ],
+   "unclassified": 3,
+   "studies": {
+    "K19": {
+     "pids": [
+      "arxiv-1908.05743-eegasr"
+     ],
+     "first_public": "2019-08",
+     "encoder_init": "target corpus only"
+    },
+    "K20a": {
+     "pids": [
+      "arxiv-2001.00501-eegtransformer"
+     ],
+     "first_public": "2019-12",
+     "encoder_init": "target corpus only"
+    },
+    "K20b": {
+     "pids": [
+      "arxiv-2006.01261-eegsep"
+     ],
+     "first_public": "2020-05",
+     "encoder_init": "target corpus only"
+    },
+    "CL20": {
+     "pids": [
+      "isca-clayton20_interspeech"
+     ],
+     "first_public": "2020-10",
+     "encoder_init": "target corpus only"
+    },
+    "GUO21": {
+     "pids": [
+      "nosrc-arxiv-2110.06634"
+     ],
+     "first_public": "2021-10",
+     "encoder_init": "unclassified"
+    },
+    "SR23": {
+     "pids": [
+      "arxiv-2309.07701"
+     ],
+     "first_public": "2023-09",
+     "encoder_init": "target corpus only"
+    },
+    "CCN24": {
+     "pids": [
+      "nosrc-arxiv-2401.04965"
+     ],
+     "first_public": "2024-01",
+     "encoder_init": "unclassified"
+    },
+    "NS24": {
+     "pids": [
+      "arxiv-2403.01748"
+     ],
+     "first_public": "2024-03",
+     "encoder_init": "speech-model (Whisper) initialisation of the brain encoder"
+    },
+    "FANG24": {
+     "pids": [
+      "nosrc-fang-icassp2024-challenge",
+      "isca-li24ga_interspeech",
+      "isca-li24ga-eeg2mel"
+     ],
+     "first_public": "2024-04",
+     "encoder_init": "target corpus only"
+    },
+    "MAD24": {
+     "pids": [
+      "arxiv-2406.01512"
+     ],
+     "first_public": "2024-06",
+     "encoder_init": "speech-model (Whisper) initialisation of the brain encoder"
+    },
+    "FESDE24": {
+     "pids": [
+      "arxiv-2406.08644",
+      "isca-lee24c-e2eeeg",
+      "isca-lee24c_interspeech"
+     ],
+     "first_public": "2024-06",
+     "encoder_init": "target corpus only (speech module from a speech checkpoint)"
+    },
+    "NGPT24": {
+     "pids": [
+      "arxiv-2410.20916"
+     ],
+     "first_public": "2024-10",
+     "encoder_init": "target corpus only (own neural tokenizer)"
+    },
+    "MA24": {
+     "pids": [
+      "nosrc-doi-10.1016-j.neucom.2024.128916"
+     ],
+     "first_public": "2024-11",
+     "encoder_init": "unclassified"
+    },
+    "ICASSP25": {
+     "pids": [
+      "arxiv-2501.04844"
+     ],
+     "first_public": "2025-01",
+     "encoder_init": "target corpus only (speech module from a speech checkpoint)"
+    },
+    "AVAE25": {
+     "pids": [
+      "arxiv-2501.04359",
+      "arxiv-2501-04359-augvae"
+     ],
+     "first_public": "2025-01",
+     "encoder_init": "target corpus only"
+    },
+    "SSM25": {
+     "pids": [
+      "arxiv-2501.10402",
+      "arxiv-2501-10402-ssm2mel"
+     ],
+     "first_public": "2025-01",
+     "encoder_init": "target corpus only"
+    },
+    "UNL25": {
+     "pids": [
+      "arxiv-2505.13446"
+     ],
+     "first_public": "2025-05",
+     "encoder_init": "target corpus only"
+    },
+    "MMM25": {
+     "pids": [
+      "arxiv-2505.10356"
+     ],
+     "first_public": "2025-05",
+     "encoder_init": "target corpus only"
+    },
+    "DMF25": {
+     "pids": [
+      "arxiv-2507.07526",
+      "arxiv-2507-07526-dmf2mel"
+     ],
+     "first_public": "2025-07",
+     "encoder_init": "target corpus only"
+    },
+    "PEN25": {
+     "pids": [
+      "arxiv-2511.04691"
+     ],
+     "first_public": "2025-11",
+     "encoder_init": "target corpus only"
+    }
+   }
+  }
+ },
+ "usual_approach_at_target_time_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "design": "listened-speech decoders train the EEG/MEG encoder on the target corpus (15 of 17 classified prior studies; 2 start from Whisper); across speech tasks, 8 of the 9 prior neural-checkpoint speech decoders use single-dataset fine-tuning, none with acoustic output",
+  "n": 15,
+  "tier": "pattern match",
+  "population_unique": 17
+ },
+ "state_of_the_art_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "pid": "arxiv-2609.37601-sense",
+  "year": 2026,
+  "metric": "N400 held-out sentences (unseen speech), MCD, baselines retrained, mean of five seeds; Mel-Corr 28.50",
+  "value": 10.44,
+  "unit": "dB MCD",
+  "timing": "concurrent",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": [
+  {
+   "pid": "arxiv-2501.04844",
+   "role": "prior",
+   "loc": "Table II; Sec. III.A-B",
+   "quote": "CB-0 10.18 ± 0.11 9.58 ± 0.16 10.29 ± 0.35 27.10 ± 1.05 32.03 ± 1.48 28.34 ± 3.17"
+  },
+  {
+   "pid": "arxiv-2406.08644",
+   "role": "prior",
+   "loc": "Sec. 3.1",
+   "quote": "720 and 800 of them are unseen audio and subject, respectively, and 80 are unseen in both audio and subject"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "role": "sota",
+   "loc": "Table 1; Sec. 4",
+   "quote": "Audio FESDE [17] 11.71 ±0.04 19.14 ±0.47 0.2792 1.2125 0.0289 0.7601 FE-Phoneme [13] 10.73 ±0.06 26.53 ±0.30 0.3918 1.1360 0.0602 0.7554 SENSE 10.44 ±0.01 28.50 ±0.24 0.4039 1.0375"
+  },
+  {
+   "pid": "arxiv-2509.26301",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4.2; Table 1",
+   "quote": "Notably, LoRA shows the worse performance among all methods."
+  },
+  {
+   "pid": "arxiv-2504.21214",
+   "role": "prior",
+   "loc": "Sec. 4.2",
+   "quote": "the pretrained LaBraM performs worst among the baseline"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "a transformer neural encoder pretrained with self-supervised masked modeling on 367 hours of Utah array recordings"
+  }
+ ],
+ "verdict_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "slot": "M03",
+  "verdict": "ahead",
+  "reason": "matched result: 9.87 against 10.18 dB on held-out sentences, beyond the 0.06 dB five-seed spread; first neural checkpoint used for heard-speech synthesis (acoustic output 0 of 9 prior); copied baseline and one reported run kept as separate reservations"
+ },
+ "known_item_recall_decoding-listened-speech-from-raw-eeg-signals-using-subject-independent-embeddings-and-pre-trained-models": {
+  "items": [
+   "arxiv-2509-26301-neurottt",
+   "arxiv-2504.21214",
+   "arxiv-2511.21740"
+  ],
+  "found": [
+   "arxiv-2509-26301-neurottt",
+   "arxiv-2504.21214",
+   "arxiv-2511.21740"
+  ],
+  "recall": 1.0
  }
 }
