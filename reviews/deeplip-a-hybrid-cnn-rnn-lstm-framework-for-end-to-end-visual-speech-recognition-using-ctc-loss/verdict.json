@@ -1,0 +1,12 @@
+{
+ "short": "Reports no accuracy for any dataset, so its claim to beat the state of the art (60.72% on LRW-1000) is unsupported; the encoder and experiments it describes are SwinLip's, uncited.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "Word-level visual-only lip reading on LRW and LRW-1000, top-1 accuracy on the test sets, the benchmarks of the abstract's claim",
+  "paper": "No value reported for any dataset (Sec. VI, Sec. VII) [@verma2026deeplip]",
+  "prior_best": "60.72% on LRW-1000 with word boundaries [@xue2025infosyncnet]; for the encoder the paper describes, 90.67% on LRW and 59.41% on LRW-1000 with word boundaries [@park2025swinlip]",
+  "today": "60.72% on LRW-1000 with word boundaries [@xue2025infosyncnet]",
+  "basis": "The paper states gains over the state of the art without any number, so it cannot be placed against the best earlier result on the same benchmark, which still stands."
+ },
+ "position": "DeepLip reports no accuracy, error rate, FLOPs or latency value for any dataset, so its claim to outperform the state of the art on LRW and LRW-1000 [@verma2026deeplip] has no number behind it, at publication or today, while the best earlier LRW-1000 result, 60.72% with word boundaries [@xue2025infosyncnet], still stands and the encoder the paper describes had already been reported at 90.67% on LRW without and 59.41% on LRW-1000 with word boundaries [@park2025swinlip]. The recognition network (M06) is standard: its Swin Transformer encoder with a 1D convolutional attention module and its DC-TCN, Bi-GRU and Conformer back ends are SwinLip's design, one of 2 Swin-type front ends among 73 earlier LRW and LRW-1000 decoders (Appendix); the training details and ablations follow SwinLip's in order with every value removed (§V-VI), and SwinLip is not cited. The title's CNN-RNN-LSTM trained with CTC is not the system the paper trains: no back end is an LSTM, word-level models use cross-entropy, and the architecture figure shows a Multi-SVM classifier (p. 734). Evaluation (M12) and cost (M13) are not reported, so the main claim of the Abstract is unsupported."
+}
