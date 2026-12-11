@@ -2259,7 +2259,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`self-recorded-word-lipreading-test-separation.csv`](self-recorded-word-lipreading-test-separation.csv) (6960 slot-filled, 407 pattern match, usual design in 7, 4 read in full)
 - Inclusion rule: Deep-network classifiers of closed word, phrase or digit sets from camera video recorded by the authors (not public benchmarks such as LRW, GRID, OuluVS, AVLetters, CUAVE or MIRACL-VC1), first public 2016-01 to 2024-10; each labelled from the passage describing its data division: test set kept apart from training and tuning data / training and validation division only, or train/test with no tuning set / not stated. Boundary: sentence or character transcription, letters and isolated single sounds, few-shot enrolment on encoders pretrained on public corpora, non-camera sensors, dataset papers without a classifier of their own, and studies first public from 2024-10 on are excluded; versions merged.
-- Used in: [Lip Reading with Deep Learning: A Comprehensive Analysis of Model Architectures](../../reviews/lip-reading-with-deep-learning-a-comprehensive-analysis-of-model-architectures/)
+- Used in: [Dual-Stream Former: A Dual-Branch Transformer Architecture for Visual Speech Recognition](../../reviews/dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition/), [Lip Reading with Deep Learning: A Comprehensive Analysis of Model Architectures](../../reviews/lip-reading-with-deep-learning-a-comprehensive-analysis-of-model-architectures/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
