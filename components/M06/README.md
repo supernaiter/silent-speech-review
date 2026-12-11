@@ -4318,6 +4318,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading, VSR or AVSR decoders of the one filtered population (ledger names optical-camera input and lip reading, VSR or AVSR; non-decoders removed), classified by the visual front end their full text names: bottleneck features, deep autoencoder, learned deep features (CNN, DBN, autoencoder, DNN), a neural network on pixel input, hand-crafted features (DCT, PCA, AAM, HOG, LBP), and hand-crafted features injected into a hidden or bottleneck layer during training or trained to be complementary to them. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against 2016-03; bottleneck features computed from PCA, LBP or scattering inputs are not pixel input; priors found by citation tracking outside this population (Sui et al. ICASSP 2015, target ref. [8]; Takashima et al. 2015) are named and read separately.
 - Used in: [Deep Complementary Bottleneck Features for Visual Speech Recognition](../../reviews/deep-complementary-bottleneck-features-for-visual-speech-recognition/), [Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition](../../reviews/integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition/), [Listening With Your Eyes: Towards a Practical Visual Speech Recognition System Using Deep Boltzmann Machines](../../reviews/listening-with-your-eyes-towards-a-practical-visual-speech-recognition-system-using-deep-boltzma/)
 
+## depth-speech-representation
+
+- Table: [`depth-speech-representation.csv`](depth-speech-representation.csv) (7345 slot-filled, 43 pattern match, usual design in 6, 7 read in full)
+- Inclusion rule: Systems classified by how the depth data are represented and modelled: hand-crafted transforms of depth images or 3D lip contours with HMM, SVM, kNN or DTW; learned image features from depth frames; a per-frame point-set network; a spatio-temporal network over point-cloud sequences. Population: automatic recognisers of speech content (phonemes or visemes, isolated words, digit strings, phrases or sentences) whose input includes per-frame depth or 3D facial surface data, from an active depth sensor (time-of-flight, structured light, Kinect, RealSense, TrueDepth) or from stereo reconstruction; first public before 2023-11 is prior, 2023-11 to 2024-11 is concurrent (target first public 2024-05), later than that is later. Excluded: corpora whose recognisers do not take depth, depth cameras used only for landmark or skeleton tracking, speaker or emotion recognition, clinical kinematics, synthesis and animation, perception and neural studies, surveys. Versions count once.
+- Used in: [Watch Your Mouth: Silent Speech Recognition with Depth Sensing](../../reviews/watch-your-mouth-silent-speech-recognition-with-depth-sensing/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cascade Gray-Stereo Visual Feature Extraction Method For Visual and Audio-Visual Speech Recognition | 2017 |  |
+| Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation | 2025 |  |
+| Audio-Visual Speech Recognition Incorporating Facial Depth Information Captured by the Kinect | 2012 |  |
+| Audio-Visual Multilevel Fusion for Speech and Speaker Recognition | 2008 |  |
+| Enhancing Multimodal Silent Speech Interfaces with Feature Selection | 2014 |  |
+| A comparative study of 2D and 3D lip tracking methods for AV ASR | 2008 |  |
+| 3D lip tracking and co-inertia analysis for improved robustness of audio-video automatic speech recognition | 2005 |  |
+| Consonant Classification in Mandarin Based on the Depth Image Feature: A Pilot Study | 2019 |  |
+| isca-tamura17_avsp |  |  |
+| MAVD: The First Open Large-Scale Mandarin Audio-Visual Dataset with Depth Information | 2023 |  |
+| Improving the Performance of Automatic Lip-Reading Using Image Conversion Techniques | 2024 |  |
+| Speech recognition using an English multimodal corpus with integrated image and depth information | 2024 |  |
+
 ## diffusion-latent-targets-in-neural-speech-synthesis
 
 - Table: [`diffusion-latent-targets-in-neural-speech-synthesis.csv`](diffusion-latent-targets-in-neural-speech-synthesis.csv) (7345 slot-filled, 218 pattern match, usual design in 3, 6 read in full)
