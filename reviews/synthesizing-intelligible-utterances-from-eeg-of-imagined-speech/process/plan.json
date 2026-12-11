@@ -1,0 +1,44 @@
+{
+ "target": "doi-10.3389-fnins.2025.1565848",
+ "first_public": "2025-04",
+ "window": "prior before 2024-10; [concurrent] 2024-10 to 2025-10; [later] after 2025-10",
+ "changed": [
+  "M06",
+  "M11"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "Cued overt and imagined trials.",
+  "M02": "Overt-trial audio as target.",
+  "M03": "Within participant.",
+  "M04": "Imagined words, closed set.",
+  "M05": "Scalp EEG, 45 of 64 channels.",
+  "M07": "None.",
+  "M08": "Waveform.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M13": "Latency not reported."
+ },
+ "topics": [
+  {
+   "slot": "M11",
+   "topic": "imagined-speech-acoustic-reference",
+   "inclusion_rule": "The non-overt synthesis population defined in prior_time_tally (prior before 2024-10). Design compared: how a training or scoring reference is built for trials without audio: the overt recording of the same item with the output time-warped to it, protocol timing, or alignment in the neural input (imagined recording warped onto the same trial's overt recording, which is in register with the audio). Boundary: class labels and text are other references; a neural-to-neural warp used only for analysis does not count as a decoder design.",
+   "metric": "reference design for trials without audio"
+  },
+  {
+   "slot": "M06",
+   "topic": "neural-speech-synthesis-decoder",
+   "inclusion_rule": "The non-overt synthesis population defined in prior_time_tally (prior before 2024-10). Design compared: the mapping to acoustics (regression to acoustic features, adversarial generator, unit selection) and whether waveform samples are regressed directly without a vocoder. Boundary: as the population.",
+   "metric": "mapping to acoustics"
+  },
+  {
+   "slot": "M12",
+   "topic": "neural-speech-synthesis-null-reference",
+   "inclusion_rule": "The non-overt synthesis population defined in prior_time_tally (prior before 2024-10). Design compared: whether synthesized output is scored against a decoder-level null (shuffled or random-sentence alignment, chance from non-speech data, noise input, baseline control through the same warping). Boundary: a chance level for a listener test alone, or for an unseen item only, does not count as a decoder-level null; listener tests counted separately with their number of options.",
+   "metric": "decoder-level null"
+  }
+ ]
+}
