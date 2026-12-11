@@ -257,6 +257,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger names audio-visual speech recognition (AVSR), classified by the audio-stream input their full text names: raw waveform fed to a learned front-end, or hand-designed spectral features (log-Mel filterbank, MFCC, spectrogram). Boundary: a study counts under every representation its text names (upper bound); visual-only lip reading without an audio stream is out; audio-visual speech enhancement without recognition is out unless the ledger names AVSR; versions count once by key.
 - Used in: [End-to-End Audio-Visual Speech Recognition with Conformers](../../reviews/end-to-end-audio-visual-speech-recognition-with-conformers/), [End-to-End Audiovisual Speech Recognition](../../reviews/end-to-end-audiovisual-speech-recognition/), [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../../reviews/recurrent-neural-network-transducer-for-audio-visual-speech-recognition/)
 
+## avsr-fusion-stage-selection
+
+- Table: [`avsr-fusion-stage-selection.csv`](avsr-fusion-stage-selection.csv) (7345 slot-filled, 349 pattern match, usual design in 229, 8 read in full)
+- Inclusion rule: AVSR decoders (audio plus lip or face video, recognising text) classified by where and how audio and visual streams are fused inside the encoder: input-dependent selection of one intermediate fusion stage (per utterance, at inference) counts as the target design; fusion at several fixed encoder stages and aggregation of all-layer features are recorded separately; per-time-step or per-stream reliability weighting, pruning of audio-visual feature pairs and offline choice of one layer for feature extraction are not stage selection; surveys, datasets without a decoder, separation or enhancement without recognition, perception studies excluded; versions merged; target and its aliases excluded; dated against 2026-05 (arXiv:2605.01673 v1).
+- Used in: [Delayed Commitment for Representation Readiness in Stage-wise Audio-Visual Learning](../../reviews/delayed-commitment-for-representation-readiness-in-stage-wise-audio-visual-learning/)
+
 ## avsr-mixture-of-experts-capacity
 
 - Table: [`avsr-mixture-of-experts-capacity.csv`](avsr-mixture-of-experts-capacity.csv) (319 slot-filled, 349 pattern match, usual design in 242, 4 read in full)
