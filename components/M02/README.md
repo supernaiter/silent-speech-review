@@ -1331,6 +1331,53 @@ Topics searched for this component across the whole field, and the confirmed pap
 | LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
 | LipLearner: Customizable Silent Speech Interactions on Mobile Devices |  |  |
 
+## semantic-embedding-alignment-in-neural-speech-synthesis
+
+- Table: [`semantic-embedding-alignment-in-neural-speech-synthesis.csv`](semantic-embedding-alignment-in-neural-speech-synthesis.csv) (31 slot-filled, 116 pattern match, usual design in 19, 4 read in full)
+- Inclusion rule: Neural-network decoders that regress a continuous acoustic feature of heard speech (speech envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded while people listen to speech (the population of the M06 topic table eeg-acoustic-feature-regression-backbone, with its include and exclude decisions). Design compared: whether training aligns the EEG latent with a pretrained text or semantic embedding (CLIP, SBERT, CLAP text, word or sentence embeddings) by a contrastive or similarity loss. Boundary: contrastive alignment with the speech audio or envelope is a different design; text-output decoders and brain-to-image work are outside the population and are named only as context; versions merged by title.
+- Used in: [SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding](../../reviews/sense-semantic-neural-speech-synthesis-from-brain-dynamics-via-spatial-graph-encoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG | 2020 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals | 2024 |  |
+| SSM2Mel: state space model to reconstruct mel spectrogram from the EEG | 2025 |  |
+| Subject Disentanglement Neural Network for Speech Envelope Reconstruction from EEG | 2025 |  |
+| SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG |  |  |
+| DMF2Mel: a dynamic multiscale fusion network for EEG-driven mel spectrogram reconstruction | 2025 |  |
+| DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction |  |  |
+| DECAF: Dynamic Envelope Context-Aware Fusion for Speech-Envelope Reconstruction from EEG | 2026 |  |
+| NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching | 2026 |  |
+| Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: Using convolutional neural network, mutual information-based and backward linear models | 2023 |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2023 |  |
+| ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals | 2024 |  |
+| Decoding speech information from EEG data with 4-, 7- and 11-month-old infants: Using convolutional neural network, mutual information-based and backward linear models | 2022 |  |
+| HFFN-ID: A Hierarchical Feature Fusion Network with Bi-Phase Subject ID Modulation for EEG Mel-Spectrogram Reconstruction | 2026 |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction | 2024 |  |
+| EEG-based Short-time Auditory Attention Detection using Multi-task Deep Learning | 2020 |  |
+| ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG Signals | 2024 |  |
+| Contrastive representation learning with transformers for robust auditory EEG decoding | 2025 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Models | 2026 |  |
+| Decoding Listened Speech From Raw EEG Signals Using Subject-Independent Embeddings and Pre-Trained Foundation Models | 2026 |  |
+| LE25 |  |  |
+| MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors |  |  |
+| MindVoice: Reconstructing Intelligible Speech from Non-invasive Neural Signals with Pretrained Priors |  |  |
+| SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding |  |  |
+| NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching | 2026 |  |
+| Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods | 2019 |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals |  |  |
+| Toward Fully-End-to-End Listened Speech Decoding from EEG Signals |  |  |
+| Cross-Attention-Guided WaveNet for EEG-to-MEL Spectrogram Reconstruction |  |  |
+| HappyQuokka System for ICASSP 2023 Auditory EEG Challenge | 2023 |  |
+| ConvConcatNet: a deep convolutional neural network to reconstruct mel spectrogram from the EEG | 2024 |  |
+| Machine learning for decoding listeners attention from EEG evoked by continuous speech | 2017 |  |
+| Cross-Attention-Guided WaveNet for Mel Spectrogram Reconstruction in the ICASSP 2024 Auditory EEG Challenge | 2024 |  |
+| Robust decoding of the speech envelope from EEG recordings through deep neural networks | 2022 |  |
+| Decoding auditory EEG responses using an adapted WaveNet | 2023 |  |
+| ADT Network: A Novel Nonlinear Method for Decoding Speech Envelopes From EEG | 2024 |  |
+| Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods. |  |  |
+| Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2022 |  |
+
 ## silent-articulation-text-label-supervision
 
 - Table: [`silent-articulation-text-label-supervision.csv`](silent-articulation-text-label-supervision.csv) (31 slot-filled, 195 pattern match, usual design in 46, 3 read in full)

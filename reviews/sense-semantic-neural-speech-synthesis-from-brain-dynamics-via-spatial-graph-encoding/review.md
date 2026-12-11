@@ -4,64 +4,63 @@ Jisoo Park, Seonghak Lee, Hyojin Park, Junseok Kwon. arXiv preprint, 2026 (first
 
 ## Verdict
 
-On held-out sentences of the N400 EEG set, SENSE reaches 10.44 dB MCD and 28.50 Mel-Corr (Table 1) [[1]](#ref-1) against 10.18 dB and 27.10 published for FE-Phoneme [[2]](#ref-2), level with the best prior result; today the [concurrent] Kapoor thesis reports 9.87 dB and 51.89 on the same split with outside EEG pretraining [[3]](#ref-3). The claimed lead over "prior methods" rests on reruns: FE-Phoneme's published MCD (10.18, 9.58, 10.29 dB on held-out sentences, subjects, both) beats SENSE (10.44, 9.928, 10.44) on every split, while SENSE's rerun of it sits at 10.73, 10.65 and 10.52 dB<!--calc-->. The semantic loss (M02) is ahead: none of 19 earlier EEG decoders of heard-speech acoustics aligns with a text embedding (Appendix), and it improves three encoders by 0.41 to 0.80 dB (Tables 2-3)<!--calc-->, but its gain is acoustic, 2.38 Mel-Corr against 0.004 BERTScore (Table A.7). The graph encoder (M06) is new to this setting (0 of 19, Appendix) yet standard, adding 0.11 dB over FE-Phoneme once both carry the semantic loss (Table 3)<!--calc-->. With word error rates near 1 for every system and checkpoints chosen on the test lists in the released code, no recovered meaning is shown.
+On held-out sentences of the N400 EEG set, SENSE reaches 10.44 dB MCD and 28.50 Mel-Corr (Table 1) [[1]](#ref-1) against 10.18 dB and 27.10 published for FE-Phoneme [[2]](#ref-2), below the best prior result on MCD on all three splits (by 0.26, 0.35 and 0.15 dB) and level on Mel-Corr<!--calc-->; today the [concurrent] Kapoor thesis reports 9.87 dB and 51.89 on the same split with outside EEG pretraining [[3]](#ref-3). The claimed lead over "prior methods" holds only against SENSE's own reruns, and its rerun of FE-Phoneme (10.73, 10.65, 10.52 dB) scores below FE-Phoneme's published values (10.18, 9.58, 10.29)<!--calc-->. The semantic loss (M02) is ahead: none of 19 earlier EEG decoders of heard-speech acoustics aligns with a text embedding (Appendix), and it improves three encoders by 0.41 to 0.80 dB (Tables 1-3)<!--calc-->, though every gain starts from a rerun. The graph encoder (M06) is new to this setting (0 of 19, Appendix) yet standard, costing 0.18 dB when removed (Table 2)<!--calc-->. With word error rates near 1 and BERTScore near 0.1 for every system, no recovered meaning is shown.
 
 ## Against the field, component by component
 
 ### M02 Training-only supervision: alignment with a pretrained text embedding
 
-**Usual approach:** All 19 earlier neural-network decoders that regress heard-speech acoustics from scalp EEG train on acoustic or envelope targets only (Appendix); FESDE and FE-Phoneme use mel, KL and adversarial losses, FE-Phoneme adding a phoneme CTC head [[4]](#ref-4), [[2]](#ref-2).
+**Usual approach:** All 19 earlier neural-network decoders that regress heard-speech acoustics from scalp EEG train on acoustic or envelope targets only (Appendix); FESDE and FE-Phoneme use mel, KL and adversarial losses plus, in FE-Phoneme, a phoneme CTC head [[4]](#ref-4), [[2]](#ref-2).
 
 **State of the art:** The [concurrent] Kapoor thesis (2026) leads with 9.87 dB and 51.89 on held-out sentences, without a semantic loss but with outside EEG pretraining [[3]](#ref-3); SENSE is 0.57 dB behind<!--calc-->.
 
-The nearest earlier design, an ECoG decoder, contrasts the neural latent with acoustic features, not text [[5]](#ref-5). Inside SENSE the test is label-matched: removing the loss costs 0.41 dB and 2.64 Mel-Corr on held-out subjects, shuffled targets give 10.38 dB against 10.34 without it (Table 2), and it improves FESDE and FE-Phoneme by 0.80 and 0.61 dB (Table 3)<!--calc-->. Ahead by design, repeated on three encoders, one held-out pair. The gain is not semantic: the EEG condition adds 0.002 BERTScore over a null condition (Table A.7), and matched CLIP text gives 0.097 against 0.092 mismatched (Table A.6). The authors concede the results "do not establish reliable recovery of sentence meaning in the generated speech" (App. A.9.3).
+The nearest earlier design, an ECoG decoder, contrasts the neural latent with acoustic features, not text [[5]](#ref-5). Inside SENSE: removing the loss costs 0.41 dB and 2.64 Mel-Corr on held-out subjects, shuffled targets give 10.38 dB against 10.34 without it (Table 2), and it improves FESDE and FE-Phoneme by 0.80 and 0.61 dB (Table 3)<!--calc-->. Ahead by design, repeated on three encoders, one held-out pair. Every gain starts from the authors' reruns: FE-Phoneme with the loss (10.04 dB) stays 0.46 dB short of FE-Phoneme's published 9.58 dB without it [[2]](#ref-2)<!--calc-->, so no benefit is shown for a baseline trained to its published level. The semantic effect is small and inconsistent across the paper's tables: +0.033 BERTScore in Table 2, +0.006 in Table A.8, +0.004 under null conditioning in Table A.7<!--calc-->. The authors concede this (App. A.9.3).
 
 ### M06 Processing: graph encoder over electrode geometry
 
-**Usual approach:** None of the 19 earlier decoders in this population builds a graph over electrodes; they use convolutional, state-space, recurrent, WaveNet or transformer encoders (Appendix). The nearest graph use in neural speech decoding, an sEEG sentence decoder, puts its GNN over articulation attributes, not electrodes [[6]](#ref-6).
+**Usual approach:** None of the 19 earlier decoders in this population builds a graph over electrodes; they use convolutional, state-space, recurrent or transformer encoders (Appendix). The nearest graph use in neural speech decoding, an sEEG sentence decoder, puts its GNN over articulation attributes, not electrodes [[6]](#ref-6).
 
 **State of the art:** The Kapoor thesis (2026) [concurrent], 9.87 dB on held-out sentences, uses a pretrained EEG transformer, no graph [[3]](#ref-3).
 
-Scalp geometry beats a random graph, 10.40 against 10.67 dB (Table 4). The decisive comparison is Table 3, both models with the semantic loss: SENSE 9.93 dB against FE-Phoneme's 10.04 dB, a third of the 0.31 dB SENSE gains from 100k to 200k iterations (Table A.2)<!--calc-->; how long that baseline trained is not stated, though the authors report no baseline gain beyond 100k iterations (Sec. 4). Standard: new to the setting, shown once, a gain within the training-length effect.
+Scalp geometry beats a random graph, 10.40 against 10.67 dB (Table 4), and removing the graph and its skip path costs 0.18 dB at equal training (10.11 against 9.93, Table 2)<!--calc-->. Against FE-Phoneme, both with the semantic loss, the margin is 0.11 dB (Table 3), a third of the 0.31 dB SENSE gains from 100k to 200k iterations (Table A.2)<!--calc-->. Standard: new to the setting, shown once, small gain.
 
 ## The 13 components
 
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Listening to synthesized N400 sentences | Listening to speech stimuli | – | standard |
-| M02 Training-only supervision | CLIP text alignment on congruent trials, plus phoneme CTC | Acoustic or envelope targets only; of 19 prior (19) | Kapoor 2026, 9.87 dB, held-out sentences [[3]](#ref-3) | ahead |
+| M02 Training-only supervision | CLIP text alignment on congruent trials, plus phoneme CTC | Acoustic or envelope targets only; of 19 prior (19) | Kapoor 2026 [concurrent], 9.87 dB, held-out sentences, outside EEG pretraining [[3]](#ref-3) | ahead |
 | M03 Training and adaptation | Pooled 18 subjects, 200k iterations | Supervised training from scratch | – | standard |
 | M04 Use-time action | Listening | Listening | – | standard |
 | M05 Sensors | 128-channel scalp EEG | Research-grade scalp EEG | – | standard |
-| M06 Processing and decoding | Electrode-geometry graph encoder | Encoder without an electrode graph; of 19 prior (19) | Kapoor 2026, 9.87 dB, held-out sentences [[3]](#ref-3) | standard |
+| M06 Processing and decoding | Electrode-geometry graph encoder | Encoder without an electrode graph; of 19 prior (19) | Kapoor 2026 [concurrent], 9.87 dB, held-out sentences, outside EEG pretraining [[3]](#ref-3) | standard |
 | M07 Lexicon and LM | None | None for acoustic output | – | standard |
 | M08 Output | Speech waveform | Speech waveform or mel spectrogram | – | standard |
 | M09 Confirmation | None | None | – | not applicable |
 | M10 Correction | None | None | – | not applicable |
 | M11 Reference construction | Stimulus audio and transcripts | Stimulus audio | – | standard |
-| M12 Evaluation | Baseline reruns; selection data not stated | Unseen-subject result alongside held-out stimuli | – | not reported |
+| M12 Evaluation | Fixed step 200k; plateau split unnamed; released code validates on test lists | Unseen-subject result alongside held-out stimuli | – | not reported |
 | M13 Device and cost | Offline, public data | Offline | – | standard |
 
 ## Where the claims outrun the evidence
 
 - "Consistently outperforms prior methods" (Abstract, Sec. 5) is measured against reruns "retrained using their official implementations" (Sec. 4); FE-Phoneme's own Table II is not discussed [[2]](#ref-2), and on held-out sentences SENSE's CLIP-Sim equals FESDE's, 0.7601 (Table 1).
-- "All models are trained with five random seeds" (App. A.5), but the released README reports five inference seeds of one checkpoint: the ± values in Table 1 are sampling noise.
-- Training runs "until validation performance plateaus" (Sec. 4), but the released config validates on the three test lists and train.py keeps the checkpoint with the lowest mel loss on them (configs/sense.json).
-- Table A.8 repeats Table 2's full-model MCD and WER (9.93, 0.995) with BERTScore 0.096 instead of 0.1088 (Tables 2, A.8).
-- SENSE's WER is 0.9948 to 1.0375 (Table 1), "an open challenge" in the authors' words (Sec. 4.1); retrieval at 2.8% top-1 among 440 sentences against 0.23% chance (Table A.5) is, as they say, modest.
+- The two papers' scorers are not shown to agree: SENSE's rerun of FESDE scores 19.14, 18.70 and 19.87 Mel-Corr against 13.97, 13.65 and 13.05 in FE-Phoneme's Table II, while its FE-Phoneme rerun scores below the published values (Table 1) [[2]](#ref-2).
+- "All models are trained with five random seeds" (Appendix A.5), but the released README reports five inference seeds of one checkpoint; if Table 1 follows it, its ± values are sampling noise.
+- Appendix A.5 evaluates the step-200,000 checkpoint "where validation performance plateaus" with no validation split named; the released config validates on the test lists (configs/sense.json).
+- SENSE's WER is 0.9948 to 1.0375 (Table 1), "an open challenge" in the authors' words (Sec. 4.1); retrieval, 2.8% top-1 against 0.23% chance (Table A.5), is modest by their account.
 
 ## What the field needs next
 
 - M12: published baseline numbers beside reruns, selection on a split disjoint from the test lists, five trained models per system [[2]](#ref-2).
-- M02: the semantic loss against a fixed random embedding per sentence, separating sentence identity from meaning.
-- M06: graph and FE-Phoneme encoders at equal iterations, both with the semantic loss, over the three held-out pairs of App. A.14.
-- M12: a noise or shuffled-EEG floor for every metric.
+- M02: the semantic loss added to baselines trained to their published level, and against a fixed random embedding per sentence.
+- M06: graph and FE-Phoneme encoders at equal iterations, both with the semantic loss, over three held-out pairs.
 
 ## Questions for the authors
 
-- Which FE-Phoneme configuration does Table 1 reproduce, and why is it 0.55 dB worse on held-out sentences than its published 10.18 dB<!--calc-->?
+- Which FE-Phoneme configuration does Table 1 reproduce, why is it 0.55 dB worse than its published 10.18 dB, and what does your scorer give for FE-Phoneme's released checkpoint<!--calc-->?
 - Were the baselines' checkpoints also selected on the test lists, and how long did the Table 3 baselines train?
-- Which split and trial count do Tables A.6-A.8 use, and why does Table A.8's BERTScore differ from Table 2's?
+- Which split do Tables A.6-A.8 use, and why does Table A.8's full-model BERTScore (0.096) differ from Table 2's (0.1088)?
 
 ## Appendix: literature search
 
