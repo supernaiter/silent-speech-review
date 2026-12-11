@@ -1,0 +1,609 @@
+{
+ "target": {
+  "pid": "isca-makishima26b_interspeech",
+  "pids": [
+   "isca-makishima26b_interspeech"
+  ],
+  "title": "Unified Audio-Visual Modeling to Recognize Which Face Spoke When and What in Scenarios with On- and Off-Screen Participants",
+  "authors": [
+   "Makishima, Naoki",
+   "Yamada, Suzuka",
+   "Yamane, Taiga",
+   "Ihori, Mana",
+   "Tanaka, Tomohiro",
+   "Suzuki, Satoshi",
+   "Orihashi, Shota",
+   "Masumura, Ryo"
+  ],
+  "venue": "Interspeech 2026, pp. 6229-6233",
+  "first_public": "2026-09",
+  "version": "ISCA archive proceedings version (Interspeech 2026, 27 September - 1 October 2026); no preprint found",
+  "read": {
+   "text": true,
+   "pdf": "Table 1 and Fig. 1 from the proceedings text",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "A dedicated video token marks a transcript whose speaker is absent from the videos",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "f67464edd342a06b6b774a673f2a63a1628a62bd"
+  },
+  {
+   "id": "t2",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Authors claim no prior AVSASR model handles off-screen speakers",
+   "quote": "to the best of our knowledge, no prior research has investigated the AVSASR modeling under these conditions.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t3",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Authors credit ASD and audio-visual diarization studies with handling off-screen speakers",
+   "quote": "have explored the off-screen speakers by utilizing audio-visual synchronization [21]",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t4",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "[None] may be assigned to several utterances, each face at most once",
+   "quote": "[None] can be assigned multiple times, but i can be assigned at most once",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "t5",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Training patterns of on- and off-screen speakers equally probable; three faces in every sample",
+   "quote": "",
+   "loc": "Sec. 4.3",
+   "value": "3",
+   "unit": "faces",
+   "quote_sha1": "485ccc897ecf7f114d10aed2e0cbfd74ab1da702"
+  },
+  {
+   "id": "t6",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Proposed model and AVSR are first trained without off-screen speakers, then with them",
+   "quote": "",
+   "loc": "Sec. 4.3",
+   "quote_sha1": "8eeaa02d7e14422f55fb8b8bcabd2c7403c3c4ac"
+  },
+  {
+   "id": "t7",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Conventional AVSASR trained only on visible speakers; its off-screen scores are given for reference",
+   "quote": "this model was trained only with videos of visible speaking and non-speaking participants.",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "t8",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Two utterances: AVSR+LMD on-screen 25.8/28.9/4.6, off-screen 25.8/34.8/6.4; proposed on-screen 25.4/27.9/3.6, off-screen 25.8/30.4/3.5 (WER/VWER/VTER %)",
+   "quote": "Multi-talker AVSR + LMD 25.8 28.9 4.6 25.8 34.8 6.4 Proposed method 25.4 27.9 3.6 25.8 30.4 3.5",
+   "loc": "Table 1",
+   "unit": "%",
+   "condition": "simulated LRS3 two-utterance mixtures, three faces, authors resplit"
+  },
+  {
+   "id": "t9",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "One utterance: AVSR+LMD on-screen 18.3/19.4/2.7, off-screen 18.2/18.2/1.1; proposed on-screen 18.5/19.7/2.4, off-screen 18.4/18.4/1.2",
+   "quote": "Multi-talker AVSR + LMD 18.3 19.4 2.7 18.2 18.2 1.1 Proposed method 18.5 19.7 2.4 18.4 18.4 1.2",
+   "loc": "Table 1",
+   "unit": "%"
+  },
+  {
+   "id": "t10",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Three utterances: AVSR+LMD on-screen 33.4/39.4/7.8, off-screen 33.4/44.9/8.3; proposed on-screen 33.4/37.9/5.4, off-screen 33.7/42.6/7.0",
+   "quote": "Multi-talker AVSR + LMD 33.4 39.4 7.8 33.4 44.9 8.3 Proposed method 33.4 37.9 5.4 33.7 42.6 7.0",
+   "loc": "Table 1",
+   "unit": "%"
+  },
+  {
+   "id": "t11",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Conventional AVSASR, two utterances: on-screen 25.8/28.8/3.2; off-screen (not trained on it) 38.1/71.9/76.3",
+   "quote": "Multi-talker AVSASR 25.8 28.8 3.2 (38.1) (71.9) (76.3)",
+   "loc": "Table 1",
+   "unit": "%"
+  },
+  {
+   "id": "t12",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Conventional AVSASR, one utterance: on-screen 18.3/18.8/1.8",
+   "quote": "Multi-talker AVSASR 18.3 18.8 1.8 (18.3) (100) (100)",
+   "loc": "Table 1",
+   "unit": "%"
+  },
+  {
+   "id": "t13",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Conventional AVSASR, three utterances: on-screen 33.5/38.3/5.6",
+   "quote": "",
+   "loc": "Table 1",
+   "unit": "%",
+   "quote_sha1": "2c78720e8a0c96f299472ab771102dfa49180dbf"
+  },
+  {
+   "id": "t14",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Audio-only multi-talker ASR WER with off-screen speakers: 19.8 (1), 27.5 (2), 35.6 (3)",
+   "quote": "",
+   "loc": "Table 1",
+   "unit": "% WER",
+   "quote_sha1": "c93eba27280c4d7bd9fb99db33f23b8787d7cd2b"
+  },
+  {
+   "id": "t15",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors claim the method beats conventional methods in VWER and VTER with off-screen speakers",
+   "quote": "We can see that the proposed method outperforms conventional methods both in VWER and VTER when off-screen speakers are included",
+   "loc": "Sec. 4.4"
+  },
+  {
+   "id": "t16",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors claim near parity with the dedicated AVSASR model when all speakers are on screen",
+   "quote": "while achieving almost the same performance as the dedicated multi-talker AVSASR model when all speakers are on-screen.",
+   "loc": "Sec. 4.4"
+  },
+  {
+   "id": "t17",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M11",
+   "text": "Authors concede on-screen association can use lip-movement onset order",
+   "quote": "When all speakers are on-screen, the model can simply associate the video with the speech in the order of lip movement onset.",
+   "loc": "Sec. 4.4"
+  },
+  {
+   "id": "t18",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors leave audio-visual synchronization modelling to future work",
+   "quote": "Appropriate modeling to address this audio-visual synchronization remains as future work.",
+   "loc": "Sec. 4.4"
+  },
+  {
+   "id": "t19",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Cascade assigns an utterance off-screen when its best lip-activity score is below 50%",
+   "quote": "",
+   "loc": "Sec. 4.3",
+   "value": "50",
+   "unit": "%",
+   "quote_sha1": "50cdfeaffec76481ca698ea3ad8e763585eac20a"
+  },
+  {
+   "id": "t20",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Lip-movement detector on test: recall 0.937, precision 0.975, F1 0.956",
+   "quote": "",
+   "loc": "Sec. 4.3",
+   "quote_sha1": "afbcd7f81aa130714683199531e99dbc2453d244"
+  },
+  {
+   "id": "t21",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors note WER is high because the test set includes longer audio",
+   "quote": "",
+   "loc": "Sec. 4.4",
+   "quote_sha1": "1ba268ba0593751fe088ee77394bd2804ffa56e1"
+  },
+  {
+   "id": "t22",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Training and evaluation sets expanded from [12] to include on- and off-screen participants",
+   "quote": "the simulated training and evaluation datasets are expanded from those of [12] to include on- and off-screen participants.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t23",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "Video padded by copying the nearest frame; 5 fps",
+   "quote": "",
+   "loc": "Sec. 4.1",
+   "value": "5",
+   "unit": "fps",
+   "quote_sha1": "06945aa39a3c9eb688f06d1e8392baee417fc6d8"
+  },
+  {
+   "id": "t24",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "Video subsampled to 5 fps",
+   "quote": "",
+   "loc": "Sec. 4.1",
+   "value": "5",
+   "unit": "fps",
+   "quote_sha1": "66068f82f617b3254cb5fb377601279c416960fc"
+  },
+  {
+   "id": "t25",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Lip-movement detector trained so that copied frames are predicted as not moving",
+   "quote": "It was trained on the same multi-talker video data as the other methods so that the copied frames were predicted as zero.",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "t26",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Most earlier studies assume I = 1 or I = K and no [None]",
+   "quote": "",
+   "loc": "Sec. 3.2",
+   "quote_sha1": "213e8578023b63267ba68c95040c381bda6b4949"
+  },
+  {
+   "id": "t27",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Braga et al. 2020 (I not equal to K) explored only one talker and no [None]",
+   "quote": "",
+   "loc": "Sec. 3.2",
+   "quote_sha1": "75be84928a407c84fc1556893a27b926755abf51"
+  },
+  {
+   "id": "t28",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "All compared models share the same architecture",
+   "quote": "",
+   "loc": "Sec. 4.3",
+   "quote_sha1": "a234e30b2e8e5ae218ec33495ae8070b667b9526"
+  },
+  {
+   "id": "t29",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Conventional AVSASR WER rises with off-screen speakers because it forces associations",
+   "quote": "",
+   "loc": "Sec. 4.4",
+   "quote_sha1": "803cb1ca4c62f7efaed92985c4fd7eafd073c386"
+  },
+  {
+   "id": "t30",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M04",
+   "text": "Mixtures at original volume, about 0 dB signal-to-interference ratio",
+   "quote": "",
+   "loc": "Sec. 4.1",
+   "value": "0",
+   "unit": "dB",
+   "quote_sha1": "3b5107f32557eed4fe3fd5f33c7905fa133be2fb"
+  },
+  {
+   "id": "t31",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "The cascade baseline is described by the authors as a naive approach",
+   "quote": "As a naive approach to estimate which face is speaking or none of the speakers in the videos are speaking",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "t32",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Number of test mixtures, test speakers and the share of each on/off-screen pattern in the test set not given; no repeated runs or spread for any Table 1 value",
+   "quote": "",
+   "loc": "Sec. 4.1, 4.3, Table 1"
+  },
+  {
+   "id": "t33",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M11",
+   "text": "How the non-speaking participant videos are made (other LRS3 clips with moving lips, or static frames) is not stated",
+   "quote": "",
+   "loc": "Sec. 4.1, 4.3"
+  },
+  {
+   "id": "m1",
+   "paper": "isca-makishima25b-unifiedav",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Makishima et al. 2025, two speakers: tag-front 26.0 WER / 1.5 VTER / 26.7 VWER; AVSR+LMD 25.8/2.8/27.5",
+   "quote": "2 Multi-talker ASR + lip moving detection 27.5 3.0 29.3 Multi-talker AVSR + lip moving detection 25.8 2.8 27.5 Proposed method (w/o transcription) – 1.3 – Proposed method (w/ tag front) 26.0 1.5 26.7 Proposed method (w/ tag end) 25.9 1.8 26.4",
+   "loc": "Table 1",
+   "value": "27.5; 3.0; 29.3; 25.8; 2.8; 27.5; 1.3; 26.0; 1.5; 26.7; 25.9; 1.8; 26.4",
+   "unit": "% WER / VTER / VWER",
+   "condition": "two-speaker simulated LRS3 mixtures, authors resplit test set, one run each"
+  },
+  {
+   "id": "m2",
+   "paper": "isca-makishima25b-unifiedav",
+   "role": "prior",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors concede harder scenes (non-speaking faces, off-screen speakers) are future work",
+   "quote": "transcriptions are expected to help estimating video tags in more challenging scenes where the speakers of some videos do not speak and the speakers not included in the video speak, which remains our future work.",
+   "loc": "Sec. 4.4"
+  },
+  {
+   "id": "m3",
+   "paper": "isca-makishima25b-unifiedav",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Mixtures simulated; start times differ by at least 0.5 s; every utterance overlaps another",
+   "quote": "The start times of individual utterances differed by 0.5 s or longer so that every utterance in each mixed audio sample had at least one speaker-overlapped region with other utterances.",
+   "loc": "Sec. 4.1",
+   "value": "0.5",
+   "unit": "s"
+  },
+  {
+   "id": "p1",
+   "paper": "isca-rose22-activespeaker",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Rose 2022 VCAM assigns each decoded transcript to a face in two-talker overlapped speech",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "0474b19d9ee3f37ae0b680e2f859b313ab17ab88"
+  },
+  {
+   "id": "p2",
+   "paper": "isca-rose22-activespeaker",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Rose 2022 decodes once per mouth track",
+   "quote": "A separate decoding pass is made for each available mouth track.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p5",
+   "paper": "isca-wu21e-cocktail",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Wu 2021 fixes output order by the visual inputs (face-attributed outputs)",
+   "quote": "we could reasonably assume that the separation model would out- put the results with a permutation prejudged by the visual in- puts.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p8",
+   "paper": "isca-rose21-overlapav",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Rose 2021 scores two hypotheses with minimum-permutation WER (no face attribution scored)",
+   "quote": "In this work the minimum permuted reference (prWER), was used",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p16",
+   "paper": "arxiv-2303.06341",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "NPU-ASLP inference: diarization segments, then separation and recognition",
+   "quote": "the Eval set is ﬁrst segmented by a speaker diarization (SD) model, enhanced by WPE and GSS, transcribed by our ASR or A V-ASR models",
+   "loc": "Sec. 2.4"
+  },
+  {
+   "id": "p17",
+   "paper": "isca-gao25g_interspeech",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "MISP 2025 AVDR task targets who spoke what when; baseline cascades diarization and recognition as in earlier MISP work",
+   "quote": "Task 3 aims to directly solve the “who spoke what when” problem and can be seen as a combination of Task 1 and 2.",
+   "loc": "Sec. 3.3"
+  },
+  {
+   "id": "p18",
+   "paper": "isca-gao25g_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "MISP 2025 best AVDR cpCER 11.56% on real Chinese meetings",
+   "quote": "",
+   "loc": "Abstract",
+   "value": "11.56",
+   "unit": "% cpCER",
+   "condition": "MISP-Meeting real recordings",
+   "quote_sha1": "c069dabf26b389701263f1e711c29a17941a4899"
+  },
+  {
+   "id": "p19",
+   "paper": "isca-nguyen25b-cocktail",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M11",
+   "text": "Nguyen 2025: AVSR models assume consistently active speakers, ignoring silent faces",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "84ec30e07b284c1e4b65c6e193366bd5e98f3962"
+  },
+  {
+   "id": "p20",
+   "paper": "arxiv-2603.21664",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "HumanOmni-Speaker: models output structured identity, timestamp, transcript records",
+   "quote": "forces models to output structured records of identities, timestamps, and transcribed content based solely on audio-visual streams and natural language identity descriptions",
+   "loc": "Sec. 3.1"
+  },
+  {
+   "id": "p21",
+   "paper": "arxiv-2603.21664",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M11",
+   "text": "HumanOmni-Speaker argues shortcut learning lets models bypass cross-modal understanding",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "2ed97ff03c4be6ed73918236952688a01bab2458"
+  },
+  {
+   "id": "p22",
+   "paper": "isca-yin24-aflnet",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "AV speaker diarization (AVR-Net, AFL-Net) uses a face-visibility embedding so off-screen speech can be clustered",
+   "quote": "The AVR-Net [13] was proposed by using a modality embedding that reflects face vis- ibility, making AVSD adaptable to situations where the face is not visible.",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "p23",
+   "paper": "isca-nguyen25b-cocktail",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Nguyen et al. 2025 add silent-face segments so a visible face may not be speaking",
+   "quote": "This necessitates the inclusion of both talking face and silent",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t34",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Three-face, all-pattern training applies to multi-talker AVSR and the proposed method (not the conventional AVSASR)",
+   "quote": "both multi-talker AVSR and the proposed method were assigned videos following (13)",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "t35",
+   "paper": "isca-makishima26b_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Delays follow the constraints of [26]; no explicit 0.5 s start separation stated",
+   "quote": "The delay values applied to each utterance were randomly chosen under the constraints presented in [26].",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "p24",
+   "paper": "ext:korbar2024look",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Korbar et al. 2024: character-aware subtitling cascade assigns character names to speech segments whether or not the speaker is visible (TV sitcoms, no separate transcription of overlapped talkers)",
+   "quote": "The aim of this stage is to assign a character name to each of the detected audio segments that we are confident of, regardless of whether a speaker is visible or not.",
+   "loc": "Sec. 2.2",
+   "source": "arXiv v1 PDF, 2401.12039v1"
+  },
+  {
+   "id": "p25",
+   "paper": "ext:huh2024context",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M08",
+   "text": "Huh and Zisserman 2024: audio-visual identity for visible faces, audio-only identity when the face is not visible; overlapped segments get two speakers but one transcript",
+   "quote": "we use audio-visual cues to assign identities to speaking segments with visible faces, and audio-only embeddings to assign identities when the face is not visible.",
+   "loc": "Sec. 4",
+   "source": "arXiv v1 PDF, 2410.11068v1"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Does any earlier multi-talker audio-visual recognizer output a label for a talker with no visible face?",
+   "answer": "No: off-screen and face-absence terms over the main text of all 101 candidate studies hit only the target among recognizers; MISP and MCoRec use panoramic or 360-degree video of all participants; HumanOmni-Speaker registers identities by visual description with no off-screen label; Nguyen 2025 handles silent visible faces.",
+   "entry_ids": [
+    "p17",
+    "p19",
+    "p20",
+    "p22"
+   ]
+  }
+ ],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}

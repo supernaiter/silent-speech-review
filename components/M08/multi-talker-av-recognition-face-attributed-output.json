@@ -27,7 +27,8 @@
   "missed": []
  },
  "used_by": [
-  "unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap"
+  "unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap",
+  "unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o"
  ],
  "design_regex": {
   "timestamps": "timestamp|time stamp|start time",
@@ -1681,5 +1682,272 @@
   "unread": 1,
   "confirmed_unique": 16,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": "Same population as the topic rule (audio-visual recognizers whose test input holds two or more simultaneously transcribed talkers and whose transcripts are tied to talkers, merged by real title, plus every decoder the target cites), classified by whether the output can mark a transcribed talker as having no visible face (off-screen or occluded). Boundary: audio-visual diarization and active speaker detection that label off-screen speech without transcribing it are excluded; single-talker recognizers with occluded lips are excluded.",
+ "dated_population_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
+  "cutoffs": "target first public 2026-09 (Interspeech 2026, 27 September - 1 October 2026; no preprint found); months compared: prior 2026-02 or earlier, [concurrent] 2026-03 to 2027-03, [later] after",
+  "included_prior": 11,
+  "included_concurrent": 2,
+  "included_later": 0,
+  "included_date_unresolved": 2,
+  "prior_pids": [
+   "isca-chao16-spktarget",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "isca-wu21e-cocktail",
+   "isca-rose21-overlapav",
+   "isca-rose22-activespeaker",
+   "arxiv-2303.06341",
+   "isca-li24v-multichannelav",
+   "arxiv-2505.13971",
+   "arxiv-2506.02178",
+   "isca-makishima25b-unifiedav"
+  ],
+  "concurrent_pids": [
+   "arxiv-2603-01415-mcorec",
+   "arxiv-2603.21664"
+  ],
+  "date_unresolved_pids": [
+   "isca-njuaalab-chime9",
+   "isca-sustech-chime9"
+  ],
+  "note": "All 118 candidate entries keep their topic-table decisions; re-dated against this target. Concurrent: USTC-NERCSLIP MCoRec systems (2026-03) and HumanOmni-Speaker (2026-03); neither labels a talker without a face. The CHiME-9 MCoRec system descriptions of NJU-AALAB and SUSTech carry year 2026 without a month."
+ },
+ "design_counts_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
+  "prior_population": 11,
+  "off_screen_or_no_face_label_in_output": 0,
+  "every_transcript_tied_to_a_visible_or_queried_face": 11,
+  "visible_silent_faces_in_test": 1,
+  "one_serialized_sequence_with_face_tags": 1,
+  "note": "per-study labels from the matching passages: queried face (Chao 2016, Yu 2020 two papers, Li 2022, Li 2024, Rose 2022 one pass per mouth track); outputs fixed by lip streams (Wu 2021); minimum-permutation scoring (Rose 2021); diarization-then-recognition cascades on panoramic video of all participants (NPU-ASLP MISP 2022, MISP 2025); silent visible faces (Nguyen 2025); face-tagged serialized sequence, every face speaks (Makishima 2025). [concurrent], also without such a label: USTC-NERCSLIP MCoRec cascade on 360-degree video; HumanOmni-Speaker, identities registered by visual description. None emits a label for a transcribed talker with no visible face."
+ },
+ "usual_approach_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
+  "design": "every transcript tied to a visible or queried face; no label for a talker without a face",
+  "n": 11,
+  "tier": "pattern match",
+  "population_unique": 11,
+  "pids": [
+   "isca-chao16-spktarget",
+   "arxiv-2001.01656",
+   "arxiv-2005.08571",
+   "isca-wu21e-cocktail",
+   "isca-rose21-overlapav",
+   "isca-rose22-activespeaker",
+   "arxiv-2303.06341",
+   "isca-li24v-multichannelav",
+   "arxiv-2505.13971",
+   "arxiv-2506.02178",
+   "isca-makishima25b-unifiedav"
+  ]
+ },
+ "state_of_the_art_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
+  "result": "none other on the off-screen condition",
+  "note": "No other result on face-attributed recognition with off-screen talkers. On the all-on-screen condition of the same test set the best VWER is the target (27.9%, two utterances) and the best VTER the re-run of Makishima et al. 2025 (3.2%), both reported in the target Table 1.",
+  "timing": "none"
+ },
+ "fulltext_step_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
+  "pattern": "step 1, whole collection: off-screen|offscreen|off screen|out of (the) camera/frame/view|outside the camera|not visible in the|invisible speaker|absent from the video|not in the video; step 2, the 101 candidate studies, main text: step-1 terms plus outside the field|not visible|invisible|occlud|no visible face|without (a) visible|unseen speaker|absent from|not present in the video|voice-over|narrator",
+  "result": "step 1: 68 records with a hit, each checked at the matching passage; recognizers among them: the target, plus two [concurrent] works that name off-screen speech as a difficulty without labelling it (LRS-VoxMM benchmark curation, 2026-04; video-guided post-recognition correction on TV series, Interspeech 2026); the rest are separation or enhancement, diarization, synthesis, datasets, perception or neural studies. Step 2: 26 candidate studies with a hit (the target 30 hits), each checked: synthesis, separation or enhancement, single-talker recognition with occluded lips or faces, datasets, and diarization (Schmalenstroeer 2009, camera steering). Outside the population, audio-visual diarization handles off-screen speakers with a face-visibility embedding (AVR-Net on AVA-AVD; AFL-Net 2024).",
+  "recall_sample": [
+   "isca-yin24-aflnet",
+   "isca-schmalenstroeer09_avdiar",
+   "arxiv-2306.06495",
+   "isca-yang26o-vpc",
+   "arxiv-2604.27866",
+   "arxiv-2407.19224",
+   "aaai-29882-lips-occlusion-avsr",
+   "cvf-hong23-watchlisten",
+   "isca-inan19-avsepeval",
+   "isca-ishikawa25-avmae"
+  ]
+ },
+ "excluded_outside_population_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": [
+  {
+   "work": "Korbar, Huh and Zisserman, ICASSP 2024, arXiv 2401.12039",
+   "decision": "exclude",
+   "reason": "character-aware subtitling cascade; names visible and non-visible speakers but transcribes one talker per segment (no separate transcription of overlapped talkers); scored by diarization error and character accuracy"
+  },
+  {
+   "work": "Huh and Zisserman, ACCV 2024, arXiv 2410.11068",
+   "decision": "exclude",
+   "reason": "as above; overlapped segments receive two speaker labels but one transcript"
+  },
+  {
+   "work": "Xu et al., AVA-AVD, ACM MM 2022, arXiv 2111.14448",
+   "decision": "exclude",
+   "reason": "audio-visual diarization without transcription; AVR-Net uses a face-visibility embedding"
+  }
+ ],
+ "window_note_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": "HumanOmni-Speaker arXiv v1 2026-03-23, target issued 2026-09-27: 6 months and 4 days apart; concurrent by month, prior by day; no verdict depends on it.",
+ "known_item_recall_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
+  "seeds": "multi-talker audio-visual recognizers cited by the target with a record in the collection: Chao 2016, Wu 2021, Rose 2022, Nguyen 2025, Makishima 2025",
+  "seeds_in_wiki": 5,
+  "found": 5,
+  "recall": 1.0,
+  "missed": []
+ },
+ "target_references_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
+  "count": 33,
+  "decided": 33
+ },
+ "target_reference_decisions_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": [
+  [
+   "[1]-[5] Afouras 2018, Serdyuk 2021, Ma 2021, Shi 2022, Li 2023",
+   "exclude",
+   "single-talker AVSR"
+  ],
+  [
+   "[6] Chao 2016",
+   "include",
+   "prior"
+  ],
+  [
+   "[7] Wu 2021",
+   "include",
+   "prior"
+  ],
+  [
+   "[8] Rose and Siohan 2022",
+   "include",
+   "prior"
+  ],
+  [
+   "[9] Nguyen 2025",
+   "include",
+   "prior"
+  ],
+  [
+   "[10] Braga 2020",
+   "exclude",
+   "multi-person video, one talker at a time; no record in the collection"
+  ],
+  [
+   "[11] Braga and Siohan 2022",
+   "exclude",
+   "multi-task AVSR and active speaker detection, one talker at a time; no record in the collection"
+  ],
+  [
+   "[12] Makishima 2025",
+   "include",
+   "prior; the method the target extends"
+  ],
+  [
+   "[13] Li 2019",
+   "exclude",
+   "facial expression recognition"
+  ],
+  [
+   "[14] Hong 2023",
+   "exclude",
+   "single-talker AVSR with visual corruption"
+  ],
+  [
+   "[15] Wang 2024",
+   "exclude",
+   "single-talker AVSR with occluded lips"
+  ],
+  [
+   "[16] Xu 2022 AVA-AVD",
+   "exclude",
+   "audio-visual diarization without transcription; handles off-screen speakers"
+  ],
+  [
+   "[17] Wu 2018",
+   "exclude",
+   "privacy-preserving visual recognition"
+  ],
+  [
+   "[18]-[20] Gebru 2018, Chung 2019, He 2022",
+   "exclude",
+   "audio-visual diarization without transcription"
+  ],
+  [
+   "[21]-[23] Wuerkaixi 2022, Sharma 2022, Wuerkaixi 2022 DyViSE",
+   "exclude",
+   "active speaker detection or diarization without transcription"
+  ],
+  [
+   "[24]-[27] Makishima 2023, Tan 2025, Kanda 2020, Tripathi 2020",
+   "exclude",
+   "audio-only multi-talker recognition"
+  ],
+  [
+   "[28] LRS3",
+   "exclude",
+   "dataset"
+  ],
+  [
+   "[29]-[33]",
+   "exclude",
+   "architecture and optimiser references"
+  ]
+ ],
+ "read_fulltext_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": [
+  {
+   "pid": "isca-makishima25b-unifiedav",
+   "role": "prior",
+   "loc": "Sec. 4.4",
+   "quote": "transcriptions are expected to help estimating video tags in more challenging scenes where the speakers of some videos do not speak and the speakers not included in the video speak"
+  },
+  {
+   "pid": "arxiv-2603.21664",
+   "role": "concurrent",
+   "loc": "Sec. 3.1",
+   "quote": "forces models to output structured records of identities, timestamps, and transcribed content"
+  },
+  {
+   "pid": "isca-nguyen25b-cocktail",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "This necessitates the inclusion of both talking face and silent"
+  },
+  {
+   "pid": "isca-rose22-activespeaker",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "A separate decoding pass is made for each available mouth track."
+  },
+  {
+   "pid": "isca-yin24-aflnet",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "The AVR-Net [13] was proposed by using a modality embedding that reflects face vis- ibility, making AVSD adaptable to situations where the face is not visible."
+  },
+  {
+   "pid": "isca-gao25g_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "Task 3 aims to directly solve the “who spoke what when” problem"
+  }
+ ],
+ "tally_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
+  "slot_filled_unique": 3271,
+  "string_match_unique": 101,
+  "usual_approach": {
+   "design": "every transcript tied to a visible or queried face; no label for a talker without a face",
+   "n": 11,
+   "tier": "pattern match",
+   "population_unique": 11
+  },
+  "state_of_the_art": {
+   "result": "none other on the off-screen condition",
+   "note": "No other result on face-attributed recognition with off-screen talkers. On the all-on-screen condition of the same test set the best VWER is the target (27.9%, two utterances) and the best VTER the re-run of Makishima et al. 2025 (3.2%), both reported in the target Table 1.",
+   "timing": "none"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-2603.21664",
+   "isca-gao25g_interspeech",
+   "isca-makishima25b-unifiedav",
+   "isca-nguyen25b-cocktail",
+   "isca-rose22-activespeaker",
+   "isca-yin24-aflnet"
+  ],
+  "known_item_recall": 1.0,
+  "off_screen_label_prior": "0 of 11"
+ },
+ "decisions_unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o": {
+  "isca-makishima25b-unifiedav": "include, prior (the method the target extends)",
+  "isca-makishima26b_interspeech": "target"
  }
 }
