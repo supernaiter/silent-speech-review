@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced LRS2 and LRS3 speech"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Llama-AVSR data lineage.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts; task prompt"
+  ],
+  "field": "Text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No pseudo-labels or extra corpora.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "LoRA fine-tuning plus a squared-cosine penalty between BOS and every other token, layers 2 to L-1"
+  ],
+  "field": "Next-token cross-entropy alone on the LLM decoder",
+  "n": 7,
+  "matched": 7,
+  "matched_tier": "confirmed (unique studies)",
+  "verdict": "ahead",
+  "note": "No earlier LLM-decoder VSR/AVSR recogniser has a loss on LLM hidden states; gains at the highest rate of each task, measured against weak per-rate baselines.",
+  "sota": "[@cappellazzo2025mome] 2.2% LRS2 AVSR at (16,5), Whisper medium, Llama 3.1-8B [concurrent]"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No noise condition tested.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth video plus audio; AV-HuBERT and Whisper, sizes not stated"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Encoders from Llama-AVSR.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Average pooling at fixed rates; LLM decoder"
+  ],
+  "field": "Fixed rate per model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Llama-AVSR compression; one model per rate.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "No external LM"
+  ],
+  "field": "No external LM",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LLM decoder only.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Transcripts.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "Mostly absent",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS2 test for ASR and AVSR; LRS3 test for VSR"
+  ],
+  "field": "Public split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Partition and labelled hours not stated.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "One run per cell; weight chosen as best of three on unnamed data"
+  ],
+  "field": "No run spread (7 of 7 LLM recognisers)",
+  "n": null,
+  "matched": null,
+  "matched_tier": "confirmed (unique studies)",
+  "verdict": "standard",
+  "note": "Selection by result undoes the low-rate improvement claim (Sec. 1).",
+  "sota": "[@haliassos2026usr2] three seeds, low-resource ablation [concurrent]"
+ },
+ "M13": {
+  "choice": [
+   "No inference cost; training overhead called negligible, not measured"
+  ],
+  "field": "Cost rarely measured",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No training time or memory reported.",
+  "sota": "–"
+ }
+}

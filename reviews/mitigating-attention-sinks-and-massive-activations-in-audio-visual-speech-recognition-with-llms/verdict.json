@@ -1,0 +1,12 @@
+{
+ "short": "No matched prior at LRS2 AVSR (16,5): 3.72% WER sits between 6.4% (smaller encoder) and 2.9% (8B LLM). A new training penalty, but gains come from weak baselines with a tuned weight.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "LRS2 AVSR WER at audio-video compression (16,5), LLM recogniser, Llama 3.2-3B",
+  "paper": "3.72% (Table 1)",
+  "prior_best": "6.4% with Whisper Small and Llama 3.2-3B; 2.9% with Whisper medium and Llama 3.1-8B [@cappellazzo2025mtsk]",
+  "today": "2.2% with Whisper medium and Llama 3.1-8B [@cappellazzo2025mome] [concurrent]",
+  "basis": "The paper does not state its Whisper size, so neither earlier value is matched; both earlier values and the concurrent one come from the same group."
+ },
+ "position": "At its headline condition, LRS2 AVSR at audio-video compression (16,5) with Llama 3.2-3B, the paper's 3.72% WER [@anand2026sinks] has no matched earlier result: the best earlier values at (16,5), both from the same group, are 6.4% with Whisper Small and the same LLM and 2.9% with Whisper medium and Llama 3.1-8B [@cappellazzo2025mtsk], and the paper does not state its Whisper size; today [concurrent] MoME reaches 2.2% under the second condition [@cappellazzo2025mome]. The one changed component, a training penalty that pushes every non-BOS hidden state of the LLM away from the BOS direction, is ahead by design: none of the seven earlier LLM-decoder VSR/AVSR recognisers has a loss on LLM hidden states (Appendix). Its benefit is weaker than claimed: the 11.11-point VSR gain starts from a 45.19% baseline that [concurrent] Omni-AVSR reports at 29.5% with a smaller LLM [@cappellazzo2025omni]. The weight λ is the best of three values on unnamed data with one run per cell, so the 0.01 to 0.04-point low-rate gains do not support \"improves WER across ASR, VSR, and AVSR\" (Sec. 1), and a loss acting on every token (Sec. 4.1) leaves untested the claim that intermediate sinks are detrimental (Sec. 5.1)."
+}
