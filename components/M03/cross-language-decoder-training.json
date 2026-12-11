@@ -17846,6 +17846,7 @@
  },
  "used_by": [
   "a-bilingual-speech-neuroprosthesis-driven-by-cortical-articulatory-representations-shared-between-languages",
+  "exploring-language-dependency-in-ultrasound-to-speech-synthesis",
   "lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua"
  ],
  "inclusion_rule_lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua": "Published setting (decoders whose own experiments decode two or more languages or transfer a decoder across languages), dated against 2023-08 and narrowed to video-input lip-reading decoders with text output. Excluded from the published include set for this review: video-to-speech synthesis (Hush-Hush), visual language identification (Afouras 2020), cued-speech hand-shape recognition, lip passwords, audio-visual recognition needing audio at test (Cantonese in-car commands), non-video decoders (EMG, ultrasound, MEG), and the LLEER project description (no decoder run). Versions counted once.",
@@ -17962,5 +17963,236 @@
   "value": 49.7,
   "unit": "% WER",
   "timing": "concurrent"
+ },
+ "inclusion_rule_exploring-language-dependency-in-ultrasound-to-speech-synthesis": "Same setting as the topic table (decoders, recognizers or synthesizers of speech content from non-acoustic or audio-visual input whose own experiments decode two or more languages or transfer a decoder across languages; speech production only), dated against the target's first public month 2025-08: prior = first public before 2025-02, [concurrent] = 2025-02 to 2026-02. Design compared: a decoder trained on one language and tested, with no training data in it, on another language (zero-shot cross-language test), and whether the test speakers are the training speakers. Boundary: 'zero-shot' across datasets, speakers or modalities within one language does not count; acoustic-to-articulatory inversion feeding an acoustic recognizer counts as transfer, not as a zero-shot decoder test. Versions counted once; the target excluded.",
+ "dated_population_exploring-language-dependency-in-ultrasound-to-speech-synthesis": {
+  "cutoffs": "prior before 2025-02, [concurrent] 2025-02 to 2026-02 (target first public 2025-08, SSW 2025)",
+  "prior_unique": 37,
+  "prior_composition": "24 decoders first public before 2023-11 (published classification) + 12 published [concurrent] decoders of 2023-12 to 2024-07 (now prior, classified here) + Silva 2024 (excluded in the published table as that review's target)",
+  "zero_shot_cross_language_test": {
+   "n": 2,
+   "pids": [
+    "isca-uttam19-hushhush",
+    "doi-10.1038-s41551-024-01207-5"
+   ],
+   "note": "Uttam 2019: English-trained video-to-speech model run on silent videos of Hindi speech (speakers recorded for that test), five phrases judged by listeners; Silva 2024: same ECoG participant, syllable classifiers trained in English or Spanish and tested on the other language (Mann-Whitney P = 0.08 and 0.03)."
+  },
+  "same_speakers_zero_shot": {
+   "n": 1,
+   "pids": [
+    "doi-10.1038-s41551-024-01207-5"
+   ]
+  },
+  "zero_shot_speech_synthesis": {
+   "n": 1,
+   "pids": [
+    "isca-uttam19-hushhush"
+   ]
+  },
+  "added_prior": [
+   {
+    "pid": "doi-10.1038-s41551-024-01207-5",
+    "first_public": "2024-05",
+    "design": "per-participant classifiers trained in one language, tested in the other (syllables); cross-language pretraining for words",
+    "signal": "ECoG"
+   }
+  ],
+  "reclassified_12": [
+   {
+    "pid": "acl-2024emnlp858-audiovsr",
+    "first_public": "2024",
+    "zero_shot_cross_language_test": false,
+    "basis": "multi-language-family pretraining, then fine-tuning; \"zero-shot\" means LRS3-to-LRS2 transfer within English"
+   },
+   {
+    "pid": "arxiv-2402.15151",
+    "first_public": "2024-02",
+    "zero_shot_cross_language_test": false,
+    "basis": "visual speech recognition and translation from English input; no test in a language absent from training"
+   },
+   {
+    "pid": "arxiv-2312.02512",
+    "first_public": "2023-12",
+    "zero_shot_cross_language_test": false,
+    "basis": "multilingual audio-visual speech translation; \"zero-shot\" refers to speaker modelling"
+   },
+   {
+    "pid": "arxiv-2401.09802",
+    "first_public": "2024-01",
+    "zero_shot_cross_language_test": false,
+    "basis": "multilingual visual speech recognition trained on all test languages"
+   },
+   {
+    "pid": "arxiv-2402.13004",
+    "first_public": "2024-02",
+    "zero_shot_cross_language_test": false,
+    "basis": "continuous lip reading per language; no cross-language test"
+   },
+   {
+    "pid": "arxiv-2403.14402",
+    "first_public": "2024-03",
+    "zero_shot_cross_language_test": false,
+    "basis": "multilingual audio-visual pretraining; \"zero-shot\" means audio-only fine-tuning tested with video"
+   },
+   {
+    "pid": "arxiv-2405.12983",
+    "first_public": "2024-05",
+    "zero_shot_cross_language_test": false,
+    "basis": "multilingual audio-visual recognition trained on all test languages"
+   },
+   {
+    "pid": "arxiv-2406.00038",
+    "first_public": "2024-06",
+    "zero_shot_cross_language_test": false,
+    "basis": "multilingual audio-visual recognition trained on all test languages"
+   },
+   {
+    "pid": "arxiv-2406.10082",
+    "first_public": "2024-06",
+    "zero_shot_cross_language_test": false,
+    "basis": "Whisper-based audio-visual recognition and translation; \"zero-shot\" names the audio-only Whisper baseline"
+   },
+   {
+    "pid": "arxiv-2407.06606",
+    "first_public": "2024-07",
+    "zero_shot_cross_language_test": false,
+    "basis": "audio-visual recognition models per language; no cross-language test"
+   },
+   {
+    "pid": "in24-interleaved-av",
+    "first_public": "2024",
+    "zero_shot_cross_language_test": false,
+    "basis": "audio and audio-visual transfer to a low-resource language with target-language fine-tuning"
+   },
+   {
+    "pid": "isca-prajwal24-lipreaders",
+    "first_public": "2024",
+    "zero_shot_cross_language_test": false,
+    "basis": "lip reading from speech-recognition models; no test in a language absent from training"
+   }
+  ],
+  "later_window_check": "The 135 candidates first public after 2024-12 hold no two-language decoder dated before 2025-02 (arXiv months 2025-02 or later; year-only 2025 records are datasets, perception studies, reviews or decoders of 2025-02 or later).",
+  "concurrent_named": [
+   {
+    "pid": "arxiv-2503.06273",
+    "first_public": "2025-03",
+    "design": "zero-shot test in languages with no speech data at training (audio-visual recognition); the topic table marks it later than its own window, for this target it is [concurrent]"
+   },
+   {
+    "pid": "arxiv-2506.13835",
+    "first_public": "2025-06",
+    "design": "EEG/EMG pretraining on Japanese, transfer to an English EMG speaker (pretrain then transfer)"
+   },
+   {
+    "pid": "arxiv-2506.03831",
+    "first_public": "2025-06",
+    "design": "same authors, ultrasound-to-speech on English TaL speakers; one language"
+   }
+  ]
+ },
+ "ultrasound_subpopulation_exploring-language-dependency-in-ultrasound-to-speech-synthesis": {
+  "population": "ultrasound-to-speech mapping studies in the topic table components/M06/ultrasound-to-speech-network-architecture (include decisions), merged by title, first public before 2025-02; plus 2 decoders cited by the target with no source text in the collection",
+  "prior_unique": 34,
+  "second_language_test": 0,
+  "two_language_studies": [
+   {
+    "pid": "arxiv-2104.11601",
+    "design": "Hungarian and English subjects, one model per subject; no cross-language test"
+   },
+   {
+    "pid": "arxiv-2008.03152",
+    "design": "English-trained and Hungarian-trained WaveGlow vocoders compared on Hungarian speakers"
+   }
+  ],
+  "search": "main-text keyword search (cross-lingual, cross-language, bilingual, multilingual, unseen/another/different/second language, language-dependent/independent, English and Hungarian/Mandarin/Japanese) over the 32 studies; hits read at the matching passage",
+  "related_outside": "isca-hu23b-xdomainus / arxiv-2206.07327 (Hu 2022): acoustic-to-articulatory inversion trained on English ultrasound data, applied to Cantonese speech for acoustic recognition; no ultrasound input at test",
+  "no_source_text": [
+   {
+    "ref": "target ref. [16] Juanpere and Csapo 2019, Acta Acustica",
+    "note": "ultrasound SSI with CNN/RNN; not described by the target as crossing languages"
+   },
+   {
+    "ref": "target ref. [6] Trencsenyi and Czap 2024, ICCC",
+    "note": "ultrasound- and MRI-based synthesis; not described by the target as crossing languages"
+   }
+  ],
+  "no_source_text_target_reference_numbers": [
+   6,
+   16
+  ]
+ },
+ "usual_approach_exploring-language-dependency-in-ultrasound-to-speech-synthesis": {
+  "design": "no test in a language absent from training: 35 of 37 prior two-language decoders train on every test language (pretraining then fine-tuning, joint training or per-language models)",
+  "n": 35,
+  "tier": "confirmed",
+  "population_unique": 37,
+  "pids": [
+   "arxiv-2202.13084",
+   "arxiv-2303.09455",
+   "arxiv-2201.02184",
+   "arxiv-2401.09802",
+   "arxiv-2405.12983"
+  ]
+ },
+ "state_of_the_art_exploring-language-dependency-in-ultrasound-to-speech-synthesis": {
+  "pid": "doi-10.1038-s41551-024-01207-5",
+  "year": 2024,
+  "metric": "same-participant zero-shot cross-language syllable classification (ECoG, 7 syllables); cross- vs within-language accuracy, Mann-Whitney",
+  "value": "P = 0.08 and P = 0.03",
+  "timing": "prior",
+  "note": "no shared measure with the target (classification against spectral error); no later cross-language result for ultrasound-to-speech"
+ },
+ "read_fulltext_exploring-language-dependency-in-ultrasound-to-speech-synthesis": [
+  {
+   "pid": "doi-10.1038-s41551-024-01207-5",
+   "role": "prior",
+   "loc": "Results, cross-language training and testing",
+   "quote": "We evaluated these models either on held-out data from the same language or data from the other language."
+  },
+  {
+   "pid": "isca-uttam19-hushhush",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "the ones that are given do not contain any language other than English"
+  }
+ ],
+ "tally_exploring-language-dependency-in-ultrasound-to-speech-synthesis": {
+  "prior_unique": 37,
+  "zero_shot_cross_language_test": 2,
+  "same_speakers_zero_shot": 1,
+  "ultrasound_to_speech_prior": 34,
+  "ultrasound_second_language_test": 0,
+  "known_item_recall": null
+ },
+ "known_item_recall_exploring-language-dependency-in-ultrasound-to-speech-synthesis": {
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "seeds": [
+   "doi-10.1038-s41551-024-01207-5",
+   "isca-uttam19-hushhush",
+   "isca-hu23b-xdomainus",
+   "arxiv-2303.09455",
+   "arxiv-2202.13084",
+   "arxiv-2506.13835"
+  ]
+ },
+ "target_reference_check_exploring-language-dependency-in-ultrasound-to-speech-synthesis": {
+  "refs_total": 32,
+  "decoders_cited": [
+   "[5] Denby 2006",
+   "[6] Trencsenyi 2024",
+   "[7] Toutios 2016 (isca-toutios16_interspeech)",
+   "[10] TaL 2021 (arxiv-2011.09804)",
+   "[11] Ephrat 2017 (arxiv-1708.01204)",
+   "[16] Juanpere 2019",
+   "[17] Saha 2020 (arxiv-2006.16367)",
+   "[18] Csapo 2020 (arxiv-2008.03152)",
+   "[20] Gosztolya 2020 (doi-10.12700-aph.17.7.2020.7.6)",
+   "[27] Ibrahimov 2023 (doi-10.21437-ssw-2023-36)",
+   "[29] Toth 2023 (arxiv-2305.19130)",
+   "[32] Chen 2019"
+  ],
+  "decision": "none of the cited articulatory or video decoders tests a language absent from training; [18] compares an English-trained and a Hungarian-trained vocoder on Hungarian speakers; [32] is acoustic text-to-speech (outside the setting)."
  }
 }
