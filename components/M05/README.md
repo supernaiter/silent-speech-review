@@ -283,6 +283,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Human studies that synthesize or reconstruct speech acoustics from intracranial recordings during produced speech, classified by the electrode type feeding one decoder: surface ECoG grid or strip, depth sEEG, intracortical array, or surface and depth together. Boundary: listening-only reconstruction, reviews and non-neural synthesis are excluded (the ledger pattern admits them, so pattern counts are upper bounds); versions of one study count once; prior = first public before 2023-09-14.
 - Used in: [Speech Synthesis from Stereotactic EEG using an Electrode Shaft Dependent Multi-Input Convolutional Neural Network Approach](../../reviews/speech-synthesis-from-stereotactic-eeg-using-an-electrode-shaft-dependent-multi-input-convolutional/), [Transformer-based neural speech decoding from surface and depth electrode signals](../../reviews/transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals/)
 
+## measured-articulation-added-to-acoustic-recognition
+
+- Table: [`measured-articulation-added-to-acoustic-recognition.csv`](measured-articulation-added-to-acoustic-recognition.csv) (7329 slot-filled, 210 pattern match, usual design in 3, 6 read in full)
+- Inclusion rule: Recognizers of phones or words that take directly measured internal-articulator signals at test (EMA, EPG, laryngograph or other flesh-point tracking; lip images excluded), alone or appended to acoustic features, and report a score against an acoustic-only baseline on the same recordings; versions merged by real title; every work the target cites decided. Boundary: articulatory features estimated from acoustics (inversion, pseudo-articulatory features), articulation used only in training, silent-speech recognizers without an acoustic baseline, synthesis, phonetics, corpora and surveys excluded. Prior = first public before 2000-04 (target first public 2000-10, ICSLP 2000); [concurrent] 2000-04 to 2001-04; [later] after 2001-04.
+- Used in: [Continuous Speech Recognition Using Articulatory Data](../../reviews/continuous-speech-recognition-using-articulatory-data/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Relevance-weighted acoustic-to-articulatory mapping for DNN-HMM phone recognition |  |  |
+| A new Italian dataset of parallel acoustic and articulatory data |  |  |
+| A study of the effectiveness of articulatory strokes for phonemic recognition |  |  |
+| Automatic Speech Recognition Experiments with Articulatory Data |  |  |
+| An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces |  |  |
+| Adding articulatory features to acoustic features for automatic speech recognition (Zlokarnik, ASA abstract) |  |  |
+| Complementary cues for speech recognition (Soquet, Saerens, Lecuit, ICPhS 1999) |  |  |
+| A multichannel articulatory speech database and its application for automatic speech recognition (Wrench and Hardcastle, 2000) |  |  |
+| Experiments with an articulatory speech recognizer (Zlokarnik, Eurospeech 1993) |  |  |
+
 ## multi-view-camera-input
 
 - Table: [`multi-view-camera-input.csv`](multi-view-camera-input.csv) (7329 slot-filled, 787 pattern match, usual design in 693, 4 read in full)

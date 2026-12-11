@@ -1,0 +1,2760 @@
+{
+ "topic": "measured-articulation-added-to-acoustic-recognition",
+ "slot": "M05",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "main-text keyword screen: MOCHA | articulograph | electropalatogra | laryngograph, then at least two recognition-score wordings (phone/word recognition, accuracy, error, recognition rate)",
+ "scope": "whole collection, main text (reference lists removed)",
+ "inclusion_rule": "Recognizers of phones or words that take directly measured internal-articulator signals at test (EMA, EPG, laryngograph or other flesh-point tracking; lip images excluded), alone or appended to acoustic features, and report a score against an acoustic-only baseline on the same recordings; versions merged by real title; every work the target cites decided. Boundary: articulatory features estimated from acoustics (inversion, pseudo-articulatory features), articulation used only in training, silent-speech recognizers without an acoustic baseline, synthesis, phonetics, corpora and surveys excluded. Prior = first public before 2000-04 (target first public 2000-10, ICSLP 2000); [concurrent] 2000-04 to 2001-04; [later] after 2001-04.",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 7329,
+  "string_match_unique": 210,
+  "keyword_files": 708,
+  "screened_with_recognition_wording": 221,
+  "note": "708 records with a sensor keyword in the main text; 221 with recognition-score wording; plus pre-2001 records on articulation, palatography or recognition and the target reference list; merged by real title; every candidate decided"
+ },
+ "usual_approach": {
+  "design": "measured articulator signals appended to acoustic features (early fusion) with an HMM recognizer, scored on isolated words or short nonsense items",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 3,
+  "pids": [],
+  "note": "3 prior studies, all isolated-word recognition of VCV or CVCV items (Zlokarnik 1993, 1995; Soquet et al. 1999); 0 of 3 score continuous sentences. [concurrent]: 2 (Frankel et al. 2000, phone classification with segments given; Wrench and Hardcastle 2000, articulatory-only phone recognition). Lip-image audio-visual recognizers (Duchnowski et al. 1994, Meier et al. 1997, Dupont and Luettin 1998) are outside the internal-articulator boundary. [later]: 4 (Uraga and Hain 2006; Molina et al. 2011; Canevari et al. 2013, 2015)."
+ },
+ "state_of_the_art": {
+  "pid": "isca-canevari15_interspeech",
+  "year": 2015,
+  "metric": "phone error rate, MOCHA-TIMIT msak0, five folds, DNN-HMM, acoustic features plus measured EMA vs acoustic only (30.0)",
+  "value": 22.5,
+  "unit": "% PER",
+  "timing": "later"
+ },
+ "sota_candidates": [
+  {
+   "pid": "isca-canevari15_interspeech",
+   "year": 2015,
+   "metric": "PER msak0 acoustic+measured EMA",
+   "value": 22.5,
+   "unit": "% PER"
+  },
+  {
+   "pid": "isca-canevari13_interspeech",
+   "year": 2013,
+   "metric": "PER msak0 MFCC+measured EMA",
+   "value": 23.7,
+   "unit": "% PER"
+  },
+  {
+   "pid": "isca-uraga06_interspeech",
+   "year": 2006,
+   "metric": "PER fsew0 articulatory only (EMA+EPG+EGG)",
+   "value": 29.9,
+   "unit": "% PER"
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "isca-wrench00_icslp",
+   "role": "target",
+   "loc": "Sec. 7",
+   "quote": "The percentage improvement attained in this paper is about 2%. This is equivalent to an error reduction of about 6%."
+  },
+  {
+   "pid": "isca-frankel00_icslp",
+   "role": "prior",
+   "timing": "concurrent",
+   "loc": "Sec. 4, Table 3",
+   "quote": "Adding then the 12 cepstra and energy to the real ema data, gave the result of 68%"
+  },
+  {
+   "pid": "isca-uraga06_interspeech",
+   "role": "prior",
+   "timing": "later",
+   "loc": "Sec. 4.4",
+   "quote": "In this work, PCA was found to degrade performance."
+  },
+  {
+   "pid": "isca-molina11_interspeech",
+   "role": "prior",
+   "timing": "later",
+   "loc": "Sec. 4, Table 7",
+   "quote": "the highest recognition accuracy is reached when Nmix = 2 and is equal to 61%"
+  },
+  {
+   "pid": "isca-canevari13_interspeech",
+   "role": "sota",
+   "loc": "Sec. 6.2",
+   "quote": "A perfect articulatory reconstruction would lead to a 26.4% PER reduction."
+  },
+  {
+   "pid": "isca-canevari15_interspeech",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "MFSCs + actual AFs 79.2 16.1 74.9 22.5 87.5 10.7"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": "recognizers with measured articulation that the target cites and that have a record in the collection",
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "missed": [],
+  "note": "Frankel et al. 2000 found; Zlokarnik 1995 and Soquet et al. 1999 have no record in the collection"
+ },
+ "recall_sample_note": "All 1997-2000 records on articulation, palatography or recognition decided by title and abstract: none is a recognizer with measured articulation before the target.",
+ "read_outside_collection": [
+  {
+   "key": "zlokarnik1993experiments",
+   "role": "prior",
+   "url": "https://www.isca-archive.org/eurospeech_1993/zlokarnik93_eurospeech.pdf",
+   "loc": "Table 1",
+   "quote": "ACOU, ART 96.9 91.1"
+  },
+  {
+   "key": "wrench2000multichannel",
+   "role": "prior",
+   "url": "https://www.phonetik.uni-muenchen.de/institut/veranstaltungen/SPS5/abstracts/03_abs.html",
+   "loc": "Abstract",
+   "quote": "The results show relatively poor recognition performance when compared with a standard acoustic feature vector."
+  },
+  {
+   "key": "soquet1999complementary",
+   "role": "prior",
+   "url": "https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS1999/papers/p14_1645.pdf",
+   "loc": "Sec. 3",
+   "quote": "The recognition task was word recognition, and the vocabulary consists in the 1536 sequences of the corpus."
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "arxiv-1601.08188",
+   "pids": [
+    "arxiv-1601.08188"
+   ],
+   "key": "t:lipreadingwithlongshorttermmemoryicassp2016",
+   "title": "Lipreading with Long Short-Term Memory (ICASSP 2016)",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-1609.01932",
+   "pids": [
+    "arxiv-1609.01932"
+   ],
+   "key": "t:athreedimensionalapproachtovisualspeechrecognitionusingdiscretecosinet",
+   "title": "A three-dimensional approach to Visual Speech Recognition using Discrete Cosine Transforms",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "pids": [
+    "arxiv-1708.01565"
+   ],
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtrainingwand",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training (Wand & Schmidhuber)",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-1709.06818",
+   "pids": [
+    "arxiv-1709.06818",
+    "doi-10.1016-j.specom.2018.02.002"
+   ],
+   "key": "t:updatingthesilentspeechchallengebenchmarkwithdeeplearning",
+   "title": "Updating the silent speech challenge benchmark with deep learning",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-1805.02934",
+   "pids": [
+    "arxiv-1805.02934"
+   ],
+   "key": "t:phonemetovisememappingsthegoodthebadandtheugly",
+   "title": "Phoneme-to-viseme mappings: the good, the bad, and the ugly",
+   "first_public": "2018",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-1903.00888",
+   "pids": [
+    "arxiv-1903.00888"
+   ],
+   "key": "t:denoisingconvolutionalautoencoderbasedbmodeultrasoundtongueimagefeatur",
+   "title": "Denoising convolutional autoencoder based B-mode ultrasound tongue image feature extraction",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-1908.05743-eegasr",
+   "pids": [
+    "arxiv-1908.05743-eegasr"
+   ],
+   "key": "t:stateoftheartspeechrecognitionusingeegandtowardsdecodingofspeechspectr",
+   "title": "State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG",
+   "first_public": "2020",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-1912.07730",
+   "pids": [
+    "arxiv-1912.07730"
+   ],
+   "key": "t:continuousspeechrecognitionusingeegandvideo",
+   "title": "Continuous Speech Recognition using EEG and Video",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2006.08599",
+   "pids": [
+    "arxiv-2006.08599"
+   ],
+   "key": "t:noticmyspeechblendingspeechpatternswithmultimedia",
+   "title": "\"Notic My Speech\" -- Blending Speech Patterns With Multimedia",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2008.09586",
+   "pids": [
+    "arxiv-2008.09586"
+   ],
+   "key": "t:arxiv200809586",
+   "title": "arxiv-2008.09586",
+   "first_public": "2021",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2009.02110",
+   "pids": [
+    "arxiv-2009.02110",
+    "doi-10.1109-access.2020.3026579"
+   ],
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2011.09804",
+   "pids": [
+    "arxiv-2011.09804",
+    "doi-10.1109-slt48900.2021.9383619"
+   ],
+   "key": "t:talasynchronisedmultispeakercorpusofultrasoundtongueimagingaudioandlip",
+   "title": "TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2103.00333",
+   "pids": [
+    "arxiv-2103.00333",
+    "doi-10.21437-interspeech.2021-23",
+    "isca-ribeiro21-silentus"
+   ],
+   "key": "t:silentversusmodalmultispeakerspeechrecognitionfromultrasoundandvideo",
+   "title": "Silent versus modal multi-speaker speech recognition from ultrasound and video",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2106.04552",
+   "pids": [
+    "arxiv-2106.04552",
+    "doi-10.21437-interspeech.2021-1466",
+    "isca-shandiz21-usspeaker",
+    "isca-shandiz21_interspeech"
+   ],
+   "key": "t:neuralspeakerembeddingsforultrasoundbasedsilentspeechinterfaces",
+   "title": "Neural Speaker Embeddings for Ultrasound-based Silent Speech Interfaces",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2106.08706",
+   "pids": [
+    "arxiv-2106.08706"
+   ],
+   "key": "t:silentspeechandemotionrecognitionfromvocaltractshapedynamicsinrealtime",
+   "title": "Silent Speech and Emotion Recognition from Vocal Tract Shape Dynamics in Real-Time MRI",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2209.06337",
+   "pids": [
+    "arxiv-2209.06337"
+   ],
+   "key": "t:deepspeechsynthesisfromarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from Articulatory Representations",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2302-05907-liplearner",
+   "pids": [
+    "arxiv-2302-05907-liplearner",
+    "arxiv-2302.05907",
+    "doi-10.1145-3544548.3581465"
+   ],
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "first_public": "2023",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2303.01758",
+   "pids": [
+    "arxiv-2303.01758",
+    "doi-10.1145-3290605.3300376"
+   ],
+   "key": "t:sottovoceanultrasoundimagingbasedsilentspeechinteractionusingdeepneura",
+   "title": "SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2312.09572",
+   "pids": [
+    "arxiv-2312.09572"
+   ],
+   "key": "t:iruwbradarbasedcontactlesssilentspeechrecognitionofvowelsconsonantswor",
+   "title": "IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases",
+   "first_public": "unknown",
+   "decision": "exclude",
+   "timing": "date unresolved",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2405.18639",
+   "pids": [
+    "arxiv-2405.18639"
+   ],
+   "key": "t:arxiv240518639",
+   "title": "arxiv-2405.18639",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2409.02451",
+   "pids": [
+    "arxiv-2409.02451"
+   ],
+   "key": "t:fasthighqualityandparameterefficientarticulatorysynthesisusingdifferen",
+   "title": "Fast, High-Quality and Parameter-Efficient Articulatory Synthesis using Differentiable DSP",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2412.13387",
+   "pids": [
+    "arxiv-2412.13387"
+   ],
+   "key": "t:deepspeechsynthesisfrommultimodalarticulatoryrepresentations",
+   "title": "Deep Speech Synthesis from Multimodal Articulatory Representations",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2505.13814",
+   "pids": [
+    "arxiv-2505.13814",
+    "isca-lee25d-semgartic",
+    "isca-lee25d_interspeech"
+   ],
+   "key": "t:articulatoryfeaturepredictionfromsurfaceemgduringspeechproduction",
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2509.04507-dualstg",
+   "pids": [
+    "arxiv-2509.04507-dualstg",
+    "arxiv-2509.04507"
+   ],
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2509.26409",
+   "pids": [
+    "arxiv-2509.26409",
+    "arxiv-2509.26409"
+   ],
+   "key": "t:arxiv250926409",
+   "title": "arxiv-2509.26409",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2511.07955",
+   "pids": [
+    "arxiv-2511.07955"
+   ],
+   "key": "t:speechemotionrecognitionwithphonationexcitationinformationandarticulat",
+   "title": "Speech Emotion Recognition with Phonation Excitation Information and Articulatory Kinematics",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2601-18177-lipsiri",
+   "pids": [
+    "arxiv-2601-18177-lipsiri",
+    "arxiv-2601.18177"
+   ],
+   "key": "t:lipsiricontactlessopensentencesilentspeechwithwifibackscatter",
+   "title": "Lip-Siri: Contactless Open-Sentence Silent Speech with Wi-Fi Backscatter",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "pids": [
+    "arxiv-2603-12279-icbci",
+    "arxiv-2603.12279"
+   ],
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomp",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "pids": [
+    "arxiv-2603.11877"
+   ],
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodelsacomprehensivetaxon",
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2606-09667-xmask",
+   "pids": [
+    "arxiv-2606-09667-xmask",
+    "arxiv-2606.09667"
+   ],
+   "key": "t:crossmodalmaskingforrobustsilentspeechsynthesisusingsemgandlipreading",
+   "title": "Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2608.25204-libribrain100",
+   "pids": [
+    "arxiv-2608.25204-libribrain100"
+   ],
+   "key": "t:libribrain100onehundredhoursofbroadanddeepmegdataforneuralspeechdecodi",
+   "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2609-02887-commbci",
+   "pids": [
+    "arxiv-2609-02887-commbci",
+    "arxiv-2609.02887"
+   ],
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2609-40359-shortcuts",
+   "pids": [
+    "arxiv-2609-40359-shortcuts",
+    "arxiv-2609-40359-timingshort",
+    "arxiv-2609.40359-b2t-shortcuts",
+    "arxiv-2609.40359"
+   ],
+   "key": "t:removingtimingshortcutsimprovesnoninvasivebraintotext",
+   "title": "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "arxiv-2609.21288",
+   "pids": [
+    "arxiv-2609.21288"
+   ],
+   "key": "t:multisubjectpretrainingenablesshortcalibrationpersonalizationforclosed",
+   "title": "Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1007-978-3-319-54717-6",
+   "pids": [
+    "doi-10.1007-978-3-319-54717-6"
+   ],
+   "key": "t:towardsanintraoralbasedsilentspeechrestorationsystemforpostlaryngectom",
+   "title": "Towards an Intraoral-based Silent Speech Restoration System for Post-Laryngectomy Voice Replacement",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "pids": [
+    "doi-10.1007-s00521-024-10456-z",
+    "doi-10.1007-s00521-024-10456-z"
+   ],
+   "key": "t:decodingsilentspeechamachinelearningperspectiveondatamethodsandframewo",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1007-s13311-018-00692-2",
+   "pids": [
+    "doi-10.1007-s13311-018-00692-2"
+   ],
+   "key": "t:thepotentialforaspeechbraincomputerinterfaceusingchronicelectrocortico",
+   "title": "The Potential for a Speech Brain-Computer Interface Using Chronic Electrocorticography",
+   "first_public": "2019",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2015.09.008",
+   "pids": [
+    "doi-10.1016-j.csl.2015.09.008"
+   ],
+   "key": "t:statisticalconversionofsilentarticulationintoaudiblespeechusingfullcov",
+   "title": "Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "pids": [
+    "doi-10.1016-j.specom.2009.08.002"
+   ],
+   "key": "t:silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-023-35893-7",
+   "pids": [
+    "doi-10.1038-s41467-023-35893-7"
+   ],
+   "key": "t:doi101038s41467023358937",
+   "title": "doi-10.1038-s41467-023-35893-7",
+   "first_public": "2023",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1038-s41586-019-1119-1",
+   "pids": [
+    "doi-10.1038-s41586-019-1119-1"
+   ],
+   "key": "t:doi101038s4158601911191",
+   "title": "doi-10.1038-s41586-019-1119-1",
+   "first_public": "2019",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "pids": [
+    "doi-10.1038-s41586-023-06377-x",
+    "pmc-10468393-neuroprosthesis"
+   ],
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "first_public": "2023",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1038-s41593-020-0608-8",
+   "pids": [
+    "doi-10.1038-s41593-020-0608-8"
+   ],
+   "key": "t:doi101038s4159302006088",
+   "title": "doi-10.1038-s41593-020-0608-8",
+   "first_public": "2020",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-022-07842-9",
+   "pids": [
+    "doi-10.1038-s41598-022-07842-9",
+    "pmc-8913675-sfcw-radar"
+   ],
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaver",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1038-s42003-025-08511-z",
+   "pids": [
+    "doi-10.1038-s42003-025-08511-z",
+    "pmc-12460843-lingdecode",
+    "pmc-12460843-linguistic-neural-decoding"
+   ],
+   "key": "t:progresschallengesandfutureoflinguisticneuraldecodingwithdeeplearning",
+   "title": "Progress, challenges and future of linguistic neural decoding with deep learning",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1044-1092-4388-2013-12-0030",
+   "pids": [
+    "doi-10.1044-1092-4388-2013-12-0030"
+   ],
+   "key": "t:doi101044109243882013120030",
+   "title": "doi-10.1044-1092-4388-2013-12-0030",
+   "first_public": "2013",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1044-2015_jslhr-s-14-0112",
+   "pids": [
+    "doi-10.1044-2015_jslhr-s-14-0112"
+   ],
+   "key": "t:anoptimalsetoffleshpointsontongueandlipsforspeechmovementclassificatio",
+   "title": "An Optimal Set of Flesh Points on Tongue and Lips for Speech-Movement Classification",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1044-2021_jslhr-20-00257",
+   "pids": [
+    "doi-10.1044-2021_jslhr-20-00257"
+   ],
+   "key": "t:doi1010442021jslhr2000257",
+   "title": "doi-10.1044-2021_jslhr-20-00257",
+   "first_public": "2021",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abc742",
+   "pids": [
+    "doi-10.1088-1741-2552-abc742",
+    "pmc-9591243-brain2char"
+   ],
+   "key": "t:brain2charadeeparchitecturefordecodingtextfrombrainrecordings",
+   "title": "Brain2Char: a deep architecture for decoding text from brain recordings",
+   "first_public": "2020",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-access.2023.3344177",
+   "pids": [
+    "doi-10.1109-access.2023.3344177"
+   ],
+   "key": "t:doi101109access20233344177",
+   "title": "doi-10.1109-access.2023.3344177",
+   "first_public": "2023",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472852",
+   "pids": [
+    "doi-10.1109-icassp.2016.7472852"
+   ],
+   "key": "t:lipreadingwithlongshorttermmemory",
+   "title": "Lipreading with Long Short-Term Memory",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2716178",
+   "pids": [
+    "doi-10.1109-taslp-2017-2716178"
+   ],
+   "key": "t:doi101109taslp20172716178",
+   "title": "doi-10.1109-taslp-2017-2716178",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2738568",
+   "pids": [
+    "doi-10.1109-taslp-2017-2738568"
+   ],
+   "key": "t:emgtospeechdirectgenerationofspeechfromfacialelectromyographicsignals",
+   "title": "EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2757263",
+   "pids": [
+    "doi-10.1109-taslp-2017-2757263"
+   ],
+   "key": "t:doi101109taslp20172757263",
+   "title": "doi-10.1109-taslp-2017-2757263",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2758999",
+   "pids": [
+    "doi-10.1109-taslp-2017-2758999"
+   ],
+   "key": "t:speakerindependentsilentspeechrecognitionfromfleshpointarticulatorymov",
+   "title": "Speaker-Independent Silent Speech Recognition from Flesh-Point Articulatory Movements Using an LSTM Neural Network",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2015.2464702",
+   "pids": [
+    "doi-10.1109-taslp.2015.2464702"
+   ],
+   "key": "t:speakeradaptiveacousticarticulatoryinversionusingcascadedgaussianmixtu",
+   "title": "Speaker-Adaptive Acoustic-Articulatory Inversion using Cascaded Gaussian Mixture Regression",
+   "first_public": "2015",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2015.2499040",
+   "pids": [
+    "doi-10.1109-taslp.2015.2499040"
+   ],
+   "key": "t:sourceandfilterestimationforthroatmicrophonespeechenhancement",
+   "title": "Source and Filter Estimation for Throat-Microphone Speech Enhancement",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "pids": [
+    "doi-10.1109-taslp.2017.2716178"
+   ],
+   "key": "t:generatingintelligibleaudiospeechfromvisualspeech",
+   "title": "Generating Intelligible Audio Speech from Visual Speech",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2740000",
+   "pids": [
+    "doi-10.1109-taslp.2017.2740000"
+   ],
+   "key": "t:silentspeechrecognitionasanalternativecommunicationdeviceforpersonswit",
+   "title": "Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2752365",
+   "pids": [
+    "doi-10.1109-taslp.2017.2752365"
+   ],
+   "key": "t:biosignalbasedspokencommunicationasurvey",
+   "title": "Biosignal-based Spoken Communication: A Survey",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2021.3066303",
+   "pids": [
+    "doi-10.1109-taslp.2021.3066303"
+   ],
+   "key": "t:anoverviewofdeeplearningbasedaudiovisualspeechenhancementandseparation",
+   "title": "An Overview of Deep-Learning-Based Audio-Visual Speech Enhancement and Separation",
+   "first_public": "2021",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1109-tnsre.2024.3520498",
+   "pids": [
+    "doi-10.1109-tnsre.2024.3520498"
+   ],
+   "key": "t:endtoendmandarinspeechreconstructionbasedonultrasoundtongueimagesusing",
+   "title": "End-to-End Mandarin Speech Reconstruction Based on Ultrasound Tongue Images Using Deep Learning",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1145-3411764.3445565",
+   "pids": [
+    "doi-10.1145-3411764.3445565"
+   ],
+   "key": "t:liptypeasilentspeechrecognizeraugmentedwithanindependentrepairmodel",
+   "title": "LipType: A Silent Speech Recognizer Augmented with an Independent Repair Model",
+   "first_public": "2021",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1145-3491102.3502015",
+   "pids": [
+    "doi-10.1145-3491102.3502015"
+   ],
+   "key": "t:doi10114534911023502015",
+   "title": "doi-10.1145-3491102.3502015",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1145-3519391.3519399",
+   "pids": [
+    "doi-10.1145-3519391.3519399"
+   ],
+   "key": "t:doi10114535193913519399",
+   "title": "doi-10.1145-3519391.3519399",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1145-3613904.3642092",
+   "pids": [
+    "doi-10.1145-3613904.3642092"
+   ],
+   "key": "t:watchyourmouthsilentspeechrecognitionwithdepthsensing",
+   "title": "Watch Your Mouth: Silent Speech Recognition with Depth Sensing",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "pids": [
+    "doi-10.1186-s12911-026-03552-8",
+    "pmc-13383455-aibrain2speech",
+    "pmc-13383455-b2s",
+    "pmc-13383455-b2srev"
+   ],
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicre",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1186-s13636-025-00403-8",
+   "pids": [
+    "doi-10.1186-s13636-025-00403-8"
+   ],
+   "key": "t:silentspeechrecognitionusingvisualcascadingfusionoftonguelipmovementsb",
+   "title": "Silent speech recognition using visual cascading fusion of tongue-lip movements based on pre-trained and fine-tuned model",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1371-journal.pcbi.1005119",
+   "pids": [
+    "doi-10.1371-journal.pcbi.1005119"
+   ],
+   "key": "t:realtimecontrolofanarticulatorybasedspeechsynthesizerforbraincomputeri",
+   "title": "Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.14232-phd.11818",
+   "pids": [
+    "doi-10.14232-phd.11818"
+   ],
+   "key": "t:doi1014232phd11818",
+   "title": "doi-10.14232-phd.11818",
+   "first_public": "2023",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.20517-ss.2026.38",
+   "pids": [
+    "doi-10.20517-ss.2026.38"
+   ],
+   "key": "t:biointegratedsystemsforsilentspeechrecognitionfromadvancedbioplatforms",
+   "title": "Bio-integrated systems for silent speech recognition: from advanced bioplatforms to medical applications",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-230",
+   "pids": [
+    "doi-10.21437-interspeech.2009-230"
+   ],
+   "key": "t:multimodalhmmbasedspeechtospeechconversionsystemforsilentspeechinterfa",
+   "title": "Multimodal HMM-based speech-to-speech conversion system for silent speech interfaces",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2011-239",
+   "pids": [
+    "doi-10.21437-interspeech.2011-239",
+    "isca-hueber11-usmapping",
+    "isca-hueber11_interspeech"
+   ],
+   "key": "t:statisticalmappingbetweenarticulatoryandacousticdataforanultrasoundbas",
+   "title": "Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface",
+   "first_public": "2011",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2014-449",
+   "pids": [
+    "doi-10.21437-interspeech.2014-449",
+    "isca-bocquelet14_interspeech"
+   ],
+   "key": "t:robustarticulatoryspeechsynthesisusingdeepneuralnetworksforbciapplicat",
+   "title": "Robust Articulatory Speech Synthesis using Deep Neural Networks for BCI Applications",
+   "first_public": "2014",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "pids": [
+    "doi-10.26092-elib.5498"
+   ],
+   "key": "t:personalizingmyoelectricsilentspeechinterfacesviacrossspeakertraininga",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3115-v1-w14-1906",
+   "pids": [
+    "doi-10.3115-v1-w14-1906"
+   ],
+   "key": "t:preliminarytestofarealtimeinteractivesilentspeechinterfacebasedonelect",
+   "title": "Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph",
+   "first_public": "2014",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3389-fnbot.2022.971446",
+   "pids": [
+    "doi-10.3389-fnbot.2022.971446",
+    "pmc-9478652-picnn-semg"
+   ],
+   "key": "t:anovelsilentspeechrecognitionapproachbasedonparallelinceptionconvoluti",
+   "title": "A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3390-diagnostics12112811",
+   "pids": [
+    "doi-10.3390-diagnostics12112811"
+   ],
+   "key": "t:doi103390diagnostics12112811",
+   "title": "doi-10.3390-diagnostics12112811",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3390-electronics15122677",
+   "pids": [
+    "doi-10.3390-electronics15122677"
+   ],
+   "key": "t:kuchimojiajapanesevowelbasedcharacterentrysystemusingmouthshaperecogni",
+   "title": "KUCHIMOJI: A Japanese Vowel-Based Character Entry System Using Mouth Shape Recognition for Assistive Communication",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3390-s16111812",
+   "pids": [
+    "doi-10.3390-s16111812",
+    "pmc-5134471-iruwb"
+   ],
+   "key": "t:towardscontactlesssilentspeechrecognitionbasedondetectionofactiveandvi",
+   "title": "Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "pids": [
+    "doi-10.3390-s21041399",
+    "pmc-7922488-biosigspeech"
+   ],
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "first_public": "2021",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3390-s22186975",
+   "pids": [
+    "doi-10.3390-s22186975",
+    "pmc-9505262-eegspeechai"
+   ],
+   "key": "t:theroleofartificialintelligenceindecodingspeechfromeegsignalsascopingr",
+   "title": "The Role of Artificial Intelligence in Decoding Speech from EEG Signals: A Scoping Review",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3390-s23041971",
+   "pids": [
+    "doi-10.3390-s23041971"
+   ],
+   "key": "t:futurespeechinterfaceswithsensorsandmachineintelligence",
+   "title": "Future Speech Interfaces with Sensors and Machine Intelligence",
+   "first_public": "2023",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3390-s24227368",
+   "pids": [
+    "doi-10.3390-s24227368",
+    "doi-10.3390-s24227368",
+    "pmc-11598394-eyewear-ssi"
+   ],
+   "key": "t:silentspeecheyewearinterfacesilentspeechrecognitionmethodusingeyeweara",
+   "title": "Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Microphone with Infrared Distance Sensors",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.3390-s25030781",
+   "pids": [
+    "doi-10.3390-s25030781",
+    "pmc-11821129-emgelectrode",
+    "pmc-11821129-emgsetup"
+   ],
+   "key": "t:electrodesetupforelectromyographybasedsilentspeechinterfacesapilotstud",
+   "title": "Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.5220-0005824501080116",
+   "pids": [
+    "doi-10.5220-0005824501080116"
+   ],
+   "key": "t:preliminaryevaluationofasilentspeechinterfacebasedonintraoralmagnetics",
+   "title": "Preliminary Evaluation of a Silent Speech Interface based on Intra-Oral Magnetic Sensing",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.5772-intechopen.1008554",
+   "pids": [
+    "doi-10.5772-intechopen.1008554",
+    "doi-10.5772-intechopen.1008554"
+   ],
+   "key": "t:perspectivechaptersilentspeechinterfacebasedonneuralactivityashortrevi",
+   "title": "Perspective Chapter: Silent Speech Interface Based on Neural Activity - A Short Review",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-aryal15_interspeech",
+   "pids": [
+    "isca-aryal15_interspeech"
+   ],
+   "key": "t:articulatorybasedconversionofforeignaccentswithdeepneuralnetworks",
+   "title": "Articulatory-based conversion of foreign accents with deep neural networks",
+   "first_public": "2015",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-birkholz12_interspeech",
+   "pids": [
+    "isca-birkholz12_interspeech"
+   ],
+   "key": "t:advancesincombinedelectroopticalpalatography",
+   "title": "Advances in combined electro-optical palatography",
+   "first_public": "2012",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-bocquelet15-dnnsynth",
+   "pids": [
+    "isca-bocquelet15-dnnsynth",
+    "isca-bocquelet15_interspeech"
+   ],
+   "key": "t:realtimecontrolofadnnbasedarticulatorysynthesizerforsilentspeechconver",
+   "title": "Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a Pilot Study",
+   "first_public": "2015",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-canevari13_interspeech",
+   "pids": [
+    "isca-canevari13_interspeech"
+   ],
+   "key": "t:relevanceweightedacoustictoarticulatorymappingfordnnhmmphonerecognitio",
+   "title": "Relevance-weighted acoustic-to-articulatory mapping for DNN-HMM phone recognition",
+   "first_public": "2013",
+   "decision": "include",
+   "timing": "later",
+   "reason": "DNN-HMM phone recognition on MOCHA msak0 with MFCC plus measured EMA against MFCC alone",
+   "design": "EMA appended to MFCC (DNN input)"
+  },
+  {
+   "pid": "isca-canevari15_interspeech",
+   "pids": [
+    "isca-canevari15_interspeech"
+   ],
+   "key": "t:anewitaliandatasetofparallelacousticandarticulatorydata",
+   "title": "A new Italian dataset of parallel acoustic and articulatory data",
+   "first_public": "2015",
+   "decision": "include",
+   "timing": "later",
+   "reason": "DNN-HMM phone recognition with acoustic features plus measured EMA against acoustic alone (MSPKA cnz; msak0 reported)",
+   "design": "EMA appended to MFSC (DNN input)"
+  },
+  {
+   "pid": "isca-demange11_interspeech",
+   "pids": [
+    "isca-demange11_interspeech"
+   ],
+   "key": "t:continuousepisodicmemorybasedspeechrecognitionusingarticulatorydynamic",
+   "title": "Continuous episodic memory based speech recognition using articulatory dynamics",
+   "first_public": "2011",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "no measured articulatory input at test (articulatory dynamics embodied in episodic memories)"
+  },
+  {
+   "pid": "isca-engwall09_avsp",
+   "pids": [
+    "isca-engwall09_avsp"
+   ],
+   "key": "t:canyoutelliftonguemovementsarerealorsynthesized",
+   "title": "Can you tell if tongue movements are real or synthesized?",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-engwall09_interspeech",
+   "pids": [
+    "isca-engwall09_interspeech",
+    "isca-engwall09_tongread",
+    "isca-engwall09_tongueread"
+   ],
+   "key": "t:arerealtonguemovementseasiertospeechreadthansynthesized",
+   "title": "Are real tongue movements easier to speech read than synthesized?",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-fabre14_interspeech",
+   "pids": [
+    "isca-fabre14_interspeech"
+   ],
+   "key": "t:automaticanimationofanarticulatorytonguemodelfromultrasoundimagesusing",
+   "title": "Automatic animation of an articulatory tongue model from ultrasound images using Gaussian mixture regression",
+   "first_public": "2014",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-freitas14-featselect",
+   "pids": [
+    "isca-freitas14-featselect",
+    "isca-freitas14_interspeech"
+   ],
+   "key": "t:enhancingmultimodalsilentspeechinterfaceswithfeatureselection",
+   "title": "Enhancing Multimodal Silent Speech Interfaces with Feature Selection",
+   "first_public": "2014",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-gonzalez14-pma",
+   "pids": [
+    "isca-gonzalez14-pma",
+    "isca-gonzalez14_interspeech"
+   ],
+   "key": "t:analysisofphoneticsimilarityinasilentspeechinterfacebasedonpermanentma",
+   "title": "Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography",
+   "first_public": "2014",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-gonzalez17-magdeep",
+   "pids": [
+    "isca-gonzalez17-magdeep",
+    "isca-gonzalez17_interspeech",
+    "isca-gonzalez17_pmassl"
+   ],
+   "key": "t:evaluationofasilentspeechinterfacebasedonmagneticsensinganddeeplearnin",
+   "title": "Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Corpus",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-hofe10-magsense",
+   "pids": [
+    "isca-hofe10-magsense",
+    "isca-hofe10_interspeech"
+   ],
+   "key": "t:evaluationofasilentspeechinterfacebasedonmagneticsensing",
+   "title": "Evaluation of a Silent Speech Interface Based on Magnetic Sensing",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-hofe10",
+   "pids": [
+    "isca-hofe10"
+   ],
+   "key": "t:iscahofe10",
+   "title": "isca-hofe10",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-hofe11-mvoca",
+   "pids": [
+    "isca-hofe11-mvoca",
+    "isca-hofe11_interspeech"
+   ],
+   "key": "t:speechsynthesisparametergenerationfortheassistivesilentspeechinterface",
+   "title": "Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA",
+   "first_public": "2011",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-hofe13-mvocaspeakers",
+   "pids": [
+    "isca-hofe13-mvocaspeakers"
+   ],
+   "key": "t:performanceofthemvocasilentspeechinterfaceacrossmultiplespeakers",
+   "title": "Performance of the MVOCA Silent Speech Interface Across Multiple Speakers",
+   "first_public": "2013",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-hueber12-trajhmm",
+   "pids": [
+    "isca-hueber12-trajhmm"
+   ],
+   "key": "t:continuousarticulatorytoacousticmappingusingphonebasedtrajectoryhmmfor",
+   "title": "Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface",
+   "first_public": "2012",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-katsamanis11_interspeech",
+   "pids": [
+    "isca-katsamanis11_interspeech"
+   ],
+   "key": "t:validatingrtmribasedarticulatoryrepresentationsviaarticulatoryrecognit",
+   "title": "Validating rt-MRI based articulatory representations via articulatory recognition",
+   "first_public": "2011",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "rt-MRI articulatory type recognition with no acoustic baseline"
+  },
+  {
+   "pid": "isca-kjellstrom07_capt",
+   "pids": [
+    "isca-kjellstrom07_capt"
+   ],
+   "key": "t:audiovisualphonemeclassicationforpronunciationtrainingapplications",
+   "title": "Audio-visual phoneme classiﬁcation for pronunciation training applications",
+   "first_public": "2007",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-kjellstrom07_interspeech",
+   "pids": [
+    "isca-kjellstrom07_interspeech"
+   ],
+   "key": "t:audiovisualphonemeclassificationforpronunciationtrainingapplications",
+   "title": "Audio-visual phoneme classification for pronunciation training applications",
+   "first_public": "2007",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-lee04m-interspeech",
+   "pids": [
+    "isca-lee04m-interspeech"
+   ],
+   "key": "t:iscalee04minterspeech",
+   "title": "isca-lee04m-interspeech",
+   "first_public": "2004",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-lee04m_avicar",
+   "pids": [
+    "isca-lee04m_avicar",
+    "isca-lee04m_interspeech"
+   ],
+   "key": "t:avicaraudiovisualspeechcorpusinacarenvironment",
+   "title": "AVICAR: audio-visual speech corpus in a car environment",
+   "first_public": "2004",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-meenakshi15_interspeech",
+   "pids": [
+    "isca-meenakshi15_interspeech"
+   ],
+   "key": "t:adiscriminativeanalysiswithinandacrossvoicedandunvoicedconsonantsinneu",
+   "title": "A discriminative analysis within and across voiced and unvoiced consonants in neutral and whispered speech in multiple Indian languages",
+   "first_public": "2015",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-menezes25-radaropg",
+   "pids": [
+    "isca-menezes25-radaropg",
+    "isca-menezes25_interspeech"
+   ],
+   "key": "t:multimodalsilentrecognitionofphonemesusingradarandoptopalatographicsil",
+   "title": "Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface",
+   "first_public": "2025",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-molina11_interspeech",
+   "pids": [
+    "isca-molina11_interspeech"
+   ],
+   "key": "t:astudyoftheeffectivenessofarticulatorystrokesforphonemicrecognition",
+   "title": "A study of the effectiveness of articulatory strokes for phonemic recognition",
+   "first_public": "2011",
+   "decision": "include",
+   "timing": "later",
+   "reason": "phoneme recognition on MOCHA with MFCC plus features from measured EMA against MFCC alone",
+   "design": "EMA-derived features appended to MFCC"
+  },
+  {
+   "pid": "isca-neiberg09_interspeech",
+   "pids": [
+    "isca-neiberg09_interspeech"
+   ],
+   "key": "t:onacquiringspeechproductionknowledgefromarticulatorymeasurementsforpho",
+   "title": "On Acquiring Speech Production Knowledge from Articulatory Measurements for Phoneme Recognition",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "measured articulation used in training only; acoustic input at test"
+  },
+  {
+   "pid": "isca-newman10_avsp",
+   "pids": [
+    "isca-newman10_avsp"
+   ],
+   "key": "t:iscanewman10avsp",
+   "title": "isca-newman10_avsp",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-ouni17_avsp",
+   "pids": [
+    "isca-ouni17_avsp"
+   ],
+   "key": "t:onthequalityofanexpressiveaudiovisualcorpusacasestudyofactedspeech",
+   "title": "On the quality of an expressive audiovisual corpus: a case study of acted speech",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-ribeiro21_interspeech",
+   "pids": [
+    "isca-ribeiro21_interspeech"
+   ],
+   "key": "t:iscaribeiro21interspeech",
+   "title": "isca-ribeiro21_interspeech",
+   "first_public": "2021",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-shah24-namssl",
+   "pids": [
+    "isca-shah24-namssl"
+   ],
+   "key": "t:towardsimprovingnamtospeechsynthesisintelligibilityusingselfsupervised",
+   "title": "Towards Improving NAM-to-Speech Synthesis Intelligibility using Self-Supervised Speech Models",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-sivaraman15_interspeech",
+   "pids": [
+    "isca-sivaraman15_interspeech"
+   ],
+   "key": "t:analysisofcoarticulatedspeechusingestimatedarticulatorytrajectories",
+   "title": "Analysis of coarticulated speech using estimated articulatory trajectories",
+   "first_public": "2015",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-sonkar26_interspeech",
+   "pids": [
+    "isca-sonkar26_interspeech"
+   ],
+   "key": "t:tongue2speechrealtimespeechsynthesisfromtongueultrasoundvideosviaspati",
+   "title": "Tongue2Speech: Real-Time Speech Synthesis from Tongue Ultrasound Videos via Spatiotemporal Transformers",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-sridhar10",
+   "pids": [
+    "isca-sridhar10"
+   ],
+   "key": "t:iscasridhar10",
+   "title": "isca-sridhar10",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-sridhar10_interspeech",
+   "pids": [
+    "isca-sridhar10_interspeech"
+   ],
+   "key": "t:mutualinformationanalysisforfeatureandsensorsubsetselectioninsurfaceel",
+   "title": "Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-stone16-eos",
+   "pids": [
+    "isca-stone16-eos",
+    "isca-stone16_interspeech"
+   ],
+   "key": "t:silentspeechcommandwordrecognitionusingelectroopticalstomatography",
+   "title": "Silent-Speech Command Word Recognition using Electro-Optical Stomatography",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-sudhakar14_interspeech",
+   "pids": [
+    "isca-sudhakar14_interspeech"
+   ],
+   "key": "t:sparsesmoothingofarticulatoryfeaturesfromgaussianmixturemodelbasedacou",
+   "title": "Sparse smoothing of articulatory features from Gaussian mixture model based acoustic-to-articulatory inversion: benefit to speech recognition",
+   "first_public": "2014",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-sun12c_interspeech",
+   "pids": [
+    "isca-sun12c_interspeech"
+   ],
+   "key": "t:apreliminarystudyoncrossdatabasesemotionrecognitionusingtheglottalfeat",
+   "title": "A Preliminary Study on Cross-Databases Emotion Recognition using the Glottal Features in Speech",
+   "first_public": "2012",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-taguchi18_interspeech",
+   "pids": [
+    "isca-taguchi18_interspeech"
+   ],
+   "key": "t:iscataguchi18interspeech",
+   "title": "isca-taguchi18_interspeech",
+   "first_public": "2018",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-toth09_interspeech",
+   "pids": [
+    "isca-toth09_interspeech"
+   ],
+   "key": "t:iscatoth09interspeech",
+   "title": "isca-toth09_interspeech",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-toth18-multitask",
+   "pids": [
+    "isca-toth18-multitask",
+    "isca-toth18_interspeech",
+    "isca-toth18_mtlussi"
+   ],
+   "key": "t:multitasklearningofspeechrecognitionandspeechsynthesisparametersforult",
+   "title": "Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces",
+   "first_public": "2018",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-uraga06_interspeech",
+   "pids": [
+    "isca-uraga06_interspeech"
+   ],
+   "key": "t:automaticspeechrecognitionexperimentswitharticulatorydata",
+   "title": "Automatic Speech Recognition Experiments with Articulatory Data",
+   "first_public": "2006",
+   "decision": "include",
+   "timing": "later",
+   "reason": "continuous phone recognition from measured EMA, EPG and EGG on MOCHA fsew0 against an MFCC baseline; no acoustic-articulatory fusion beyond acoustic energy",
+   "design": "articulatory-only vs acoustic"
+  },
+  {
+   "pid": "isca-vitormenezes22-sfcwradar",
+   "pids": [
+    "isca-vitormenezes22-sfcwradar",
+    "isca-vitormenezes22_interspeech"
+   ],
+   "key": "t:evaluationofdifferentantennatypesandpositionsinasteppedfrequencycontin",
+   "title": "Evaluation of different antenna types and positions in a stepped frequency continuous-wave radar for silent speech recognition",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wand16_interspeech",
+   "pids": [
+    "isca-wand16_interspeech"
+   ],
+   "key": "t:deepneuralnetworkfrontendforcontinuousemgbasedspeechrecognition",
+   "title": "Deep Neural Network Frontend for Continuous EMG-based Speech Recognition",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wand17-domainadv",
+   "pids": [
+    "isca-wand17-domainadv",
+    "isca-wand17_dalip",
+    "isca-wand17_lipread"
+   ],
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wand17_interspeech",
+   "pids": [
+    "isca-wand17_interspeech"
+   ],
+   "key": "t:iscawand17interspeech",
+   "title": "isca-wand17_interspeech",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wand18_interspeech",
+   "pids": [
+    "isca-wand18_interspeech"
+   ],
+   "key": "t:domainadversarialtrainingforsessionindependentemgbasedspeechrecognitio",
+   "title": "Domain-Adversarial Training for Session Independent EMG-based Speech Recognition",
+   "first_public": "2018",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wang12e-wholeword",
+   "pids": [
+    "isca-wang12e-wholeword",
+    "isca-wang12e_interspeech"
+   ],
+   "key": "t:wholewordrecognitionfromarticulatorymovementsforsilentspeechinterfaces",
+   "title": "Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces",
+   "first_public": "2012",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wang14g-crossspeaker",
+   "pids": [
+    "isca-wang14g-crossspeaker",
+    "isca-wang14g_interspeech"
+   ],
+   "key": "t:acrossspeakerarticulatorynormalizationforspeakerindependentsilentspeec",
+   "title": "Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition",
+   "first_public": "2014",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wik08_aughead",
+   "pids": [
+    "isca-wik08_aughead"
+   ],
+   "key": "t:canvisualizationofinternalarticulatorssupportspeechperception",
+   "title": "Can visualization of internal articulators support speech perception?",
+   "first_public": "2008",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wrench00_icslp",
+   "pids": [
+    "isca-wrench00_icslp"
+   ],
+   "key": "t:continuousspeechrecognitionusingarticulatorydata",
+   "title": "Continuous Speech Recognition Using Articulatory Data",
+   "first_public": "2000",
+   "decision": "target",
+   "timing": "target",
+   "reason": "measured EMA, EPG and laryngograph appended to MFCCs; continuous phone recognition; acoustic baseline on the same recordings",
+   "design": "EMA+EPG+laryngograph, PCA early fusion with MFCC"
+  },
+  {
+   "pid": "isca-youssef09_interspeech",
+   "pids": [
+    "isca-youssef09_interspeech"
+   ],
+   "key": "t:acoustictoarticulatoryinversionusingspeechrecognitionandtrajectoryform",
+   "title": "Acoustic-to-articulatory inversion using speech recognition and trajectory formation based on phoneme hidden Markov models",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-youssef10_avsp",
+   "pids": [
+    "isca-youssef10_avsp"
+   ],
+   "key": "t:acoustictoarticulatoryinversioninspeechbasedonstatisticalmodels",
+   "title": "Acoustic-to-articulatory inversion in speech based on statistical models",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-youssef10_interspeech",
+   "pids": [
+    "isca-youssef10_interspeech"
+   ],
+   "key": "t:cantongueberecoveredfromfacetheanswerofdatadrivenstatisticalmodels",
+   "title": "Can tongue be recovered from face? The answer of data-driven statistical models",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-youssef11_interspeech",
+   "pids": [
+    "isca-youssef11_interspeech"
+   ],
+   "key": "t:towardamultispeakervisualarticulatoryfeedbacksystem",
+   "title": "Toward a multi-speaker visual articulatory feedback system",
+   "first_public": "2011",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-zhou09b_interspeech",
+   "pids": [
+    "isca-zhou09b_interspeech"
+   ],
+   "key": "t:physiologicallyinspiredfeatureextractionforemotionrecognition",
+   "title": "Physiologically-inspired Feature Extraction for Emotion Recognition",
+   "first_public": "2009",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-10560395-makin",
+   "pids": [
+    "pmc-10560395-makin"
+   ],
+   "key": "t:machinetranslationofcorticalactivitytotextwithanencoderdecoderframewor",
+   "title": "Machine translation of cortical activity to text with an encoder-decoder framework",
+   "first_public": "2020",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-10871238-realsynth",
+   "pids": [
+    "pmc-10871238-realsynth"
+   ],
+   "key": "t:theeffectonspeechinnoiseperceptionofrealfacesandsyntheticfacesgenerate",
+   "title": "The Effect on Speech-in-Noise Perception of Real Faces and Synthetic Faces Generated with either Deep Neural Networks or the Facial Action Coding System",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-11077686-metasurface",
+   "pids": [
+    "pmc-11077686-metasurface"
+   ],
+   "key": "t:microwavespeechrecognizerempoweredbyaprogrammablemetasurface",
+   "title": "Microwave Speech Recognizer Empowered by a Programmable Metasurface",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-11111898-syntheticfaces",
+   "pids": [
+    "pmc-11111898-syntheticfaces"
+   ],
+   "key": "t:syntheticfacesgeneratedwiththefacialactioncodingsystemordeepneuralnetw",
+   "title": "Synthetic faces generated with the facial action coding system or deep neural networks improve speech-in-noise perception, but not as much as real faces",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-11631897-mirrortooth",
+   "pids": [
+    "pmc-11631897-mirrortooth"
+   ],
+   "key": "t:mirrorsandtoothachescommonplacemanipulationsofnonauditoryfeedbackavail",
+   "title": "Mirrors and toothaches: commonplace manipulations of non-auditory feedback availability change perceived speech intelligibility",
+   "first_public": "2024",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-5134471-contactless",
+   "pids": [
+    "pmc-5134471-contactless"
+   ],
+   "key": "t:towardscontactlesssilentspeechrecognitionbasedondetectionofac",
+   "title": "Towards Contactless Silent Speech Recognition Based on Detection of Ac",
+   "first_public": "2016",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-5484568-electrolarynx",
+   "pids": [
+    "pmc-5484568-electrolarynx"
+   ],
+   "key": "t:theelectrolarynxvoicerestorationaftertotallaryngectomy",
+   "title": "The electrolarynx: voice restoration after total laryngectomy",
+   "first_public": "2017",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-5800526-whisperrec",
+   "pids": [
+    "pmc-5800526-whisperrec"
+   ],
+   "key": "t:recognizingwhisperedspeechproducedbyanindividualwithsurgically",
+   "title": "Recognizing Whispered Speech Produced by an Individual with Surgically",
+   "first_public": "2018",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-9505262-airev",
+   "pids": [
+    "pmc-9505262-airev"
+   ],
+   "key": "t:theroleofartificialintelligenceindecodingspeechfromeegsignals",
+   "title": "The Role of Artificial Intelligence in Decoding Speech from EEG Signals",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-9689563-utitrack",
+   "pids": [
+    "pmc-9689563-utitrack"
+   ],
+   "key": "t:tonguecontourtrackingandsegmentationinlingualultrasoundforspeechrecogn",
+   "title": "Tongue Contour Tracking and Segmentation in Lingual Ultrasound for Speech Recognition: A Review",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-9696288-utiaam",
+   "pids": [
+    "pmc-9696288-utiaam"
+   ],
+   "key": "t:optimizingtheultrasoundtongueimagerepresentationforresidualnetworkbase",
+   "title": "Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping",
+   "first_public": "2022",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-9714519-speechsynth",
+   "pids": [
+    "pmc-9714519-speechsynth",
+    "pmc-9714519-speechsynth"
+   ],
+   "key": "t:speechsynthesisfromneuraldecodingofspokensentences",
+   "title": "Speech synthesis from neural decoding of spoken sentences",
+   "first_public": "2019",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-9839672-silentsensor",
+   "pids": [
+    "pmc-9839672-silentsensor"
+   ],
+   "key": "t:forceinducediongenerationinzwitterionichydrogelsforasensitivesilentspe",
+   "title": "Force-induced ion generation in zwitterionic hydrogels for a sensitive silent-speech sensor",
+   "first_public": "2023",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "rs-10442598-accssi",
+   "pids": [
+    "rs-10442598-accssi"
+   ],
+   "key": "t:efficientsensorconfigurationforaccelerometerbasedsilentspeechinterface",
+   "title": "Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "w-2246823171",
+   "pids": [
+    "w-2246823171"
+   ],
+   "key": "t:silentcommunicationwhisperedspeechtoclearspeechconversion",
+   "title": "Silent Communication: whispered speech-to-clear speech conversion",
+   "first_public": "2010",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "zenodo-23184990-lingframe",
+   "pids": [
+    "zenodo-23184990-lingframe"
+   ],
+   "key": "t:machinescanproducewhatwespeakinthebrainalinguisticframeworkfordecoding",
+   "title": "Machines Can Produce What We Speak in the Brain: A Linguistic Framework for Decoding Inner Speech",
+   "first_public": "2026",
+   "decision": "exclude",
+   "timing": "later",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-duchnowski94_icslp",
+   "pids": [
+    "isca-duchnowski94_icslp"
+   ],
+   "key": "t:seemehearmeintegratingautomaticspeechrecognitionandlipreading",
+   "title": "See me, hear me: integrating automatic speech recognition and lip-reading",
+   "first_public": "1994",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "continuous spelling with lip images added to acoustics, outside the internal-articulator boundary"
+  },
+  {
+   "pid": "isca-meier97_avsp",
+   "pids": [
+    "isca-meier97_avsp"
+   ],
+   "key": "t:preprocessingofvisualspeechunderrealworldconditions",
+   "title": "PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS",
+   "first_public": "1997",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "continuous spelling with lip images added to acoustics, outside the internal-articulator boundary"
+  },
+  {
+   "pid": "isca-dupont98_icslp",
+   "pids": [
+    "isca-dupont98_icslp"
+   ],
+   "key": "t:usingthemultistreamapproachforcontinuousaudiovisualspeechrecognitionex",
+   "title": "Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "continuous audio-visual recognition from lip images, outside the internal-articulator boundary; cited by the target for late fusion (Sec. 6.4)"
+  },
+  {
+   "pid": "avsp99-movellan99_avsp",
+   "pids": [
+    "avsp99-movellan99_avsp"
+   ],
+   "key": "t:adiffusionnetworkapproachtovisualspeechrecognition",
+   "title": "A Diffusion Network Approach to Visual Speech Recognition",
+   "first_public": "1999",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-badin98_icslp",
+   "pids": [
+    "isca-badin98_icslp"
+   ],
+   "key": "t:athreedimensionallineararticulatorymodelbasedonmridata",
+   "title": "A three-dimensional linear articulatory model based on MRI data",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-bailly98_icslp",
+   "pids": [
+    "isca-bailly98_icslp"
+   ],
+   "key": "t:synergybetweenjawandlipstonguemovementsconsequencesinarticulatorymodel",
+   "title": "Synergy between jaw and lips/tongue movements: consequences in articulatory modelling",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-clermont98_icslp",
+   "pids": [
+    "isca-clermont98_icslp"
+   ],
+   "key": "t:acousticarticulatoryevaluationoftheuppervowelformantregionanditspresum",
+   "title": "Acoustic-articulatory evaluation of the upper vowel-formant region and its presumed speaker-specific potency",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-dang98_icslp",
+   "pids": [
+    "isca-dang98_icslp"
+   ],
+   "key": "t:speechproductionofvowelsequencesusingaphysiologicalarticulatorymodel",
+   "title": "Speech production of vowel sequences using a physiological articulatory model",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-dersch98_icslp",
+   "pids": [
+    "isca-dersch98_icslp"
+   ],
+   "key": "t:theinfluenceofaccentsinaustralianenglishvowelsandtheirrelationtoarticu",
+   "title": "The influence of accents in Australian English vowels and their relation to articulatory tract parameters",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-esling98_icslp",
+   "pids": [
+    "isca-esling98_icslp"
+   ],
+   "key": "t:laryngoscopicanalysisofpharyngealarticulationsandlarynxheightvoicequal",
+   "title": "Laryngoscopic analysis of pharyngeal articulations and larynx-height voice quality settings",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-esling98b_icslp",
+   "pids": [
+    "isca-esling98b_icslp"
+   ],
+   "key": "t:quantificationofpharyngealarticulationsusingmeasurementsfromlaryngosco",
+   "title": "Quantification of pharyngeal articulations using measurements from laryngoscopic images",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-frankel00_icslp",
+   "pids": [
+    "isca-frankel00_icslp"
+   ],
+   "key": "t:anautomaticspeechrecognitionsystemusingneuralnetworksandlineardynamicm",
+   "title": "An automatic speech recognition system using neural networks and linear dynamic models to recover and model articulatory traces",
+   "first_public": "2000",
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "phone classification with measured EMA alone and appended to cepstra, cepstra-only baseline, same corpus",
+   "design": "EMA appended to cepstra (classification, segments given)"
+  },
+  {
+   "pid": "isca-harrington98_icslp",
+   "pids": [
+    "isca-harrington98_icslp"
+   ],
+   "key": "t:anelectropalatographickinematicandacousticanalysisofsupralaryngealcorr",
+   "title": "An electropalatographic, kinematic, and acoustic analysis of supralaryngeal correlates of word-level prominence contrasts in English",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-iskra98_icslp",
+   "pids": [
+    "isca-iskra98_icslp"
+   ],
+   "key": "t:featurebasedapproachtospeechrecognition",
+   "title": "Feature-based approach to speech recognition",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-jourlin97_avsp",
+   "pids": [
+    "isca-jourlin97_avsp"
+   ],
+   "key": "t:worddependentacousticlabialweightsinhmmbasedspeechrecognition",
+   "title": "Word-dependent acoustic-labial weights in HMM-based speech recognition",
+   "first_public": "1997",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-kaburagi98_icslp",
+   "pids": [
+    "isca-kaburagi98_icslp"
+   ],
+   "key": "t:determinationofthevocaltractspectrumfromthearticulatorymovementsbasedo",
+   "title": "Determination of the vocal tract spectrum from the articulatory movements based on the search of an articulatory-acoustic database",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-kaburagi99_eurospeech",
+   "pids": [
+    "isca-kaburagi99_eurospeech"
+   ],
+   "key": "t:atrajectoryformationmodelofarticulatorymovementsusingamultidimensional",
+   "title": "A trajectory formation model of articulatory movements using a multidimensional phonemic task",
+   "first_public": "1999",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-kirchhoff98_icslp",
+   "pids": [
+    "isca-kirchhoff98_icslp"
+   ],
+   "key": "t:combiningarticulatoryandacousticinformationforspeechrecognitioninnoisy",
+   "title": "Combining articulatory and acoustic information for speech recognition in noisy and reverberant environments",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "pseudo-articulatory features estimated from the acoustic signal, no measured articulation"
+  },
+  {
+   "pid": "isca-krone97_avsp",
+   "pids": [
+    "isca-krone97_avsp"
+   ],
+   "key": "t:neuralarchitecturesforsensorfusioninspeechrecognition",
+   "title": "Neural Architectures for Sensor Fusion in Speech Recognition",
+   "first_public": "1997",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-krstulovic99_eurospeech",
+   "pids": [
+    "isca-krstulovic99_eurospeech"
+   ],
+   "key": "t:lpcbasedinversionofthedrmarticulatorymodel",
+   "title": "LPC-based inversion of the DRM articulatory model",
+   "first_public": "1999",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-kumagai98_icslp",
+   "pids": [
+    "isca-kumagai98_icslp"
+   ],
+   "key": "t:patternsoflinguopalatalcontactduringjapanesevoweldevoicing",
+   "title": "Patterns of linguopalatal contact during Japanese vowel devoicing",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-laprie99_eurospeech",
+   "pids": [
+    "isca-laprie99_eurospeech"
+   ],
+   "key": "t:designofhypercubecodebooksfortheacoustictoarticulatoryinversionrespect",
+   "title": "Design of hypercube codebooks for the acoustic-to-articulatory inversion respecting the non-linearities of the articulatory-to-acoustic mapping",
+   "first_public": "1999",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-magnocaldognetto97_avsp",
+   "pids": [
+    "isca-magnocaldognetto97_avsp"
+   ],
+   "key": "t:italianconsonantalvisemesrelationshipsbetweenspatialtemporalarticulato",
+   "title": "ITALIAN CONSONANTAL VISEMES: RELATIONSHIPS BETWEEN SPATIAL/ TEMPORAL ARTICULATORY CHARACTERISTICS AND COPRODUCED ACOUSTIC SIGNAL",
+   "first_public": "1997",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-matsumura98_icslp",
+   "pids": [
+    "isca-matsumura98_icslp"
+   ],
+   "key": "t:cantilevertypeforcesensormountedpalatalplateformeasuringpalatolingualc",
+   "title": "Cantilever-type force-sensor-mounted palatal plate for measuring palatolingual contact stress and pattern during speech phonation",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-meynadier98_icslp",
+   "pids": [
+    "isca-meynadier98_icslp"
+   ],
+   "key": "t:effectsofcontrastivefocalaccentonlinguopalatalarticulationandcoarticul",
+   "title": "Effects of contrastive focal accent on linguopalatal articulation and coarticulation in the French [kskl] cluster",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-nguyen98c_icslp",
+   "pids": [
+    "isca-nguyen98c_icslp"
+   ],
+   "key": "t:articulatoryacousticandperceptualaspectsoffricativestopcoarticulation",
+   "title": "Articulatory, acoustic and perceptual aspects of fricative/stop coarticulation",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-okadome98_icslp",
+   "pids": [
+    "isca-okadome98_icslp"
+   ],
+   "key": "t:trajectoryformationofarticulatorymovementsforagivensequenceofphonemes",
+   "title": "Trajectory formation of articulatory movements for a given sequence of phonemes",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-okadome99_eurospeech",
+   "pids": [
+    "isca-okadome99_eurospeech"
+   ],
+   "key": "t:relationsbetweenutterancespeedandarticulatorymovements",
+   "title": "Relations between utterance speed and articulatory movements",
+   "first_public": "1999",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-perrier98_icslp",
+   "pids": [
+    "isca-perrier98_icslp"
+   ],
+   "key": "t:onloopsandarticulatorybiomechanics",
+   "title": "On loops and articulatory biomechanics",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-ramsay98_icslp",
+   "pids": [
+    "isca-ramsay98_icslp"
+   ],
+   "key": "t:stochasticcalculusnonlinearfilteringandtheinternalmodelprincipleimplic",
+   "title": "Stochastic calculus, non-linear filtering, and the internal model principle: implications for articulatory speech recognition",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-rogozan97_avsp",
+   "pids": [
+    "isca-rogozan97_avsp"
+   ],
+   "key": "t:adaptivedeterminationofaudioandvisualweightsforautomaticspeechrecognit",
+   "title": "Adaptive determination of audio and visual weights for automatic speech recognition",
+   "first_public": "1997",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-shiga98_icslp",
+   "pids": [
+    "isca-shiga98_icslp"
+   ],
+   "key": "t:segmentaldurationcontrolbasedonanarticulatorymodel",
+   "title": "Segmental duration control based on an articulatory model",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-silva98_icslp",
+   "pids": [
+    "isca-silva98_icslp"
+   ],
+   "key": "t:articulatoryanalysisusingacodebookforarticulatorybasedlowbitratespeech",
+   "title": "Articulatory analysis using a codebook for articulatory based low bit-rate speech coding",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-silva99_eurospeech",
+   "pids": [
+    "isca-silva99_eurospeech"
+   ],
+   "key": "t:onimprovingthedecisionalgorithmforarticulatorycodebooksearch",
+   "title": "On improving the decision algorithm for articulatory codebook search",
+   "first_public": "1999",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-suzuki98c_icslp",
+   "pids": [
+    "isca-suzuki98c_icslp"
+   ],
+   "key": "t:determinationofarticulatorypositionsfromspeechacousticsbyapplyingdynam",
+   "title": "Determination of articulatory positions from speech acoustics by applying dynamic articulatory constraints",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-tabain98_icslp",
+   "pids": [
+    "isca-tabain98_icslp"
+   ],
+   "key": "t:consistenciesandinconsistenciesbetweenepgandlocusequationdataoncoartic",
+   "title": "Consistencies and inconsistencies between EPG and locus equation data on coarticulation",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-thimm99_eurospeech",
+   "pids": [
+    "isca-thimm99_eurospeech"
+   ],
+   "key": "t:extractionofarticulatorsinxrayimagesequences",
+   "title": "Extraction of articulators in X-ray image sequences",
+   "first_public": "1999",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-vanegas98_icslp",
+   "pids": [
+    "isca-vanegas98_icslp"
+   ],
+   "key": "t:hmmbasedvisualspeechrecognitionusingintensityandlocationnormalization",
+   "title": "HMM-based visual speech recognition using intensity and location normalization",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-vilain98_icslp",
+   "pids": [
+    "isca-vilain98_icslp"
+   ],
+   "key": "t:coarticulationanddegreesoffreedomintheelaborationofanewarticulatorypla",
+   "title": "Coarticulation and degrees of freedom in the elaboration of a new articulatory plant: GENTIANE",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-vilain99_eurospeech",
+   "pids": [
+    "isca-vilain99_eurospeech"
+   ],
+   "key": "t:motorequivalenceevidencedbyarticulatorymodelling",
+   "title": "Motor equivalence evidenced by articulatory modelling",
+   "first_public": "1999",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-vogt97_avsp",
+   "pids": [
+    "isca-vogt97_avsp"
+   ],
+   "key": "t:interpretedmultistatelipmodelsforaudiovisualspeechrecognition",
+   "title": "INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION",
+   "first_public": "1997",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wakumoto98_icslp",
+   "pids": [
+    "isca-wakumoto98_icslp"
+   ],
+   "key": "t:apressuresensitivepalatographyapplicationofnewpressuresensitivesheetfo",
+   "title": "A pressure sensitive palatography: application of new pressure sensitive sheet for measuring tongue-palatal contact pressure",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "isca-wrench98_icslp",
+   "pids": [
+    "isca-wrench98_icslp"
+   ],
+   "key": "t:optopalatographrealtimefeedbackoftonguemovementin3d",
+   "title": "Optopalatograph: real-time feedback of tongue movement in 3D",
+   "first_public": "1998",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "oa-W3099202502",
+   "pids": [
+    "oa-W3099202502"
+   ],
+   "key": "t:audiovisualspeechrecognitionjsalt2000summerworkshopfinalreport",
+   "title": "Audio-visual speech recognition (JSALT 2000 summer workshop final report)",
+   "first_public": "2000",
+   "decision": "exclude",
+   "timing": "concurrent",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "pmc-25146-brainwave",
+   "pids": [
+    "pmc-25146-brainwave"
+   ],
+   "key": "t:brainwaverecognitionofwords",
+   "title": "Brain wave recognition of words",
+   "first_public": "1997",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "w1502046690-nitech",
+   "pids": [
+    "w1502046690-nitech"
+   ],
+   "key": "t:liplocationnormalizedtrainingforvisualspeechrecognition",
+   "title": "Lip Location Normalized Training for Visual Speech Recognition",
+   "first_public": "2000",
+   "decision": "exclude",
+   "timing": "concurrent",
+   "reason": "not a recognizer that takes measured articulator signals at test alongside or against an acoustic-only baseline on the same recordings (inversion, synthesis, silent-speech recognizers without an acoustic baseline, phonetics, corpora, displays, surveys or other signals)"
+  },
+  {
+   "pid": "doi-10.1121-1.411699",
+   "pids": [
+    "doi-10.1121-1.411699"
+   ],
+   "in_collection": false,
+   "key": "t:zlokarnik1995",
+   "title": "Adding articulatory features to acoustic features for automatic speech recognition (Zlokarnik, ASA abstract)",
+   "first_public": "1995",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "EMA coil positions and derivatives weighted and appended to mel cepstra; speaker-independent isolated-word recognition of German VCV sequences; no source text available, decided on the target description (Sec. 1)",
+   "design": "EMA appended to cepstra, discriminant weighting"
+  },
+  {
+   "pid": "icphs1999-soquet-p14-1645",
+   "pids": [
+    "icphs1999-soquet-p14-1645"
+   ],
+   "in_collection": false,
+   "key": "t:soquet1999",
+   "title": "Complementary cues for speech recognition (Soquet, Saerens, Lecuit, ICPhS 1999)",
+   "first_public": "1999",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "EPG contact coefficients, Movetrack lip and jaw movement and oral air pressure combined with acoustics; word recognition of CVCV items; read at the ICPhS proceedings copy: one speaker, 1536 CVCV sequences, speaker-dependent HMM word recognition",
+   "design": "EPG+lip/jaw+pressure with acoustics"
+  },
+  {
+   "pid": "phonus4-wrench2000-mocha",
+   "pids": [
+    "phonus4-wrench2000-mocha"
+   ],
+   "in_collection": false,
+   "key": "t:wrench2000phonus",
+   "title": "A multi-channel/multi-speaker articulatory database for continuous speech recognition research (Wrench, Phonus 2000)",
+   "first_public": "2000",
+   "decision": "exclude",
+   "timing": "concurrent",
+   "reason": "corpus description cited by the target for the database and dictionary"
+  },
+  {
+   "pid": "sps5-wrench-hardcastle2000",
+   "pids": [
+    "sps5-wrench-hardcastle2000"
+   ],
+   "in_collection": false,
+   "key": "t:wrenchhardcastle2000",
+   "title": "A multichannel articulatory speech database and its application for automatic speech recognition (Wrench and Hardcastle, 2000)",
+   "first_public": "2000-05",
+   "decision": "include",
+   "timing": "concurrent",
+   "reason": "same group, same corpus: phone recognition from PCA-reduced EMA, EPG and voicing, poorer than the acoustic vector, no fusion (seminar abstract)",
+   "design": "articulatory only vs acoustic"
+  },
+  {
+   "pid": "eurospeech1993-zlokarnik-497",
+   "pids": [
+    "eurospeech1993-zlokarnik-497"
+   ],
+   "in_collection": false,
+   "key": "t:zlokarnik1993",
+   "title": "Experiments with an articulatory speech recognizer (Zlokarnik, Eurospeech 1993)",
+   "first_public": "1993-09",
+   "decision": "include",
+   "timing": "prior",
+   "reason": "EMA tongue and jaw coils added to acoustics, speaker-dependent word recognition of 165 German nonsense words, two speakers (Table 1)",
+   "design": "EMA appended to acoustics, isolated words"
+  },
+  {
+   "pid": "icphs1999-king-wrench",
+   "pids": [
+    "icphs1999-king-wrench"
+   ],
+   "in_collection": false,
+   "key": "t:kingwrench1999",
+   "title": "Dynamical system modelling of articulator movement (King and Wrench, ICPhS 1999)",
+   "first_public": "1999",
+   "decision": "exclude",
+   "timing": "prior",
+   "reason": "articulator trajectory modelling, no recognizer score against an acoustic baseline described by the target"
+  }
+ ],
+ "used_by": [
+  "continuous-speech-recognition-using-articulatory-data"
+ ],
+ "tally": {
+  "slot_filled_unique": 7329,
+  "string_match_unique": 210,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "measured articulator signals appended to acoustic features (early fusion) with an HMM recognizer, scored on isolated words or short nonsense items",
+   "n": 3,
+   "tier": "confirmed",
+   "population_unique": 3
+  },
+  "state_of_the_art": {
+   "pid": "isca-canevari15_interspeech",
+   "year": 2015,
+   "metric": "phone error rate, MOCHA-TIMIT msak0, five folds, DNN-HMM, acoustic features plus measured EMA vs acoustic only (30.0)",
+   "value": 22.5,
+   "unit": "% PER",
+   "timing": "later"
+  },
+  "read": 6,
+  "read_prior": [
+   "isca-frankel00_icslp",
+   "isca-molina11_interspeech",
+   "isca-uraga06_interspeech"
+  ],
+  "unread": 1,
+  "confirmed_unique": 9,
+  "known_item_recall": 1.0
+ }
+}
