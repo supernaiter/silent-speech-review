@@ -1,0 +1,12 @@
+{
+ "short": "First audio-visual test set matched to LRS3 (best model 0.95% to 14.0% WER); the drop is real, but its causes (overfitting, duration) are not isolated and Auto-AVSR may overlap the test videos.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "audio-visual WER of released AVSR checkpoints on an unseen test set matched to the LRS3 test distribution",
+  "paper": "Auto-AVSR 14.0 +/- 0.3% (0.95% on LRS3); AV-HuBERT 23.5% [@lin2026genvsr]",
+  "prior_best": null,
+  "today": "14.0 +/- 0.3%, no other system reported on the set [@lin2026genvsr]",
+  "basis": "The closest prior, WildVSR, is visual-only and repeats the LRS3 curation without matching (Auto-AVSR 19.1% to 38.6% visual-only) [@djilali2023wildvsr]; no earlier study matched a test set to the benchmark distribution."
+ },
+ "position": "At first public (June 2026) this was the first audio-visual test set matched to the LRS3 test distribution (Appendix): the best released recogniser, Auto-AVSR, went from 0.95% WER on LRS3 to 14.0 ± 0.3% [@lin2026genvsr], against 19.1% to 38.6% visual-only on the closest prior, WildVSR [@djilali2023wildvsr], and no other system has been reported on the set since (Appendix). The changed component is the evaluation (M12), and it is ahead: none of the 8 earlier out-of-domain tests of trained lip-reading or audio-visual recognisers (Appendix) matched a test set to a benchmark distribution or redrew it. The claim that LRS3 WER overstates generalisation holds; the diagnosis of adaptive overfitting does not, because matching seven attributes leaves the video source and the reference labeller (WhisperX, which also sets the punctuation clips are cut at) different; §9.3 concedes other confounders, yet the Conclusion keeps the diagnosis. Duration is named the primary driver (§9.2), yet with duration matched every model sits at 14.0-23.5% (Table 1). Auto-AVSR's top rank, stability and visual gain are confounded with AVSpeech training data that shares video IDs with the test pool, and no video-ID check of the kind earlier web-scale work ran [@makino2019rnnt] is reported. The audio-only advantage holds for 3 of 5 models and extends the authors' own earlier finding that recognisers underuse video [@lin2024visual]."
+}
