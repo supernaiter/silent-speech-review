@@ -2186,6 +2186,7 @@
   "known_item_recall": 1.0
  },
  "used_by": [
+  "diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding",
   "lip-to-speech-synthesis-in-the-wild-with-multi-task-learning",
   "naturall2s-end-to-end-high-quality-multispeaker-lip-to-speech-synthesis-with-differential-digita",
   "resound-speech-reconstruction-from-silent-videos-via-acoustic-semantic-decomposed-modeling",
@@ -2523,5 +2524,184 @@
   "unread": 187,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
- }
+ },
+ "inclusion_rule_diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding": "The same population, classified by the speaker information supplied at use time: an embedding from reference audio, an embedding derived from the face or lip video, or none. Boundary: embeddings used only in training or only to score speaker similarity are not use-time conditioning; a related-work mention does not count after checking.",
+ "population_diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding": "One filtered video-to-speech population: the 188 candidate entries with include or exclude decisions in M02/text-supervision-in-video-to-speech-training (79 entries included, merged by title into 54 systems), dated against the target (first public 2023-08): 25 prior systems (first public before 2023-02), the target, 10 [concurrent] (2023-02 to 2024-01) and 18 [later]. Two same-group prior systems cited by the target are outside the collection: VisageSynTalk 2022 (labelled using its arXiv text in the topic table of lip-to-speech-synthesis-in-the-wild-with-multi-task-learning) and Hong et al. 2021 (closed access, unclassified), giving 27 prior systems, 26 classified. Works the target cites: 12 video-to-speech systems (10 in the population, the two above added); the diffusion, TTS, vocoder, prompt-tuning, speaker-verification and dataset references are excluded as other tasks.",
+ "dated_design_counts_diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding": {
+  "prior": {
+   "population": 27,
+   "classified": 26,
+   "unclassified_same_group": 1,
+   "audio_reference_embedding": 5,
+   "face_or_video_derived_embedding": 2,
+   "none": 19,
+   "audio_reference_pids": [
+    "arxiv-2005.08209",
+    "arxiv-2105.09652-spkdisent",
+    "arxiv-2202.09081-vcvts",
+    "arxiv-2205.02058",
+    "arxiv-2209.00642"
+   ],
+   "face_or_video_derived_pids": [
+    "arxiv-2107.12003",
+    "arxiv-2206.07458"
+   ],
+   "checked_non_designs": {
+    "arxiv-2212.11377": "speaker embedding and F0 not used (single-speaker unit vocoder)",
+    "arxiv-2104.13332": "reports no benefit from a speaker embedding",
+    "arxiv-2204.01726": "related-work mention"
+   },
+   "note": "24 systems before 2022-08 as classified in the topic table of lip-to-speech-synthesis-in-the-wild-with-multi-task-learning; arxiv-2209.00642 (one-second audio segment of the speaker) and arxiv-2212.11377 (none) classified here"
+  },
+  "concurrent": {
+   "population": 10
+  },
+  "later": {
+   "population": 18
+  },
+  "tier": "labelled per study (prior systems); unique studies, versions merged by title"
+ },
+ "usual_approach_at_target_time_diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding": {
+  "design": "no use-time speaker input",
+  "n": 19,
+  "tier": "confirmed",
+  "population_unique": 26,
+  "pids": [
+   "arxiv-2204.01726",
+   "arxiv-2212.11377",
+   "arxiv-2104.13332",
+   "isca-vougioukas19_ganv2s",
+   "arxiv-2207.03800"
+  ],
+  "note": "Dated against 2023-02 over 26 classified prior systems: audio-reference speaker embedding 5, face- or video-derived 2 (Facetron 2021, VisageSynTalk 2022), none 19."
+ },
+ "state_of_the_art_diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding": {
+  "pid": "arxiv-2411.19486",
+  "year": 2024,
+  "metric": "LRS3 SECS, SVTS unseen-speaker split, speaker embedding predicted from the silent video (V2SFlow-V); 0.587 without it; the same table lists the target at 0.627",
+  "value": 0.664,
+  "unit": "SECS",
+  "timing": "later"
+ },
+ "deciding_priors_note_diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding": "Facetron (2021-07, read) predicts speaker features from face images with an encoder trained by metric learning toward a pre-trained acoustic model, the same supervision scheme as the target. ReVISE (2022-12, read) uses no speaker input. [concurrent] Intelligible (2023-05, same group, read) uses a d-vector from reference speech.",
+ "known_item_recall_diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding": {
+  "seeds": [
+   "arxiv-1710.09798",
+   "arxiv-2305.19603",
+   "arxiv-1701.00495",
+   "cvf-kim21-mabm",
+   "arxiv-2204.01726",
+   "arxiv-2302.08841",
+   "arxiv-2205.02058",
+   "arxiv-2104.13332",
+   "arxiv-2005.08209",
+   "isca-vougioukas19_ganv2s",
+   "doi-10.1109-taslp.2021.3126925",
+   "arxiv-2206.07458"
+  ],
+  "found": 10,
+  "recall": 0.83,
+  "missed": [
+   "doi-10.1109-taslp.2021.3126925",
+   "arxiv-2206.07458"
+  ],
+  "note": "video-to-speech systems cited by the target (refs. 2, 7, 12, 15, 16, 21, 22, 23, 33, 34, 39, 45); refs. 15 and 16 are outside the collection"
+ },
+ "population_pids_diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding": {
+  "prior": [
+   "isca-cornu15-v2speech",
+   "arxiv-1701.00495",
+   "doi-10.1109-taslp.2017.2716178",
+   "arxiv-1708.01204",
+   "arxiv-1710.09798",
+   "arxiv-1807.00619",
+   "arxiv-1907.01367",
+   "isca-vougioukas19_ganv2s",
+   "isca-qu19-lipsound",
+   "isca-uttam19-hushhush",
+   "isca-michelsanti20-vid2voc",
+   "arxiv-2005.08209",
+   "arxiv-2104.13332",
+   "arxiv-2104.14467",
+   "arxiv-2105.09652-spkdisent",
+   "arxiv-2107.12003",
+   "cvf-kim21-mabm",
+   "arxiv-2112.04748",
+   "arxiv-2204.01726",
+   "arxiv-2202.09081-vcvts",
+   "arxiv-2205.02058",
+   "arxiv-2206.02050",
+   "arxiv-2207.03800",
+   "arxiv-2209.00642",
+   "arxiv-2212.11377"
+  ],
+  "concurrent": [
+   "arxiv-2302.08841",
+   "arxiv-2303.00502",
+   "arxiv-2305.14359",
+   "arxiv-2305.19603",
+   "arxiv-2306.03258",
+   "arxiv-2306.15464-v2apretrain",
+   "arxiv-2307.01233",
+   "arxiv-2307.16584-av2acascade",
+   "arxiv-2308.15256",
+   "arxiv-2403.01087"
+  ]
+ },
+ "read_fulltext_diffv2s-diffusion-based-video-to-speech-synthesis-with-vision-guided-speaker-embedding": [
+  {
+   "pid": "arxiv-2107.12003",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the speaker characteristic features are predicted from face images using a face encoder trained through cross-modal learning with a pre-trained acoustic model"
+  },
+  {
+   "pid": "arxiv-2107.12003",
+   "role": "prior",
+   "loc": "Sec. II-B",
+   "quote": "Our method uses a metric-learning approach to train our face encoder to predict similar speaker characteristics from the features extracted from face images."
+  },
+  {
+   "pid": "arxiv-2212.11377",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "F0 and speaker embedding are not used"
+  },
+  {
+   "pid": "arxiv-2305.19603",
+   "role": "prior",
+   "loc": "Sec. 2.2",
+   "quote": "for the speaker embedding which is obtained by feeding a speech segment into a pre-trained speaker verification model"
+  },
+  {
+   "pid": "arxiv-2411.19486",
+   "role": "sota",
+   "loc": "Table I",
+   "quote": "V2SFlow-V 3.780 28.5 0.664 0.251 8.09"
+  },
+  {
+   "pid": "arxiv-2411.19486",
+   "role": "sota",
+   "loc": "Table III",
+   "quote": "w/o cs 3.722 28.7 0.587 0.252 7.99"
+  },
+  {
+   "pid": "arxiv-2503.16956",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "GE2E↑ 0.609 0.621 0.650 0.650"
+  },
+  {
+   "pid": "arxiv-2308.07787-diffv2s",
+   "role": "target",
+   "loc": "Sec. 3.1.2",
+   "quote": "we adopt a pre-trained speaker encoder [46] as a ground-truth guidance of speaker embeddings extracted from the actual audio input during training"
+  },
+  {
+   "pid": "arxiv-2308.07787-diffv2s",
+   "role": "target",
+   "loc": "Table 4",
+   "quote": "✓ ✗ ✗ 0.276 9.72 7.16 7.33 40.7% 0.608 ✓ ✓ ✗ 0.327 7.85 7.23 7.27 38.4% 0.770 ✓ ✗ ✓ 0.284 9.35 7.28 7.27 39.2% 0.625"
+  }
+ ]
 }

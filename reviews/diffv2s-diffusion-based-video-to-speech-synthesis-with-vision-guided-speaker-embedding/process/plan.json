@@ -1,0 +1,39 @@
+{
+ "target": "arxiv-2308.07787-diffv2s",
+ "first_public": "2023-08",
+ "time_window": "prior before 2023-02, [concurrent] 2023-02 to 2024-01, [later] from 2024-02",
+ "changed": [
+  "M06",
+  "M07"
+ ],
+ "incidental": [],
+ "other_slots": {
+  "M01": "LRS2 and LRS3 overt speech video with paired audio",
+  "M02": "Mel targets; GE2E speaker targets for the prompts",
+  "M03": "One training run",
+  "M04": "Overt speech, audio muted at test",
+  "M05": "88 x 88 lip crop, frozen AV-HuBERT LARGE",
+  "M08": "Mel spectrogram, HiFi-GAN",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Corpus transcripts; SVTS split",
+  "M12": "WER (recognizer unnamed), ESTOI, MCD, LSE, SECS, MOS",
+  "M13": "One A6000 GPU"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "video-to-speech-one-to-many-decoder",
+   "reuse": "components/M06/video-to-speech-one-to-many-decoder.json (appended under slug-suffixed keys)",
+   "inclusion_rule": "Video-to-speech systems of the population, labelled by whether the acoustic generator is a diffusion (denoising, score-based) model; mentions do not count.",
+   "metric": "LRS3 WER, same split and recognizer"
+  },
+  {
+   "slot": "M07",
+   "topic": "reference-speaker-conditioning-at-inference",
+   "reuse": "components/M07/reference-speaker-conditioning-at-inference.json",
+   "inclusion_rule": "The same population, labelled by the speaker information supplied at use time: reference audio, face or video, or none.",
+   "metric": "SECS; WER"
+  }
+ ]
+}
