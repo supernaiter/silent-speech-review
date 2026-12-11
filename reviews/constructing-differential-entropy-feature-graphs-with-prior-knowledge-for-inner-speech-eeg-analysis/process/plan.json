@@ -1,0 +1,47 @@
+{
+ "target": "cogneuro-00725-degraph",
+ "first_public": "2026-04",
+ "window": "prior before 2025-10-16; concurrent 2025-10-16 to 2026-10-16; later after 2026-10-16",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued inner speech from the public Thinking Out Loud protocol",
+  "M02": "class labels only",
+  "M03": "per-subject training",
+  "M04": "offline, four cued words per condition",
+  "M05": "128-channel EEG; 84 electrodes weighted, the rest linked above r = 0.3",
+  "M07": "none, closed set",
+  "M08": "one of four command labels",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "cue identity",
+  "M13": "offline; FLOP count only"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "thinking-out-loud-inner-speech-decoder-family",
+   "inclusion_rule": "Decoders evaluated on the four-word Thinking Out Loud recordings (OpenNeuro ds003626), any decoder and condition subset; versions merged; descriptors, reviews and decoders on other recordings excluded. Design compared: decoder family, including graph networks.",
+   "pattern": "records: thinking out loud, Nieto, ds003626, the four direction words; main text: dataset name and accession",
+   "metric": "accuracy (higher), only within the same partition"
+  },
+  {
+   "slot": "M06",
+   "topic": "imagined-speech-eeg-graph-network-decoder",
+   "inclusion_rule": "Imagined, inner, covert or unspoken speech decoders from scalp EEG whose classifier uses an electrode graph; connectivity as analysis only, reviews, intracranial, MEG, fMRI, attention decoding and lip-reading graph networks excluded. Design compared: graph-derived features to a conventional classifier versus learned graph convolution or attention, and hierarchical coarsening.",
+   "pattern": "graph convolution, graph neural, GCN, GNN, graph attention, graph signal processing, graph learning, connectivity graph, near imagined/inner/covert/unspoken speech",
+   "metric": "accuracy (higher), only within the same task and protocol"
+  },
+  {
+   "slot": "M12",
+   "topic": "thinking-out-loud-inner-speech-partition-unit",
+   "inclusion_rule": "Population of the first topic. Design compared: stated unit of the train/test partition (trials within participant; held-out participants; not stated).",
+   "pattern": "same as the first topic",
+   "metric": "accuracy (higher), only within the same partition"
+  }
+ ]
+}

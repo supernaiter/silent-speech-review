@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on four-word inner speech (79.51% vs 99.24% and 81.13% earlier); the graph network is borrowed, and the paper states two incompatible train/test splits, naming neither per table.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "Four-word inner-speech classification on the Thinking Out Loud recordings (10 participants), per-participant models",
+  "paper": "79.51% (mean of 10 subjects; Table 3 gives 78.92%, SD 4.81); partition unit stated two incompatible ways",
+  "prior_best": "99.24% per participant, SVM on intrinsic mode functions, partition unit not stated [@wei2022inner]; 81.13% per subject with trial-level 10-fold cross-validation [@tasin2024ensemble]",
+  "today": "90.23% per participant with five trial-level folds [@abdalla2025dualbranch] (concurrent); a concurrent nested-CV benchmark puts seven decoders at 23.0% to 25.2% (chance 25%) [@vandyck2026limits]",
+  "basis": "The headline is 19.73 points under the 2022 SVM and 1.62 points under the 2024 ensemble whose trial-level folds are stated; neither earlier figure is cited, and the target's own partition is unresolved between window samples and trials."
+ },
+ "position": "On four-word inner speech in the Thinking Out Loud recordings [@nieto2022thinking], the 79.51% per-subject headline [@hao2026constructing] was below the best earlier report, 99.24% per participant for an SVM on intrinsic mode functions [@wei2022inner], and 1.62 points under the 81.13% of a 2024 ensemble scored on trial-level folds [@tasin2024ensemble]<!--calc-->; today a [concurrent] model reports 90.23% on trial-level folds [@abdalla2025dualbranch], while a [concurrent] nested benchmark puts seven decoders at 23.0% to 25.2% against 25% chance [@vandyck2026limits]. The changed component, METIS-coarsened Chebyshev graph convolution over differential-entropy features, is standard: the design is Defferrard et al.'s [@defferrard2016convolutional], a pyramidal EEG graph network predates it [@jin2024pgcn], and graph convolution reached unspoken-speech EEG in 2023 [@li2023gcnlstm]. Evaluation is behind: the paper states two incompatible partitions, windows as independent samples (Sec. 3.1) and a per-subject trial split (Sec. 5.1), and ties neither to any table, while 3 of 6 classified earlier decoders state one trial-level partition (Appendix). Its own Bi-GRU baseline reaches 72.4% (Table 2), twice the 36.12% of the recurrent decoder it cites [@gasparini2022inner]<!--calc-->, so the level reflects the split more than the graph."
+}
