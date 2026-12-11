@@ -348,7 +348,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`eeg-acoustic-feature-regression-backbone.csv`](eeg-acoustic-feature-regression-backbone.csv) (7345 slot-filled, 116 pattern match, usual design in 6, 6 read in full)
 - Inclusion rule: Neural-network decoders that regress a continuous acoustic feature of heard speech (speech envelope, mel spectrogram, MFCC or waveform) from scalp EEG recorded while people listen to speech. Boundary: linear backward decoders, TRF and CCA, match/mismatch and attention classification networks without a regressed output, intracranial, MEG-only and fMRI recordings, imagery, covert and production tasks, text or semantic output, datasets, reviews and neurophysiology studies are excluded; versions and further reports of one study are merged by title; works the target cites and works described by the included studies are screened by the same rule, also when the collection has no source text for them. One population for M06 and M12.
-- Used in: [SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG](../../reviews/ssm2mel-state-space-model-to-reconstruct-mel-spectrogram-from-the-eeg/)
+- Used in: [DMF2Mel: A Dynamic Multiscale Fusion Network for EEG-Driven Mel Spectrogram Reconstruction](../../reviews/dmf2mel-a-dynamic-multiscale-fusion-network-for-eeg-driven-mel-spectrogram-reconstruction/), [SSM2Mel: State Space Model to Reconstruct Mel Spectrogram from the EEG](../../reviews/ssm2mel-state-space-model-to-reconstruct-mel-spectrogram-from-the-eeg/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
