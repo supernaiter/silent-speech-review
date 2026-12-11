@@ -4228,6 +4228,49 @@ Topics searched for this component across the whole field, and the confirmed pap
 | LCSNet: End-to-End Lipreading with Channel-Aware Feature Selection (ACM TOMM) | 2022 |  |
 | CALLip: Lipreading using Contrastive and Attribute Learning (ACM MM 2021) | 2021 |  |
 
+## grid-sentence-lipreading-network-family
+
+- Table: [`grid-sentence-lipreading-network-family.csv`](grid-sentence-lipreading-network-family.csv) (7345 slot-filled, 93 pattern match, usual design in 14, 7 read in full)
+- Inclusion rule: GRID text-output lip-reading decoders (visual-only, or audio-visual with lip video at test), first public 2016-01 to 2025-05 (prior to the target, first public 2025-12; [concurrent] 2025-06 to 2026-06), each labelled by the method passage that defines its recognition network: 3D-convolution front-end (3D, (2+1)D or 3D-plus-2D stack) followed by a bidirectional recurrent back-end (BiLSTM or BiGRU) trained with CTC (alone or with attention), or another design. Boundary: speech synthesis, enhancement, studies that only mention GRID, the Lombard GRID corpus and pre-2016 HMM systems are excluded; versions merged; word-level GRID classifiers, HMM recognisers and audio-visual recognisers that output text stay in; the population is the GRID decoder set of the topic table M12/grid-sentence-lipreading-protocol (33 decoders to 2024-07) extended to 2025-05.
+- Used in: [Vision-Based Silent Speech Recognition Using Hybrid 3D-CNN and Bi-LSTM Architecture](../../reviews/vision-based-silent-speech-recognition-using-hybrid-3d-cnn-and-bi-lstm-architecture/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| LipNet: End-to-End Sentence-level Lipreading (2016) |  |  |
+| LCANet: End-to-End Lipreading with Cascaded Attention-CTC |  |  |
+| 3D Feature Pyramid Attention Module for Robust Visual Speech Recognition |  |  |
+| Speaker Adaptation for Lip-reading Using Visual Identity Vectors |  |  |
+| Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recognition |  |  |
+| DualLip: A System for Joint Lip Reading and Generation |  |  |
+| LipType: A Silent Speech Recognizer Augmented with an Independent Repair Model |  |  |
+| Speaker-adaptive Lip Reading with User-dependent Padding |  |  |
+| Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading |  |  |
+| Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep Learning Approach | 2024 |  |
+| Lipreading Architecture Based on Multiple Convolutional Neural Networks | 2022 |  |
+| LipReading with 3D-2D-CNN BLSTM-HMM and word-CTC models |  |  |
+| Real-Time Lip Reading and Speech Synthesis Using CTC-CNN-BiLSTM Networks with Flask Deployment | 2024 |  |
+| Hybrid Attention Mechanisms in 3D CNN for Noise-Resilient Lip Reading in Complex Environments | 2025 |  |
+| Lipreading with Long Short-Term Memory (ICASSP 2016) |  |  |
+| isca-gergen16_interspeech |  |  |
+| Audio Visual Speech Recognition using Deep Recurrent Neural Networks (2016) |  |  |
+| Lip Reading Sentences in the Wild | 2017 |  |
+| Improving Speaker-Independent Lipreading with Domain-Adversarial Training (Wand & Schmidhuber) |  |  |
+| Lip Reading Using Convolutional Auto Encoders as Feature Extractor |  |  |
+| Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading | 2019 |  |
+| FastLR: Non-Autoregressive Lipreading Model with Integrate-and-Fire |  |  |
+| Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features | 2020 |  |
+| SimulLR: Simultaneous Lip Reading Transducer with Attention-Guided Adaptive Memory |  |  |
+| Two-stage visual speech recognition for intensive care patients | 2023 |  |
+| LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers |  |  |
+| Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition |  |  |
+| Landmark-Guided Cross-Speaker Lip Reading with Mutual Information Regularization |  |  |
+| Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments | 2016 |  |
+| Research on a Lip Reading Algorithm Based on Efficient-GhostNet | 2023 |  |
+| Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading |  |  |
+| A Novel Task-Oriented Approach Toward Automated Lip-Reading System Implementation | 2021 |  |
+| Lip reading of Sentence with combined model of long short-term memory network and temporal convolutional network | 2023 |  |
+| doi-10.54105-ijdm.a1632.04010524 |  |  |
+
 ## handwriting-bci-trajectory-decoder
 
 - Table: [`handwriting-bci-trajectory-decoder.csv`](handwriting-bci-trajectory-decoder.csv) (7345 slot-filled, 32 pattern match, usual design in 2, 3 read in full)
