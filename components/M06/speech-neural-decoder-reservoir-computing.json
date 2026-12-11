@@ -1,0 +1,695 @@
+{
+ "topic": "speech-neural-decoder-reservoir-computing",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?i)reservoir|echo[- ]state|liquid state machine|\\bESN\\b",
+ "scope": "ledger",
+ "fulltext_pattern": "(?i)reservoir comput|echo[- ]state network|liquid state machine",
+ "inclusion_rule": "Decoders of speech (imagined, inner, overt or heard) from neural signals whose classifier or encoder is a reservoir (echo state network, liquid state machine, or other fixed random recurrent network with a trained readout); for the usual design, every decoder evaluated on the same challenge recordings. Boundary: reservoirs named only in related work or reference lists, reservoirs on audio or video, non-speech EEG tasks and reviews are excluded; versions count once. prior = first public before 2024-12; [concurrent] 2024-12 to 2025-12 (target first public 2025-06, version of record); [later] after 2025-12",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 5,
+  "string_match_unique": 4,
+  "fulltext_only_folders": 26
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "model_family=rnn",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "kyutech-neuro157-innerspeech"
+    ]
+   },
+   {
+    "design": "model_family=other",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "kyutech-neuro157-innerspeech"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "(?i)acc",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "Imagined speech is decodable from 64-channel EEG at ~78% two-class accuracy with a compact 1D-CNN, below visual-imagery decoding by ~12 points",
+   "value": 77.7,
+   "unit": "percent",
+   "raw": "imagined-speech classification accuracy 77.7% (VI 89.3%), N=20",
+   "pid": "doi-10.1101-2024.12.11.627386",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "in-domain MFCC+LogReg n=20 accuracy (%)",
+   "value": 71.0,
+   "unit": null,
+   "raw": "peaks at nmfcc = 20 (71.0% accuracy, macro- F1 0.688)",
+   "pid": "arxiv-2606.24941",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "mean accuracy",
+   "value": 49.9,
+   "unit": "percent",
+   "raw": "mean integration-reservoir recognition accuracy with dynamic modulation",
+   "pid": "pmc-11456454-reservoir",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best class acc % (Left)",
+   "value": 24.14,
+   "unit": null,
+   "raw": "24.14",
+   "pid": "doi-10.18997-0002002144",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy % per config",
+   "value": 18.94,
+   "unit": "percent",
+   "raw": "best bidir-600 acc 18.94/F1 19.02; uni-600 17.22; RC train 2.85s vs BiLSTM 0.64s/DRNN",
+   "pid": "kyutech-neuro157-innerspeech",
+   "year": 2025,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-8913675-sfcw-radar",
+  "pmc-9047904-whisker",
+  "pmc-13642302-synccent",
+  "pmc-13642302-stvowel",
+  "pmc-8379985-recurrentdynamics",
+  "doi-10.1101-2024.12.11.627386",
+  "pmc-13317629-fullstack",
+  "pmc-9884667-nanomea",
+  "pmc-7596741-dccam1",
+  "pmc-5511881-wm-stable-dyn",
+  "pmc-13642302-fpga",
+  "pmc-7136463-forelimbenn",
+  "pmc-6974026-vowelcvc",
+  "doi-10.1007-s11571-019-09558-5",
+  "pmc-13642302-centroid",
+  "pmc-8204057-frontalattention",
+  "pmc-13493818-bibci",
+  "pmc-5154795-nhpimg",
+  "pmc-7822646-lowdimstabil",
+  "pmc-5592441-cns2017-p3",
+  "pmc-5592442-cns2017-p2",
+  "pmc-10025377-adaptivesparse",
+  "pmc-13642302-eegsync",
+  "pmc-10007053-eegmiwearable",
+  "pmc-7514988-thalamodyn",
+  "pmc-11322636-spikingtrain"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2606.24941",
+   "key": "t:emotionaiaprivacypreservingcomputationalintelligencepipelineforspeechemotiongrou",
+   "title": "EmotionAI: A Privacy-Preserving Computational Intelligence Pipeline for Speech-Emotion-Grounded Conversational Analysis",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ign=controlled_experiment | wav2vec2-large-superb-er zero-shot accuracy (%) | in-domain MFCC+LogReg n=20 accuracy (%) | ESN (500-neuron) accuracy (%) | uniform-random baseline accuracy (%) | wav2vec2-large zero-shot per-class F1 on Sad | wav2v",
+   "decision": "exclude: reservoir on speech audio for emotion"
+  },
+  {
+   "pid": "doi-10.1007-s11571-019-09558-5",
+   "key": "t:identificationofvowelsinconsonantvowelconsonantwordsfromspeechimagerybasedeegsig",
+   "title": "Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: echo state networks named in background only"
+  },
+  {
+   "pid": "doi-10.1101-2024.12.11.627386",
+   "key": "t:classificationofvisualimageryandimaginedspeecheegbasedbraincomputerinterfacesusi",
+   "title": "Classification of Visual Imagery and Imagined Speech EEG based Brain Computer Interfaces using 1D Convolutional Neural Network",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir mentioned for visual imagery in a past study; decoder is not a reservoir"
+  },
+  {
+   "pid": "doi-10.18997-0002002144",
+   "key": "p:doi-10.18997-0002002144",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "ch EEG dataset (SSDC): Emotiv Flex 2, 32ch @128Hz, 10 subjects | Representation.transformation_definition=bidirectional reservoir states: fwd h(t+1)=(1-a)h(t)+a tanh(Win u + Wres h(t)); bwd h(t-1) symmetric; 5 initial states dropped (hdrop); ridge-t",
+   "decision": "include: later thesis chapter reporting the same study (merged with the target)"
+  },
+  {
+   "pid": "kyutech-neuro157-innerspeech",
+   "key": "t:innerspeechrecognitionusingeegsignalswithreservoircomputing",
+   "title": "Inner Speech Recognition Using EEG Signals with Reservoir Computing",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=kyutech:neuro_157 | title=Inner Speech Recognition Using EEG Signals with Reservoir Computing | authors=Arie Rachmad Syulistyo, Yuichiro Tanaka, Hakaru Tamukoh | review_state=source_checked | Study.study",
+   "decision": "include: target"
+  },
+  {
+   "pid": "oa-W7172561507",
+   "key": "t:innerspeechrecognitionusingeegsignalswithreservoircomputing",
+   "title": "Inner Speech Recognition Using EEG Signals with Reservoir Computing",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=oa-W7172561507 | title=Inner Speech Recognition Using EEG Signals with Reservoir Computing | authors=Syulistyo, Tanaka, Tamukoh | venue=IJABC (International Journal of Activity and Behavior Computing)",
+   "decision": "include: target (same PDF, merged)"
+  },
+  {
+   "pid": "pmc-10007053-eegmiwearable",
+   "key": "t:eegbasedbcisonmotorimageryparadigmusingwearabletechnologiesasystematicreview",
+   "title": "EEG-Based BCIs on Motor Imagery Paradigm Using Wearable Technologies: A Systematic Review",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-10025377-adaptivesparse",
+   "key": "t:onlineadaptivegroupwisesparsepenalizedrecursiveexponentiallyweightedestimator",
+   "title": "Online adaptive group-wise sparse Penalized Recursive Exponentially Weighted estimator",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-11322636-spikingtrain",
+   "key": "t:directtraininghighperformancedeepspikingneuralnetworksareviewoftheoriesandmethod",
+   "title": "Direct training high-performance deep spiking neural networks: a review of theories and methods",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-11456454-reservoir",
+   "key": "t:dynamicalpredictivecodingwithreservoircomputingperformsnoiserobustmultisensorysp",
+   "title": "Dynamical predictive coding with reservoir computing performs noise-robust multi-sensory speech recognition",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-11456454-reservoir | title=Dynamical predictive coding with reservoir computing performs noise-robust multi-sensory speech recognition | a",
+   "decision": "exclude: reservoir on audio-visual speech, not neural signals"
+  },
+  {
+   "pid": "pmc-13317629-fullstack",
+   "key": "t:fullstackarchitecturesforintelligentbraincomputerinterfaces",
+   "title": "Full-Stack Architectures for Intelligent Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-13493818-bibci",
+   "key": "t:towardsneuromorphicneurotechnologiesintegratingbraininspiredcomputingwithbrainco",
+   "title": "Towards neuromorphic neurotechnologies: integrating brain-inspired computing with brain-computer interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-13642302-centroid",
+   "key": "t:ahighprecisionsynchronizationandcentroidbasedframeworkforsingletrialdecodingofpe",
+   "title": "A high-precision synchronization and centroid-based framework for single-trial decoding of perceived natural speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-13642302-eegsync",
+   "key": "t:ahighprecisionsynchronizationandcentroidbasedframeworkforsingletrialdecodingofpe",
+   "title": "A high-precision synchronization and centroid-based framework for single-trial decoding of perceived natural speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-13642302-fpga",
+   "key": "t:ahighprecisionsynchronizationandcentroidbasedframeworkforsingletrialdecodingofpe",
+   "title": "A high-precision synchronization and centroid-based framework for single-trial decoding of perceived natural speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-13642302-stvowel",
+   "key": "t:ahighprecisionsynchronizationandcentroidbasedframeworkforsingletrialdecodingofpe",
+   "title": "A high-precision synchronization and centroid-based framework for single-trial decoding of perceived natural speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-13642302-synccent",
+   "key": "t:ahighprecisionsynchronizationandcentroidbasedframeworkforsing",
+   "title": "A high-precision synchronization and centroid-based framework for sing",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-5154795-nhpimg",
+   "key": "t:theneedforcalciumimaginginnonhumanprimatesnewmotorneuroscienceandbrainmachineint",
+   "title": "The need for calcium imaging in nonhuman primates: New motor neuroscience and brain-machine interfaces.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-5511881-wm-stable-dyn",
+   "key": "t:stableanddynamiccodingforworkingmemoryinprimateprefrontalcortex",
+   "title": "Stable and Dynamic Coding for Working Memory in Primate Prefrontal Cortex.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-5592441-cns2017-p3",
+   "key": "t:26thannualcomputationalneurosciencemeetingcns2017part3",
+   "title": "26th Annual Computational Neuroscience Meeting (CNS*2017): Part 3.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-5592442-cns2017-p2",
+   "key": "t:26thannualcomputationalneurosciencemeetingcns2017part2",
+   "title": "26th Annual Computational Neuroscience Meeting (CNS*2017): Part 2.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-6974026-vowelcvc",
+   "key": "t:identificationofvowelsinconsonantvowelconsonantwordsfromspeechimagerybasedeegsig",
+   "title": "Identification of vowels in consonant-vowel-consonant words from speech imagery based EEG signals",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: echo state networks named in background only (version of the previous)"
+  },
+  {
+   "pid": "pmc-7136463-forelimbenn",
+   "key": "t:inhibitionoflongtermvariabilityindecodingforelimbtrajectoryusingevolutionaryneur",
+   "title": "Inhibition of Long-Term Variability in Decoding Forelimb Trajectory Using Evolutionary Neural Networks With Error-Correction Learning",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-7514988-thalamodyn",
+   "key": "t:dynamiccomputationinvisualthalamocorticalnetworks",
+   "title": "Dynamic Computation in Visual Thalamocortical Networks",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-7596741-dccam1",
+   "key": "t:decodingkinematicinformationfromprimarymotorcortexensembleactivitiesusingadeepca",
+   "title": "Decoding Kinematic Information From Primary Motor Cortex Ensemble Activities Using a Deep Canonical Correlation Analysis",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-7822646-lowdimstabil",
+   "key": "t:stabilizationofabraincomputerinterfaceviathealignmentoflowdimensionalspacesofneu",
+   "title": "Stabilization of a brain-computer interface via the alignment of low-dimensional spaces of neural activity",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-8204057-frontalattention",
+   "key": "t:frontaleegbasedmultilevelattentionstatesrecognitionusingdynamicalcomplexityandex",
+   "title": "Frontal EEG-Based Multi-Level Attention States Recognition Using Dynamical Complexity and Extreme Gradient Boosting",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-8379985-recurrentdynamics",
+   "key": "t:recurrentdynamicsinthecerebralcortexintegrationofsensoryevidencewithstoredknowle",
+   "title": "Recurrent dynamics in the cerebral cortex: Integration of sensory evidence with stored knowledge",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-8913675-sfcw-radar",
+   "key": "t:silentspeechcommandwordrecognitionusingsteppedfrequencycontinuouswaveradar",
+   "title": "Silent speech command word recognition using stepped frequency continuous wave radar",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: radar, echo state networks named in background"
+  },
+  {
+   "pid": "pmc-9047904-whisker",
+   "key": "t:classificationofwhiskerdeflectionsfromevokedresponsesinthesomatosensorybarrelcor",
+   "title": "Classification of Whisker Deflections From Evoked Responses in the Somatosensory Barrel Cortex With Spiking Neural Networks",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "pmc-9884667-nanomea",
+   "key": "t:nanomaterialbasedmicroelectrodearraysforinvitrobidirectionalbraincomputerinterfa",
+   "title": "Nanomaterial-based microelectrode arrays for in vitro bidirectional brain-computer interfaces: a review",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude: reservoir named only in related work, references or for a non-speech task"
+  },
+  {
+   "pid": "arxiv-1804.10322",
+   "key": "t:classificationofauditorystimulifromeegsignalswitharegulatedrecurrentneuralnetworkreservoir",
+   "title": "Classification of auditory stimuli from EEG signals with a regulated recurrent neural network reservoir",
+   "year": 2018,
+   "via": [
+    "target-external"
+   ],
+   "decision": "include: prior reservoir decoder of heard vowels from 64-channel EEG (outside the collection; read)"
+  },
+  {
+   "pid": "jstage-ijabc-2025-115",
+   "key": "t:nativearabiceegbasedsilentspeechdecodingusingdeeplearningtechniques",
+   "title": "Native Arabic EEG-based Silent Speech Decoding Using Deep Learning Techniques",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (usual design on the same recordings, concurrent): gradient-trained network (LSTM best; also SVM, RF, KNN, ShallowNet, EEGNet, EEG-Conformer)"
+  },
+  {
+   "pid": "jstage-ijabc-2025-116",
+   "key": "t:developmentofaneegbasedsilentspeechrecognitionmodelonthenativearabicsilentspeechdatasetusinglightbertarchitecture",
+   "title": "Development of an EEG-Based Silent Speech Recognition Model on the Native Arabic Silent Speech Dataset Using Light BERT Architecture",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (usual design on the same recordings, concurrent): gradient-trained network (pretrained light BERT)"
+  },
+  {
+   "pid": "jstage-ijabc-2025-118",
+   "key": "t:anovelhybridaimodelforsilentspeechdecodingchallengewitheegdata",
+   "title": "A Novel Hybrid AI model for Silent Speech Decoding Challenge with EEG Data",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (usual design on the same recordings, concurrent): gradient-trained network (1D CNN + GRU)"
+  },
+  {
+   "pid": "doi-10.1109-abc64332.2025.11118350",
+   "key": "t:enhancingsilentspeechdecodingusingeegandgradientboostingclassifiersacomparativeanalysisofxgboostandlightgbmonanativearabicsilentspeechdataset",
+   "title": "Enhancing Silent Speech Decoding Using EEG and Gradient Boosting Classifiers: A Comparative Analysis of XGBoost and LightGBM on a Native Arabic Silent Speech Dataset",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (usual design on the same recordings, concurrent): gradient-boosted trees (per title)"
+  },
+  {
+   "pid": "doi-10.1109-abc64332.2025.11118578",
+   "key": "t:eegbasedarabicsilentspeechclassificationusingnativearabicsilentspeechdatasetahybridmodelcombiningrandomforestandsvm",
+   "title": "EEG-based Arabic Silent Speech Classification Using Native Arabic Silent Speech Dataset: A Hybrid Model Combining Random Forest and SVM",
+   "year": 2025,
+   "via": [
+    "challenge issue"
+   ],
+   "decision": "include (usual design on the same recordings, concurrent): random forest and SVM (per title)"
+  }
+ ],
+ "usual_approach": {
+  "design": "gradient-trained network (3) or tree and kernel classifiers (2); reservoir 0, among the 5 other decoders on the same challenge recordings, all [concurrent]",
+  "n": 5,
+  "n_confirmed": 3,
+  "tier": "confirmed",
+  "tier_detail": "3 read at the abstract, 2 design per title",
+  "population_unique": 5,
+  "pids": [
+   "jstage-ijabc-2025-115",
+   "jstage-ijabc-2025-116",
+   "jstage-ijabc-2025-118",
+   "doi-10.1109-abc64332.2025.11118350",
+   "doi-10.1109-abc64332.2025.11118578"
+  ],
+  "note": "Prior reservoir decoders of speech from neural signals: 1 (heard vowels, EEG, 2018, read); prior reservoir decoders of imagined or inner speech: 0 among the 31 keyword candidates (each given a decision). Prior cited population: 7 imagined- or inner-speech EEG decoders, 4 gradient-trained networks, 0 reservoirs (prior_time_tally)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-1804.10322",
+   "role": "prior",
+   "loc": "Abstract; Table 2",
+   "quote": "We obtained an excellent classification rate of 83.2% with the RNN when considering all 64 electrodes."
+  },
+  {
+   "pid": "jstage-ijabc-2025-118",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Our proposed model achieved an average F1-score, recall, precision and test accuracy of 48.90%, 48.97%, 50.00% and 49.97% respectively, for intersession classification."
+  },
+  {
+   "pid": "jstage-ijabc-2025-115",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Our best-performing model, LSTM, achieved an accuracy of 19.57% and 22.79% under cross-subject evaluation and subject-wise evaluation, respectively."
+  },
+  {
+   "pid": "jstage-ijabc-2025-116",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The average accuracy and F1 score across all eight subjects were 0.165 and 0.137, respectively."
+  },
+  {
+   "pid": "arxiv-2412.17824",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "The dataset is collected on a Spanish cohort of ten subjects while uttering four words"
+  },
+  {
+   "pid": "jstage-ijabc-2025-104",
+   "role": "sota",
+   "loc": "Table 3; Sec. 3.2",
+   "quote": "130 Native Arabic LSTM 16.95 16.68"
+  },
+  {
+   "pid": "arxiv-1803.07870",
+   "role": "prior",
+   "loc": "Sec. 1; Sec. 3.2",
+   "quote": "First, we extend our preliminary work [30] by considering a bidirectional reservoir"
+  },
+  {
+   "pid": "doi-10.1155-2016-2618265",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "Huang et al. proposed ELM, which randomly assigns the input weights and analytically calculates only the output weights"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "jstage-ijabc-2025-104",
+  "year": 2025,
+  "timing": "concurrent",
+  "metric": "six commands, organizers' unseen test, cross-subject (two unseen subjects), best entry LSTM; reservoir entry 16.53%, CNN-GRU and BERT entries 0; chance 16.67%",
+  "value": 16.95,
+  "unit": "% accuracy"
+ },
+ "known_item_recall": null,
+ "screen_inner-speech-recognition-using-eeg-signals-with-reservoir-computing": {
+  "window": "prior = first public before 2024-12; [concurrent] 2024-12 to 2025-12 (target first public 2025-06, version of record); [later] after 2025-12",
+  "keyword_candidates": 31,
+  "included": {
+   "target and versions": [
+    "kyutech-neuro157-innerspeech",
+    "oa-W7172561507",
+    "doi-10.18997-0002002144"
+   ],
+   "prior reservoir speech decoders": [
+    "arxiv-1804.10322"
+   ],
+   "concurrent entries on the same recordings": [
+    "jstage-ijabc-2025-115",
+    "jstage-ijabc-2025-116",
+    "jstage-ijabc-2025-118",
+    "doi-10.1109-abc64332.2025.11118350",
+    "doi-10.1109-abc64332.2025.11118578"
+   ]
+  },
+  "excluded": "28 keyword candidates (reservoir named in background or references, reservoir on audio or video, non-speech EEG tasks, reviews)"
+ },
+ "target_reference_list_check_inner-speech-recognition-using-eeg-signals-with-reservoir-computing": {
+  "note": "The target cites reservoir work on non-speech EEG and EMG (Kudithipudi 2016; Yang 2024), on speech audio (Shrivastava 2021; Ibrahim 2022, bidirectional parallel echo state network for speech emotion) and the generic bidirectional reservoir with reservoir model space (Bianchi 2021, the framework it adopts); none decodes speech from neural signals. It does not cite the 2018 heard-vowel reservoir decoder.",
+  "same_group_priors": "1 (Syulistyo et al. 2024, multiple-readout reservoir for nursing activities; not speech)"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 4,
+  "fulltext_only_folders": 26,
+  "usual_approach": {
+   "design": "gradient-trained network (3) or tree and kernel classifiers (2); reservoir 0, among the 5 other decoders on the same challenge recordings, all [concurrent]",
+   "n": 5,
+   "tier": "confirmed",
+   "population_unique": 5
+  },
+  "state_of_the_art": {
+   "pid": "jstage-ijabc-2025-118",
+   "year": 2025,
+   "timing": "concurrent",
+   "metric": "six commands, challenge recordings, per-participant model trained on three inner-speech sessions and tested on the fourth (inter-session), 1D CNN + GRU; not the target's random trial split",
+   "value": 49.97,
+   "unit": "% accuracy"
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-1804.10322",
+   "arxiv-2412.17824",
+   "jstage-ijabc-2025-115",
+   "jstage-ijabc-2025-116"
+  ],
+  "unread": 37,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ },
+ "prior_time_tally_inner-speech-recognition-using-eeg-signals-with-reservoir-computing": {
+  "window": "prior = first public before 2024-12",
+  "population": "imagined- or inner-speech EEG decoders cited by the target",
+  "population_prior_unique": 7,
+  "classified": 6,
+  "design_counts": [
+   {
+    "design": "gradient-trained network (CNN, EEGNet, LSTM, BiLSTM)",
+    "n": 4,
+    "of": 7
+   },
+   {
+    "design": "Riemannian features",
+    "n": 1,
+    "of": 7
+   },
+   {
+    "design": "extreme learning machine (fixed random hidden layer)",
+    "n": 1,
+    "of": 7
+   },
+   {
+    "design": "reservoir",
+    "n": 0,
+    "of": 7
+   }
+  ],
+  "unclassified": 1,
+  "pids_in_collection": [
+   "doi-10.1155-2016-2618265",
+   "arxiv-2210.06472",
+   "doi-10.3390-bioengineering10060649"
+  ]
+ },
+ "used_by": [
+  "inner-speech-recognition-using-eeg-signals-with-reservoir-computing"
+ ]
+}
