@@ -63,6 +63,32 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same verification population as the M03 topic; the design compared is what the deployed system returns: an identity decision only, or decoded content (word, digit, password, command) together with an identity decision from the same utterance; also whether silent or unvoiced input, EER and attack or liveness tests are named. Boundary: content and identity produced by separately trained stages still count as joint output; a study counts under every design its full text names.
 - Used in: [Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning](../../reviews/poster-recognizing-hidden-in-the-ear-private-key-for-reliable-silent-speech-interface-using-mult/)
 
+## handwriting-bci-text-output
+
+- Table: [`handwriting-bci-text-output.csv`](handwriting-bci-text-output.csv) (3268 slot-filled, 32 pattern match, usual design in 2, 3 read in full)
+- Inclusion rule: Decoders that turn recorded neural activity (any signal: intracortical, ECoG, EEG) during attempted or imagined handwriting into characters, text or pen trajectories, first public before 2024-01 (target first public 2024-07 as a medRxiv preprint: prior before 2024-01, [concurrent] 2024-01 to 2025-01, [later] after 2025-01). Reviews, surveys, typing and speech decoders and non-neural work are excluded; versions of one study count once. Design compared: how text is produced: a classifier over a trained character set, or decoded trajectories recognised as text (generic handwriting recogniser or template matching over a character library), and whether the test characters were absent from decoder training.
+- Used in: [Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication](../../reviews/decoding-handwriting-trajectories-from-intracortical-brain-signals-for-brain-to-text-communication/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication |  |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+| Handwriting Imagery EEG Classification based on Convolutional Neural Networks |  |  |
+| Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals | 2025 |  |
+| Cortical representation of multidimensional handwriting movement and implications for neuroprostheses | 2026 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| Neural Spelling: A Spell-Based BCI System for Language Neural Decoding | 2026 |  |
+| Temporal-spatial cross attention network for recognizing imagined characters | 2024 |  |
+| Human motor cortex encodes complex handwriting through a sequence of stable neural states | 2025 |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | 2026 |  |
+| An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Online recognition of handwritten characters from scalp-recorded brain activities during handwriting | 2021 |  |
+| Handwritten character classification from EEG through continuous kinematic decoding | 2024 |  |
+| Tripathi et al., IEEE Trans. Instrum. Meas. 73:2515313 (2024) | 2024 |  |
+| Ding et al., Research Square preprint 5350539 (2024) | 2024 |  |
+| Jiang et al., arXiv 2501.17489 (2025) | 2025 |  |
+
 ## intracranial-imagined-speech-output-unit
 
 - Table: [`intracranial-imagined-speech-output-unit.csv`](intracranial-imagined-speech-output-unit.csv) (3268 slot-filled, 89 pattern match, usual design in 3, 6 read in full)
