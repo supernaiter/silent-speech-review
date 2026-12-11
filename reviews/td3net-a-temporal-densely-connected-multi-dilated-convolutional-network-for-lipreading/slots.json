@@ -51,11 +51,11 @@
  },
  "M06": {
   "choice": "Dense temporal back end with a separate dilation for each skip-connected input, nested dense blocks",
-  "field": "MS-TCN or DC-TCN back end, one dilation per layer",
-  "matched": 13,
+  "field": "No per-input dilation; closest family MS-TCN or DC-TCN, one dilation per layer",
+  "matched": 82,
   "matched_tier": "confirmed",
   "verdict": "ahead",
-  "note": "0 of 82 earlier LRW decoders use per-input dilation; +1.62 points over re-implemented DC-TCN under one recipe, three runs, fewer parameters and FLOPs.",
+  "note": "0 of 82 earlier decoders that mention LRW use per-input dilation; MS-TCN or DC-TCN in at least 13; +1.62 points over re-implemented DC-TCN under one recipe, three runs.",
   "sota": "[@ahn2024syncvsr] (2024): 93.2% LRW, not a back-end test",
   "n": 82
  },
@@ -115,7 +115,7 @@
   "matched": null,
   "matched_tier": "slot-filled (no count shown)",
   "verdict": "standard",
-  "note": "Table 1 omits the 90.4% of reference [5]; test-set selection does not undo the back-end ranking.",
+  "note": "Table 1 omits the 90.4% of reference 5; the released pipeline reports the best-on-test checkpoint; the back-end ranking survives.",
   "sota": "–",
   "n": null
  },
@@ -124,8 +124,8 @@
   "field": "Parameters or FLOPs where reported",
   "matched": null,
   "matched_tier": "slot-filled (no count shown)",
-  "verdict": "not_reported",
-  "note": "No causal-mode accuracy or per-clip latency; released layers pad over future frames.",
+  "verdict": "standard",
+  "note": "Cost reported (Table 2); causal-mode accuracy and per-clip latency missing, while released layers pad over future frames.",
   "sota": "–",
   "n": null
  }
