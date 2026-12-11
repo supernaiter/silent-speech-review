@@ -1,0 +1,12 @@
+{
+  "short": "First system to translate lip video into other languages' text (18.5 BLEU English-Spanish), but its lip reading trails earlier results on all three benchmarks, so its top-score claim fails.",
+  "standing": {
+    "at_publication": "first of its kind",
+    "task": "video-only English-to-X speech-to-text translation (BLEU, AVMuST-TED test, 1,024 sentences per pair); lip reading on LRS3, LRS2 and CMLR as a second claim",
+    "paper": "18.5 / 15.1 / 14.3 / 17.2 BLEU En-Es/Fr/It/Pt [@cheng2023mixspeech]; LRS3 28.0% WER, LRS2 25.5%, CMLR 11.1",
+    "prior_best": "no earlier video-only translation system; lip reading: LRS3 26.9% with the same backbone and data and 17.0% with non-public video [@shi2022avhubert; @serdyuk2022vitfront], LRS2 22.6% [@prajwal2022subword], CMLR 8.0 CER with public pretraining [@ma2022visual]",
+    "today": "no later AVMuST-TED result; video-only En-Es 22.7 BLEU on MuAViC [@yeo2024vspllm]; LRS3 12.8% non-public [@chang2023conformers], 17.6% public without a language model [@haliassos2026usr2], 16.9% with one and synthetic video [@liu2023synthvsr]",
+    "basis": "Target Tables 2-3 against AV-HuBERT Table 1, Ma et al. Tables 1 and 3, Prajwal et al. LRS2 table, Serdyuk et al. abstract; dated population of 460 earlier VSR/AVSR studies, none outputting a translation."
+  },
+  "position": "MixSpeech was the first system to translate lip video into another language's text, 18.5 BLEU English-to-Spanish on its own AVMuST-TED [@cheng2023mixspeech]; no later system reports on that set, and VSP-LLM reaches 22.7 on MuAViC's [@yeo2024vspllm]. Its lip reading sat below earlier results: 28.0% WER on LRS3 against 26.9% for its own backbone with self-training and 17.0% with non-public video [@shi2022avhubert; @serdyuk2022vitfront], 25.5 on LRS2 against 22.6 [@prajwal2022subword], and 11.1 on CMLR against 8.0 with public pretraining [@ma2022visual]. LRS3 now stands at 12.8% (non-public data), 17.6% (public data, no language model) and 16.9% with one and synthetic video [@chang2023conformers; @haliassos2026usr2; @liu2023synthvsr]. The output is ahead as a first demonstration: none of 460 earlier lip-reading studies outputs a translation (Appendix). The training scheme is standard: STEMM's speech-text mixing [@fang2022stemm] moved to audio and video, adding 0.3 to 0.8 BLEU English-to-Spanish over plain audio regularisation (Sec. 4.5, Fig. 3). The gain over the AV-HuBERT translation baseline, +1.4 to +4.3 BLEU (Table 2), holds; the lip-reading claim fails on all three benchmarks."
+}

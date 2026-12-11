@@ -1135,6 +1135,7 @@
   "jointly-learning-visual-and-auditory-speech-representations-from-raw-data",
   "lip-reading-for-low-resource-languages-by-learning-and-combining-general-speech-knowledge-and-langua",
   "lira-learning-visual-speech-representations-from-audio-through-self-supervision",
+  "mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation",
   "multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video",
   "syncvsr-data-efficient-visual-speech-recognition-with-end-to-end-crossmodal-audio-token-synchronizat"
  ],
@@ -2430,5 +2431,282 @@
   "timing": "concurrent",
   "confirmed_in_text": true
  },
- "used_by_glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition": true
+ "used_by_glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition": true,
+ "inclusion_rule_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": "The topic table's 54 unique studies (lip-reading and video-to-speech systems that take only lip or face video at test and use paired audio or a speech model in training), plus AV-HuBERT, cited by the target as its backbone and outside the table, dated against 2023-03 (prior before 2022-09). Each study decided on its main text and labelled by how audio enters training: distillation from an audio or ASR teacher (outputs or features), regression or reconstruction of audio features or units, a learned audio memory recalled from video, audio-visual self-supervised pretraining with stream dropout, or audio and visual frames mixed within one training sequence. Boundary: models that need audio at test, teachers that are visual models, systems whose audio is the output, voice activity detection, perception and animation studies are excluded.",
+ "window_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "first_public": "2023-03",
+  "prior": "before 2022-09",
+  "concurrent": "2022-09 to 2023-09",
+  "later": "after 2023-09"
+ },
+ "decisions_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": [
+  {
+   "pids": "arxiv-1911.11502; doi-10.1609-aaai.v34i04.6174",
+   "first_public": "2019-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "distillation from an ASR teacher (features and outputs)",
+   "reason": "main text"
+  },
+  {
+   "pids": "arxiv-1911.12747",
+   "first_public": "2019-11",
+   "bin": "prior",
+   "decision": "include",
+   "design": "distillation from an ASR teacher (CTC posteriors)",
+   "reason": "main text"
+  },
+  {
+   "pids": "cvf-ren21-master-kd; cvpr21-ren",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "design": "distillation from audio and audio-visual teachers",
+   "reason": "main text"
+  },
+  {
+   "pids": "arxiv-2108.03543",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "include",
+   "design": "distillation from an audio model",
+   "reason": "main text"
+  },
+  {
+   "pids": "arxiv-2207.05692",
+   "first_public": "2022-07",
+   "bin": "prior",
+   "decision": "include",
+   "design": "distillation from an audio recognizer, frame and sequence level; mixup only between two video samples",
+   "reason": "main text"
+  },
+  {
+   "pids": "isca-ma21c-lira",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "design": "regression of audio features (PASE+) from video",
+   "reason": "main text"
+  },
+  {
+   "pids": "arxiv-2112.04748",
+   "first_public": "2021-12",
+   "bin": "prior",
+   "decision": "include",
+   "design": "speech reconstruction from video as pretraining",
+   "reason": "main text"
+  },
+  {
+   "pids": "arxiv-2202.09081-vcvts",
+   "first_public": "2022-02",
+   "bin": "prior",
+   "decision": "include",
+   "design": "audio-derived unit targets for video-to-speech",
+   "reason": "main text"
+  },
+  {
+   "pids": "arxiv-2204.01265; cvf-kim21-mabm",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "design": "audio memory recalled from video",
+   "reason": "main text"
+  },
+  {
+   "pids": "arxiv-2204.01725",
+   "first_public": "2022-04",
+   "bin": "prior",
+   "decision": "include",
+   "design": "multi-head visual-audio memory",
+   "reason": "main text"
+  },
+  {
+   "pids": "arxiv-2201.02184",
+   "first_public": "2022-01",
+   "bin": "prior",
+   "decision": "include",
+   "design": "audio-visual self-supervised pretraining; modality dropout per sequence, not per frame (Sec. 3)",
+   "reason": "main text"
+  },
+  {
+   "pids": "arxiv-1809.02108; doi-10.1109-tpami.2018.2889052",
+   "first_public": "2018-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "audio-visual model needs audio at test; the visual model trains on text only"
+  },
+  {
+   "pids": "arxiv-1811.05250",
+   "first_public": "2018-11",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "needs audio at test"
+  },
+  {
+   "pids": "arxiv-2005.08209",
+   "first_public": "2020-05",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "audio is the output"
+  },
+  {
+   "pids": "arxiv-2007.06504",
+   "first_public": "2020-07",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "teacher is a visual model"
+  },
+  {
+   "pids": "arxiv-2008.02516",
+   "first_public": "2020-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "teacher is a lip-reading model"
+  },
+  {
+   "pids": "arxiv-2108.13630",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "no audio stream in training"
+  },
+  {
+   "pids": "isca-shillingford19_interspeech",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "audio used only to build the corpus"
+  },
+  {
+   "pids": "isca-zhou21_interspeech",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "voice activity detection"
+  },
+  {
+   "pids": "isca-eger09_avsp",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "facial animation evaluation"
+  },
+  {
+   "pids": "isca-schwartz01-selflipread",
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "perception study"
+  },
+  {
+   "pids": "openaccess_avsp_talle99",
+   "first_public": "1999",
+   "bin": "prior",
+   "decision": "exclude",
+   "design": "-",
+   "reason": "audio-visual fusion with audio at test"
+  }
+ ],
+ "design_counts_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "prior": {
+   "included": 11,
+   "excluded": 11,
+   "distillation from an audio or ASR teacher": 5,
+   "audio feature or unit regression or reconstruction": 3,
+   "audio memory": 2,
+   "audio-visual self-supervised pretraining with per-sequence stream dropout": 1,
+   "audio and visual frames mixed in one training sequence": 0
+  },
+  "concurrent_and_later": "not labelled (do not bear on a prior-only verdict)",
+  "outside_collection": "STEMM (arXiv 2203.10426, 2022-03, speech-text, cited by the target as [18]): per-word mixing of speech and text segments with probability p*, Jensen-Shannon regularisation between unimodal and mixed outputs, uncertainty-aware mixup ratio from mean prediction entropy (Sec. 2.3-2.5, read)"
+ },
+ "usual_approach_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "design": "distillation from an audio or ASR teacher",
+  "n": 5,
+  "tier": "confirmed (per-study labels)",
+  "population_unique": 11,
+  "pids": [
+   "arxiv-1911.11502",
+   "arxiv-1911.12747",
+   "cvf-ren21-master-kd",
+   "arxiv-2108.03543",
+   "arxiv-2207.05692"
+  ]
+ },
+ "fulltext_step_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "scope": "main text of every record in the collection, prior, [concurrent] and date-unresolved",
+  "terms": "mixing, interpolation or swapping of audio with visual or lip streams; audio-visual or cross-modal mixup; frame-level modality dropout; mixed speech",
+  "prior_hits": 110,
+  "concurrent_hits": 12,
+  "result": "all hits read at the matching passage: speech mixtures for separation or enhancement, Gaussian mixture models, feature interpolation for frame-rate matching, perception stimuli; none mixes audio and visual frames within one recognition training sequence"
+ },
+ "state_of_the_art_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "pid": "arxiv-2602.19316",
+  "year": 2026,
+  "metric": "LRS3 visual-only WER, USR 2.0 Large, same 1,759 h (LRS3+VoxCeleb2), 433 h labelled, no external LM (23.7 at 30 h); earlier matched reference: AV-HuBERT self-training 26.9 (2022); [concurrent] RAVEn 24.4",
+  "value": 21.5,
+  "unit": "% WER",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "read_fulltext_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": [
+  {
+   "pid": "arxiv-2207.05692",
+   "role": "prior",
+   "loc": "Sec. 3.2; Sec. 4.2",
+   "quote": "mixup is implemented by selecting two samples to generate a new sample"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "Note that modality drop out is applied at the sequence level instead of at the frame-level"
+  },
+  {
+   "pid": "arxiv-2203.10426",
+   "role": "prior",
+   "loc": "Sec. 2.4",
+   "quote": "we try to regularize above two output predictions by minimizing the Jensen-Shannon Divergence (JSD) between two output distributions"
+  },
+  {
+   "pid": "arxiv-2201.02184",
+   "role": "sota",
+   "loc": "Abstract; Table 1",
+   "quote": "The lip-reading WER is further reduced to 26.9% when using all 433 hours of"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "role": "sota",
+   "timing": "later",
+   "loc": "Table 2",
+   "quote": "USR 2.0 ✓ 21.5 1.3 1.0"
+  }
+ ],
+ "known_item_recall_mixspeech-cross-modality-self-learning-with-audio-visual-stream-mixup-for-visual-speech-translation": {
+  "seeds": [
+   "arxiv-1911.11502",
+   "arxiv-1911.12747",
+   "cvf-ren21-master-kd",
+   "isca-ma21c-lira",
+   "arxiv-2201.02184"
+  ],
+  "found": 3,
+  "seeds_in_collection": 5,
+  "recall": 0.6,
+  "missed": [
+   "isca-ma21c-lira (outside the topic population; added from the target citations)",
+   "arxiv-2201.02184 (outside the topic population; added from the target citations)"
+  ],
+  "note": "seeds: the audio-to-video transfer works the target cites (Sec. 2.2)"
+ }
 }
