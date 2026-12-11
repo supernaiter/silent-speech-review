@@ -1,0 +1,12 @@
+{
+ "short": "Below the best when published (91.8% on LRW vs 92.8%; 56.1% on LRW-1000 vs 58.17%). The Swin front end is new for word lip reading but shows no gain over ResNet-18 front ends.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "Word-level lip reading, top-1 on the LRW (500 words) and LRW-1000 (1,000 classes) test sets, visual input, word-boundary input, trained on the benchmark video only",
+  "paper": "91.8% LRW, 56.1% LRW-1000 [@zhang2025st3d]",
+  "prior_best": "LRW: 92.8% single model, 93.4% ensemble, no audio supervision [@ma2022training]; 95.0% with audio-token targets in training [@ahn2024syncvsr]. LRW-1000: 58.17% [@li2022relative]",
+  "today": "LRW: 95.0% [@ahn2024syncvsr]; LRW-1000: 60.72% [@xue2025infosyncnet] [concurrent]",
+  "basis": "Same benchmarks, metric and word-boundary condition, visual input at test, no external video. The headline takes the best of three variants per benchmark; the paper's own DC-TCN runs reach 92.11% to 92.15% on LRW (Table 2)."
+ },
+ "position": "With word boundaries and benchmark data only, ST3D's 91.8% on LRW and 56.1% on LRW-1000 [@zhang2025st3d] were below the best earlier results, 92.8% for a self-distilled single model [@ma2022training] and 58.17% [@li2022relative], and today trail 95.0% on LRW with audio-token targets [@ahn2024syncvsr] and 60.72% on LRW-1000 [@xue2025infosyncnet] by 3.2 and 4.62 points<!--calc-->. The Swin front end (M06) is ahead by design, new among 64 earlier word-level lip readers (Appendix) and shown on two benchmarks, but no matched ResNet-18 run supports the claim that it beats ResNet-18, and the paper's own numbers point the other way. Partition-Time Masking (M03) is standard: it is a fixed-count form of multi-mask time masking, and its gains with word boundaries are 0.03 to 0.07 points, inside a 0.1-point run spread [@ahn2024syncvsr]<!--calc-->. The claim to surpass the best LRW-1000 result ignores two earlier systems near 58.2%."
+}
