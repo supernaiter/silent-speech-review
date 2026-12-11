@@ -624,6 +624,7 @@ Each paper judged component by component against the usual approach and the stat
 - [DCT-based video features for audio-visual speech recognition](dct-based-video-features-for-audio-visual-speech-recognition/) (2002). First video-only result on its one-speaker number corpus (28% WER); its finding that DCT beats geometric lip features rests on two different speakers and corpora.
 - [Audio-Visual Speech Modeling for Continuous Speech Recognition](audio-visual-speech-modeling-for-continuous-speech-recognition/) (2000). Best result of its time on continuous M2VTS digits (1.2% clean error vs 2.6% before), but the margin comes from a stronger acoustic model, not from fusion or the asynchrony modelling of the title.
 - [Continuous Speech Recognition Using Articulatory Data](continuous-speech-recognition-using-articulatory-data/) (2000). First continuous-sentence recognizer helped by measured tongue, velum and palate data (about 6% fewer errors); later work on its corpus cut errors 25%. Crude PCA fusion understates the gain.
+- [See me, hear me: integrating automatic speech recognition and lip-reading](see-me-hear-me-integrating-automatic-speech-recognition-and-lip-reading/) (1994). No shared benchmark: 38-55% visual-only letter accuracy on one speaker, with a compact phone-trained lip-pixel projection; its hint that hidden-layer fusion works best was not borne out later.
 
 ## Itemized summaries
 
