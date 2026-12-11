@@ -12,88 +12,80 @@
       "Tasks of four public EEG corpora"
      ],
      "field": "Corpus task",
-     "n": 8995,
-     "matched": 4015,
+     "matched": null,
      "verdict": "standard",
-     "note": "Unchanged."
+     "note": "Taken from the source corpora."
     },
     "M02": {
      "choice": [
       "Class labels only"
      ],
      "field": "Class labels",
-     "n": 8995,
-     "matched": 31,
+     "matched": null,
      "verdict": "standard",
-     "note": "Unchanged; no training-only signal."
+     "note": "No training-only signal; reconstruction and contrastive terms use the same EEG and labels."
     },
     "M03": {
      "choice": [
       "Pooled subjects; unseen latent normalized on scored trials"
      ],
-     "field": "Per-subject model (90)",
-     "n": 8995,
-     "matched": 370,
+     "field": "Pooled training without test-subject statistics",
+     "matched": null,
      "verdict": "missing",
-     "note": "Calibration count and exclusion from scoring not stated."
+     "note": "Calibration count and its exclusion from scoring are not stated (Sec. 3.3)."
     },
     "M04": {
      "choice": [
       "Imagined speech prompts"
      ],
      "field": "Instructed imagery",
-     "n": 8995,
-     "matched": 6538,
+     "matched": null,
      "verdict": "standard",
-     "note": "Unchanged."
+     "note": "As in the source corpus."
     },
     "M05": {
      "choice": [
       "Scalp EEG of source corpora"
      ],
      "field": "Scalp EEG",
-     "n": 8995,
-     "matched": 8898,
+     "matched": null,
      "verdict": "standard",
-     "note": "Unchanged."
+     "note": "As in the source corpus."
     },
     "M06": {
      "choice": [
-      "DDPM + autoencoder + supervised contrastive; latent classifier"
+      "DDPM, autoencoder, supervised contrastive term; latent classifier"
      ],
-     "field": "No majority; Diff-E line (3)",
-     "n": 8995,
-     "matched": 13,
+     "field": "DDPM, conditional autoencoder, latent classifier; of 5 prior",
+     "n": 5,
+     "matched": 3,
      "verdict": "standard",
-     "note": "Own ablation: no-DDPM rows within SD of the full model."
+     "note": "Own ablation: the configuration without diffusion scores higher on unseen imagined speech."
     },
     "M07": {
      "choice": [
       "None"
      ],
-     "field": "No language model",
-     "n": 8995,
-     "matched": 120,
+     "field": "None",
+     "matched": null,
      "verdict": "na",
      "note": "Closed-set classifier."
     },
     "M08": {
      "choice": [
-      "Class label (11 classes)"
+      "Class label (11 prompts)"
      ],
      "field": "Class labels",
-     "n": 8995,
-     "matched": 3760,
+     "matched": null,
      "verdict": "standard",
-     "note": "Unchanged."
+     "note": "As in the source corpus."
     },
     "M09": {
      "choice": [
       "None"
      ],
      "field": "None",
-     "n": 8995,
-     "matched": 82,
+     "matched": null,
      "verdict": "na",
      "note": "Offline study."
     },
@@ -102,38 +94,35 @@
       "None"
      ],
      "field": "None",
-     "n": 8995,
-     "matched": 82,
+     "matched": null,
      "verdict": "na",
      "note": "Offline study."
     },
     "M11": {
      "choice": [
-      "Corpus labels; own seen/unseen split"
+      "Corpus labels; own seen and unseen split"
      ],
      "field": "Corpus labels",
-     "n": 8995,
-     "matched": 239,
+     "matched": null,
      "verdict": "standard",
-     "note": "Unchanged labels."
+     "note": "Corpus labels."
     },
     "M12": {
      "choice": [
-      "2 to 5 held-out subjects per task; 3 seeds"
+      "2 of 14 subjects held out"
      ],
-     "field": "LOSO (46)",
-     "n": 8995,
-     "matched": 153,
-     "verdict": "standard",
-     "note": "Fixed held-out sets are common (41); unseen sets are tiny."
+     "field": "Leave-one-subject-out, where unseen subjects are tested; of 12 prior",
+     "n": 12,
+     "matched": 5,
+     "verdict": "behind",
+     "note": "5 of 12 earlier KARA ONE decoders test every subject as unseen; the Mixup lead rests on two held-out people."
     },
     "M13": {
      "choice": [
       "Laboratory, offline"
      ],
      "field": "Laboratory recording",
-     "n": 8995,
-     "matched": 6721,
+     "matched": null,
      "verdict": "na",
      "note": "Offline study."
     }

@@ -1,6 +1,6 @@
 {
  "slug": "multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,28 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-11T04:15:10+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": null
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "10 accepted, 1 accepted in part, 0 rejected. Gates after triage: check_review 0 FAIL with 1 WARN (read budget, 9 papers); verify_quotes 0 missing; audit_tally exit 0 for both topics.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-11T04:25:38+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 102 found, 0 missing, 31 unchecked (unstated, figure-only or no source)",
+  "topic counts M06-diffusion-model-eeg-decoding": "ok",
+  "topic counts M12-kara-one-imagined-speech-cross-subject-test": "ok"
+ },
  "inputs": {
   "notes_sha256": "95930f4d6bb5ca2df2b7c332fb7664d2784a585b98b409532b0f84fa32fa0895",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +59,6 @@
  },
  "body_chars": {
   "draft": 16856,
-  "final": null
+  "final": 18255
  }
 }

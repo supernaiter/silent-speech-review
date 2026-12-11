@@ -792,6 +792,39 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech or language decoding studies from intracranial recordings (sEEG, ECoG, intracortical arrays) whose ledger text names the signal and a speech unit; the design of interest is how test data are separated from training data: random trial split, k-fold cross-validation, held-out session or day, or held-out subject. Boundary: the ledger pattern also admits reviews, listening studies and non-intracranial papers that mention intracranial work, so counts are upper bounds; versions of one study count once.
 - Used in: [A neural speech decoding framework leveraging deep learning and speech synthesis](../../reviews/a-neural-speech-decoding-framework-leveraging-deep-learning-and-speech-synthesis/), [Classification of intended phoneme production from chronic intracortical microelectrode recordings in speech-motor cortex](../../reviews/classification-of-intended-phoneme-production-from-chronic-intracortical-microelectrode-recordings-i/), [Decoding spoken phonemes from sensorimotor cortex with High-Density ECoG grids](../../reviews/decoding-spoken-phonemes-from-sensorimotor-cortex-with-high-density-ecog-grids/), [Decoding spoken words using local field potentials recorded from the cortical surface](../../reviews/decoding-spoken-words-using-local-field-potentials-recorded-from-the-cortical-surface/), [Decoding Vowels and Consonants in Spoken and Imagined Words Using Electrocorticographic Signals in Humans](../../reviews/decoding-vowels-and-consonants-in-spoken-and-imagined-words-using-electrocorticographic-signals-in-h/), [Direct classification of all American English phonemes using signals from functional speech motor cortex](../../reviews/direct-classification-of-all-american-english-phonemes-using-signals-from-functional-speech-motor-co/), [High-resolution neural recordings improve the accuracy of speech decoding](../../reviews/high-resolution-neural-recordings-improve-the-accuracy-of-speech-decoding/), [Neural ensemble dynamics in dorsal motor cortex during speech in people with paralysis](../../reviews/neural-ensemble-dynamics-in-dorsal-motor-cortex-during-speech-in-people-with-paralysis/), [Neural speech recognition: continuous phoneme decoding using spatiotemporal representations of human cortical activity](../../reviews/neural-speech-recognition-continuous-phoneme-decoding-using-spatiotemporal-representations-of-human/), [Structured neuronal encoding and decoding of human speech features](../../reviews/structured-neuronal-encoding-and-decoding-of-human-speech-features/), [Towards Unified Neural Decoding with Brain Functional Network Modeling](../../reviews/towards-unified-neural-decoding-with-brain-functional-network-modeling/), [Transformer-based neural speech decoding from surface and depth electrode signals](../../reviews/transformer-based-neural-speech-decoding-from-surface-and-depth-electrode-signals/)
 
+## kara-one-imagined-speech-cross-subject-test
+
+- Table: [`kara-one-imagined-speech-cross-subject-test.csv`](kara-one-imagined-speech-cross-subject-test.csv) (6960 slot-filled, 16 pattern match, usual design in 6, 5 read in full)
+- Inclusion rule: Decoders that report classification of imagined speech from the KARA ONE EEG corpus (Zhao and Rudzicz 2015), any class subset. Boundary: reviews, dataset papers, studies that only cite KARA ONE or decode other corpora, overt-only analyses and neurophysiology without a decoder are excluded; versions of one study are merged by title; the target reference list is screened by the same rule, also when the collection has no source text. Design compared: whether accuracy is reported on subjects absent from training, and whether that result covers all 11 prompts.
+- Used in: [MultiDiffNet: A Multi-Objective Diffusion Framework for Generalizable Brain Decoding](../../reviews/multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Deep Learning the EEG Manifold for Phonological Categorization from Active Thoughts |  |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning |  |  |
+| A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG |  |  |
+| Decoding Imagined Speech using Wavelet Features and Deep Neural Networks |  |  |
+| Revisiting the Application of Feature Selection Methods to Speech Imagery BCI Datasets | 2020 |  |
+| Interpreting Imagined Speech Waves with Machine Learning techniques |  |  |
+| Correlation based Multi-phasal models for improved imagined speech EEG recognition |  |  |
+| MultiDiffNet: A Unified Diffusion Framework for Generalizable Brain Decoding | 2025 |  |
+| Progressive transfer learning Unifies Multi-Corpus EEG for robust and scalable Imagined-Speech decoding |  |  |
+| The limits of imagined-speech decoding from EEG: A cross-dataset comparison and critical evaluation | 2026 |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition | 2025 |  |
+| Researching The Viability of Speech Imagery as a BCI Paradigm | 2026 |  |
+| EEG-based imagined speech analysis using functional connectivity | 2026 |  |
+| Decoding imagined, heard, and spoken speech: classification and regression of EEG using a 14-channel dry-contact mobile headset |  |  |
+| SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning |  |  |
+| Enhancing Syllabic Recognition via Speech-EEG Phase Analysis and Non-Activity State Modeling | 2025 |  |
+| Enhancing Syllabic Recognition via Speech-EEG Phase Analysis and Non-Activity State Modeling | 2025 |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| Decoding imagined speech with delay differential analysis | 2024 |  |
+| STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition | 2025 |  |
+| DiagPat: An Explainable Language Detection Model Using EEG Signals | 2026 |  |
+| CNN Architectures and Feature Extraction Methods for EEG Imaginary Speech Recognition | 2022 |  |
+| Imagined Speech detection with EEG and Deep Learning Models | 2026 |  |
+
 ## kumar-envisioned-speech-eeg-evaluation-protocol
 
 - Table: [`kumar-envisioned-speech-eeg-evaluation-protocol.csv`](kumar-envisioned-speech-eeg-evaluation-protocol.csv) (6960 slot-filled, 4 pattern match, usual design in 2, 5 read in full)
