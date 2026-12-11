@@ -1,0 +1,36 @@
+{
+ "slug": "conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach",
+ "pid": "isca-zahner14_interspeech",
+ "first_public": "2014-09",
+ "window": "prior before 2014-03; [concurrent] 2014-03 to 2015-03; [later] after 2015-03 (Interspeech 2014, 14-18 September 2014)",
+ "scope_note": "Session-dependent conversion of surface EMG recorded during audible English read speech to acoustic speech; two speakers, four sessions; objective scoring only.",
+ "changed": {
+  "M06": "segment-level unit selection: fixed-width EMG feature windows matched to stored EMG/audio unit pairs by an EMG target cost and an acoustic concatenation cost, Viterbi search, overlap smoothing; replaces frame-wise Gaussian mapping"
+ },
+ "incidental": {
+  "M12": "configuration sweeps and the comparison with the frame-based mapping on the same 13-20 evaluation utterances, no development set; naturalness claimed, not measured",
+  "M13": "conversion time not reported though search pruning is motivated by it"
+ },
+ "inherited": {
+  "M01": "audible reading of broadcast-news sentences",
+  "M02": "parallel audio; LDA on force-aligned phone labels",
+  "M03": "session-dependent training, about 26-31 minutes per session",
+  "M04": "audible speech",
+  "M05": "6 single electrodes or 35-channel arrays reduced to 18 by inspection (Wand 2013 lineage)",
+  "M07": "none",
+  "M08": "MLSA vocoder from selected MCEPs and F0, or concatenated training waveforms",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "synchronous audible recording as reference",
+  "M12": "MCD and voicing accuracy"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "articulatory-to-acoustic-mapping-family",
+   "inclusion_rule": "Decoders that synthesize speech audio or acoustic synthesis parameters (spectrum or F0) from measured articulatory signals (EMA, PMA, ultrasound with or without lip video, surface EMG); excluded: acoustic-to-articulatory inversion, talking heads, recognisers, body-conducted or acoustic input (NAM, voice conversion), synthesizers driven by targets rather than measurements, corpora and reviews; versions merged by title; prior = first public before 2014-03.",
+   "reuse": "components/M06/articulatory-to-acoustic-mapping-family.json (append-only)",
+   "metric": "MCD (dB) on matched sessions"
+  }
+ ]
+}
