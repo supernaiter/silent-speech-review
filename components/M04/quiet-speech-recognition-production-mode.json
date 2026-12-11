@@ -1,0 +1,2471 @@
+{
+ "topic": "quiet-speech-recognition-production-mode",
+ "slot": "M04",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "title or component text: whisper(ed|ing|y) speech|whispered|murmur|\\bNAM\\b|low[- ]volume|soft whisper|low-audib|ingressive; plus the target reference list",
+ "scope": "component records + titles; target reference list",
+ "fulltext_pattern": "(volume|loudness|sound pressure|intensity|dB|level) within 6 words of (visual feedback|real-time feedback|feedback|meter|indicator|display|GUI|bar), or the reverse, in records whose main text names whisper, murmur, NAM or silent speech",
+ "inclusion_rule": "Speech recognizers with text output whose test input is an acoustic recording of unvoiced or quiet speech: whisper at any loudness, soft or faint whisper, non-audible murmur, ingressive or subvocal speech, from an air, throat, in-ear or body-conducted microphone; versions and reports of one experiment merged by real title; every recognizer the target cites decided. Candidates: records whose title or component text names whisper, murmur, NAM, low volume, soft whisper or ingressive speech, plus the target reference list. Boundary: conversion, enhancement or synthesis without a recognizer, speaker recognition, mode detection, analysis and perception studies, corpora without a recognizer, reviews, neural recordings and non-acoustic silent-speech decoders (EMG, ultrasound, video, capacitive, active acoustic sensing) are excluded; works with no record in the collection are decided on the citing papers' description. Classified by the speaking mode and loudness at test (murmur through a body-conducted microphone, whisper at ordinary loudness, soft or faint whisper, other quiet modes) and whether the loudness is set to a measured target.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_unique": 5595,
+  "string_match_unique": 177,
+  "fulltext_only_folders": 0,
+  "note": "string_match_unique = candidate studies after merging versions by real title, every one decided; slot_filled_unique = studies in the whole collection with this component recorded"
+ },
+ "dated_population": {
+  "cutoffs": "target first public 2025-09 (IEEE Access, published 2025-09-19; received 2025-07-22; no preprint); prior = first public before 2025-03-19, [concurrent] = 2025-03-19 to 2026-03-19, [later] = after 2026-03-19",
+  "included_prior": 38,
+  "included_concurrent": 3,
+  "included_later": 1,
+  "excluded_total": 154,
+  "candidates_total": 196
+ },
+ "design_counts": {
+  "whisper at ordinary loudness": 17,
+  "non-audible murmur, body-conducted microphone": 17,
+  "soft or faint whisper": 2,
+  "other quiet mode": 2
+ },
+ "usual_approach": {
+  "design": "non-audible murmur through a body-conducted microphone, or whisper at ordinary loudness (17 each)",
+  "n": 17,
+  "tier": "confirmed",
+  "population_unique": 38,
+  "pids": [
+   "t:ito2005whisper",
+   "isca-tatara02_icslp",
+   "doi-10.1109-icassp.2003.1200069",
+   "asru2003-heracleous-iterative-mllr-nam",
+   "naist-4544",
+   "ieice2004-nakajima-nam-recognition",
+   "isca-heracleous04_interspeech",
+   "naist-msc2005-takenae-nam-noise"
+  ],
+  "note": "soft or faint whisper: Jou et al. 2004 (throat microphone) and Whisphone 2024 (40 dB(A) at 1 m, in-ear microphone); loudness held to a measured band with live feedback: 0 of 38 prior recognizers, and 0 quiet-speech recognizers in a full-text check over 1,697 records; NAM utterance training by advice: Hatano 2010"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2501.01636",
+  "year": 2024,
+  "metric": "WER, one speaker whispering at 40 dB(A) at 1 m, in-ear microphone, Whisper large-v3 without adaptation, 15 Japanese phrases x 3, ambient noise up to 80 dB(A)",
+  "value": "mostly below 10%",
+  "unit": "% WER",
+  "timing": "prior",
+  "note": "nearest earlier faint-whisper recognition result; no shared measure with the target"
+ },
+ "sota_candidates": [
+  {
+   "pid": "arxiv-2501.01636",
+   "metric": "WER faint whisper",
+   "value": 10,
+   "unit": "% WER (upper bound, Fig. 3)",
+   "year": 2024
+  }
+ ],
+ "read_fulltext": [
+  {
+   "pid": "isca-jou04_interspeech",
+   "role": "prior",
+   "loc": "Abstract; Sec. 2",
+   "quote": "The 38 phonetically-balanced utterances are used for"
+  },
+  {
+   "pid": "arxiv-2501.01636",
+   "role": "prior",
+   "loc": "Sec. 1.2; Sec. 2.1; Sec. 2.3",
+   "quote": "whispering at a volume of 40dB(A) from a distance"
+  },
+  {
+   "pid": "arxiv-2501.01636",
+   "role": "sota",
+   "loc": "Sec. 2.3; Fig. 3",
+   "quote": "were mostly below 10%, indicating accurate input"
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "role": "prior",
+   "loc": "Sec. 7.1-7.2",
+   "quote": "Data were collected from 9 participants (mean age 26.2 years; 4"
+  }
+ ],
+ "known_item_recall": {
+  "seeds": [
+   "doi-10.1109-icassp.2003.1200069",
+   "isca-whispery05",
+   "arxiv-2311.05179"
+  ],
+  "found": [
+   "doi-10.1109-icassp.2003.1200069",
+   "isca-whispery05",
+   "arxiv-2311.05179"
+  ],
+  "recall": 1.0,
+  "note": "acoustic quiet-speech recognizers cited by the target that have a record in the collection (refs. [7], [39], [41]); refs. [13], [37], [40] have none and are decided on the citing description"
+ },
+ "used_by": [
+  "silentwhisper-enabling-user-independent-ultra-low-volume-whispered-speech-recognition"
+ ],
+ "candidates": [
+  {
+   "pid": "t:ito2005whisper",
+   "pids": [
+    "t:ito2005whisper"
+   ],
+   "key": "t:analysisandrecognitionofwhisperedspeechitotakedaitakuraspeechcommunication2005as",
+   "title": "Analysis and recognition of whispered speech (Ito, Takeda, Itakura, Speech Communication 2005; ASRU 2001 version)",
+   "first_public": "2001-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "target ref. [37]; no record in the collection; decided on the citing papers' description",
+   "production": "whisper at ordinary loudness",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-tatara02_icslp",
+   "pids": [
+    "isca-tatara02_icslp"
+   ],
+   "key": "t:experimentsonrecognitionoflavaliermicrophonespeechandwhisperedspeechinrealworlde",
+   "title": "Experiments on recognition of lavalier microphone speech and whispered speech in real world environments",
+   "first_public": "2002-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "whisper at ordinary loudness",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2003.1200069",
+   "pids": [
+    "doi-10.1109-icassp.2003.1200069",
+    "isca-nakajima03_eurospeech"
+   ],
+   "key": "t:nonaudiblemurmurrecognitioninputinterfaceusingstethoscopicmicrophoneattachedtoth",
+   "title": "Non-audible murmur recognition input interface using stethoscopic microphone attached to the skin",
+   "first_public": "2003-04",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "target ref. [7]",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "asru2003-heracleous-iterative-mllr-nam",
+   "pids": [
+    "asru2003-heracleous-iterative-mllr-nam"
+   ],
+   "key": "t:accuratehiddenmarkovmodelsfornonaudiblemurmurnamrecognitionbasedoniterativesuper",
+   "title": "Accurate hidden Markov models for non-audible murmur (NAM) recognition based on iterative supervised adaptation",
+   "first_public": "2003-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "naist-4544",
+   "pids": [
+    "naist-4544"
+   ],
+   "key": "t:audiblenormalspeechandinaudiblemurmurrecognitionusingnammicrophone",
+   "title": "Audible (normal) speech and inaudible murmur recognition using NAM microphone",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "ieice2004-nakajima-nam-recognition",
+   "pids": [
+    "ieice2004-nakajima-nam-recognition",
+    "ieice-e89d-nakajima-nam-2006",
+    "doi-10.1093-ietisy-e89-d.1.1"
+   ],
+   "key": "t:nonaudiblemurmurrecognitionieice2004englishversion2006",
+   "title": "Non-audible murmur recognition (IEICE 2004; English version 2006)",
+   "first_public": "2004-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-heracleous04_interspeech",
+   "pids": [
+    "isca-heracleous04_interspeech",
+    "isca-heracleous04-interspeech"
+   ],
+   "key": "t:nonaudiblemurmurnamspeechrecognitionusingastethoscopicnammicrophone",
+   "title": "Non-audible murmur (NAM) speech recognition using a stethoscopic NAM microphone",
+   "first_public": "2004-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-jou04_interspeech",
+   "pids": [
+    "isca-jou04_interspeech"
+   ],
+   "key": "t:adaptationforsoftwhisperrecognitionusingathroatmicrophone",
+   "title": "Adaptation for soft whisper recognition using a throat microphone",
+   "first_public": "2004-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "read: adaptation on 38 sentences, test on 12 different sentences",
+   "production": "soft or faint whisper",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "naist-msc2005-takenae-nam-noise",
+   "pids": [
+    "naist-msc2005-takenae-nam-noise"
+   ],
+   "key": "t:nonaudiblemurmurnamrecognitioninnoisyenvironmentsmasterthesis",
+   "title": "Non-audible murmur (NAM) recognition in noisy environments (master thesis)",
+   "first_public": "2005-02",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-whispery05",
+   "pids": [
+    "isca-whispery05"
+   ],
+   "key": "t:whisperyspeechrecognitionusingadaptedarticulatoryfeatures",
+   "title": "Whispery speech recognition using adapted articulatory features",
+   "first_public": "2005-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "target ref. [39]",
+   "production": "whisper at ordinary loudness",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2005-215",
+   "pids": [
+    "doi-10.21437-interspeech.2005-215",
+    "isca-nakajima05_interspeech"
+   ],
+   "key": "t:remodelingofthesensorfornonaudiblemurmurnam",
+   "title": "Remodeling of the sensor for non-audible murmur (NAM)",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-heracleous05b_interspeech",
+   "pids": [
+    "isca-heracleous05b_interspeech"
+   ],
+   "key": "t:investigatingtheroleofthelombardreflexinnonaudiblemurmurnamrecognition",
+   "title": "Investigating the role of the Lombard reflex in non-audible murmur (NAM) recognition",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-heracleous05_interspeech",
+   "pids": [
+    "isca-heracleous05_interspeech",
+    "naist-4824",
+    "doi-10.1145-1107548.1107577",
+    "naist-4825",
+    "naist-specom2005-nam",
+    "oa-W2281035153"
+   ],
+   "key": "t:applicationsofnammicrophonesinspeechrecognitionforprivacyinhumanmachinecommunica",
+   "title": "Applications of NAM microphones in speech recognition for privacy in human-machine communication / A tissue-conductive acoustic sensor applied in speech recognition for privacy / Tissue-conductive unvoiced speech recognition in clean and noisy environments",
+   "first_public": "2005-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "reports of one experiment merged",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "ieice2006-nakajima-soft-silicone-nam-mic",
+   "pids": [
+    "ieice2006-nakajima-soft-silicone-nam-mic"
+   ],
+   "key": "t:developmentofsoftsiliconeconductiontypenammicrophones",
+   "title": "Development of soft silicone conduction type NAM microphones",
+   "first_public": "2006-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "doi-10.1155-2007-94068",
+   "pids": [
+    "doi-10.1155-2007-94068",
+    "eurasip2007-heracleous-tissue-conductive"
+   ],
+   "key": "t:unvoicedspeechrecognitionusingtissueconductiveacousticsensor",
+   "title": "Unvoiced speech recognition using tissue-conductive acoustic sensor",
+   "first_public": "2006-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-ru08_interspeech",
+   "pids": [
+    "isca-ru08_interspeech"
+   ],
+   "key": "t:mandarinconnecteddigitsrecognitionforwhisperedspeech",
+   "title": "Mandarin connected digits recognition for whispered speech",
+   "first_public": "2008-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "whisper at ordinary loudness",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "doi-10.1587-elex.6.77",
+   "pids": [
+    "doi-10.1587-elex.6.77"
+   ],
+   "key": "t:exploitingvisualinformationfornamrecognition",
+   "title": "Exploiting visual information for NAM recognition",
+   "first_public": "2009-01",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "naist-msc2009-nagai-nam-sat",
+   "pids": [
+    "naist-msc2009-nagai-nam-sat"
+   ],
+   "key": "t:accuracyimprovementofacousticmodelsfornonaudiblemurmurrecognitionmasterthesis",
+   "title": "Accuracy improvement of acoustic models for non-audible murmur recognition (master thesis)",
+   "first_public": "2009-02",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "naist-msc2010-hatano-nam-learning",
+   "pids": [
+    "naist-msc2010-hatano-nam-learning"
+   ],
+   "key": "t:techniquesforsupportinguserstolearnhowtoutterinnonaudiblemurmurrecognitionmaster",
+   "title": "Techniques for supporting users to learn how to utter in non-audible murmur recognition (master thesis)",
+   "first_public": "2010-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "production guidance for the quiet mode",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-heracleous10_interspeech",
+   "pids": [
+    "isca-heracleous10_interspeech",
+    "isca-heracleous10-nam",
+    "isca-heracleous10"
+   ],
+   "key": "t:nonaudiblemurmurrecognitionbasedonfusionofaudioandvisualstreams",
+   "title": "Non-audible murmur recognition based on fusion of audio and visual streams",
+   "first_public": "2010-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "icassp2011-babani-transformed-nam-sat",
+   "pids": [
+    "icassp2011-babani-transformed-nam-sat",
+    "oa-W2270281106",
+    "naist-babani-nam-sat"
+   ],
+   "key": "t:acousticmodeltrainingfornonaudiblemurmurrecognitionusingtransformednormalspeechd",
+   "title": "Acoustic model training for non-audible murmur recognition using transformed normal speech data",
+   "first_public": "2011-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "speaker-independent model",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "doi-10.1109-iscslp.2012.6423522",
+   "pids": [
+    "doi-10.1109-iscslp.2012.6423522"
+   ],
+   "key": "t:noiserobustwhisperedspeechrecognitionusinganonaudiblemurmurmicrophonewithvtscomp",
+   "title": "Noise-robust whispered speech recognition using a non-audible-murmur microphone with VTS compensation",
+   "first_public": "2012-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "whisper at ordinary loudness",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-ghaffarzadegan14-whisperasr",
+   "pids": [
+    "isca-ghaffarzadegan14-whisperasr",
+    "isca-ghaffarzadegan14_interspeech"
+   ],
+   "key": "t:modelandfeaturebasedcompensationforwhisperedspeechrecognition",
+   "title": "Model and feature based compensation for whispered speech recognition",
+   "first_public": "2014-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "read: closed and open speaker test sets",
+   "production": "whisper at ordinary loudness",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-lee14b-whisperedmandarin",
+   "pids": [
+    "isca-lee14b-whisperedmandarin",
+    "isca-lee14b_interspeech"
+   ],
+   "key": "t:awhisperedmandarincorpusforspeechtechnologyapplications",
+   "title": "A whispered Mandarin corpus for speech technology applications",
+   "first_public": "2014-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "corpus with preliminary recognition",
+   "production": "whisper at ordinary loudness",
+   "training": "neural network trained on the corpus"
+  },
+  {
+   "pid": "doi-10.4236-cs.2016.710247",
+   "pids": [
+    "doi-10.4236-cs.2016.710247"
+   ],
+   "key": "t:enhancingtheefficiencyofvoicecontrolledwheelchairsusingnamforrecognizingpartials",
+   "title": "Enhancing the efficiency of voice controlled wheelchairs using NAM for recognizing partial speech in Tamil",
+   "first_public": "2016-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "non-audible murmur, body-conducted microphone",
+   "training": "HMM recognizer trained or adapted"
+  },
+  {
+   "pid": "isca-lim16-whispertl",
+   "pids": [
+    "isca-lim16-whispertl",
+    "isca-lim16_interspeech"
+   ],
+   "key": "t:transferlearningwithbottleneckfeaturenetworksforwhisperedspeechrecognition",
+   "title": "Transfer learning with bottleneck feature networks for whispered speech recognition",
+   "first_public": "2016-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "whisper at ordinary loudness",
+   "training": "neural network trained on the corpus"
+  },
+  {
+   "pid": "pmc-5800526-whisperrec",
+   "pids": [
+    "pmc-5800526-whisperrec"
+   ],
+   "key": "t:recognizingwhisperedspeechproducedbyanindividualwithsurgicallyreconstructedlaryn",
+   "title": "Recognizing whispered speech produced by an individual with surgically reconstructed larynx using articulatory movement data",
+   "first_public": "2016-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "SLPAT 2016",
+   "production": "whisper at ordinary loudness",
+   "training": "neural network trained on the corpus"
+  },
+  {
+   "pid": "doi-10.15439-2017f153",
+   "pids": [
+    "doi-10.15439-2017f153"
+   ],
+   "key": "t:subvocalspeechrecognitionviaclosetalkmicrophoneandsurfaceelectromyogramusingdeep",
+   "title": "Subvocal speech recognition via close-talk microphone and surface electromyogram using deep learning",
+   "first_public": "2017-09",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "subvocal speech",
+   "production": "other quiet mode",
+   "training": "neural network trained on the corpus"
+  },
+  {
+   "pid": "t:grozdic2017whisper",
+   "pids": [
+    "t:grozdic2017whisper"
+   ],
+   "key": "t:whisperedspeechrecognitionusingdeepdenoisingautoencoderandinversefilteringieeeac",
+   "title": "Whispered speech recognition using deep denoising autoencoder and inverse filtering (IEEE/ACM TASLP 2017)",
+   "first_public": "2017-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "target ref. [40]; no record in the collection; decided on the citing paper's description",
+   "production": "whisper at ordinary loudness",
+   "training": "neural network trained on the corpus"
+  },
+  {
+   "pid": "t:fukumoto2018silentvoice",
+   "pids": [
+    "t:fukumoto2018silentvoice"
+   ],
+   "key": "t:silentvoiceunnoticeablevoiceinputbyingressivespeechuist2018",
+   "title": "SilentVoice: unnoticeable voice input by ingressive speech (UIST 2018)",
+   "first_public": "2018-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "target ref. [13]; no record in the collection; decided on the citing papers' description (ingressive speech below 40 dB(A))",
+   "production": "other quiet mode",
+   "training": "not determined"
+  },
+  {
+   "pid": "arxiv-2005.01972",
+   "pids": [
+    "arxiv-2005.01972"
+   ],
+   "key": "t:endtoendwhisperedspeechrecognitionwithfrequencyweightedapproachesandpseudowhispe",
+   "title": "End-to-end whispered speech recognition with frequency-weighted approaches and pseudo whisper pre-training",
+   "first_public": "2020-05",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "read: sentence-disjoint re-partition",
+   "production": "whisper at ordinary loudness",
+   "training": "neural network trained on the corpus"
+  },
+  {
+   "pid": "isca-gudepu20-whispercyc",
+   "pids": [
+    "isca-gudepu20-whispercyc"
+   ],
+   "key": "t:whisperaugmentedendtoendhybridspeechrecognitionsystemcycleganapproach",
+   "title": "Whisper augmented end-to-end/hybrid speech recognition system: CycleGAN approach",
+   "first_public": "2020-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "",
+   "production": "whisper at ordinary loudness",
+   "training": "neural network trained on the corpus"
+  },
+  {
+   "pid": "isca-agrawal21-whispervae",
+   "pids": [
+    "isca-agrawal21-whispervae"
+   ],
+   "key": "t:whisperspeechenhancementusingjointvariationalautoencoderforimprovedspeechrecogni",
+   "title": "Whisper speech enhancement using joint variational autoencoder for improved speech recognition",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "enhancement front end scored by a recognizer",
+   "production": "whisper at ordinary loudness",
+   "training": "neural network trained on the corpus"
+  },
+  {
+   "pid": "doi-10.1145-3526113.3545685",
+   "pids": [
+    "doi-10.1145-3526113.3545685",
+    "arxiv-2208.10499"
+   ],
+   "key": "t:dualvoicespeechinteractionthatdiscriminatesbetweennormalandwhisperedvoiceinput",
+   "title": "DualVoice: speech interaction that discriminates between normal and whispered voice input",
+   "first_public": "2022-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "read; same group",
+   "production": "whisper at ordinary loudness",
+   "training": "large pretrained speech model fine-tuned"
+  },
+  {
+   "pid": "arxiv-2311.05179",
+   "pids": [
+    "arxiv-2311.05179"
+   ],
+   "key": "t:improvingwhisperedspeechrecognitionperformanceusingpseudowhisperedbaseddataaugme",
+   "title": "Improving whispered speech recognition performance using pseudo-whispered based data augmentation",
+   "first_public": "2023-11",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "target ref. [41]; read",
+   "production": "whisper at ordinary loudness",
+   "training": "neural network trained on the corpus"
+  },
+  {
+   "pid": "doi-10.1145-3652920.3652925",
+   "pids": [
+    "doi-10.1145-3652920.3652925",
+    "arxiv-2408.12500"
+   ],
+   "key": "t:whispermaskanoisesuppressivemasktypemicrophoneforwhisperspeech",
+   "title": "WhisperMask: a noise suppressive mask-type microphone for whisper speech",
+   "first_public": "2024-04",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "read; same first author",
+   "production": "whisper at ordinary loudness",
+   "training": "large pretrained recognizer, no adaptation"
+  },
+  {
+   "pid": "arxiv-2407.21211",
+   "pids": [
+    "arxiv-2407.21211"
+   ],
+   "key": "t:leveragingselfsupervisedmodelsforautomaticwhisperedspeechrecognition",
+   "title": "Leveraging self-supervised models for automatic whispered speech recognition",
+   "first_public": "2024-07",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "read",
+   "production": "whisper at ordinary loudness",
+   "training": "large pretrained speech model fine-tuned"
+  },
+  {
+   "pid": "arxiv-2501.01636",
+   "pids": [
+    "arxiv-2501.01636"
+   ],
+   "key": "t:whisphonewhisperinginputearbuds",
+   "title": "Whisphone: whispering input earbuds",
+   "first_public": "2024-12",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "read; WISS 2024 Japanese version, English arXiv 2025-01",
+   "production": "soft or faint whisper",
+   "training": "large pretrained recognizer, no adaptation"
+  },
+  {
+   "pid": "arxiv-2506.16969",
+   "pids": [
+    "arxiv-2506.16969"
+   ],
+   "key": "t:statespacemodelsinefficientwhisperedandmultidialectspeechrecognition",
+   "title": "State-space models in efficient whispered and multi-dialect speech recognition",
+   "first_public": "2025-06",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "",
+   "production": "whisper at ordinary loudness",
+   "training": "large pretrained speech model fine-tuned"
+  },
+  {
+   "pid": "arxiv-2509.23833",
+   "pids": [
+    "arxiv-2509.23833",
+    "arxiv-2509-23833-aishell6w",
+    "arxiv-2509.23833-aishell6"
+   ],
+   "key": "t:aishell6whisperachinesemandarinaudiovisualwhisperspeechdatasetwithspeechrecognit",
+   "title": "AISHELL6-Whisper: a Chinese Mandarin audio-visual whisper speech dataset with speech recognition baselines",
+   "first_public": "2025-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "",
+   "production": "whisper at ordinary loudness",
+   "training": "large pretrained speech model fine-tuned"
+  },
+  {
+   "pid": "arxiv-2603.10324",
+   "pids": [
+    "arxiv-2603.10324"
+   ],
+   "key": "t:nasovoceanosemountedlowaudibilityspeechinterfaceforalwaysavailablespeechinteract",
+   "title": "NasoVoce: a nose-mounted low-audibility speech interface for always-available speech interaction",
+   "first_public": "2026-03",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "",
+   "production": "soft or faint whisper",
+   "training": "large pretrained recognizer, no adaptation"
+  },
+  {
+   "pid": "arxiv-2608.10836",
+   "pids": [
+    "arxiv-2608.10836"
+   ],
+   "key": "t:whisperawarellmselfsuperviseduncertaintylearningforrobustwhisperedspeechrecognit",
+   "title": "Whisper-Aware LLM: self-supervised uncertainty learning for robust whispered speech recognition",
+   "first_public": "2026-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": "read",
+   "production": "whisper at ordinary loudness",
+   "training": "large pretrained speech model fine-tuned"
+  },
+  {
+   "pid": "isca-auerjr01-lexicon",
+   "pids": [
+    "isca-auerjr01-lexicon"
+   ],
+   "title": "The influence of the lexicon on visual spoken word recognition",
+   "first_public": "2001",
+   "decision": "exclude",
+   "reason": "visual word recognition study",
+   "key": "t:theinfluenceofthelexicononvisualspokenwordrecognition"
+  },
+  {
+   "pid": "naist-phd2005-nakajima-nam-interface",
+   "pids": [
+    "naist-phd2005-nakajima-nam-interface"
+   ],
+   "title": "NAM Interface Communication: Development and evaluation of flesh conduction voice sensors as the basis",
+   "first_public": "2005",
+   "decision": "exclude",
+   "reason": "thesis compiling counted NAM experiments",
+   "key": "t:naminterfacecommunicationdevelopmentandevaluationoffleshconductionvoicesensorsas"
+  },
+  {
+   "pid": "asa2006-nakajima-urethane-nam-mic",
+   "pids": [
+    "asa2006-nakajima-urethane-nam-mic"
+   ],
+   "title": "Methods of fitting a nonaudible murmur microphone for daily use and development of urethane elastomer duplex structure type nonaudible murmur microphone",
+   "first_public": "2006",
+   "decision": "exclude",
+   "reason": "hardware or implementation report, no recognizer",
+   "key": "t:methodsoffittinganonaudiblemurmurmicrophonefordailyuseanddevelopmentofurethaneel"
+  },
+  {
+   "pid": "isca-kojima06_interspeech",
+   "pids": [
+    "isca-kojima06_interspeech"
+   ],
+   "title": "Speaker Verification with Non-Audible Murmur Segments",
+   "first_public": "2006",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:speakerverificationwithnonaudiblemurmursegments"
+  },
+  {
+   "pid": "asa2006-kojima-nam-speaker-verification",
+   "pids": [
+    "asa2006-kojima-nam-speaker-verification"
+   ],
+   "title": "Study on nonaudible murmur speaker verification using multiple session data",
+   "first_public": "2006",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:studyonnonaudiblemurmurspeakerverificationusingmultiplesessiondata"
+  },
+  {
+   "pid": "ieice2007-nakamura-laryngectomee-vc",
+   "pids": [
+    "ieice2007-nakamura-laryngectomee-vc"
+   ],
+   "title": "A Speech Communication Aid System for Total Laryngectomees Using Voice Conversion of Body-Transmitted Artificial Speech",
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:aspeechcommunicationaidsystemfortotallaryngectomeesusingvoiceconversionofbodytra"
+  },
+  {
+   "pid": "isca-zhang07d_interspeech",
+   "pids": [
+    "isca-zhang07d_interspeech"
+   ],
+   "title": "Analysis and Classification of Speech Mode: Whispered through Shouted",
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:analysisandclassificationofspeechmodewhisperedthroughshouted"
+  },
+  {
+   "pid": "jasj2007-nakajima-urethane-nam-mic",
+   "pids": [
+    "jasj2007-nakajima-urethane-nam-mic"
+   ],
+   "title": "Attachment methods for daily use of NAM microphones: development of a urethane-elastomer NAM microphone",
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "hardware or implementation report, no recognizer",
+   "key": "t:attachmentmethodsfordailyuseofnammicrophonesdevelopmentofaurethaneelastomernammi"
+  },
+  {
+   "pid": "isca-dohen07-whisperfocus",
+   "pids": [
+    "isca-dohen07-whisperfocus"
+   ],
+   "title": "Auditory-visual perception of acoustically degraded prosodic contrastive focus in French",
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:auditoryvisualperceptionofacousticallydegradedprosodiccontrastivefocusinfrench"
+  },
+  {
+   "pid": "isca-nakamura07_interspeech",
+   "pids": [
+    "isca-nakamura07_interspeech"
+   ],
+   "title": "Impact of Various Small Sound Source Signals on Voice Conversion Accuracy in Speech Communication Aid for Laryngectomees",
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:impactofvarioussmallsoundsourcesignalsonvoiceconversionaccuracyinspeechcommunica"
+  },
+  {
+   "pid": "naist-msc2007-kojima-nam-verification",
+   "pids": [
+    "naist-msc2007-kojima-nam-verification"
+   ],
+   "title": "Speaker Verification using Non-Audible Murmur",
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:speakerverificationusingnonaudiblemurmur"
+  },
+  {
+   "pid": "isca-okamoto07_interspeech",
+   "pids": [
+    "isca-okamoto07_interspeech"
+   ],
+   "title": "Study on Speaker Verification with Non-Audible Murmur Segments",
+   "first_public": "2007",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:studyonspeakerverificationwithnonaudiblemurmursegments"
+  },
+  {
+   "pid": "naist-msc2008-okamoto-nam-verification",
+   "pids": [
+    "naist-msc2008-okamoto-nam-verification"
+   ],
+   "title": "Accuracy Improvement of Personal Authentication Using Non-audible Murmur",
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:accuracyimprovementofpersonalauthenticationusingnonaudiblemurmur"
+  },
+  {
+   "pid": "isca-nakamura08b_interspeech",
+   "pids": [
+    "isca-nakamura08b_interspeech"
+   ],
+   "title": "Evaluation of Speaking-Aid System with Voice Conversion for Laryngectomees Toward Its Use in Practical Environments",
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:evaluationofspeakingaidsystemwithvoiceconversionforlaryngectomeestowarditsuseinp"
+  },
+  {
+   "pid": "isca-tran08_interspeech",
+   "pids": [
+    "isca-tran08_interspeech"
+   ],
+   "title": "Improvement to a NAM captured whisper-to-speech system",
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:improvementtoanamcapturedwhispertospeechsystem"
+  },
+  {
+   "pid": "doi-10.21437-speechprosody.2008-25",
+   "pids": [
+    "doi-10.21437-speechprosody.2008-25"
+   ],
+   "title": "Predicting F0 and voicing from NAM-captured whispered speech",
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:predictingf0andvoicingfromnamcapturedwhisperedspeech"
+  },
+  {
+   "pid": "doi-10.1250-ast.29.195",
+   "pids": [
+    "doi-10.1250-ast.29.195"
+   ],
+   "title": "Vocal tract shapes of non-audible murmur production",
+   "first_public": "2008",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:vocaltractshapesofnonaudiblemurmurproduction"
+  },
+  {
+   "pid": "isca-holzrichter09_radar",
+   "pids": [
+    "isca-holzrichter09_radar"
+   ],
+   "title": "Characterizing Silent and Pseudo-Silent Speech using Radar-like Sensors",
+   "first_public": "2009",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:characterizingsilentandpseudosilentspeechusingradarlikesensors"
+  },
+  {
+   "pid": "doi-10.1250-ast.30.139",
+   "pids": [
+    "doi-10.1250-ast.30.139"
+   ],
+   "title": "Frequency characteristics of several non-audible murmur (NAM) microphones",
+   "first_public": "2009",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:frequencycharacteristicsofseveralnonaudiblemurmurnammicrophones"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.11.005",
+   "pids": [
+    "doi-10.1016-j.specom.2009.11.005"
+   ],
+   "title": "Improvement to a NAM-captured whisper-to-speech system",
+   "first_public": "2009",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:improvementtoanamcapturedwhispertospeechsystem"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-224",
+   "pids": [
+    "doi-10.21437-interspeech.2009-224"
+   ],
+   "title": "Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone",
+   "first_public": "2009",
+   "decision": "exclude",
+   "reason": "overview of murmur conversion and enhancement, no new recognizer",
+   "key": "t:technologiesforprocessingbodyconductedspeechdetectedwithnonaudiblemurmurmicropho"
+  },
+  {
+   "pid": "isca-toda09_interspeech",
+   "pids": [
+    "isca-toda09_interspeech"
+   ],
+   "title": "Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone",
+   "first_public": "2009",
+   "decision": "exclude",
+   "reason": "overview of murmur conversion and enhancement, no new recognizer",
+   "key": "t:technologiesforprocessingbodyconductedspeechdetectedwithnonaudiblemurmurmicropho"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2009.4960405",
+   "pids": [
+    "doi-10.1109-icassp.2009.4960405"
+   ],
+   "title": "Voice conversion for various types of body transmitted speech",
+   "first_public": "2009",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:voiceconversionforvarioustypesofbodytransmittedspeech"
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "pids": [
+    "doi-10.5220-0002814100220031"
+   ],
+   "title": "A Spectral Mapping Method for EMG-based Recognition of Silent Speech",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:aspectralmappingmethodforemgbasedrecognitionofsilentspeech"
+  },
+  {
+   "pid": "apsipa2010-deguchi-acoustic-compensation",
+   "pids": [
+    "apsipa2010-deguchi-acoustic-compensation"
+   ],
+   "title": "Acoustic Compensation Method for Accepting Different Recording Devices in Body-Conducted Voice Conversion",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:acousticcompensationmethodforacceptingdifferentrecordingdevicesinbodyconductedvo"
+  },
+  {
+   "pid": "w-2256880750",
+   "pids": [
+    "w-2256880750"
+   ],
+   "title": "Acoustic compensation method for accepting different recording devices in body-conducted voice conversion",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:acousticcompensationmethodforacceptingdifferentrecordingdevicesinbodyconductedvo"
+  },
+  {
+   "pid": "doi-10.1587-transinf.e93.d.1909",
+   "pids": [
+    "doi-10.1587-transinf.e93.d.1909"
+   ],
+   "title": "Evaluation of extremely small sound source signals used in speaking-aid system with statistical voice conversion",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:evaluationofextremelysmallsoundsourcesignalsusedinspeakingaidsystemwithstatistic"
+  },
+  {
+   "pid": "pmc-3715375-invsr",
+   "pids": [
+    "pmc-3715375-invsr"
+   ],
+   "title": "Investigating Speechreading and Deafness",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:investigatingspeechreadinganddeafness"
+  },
+  {
+   "pid": "isca-otani10_interspeech",
+   "pids": [
+    "isca-otani10_interspeech"
+   ],
+   "title": "Physics of Body-Conducted Silent Speech: Production, Propagation and Representation of Non-Audible Murmur",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:physicsofbodyconductedsilentspeechproductionpropagationandrepresentationofnonaud"
+  },
+  {
+   "pid": "w-2246823171",
+   "pids": [
+    "w-2246823171"
+   ],
+   "title": "Silent Communication: whispered speech-to-clear speech conversion",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:silentcommunicationwhisperedspeechtoclearspeechconversion"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "pids": [
+    "doi-10.1016-j.specom.2009.08.002"
+   ],
+   "title": "Silent speech interfaces",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "review",
+   "key": "t:silentspeechinterfaces"
+  },
+  {
+   "pid": "naist-phd2010-nakamura-el-vc",
+   "pids": [
+    "naist-phd2010-nakamura-el-vc"
+   ],
+   "title": "Speaking-Aid Systems Using Statistical Voice Conversion for Electrolaryngeal Speech",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:speakingaidsystemsusingstatisticalvoiceconversionforelectrolaryngealspeech"
+  },
+  {
+   "pid": "isca-nakamura10_interspeech",
+   "pids": [
+    "isca-nakamura10_interspeech"
+   ],
+   "title": "The Use of Air-Pressure Sensor in Electrolaryngeal Speech Enhancement Based on Statistical Voice Conversion",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:theuseofairpressuresensorinelectrolaryngealspeechenhancementbasedonstatisticalvo"
+  },
+  {
+   "pid": "doi-10.1121-1.3384185",
+   "pids": [
+    "doi-10.1121-1.3384185"
+   ],
+   "title": "Voice conversion for enhancing various types of body-conducted speech detected with non-audible murmur microphone",
+   "first_public": "2010",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:voiceconversionforenhancingvarioustypesofbodyconductedspeechdetectedwithnonaudib"
+  },
+  {
+   "pid": "issp2011-hueber-ema-silent",
+   "pids": [
+    "issp2011-hueber-ema-silent"
+   ],
+   "title": "Differences in articulatory strategies between silent, whispered and normal speech? A pilot study using electromagnetic articulography",
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:differencesinarticulatorystrategiesbetweensilentwhisperedandnormalspeechapilotst"
+  },
+  {
+   "pid": "isca-ishi11_interspeech",
+   "pids": [
+    "isca-ishi11_interspeech"
+   ],
+   "title": "Improved Acoustic Characterization of Breathy and Whispery Voices",
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:improvedacousticcharacterizationofbreathyandwhisperyvoices"
+  },
+  {
+   "pid": "doi-10.1587-transfun.e94.a.1779",
+   "pids": [
+    "doi-10.1587-transfun.e94.a.1779"
+   ],
+   "title": "Numerical Simulation of Air Flow through Glottis during Very Weak Whisper Sound Production",
+   "first_public": "2011",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:numericalsimulationofairflowthroughglottisduringveryweakwhispersoundproduction"
+  },
+  {
+   "pid": "isspit2012-itoi-blind-speech-extraction-nam",
+   "pids": [
+    "isspit2012-itoi-blind-speech-extraction-nam"
+   ],
+   "title": "Blind Speech Extraction for Non-Audible Murmur Speech with Speaker's Movement Noise",
+   "first_public": "2012",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:blindspeechextractionfornonaudiblemurmurspeechwithspeakersmovementnoise"
+  },
+  {
+   "pid": "doi-10.1109-isspit.2012.6621308",
+   "pids": [
+    "doi-10.1109-isspit.2012.6621308"
+   ],
+   "title": "Blind speech extraction for non-audible murmur with speaker's movement noise",
+   "first_public": "2012",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:blindspeechextractionfornonaudiblemurmurwithspeakersmovementnoise"
+  },
+  {
+   "pid": "doi-10.7488-ds-2994",
+   "pids": [
+    "doi-10.7488-ds-2994"
+   ],
+   "title": "CSTR NAM TIMIT Plus (Version 0.8)",
+   "first_public": "2012",
+   "decision": "exclude",
+   "reason": "corpus without a recognizer",
+   "key": "t:cstrnamtimitplusversion08"
+  },
+  {
+   "pid": "oa-W7208329458",
+   "pids": [
+    "oa-W7208329458"
+   ],
+   "title": "リアルタイム統計的声質変換のDSP上への実装 (Real-time statistical voice conversion implementation on DSP)",
+   "first_public": "2013",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:リアルタイム統計的声質変換のdsp上への実装realtimestatisticalvoiceconversionimplementationondsp"
+  },
+  {
+   "pid": "naist-tsuruta-nam-intel",
+   "pids": [
+    "naist-tsuruta-nam-intel"
+   ],
+   "title": "Improving Intelligibility of Enhanced Non-Audible Murmur Speech in Noisy Environments",
+   "first_public": "2015",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:improvingintelligibilityofenhancednonaudiblemurmurspeechinnoisyenvironments"
+  },
+  {
+   "pid": "oa-W7208151103",
+   "pids": [
+    "oa-W7208151103"
+   ],
+   "title": "Improving intelligibility of Nonaudible Murmur Enhancement in Noisy Environments / 非可聴つぶやき強調音声の雑音環境下における明瞭性改善",
+   "first_public": "2015",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:improvingintelligibilityofnonaudiblemurmurenhancementinnoisyenvironments非可聴つぶやき強"
+  },
+  {
+   "pid": "isca-tajiri15-namenha",
+   "pids": [
+    "isca-tajiri15-namenha"
+   ],
+   "title": "Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones",
+   "first_public": "2015",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:nonaudiblemurmurenhancementbasedonstatisticalconversionusingairandbodyconductive"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2015-583",
+   "pids": [
+    "doi-10.21437-interspeech.2015-583"
+   ],
+   "title": "Non-audible murmur enhancement based on statistical conversion using air- and body-conductive microphones in noisy environments",
+   "first_public": "2015",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:nonaudiblemurmurenhancementbasedonstatisticalconversionusingairandbodyconductive"
+  },
+  {
+   "pid": "naist-tsuruda-2015-nam-noise",
+   "pids": [
+    "naist-tsuruda-2015-nam-noise"
+   ],
+   "title": "非可聴つぶやき強調音声の雑音環境下における明瞭性改善",
+   "first_public": "2015",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:非可聴つぶやき強調音声の雑音環境下における明瞭性改善"
+  },
+  {
+   "pid": "isca-meenakshi17-whisperedvu",
+   "pids": [
+    "isca-meenakshi17-whisperedvu"
+   ],
+   "title": "A robust Voiced/Unvoiced phoneme classification from whispered speech using the \"Color\" representation",
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:arobustvoicedunvoicedphonemeclassificationfromwhisperedspeechusingthecolorrepres"
+  },
+  {
+   "pid": "isca-blaylock17_beatbox",
+   "pids": [
+    "isca-blaylock17_beatbox"
+   ],
+   "title": "Sounds of the Human Vocal Tract",
+   "first_public": "2017",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:soundsofthehumanvocaltract"
+  },
+  {
+   "pid": "doi-10.14419-ijet.v7i2.32.15723",
+   "pids": [
+    "doi-10.14419-ijet.v7i2.32.15723"
+   ],
+   "title": "Conversion of body conducted unvoiced speech (murmur) to normal speech using hidden Markov model (HMM)",
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:conversionofbodyconductedunvoicedspeechmurmurtonormalspeechusinghiddenmarkovmode"
+  },
+  {
+   "pid": "isca-shah18-inca",
+   "pids": [
+    "isca-shah18-inca"
+   ],
+   "title": "Effectiveness of Dynamic Features in INCA and Temporal Context-INCA",
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "alignment for murmur conversion, no recognizer",
+   "key": "t:effectivenessofdynamicfeaturesinincaandtemporalcontextinca"
+  },
+  {
+   "pid": "isca-shah18b-gannam",
+   "pids": [
+    "isca-shah18b-gannam"
+   ],
+   "title": "Effectiveness of Generative Adversarial Network for Non-Audible Murmur-to-Whisper Speech Conversion",
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:effectivenessofgenerativeadversarialnetworkfornonaudiblemurmurtowhisperspeechcon"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2018.8461596",
+   "pids": [
+    "doi-10.1109-icassp.2018.8461596"
+   ],
+   "title": "Visual-Only Recognition of Normal, Whispered and Silent Speech",
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:visualonlyrecognitionofnormalwhisperedandsilentspeech"
+  },
+  {
+   "pid": "isca-meenakshi18-whisper2neutral",
+   "pids": [
+    "isca-meenakshi18-whisper2neutral"
+   ],
+   "title": "Whispered speech to neutral speech conversion using bidirectional LSTMs",
+   "first_public": "2018",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:whisperedspeechtoneutralspeechconversionusingbidirectionallstms"
+  },
+  {
+   "pid": "isca-ashihara19-whisperdet",
+   "pids": [
+    "isca-ashihara19-whisperdet"
+   ],
+   "title": "Neural Whispered Speech Detection with Imbalanced Learning",
+   "first_public": "2019",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:neuralwhisperedspeechdetectionwithimbalancedlearning"
+  },
+  {
+   "pid": "isca-naini19-whispercos",
+   "pids": [
+    "isca-naini19-whispercos"
+   ],
+   "title": "Whisper to neutral mapping using cosine similarity maximization in i-vector space for speaker veriﬁcation",
+   "first_public": "2019",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:whispertoneutralmappingusingcosinesimilaritymaximizationinivectorspaceforspeaker"
+  },
+  {
+   "pid": "isca-naini20-whisperactivity",
+   "pids": [
+    "isca-naini20-whisperactivity"
+   ],
+   "title": "Whisper activity detection using CNN-LSTM based attention pooling network trained for a speaker",
+   "first_public": "2020",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:whisperactivitydetectionusingcnnlstmbasedattentionpoolingnetworktrainedforaspeak"
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "pids": [
+    "doi-10.3390-s21041399"
+   ],
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "review",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview"
+  },
+  {
+   "pid": "pmc-7922488-biosigspeech",
+   "pids": [
+    "pmc-7922488-biosigspeech"
+   ],
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "review",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview"
+  },
+  {
+   "pid": "doi-10.1038-s42003-021-02578-0",
+   "pids": [
+    "doi-10.1038-s42003-021-02578-0"
+   ],
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordingsofneura"
+  },
+  {
+   "pid": "pmc-8460739-realtimesynth",
+   "pids": [
+    "pmc-8460739-realtimesynth"
+   ],
+   "title": "Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity",
+   "first_public": "2021",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:realtimesynthesisofimaginedspeechprocessesfromminimallyinvasiverecordingsofneura"
+  },
+  {
+   "pid": "isca-ardaillon22-whisperdec",
+   "pids": [
+    "isca-ardaillon22-whisperdec"
+   ],
+   "title": "Voicing decision based on phonemes classification and spectral moments for whisper-to-speech conversion",
+   "first_public": "2022",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:voicingdecisionbasedonphonemesclassificationandspectralmomentsforwhispertospeech"
+  },
+  {
+   "pid": "arxiv-2307.03168",
+   "pids": [
+    "arxiv-2307.03168"
+   ],
+   "title": "Recovering implicit pitch contours from formants in whispered speech",
+   "first_public": "2023",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:recoveringimplicitpitchcontoursfromformantsinwhisperedspeech"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-5443479-v1",
+   "pids": [
+    "doi-10.21203-rs.3.rs-5443479-v1"
+   ],
+   "title": "Integrating Gray Wolf Optimization with Deep Learning for Enhancing NAM-to-Speech Conversion",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:integratinggraywolfoptimizationwithdeeplearningforenhancingnamtospeechconversion"
+  },
+  {
+   "pid": "arxiv-2408.14797",
+   "pids": [
+    "arxiv-2408.14797"
+   ],
+   "title": "MaskCycleGAN-based Whisper to Normal Speech Conversion",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:maskcycleganbasedwhispertonormalspeechconversion"
+  },
+  {
+   "pid": "arxiv-2408.13746",
+   "pids": [
+    "arxiv-2408.13746"
+   ],
+   "title": "Quartered Spectral Envelope and 1D-CNN-based Classification of Normally Phonated and Whispered Speech",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:quarteredspectralenvelopeand1dcnnbasedclassificationofnormallyphonatedandwhisper"
+  },
+  {
+   "pid": "pmc-11233651-aafddk",
+   "pids": [
+    "pmc-11233651-aafddk"
+   ],
+   "title": "Speech's syllabic rhythm and articulatory features produced under different auditory feedback conditions identify Parkinsonism",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:speechssyllabicrhythmandarticulatoryfeaturesproducedunderdifferentauditoryfeedba"
+  },
+  {
+   "pid": "pmc-11783984-phonological-store",
+   "pids": [
+    "pmc-11783984-phonological-store"
+   ],
+   "title": "The phonological store of working memory: A critique and an alternative, perceptual-motor, approach to verbal short-term memory",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "review",
+   "key": "t:thephonologicalstoreofworkingmemoryacritiqueandanalternativeperceptualmotorappro"
+  },
+  {
+   "pid": "arxiv-2407.18541",
+   "pids": [
+    "arxiv-2407.18541"
+   ],
+   "title": "Towards Improving NAM-to-Speech Synthesis Intelligibility using Self-Supervised Speech Models",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:towardsimprovingnamtospeechsynthesisintelligibilityusingselfsupervisedspeechmode"
+  },
+  {
+   "pid": "isca-shah24-namssl",
+   "pids": [
+    "isca-shah24-namssl"
+   ],
+   "title": "Towards Improving NAM-to-Speech Synthesis Intelligibility using Self-Supervised Speech Models",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:towardsimprovingnamtospeechsynthesisintelligibilityusingselfsupervisedspeechmode"
+  },
+  {
+   "pid": "arxiv-2411-09243-unifpar",
+   "pids": [
+    "arxiv-2411-09243-unifpar"
+   ],
+   "title": "Towards unified neural decoding of perceived, spoken and imagined speech from EEG signals",
+   "first_public": "2024",
+   "decision": "exclude",
+   "reason": "neural recording or cognition study",
+   "key": "t:towardsunifiedneuraldecodingofperceivedspokenandimaginedspeechfromeegsignals"
+  },
+  {
+   "pid": "arxiv-2506.06675",
+   "pids": [
+    "arxiv-2506.06675"
+   ],
+   "title": "Accurate analysis of the pitch pulse-based magnitude/phase structure of natural vowels and assessment of three lightweight time/frequency voicing restoration methods",
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:accurateanalysisofthepitchpulsebasedmagnitudephasestructureofnaturalvowelsandass"
+  },
+  {
+   "pid": "arxiv-2412.18839",
+   "pids": [
+    "arxiv-2412.18839"
+   ],
+   "title": "Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset",
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "conversion, no recognizer",
+   "key": "t:advancingnamtospeechconversionwithnovelmethodsandthemultinamdataset"
+  },
+  {
+   "pid": "pmc-11829918-speechmode",
+   "pids": [
+    "pmc-11829918-speechmode"
+   ],
+   "title": "Brain Dynamics of Speech Modes Encoding: Loud and Whispered Speech Versus Standard Speech",
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "neural recording or cognition study",
+   "key": "t:braindynamicsofspeechmodesencodingloudandwhisperedspeechversusstandardspeech"
+  },
+  {
+   "pid": "arxiv-2511.07918-thetasynch",
+   "pids": [
+    "arxiv-2511.07918-thetasynch"
+   ],
+   "title": "Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined",
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "neural recording or cognition study",
+   "key": "t:distinctthetasynchronyacrossspeechmodesperceivedspokenwhisperedandimagined"
+  },
+  {
+   "pid": "isca-shah25-nammultitask",
+   "pids": [
+    "isca-shah25-nammultitask"
+   ],
+   "title": "NAM-to-Speech Conversion with Multitask-Enhanced Autoregressive Models",
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "conversion, no recognizer",
+   "key": "t:namtospeechconversionwithmultitaskenhancedautoregressivemodels"
+  },
+  {
+   "pid": "arxiv-2510.27247",
+   "pids": [
+    "arxiv-2510.27247"
+   ],
+   "title": "Reconstructing Unseen Sentences from Speech-related Biosignals for Open-vocabulary Neural Communication",
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:reconstructingunseensentencesfromspeechrelatedbiosignalsforopenvocabularyneuralc"
+  },
+  {
+   "pid": "doi-10.1109-access.2025.3612004",
+   "pids": [
+    "doi-10.1109-access.2025.3612004"
+   ],
+   "title": "SilentWhisper: Enabling User-Independent Ultra-Low Volume Whispered Speech Recognition",
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "the target",
+   "key": "t:silentwhisperenablinguserindependentultralowvolumewhisperedspeechrecognition"
+  },
+  {
+   "pid": "doi-10.3390-brainsci15050451",
+   "pids": [
+    "doi-10.3390-brainsci15050451"
+   ],
+   "title": "The Neural Mechanisms of Private Speech in Second Language Learners' Oral Production: An fNIRS Study",
+   "first_public": "2025",
+   "decision": "exclude",
+   "reason": "neural recording or cognition study",
+   "key": "t:theneuralmechanismsofprivatespeechinsecondlanguagelearnersoralproductionanfnirss"
+  },
+  {
+   "pid": "pmc-13446743-endog-rhythm",
+   "pids": [
+    "pmc-13446743-endog-rhythm"
+   ],
+   "title": "Endogenous auditory and motor brain rhythms predict individual speech tracking",
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "neural recording or cognition study",
+   "key": "t:endogenousauditoryandmotorbrainrhythmspredictindividualspeechtracking"
+  },
+  {
+   "pid": "arxiv-2604.20229",
+   "pids": [
+    "arxiv-2604.20229"
+   ],
+   "title": "Enhancing Speaker Verification with Whispered Speech via Post-Processing",
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:enhancingspeakerverificationwithwhisperedspeechviapostprocessing"
+  },
+  {
+   "pid": "arxiv-2603.04296",
+   "pids": [
+    "arxiv-2603.04296"
+   ],
+   "title": "FlowW2N: Whispered-to-Normal Speech Conversion via Flow-Matching",
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:floww2nwhisperedtonormalspeechconversionviaflowmatching"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "pids": [
+    "arxiv-2603.11877"
+   ],
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "review",
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodelsacomprehensivetaxonomyandsyst"
+  },
+  {
+   "pid": "pmc-13038976-articsupp",
+   "pids": [
+    "pmc-13038976-articsupp"
+   ],
+   "title": "Variability and methodological choices in articulatory suppression tasks: a review",
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "review",
+   "key": "t:variabilityandmethodologicalchoicesinarticulatorysuppressiontasksareview"
+  },
+  {
+   "pid": "arxiv-2603.08046",
+   "pids": [
+    "arxiv-2603.08046"
+   ],
+   "title": "WhispEar: A Bi-directional Framework for Scaling Whispered Speech Conversion via Pseudo-Parallel Whisper Generation",
+   "first_public": "2026",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:whispearabidirectionalframeworkforscalingwhisperedspeechconversionviapseudoparal"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2024.114924",
+   "pids": [
+    "doi-10.1016-j.celrep.2024.114924"
+   ],
+   "title": "A brain-to-text framework for decoding natural tonal sentences",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "neural recording or cognition study",
+   "key": "t:abraintotextframeworkfordecodingnaturaltonalsentences"
+  },
+  {
+   "pid": "doi-10.1109-iccme.2012.6275604",
+   "pids": [
+    "doi-10.1109-iccme.2012.6275604"
+   ],
+   "title": "Statistical approaches to enhancement of body-conducted speech detected with non-audible murmur microphone",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:statisticalapproachestoenhancementofbodyconductedspeechdetectedwithnonaudiblemur"
+  },
+  {
+   "pid": "doi-10.1145-3544548.3580706",
+   "pids": [
+    "doi-10.1145-3544548.3580706"
+   ],
+   "title": "WESPER: zero-shot and realtime whisper to normal voice conversion for whisper-based speech interactions",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, no recognizer (same group)",
+   "key": "t:wesperzeroshotandrealtimewhispertonormalvoiceconversionforwhisperbasedspeechinte"
+  },
+  {
+   "pid": "isca-carlin06_interspeech",
+   "pids": [
+    "isca-carlin06_interspeech"
+   ],
+   "title": "Unsupervised detection of whispered speech in the presence of normal phonation",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:unsuperviseddetectionofwhisperedspeechinthepresenceofnormalphonation"
+  },
+  {
+   "pid": "isca-heeren09_interspeech",
+   "pids": [
+    "isca-heeren09_interspeech"
+   ],
+   "title": "Perception and production of boundary tones in whispered Dutch",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:perceptionandproductionofboundarytonesinwhispereddutch"
+  },
+  {
+   "pid": "isca-janke10",
+   "pids": [
+    "isca-janke10"
+   ],
+   "title": "Impact of lack of acoustic feedback in EMG-based silent speech recognition",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition"
+  },
+  {
+   "pid": "isca-nakagiri06_interspeech",
+   "pids": [
+    "isca-nakagiri06_interspeech"
+   ],
+   "title": "NAM-to-whisper voice conversion",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:namtowhispervoiceconversion"
+  },
+  {
+   "pid": "isca-nakamura06b_interspeech",
+   "pids": [
+    "isca-nakamura06b_interspeech"
+   ],
+   "title": "Speaking aid system for total laryngectomees using voice conversion of body transmitted artificial speech",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:speakingaidsystemfortotallaryngectomeesusingvoiceconversionofbodytransmittedarti"
+  },
+  {
+   "pid": "isca-okamoto08_interspeech",
+   "pids": [
+    "isca-okamoto08_interspeech"
+   ],
+   "title": "Speaker verification with non-audible murmur segments by combining global alignment kernel and penalized logistic regression machine",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:speakerverificationwithnonaudiblemurmursegmentsbycombiningglobalalignmentkernela"
+  },
+  {
+   "pid": "isca-otani10",
+   "pids": [
+    "isca-otani10"
+   ],
+   "title": "Physics of body-conducted silent speech: production, propagation and representation of non-audible murmur",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:physicsofbodyconductedsilentspeechproductionpropagationandrepresentationofnonaud"
+  },
+  {
+   "pid": "isca-ribeiro21_interspeech",
+   "pids": [
+    "isca-ribeiro21_interspeech"
+   ],
+   "title": "Silent versus modal multi-speaker speech recognition from ultrasound and video",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:silentversusmodalmultispeakerspeechrecognitionfromultrasoundandvideo"
+  },
+  {
+   "pid": "isca-toda05_interspeech",
+   "pids": [
+    "isca-toda05_interspeech"
+   ],
+   "title": "NAM-to-speech conversion with Gaussian mixture models",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:namtospeechconversionwithgaussianmixturemodels"
+  },
+  {
+   "pid": "isca-wesseling06_interspeech",
+   "pids": [
+    "isca-wesseling06_interspeech"
+   ],
+   "title": "On the sufficiency and redundancy of pitch for TRP projection",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:onthesufficiencyandredundancyofpitchfortrpprojection"
+  },
+  {
+   "pid": "isca-zeroual05_interspeech",
+   "pids": [
+    "isca-zeroual05_interspeech"
+   ],
+   "title": "Physiological study of whispered speech in Moroccan Arabic",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:physiologicalstudyofwhisperedspeechinmoroccanarabic"
+  },
+  {
+   "pid": "isca-moriguchi13_interspeech",
+   "pids": [
+    "isca-moriguchi13_interspeech"
+   ],
+   "title": "A Digital Signal Processor Implementation of Silent/Electrolaryngeal Speech Enhancement based on Real-Time Statistical Voice Conversion",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:adigitalsignalprocessorimplementationofsilentelectrolaryngealspeechenhancementba"
+  },
+  {
+   "pid": "isca-meenakshi15_interspeech",
+   "pids": [
+    "isca-meenakshi15_interspeech"
+   ],
+   "title": "A discriminative analysis within and across voiced and unvoiced consonants in neutral and whispered speech in multiple Indian languages",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:adiscriminativeanalysiswithinandacrossvoicedandunvoicedconsonantsinneutralandwhi"
+  },
+  {
+   "pid": "arxiv-2303.07442",
+   "pids": [
+    "arxiv-2303.07442"
+   ],
+   "title": "A processing framework to access large quantities of whispered speech found in ASMR",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "corpus processing framework, no recognizer",
+   "key": "t:aprocessingframeworktoaccesslargequantitiesofwhisperedspeechfoundinasmr"
+  },
+  {
+   "pid": "isca-meenakshi17_interspeech",
+   "pids": [
+    "isca-meenakshi17_interspeech"
+   ],
+   "title": "A robust Voiced/Unvoiced phoneme classification from whispered speech using the ‘color’ of whispered phonemes and Deep Neural Network",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:arobustvoicedunvoicedphonemeclassificationfromwhisperedspeechusingthecolorofwhis"
+  },
+  {
+   "pid": "isca-wenndt02_icslp",
+   "pids": [
+    "isca-wenndt02_icslp"
+   ],
+   "title": "A study on the classification of whispered and normally phonated speech",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:astudyontheclassificationofwhisperedandnormallyphonatedspeech"
+  },
+  {
+   "pid": "isca-fan11_interspeech",
+   "pids": [
+    "isca-fan11_interspeech"
+   ],
+   "title": "Acoustic Analysis of Whispered Speech for Phoneme and Speaker Dependency",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:acousticanalysisofwhisperedspeechforphonemeandspeakerdependency"
+  },
+  {
+   "pid": "isca-wojdel02_icslp",
+   "pids": [
+    "isca-wojdel02_icslp"
+   ],
+   "title": "An audio-visual corpus for multimodal speech recognition in Dutch language",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:anaudiovisualcorpusformultimodalspeechrecognitionindutchlanguage"
+  },
+  {
+   "pid": "isca-maruri21_interspeech",
+   "pids": [
+    "isca-maruri21_interspeech"
+   ],
+   "title": "Analysis of Contextual Voice Changes in Remote Meetings",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:analysisofcontextualvoicechangesinremotemeetings"
+  },
+  {
+   "pid": "isca-nabelek92b_icslp",
+   "pids": [
+    "isca-nabelek92b_icslp"
+   ],
+   "title": "Coding of voicing in whispered plosives",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:codingofvoicinginwhisperedplosives"
+  },
+  {
+   "pid": "isca-obin12_interspeech",
+   "pids": [
+    "isca-obin12_interspeech"
+   ],
+   "title": "Cries and Whispers: Classification of Vocal Effort in Expressive Speech",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:criesandwhispersclassificationofvocaleffortinexpressivespeech"
+  },
+  {
+   "pid": "arxiv-2511.07918",
+   "pids": [
+    "arxiv-2511.07918"
+   ],
+   "title": "Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "neural recording or cognition study",
+   "key": "t:distinctthetasynchronyacrossspeechmodesperceivedspokenwhisperedandimagined"
+  },
+  {
+   "pid": "isca-wu23e_interspeech",
+   "pids": [
+    "isca-wu23e_interspeech"
+   ],
+   "title": "Dual-Mode NAM: Effective Top-K Context Injection for End-to-End ASR",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "neural associative memory for context biasing, not murmur",
+   "key": "t:dualmodenameffectivetopkcontextinjectionforendtoendasr"
+  },
+  {
+   "pid": "isca-shah18b_interspeech",
+   "pids": [
+    "isca-shah18b_interspeech"
+   ],
+   "title": "Effectiveness of Generative Adversarial Network for Non-Audible Murmur-to-Whisper Speech Conversion",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:effectivenessofgenerativeadversarialnetworkfornonaudiblemurmurtowhisperspeechcon"
+  },
+  {
+   "pid": "arxiv-2212.01775",
+   "pids": [
+    "arxiv-2212.01775"
+   ],
+   "title": "Generative Models for Improved Naturalness, Intelligibility, and Voicing of Whispered Speech",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:generativemodelsforimprovednaturalnessintelligibilityandvoicingofwhisperedspeech"
+  },
+  {
+   "pid": "arxiv-2305.02147",
+   "pids": [
+    "arxiv-2305.02147"
+   ],
+   "title": "Improved Vocal Effort Transfer Vector Estimation for Vocal Effort-Robust Speaker Verification",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:improvedvocalefforttransfervectorestimationforvocaleffortrobustspeakerverificati"
+  },
+  {
+   "pid": "isca-gusev24_interspeech",
+   "pids": [
+    "isca-gusev24_interspeech"
+   ],
+   "title": "Improvement Speaker Similarity for Zero-Shot Any-to-Any Voice Conversion of Whispered and Regular Speech",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:improvementspeakersimilarityforzeroshotanytoanyvoiceconversionofwhisperedandregu"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0086980",
+   "pids": [
+    "doi-10.1371-journal.pone.0086980"
+   ],
+   "title": "Influence of Musical Training on Understanding Voiced and Whispered Speech in Noise",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:influenceofmusicaltrainingonunderstandingvoicedandwhisperedspeechinnoise"
+  },
+  {
+   "pid": "isca-braun14_interspeech",
+   "pids": [
+    "isca-braun14_interspeech"
+   ],
+   "title": "Listener estimation of speaker age based on whispered speech",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:listenerestimationofspeakeragebasedonwhisperedspeech"
+  },
+  {
+   "pid": "isca-shah25_interspeech",
+   "pids": [
+    "isca-shah25_interspeech"
+   ],
+   "title": "NAM-to-Speech Conversion with Multitask-Enhanced Autoregressive Models",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, no recognizer",
+   "key": "t:namtospeechconversionwithmultitaskenhancedautoregressivemodels"
+  },
+  {
+   "pid": "isca-ashihara19_interspeech",
+   "pids": [
+    "isca-ashihara19_interspeech"
+   ],
+   "title": "Neural Whispered Speech Detection with Imbalanced Learning",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:neuralwhisperedspeechdetectionwithimbalancedlearning"
+  },
+  {
+   "pid": "isca-tajiri15_interspeech",
+   "pids": [
+    "isca-tajiri15_interspeech"
+   ],
+   "title": "Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones in Noisy Environments",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:nonaudiblemurmurenhancementbasedonstatisticalconversionusingairandbodyconductive"
+  },
+  {
+   "pid": "isca-gu16_interspeech",
+   "pids": [
+    "isca-gu16_interspeech"
+   ],
+   "title": "Perception of Tone in Whispered Mandarin Sentences: The Case for Singapore Mandarin",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:perceptionoftoneinwhisperedmandarinsentencesthecaseforsingaporemandarin"
+  },
+  {
+   "pid": "isca-jiao15_interspeech",
+   "pids": [
+    "isca-jiao15_interspeech"
+   ],
+   "title": "Perceptual cues of whispered tones: Are they really special?",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:perceptualcuesofwhisperedtonesaretheyreallyspecial"
+  },
+  {
+   "pid": "arxiv-2408.14777",
+   "pids": [
+    "arxiv-2408.14777"
+   ],
+   "title": "Quartered Chirp Spectral Envelope for Whispered vs Normal Speech Classification",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "mode detection or classification, no recognizer",
+   "key": "t:quarteredchirpspectralenvelopeforwhisperedvsnormalspeechclassification"
+  },
+  {
+   "pid": "isca-bocquelet15_interspeech",
+   "pids": [
+    "isca-bocquelet15_interspeech"
+   ],
+   "title": "Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a pilot study",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:realtimecontrolofadnnbasedarticulatorysynthesizerforsilentspeechconversionapilot"
+  },
+  {
+   "pid": "arxiv-1709.09364",
+   "pids": [
+    "arxiv-1709.09364"
+   ],
+   "title": "Research on several key technologies in practical speech emotion recognition",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "emotion recognition",
+   "key": "t:researchonseveralkeytechnologiesinpracticalspeechemotionrecognition"
+  },
+  {
+   "pid": "isca-iyer11_interspeech",
+   "pids": [
+    "isca-iyer11_interspeech"
+   ],
+   "title": "Segregation of whispered speech interleaved with noise or speech maskers",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "analysis, production or perception study, no recognizer",
+   "key": "t:segregationofwhisperedspeechinterleavedwithnoiseorspeechmaskers"
+  },
+  {
+   "pid": "arxiv-2009.02110",
+   "pids": [
+    "arxiv-2009.02110"
+   ],
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "review",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "pids": [
+    "doi-10.1109-access.2020.3026579"
+   ],
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "review",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview"
+  },
+  {
+   "pid": "arxiv-2103.00333",
+   "pids": [
+    "arxiv-2103.00333"
+   ],
+   "title": "Silent versus modal multi-speaker speech recognition from ultrasound and video",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:silentversusmodalmultispeakerspeechrecognitionfromultrasoundandvideo"
+  },
+  {
+   "pid": "isca-fan11b_interspeech",
+   "pids": [
+    "isca-fan11b_interspeech"
+   ],
+   "title": "Speaker Identiﬁcation for Whispered Speech Using A Training Feature Transformation From Neutral To Whisper",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "speaker recognition",
+   "key": "t:speakeridentiﬁcationforwhisperedspeechusingatrainingfeaturetransformationfromneu"
+  },
+  {
+   "pid": "isca-wand14b_interspeech",
+   "pids": [
+    "isca-wand14b_interspeech"
+   ],
+   "title": "The EMG-UKA Corpus for Electromyographic Speech Processing",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:theemgukacorpusforelectromyographicspeechprocessing"
+  },
+  {
+   "pid": "arxiv-2609.10296",
+   "pids": [
+    "arxiv-2609.10296"
+   ],
+   "title": "The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "neural recording or cognition study",
+   "key": "t:thesemanticbottleneckleveragingsemanticrepresentationsfornoninvasivespeechdecodi"
+  },
+  {
+   "pid": "isca-skarnitzl13_interspeech",
+   "pids": [
+    "isca-skarnitzl13_interspeech"
+   ],
+   "title": "The phonological voicing contrast in Czech: An EPG study of phonated and whispered fricatives",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:thephonologicalvoicingcontrastinczechanepgstudyofphonatedandwhisperedfricatives"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "pids": [
+    "arxiv-1802.06399"
+   ],
+   "title": "Visual-Only Recognition of Normal, Whispered and Silent Speech",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "non-acoustic input or visual speech",
+   "key": "t:visualonlyrecognitionofnormalwhisperedandsilentspeech"
+  },
+  {
+   "pid": "arxiv-2306.06514",
+   "pids": [
+    "arxiv-2306.06514"
+   ],
+   "title": "Vocoder-Free Non-Parallel Conversion of Whispered Speech With Masked Cycle-Consistent Generative Adversarial Networks",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:vocoderfreenonparallelconversionofwhisperedspeechwithmaskedcycleconsistentgenera"
+  },
+  {
+   "pid": "arxiv-1912.05289",
+   "pids": [
+    "arxiv-1912.05289"
+   ],
+   "title": "Voice Conversion for Whispered Speech Synthesis",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:voiceconversionforwhisperedspeechsynthesis"
+  },
+  {
+   "pid": "arxiv-2303.01639",
+   "pids": [
+    "arxiv-2303.01639"
+   ],
+   "title": "WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, no recognizer (same group)",
+   "key": "t:wesperzeroshotandrealtimewhispertonormalvoiceconversionforwhisperbasedspeechinte"
+  },
+  {
+   "pid": "arxiv-2603.14853",
+   "pids": [
+    "arxiv-2603.14853"
+   ],
+   "title": "WhispSynth: Scaling Multilingual Whisper Corpus through Real Data Curation and A Novel Pitch-free Generative Framework",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "corpus curation and synthesis, no recognizer",
+   "key": "t:whispsynthscalingmultilingualwhispercorpusthroughrealdatacurationandanovelpitchf"
+  },
+  {
+   "pid": "isca-naini19_interspeech",
+   "pids": [
+    "isca-naini19_interspeech"
+   ],
+   "title": "Whisper to neutral mapping using cosine similarity maximization in i-vector space for speaker verification",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:whispertoneutralmappingusingcosinesimilaritymaximizationinivectorspaceforspeaker"
+  },
+  {
+   "pid": "isca-akinrintoyo25_interspeech",
+   "pids": [
+    "isca-akinrintoyo25_interspeech"
+   ],
+   "title": "WhisperD: Dementia Speech Recognition and Filler Word Detection with Whisper",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "dementia speech recognition with the Whisper model, not whispered speech",
+   "key": "t:whisperddementiaspeechrecognitionandfillerworddetectionwithwhisper"
+  },
+  {
+   "pid": "arxiv-2511.01056",
+   "pids": [
+    "arxiv-2511.01056"
+   ],
+   "title": "WhisperVC: Decoupled Cross-Domain Alignment and Speech Generation for Low-Resource Whisper-to-Normal Conversion",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:whispervcdecoupledcrossdomainalignmentandspeechgenerationforlowresourcewhisperto"
+  },
+  {
+   "pid": "arxiv-2101.05313",
+   "pids": [
+    "arxiv-2101.05313"
+   ],
+   "title": "Whispered and Lombard Neural Speech Synthesis",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:whisperedandlombardneuralspeechsynthesis"
+  },
+  {
+   "pid": "isca-meenakshi18_interspeech",
+   "pids": [
+    "isca-meenakshi18_interspeech"
+   ],
+   "title": "Whispered speech to neutral speech conversion using bidirectional LSTMs",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:whisperedspeechtoneutralspeechconversionusingbidirectionallstms"
+  },
+  {
+   "pid": "arxiv-1808.10687",
+   "pids": [
+    "arxiv-1808.10687"
+   ],
+   "title": "Whispered-to-voiced Alaryngeal Speech Conversion with Generative Adversarial Networks",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:whisperedtovoicedalaryngealspeechconversionwithgenerativeadversarialnetworks"
+  },
+  {
+   "pid": "isca-borsdorf24_interspeech",
+   "pids": [
+    "isca-borsdorf24_interspeech"
+   ],
+   "title": "wTIMIT2mix: A Cocktail Party Mixtures Database to Study Target Speaker Extraction for Normal and Whispered Speech",
+   "first_public": "year checked in source: see title",
+   "decision": "exclude",
+   "reason": "conversion, synthesis or enhancement, no recognizer",
+   "key": "t:wtimit2mixacocktailpartymixturesdatabasetostudytargetspeakerextractionfornormala"
+  },
+  {
+   "pid": "t:meltzner2018semg",
+   "pids": [
+    "t:meltzner2018semg"
+   ],
+   "key": "t:developmentofsemgsensorsandalgorithmsforsilentspeechrecognitionjneuraleng2018",
+   "title": "Development of sEMG sensors and algorithms for silent speech recognition (J. Neural Eng. 2018)",
+   "first_public": "2018-08",
+   "decision": "exclude",
+   "reason": "target ref. [3]; surface EMG, non-acoustic input"
+  },
+  {
+   "pid": "doi-10.1145-3290605.3300376",
+   "pids": [
+    "doi-10.1145-3290605.3300376"
+   ],
+   "key": "t:sottovoceanultrasoundimagingbasedsilentspeechinteractionusingdeepneuralnetworks",
+   "title": "SottoVoce: an ultrasound imaging-based silent speech interaction using deep neural networks",
+   "first_public": "2019-05",
+   "decision": "exclude",
+   "reason": "target ref. [4]; ultrasound imaging, non-acoustic input"
+  },
+  {
+   "pid": "t:kimura2021silentspeller",
+   "pids": [
+    "t:kimura2021silentspeller"
+   ],
+   "key": "t:mobilehandsfreesilentspeechtextingusingsilentspellerchiea2021",
+   "title": "Mobile, hands-free, silent speech texting using SilentSpeller (CHI EA 2021)",
+   "first_public": "2021-05",
+   "decision": "exclude",
+   "reason": "target ref. [5]; capacitive palate sensor, non-acoustic input"
+  },
+  {
+   "pid": "t:dong2024rehearsse",
+   "pids": [
+    "t:dong2024rehearsse"
+   ],
+   "key": "t:rehearsserecognizinghiddenintheearsilentlyspelledexpressionschi2024",
+   "title": "ReHEarSSE: recognizing hidden-in-the-ear silently spelled expressions (CHI 2024)",
+   "first_public": "2024-05",
+   "decision": "exclude",
+   "reason": "target ref. [9]; active ultrasonic sensing in earbuds, non-acoustic input"
+  },
+  {
+   "pid": "t:qin2021proximic",
+   "pids": [
+    "t:qin2021proximic"
+   ],
+   "key": "t:proximicconvenientvoiceactivationviaclosetomicspeechdetectedbyasinglemicrophonec",
+   "title": "ProxiMic: convenient voice activation via close-to-mic speech detected by a single microphone (CHI 2021)",
+   "first_public": "2021-05",
+   "decision": "exclude",
+   "reason": "target ref. [10]; activation detection, no recognizer"
+  },
+  {
+   "pid": "t:yan2019privatetalk",
+   "pids": [
+    "t:yan2019privatetalk"
+   ],
+   "key": "t:privatetalkactivatingvoiceinputwithhandonmouthgesturedetectedbybluetoothearphone",
+   "title": "PrivateTalk: activating voice input with hand-on-mouth gesture detected by Bluetooth earphones (UIST 2019)",
+   "first_public": "2019-10",
+   "decision": "exclude",
+   "reason": "target ref. [11]; gesture detection, no recognizer"
+  },
+  {
+   "pid": "t:hirahara2010enhancement",
+   "pids": [
+    "t:hirahara2010enhancement"
+   ],
+   "key": "t:silentspeechenhancementusingbodyconductedvocaltractresonancesignalsspeechcommuni",
+   "title": "Silent-speech enhancement using body-conducted vocal-tract resonance signals (Speech Communication 2010)",
+   "first_public": "2010-04",
+   "decision": "exclude",
+   "reason": "target ref. [6]; enhancement, no recognizer"
+  },
+  {
+   "pid": "t:boopathy2024nam",
+   "pids": [
+    "t:boopathy2024nam"
+   ],
+   "key": "t:wavelettransformbasedenhancedstatisticalvoiceconversionofnonaudiblemurmuricercs2",
+   "title": "Wavelet transform based enhanced statistical voice conversion of non-audible murmur (ICERCS 2024)",
+   "first_public": "2024-12",
+   "decision": "exclude",
+   "reason": "target ref. [8]; conversion, no recognizer"
+  },
+  {
+   "pid": "t:radford2022whisper",
+   "pids": [
+    "t:radford2022whisper"
+   ],
+   "key": "t:robustspeechrecognitionvialargescaleweaksupervisionicml2023",
+   "title": "Robust speech recognition via large-scale weak supervision (ICML 2023)",
+   "first_public": "2022-12",
+   "decision": "exclude",
+   "reason": "target ref. [12]; general recognizer of ordinary speech, the base model"
+  },
+  {
+   "pid": "t:targetcited_lip_acoustic_sensing",
+   "pids": [
+    "t:targetcited_lip_acoustic_sensing"
+   ],
+   "key": "t:lipreadingacousticsensingcapacitivemagneticeegaccelerometerandimusilentspeechdec",
+   "title": "Lip-reading, acoustic-sensing, capacitive, magnetic, EEG, accelerometer and IMU silent-speech decoders cited as refs. [14]-[19], [22]-[31]",
+   "first_public": "2017-2024",
+   "decision": "exclude",
+   "reason": "target refs. [14]-[19], [22]-[31]; non-acoustic input"
+  }
+ ],
+ "recall_sample": [
+  {
+   "pid": "isca-meenakshi15_interspeech",
+   "design": "level calibrated with a sound level meter at recording start, no live feedback"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2111403",
+   "design": "live volume indicator, intracranial decoding of attempted speech, not quiet speech"
+  },
+  {
+   "pid": "arxiv-2501.01636",
+   "design": "whisper level stated at 1 m, no feedback"
+  },
+  {
+   "pid": "arxiv-2408.12500",
+   "design": "sound level meter at 3 cm for normal voice, no feedback"
+  }
+ ],
+ "tally": {
+  "slot_filled_unique": 5595,
+  "string_match_unique": 177,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "non-audible murmur through a body-conducted microphone, or whisper at ordinary loudness (17 each)",
+   "n": 17,
+   "tier": "confirmed",
+   "population_unique": 38
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2501.01636",
+   "year": 2024,
+   "metric": "WER, one speaker whispering at 40 dB(A) at 1 m, in-ear microphone, Whisper large-v3 without adaptation, 15 Japanese phrases x 3, ambient noise up to 80 dB(A)",
+   "value": "mostly below 10%",
+   "unit": "% WER",
+   "timing": "prior",
+   "note": "nearest earlier faint-whisper recognition result; no shared measure with the target"
+  },
+  "read": 3,
+  "read_prior": [
+   "arxiv-2408.12500",
+   "arxiv-2501.01636",
+   "isca-jou04_interspeech"
+  ],
+  "unread": 0,
+  "confirmed_unique": 42,
+  "known_item_recall": 1.0
+ },
+ "fulltext_check": {
+  "scope": "whole collection, main text (reference list removed)",
+  "records_scanned": 1697,
+  "keyword_matches": 48,
+  "same_design": 0,
+  "nearest": "doi-10.1016-j.clinph.2025.2111403: real-time on-screen volume indicator in an intracranial speech-decoding study (2025, holds loudness constant under noise; not a recognizer of quiet speech)",
+  "other_matches": "sound level meter calibration of whisper corpora (Meenakshi 2015-2018, Zhang 2007-2009), dBA noise levels, neural feedback tones; none gives live loudness feedback to a speaker of a quiet-speech recognizer"
+ },
+ "verdict_silentwhisper-enabling-user-independent-ultra-low-volume-whispered-speech-recognition": "ahead by design: 0 of 38 prior quiet-speech recognizers hold the speaker to a measured loudness band with live feedback (deciding priors Jou 2004 and Whisphone 2024 read); the band has no stated distance or level reference and its effect on recognition is not measured"
+}

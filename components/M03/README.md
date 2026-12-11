@@ -3640,6 +3640,57 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Sensor | 2024 |  |
 | Efficient Sensor Configuration for Accelerometer-based Silent Speech Interfaces | 2026 |  |
 
+## whispered-speech-recognizer-training-and-test-speakers
+
+- Table: [`whispered-speech-recognizer-training-and-test-speakers.csv`](whispered-speech-recognizer-training-and-test-speakers.csv) (1526 slot-filled, 177 pattern match, usual design in 24, 4 read in full)
+- Inclusion rule: Speech recognizers with text output whose test input is an acoustic recording of unvoiced or quiet speech: whisper at any loudness, soft or faint whisper, non-audible murmur, ingressive or subvocal speech, from an air, throat, in-ear or body-conducted microphone; versions and reports of one experiment merged by real title; every recognizer the target cites decided. Candidates: records whose title or component text names whisper, murmur, NAM, low volume, soft whisper or ingressive speech, plus the target reference list. Boundary: conversion, enhancement or synthesis without a recognizer, speaker recognition, mode detection, analysis and perception studies, corpora without a recognizer, reviews, neural recordings and non-acoustic silent-speech decoders (EMG, ultrasound, video, capacitive, active acoustic sensing) are excluded; works with no record in the collection are decided on the citing papers' description. Classified by how the recognizer is obtained (HMM trained or adapted, neural network trained on the corpus, large pretrained speech model fine-tuned, large pretrained recognizer used without adaptation).
+- Used in: [SilentWhisper: Enabling User-Independent Ultra-Low Volume Whispered Speech Recognition](../../reviews/silentwhisper-enabling-user-independent-ultra-low-volume-whispered-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Analysis and recognition of whispered speech (Ito, Takeda, Itakura, Speech Communication 2005; ASRU 2001 version) |  |  |
+| Experiments on recognition of lavalier microphone speech and whispered speech in real world environments |  |  |
+| Non-audible murmur recognition input interface using stethoscopic microphone attached to the skin |  |  |
+| Accurate hidden Markov models for non-audible murmur (NAM) recognition based on iterative supervised adaptation |  |  |
+| Audible (normal) speech and inaudible murmur recognition using NAM microphone |  |  |
+| Non-audible murmur recognition (IEICE 2004; English version 2006) |  |  |
+| Non-audible murmur (NAM) speech recognition using a stethoscopic NAM microphone |  |  |
+| Adaptation for soft whisper recognition using a throat microphone |  |  |
+| Non-audible murmur (NAM) recognition in noisy environments (master thesis) |  |  |
+| Whispery speech recognition using adapted articulatory features |  |  |
+| Remodeling of the sensor for non-audible murmur (NAM) |  |  |
+| Investigating the role of the Lombard reflex in non-audible murmur (NAM) recognition |  |  |
+| Applications of NAM microphones in speech recognition for privacy in human-machine communication / A tissue-conductive acoustic sensor applied in speech recognition for privacy / Tissue-conductive unvoiced speech recognition in clean and noisy environments |  |  |
+| Development of soft silicone conduction type NAM microphones |  |  |
+| Unvoiced speech recognition using tissue-conductive acoustic sensor |  |  |
+| Mandarin connected digits recognition for whispered speech |  |  |
+| Exploiting visual information for NAM recognition |  |  |
+| Accuracy improvement of acoustic models for non-audible murmur recognition (master thesis) |  |  |
+| Techniques for supporting users to learn how to utter in non-audible murmur recognition (master thesis) |  |  |
+| Non-audible murmur recognition based on fusion of audio and visual streams |  |  |
+| Acoustic model training for non-audible murmur recognition using transformed normal speech data |  |  |
+| Noise-robust whispered speech recognition using a non-audible-murmur microphone with VTS compensation |  |  |
+| Model and feature based compensation for whispered speech recognition |  |  |
+| A whispered Mandarin corpus for speech technology applications |  |  |
+| Enhancing the efficiency of voice controlled wheelchairs using NAM for recognizing partial speech in Tamil |  |  |
+| Transfer learning with bottleneck feature networks for whispered speech recognition |  |  |
+| Recognizing whispered speech produced by an individual with surgically reconstructed larynx using articulatory movement data |  |  |
+| Subvocal speech recognition via close-talk microphone and surface electromyogram using deep learning |  |  |
+| Whispered speech recognition using deep denoising autoencoder and inverse filtering (IEEE/ACM TASLP 2017) |  |  |
+| SilentVoice: unnoticeable voice input by ingressive speech (UIST 2018) |  |  |
+| End-to-end whispered speech recognition with frequency-weighted approaches and pseudo whisper pre-training |  |  |
+| Whisper augmented end-to-end/hybrid speech recognition system: CycleGAN approach |  |  |
+| Whisper speech enhancement using joint variational autoencoder for improved speech recognition |  |  |
+| DualVoice: speech interaction that discriminates between normal and whispered voice input |  |  |
+| Improving whispered speech recognition performance using pseudo-whispered based data augmentation |  |  |
+| WhisperMask: a noise suppressive mask-type microphone for whisper speech |  |  |
+| Leveraging self-supervised models for automatic whispered speech recognition |  |  |
+| Whisphone: whispering input earbuds |  |  |
+| State-space models in efficient whispered and multi-dialect speech recognition |  |  |
+| AISHELL6-Whisper: a Chinese Mandarin audio-visual whisper speech dataset with speech recognition baselines |  |  |
+| NasoVoce: a nose-mounted low-audibility speech interface for always-available speech interaction |  |  |
+| Whisper-Aware LLM: self-supervised uncertainty learning for robust whispered speech recognition |  |  |
+
 ## word-concatenation-sentence-training-data
 
 - Table: [`word-concatenation-sentence-training-data.csv`](word-concatenation-sentence-training-data.csv) (1526 slot-filled, 54 pattern match, usual design in 17, 3 read in full)
