@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best earlier French cued speech system (72.67% vs 73.3% phoneme correctness) once hand positions are automatic; the 76.6% headline needs manually annotated hand positions.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "French cued speech phoneme recognition, one normal-hearing cuer (476 sentences), 80/20 sentence-disjoint random splits repeated ten times, no lexicon or language model, phoneme correctness",
+  "paper": "72.67% correctness with automatic hand positions; 76.63% with annotated hand positions",
+  "prior_best": "73.3% correctness, 61.5% accuracy [@liu2018tandem]",
+  "today": "24.8% CER on the same corpus [@liu2024ecocued]; the paper reports no insertion-inclusive figure",
+  "basis": "The fully automatic system is within the 4% confidence interval of the 2018 baseline; the 76.63% uses test-time hand annotations that no other system on this corpus uses."
+ },
+ "position": "On the one-cuer French corpus (476 sentences, sentence-disjoint 80/20 splits, no lexicon or language model), the system [@liu2021resync] reaches 72.67% phoneme correctness with automatically extracted hand positions, level with the 73.3% the same group reported in 2018 for its synchronous CNN-HMM [@liu2018tandem]; the headline 76.63% needs manually annotated hand positions at test time, and today's best result on this corpus is 24.8% character error rate [@liu2024ecocued], an insertion-inclusive measure the paper does not report. Shifting the hand streams by fixed lags before fusion is ahead by design for cued speech: neither of the two earlier recognisers that fuse lips and hands compensates the hand advance at decoding (Appendix), and a [later] study finds the constant shift close to finer lag models [@gao2023resync]. The strongest overreach is the abstract's \"4.6%\" gain over \"the state-of-the-art architecture (72.04%)\": both numbers use annotated hand positions, and with the automatic positions of the published baseline the gain is 1.67 points, inside the 4% confidence interval the 2018 paper gives for this corpus. The paper reports correctness only, which ignores insertions, although its own baseline paper showed accuracy about 12 points lower. Unsupported: a gain for a fully automatic recogniser, and any advantage over a decoder that models asynchrony itself."
+}
