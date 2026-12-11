@@ -540,6 +540,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses | 2025 |  |
 | Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses | 2025 |  |
 
+## avsr-corrupted-input-self-supervised-pretraining
+
+- Table: [`avsr-corrupted-input-self-supervised-pretraining.csv`](avsr-corrupted-input-self-supervised-pretraining.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: AVSR decoders named in the title or study record (systems that output a transcript from audio and video; surveys, datasets without a decoder, perception, voice-activity, visual-only, separation-only and synthesis studies removed; versions merged by title), every audio-visual recogniser the target cites added (AV-HuBERT, u-HuBERT, RAVEn, AVFormer added on that basis), target excluded; dated by first public month against 2024-10 (OpenReview submission of the ICLR 2025 paper; arXiv:2504.18539 followed in 2025-04): prior before 2024-04, [concurrent] 2024-04 to 2025-04. Each study labelled for (a) corruption of the video input in training (occlusion patches, blur, pixel or Gaussian noise, pixelation), separately for supervised training and self-supervised pre-training; (b) self-supervised pre-training whose student sees a corrupted input while its targets come from the clean input; (c) unimodal targets of the other modality (cross-modal targets) in self-supervised pre-training. Boundary: frame masking (zeroing, learned mask embeddings, noise or substituted segments in place of masked frames), crop, flip, modality dropout and corruption at test only do not count; related-work mentions do not count.
+- Used in: [Multi-Task Corrupted Prediction for Learning Robust Audio-Visual Speech Representation](../../reviews/multi-task-corrupted-prediction-for-learning-robust-audio-visual-speech-representation/)
+
 ## avsr-self-supervised-and-noise-augmented-training
 
 - Table: [`avsr-self-supervised-and-noise-augmented-training.csv`](avsr-self-supervised-and-noise-augmented-training.csv) (1526 slot-filled, 349 pattern match, usual design in 141, 4 read in full)
