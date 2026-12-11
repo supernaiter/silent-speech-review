@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced read and broadcast speech (LRS2, LRS3)"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M02": {
+     "choice": [
+      "Clean frames, pixel occlusion masks and transcripts through a frozen lip reader"
+     ],
+     "field": "Transcript supervision of the recogniser",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M03": {
+     "choice": [
+      "Restorer trained on LRS2 (224 h) with simulated occluders; recognisers not retrained"
+     ],
+     "field": "Recogniser trained on clean video (3 of 160 train on or weight against corrupted video)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Recognisers kept as trained on clean video (Quantitative Evaluation Metrics)."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M05": {
+     "choice": [
+      "Face video and microphone; objects pasted on about 30% of frames"
+     ],
+     "field": "Clean lip video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Occluder set and placement follow [@hong2023watch]."
+    },
+    "M06": {
+     "choice": [
+      "Occluded-frame detection, mask, audio-conditioned lip synthesis and matching before an unchanged recogniser"
+     ],
+     "field": "No handling of occluded lip frames",
+     "n": 156,
+     "matched": 156,
+     "verdict": "ahead",
+     "note": "No earlier AVSR study restores occluded frames from the audio; Yu et al. restored them without audio and found fine-tuning on occluded video better [@yu2021audiovisual]."
+    },
+    "M07": {
+     "choice": [
+      "No language model"
+     ],
+     "field": "Varies",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M08": {
+     "choice": [
+      "Transcript; restored video reusable by other audio-visual tasks"
+     ],
+     "field": "Transcript",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M11": {
+     "choice": [
+      "LRS2 and LRS3 transcripts; original frames as restoration targets"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M12": {
+     "choice": [
+      "WER triples at four SNRs, two corpora, four recognisers; noise source, test occlusion sampling and run spread not given"
+     ],
+     "field": "WER on a named noise set",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Noise type behind the SNRs is not named (Experiments)."
+    },
+    "M13": {
+     "choice": [
+      "Extra detection, mask and two encoder-decoder networks per occluded frame; no cost figures"
+     ],
+     "field": "Offline benchmark",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No parameter count, latency or compute for the restorer."
+    }
+   }
+  }
+ ]
+}
