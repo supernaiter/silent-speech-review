@@ -116,6 +116,66 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same lip-reading population as M06, classified by whether the full text names isolated or pre-segmented word input at recognition, or continuous / connected / sentence-level decoding. Boundary: corpus-derived boundaries at test count as pre-segmented; a study counts under both designs if its text names both (upper bound); versions count once; dated against 2016-01.
 - Used in: [Lipreading with Long Short-Term Memory](../../reviews/lipreading-with-long-short-term-memory/)
 
+## locked-in-bci-stimulus-and-feedback-sense
+
+- Table: [`locked-in-bci-stimulus-and-feedback-sense.csv`](locked-in-bci-stimulus-and-feedback-sense.csv) (None slot-filled, 101 pattern match, usual design in 14, 8 read in full)
+- Inclusion rule: Primary studies in which at least one person with ALS or locked-in syndrome (LIS or CLIS) communicates online through a brain signal (any recording: EEG, fNIRS, ECoG, intracortical), giving yes/no answers, commands, speech sounds or text. Boundary: reviews, perspectives, ethics papers and offline decoding studies are excluded; eye-tracking and EOG systems are excluded; studies whose participants have other conditions only (spinal cord injury) are excluded; versions and further reports of one study are merged by title; every decoder the target cites is screened by the same rule, also without source text in the collection; candidates come from a keyword screen of the index (ALS, locked-in or CLIS with BCI, communication or speller terms) and a main-text keyword search for completely locked-in or CLIS over all source texts. Design compared: the sense through which the participant receives the options, cues or feedback acted on (visual, auditory, tactile); a study counts under every sense it uses.
+- Used in: [Spelling interface using intracortical signals in a completely locked-in patient enabled via auditory neurofeedback training](../../reviews/spelling-interface-using-intracortical-signals-in-a-completely-locked-in-patient-enabled-via-auditor/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| doi-10.1038-s41591-026-04414-6 |  |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Brain-computer interface with language model-electroencephalography fusion for locked-in syndrome | 2014 |  |
+| Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS. | 2016 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+| High performance communication by people with paralysis using an intracortical brain-computer interface | 2017 |  |
+| Cortical control of a tablet computer by people with paralysis | 2018 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| Speech motor cortex enables BCI cursor control and click | 2024 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS | 2024 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Longevity of a Brain-Computer Interface for Amyotrophic Lateral Sclerosis | 2024 |  |
+| Speech motor cortex enables BCI cursor control and click | 2025 |  |
+| Speech motor cortex enables BCI cursor control and click | 2025 |  |
+| Visual ERP-based brain–computer interface use with severe physical, speech and eye movement impairments: case studies | 2025 |  |
+| Stable speech BCI performance during slow progression of ALS | 2025 |  |
+| Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study | 2026 |  |
+| Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study | 2026 |  |
+| Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study | 2026 |  |
+| Stable speech BCI performance during slow progression of ALS: A longitudinal ECoG study | 2026 |  |
+| Implanted brain-computer interface functionality during nighttime in late-stage amyotrophic lateral sclerosis | 2026 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
+| Long-term independent use of an intracortical brain–computer interface for speech and cursor control | 2026 |  |
+| doi-10.1101-2025.04.09.25325542 |  |  |
+| The challenge of controlling an auditory BCI in the case of severe motor disability | 2024 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface | 2024 |  |
+| Motor neuroprosthesis implanted with neurointerventional surgery improves capacity for activities of daily living tasks in severe paralysis: first in-human experience | 2021 |  |
+| High performance communication by people with paralysis using an intra | 2015 |  |
+| nosrc-guger2017 |  |  |
+| nosrc-okahara2018 |  |  |
+| nosrc-jarosiewicz2015 |  |  |
+| nosrc-milekovic2018 |  |  |
+| nosrc-kennedy1998 |  |  |
+| nosrc-birbaumer1999 |  |  |
+| nosrc-kubler2005 |  |  |
+| nosrc-sellers2006 |  |  |
+| nosrc-sellers2010 |  |  |
+| nosrc-wolpaw2018 |  |  |
+| nosrc-nijboer2008 |  |  |
+| nosrc-mccane2014 |  |  |
+| nosrc-murguialday2011 |  |  |
+| nosrc-demassari2013 |  |  |
+| nosrc-hill2006 |  |  |
+| nosrc-kubler2009 |  |  |
+| nosrc-liu2025 |  |  |
+| nosrc-gallegosayala2014 |  |  |
+
 ## neural-articulator-movement-classification
 
 - Table: [`neural-articulator-movement-classification.csv`](neural-articulator-movement-classification.csv) (5595 slot-filled, 79 pattern match, usual design in 2, 4 read in full)
