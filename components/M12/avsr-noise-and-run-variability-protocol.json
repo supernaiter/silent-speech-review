@@ -6580,6 +6580,30 @@
    "loc": "App. Table 13",
    "quote": "Mean and standard deviation over three random seeds are reported for the",
    "by": "optimal-transport-based-semantic-alignment-for-llm-based-audio-visual-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2501.04038",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "clean 1.45 1.31 9.66 1.36 6.2 1.10 24.1"
+  },
+  {
+   "pid": "arxiv-2409.12319",
+   "role": "prior",
+   "loc": "Table III",
+   "quote": "4 1 0.9 2.3 3.7 4.2 9.5 16.4"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "role": "sota",
+   "loc": "Table III caption",
+   "quote": "DATASET DENOTES THE DATASET USED TO GENERATE BABBLE NOISE FOR EVALUATION"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "role": "sota",
+   "loc": "Table III caption",
+   "quote": "ARE REPRODUCED USING THE OFFICIAL OPEN"
   }
  ],
  "state_of_the_art": {
@@ -6602,6 +6626,7 @@
   "cross-modal-global-interaction-and-local-alignment-for-audio-visual-speech-recognition",
   "deep-multimodal-learning-for-audio-visual-speech-recognition",
   "discriminative-multi-modality-speech-recognition",
+  "doublehelix-structured-cross-modal-fusion-for-audio-visual-speech-recognition-with-llms",
   "end-to-end-audio-visual-speech-recognition-with-conformers",
   "end-to-end-audiovisual-speech-recognition",
   "how-to-teach-dnns-to-pay-attention-to-the-visual-modality-in-speech-recognition",
@@ -12321,5 +12346,85 @@
   ],
   "found": 3,
   "recall": 1.0
+ },
+ "inclusion_rule_doublehelix-structured-cross-modal-fusion-for-audio-visual-speech-recognition-with-llms": "The same shared AVSR population re-dated against the target, classified by the evaluation protocol its main text names: run-to-run variability (seeds, repeated runs, standard deviations, intervals, significance tests), stated-SNR noise, babble noise, LRS3. Boundary: keyword matches are mentions (upper bounds); comparator rows are checked against their source tables only for the systems the target tabulates under noise (AVGER, Llama-AVSR).",
+ "dated_population_doublehelix-structured-cross-modal-fusion-for-audio-visual-speech-recognition-with-llms": {
+  "rule": "Shared AVSR population of the fusion topic table (AVSR decoders named in the title or study summary; surveys, datasets without decoders, perception, enhancement or separation without recognition, synthesis and keyword spotting removed), re-dated against the target; versions merged by arXiv number or title; visual-only recognisers and analysis-only or benchmark studies excluded; the target excluded; AVSR decoders cited by the target added: LP Conformer (arXiv:2302.10915) and GILA (arXiv:2305.09212) with source text, PCD (ACM MM 2024), Unified Cross-Modal Attention (TASLP 2024), MSHF (ICME 2023) and AVWhisper (ICASSP 2025) without source text. AV-HuBERT (arXiv:2201.02184), MixSpeech and Lip2Vec, also cited, report no audio-visual recogniser result of their own and stay excluded.",
+  "cutoffs": "Target first public 2026-07 (arXiv:2607.29112 v1, 31 Jul 2026): prior before 2026-01-31, [concurrent] 2026-01-31 to 2027-01-31, [later] after 2027-01-31; month from the arXiv id or venue, else year (2025 or earlier: prior; 2026: [concurrent]).",
+  "population_unique": 261,
+  "bins": {
+   "prior": 231,
+   "concurrent": 30
+  },
+  "without_source_text": {
+   "prior": 50,
+   "concurrent": 7
+  }
+ },
+ "dated_pattern_counts_doublehelix-structured-cross-modal-fusion-for-audio-visual-speech-recognition-with-llms": {
+  "cutoffs": "Target first public 2026-07 (arXiv:2607.29112 v1, 31 Jul 2026): prior before 2026-01-31, [concurrent] 2026-01-31 to 2027-01-31, [later] after 2027-01-31; month from the arXiv id or venue, else year (2025 or earlier: prior; 2026: [concurrent]).",
+  "counts": {
+   "prior": {
+    "with_source_text": 181,
+    "variability": 43,
+    "stated_snr": 133,
+    "babble": 79,
+    "lrs3": 73,
+    "lrs3_with_variability": 21,
+    "lrs3_with_babble": 48
+   },
+   "concurrent": {
+    "with_source_text": 23,
+    "variability": 6,
+    "stated_snr": 17,
+    "babble": 9,
+    "lrs3": 17,
+    "lrs3_with_variability": 5
+   }
+  }
+ },
+ "usual_approach_doublehelix-structured-cross-modal-fusion-for-audio-visual-speech-recognition-with-llms": {
+  "design": "one value per condition, no run-to-run variability (at least 138 of 181 prior with source text; on LRS3 at least 52 of 73)",
+  "n": 138,
+  "tier": "pattern match",
+  "population_unique": 181,
+  "pids": [
+   "arxiv-2409.12319",
+   "arxiv-2503.11315",
+   "arxiv-2501.04038"
+  ],
+  "note": "variability keyword matches 43 of 181 prior (upper bound), so at least 138 report none; stated-SNR noise named in 133, babble in 79."
+ },
+ "state_of_the_art_doublehelix-structured-cross-modal-fusion-for-audio-visual-speech-recognition-with-llms": {
+  "pid": "arxiv-2606.05763",
+  "year": 2026,
+  "metric": "comparison table re-running every compared system from official code and naming each babble-noise dataset (M2S-AVSR, LRS3)",
+  "value": null,
+  "unit": null,
+  "timing": "concurrent",
+  "confirmed_in_text": true
+ },
+ "known_item_recall_doublehelix-structured-cross-modal-fusion-for-audio-visual-speech-recognition-with-llms": {
+  "seeds": [
+   "arxiv-2301.01456",
+   "arxiv-2409.12319",
+   "arxiv-2302.10915",
+   "arxiv-2212.05301",
+   "arxiv-2403.04245",
+   "arxiv-2303.08536",
+   "arxiv-2305.09212",
+   "arxiv-2412.17129",
+   "arxiv-2501.04038",
+   "arxiv-2406.10082",
+   "aaai-29882-lips-occlusion-avsr",
+   "arxiv-2409.00481",
+   "acl-2025-mms-llama",
+   "arxiv-2502.05766"
+  ],
+  "found": 14,
+  "recall": 1.0,
+  "missed": [],
+  "found_in_published_population": 12,
+  "note": "AVSR decoders cited by the target with source text: 14 of 14 in the population used here (12 of 14 in the earlier topic-table population; LP Conformer and GILA added); four cited decoders (PCD, Unified Cross-Modal Attention, MSHF, AVWhisper) have no source text and were added as included, with no source text."
  }
 }
