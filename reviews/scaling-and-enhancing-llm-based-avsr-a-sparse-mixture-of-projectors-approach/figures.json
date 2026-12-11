@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced LRS3 speech"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M02": {
+     "choice": [
+      "Transcripts; task prompt"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M03": {
+     "choice": [
+      "Frozen encoders; LoRA on the LLM; projector trained with load-balancing and router z-loss"
+     ],
+     "field": "LoRA on a frozen LLM, as in Llama-AVSR",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Recipe as in [@cappellazzo2025llamaavsr]."
+    },
+    "M04": {
+     "choice": [
+      "Voiced; babble noise at test; training noise not stated"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No training noise listed (Sec. 3.1)."
+    },
+    "M05": {
+     "choice": [
+      "Mouth video plus audio; Whisper-base or -medium, AV-HuBERT Large"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M06": {
+     "choice": [
+      "Routed expert projectors (top-2), one pool and router per modality"
+     ],
+     "field": "One dense projector (linear or MLP)",
+     "n": 5,
+     "matched": 5,
+     "verdict": "ahead",
+     "note": "Design new among 5 earlier systems; lower WER than matched baselines with 1B and 3B LLMs (Table 1); level with published Llama-AVSR at 8B."
+    },
+    "M07": {
+     "choice": [
+      "No external LM; beam width 15"
+     ],
+     "field": "No external LM",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M08": {
+     "choice": [
+      "Text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 test set"
+     ],
+     "field": "Public split",
+     "matched": null,
+     "verdict": "standard",
+     "note": ""
+    },
+    "M12": {
+     "choice": [
+      "No seeds or intervals; 8B baseline at a less favourable compression than its published best"
+     ],
+     "field": "No spread reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "1.09% at 3/3 against 0.95% published at 4/2."
+    },
+    "M13": {
+     "choice": [
+      "No parameter, FLOPs, latency or memory figures"
+     ],
+     "field": "FLOPs and latency rarely reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Efficiency is the stated premise (Abstract)."
+    }
+   }
+  }
+ ]
+}
