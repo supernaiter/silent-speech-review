@@ -1,0 +1,37 @@
+{
+ "target": "doi-10.1523-eneuro.0254-25.2026",
+ "first_public": "2026-04",
+ "window": "prior before 2025-10; concurrent 2025-10 to 2026-10; later after 2026-10",
+ "changed": [
+  "M08",
+  "M03"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "overt reading of 34 Korean words, one presentation each",
+  "M02": "none",
+  "M04": "overt word reading; decoding window 0-500 ms after word onset while the word is on screen",
+  "M05": "clinical subdural ECoG grids and strips, 20 epilepsy patients (one excluded), one hemisphere each",
+  "M06": "high-gamma (70-170 Hz) amplitude in 100-ms windows; per-channel linear SVM screening; linear SVM, LDA and random forest compared; cross-temporal linear regression between areas",
+  "M07": "none",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "category labels assigned by the authors to the word list",
+  "M12": "fivefold cross-validation; label-shuffle permutation and FDR as stated",
+  "M13": "offline analysis of clinical monitoring recordings"
+ },
+ "topics": [
+  {
+   "slot": "M08",
+   "topic": "intracranial-semantic-category-decoding",
+   "inclusion_rule": "Decoders that output the semantic category, semantic class or semantic feature vector of single words or objects from human intracranial recordings (ECoG, sEEG, depth or microelectrode arrays), any task (reading, naming, listening, silent judgment, conversation). Boundary: encoding models that predict neural activity from embeddings, activation contrasts without a decoder, phonetic or word-identity classifiers, non-human recordings, reviews and datasets are excluded; versions merged by title; first-public dates from the earliest version. Design compared: whether the decoding window is locked to an external stimulus that shows or names the concept (cue present) or to self-initiated speech without such a cue.",
+   "metric": "binary or multiclass accuracy against chance"
+  },
+  {
+   "slot": "M03",
+   "topic": "intracranial-semantic-decoder-training-unit",
+   "inclusion_rule": "Same population and include/exclude decisions as the M08 topic intracranial-semantic-category-decoding. Design compared: whether the decoder is trained and tested within each participant with trials (words) as the cross-validation unit, or pools samples across participants.",
+   "metric": "binary or multiclass accuracy against chance"
+  }
+ ]
+}
