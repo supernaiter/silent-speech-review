@@ -1,0 +1,41 @@
+{
+ "target": "arxiv-2608.22420",
+ "first_public": "2026-08",
+ "window": "prior before 2026-02-23; [concurrent] 2026-02-23 to 2027-02-23; [later] after 2027-02-23",
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Story listening (Armeni 2022, Broderick 2018, a new Chinese story set).",
+  "M02": "wav2vec 2.0 XLSR-53 final-layer features as targets (Defossez et al. 2023).",
+  "M04": "Listening only.",
+  "M05": "275-channel CTF MEG; 64- and 128-channel EEG.",
+  "M07": "None: segment retrieval.",
+  "M08": "Identity of the heard 3 s segment among 128 or 1024 candidates.",
+  "M09": "Offline; none.",
+  "M10": "Offline; none.",
+  "M11": "Stimulus timing.",
+  "M12": "Leave-one-subject-out, trial-order 70/10/20 split, Top-10 and rank accuracy, no repeated runs.",
+  "M13": "Offline, one GPU."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "perceived-speech-noninvasive-new-listener-adaptation",
+   "inclusion_rule": "Population: EEG or MEG decoders of heard natural speech (stories, audiobooks or sentences; segment identification, match-mismatch, or reconstruction of envelope, spectrogram, speech features or words) whose text matches cross-listener terms, plus every such decoder the target cites, first public before 2026-02-23 (target 2026-08-23). Design compared (M03): which listeners' labelled data train the decoder used on a test listener: own listener only; one model pooled over listeners with the test listener in training; a model applied to held-out listeners without their data; a model pretrained on other listeners and then adapted with the held-out listener's labelled data. Excluded: auditory attention decoding, isolated syllable, vowel or cue classification, imagery and reading tasks, fMRI and fNIRS, neuroscience analyses without a decoder, datasets and competitions without a new decoder, reviews; versions merged.",
+   "pattern": "EEG/MEG AND listening/perceived/story/match-mismatch/envelope AND cross-subject/held-out/unseen/leave-one-subject-out/new subjects/zero-shot (slot records)",
+   "design_field": "supervision_kind|personalization_scope|adaptation",
+   "metric": "Top-10 segment accuracy"
+  },
+  {
+   "slot": "M06",
+   "topic": "perceived-speech-noninvasive-sensor-position-input-mapping",
+   "inclusion_rule": "Same population and window as the M03 topic. Design compared (M06): how sensors enter the network: a fixed electrode or sensor vector of one montage, or a learned mapping of sensors onto a fixed set of virtual channels conditioned on sensor positions (spatial attention over 2D or 3D coordinates).",
+   "pattern": "same candidate set as M03; per-study keyword check for spatial attention / sensor or electrode positions, confirmed at the passage",
+   "design_field": "model_family",
+   "metric": "Top-10 segment accuracy"
+  }
+ ]
+}
