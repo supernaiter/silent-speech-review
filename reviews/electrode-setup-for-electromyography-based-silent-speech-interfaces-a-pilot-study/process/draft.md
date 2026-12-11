@@ -1,0 +1,83 @@
+# Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study
+
+Salomons, I., del Blanco, E., Navas, E., Hernáez, I., Agostini, V. · Sensors 25(3), 781 · 2025 · [doi:10.3390/s25030781](https://doi.org/10.3390/s25030781)
+
+## Verdict
+
+On its only system-level number, frame-based phone accuracy for one Spanish speaker, the pilot reaches 48.42% with nine channels (Sec. 3.2) [[1]](#ref-1), level with the same group's earlier result on the final eight-channel set (best session 50.54%, mean 41.68 ± 6.14% over 16 sessions from 6 speakers) [[2]](#ref-2); no later study reports this measure, and the set's later use gives 83.2% WER for EMG-only silent speech synthesis [[3]](#ref-3) [later]. The paper changes one component, sensing (M05), and is behind there: it ranks single channels on one speaker with one minute of training data and then edits the set on anatomy, whereas four earlier studies scored channel combinations with trained recognizers on 6 to 19 speakers [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7) (Appendix). The paired-over-concentric choice rests on one recording per electrode type, with a p < 0.001 whose paired unit is not stated (Sec. 3.1). No accuracy is reported for the final eight-channel set: the 48.42% includes SBO, dropped afterwards, and LLS entered unranked (Table 2). It is a design record for a database whose muscle set the group published in 2023 [[2]](#ref-2), not evidence of an optimal set; the authors name the single speaker as the main limitation (Sec. 4).
+
+## Against the field, component by component
+
+### M05 Sensing: electrode type and channel selection
+
+**Usual approach:** Of 14 surface-EMG speech studies first public before 2024-07 that evaluate electrode subsets or rank electrodes (Appendix), 5 search over trained models [[8]](#ref-8), [[4]](#ref-4), [[5]](#ref-5), [[6]](#ref-6), [[7]](#ref-7), 3 rank single channels, 1 ranks by mutual information [[9]](#ref-9), 1 picks muscle-targeted sites inside high-density arrays [[10]](#ref-10) and 4 are unresolved. The paper sits with the single-channel rankings: one classifier per channel on session 2, then anatomical substitutions (Sec. 2.3, Sec. 3.2).
+
+**State of the art:** On the paper's own measure, the group's earlier eight-channel recordings give 50.54% at best and 41.68 ± 6.14% on average (session-dependent, same time-domain features, LDA and network) [[2]](#ref-2); the pilot's 48.42% is level with that. For choosing a subset, all 70 four-of-eight subsets were scored on single-speaker EMG-to-speech in 2026 (best 47.2% WER), and at least 10 beat the greedy subset [[11]](#ref-11) [later].
+
+Meltzner et al. scored all 2,047 subsets of 11 sensors on 19 subjects (best 10.4% WER with 8 sensors) because algorithmic search "may not guarantee finding the best performing subset" [[6]](#ref-6); Deng et al. screened all 70 four-sensor subsets on six speakers [[4]](#ref-4); in laryngectomy speakers, four sensors per person gave 13.6% WER against 10.3% for eight (n = 7) [[5]](#ref-5). A per-channel ranking misses redundancy and complementarity between muscles, as the authors concede: channels were judged "individually", and sequential forward selection [[7]](#ref-7) is future work (Sec. 4).
+
+The ranking data are thin: session 2 holds 01:00 of training and 00:15 of test speech (Table 3), electrodes near the mouth were reattached mid-session, and DLI fell from the top five after the first round (Sec. 3.2), so rank mixes adhesion with muscle content.
+
+The electrode-type result compares two products, not two geometries: 40 mm concentric against 24 mm single electrodes, each recorded once on the same 250 sentences in an unstated order (Sec. 2.1). Verdict: behind, against the best comparable work [[6]](#ref-6): four read priors score channel combinations across 6 to 19 speakers, the paper scores single channels on one speaker (Appendix).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | Read sentences and CV syllables aloud | Prompted reading | – | standard |
+| M02 Training-only supervision | Phone labels by forced alignment of audio | Audio-aligned phone labels | – | standard |
+| M03 Training and adaptation | Per-session training, 5-fold CV on 80% | Session-dependent training | – | standard |
+| M04 Use-time action | Audible speech, one laryngeal speaker | Audible or silent articulation | – | standard |
+| M05 Sensors | Paired vs concentric; 14 channels ranked singly, 8 kept | Search over trained models, of 14 priors (5) | 50.54% frame phone accuracy, same 8-channel set [[2]](#ref-2) (2023); 47.2% WER, best of 70 subsets [[11]](#ref-11) (2026) | behind |
+| M06 Processing and decoding | Stacked time-domain features, LDA; GMM, trees, NN | Time-domain features with LDA | – | standard |
+| M07 Lexicon and LM | None; frame classification | None for frame classification | – | not applicable |
+| M08 Output | Phone label per frame | Phone or word labels | – | standard |
+| M09 Confirmation | Offline | Offline studies | – | not applicable |
+| M10 Correction | Offline | Offline studies | – | not applicable |
+| M11 Reference construction | Forced-aligned phone labels | Aligned labels | – | standard |
+| M12 Evaluation | Validation folds for choices; one test split | Held-out test split | – | not reported |
+| M13 Device and cost | Lab amplifier, gel electrodes | Laboratory recording | – | standard |
+
+## Where the claims outrun the evidence
+
+- **"Optimal setup" (Abstract).** The tested nine channels include SBO, removed afterwards for the stoma site, and LLS replaced LAO on anatomy alone (Sec. 3.2).
+- **Pilot on audible speech.** The microphone records the voice and labels come from forced alignment of the audio (Sec. 2.1, Sec. 2.2), so the set for a silent interface for laryngectomized users is chosen on audible speech of a laryngeal speaker. The group notes that laryngectomee data cannot enter phone classification because aligned audio is needed [[2]](#ref-2).
+- **Muscle naming.** The Abstract lists the depressor labii superioris; Table 2 names the same DLI channel depressor labii inferioris.
+- **"More than the number used in related studies" (Sec. 4).** It holds only within muscle-targeted setups; the paper's own Table 1 lists 8 monopolar electrodes, 11 bipolar bars and 120 high-density electrodes.
+- **Muscle targeting as "the most accurate" approach (Sec. 1).** A belief, not compared here with region or array placement.
+
+## What the field needs next
+
+1. M05: score all 255 non-empty subsets of the eight channels <!--calc--> on several ReSSInt speakers and sessions, selecting inside training data, as the authors plan (Sec. 4).
+2. M04: repeat the ranking on silent articulation and on laryngectomized speakers, with labels from prompts or audible-silent pairs.
+3. M05: compare electrode types with counterbalanced order over repeated sessions.
+
+## Questions for the authors
+
+1. In session 1, which electrode type was recorded first, and on the same day?
+2. What was the paired unit of the Wilcoxon test: folds, classifiers or frames?
+3. What is the test accuracy of the final eight-channel set on session 3, without SBO?
+4. What is the "baseline" in Fig. 7, and what is chance for 29 classes?
+5. Is the DLI channel the depressor labii inferioris or superioris?
+
+## Appendix: literature search
+
+Window: prior = first public before 2024-07; [concurrent] = 2024-07 to 2025-07; [later] = after 2025-07 (target first public 2025-01, epub 28 January 2025). One setting across slots: surface-EMG speech decoders; versions merged; same-group papers count separately; every study the target cites given a decision.
+
+**M05 / emg-speech-electrode-subset.** Inclusion rule: surface-EMG speech studies (recognition or synthesis) that evaluate a reduced subset of their electrodes or rank electrodes, classified by how the subset is chosen; fixed arrays without a subset comparison, sensor hardware papers, non-speech EMG and EEG-only studies excluded; versions count once. Counts: slot-filled 7,329; pattern match 42 unique studies (all years, main text). Dated population: 14 prior unique studies: search over trained models 5 (greedy forward selection 1), single-channel ranking 3, mutual-information ranking 1, array-guided site selection 1, unresolved 4 (2 known only from the target's reference list). Searches over trained models that score combinations on more than one speaker and were read: 4. Same-group prior: [[2]](#ref-2) (the eight-muscle set, no subset comparison). [concurrent]: 3 subset studies (neck-only subset ablation, limited-channel enhancement, electrode-to-feature association). Usual design at the target's time: search over trained models, 5 of 14 (pattern match, unique studies). Read in full: [[2]](#ref-2), [[6]](#ref-6), [[5]](#ref-5), [[4]](#ref-4), [[7]](#ref-7) (prior); [[11]](#ref-11), [[3]](#ref-3) (state of the art, [later]).
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [electrode-setup-for-electromyography-based-silent-speech-interfaces-a-pilot-study.bib](electrode-setup-for-electromyography-based-silent-speech-interfaces-a-pilot-study.bib).
+
+1. <a id="ref-1"></a>Salomons, I., del Blanco, E., Navas, E., Hernáez, I., Agostini, V. “Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study.” *Sensors*, 2025, 25(3), 781. doi:[10.3390/s25030781](https://doi.org/10.3390/s25030781). [wiki: doi-10.3390-s25030781](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-s25030781/article.md) [wiki: pmc-11821129-emgelectrode](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-11821129-emgelectrode/article.md) [wiki: pmc-11821129-emgsetup](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-11821129-emgsetup/article.md)
+2. <a id="ref-2"></a>Salomons, I., del Blanco, E., Navas, E., Hernáez, I., de Zuazo, X. “Frame-Based Phone Classification Using EMG Signals.” *Applied Sciences*, 2023, 13(13), 7746. doi:[10.3390/app13137746](https://doi.org/10.3390/app13137746). [wiki: doi-10.3390-app13137746](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.3390-app13137746/article.md)
+3. <a id="ref-3"></a>del Blanco, E., Gimeno-Gómez, D., Navas, E., Martínez-Hinarejos, C., Hernáez, I. “Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading.” *arXiv preprint*, 2026. arXiv:[2606.09667](https://arxiv.org/abs/2606.09667). [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading) [wiki: arxiv-2606.09667](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2606.09667/article.md)
+4. <a id="ref-4"></a>Deng, Y., Heaton, J. T., Meltzner, G. S. “Towards a Practical Silent Speech Recognition System.” *Proc. Interspeech 2014*, 2014, 1164-1168. doi:[10.21437/Interspeech.2014-296](https://doi.org/10.21437/Interspeech.2014-296). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/towards-a-practical-silent-speech-recognition-system) [wiki: isca-deng14b_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-deng14b_interspeech/article.md) [wiki: isca-deng14b-practicalssi](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-deng14b-practicalssi/article.md)
+5. <a id="ref-5"></a>Meltzner, G. S., Heaton, J. T., Deng, Y., De Luca, G., Roy, S. H., Kline, J. C. “Silent Speech Recognition as an Alternative Communication Device for Persons With Laryngectomy.” *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 2017, 25(12), 2386-2398. doi:[10.1109/TASLP.2017.2740000](https://doi.org/10.1109/TASLP.2017.2740000). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/silent-speech-recognition-as-an-alternative-communication-device-for-persons-with-laryngectomy) [wiki: doi-10.1109-taslp.2017.2740000](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1109-taslp.2017.2740000/article.md)
+6. <a id="ref-6"></a>Meltzner, G. S., Heaton, J. T., Deng, Y., De Luca, G., Roy, S. H., Kline, J. C. “Development of sEMG sensors and algorithms for silent speech recognition.” *Journal of Neural Engineering*, 2018, 15(4), 046031. doi:[10.1088/1741-2552/aac965](https://doi.org/10.1088/1741-2552/aac965). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/development-of-semg-sensors-and-algorithms-for-silent-speech-recognition) [wiki: doi-10.1088-1741-2552-aac965](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-aac965/article.md)
+7. <a id="ref-7"></a>Zhu, M., Zhang, H., Wang, X., Wang, X., Yang, Z., Wang, C., et al. “Towards optimizing electrode configurations for silent speech recognition based on high-density surface electromyography.” *Journal of Neural Engineering*, 2021, 18(1), 016005. doi:[10.1088/1741-2552/abca14](https://doi.org/10.1088/1741-2552/abca14). [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/towards-optimizing-electrode-configurations-for-silent-speech-recognition-based-on-high-density-surf) [wiki: doi-10.1088-1741-2552-abca14](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-abca14/article.md)
+8. <a id="ref-8"></a>Colby, G., Heaton, J. T., Gilmore, L. D., Sroka, J., Deng, Y., Cabrera, J., et al. “Sensor subset selection for surface electromyograpy based speech recognition.” *Proc. IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2009)*, 2009, 473-476. doi:[10.1109/ICASSP.2009.4959623](https://doi.org/10.1109/ICASSP.2009.4959623).
+9. <a id="ref-9"></a>Rangarajan Sridhar, V. K., Prasad, R., Natarajan, P. “Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition.” *Proc. Interspeech 2010*, 2010, 1205-1208. doi:[10.21437/Interspeech.2010-377](https://doi.org/10.21437/Interspeech.2010-377). [wiki: isca-sridhar10_interspeech](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-sridhar10_interspeech/article.md) [wiki: isca-sridhar10](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/isca-sridhar10/article.md)
+10. <a id="ref-10"></a>Deng, Z., Zhang, X., Chen, X., Chen, X., Chen, X., Yin, E. “Silent Speech Recognition Based on Surface Electromyography Using a Few Electrode Sites Under the Guidance From High-Density Electrode Arrays.” *IEEE Transactions on Instrumentation and Measurement*, 2023, 72, 1-11. doi:[10.1109/TIM.2023.3244849](https://doi.org/10.1109/TIM.2023.3244849).
+11. <a id="ref-11"></a>Hwang, I., Lee, J., Lee, K. “EMG-to-Speech with Fewer Channels.” *arXiv preprint*, 2026. arXiv:[2602.06460](https://arxiv.org/abs/2602.06460). [later] [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/emg-to-speech-with-fewer-channels) [wiki: arxiv-2602.06460](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2602.06460/article.md)
