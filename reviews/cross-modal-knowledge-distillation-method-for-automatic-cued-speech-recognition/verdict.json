@@ -1,0 +1,12 @@
+{
+ "short": "79% French cued speech accuracy on one split of unstated sentence handling, against 61.5% over ten sentence-disjoint splits; a CTC student gives 77% without the audio teacher.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "French cued speech phoneme recognition, one cuer (238 sentences recorded twice), phoneme accuracy with insertions, no lexicon or language model",
+  "paper": "79% (CTC plus cosine teacher term), 74.2% (frame-level distillation), one 80/10/10 split",
+  "prior_best": "61.5% accuracy, mean of ten sentence-disjoint 80/20 splits [@liu2018tandem]",
+  "today": "no matched later figure: the best later French figure, 24.8% character error on 238 distinct sentences split 4:1 [@liu2024ecocued], copies this paper's frame-level row; the 79% has not been rerun",
+  "basis": "Same corpus and metric but one split with unstated handling of repeated sentences against ten sentence-disjoint splits; the 17.5-point lead exceeds the 8-12-point shuffling bias later measured on this corpus [@sankar2022multistream], the 12.7-point frame-level lead does not; the re-synchronised system [@liu2021resync] reports correctness with annotated hand positions only."
+ },
+ "position": "On the one-cuer French corpus the paper [@wang2021cmkd] reports 79% phoneme accuracy with CTC plus a cosine teacher term and 74.2% with frame-level distillation, against 61.5% for the best earlier system averaged over ten sentence-disjoint splits [@liu2018tandem], but on one split whose handling of repeated sentences is not stated, so there is no shared measure; the best later French figure, 24.8% character error [@liu2024ecocued], is on another protocol and the 79% was never rerun. The training change is standard: it is the first neural sequence recogniser and the first audio teacher among the 6 earlier cued speech systems (Appendix), but it transfers the [prior] lip-reading design [@afouras2020asr; @zhao2020hearing], which the paper does not cite. The gain comes from the CTC-trained student (77% without any teacher, Table 2): the cosine term adds 2 to 3 points on the two single-cuer sets and loses 1.1 on the five-cuer set, and the KL term loses on all three. The strongest confound is the split: shuffling repeated sentences adds 8 to 12 points on this corpus [@sankar2022multistream], below the 17.5-point sequence-level lead but close to the 12.7-point frame-level lead."
+}

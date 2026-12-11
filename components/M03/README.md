@@ -1361,7 +1361,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`cued-speech-auxiliary-alignment-losses.csv`](cued-speech-auxiliary-alignment-losses.csv) (1526 slot-filled, 44 pattern match, usual design in 13, 5 read in full)
 - Inclusion rule: Systems classified by the training objective: HMM training; one sequence loss on the final layer; final-layer CTC plus distillation from an audio teacher; extra CTC or distillation terms on non-output representations; segment-level classifiers; CTC on short-term temporal-convolution posteriors with a KL term to the long-term posteriors. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2025-02; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2025-08 is concurrent.
-- Used in: [A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition](../../reviews/a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition/)
+- Used in: [A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition](../../reviews/a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition/), [Cross-Modal Knowledge Distillation Method for Automatic Cued Speech Recognition](../../reviews/cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

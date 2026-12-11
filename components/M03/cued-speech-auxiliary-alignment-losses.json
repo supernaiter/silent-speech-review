@@ -2414,6 +2414,41 @@
    "role": "target",
    "loc": "Sec. 2.4",
    "quote": "Inspired by [32], we also incorporate a KL-divergence loss"
+  },
+  {
+   "pid": "isca-liu18h_cuedspeech",
+   "role": "prior",
+   "loc": "Sec. 3.2-3.3; Table 2",
+   "quote": "Acc = 58.4% in S2CNN vs. 61.5% in S3CNN",
+   "by": "cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2001.00854",
+   "role": "prior",
+   "loc": "Sec. V-B",
+   "quote": "Because each sentence is recorded twice, we allocate each sentence and its repetition either simultaneously to the training set or to the test set",
+   "by": "cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "role": "prior",
+   "loc": "Fig. 1 caption",
+   "quote": "CTC loss on the ASR-generated transcripts is combined with minimizing the KL-divergence between the student and teacher posterior distributions",
+   "by": "cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition"
+  },
+  {
+   "pid": "arxiv-1911.11502",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "LIBS is designed to distill knowledge at multiple temporal scales including sequence-level, context-level, and frame-level",
+   "by": "cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition"
+  },
+  {
+   "pid": "arxiv-2401.17604",
+   "role": "sota",
+   "loc": "Table IV",
+   "quote": "Ours 24.8 33.0",
+   "by": "cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition"
   }
  ],
  "state_of_the_art": {
@@ -2454,6 +2489,135 @@
   "known_item_recall": 1.0
  },
  "used_by": [
-  "a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition"
- ]
+  "a-multi-stream-framework-utilizing-3d-human-reconstruction-for-cued-speech-recognition",
+  "cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition"
+ ],
+ "inclusion_rule_cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition": "Same design classes as the topic (HMM training; one sequence loss on the final layer; final-layer CTC plus distillation from an audio teacher; extra CTC or distillation terms on non-output representations; segment-level classifiers). Population for this target: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables or words) first public before 2020-12; first public 2020-12 to 2021-12 is concurrent and later ones are later; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once. Boundary: audio-teacher distillation into lip-only recognisers is outside this population and is checked separately against the two earliest lip-only audio-teacher designs.",
+ "prior_time_tally_cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition": {
+  "population_unique_prior": 6,
+  "members": [
+   "isca-aboutabit06_interspeech",
+   "isca-aboutabit07-cued",
+   "isca-aboutabit08_cuedspeech",
+   "isca-heracleous09_cuedrecog",
+   "isca-liu18h_cuedspeech",
+   "arxiv-2001.00854"
+  ],
+  "design_counts": {
+   "hmm_training": 4,
+   "segment_classifiers": 2,
+   "single_final_layer_sequence_loss": 0,
+   "final_layer_ctc_plus_audio_teacher_distillation": 0,
+   "extra_ctc_or_distillation_on_non_output_representations": 0
+  },
+  "concurrent": [
+   "arxiv-2106.14016",
+   "ext-papadimitriou2021-eusipco"
+  ],
+  "later_in_topic": [
+   "arxiv-2204.04965",
+   "arxiv-2212.01083-cmlcsr",
+   "arxiv-2306.02596",
+   "arxiv-2306.08290",
+   "arxiv-2308.03432",
+   "arxiv-2401.17604",
+   "doi-10.31234-osf.io-2bmdh"
+  ],
+  "note": "isca-aboutabit06_interspeech and isca-aboutabit08_cuedspeech classify vowel segments from lip parameters (Gaussian classifiers), not HMM training"
+ },
+ "usual_approach_at_target_time_cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition": {
+  "design": "HMM training (4 of 6); segment-level vowel classifiers (2 of 6)",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 6,
+  "pids": [
+   "isca-aboutabit06_interspeech",
+   "isca-aboutabit07-cued",
+   "isca-aboutabit08_cuedspeech",
+   "isca-heracleous09_cuedrecog",
+   "isca-liu18h_cuedspeech",
+   "arxiv-2001.00854"
+  ]
+ },
+ "cited_by_target_decided_cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition": [
+  {
+   "pid": "ext-heracleous2010-speechcomm",
+   "title": "Heracleous, Beautemps, Aboutabit 2010, Speech Communication (target ref. 2)",
+   "decision": "exclude",
+   "reason": "no source text; excluded from the count; HMM recogniser on marker-based parameters"
+  },
+  {
+   "pid": "ext-heracleous2012-eusipco",
+   "title": "Heracleous, Beautemps, Hagita 2012, EUSIPCO (target ref. 3)",
+   "decision": "exclude",
+   "reason": "no source text; excluded from the count; HMM recogniser"
+  },
+  {
+   "pid": "isca-liu18h_cuedspeech",
+   "title": "Liu et al. 2018, Interspeech (target ref. 4)",
+   "decision": "include",
+   "reason": "prior; tandem CNN-HMM training"
+  },
+  {
+   "pid": "ext-papadimitriou2021-eusipco",
+   "title": "Papadimitriou and Potamianos, EUSIPCO 2020 proceedings published 2021-01 (target ref. 5)",
+   "decision": "exclude",
+   "reason": "concurrent (first public 2021-01); no source text; excluded from the count"
+  },
+  {
+   "pid": "arxiv-2001.00854",
+   "title": "Liu et al., IEEE Transactions on Multimedia (target ref. 6)",
+   "decision": "include",
+   "reason": "prior; tandem CNN-HMM training"
+  },
+  {
+   "pid": "ext-liu2019-eusipco",
+   "title": "Liu et al. 2019, EUSIPCO (target ref. 9)",
+   "decision": "exclude",
+   "reason": "first version of arxiv-2001.00854; counted once"
+  },
+  {
+   "pid": "ext-liu2019-interspeech-bhand",
+   "title": "Liu et al. 2019, Interspeech, British hand segmentation (target ref. 8)",
+   "decision": "exclude",
+   "reason": "temporal segmentation without recognition"
+  },
+  {
+   "pid": "ext-burger2005-eusipco",
+   "title": "Burger et al. 2005, EUSIPCO, hand gesture tool (target ref. 12)",
+   "decision": "exclude",
+   "reason": "hand gesture classification only, no phoneme or word recognition"
+  }
+ ],
+ "known_item_recall_cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition": {
+  "seeds": [
+   "isca-liu18h_cuedspeech",
+   "arxiv-2001.00854"
+  ],
+  "seeds_in_wiki": 2,
+  "found": 2,
+  "recall": 1.0,
+  "missed": [],
+  "note": "seeds: the cued speech recognisers with source text that the target cites"
+ },
+ "cross_signal_priors_cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition": [
+  {
+   "pid": "arxiv-1911.12747",
+   "first_public": "2019-11",
+   "design": "ASR teacher distilled into a lip-reading student with CTC plus KL to teacher posteriors"
+  },
+  {
+   "pid": "arxiv-1911.11502",
+   "first_public": "2019-11",
+   "design": "speech recogniser distilled into a lip reader at sequence, context and frame levels"
+  }
+ ],
+ "state_of_the_art_cross-modal-knowledge-distillation-method-for-automatic-cued-speech-recognition": {
+  "pid": "arxiv-2401.17604",
+  "year": 2024,
+  "metric": "character (phoneme) error rate on the 238 distinct French sentences, 4:1 split (193/45 sentences); the same table copies this paper's frame-level row as 25.8; no later rerun of the paper's 79% on French",
+  "value": 24.8,
+  "unit": "%",
+  "timing": "later"
+ }
 }
