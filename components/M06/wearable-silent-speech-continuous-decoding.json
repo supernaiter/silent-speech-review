@@ -1,0 +1,2268 @@
+{
+ "topic": "wearable-silent-speech-continuous-decoding",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "modalities in {surface_emg, intramuscular_emg, strain_sensor, vibration_sensor, magnetic_tracking, electropalatography} and title or component text: silent_articulation|no_vocalization|silent speech|mouthed|subvocal|lip language|impaired|laryngectom|dysarth; plus the target reference list",
+ "scope": "component records + main text (reference lists removed)",
+ "counts": {
+  "scanned_unique": 7388,
+  "slot_filled_unique": 7345,
+  "string_match_unique": 129,
+  "cited_added": 8,
+  "note": "string_match_unique = candidate studies after merging versions by real title, every one decided; slot_filled_unique = studies in the whole collection with this component recorded"
+ },
+ "dated_population": {
+  "cutoffs": "target first public 2024-11 (arXiv:2411.18266 v1; Nature Communications 2026); prior before 2024-05, [concurrent] 2024-05 to 2025-05, [later] after; month from the arXiv id, else the publisher year, with year-only 2024 and 2025 records settled by their publisher month",
+  "bins": {
+   "exclude prior": 23,
+   "include prior": 64,
+   "include concurrent": 8,
+   "target target": 1,
+   "exclude concurrent": 1,
+   "include later": 30,
+   "exclude later": 5,
+   "exclude date unresolved": 5
+  },
+  "included_prior": 64,
+  "included_prior_with_text": 59,
+  "included_concurrent": 8,
+  "included_later": 30
+ },
+ "known_item_recall": {
+  "seeds": "body-worn sensor decoders the target cites that have a record in the collection",
+  "seeds_in_wiki": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed": []
+ },
+ "used_by": [
+  "wearable-intelligent-throat-enables-natural-speech-in-stroke-patients-with-dysarthria"
+ ],
+ "inclusion_rule": "Silent-speech or impaired-speech decoders that read body-worn non-acoustic articulatory sensors (surface or intramuscular EMG, skin strain, vibration or triboelectric sensors, magnetic articulography, electropalatography), merged by real title, plus every such decoder the target cites; candidates are the records whose modality is one of these sensors and whose title or component text names silent, mouthed, subvocal or impaired speech, and the target reference list. Boundary: reviews, datasets without a decoder, kinematic or perception studies, implanted neural interfaces, contactless radar and records whose date cannot be settled are excluded; works without source text are decided on the citing paper's description. Classified by unit of decoding, decided per study on its component record and title: continuous recognition or synthesis of sentences or phrases from running articulation, versus isolated words, phrases or commands decoded as classes in a segment.",
+ "usual_approach": {
+  "design": "isolated words, phrases or commands as classes",
+  "n": 41,
+  "tier": "pattern match",
+  "population_unique": 60,
+  "pids": [
+   "pmc-9530138-sinm",
+   "arxiv-2311.15683",
+   "doi-10.3390-s22010299",
+   "isca-deng09-semgdisord",
+   "pmc-9839672-silentsensor"
+  ],
+  "note": "64 prior decoders, 60 with a component record: isolated units as classes 41; continuous recognition of sentences or phrases 11 (among them Meltzner 2017, MONA LISA, Chen 2023 CTC, AlterEgo CNN-CTC, Wand 2007 and 2009, Janke 2010); continuous synthesis of sentences 8 (among them Gaddy 2020 and 2021); first pass on sentence, phrase, continuous, CTC and HMM keywords gave 32, each decided per study (Deng 2009 HMM isolated words, phrase-classification studies and CVC classification set to isolated). Same-group priors: Ravenscroft 2022 and Tang 2024 (both healthy speakers, isolated words). Among the 5 prior skin strain, vibration and triboelectric decoders with source text, all 5 decode isolated units. Design counts: {\"isolated units as classes\": 41, \"continuous recognition\": 11, \"continuous synthesis\": 8, \"no component record\": 4}"
+ },
+ "sota_candidates": [
+  {
+   "pid": "tnsre-3266299-hdsemg",
+   "year": 2023,
+   "metric": "phrase accuracy, 33 silently articulated Chinese phrases, 15 healthy subjects, 256-channel HD-sEMG, CTC syllable decoding",
+   "value": 97.17,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "year": 2024,
+   "metric": "open-vocabulary silent EMG WER (Gaddy test set) with LLM rescoring",
+   "value": 12.2,
+   "unit": "%"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "tnsre-3266299-hdsemg",
+  "year": 2023,
+  "metric": "closed-set silent phrase recognition: 33 Chinese phrases, 15 healthy subjects, 256-channel HD-sEMG, CTC syllable decoding; CER 3.11%",
+  "value": 97.17,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "read_fulltext": [
+  {
+   "pid": "pmc-12816716-intelligent-throat",
+   "role": "target",
+   "loc": "Results, Token-level speech decoding",
+   "quote": "This limitation arises because these systems rely on fixed time windows (typically 1–3 seconds) for word decoding"
+  },
+  {
+   "pid": "tnsre-3266299-hdsemg",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "classification accuracy (97.17 ± 1.53%, p < 0.05), and lower character error rate (3.11 ± 1.46%, p < 0.05)."
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2740000",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "the remaining phrases were used for testing word recognition of the models based on phoneme identification from running speech"
+  },
+  {
+   "pid": "doi-10.3390-s22010299",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "results demonstrate the ability for such sensors to be able to predict spoken words."
+  },
+  {
+   "pid": "arxiv-2311.15683",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "lexicon of 20 words from 3 participants"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "arxiv-2009.02110",
+   "pids": [
+    "arxiv-2009.02110",
+    "doi-10.1109-access.2020.3026579"
+   ],
+   "key": "silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "first_public": "2020-09",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2010.02960",
+   "pids": [
+    "arxiv-2010.02960",
+    "doi-10.18653-v1-2020.emnlp-main.445"
+   ],
+   "key": "digitalvoicingofsilentspeech",
+   "title": "Digital Voicing of Silent Speech",
+   "first_public": "2020-10",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous synthesis of sentences"
+  },
+  {
+   "pid": "arxiv-2106.01933",
+   "pids": [
+    "arxiv-2106.01933",
+    "doi-10.18653-v1-2021.acl-short.23"
+   ],
+   "key": "animprovedmodelforvoicingsilentspeech",
+   "title": "An Improved Model for Voicing Silent Speech",
+   "first_public": "2021-06",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous synthesis of sentences"
+  },
+  {
+   "pid": "arxiv-2108.00190",
+   "pids": [
+    "arxiv-2108.00190",
+    "doi-10.3390-brainsci12070818",
+    "pmc-9312762-semgmandarin",
+    "pmc-9312762-ssrnet-tonal"
+   ],
+   "key": "sequencetosequencevoicereconstructionforsilentspeechinatonallanguage",
+   "title": "Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language",
+   "first_public": "2021-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous synthesis of sentences"
+  },
+  {
+   "pid": "arxiv-2308.06533",
+   "pids": [
+    "arxiv-2308.06533"
+   ],
+   "key": "knowledgedistilledensemblemodelforsemgbasedsilentspeechinterface",
+   "title": "Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface",
+   "first_public": "2023-08",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "arxiv-2311.15683",
+   "pids": [
+    "arxiv-2311.15683",
+    "doi-10.1038-s41528-024-00315-1"
+   ],
+   "key": "ultrasensitivetextilestrainsensorsredefinewearablesilentspeechinterfaceswithhigh",
+   "title": "Ultrasensitive Textile Strain Sensors Redefine Wearable Silent Speech Interfaces with High Machine Learning Efficiency",
+   "first_public": "2023-11",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cited_by_target": true
+  },
+  {
+   "pid": "arxiv-2312.09572",
+   "pids": [
+    "arxiv-2312.09572"
+   ],
+   "key": "iruwbradarbasedcontactlesssilentspeechrecognitionofvowelsconsonantswordsandphras",
+   "title": "IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases",
+   "first_public": "2023-12",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "contactless radar, not body-worn"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "pids": [
+    "arxiv-2403.05583"
+   ],
+   "key": "acrossmodalapproachtosilentspeechwithllmenhancedrecognition",
+   "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+   "first_public": "2024-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": true,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "arxiv-2405.08021",
+   "pids": [
+    "arxiv-2405.08021"
+   ],
+   "key": "diffetslearningadiffusionprobabilisticmodelforelectromyographytospeechconversion",
+   "title": "Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion",
+   "first_public": "2024-05",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2411.18266",
+   "pids": [
+    "arxiv-2411.18266",
+    "doi-10.1038-s41467-025-68228-9",
+    "pmc-12816716-intelligent-throat"
+   ],
+   "key": "wearableintelligentthroatenablesnaturalspeechinstrokepatientswithdysarthria",
+   "title": "Wearable intelligent throat enables natural speech in stroke patients with dysarthria",
+   "first_public": "2024-11",
+   "bin": "target",
+   "decision": "target",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2502.05762",
+   "pids": [
+    "arxiv-2502.05762"
+   ],
+   "key": "noninvasiveelectromyographicspeechneuroprosthesisageometricperspective",
+   "title": "Non-invasive electromyographic speech neuroprosthesis: a geometric perspective",
+   "first_public": "2025-02",
+   "bin": "concurrent",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2504.13921",
+   "pids": [
+    "arxiv-2504.13921"
+   ],
+   "key": "wirelesssilentspeechinterfaceusingmultichanneltextileemgsensorsintegratedintohea",
+   "title": "Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones",
+   "first_public": "2025-04",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": true,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2509.04507",
+   "pids": [
+    "arxiv-2509.04507"
+   ],
+   "key": "fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "first_public": "2025-09",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": true,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2510.23969",
+   "pids": [
+    "arxiv-2510.23969"
+   ],
+   "key": "emg2speechsynthesizingspeechfromelectromyographyusingselfsupervisedspeechmodels",
+   "title": "emg2speech: synthesizing speech from electromyography using self-supervised speech models",
+   "first_public": "2025-10",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2602.01879",
+   "pids": [
+    "arxiv-2602.01879"
+   ],
+   "key": "speakingwithoutsoundmultispeakersilentspeechvoicingwithfacialinputsonly",
+   "title": "Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only",
+   "first_public": "2026-02",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2602.06460",
+   "pids": [
+    "arxiv-2602.06460"
+   ],
+   "key": "emgtospeechwithfewerchannels",
+   "title": "EMG-to-Speech with Fewer Channels",
+   "first_public": "2026-02",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2603.02847",
+   "pids": [
+    "arxiv-2603.02847"
+   ],
+   "key": "silentwearanultralowpowerwearablesystemforemgbasedsilentspeechrecognition",
+   "title": "SilentWear: an Ultra-Low Power Wearable System for EMG-based Silent Speech Recognition",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": true,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2603.11715",
+   "pids": [
+    "arxiv-2603.11715"
+   ],
+   "key": "affectdecodinginphonatedandsilentspeechproductionfromsurfaceemg",
+   "title": "Affect Decoding in Phonated and Silent Speech Production from Surface EMG",
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": true,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2606-09667-xmask",
+   "pids": [
+    "arxiv-2606-09667-xmask",
+    "arxiv-2606.09667"
+   ],
+   "key": "crossmodalmaskingforrobustsilentspeechsynthesisusingsemgandlipreading",
+   "title": "Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading",
+   "first_public": "2026-06",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2608.27048",
+   "pids": [
+    "arxiv-2608.27048",
+    "doi-10.21203-rs.3.rs-7777281-v1"
+   ],
+   "key": "softactiveemginterfaceformachinelearningenabledsilentspeechrecognition",
+   "title": "Soft Active EMG Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "first_public": "2026-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2609.21288",
+   "pids": [
+    "arxiv-2609.21288"
+   ],
+   "key": "multisubjectpretrainingenablesshortcalibrationpersonalizationforclosedcorpussurf",
+   "title": "Multi-Subject Pretraining Enables Short-Calibration Personalization for Closed-Corpus Surface EMG Speech Decoding",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": true,
+   "m06_design": null
+  },
+  {
+   "pid": "arxiv-2609.36687-myocodec",
+   "pids": [
+    "arxiv-2609.36687-myocodec"
+   ],
+   "key": "myocodecastreamingneuralcodecforelectromyography",
+   "title": "MYOCODEC: A Streaming Neural Codec for Electromyography",
+   "first_public": "2026-09",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": true,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.1002-aisy.70440",
+   "pids": [
+    "doi-10.1002-aisy.70440"
+   ],
+   "key": "softactiveelectromyographyinterfaceformachinelearningenabledsilentspeechrecognit",
+   "title": "Soft Active Electromyography Interface for Machine Learning-Enabled Silent Speech Recognition",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": null,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.1007-978-3-319-54717-6",
+   "pids": [
+    "doi-10.1007-978-3-319-54717-6"
+   ],
+   "key": "towardsanintraoralbasedsilentspeechrestorationsystemforpostlaryngectomyvoicerepl",
+   "title": "Towards an Intraoral-based Silent Speech Restoration System for Post-Laryngectomy Voice Replacement",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "pids": [
+    "doi-10.1007-s00521-024-10456-z"
+   ],
+   "key": "decodingsilentspeechamachinelearningperspectiveondatamethodsandframeworks",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1016-j.bspc.2015.02.009",
+   "pids": [
+    "doi-10.1016-j.bspc.2015.02.009"
+   ],
+   "key": "currentstateofdigitalsignalprocessinginmyoelectricinterfacesandrelatedapplicatio",
+   "title": "Current state of digital signal processing in myoelectric interfaces and related applications",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1016-j.csl.2016.02.002",
+   "pids": [
+    "doi-10.1016-j.csl.2016.02.002"
+   ],
+   "key": "asilentspeechsystembasedonpermanentmagnetarticulographyanddirectsynthesis",
+   "title": "A silent speech system based on permanent magnet articulography and direct synthesis",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.1016-j.jvoice.2024.10.024",
+   "pids": [
+    "doi-10.1016-j.jvoice.2024.10.024"
+   ],
+   "key": "doi-10.1016-j.jvoice.2024.10.024",
+   "title": "",
+   "first_public": "2024-10",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.1016-j.rlfa.2018.07.004",
+   "pids": [
+    "doi-10.1016-j.rlfa.2018.07.004"
+   ],
+   "key": "arealtimesilentspeechsystemforvoicerestorationaftertotallaryngectomy",
+   "title": "A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous synthesis of sentences"
+  },
+  {
+   "pid": "doi-10.1016-j.snr.2025.100407",
+   "pids": [
+    "doi-10.1016-j.snr.2025.100407"
+   ],
+   "key": "asilentspeechinterfacewithmachinelearningrecognitionmodelusingmicroneedlearrayel",
+   "title": "A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors",
+   "first_public": "2025",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2009.08.002",
+   "pids": [
+    "doi-10.1016-j.specom.2009.08.002"
+   ],
+   "key": "silentspeechinterfaces",
+   "title": "Silent speech interfaces",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-29083-0",
+   "pids": [
+    "doi-10.1038-s41467-022-29083-0",
+    "pmc-8931018-tribo"
+   ],
+   "key": "decodingliplanguageusingtriboelectricsensorswithdeeplearning",
+   "title": "Decoding lip language using triboelectric sensors with deep learning",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.1038-s41528-021-00119-7",
+   "pids": [
+    "doi-10.1038-s41528-021-00119-7"
+   ],
+   "key": "allweathernaturalsilentspeechrecognitionviamachinelearningassistedtattoolikeelec",
+   "title": "All-weather, natural silent speech recognition via machine-learning-assisted tattoo-like electronics",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1038-s41597-026-07809-9",
+   "pids": [
+    "doi-10.1038-s41597-026-07809-9"
+   ],
+   "key": "eegbasedbraincomputerinterfacebcidatasetfordirectionalwordrecognition",
+   "title": "EEG-based brain-computer interface (BCI) dataset for directional word recognition",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "EEG dataset"
+  },
+  {
+   "pid": "doi-10.1038-s44460-025-00010-2",
+   "pids": [
+    "doi-10.1038-s44460-025-00010-2"
+   ],
+   "key": "sensingtechnologiesforsilentspeechinterfaces",
+   "title": "Sensing technologies for silent speech interfaces",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1044-2021_jslhr-20-00257",
+   "pids": [
+    "doi-10.1044-2021_jslhr-20-00257"
+   ],
+   "key": "doi-10.1044-2021_jslhr-20-00257",
+   "title": "",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": null,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.1044-2023_jslhr-22-00319",
+   "pids": [
+    "doi-10.1044-2023_jslhr-22-00319"
+   ],
+   "key": "magtrackawearabletonguemotiontrackingsystemforsilentspeechinterfaces",
+   "title": "MagTrack: A Wearable Tongue Motion Tracking System for Silent Speech Interfaces",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-abca14",
+   "pids": [
+    "doi-10.1088-1741-2552-abca14"
+   ],
+   "key": "towardsoptimizingelectrodeconfigurationsforsilentspeechrecognitionbasedonhighden",
+   "title": "Towards optimizing electrode configurations for silent speech recognition based on high-density surface electromyography",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae54d0",
+   "pids": [
+    "doi-10.1088-1741-2552-ae54d0"
+   ],
+   "key": "largescaletrainingdataenhancessilentspeechdecodingwitharoundeareeg",
+   "title": "Large-scale training data enhances silent speech decoding with around-ear EEG",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.1109-icassp.2009.4960405",
+   "pids": [
+    "doi-10.1109-icassp.2009.4960405"
+   ],
+   "key": "voiceconversionforvarioustypesofbodytransmittedspeech",
+   "title": "Voice conversion for various types of body transmitted speech",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "voice conversion of body-transmitted audio, not silent articulation sensors"
+  },
+  {
+   "pid": "doi-10.1109-taslp-2017-2758999",
+   "pids": [
+    "doi-10.1109-taslp-2017-2758999"
+   ],
+   "key": "speakerindependentsilentspeechrecognitionfromfleshpointarticulatorymovementsusin",
+   "title": "Speaker-Independent Silent Speech Recognition from Flesh-Point Articulatory Movements Using an LSTM Neural Network",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "impaired",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cohort_note": "two laryngectomees among the tested speakers, EMA"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2740000",
+   "pids": [
+    "doi-10.1109-taslp.2017.2740000"
+   ],
+   "key": "silentspeechrecognitionasanalternativecommunicationdeviceforpersonswithlaryngect",
+   "title": "Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "impaired",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases",
+   "cohort_note": "eight people after total laryngectomy, phrases from a 2,500-word vocabulary, sEMG"
+  },
+  {
+   "pid": "doi-10.11159-icbes22.141",
+   "pids": [
+    "doi-10.11159-icbes22.141"
+   ],
+   "key": "myospeechasystemforrecognizingwordutterancesofthespeechimpaired",
+   "title": "Myo-Speech: A System for Recognizing Word Utterances of the Speech Impaired",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "impaired",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cohort_note": "two speech-impaired volunteers with severe hearing loss, three vocalized words, sEMG"
+  },
+  {
+   "pid": "doi-10.1145-3491102.3502015",
+   "pids": [
+    "doi-10.1145-3491102.3502015"
+   ],
+   "key": "doi-10.1145-3491102.3502015",
+   "title": "",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.13140-rg.2.2.34426.03527",
+   "pids": [
+    "doi-10.13140-rg.2.2.34426.03527"
+   ],
+   "key": "doi-10.13140-rg.2.2.34426.03527",
+   "title": "",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "emotional prosody perception, no decoder"
+  },
+  {
+   "pid": "doi-10.15439-2017f153",
+   "pids": [
+    "doi-10.15439-2017f153"
+   ],
+   "key": "subvocalspeechrecognitionviaclosetalkmicrophoneandsurfaceelectromyogramusingdeep",
+   "title": "Subvocal Speech Recognition via Close-Talk Microphone and Surface Electromyogram Using Deep Learning",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.18653-v1-w15-5114",
+   "pids": [
+    "doi-10.18653-v1-w15-5114"
+   ],
+   "key": "determininganoptimalsetoffleshpointsontonguelipsandjawforcontinuoussilentspeechr",
+   "title": "Determining an Optimal Set of Flesh Points on Tongue, Lips, and Jaw for Continuous Silent Speech Recognition",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "doi-10.18653-v1-w19-1703",
+   "pids": [
+    "doi-10.18653-v1-w19-1703"
+   ],
+   "key": "permanentmagneticarticulographpmavselectromagneticarticulographemainarticulation",
+   "title": "Permanent Magnetic Articulograph (PMA) vs Electromagnetic Articulograph (EMA) in Articulation-to-Speech Synthesis for Silent Speech Interface",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous synthesis of sentences"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-10426456",
+   "pids": [
+    "doi-10.21203-rs.3.rs-10426456"
+   ],
+   "key": "metricbasedfewshotlearningframeworkforuserdefinedvocabularyregistrationinelectro",
+   "title": "Metric-Based Few-Shot Learning Framework for User-Defined Vocabulary Registration in Electromyography-Based Silent Speech Interfaces",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.21437-iberspeech.2018-33",
+   "pids": [
+    "doi-10.21437-iberspeech.2018-33"
+   ],
+   "key": "silentspeechrestoringthepowerofspeechtopeoplewhoselarynxhasbeenremoved",
+   "title": "Silent Speech: Restoring the Power of Speech to People whose Larynx has been Removed",
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "position paper, no new decoder result"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2009-224",
+   "pids": [
+    "doi-10.21437-interspeech.2009-224"
+   ],
+   "key": "technologiesforprocessingbodyconductedspeechdetectedwithnonaudiblemurmurmicropho",
+   "title": "Technologies for Processing Body-Conducted Speech Detected with Non-Audible Murmur Microphone",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "body-conducted murmur microphone processing overview"
+  },
+  {
+   "pid": "doi-10.22214-ijraset.2026.82364",
+   "pids": [
+    "doi-10.22214-ijraset.2026.82364"
+   ],
+   "key": "emgbasedsilentspeechrecognition",
+   "title": "EMG Based Silent Speech Recognition",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.26092-elib.5498",
+   "pids": [
+    "doi-10.26092-elib.5498"
+   ],
+   "key": "personalizingmyoelectricsilentspeechinterfacesviacrossspeakertrainingandvoicetim",
+   "title": "Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": true,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.3115-v1-w14-1906",
+   "pids": [
+    "doi-10.3115-v1-w14-1906"
+   ],
+   "key": "preliminarytestofarealtimeinteractivesilentspeechinterfacebasedonelectromagnetic",
+   "title": "Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.3389-fnbot.2022.971446",
+   "pids": [
+    "doi-10.3389-fnbot.2022.971446",
+    "pmc-9478652-picnn-semg"
+   ],
+   "key": "anovelsilentspeechrecognitionapproachbasedonparallelinceptionconvolutionalneural",
+   "title": "A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.3390-app13137746",
+   "pids": [
+    "doi-10.3390-app13137746"
+   ],
+   "key": "framebasedphoneclassificationusingemgsignals",
+   "title": "Frame-Based Phone Classification Using EMG Signals",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.3390-brainsci10070442",
+   "pids": [
+    "doi-10.3390-brainsci10070442",
+    "pmc-7407985-spectrogram-emg"
+   ],
+   "key": "silentspeechdecodingusingspectrogramfeaturesbasedonneuromuscularactivities",
+   "title": "Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.3390-nano16090520",
+   "pids": [
+    "doi-10.3390-nano16090520",
+    "pmc-13164596-strainsensor"
+   ],
+   "key": "electrospunsurfacemodifiedepidermalstrainsensorsenablesilentspeechandhandgesture",
+   "title": "Electrospun Surface-Modified Epidermal Strain Sensors Enable Silent Speech and Hand Gesture Recognition for Virtual Reality Interaction",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "pids": [
+    "doi-10.3390-s21041399"
+   ],
+   "key": "biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.3390-s22010299",
+   "pids": [
+    "doi-10.3390-s22010299",
+    "pmc-8749657-graphene-throat"
+   ],
+   "key": "machinelearningmethodsforautomaticsilentspeechrecognitionusingawearablegraphenes",
+   "title": "Machine Learning Methods for Automatic Silent Speech Recognition Using a Wearable Graphene Strain Gauge Sensor",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.3390-s24134125",
+   "pids": [
+    "doi-10.3390-s24134125",
+    "pmc-11244127-eeg-emg-mouth"
+   ],
+   "key": "wirelessmouthmotionrecognitionsystembasedoneegemgsensorsforseverespeechimpairmen",
+   "title": "Wireless Mouth Motion Recognition System Based on EEG-EMG Sensors for Severe Speech Impairments",
+   "first_public": "2024-07",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.3390-s25030781",
+   "pids": [
+    "doi-10.3390-s25030781",
+    "pmc-11821129-emgelectrode",
+    "pmc-11821129-emgsetup"
+   ],
+   "key": "electrodesetupforelectromyographybasedsilentspeechinterfacesapilotstudy",
+   "title": "Electrode Setup for Electromyography-Based Silent Speech Interfaces: A Pilot Study",
+   "first_public": "2025-01",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.3390-s25082624",
+   "pids": [
+    "doi-10.3390-s25082624",
+    "pmc-12031478-emg-pzt-siltext"
+   ],
+   "key": "awearablesilenttextinputsystemusingemgandpiezoelectricsensors",
+   "title": "A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors",
+   "first_public": "2025-04",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.3390-s25196168",
+   "pids": [
+    "doi-10.3390-s25196168",
+    "pmc-12526642-emgeeg-snn"
+   ],
+   "key": "sentencelevelsilentspeechrecognitionusingawearableemgeegsensorsystemwithaidriven",
+   "title": "Sentence-Level Silent Speech Recognition Using a Wearable EMG/EEG Sensor System with AI-Driven Sensor Fusion and Language Model",
+   "first_public": "2025-10",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.3390-s26082553",
+   "pids": [
+    "doi-10.3390-s26082553"
+   ],
+   "key": "recoveringspeechfromvibrationsprinciplesandalgorithmsinradarandlasersensing",
+   "title": "Recovering Speech from Vibrations: Principles and Algorithms in Radar and Laser Sensing",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.34133-cbsystems.0536",
+   "pids": [
+    "doi-10.34133-cbsystems.0536",
+    "pmc-13006734-cvos-ssi"
+   ],
+   "key": "softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoise",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noise",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "doi-10.5220-0002814100220031",
+   "pids": [
+    "doi-10.5220-0002814100220031"
+   ],
+   "key": "aspectralmappingmethodforemgbasedrecognitionofsilentspeech",
+   "title": "A Spectral Mapping Method for EMG-based Recognition of Silent Speech",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.5220-0003786100910100",
+   "pids": [
+    "doi-10.5220-0003786100910100"
+   ],
+   "key": "towardsasilentspeechinterfaceforportuguesesurfaceelectromyographyandthenasalityc",
+   "title": "Towards a Silent Speech Interface for Portuguese: Surface Electromyography and the nasality challenge",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "doi-10.5772-60467",
+   "pids": [
+    "doi-10.5772-60467"
+   ],
+   "key": "silentspeechrecognitionbysurfaceelectromyography",
+   "title": "Silent Speech Recognition by Surface Electromyography",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-berry14_interspeech",
+   "pids": [
+    "isca-berry14_interspeech"
+   ],
+   "key": "acousticandkinematiccharacteristicsofvowelproductionthroughavirtualvocaltractind",
+   "title": "Acoustic and kinematic characteristics of vowel production through a virtual vocal tract in dysarthria",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "vowel kinematics through a virtual vocal tract, no decoder"
+  },
+  {
+   "pid": "isca-blanco26-phonewise",
+   "pids": [
+    "isca-blanco26-phonewise"
+   ],
+   "key": "adaptivephonewiseweightedlossforsilentspeechrestorationincontinuousspanish",
+   "title": "Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "isca-bocquelet15-dnnsynth",
+   "pids": [
+    "isca-bocquelet15-dnnsynth",
+    "isca-bocquelet15_interspeech"
+   ],
+   "key": "realtimecontrolofadnnbasedarticulatorysynthesizerforsilentspeechconversionapilot",
+   "title": "Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a Pilot Study",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-botelho20-speech2emg",
+   "pids": [
+    "isca-botelho20-speech2emg"
+   ],
+   "key": "towardsilentparalinguisticsspeechtoemgretrievingarticulatorymuscleactivityfromsp",
+   "title": "Toward Silent Paralinguistics: Speech-to-EMG – Retrieving Articulatory Muscle Activity from Speech",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "speech-to-EMG mapping, no decoder of EMG"
+  },
+  {
+   "pid": "isca-cao21-laryngectomy",
+   "pids": [
+    "isca-cao21-laryngectomy"
+   ],
+   "key": "investigatingspeechreconstructionforlaryngectomeesforsilentspeechinterfaces",
+   "title": "Investigating Speech Reconstruction for Laryngectomees for Silent Speech Interfaces",
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "impaired",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cohort_note": "two laryngectomees, EMA-to-speech"
+  },
+  {
+   "pid": "isca-cao22b-ssaugment",
+   "pids": [
+    "isca-cao22b-ssaugment",
+    "isca-cao22b_interspeech"
+   ],
+   "key": "dataaugmentationforendtoendsilentspeechrecognitionforlaryngectomees",
+   "title": "Data Augmentation for End-to-end Silent Speech Recognition for Laryngectomees",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "impaired",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cohort_note": "two alaryngeal speakers, EMA recognition with healthy-speaker pretraining"
+  },
+  {
+   "pid": "isca-deng09-semgdisord",
+   "pids": [
+    "isca-deng09-semgdisord",
+    "isca-deng09_interspeech"
+   ],
+   "key": "disorderedspeechrecognitionusingacousticandsemgsignals",
+   "title": "Disordered Speech Recognition Using Acoustic and sEMG Signals",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "impaired",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cohort_note": "five dysarthric speakers (stroke or cerebral palsy), mouthed and vocalized isolated words, sEMG"
+  },
+  {
+   "pid": "isca-deng14b-practicalssi",
+   "pids": [
+    "isca-deng14b-practicalssi",
+    "isca-deng14b_interspeech"
+   ],
+   "key": "towardsapracticalsilentspeechrecognitionsystem",
+   "title": "Towards a Practical Silent Speech Recognition System",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "isca-diener20-emgmode",
+   "pids": [
+    "isca-diener20-emgmode"
+   ],
+   "key": "towardssilentparalinguisticsderivingspeakingmodeandspeakeridfromelectromyographi",
+   "title": "Towards Silent Paralinguistics: Deriving Speaking Mode and Speaker ID from Electromyographic Signals",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "speaking-mode and speaker identification, no content decoder"
+  },
+  {
+   "pid": "isca-freitas14_interspeech",
+   "pids": [
+    "isca-freitas14_interspeech"
+   ],
+   "key": "enhancingmultimodalsilentspeechinterfaceswithfeatureselection",
+   "title": "Enhancing Multimodal Silent Speech Interfaces with Feature Selection",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-gonzalez14-pma",
+   "pids": [
+    "isca-gonzalez14-pma",
+    "isca-gonzalez14_interspeech"
+   ],
+   "key": "analysisofphoneticsimilarityinasilentspeechinterfacebasedonpermanentmagneticarti",
+   "title": "Analysis of Phonetic Similarity in a Silent Speech Interface based on Permanent Magnetic Articulography",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-gonzalez17-magdeep",
+   "pids": [
+    "isca-gonzalez17-magdeep",
+    "isca-gonzalez17_interspeech",
+    "isca-gonzalez17_pmassl"
+   ],
+   "key": "evaluationofasilentspeechinterfacebasedonmagneticsensinganddeeplearningforaphone",
+   "title": "Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Corpus",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-hofe10",
+   "pids": [
+    "isca-hofe10",
+    "isca-hofe10-magsense",
+    "isca-hofe10_interspeech"
+   ],
+   "key": "evaluationofasilentspeechinterfacebasedonmagneticsensing",
+   "title": "Evaluation of a Silent Speech Interface Based on Magnetic Sensing",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-hofe11-mvoca",
+   "pids": [
+    "isca-hofe11-mvoca"
+   ],
+   "key": "speechsynthesisparametergenerationfortheassistivesilentspeechinterfacemvoca",
+   "title": "Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA",
+   "first_public": "2011",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-hofe13-mvocaspeakers",
+   "pids": [
+    "isca-hofe13-mvocaspeakers",
+    "isca-hofe13_interspeech"
+   ],
+   "key": "performanceofthemvocasilentspeechinterfaceacrossmultiplespeakers",
+   "title": "Performance of the MVOCA Silent Speech Interface Across Multiple Speakers",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous synthesis of sentences"
+  },
+  {
+   "pid": "isca-hueber12-trajhmm",
+   "pids": [
+    "isca-hueber12-trajhmm"
+   ],
+   "key": "continuousarticulatorytoacousticmappingusingphonebasedtrajectoryhmmforasilentspe",
+   "title": "Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous synthesis of sentences"
+  },
+  {
+   "pid": "isca-inoue25b-eegemg",
+   "pids": [
+    "isca-inoue25b-eegemg",
+    "isca-inoue25b_interspeech"
+   ],
+   "key": "asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "first_public": "2025-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "isca-janke10",
+   "pids": [
+    "isca-janke10",
+    "isca-janke10-emgfeedback",
+    "isca-janke10_interspeech"
+   ],
+   "key": "impactoflackofacousticfeedbackinemgbasedsilentspeechrecognition",
+   "title": "Impact of Lack of Acoustic Feedback in EMG-based Silent Speech Recognition",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "isca-kagomiya13_interspeech",
+   "pids": [
+    "isca-kagomiya13_interspeech"
+   ],
+   "key": "evaluationofaboneconductedultrasonichearingaidinvocalemotiontransmission",
+   "title": "Evaluation of a Bone-Conducted Ultrasonic Hearing Aid in Vocal Emotion Transmission",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "hearing-aid evaluation, no decoder"
+  },
+  {
+   "pid": "isca-kim10i_interspeech",
+   "pids": [
+    "isca-kim10i_interspeech"
+   ],
+   "key": "kinematicanalysisoftonguemovementcontrolinspasticdysarthria",
+   "title": "Kinematic Analysis of Tongue Movement Control in Spastic Dysarthria",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "kinematic analysis, no decoder"
+  },
+  {
+   "pid": "isca-kim17g-deepcca",
+   "pids": [
+    "isca-kim17g-deepcca",
+    "isca-kim17g_dcca",
+    "isca-kim17g_interspeech",
+    "isca-kim17g_ssr"
+   ],
+   "key": "multiviewrepresentationlearningviadeepccaforsilentspeechrecognition",
+   "title": "Multiview Representation Learning via Deep CCA for Silent Speech Recognition",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "isca-lee25d-semgartic",
+   "pids": [
+    "isca-lee25d-semgartic"
+   ],
+   "key": "articulatoryfeaturepredictionfromsurfaceemgduringspeechproduction",
+   "title": "Articulatory Feature Prediction from Surface EMG during Speech Production",
+   "first_public": "2025-08",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "isca-lee26r_interspeech",
+   "pids": [
+    "isca-lee26r_interspeech"
+   ],
+   "key": "getsguidingemgtospeechsynthesisviasilentspeechrecognition",
+   "title": "GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": true,
+   "m06_design": null
+  },
+  {
+   "pid": "isca-lee26v_interspeech",
+   "pids": [
+    "isca-lee26v_interspeech"
+   ],
+   "key": "enhancingemgtospeechviasilentvoicedrepresentationalignment",
+   "title": "Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "isca-li23l-eegemgssi",
+   "pids": [
+    "isca-li23l-eegemgssi",
+    "isca-li23l_interspeech"
+   ],
+   "key": "hybridsilentspeechinterfacethroughfusionofelectroencephalographyandelectromyogra",
+   "title": "Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-meltzner08-subvocal",
+   "pids": [
+    "isca-meltzner08-subvocal",
+    "isca-meltzner08_interspeech",
+    "isca-meltzner08_semgsubvoc"
+   ],
+   "key": "speechrecognitionforvocalizedandsubvocalmodesofproductionusingsurfaceemgsignalsf",
+   "title": "Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face",
+   "first_public": "2008",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-meltzner13-mute",
+   "pids": [
+    "isca-meltzner13-mute",
+    "isca-meltzner13_interspeech"
+   ],
+   "key": "themutesilentspeechrecognitionsystem",
+   "title": "The MUTE Silent Speech Recognition System",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "isca-menezes25-radaropg",
+   "pids": [
+    "isca-menezes25-radaropg"
+   ],
+   "key": "multimodalsilentrecognitionofphonemesusingradarandoptopalatographicsilentspeechi",
+   "title": "Multimodal Silent Recognition of Phonemes Using Radar and Optopalatographic Silent Speech Interface",
+   "first_public": "2025",
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "radar and optopalatography, not body-worn wearable"
+  },
+  {
+   "pid": "isca-nagle16-selmg",
+   "pids": [
+    "isca-nagle16-selmg"
+   ],
+   "key": "perceivednaturalnessofelectrolaryngealspeechproducedusingsemgcontrolledvsmanualp",
+   "title": "Perceived naturalness of electrolaryngeal speech produced using sEMG-controlled vs. manual pitch control",
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "sEMG switching of an electrolarynx, no content decoder"
+  },
+  {
+   "pid": "isca-otani10-bodycond",
+   "pids": [
+    "isca-otani10-bodycond"
+   ],
+   "key": "physicsofbodyconductedsilentspeechproductionpropagationandrepresentationofnonaud",
+   "title": "Physics of Body-Conducted Silent Speech - Production, Propagation and Representation of Non-Audible Speech",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "signal physics, no decoder"
+  },
+  {
+   "pid": "isca-raugas10",
+   "pids": [
+    "isca-raugas10",
+    "isca-raugas10-subvocal",
+    "isca-raugas10_interspeech"
+   ],
+   "key": "multiresolutiondiscriminativemodelsforsubvocalicspeechrecognition",
+   "title": "Multi resolution discriminative models for subvocalic speech recognition",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-salomons23-emgconf",
+   "pids": [
+    "isca-salomons23-emgconf",
+    "isca-salomons23_interspeech"
+   ],
+   "key": "spanishphoneconfusionanalysisforemgbasedsilentspeechinterfaces",
+   "title": "Spanish Phone Confusion Analysis for EMG-Based Silent Speech Interfaces",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-scobbie13_interspeech",
+   "pids": [
+    "isca-scobbie13_interspeech"
+   ],
+   "key": "theedinburghspeechproductionfacilitydoubletalkcorpus",
+   "title": "The Edinburgh Speech Production Facility DoubleTalk Corpus",
+   "first_public": "2013",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "corpus, no decoder"
+  },
+  {
+   "pid": "isca-sridhar10",
+   "pids": [
+    "isca-sridhar10"
+   ],
+   "key": "isca-sridhar10",
+   "title": "",
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-toth09_interspeech",
+   "pids": [
+    "isca-toth09_interspeech"
+   ],
+   "key": "isca-toth09_interspeech",
+   "title": "",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous synthesis of sentences"
+  },
+  {
+   "pid": "isca-toussaint26_interspeech",
+   "pids": [
+    "isca-toussaint26_interspeech"
+   ],
+   "key": "emergenceofphoneticrepresentationsinemgbasedsilentspeechinterfaces",
+   "title": "Emergence of Phonetic Representations in EMG-based Silent Speech Interfaces",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "isca-wand07_emgwav",
+   "pids": [
+    "isca-wand07_emgwav",
+    "isca-wand07_interspeech"
+   ],
+   "key": "waveletbasedfrontendforelectromyographicspeechrecognition",
+   "title": "Wavelet-based Front-End for Electromyographic Speech Recognition",
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "isca-wand09_interspeech",
+   "pids": [
+    "isca-wand09_interspeech"
+   ],
+   "key": "isca-wand09_interspeech",
+   "title": "",
+   "first_public": "2009",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "isca-wang12e-wholeword",
+   "pids": [
+    "isca-wang12e-wholeword",
+    "isca-wang12e_interspeech"
+   ],
+   "key": "wholewordrecognitionfromarticulatorymovementsforsilentspeechinterfaces",
+   "title": "Whole-Word Recognition from Articulatory Movements for Silent Speech Interfaces",
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-wang14g-crossspeaker",
+   "pids": [
+    "isca-wang14g-crossspeaker",
+    "isca-wang14g_interspeech"
+   ],
+   "key": "acrossspeakerarticulatorynormalizationforspeakerindependentsilentspeechrecogniti",
+   "title": "Across-speaker Articulatory Normalization for Speaker-independent Silent Speech Recognition",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "isca-wang15g-spkindep",
+   "pids": [
+    "isca-wang15g-spkindep",
+    "isca-wang15g_interspeech"
+   ],
+   "key": "speakerindependentsilentspeechrecognitionwithacrossspeakerarticulatorynormalizat",
+   "title": "Speaker-Independent Silent Speech Recognition with Across-Speaker Articulatory Normalization and Speaker Adaptive Training",
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes"
+  },
+  {
+   "pid": "nano-16-00520-silentgesture",
+   "pids": [
+    "nano-16-00520-silentgesture"
+   ],
+   "key": "nano-16-00520-silentgesture",
+   "title": "",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "oa-W2992647453",
+   "pids": [
+    "oa-W2992647453"
+   ],
+   "key": "acontinuoussilentspeechrecognitionsystemforalteregoasilentspeechinterface",
+   "title": "A Continuous Silent Speech Recognition System for AlterEgo, a Silent Speech Interface",
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "pmc-11124924-csteng-mask",
+   "pids": [
+    "pmc-11124924-csteng-mask"
+   ],
+   "key": "flexibleselfpoweredlowdecibelvoicerecognitionmask",
+   "title": "Flexible Self-Powered Low-Decibel Voice Recognition Mask",
+   "first_public": "2024",
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "voiced low-decibel speech, not silent or impaired"
+  },
+  {
+   "pid": "pmc-11204283-lip-mocap",
+   "pids": [
+    "pmc-11204283-lip-mocap",
+    "pmc-11204283-wearlipiface"
+   ],
+   "key": "adataefficientandeasytouseliplanguageinterfacebasedonwearablemotioncaptureandspe",
+   "title": "A data-efficient and easy-to-use lip language interface based on wearable motion capture and speech movement reconstruction",
+   "first_public": "2024-06",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "pmc-11598394-eyewear-ssi",
+   "pids": [
+    "pmc-11598394-eyewear-ssi"
+   ],
+   "key": "silentspeecheyewearinterfacesilentspeechrecognitionmethodusingeyewearandanearmou",
+   "title": "Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Sensor",
+   "first_public": "2024-11",
+   "bin": "concurrent",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "pmc-12319751-megartifact",
+   "pids": [
+    "pmc-12319751-megartifact"
+   ],
+   "key": "automatedspeechartefactremovalfrommegdatautilizingfacialgesturesandmutualinforma",
+   "title": "Automated speech artefact removal from MEG data utilizing facial gestures and mutual information",
+   "first_public": "2025",
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "MEG artefact removal"
+  },
+  {
+   "pid": "pmc-12686446-mandataset",
+   "pids": [
+    "pmc-12686446-mandataset",
+    "pmc-12686446-mdataset",
+    "pmc-12686446-mdspeech"
+   ],
+   "key": "anopendatasetofmultidimensionalsignalsbasedondifferentspeechpatternsinpragmaticm",
+   "title": "An open dataset of multidimensional signals based on different speech patterns in pragmatic Mandarin",
+   "first_public": "2025",
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "dataset"
+  },
+  {
+   "pid": "pmc-12791100-teng",
+   "pids": [
+    "pmc-12791100-teng"
+   ],
+   "key": "tengbasedselfpoweredsilentspeechrecognitioninterfacefromassistivecommunicationto",
+   "title": "TENG-Based Self-Powered Silent Speech Recognition Interface: from Assistive Communication to Immersive AR/VR Interaction",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": true,
+   "m06_design": null
+  },
+  {
+   "pid": "pmc-13006734-strainssi",
+   "pids": [
+    "pmc-13006734-strainssi"
+   ],
+   "key": "softmultiaxialstrainmappinginterfacewithaidrivendecodingforsilentspeechinnoisyen",
+   "title": "Soft Multiaxial Strain Mapping Interface with AI-Driven Decoding for Silent Speech in Noisy Environments",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "pmc-13396449-etextile",
+   "pids": [
+    "pmc-13396449-etextile",
+    "pmc-13396449-insensortextile"
+   ],
+   "key": "aninsensorcommunicationelectronictextileforimperceptibleandultrarobustsilentspee",
+   "title": "An in-sensor communication electronic textile for imperceptible and ultrarobust silent speech",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null
+  },
+  {
+   "pid": "pmc-13493936-dbs",
+   "pids": [
+    "pmc-13493936-dbs",
+    "pmc-13493936-thaldbs"
+   ],
+   "key": "frequencydependenteffectsofmotorthalamusdeepbrainstimulationonspeechandswallowin",
+   "title": "Frequency-dependent effects of motor thalamus deep brain stimulation on speech and swallowing",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "exclude",
+   "reason": "deep brain stimulation study"
+  },
+  {
+   "pid": "pmc-13537912-larysemg",
+   "pids": [
+    "pmc-13537912-larysemg",
+    "pmc-13537912-semg-larynx"
+   ],
+   "key": "noninvasivespeechrestorationaftertotallaryngectomyusingsurfaceelectromyographypi",
+   "title": "Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study",
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "impaired",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": null,
+   "cohort_note": "one post-laryngectomy patient and a healthy reference speaker, sEMG to synthesized speech"
+  },
+  {
+   "pid": "pmc-5484568-electrolarynx",
+   "pids": [
+    "pmc-5484568-electrolarynx"
+   ],
+   "key": "theelectrolarynxvoicerestorationaftertotallaryngectomy",
+   "title": "The electrolarynx: voice restoration after total laryngectomy",
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "doi-10.1038-s41378-019-0127-5",
+   "pids": [
+    "doi-10.1038-s41378-019-0127-5",
+    "pmc-8433406-episemg"
+   ],
+   "key": "anepidermalsemgtattoolikepatchasanewhumanmachineinterfaceforpatientswithlossofvo",
+   "title": "An epidermal sEMG tattoo-like patch as a new human-machine interface for patients with loss of voice",
+   "first_public": "2020",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cited_by_target": true
+  },
+  {
+   "pid": "pmc-8844234-thinkoutloud",
+   "pids": [
+    "pmc-8844234-thinkoutloud"
+   ],
+   "key": "thinkingoutloudanopenaccesseegbasedbcidatasetforinnerspeechrecognition",
+   "title": "Thinking out loud, an open-access EEG-based BCI dataset for inner speech recognition",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "EEG inner-speech dataset"
+  },
+  {
+   "pid": "doi-10.1038-s41467-022-33457-9",
+   "pids": [
+    "doi-10.1038-s41467-022-33457-9",
+    "pmc-9530138-sinm",
+    "pmc-9530138-straingauges",
+    "pmc-9530138-straintssi"
+   ],
+   "key": "ultrathincrystallinesiliconbasedstraingaugeswithdeeplearningalgorithmsforsilents",
+   "title": "Ultrathin crystalline-silicon-based strain gauges with deep learning algorithms for silent speech interfaces",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1038-s41467-023-35893-7",
+   "pids": [
+    "doi-10.1038-s41467-023-35893-7",
+    "pmc-9839672-silentsensor"
+   ],
+   "key": "forceinducediongenerationinzwitterionichydrogelsforasensitivesilentspeechsensor",
+   "title": "Force-induced ion generation in zwitterionic hydrogels for a sensitive silent-speech sensor",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": false,
+   "llm_keyword": false,
+   "m06_design": "isolated words, phrases or commands as classes",
+   "cited_by_target": true
+  },
+  {
+   "pid": "tnsre-3266299-hdsemg",
+   "pids": [
+    "tnsre-3266299-hdsemg"
+   ],
+   "key": "decodingsilentspeechbasedonhighdensitysurfaceelectromyogramusingspatiotemporalne",
+   "title": "Decoding Silent Speech Based on High-Density Surface Electromyogram Using Spatiotemporal Neural Network",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "silent or impaired speech decoder from body-worn non-acoustic sensors",
+   "cohort": "unimpaired only",
+   "continuous_keyword": true,
+   "llm_keyword": false,
+   "m06_design": "continuous recognition of sentences or phrases"
+  },
+  {
+   "pid": "w3182989670-subvocalization-stuttering",
+   "pids": [
+    "w3182989670-subvocalization-stuttering"
+   ],
+   "key": "w3182989670-subvocalization-stuttering",
+   "title": "",
+   "first_public": null,
+   "bin": "date unresolved",
+   "decision": "exclude",
+   "reason": "stuttering thesis on subvocalization, no decoder"
+  },
+  {
+   "pid": "doi-10.1038-s42256-023-00616-6",
+   "pids": [
+    "doi-10.1038-s42256-023-00616-6"
+   ],
+   "key": "cited:doi-10.1038-s42256-023-00616-6",
+   "title": "Mixed-modality speech recognition and interaction using a wearable artificial throat",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "throat-worn sensor decoder cited by the target; no source text, decided on the citing paper's description",
+   "cohort": "no source text",
+   "continuous_keyword": null,
+   "llm_keyword": null,
+   "m06_design": "no component record",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1038-s41467-024-45915-7",
+   "pids": [
+    "doi-10.1038-s41467-024-45915-7"
+   ],
+   "key": "cited:doi-10.1038-s41467-024-45915-7",
+   "title": "Speaking without vocal folds using a machine-learning-assisted wearable sensing-actuation system",
+   "first_public": "2024-03",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "throat-worn sensor decoder cited by the target; no source text, decided on the citing paper's description",
+   "cohort": "no source text",
+   "continuous_keyword": null,
+   "llm_keyword": null,
+   "m06_design": "no component record",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1109-tbme.2014.2319000",
+   "pids": [
+    "doi-10.1109-tbme.2014.2319000"
+   ],
+   "key": "cited:doi-10.1109-tbme.2014.2319000",
+   "title": "Tackling speaking mode varieties in EMG-based speech recognition",
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "EMG speech decoder cited by the target; no source text, decided on the citing paper's description",
+   "cohort": "no source text",
+   "continuous_keyword": null,
+   "llm_keyword": null,
+   "m06_design": "no component record",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1016-j.xcrp.2022.101075",
+   "pids": [
+    "doi-10.1016-j.xcrp.2022.101075"
+   ],
+   "key": "cited:doi-10.1016-j.xcrp.2022.101075",
+   "title": "Bioinspired dual-channel speech recognition using graphene-based electromyographic and mechanical sensors",
+   "first_public": "2022",
+   "bin": "prior",
+   "decision": "include",
+   "reason": "skin-sensor speech decoder cited by the target; no source text, decided on the citing paper's description",
+   "cohort": "no source text",
+   "continuous_keyword": null,
+   "llm_keyword": null,
+   "m06_design": "no component record",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1056-nejmoa2314132",
+   "pids": [
+    "doi-10.1056-nejmoa2314132"
+   ],
+   "key": "cited:doi-10.1056-nejmoa2314132",
+   "title": "An accurate and rapidly calibrating speech neuroprosthesis",
+   "first_public": "2023-12",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "implanted neural interface, outside the body-worn articulatory-sensor population",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06443-4",
+   "pids": [
+    "doi-10.1038-s41586-023-06443-4"
+   ],
+   "key": "cited:doi-10.1038-s41586-023-06443-4",
+   "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "implanted neural interface, outside the body-worn articulatory-sensor population",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "pids": [
+    "doi-10.1038-s41586-023-06377-x"
+   ],
+   "key": "cited:doi-10.1038-s41586-023-06377-x",
+   "title": "A high-performance speech neuroprosthesis",
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "implanted neural interface, outside the body-worn articulatory-sensor population",
+   "cited_by_target": true
+  },
+  {
+   "pid": "doi-10.1038-s41583-024-00819-9",
+   "pids": [
+    "doi-10.1038-s41583-024-00819-9"
+   ],
+   "key": "cited:doi-10.1038-s41583-024-00819-9",
+   "title": "The speech neuroprosthesis",
+   "first_public": "2024",
+   "bin": "prior",
+   "decision": "exclude",
+   "reason": "review",
+   "cited_by_target": true
+  }
+ ],
+ "continuous_prior": [
+  "arxiv-2010.02960",
+  "arxiv-2106.01933",
+  "arxiv-2108.00190",
+  "arxiv-2403.05583",
+  "doi-10.1016-j.rlfa.2018.07.004",
+  "doi-10.1109-taslp.2017.2740000",
+  "doi-10.18653-v1-w15-5114",
+  "doi-10.18653-v1-w19-1703",
+  "isca-deng14b-practicalssi",
+  "isca-hofe13-mvocaspeakers",
+  "isca-hueber12-trajhmm",
+  "isca-janke10",
+  "isca-kim17g-deepcca",
+  "isca-meltzner13-mute",
+  "isca-toth09_interspeech",
+  "isca-wand07_emgwav",
+  "isca-wand09_interspeech",
+  "oa-W2992647453",
+  "tnsre-3266299-hdsemg"
+ ],
+ "read_note": "Ravenscroft 2022 and Tang 2024 read at the abstract for cohort and task"
+}

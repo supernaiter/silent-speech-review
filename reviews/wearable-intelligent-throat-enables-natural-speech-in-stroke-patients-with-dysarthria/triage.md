@@ -1,0 +1,16 @@
+# Triage: Wearable intelligent throat enables natural speech in stroke patients with dysarthria
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Willett 2023 Results: "T12 achieved a 9.1% word error rate for the 50-word vocabulary across all vocalizing days (11.2% for silent)"; the participant cannot speak intelligibly owing to ALS. | `short` says "non-invasive". The Verdict says "only earlier body-worn" and names Willett 2023 (implanted, 11.2%). Also standing prior_best and task, M01 State of the art, and an Appendix boundary sentence. M01 stays ahead. |
+| 2 | accept | Each of the 32 keyword matches was decided on its component record and title. Result: 41 isolated units, 11 continuous recognition, 8 continuous synthesis, 4 without a record. The usual design is therefore isolated units, not continuous decoding. | M06 audit usual_approach (41 of 60) and its candidates; slots M06 (matched 41); M06 section and Verdict reworded to "continuous decoding existed (19 of 60)"; Appendix. |
+| 3 | accept | Claim rows were mapped to the wrong notes entries. | claims.md rebuilt: every body row maps to notes ids with paper and location, and every Appendix row to its audit field. New notes entry t42 records that the released code has no LLM component. |
+| 4 | accept in part | The later laryngectomy sEMG pilot enrolled one patient. Yang 2023 has no source text in the collection, so its laryngectomy cohort could not be checked there. Rameau and colleagues have no record in the collection and no date. | The later pilot is relabelled as impaired and mentioned in the Appendix. Yang 2023 stays unclassified, recorded in verification_status; the dysarthria result is unchanged. Rameau is not added. |
+| 5 | accept | Ravenscroft 2022 (Occhipinti senior author) predicts spoken words with a graphene throat strain gauge. Tang 2024 used a lexicon of 20 words from 3 participants. | Named as same-group priors in the M01 and M06 sections and the Appendix, and read at the abstract. |
+| 6 | accept | Chen 2023: healthy subjects, phrase classification, no LLM. The target: LLM correction and no defined test set. | The M06 State of the art line now says the results are not comparable and gives the reasons. |
+| 7 | accept | KWickChat (IUI 2022, doi:10.1145/3490099.3511145) and SpeakFaster (arXiv 2312.01532, Dec 2023) confirmed at the publisher and on arXiv. | M07 State of the art, the M07 verdict reason ("reused from AAC text entry"), the Verdict, the slots note and the Appendix. |
+| 8 | accept | Notes t31 (six-month follow-up, Table S5). | Added to the M01 section: five patients pooled, no per-patient values, one follow-up, credited to the authors. |
+| 9 | accept in part | Wand et al. 2014 is the target's ref. 18, an EMG-based speech recognition paper (title verified at the publisher). Its decoding unit is not established from its source, so the review does not call it continuous. | The M06 text now says the citation list includes EMG speech recognition and that 19 earlier decoders handle running speech (Appendix). |
+| 10 | accept | Results name English viseme pairs; Methods give 47 Chinese words. | New bullet in "Where the claims outrun the evidence". The matching question was dropped for length. |
+
+Counts: 8 accepted, 2 accepted in part, 0 rejected.
