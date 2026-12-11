@@ -1,0 +1,414 @@
+{
+ "topic": "per-talker-confusion-visemes",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*modalities=[^|]*optical_camera)(?=.*(lip[- ]?read|visual speech recognition|\\bvsr\\b|\\bavsr\\b|audio[- ]?visual speech recognition|visual[- ]only speech))(?=.*viseme)",
+ "scope": "ledger",
+ "inclusion_rule": "The one filtered lip-reading decoder population (the record names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; non-decoders removed by a checked list and a recognizer-term filter; versions merged by key, real title and a checked pair list; target excluded), dated against 2014-12 (ISVC 2014, 8-10 December 2014): 110 prior (before 2014-06), 13 [concurrent] (2014-06 to 2015-06), 740 [later], 1 date unresolved; two decoders the target cites that the collection lacks (Hazen et al. 2004, Finn and Montgomery 1988) are added as prior decoders with no source text, giving 112 prior. Each prior is classified by the recognition unit its main text names, by whether it compares two or more viseme sets as recognition or representation units, and by whether it derives viseme classes from a machine recogniser's confusions, per talker or pooled. Boundary: related-work mentions count in the keyword tier (upper bound); the checked design counts need the study's own experiment; perception-only viseme studies and talking-head synthesis without a recogniser are outside the population. A decoder counts for this topic when its own experiment derives viseme classes from a machine recogniser's confusions and recognises with them.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 3760,
+  "slot_filled_unique": 3268,
+  "string_match_folders": 169,
+  "string_match_unique": 139,
+  "fulltext_only_folders": 128
+ },
+ "dated_pattern_counts": {
+  "cutoffs": "first public relative to the target (2014-12, ISVC 2014, Las Vegas, 8-10 December 2014): prior before 2014-06, [concurrent] 2014-06 to 2015-06, [later] after 2015-06; month from the arXiv id, ICASSP month by year, ISCA venues September, checked overrides for journal and conference items and for arXiv postings of earlier papers, else year (2014 and 2015 without a month: date unresolved)",
+  "population": "one filtered lip-reading decoder population: ledger names optical-camera input and lip reading, VSR or AVSR, or the title names a lip-reading term; versions merged by ledger key, by real title and by a checked pair list; non-decoders removed by a checked list (perception, neuroimaging, synthesis, voice-activity detection, enhancement, surveys) and by a recognizer-term filter; target excluded; 110 prior, 13 [concurrent], 740 [later], 1 date unresolved",
+  "design_regex": {
+   "viseme_units": "viseme[- ]?(based|level|units?|models?|HMMs?|recogni[sz]\\w*|classifiers?|class(es)?)|(recogni[sz]\\w*|classif\\w*|modell?ing) (of )?visemes",
+   "phoneme_units": "phonem\\w*[- ]?(based|level|units?|models?|HMMs?|recogni[sz]\\w*)|(recogni[sz]\\w*|modell?ing) (of )?phonemes",
+   "viseme_set_comparison": "(compar\\w*|tested|evaluat\\w*|calibrat\\w*)[^.]{0,100}(viseme (maps|sets|definitions|vocabular\\w+|units?)|phoneme[- ]to[- ]viseme map\\w*|representation units)",
+   "data_driven_viseme": "(cluster\\w*|data[- ]driven|confusion)[^.]{0,80}visemes?|visemes?[^.]{0,80}(cluster\\w*|data[- ]driven|confusion)",
+   "speaker_dependent_viseme": "(speaker|talker)[- ](dependent|specific) (visemes?|viseme (sets?|maps?|classes))|(visemes?|viseme (sets?|maps?|classes)) (for|per|of) (each|individual|every) (speaker|talker)",
+   "recognizer_confusion_viseme": "(phoneme|recogni[sz]\\w*|classif\\w*)[^.]{0,40}confusions?[^.]{0,80}visemes?|visemes?[^.]{0,80}(phoneme|recogni[sz]\\w*|classif\\w*)[^.]{0,40}confusions?",
+   "isolated_words": "isolated (words?|letters?|digits?|utterances?)|AVLetters|alphabet",
+   "avletters2": "AVLetters ?2|AVL2"
+  },
+  "false_hits_removed": {},
+  "counts": {
+   "prior": {
+    "population": 110,
+    "viseme_units": 17,
+    "phoneme_units": 16,
+    "viseme_set_comparison": 2,
+    "data_driven_viseme": 10,
+    "speaker_dependent_viseme": 0,
+    "recognizer_confusion_viseme": 0,
+    "isolated_words": 41,
+    "avletters2": 2
+   },
+   "concurrent": {
+    "population": 13,
+    "viseme_units": 6,
+    "phoneme_units": 2,
+    "viseme_set_comparison": 0,
+    "data_driven_viseme": 1,
+    "speaker_dependent_viseme": 1,
+    "recognizer_confusion_viseme": 0,
+    "isolated_words": 7,
+    "avletters2": 0
+   },
+   "later": {
+    "population": 740,
+    "viseme_units": 81,
+    "phoneme_units": 89,
+    "viseme_set_comparison": 7,
+    "data_driven_viseme": 48,
+    "speaker_dependent_viseme": 10,
+    "recognizer_confusion_viseme": 7,
+    "isolated_words": 205,
+    "avletters2": 13
+   },
+   "unresolved": {
+    "population": 1,
+    "viseme_units": 1,
+    "phoneme_units": 0,
+    "viseme_set_comparison": 0,
+    "data_driven_viseme": 0,
+    "speaker_dependent_viseme": 0,
+    "recognizer_confusion_viseme": 0,
+    "isolated_words": 1,
+    "avletters2": 0
+   }
+  },
+  "prior_pids": {
+   "viseme_units": [
+    "arxiv-1301.4558",
+    "doi-10.1109-tasl.2008.2011515",
+    "doi-10.5220-0003731903220329",
+    "doi-10.5281-zenodo.38970",
+    "doi-10.5772-36466",
+    "isca-andreobrecht97_avsp",
+    "isca-heckmann00_icslp",
+    "isca-hilder09_avsp",
+    "isca-karpov10",
+    "isca-lan10_avsp",
+    "isca-vogt97_avsp",
+    "isca-wiggers02_icslp",
+    "isca-xue05_avsp",
+    "oa-W1607796654",
+    "oa-W2257285929",
+    "oa-W3099202502",
+    "rs-19574628-saenko"
+   ],
+   "phoneme_units": [
+    "doi-10.21437-icslp.2000-468",
+    "doi-10.5281-zenodo.42298",
+    "isca-baldwin99_avsp",
+    "isca-chetty08-avfusion",
+    "isca-daubias02_icslp",
+    "isca-heckmann00_icslp",
+    "isca-heckmann01-annhmm",
+    "isca-heckmann02_icslp",
+    "isca-hilder09_avsp",
+    "isca-howell13_avsp",
+    "isca-karpov10",
+    "isca-niyogi99_avsp",
+    "isca-shdaifat05_interspeech",
+    "isca-wiggers02_icslp",
+    "isca-xue05_avsp",
+    "oa-W1607796654"
+   ],
+   "viseme_set_comparison": [
+    "doi-10.5220-0003731903220329",
+    "isca-xue05_avsp"
+   ],
+   "data_driven_viseme": [
+    "arxiv-1301.4558",
+    "doi-10.5220-0003731903220329",
+    "doi-10.5772-36466",
+    "isca-cox08_avsp",
+    "isca-hilder09_avsp",
+    "isca-newman10_avsp",
+    "isca-xue05_avsp",
+    "oa-W1607796654",
+    "oa-W2257285929",
+    "oa-W3099202502"
+   ],
+   "speaker_dependent_viseme": [],
+   "recognizer_confusion_viseme": [],
+   "isolated_words": [
+    "doi-10.1109-icip.2010.5650963",
+    "doi-10.1109-tcyb.2013.2250954",
+    "doi-10.1155-2011-294010",
+    "doi-10.21437-icslp.2000-468",
+    "doi-10.5220-0003731903220329",
+    "doi-10.5281-zenodo.38970",
+    "doi-10.5772-36466",
+    "doi-10.5772-6364",
+    "isca-baldwin99_avsp",
+    "isca-chaloupka04-interspeech",
+    "isca-cisar07-comb",
+    "isca-cox08_avsp",
+    "isca-dean07-mshmm",
+    "isca-duchnowski94_icslp",
+    "isca-gan07-af",
+    "isca-gao00c_icslp",
+    "isca-gurbuz01_eurospeech",
+    "isca-hilder09_avsp",
+    "isca-howell13_avsp",
+    "isca-lucey01_eurospeech",
+    "isca-lucey02_icslp",
+    "isca-lucey05_avsp",
+    "isca-matthews96_icslp",
+    "isca-matthews98_avsp",
+    "isca-miyajima00_icslp",
+    "isca-navarathna11-dsb",
+    "isca-potamianos01_eurospeech",
+    "isca-saitoh11_avsp",
+    "isca-scanlon03_avsp",
+    "isca-shao06_interspeech",
+    "isca-shdaifat03_avsp",
+    "isca-shdaifat05_interspeech",
+    "isca-wiggers02_icslp",
+    "isca-yoshida10-twolayer",
+    "isca-yoshida10_avsp",
+    "oa-W1607796654",
+    "oa-W2257285929",
+    "openaccess_avsp_talle99",
+    "rs-19574628-saenko",
+    "w1502046690-nitech",
+    "w2076462394-ngiamavsr"
+   ],
+   "avletters2": [
+    "isca-cox08_avsp",
+    "w2076462394-ngiamavsr"
+   ]
+  },
+  "concurrent_pids": {
+   "viseme_units": [
+    "arxiv-1409.6689",
+    "arxiv-1411.4114",
+    "arxiv-1710.01073",
+    "arxiv-1710.01084",
+    "isca-noda14-cnnlip",
+    "isca-tao14-digitlip"
+   ],
+   "phoneme_units": [
+    "arxiv-1501.05396",
+    "isca-noda14-cnnlip"
+   ],
+   "viseme_set_comparison": [],
+   "data_driven_viseme": [
+    "arxiv-1710.01084"
+   ],
+   "speaker_dependent_viseme": [
+    "arxiv-1409.6689"
+   ],
+   "recognizer_confusion_viseme": [],
+   "isolated_words": [
+    "arxiv-1407.1165",
+    "arxiv-1409.0924",
+    "arxiv-1409.6689",
+    "arxiv-1411.4114",
+    "doi-10.1007-s10489-014-0629-7",
+    "isca-noda14-cnnlip",
+    "isca-tao14-digitlip"
+   ],
+   "avletters2": []
+  },
+  "note": "full-text pattern matches with reference lists removed and ligatures normalised; related-work mentions included, so counts are mention counts and upper bounds over the stated population; a study counts under every design its text names"
+ },
+ "checked_design_counts": {
+  "population_prior": 112,
+  "viseme_set_comparison_as_units": {
+   "n": 2,
+   "pids": [
+    "isca-xue05_avsp",
+    "doi-10.5220-0003731903220329"
+   ],
+   "note": "Xue et al. 2005 compare phoneme, Kricos-viseme and Jiang-viseme representation units for one talker; Cappelletta and Harte 2012 compare five maps on continuous VidTIMIT speech. Both checked against the study's own experiment."
+  },
+  "visemes_from_machine_confusions": {
+   "n": 1,
+   "pids": [
+    "isca-xue05_avsp"
+   ],
+   "note": "one male talker, consonants only, 75% within-cluster threshold, for talking-face synthesis; the clusters are not used as recognition units"
+  },
+  "data_driven_visemes_by_clustering": {
+   "n": 1,
+   "pids": [
+    "hazen2004 (by citation)"
+   ],
+   "note": "speaker-independent bottom-up clustering of visual phone models"
+  },
+  "per_talker_visemes_from_recognizer_confusions_used_as_units": {
+   "n": 0,
+   "pids": []
+  },
+  "concurrent": "none of the 13 [concurrent] decoders derives viseme classes from recogniser confusions; the same group's arxiv-1710.01084 and arxiv-1710.01073 use AAM viseme recognisers without new maps",
+  "later": "per-talker confusion maps reappear only in the same group's later work (arxiv-1710.01122, arxiv-1710.01142, arxiv-1710.01288, arxiv-1805.02934, arxiv-1805.02948); a pooled confusion-derived vocabulary in arxiv-1704.08035 (2017)",
+  "outside_collection": "Goldschen et al. 1994 cluster one talker's 56 phone HMMs into 35 visemes by HMM similarity (described in arxiv-1301.4558 Sec. 2 and arxiv-1704.08035 Sec. 2); not in the collection, so not in the 112"
+ },
+ "recall_sample": {
+  "rule": "every prior or [concurrent] decoder matching the data-driven viseme or viseme-set comparison keywords (12 studies) read at the matching passage and given a design label",
+  "items": [
+   {
+    "pid": "arxiv-1301.4558",
+    "label": "viseme recogniser with its own confusion matrix; describes Goldschen's HMM-similarity clustering; no derived map tested"
+   },
+   {
+    "pid": "doi-10.5220-0003731903220329",
+    "label": "five published maps compared as units, speaker-independent"
+   },
+   {
+    "pid": "doi-10.5772-36466",
+    "label": "published viseme set; confusion matrices reported, not used to derive classes"
+   },
+   {
+    "pid": "isca-cox08_avsp",
+    "label": "whole-word HMMs; argues against static viseme classes"
+   },
+   {
+    "pid": "isca-hilder09_avsp",
+    "label": "human versus machine; stimuli chosen from a published map"
+   },
+   {
+    "pid": "isca-newman10_avsp",
+    "label": "viseme-context tree clustering of tied states; published classes"
+   },
+   {
+    "pid": "isca-xue05_avsp",
+    "label": "machine-confusion consonant clusters, one talker, not used as units"
+   },
+   {
+    "pid": "oa-W1607796654",
+    "label": "Dutch lip-reading thesis; published viseme classes"
+   },
+   {
+    "pid": "oa-W2257285929",
+    "label": "mentions visemes as phoneme clusters; no derived map"
+   },
+   {
+    "pid": "oa-W3099202502",
+    "label": "JSALT 2000 report; linguistic viseme classes for context clustering"
+   },
+   {
+    "pid": "arxiv-1710.01084",
+    "label": "[concurrent], same group; viseme confusion matrix reported, no new map"
+   },
+   {
+    "pid": "arxiv-1409.6689",
+    "label": "[concurrent]; speaker-dependent testing of visemes, no derived map"
+   }
+  ],
+  "same_design_found": 0
+ },
+ "usual_approach": {
+  "design": "a published, speaker-independent viseme map taken as given; per-talker classes from recogniser confusions used as recognition units in 0 of 112 prior decoders (checked); Goldschen et al. 1994, outside the collection, cluster one talker's phone HMMs",
+  "n": 0,
+  "tier": "pattern match",
+  "population_unique": 112,
+  "pids": []
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-1710.01142",
+  "year": 2015,
+  "metric": "RMAV 12 speakers, speaker-dependent word correctness: phoneme classifiers against per-speaker confusion-derived viseme classifiers",
+  "value": "phoneme classifiers often better",
+  "unit": "",
+  "timing": "later"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-xue05_avsp",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "Consonant confusions were obtained with optic features from a 320-sentence database, spoken by a male talker",
+   "by": "which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading"
+  },
+  {
+   "pid": "isca-xue05_avsp",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "machine classification generated 4 consonant clusters",
+   "by": "which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading"
+  },
+  {
+   "pid": "doi-10.5220-0003731903220329",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "This paper compares the use of 5 viseme maps in a continuous speech recognition task.",
+   "by": "which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading"
+  },
+  {
+   "pid": "doi-10.5220-0003731903220329",
+   "role": "prior",
+   "loc": "Sec. 5.2",
+   "quote": "The lower the viseme and vowel class number, the better the recognition figure.",
+   "by": "which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading"
+  },
+  {
+   "pid": "arxiv-1805.02948",
+   "role": "sota",
+   "loc": "Sec. 4.1; Table 12",
+   "quote": "For a baseline we select the same speaker-dependent P2V maps as [31].",
+   "timing": "later",
+   "by": "which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading"
+  },
+  {
+   "pid": "arxiv-1710.01142",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "word recognition with phoneme classifiers is not just possible, but often better than word recognition with viseme classifiers.",
+   "timing": "later",
+   "by": "which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading"
+  },
+  {
+   "pid": "arxiv-1301.4558",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "Distinct viseme groups were then determined using a HMM similarity metric [14] and a clustering algorithm.",
+   "by": "which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading"
+  },
+  {
+   "pid": "arxiv-1704.08035",
+   "role": "sota",
+   "loc": "Sec. 1; Sec. 2",
+   "quote": "we explore the fully automatic construction of an optimal viseme vocabulary based on simple merging rules and the minimization of pairwise confusion",
+   "timing": "later",
+   "by": "which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading"
+  }
+ ],
+ "known_item_recall": {
+  "value": 0.6,
+  "found": 3,
+  "cited_decoders": 5,
+  "note": "lip-reading decoders the target cites: Cox 2008, Cappelletta 2012 and Neti 2000 held; Hazen 2004 and Finn 1988 absent and added by citation"
+ },
+ "used_by": [
+  "which-phoneme-to-viseme-maps-best-improve-visual-only-computer-lip-reading"
+ ],
+ "tally": {
+  "slot_filled_unique": 3268,
+  "string_match_unique": 139,
+  "fulltext_only_folders": 128,
+  "usual_approach": {
+   "design": "a published, speaker-independent viseme map taken as given; per-talker classes from recogniser confusions used as recognition units in 0 of 112 prior decoders (checked); Goldschen et al. 1994, outside the collection, cluster one talker's phone HMMs",
+   "n": 0,
+   "tier": "pattern match",
+   "population_unique": 112
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-1710.01142",
+   "year": 2015,
+   "metric": "RMAV 12 speakers, speaker-dependent word correctness: phoneme classifiers against per-speaker confusion-derived viseme classifiers",
+   "value": "phoneme classifiers often better",
+   "unit": "",
+   "timing": "later"
+  },
+  "read": 6,
+  "read_prior": [
+   "arxiv-1301.4558",
+   "doi-10.5220-0003731903220329",
+   "isca-xue05_avsp"
+  ],
+  "unread": 0,
+  "confirmed_unique": 0,
+  "known_item_recall": null
+ }
+}
