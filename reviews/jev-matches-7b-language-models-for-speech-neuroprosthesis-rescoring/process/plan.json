@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2609-33538-jevres",
+ "aliases": [
+  "arxiv-2609.33538"
+ ],
+ "first_public": "2026-09",
+ "window": "prior before 2026-03; [concurrent] 2026-03 to 2027-03",
+ "changed": [
+  "M07",
+  "M13"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "cued attempted sentences of participant T15 (Card 2024 recordings)",
+  "M02": "phoneme CTC labels of the released recurrent network",
+  "M03": "no training; pretrained recurrent network used unmodified; rescorers untuned",
+  "M04": "attempted speech",
+  "M05": "256 intracortical electrodes, benchmark recordings",
+  "M06": "released recurrent network + Kaldi WFST with OpenWebText 3-gram, 100-best lists",
+  "M08": "sentence text",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "benchmark sentence labels; own 419/978 split of the validation set",
+  "M12": "paired bootstrap with Holm correction on one participant; post-hoc margin (raised under the claims section)"
+ },
+ "setting": "one population for both topics: text decoders from the Brain-to-Text benchmark recordings (T12 '24, T15 '25)",
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "brain-to-text-n-best-rescoring-model",
+   "design_compared": "per-candidate local LM scoring vs one model reading the whole list (hosted or local) vs typed decision with per-candidate probabilities interpolated with the first-pass score",
+   "metric": "WER on the same candidate lists",
+   "better": "lower"
+  },
+  {
+   "slot": "M13",
+   "topic": "brain-to-text-language-stage-cost-and-latency",
+   "design_compared": "language stage reported in money, memory or per-call latency, or not",
+   "metric": "USD per 1,000 sentences; ms per list; GB",
+   "better": "lower"
+  }
+ ]
+}
