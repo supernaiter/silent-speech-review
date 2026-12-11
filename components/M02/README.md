@@ -931,7 +931,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`video-to-speech-decomposed-speech-targets.csv`](video-to-speech-decomposed-speech-targets.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: The same 54 video-to-speech systems, classified in the main text by the training targets derived from the paired audio: mel-spectrogram, self-supervised speech units (HuBERT, wav2vec, soft units), pitch or F0, and a speaker embedding; a decomposed design predicts content, pitch and speaker targets separately from video. Boundary: targets the model generates itself and reference audio used only at inference are excluded; a system counts under every target its main text names (upper bound); versions once.
-- Used in: [V2SFlow: Video-to-Speech Generation with Speech Decomposition and Rectified Flow](../../reviews/v2sflow-video-to-speech-generation-with-speech-decomposition-and-rectified-flow/)
+- Used in: [From Faces to Voices: Learning Hierarchical Representations for High-quality Video-to-Speech](../../reviews/from-faces-to-voices-learning-hierarchical-representations-for-high-quality-video-to-speech/), [V2SFlow: Video-to-Speech Generation with Speech Decomposition and Rectified Flow](../../reviews/v2sflow-video-to-speech-generation-with-speech-decomposition-and-rectified-flow/)
 
 ## visual-network-frame-training-targets
 
