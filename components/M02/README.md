@@ -1513,6 +1513,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Comparison of Two-Talker Attention Decoding from EEG with Nonlinear Neural Networks and Linear Methods. |  |  |
 | Decoding of the speech envelope from EEG using the VLAAI deep neural network | 2022 |  |
 
+## sentence-level-neural-voice-synthesis-supervision
+
+- Table: [`sentence-level-neural-voice-synthesis-supervision.csv`](sentence-level-neural-voice-synthesis-supervision.csv) (31 slot-filled, 136 pattern match, usual design in 3, 5 read in full)
+- Inclusion rule: Decoders that synthesize speech acoustics (vocoder features, spectrograms, speech units or waveforms) from intracranial recordings (ECoG, sEEG, intracortical arrays) made while the person produces sentences (overt, mimed or attempted speech), and score the synthesized audio by word error rate from transcription (naive listeners or ASR). Boundary: heard-speech reconstruction, isolated words or sounds, text decoding read out by TTS, correlation- or MCD-only evaluations, reviews and tools are excluded; versions of one study are merged by real title and counted once; prior = first public before 2026-01, [concurrent] = 2026-01 to 2027-01.
+- Used in: [Brain2voice 2.0: High-performance voice synthesis brain-computer interface](../../reviews/brain2voice-2-0-high-performance-voice-synthesis-brain-computer-interface/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | 2026 |  |
+| Speech synthesis from neural decoding of spoken sentences |  |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| An instantaneous voice-synthesis neuroprosthesis |  |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Brain2voice 2.0: High-performance voice synthesis brain-computer interface | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2025 |  |
+| Speech synthesis from neural decoding of spoken sentences | 2019 |  |
+
 ## silent-articulation-text-label-supervision
 
 - Table: [`silent-articulation-text-label-supervision.csv`](silent-articulation-text-label-supervision.csv) (31 slot-filled, 195 pattern match, usual design in 46, 3 read in full)
