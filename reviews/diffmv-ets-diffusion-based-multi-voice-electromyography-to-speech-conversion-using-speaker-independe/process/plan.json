@@ -1,0 +1,49 @@
+{
+ "target": "isca-scheck25_interspeech",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M08"
+ ],
+ "inherited": {
+  "M01": "EMG-VCTK recording protocol: the participant repeats prompted sentences audibly and silently; optimization-step counts describe model training, not a new participant action.",
+  "M03": "Gaddy–Klein/EMG-Vox EMG-encoder pretraining and the EMG-VCTK single-speaker training setup; no new calibration or adaptation protocol.",
+  "M04": "Silent articulation at use time follows the EMG-VCTK/Direct-ETS/SU-E2S lineage; target-voice reference audio is treated as M07 conditioning.",
+  "M05": "EMG-VCTK follows EMG-Vox: 8-channel monopolar surface EMG at 800 Hz with the inherited electrode setup.",
+  "M09": "The Direct-ETS/SU-E2S-style offline synthesis lineage has no interactive presentation or confirmation stage; the repository demo is playback only.",
+  "M10": "No correction or re-entry loop, as in the offline EMG-to-speech baseline lineage.",
+  "M11": "EMG-VCTK/VCTK prompted sentences and transcript references are inherited; held-out sentences are shared across VCTK speakers.",
+  "M13": "The EMG-VCTK/EMG-Vox laboratory recording and offline synthesis setup is inherited; no new wearable, power, latency, or cost constraint is characterized.",
+  "M07": "Reference audio of the target voice at use time, as in SU-E2S (Scheck and Schultz 2023).",
+  "M12": "One-speaker offline test; ASR CER, SBS, speaker cosine similarity and MOS."
+ },
+ "topics": [
+  {
+   "reuse": "components/M02/synthetic-speech-target.json",
+   "slot": "M02",
+   "topic": "synthetic-speech-target",
+   "inclusion_rule": "Studies that train a decoder of speech acoustics (or speech units) from a non-acoustic signal using target speech that the user did not produce: text-to-speech output, a reference speaker's recording, or a voice-converted or pre-injury voice, because the user cannot produce intelligible audio. Boundary: exclude targets recorded from the same user during the same or a paired vocalized trial (paired audio, DTW target transfer); exclude text-only targets; count versions of one study once.",
+   "pattern": "(text[- ]to[- ]speech|\\bTTS\\b|synthetic (target|speech|audio|voice)|surrogate (target|speech|audio)|reference (speaker|voice)|basis waveform)[^|]{0,150}(target|train|label|align|decod)|(target|train|label|align)[^|]{0,150}(text[- ]to[- ]speech|\\bTTS\\b|synthetic (speech|audio|voice)|reference speaker|basis waveform)",
+   "metric_pattern": "WER|word error",
+   "better": "lower"
+  },
+  {
+   "reuse": "components/M08/biosignal-to-speech-voice-control.json",
+   "slot": "M08",
+   "topic": "biosignal-to-speech-voice-control",
+   "inclusion_rule": "Include studies that synthesize speech audio from a non-acoustic speech signal (surface EMG, mouth or face video, ultrasound, articulography, neural recordings) and set the output voice through a speaker representation, whether taken from reference audio, a speaker label or a face image. Boundary: exclude single-voice systems that only reproduce the recorded speaker, text-to-speech after text decoding, and conversion from acoustic input (whisper, NAM); count versions of one study once.",
+   "pattern": "(?s)^(?=.*?(to-speech|speech synthesis|synthesi[sz]ed speech|voicing|vocoder|speech reconstruction))(?=.*?(multi-speaker|multi-voice|speaker embedding|target speaker|voice conversion|unseen speaker|zero-shot|voice control|speaker identity))",
+   "metric_pattern": "\\bWER\\b|word error",
+   "better": "lower"
+  },
+  {
+   "reuse": "components/M06/emg-to-speech-intermediate-target.json",
+   "slot": "M06",
+   "topic": "emg-to-speech-intermediate-target",
+   "inclusion_rule": "Surface-EMG speech synthesis or voicing studies classified by the intermediate target before the waveform; recognition-only, auxiliary-EMG and review studies excluded; versions once."
+  }
+ ],
+ "population": "One dated population of surface-EMG speech synthesis systems before 2025-02 is classified for M02 (training target), M06 (intermediate and diffusion stage) and M08 (output voice); stored under population_diffmv-ets-diffusion-based-multi-voice-electromyography-to-speech-conversion-using-speaker-independe in each audit."
+}

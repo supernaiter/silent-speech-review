@@ -1,0 +1,12 @@
+{
+ "short": "First multi-voice silent-EMG synthesis trained on text-to-speech targets: .842 similarity to unseen voices vs .809 for the authors' SU-E2S run; intelligibility unchanged (45.8% CER), one speaker.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "multi-voice silent EMG-to-speech trained without the wearer's audio, EMG-VCTK (new corpus), one speaker, held-out sentences; similarity to 20 unseen voices, similarity MOS, ASR CER",
+  "paper": ".842 cosine similarity, 3.5 similarity MOS, 45.8% CER [@scheck2025diffmv]",
+  "prior_best": null,
+  "today": "no later result on EMG-VCTK; on the Gaddy silent-EMG benchmark (other corpus and metric) 11.89% WER [@lee2026gets]",
+  "basis": "The corpus and task are new; the in-paper SU-E2S re-run (.809, 2.9, 46.4% CER) is a matched baseline, not a published prior result."
+ },
+ "position": "The paper [@scheck2025diffmv] is the first multi-voice silent-EMG synthesizer trained without the wearer's audio, on a corpus it introduces: .842 speaker cosine similarity to unseen voices and 3.5 similarity MOS against .809 and 2.9 for the authors' own re-run of SU-E2S [@scheck2023su] on the same split and targets (Tables 2, 3); no later study reports on this corpus. Its 45.8% ASR CER cannot be placed against the open-vocabulary silent-EMG benchmark [@gaddy2021improved], where the best is now 11.89% WER [@lee2026gets] on another corpus and metric. Two components are ahead: training on text-to-speech targets with no voice recording tied to the EMG (a first for EMG; the recipe came from ECoG [@metzger2023]), and the voice-conversion decoder stack, which beats the SU-E2S run on similarity and naturalness at p < 0.05 with one trained model each and no ablation of its parts. Intelligibility did not move (45.8% against 46.4% CER, not significant, §4.1). The strongest confound is domain: target voice, voice-conversion training data and test voices all come from LibriTTS or LibriTTS-R, so the MOS advantage of synthetic targets is partly in-domain, as the authors suggest (§4.2)."
+}
