@@ -38691,6 +38691,7 @@
  "used_by": [
   "bridging-brain-signals-and-language-a-deep-learning-approach-to-eeg-to-text-decoding",
   "delta-language-diffusion-based-eeg-to-text-architecture",
+  "diffusion-latent-representations-for-neural-decoding",
   "eeg2text-cn-an-exploratory-study-of-open-vocabulary-chinese-text-eeg-alignment-via-large-language-mo",
   "eeg2text-open-vocabulary-eeg-to-text-decoding-with-eeg-pre-training-and-multi-view-transformer",
   "escaping-the-bleu-trap-a-signal-grounded-framework-with-decoupled-semantic-guidance-for-eeg-to-text-decoding",
@@ -40002,5 +40003,90 @@
   "in_collection": 1,
   "recall": 0.14,
   "in_population": 7
- }
+ },
+ "inclusion_rule_diffusion-latent-representations-for-neural-decoding": "Earlier autoregressive brain-signal decoders of multi-word language already classified in this topic table (the 13 studies first public before 2024-08, Jo et al. excluded as an evaluation study, labelled for generation mode, plus the three autoregressive text decoders read for the 2021 window: Makin 2020, Krishna 2019, Krishna 2020), all first public before 2026-01 (target first public 2026-07). Design compared: whether the headline test result comes from free-running output (the model's own previous predictions) or from teacher-forced output. Boundary: non-autoregressive decoders (CTC, classification, frame-wise synthesis) are outside the population, including the earlier decoders of participant T15 (Card 2024, CTC with n-gram decoding; Wairagkar 2025, frame-wise voice synthesis); versions merged.",
+ "prior_time_tally_diffusion-latent-representations-for-neural-decoding": {
+  "window": "prior before 2026-01; [concurrent] 2026-01 to 2027-01",
+  "population_prior_unique": 15,
+  "design_counts": [
+   {
+    "design": "free-running test output stated",
+    "n": 6,
+    "of": 15,
+    "studies": [
+     "makin2020",
+     "krishna2019",
+     "krishna2020",
+     "megsemrecon",
+     "neuspeech",
+     "mad"
+    ]
+   },
+   {
+    "design": "teacher-forced test output, or generation mode unstated",
+    "n": 5,
+    "of": 15,
+    "studies": [
+     "wangji",
+     "dewave",
+     "amrani",
+     "resplit",
+     "eeg2text"
+    ]
+   },
+   {
+    "design": "generation mode not determined (abstract only)",
+    "n": 4,
+    "of": 15,
+    "studies": [
+     "feng-cscl",
+     "unicorn",
+     "belt",
+     "e2tptr"
+    ]
+   }
+  ],
+  "excluded": [
+   {
+    "study": "jo",
+    "reason": "evaluation study rerunning other groups' decoders; cited as evidence on teacher forcing, not counted as a decoder"
+   }
+  ],
+  "unclassified": 0,
+  "limit": "labels cover decoders first public before 2024-08 plus three 2019-2020 decoders; decoders from 2024-08 to 2025-12 are not labelled, so the split is not a count at the target date",
+  "tier": "confirmed: labels of this topic table; Makin et al. read at the deciding passage"
+ },
+ "usual_approach_diffusion-latent-representations-for-neural-decoding": {
+  "design": "no majority (free-running stated 6 of 15)",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 15
+ },
+ "read_fulltext_diffusion-latent-representations-for-neural-decoding": [
+  {
+   "pid": "pmc-12770527-eegtotext",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "Models evaluated with teacher-forcing achieved performance scores at least three times higher than those evaluated without it"
+  },
+  {
+   "pid": "doi-10.1038-s41593-020-0608-8",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "During testing, the previous predicted word is used instead."
+  },
+  {
+   "pid": "arxiv-2609.04455",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Ground-truth speech reference: WERheld out = 0.025."
+  }
+ ],
+ "state_of_the_art_diffusion-latent-representations-for-neural-decoding": {
+  "note": "no result on this slot's task; Brain2Speech-Net ([concurrent], CTC phoneme interface, T12 data) is cited only as an example of reporting a ground-truth speech reference WER",
+  "pid": "arxiv-2609.04455",
+  "value": 0.025,
+  "unit": "WER fraction (reference)"
+ },
+ "verdict_rule_diffusion-latent-representations-for-neural-decoding": "Standard: no earlier decoder in the population runs the condition the target lacks (a noise-latent or oracle-floor control), so no behind count; the oracle-Mel confound is a claims-outrun finding."
 }
