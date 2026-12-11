@@ -1,15 +1,158 @@
 {
- "M01": {"choice": ["Attempted speech of prompted sentences (copy task), 125,000-word vocabulary"], "field": "Attempted-speech copy task", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "As in Willett 2023 and Card 2024.", "sota": "–"},
- "M02": {"choice": ["Prompted sentence text"], "field": "Prompted text labels", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Switchboard sentences.", "sota": "–"},
- "M03": {"choice": ["CTC phoneme RNNs from random initializations; white noise and offsets; online recalibration"], "field": "CTC phoneme RNN with recalibration", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Same recipe as the group's earlier decoders.", "sota": "–"},
- "M04": {"choice": ["Attempted vocalized speech online; vocalized or mouthed offline"], "field": "Attempted speech", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Unintelligible speech in T12.", "sota": "–"},
- "M05": {"choice": ["Utah arrays: T12 six bilateral precentral arrays online; T15, T16 four arrays"], "field": "Intracortical arrays, precentral gyrus", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "T12 left arrays lost spiking activity over time.", "sota": "–"},
- "M06": {"choice": ["Ten independently trained RNN decoders; sentence hypotheses merged by a fine-tuned LLM, online; pseudoensemble by input noise"], "field": "One decoder produces the online output", "n": 18, "matched": 13, "matched_tier": "confirmed", "verdict": "ahead", "note": "First online ensemble for open-vocabulary sentences; closed-set classifier ensembles ran online before.", "sota": "Online 2.5% WER, 125,000 words, one decoder [@card2024accurate]"},
- "M07": {"choice": ["5-gram WFST, OPT-6.7B rescoring per decoder; fine-tuned GPT 4.1 mini merger (Qwen3-32B offline)"], "field": "n-gram first pass with LLM rescoring", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Merger prompt taken from Li et al.", "sota": "–"},
- "M08": {"choice": ["Phonemes to words, sentence output"], "field": "Phoneme-to-word sentence output", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "", "sota": "–"},
- "M09": {"choice": ["Partial sentence on screen every 80 ms; final merged sentence"], "field": "Visual text feedback", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Final sentence arrives 5.25 s later with the ensemble.", "sota": "–"},
- "M10": {"choice": ["Button press ends the sentence"], "field": "Participant-signalled end of trial", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "", "sota": "–"},
- "M11": {"choice": ["Three participants with ALS or pontine stroke; one online"], "field": "Participants with paralysis", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Online test in one participant.", "sota": "–"},
- "M12": {"choice": ["Online interleaved blocks over 3 days; offline replay on identical sentences; offline means over 5 seeds"], "field": "Online copy-task WER", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Arms differ in labelled data for the merger.", "sota": "–"},
- "M13": {"choice": ["Base decoders on 20 cloud virtual machines; merger by remote API"], "field": "Local computers beside the participant", "n": null, "matched": null, "matched_tier": "slot-filled (unique studies)", "verdict": "standard", "note": "Online +5.25 s; optimized 2.09 s only in replay.", "sota": "–"}
+ "M01": {
+  "choice": [
+   "Attempted speech of prompted sentences (copy task), 125,000-word vocabulary"
+  ],
+  "field": "Attempted-speech copy task",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "As in Willett 2023 and Card 2024.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Prompted sentence text"
+  ],
+  "field": "Prompted text labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Switchboard sentences.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "CTC phoneme RNNs from random initializations; white noise and offsets; online recalibration"
+  ],
+  "field": "CTC phoneme RNN with recalibration",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Same recipe as the group's earlier decoders.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Attempted vocalized speech online; vocalized or mouthed offline"
+  ],
+  "field": "Attempted speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unintelligible speech in T12.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Utah arrays: T12 six bilateral precentral arrays online; T15, T16 four arrays"
+  ],
+  "field": "Intracortical arrays, precentral gyrus",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "T12 left arrays lost spiking activity over time.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Ten independently trained RNN decoders; sentence hypotheses merged by a fine-tuned LLM, online; pseudoensemble by input noise"
+  ],
+  "field": "One decoder produces the online output",
+  "n": 19,
+  "matched": 14,
+  "matched_tier": "confirmed",
+  "verdict": "ahead",
+  "note": "First online merging of sentence hypotheses over 125,000 words; closed-set classifier ensembles ran online before.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "5-gram WFST, OPT-6.7B rescoring per decoder; fine-tuned GPT 4.1 mini merger (Qwen3-32B offline)"
+  ],
+  "field": "n-gram first pass with LLM rescoring",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Merger prompt taken from Li et al.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Phonemes to words, sentence output"
+  ],
+  "field": "Phoneme-to-word sentence output",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Partial sentence on screen every 80 ms; final merged sentence"
+  ],
+  "field": "Visual text feedback",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Final sentence arrives 5.25 s later with the ensemble.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Button press ends the sentence"
+  ],
+  "field": "Participant-signalled end of trial",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Three participants with ALS or pontine stroke; one online"
+  ],
+  "field": "Participants with paralysis",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Online test in one participant.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Online interleaved blocks over 3 days; offline replay on identical sentences; offline means over 5 seeds"
+  ],
+  "field": "Online copy-task WER",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Arms differ in labelled data for the merger.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Base decoders on 20 cloud virtual machines; merger by remote API"
+  ],
+  "field": "Computers at the recording site",
+  "n": 19,
+  "matched": 19,
+  "matched_tier": "confirmed",
+  "verdict": "ahead",
+  "note": "First cloud-hosted online intracranial speech decoder; +5.25 s online; optimized 2.09 s only in replay.",
+  "sota": "–"
+ }
 }

@@ -3223,6 +3223,69 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Stability of ECoG high gamma signals during speech and implications for a speech BCI system in an individual with ALS: a year-long longitudinal study | 2024 |  |
 | A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages | 2024 |  |
 
+## closed-loop-intracranial-speech-decoder-ensembling
+
+- Table: [`closed-loop-intracranial-speech-decoder-ensembling.csv`](closed-loop-intracranial-speech-decoder-ensembling.csv) (7345 slot-filled, 134 pattern match, usual design in 14, 10 read in full)
+- Inclusion rule: Intracranial (ECoG, sEEG, intracortical) speech decoders that ran online or closed loop during the experiment and output speech units, words, phrases, sentences or synthesized speech, first public before 2025-12; labelled by how many independently trained decoders produce the online output (one decoder vs an ensemble combined at test time) and by output type (closed set vs open-vocabulary sentences). Excluded: offline-only decoders, listening-only studies, cursor control, speech detection without content, non-speech BCIs, reviews and datasets; versions and further reports of one study merged. Candidates were labelled at the methods passage that describes the online decoder; ensemble keywords (ensembl*, independently trained, model averaging, ROVER, merger) were checked in every included study. prior = first public before 2025-12; [concurrent] 2025-12 to 2026-12.
+- Used in: [Neural decoding of speech using deep neural ensembles](../../reviews/neural-decoding-of-speech-using-deep-neural-ensembles/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| doi-10.1038-s41551-024-01207-5 | 2024 |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| doi-10.1038-s41586-025-09127-3 |  |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2024 |  |
+| Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding | 2025 |  |
+| Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Representation of verbal thought in motor cortex and implications for speech neuroprostheses | 2024 |  |
+| doi-10.1101-2025.04.09.25325542 |  |  |
+| doi-10.1101-2025.04.24.25326368 |  |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Artificial speech synthesizer control by brain-computer interface | 2009 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface | 2024 |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| A bilingual speech neuroprosthesis driven by cortical articulatory representations | 2024 |  |
+| Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding | 2025 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome | 2025 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages | 2024 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control |  |  |
+
 ## closed-vocabulary-word-classification
 
 - Table: [`closed-vocabulary-word-classification.csv`](closed-vocabulary-word-classification.csv) (7345 slot-filled, 360 pattern match, usual design in 82, 2 read in full)
