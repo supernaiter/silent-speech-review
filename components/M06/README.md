@@ -5147,6 +5147,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A generalizable speech neuroprosthesis |  |  |
 | zhang2026masbit |  |  |
 
+## pretrained-speech-recognizer-decoding-visual-features
+
+- Table: [`pretrained-speech-recognizer-decoding-visual-features.csv`](pretrained-speech-recognizer-decoding-visual-features.csv) (7345 slot-filled, 740 pattern match, usual design in 429, 6 read in full)
+- Inclusion rule: Visual and audio-visual speech recognizers with text output (the 740-study lip-reading and AVSR population, versions merged by record key, target excluded), classified by whether the weights of a pretrained audio speech recognizer decode video-derived features (lip reading) or features fused into that recognizer (audio-visual recognition), the recognizer kept frozen or fine-tuned. Boundary: an ASR used only as teacher, pseudo-labeller, scorer or separate audio branch is excluded; a pretrained text LLM decoder is counted apart; known prior designs outside the population are added (u-HuBERT, AVFormer).
+- Used in: [CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization](../../reviews/cogenav-versatile-audio-visual-representation-learning-via-contrastive-generative-synchronization/)
+
 ## radar-ssr-input-representation
 
 - Table: [`radar-ssr-input-representation.csv`](radar-ssr-input-representation.csv) (7345 slot-filled, 32 pattern match, usual design in 21, 5 read in full)
