@@ -109567,6 +109567,27 @@
    "loc": "Table 3 caption",
    "quote": "Noise inputs indicates when random noise of the same mean and standard deviation as true samples is input to the trained model.",
    "by": "libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "role": "prior",
+   "loc": "Table 3 caption",
+   "quote": "Noise inputs indicates when random noise of the same mean and standard deviation as true samples is input to the trained model.",
+   "by": "libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale"
+  },
+  {
+   "pid": "arxiv-2609-40359-shortcuts",
+   "role": "sota",
+   "loc": "Appendix A.3",
+   "quote": "the shortcut is not specific to subject 0 and the overlap structure alone provides a transferable signal",
+   "by": "libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale"
+  },
+  {
+   "pid": "arxiv-2602.02494",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "extracting 3-second neural windows Xn, aligned 0.5s before word onset, and concatenate them along the time axis.",
+   "by": "libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale"
   }
  ],
  "known_item_recall": {
@@ -109759,6 +109780,7 @@
  "state_of_the_art_selection_towards-decoding-individual-words-from-non-invasive-brain-recordings": "Ledger sota_candidates mix tasks and metrics (speech segments, imagined classes, sentence BLEU); the chosen work reports the same step under the target protocol or a direct control of it.",
  "used_by": [
   "libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale",
+  "libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale",
   "removing-timing-shortcuts-improves-non-invasive-brain-to-text",
   "technical-report-meg2text-beyond-alignment-in-non-invasive-brain-to-text",
   "towards-decoding-individual-words-from-non-invasive-brain-recordings",
@@ -110936,5 +110958,131 @@
   "metric": "brain-free synthetic signal with the same window overlap, d'Ascoli joint-window decoder, LibriBrain100 subject 0, balanced top-1 over the 50 most frequent words; real MEG 22.3%",
   "value": 22.0,
   "unit": "%"
+ },
+ "inclusion_rule_libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale": "Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening or reading), any decoder type; production tasks (imagined, covert, mimed, spoken, typed or read aloud), reviews, datasets without a decoder, neurophysiology without a language decoder, acoustic or envelope reconstruction, speech detection and sub-word units only, spellers and other signals excluded; versions merged; every word decoder the target cites included. prior = first public before 2026-02-25; [concurrent] 2026-02-25 to 2027-02-25 (target first public 2026-08-25, arXiv:2608.25204v1); [later] after 2027-02-25. Design compared: whether a no-brain input control (noise, synthetic or shuffled brain input fed to the trained decoder) is run, and whether it preserves the overlap of word-locked windows.",
+ "screen_libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale": {
+  "window": "prior = first public before 2026-02-25; [concurrent] 2026-02-25 to 2027-02-25 (target first public 2026-08-25, arXiv:2608.25204v1); [later] after 2027-02-25",
+  "included_prior_unique": 41,
+  "included_prior": [
+   "arxiv-1908.05743-eegasr",
+   "arxiv-2006.01261-eegsep",
+   "arxiv-2009.02816",
+   "arxiv-2105.14787",
+   "arxiv-2112.02690",
+   "arxiv-2208.12266-natmi",
+   "arxiv-2309.07701",
+   "arxiv-2309.14030",
+   "arxiv-2309.16457",
+   "arxiv-2312.10987",
+   "arxiv-2403.01748",
+   "arxiv-2405.02165",
+   "arxiv-2406.01512",
+   "arxiv-2410.19986",
+   "arxiv-2410.20916",
+   "arxiv-2412.06695",
+   "arxiv-2501.04359",
+   "arxiv-2501.06326",
+   "arxiv-2502.17465",
+   "arxiv-2505.13446",
+   "arxiv-2506.00854",
+   "arxiv-2506.02098",
+   "doi-10.1101-2023.06.22.546174-megcov",
+   "doi-10.7554-eLife.56972",
+   "isca-monesi21_interspeech",
+   "isca-soman23_interspeech",
+   "osf-6ng2k",
+   "pmc-10913025-eegsem",
+   "pmc-12658044-word-meg",
+   "pmc-12770527-eegnoise",
+   "pmc-23179-invariance",
+   "pmc-25146-brainwave",
+   "pmc-4319403-bilingual",
+   "pmc-6865374-worddecode",
+   "arxiv-2402.17433",
+   "arxiv-2510.08059",
+   "arxiv-2511.04691",
+   "arxiv-2511.21746",
+   "arxiv-2602.20932",
+   "arxiv-2602.02494",
+   "arxiv-2510.21038"
+  ],
+  "included_concurrent": [
+   "arxiv-2603.03312",
+   "arxiv-2604.16370",
+   "arxiv-2608.22420",
+   "arxiv-2609.03231",
+   "arxiv-2609-40359-shortcuts"
+  ],
+  "excluded_prior_with_reason": {
+   "arxiv-2407.07595": "one participant reading text aloud (production), 175 h EEG; outside the perception population, named in the review as the deepest single-participant speech decoding corpus",
+   "arxiv-2406.04328": "speech detection and voicing only (cited by the target)",
+   "arxiv-2506.10165": "speech detection and phoneme classification competition (cited by the target)",
+   "arxiv-2602.18253": "speech/silence detection only"
+  },
+  "note": "Built from the 36 prior perception decoders first public before 2025-08 in this topic table, minus the 175-hour read-aloud EEG study (production), plus the decoders first public 2025-08 to 2026-02-24 that the table includes (subject-specific adapters, a low-cost EEG listening decoder, DELTA, Hierarchic-EEG2Text, MEG-XL) and the LibriBrain keyword spotter the target cites: 41 prior. DeWave, the Ridge and Parker Jones domain-shift study and CET-MAE have no source text in the collection and are counted from their published descriptions."
+ },
+ "prior_time_tally_libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale": {
+  "window": "prior = first public before 2026-02-25; [concurrent] 2026-02-25 to 2027-02-25 (target first public 2026-08-25, arXiv:2608.25204v1); [later] after 2027-02-25",
+  "population_prior_unique": 41,
+  "design_counts": [
+   {
+    "design": "no-brain input control (noise, synthetic or shuffled brain input)",
+    "n": 6,
+    "of": 41,
+    "pids": [
+     "pmc-12770527-eegnoise",
+     "arxiv-2403.01748",
+     "arxiv-2406.01512",
+     "arxiv-2312.10987",
+     "arxiv-2412.06695",
+     "arxiv-2505.13446"
+    ],
+    "tier": "pattern match, unique studies; the earlier LibriBrain sentence decoder by the target's group read",
+    "same_group_as_target": [
+     "arxiv-2505.13446"
+    ]
+   },
+   {
+    "design": "no no-brain input control",
+    "n": 35,
+    "of": 41,
+    "tier": "pattern match, unique studies; the LibriBrain keyword spotter uses a label-permutation null and counts here"
+   },
+   {
+    "design": "overlap-preserving no-brain control",
+    "n": 0,
+    "of": 41,
+    "tier": "pattern match, unique studies"
+   }
+  ],
+  "note": "The six decoders added since the 2025-08 topic-table population report no no-brain input control (keyword matches for noise, shuffled, permuted or synthetic input, main text)."
+ },
+ "usual_approach_libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale": {
+  "design": "no no-brain input control",
+  "n": 35,
+  "tier": "pattern match",
+  "population_unique": 41,
+  "note": "6 of 41 prior perception decoders run a generic no-brain input control, one by the target's group on LibriBrain (Jayalath et al. 2025, read); none preserves window overlap."
+ },
+ "state_of_the_art_libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale": {
+  "pid": "arxiv-2609-40359-shortcuts",
+  "year": 2026,
+  "timing": "concurrent",
+  "metric": "synthetic no-brain signal with the same window overlap, d'Ascoli joint-window decoder, balanced top-1 among the 50 most frequent words, LibriBrain100 subject 0; real MEG 22.3%; the shortcut transfers to the 32 other subjects",
+  "value": 22.0,
+  "unit": "%"
+ },
+ "known_item_recall_libribrain100-one-hundred-hours-of-broad-and-deep-meg-data-for-neural-speech-decoding-at-scale": {
+  "seeds": [
+   "pmc-12658044-word-meg",
+   "arxiv-2208.12266-natmi",
+   "arxiv-2505.13446",
+   "arxiv-2602.02494",
+   "arxiv-2506.02098",
+   "arxiv-2510.21038"
+  ],
+  "found": 6,
+  "recall": 1.0,
+  "note": "word decoders the target cites; all six in the prior population"
  }
 }
