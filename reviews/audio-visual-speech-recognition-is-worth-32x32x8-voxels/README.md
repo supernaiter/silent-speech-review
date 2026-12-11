@@ -139,12 +139,12 @@ Data behind this review. Full texts of the papers are not included.
 
 ## More reviews in Lip & face video
 
+- [Audio-Visual Information Fusion Using Cross-modal Teacher-Student Learning for Voice Activity Detection in Realistic Environments](../audio-visual-information-fusion-using-cross-modal-teacher-student-learning-for-voice-activity-detect/) (2021). No shared benchmark: 95.73% frame accuracy on a private car test set, 0.99 points over its own audio-only detector. Bilinear fusion and teacher-student training each add under a point.
 - [End-to-End Audio-Visual Speech Recognition with Conformers](../end-to-end-audio-visual-speech-recognition-with-conformers/) (2021). Conformer back-end on raw inputs and Transformer LM are standard: raw-input AVSR predates it, and the Conformer gain is one unrepeated step confounded with a decoder swap.
 - [Investigating Speech Reconstruction for Laryngectomees for Silent Speech Interfaces](../investigating-speech-reconstruction-for-laryngectomees-for-silent-speech-interfaces/) (2021). Among prior work, first listener test of speech synthesized from laryngectomees' articulation: more natural than their own voices, but intelligibility rose for one patient only, by 0.08.
 - [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/) (2021). Look-ahead audio-visual master is new for lip reading but shown on one LRS2 run; confidence curriculum adds 0.1-1.1 WER points; SOTA claim fails on LRW and LRS3.
 - [Lip to Speech Synthesis with Visual Context Attentional GAN](../lip-to-speech-synthesis-with-visual-context-attentional-gan/) (2021). Context attention, sync and GAN losses and evaluation are standard: the prior GAN of Mira et al. has lower GRID WER under one ASR; baseline WERs mix recognizers.
 - [Lip-reading with Densely Connected Temporal Convolutional Networks](../lip-reading-with-densely-connected-temporal-convolutional-networks/) (2021). Dense temporal back end with SE is standard: new as a 1-D back end, but its gain is -0.11 to +0.31 points at matched size. The LRW record held over all priors; LRW-1000 did not.
-- [LiRA: Learning Visual Speech Representations from Audio through Self-supervision](../lira-learning-visual-speech-representations-from-audio-through-self-supervision/) (2021). LiRA's audio-feature pre-training is standard: it helps at 1% of labels but adds 0.7 points on LRW and 0.3 on LRS2 with all labels; its lead over other self-supervised work is the backbone.
 
 ---
 

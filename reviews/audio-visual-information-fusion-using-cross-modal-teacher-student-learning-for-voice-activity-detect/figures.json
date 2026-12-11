@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech in TV, phone and car recordings"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M02": {
+     "choice": [
+      "CE (weight 0.7) plus KL (weight 0.3) to a frozen 60,000 h audio-only teacher"
+     ],
+     "field": "Frame labels only; no teacher in 13 of 13",
+     "n": 13,
+     "matched": 13,
+     "verdict": "standard",
+     "note": "Same loss form as cross-modal distillation in lip reading."
+    },
+    "M03": {
+     "choice": [
+      "520 h in-house audio-visual data; audio-stream structure copied from the teacher"
+     ],
+     "field": "Supervised training on labelled frames",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Weight 0.7 and K chosen on the car validation set."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech in realistic noise"
+     ],
+     "field": "Voiced speech with noise",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M05": {
+     "choice": [
+      "One microphone plus 64x64 grayscale lip crop"
+     ],
+     "field": "Microphone plus face or lip camera",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M06": {
+     "choice": [
+      "Factorized bilinear pooling of audio and lip encodings"
+     ],
+     "field": "Concatenation (both deep detectors; 5 of 13)",
+     "n": 13,
+     "matched": 5,
+     "verdict": "standard",
+     "note": "Bilinear pooling in 0 of 13 examined; +0.55 accuracy points over concatenation, one test set."
+    },
+    "M07": {
+     "choice": [
+      "None for detection; 3-gram LM in the downstream recogniser"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M08": {
+     "choice": [
+      "Frame speech/non-speech posteriors; segments for a Mandarin recogniser"
+     ],
+     "field": "Frame decisions",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "–"
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "–"
+    },
+    "M11": {
+     "choice": [
+      "In-house 6 h car test set; label provenance and speaker split not stated"
+     ],
+     "field": "Public or in-house corpus with stated labels",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Reference-label source and speaker split not stated."
+    },
+    "M12": {
+     "choice": [
+      "One value per system and metric"
+     ],
+     "field": "One value per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No significance test; Tao and Busso z-test theirs."
+    },
+    "M13": {
+     "choice": [
+      "Lightness claimed, no compute figure"
+     ],
+     "field": "Not measured",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No parameter count or latency."
+    }
+   }
+  }
+ ]
+}

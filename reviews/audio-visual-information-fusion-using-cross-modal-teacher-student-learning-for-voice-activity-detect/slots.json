@@ -13,7 +13,7 @@
  },
  "M02": {
   "choice": [
-   "CE plus KL to a frozen 60,000 h audio-only teacher (weight 0.7)"
+   "CE (weight 0.7) plus KL (weight 0.3) to a frozen 60,000 h audio-only teacher"
   ],
   "field": "Frame labels only; no teacher in 13 of 13",
   "n": 13,
@@ -25,7 +25,7 @@
  },
  "M03": {
   "choice": [
-   "520 h in-house audio-visual data; audio stream copied from the teacher"
+   "520 h in-house audio-visual data; audio-stream structure copied from the teacher"
   ],
   "field": "Supervised training on labelled frames",
   "n": null,
@@ -63,12 +63,12 @@
   "choice": [
    "Factorized bilinear pooling of audio and lip encodings"
   ],
-  "field": "Decision-level combination, 9 of 13",
+  "field": "Concatenation (both deep detectors; 5 of 13)",
   "n": 13,
-  "matched": 9,
+  "matched": 5,
   "matched_tier": "pattern match (unique studies)",
   "verdict": "standard",
-  "note": "Bilinear pooling in 0 of 13; +0.55 accuracy points over concatenation, one test set.",
+  "note": "Bilinear pooling in 0 of 13 examined; +0.55 accuracy points over concatenation, one test set.",
   "sota": "–"
  },
  "M07": {
@@ -121,7 +121,7 @@
  },
  "M11": {
   "choice": [
-   "In-house 6 h car test set"
+   "In-house 6 h car test set; label provenance and speaker split not stated"
   ],
   "field": "Public or in-house corpus with stated labels",
   "n": null,
