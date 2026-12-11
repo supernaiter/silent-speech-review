@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "LRW and LRW-1000 benchmark video"
+     ],
+     "field": "Benchmark speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark corpora as released."
+    },
+    "M02": {
+     "choice": [
+      "Word class labels"
+     ],
+     "field": "Word labels only",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary training targets."
+    },
+    "M03": {
+     "choice": [
+      "Partition-Time Masking: one time mask per equal segment"
+     ],
+     "field": "No video time masking",
+     "n": 54,
+     "matched": 51,
+     "verdict": "standard",
+     "note": "Fixed-count form of multi-mask time masking; with word boundaries gains of -0.27 to +0.4 points, one run each."
+    },
+    "M04": {
+     "choice": [
+      "Pre-cut word clips, offline"
+     ],
+     "field": "Pre-cut clips, offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark clips."
+    },
+    "M05": {
+     "choice": [
+      "Grayscale 88x88 mouth crops"
+     ],
+     "field": "Grayscale mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark preprocessing."
+    },
+    "M06": {
+     "choice": [
+      "3D convolution + densely connected Swin Transformer, DC-TCN back end"
+     ],
+     "field": "3D convolution + ResNet-18",
+     "n": 54,
+     "matched": 43,
+     "verdict": "ahead",
+     "note": "No earlier word-level lip reader used windowed attention; no matched ResNet-18 run, and the paper's own DC-TCN runs score higher on LRW."
+    },
+    "M07": {
+     "choice": [
+      "Word-boundary input in headline results"
+     ],
+     "field": "Word boundaries common",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Boundaries added in Table 3 before the headline values."
+    },
+    "M08": {
+     "choice": [
+      "Word class"
+     ],
+     "field": "Word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed vocabularies of 500 and 1,000 words."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "No user loop."
+    },
+    "M11": {
+     "choice": [
+      "Benchmark labels"
+     ],
+     "field": "Benchmark labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Labels as released."
+    },
+    "M12": {
+     "choice": [
+      "Highest accuracy per model, variant per benchmark, no run spread"
+     ],
+     "field": "One value, no run spread",
+     "n": 54,
+     "matched": 53,
+     "verdict": "standard",
+     "note": "Epochs and variants picked after results; no validation split named."
+    },
+    "M13": {
+     "choice": [
+      "No FLOPs or parameters"
+     ],
+     "field": "No FLOPs reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Authors concede high cost (Sec. 5) but give no figures."
+    }
+   }
+  }
+ ]
+}
