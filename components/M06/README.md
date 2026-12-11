@@ -3989,6 +3989,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 | MindSemantix: Deciphering Brain Visual Experiences with a Brain-Language Model | 2024 |  |
 | MindGPT: Interpreting What You See with Non-invasive Brain Recordings | 2023 |  |
 
+## fmri-viewed-scene-text-decoder-representation
+
+- Table: [`fmri-viewed-scene-text-decoder-representation.csv`](fmri-viewed-scene-text-decoder-representation.csv) (7345 slot-filled, 28 pattern match, usual design in 11, 5 read in full)
+- Inclusion rule: Decoders that generate or select natural-language text describing visual stimuli (images or video) from fMRI recorded while the participant views them, including a viewing condition tested by a decoder trained on another modality. Boundary: image reconstruction with no text output, stimulus-identity retrieval with no text output, voxel-selectivity captioning (BrainSCUBA), listening-only, reading-only, imagery-only and inner-speech decoders, surveys and non-decoding fMRI studies are excluded; versions of one study count once; decoders the target cites that lie outside the collection are added with their own arXiv ids.
+- Used in: [Brain2Text Decoding Model Reveals the Neural Mechanisms of Visual Semantic Processing](../../reviews/brain2text-decoding-model-reveals-the-neural-mechanisms-of-visual-semantic-processing/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Doerig et al., semantic scene descriptions | 2022 |  |
+| SDRecon (Takagi and Nishimoto) | 2022 |  |
+| BrainCap (Ferrante et al.) | 2023 |  |
+| DreamCatcher (Chatterjee and Samanta) | 2023 |  |
+| UniBrain (Mai and Zhang) | 2023 |  |
+| OneLLM (Han et al.) | 2023 |  |
+| MindEye2 (Scotti et al.) | 2024 |  |
+| UMBRAE (Xia et al.) | 2024 |  |
+| Neuro-Vision to Language (Shen et al.) | 2024 |  |
+| MIND FORMER : S EMANTIC ALIGNMENT OF MULTI - SUBJECT F MRI FOR BRAIN DECODING | 2024 |  |
+| MindSemantix (Ren et al.) | 2024 |  |
+| BrainChat: Decoding Semantic Information from fMRI using Vision-language Pretrained Models | 2024 |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| EmoMind: Decoding Affective Captions from Human Brain fMRI | 2026 |  |
+| BrainJanus: A Unified Model for Understanding and Generation across Brain, Vision, and Language | 2026 |  |
+| A dual-channel language decoding from brain activity with progressive transfer training | 2021 |  |
+| doi-10.1038-s41593-023-01304-9 |  |  |
+| From Sight to Insight: A Multi-task Approach with the Visual Language Decoding Model | 2024 |  |
+| Mind Captioning: Evolving descriptive text of mental content from human brain activity | 2025 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+
 ## fnirs-language-decoder-training-objective
 
 - Table: [`fnirs-language-decoder-training-objective.csv`](fnirs-language-decoder-training-objective.csv) (7345 slot-filled, 45 pattern match, usual design in 7, 5 read in full)

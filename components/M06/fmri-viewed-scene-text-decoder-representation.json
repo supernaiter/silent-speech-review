@@ -1,0 +1,1289 @@
+{
+ "topic": "fmri-viewed-scene-text-decoder-representation",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*(modalities=[^|]*fmri|fMRI))(?=.*(caption|natural scene|NSD|COCO|viewed image|visual stimul|image[- ]to[- ]text|movie|video clip|natural image))(?=.*(text|caption|sentence|language|description))",
+ "scope": "ledger",
+ "fulltext_pattern": "(fMRI|BOLD)[^.]{0,200}(caption|natural[- ]language description)",
+ "inclusion_rule": "Decoders that generate or select natural-language text describing visual stimuli (images or video) from fMRI recorded while the participant views them, including a viewing condition tested by a decoder trained on another modality. Boundary: image reconstruction with no text output, stimulus-identity retrieval with no text output, voxel-selectivity captioning (BrainSCUBA), listening-only, reading-only, imagery-only and inner-speech decoders, surveys and non-decoding fMRI studies are excluded; versions of one study count once; decoders the target cites that lie outside the collection are added with their own arXiv ids.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 32,
+  "string_match_unique": 28,
+  "fulltext_only_folders": 32
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "representation_kind=80-bin mel-spectrogram of heard speech as reconstruction target",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.16996"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture={'model': 'fc_dnn_and_2dcnn'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.16996"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='target': 'mel_spectrogram_80bin'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.16996"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='recon': 'griffin_lim'}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2402.16996"
+    ]
+   },
+   {
+    "design": "representation_kind=fmri beta values regressed onto vision/language/multimodal model feature spaces",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2403.11771"
+    ]
+   },
+   {
+    "design": "representation_kind=subject-token transformer embedding aligned to clip image features",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2405.17720"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture={'encoder': 'mindformer_subject_token'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2405.17720"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='image_head': 'ipadapter_diffusion'",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2405.17720"
+    ]
+   },
+   {
+    "design": "ProcessingStep.architecture='text_head': 'opt-1.3b_mlp'}",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2405.17720"
+    ]
+   },
+   {
+    "design": "representation_kind=masked-brain-modeling fmri latents aligned to image+text via contrastive loss",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2406.07584"
+    ]
+   }
+  ],
+  "pattern_counts": [
+   {
+    "design": "image_or_clip_embedding_bridge",
+    "n": 11,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2604.15374-lfa",
+     "arxiv-2605.16739",
+     "arxiv-2606-20696-mindalign",
+     "arxiv-2606.30319",
+     "pmc-13090028-semreps"
+    ]
+   },
+   {
+    "design": "text_embedding_target",
+    "n": 3,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2503.22697",
+     "doi-10.64898-2025.11.30.691403",
+     "arxiv-2406.07584"
+    ]
+   },
+   {
+    "design": "embedding_inversion",
+    "n": 2,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2503.22697",
+     "doi-10.64898-2025.11.30.691403"
+    ]
+   }
+  ],
+  "metric_pattern": "METEOR|CIDEr|SPICE|CLIP",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "encoding + image + zero-shot",
+   "value": 96.2,
+   "unit": "CLIP_pct",
+   "raw": "Qwen-GT CLIP score (+1.5% over SOTA)",
+   "pid": "arxiv-2606.30319",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "91.363",
+   "value": 91.363,
+   "unit": "clip_score",
+   "raw": "2-way CLIP on NSD (MindEye2 63.8)",
+   "pid": "arxiv-2406.07584",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "unique muted video clips",
+   "value": 27,
+   "unit": "clip",
+   "raw": "27",
+   "pid": "doi-10.1523-jneurosci.1415-24.2025",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "movie clip count",
+   "value": 5,
+   "unit": "clips",
+   "raw": "Hollywood movie clips in MOVIE2_HO1",
+   "pid": "pmc-12553116-timescales",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "0.190",
+   "value": 0.19,
+   "unit": "meteor",
+   "raw": "MindSemantix fMRI→text Meteor",
+   "pid": "arxiv-2405.17720",
+   "year": 2024,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-8946618-tinnitusoperculum",
+  "pmc-7508852-dlpfcbci",
+  "pmc-12333864-bci20",
+  "pmc-11838191-audwm",
+  "pmc-9031339-restanimal",
+  "arxiv-2606.20696-mindalign",
+  "pmc-10849717-nordic",
+  "pmc-10776628-semnav",
+  "pmc-11143173-dcmmotor",
+  "pmc-7308896-bcimental",
+  "pmc-11574182-prederr",
+  "pmc-7810059-agetaskact",
+  "pmc-9533325-mlneurointerp",
+  "pmc-6202694-visualspeechfmri",
+  "pmc-8319115-langmodularity",
+  "arxiv-2606-20696-mindalign",
+  "pmc-8294107-subthalcortlex",
+  "pmc-9392722-amygdalaeff",
+  "pmc-10969001-ofclang",
+  "pmc-5506038-readingshift",
+  "pmc-7907898-letterspeech",
+  "pmc-8534036-fnirsbci",
+  "pmc-6819260-interpfmri",
+  "pmc-7140726-langpred",
+  "pmc-10312422-phasefmri2",
+  "pmc-9676543-mlprecision",
+  "doi-10.64898-2025.11.30.691403",
+  "pmc-8631249-prfmeg",
+  "pmc-8943906-electrophysconnect",
+  "pmc-8958221-boldpsf"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2209.11737-doerig",
+   "key": "arxiv-2209.11737-doerig",
+   "title": "Doerig et al., semantic scene descriptions",
+   "year": 2022,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2022-09), cited by the target, outside the collection; design: text-only caption embedding, nearest-neighbour caption retrieval; input: visual cortex"
+  },
+  {
+   "pid": "arxiv-2211.06956-sdrecon",
+   "key": "arxiv-2211.06956-sdrecon",
+   "title": "SDRecon (Takagi and Nishimoto)",
+   "year": 2022,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2022-11), cited by the target, outside the collection; design: image latent and CLIP features; captions via an image captioner (image bridge); input: visual cortex"
+  },
+  {
+   "pid": "arxiv-2305.11560-braincap",
+   "key": "arxiv-2305.11560-braincap",
+   "title": "BrainCap (Ferrante et al.)",
+   "year": 2023,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2023-05), cited by the target, outside the collection; design: CLIP image embedding into a captioner (image bridge); input: nsdgeneral"
+  },
+  {
+   "pid": "arxiv-2306.10082-dreamcatcher",
+   "key": "arxiv-2306.10082-dreamcatcher",
+   "title": "DreamCatcher (Chatterjee and Samanta)",
+   "year": 2023,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2023-06), cited by the target, outside the collection; design: text-only caption embedding (OpenAI GPT, 1536-D) inverted by a trained LSTM decoder; input: not stated"
+  },
+  {
+   "pid": "arxiv-2308.07428-unibrain",
+   "key": "arxiv-2308.07428-unibrain",
+   "title": "UniBrain (Mai and Zhang)",
+   "year": 2023,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2023-08), cited by the target, outside the collection; design: CLIP image and text features with a diffusion model (vision-language bridge); input: visual cortex"
+  },
+  {
+   "pid": "arxiv-2312.03700-onellm",
+   "key": "arxiv-2312.03700-onellm",
+   "title": "OneLLM (Han et al.)",
+   "year": 2023,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2023-12), cited by the target, outside the collection; design: unified multimodal encoder into an LLM (vision-language bridge); input: nsdgeneral"
+  },
+  {
+   "pid": "arxiv-2402.16996",
+   "key": "t:towardsdecodingbrainactivityduringpassivelisteningofspeech",
+   "title": "Towards Decoding Brain Activity During Passive Listening of Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2402.16996 | title=Towards Decoding Brain Activity During Passive Listening of Speech | authors=Milan And",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "arxiv-2403.11207-mindeye2",
+   "key": "arxiv-2403.11207-mindeye2",
+   "title": "MindEye2 (Scotti et al.)",
+   "year": 2024,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2024-03), cited by the target, outside the collection; design: image embedding into the GIT captioner (image bridge); input: not counted"
+  },
+  {
+   "pid": "arxiv-2403.11771",
+   "key": "t:modalityagnosticfmridecodingofvisionandlanguage",
+   "title": "Modality-Agnostic fMRI Decoding of Vision and Language",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2403.11771 | title=Modality-Agnostic fMRI Decoding of Vision and Language | authors=Mitja Nikolaus, Milad",
+   "decision": "exclude",
+   "reason": "stimulus-identity decoding into model spaces, no text output"
+  },
+  {
+   "pid": "arxiv-2404.07202-umbrae",
+   "key": "arxiv-2404.07202-umbrae",
+   "title": "UMBRAE (Xia et al.)",
+   "year": 2024,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2024-04), cited by the target, outside the collection; design: image-embedding alignment into a multimodal LLM (image bridge); input: nsdgeneral"
+  },
+  {
+   "pid": "arxiv-2404.19438-neurovision",
+   "key": "arxiv-2404.19438-neurovision",
+   "title": "Neuro-Vision to Language (Shen et al.)",
+   "year": 2024,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2024-04), cited by the target, outside the collection; design: CLIP-aligned fMRI features into an LLM (vision-language bridge); input: not counted"
+  },
+  {
+   "pid": "arxiv-2405.17720",
+   "key": "t:mindformersemanticalignmentofmultisubjectfmriforbraindecoding",
+   "title": "MIND FORMER : S EMANTIC ALIGNMENT OF MULTI - SUBJECT F MRI FOR BRAIN DECODING",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2405.17720 | title=MIND FORMER : S EMANTIC ALIGNMENT OF MULTI - SUBJECT F MRI FOR BRAIN DECODING | author",
+   "decision": "include",
+   "reason": "prior (first public 2024-05); design: image-feature embedding mapped into OPT-1.3B; input: nsdgeneral"
+  },
+  {
+   "pid": "arxiv-2405.18812-mindsemantix",
+   "key": "arxiv-2405.18812-mindsemantix",
+   "title": "MindSemantix (Ren et al.)",
+   "year": 2024,
+   "via": [
+    "cited by the target"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2024-05), cited by the target, outside the collection; design: brain-language model with visual features (vision-language bridge); input: visual cortex"
+  },
+  {
+   "pid": "arxiv-2406.07584",
+   "key": "t:brainchatdecodingsemanticinformationfromfmriusingvisionlanguagepretrainedmodels",
+   "title": "BrainChat: Decoding Semantic Information from fMRI using Vision-language Pretrained Models",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2406.07584 | title=BrainChat: Decoding Semantic Information from fMRI using Vision-language Pretrained Mo",
+   "decision": "include",
+   "reason": "prior (first public 2024-06); design: vision-language (CoCa) alignment; input: nsdgeneral (15,724 voxels, subject 1)"
+  },
+  {
+   "pid": "arxiv-2503.22697",
+   "key": "t:brain2textdecodingmodelrevealstheneuralmechanismsofvisualsemanticprocessing",
+   "title": "Brain2Text Decoding Model Reveals the Neural Mechanisms of Visual Semantic Processing",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2503.22697 | title=Brain2Text Decoding Model Reveals the Neural Mechanisms of Visual Semantic Processing",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2505.10356",
+   "key": "t:decodingthemultimodalmindgeneralizablebraintotexttranslationviamultimodalalignme",
+   "title": "Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2505.10356 | title=Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal A",
+   "decision": "include",
+   "reason": "concurrent (first public 2025-05); design: visual, text and audio embeddings routed into an LLM; input: nsdgeneral"
+  },
+  {
+   "pid": "arxiv-2604.15374-lfa",
+   "key": "t:aligningtheimaginedlatentfunctionalalignmentinvisualimagerydecodingfromfmridata",
+   "title": "Aligning the Imagined: Latent Functional Alignment in Visual Imagery Decoding from fMRI Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2604.15374-lfa | title=Aligning the Imagined: Latent Functional Alignment in Visual Imagery Decoding from",
+   "decision": "exclude",
+   "reason": "visual imagery to image reconstruction, no text output"
+  },
+  {
+   "pid": "arxiv-2605.16739",
+   "key": "t:emominddecodingaffectivecaptionsfromhumanbrainfmri",
+   "title": "EmoMind: Decoding Affective Captions from Human Brain fMRI",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arXiv:2605.16739 | title=EmoMind: Decoding Affective Captions from Human Brain fMRI | authors=Bilal A. Mohammed",
+   "decision": "include",
+   "reason": "later (first public 2026-05); design: scene-description retrieval plus affect rewriter; input: -"
+  },
+  {
+   "pid": "arxiv-2606-20696-mindalign",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "arxiv-2606.20696",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv:2606.20696 | paper_version=2606.20696v1 | title=MindAlign: Decoding Inner Speech from fMRI Signals via Mu",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "arxiv-2606.20696-mindalign",
+   "key": "t:mindaligndecodinginnerspeechfromfmrisignalsviamultimodalembeddingalignmentunderl",
+   "title": "MindAlign: Decoding Inner Speech from fMRI Signals via Multimodal Embedding Alignment under Limited Data",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "arxiv-2606.30319",
+   "key": "t:brainjanusaunifiedmodelforunderstandingandgenerationacrossbrainvisionandlanguage",
+   "title": "BrainJanus: A Unified Model for Understanding and Generation across Brain, Vision, and Language",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2606.30319 | title=BrainJanus: A Unified Model for Understanding and Generation across Brain, Vision, and",
+   "decision": "include",
+   "reason": "later (first public 2026-06); design: unified brain-vision-language model; input: higher-level ventral visual areas"
+  },
+  {
+   "pid": "arxiv-2608.19034",
+   "key": "t:transcranialmagneticstimulationofvisualmotionareav5mtmodulatessensorythalamusres",
+   "title": "Transcranial magnetic stimulation of visual-motion area V5/MT modulates sensory thalamus responses during visual speech recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.19034 | paper_version=2608.19034v1 | title=Transcranial magnetic stimulation of visual-motion area V",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "doi-10.1002-aur.3104",
+   "key": "p:doi-10.1002-aur.3104",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "task_family=speech_reconstruction | task_family=sentence_recognition | production_labels=ordinary_voiced_speech | Cohort",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "doi-10.1002-hbm.25603",
+   "key": "t:adualchannellanguagedecodingfrombrainactivitywithprogressivetransfertraining",
+   "title": "A dual-channel language decoding from brain activity with progressive transfer training",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1002-hbm.25603 | title=A dual-channel language decoding from brain activity with progressive transfer tr",
+   "decision": "include",
+   "reason": "prior (first public 2021-08); design: image-captioning channel transferred to the fMRI channel (image bridge); input: higher vs lower visual cortex compared"
+  },
+  {
+   "pid": "doi-10.1038-s41593-023-01304-9",
+   "key": "doi-10.1038-s41593-023-01304-9",
+   "title": null,
+   "year": null,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "reason": "prior (first public 2022-09); design: text-only semantic features (GPT) with LM beam search; silent-movie test; input: cortical networks decoded separately"
+  },
+  {
+   "pid": "doi-10.1093-cercor.bhag088",
+   "key": "t:lipreadingandeyegazediscriminationarefunctionallylateralizedacrosstheleftandrigh",
+   "title": "Lip-reading and eye-gaze discrimination are functionally lateralized across the left and right posterior superior temporal sulci",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1093/cercor/bhag088 | title=Lip-reading and eye-gaze discrimination are functionally lateralized across the",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "doi-10.1101-2022.09.29.509744",
+   "key": "doi-10.1101-2022.09.29.509744",
+   "title": null,
+   "year": null,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of doi-10.1038-s41593-023-01304-9 (counted once)"
+  },
+  {
+   "pid": "doi-10.1101-2024.02.16.580578-vldm",
+   "key": "t:fromsighttoinsightamultitaskapproachwiththevisuallanguagedecodingmodel",
+   "title": "From Sight to Insight: A Multi-task Approach with the Visual Language Decoding Model",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=From Sight to Insight: A Multi-task Approach with the Visual Language Decoding Model | authors=Huang W; Yang P; Ta",
+   "decision": "include",
+   "reason": "prior (first public 2024-02); design: caption-supervised text decoder, no image embedding; input: 10 visual ROIs plus LVC/HVC/VC compared"
+  },
+  {
+   "pid": "doi-10.1101-2024.04.23.590673-mindcaption",
+   "key": "t:mindcaptioningevolvingdescriptivetextofmentalcontentfromhumanbrainactivity",
+   "title": "Mind Captioning: Evolving descriptive text of mental content from human brain activity",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Mind Captioning: Evolving descriptive text of mental content from human brain activity | venue=bioRxiv preprint |",
+   "decision": "include",
+   "reason": "prior (first public 2024-04); design: text-only caption features (DeBERTa), text by iterative masked-LM optimization; input: language network excluded / HVC compared"
+  },
+  {
+   "pid": "doi-10.1126-sciadv.adw1464",
+   "key": "t:mindcaptioningevolvingdescriptivetextofmentalcontentfromhumanbrainactivity",
+   "title": "Mind captioning: Evolving descriptive text of mental content from human brain activity",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.1126-sciadv.adw1464 | title=Mind captioning: Evolving descriptive text of mental content from human brai",
+   "decision": "exclude",
+   "reason": "version of doi-10.1101-2024.04.23.590673-mindcaption (counted once)"
+  },
+  {
+   "pid": "doi-10.1162-nol.a.215",
+   "key": "t:embodiedspeechsensorimotorcontributionstonativeandnonnativephonemeprocessingandl",
+   "title": "Embodied Speech: Sensorimotor Contributions to Native and Non-Native Phoneme Processing and Learning",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=10.1162/NOL.a.215 | title=Embodied Speech: Sensorimotor Contributions to Native and Non-Native Phoneme Processi",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "doi-10.1523-jneurosci.1415-24.2025",
+   "key": "t:phonologicalrepresentationsofauditoryandvisualspeechintheoccipitotemporalcortexa",
+   "title": "Phonological Representations of Auditory and Visual Speech in the Occipito-temporal Cortex and Beyond",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1523-jneurosci.1415-24.2025 | doi=10.1523/jneurosci.1415-24.2025 | title=Phonological Representations of",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "doi-10.64898-2025.11.30.691403",
+   "key": "t:representationalignmentandgenerationacomprehensivesurveyoffoundationmodelsfornon",
+   "title": "Representation, Alignment, and Generation: A Comprehensive Survey of Foundation Models for Non-Invasive Brain Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "isca-suzuki17_vl2",
+   "key": "t:visuallearning2pronunciationappusingultrasoundvideoandmri",
+   "title": "Visual Learning 2: Pronunciation app using ultrasound, video, and MRI",
+   "year": 2017,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-suzuki17_vl2 | title=Visual Learning 2: Pronunciation app using ultrasound, video, and MRI | authors=Kyori",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-10312422-phasefmri2",
+   "key": "t:phaseencodedfmritracksdownbrainstormsofnaturallanguageprocessingwithinthebrain",
+   "title": "Phase-encoded fMRI tracks down brainstorms of natural language processing within the brain",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-10776628-semnav",
+   "key": "t:neurocognitivecorrelatesofsemanticmemorynavigationinparkinsonsdiseaseandbehavior",
+   "title": "Neurocognitive correlates of semantic memory navigation in Parkinsons disease and behavioral variant frontotemporal dementia",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-10849717-nordic",
+   "key": "t:evaluatingtheeffectofdenoisingsubmillimeterauditoryfmridatawithnordic",
+   "title": "Evaluating the effect of denoising submillimeter auditory fMRI data with NORDIC",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-10969001-ofclang",
+   "key": "t:adaptingtochangesincommunicationtheorbitofrontalcortexinlanguageandspeech",
+   "title": "Adapting to Changes in Communication: The Orbitofrontal Cortex in Language and Speech",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-11143173-dcmmotor",
+   "key": "t:dynamiccausalmodelinganalysisrevealsthemodulationofmotorcortexandintegrationinsu",
+   "title": "Dynamic causal modeling analysis reveals the modulation of motor cortex and integration in superior temporal gyrus during multisensory speech perception",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-11213144-vislang",
+   "key": "t:revealingvisionlanguageintegrationinthebrainwithmultimodalnetworks",
+   "title": "Revealing Vision-Language Integration in the Brain with Multimodal Networks",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-11304553-fmri-semrec",
+   "key": "pmc-11304553-fmri-semrec",
+   "title": null,
+   "year": null,
+   "via": [
+    "citation"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of doi-10.1038-s41593-023-01304-9 (counted once)"
+  },
+  {
+   "pid": "pmc-11574182-prederr",
+   "key": "t:convergentneuralsignaturesofspeechpredictionerrorareabiologicalmarkerfortypicall",
+   "title": "Convergent neural signatures of speech prediction error are a biological marker for typical language development",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-11838191-audwm",
+   "key": "t:decodingauditoryworkingmemorycontentfromeegaftereffectsofauditorycorticaltms",
+   "title": "Decoding auditory working memory content from EEG aftereffects of auditory-cortical TMS",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-11903136-crosssemdec",
+   "key": "t:semanticlanguagedecodingacrossparticipantsandstimulusmodalities",
+   "title": "Semantic language decoding across participants and stimulus modalities",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Semantic language decoding across participants and stimulus modalities | authors=Tang J, Huth AG | venue=Current B",
+   "decision": "include",
+   "reason": "concurrent (first public 2025-02); design: text-only semantic features with LM; cross-participant, story and movie stimuli; input: region exclusion tested"
+  },
+  {
+   "pid": "pmc-11903136-cub",
+   "key": "t:semanticlanguagedecodingacrossparticipantsandstimulusmodalities",
+   "title": "Semantic language decoding across participants and stimulus modalities",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-11903136-cub | title=Semantic language decoding across participants and stimulus modalities | authors=Jerry",
+   "decision": "exclude",
+   "reason": "version of pmc-11903136-crosssemdec (counted once)"
+  },
+  {
+   "pid": "pmc-12333864-bci20",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-12553116-timescales",
+   "key": "t:fromspeechsemanticstobrainactivitytimescalesarekeyintheirinformationtransfer",
+   "title": "From Speech Semantics to Brain Activity—Timescales Are Key in Their Information Transfer",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12553116-timescales | title=From Speech Semantics to Brain Activity—Timescales Are Key in Their Information",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-12588295-mindcap",
+   "key": "t:mindcaptioningevolvingdescriptivetextofmentalcontentfromhumanbrainactivity",
+   "title": "Mind captioning: evolving descriptive text of mental content from human brain activity",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-12588295-mindcap | title=Mind captioning: evolving descriptive text of mental content from human brain acti",
+   "decision": "exclude",
+   "reason": "version of doi-10.1101-2024.04.23.590673-mindcaption (counted once)"
+  },
+  {
+   "pid": "pmc-12624112-dalmatians",
+   "key": "t:101dalmatiansamultimodalnaturalisticfmridatasetintypicaldevelopmentandcongenital",
+   "title": "101 Dalmatians: a multimodal naturalistic fMRI dataset in typical development and congenital sensory loss",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12624112-dalmatians | title=101 Dalmatians: a multimodal naturalistic fMRI dataset in typical development a",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-13081921-aph",
+   "key": "t:decodingconceptrepresentationsinaphasiaafterstroke",
+   "title": "Decoding concept representations in aphasia after stroke",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13081921-aph | title=Decoding concept representations in aphasia after stroke | authors=Jerry Tang, Carly M",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-13090028-semreps",
+   "key": "t:modalityagnosticdecodingofvisionandlanguagefromfmri",
+   "title": "Modality-agnostic decoding of vision and language from fMRI",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Modality-agnostic decoding of vision and language from fMRI | authors=Nikolaus M; Mozafari M; Berry I; Asher N; Re",
+   "decision": "exclude",
+   "reason": "stimulus-identity decoding into model spaces, no text output"
+  },
+  {
+   "pid": "pmc-13569473-fmrirotfor",
+   "key": "t:naturalisticfmrilanguagemappingwithrotationforest",
+   "title": "Naturalistic fMRI Language Mapping With Rotation Forest",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Naturalistic fMRI Language Mapping With Rotation Forest | venue=Human Brain Mapping | doi=10.1002/hbm.70638 | Stud",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-13597393-rhyme",
+   "key": "t:innerspeechrelatedbrainareasmappedusinganovelrhymingtask",
+   "title": "Inner speech-related brain areas mapped using a novel rhyming task",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-13597393-rhyme | title=Inner speech-related brain areas mapped using a novel rhyming task | authors=Lucila",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-5506038-readingshift",
+   "key": "t:readinginducedshiftsofperceptualspeechrepresentationsinauditorycortex",
+   "title": "Reading-induced shifts of perceptual speech representations in auditory cortex",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-5954881-deafstc",
+   "key": "t:languageandsensoryneuralplasticityinthesuperiortemporalcortexofthedeaf",
+   "title": "Language and Sensory Neural Plasticity in the Superior Temporal Cortex of the Deaf",
+   "year": 2018,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-5954881-deafstc | title=Language and Sensory Neural Plasticity in the Superior Temporal Cortex of the Deaf",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-6202694-visualspeechfmri",
+   "key": "t:recognizingvisualspeechreducedresponsesinvisualmovementregionsbutnototherspeechr",
+   "title": "Recognizing visual speech: Reduced responses in visual-movement regions, but not other speech regions in autism",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-6819260-interpfmri",
+   "key": "t:interpretablehighlyaccuratebraindecodingofsubtlydistinctbrainstatesfromfunctiona",
+   "title": "Interpretable, highly accurate brain decoding of subtly distinct brain states from functional MRI using intrinsic functional networks and long short-term memory recurrent neural networks",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-7140726-langpred",
+   "key": "t:fmrirevealslanguagespecificpredictivecodingduringnaturalisticsentencecomprehensi",
+   "title": "fMRI reveals language-specific predictive coding during naturalistic sentence comprehension",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-7304574-visspeech",
+   "key": "t:sensitivityofoccipitotemporalcortexpremotorandbrocasareastovisiblespeechgestures",
+   "title": "Sensitivity of occipito-temporal cortex, premotor and Broca's areas to visible speech gestures in a familiar language",
+   "year": 2020,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Sensitivity of occipito-temporal cortex, premotor and Broca's areas to visible speech gestures in a familiar langu",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-7308896-bcimental",
+   "key": "t:explorationofusersmentalstatechangesduringperformingbraincomputerinterface",
+   "title": "Exploration of Users Mental State Changes during Performing Brain-Computer Interface",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-7508852-dlpfcbci",
+   "key": "t:dorsolateralprefrontalcortexbasedcontrolwithanimplantedbraincomputerinterface",
+   "title": "Dorsolateral prefrontal cortex-based control with an implanted brain-computer interface",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-7737092-fmriquality",
+   "key": "t:acriticalassessmentofdataqualityandvenouseffectsinsubmillimeterfmri",
+   "title": "A critical assessment of data quality and venous effects in sub-millimeter fMRI",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-7810059-agetaskact",
+   "key": "t:predictingdysfunctionalagerelatedtaskactivationsfromrestingstatenetworkalteratio",
+   "title": "Predicting dysfunctional age-related task activations from resting-state network alterations",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-7907898-letterspeech",
+   "key": "t:corticalresponsestolettersandambiguousspeechvarywithreadingskillsindyslexicandty",
+   "title": "Cortical responses to letters and ambiguous speech vary with reading skills in dyslexic and typical readers",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-8294107-subthalcortlex",
+   "key": "t:simultaneouslyrecordedsubthalamicandcorticallfpsrevealdifferentlexicalityeffects",
+   "title": "Simultaneously recorded subthalamic and cortical LFPs reveal different lexicality effects during reading aloud",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-8319115-langmodularity",
+   "key": "t:modularityandgranularityacrossthelanguagenetworkaprimaryprogressiveaphasiaperspe",
+   "title": "MODULARITY AND GRANULARITY ACROSS THE LANGUAGE NETWORK-A PRIMARY PROGRESSIVE APHASIA PERSPECTIVE",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-8534036-fnirsbci",
+   "key": "t:braincomputerinterfacingusingfunctionalnearinfraredspectroscopyfnirs",
+   "title": "Brain-Computer Interfacing Using Functional Near-Infrared Spectroscopy (fNIRS)",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-8631249-prfmeg",
+   "key": "t:apopulationreceptivefieldmodelofthemagnetoencephalographyresponse",
+   "title": "A population receptive field model of the magnetoencephalography response",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-8943906-electrophysconnect",
+   "key": "t:connectomicsofhumanelectrophysiology",
+   "title": "Connectomics of human electrophysiology",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-8946618-tinnitusoperculum",
+   "key": "t:tinnitusperceptioninlightofaparietaloperculoinsularinvolvementareview",
+   "title": "Tinnitus Perception in Light of a Parietal Operculo-Insular Involvement: A Review",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-8958221-boldpsf",
+   "key": "t:pointspreadfunctionoftheboldresponseacrosscolumnsandcorticaldepthinhumanextrastr",
+   "title": "Point-spread function of the BOLD response across columns and cortical depth in human extra-striate cortex",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-9031339-restanimal",
+   "key": "t:contributionofanimalmodelstowardunderstandingrestingstatefunctionalconnectivity",
+   "title": "Contribution of animal models toward understanding resting state functional connectivity",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-9392722-amygdalaeff",
+   "key": "t:mappingeffectiveconnectivityofhumanamygdalasubdivisionswithintracranialstimulati",
+   "title": "Mapping effective connectivity of human amygdala subdivisions with intracranial stimulation",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-9533325-mlneurointerp",
+   "key": "t:towardaunifiedframeworkforinterpretingmachinelearningmodelsinneuroimaging",
+   "title": "Toward a unified framework for interpreting machine-learning models in neuroimaging",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc-9676543-mlprecision",
+   "key": "t:modernviewsofmachinelearningforprecisionpsychiatry",
+   "title": "Modern views of machine learning for precision psychiatry",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  },
+  {
+   "pid": "pmc13569473-rotflang",
+   "key": "t:naturalisticfmrilanguagemappingwithrotationforest",
+   "title": "Naturalistic fMRI Language Mapping With Rotation Forest",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13569473-rotflang | title=Naturalistic fMRI Language Mapping With Rotation Forest | authors=Elaine Kuan, Vik",
+   "decision": "exclude",
+   "reason": "outside the topic: not a text decoder of fMRI recorded during viewing (audio, imagery, inner speech, encoding, dataset, survey or non-decoding study)"
+  }
+ ],
+ "usual_approach": {
+  "design": "vision or vision-language embedding as the bridge from fMRI to text",
+  "n": 11,
+  "n_confirmed": 11,
+  "of": 16,
+  "tier": "confirmed",
+  "population_unique": 16,
+  "pids": [
+   "doi-10.1002-hbm.25603",
+   "arxiv-2405.17720",
+   "arxiv-2406.07584",
+   "arxiv-2404.07202-umbrae",
+   "arxiv-2305.11560-braincap"
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1101-2024.04.23.590673-mindcaption",
+   "role": "prior",
+   "loc": "Introduction; Results, first section",
+   "quote": "We thus developed an iterative optimization method that generates descriptive text from"
+  },
+  {
+   "pid": "arxiv-2405.17720",
+   "role": "prior",
+   "loc": "Sec. 4.3",
+   "quote": "We choose OPT-1.3B model as our LLM"
+  },
+  {
+   "pid": "arxiv-2405.17720",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "Ours 0.291 0.358 0.634 0.177 0.744 0.485"
+  },
+  {
+   "pid": "doi-10.1101-2024.02.16.580578-vldm",
+   "role": "prior",
+   "loc": "Results, text decoding",
+   "quote": "trained a text decoder based on an"
+  },
+  {
+   "pid": "arxiv-2505.10356",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Ours (similarity merge)61.53 43.45 30.21 21.92 20.71 46.45 63.8863.13 70.12"
+  },
+  {
+   "pid": "arxiv-2606.30319",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "BrainJanus 63.20 44.10 31.25 22.45 20.21 46.91 62.37 13.10 42.12 94.8%"
+  }
+ ],
+ "population": {
+  "prior": 16,
+  "concurrent": 2,
+  "later": 2,
+  "prior_in_collection": 6,
+  "prior_cited_outside_collection": 10,
+  "window": "prior before 2024-09; concurrent 2024-09 to 2025-09; later after 2025-09"
+ },
+ "design_counts": [
+  {
+   "design": "vision or vision-language embedding bridge",
+   "n": 11,
+   "of": 16
+  },
+  {
+   "design": "text-only semantic target or caption supervision without image features",
+   "n": 5,
+   "of": 16,
+   "pids": [
+    "doi-10.1038-s41593-023-01304-9",
+    "arxiv-2209.11737-doerig",
+    "doi-10.1101-2024.02.16.580578-vldm",
+    "doi-10.1101-2024.04.23.590673-mindcaption",
+    "arxiv-2306.10082-dreamcatcher"
+   ]
+  },
+  {
+   "design": "trained inverter applied to a predicted sentence embedding",
+   "n": 1,
+   "of": 16,
+   "pids": [
+    "arxiv-2306.10082-dreamcatcher"
+   ]
+  },
+  {
+   "design": "cross-signal check: trained embedding inverter in any earlier neural decoder in the collection",
+   "n": 0,
+   "of": null,
+   "note": "keyword matches for vec2text / embedding inversion: 2 studies, both after the target date (Neuro2Semantic 2025-05, EEG 2026)"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2405.17720",
+  "year": 2024,
+  "metric": "METEOR on NSD subject 1, 982 test images (SPICE 0.177, CIDEr 0.634)",
+  "value": 0.291,
+  "unit": "METEOR (fraction)",
+  "timing": "concurrent for this result (text table added 2024-10-06)"
+ },
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 28,
+  "fulltext_only_folders": 32,
+  "usual_approach": {
+   "design": "vision or vision-language embedding as the bridge from fMRI to text",
+   "n": 11,
+   "tier": "confirmed",
+   "population_unique": 16
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2405.17720",
+   "year": 2024,
+   "metric": "METEOR on NSD subject 1, 982 test images (SPICE 0.177, CIDEr 0.634)",
+   "value": 0.291,
+   "unit": "METEOR (fraction)",
+   "timing": "concurrent for this result (text table added 2024-10-06)"
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2405.17720",
+   "doi-10.1101-2024.02.16.580578-vldm",
+   "doi-10.1101-2024.04.23.590673-mindcaption"
+  ],
+  "unread": 0,
+  "confirmed_unique": 20,
+  "known_item_recall": null
+ },
+ "used_by": [
+  "brain2text-decoding-model-reveals-the-neural-mechanisms-of-visual-semantic-processing"
+ ]
+}

@@ -276,6 +276,35 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include silent-speech recognition studies using facial surface EMG that specify or compare electrode, channel, or muscle placement and relate the configuration to word-recognition performance. Boundary: exclude EMG studies without placement or muscle details and studies that change only the decoder or signal-processing method.
 - Used in: [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../../reviews/knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/), [Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face](../../reviews/speech-recognition-for-vocalized-and-subvocal-modes-of-production-using-surface-emg-signals-from-the/), [Speech Recognition Using EMG; Mime Speech Recognition](../../reviews/speech-recognition-using-emg-mime-speech-recognition/)
 
+## fmri-viewed-scene-text-decoder-voxel-selection
+
+- Table: [`fmri-viewed-scene-text-decoder-voxel-selection.csv`](fmri-viewed-scene-text-decoder-voxel-selection.csv) (7329 slot-filled, 28 pattern match, usual design in 6, 3 read in full)
+- Inclusion rule: Decoders that generate or select natural-language text describing visual stimuli (images or video) from fMRI recorded while the participant views them, including a viewing condition tested by a decoder trained on another modality. Boundary: image reconstruction with no text output, stimulus-identity retrieval with no text output, voxel-selectivity captioning (BrainSCUBA), listening-only, reading-only, imagery-only and inner-speech decoders, surveys and non-decoding fMRI studies are excluded; versions of one study count once; decoders the target cites that lie outside the collection are added with their own arXiv ids.
+- Used in: [Brain2Text Decoding Model Reveals the Neural Mechanisms of Visual Semantic Processing](../../reviews/brain2text-decoding-model-reveals-the-neural-mechanisms-of-visual-semantic-processing/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Doerig et al., semantic scene descriptions | 2022 |  |
+| SDRecon (Takagi and Nishimoto) | 2022 |  |
+| BrainCap (Ferrante et al.) | 2023 |  |
+| DreamCatcher (Chatterjee and Samanta) | 2023 |  |
+| UniBrain (Mai and Zhang) | 2023 |  |
+| OneLLM (Han et al.) | 2023 |  |
+| MindEye2 (Scotti et al.) | 2024 |  |
+| UMBRAE (Xia et al.) | 2024 |  |
+| Neuro-Vision to Language (Shen et al.) | 2024 |  |
+| MIND FORMER : S EMANTIC ALIGNMENT OF MULTI - SUBJECT F MRI FOR BRAIN DECODING | 2024 |  |
+| MindSemantix (Ren et al.) | 2024 |  |
+| BrainChat: Decoding Semantic Information from fMRI using Vision-language Pretrained Models | 2024 |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| EmoMind: Decoding Affective Captions from Human Brain fMRI | 2026 |  |
+| BrainJanus: A Unified Model for Understanding and Generation across Brain, Vision, and Language | 2026 |  |
+| A dual-channel language decoding from brain activity with progressive transfer training | 2021 |  |
+| doi-10.1038-s41593-023-01304-9 |  |  |
+| From Sight to Insight: A Multi-task Approach with the Visual Language Decoding Model | 2024 |  |
+| Mind Captioning: Evolving descriptive text of mental content from human brain activity | 2025 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+
 ## head-worn-silent-command-sensing-principle
 
 - Table: [`head-worn-silent-command-sensing-principle.csv`](head-worn-silent-command-sensing-principle.csv) (7329 slot-filled, 76 pattern match, usual design in 22, 3 read in full)
