@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced speech in TED and BBC video"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "As in earlier LRS3 work.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "LRS3 transcripts; LRS2 transcripts for the LRS2 test"
+  ],
+  "field": "Sentence transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Encoder also saw LRS2 labels [@haliassos2026usr2].",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Frozen encoder and LLM; projector and LoRA trained in two masked-denoising stages"
+  ],
+  "field": "Frozen encoder with LoRA-adapted LLM in the LLM line",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "As in [@cappellazzo2025llamaavsr]; stage 2 adds length.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Silent video of voiced speech at test"
+  ],
+  "field": "Voiced speech video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No change.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Grayscale 88×88 mouth crops, 25 fps"
+  ],
+  "field": "Mouth-region video",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No change.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Masked-diffusion LLM decoder (Dream-7B), confidence-ordered commitment"
+  ],
+  "field": "Autoregressive attention, CTC/attention or LLM decoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "pattern match (unique studies)",
+  "verdict": "ahead",
+  "note": "21.9% vs 25.3% at 433 labelled h [@cappellazzo2025llamaavsr]; no earlier diffusion-LLM decoder (Appendix).",
+  "sota": "[@haliassos2026usr2] 17.6% LRS3, same encoder, own decoder, 656 labelled h [concurrent]"
+ },
+ "M07": {
+  "choice": [
+   "Up to 11 length hypotheses from a length predictor, reranked"
+  ],
+  "field": "Length offsets with rescoring in non-autoregressive lip reading",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "As in [@liu2020fastlr].",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "English text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No change.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 and LRS2 test transcripts"
+  ],
+  "field": "Corpus transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "WER normalization not stated.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "433 labelled h claimed; encoder saw 656; one run each"
+  ],
+  "field": "Labelled hours counted for every component",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "behind",
+  "note": "Earlier 433-h systems count every component [@haliassos2024braven].",
+  "sota": "[@haliassos2026usr2] 17.6% LRS3, 656 labelled h [concurrent]"
+ },
+ "M13": {
+  "choice": [
+   "8 RTX 3090 for training; RTF on one GPU"
+  ],
+  "field": "Compute reported",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Full decoding RTF 1.53.",
+  "sota": "–"
+ }
+}

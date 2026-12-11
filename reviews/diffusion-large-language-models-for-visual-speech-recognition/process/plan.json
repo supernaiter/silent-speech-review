@@ -1,0 +1,73 @@
+{
+ "target": "arxiv-2605-28456-dllmvsr",
+ "first_public": "2026-05",
+ "setting": "sentence-level visual speech recognition on LRS3 (and LRS2), voiced speech; population 739 unique VSR/AVSR studies with WER/CER/accuracy",
+ "slots": {
+  "M06": {
+   "class": "changed",
+   "what": "masked-diffusion LLM (Dream-7B) text decoder with confidence-ordered commitment",
+   "topics": [
+    {
+     "topic": "generative-text-decoder-vsr",
+     "reuse": "components/M06/generative-text-decoder-vsr.json",
+     "inclusion_rule": "topic rule, dated against 2026-05; design compared is the text decoder (diffusion LM, iterative masked or non-autoregressive token decoder)",
+     "design_regex": [
+      "diffusion_text",
+      "mask_predict",
+      "nar"
+     ],
+     "metric": "LRS3 visual-only WER"
+    }
+   ]
+  },
+  "M07": {
+   "class": "changed",
+   "what": "length-guided candidate decoding: length predictor, up to 11 hypotheses, reranking",
+   "topics": [],
+   "note": "deciding prior FastLR read; no separate audit, matched null"
+  },
+  "M12": {
+   "class": "incidental",
+   "what": "LRS3-only labelling of a system whose frozen encoder saw LRS2+LRS3 transcripts; reproduced baseline weaker than its source",
+   "topics": [
+    {
+     "topic": "lrs3-visual-only-wer",
+     "reuse": "components/M12/lrs3-visual-only-wer.json",
+     "inclusion_rule": "433 labelled LRS3 hours, every component counted",
+     "metric": "LRS3 visual-only WER"
+    }
+   ]
+  },
+  "M01": {
+   "class": "inherited"
+  },
+  "M02": {
+   "class": "inherited"
+  },
+  "M03": {
+   "class": "inherited",
+   "lineage": "VSP-LLM / Llama-AVSR frozen-encoder LoRA"
+  },
+  "M04": {
+   "class": "inherited"
+  },
+  "M05": {
+   "class": "inherited"
+  },
+  "M08": {
+   "class": "inherited"
+  },
+  "M09": {
+   "class": "not_applicable"
+  },
+  "M10": {
+   "class": "not_applicable"
+  },
+  "M11": {
+   "class": "inherited"
+  },
+  "M13": {
+   "class": "inherited"
+  }
+ }
+}
