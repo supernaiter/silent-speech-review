@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best, not ahead: LRS3 word error 23.7% vs LipVoicer's 22.2%, sync best on LRS2 only. Lip-reader text as a learned input repeats Hegde et al. 2023, which it does not cite.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "Video-to-speech on LRS2 and LRS3 test sets, lip-reader text allowed at inference, WER from the Auto-AVSR ASR and SyncNet LSE-C/LSE-D, all systems in the target's Table 1",
+  "paper": "LRS3 WER 23.73%, LSE-C 7.01; LRS2 WER 20.13%, LSE-C 7.50",
+  "prior_best": "LRS3 WER 22.24% and LRS2 WER 18.90% [@yemini2024lipvoicer]; LRS3 LSE-C 7.10 [@kim2025faces]; LRS2 LSE-C 7.19 (V2SFlow-V)",
+  "today": "Unchanged: no later study reports these benchmarks under the same scorer; LipVoicer re-scored at 20.62% LRS3 WER [@liang2026sldl2s] is prior work",
+  "basis": "WYS leads both synchronization measures on LRS2 but trails LipVoicer on WER on both corpora and Faces-to-Voices on LRS3 LSE-C in its own table, so it is a peer of the best systems, not a new best."
+ },
+ "position": "At first public in October 2026, WYS [@lee2026watch] was level with the best video-to-speech systems in its own Table 1, not ahead of them: on LRS3 its word error rate of 23.73% trails LipVoicer's 22.24% [@yemini2024lipvoicer] and its LSE-C of 7.01 trails the 7.10 of Faces-to-Voices [@kim2025faces], while on LRS2 it leads synchronization (LSE-C 7.50 against 7.19 for V2SFlow-V); no later study changes this. It changes two components: lip-reader text as a learned input trained with ground-truth text, without a guiding classifier (M07), and a text-video attention fusion feeding a flow-matching decoder (M06). Both are standard: Hegde et al. [@hegde2023towards] conditioned a visual text-to-speech model on noisy lip-reader text, video frames querying the text, in 2023, uncited by WYS. The abstract's synchronization \"state-of-the-art\" holds on LRS2 only. The strongest confound is the scorer: the lip reader that writes the input text and the ASR that grades the output both come from Auto-AVSR (Secs. 3.1, 4.3)."
+}
