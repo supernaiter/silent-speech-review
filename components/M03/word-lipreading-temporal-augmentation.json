@@ -2440,6 +2440,34 @@
    "quote": "we propose a new lip-reading model that combines three contributions.",
    "by": "training-strategies-for-improved-lip-reading",
    "timing": "prior"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "role": "prior",
+   "loc": "Sec. 2",
+   "quote": "We mask N consecutive frames for each training sequence where N is sampled between 0 and Nmax using a uniform distribution.",
+   "by": "a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "we mask videos on the time axis using one mask per second with the maximum mask duration set to 0.4 seconds.",
+   "by": "a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "prior",
+   "loc": "Supp. S6",
+   "quote": "we set the number of masks proportional to the sequence length.",
+   "by": "a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model"
+  },
+  {
+   "pid": "doi-10.3390-s25082366",
+   "role": "target",
+   "loc": "Table 2",
+   "quote": "DC-TCN Word Boundary + RD 80 91.84% 90 92.15% 100 91.96%",
+   "by": "a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model"
   }
  ],
  "known_item_recall": {
@@ -2478,6 +2506,7 @@
   }
  },
  "used_by": [
+  "a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model",
   "combining-residual-networks-with-lstms-for-lipreading",
   "learn-an-effective-lip-reading-model-without-pains",
   "lipreading-using-temporal-convolutional-networks",
@@ -3336,5 +3365,62 @@
   "unit": "%",
   "timing": "later"
  },
- "inclusion_rule_training-strategies-for-improved-lip-reading": "LRW / LRW-1000 word-level decoders of the shared population (100 unique; prior 42 before 2021-10, [concurrent] 8, [later] 48, date unresolved 2), classified by the training recipe their text names and uses: time masking of video frames, mixup, self-distillation, ensembles of generations, word-boundary indicator input, and multi-trick combination studies. Boundary: mentions in related work, reference lists, audio-only masking and masking for saliency visualisation are classified as mentions, not designs; every prior and [concurrent] term-search hit is classified; versions count once."
+ "inclusion_rule_training-strategies-for-improved-lip-reading": "LRW / LRW-1000 word-level decoders of the shared population (100 unique; prior 42 before 2021-10, [concurrent] 8, [later] 48, date unresolved 2), classified by the training recipe their text names and uses: time masking of video frames, mixup, self-distillation, ensembles of generations, word-boundary indicator input, and multi-trick combination studies. Boundary: mentions in related work, reference lists, audio-only masking and masking for saliency visualisation are classified as mentions, not designs; every prior and [concurrent] term-search hit is classified; versions count once.",
+ "inclusion_rule_a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model": "The 63 prior word-level LRW / LRW-1000 decoders of the M06 topic population re-dated to 2025-04-08 (54 with source text), classified by video time masking named and used in their main text: one masked block per clip, or several masks spread along the clip (count proportional to length, one per second, or one per segment). Boundary: audio-only SpecAugment, attention masks, saliency masking and related-work mentions are not designs; every keyword hit was classified at the matching passage.",
+ "dated_pattern_counts_a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model": {
+  "population_prior": 63,
+  "with_source_text": 54,
+  "keyword_hits": 9,
+  "video_time_masking_used": [
+   "arxiv-2209.01383",
+   "arxiv-2202.07428",
+   "arxiv-2302.08102"
+  ],
+  "several_masks_per_clip": [],
+  "hits_not_designs": {
+   "arxiv-2003.03206": "saliency masking",
+   "arxiv-2207.05692": "audio masking",
+   "doi-10.3390-s23042284": "audio SpecAugment",
+   "mdpi-math11071733": "related-work mention",
+   "arxiv-2408.16564": "causal attention mask",
+   "arxiv-2409.00481": "audio SpecAugment"
+  },
+  "outside_population": {
+   "arxiv-2202.13084": "sentence-level VSR (Feb 2022): number of video time masks proportional to sequence length",
+   "arxiv-2301.01456": "sentence-level AVSR (Jan 2023): one video time mask per second, LRW only for pre-training"
+  },
+  "regex": "time[- ]mask|temporal mask|mask(ing)? (of )?(\\w+ ){0,2}consecutive frames|specaugment",
+  "excluded_on_reading": {
+   "arxiv-2301.01456": "sentence-level LRS2/LRS3 system; LRW only to pre-train the visual front end",
+   "arxiv-2407.06606": "sentence-level system; visual front end initialised from LRW-trained weights"
+  }
+ },
+ "usual_approach_a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model": {
+  "design": "no time masking of video (crop and flip, often mixup)",
+  "n": 51,
+  "tier": "pattern match",
+  "population_unique": 54,
+  "pids": [
+   "arxiv-2001.08702",
+   "arxiv-2009.14233",
+   "arxiv-2011.07557",
+   "arxiv-1811.01194"
+  ],
+  "note": "video time masking used in 3 of 54 prior decoders with source text (every keyword hit classified); one masked block per clip in the strongest of them (arxiv-2209.01383); several masks per clip in 0 of 54, but in the sentence-level arxiv-2301.01456 and arxiv-2202.13084"
+ },
+ "state_of_the_art_a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model": {
+  "pid": "arxiv-2209.01383",
+  "year": 2022,
+  "metric": "LRW top-1, ResNet-18 + DC-TCN with crop, flip, mixup, one-block time masking and word boundaries, self-distilled single model trained on LRW only (ensemble 93.4%)",
+  "value": 92.8,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "known_item_recall_a-novel-approach-for-visual-speech-recognition-using-the-partition-time-masking-and-swin-transformer-3d-convolutional-model": {
+  "seeds": "LRW / LRW-1000 word-level decoders the target cites that have a record in the collection (Weng 2019, Ma 2020 distilled, Feng 2020, Martinez 2020, Ma DC-TCN 2020, Zhang 2020 ROI, Stafylakis 2018, Kim 2022 MVM, Ma 2022 training strategies); 3DCvT and EfficientNetV2-Transformer have no record and are decided on the target's description",
+  "seeds_in_wiki": 9,
+  "found": 9,
+  "recall": 1.0,
+  "missed": []
+ }
 }

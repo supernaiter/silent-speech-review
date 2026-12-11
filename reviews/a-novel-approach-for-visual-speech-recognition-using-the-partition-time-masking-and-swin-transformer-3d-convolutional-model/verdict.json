@@ -1,0 +1,12 @@
+{
+ "short": "Below the best when published (91.8% on LRW vs 92.8%; 56.1% on LRW-1000 vs 58.17%). The Swin front end is new for word lip reading, but no matched comparison shows a gain over ResNet-18.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "Word-level lip reading, top-1 on the LRW (500 words) and LRW-1000 (1,000 classes) test sets, visual input, word-boundary input, trained on the benchmark video only with no audio-derived targets",
+  "paper": "91.8% LRW, 56.1% LRW-1000 [@zhang2025st3d]",
+  "prior_best": "LRW: 92.8% single model, 93.4% ensemble [@ma2022training]. LRW-1000: 58.17% [@li2022relative]. Outside this condition, with audio-token targets in training: 95.0% and 58.2% [@ahn2024syncvsr]",
+  "today": "LRW: 92.8% single model [@ma2022training], unchanged in this condition; LRW-1000: 60.72% [@xue2025infosyncnet] [concurrent]",
+  "basis": "Same benchmarks, metric and word-boundary condition, visual input at test, no external video. The headline takes the best of three variants per benchmark; the paper's own DC-TCN runs reach 92.11% to 92.15% on LRW (Table 2)."
+ },
+ "position": "With word boundaries, benchmark video only and no audio in training, ST3D's 91.8% on LRW and 56.1% on LRW-1000 [@zhang2025st3d] were below the best earlier results, 92.8% for a self-distilled single model [@ma2022training] and 58.17% [@li2022relative]; today the LRW mark still stands and LRW-1000 has reached 60.72% [@xue2025infosyncnet] [concurrent], 4.62 points above ST3D<!--calc-->. With audio-token targets in training, SyncVSR had already reached 95.0% and 58.2% [@ahn2024syncvsr]. The Swin front end (M06) is ahead by design, new among 63 earlier word-level lip readers (Appendix) and shown on two benchmarks, but no matched ResNet-18 run supports the claim that it beats ResNet-18, and the paper's own numbers point the other way. Partition-Time Masking (M03) is standard: it is a fixed-count form of multi-mask time masking, and with word boundaries its gains run from −0.27 to +0.4 points, one run each, the DC-TCN and MS-TCN ones inside a 0.1-point run spread [@lee2025td3net]<!--calc-->."
+}
