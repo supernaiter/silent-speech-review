@@ -214,6 +214,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 | nosrc-liu2025 |  |  |
 | nosrc-gallegosayala2014 |  |  |
 
+## neural-decoder-confidence-gated-output
+
+- Table: [`neural-decoder-confidence-gated-output.csv`](neural-decoder-confidence-gated-output.csv) (3268 slot-filled, 6 pattern match, usual design in 3, 4 read in full)
+- Inclusion rule: Language or communication decoders driven by a neural recording (EEG, MEG, ECoG, intracortical, fMRI, fNIRS) that accept, withhold, stop or expand their output according to a confidence or uncertainty score of the decoded content (dynamic stopping, confidence thresholds, abstention, prediction sets, conformal calibration). Boundary: thresholds used only to detect speech events or set a class decision, statistical, artefact or atlas thresholds, motor, perception and neurofeedback tasks, reviews, perspectives and measure proposals, and gating mentioned only as future work or in descriptions of other studies are excluded; versions of one study count once; works in the target's reference list are screened by the same rule, including those with no source text in the collection.
+- Used in: [Confidence-Ordering Reversal under Contextual Priors in Neural Decoding](../../reviews/confidence-ordering-reversal-under-contextual-priors-in-neural-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding | 2026 |  |
+| Brain-inspired cascaded EEG speech decoding with conformal calibration and adaptive exit: simulation validation and five-stage real-data assessment | 2026 |  |
+| Brain-inspired cascaded EEG speech decoding with conformal calibration and adaptive exit: simulation validation and five-stage real-data assessment | 2026 |  |
+| Probabilistic Co-Control in Brain-Computer Interfaces: Uncertainty as a Control Signal in Brain-to-Text Decoding | 2026 |  |
+| Comparing P300 flashing paradigms in online typing with language models | 2025 |  |
+| Near-optimal P300 speller performance using large language models: A multi-model analysis with performance bounds | 2026 |  |
+| Brain-computer interface with language model-electroencephalography fusion for locked-in syndrome | 2014 |  |
+| A Cheonjiin Layout Mental Speller: Developing a Simple and Cost-Effective EEG-Based Brain-Computer Interface System | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition |  |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Confidence-aware neural decoding of overt speech from EEG: Toward robust brain-computer interfaces | 2026 |  |
+| Limits of trial-adaptive neural language fusion across large language models in P300 brain computer interfaces | 2026 |  |
+
 ## neural-speech-synthesis
 
 - Table: [`neural-speech-synthesis.csv`](neural-speech-synthesis.csv) (3268 slot-filled, 35 pattern match, usual design in 11, 2 read in full)
