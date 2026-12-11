@@ -1,0 +1,47 @@
+{
+ "slug": "nestlipgnn-a-hierarchical-graph-neural-network-framework-with-nested-multi-granularity-learning-for",
+ "target": "cmc-nestlipgnn",
+ "first_public": "2026-05",
+ "window": {
+  "prior": "before 2025-11",
+  "concurrent": "2025-11 to 2026-11",
+  "later": "after 2026-11"
+ },
+ "slots": {
+  "changed": [
+   "M06",
+   "M02"
+  ],
+  "incidental": [
+   "M12"
+  ],
+  "inherited": {
+   "M01": "overt speech video corpora (LRW, LRS2, LRS3, GRID)",
+   "M03": "supervised training from scratch, AdamW, mixup, time masking",
+   "M04": "overt speech video at test",
+   "M05": "RGB face video, mouth crop and 20 lip landmarks from a face-alignment network",
+   "M07": "decoding and language-model use not stated",
+   "M08": "word class (LRW) or text (sentence corpora)",
+   "M09": "offline",
+   "M10": "offline",
+   "M11": "dataset transcripts",
+   "M13": "parameter, FLOP and throughput table"
+  }
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "lip-landmark-geometric-stream",
+   "inclusion_rule": "Lip-reading, VSR or AVSR decoders in the collection whose main text puts a graph-network term (graph convolution, GCN, GNN, graph attention, ST-GCN, lip graph, spatio-temporal graph) within 150 characters of a landmark term (landmark, key point, keypoint, lip contour, point cloud), plus every landmark-graph decoder the target or the read priors cite; each is labelled by whether a graph over facial or lip landmarks enters the recognizer (alone or beside a pixel stream). Boundary: landmarks used only to detect, align or crop; graphs over pixels, audio or channels; related-work mentions; surveys; and non-speech tasks count as no landmark graph. Dated against 2026-05: prior before 2025-11, [concurrent] 2025-11 to 2026-11.",
+   "metric": "LRW top-1 accuracy",
+   "better": "higher"
+  },
+  {
+   "slot": "M02",
+   "topic": "word-lipreading-phonetic-auxiliary-targets",
+   "inclusion_rule": "The labelled population of the topic table (LRW / LRW-1000 word decoders, merged by real title, plus works cited by the targets), re-dated against 2026-05: the 56 studies first public before 2024-07 keep their labels, and every included study first public 2024-07 to 2025-10 (and 2024 without month) is labelled here by supervision besides the word label: dictionary phonetic units (phonemes, visemes, pinyin), audio-derived targets, or word labels only. Boundary as in the topic table; a non-classifier audio-visual sound-coding study is excluded.",
+   "metric": "LRW top-1 accuracy",
+   "better": "higher"
+  }
+ ]
+}
