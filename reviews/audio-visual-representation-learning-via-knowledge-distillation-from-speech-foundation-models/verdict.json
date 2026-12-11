@@ -1,0 +1,12 @@
+{
+ "short": "Best lip reader on LRS3 with 433 h of unlabelled video and 30 h of labels (33.2% vs 40.5% WER); the gain comes from outside speech models and falls behind self-training with more video.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 visual speech recognition WER, Large, 433 h unlabelled LRS3 video, 30 h labelled, no external language model",
+  "paper": "33.2% with both teachers, 33.3% with WavLM alone [@zhang2025distill]",
+  "prior_best": "40.5%, AV-data2vec [@lian2023avdata2vec]; 55.4% for Lip2Vec, the best earlier encoder with an outside speech model [@djilali2023lip2vec]",
+  "today": "No later result at 433 h; at 1,759 h / 30 h the paper's 30.2% trails RAVEn with self-training (24.8%, 2022) [@haliassos2023raven] and USR 2.0 (23.7%) [@haliassos2026usr2] [later]",
+  "basis": "Same split, labelled and unlabelled video hours, model size and metric; the paper's teachers add audio outside these hours, and its lead holds only at 433 h unlabelled."
+ },
+ "position": "At publication this was the best lip reader on LRS3 with 433 h of unlabelled video and 30 h of labels: 33.2% WER at Large with both teachers and 33.3% with label-free WavLM alone, against 40.5% for AV-data2vec [@zhang2025distill; @lian2023avdata2vec]; no later work reports this setting, and with 1,759 h of unlabelled video its 30.2% was already behind RAVEn with self-training (24.8%, 2022) [@haliassos2023raven] and is now behind USR 2.0 (23.7%) [@haliassos2026usr2] [later]. The teachers carry the gain (training-only supervision, ahead): Lip2Vec, which also uses an outside speech model, scores 55.4% there [@djilali2023lip2vec]. The design is not new: 3 of 20 earlier self-supervised lip-reading encoders regress a frozen speech model (Appendix); the loss changes are standard. The strongest confound is data: the teachers bring 94,000 h of audio and over 200,000 h of proprietary speech for a supervised recognizer, and the student sees whole faces while AV-data2vec and Lip2Vec see mouth crops, worth 2.8 to 3.8 points in the paper's Base ablation (Table 5)<!--calc-->. The lead shrinks to 0.6 points at 1,759 h with 30 h of labels and is gone at 1,759 h with 433 h (26.2% against Lip2Vec's 26.0%), which suggests outside audio substitutes for audio-visual data rather than adding to it<!--calc-->."
+}

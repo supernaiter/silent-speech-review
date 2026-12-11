@@ -36,7 +36,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`audio-visual-self-supervised-pretraining-for-lip-reading.csv`](audio-visual-self-supervised-pretraining-for-lip-reading.csv) (1526 slot-filled, 123 pattern match, usual design in 15, 5 read in full)
 - Inclusion rule: Lip-reading systems whose visual encoder is pre-trained with a self-supervised objective on unlabelled video or audio-visual data (no transcripts or word labels) and then evaluated on visual-only speech recognition, classified by pretraining objective: masked prediction of audio-derived discrete units, regression to teacher or audio features, audio-visual or visual contrastive learning, pixel-level masked reconstruction. Boundary: AVSR-only evaluation, label-supervised contrastive training, auxiliary losses during supervised training, reuse of a released checkpoint without a new objective, and tongue-ultrasound input are excluded; versions merge by title.
-- Used in: [SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations](../../reviews/synclipmae-contrastive-masked-pretraining-for-audio-visual-talking-face-representation/)
+- Used in: [Audio-Visual Representation Learning via Knowledge Distillation from Speech Foundation Models](../../reviews/audio-visual-representation-learning-via-knowledge-distillation-from-speech-foundation-models/), [SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations](../../reviews/synclipmae-contrastive-masked-pretraining-for-audio-visual-talking-face-representation/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
