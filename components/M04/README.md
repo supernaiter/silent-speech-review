@@ -52,6 +52,21 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Ledger pattern: imagined, covert, inner or silent speech within 120 characters of EEG or MEG in the ledger text (202 unique studies, all years). Population: the 30 non-invasive covert-speech studies first public before 2020-03 (setting in prior_tally). Design of interest: a listening condition recorded and analysed against covert speech in the same participants, and whether the heard items are the items produced covertly. Boundary: listening that only serves as a cue and is not analysed does not count; versions count once.
 - Used in: [A comparison of oscillatory characteristics in covert speech and speech perception](../../reviews/a-comparison-of-oscillatory-characteristics-in-covert-speech-and-speech-perception/)
 
+## eeg-intelligibility-threshold-speech-material
+
+- Table: [`eeg-intelligibility-threshold-speech-material.csv`](eeg-intelligibility-threshold-speech-material.csv) (1553 slot-filled, 60 pattern match, usual design in 4, 7 read in full)
+- Inclusion rule: EEG or MEG studies that measure neural tracking of speech presented at several noise levels and relate it to behaviorally measured speech intelligibility as an objective intelligibility measure, first public before 2023-12 (target first public 2024-06, bioRxiv v1; [concurrent] 2023-12 to 2024-12). Boundary: intelligibility varied by intensity, vocoding or visual congruence, group comparisons without an intelligibility estimate, decoders that mention thresholds in passing, and reviews are excluded; versions of one study count once.
+- Used in: [Speech Reception Threshold Estimation via EEG-Based Continuous Speech Envelope Reconstruction](../../reviews/speech-reception-threshold-estimation-via-eeg-based-continuous-speech-envelope-reconstruction/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Speech Intelligibility Predicted from Neural Entrainment of the Speech Envelope | 2018 |  |
+| Effect of Task and Attention on Neural Tracking of Speech | 2019 |  |
+| Predicting individual speech intelligibility from the cortical tracking of acoustic- and phonetic-level speech representations | 2019 |  |
+| Prediction of Speech Intelligibility by Means of EEG Responses to Sentences in Noise | 2022 |  |
+| The Effect of Stimulus Choice on an EEG-Based Objective Measure of Speech Intelligibility | 2020 |  |
+| Delta-band neural envelope tracking predicts speech intelligibility in noise in preschoolers | 2023 |  |
+
 ## imagined-speech-eeg-sessions-and-paired-overt-condition
 
 - Table: [`imagined-speech-eeg-sessions-and-paired-overt-condition.csv`](imagined-speech-eeg-sessions-and-paired-overt-condition.csv) (5595 slot-filled, 167 pattern match, usual design in 100, 5 read in full)

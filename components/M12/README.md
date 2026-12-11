@@ -515,6 +515,21 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: EEG decoding studies that report accuracy on subjects whose data were not used to train the decoder (leave-one-subject-out, a fixed set of held-out subjects, or subject-independent cross-validation). Boundary: within-subject cross-validation only, fine-tuning on the test subject's labeled trials before scoring (counted, but recorded as calibrated transfer), and reviews are excluded; versions of one study count once.
 - Used in: [CAT-Net: A Cross-Attention Tone Network for Cross-Subject EEG-EMG Fusion Tone Decoding](../../reviews/cat-net-a-cross-attention-tone-network-for-cross-subject-eeg-emg-fusion-tone-decoding/), [Do EEG Foundation Models Transfer to Speech? A Benchmark on Overt and Imagined Speech Decoding](../../reviews/do-eeg-foundation-models-transfer-to-speech-a-benchmark-on-overt-and-imagined-speech-decoding/), [MultiDiffNet: A Multi-Objective Diffusion Framework for Generalizable Brain Decoding](../../reviews/multidiffnet-a-multi-objective-diffusion-framework-for-generalizable-brain-decoding/), [Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration](../../reviews/subject-independent-imagined-speech-detection-via-cross-subject-generalization-and-calibration/)
 
+## eeg-intelligibility-threshold-agreement-reporting
+
+- Table: [`eeg-intelligibility-threshold-agreement-reporting.csv`](eeg-intelligibility-threshold-agreement-reporting.csv) (1590 slot-filled, 60 pattern match, usual design in 2, 7 read in full)
+- Inclusion rule: EEG or MEG studies that measure neural tracking of speech presented at several noise levels and relate it to behaviorally measured speech intelligibility as an objective intelligibility measure, first public before 2023-12 (target first public 2024-06, bioRxiv v1; [concurrent] 2023-12 to 2024-12). Boundary: intelligibility varied by intensity, vocoding or visual congruence, group comparisons without an intelligibility estimate, decoders that mention thresholds in passing, and reviews are excluded; versions of one study count once.
+- Used in: [Speech Reception Threshold Estimation via EEG-Based Continuous Speech Envelope Reconstruction](../../reviews/speech-reception-threshold-estimation-via-eeg-based-continuous-speech-envelope-reconstruction/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Speech Intelligibility Predicted from Neural Entrainment of the Speech Envelope | 2018 |  |
+| Effect of Task and Attention on Neural Tracking of Speech | 2019 |  |
+| Predicting individual speech intelligibility from the cortical tracking of acoustic- and phonetic-level speech representations | 2019 |  |
+| Prediction of Speech Intelligibility by Means of EEG Responses to Sentences in Noise | 2022 |  |
+| The Effect of Stimulus Choice on an EEG-Based Objective Measure of Speech Intelligibility | 2020 |  |
+| Delta-band neural envelope tracking predicts speech intelligibility in noise in preschoolers | 2023 |  |
+
 ## eeg-speech-envelope-decoder-evaluation
 
 - Table: [`eeg-speech-envelope-decoder-evaluation.csv`](eeg-speech-envelope-decoder-evaluation.csv) (6960 slot-filled, 165 pattern match, usual design in 29, 7 read in full)
