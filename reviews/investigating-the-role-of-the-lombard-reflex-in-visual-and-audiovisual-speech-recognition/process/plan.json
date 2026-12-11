@@ -1,0 +1,46 @@
+{
+ "target": "isca-heracleous10_avsp",
+ "aliases": [],
+ "first_public": "2010-09",
+ "window": "prior before 2010-03; [concurrent] 2010-03 to 2011-03; [later] after 2011-03",
+ "changed": [
+  "M04",
+  "M01"
+ ],
+ "incidental": [
+  "M06",
+  "M12"
+ ],
+ "unchanged": {
+  "M02": "Phoneme labels.",
+  "M03": "Speaker-dependent HTK phoneme HMMs.",
+  "M05": "Microphone and commercial face tracker, six lip parameters.",
+  "M07": "No language model stated.",
+  "M08": "Phoneme sequence.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Prompted transcripts.",
+  "M13": "No runtime."
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "lombard-speech-in-visual-speech-recognition",
+   "metric": "visual-only accuracy or WER on Lombard vs plain speech with plain-trained models",
+   "inclusion_rule": "Automatic lip-reading or audio-visual speech recognizers (camera input, a recognizer scored on speech) among the 1,075 unique studies whose record names lip reading, visual or audio-visual speech recognition, dated against 2010-09 (prior before 2010-03; [concurrent] 2010-03 to 2011-03). Design of interest: the recognizer is tested on visual speech produced while the talker hears noise (Lombard speech), separated from speech recorded in quiet. Boundary: perception, articulation-measurement, synthesis, tracking-only and corpus-only studies are excluded; speech recorded in real noise (in-car corpora) counts as noise-produced speech but not as an isolated Lombard test; versions count once; works the target or later Lombard studies cite that the collection lacks are named, not counted."
+  },
+  {
+   "slot": "M01",
+   "topic": "lombard-speech-in-recognizer-training-data",
+   "metric": "accuracy on Lombard speech with vs without Lombard training",
+   "inclusion_rule": "The same 41 prior lip-reading or audio-visual recognizers as the M04 topic, dated against 2010-09, classified by whether the training set contains speech produced while the talker hears noise (Lombard or multi-style training). Boundary: noise added to recorded audio is not Lombard training; audio-only and body-conducted recognizers are outside the population but the same group's earlier Lombard training for a body-conducted microphone (eurasip2007-heracleous-tissue-conductive) is named as a same-group prior; versions count once."
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "reuse": "components/M06/avsr-stream-fusion-and-weighting.json",
+   "metric": "clean audio-visual vs audio-only accuracy",
+   "inclusion_rule": "Audio-visual recognizers of this topic table dated before 2010-03 (prior to the target's 2010-09; dates from the index, Miyajima 2000 and Potamianos 2003 resolved from their text), excluding perception, acoustic-estimation, tracking-only and corpus-only studies and visual-only recognizers: 25 prior studies, classified by the fusion design the main text names (keyword matches, related-work mentions included)."
+  }
+ ]
+}
