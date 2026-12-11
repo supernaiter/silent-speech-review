@@ -1,0 +1,70 @@
+{
+ "target": "arxiv-2607-19394-xsubsemd",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "podcast ECoG listening task (Goldstein et al. 2022)"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "GPT-2 layer-24 contextual embeddings reduced to 50 dimensions as decoder targets (Goldstein et al. 2022)"
+  },
+  "M03": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "held-out-participant-transfer-by-shared-space-alignment",
+     "inclusion_rule": "Speech or language decoders from brain recordings scored on a participant whose labelled data did not train the shared decoder, or that transfer a decoder to a new participant, first public before 2026-01; boundary: encoding-only studies count only when they also identify stimulus segments in the held-out participant; participant-specific layers trained on every test participant with no held-out participant are excluded; reviews, theses and dataset papers excluded; versions merged.",
+     "pattern": "held-out / left-out / unseen / new participant, cross-subject, subject-independent, leave-one-subject-out, SRM, hyperalignment, functional alignment, shared space (ledger) plus SRM / hyperalignment / functional alignment (main text)",
+     "design_labels": [
+      "zero-shot",
+      "fine-tuned on the new participant",
+      "frozen core with participant-specific input layer",
+      "alignment only from a shared stimulus with the decoder frozen"
+     ],
+     "metric": "word-level AUC-ROC on held-out participants"
+    }
+   ]
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "perceived speech (podcast listening)"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "183-electrode high-gamma list of the podcast benchmark (Bhattacharjee et al.)"
+  },
+  "M06": {
+   "class": "changed",
+   "note": "one SRM per 200-ms bin (ten bins) feeding the CNN decoder of Goldstein et al.; judged against the time-averaged SRM of the read priors, no separate audit"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "none at use time"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "predicted embedding ranked against word classes"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "dataset transcript and word timings"
+  },
+  "M12": {
+   "class": "incidental",
+   "note": "test units and the untested drop comparison"
+  },
+  "M13": {
+   "class": "incidental",
+   "note": "shared-stimulus requirement for the new participant"
+  }
+ }
+}
