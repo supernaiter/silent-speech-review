@@ -8,6 +8,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech studies that feed an air-microphone channel and a skin-, bone- or tissue-conducted channel from the same talker into one model or feature mapping (enhancement, conversion or recognition). Boundary: systems that use the conducted channel only for voice activity detection are counted by pattern only; reviews count as pattern matches; versions count once.
 - Used in: [NasoVoce: A Nose-Mounted Low-Audibility Speech Interface for Always-Available Speech Interaction](../../reviews/nasovoce/)
 
+## appearance-feature-mean-removal-and-roi-shift
+
+- Table: [`appearance-feature-mean-removal-and-roi-shift.csv`](appearance-feature-mean-removal-and-roi-shift.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Visual-only or audio-visual speech recognizers of one filtered lip-reading decoder population (optical-camera input and a lip-reading, VSR or AVSR term in the study record, or such a term in the title), versions merged by real title, non-decoders removed; every prior decoder labelled from its main text by its own visual features (appearance features from mouth-region pixels: raw or subsampled pixels, PCA, DCT, LDA, sieves, appearance models; or shape and contour parameters only), by per-utterance mean removal of appearance features or of image intensity, and by any test or training procedure for mouth-region position errors. Boundary: features only cited in related work do not count; a study with both shape and appearance features counts as appearance; perception, synthesis, tracking-only and corpus papers are excluded; dated against 2005-07.
+- Used in: [Problems associated with current area-based visual speech feature extraction techniques](../../reviews/problems-associated-with-current-area-based-visual-speech-feature-extraction-techniques/)
+
 ## articulator-video-spatiotemporal-front-end
 
 - Table: [`articulator-video-spatiotemporal-front-end.csv`](articulator-video-spatiotemporal-front-end.csv) (7345 slot-filled, 1342 pattern match, usual design in 380, 5 read in full)
