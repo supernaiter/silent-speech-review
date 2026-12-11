@@ -4290,6 +4290,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
 | Multiclass covert speech classification using extreme learning machine | 2020 |  |
 
+## imagined-speech-eeg-graph-network-decoder
+
+- Table: [`imagined-speech-eeg-graph-network-decoder.csv`](imagined-speech-eeg-graph-network-decoder.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders of imagined, inner, covert or unspoken speech from scalp EEG whose classifier uses an electrode graph: graph signal processing or graph learning features, connectivity-network features, or learned graph convolution or graph attention; any date, from the slot-record keyword pattern and a main-text keyword search. prior = first public before 2025-10-16; [concurrent] 2025-10-16 to 2026-10-16 (target published online 2026-04-16, no earlier version found); [later] after 2026-10-16. Boundary: connectivity reported only as analysis, reviews and surveys, intracranial, MEG and fMRI decoders, perception or attention decoding, and lip-reading graph networks excluded; versions merged by title. Design compared: how the graph enters the decoder (graph-derived features to a conventional classifier, versus learned graph convolution or attention), and whether the graph is coarsened into a hierarchy.
+- Used in: [Constructing differential entropy feature graphs with prior knowledge for inner-speech EEG analysis using a pyramid GCN model](../../reviews/constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Towards Unified Neural Decoding of Perceived, Spoken and Imagined Speech from EEG Signals | 2024 |  |
+| Constructing differential entropy feature graphs with prior knowledge for inner-speech EEG analysis using a pyramid GCN model | 2026 |  |
+| Neural decoding of imagined speech from EEG signals using the fusion of graph signal processing and graph learning techniques |  |  |
+| Classification of Imagined Speech Signals Using Functional Connectivity Graphs and Machine Learning Models | 2024 |  |
+| Subject-Invariant Dynamic Graph Modeling for Cross-Subject EEG Imagined Speech Decoding | 2026 |  |
+
 ## imagined-speech-eeg-hilbert-huang-time-frequency-features
 
 - Table: [`imagined-speech-eeg-hilbert-huang-time-frequency-features.csv`](imagined-speech-eeg-hilbert-huang-time-frequency-features.csv) (0 confirmed, 0 candidates read, 0 unread)
@@ -6080,7 +6094,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`thinking-out-loud-inner-speech-decoder-family.csv`](thinking-out-loud-inner-speech-decoder-family.csv) (7345 slot-filled, 23 pattern match, usual design in 4, 5 read in full)
 - Inclusion rule: Decoders evaluated on the Thinking Out Loud four-word inner-speech recordings (Nieto et al., OpenNeuro ds003626), any decoder and any condition subset; versions merged by title; dataset descriptors, reviews, analyses without a word classifier and decoders on other recordings excluded. prior = first public before 2025-10-07; [concurrent] 2025-10-07 to 2026-10-07 (target first public 2026-04-07, Research Square v1); [later] after 2026-10-07. van den Berg et al. 2021 (EEGNet, cited by the target) has no source text and is counted as prior, unclassified for partition. Design compared: decoder family: hand-crafted features with a shallow classifier (SVM, kNN, logistic regression, tree ensembles); convolutional or hybrid network; recurrent network; network with self-attention or transformer layers; and whether several classifiers are combined by voting, stacking or weighting. Boundary: baselines count only when they are the study's own runs.
-- Used in: [Inner Speech Classification Using Deep Learning Techniques for EEG-Based Brain-Computer Interfaces](../../reviews/inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces/)
+- Used in: [Constructing differential entropy feature graphs with prior knowledge for inner-speech EEG analysis using a pyramid GCN model](../../reviews/constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis/), [Inner Speech Classification Using Deep Learning Techniques for EEG-Based Brain-Computer Interfaces](../../reviews/inner-speech-classification-using-deep-learning-techniques-for-eeg-based-brain-computer-interfaces/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
@@ -6106,6 +6120,9 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Imagined Speech detection with EEG and Deep Learning Models | 2026 |  |
 | Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG) |  |  |
 | Does spoken speech teach imagined speech? Leakage-controlled linear baselines on three public datasets (sEMG + EEG) | 2026 |  |
+| Constructing differential entropy feature graphs with prior knowledge for inner-speech EEG analysis using a pyramid GCN model | 2026 |  |
+| Stochasticity as a solution for overfitting—A new model and comparative study on non-invasive EEG prospects | 2025 |  |
+| Stochasticity as a solution for overfitting: non-invasive EEG imagined speech | 2025 |  |
 
 ## tongue-lip-image-fusion-for-recognition
 

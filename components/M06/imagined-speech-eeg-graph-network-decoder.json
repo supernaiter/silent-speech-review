@@ -1,0 +1,946 @@
+{
+ "topic": "imagined-speech-eeg-graph-network-decoder",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(graph (convolution|neural|attention|signal processing|learning)|\\bGCN\\b|\\bGNN\\b|connectivity graph|functional connectivity graph|graph-based)",
+ "scope": "ledger",
+ "fulltext_pattern": "(imagined|inner|covert|unspoken) speech.{0,400}(graph convolution|graph neural|\\bGCN\\b|\\bGNN\\b|graph attention|graph signal processing|graph learning|connectivity graph)|(graph convolution|graph neural|\\bGCN\\b|\\bGNN\\b|graph attention|graph signal processing|graph learning|connectivity graph).{0,400}(imagined|inner|covert|unspoken) speech",
+ "inclusion_rule": "Decoders of imagined, inner, covert or unspoken speech from scalp EEG whose classifier uses an electrode graph: graph signal processing or graph learning features, connectivity-network features, or learned graph convolution or graph attention; any date, from the slot-record keyword pattern and a main-text keyword search. prior = first public before 2025-10-16; [concurrent] 2025-10-16 to 2026-10-16 (target published online 2026-04-16, no earlier version found); [later] after 2026-10-16. Boundary: connectivity reported only as analysis, reviews and surveys, intracranial, MEG and fMRI decoders, perception or attention decoding, and lip-reading graph networks excluded; versions merged by title. Design compared: how the graph enters the decoder (graph-derived features to a conventional classifier, versus learned graph convolution or attention), and whether the graph is coarsened into a hierarchy.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 31,
+  "string_match_unique": 26,
+  "fulltext_only_folders": 21
+ },
+ "ledger_tally": {
+  "design_slot": "M06",
+  "design_slot_fill": 0.992,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "model_family=other",
+    "n": 11,
+    "tier": "slot-filled",
+    "pids": [
+     "cmc-nestlipgnn",
+     "cogneuro-00725-degraph",
+     "arxiv-2508.07233",
+     "arxiv-2205.10839-vsa-survey",
+     "isca-pahuja24-gnncnnaad"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=decode",
+    "n": 10,
+    "tier": "slot-filled",
+    "pids": [
+     "cmc-nestlipgnn",
+     "cogneuro-00725-degraph",
+     "arxiv-2508.07233",
+     "isca-pahuja24-gnncnnaad",
+     "isca-wang23f-aadgraph"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=encode",
+    "n": 7,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2508.07233",
+     "isca-kirchhoff11_interspeech",
+     "isca-hilder10_avsp",
+     "arxiv-2205.10839",
+     "arxiv-2506.00854"
+    ]
+   },
+   {
+    "design": "model_family=cnn",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2508.07233",
+     "doi-10.1088-1741-2552-ae0965",
+     "doi-10.34133-cbsystems.0257",
+     "arxiv-2205.10839-vsa-survey",
+     "isca-pouthier23_interspeech"
+    ]
+   },
+   {
+    "design": "model_family=rnn",
+    "n": 4,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2508.07233",
+     "doi-10.1088-1741-2552-ae0965",
+     "arxiv-2205.10839-vsa-survey",
+     "isca-kirchhoff11_interspeech"
+    ]
+   },
+   {
+    "design": "ProcessingStep.step_role=preprocess",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2508.07233",
+     "arxiv-2205.10839"
+    ]
+   },
+   {
+    "design": "model_family=transformer",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2205.10839-vsa-survey",
+     "doi-10.3390-bioengineering11121216"
+    ]
+   },
+   {
+    "design": "representation_kind=ssl/contrastive/mutual-learning representations; lm decoders",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2205.10839"
+    ]
+   },
+   {
+    "design": "representation_kind=acc%/wer%/cer% (vsr); psnr/ssim/lmd (vsg)",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2205.10839"
+    ]
+   },
+   {
+    "design": "representation_kind=lip/face roi video frames",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2205.10839"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": "accuracy",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "LRW top-1 accuracy",
+   "value": 92.3,
+   "unit": "percent",
+   "raw": "92.3% word-level accuracy on LRW, +2.1% absolute over prior SOTA",
+   "pid": "cmc-nestlipgnn",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRW accuracy",
+   "value": 91.69,
+   "unit": "percent",
+   "raw": "0.9169",
+   "pid": "arxiv-2508.07233-landvfe",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRW SOTA accuracy",
+   "value": 88.5,
+   "unit": "%",
+   "raw": "SOTA 88.5% on LRW (cross-modal mutual learning)",
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "pronounced accuracy",
+   "value": 85.18,
+   "unit": "percent",
+   "raw": "85.18% pronounced speech",
+   "pid": "cogneuro-00725-degraph",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "classification accuracy",
+   "value": 80.12,
+   "unit": "percent",
+   "raw": "SAAD classification accuracy",
+   "pid": "doi-10.3390-bioengineering11121216",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "invasive median multiclass accuracy",
+   "value": 77.7,
+   "unit": "percent",
+   "raw": "77.7% (IQR 61.4-93.2), N=82 comparable",
+   "pid": "pmc-13383455-b2srev",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Best participant median character accuracy 71.00% over full Mandarin character set",
+   "value": 71.0,
+   "unit": "percent",
+   "raw": "median character accuracy of 71.00%",
+   "pid": "doi-10.34133-cbsystems.0257",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Table I accuracy (%) PLI Total",
+   "value": 56.94,
+   "unit": "percent",
+   "raw": "56.94 ± 1.60 percent",
+   "pid": "arxiv-2411.09243",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "4-class imagined-speech accuracy GraphIS fusion (PS1 47.86 / PS2 46.10 / CSP 47.10 / fusion 50.10)",
+   "value": 50.1,
+   "unit": "percent",
+   "raw": "PS1+PS2 fusion 50.10% vs PS1 47.86 / PS2 46.10 / CSP 47.10 (4-class)",
+   "pid": "doi-10.1016-j.neuri.2022.100091",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "DS-I accuracy",
+   "value": 45.45,
+   "unit": "percent",
+   "raw": "STCCA accuracy Dataset I (4-class Spanish inner speech)",
+   "pid": "pmc-12610093-stcca",
+   "year": 2025,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-13383455-b2srev",
+  "pmc-12610093-stcca",
+  "pmc-13383455-b2s",
+  "isca-duraisamy25-coverteeg",
+  "doi-10.1186-s12911-026-03552-8",
+  "essex-43322-tates-thesis",
+  "applsci-14177720-crossperc",
+  "pmc-11595501-hybdl-imgspeech",
+  "arxiv-2411.09243",
+  "pmc-12333864-bci20",
+  "doi-10.21203-rs.3.rs-9365678-v1",
+  "ijfmr-86020-thought2speech",
+  "pmc-11595501-eegdl",
+  "doi-10.3390-app14177720",
+  "isca-duraisamy25_interspeech",
+  "pmc-11595501-hybriddl",
+  "doi-10.1016-j.neuroimage.2021.117724",
+  "doi-10.3390-s25216541",
+  "arxiv-2511.07918-thetasynch",
+  "pmc-13364026-tcre",
+  "doi-10.1109-msp.2024.3484629"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "applsci-14177720-crossperc",
+   "key": "t:exploringinnerspeechrecognitionviacrossperceptionapproachineegandfmri",
+   "title": "Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "EEG and fMRI fusion; graph network named only in related work"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ntation_kind=acc%/WER%/CER% (VSR); PSNR/SSIM/LMD (VSG) | technical_essence=visual frontends: VGG-M, C3D-ResNet18/34, ST-GCN, ASST-GCN, SE-C3D, EfficientNetV2, VTP (T2 pros/cons) | technical_essence=temporal backends: BiLSTM/BiGRU/BiConvLSTM, M",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "D, LRW-1000, HDTF, MuAViC | technical_essence=visual frontend networks: handcrafted features and deep 2D CNN / 3D CNN / GCN extraction over mouth-centered crops or landmarks | technical_essence=temporal backend aggregation: HMM -> RNN/TCN -> T",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "arxiv-2206.02671",
+   "key": "p:arxiv-2206.02671",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=Canonical Cortical Graph Neural Networks (Passos/Papa/Hussain/Adeel) | Study.study_design=controlled_experiment | Study.research_objective=biologically",
+   "decision": "exclude",
+   "reason": "not an imagined-speech EEG decoder with an electrode graph"
+  },
+  {
+   "pid": "arxiv-2411.09243",
+   "key": "t:towardsunifiedneuraldecodingofperceivedspokenandimaginedspeechfromeegsignals",
+   "title": "Towards Unified Neural Decoding of Perceived, Spoken and Imagined Speech from EEG Signals",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "timing": "prior",
+   "design": "graph-derived features to a conventional classifier",
+   "note": "Lee et al., arXiv 2024-11: PLV and PLI connectivity networks as input to conventional models, imagined speech among four paradigms"
+  },
+  {
+   "pid": "arxiv-2506.00854",
+   "key": "t:eeg2textcnanexploratorystudyofopenvocabularychinesetexteegalignmentvialargelangu",
+   "title": "EEG2TEXT-CN: An Exploratory Study of Open-Vocabulary Chinese Text-EEG Alignment via Large Language Model and Contrastive Learning on ChineseEEG",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ents; sentence tensor up to 10 chars, zero-padded + mask | technical_essence=biologically-grounded EEG encoder (spatial+graph attention) with contrastive alignment to pretrained LLM embeddings | technical_essence=autoregressive decoder, teacher forcing, p",
+   "decision": "exclude",
+   "reason": "EEG-to-text alignment of read text, not imagined speech"
+  },
+  {
+   "pid": "arxiv-2507.18863",
+   "key": "t:phonemelevelvisualspeechrecognitionviapointvisualfusionandlanguagemodelreconstru",
+   "title": "Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Model Reconstruction | Study.research_objective=Two-stage phoneme VSR: S1 PV-ASR fuses video + 117-pt lip landmarks (ST-GCN) to predict ARPAbet phonemes; S2 NLLB-1.3B (phoneme-as-language) reconstructs sentences w/ phoneme-noise augmentation;",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "arxiv-2508.07233",
+   "key": "t:landmarkguidedvisualfeatureextractorforvisualspeechrecognitionwithlimitedresourc",
+   "title": "Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "djacency based on cosine similarity', 'graph_block': 'two temporal 1D convolutions surrounding time-distributed spatial graph convolution; repeated blocks; final Bi-GRU'} | ProcessingStep.hyperparameters={'number_of_lip_landmarks': 20, 'temporal_convolution",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "arxiv-2508.07233-landvfe",
+   "key": "t:landmarkguidedvisualfeatureextractorforvisualspeechrecognitionwithlimitedresourc",
+   "title": "Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resource",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "l features: Local Coordinate Graph (LCG), Distance-Aware Graph (DAG), Similarity-Aware Graph (SAG) with spatio-temporal graph convolution + lip dynamics fusion | system_name=Landmark Guided Visual Feature Extractor (LCG+DAG+SAG ST-GCN) | system_boundary=sil",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "arxiv-2511.07918-thetasynch",
+   "key": "t:distinctthetasynchronyacrossspeechmodesperceivedspokenwhisperedandimagined",
+   "title": "Distinct Theta Synchrony across Speech Modes: Perceived, Spoken, Whispered, and Imagined",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "synchrony analysis without a graph-input decoder"
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "key": "t:sensesemanticneuralspeechsynthesisfrombraindynamicsviaspatialgraphencoding",
+   "title": "SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ped toward a pretrained CLIP text space via stop-gradient connector; feeds the VITS prior | ProcessingStep.architecture=Graph-based EEG encoder over electrode geometry -> prior of a VITS decoder (normalizing flow + HiFi-GAN vocoder); loss = mel + adve",
+   "decision": "exclude",
+   "reason": "speech synthesis from EEG of heard or perceived speech, not an imagined-speech classifier"
+  },
+  {
+   "pid": "cmc-nestlipgnn",
+   "key": "t:nestlipgnnahierarchicalgraphneuralnetworkframeworkwithnestedmultigranularitylear",
+   "title": "NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition | authors=Hoang et al. (H",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "cogneuro-00725-degraph",
+   "key": "t:constructingdifferentialentropyfeaturegraphswithpriorknowledgeforinnerspeecheega",
+   "title": "Constructing differential entropy feature graphs with prior knowledge for inner-speech EEG analysis using a pyramid GCN model",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "tle=Constructing differential entropy feature graphs with prior knowledge for inner-speech EEG analysis using a pyramid GCN model | authors=Hao, Lu, Yu (Inner Mongolia UST/UT) | venue=Network Modeling Analysis in Health Informatics and Bioinfo",
+   "decision": "include",
+   "timing": "target",
+   "design": "learned spectral graph convolution with METIS coarsening",
+   "note": "target"
+  },
+  {
+   "pid": "doi-10.1016-j.neuri.2022.100091",
+   "key": "t:neuraldecodingofimaginedspeechfromeegsignalsusingthefusionofgraphsignalprocessin",
+   "title": "Neural decoding of imagined speech from EEG signals using the fusion of graph signal processing and graph learning techniques",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Neural decoding of imagined speech from EEG signals using the fusion of graph signal processing and graph learning techniques | intended_use_cases=speech_restoration, research_of_inner_speech | observed_quantities=n",
+   "decision": "include",
+   "timing": "prior",
+   "design": "graph-derived features to a conventional classifier",
+   "note": "GraphIS, 2022-09: graph signal processing and graph learning features with SVMs; three imagined words plus rest, 15 subjects"
+  },
+  {
+   "pid": "doi-10.1016-j.neuroimage.2021.117724",
+   "key": "t:neuralrepresentationsofimaginedspeechrevealedbyfrequencytaggedmagnetoencephalogr",
+   "title": "Neural representations of imagined speech revealed by frequency-tagged magnetoencephalography responses",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "MEG analysis"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ae0965",
+   "key": "t:realtimedetectionofspokenspeechfromunlabeledecogsignalsapilotstudywithanalsparti",
+   "title": "Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ding=attempted_utterance | production_labels=attempted_speech | observed_quantities=neural_activity | technical_essence=Graph-based (TICC-like) clustering finds speech segments directly in unlabeled ECoG (no acoustic ground truth needed) → estimated l",
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "doi-10.1109-msp.2024.3484629",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or perspective"
+  },
+  {
+   "pid": "doi-10.1186-s12911-026-03552-8",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or perspective"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-4809756-v1",
+   "key": "t:classificationofimaginedspeechsignalsusingfunctionalconnectivitygraphsandmachine",
+   "title": "Classification of Imagined Speech Signals Using Functional Connectivity Graphs and Machine Learning Models",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-4809756/v1 | title=Classification of Imagined Speech Signals Using Functional Connectivity Graphs and Machine Learning Models | authors=Mohan A, Anand RS | venue=Research Square preprint (Brain Topography 2025) | rev",
+   "decision": "include",
+   "timing": "prior",
+   "design": "graph-derived features to a conventional classifier",
+   "note": "ISFCG, posted 2024-08: functional connectivity graph features to SVM, kNN, tree, MLP, random forest and a CNN"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-9365678-v1",
+   "key": "t:semanticawaredecodingofcovertinnerspeechamultimodaleegemgaudioframework",
+   "title": "Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "EEG, EMG and audio fusion; graph term only in related work"
+  },
+  {
+   "pid": "doi-10.3390-app14177720",
+   "key": "t:exploringinnerspeechrecognitionviacrossperceptionapproachineegandfmri",
+   "title": "Exploring Inner Speech Recognition via Cross-Perception Approach in EEG and fMRI",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the EEG and fMRI fusion paper; graph named only in related work"
+  },
+  {
+   "pid": "doi-10.3390-bioengineering11121216",
+   "key": "t:selectiveauditoryattentiondetectionusingcombinedtransformerandconvolutionalgraph",
+   "title": "Selective Auditory Attention Detection Using Combined Transformer and Convolutional Graph Neural Networks",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "3390/bioengineering11121216 | title=Selective Auditory Attention Detection Using Combined Transformer and Convolutional Graph Neural Networks | authors=Masoud Geravanchizadeh, Shaygan Asl, Danishvar, et al. | venue=Bioengineering | review_state=source_",
+   "decision": "exclude",
+   "reason": "auditory attention decoding, not imagined speech"
+  },
+  {
+   "pid": "doi-10.3390-s25216541",
+   "key": "t:stccaspatialtemporalcoupledcrossattentionthroughhierarchicalnetworkforeegbasedsp",
+   "title": "STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "attention network without an electrode graph"
+  },
+  {
+   "pid": "doi-10.34133-cbsystems.0257",
+   "key": "t:acousticinspiredbraintosentencedecoderforlogosyllabiclanguage",
+   "title": "Acoustic Inspired Brain-to-Sentence Decoder for Logosyllabic Language",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "y | technical_essence=3-phase: channel selection → CNN syllable-element predictors (initials via articulation-attribute GNN, tones/finals via NAR formant regularization) → language-model correction; decodes any of 50k+ characters from 407-syll",
+   "decision": "exclude",
+   "reason": "intracranial recordings"
+  },
+  {
+   "pid": "essex-43322-tates-thesis",
+   "key": "t:researchingtheviabilityofspeechimageryasabciparadigm",
+   "title": "Researching The Viability of Speech Imagery as a BCI Paradigm",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "thesis; graph term only in related work"
+  },
+  {
+   "pid": "ijfmr-86020-thought2speech",
+   "key": "t:interpretablebraincomputerinterfaceforemotionawarethoughttospeechusingeegsignald",
+   "title": "Interpretable Brain-Computer Interface For Emotion-Aware Thought-To-Speech Using EEG Signal Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "emotion-aware thought-to-speech; no electrode-graph classifier described"
+  },
+  {
+   "pid": "in24-syncvsr",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokensynch",
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token Synchronization",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ") — above Transcription-Alignment 93.1 and MTLAM 91.7; landmark/graph modality 58.2 top-1 beats Lip-Graph 49.3/Adaptive-GCN 60.7-class prior. Sentence-level no-LM: 30.7/33.3 @223/438h, 22.0/30.4 @661h, 16.5/21.5 @1992h vs LMDecoder 23.8 and RA",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "interspeech-2023-969-pov",
+   "key": "t:anotherpointofviewonvisualspeechrecognition",
+   "title": "Another Point of View on Visual Speech Recognition",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "4, 64, 128, 128, 256, 256], 'norm': 'batch_norm'} | Claim.claim_scope=62.7% on LRW with all 478 points; +2pt over prior graph-based VSR | Claim.claim_scope=every ROI decodable alone (lips 54.4>jaw 44.2>nose 43.3>eyes 40.3>forehead 37.0); combined 60.5",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "isca-duraisamy25-coverteeg",
+   "key": "t:functionalconnectivityandhilbertbasedfeaturesforcovertspeecheegvariabilityanalys",
+   "title": "Functional Connectivity and Hilbert-Based Features for Covert Speech EEG Variability Analysis",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "connectivity used for variability analysis; the classifier is a BiLSTM on Hilbert features (no graph input); prior"
+  },
+  {
+   "pid": "isca-duraisamy25_interspeech",
+   "key": "t:functionalconnectivityandhilbertbasedfeaturesforcovertspeecheegvariabilityanalys",
+   "title": "Functional Connectivity and Hilbert-Based Features for Covert Speech EEG Variability Analysis and Classification",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of the same Interspeech 2025 paper; connectivity as analysis only"
+  },
+  {
+   "pid": "isca-duraisamy26_interspeech",
+   "key": "t:subjectinvariantdynamicgraphmodelingforcrosssubjecteegimaginedspeechdecoding",
+   "title": "Subject-Invariant Dynamic Graph Modeling for Cross-Subject EEG Imagined Speech Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "agined-speech EEG datasets (5 words ×80 reps=400 trials, 2s epochs) under strict LOSO vs EEGPT/NeuroLM/LaBraM + CNN/RNN/GNN baselines | task_encoding=imagined_utterance | task_family=isolated_word_recognition | target_population=speech_impairm",
+   "decision": "include",
+   "timing": "concurrent",
+   "design": "learned graph attention",
+   "note": "Duraisamy and Leiva, Interspeech 2026: channel-wise graph attention on dynamic connectivity priors, leave-one-subject-out"
+  },
+  {
+   "pid": "isca-hilder10_avsp",
+   "key": "p:isca-hilder10_avsp",
+   "title": "In pursuit of visemes",
+   "year": 2010,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ture = transition between salient poses | technical_essence=pairwise DTW cost between gesture trajectories; CLUTO 2.1.2 graph-based clustering; k from cluster indices | Representation.transformation_definition=per-frame AAM shape+appearance feature tr",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "isca-kirchhoff11_interspeech",
+   "key": "t:phoneticclassificationusingcontrolledrandomwalks",
+   "title": "Phonetic Classification Using Controlled Random Walks",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t per training-size condition; 0.5% diff = significant (0.05, difference of proportions) | system_boundary=transductive graph-based semi-supervised phone frame classification (label inference over unlabeled test graph), not full ASR decode | SystemCon",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "isca-laporte15_interspeech",
+   "key": "t:robusttonguetrackinginultrasoundimagesamultihypothesisapproach",
+   "title": "Robust tongue tracking in ultrasound images: a multi-hypothesis approach",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "image quality and probe-contact loss; maintaining multiple hypotheses enables recovery from segmentation errors | claim=graph-based 2D+t global optimization offers temporal continuity but still does not model likely speech-induced tongue deformations",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "isca-liu19j_interspeech",
+   "key": "p:isca-liu19j_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation_target=WER% per speaker on B2 isolated words; speaker-dependent; baselines ASR-DNN, concat-AVSR DNN, non-Bayesian GNN-AVSR (each for DCT-LDA + AE-LDA) | EvaluationProtocol.experimental_design=Table 1 per-speaker WER + averages; Table 2 p",
+   "decision": "exclude",
+   "reason": "not an imagined-speech EEG decoder with an electrode graph"
+  },
+  {
+   "pid": "isca-niu24c_interspeech",
+   "key": "t:auditoryspatialattentiondetectionbasedonfeaturedisentanglementandbrainconnectivi",
+   "title": "Auditory Spatial Attention Detection Based on Feature Disentanglement and Brain Connectivity-Informed Graphs",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ecked | Study.study_design=system_proposal | Study.research_objective=build cross-subject ASAD from EEG using effective-connectivity graphs + GNN plus feature disentanglement and correlation alignment for subject-invariant patterns | Study.unit_of_analysis=c",
+   "decision": "exclude",
+   "reason": "auditory attention decoding, not imagined speech"
+  },
+  {
+   "pid": "isca-pahuja24-gnncnnaad",
+   "key": "t:leveraginggraphicandconvolutionalneuralnetworksforauditoryattentiondetectionwith",
+   "title": "Leveraging Graphic and Convolutional Neural Networks for Auditory Attention Detection with EEG",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s for Auditory Attention Detection with EEG | authors=Pahuja, et-al | venue=Interspeech 2024 | Study.research_objective=GNN+CNN auditory attention detection EEG | Study.study_design=controlled_experiment | task_family=intermediate_signal_proce",
+   "decision": "exclude",
+   "reason": "auditory attention decoding, not imagined speech"
+  },
+  {
+   "pid": "isca-pahuja24_interspeech",
+   "key": "t:leveraginggraphicandconvolutionalneuralnetworksforauditoryattentiondetectionwith",
+   "title": "Leveraging Graphic and Convolutional Neural Networks for Auditory Attention Detection with EEG",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "udy_design=controlled_experiment | Study.research_objective=first ensemble-model AAD: soft-vote STAnet (attention) + ST-GCN (graph) for 1s-window spatial-attention decoding from EEG | Study.unit_of_analysis=per-1s-window binary attended-side a",
+   "decision": "exclude",
+   "reason": "auditory attention decoding, not imagined speech"
+  },
+  {
+   "pid": "isca-papadimitriou25_interspeech",
+   "key": "t:amultistreamframeworkutilizing3dhumanreconstructionforcuedspeechrecognition",
+   "title": "A Multi-Stream Framework Utilizing 3D Human Reconstruction for Cued Speech Recognition",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ts: French, British English, Mandarin | EvaluationProtocol.experimental_design=appearance ResNet18 + skeletal modulated-GCN streams; temporal conv + BiGRU; CTC + two auxiliary losses; late fusion | representation_kind=appearance (ResNet18) + 3",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "isca-pouthier23_interspeech",
+   "key": "t:anotherpointofviewonvisualspeechrecognition",
+   "title": "Another Point of View on Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "9-4093 | task_family=isolated_word_recognition | Study.study_design=controlled_experiment | Study.negative_findings=all graph-based systems far below image-based VSR (62.7% vs 85.3%); gender accuracy gap up to 6.1% (forehead) / 4.5% (whole face) favor",
+   "decision": "exclude",
+   "reason": "lip reading, ultrasound or acoustic speech, not EEG"
+  },
+  {
+   "pid": "isca-wang23f-aadgraph",
+   "key": "t:eegbasedauditoryattentiondetectionwithspatiotemporalgraphandgraphconvolutionalne",
+   "title": "EEG-based Auditory Attention Detection with Spatiotemporal Graph and Graph Convolutional Network",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=EEG-based Auditory Attention Detection with Spatiotemporal Graph and Graph Convolutional Network | authors=Wang, Chen, et-al | venue=Interspeech 2023 | Study.research_objective=EEG auditory attention detect",
+   "decision": "exclude",
+   "reason": "auditory attention decoding, not imagined speech"
+  },
+  {
+   "pid": "pmc-11595501-eegdl",
+   "key": "t:decodingimaginedspeechfromeegdataahybriddeeplearning",
+   "title": "Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "CNN on scalograms; graph term only in related work"
+  },
+  {
+   "pid": "pmc-11595501-hybdl-imgspeech",
+   "key": "t:decodingimaginedspeechfromeegdataahybriddeeplearningapproachtocapturingspatialan",
+   "title": "Decoding imagined speech from EEG data: a hybrid deep learning approach to capturing spatial and temporal features",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "CNN on scalograms; graph term only in related work"
+  },
+  {
+   "pid": "pmc-11595501-hybriddl",
+   "key": "t:decodingimaginedspeechfromeegdataahybriddeeplearningapproachtocapturingspatialan",
+   "title": "Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "CNN on scalograms; graph term only in related work"
+  },
+  {
+   "pid": "pmc-11673410-tragcnn-saad",
+   "key": "t:selectiveauditoryattentiondetectionusingcombinedtransformerandconvolutionalgraph",
+   "title": "Selective Auditory Attention Detection Using Combined Transformer and Convolutional Graph Neural Networks",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d=pmc-11673410-tragcnn-saad | title=Selective Auditory Attention Detection Using Combined Transformer and Convolutional Graph Neural Networks | authors=M. Geravanchizadeh, A. Shaygan Asl | venue=Bioengineering | review_state=source_checked | Study.stud",
+   "decision": "exclude",
+   "reason": "auditory attention decoding, not imagined speech"
+  },
+  {
+   "pid": "pmc-12333864-bci20",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or perspective"
+  },
+  {
+   "pid": "pmc-12360501-eegconn",
+   "key": "t:harnessingeegconnectomenewfrontiersincognitiveandclinicalneuroscience",
+   "title": "Harnessing EEG connectome: New frontiers in cognitive and clinical neuroscience",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "jective=Perspective (EEG centennial): review EEG connectome concepts, analysis frameworks, translational frontiers incl GNN/contrastive/generative-AI | Study.unit_of_analysis=EEG connectome (sEEG + iEEG) as complementary connectivity view vs f",
+   "decision": "exclude",
+   "reason": "review, survey or perspective"
+  },
+  {
+   "pid": "pmc-12610093-stcca",
+   "key": "t:stccaspatialtemporalcoupledcrossattentionthroughhierarchicalnetworkforeegbasedsp",
+   "title": "STCCA: Spatial–Temporal Coupled Cross-Attention Through Hierarchical Network for EEG-Based Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of STCCA; no electrode graph"
+  },
+  {
+   "pid": "pmc-13364026-tcre",
+   "key": "t:comparativeanalysisoftripolarconcentricringandconventionalelectrodesforovertandc",
+   "title": "Comparative Analysis of Tri-Polar Concentric Ring and Conventional Electrodes for Overt and Covert Speech",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "electrode comparison; no graph decoder"
+  },
+  {
+   "pid": "pmc-13383455-b2s",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or perspective"
+  },
+  {
+   "pid": "pmc-13383455-b2srev",
+   "key": "t:artificialintelligenceforbraintospeechdecodinginparalysisasystematicreview",
+   "title": "Artificial intelligence for brain-to-speech decoding in paralysis: a systematic review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, survey or perspective"
+  },
+  {
+   "pid": "pmc-9376592-gcnseizure",
+   "key": "t:efficientgraphconvolutionalnetworksforseizurepredictionusingscalpeeg",
+   "title": "Efficient graph convolutional networks for seizure prediction using scalp EEG",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Efficient graph convolutional networks for seizure prediction using scalp EEG | authors=Jia M, Liu W, Duan J | venue=Frontiers in neuroscience | St",
+   "decision": "exclude",
+   "reason": "seizure prediction, not speech"
+  }
+ ],
+ "usual_approach": {
+  "design": "graph-derived features fed to a conventional classifier",
+  "n": 3,
+  "n_confirmed": 3,
+  "tier": "confirmed",
+  "tier_detail": "screened study by study: 3 prior studies, all classified",
+  "population_unique": 3,
+  "pids": [
+   "doi-10.1016-j.neuri.2022.100091",
+   "doi-10.21203-rs.3.rs-4809756-v1",
+   "arxiv-2411.09243"
+  ],
+  "note": "Of 3 prior imagined-speech EEG decoders with an electrode graph, 3 feed graph-derived features to conventional classifiers and 0 learn a graph convolution. Outside this collection the target's own references give the coarsened spectral graph convolution (Defferrard et al. 2016) and a pyramidal graph convolutional network for EEG emotion recognition (Jin et al. 2024); [concurrent]: graph attention with held-out subjects (Duraisamy and Leiva 2026)."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1016-j.neuri.2022.100091",
+   "role": "prior",
+   "loc": "Abstract; Sec. 4",
+   "quote": "The proposed GraphIS method leads to a mean accuracy of 50.10% in the studied four-class IS"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-4809756-v1",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "These graphs are then used to extract features that serve as inputs to various machine-learning models"
+  },
+  {
+   "pid": "arxiv-2411.09243",
+   "role": "prior",
+   "loc": "Sec. II.D; Table I",
+   "quote": "OF THE ACCURACY PERFORMANCE OF CONVENTIONAL MODELS BASED ON CONNECTIVITY METHODS ACROSS FREQUENCY BANDS"
+  },
+  {
+   "pid": "isca-duraisamy26_interspeech",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "average classification accuracies of 31.20% ± 3.12% and 30.36% ± 4.05% on two independent datasets"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art": {
+  "pid": "isca-duraisamy26_interspeech",
+  "year": 2026,
+  "timing": "concurrent",
+  "metric": "imagined-speech classification, leave-one-subject-out, 15 subjects, graph attention (other recordings)",
+  "value": 31.2,
+  "unit": "% accuracy"
+ },
+ "target_reference_list_check": {
+  "note": "The target cites no imagined-speech decoder with an electrode graph. Its graph references are a GCN for emotion recognition (Gao et al. 2022), a pyramidal GCN for emotion recognition (Jin et al. 2024), a transformer-GCN and an ST-GCN for motor imagery, a GCN for prefrontal-lesion classification, and the graph-convolution methods of Kipf and Welling 2016 and Defferrard et al. 2016; all outside the population. Its inner-speech decoder reference is Gasparini et al. 2022 (no graph).",
+  "same_group_priors": 0
+ },
+ "used_by": [
+  "constructing-differential-entropy-feature-graphs-with-prior-knowledge-for-inner-speech-eeg-analysis"
+ ]
+}
