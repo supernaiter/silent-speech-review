@@ -1,0 +1,15 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Table 2, The Little Prince: BIOT-6D 31.7 ± 0.7 < CCSUMSP 32.7 ± 0.3; the authors call CCSUMSP the strongest "conventional" baseline only. Garnett Dream: CCSUMSP 30.1 is the best rerun. | Verdict sentence 1 (29.1% vs BIOT-6D 31.7%, 2.6 points, 8% relative; Garnett Dream 1.1 points vs CCSUMSP); verdict.json standing, short; BIOT added to references. |
+| 2 | accept | Checked cell by cell: BLEU = 1 - CER/100 in 38 of 39 Table 1 cells (exception: Context-CAGNNF ZuCo 32.3 / 0.667) and in every specialised and CAGNNF row of Table 2 (25 of 39 cells; the foundation-model rows differ). CCSUMSP deviations 0.3 vs 0.031. Specialised and CAGNNF rows of Table 2 equal Table 1 minus 1.0 CER and plus 0.010 BLEU with identical deviations. | Verdict sentence 5; new "Table integrity" item; standing basis; question on BLEU computation. |
+| 3 | accept in part | "Only earlier published result" removed; standing now names the author reruns and their asymmetry (specialised baselines trained from scratch; CAGNNF has resting-EEG and masked pretraining, Methods). CCSUMSP's own ChineseEEG claim and numbers could not be checked: the article is paywalled and no abstract was retrievable, so its own result is not stated. | Verdict sentence 1; standing basis; Label matching (M03) item; verification_status. |
+| 4 | accept in part | Gideoni et al. 2024 (arXiv 2410.19838 v1, 2024-10-20) decode from source-reconstructed MEG with no text output (abstract read). Named as closest prior outside the population; basis changed to a first demonstration for text. The 0 of 19 count stands; the population is not enlarged in this round. | Verdict sentence 2; M06 closest-prior paragraph; Appendix; slots note. |
+| 5 | accept | The overlap follows from the stated design (same two books, "the remaining sentences"). M12 graded behind: 6 of 8 earlier generators classified for this design in the shared test-controls table test on text absent from training; best comparable work Jo et al. (sentence-disjoint plus random input), read at Table 2. | Verdict sentence 4 (fact, marked as the reviewer's inference); Test text (M12, behind) item; slots M12; Appendix M12 line; audit key. |
+| 6 | accept | The 19 studies were classified by design; keyword matches only screened. | slots M06 field "Sensor-space input", tier confirmed; audit usual_approach tier confirmed. |
+| 7 | accept | Methods: "paired t-tests or Wilcoxon signed-rank tests were used for group comparisons" depending on the distribution. | Clause removed from Inconsistencies. |
+| 8 | accept | Luo et al. 2025 (Nature Methods 22, 1376-1385) lists Changsong Zhou as an author; it is the target's ref. 23 and a connectivity method. | Appendix same-group line; reference added. |
+| 9 | reject | The target states it: "Focusing on sentence-level decoding on ChineseEEG, we categorized typical errors into orthographic, omission, and semantic types" (Results). | No change. |
+
+Counts: 6 accepted, 2 accepted in part, 1 rejected.
