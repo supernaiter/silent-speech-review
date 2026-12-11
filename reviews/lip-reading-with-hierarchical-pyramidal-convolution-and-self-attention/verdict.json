@@ -1,0 +1,12 @@
+{
+ "short": "New LRW best over prior work in 2020 (86.83% vs 85.3%), already behind concurrent systems; the multi-scale front end carries the gain, while the attention pooling repeats earlier frame weighting.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRW word-level lip reading, visual only, no word-boundary input, trained on LRW only, top-1 accuracy on the test set",
+  "paper": "86.83% [@chen2021hpconv]",
+  "prior_best": "85.3% [@martinez2020tcn] (2020-01)",
+  "today": "93.2% [@ahn2024syncvsr] (2024; audio-token targets in training, mean of three seeds)",
+  "basis": "Same benchmark, metric and no-boundary condition; higher earlier figures used extra Mandarin training data with phoneme scoring or word-boundary input, and [concurrent] systems at 87.9% and 88.36% were posted before the arXiv version."
+ },
+ "position": "On LRW without word boundaries, the 86.83% of [@chen2021hpconv] was a new best against prior work, 1.53 points above the 85.3% of the MS-TCN system it builds on [@martinez2020tcn], but [concurrent] systems posted three and five months earlier already reported 88.36% [@ma2021dctcn] and 87.9% [@ma2021towards], and the best figure today, 93.2% [@ahn2024syncvsr], is 6.37 points higher<!--calc-->. The gain is carried by the visual front end (M06): a four-level kernel pyramid with links from small to large kernels in the ResNet-18 trunk adds 1.15 points without boundaries and 0.78 with them on the same recipe<!--calc-->, so this component is ahead by result. The self-attention consensus is standard: 9 of 28 earlier LRW decoders already learned weights over time steps (Appendix), and [@zhao2020mutual] had replaced the plain average with a learned weighted average nine months earlier for a 1.08-point gain<!--calc-->. The priority claim for multi-scale front ends and a new consensus fails against the paper's own cited [@weng2019twostream] and [@wang2019multigrained] and against [@zhao2020mutual]. With LRW's word boundaries supplied the consensus gain vanishes (88.60% against 88.59%, Table 2), as the authors report, so it substitutes for the boundary flags the benchmark already ships."
+}
