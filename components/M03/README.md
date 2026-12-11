@@ -3722,6 +3722,61 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The 165-study video-to-speech population of components/M06/video-to-speech-synthesis, classified from the full text (reference list removed) by the training corpora and scale it names: GRID, LRW, LRS3, VoxCeleb2 audio-visual data, a corpus size of 1,000 hours or more, and model-size scaling. Boundary: a study counts under every corpus its text names, including related-work and evaluation-only mentions (upper bound); audio-only pre-training corpora are not counted; versions once.
 - Used in: [Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis](../../reviews/learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis/), [SVTS: Scalable Video-to-Speech Synthesis](../../reviews/svts-scalable-video-to-speech-synthesis/)
 
+## ultrasound-recognizer-input-augmentation
+
+- Table: [`ultrasound-recognizer-input-augmentation.csv`](ultrasound-recognizer-input-augmentation.csv) (1526 slot-filled, 109 pattern match, usual design in 21, 6 read in full)
+- Inclusion rule: The population of M06/ultrasound-recognizer-network-design (prior ultrasound tongue recognizers first public before 2026-03), each labelled by its training passage for augmentation of the ultrasound input (spatial shift, crop, flip, noise, time warping or time masking); noise added only to train a feature extractor is labelled separately; ultrasound synthesis studies that augment tongue images are excluded from the count and named as deciding priors.
+- Used in: [Towards Robust Ultrasound-based Silent Speech Recognition: Learning Physics-Aware and Context-Rich Representations](../../reviews/towards-robust-ultrasound-based-silent-speech-recognition-learning-physics-aware-and-context-rich-re/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Updating the silent speech challenge benchmark with deep learning |  |  |
+| Denoising convolutional autoencoder based B-mode ultrasound tongue image feature extraction |  |  |
+| TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos |  |  |
+| Silent versus modal multi-speaker speech recognition from ultrasound and video |  |  |
+| Adaptation of Tacotron2-based Text-To-Speech for Articulatory-to-Acoustic Mapping using Ultrasound Tongue Imaging |  |  |
+| Automated Classification of Phonetic Segments in Child Speech Using Raw Ultrasound Imaging |  |  |
+| A Visual Speech Recognition System for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM | 2016 |  |
+| Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
+| Updating the Silent Speech Challenge benchmark with deep learning | 2018 |  |
+| doi-10.1109-ojemb.2024.3374966 | 2024 |  |
+| Silent speech recognition using visual cascading fusion of tongue-lip movements based on pre-trained and fine-tuned model | 2025 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video |  |  |
+| SSR7000: A Synchronized Corpus of Ultrasound Tongue Imaging for End-to-End Silent Speech Recognition |  |  |
+| Feature Extraction Using Multimodal Convolutional Neural Networks for Visual Speech Recognition | 2017 |  |
+| Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video | 2023 |  |
+| Silent Speech Recognition with Articulator Positions Estimated from Tongue Ultrasound and Lip Video |  |  |
+| Recognition and Real Time Performances of a Lightweight Ultrasound Based Silent Speech Interface | 2011 |  |
+| isca-florescu10 |  |  |
+| Silent vs Vocalized Articulation for a Portable Ultrasound-Based Silent Speech Interface | 2010 |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Continuous-Speech Phone Recognition   from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface | 2008 |  |
+| isca-hueber08b_interspeech |  |  |
+| Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface | 2008 |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface | 2009 |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface | 2009 |  |
+| isca-hueber09_interspeech |  |  |
+| Visuo-Phonetic Decoding using Multi-Stream and Context-Dependent Models for an Ultrasound-based Silent Speech Interface | 2009 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| End-to-End Deep Learning Speech Recognition Model for Silent Speech Challenge |  |  |
+| Silent versus modal multi-speaker speech recognition from ultrasound and video | 2021 |  |
+| isca-ribeiro21_interspeech |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging | 2011 |  |
+| Speaker-independent classification of phonetic segments from raw ultrasound in child speech |  |  |
+| Comparison of DCT and autoencoder-based features for DNN-HMM multimodal silent speech recognition | 2016 |  |
+| Convolutional neural network-based automatic classification of midsagittal tongue gestural targets using B-mode ultrasound images | 2017 |  |
+| Improving the Classification of Phonetic Segments from Raw Ultrasound Using Self-Supervised Learning and Hard Example Mining | 2022 |  |
+| Raw Ultrasound-Based Phonetic Segments Classification Via Mask Modeling | 2023 |  |
+| Multi-modal co-learning for silent speech recognition based on ultrasound tongue images | 2024 |  |
+| Cross-Modal Meta-Generalization for Silent Speech Recognition via Ultrasound Tongue Images | 2025 |  |
+
 ## ultrasound-tongue-self-supervised-pretraining
 
 - Table: [`ultrasound-tongue-self-supervised-pretraining.csv`](ultrasound-tongue-self-supervised-pretraining.csv) (1526 slot-filled, 9 pattern match, usual design in 1, 2 read in full)
