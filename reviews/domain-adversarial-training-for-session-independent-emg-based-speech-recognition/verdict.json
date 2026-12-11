@@ -1,0 +1,12 @@
+{
+ "short": "Best label-free result on unseen EMG-UKA sessions in 2018 (28.5% WER held out), but the gain comes from the neural frontend; the adversarial step adds only 4.7% relative on held-out sessions.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "continuous sEMG recognition on unseen re-attached EMG-UKA sessions without target transcripts: 2 speakers, 48 target sessions, 10 identical test sentences each, 108-word vocabulary, trigram LM, speaker-dependent",
+  "paper": "15.6% WER (24 development sessions), 28.5% (24 held-out sessions)",
+  "prior_best": "30.2% WER, confidence-weighted unsupervised MLLR, 7 source sessions, mean over the same 48 sessions [@wand2014towards]",
+  "today": "unchanged: no later WER on this split; 28.5% held-out [@wand2018domain]",
+  "basis": "Same corpus, sessions, test sentences, vocabulary, LM and 40 untranscribed target sentences; the target uses one source session fewer and splits development from held-out sessions, and its frontend without adaptation (18.8% / 29.9%) already beats the 2014 adapted result."
+ },
+ "position": "At publication this paper [@wand2018domain] gave the best result on unseen EMG-UKA sessions without target transcripts, 15.6% WER on 24 development and 28.5% on 24 held-out sessions (mean 22.05%) against 30.2% for unsupervised MLLR on the same 48 sessions with seven rather than six source sessions [@wand2014towards], and no later study reports this split (Appendix). The lead belongs to the neural frontend (M06, ahead): with no adaptation step it already averages 24.35% on these sessions, against 36.0% for the paper's own GMM frontend. The headline change, session-adversarial training (M03), is standard: label-free adaptation to a re-attached session predates it [@maierhein2005session; @wand2014towards], and the same group had put a gradient-reversal identity adversary on a lipreader a year earlier [@wand2017improving]. On held-out sessions the adversary buys 1.4 points, 4.7% relative (Sec. 5.3), against 13.5% relative for MLLR on a GMM recognizer in 2014 [@wand2014towards]; the 17.0% development gain comes from the tuning sessions (Secs. 3, 5.2). Speaker 8's held-out sessions improve from 15.9% to 9.7% (Sec. 5.3), which implies that speaker 2's 16 held-out sessions got about one point worse."
+}
