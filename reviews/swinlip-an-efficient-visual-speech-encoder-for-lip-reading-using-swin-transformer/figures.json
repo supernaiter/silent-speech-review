@@ -1,0 +1,133 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Benchmark speech video"
+     ],
+     "field": "Benchmark speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark corpora as released."
+    },
+    "M02": {
+     "choice": [
+      "Word labels; CTC for sentences"
+     ],
+     "field": "Word labels only",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary training targets."
+    },
+    "M03": {
+     "choice": [
+      "From scratch; LRS2/LRS3 validation sets in training"
+     ],
+     "field": "Train split only",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Sentence models train on the validation sets (Sec. 4.3)."
+    },
+    "M04": {
+     "choice": [
+      "Pre-cut clips; causal encoder variant"
+     ],
+     "field": "Pre-cut clips, offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Streaming encoder scored with the DC-TCN recipe; no causal back end named."
+    },
+    "M05": {
+     "choice": [
+      "Grayscale 88x88 mouth crops"
+     ],
+     "field": "Grayscale mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark preprocessing."
+    },
+    "M06": {
+     "choice": [
+      "Stride-1 3D stem + small Swin"
+     ],
+     "field": "3D convolution + ResNet-18",
+     "n": 50,
+     "matched": 41,
+     "verdict": "ahead",
+     "note": "59.41% LRW-1000 with boundaries against 58.17% before; gains repeat on four benchmarks."
+    },
+    "M07": {
+     "choice": [
+      "Word boundaries in headline results"
+     ],
+     "field": "Word boundaries common",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LRW clips carry the speech interval (Sec. 4.1); LRW-1000 test-time source not stated."
+    },
+    "M08": {
+     "choice": [
+      "Word class; sentence text"
+     ],
+     "field": "Word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Benchmark outputs."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Benchmark labels"
+     ],
+     "field": "Benchmark labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Test partitions not named."
+    },
+    "M12": {
+     "choice": [
+      "One value per row; retrained baselines"
+     ],
+     "field": "One value, no run spread",
+     "n": 50,
+     "matched": 50,
+     "verdict": "standard",
+     "note": "All four retrained baselines below their sources."
+    },
+    "M13": {
+     "choice": [
+      "FLOPs, parameters, GPU timing"
+     ],
+     "field": "No FLOPs reported",
+     "n": 50,
+     "matched": 45,
+     "verdict": "standard",
+     "note": "FLOPs on LRW only; timing without protocol."
+    }
+   }
+  }
+ ]
+}
