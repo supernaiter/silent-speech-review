@@ -1,0 +1,13 @@
+# Triage: align-adversarial-learning-for-generalizable-speech-neuroprosthesis
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Sec. 4 says 12-8-3 and 15-5-3 match Feghhi et al.; Feghhi Sec. 4.3 gives 28.87-66.47% (no adaptation) and 26.32-31.74% (DietCORP) over the 8 days after 12 training days; ALIGN gives target-day WER only in Figs. 4 and 7; Sec. 4.3 says the Transformer with adaptation from the first target day stays worse than ALIGN. "Nearer days and not matched" removed. | Verdict sentence 1; M03 State of the art; adaptation paragraph; M03 table cell; standing.today/basis; new claims bullet and question on reproducing Feghhi Fig. 2b |
+| 2 | accept | Wand, Schultz, Schmidhuber 2018 (Abstract, Sec. 1): domain-adversarial session classifier, unlabelled target session, whole held-out sessions, DNN front end with HMM. Farshchian 2019 (arXiv 1810.00045) cited by the target. `ahead` narrowed to the first intracortical CTC phoneme decoder with an adversarial session classifier, plus the matched result; boundary justified in the Appendix. | Verdict; M03 verdict paragraph; Appendix; refs (wand2018, farshchian2019); audit deciding_priors_note and read_fulltext; slots note |
+| 3 | accept | Willett 2021: "we retrained our handwriting decoder each day ... with the help of 'calibration' data"; unsupervised retraining was offline. Counts now by deployed scheme: labelled 3 of 5, pseudo-labels 2 of 5. | M03 usual approach; table cell; Appendix; audit usual_approach/design_tally; extra.json; linkedin |
+| 4 | accept | Cowan and Linderman 2025 is cited by the target (Sec. 2) and has no source text in the collection; added as a candidate (excluded, first-public month unresolved, not prior); known-item basis states 4 of 4 in the collection with 5 cited. | Audit candidates and known_item_recall; Appendix |
+| 5 | accept | Full Sec. 5 sentence quoted; Fig. 6 and Sec. 4 disclosure of labelled validation credited to the authors; finding aimed at "unsupervised setting on target sessions", not "during alignment". | Verdict sentence 3; first claims bullet; notes t43, t44 |
+| 6 | accept | Row `en` fields were defaults; filled from Sec. 4, Fig. 1, App. F and the review. | fill_row --en |
+| 7 | accept | Placement at an intermediate layer is in Sec. 4.3, Fig. 2, Table 3, not Sec. 3.2. | M03 usual approach line |
+| 8 | accept | Collapse condition (adaptation from the first test day), corrected count, EMG precedent and the matched splits added. | linkedin.txt |
+| 9 | accept in part | Trimmed sentences, dropped one question and merged another; body 6,782 characters after adding the fixes for 1, 2 and 5. | Whole body |

@@ -403,6 +403,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech decoders of any signal whose ledger names both an imagined/inner/covert speech condition and an overt/attempted/vocalized condition; the design compared is how the non-target condition enters training: separate detectors or classifiers per mode, a speech-mode classifier, pooled training of both modes as targets, or the non-target speech condition labelled as silence/rest so the decoder learns to emit nothing. Boundary: generic silence or blank tokens in CTC and rest classes without a second speech behaviour do not count as the target design; full-text pattern counts (reference list removed) are upper bounds; versions once.
 - Used in: [Inner speech in motor cortex and implications for speech neuroprostheses](../../reviews/inner-speech-in-motor-cortex-and-implications-for-speech-neuroprostheses/)
 
+## intracortical-speech-cross-session-adaptation
+
+- Table: [`intracortical-speech-cross-session-adaptation.csv`](intracortical-speech-cross-session-adaptation.csv) (1526 slot-filled, 37 pattern match, usual design in 3, 7 read in full)
+- Inclusion rule: Population: intracortical decoders of speech or handwriting to phoneme or character sequences (sentence text) in people with paralysis that state how the decoder copes with change across recording days, first public before 2025-09 (target first public 2026-03; [concurrent] 2025-09 to 2026-09). Excluded: reviews and perspectives, ECoG, EEG and MEG studies, cursor or click decoders, voice synthesis, within-session or benchmark-split-only decoders, neuroscience or stability analyses without a text decoder, and non-human studies; versions of one study merged. Design compared (M03): how new recording days are handled: labelled data from the new day or from use (supervised recalibration, day-specific input layers); retraining or adaptation on language-model pseudo-labels from unlabelled new-day data; or a session-invariant encoder trained with an adversarial session classifier on unlabelled new-day data. Boundary: adversarial cross-day alignment for continuous motor outputs in monkeys (Ma et al. 2023) is outside the population and named as the closest prior design.
+- Used in: [ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis](../../reviews/align-adversarial-learning-for-generalizable-speech-neuroprosthesis/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication |  |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2024 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication | 2023 |  |
+
 ## intracranial-closed-loop-decoder-recalibration
 
 - Table: [`intracranial-closed-loop-decoder-recalibration.csv`](intracranial-closed-loop-decoder-recalibration.csv) (1526 slot-filled, 223 pattern match, usual design in 5, 2 read in full)
