@@ -2274,6 +2274,54 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that train a multimodal speech model (audio-visual or other paired modalities) while randomly withholding one input modality for whole training examples or sequences (modality dropout), so the model also works from either modality alone. Boundary: frame-level masking inside one modality, ordinary feature dropout, and papers that only cite modality dropout without using it are excluded; counts are pattern match over ledger text and full text (reference lists removed), grouped into unique studies by title.
 - Used in: [Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models](../../reviews/adapting-speech-foundation-models-for-unified-multimodal-speech-recognition-with-large-language-mod/), [Audio-visual video-to-speech synthesis with synthesized input audio](../../reviews/audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/), [Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading](../../reviews/cross-modal-masking-for-robust-silent-speech-synthesis-using-semg-and-lipreading/), [Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models](../../reviews/omni-avsr-towards-unified-multimodal-speech-recognition-with-large-language-models/), [Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs](../../reviews/unified-speech-recognition-a-single-model-for-auditory-visual-and-audiovisual-inputs/)
 
+## multi-participant-training-on-brain-to-text-benchmark
+
+- Table: [`multi-participant-training-on-brain-to-text-benchmark.csv`](multi-participant-training-on-brain-to-text-benchmark.csv) (1526 slot-filled, 19 pattern match, usual design in 9, 4 read in full)
+- Inclusion rule: The same population. Design compared: one model trained on labelled data pooled across participants (with participant-, session- or day-specific input layers) versus one model per participant (per-day input layers within one participant); cross-participant self-supervised pretraining is a third label. Boundary: fine-tuning a model from another participant counts as pooled; versions of one study count once.
+- Used in: [BrainWhisperer: Leveraging large-scale ASR models for neural speech decoding](../../reviews/brainwhisperer-leveraging-large-scale-asr-models-for-neural-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text |  |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring | 2026 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Long-term independent use of an intracortical brain–computer interface for speech and cursor control | 2026 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| fiedler2025 |  |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs |  |  |
+| Cross-subject decoding of human neural data for speech Brain Computer Interfaces |  |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces |  |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding |  |  |
+| A generalizable speech neuroprosthesis |  |  |
+| A generalizable speech neuroprosthesis |  |  |
+| A generalizable speech neuroprosthesis |  |  |
+| zhang2026masbit |  |  |
+
 ## neural-foundation-model-speech-transfer
 
 - Table: [`neural-foundation-model-speech-transfer.csv`](neural-foundation-model-speech-transfer.csv) (1526 slot-filled, 40 pattern match, usual design in 28, 2 read in full)

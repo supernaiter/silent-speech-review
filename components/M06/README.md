@@ -3600,6 +3600,54 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
 | Speech Recognition via fNIRS Based Brain Signals | 2018 |  |
 
+## pretrained-speech-model-in-brain-to-text-benchmark-decoder
+
+- Table: [`pretrained-speech-model-in-brain-to-text-benchmark-decoder.csv`](pretrained-speech-model-in-brain-to-text-benchmark-decoder.csv) (7345 slot-filled, 19 pattern match, usual design in 7, 7 read in full)
+- Inclusion rule: Sentence text decoders from intracortical attempted-speech recordings of participants T12 (Willett 2023, Brain-to-Text '24) or T15 (Card 2024, Brain-to-Text '25), any decoder design, online or offline. Excluded: voice synthesis or cursor control from the same recordings, handwriting BCIs, inner-speech-only decoders, reviews, and studies matched only by full text that do not use these recordings. Versions of one study count once. Design compared: whether the decoder reuses a model pretrained on speech audio (an ASR encoder, or an ASR encoder-decoder that generates text), a pretrained text language model as decoder, or only networks trained from scratch on neural data with an external n-gram or WFST language model. Novelty check: full-text pattern for Whisper, wav2vec 2.0 or HuBERT used with neural signals, any signal.
+- Used in: [BrainWhisperer: Leveraging large-scale ASR models for neural speech decoding](../../reviews/brainwhisperer-leveraging-large-scale-asr-models-for-neural-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| arxiv-2501.09459 |  |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text |  |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring | 2026 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Long-term independent use of an intracortical brain–computer interface for speech and cursor control | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs |  |  |
+| Cross-subject decoding of human neural data for speech Brain Computer Interfaces |  |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces |  |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding |  |  |
+| A generalizable speech neuroprosthesis |  |  |
+| zhang2026masbit |  |  |
+
 ## radar-ssr-input-representation
 
 - Table: [`radar-ssr-input-representation.csv`](radar-ssr-input-representation.csv) (7345 slot-filled, 32 pattern match, usual design in 21, 5 read in full)
