@@ -1,0 +1,12 @@
+{
+ "short": "First AV-ASR results from web pseudo-labels alone on three benchmarks, since passed (VisSpeech 16.6% vs 7.6% word error); the frozen-recogniser recipe carries the gain, video adds little.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "AV-ASR WER on How2, VisSpeech and Ego4D validation without labelled data from any test corpus (training on web pseudo-labels only)",
+  "paper": "13.69 / 16.60 / 64.75% WER with adapters and visual projection trained on 5% of HowTo100M (Table 3)",
+  "prior_best": "no earlier report under this condition; the authors' AVATAR runs give 17.23 / 35.59 / 71.97% (best per column, Table 3); with How2 labels allowed, AVATAR [@gabeur2022avatar] reports 11.28% on VisSpeech",
+  "today": "VisSpeech 7.60% by training-free Whisper prompting, Peng et al. [@peng2023prompting] ([concurrent], own scoring, 508 clips against 503); Ego4D validation 56.5%, BPO-AVASR [@wu2025bpo] ([later], How2 fine-tuned)",
+  "basis": "The condition is the paper's own, so the matched prior values are the authors' baseline runs; the today values come from systems that meet it on VisSpeech (no training) or relax it (How2 labels) on Ego4D, and VisSpeech clip counts differ."
+ },
+ "position": "AVFormer [@seo2023avformer] was the first to report AV-ASR on How2, VisSpeech and Ego4D trained only on web pseudo-labels, at 13.69, 16.60 and 64.75% WER against 17.23, 35.59 and 71.97% for AVATAR run the same way (Table 3); today the lowest VisSpeech value is 7.60% from the [concurrent] training-free Whisper prompting of Peng et al. [@peng2023prompting] (508 clips, against 503 here), and the lowest Ego4D value 56.5% from the [later] How2-supervised BPO-AVASR [@wu2025bpo]. The changed component, M03, is ahead: none of 114 earlier AVSR studies keeps a pretrained audio-only recogniser frozen in the final model while training modules inside it (Appendix), and this beats full fine-tuning of the same recogniser on How2 and Ego4D. Most of the gain is audio-domain adaptation, not vision: adapters without video take How2 from 21.90 to 14.66, and video adds 1.03 points (Table 1). The claim to outperform BEST-RQ \"on all\" benchmarks rests on 0.09 points on VisSpeech, about half AVFormer's own spread of 0.17, and the visual gain on Ego4D (0.82) is about one run spread (0.79). AVFormer leads AVATAR only when both are kept from How2 labels: with How2 fine-tuning AVATAR is ahead on VisSpeech (11.28 [@gabeur2022avatar]) and How2 (9.11 against 10.22, Table 4)."
+}
