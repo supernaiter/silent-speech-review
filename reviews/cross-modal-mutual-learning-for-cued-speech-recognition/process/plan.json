@@ -1,0 +1,41 @@
+{
+ "target": "arxiv-2212.01083-cmlcsr",
+ "first_public": "2022-12",
+ "changed": [
+  "M04",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "recorded cuers producing sentences",
+  "M02": "sentence-level phoneme sequences as CTC targets, as in the CTC-based priors",
+  "M03": "CTC training (hybrid CTC on fused and codebook outputs); ImageNet-pretrained ResNet-18 front-end",
+  "M05": "RGB video with lip and hand regions",
+  "M07": "no lexicon or language model",
+  "M08": "phoneme or character sequence",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "corpus transcriptions",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "cued-speech-lip-hand-stream-fusion",
+   "inclusion_rule": "Lip-plus-hand recognisers classified by how they combine the asynchronous lip and hand streams: frame-level feature concatenation or weighted multi-stream HMM states with no alignment step; explicit re-synchronisation using a hand-preceding time prior; stream-wise recurrent layers followed by a joint recurrent layer trained with CTC; attention-based alignment of the streams to a shared learned representation. Lip-only or hand-only recognisers are excluded from this count. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables, characters or words) first public before 2022-06; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2022-12 is concurrent, later ones are later.",
+   "pattern": "(cued[- ]speech|\\bcuers?\\b|cued-speech)",
+   "fulltext_pattern": "(cued[- ]speech|\\bcuers?\\b)",
+   "metric": "phoneme-level error rate (PER or CER)"
+  },
+  {
+   "slot": "M04",
+   "topic": "cued-speech-recognition-language",
+   "inclusion_rule": "Recognisers classified by the cued language of their test data: French; British English; Mandarin Chinese; other. Population: automatic cued speech recognition systems (hand cues, lips or both, from video to phonemes, syllables, characters or words) first public before 2022-06; cue synthesis, perception and neuroimaging studies, temporal segmentation without recognition and system definitions are excluded; versions count once; first public within six months of 2022-12 is concurrent, later ones are later.",
+   "pattern": "(cued[- ]speech|\\bcuers?\\b|cued-speech)",
+   "fulltext_pattern": "(cued[- ]speech|\\bcuers?\\b)",
+   "metric": "phoneme-level error rate (PER or CER)"
+  }
+ ]
+}

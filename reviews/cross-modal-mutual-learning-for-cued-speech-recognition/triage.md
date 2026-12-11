@@ -1,0 +1,15 @@
+# Triage: cross-modal-mutual-learning-for-cued-speech-recognition
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Wang et al. 2021b (arXiv 2106.14016) Table 4 gives a phoneme error of 20.37 (French LM), 26.16 (British CA), and 19.93/17.64/14.59/20.77/26.38 for multi-speaker British. Sec. 4.2 gives a random 80/20 split over five random groups, which matches the target's 4:1 ratio. | standing.prior_best and today; first Verdict sentence; M06 State of the art and evidence; claims bullet; slots M06; notes p19, p20; M06 audit read_fulltext |
+| 2 | accept in part | Papadimitriou 2025 reports 8.35% on CSF22 (official split). That is a different, newer French corpus from the 238-sentence CSF18, so it is not the "today" value for this benchmark. Its British 16.23% (5-fold) and Mandarin 3.50% (folds over videos) and 28.63% (held-out cuer) are verified. The evaluator's DOI for that paper is wrong; the paper footer gives 10.21437/Interspeech.2025-2195. | standing.today (CSF22 noted as a different benchmark); M04 State of the art (3.50%); Appendix later sentence; M04 next-step item rewritten (cuers share sentences); refs, notes l1-l6 |
+| 3 | accept | STF-ACSR Sec. 5.1 uses a pretrained VSR model and GPT-4o; Table 3 gives lip reading alone at 3.64%. Li Liu is an author of both papers. | Verdict; M04 State of the art and evidence ("later paper from the same group"); M06 State of the art moved to EcoCued 9% (2024), with the slots cell matching; audit SOTA metric text; notes s9-s11 |
+| 4 | accept | The interval is now applied to both sides: the 4.5-point gap to the best prior is just beyond the roughly 4-point interval. | Verdict first sentence; standing.basis |
+| 5 | accept in part | The concurrent window is judged by month (2022-12 ± 6 months includes 2023-06), so both papers stay labelled concurrent. The description of Gao et al. is corrected: it is a hand-preceding-time model evaluated by vowel recognition. | Appendix population paragraph |
+| 6 | accept | Wang 2021b is now cited in the British-subset sentence and added to the M06 read priors. Denominators are also given with the target-cited recognisers that have no source text counted (M06 5 of 7; M04 0 of 10). | M04 Usual approach; Appendix; M06 audit read_fulltext and design_counts |
+| 7 | accept | Aboutabit 2006 is an analysis of lip parameters (Abstract), so it is excluded and the denominator falls to 8. Liu and Feng 2019 is named as the closest prior: it defines the system and runs a Gaussian vowel-separability test, with no recogniser. | M04 section and Verdict; both audits; refs (DOI 10.1353/aad.2019.0031, Crossref); notes p21, p22 |
+| 8 | accept | The M12 cell is now "–"; the verdict stays not_reported for runs and sentence overlap. | slots M12 |
+| 9 | accept | EcoCued Sec. V-A and FedCSR Sec. 5.1 state sentence-disjoint splits; Papadimitriou 2025 states 4,000 videos of 1,000 sentences. | Questions (now asks only about this paper's own split); notes s12, l5 |
+
+Counts: 7 accepted, 2 accepted in part, 0 rejected.
