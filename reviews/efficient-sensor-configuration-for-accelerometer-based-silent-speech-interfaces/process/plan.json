@@ -1,0 +1,43 @@
+{
+ "target": "rs-10442598-accssi",
+ "first_public": "2026-07",
+ "window": "prior before 2026-01; [concurrent] 2026-01 to 2027-01; [later] after 2027-01",
+ "setting": "speech decoders from worn face, neck or ear sensors of muscle activity or skin motion (surface EMG, accelerometers or inertial units, wearable magnetometers) that evaluate sensor subsets, rank sites or compare placements; 24 prior unique studies",
+ "changed": [
+  "M05"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "prompted silent repetitions, five sessions",
+  "M02": "word class labels",
+  "M03": "subject-dependent training",
+  "M04": "silent articulation, healthy speakers",
+  "M06": "CNN-BiLSTM of Kwon et al. 2023",
+  "M07": "closed set of 100 words",
+  "M08": "word class",
+  "M09": "demonstration video",
+  "M10": "none",
+  "M11": "prompted labels",
+  "M13": "wired laboratory prototype"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "emg-speech-electrode-subset",
+   "inclusion_rule": "speech decoders from worn EMG, inertial or magnetometer sensors on the face, neck or ear that evaluate reduced sensor subsets, rank sites or compare placements; design compared: how the subset is chosen (search over trained decoders, single-channel ranking, information-theoretic ranking, fixed removals, array-guided) and whether regions are compared; boundary: strain or piezo films, radar, video, ultrasound and articulography excluded",
+   "pattern": "topic table pattern (reused, append-only)",
+   "design_field": "subset design labelled per study",
+   "metric": "closed-set accuracy or WER per subset size"
+  },
+  {
+   "slot": "M05",
+   "topic": "wearable-inertial-silent-speech-sensing",
+   "inclusion_rule": "silent-speech studies with face, jaw or neck accelerometers, gyroscopes or inertial units; members enter the population above only if they compare sensor subsets or placements",
+   "pattern": "topic table pattern (reused, append-only)",
+   "design_field": "sensor subset comparison labelled per study",
+   "metric": "closed-set word accuracy"
+  }
+ ]
+}
