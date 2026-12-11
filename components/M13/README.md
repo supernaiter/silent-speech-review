@@ -306,6 +306,51 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as M13/wireless-implanted-speech-bci (implanted neural sensors, speech or communication); the design compared is where and by whom the system is operated: hospital or laboratory sessions (epilepsy monitoring, bedside, laboratory), sessions at the participant's home, and use without investigators present (independent use). Boundary: full-text pattern counts with the reference list removed, so related-work mentions count (upper bounds); a study counts under every setting it names; versions counted once.
 - Used in: [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../../reviews/fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/)
 
+## implanted-speech-decoding-participant-impairment
+
+- Table: [`implanted-speech-decoding-participant-impairment.csv`](implanted-speech-decoding-participant-impairment.csv) (6075 slot-filled, 203 pattern match, usual design in 8, 11 read in full)
+- Inclusion rule: Decoders of attempted, intended or silent speech from implanted recordings (intracortical microelectrodes, ECoG) in people with a neurological speech impairment (ALS, brainstem stroke, other), first public before 2025-02; classified by the participant's residual motor function: dysarthria with residual vocalization; anarthria with residual non-ocular movement (head, limbs, vocal sounds); locked-in syndrome with eye movement only or near-total paralysis; and by the output unit (vowel or phoneme, word, sentence). Boundary: reviews, non-speech decoders in the same patients (cursor, click, typing, gesture), participants with intact speech, non-implanted recordings and offline reanalyses of an included study's recordings are excluded; versions and further reports of one experiment once.
+- Used in: [Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome](../../reviews/decoding-intended-speech-with-an-intracortical-brain-computer-interface-in-a-person-with-long-standi/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2024 |  |
+| Stability of ECoG high gamma signals during speech and implications for a speech BCI system in an individual with ALS: a year-long longitudinal study | 2024 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2024 |  |
+| Representation of verbal thought in motor cortex and implications for speech neuroprostheses | 2024 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech | 2022 |  |
+| Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech | 2022 |  |
+| doi-10.3389-fnins.2011.00065 |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: A pilot study with an ALS participant | 2024 |  |
+| An instantaneous voice-synthesis neuroprosthesis | 2025 |  |
+| An instantaneous voice synthesis neuroprosthesis | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| A wireless brain-machine interface for real-time speech synthesis | 2009 |  |
+| A Wireless Brain-Machine Interface for Real-Time Speech Synthesis | 2009 |  |
+| Detecting Silent Vocalizations in a Locked-In Subject | 2015 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech | 2022 |  |
+| Slow Firing Single Units Are Essential for Optimal Decoding of Silent Speech | 2022 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Stability of ECoG high gamma signals during speech and implications for a speech BCI system in an individual with ALS: a year-long longitudinal study | 2024 |  |
+| A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages | 2024 |  |
+
 ## intracranial-synthesis-participant-and-implant
 
 - Table: [`intracranial-synthesis-participant-and-implant.csv`](intracranial-synthesis-participant-and-implant.csv) (6075 slot-filled, 180 pattern match, usual design in 8, 3 read in full)
