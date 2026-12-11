@@ -1,0 +1,80 @@
+# Evaluating EEG-to-text models through noise-based performance analysis
+
+Hyejeong Jo, Yiqian Yang, Juhyeok Han, Yiqun Duan, Hui Xiong, Won Hee Lee. Scientific Reports 16, 350 (2026; first public as arXiv 2405.06459, 2024-05). [doi:10.1038/s41598-025-29587-x](https://doi.org/10.1038/s41598-025-29587-x) · [arXiv:2405.06459](https://arxiv.org/abs/2405.06459)
+
+## Verdict
+
+At first public (arXiv, 2024-05) this was the first noise-input test of ZuCo EEG-to-text decoders: BART scored 13.7% BLEU-1 on EEG without teacher forcing against 14.2% when trained and tested on noise, and 39.3% against 39.7% with teacher forcing (Table 1) [[1]](#ref-1), with no earlier ZuCo noise baseline (Appendix); today the best ZuCo decoder that separates the two reaches 2.71% content recall on EEG against 0.04% on noise [[2]](#ref-2). The paper changed one component, the evaluation protocol, and it is ahead: none of the 36 earlier brain-signal language decoders pairs a noise-input control with a teacher-forced versus free-running comparison of one decoder (Appendix). Its central finding holds and was later confirmed on three ZuCo models, which perform identically once teacher forcing is removed [[2]](#ref-2). It overreaches in three places: it calls the noise baseline novel without citing a 2020 retrain-on-noise control [[3]](#ref-3), extends its verdict to "current approaches" from one encoder family, and states a threefold teacher-forcing inflation that BLEU-1 does not show for BART and T5. Its per-task split ignores ZuCo's cross-task sentence repeats [[2]](#ref-2).
+
+## Against the field, component by component
+
+### M12 Evaluation: test-output controls
+
+**Usual approach:** 31 of 36 earlier brain-signal language decoders produce test output without reference tokens, by classification, CTC, beam search or free-running decoding [[4]](#ref-4), [[5]](#ref-5), and one of 36 adds a noise-input control, a free-running ECoG decoder retrained on Gaussian noise [[3]](#ref-3) (Appendix). The ZuCo line had left that default: Wang and Ji [[6]](#ref-6) and four followers including the same group's DeWave [[7]](#ref-7) report teacher-forced scores, 5 of 36.
+
+**State of the art:** a [later] ZuCo decoder (2026), without teacher forcing, on a sentence-disjoint split and over several seeds, reaches 2.71% content recall on EEG against 0.04% on noise, while the pooled earlier models give 2.04% for both [[2]](#ref-2). At publication the paper had no matched ZuCo predecessor; today its protocol is the one the best ZuCo result uses.
+
+The decisive evidence is the input swap, not the significance test. BART trained on EEG scores 13.9% BLEU-1 when its test input is replaced by noise, against 13.7% on EEG, and 39.3% either way with teacher forcing (Table 1): the output does not depend on the test input. Makin et al.'s noise-trained decoder fell to about 100% WER [[3]](#ref-3); here noise- and EEG-trained decoders coincide. The same group's [concurrent] NeuSpeech fed Gaussian noise to a MEG decoder (0.0 BLEU-1) and scored the Wang and Ji model on MEG at 9.21% free-running against 21.66% teacher-forced [[8]](#ref-8); this paper brings the design to the EEG benchmark that carried the inflated numbers, correcting two same-group teacher-forced priors (Appendix).
+
+Verdict: ahead, by design. The noise control of [[3]](#ref-3) has no teacher-forced arm and [[6]](#ref-6) has no noise arm. Repetition: three decoders, two task sets, four input pairings, four noise types, one training run each, as the authors state (Methods, Training).
+
+## The 13 components
+
+| Component | This paper | Usual approach (count) | State of the art | Verdict |
+|---|---|---|---|---|
+| M01 Training-time action | ZuCo healthy adult readers | Healthy volunteers | – | standard |
+| M02 Training-only supervision | Displayed sentence text | Stimulus text labels | – | standard |
+| M03 Training and adaptation | Supervised, SGD, seed 42 | Supervised task only | – | standard |
+| M04 Use-time action | Silent natural reading | Reading or listening | – | standard |
+| M05 Sensors | ZuCo EEG, 840 word-level features | Research EEG | – | standard |
+| M06 Processing and decoding | Wang and Ji encoder; BART, PEGASUS, T5 | Pretrained seq2seq decoder | – | standard |
+| M07 Lexicon and LM | Pretrained decoder, no external LM | Pretrained decoder prior | – | standard |
+| M08 Output | Sub-word tokens | Open-vocabulary tokens | – | standard |
+| M09 Confirmation | None | None | – | not applicable |
+| M10 Correction | None | None | – | not applicable |
+| M11 Reference construction | Displayed sentences | Stimulus text | – | standard |
+| M12 Evaluation | Noise-input crossover, with and without teacher forcing | Output without reference tokens; no noise control (31) | Recall 2.71% (noise 0.04%), no TF, 2026 [[2]](#ref-2) | ahead |
+| M13 Device and cost | Offline, public data | Offline | – | standard |
+
+## Where the claims outrun the evidence
+
+- Priority (Appendix). The Abstract presents "a novel methodology that compares model performance on EEG data with that on noise inputs" but a retrain-on-noise control for a brain-to-text encoder-decoder appeared in 2020 [[3]](#ref-3) and is not cited. What is new is the crossover with teacher forcing on ZuCo.
+- Scope. The Conclusion states that "current approaches fail to extract meaningful information from brain signals", but every run uses Wang and Ji's encoder over 840 word-level features (Methods) and the noise-type tests use BART only (Table 4); raw-wave encoders such as [[7]](#ref-7) were not rerun. Wider support came later [[2]](#ref-2).
+- Size of the inflation. The Results report teacher-forced scores "at least three times higher"; for BLEU-1 the ratio is 2.9 for BART and 2.6 for T5 on the first task set and 2.7 for T5 on the second (Table 1, Table 2) <!--calc-->.
+- Metric integrity. Pegasus scores 8.5% BLEU-1 with ROUGE-1 precision, recall and F of 0.0 (Table 1); any unigram match earning BLEU-1 also earns ROUGE-1, so that column is a scoring failure, yet it enters the claim of no significant difference across all metrics and models (Table 1 footnote).
+- Split. Sentences are split "for each reading task" (Methods) while the task sets combine NR v1.0 with TSR v1.0 or NR v2.0, and ZuCo repeats text across reading paradigms and source datasets [[2]](#ref-2). Earlier brain-to-text work tested on sentences absent from training [[9]](#ref-9), [[10]](#ref-10); the paper recommends this (Best practices) without showing its combined split meets it.
+
+## What the field needs next
+
+- M12: a train-on-noise run and a swapped-test-input run for every EEG-to-text result, over several seeds, with signal use claimed only beyond the seed spread.
+- M12: ZuCo splits that are sentence-disjoint across the combined tasks, with repeated sentences pooled into training, as in [[2]](#ref-2).
+- M06: the same crossover on raw-wave and contrastive encoders such as [[7]](#ref-7).
+- M07: a constant-input baseline giving what the pretrained decoder's language prior yields alone.
+
+## Questions for the authors
+
+- How many test sentences in each combined task set occur in training under another reading task?
+- Why does Pegasus give 8.5% BLEU-1 with 0.0 ROUGE-1, and do the significance statements change without those rows?
+- What is the BLEU-1 spread across seeds for the EEG and noise conditions?
+- Do EEG and noise rows still coincide under greedy decoding, without the repetition penalty of 5?
+
+## Appendix: literature search
+
+Window: prior = first public before 2023-11; [concurrent] 2023-11 to 2024-11 (target first public 2024-05, arXiv:2405.06459v1); [later] after 2024-11. The Scientific Reports Tables 1-2 match arXiv v1 Tables 2-3 to rounding.
+
+- M12, brain-text-generation-test-controls. Inclusion rule: brain-signal language decoders from any recording modality (scalp EEG, MEG, fMRI, fNIRS, ECoG, sEEG, intracortical) with multi-word output, whether the language was read, heard, produced, attempted or imagined; versions merged; design compared: how test outputs are produced and controlled (teacher-forced versus free-running output, noise-input control, and both on one decoder); data-augmentation noise is not an input control. Slot-filled: 6,960 unique studies; population 863 records, 688 unique studies keyword match. Every record has a decision for this review: include 31, merged 36, exclude 283, [concurrent] 97, [later] 413, target 3. Prior population: 32 unique studies in the collection plus 4 ZuCo decoders cited by the target with no source text (DeWave [[7]](#ref-7), UniCoRN, CSCL, BELT): 36. Design counts (of 36): test output without reference tokens 31 (screened by decoder class; 3 autoregressive text decoders read [[3]](#ref-3), [[4]](#ref-4), [[5]](#ref-5)); teacher-forced test output 5 (Wang and Ji [[6]](#ref-6) and DeWave confirmed, 3 as cited by the target); noise-input control 1 ([[3]](#ref-3), read; absent in 33, unclassified 2); test on sentences absent from training confirmed in [[9]](#ref-9) and [[10]](#ref-10); noise-input control with a teacher-forced versus free-running comparison 0. Same-group priors: 2 (DeWave, BELT), both teacher-forced. Usual design: output without reference tokens, no noise control, 31 of 36 (confirmed). State of the art [[2]](#ref-2). [Concurrent] same-group work with the design on MEG: [[8]](#ref-8). Read in full besides the target: [[3]](#ref-3), [[6]](#ref-6), [[8]](#ref-8), [[2]](#ref-2). Known-item recall over the decoders the target cites that are in the collection: 7 of 7 (1.0); the topic table's own seed set gives 0.89.
+
+## References
+
+Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.bib).
+
+1. <a id="ref-1"></a>Jo, H., Yang, Y., Han, J., Duan, Y., Xiong, H., Lee, W. H. “Evaluating EEG-to-text models through noise-based performance analysis.” *Scientific Reports*, 2026, 16, 350. doi:[10.1038/s41598-025-29587-x](https://doi.org/10.1038/s41598-025-29587-x). arXiv:[2405.06459](https://arxiv.org/abs/2405.06459). Target. First public as arXiv:2405.06459v1 (2024-05-10), "Are EEG-to-Text Models Working?"; published online 2025-12-01. [wiki: doi-10.1038-s41598-025-29587-x](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41598-025-29587-x/article.md) [wiki: pmc-12770527-eegnoise](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12770527-eegnoise/article.md) [wiki: pmc-12770527-eegtotext](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-12770527-eegtotext/article.md)
+2. <a id="ref-2"></a>Wang, Y., Wang, H., Guo, Y., Yang, H., Li, X. “Escaping the BLEU Trap: A Signal-Grounded Framework with Decoupled Semantic Guidance for EEG-to-Text Decoding.” *arXiv preprint*, 2026. arXiv:[2603.03312](https://arxiv.org/abs/2603.03312). Later; ZuCo without teacher forcing, sentence-disjoint split, several seeds, noise-input test. [later] [wiki: arxiv-2603.03312](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2603.03312/article.md)
+3. <a id="ref-3"></a>Makin, J. G., Moses, D. A., Chang, E. F. “Machine translation of cortical activity to text with an encoder-decoder framework.” *Nature Neuroscience*, 2020, 23(4), 575-582. doi:[10.1038/s41593-020-0608-8](https://doi.org/10.1038/s41593-020-0608-8). Prior; free-running ECoG encoder-decoder with a retrain-on-noise control. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/machine-translation-of-cortical-activity-to-text-with-an-encoder-decoder-framework) [wiki: doi-10.1038-s41593-020-0608-8](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41593-020-0608-8/article.md) [wiki: pmc-10560395-makin](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-10560395-makin/article.md)
+4. <a id="ref-4"></a>Krishna, G., Han, Y., Tran, C., Carnahan, M., Tewfik, A. H. “State-of-the-art Speech Recognition using EEG and Towards Decoding of Speech Spectrum From EEG.” *arXiv preprint*, 2019. arXiv:[1908.05743](https://arxiv.org/abs/1908.05743). Prior; EEG attention model trained with teacher forcing, beam search at inference. [wiki: arxiv-1908.05743-eegasr](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-1908.05743-eegasr/article.md)
+5. <a id="ref-5"></a>Krishna, G., Tran, C., Carnahan, M., Tewfik, A. H. “EEG based Continuous Speech Recognition using Transformers.” *arXiv preprint*, 2020. arXiv:[2001.00501](https://arxiv.org/abs/2001.00501). Prior; EEG Transformer encoder-decoder with beam search and an external 4-gram LM. [wiki: arxiv-2001.00501-eegtransformer](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2001.00501-eegtransformer/article.md)
+6. <a id="ref-6"></a>Wang, Z., Ji, H. “Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification.” *Proceedings of the AAAI Conference on Artificial Intelligence*, 2022, 36(5), 5350-5358. doi:[10.1609/aaai.v36i5.20472](https://doi.org/10.1609/aaai.v36i5.20472). arXiv:[2112.02690](https://arxiv.org/abs/2112.02690). Prior; the model the target re-runs; teacher-forced evaluation code. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/open-vocabulary-electroencephalography-to-text-decoding-and-zero-shot-sentiment-classification) [wiki: arxiv-2112.02690](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2112.02690/article.md)
+7. <a id="ref-7"></a>Duan, Y., Zhou, J., Wang, Z., Wang, Y., Lin, C. “DeWave: Discrete EEG Waves Encoding for Brain Dynamics to Text Translation.” *Advances in Neural Information Processing Systems 36 (NeurIPS 2023)*, 2023. arXiv:[2309.14030](https://arxiv.org/abs/2309.14030). Prior; same-group raw-wave ZuCo decoder, teacher-forced evaluation.
+8. <a id="ref-8"></a>Yang, Y., Duan, Y., Zhang, Q., Jo, H., Zhou, J., Lee, W. H., et al. “NeuSpeech: Decode Neural signal as Speech.” *arXiv preprint*, 2024. arXiv:[2403.01748](https://arxiv.org/abs/2403.01748). Concurrent, same group; MEG decoder with a Gaussian-noise input baseline and the Wang and Ji model with and without teacher forcing. [concurrent] [wiki: arxiv-2403.01748](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2403.01748/article.md)
+9. <a id="ref-9"></a>Sun, P., Anumanchipalli, G. K., Chang, E. F. “Brain2Char: a deep architecture for decoding text from brain recordings.” *Journal of Neural Engineering*, 2020, 17(6), 066015. doi:[10.1088/1741-2552/abc742](https://doi.org/10.1088/1741-2552/abc742). arXiv:[1909.01401](https://arxiv.org/abs/1909.01401). Prior; character output, unseen-sentence test. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/brain2char-a-deep-architecture-for-decoding-text-from-brain-recordings) [wiki: doi-10.1088-1741-2552-abc742](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1088-1741-2552-abc742/article.md) [wiki: pmc-9591243-brain2char](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-9591243-brain2char/article.md)
+10. <a id="ref-10"></a>Willett, F. R., Avansino, D. T., Hochberg, L. R., Henderson, J. M., Shenoy, K. V. “High-performance brain-to-text communication via handwriting.” *Nature*, 2021, 593(7858), 249-254. doi:[10.1038/s41586-021-03506-2](https://doi.org/10.1038/s41586-021-03506-2). Prior; intracortical character decoding tested on sentences never trained on. [review](https://github.com/supernaiter/silent-speech-review/tree/main/reviews/high-performance-brain-to-text-communication-via-handwriting) [wiki: doi-10.1038-s41586-021-03506-2](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/doi-10.1038-s41586-021-03506-2/article.md) [wiki: pmc-8163299-b2thand](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/pmc-8163299-b2thand/article.md)

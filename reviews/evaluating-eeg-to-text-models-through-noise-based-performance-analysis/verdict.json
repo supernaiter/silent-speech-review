@@ -1,0 +1,12 @@
+{
+ "short": "First noise test of ZuCo EEG-to-text models (2024): EEG and noise inputs score alike (13.7% vs 14.2% BLEU-1), later confirmed. Overstated: the noise control dates to 2020 and one encoder was tested.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "noise-input test of ZuCo EEG-to-text decoders, with and without teacher forcing (BLEU-1, SR v1.0 + NR v1.0 + TSR v1.0)",
+  "paper": "13.7% BLEU-1 on EEG vs 14.2% on noise without teacher forcing; 39.3% vs 39.7% with it (BART)",
+  "prior_best": null,
+  "today": "2.71% content recall on EEG vs 0.04% on noise, no teacher forcing, sentence-disjoint split [@wang2026escaping]",
+  "basis": "No ZuCo study before 2023-11 reported a noise baseline; the closest prior noise control is ECoG [@makin2020machine], and the best later ZuCo decoder is the first to separate EEG from noise on a matched protocol."
+ },
+ "position": "At first public (arXiv, 2024-05) this was the first noise-input test of ZuCo EEG-to-text decoders: BART scored 13.7% BLEU-1 on EEG without teacher forcing against 14.2% when trained and tested on noise, and 39.3% against 39.7% with teacher forcing (Table 1), with no earlier ZuCo noise baseline (Appendix); today the best ZuCo decoder that separates the two reaches 2.71% content recall on EEG against 0.04% on noise. The paper changed one component, the evaluation protocol, and it is ahead: none of the 36 earlier brain-signal language decoders pairs a noise-input control with a teacher-forced versus free-running comparison of one decoder (Appendix). Its central finding holds and was later confirmed on three ZuCo models, which perform identically once teacher forcing is removed. It overreaches in three places: it calls the noise baseline novel without citing a 2020 retrain-on-noise control, extends its verdict to \"current approaches\" from one encoder family, and states a threefold teacher-forcing inflation that BLEU-1 does not show for BART and T5. Its per-task split ignores ZuCo's cross-task sentence repeats."
+}
