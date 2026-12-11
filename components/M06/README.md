@@ -1481,6 +1481,82 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: The Mandarin lip-reading decoder population (plan.population), classified from the full text (reference list removed) by the intermediate units named: pinyin or syllables, explicit tone prediction or tone labels, a multi-stage cascade, or none (direct characters or word classes). Boundary: counts are mentions (pattern match, upper bound; related-work discussion included); a study counts under every design its text names; versions once. Population: Mandarin lip-reading decoders: text-output lip-reading, VSR or AVSR systems that take lip or face video at test and report a result on a Mandarin corpus (LRW-1000, CMLR, CAS-VSR, CN-CVS, CNVSRC, MAVD, own corpora). Excluded: perception, neuroimaging and education studies, surveys, dataset or challenge description papers that report no decoder (dataset papers with baseline decoders such as LRW-1000 are included), enhancement, separation, synthesis and talking-face generation, cued speech, keyword spotting, non-visual modalities, non-Mandarin decoders. Versions merged by title (titles filled from manifests). Dated by first public version against 2019-08 (window 2019-02 to 2020-02 = concurrent).
 - Used in: [A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading](../../reviews/a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading/)
 
+## mandarin-sentence-lipreading-cascade-free-phonetic-supervision
+
+- Table: [`mandarin-sentence-lipreading-cascade-free-phonetic-supervision.csv`](mandarin-sentence-lipreading-cascade-free-phonetic-supervision.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Mandarin sentence-level lip-reading decoders: VSR or AVSR systems that take lip or face video at test and output Chinese character (or subword) sequences on a Mandarin sentence corpus (CMLR, CN-CVS, CNVSRC, MISP, Chinese-LiPS, own corpora), including challenge or dataset papers that report decoders, and the decoders the target cites in its CMLR comparison (no source text for five of them, counted as unclassified). Each study is labelled by its intermediate-unit design: pinyin or phonetic cascade (the character stage consumes the predicted intermediate); phonetic supervision of the visual encoder without a cascade (joint or pre-training); direct characters or subwords with no phonetic unit; frame-level alignment to audio units; speech as intermediate. Excluded: word-level classification (LRW-1000, CAS-VSR-W1k), keyword spotting, synthesis, enhancement, perception and neural studies, non-Mandarin decoders. Versions merged by title; dated by first public version against 2026-03.
+- Used in: [Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment](../../reviews/cascade-free-mandarin-visual-speech-recognition-via-semantic-guided-cross-representation-alignment/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| LinProVSR: Linguistics-Knowledge Guided Progressive Disambiguation Network for Visual Speech Recognition | 2026 |  |
+| AudioVSR: Enhancing Video Speech Recognition with Audio Data | 2024 |  |
+| MISP-Meeting: A Real-World Dataset with Multimodal Cues for Long-form Meeting Transcription and Summarization | 2025 |  |
+| A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading |  |  |
+| Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| Visual Speech Recognition for Multiple Languages in the Wild |  |  |
+| LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers |  |  |
+| MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition |  |  |
+| The NPU-ASLP System for Audio-Visual Speech Recognition in MISP 2022 Challenge |  |  |
+| Learning Cross-Lingual Visual Speech Representations | 2023 |  |
+| Improving Audio-Visual Speech Recognition by Lip-Subword Correlation Based Visual Pre-training and Cross-Modal Fusion Encoder |  |  |
+| The GUA-Speech System Description for CNVSRC Challenge 2023 |  |  |
+| Hourglass-AVSR: Down-Up Sampling-based Computational Efficiency Model for Audio-Visual Speech Recognition |  |  |
+| MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition |  |  |
+| Multichannel AV-wav2vec2: A Framework for Learning Multichannel Multi-Modal Speech Representation |  |  |
+| The NPU-ASLP-LiAuto System Description for Visual Speech Recognition in CNVSRC 2023 |  |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition |  |  |
+| JEP-KD: Joint-Embedding Predictive Architecture Based Knowledge Distillation for Visual Speech Recognition |  |  |
+| CNVSRC 2023: The First Chinese Continuous Visual Speech Recognition Challenge |  |  |
+| The NPU-ASLP System Description for Visual Speech Recognition in CNVSRC 2024 |  |  |
+| ALIGNVSR: Audio-Visual Cross-Modal Alignment for Visual Speech Recognition | 2024 |  |
+| AlignVSR: Audio-Visual Cross-Modal Alignment for Visual Speech Recognition |  |  |
+| Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation |  |  |
+| Chinese-LiPS: A Chinese audio-visual speech recognition dataset with Lip-reading and Presentation Slides |  |  |
+| CNVSRC 2024: The Second Chinese Continuous Visual Speech Recognition Challenge |  |  |
+| Leveraging Large Language Models in Visual Speech Recognition: Model Scaling, Context-Aware Decoding, and Iterative Polishing |  |  |
+| Learning Speaker-Invariant Visual Features for Lipreading |  |  |
+| AISHELL6-WHISPER: A Chinese Mandarin Audio-Visual Whisper Speech Dataset with Speech Recognition Baselines | 2025 |  |
+| AISHELL6-Whisper: A Chinese Mandarin Audio-visual Whisper Speech Dataset with Speech Recognition Baselines |  |  |
+| AISHELL6-whisper: A Chinese Mandarin Audio-visual WHISPER SPEECH Dataset with Speech Recognition Baselines | 2025 |  |
+| VALLR-Pin: Uncertainty-Factorized Visual Speech Recognition for Mandarin with Pinyin Guidance | 2025 |  |
+| VALLR-Pin: Uncertainty-Factorized Visual Speech Recognition for Mandarin with Pinyin Guidance |  |  |
+| MA-LipNet: Multi-Dimensional Attention Networks for Robust Lipreading | 2026 |  |
+| MA-LipNet: Multi-Dimensional Attention Networks for Robust Lipreading |  |  |
+| Multi-Dimensional Attention Networks for Robust Lipreading | 2026 |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning | 2026 |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning | 2026 |  |
+| Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment | 2026 |  |
+| When AVSR Meets Video Conferencing: Dataset, Degradation, and the Hidden Mechanism Behind Performance Collapse | 2026 |  |
+| Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning |  |  |
+| Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment |  |  |
+| When AVSR Meets Video Conferencing: Dataset, Degradation, and the Hidden Mechanism Behind Performance Collapse |  |  |
+| M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition |  |  |
+| LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines | 2026 |  |
+| LoopVSR: A Loop Engineering Framework for Automated Repair of Visual Speech Recognition Inference Pipelines | 2026 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| MixSpeech: Cross-Modality Self-Learning with Audio-Visual Stream Mixup for Visual Speech Translation and Recognition | 2023 |  |
+| A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-Visual Speech Recognition | 2024 |  |
+| Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation | 2025 |  |
+| LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers | 2023 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading | 2019 |  |
+| Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers | 2020 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+| CNVSRC 2023: The First Chinese Continuous Visual Speech Recognition Challenge | 2024 |  |
+| Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis | 2022 |  |
+| Audio-Visual Speech Recognition in MISP2021 Challenge: Dataset Release and Deep Analysis |  |  |
+| CNVSRC 2023: The First Chinese Continuous Visual Speech Recognition Challenge | 2024 |  |
+| CNVSRC 2023: The First Chinese Continuous Visual Speech Recognition Challenge | 2024 |  |
+| CNVSRC 2024: The Second Chinese Continuous Visual Speech Recognition Challenge | 2025 |  |
+| CNVSRC 2024: The Second Chinese Continuous Visual Speech Recognition Challenge | 2025 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+| CMTD: Cascaded Multi-Token Disambiguation Model for Lip Reading | 2026 |  |
+
 ## measured-tongue-data-to-3d-tongue-model
 
 - Table: [`measured-tongue-data-to-3d-tongue-model.csv`](measured-tongue-data-to-3d-tongue-model.csv) (7345 slot-filled, 145 pattern match, usual design in 5, 4 read in full)
