@@ -286,6 +286,28 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Automatic lipreading using convolutional neural networks and orthogonal moments |  |  |
 | Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition |  |  |
 
+## avletters2-speaker-independent-letter-recognition
+
+- Table: [`avletters2-speaker-independent-letter-recognition.csv`](avletters2-speaker-independent-letter-recognition.csv) (7345 slot-filled, 34 pattern match, usual design in 8, 6 read in full)
+- Inclusion rule: Recognizers that report a visual-only test result on AVLetters2 (any protocol, the A-F subset included), merged by real title, plus every AVLetters2 decoder the target cites and every earlier AVLetters2 result listed in the comparison table of the closest prior; each labelled by design (hand-engineered features with HMM, kernel or forest classifier; learned features; CNN with a recurrent back end; attention) and by protocol (five-fold speaker-held-out 26-letter accuracy as defined by Cox et al. 2008, or another split). Boundary: audio at test, unsupervised-only use of the corpus, related-work or corpus-overview mentions, theses that collect included papers, and surveys are excluded; dated against 2026-03 (prior before 2025-09, [concurrent] 2025-09 to 2026-09, [later] after).
+- Used in: [Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition](../../reviews/neural-network-based-on-convolutional-recurrent-layers-and-an-attention-mechanism-for-visual-spe/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| The challenge of multispeaker lip-reading |  |  |
+| Comparison of human and machine-based lip-reading |  |  |
+| Which phoneme-to-viseme maps best improve visual-only computer lip-reading? |  |  |
+| Speaker-independent machine lip-reading with speaker-dependent viseme classifiers |  |  |
+| Phoneme-to-viseme mappings: the good, the bad, and the ugly |  |  |
+| Comparing heterogeneous visual gestures for measuring the diversity of visual speech signals |  |  |
+| Dense Multimodal Fusion for Hierarchically Joint Representation |  |  |
+| End-to-End Visual Speech Recognition for Small-Scale Datasets |  |  |
+| Automatic lipreading using convolutional neural networks and orthogonal moments |  |  |
+| Unsupervised Random Forest Manifold Alignment for Lipreading |  |  |
+| Lip-based visual speech recognition system |  |  |
+| Temporal Multimodal Learning in Audiovisual Speech Recognition |  |  |
+| Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition |  |  |
+
 ## avsr-audio-feature-denoising
 
 - Table: [`avsr-audio-feature-denoising.csv`](avsr-audio-feature-denoising.csv) (7345 slot-filled, 349 pattern match, usual design in 29, 2 read in full)
