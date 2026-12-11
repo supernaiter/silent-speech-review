@@ -1,0 +1,76 @@
+{
+ "target": "isca-sonkar26_interspeech",
+ "first_public": "2026-09",
+ "window": {
+  "prior_before": "2026-03",
+  "concurrent": "2026-03 to 2027-03"
+ },
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "lineage": "TaL corpus protocol: read audible speech"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "parallel audio, 80-band mel targets"
+  },
+  "M03": {
+   "class": "incidental",
+   "note": "multi-speaker pre-training and per-speaker fine-tuning; priors TaL 2021, TaLNet 2021, Toth 2023; no audit, no count"
+  },
+  "M04": {
+   "class": "incidental",
+   "note": "utterance type not stated; silent-speech framing"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "TaL midsagittal ultrasound scanlines, converted to a 64x64 wedge"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "ultrasound-to-speech-temporal-self-attention",
+     "inclusion_rule": "see audit",
+     "design_field": "temporal layer over frames: 3D conv / ConvLSTM / conv+recurrent / self-attention",
+     "metric": "ASR WER on synthesized speech, TaL1 tongue only"
+    }
+   ]
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "none"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "mel spectrogram to HiFi-GAN waveform, as in Conformer-U2S 2025"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "none"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "none"
+  },
+  "M11": {
+   "class": "incidental",
+   "note": "WER reference text not stated"
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "ultrasound-to-speech-output-evaluation",
+     "inclusion_rule": "see audit key inclusion_rule_<slug>",
+     "design_field": "recognizer scoring with natural-speech reference",
+     "metric": "recognizer WER on natural recordings reported or not"
+    }
+   ]
+  },
+  "M13": {
+   "class": "incidental",
+   "note": "real-time claim without latency"
+  }
+ }
+}

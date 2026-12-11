@@ -1,0 +1,790 @@
+{
+ "target": {
+  "pid": "isca-sonkar26_interspeech",
+  "title": "Tongue2Speech: Real-Time Speech Synthesis from Tongue Ultrasound Videos via Spatiotemporal Transformers",
+  "authors": [
+   "Sonkar, Yash",
+   "Kilaru, Yasaswi",
+   "Yelimeli, Sudheera",
+   "Shah, Neil",
+   "Gandhi, Vineet"
+  ],
+  "venue": "Interspeech 2026, pp. 6856-6860",
+  "first_public": "2026-09",
+  "version": "ISCA archive proceedings PDF, DOI 10.21437/Interspeech.2026-3023; no preprint found",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-2 from the extracted text; Fig. 1-2 captions",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Overall TaL1 WER of Tongue2Speech",
+   "quote": "It achieves the lowest overall WER of 15.93%",
+   "loc": "Sec. 6.1; Table 1",
+   "value": "15.93",
+   "unit": "% WER",
+   "condition": "TaL1 single speaker, Days 2-6, Whisper Medium ASR on synthesized speech"
+  },
+  {
+   "id": "t2",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Strongest own variant (3D-CNN+BiLSTM w/ Skip) and margin",
+   "quote": "improving over the strongest baseline (3D-CNN+BiLSTM w/ Skip, 24.15%) by more than 8 absolute points",
+   "loc": "Sec. 6.1; Table 1",
+   "value": "24.15",
+   "unit": "% WER",
+   "condition": "TaL1 single speaker, Days 2-6, Whisper Medium ASR on synthesized speech"
+  },
+  {
+   "id": "t3",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Re-implemented Conformer-U2S and STN-CNN overall WER near 99% (Table 1: 99.26 and 99.08)",
+   "quote": "indicating effectively unintelligible output",
+   "loc": "Sec. 6.1; Table 1",
+   "value": "99.26",
+   "unit": "% WER",
+   "condition": "TaL1 single speaker, Days 2-6, Whisper Medium ASR on synthesized speech; STN-CNN 99.08"
+  },
+  {
+   "id": "t4",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Both external baselines re-implemented without source code",
+   "quote": "Since the source code for Conformer-U2S and STN-CNN is not publicly available, we re-implement both methods.",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t5",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors note re-implemented MSE may differ from originals",
+   "quote": "",
+   "loc": "Sec. 5",
+   "quote_sha1": "cfb760de3a9dc0100674d8655a5293fb7c5d4597"
+  },
+  {
+   "id": "t6",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "External baselines trained with MSE, own models with L1",
+   "quote": "",
+   "loc": "Sec. 5",
+   "quote_sha1": "533e4460e68a23406bdaebab4a4aa206033085c1"
+  },
+  {
+   "id": "t7",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors attribute the external baselines' failure to the architectures",
+   "quote": "these architectures fail to learn a meaningful articulatory-to-acoustic mapping under the current experimental setup",
+   "loc": "Sec. 6.1"
+  },
+  {
+   "id": "t8",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "TaL80 multi-speaker WER: Tongue2Speech 31.64, 3D-CNN+BiLSTM 42.46, skip 33.23",
+   "quote": "Tongue2Speech achieves the lowest WER (31.64%), outperforming 3D-CNN+BiLSTM (42.46%) and the skip variant (33.23%).",
+   "loc": "Sec. 6.2; Table 2",
+   "value": "31.64",
+   "unit": "% WER",
+   "condition": "81 TaL80 speakers pooled, 95/5 utterance-level split"
+  },
+  {
+   "id": "t9",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Multi-speaker split is random at utterance level, so test speakers are training speakers",
+   "quote": "All 81 speakers are pooled and partitioned using a 95/5 train",
+   "loc": "Sec. 6.2 A"
+  },
+  {
+   "id": "t10",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Personalization protocol: 77 training speakers, 4 held out, fine-tune on 95% for 20 epochs",
+   "quote": "Tongue2Speech is first trained on 77 speakers (1500 epochs), with four speakers (IDs 78",
+   "loc": "Sec. 6.2 B"
+  },
+  {
+   "id": "t11",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "WER after fine-tuning on held-out speakers 78-81",
+   "quote": "After fine-tuning, WER ranges between 27.62",
+   "loc": "Sec. 6.2 B; Table 2",
+   "value": "27.62-46.07",
+   "unit": "% WER",
+   "condition": "speakers 78-81, fine-tuned on 95% of own data, tested on 5%"
+  },
+  {
+   "id": "t12",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Claim that fine-tuning restores intelligibility for unseen users",
+   "quote": "speaker-specific fine tuning significantly restores intelligibility for unseen users",
+   "loc": "Sec. 1 (contributions)"
+  },
+  {
+   "id": "t13",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M03",
+   "text": "No WER of the 77-speaker model on speakers 78-81 before fine-tuning, and no speaker-dependent model trained only on their data; Table 2 lists only post-fine-tuning values",
+   "quote": "",
+   "loc": "Sec. 6.2 B; Table 2"
+  },
+  {
+   "id": "t14",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M13",
+   "text": "Real-time claim rests on parameter count",
+   "quote": "The lightweight, non-autoregressive design uses only 19.17M parameters (6.25M excluding the vocoder), enabling real-time applications.",
+   "loc": "Sec. 1 (contributions)",
+   "value": "19.17",
+   "unit": "M parameters"
+  },
+  {
+   "id": "t15",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M13",
+   "text": "No latency, real-time factor, hardware or streaming test; attention masking (causal or not) and look-ahead of the 3D convolutions and Transformer not stated",
+   "quote": "",
+   "loc": "Sec. 4; Sec. 6"
+  },
+  {
+   "id": "t16",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Recognizer used for WER",
+   "quote": "Synthesized speech is evaluated using OpenAI Whisper Medium ASR",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t17",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No WER of Whisper Medium on the natural test recordings; TaL1 train/test partition per day not stated; number of runs or seeds not stated",
+   "quote": "",
+   "loc": "Sec. 3; Sec. 5; Sec. 6.1"
+  },
+  {
+   "id": "t18",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Claim that WER-based multi-speaker assessment is scarce",
+   "quote": "Large-scale multi-speaker WER-based assessment remains scarce, particularly for tongue-only systems",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t19",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Claim that personalization is little studied",
+   "quote": "speaker personalization has received relatively little attention in U2S synthesis",
+   "loc": "Sec. 2"
+  },
+  {
+   "id": "t20",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Claim that self-attention is underexplored",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "c5dcc4fe30fd103f1d9adf58ecacc84f9b8473de"
+  },
+  {
+   "id": "t21",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Day 1 of TaL1 excluded",
+   "quote": "Day 1 is excluded due to synchronization issues.",
+   "loc": "Sec. 6.1"
+  },
+  {
+   "id": "t22",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors note session variability",
+   "quote": "",
+   "loc": "Sec. 6.1",
+   "value": "9",
+   "unit": "WER points",
+   "quote_sha1": "8b27e24bf83d8335634b684e8d2876097b6f77a0"
+  },
+  {
+   "id": "t23",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Backbone: six-layer encoder-only Transformer on per-frame 3D-conv embeddings",
+   "quote": "The resulting latent sequence is processed by an encoder-only Transformer with six layers, eight attention heads per layer",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t24",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "2D-CNN+BiLSTM 60.29 vs 3D-CNN+BiLSTM 36.46 on TaL1",
+   "quote": "",
+   "loc": "Sec. 6.1; Table 1",
+   "value": "36.46",
+   "unit": "% WER",
+   "condition": "TaL1 single speaker, Days 2-6, Whisper Medium ASR on synthesized speech",
+   "quote_sha1": "af19095bace592d5bdcd752e8148043f948d060f"
+  },
+  {
+   "id": "t25",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Re-implemented Conformer-U2S uses one Conformer block on resized 2D scanline frames",
+   "quote": "",
+   "loc": "Sec. 5",
+   "quote_sha1": "1b079a5255394c3b9c20e09fa716af889527ad5b"
+  },
+  {
+   "id": "t26",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Authors concede zero-shot multi-speaker performance is challenging",
+   "quote": "We show that zero-shot multi-speaker performance remains challenging",
+   "loc": "Sec. 1 (contributions)"
+  },
+  {
+   "id": "t27",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Authors list cross-speaker generalization and personalization as open",
+   "quote": "",
+   "loc": "Sec. 7",
+   "quote_sha1": "4f757fb32983e98a436ca587e59e553b5c87c8c7"
+  },
+  {
+   "id": "t28",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Parameter split: 6.25M front end and Transformer, 13.92M vocoder",
+   "quote": "",
+   "loc": "Sec. 4",
+   "value": "6.25",
+   "unit": "M parameters",
+   "quote_sha1": "2d259fcd1ec4cb2ded74bf87a1d9184867f649f7"
+  },
+  {
+   "id": "t29",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Tongue-only ultrasound input in Cartesian wedge, 64x64",
+   "quote": "",
+   "loc": "Sec. 3",
+   "quote_sha1": "d02549669d7e9c1225faee589c2dc620940b9f6c"
+  },
+  {
+   "id": "p1",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "TaL corpus paper: speaker-dependent TaL1 tongue-only synthesis WER 27.9 (MCD 2.99), 3D-CNN+BLSTM, STRAIGHT vocoder",
+   "quote": "Tongue 2.99 27.9",
+   "loc": "Table 6",
+   "value": "27.9",
+   "unit": "% WER",
+   "condition": "TaL1 Days 2-6, speaker dependent, ESPnet ASR on synthesized speech"
+  },
+  {
+   "id": "p2",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "TaL corpus paper scores synthesized speech with an ESPnet ASR model",
+   "quote": "we decode the synthesized samples with an open-source ASR model based on ESPnet",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "p3",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Recognizer WER on natural speech: 0.5% TaL1, 3.5% TaL80",
+   "quote": "achieves a WER of 0.5% and 3.5% for TaL1 and TaL80, respectively",
+   "loc": "Sec. 3.2",
+   "value": "0.5",
+   "unit": "% WER"
+  },
+  {
+   "id": "p4",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "TaL1 speaker-dependent synthesis uses Days 2-6",
+   "quote": "",
+   "loc": "Sec. 3.2",
+   "quote_sha1": "f69799e37078bd741e50c105443099594e5554f3"
+  },
+  {
+   "id": "p5",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Days 2-6 evaluated leaving one session out",
+   "quote": "evaluated using cross-validation, leaving one recording session out for testing",
+   "loc": "Sec. 3.1"
+  },
+  {
+   "id": "p6",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "TaL80 multi-speaker tongue-only synthesis WER 56.5 +/- 11.0 across 75 speakers",
+   "quote": "Tongue 3.35 ±0.16 56.5 ±11.0",
+   "loc": "Table 6",
+   "value": "56.5",
+   "unit": "% WER",
+   "condition": "75 TaL80 speakers, per-speaker fine-tuning, 24 shared test utterances per speaker"
+  },
+  {
+   "id": "p7",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Multi-speaker model pre-trained on 75 speakers then fine-tuned per speaker",
+   "quote": "pre-trained on all 75 training speakers",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "p8",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Multi-speaker model fine-tuned on TaL1 (a speaker outside the 75): tongue+lips WER 14.0",
+   "quote": "",
+   "loc": "Table 6",
+   "value": "14.0",
+   "unit": "% WER",
+   "condition": "tongue and lips",
+   "quote_sha1": "8c1e91c5c0ed436800241746d7692430df897477"
+  },
+  {
+   "id": "p9",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "TaL corpus synthesis model: 3D-CNN encoder and 2-layer BLSTM decoder",
+   "quote": "Decoder 2-layer BLSTM, 256 units in each direction",
+   "loc": "Table 5"
+  },
+  {
+   "id": "p10",
+   "paper": "doi-10.1609-aaai.v35i16.17693",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "TaLNet: tongue+lips WER 36.5 on 75 TaL80 speakers with ESPnet ASR",
+   "quote": "When using an ASR model decoding the recovery speech, the WER of our proposed method shows a relative reduction of over 30% compared to baselines.",
+   "loc": "Abstract; Table 1",
+   "value": "36.5",
+   "unit": "% WER",
+   "condition": "75 speakers, tongue and lips, per-speaker fine-tuning"
+  },
+  {
+   "id": "p11",
+   "paper": "doi-10.1609-aaai.v35i16.17693",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "TaLNet stage 4: per-speaker fine-tuning",
+   "quote": "TaLNet is fine-tuned on each speaker with a small learning rate",
+   "loc": "Sec. Method, Stage 4"
+  },
+  {
+   "id": "p12",
+   "paper": "isca-ibrahimov25_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Conformer-U2S: speaker-specific models on four TaL80 speakers",
+   "quote": "Speaker-specific models were trained on the data of four speakers from the Ultrasuite-Tal80 dataset",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p13",
+   "paper": "isca-ibrahimov25_interspeech",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Conformer-U2S matched its 2D-CNN baseline; Conformer+BiLSTM preferred in MUSHRA",
+   "quote": "Conformer Base matched the performance of the baseline along with a 3",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p14",
+   "paper": "isca-ibrahimov25_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Conformer block: 256-dim encoder, 32 heads, kernel 31",
+   "quote": "",
+   "loc": "Sec. 3.3",
+   "quote_sha1": "e37317d3ed07d0aaad57adde53aa67f3ae0b6953"
+  },
+  {
+   "id": "p15",
+   "paper": "arxiv-2305.19130",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "STN adaptation of a multi-speaker network to a new speaker; MSE reduction relative to retraining the whole network",
+   "quote": "might allow to reduce MSE by 88% on the average, compared to retraining the whole network",
+   "loc": "Abstract",
+   "value": "88",
+   "unit": "% MSE reduction"
+  },
+  {
+   "id": "p16",
+   "paper": "doi-10.12700-aph.17.7.2020.7.6",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Session adaptation of ultrasound-to-speech DNNs",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "dbdf9f0b2d8fff59363f18aee35a47c084c3d416"
+  },
+  {
+   "id": "p17",
+   "paper": "doi-10.1145-3290605.3300376",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "SottoVoce scores synthesized commands with Google cloud speech-to-text",
+   "quote": "",
+   "loc": "Sec. Evaluation",
+   "quote_sha1": "7a85ff1abcdfff4dfd4be89eee4533850fdcf1b8"
+  },
+  {
+   "id": "p18",
+   "paper": "arxiv-2304.05574",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Zheng 2023 scores reconstructed speech with an ASR model",
+   "quote": "When using an automatic speech recognition (ASR) model to measure intelligibility, the word error rate (WER) of our proposed method decreases by over 15% compared to the baseline.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p19",
+   "paper": "doi-10.1109-tnsre.2024.3520498",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Mandarin reconstruction scored by a pretrained ASR model (CER)",
+   "quote": "",
+   "loc": "Sec. Evaluation",
+   "quote_sha1": "48963b005b3c1c5e2ff3eb6749ba126ae8c8b896"
+  },
+  {
+   "id": "p20",
+   "paper": "doi-10.21437-ssw.2025-24",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "SSW 2025 whispered/silent study: 2D-CNN mapping scored by a phone-level ASR system",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "b67c3c9c9039f169e31553eb4bc860d9c8013e79"
+  },
+  {
+   "id": "c1",
+   "paper": "isca-ibrahimov26-tongueroi",
+   "role": "concurrent",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Concurrent Interspeech 2026: dual encoder with cross-attention gating, MSE/MCD/PESQ/MOSnet, four TaL80 speakers",
+   "quote": "",
+   "loc": "Abstract",
+   "quote_sha1": "2c80d93126c82be848c6cf1bbbbfc08fb1a62ae0"
+  },
+  {
+   "id": "t30",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Skip variant differs from Tongue2Speech in block count and pooling, not only the temporal layer",
+   "quote": "uses a three-stage 3D convolutional encoder",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t31",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M04",
+   "text": "Abstract frames the result as a pathway to silent speech synthesis",
+   "quote": "These results highlight tongue-only ultrasound as a promising pathway toward practical silent speech synthesis.",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t32",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M04",
+   "text": "Utterance types used from TaL (read audible, shared prompts, silent, whispered) are not stated, nor whether shared prompts read by every TaL80 speaker were kept out of the test split; WER reference text (prompt or transcript) not stated",
+   "quote": "",
+   "loc": "Sec. 3; Sec. 6.2"
+  },
+  {
+   "id": "t33",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "WER presented as moving beyond spectral metrics",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "2ab6b4c8ebf9e0917bea85aab0c87a884e3f2d9a"
+  },
+  {
+   "id": "t34",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Headline claim of outperforming six baselines",
+   "quote": "outperforming six strong baselines",
+   "loc": "Abstract"
+  },
+  {
+   "id": "t35",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "TaL80 speakers each have one session; TaL1 has six sessions of one speaker",
+   "quote": "",
+   "loc": "Sec. 3",
+   "quote_sha1": "5d6a6b12d42c0b172197ce50849be434d422b0c1"
+  },
+  {
+   "id": "p22",
+   "paper": "arxiv-2304.05574",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M04",
+   "text": "Zheng 2023 targets speech reconstructed from silent articulation in TaL",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "937d70a1816a99700af6ff8b193fdd28727c49b6"
+  },
+  {
+   "id": "p23",
+   "paper": "arxiv-2011.09804",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "TaL corpus recognizer chosen because it is not trained on the target speakers",
+   "quote": "as it is not trained on audio data from the target speakers",
+   "loc": "Sec. 3.2"
+  },
+  {
+   "id": "p24",
+   "paper": "doi-10.1609-aaai.v35i16.17693",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "TaLNet natural test speech with the same recognizer: 3.55% WER",
+   "quote": "the natural test speech measured 1.55% (CER) and 3.55% (WER)",
+   "loc": "Sec. Experiments",
+   "value": "3.55",
+   "unit": "% WER"
+  },
+  {
+   "id": "t36",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Authors' own 3D-CNN variant also collapses: per-day WER 100.00/98.47/100.00/98.67/99.28, overall 99.26, identical to Conformer-U2S on every day; MSE 3.155",
+   "quote": "Systems relying solely on convolution or weak temporal aggregation",
+   "loc": "Table 1; Sec. 6.1",
+   "value": "99.26",
+   "unit": "% WER",
+   "condition": "3D-CNN overall MSE 3.155"
+  },
+  {
+   "id": "t37",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Per-day WER Tongue2Speech vs 3D-CNN+BiLSTM+Skip: Day 2 16.45 vs 21.55, Day 3 14.96 vs 15.61, Day 4 20.79 vs 28.12, Day 5 11.76 vs 24.24, Day 6 15.93 vs 30.24",
+   "quote": "Tongue2Speech achieves the best overall intelligibility and performs particularly well on Days 2&5",
+   "loc": "Table 1; Sec. 6.1",
+   "value": "14.96",
+   "unit": "% WER",
+   "condition": "Day 3; skip variant 15.61"
+  },
+  {
+   "id": "t38",
+   "paper": "isca-sonkar26_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Headline intelligibility claim",
+   "quote": "Our method achieves high-fidelity reconstruction with WERs of 16% in single-speaker and 31% in multi-speaker evaluations, demonstrating that natural sounding and intelligible U2S is achievable",
+   "loc": "Sec. 1 (contributions)"
+  },
+  {
+   "id": "p25",
+   "paper": "arxiv-2304.05574",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Zheng 2023 reports recognizer WER on natural recordings: 4.110% vocalized",
+   "quote": "For reference, the mean WER of all the vocalized natural recordings in the test set was 4.110%",
+   "loc": "Sec. 4.3",
+   "value": "4.110",
+   "unit": "% WER"
+  },
+  {
+   "id": "p26",
+   "paper": "arxiv-2205.02058",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "SVTS video-to-speech: 3D convolutional stem plus ResNet-18 feeding a conformer, mel prediction with neural vocoder",
+   "quote": "a visual encoder composed of a 3D convolutional stem",
+   "loc": "Sec. 2.1"
+  },
+  {
+   "id": "p27",
+   "paper": "doi-10.1109-tnsre.2024.3520498",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Mandarin study: three 1D convolution layers over the frame sequence",
+   "quote": "which consist of three 1D convolution layers",
+   "loc": "Sec. Method"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Does the target report the WER of the 77-speaker model on held-out speakers 78-81 before fine-tuning?",
+   "answer": "No. Sec. 6.2 B and Table 2 give only post-fine-tuning values (27.62-46.07%).",
+   "entry_ids": [
+    "t11",
+    "t13"
+   ]
+  },
+  {
+   "q": "Does the target state the TaL1 train/test partition behind the per-day rows of Table 1?",
+   "answer": "No. Sec. 5 says all baselines share the same data splits but the split is not described; Sec. 6.1 only says Day 1 is excluded.",
+   "entry_ids": [
+    "t17",
+    "t21"
+   ]
+  },
+  {
+   "q": "Does the target report latency or a real-time factor?",
+   "answer": "No. Only parameter counts (Sec. 1, Sec. 4).",
+   "entry_ids": [
+    "t14",
+    "t15"
+   ]
+  }
+ ],
+ "cited_by_target": {
+  "M06": [
+   "isca-csapo17-us2speech",
+   "isca-ibrahimov25_interspeech",
+   "arxiv-2305.19130",
+   "arxiv-2107.12051",
+   "doi-10.21437-ssw-2023-36",
+   "isca-csapo20b-uswaveglow",
+   "isca-toth18-multitask",
+   "doi-10.21437-interspeech.2021-1466"
+  ],
+  "M12": [
+   "arxiv-2011.09804"
+  ],
+  "outside_collection": [
+   "Denby and Stone 2004 (ICASSP)",
+   "Denby et al. 2006 (ICASSP)",
+   "Juanpere and Csapo 2019 (Acta Acustica)"
+  ]
+ },
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
