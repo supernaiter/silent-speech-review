@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Contrastive training to frozen wav2vec2 features"
+     ],
+     "field": "Contrastive alignment to speech features",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Settings only in code."
+    },
+    "M02": {
+     "choice": [
+      "Matched audio segment, in-batch negatives"
+     ],
+     "field": "Paired audio targets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M03": {
+     "choice": [
+      "Participant layer; weight and thresholds set on validation"
+     ],
+     "field": "Participant layer, shared model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Validation size not stated."
+    },
+    "M04": {
+     "choice": [
+      "Passive listening (English, Dutch)"
+     ],
+     "field": "Passive listening",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M05": {
+     "choice": [
+      "208/272-channel MEG, 3-s windows"
+     ],
+     "field": "Whole-head MEG or EEG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Preprocessing only in code."
+    },
+    "M06": {
+     "choice": [
+      "Retrieval decoder; 44.42% top-1 (MEG-MASC)"
+     ],
+     "field": "Contrastive retrieval",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Local decoder reproduces the same group's earlier decoder."
+    },
+    "M07": {
+     "choice": [
+      "Shallow fusion of history or Qwen3-4B prior"
+     ],
+     "field": "Pretrained language model; of 238",
+     "n": 238,
+     "matched": 75,
+     "verdict": "standard",
+     "note": "Re-tuned form of the same group's context bias; 58.82% vs 52.1% on the same pool."
+    },
+    "M08": {
+     "choice": [
+      "Sets gated by estimator on local, fused, prior scores"
+     ],
+     "field": "One fused or single score; of 3 classified",
+     "n": 3,
+     "matched": 3,
+     "verdict": "ahead",
+     "note": "74.5% vs 56.7% emission; fused-score features carry most of the gain."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "–"
+    },
+    "M10": {
+     "choice": [
+      "Offline repair labels only"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "–"
+    },
+    "M11": {
+     "choice": [
+      "Stimulus split; participants shared"
+     ],
+     "field": "Held-out segments, seen participants",
+     "matched": null,
+     "verdict": "standard",
+     "note": "MOUS test counts not stated."
+    },
+    "M12": {
+     "choice": [
+      "Rank-conditioned AUROC; participant bootstrap"
+     ],
+     "field": "Top-1/top-10 accuracy",
+     "matched": null,
+     "verdict": "standard",
+     "note": "–"
+    },
+    "M13": {
+     "choice": [
+      "Offline study"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "–"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "short": "Best matched top-1 with a contextual prior on MEG speech retrieval (58.8% vs 52.1%); its confidence-gated set output is new, though most of its gain comes from richer fused scores.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "heard-speech MEG retrieval of 3-s audio segments with a contextual prior, top-1 on the same pools and stimulus-identity split (MEG-MASC 1,464 candidates; MOUS 825)",
+  "paper": "58.82% (MEG-MASC) and 29.98% (MOUS) with the history prior; local decoder 44.42% and 21.72% (Table 1)",
+  "prior_best": "52.1% and 28.6% with the same group's sentence-context bias, local 44.4% and 21.7% [@zhang2026what]",
+  "today": "58.82% and 29.98% remain the best matched figures; context-free results on other pools (41.3% among 1,363 MEG-MASC segments [@defossez2023decoding]) are not matched",
+  "basis": "Same pools, split, metric and local scores as the earlier same-group paper; the gain (6.7 and 1.4 points) comes from re-tuning the same additive sentence-bucket design."
+ },
+ "position": "On heard-speech segment retrieval with a contextual prior, the paper's history prior [@zhang2026confidence] reaches 58.82% top-1 among 1,464 MEG-MASC candidates and 29.98% among 825 MOUS candidates (Table 1), a new best against the same group's earlier sentence-context bias on the identical pools and split, 52.1% and 28.6% [@zhang2026what], and still the best matched figure today; the local decoder only reproduces that paper's 44.4% and 21.7%. Context-free results on other pools [@defossez2023decoding] are not matched. The paper changes one component, the output (M08): candidate sets gated by an estimator that reads the pre-fusion local scores and the prior's own scores, ahead of the three classified earlier confidence-gated neural decoders, which read one fused or single score (Appendix). Most of that gain comes from reading six fused-score features instead of one margin; the local and prior features add less (Table 25). The contextual prior (M07) is standard additive fusion; the history prior is a re-tuned form of the same group's sentence-context bias [@zhang2026what]. Under the history prior, the fusion-weight \"causal intervention\" largely tracks the authors' own bound."
+}

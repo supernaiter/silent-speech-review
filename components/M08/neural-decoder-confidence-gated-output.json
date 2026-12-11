@@ -1,0 +1,2299 @@
+{
+ "topic": "neural-decoder-confidence-gated-output",
+ "slot": "M08",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)^(?=.*\\b(meg|scalp_eeg|eeg|ecog|intracortical\\w*|seeg|fmri|fnirs)\\b)(?=.*(selective output|abstain|abstention|dynamic stopping|confidence[- ](threshold|gated|aware|based|estimat)|prediction sets?|conformal (prediction|calibration)|reject option|uncertainty[- ](aware|threshold)))",
+ "scope": "ledger",
+ "fulltext_pattern": "\\babstain\\w* from decoding|abstention|reject option|selective (prediction|classification|output)|prediction sets?\\b|conformal (prediction|calibration)|dynamic stopping|confidence threshold|probability threshold|uncertainty[- ]aware decod|confidence[- ]aware",
+ "inclusion_rule": "Language or communication decoders driven by a neural recording (EEG, MEG, ECoG, intracortical, fMRI, fNIRS) that accept, withhold, stop or expand their output according to a confidence or uncertainty score of the decoded content (dynamic stopping, confidence thresholds, abstention, prediction sets, conformal calibration). Boundary: thresholds used only to detect speech events or set a class decision, statistical, artefact or atlas thresholds, motor, perception and neurofeedback tasks, reviews, perspectives and measure proposals, and gating mentioned only as future work or in descriptions of other studies are excluded; versions of one study count once; works in the target's reference list are screened by the same rule, including those with no source text in the collection.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 3760,
+  "slot_filled_unique": 3268,
+  "string_match_folders": 9,
+  "string_match_unique": 6,
+  "fulltext_only_folders": 160
+ },
+ "ledger_tally": {
+  "design_slot": "M08",
+  "design_slot_fill": 0.418,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "extra.Output.output_kind=text",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2610.08229"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=speech_activity_score",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.21203-rs.3.rs-11134147v1"
+    ]
+   },
+   {
+    "design": "extra.Output.output_kind=reconstructed english words from imagined handwriting",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "rs-10911750-eeg-handwriting-trie"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  "pmc-6515262-aacrev",
+  "pmc-11790102-p300lm",
+  "pmc-7029688-despremotor",
+  "pmc-7464701-bimodalerp",
+  "pmc-5319839-hiprofiBCI",
+  "arxiv-2602.19316",
+  "pmc-7664219-tfeeg",
+  "pmc-12337102-sharedpercept",
+  "pmc-11904493-b2t",
+  "arxiv-2606-00751-filmhp",
+  "pmc-13633126-bityping",
+  "doi-10.1093-cercor-bhag088",
+  "pmc-9560163-deepsharpwave",
+  "pmc-5927827-rtperception",
+  "pmc-6667454-qadialogue",
+  "pmc-pmc11554235",
+  "pmc-12337102-sharedmotor",
+  "pmc-7407985-spectrogram-emg",
+  "doi-10.1101-2025.05.30.657105",
+  "pmc-13270037-vpcg-loudness",
+  "pmc-5409179-hybrid-bci-rev",
+  "arxiv-2602.20219",
+  "doi-10.1038-s41467-019-10994-4",
+  "arxiv-2606-00751-hpvsr",
+  "pmc-6929047-avdiarization",
+  "pmc-11262799-speechmusic",
+  "doi-10.1038-s41598-023-48893-w",
+  "pmc-8656949-vepbci",
+  "oa-W2597935424",
+  "pmc-8252045-voiceidentity"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1805.11688",
+   "key": "t:towardslipreadingsentenceswithactiveappearancemodels",
+   "title": "Towards Lipreading Sentences with Active Appearance Models",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2307.09874",
+   "key": "p:arxiv-2307.09874",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2402.15733-areegchars",
+   "key": "t:areegcharsdatasetforenvisionedspeechrecognitionusingeegforarabiccharacters",
+   "title": "ArEEG_Chars: Dataset for Envisioned Speech Recognition using EEG for Arabic Characters",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2402.15733-areegchars | title=ArEEG_Chars: Dataset for Envisioned Speech Recognition using EEG for Arabic",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "arxiv-2411.02256",
+   "key": "t:unifiedspeechrecognitionasinglemodelforauditoryvisualandaudiovisualinputs",
+   "title": "Unified Speech Recognition: A Single Model for Auditory, Visual, and Audiovisual Inputs",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2505.02060",
+   "key": "t:transformingfacesintovideostoriesvideoface20",
+   "title": "Transforming faces into video stories -- VideoFace2.0",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2506.11862",
+   "key": "t:confidencebasedselftrainingforemgtospeechleveragingsyntheticemgforrobustmodeling",
+   "title": "Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2509.04507",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2509.04507-dualstg",
+   "key": "t:fromsilentsignalstonaturallanguageadualstagetransformerllmapproach",
+   "title": "From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2511.18993",
+   "key": "p:arxiv-2511.18993",
+   "title": null,
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2601.20447",
+   "key": "t:assemblingthemindsmosaictowardseegsemanticintentdecoding",
+   "title": "Assembling the Mind's Mosaic: Towards EEG Semantic Intent Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "SI26",
+   "first_public": "2026-01",
+   "timing": "prior",
+   "design": "confidence threshold on one decoder score stream (retrieved semantic set)",
+   "basis": "source text"
+  },
+  {
+   "pid": "arxiv-2602.19316",
+   "key": "t:payattentiontoctcfastandrobustpseudolabellingforunifiedspeechrecognition",
+   "title": "Pay Attention to CTC: Fast and Robust Pseudo-Labelling for Unified Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2602.20219",
+   "key": "t:anapproachtocombiningvideoandspeechwithlargelanguagemodelsinhumanrobotinteractio",
+   "title": "An Approach to Combining Video and Speech with Large Language Models in Human-Robot Interaction",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2603-03811-sparseavsr",
+   "key": "t:robustllmbasedavsrwithsparsemodalityalignmentandvisualunitguidedrefinement",
+   "title": "Robust LLM-based AVSR with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2603.03811",
+   "key": "t:robustllmbasedaudiovisualspeechrecognitionwithsparsemodalityalignmentandvisualun",
+   "title": "Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2603.13321",
+   "key": "t:brainwhispererleveraginglargescaleasrmodelsforneuralspeechdecoding",
+   "title": "BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "confidence gating mentioned as future work or proposal only"
+  },
+  {
+   "pid": "arxiv-2603.17109",
+   "key": "t:senseefficienteegtotextviaprivacypreservingsemanticretrieval",
+   "title": "SENSE: Efficient EEG-to-Text via Privacy-Preserving Semantic Retrieval",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "arxiv-2603.17109-sense",
+   "key": "t:senseefficienteegtotextviaprivacypreservingsemanticretrieval",
+   "title": "SENSE: Efficient EEG-to-Text via Privacy-Preserving Semantic Retrieval",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "arxiv-2603.23625",
+   "key": "t:evaluatingamultiagentvoiceenabledsmartspeakerforcarehomesasafetyfocusedframework",
+   "title": "Evaluating a Multi-Agent Voice-Enabled Smart Speaker for Care Homes: A Safety-Focused Framework",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2605.01673-dpcnet",
+   "key": "t:delayedperceptualcommitmentrepresentationreadinessinstagewiseaudiovisuallearning",
+   "title": "Delayed Perceptual Commitment: Representation Readiness in Stage-wise Audio-Visual Learning",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2606-00751-filmhp",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2606-00751-hpvsr",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2606-31225-otcfm",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2606.00751",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation",
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2606.31225",
+   "key": "t:afirstexplorationofneuromorphicotcfmformultispeakervsr",
+   "title": "A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2607-08112-vsro200",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "title": "VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2607.08112",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "title": "VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2607.08112-vsro200",
+   "key": "t:vsro200aromanianvisualspeechrecognitiondatasetforstudyingsupervisionandmultimoda",
+   "title": "VSRo-200: A Romanian Visual Speech Recognition Dataset for Studying Supervision and Multimodal Robustness",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2608.17983",
+   "key": "t:dualcotraincrossdatasetultrasoundtonguesegmentationunderextremedatascarcity",
+   "title": "DUALCO-TRAIN: CROSS-DATASET ULTRASOUND TONGUE SEGMENTATION UNDER EXTREME DATA SCARCITY",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "arxiv-2608.19034",
+   "key": "t:transcranialmagneticstimulationofvisualmotionareav5mtmodulatessensorythalamusres",
+   "title": "Transcranial magnetic stimulation of visual-motion area V5/MT modulates sensory thalamus responses during visual speech recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "arxiv-2608.26998",
+   "key": "t:virtualieegfromscalpeegchartingthelandscapeofsourceimagingintracranialinferencea",
+   "title": "Virtual iEEG from Scalp EEG: Charting the Landscape of Source Imaging, Intracranial Inference and Reconstruction",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "arxiv-2609-02887-commbci",
+   "key": "t:acommonmeasureofcommunicationforspeechbraincomputerinterfaces",
+   "title": "A Common Measure of Communication for Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "arxiv-2610-08229-priors",
+   "key": "t:confidenceorderingreversalundercontextualpriorsinneuraldecoding",
+   "title": "Confidence-Ordering Reversal under Contextual Priors in Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "target paper (both folders)"
+  },
+  {
+   "pid": "arxiv-2610.08229",
+   "key": "t:confidenceorderingreversalundercontextualpriorsinneuraldecoding",
+   "title": "Confidence-Ordering Reversal under Contextual Priors in Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arXiv:2610.08229 | title=Confidence-Ordering Reversal under Contextual Priors in Neural Decoding | authors=Xiny",
+   "decision": "exclude",
+   "reason": "target paper (both folders)"
+  },
+  {
+   "pid": "commsbio-11102-covtsig",
+   "key": "t:spatiotemporalencodingsignaturesofcovertspeechrevealedbysourcelocalizedeegandfmr",
+   "title": "Spatiotemporal encoding signatures of covert speech revealed by source-localized EEG and fMRI",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "doi-10.1007-s40820-025-02042-2",
+   "key": "t:noninvasivebraincomputerinterfacesconvergingfrontiersinneuralsignaldecodingandfl",
+   "title": "Non-Invasive Brain-Computer Interfaces: Converging Frontiers in Neural Signal Decoding and Flexible Bioelectronics Integration",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2024.114924",
+   "key": "p:doi-10.1016-j.celrep.2024.114924",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "doi-10.1016-j.cortex.2023.04.011",
+   "key": "t:benefitofvisualspeechinformationforwordcomprehensioninpoststrokeaphasia",
+   "title": "Benefit of visual speech information for word comprehension in post-stroke aphasia",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "doi-10.1016-j.neuron.2020.12.026",
+   "key": "p:doi-10.1016-j.neuron.2020.12.026",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "doi-10.1016-j.xpro.2025.103650",
+   "key": "t:protocoltoperformofflineecogbraintotextdecodingfornaturaltonalsentences",
+   "title": "Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1038-s41467-019-10994-4",
+   "key": "t:realtimedecodingofquestionandanswerspeechdialogueusinghumancorticalactivity",
+   "title": "Real-time decoding of question-and-answer speech dialogue using human cortical activity",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1038-s41467-026-71284-4",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1038-s41551-024-01207-5",
+   "key": "p:doi-10.1038-s41551-024-01207-5",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1038-s41593-026-02218-y",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1038-s41598-023-32042-4",
+   "key": "t:neurocognitivebasesofselfmonitoringofinnerspeechinhallucinationproneindividuals",
+   "title": "Neurocognitive bases of self-monitoring of inner speech in hallucination prone individuals",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "doi-10.1038-s41598-023-48893-w",
+   "key": "t:improvedspeechintelligibilityinthepresenceofcongruentvibrotactilespeechinput",
+   "title": "Improved speech intelligibility in the presence of congruent vibrotactile speech input",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-adf50e",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.adf50e",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1093-cercor-bhag088",
+   "key": "t:lipreadingandeyegazediscriminationarefunctionallylateralizedacrosstheleftandrigh",
+   "title": "Lip-reading and eye-gaze discrimination are functionally lateralized across the left and right posterior superior temporal sulci",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "doi-10.1093-cercor.bhag088",
+   "key": "t:lipreadingandeyegazediscriminationarefunctionallylateralizedacrosstheleftandrigh",
+   "title": "Lip-reading and eye-gaze discrimination are functionally lateralized across the left and right posterior superior temporal sulci",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "doi-10.1101-2024.03.16.585337",
+   "key": "p:doi-10.1101-2024.03.16.585337",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1101-2025.04.24.25326368",
+   "key": "p:doi-10.1101-2025.04.24.25326368",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1101-2025.05.30.657105",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "doi-10.1109-tbme.2026.3691322",
+   "key": "t:neuralspellingaspellbasedbcisystemforlanguageneuraldecoding",
+   "title": "Neural Spelling: A Spell-Based BCI System for Language Neural Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "confidence gating mentioned as future work or proposal only"
+  },
+  {
+   "pid": "doi-10.1371-journal.pone.0313274",
+   "key": "t:infantlowfrequencyeegcorticalpowercorticaltrackingandphaseamplitudecouplingpredi",
+   "title": "Infant low-frequency EEG cortical power, cortical tracking and phase-amplitude coupling predicts language a year later",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.0150242",
+   "key": "t:areviewonapplicationsofelectroencephalogramincludesimaginedspeech",
+   "title": "A Review on Applications of Electroencephalogram: Includes Imagined Speech",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11134147-v1",
+   "key": "t:braininspiredcascadedeegspeechdecodingwithconformalcalibrationandadaptiveexitsim",
+   "title": "Brain-inspired cascaded EEG speech decoding with conformal calibration and adaptive exit: simulation validation and five-stage real-data assessment",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi-10.21203-rs.3.rs-11134147-v1 | title=Brain-inspired cascaded EEG speech decoding with conformal calibration",
+   "decision": "include",
+   "group": "CE26",
+   "first_public": "2026-09",
+   "timing": "concurrent",
+   "design": "conformal calibration of one decoder stream with an adaptive exit",
+   "basis": "source text"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11134147v1",
+   "key": "t:braininspiredcascadedeegspeechdecodingwithconformalcalibrationandadaptiveexitsim",
+   "title": "Brain-inspired cascaded EEG speech decoding with conformal calibration and adaptive exit: simulation validation and five-stage real-data assessment",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.21203/rs.3.rs-11134147/v1 | title=Brain-inspired cascaded EEG speech decoding with conformal calibration and",
+   "decision": "include",
+   "group": "CE26",
+   "first_public": "2026-09",
+   "timing": "concurrent",
+   "design": "conformal calibration of one decoder stream with an adaptive exit",
+   "basis": "source text"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1692628",
+   "key": "t:theeffectsofvocalemotionsandemotionalcontextontheneuraltrackingofspeechenvelopes",
+   "title": "The effects of vocal emotions and emotional context on the neural tracking of speech envelopes and listeners’ vigilance states",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "doi-10.3389-fnhum.2026.1913105",
+   "key": "t:grasparesponselockedparadigmthatrevealslowbetadesynchronisationisaparticipantinv",
+   "title": "GRASP: a response-locked paradigm that reveals low-beta desynchronisation is a participant-invariant signature of semantic decoding in EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "doi-10.3390-biology15141148",
+   "key": "t:closingthelooponthecocktailpartyeffectfromattentiondecodingtoneurosteeredselecti",
+   "title": "Closing the Loop on the Cocktail Party Effect: From Attention Decoding to Neuro-Steered Selective Hearing",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "doi-10.3390-brainsci10070442",
+   "key": "t:silentspeechdecodingusingspectrogramfeaturesbasedonneuromuscularactivities",
+   "title": "Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "doi-10.3390-s21041399",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "doi-10.3390-s22031133",
+   "key": "t:beyondtheedgemarkerlessposeestimationofspeecharticulatorsfromultrasoundandcamera",
+   "title": "Beyond the Edge: Markerless Pose Estimation of Speech Articulators from Ultrasound and Camera Images Using DeepLabCut",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "doi-10.5772-intechopen.1008554",
+   "key": "t:perspectivechaptersilentspeechinterfacebasedonneuralactivityashortreview",
+   "title": "Perspective Chapter: Silent Speech Interface Based on Neural Activity - A Short Review",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Perspective Chapter: Silent Speech Interface Based on Neural Activity - A Short Review | needs_manual_check=short",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "doi-10.64898-2026.04.02.715749-cocontrol",
+   "key": "t:probabilisticcocontrolinbraincomputerinterfacesuncertaintyasacontrolsignalinbrai",
+   "title": "Probabilistic Co-Control in Brain-Computer Interfaces: Uncertainty as a Control Signal in Brain-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "CC26",
+   "first_public": "2026-04",
+   "timing": "concurrent",
+   "design": "neural-decoder uncertainty kept apart from the language-model prior for integration and error flagging",
+   "basis": "source text"
+  },
+  {
+   "pid": "essex-43322-tates-thesis",
+   "key": "t:researchingtheviabilityofspeechimageryasabciparadigm",
+   "title": "Researching The Viability of Speech Imagery as a BCI Paradigm",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "confidence gating mentioned as future work or proposal only"
+  },
+  {
+   "pid": "isca-rasanen13_interspeech",
+   "key": "t:randomsubsetfeatureselectioninautomaticrecognitionofdevelopmentaldisordersaffect",
+   "title": "Random subset feature selection in automatic recognition of developmental disorders, affective states, and level of conflict from speech",
+   "year": 2013,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "isca-shin26-eegxtr",
+   "key": "t:breakingshortcutlearningforcrosstrialeegguidedtargetspeechextractionviatwostaget",
+   "title": "Breaking Shortcut Learning for Cross-Trial EEG-Guided Target Speech Extraction via Two-Stage Training",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "isca-sterpu17_avsp",
+   "key": "t:towardslipreadingsentenceswithactiveappearancemodels",
+   "title": "Towards Lipreading Sentences with Active Appearance Models",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "isca-su26_interspeech",
+   "key": "t:robustllmbasedaudiovisualspeechrecognitionwithsparsemodalityalignmentandvisualun",
+   "title": "Robust LLM-based Audio-Visual Speech Recognition with Sparse Modality Alignment and Visual Unit-Guided Refinement",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "isca-wu25h-lingconstraints",
+   "key": "t:incorporatinglinguisticconstraintsfromexternalknowledgesourceforaudiovisualtarge",
+   "title": "Incorporating Linguistic Constraints from External Knowledge Source for Audio-Visual Target Speaker",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "oa-W2597935424",
+   "key": "t:neurocognitivemechanismsofaudiovisualspeechperception",
+   "title": "Neurocognitive mechanisms of audiovisual speech perception",
+   "year": 2005,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "oa-W3088488915",
+   "key": "t:developmentofahybridbcibasedonimaginedspeechusingeegandfnirsphdthesis",
+   "title": "Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis)",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-10027940-thalamocortical",
+   "key": "t:remembranceofthingsperceivedaddingthalamocorticalfunctiontoartificialneuralnetwo",
+   "title": "Remembrance of things perceived: Adding thalamocortical function to artificial neural networks",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-10560396-rtsent",
+   "key": "t:realtimeclassificationofauditorysentencesusingevokedcorticalactivity",
+   "title": "Real-time classification of auditory sentences using evoked cortical activity",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-11262799-speechmusic",
+   "key": "t:speechandmusicrecruitfrequencyspecificdistributedandoverlappingcorticalnetworks",
+   "title": "Speech and music recruit frequency-specific distributed and overlapping cortical networks",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-11554235-bilingual",
+   "key": "t:abilingualspeechneuroprosthesisdrivenbycorticalarticulatoryrepresentations",
+   "title": "A bilingual speech neuroprosthesis driven by cortical articulatory representations",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-11620356-infanteeglang",
+   "key": "t:infantlowfrequencyeegcorticalpowercorticaltrackingandphaseamplitudecouplingpredi",
+   "title": "Infant low-frequency EEG cortical power, cortical tracking and phase-amplitude coupling predicts language a year later",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-11790102-p300lm",
+   "key": "t:comparingp300flashingparadigmsinonlinetypingwithlanguagemodels",
+   "title": "Comparing P300 flashing paradigms in online typing with language models",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "P325",
+   "first_public": "2025",
+   "timing": "prior",
+   "design": "threshold on the fused posterior (language-model particle filter and EEG scores; dynamic stopping)",
+   "basis": "source text"
+  },
+  {
+   "pid": "pmc-11904493-b2t",
+   "key": "t:protocoltoperformofflineecogbraintotextdecodingfornaturaltonallanguage",
+   "title": "Protocol to perform offline ECoG brain-to-text decoding for natural tonal language",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-11904493-b2tproto",
+   "key": "t:protocoltoperformofflineecogbraintotextdecodingfornaturaltonalsentences",
+   "title": "Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-11904493-tonal-b2t",
+   "key": "t:protocoltoperformofflineecogbraintotextdecodingfornaturaltonalsentences",
+   "title": "Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-12085107-bcimeet",
+   "key": "t:masterclassesofthetenthinternationalbraincomputerinterface",
+   "title": "Master classes of the tenth international brain-computer interface",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-12154859-vpcgmodes",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-12274610-phasepred",
+   "key": "t:speechpredictionofalistenerviaeegbasedclassificationthroughsubjectindependentpha",
+   "title": "Speech prediction of a listener via EEG-based classification through subject-independent phase dissimilarity model",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-12337102-sharedmotor",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotor",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-12337102-sharedpercept",
+   "key": "t:implicationsofsharedmotorandperceptualactivationsonthesensorimotorcortexforneuro",
+   "title": "Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-13264959-rtfmrinfb",
+   "key": "t:realtimefmrineurofeedbackmodulatesauditorycortexactivityandconnectivityinschizop",
+   "title": "Real-time fMRI neurofeedback modulates auditory cortex activity and connectivity in schizophrenia patients with auditory hallucinations: A controlled study",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-13270037-pcgmodes",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-13270037-vpcg",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-13270037-vpcg-loudness",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-13270037-vpcgloud",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-13293074-eyegaze",
+   "key": "t:lipreadingandeyegazediscriminationarefunctionallylateralizedacrosstheleftandrigh",
+   "title": "Lip-reading and eye-gaze discrimination are functionally lateralized across the left and right posterior superior temporal sulci",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-13293074-lipgaze",
+   "key": "t:lipreadingandeyegazediscriminationarefunctionallylateralizedacrosstheleftandrigh",
+   "title": "Lip-reading and eye-gaze discrimination are functionally lateralized across the left and right posterior superior temporal sulci.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-13293074-psts-lipread",
+   "key": "t:lipreadingandeyegazediscriminationarefunctionallylateralizedacrosstheleftandrigh",
+   "title": "Lip-reading and eye-gaze discrimination are functionally lateralized across the left and right posterior superior temporal sulci",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-13293074-stslip",
+   "key": "t:lipreadingandeyegazediscriminationarefunctionallylateralizedacrosstheleftandrigh",
+   "title": "Lip-reading and eye-gaze discrimination are functionally lateralized across the left and right posterior superior temporal sulci",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-13306267-softrobot",
+   "key": "t:rethinkingbraincomputerinterfacesforsoftroboticsystemsaunifiedframeworkandperspe",
+   "title": "Rethinking Brain–Computer Interfaces for Soft Robotic Systems: A Unified Framework and Perspective",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-13317701-bcireview",
+   "key": "t:braincomputerinterfacesthedawnofaneweraindiseasetreatment",
+   "title": "Brain-Computer Interfaces: The Dawn of a New Era in Disease Treatment.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-13406005-cocktail",
+   "key": "t:closingthelooponthecocktailpartyeffectfromattentiondecoding",
+   "title": "Closing the Loop on the Cocktail Party Effect: From Attention Decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-13406005-neurosteer",
+   "key": "t:closingthelooponthecocktailpartyeffectfromattentiondecodingtoneurosteeredselecti",
+   "title": "Closing the Loop on the Cocktail Party Effect: From Attention Decoding to Neuro-Steered Selective Hearing",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-13611701-dualfront",
+   "key": "t:preprocessingandcapabilityriskcouplinginaneventsynchronizeddualfrontendspeechsen",
+   "title": "Preprocessing and Capability–Risk Coupling in an Event-Synchronized Dual-Frontend Speech Sensor System",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-13617028-grasp",
+   "key": "t:grasparesponselockedparadigmthatrevealslowbetadesynchronisationisaparticipantinv",
+   "title": "GRASP: a response-locked paradigm that reveals low-beta desynchronisation is a participant-invariant signature of semantic decoding in EEG",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-13630319-p300llm",
+   "key": "t:nearoptimalp300spellerperformanceusinglargelanguagemodelsamultimodelanalysiswith",
+   "title": "Near-optimal P300 speller performance using large language models: A multi-model analysis with performance bounds",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "PL26",
+   "first_public": "2026",
+   "timing": "date unresolved",
+   "design": "threshold on the fused posterior (large-language-model prior and EEG; dynamic stopping)",
+   "basis": "source text"
+  },
+  {
+   "pid": "pmc-13633126-bimantype",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-13633126-bimanualtype",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterp",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after p",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-13633126-bitype",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-13633126-bityping",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-13633126-ibcityping",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-3989447-rsvpkbci",
+   "key": "t:braincomputerinterfacewithlanguagemodelelectroencephalographyfusionforlockedinsy",
+   "title": "Brain-computer interface with language model-electroencephalography fusion for locked-in syndrome",
+   "year": 2014,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "group": "RS14",
+   "first_public": "2014",
+   "timing": "prior",
+   "design": "threshold on the fused posterior (character language model and EEG, naive Bayesian fusion)",
+   "basis": "source text"
+  },
+  {
+   "pid": "pmc-5026156-fnirsspeech",
+   "key": "t:speechevokedactivationinadulttemporalcortexmeasuredusingfunctionalnearinfraredsp",
+   "title": "Speech-evoked activation in adult temporal cortex measured using functional near-infrared spectroscopy (fNIRS): Are the measurements reliable?",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-5239993-migrainectx",
+   "key": "t:corticocorticalconnectionsofprimarysensoryareasandassociatedsymptomsinmigraine",
+   "title": "Cortico-Cortical Connections of Primary Sensory Areas and Associated Symptoms in Migraine",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-5319839-hiprofiBCI",
+   "key": "t:highperformancecommunicationbypeoplewithparalysisusinganintra",
+   "title": "High performance communication by people with paralysis using an intra",
+   "year": 2015,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "gating appears only in a citation or description of other work"
+  },
+  {
+   "pid": "pmc-5319839-ibcityping",
+   "key": "t:highperformancecommunicationbypeoplewithparalysisusinganintracorticalbraincomput",
+   "title": "High performance communication by people with paralysis using an intracortical brain-computer interface",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "gating appears only in a citation or description of other work"
+  },
+  {
+   "pid": "pmc-5409179-hybrid-bci-rev",
+   "key": "t:asystematicreviewofhybridbraincomputerinterfacestaxonomyandusabilityperspectives",
+   "title": "A systematic review of hybrid brain-computer interfaces: Taxonomy and usability perspectives.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-5495144-lmbci",
+   "key": "t:integratinglanguagemodelsintoclassifiersforbcicommunicationareview",
+   "title": "Integrating Language Models into Classifiers for BCI Communication: A Review",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-5543089-semips",
+   "key": "t:representationofsemanticsimilarityintheleftintraparietalsulcusfunctionalmagnetic",
+   "title": "Representation of Semantic Similarity in the Left Intraparietal Sulcus: Functional Magnetic Resonance Imaging Evidence.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-5612454-machinespeech",
+   "key": "t:relatingdynamicbrainstatestodynamicmachinestateshumanandmachinesolutionstothespe",
+   "title": "Relating dynamic brain states to dynamic machine states: Human and machine solutions to the speech recognition problem.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-5693371-bcimeeting",
+   "key": "t:workshopsofthesixthinternationalbraincomputerinterfacemeetingbraincomputerinterf",
+   "title": "Workshops of the Sixth International Brain-Computer Interface Meeting: brain-computer interfaces past, present, and future.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-5927827-rtperception",
+   "key": "t:realtimedetectionanddiscriminationofvisualperceptionusingelectrocorticographicsi",
+   "title": "Real-time detection and discrimination of visual perception using electrocorticographic signals.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-6223621-avnetworks",
+   "key": "t:neuralnetworkssupportingaudiovisualintegrationforspeechalargescalelesionstudy",
+   "title": "Neural networks supporting audiovisual integration for speech: A large-scale lesion study",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-6471241-mibci",
+   "key": "t:eegbasedbraincomputerinterfacesusingmotorimagerytechniquesandchallenges",
+   "title": "EEG-Based Brain-Computer Interfaces Using Motor-Imagery: Techniques and Challenges.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "gating appears only in a citation or description of other work"
+  },
+  {
+   "pid": "pmc-6515262-aacrev",
+   "key": "t:augmentativeandalternativecommunicationaacadvancesareviewofconfigurationsforindi",
+   "title": "Augmentative and Alternative Communication (AAC) Advances: A Review of Configurations for Individuals with a Speech Disability",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-6527330-spindles",
+   "key": "t:adeeplearningapproachforrealtimedetectionofsleepspindles",
+   "title": "A deep learning approach for real-time detection of sleep spindles.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-6667454-qa",
+   "key": "t:realtimedecodingofquestionandanswerspeechdialogueusinghumancorticalactivity",
+   "title": "Real-time decoding of question-and-answer speech dialogue using human cortical activity",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-6667454-qadecode",
+   "key": "t:realtimedecodingofquestionandanswerspeechdialogueusinghuman",
+   "title": "Real-time decoding of question-and-answer speech dialogue using human",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc-6667454-qadialogue",
+   "key": "t:realtimedecodingofquestionandanswerspeechdialogueusinghumancorticalactivity",
+   "title": "Real-time decoding of question-and-answer speech dialogue using human cortical activity",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-6788721-soundcorr",
+   "key": "t:aneuralensemblecorrelationcodeforsoundcategoryidentification",
+   "title": "A neural ensemble correlation code for sound category identification",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-6797684-fnirop",
+   "key": "t:preoperativebrainimagingusingfunctionalnearinfraredspectroscopyhelpspredictcochl",
+   "title": "Pre-operative Brain Imaging Using Functional Near-Infrared Spectroscopy Helps Predict Cochlear Implant Outcome",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-6823252-voiceprederr",
+   "key": "t:auditorypredictionsandpredictionerrorsinresponsetoselfinitiatedvowels",
+   "title": "Auditory Predictions and Prediction Errors in Response to Self-Initiated Vowels",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "gating appears only in a citation or description of other work"
+  },
+  {
+   "pid": "pmc-6929047-avdiarization",
+   "key": "t:multimodalspeakerdiarizationusingapretrainedaudiovisualsynchronizationmodel",
+   "title": "Multimodal Speaker Diarization Using a Pre-Trained Audio-Visual Synchronization Model",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-7029688-despremotor",
+   "key": "t:directelectricalstimulationofpremotorareasdifferenteffectsonhandmuscleactivitydu",
+   "title": "Direct Electrical Stimulation of Premotor Areas: Different Effects on Hand Muscle Activity during Object Manipulation",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-7283463-eegbcirev",
+   "key": "t:currentstatuschallengesandpossiblesolutionsofeegbasedbraincomputerinterfaceacomp",
+   "title": "Current status, challenges, and possible solutions of EEG-based brain-computer interface: a comprehensive review",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-7339146-fingerdom",
+   "key": "t:aprobabilisticatlasoffingerdominanceintheprimarysomatosensorycortex",
+   "title": "A probabilistic atlas of finger dominance in the primary somatosensory cortex",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-7407985-spectrogram-emg",
+   "key": "t:silentspeechdecodingusingspectrogramfeaturesbasedonneuromuscularactivities",
+   "title": "Silent Speech Decoding Using Spectrogram Features Based on Neuromuscular Activities",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-7464701-bimodalerp",
+   "key": "t:a36classbimodalerpbraincomputerinterfaceusinglocationcongruentauditorytactilesti",
+   "title": "A 36-Class Bimodal ERP Brain-Computer Interface Using Location-Congruent Auditory-Tactile Stimuli",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "gating appears only in a citation or description of other work"
+  },
+  {
+   "pid": "pmc-7465702-fesbci",
+   "key": "t:functionalelectricalstimulationcontrolledbymotorimagerybraincomputerinterfacefor",
+   "title": "Functional Electrical Stimulation Controlled by Motor Imagery Brain-Computer Interface for Rehabilitation",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-7582276-rldecoder",
+   "key": "t:reinforcementlearningbasedfastselfrecalibratingdecoderforintracorticalbrainmachi",
+   "title": "Reinforcement Learning Based Fast Self-Recalibrating Decoder for Intracortical Brain-Machine Interface",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-7593660-sharedaut",
+   "key": "t:towardsharedautonomycontrolschemesforhumanrobotsystemsactionprimitiverecognition",
+   "title": "Toward Shared Autonomy Control Schemes for Human-Robot Systems: Action Primitive Recognition Using Eye Gaze Features",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-7664219-tfeeg",
+   "key": "t:applicationoftransferlearningineegdecodingbasedonbraincomputerinterfacesareview",
+   "title": "Application of Transfer Learning in EEG Decoding Based on Brain-Computer Interfaces: A Review",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-7786354-csvconn",
+   "key": "t:connectivityofthecingulatesulcusvisualareacsvinmacaquemonkeys",
+   "title": "Connectivity of the Cingulate Sulcus Visual Area (CSv) in Macaque Monkeys",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-7922488-biosigspeech",
+   "key": "t:biosignalsensorsanddeeplearningbasedspeechrecognitionareview",
+   "title": "Biosignal Sensors and Deep Learning-Based Speech Recognition: A Review",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-8252045-voiceidentity",
+   "key": "t:expectancychangestheselfmonitoringofvoiceidentity",
+   "title": "Expectancy changes the self-monitoring of voice identity",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "gating appears only in a citation or description of other work"
+  },
+  {
+   "pid": "pmc-8433803-bciadv",
+   "key": "t:braincomputerinterfaceadvancementandchallenges",
+   "title": "Brain-Computer Interface: Advancement and Challenges",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-8491307-cursorclick",
+   "key": "t:generalizablecursorclickdecodingusinggrasprelatedneuraltransients",
+   "title": "Generalizable cursor click decoding using grasp-related neural transients",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-8656949-vepbci",
+   "key": "t:artificialintelligencealgorithmsinvisualevokedpotentialbasedbraincomputerinterfa",
+   "title": "Artificial Intelligence Algorithms in Visual Evoked Potential-Based Brain-Computer Interfaces for Motor Rehabilitation Applications: Systematic Review and Future Directions",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review, perspective or measure proposal, not a decoder"
+  },
+  {
+   "pid": "pmc-8846581-aphasiabci",
+   "key": "t:aphasiarecoverybylanguagetrainingusingabraincomputerinterfaceaproofofconceptstud",
+   "title": "Aphasia recovery by language training using a brain-computer interface: a proof-of-concept study",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-8946618-tinnitusoperculum",
+   "key": "t:tinnitusperceptioninlightofaparietaloperculoinsularinvolvementareview",
+   "title": "Tinnitus Perception in Light of a Parietal Operculo-Insular Involvement: A Review",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-9000961-episodicmodel",
+   "key": "t:aneuralnetworkmodelofwhentoretrieveandencodeepisodicmemories",
+   "title": "A neural network model of when to retrieve and encode episodic memories",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-9197830-riemann",
+   "key": "t:riemanniangeometrybasedtransferlearningforreducingtrainingtimeincvepbcis",
+   "title": "Riemannian geometry-based transfer learning for reducing training time in c-VEP BCIs",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "gating appears only in a citation or description of other work"
+  },
+  {
+   "pid": "pmc-9312762-semgmandarin",
+   "key": "t:sequencetosequencevoicereconstructionforsilentspeechinatonallanguage",
+   "title": "Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-9312762-ssrnet-tonal",
+   "key": "t:sequencetosequencevoicereconstructionforsilentspeechinatonallanguage",
+   "title": "Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-9376592-gcnseizure",
+   "key": "t:efficientgraphconvolutionalnetworksforseizurepredictionusingscalpeeg",
+   "title": "Efficient graph convolutional networks for seizure prediction using scalp EEG",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-9437165-abotbench",
+   "key": "t:abotanopensourceonlinebenchmarkingtoolformachinelearningbasedartefactdetectionan",
+   "title": "ABOT: an open-source online benchmarking tool for machine learning-based artefact detection and removal methods from neuronal signals",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-9478652-picnn-semg",
+   "key": "t:anovelsilentspeechrecognitionapproachbasedonparallelinceptionconvolutionalneural",
+   "title": "A novel silent speech recognition approach based on parallel inception convolutional neural network and Mel frequency spectral coefficient",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-9555866-audhypersens",
+   "key": "t:neuralsignaturesofauditoryhypersensitivityfollowingacoustictrauma",
+   "title": "Neural signatures of auditory hypersensitivity following acoustic trauma",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-9560163-deepsharpwave",
+   "key": "t:deeplearningbasedfeatureextractionforpredictionandinterpretationofsharpwaverippl",
+   "title": "Deep learning-based feature extraction for prediction and interpretation of sharp-wave ripples in the rodent hippocampus",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-9593203-antagmental",
+   "key": "t:applyingantagonisticactivationpatterntothesingletrialclassificationofmentalarith",
+   "title": "Applying antagonistic activation pattern to the single-trial classification of mental arithmetic",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-9593308-consciousaccess",
+   "key": "t:anactiveinferencemodelofconsciousaccesshowcognitiveactionselectionreconcilesther",
+   "title": "An active inference model of conscious access: How cognitive action selection reconciles the results of report and no-report paradigms",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no neural recording (acoustic, video or other sensors)"
+  },
+  {
+   "pid": "pmc-9688378-betadesync",
+   "key": "t:agingandcomplexityeffectsonhemispheredependentmovementrelatedbetadesynchronizati",
+   "title": "Aging and Complexity Effects on Hemisphere-Dependent Movement-Related Beta Desynchronization during Bimanual Motor Planning and Execution",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a language or communication decoder that gates output by confidence (statistical, artefact or atlas threshold, motor or perception task)"
+  },
+  {
+   "pid": "pmc-pmc11554235",
+   "key": "t:abilingualspeechneuroprosthesisdrivenbycorticalarticulatoryrepresentationsshared",
+   "title": "A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "pmc12909297-chatbci",
+   "key": "t:chatbciap300spellerbciwithcontextdrivenwordpredictionleveraginglargelanguagemode",
+   "title": "ChatBCI, a P300 speller BCI with context-driven word prediction leveraging large language models, from concept to evaluation",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "gating appears only in a citation or description of other work"
+  },
+  {
+   "pid": "pmc13075287-cheonjiin",
+   "key": "t:acheonjiinlayoutmentalspellerdevelopingasimpleandcosteffectiveeegbasedbraincompu",
+   "title": "A Cheonjiin Layout Mental Speller: Developing a Simple and Cost-Effective EEG-Based Brain-Computer Interface System",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc13075287-cheonjiin | title=A Cheonjiin Layout Mental Speller: Developing a Simple and Cost-Effective EEG-Bas",
+   "decision": "include",
+   "group": "CJ26",
+   "first_public": "2026-04",
+   "timing": "concurrent",
+   "design": "confidence threshold on one classifier score stream (SSVEP speller)",
+   "basis": "source text"
+  },
+  {
+   "pid": "pmc13270037-vpcgloud",
+   "key": "t:encodingofspeechmodesandloudnessinventralprecentralgyrus",
+   "title": "Encoding of speech modes and loudness in ventral precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "probability threshold for speech-event detection or class decision, not for accepting or withholding decoded content"
+  },
+  {
+   "pid": "rs-10911750-eeg-handwriting-trie",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=rs-10911750-eeg-handwriting-trie | title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware T",
+   "decision": "include",
+   "group": "TR26",
+   "first_public": "2026-09",
+   "timing": "concurrent",
+   "design": "confidence-aware lexicon-trie decoding of one decoder stream",
+   "basis": "source text"
+  },
+  {
+   "pid": "rs-10911750-handwrieeg",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwrit",
+   "decision": "include",
+   "group": "TR26",
+   "first_public": "2026-09",
+   "timing": "concurrent",
+   "design": "confidence-aware lexicon-trie decoding of one decoder stream",
+   "basis": "source text"
+  },
+  {
+   "pid": "rs-10911750-xsadapt",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwrit",
+   "decision": "include",
+   "group": "TR26",
+   "first_public": "2026-09",
+   "timing": "concurrent",
+   "design": "confidence-aware lexicon-trie decoding of one decoder stream",
+   "basis": "source text"
+  },
+  {
+   "pid": "nosrc-kim2026confidence",
+   "key": "n:kim2026confidence",
+   "title": "Confidence-aware neural decoding of overt speech from EEG: Toward robust brain-computer interfaces",
+   "year": 2026,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "include",
+   "group": "KM26",
+   "first_public": "2026-02",
+   "timing": "prior",
+   "design": "not classified (no source text in the collection; the target describes it as confidence-guided selective EEG output)",
+   "basis": "target citation (Sec. 1)"
+  },
+  {
+   "pid": "nosrc-gorenshtein2026limits",
+   "key": "n:gorenshtein2026limits",
+   "title": "Limits of trial-adaptive neural language fusion across large language models in P300 brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "target reference list"
+   ],
+   "decision": "include",
+   "group": "GO26",
+   "first_public": "2026",
+   "timing": "date unresolved",
+   "design": "not classified (no source text in the collection; the target describes error detection after P300 fusion)",
+   "basis": "target citation (Sec. 2)"
+  }
+ ],
+ "usual_approach": {
+  "design": "one confidence score read from the fused or single decoder output (posterior or score threshold)",
+  "n": 3,
+  "tier": "confirmed",
+  "population_unique": 3,
+  "tier_detail": "screened population, prior studies classified at the passage that describes the gating (3 classified prior studies; 1 cited prior study without source text not classified)",
+  "pids": [
+   "pmc-3989447-rsvpkbci",
+   "pmc-11790102-p300lm",
+   "arxiv-2601.20447"
+  ],
+  "note": "Prior: threshold on the fused language-model and EEG posterior 2 of 3; threshold on one decoder score stream 1 of 3; confidence estimated from separately retained neural and prior scores 0 of 3. [Concurrent]: 4 studies, of which 1 keeps neural uncertainty apart from the language-model prior (co-control); 2 more date unresolved."
+ },
+ "read_fulltext": [
+  {
+   "pid": "pmc-3989447-rsvpkbci",
+   "role": "prior",
+   "loc": "Methods, Mastery task",
+   "quote": "A classifier decision, with input from the language model, was made after a sequence if the classifier achieved a certain probability threshold."
+  },
+  {
+   "pid": "pmc-11790102-p300lm",
+   "role": "prior",
+   "loc": "Methods, Classification",
+   "quote": "Dynamic classification was implemented by setting a threshold probability, pthresh, to determine when a decision should be made."
+  },
+  {
+   "pid": "arxiv-2601.20447",
+   "role": "prior",
+   "loc": "Sec. 3 (method overview)",
+   "quote": "filtering by confidence thresholds to produce a retrieved set"
+  },
+  {
+   "pid": "doi-10.64898-2026.04.02.715749-cocontrol",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "neural decoders enables effective integration with independently trained language models and reli"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": []
+ },
+ "screen": {
+  "window": "prior = first public before 2026-04; [concurrent] 2026-04 to 2027-04; target first public 6 Oct 2026 (arXiv v1)",
+  "records": 171,
+  "included_unique": 10,
+  "prior_unique": 4,
+  "concurrent_unique": 4,
+  "date_unresolved_unique": 2,
+  "excluded_records": 158,
+  "unclassified": 0
+ },
+ "prior_time_tally": {
+  "design_counts": [
+   {
+    "design": "threshold on the fused posterior",
+    "n": 2,
+    "of": 3
+   },
+   {
+    "design": "threshold on one decoder score stream",
+    "n": 1,
+    "of": 3
+   },
+   {
+    "design": "confidence from separately retained neural and prior scores",
+    "n": 0,
+    "of": 3
+   }
+  ],
+  "prior_not_classified": 1,
+  "concurrent_separate_streams": 1
+ },
+ "state_of_the_art": null,
+ "tally": {
+  "slot_filled_unique": 3268,
+  "string_match_unique": 6,
+  "fulltext_only_folders": 160,
+  "usual_approach": {
+   "design": "one confidence score read from the fused or single decoder output (posterior or score threshold)",
+   "n": 3,
+   "tier": "confirmed",
+   "population_unique": 3
+  },
+  "state_of_the_art": null,
+  "read": 4,
+  "read_prior": [
+   "arxiv-2601.20447",
+   "doi-10.64898-2026.04.02.715749-cocontrol",
+   "pmc-11790102-p300lm",
+   "pmc-3989447-rsvpkbci"
+  ],
+  "unread": 0,
+  "confirmed_unique": 10,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "confidence-ordering-reversal-under-contextual-priors-in-neural-decoding"
+ ]
+}
