@@ -115,6 +115,22 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Non-Invasive Silent Phoneme Recognition Using Microwave Signals | 2018 |  |
 | We Can Hear You with Wi-Fi! | 2016 |  |
 
+## ear-worn-sensor-speech-production-decoding
+
+- Table: [`ear-worn-sensor-speech-production-decoding.csv`](ear-worn-sensor-speech-production-decoding.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders of produced speech (silently articulated, attempted, imagined, whispered or murmured words or sentences) whose sensors are worn at, in or around the ear (ear-EEG, around-ear arrays, earphone, earbud or headphone electrodes or acoustic sensors), any signal. Boundary: perception and auditory-attention decoding, speech enhancement, non-speech BCIs, reviews, datasets without a decoder and studies that only mention ear-EEG are excluded; versions count once; first public within six months of 2026-04 is concurrent.
+- Used in: [Large-scale training data enhances silent speech decoding with around-ear EEG](../../reviews/large-scale-training-data-enhances-silent-speech-decoding-with-around-ear-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Wireless Silent Speech Interface Using Multi-Channel Textile EMG Sensors Integrated into Headphones |  |  |
+| Poster: Recognizing Hidden-in-the-Ear Private Key for Reliable Silent Speech Interface Using Multi-Task Learning | 2025 |  |
+| AESSI: An Around-Ear Silent Speech Interface for Cross-Day Online Reuse without Test-Day Calibration | 2026 |  |
+| Large-scale training data enhances silent speech decoding with around-ear EEG |  |  |
+| Silent Speech Recognition with Wearable Magnetometers | 2025 |  |
+| HPSpeech: Silent Speech Interface for Commodity Headphones |  |  |
+| Silent Speech Eyewear Interface: Silent Speech Recognition Method Using Eyewear and an Ear-Mounted Microphone with Infrared Distance Sensors | 2024 |  |
+
 ## ecog-speech-decoding
 
 - Table: [`ecog-speech-decoding.csv`](ecog-speech-decoding.csv) (7329 slot-filled, 253 pattern match, usual design in 233, 3 read in full)

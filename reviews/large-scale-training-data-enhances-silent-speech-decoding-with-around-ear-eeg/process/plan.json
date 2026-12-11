@@ -1,0 +1,40 @@
+{
+ "target": "doi-10.1088-1741-2552-ae54d0",
+ "setting_definition": "Decoders of produced speech (silent, attempted, imagined or whispered) from sensors worn at or around the ear, any signal; for training data, non-invasive EEG/EMG speech-production decoders that pool data beyond the test user.",
+ "changed": [
+  "M05",
+  "M03"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Mora-paced silent (healthy) or attempted (LIS) articulation of 64 Japanese daily-use words; vocalized runs added for training",
+  "M02": "Frozen wav2vec 2.0 embedding regression, mora CTC and per-mora cross-entropy as auxiliary losses (same group's Interspeech 2025 lineage)",
+  "M04": "Silent or attempted articulation, paced at 400 ms per mora",
+  "M06": "HTNet-style tokenizer with per-configuration input layers, 11-layer conformer, word head (Interspeech 2025 lineage)",
+  "M07": "None: closed 64-word set",
+  "M08": "One of 64 words; top-5 list online",
+  "M09": "User picks from top-5 or 'none of them'",
+  "M10": "Retry after 'none of them'",
+  "M11": "Prompted word labels",
+  "M12": "One held-out run per participant or LIS subset; no repeated training runs",
+  "M13": "OpenBCI Cyton + Daisy over Bluetooth, laptop backend, 9.71 s per word"
+ },
+ "topics": [
+  {
+   "slot": "M05",
+   "topic": "ear-worn-sensor-speech-production-decoding",
+   "inclusion_rule": "Decoders of produced speech (silently articulated, attempted, imagined, whispered or murmured words or sentences) whose sensors are worn at, in or around the ear (ear-EEG, around-ear arrays, earphone, earbud or headphone electrodes or acoustic sensors), any signal. Boundary: perception and auditory-attention decoding, speech enhancement, non-speech BCIs, reviews, datasets without a decoder and studies that only mention ear-EEG are excluded; versions count once; first public within six months of 2026-04 is concurrent.",
+   "pattern": "ledger: ear-EEG, around-ear, cEEGrid, in-ear, earphone, headphone, earbud, earmuff; full text: same terms",
+   "design_field": "classification of the filtered decoders by signal and vocabulary size",
+   "metric": "largest closed vocabulary decoded and its accuracy"
+  },
+  {
+   "slot": "M03",
+   "topic": "noninvasive-speech-production-cross-device-pooled-training",
+   "inclusion_rule": "Non-invasive EEG or surface-EMG decoders of produced speech (silent, attempted, imagined or overt) that train on data from more than one person or recording device and report a test on a person or device in the pool; classified by what is pooled (other participants on the same device; other devices or tasks; patient plus healthy data). Boundary: perception-only decoders, invasive recordings, reviews and datasets without a decoder are excluded; versions count once.",
+   "pattern": "ledger: cross-subject, pooled, multi-subject, transfer, pretrain wording with EEG or EMG and speech wording",
+   "design_field": "classification of the filtered decoders",
+   "metric": "accuracy gain of pooled over own-data training on the same test runs"
+  }
+ ]
+}

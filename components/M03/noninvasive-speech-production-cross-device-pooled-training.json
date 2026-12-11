@@ -1,0 +1,397 @@
+{
+ "topic": "noninvasive-speech-production-cross-device-pooled-training",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(heterogene\\w* (electrode|device|montage|dataset|configuration)|cross[- ]device|across (devices|montages|electrode configurations|recording setups)|multiple (devices|montages|electrode configurations|datasets)|electrode[- ]specific (layer|projection)|device[- ]specific|montage[- ]specific|dataset[- ]specific (layer|head)|pooled (across|over) (datasets|devices|corpora))",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Non-invasive EEG or surface-EMG decoders of produced speech (silent, attempted, imagined or overt) that train on data from more than one person or recording device and report a test on a person or device in the pool; classified by what is pooled (other participants on the same device; other devices or tasks; patient plus healthy data). Boundary: perception-only decoders, invasive recordings, reviews and datasets without a decoder are excluded; versions count once.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 23,
+  "string_match_unique": 22,
+  "fulltext_only_folders": 0
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "adaptation=joint",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2506.13835"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2506.13835",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n; final publication record not independently checked | abstract=The paper proposes EEG/EMG neural encoders that handle heterogeneous electrode placements and uses multi-task pretraining on larger heterogeneous datasets to improve silent-speech word classificatio",
+   "decision": "include",
+   "reason": "prior: EEG plus facial EMG word decoder pooled over five electrode configurations, tasks and participants, one patient included (merged with isca-inoue25b_interspeech)"
+  },
+  {
+   "pid": "arxiv-2606.01264",
+   "key": "t:a1000houreegemgaudiodatasetofjapanesespeechproduction",
+   "title": "A 1000-hour EEG–EMG–audio dataset of Japanese speech production",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "entries can overlap across trial-type rows within the same session', 'recording_hour_unit': 'hours; Table 3 values are device-specific'} | Dataset.content_inventory={'signals': ['EEG', 'facial EMG', 'audio'], 'annotations': ['speech-event onsets', 'overt",
+   "decision": "exclude",
+   "reason": "concurrent (2026-06): dataset paper with baseline decoders"
+  },
+  {
+   "pid": "doi-10.1007-s00415-026-13734-z",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "echnical_limits=eye-tracking only works under ideal lighting/postural conditions; narrative review without quantitative cross-device comparison | cited device performance",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "doi-10.1038-s41467-026-75745-8",
+   "key": "t:alanguagenetworkintheindividualizedfunctionalconnectomesof1199humanbrainsdoingar",
+   "title": "A language network in the individualized functional connectomes of 1199 human brains doing arbitrary tasks",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "less data (conservative nonlinguistic condition); prior iFC-language work only n<20 — population claims rely on pooled heterogeneous datasets | LangFC recovery outcome",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ially_supported | technical_limits=CTC conditional-independence limits joint modeling; day-to-day representation drift; heterogeneous electrode placement by clinical need; only 2 source subjects + 4 inner-speech; linear-only transfer lags full fine-tune | joint-d",
+   "decision": "exclude",
+   "reason": "intracortical recordings"
+  },
+  {
+   "pid": "doi-10.1145-3613904.3642092",
+   "key": "t:watchyourmouthsilentspeechrecognitionwithdepthsensing",
+   "title": "Watch Your Mouth: Silent Speech Recognition with Depth Sensing",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "t cloud; surface normals over up to 30 adjacent points concatenated as features; FPS downsampling; viewpoint-invariant across device locations | ProcessingStep.architecture=PointNet-based PointVSR pipeline: signal alignment -> point-cloud extraction ->",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "doi-10.1162-IMAG.a.146",
+   "key": "t:improvedevaluationofwaveformreconstructioninspeechdecodingbasedoninvasivebrainco",
+   "title": "Improved evaluation of waveform reconstruction in speech decoding based on invasive brain-computer interfaces",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ot be compared and are perceptually blind | technical_limits=metric depends on subjective MOS ground truth; pooled from heterogeneous datasets with differing parameters (e.g. time window) which can bias comparisons | 10 | 0.89",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.0150242",
+   "key": "t:areviewonapplicationsofelectroencephalogramincludesimaginedspeech",
+   "title": "A Review on Applications of Electroencephalogram: Includes Imagined Speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "inner_speech, spontaneous_inner_speech | Dataset.collection_protocol=survey of prior imagined-speech EEG studies across multiple datasets; references span vowels/consonants/words classification and BCI paradigms; 10-20 placement standard, 1-256 channels | m",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2026.1816455",
+   "key": "t:distributedcorticosubcorticalnetworksenablerobustspeechstatedetectionfromsparsei",
+   "title": "Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ical_limits=overt speech only — imagined/mouthed signal characteristics differ; N=4 single-session clinical cohort with heterogeneous electrode layouts; continuous-decoding performance reduced vs discrete eval | peak accuracy | patients | max electrodes | channel",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "doi-10.3390-s24248168",
+   "key": "t:systematicreviewofeegbasedimaginedspeechclassificationmethods",
+   "title": "Systematic Review of EEG-Based Imagined Speech Classification Methods",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ons'} | Synthesis.heterogeneity={'range': 'reported accuracies span 21.53% (dictionary learning) to 72.36% (RADWT-PSO); heterogeneous datasets and feature choices'} | qualitative_observation=reviewed directional paradigm: 15 Spanish-speaking subjects, 6 imagine",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "isca-galatas11_avsp",
+   "key": "t:bilingualcorpusforavasrusingmultiplesensorsanddepthinformation",
+   "title": "Bilingual corpus for AVASR using multiple sensors and depth information",
+   "year": 2011,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rmalized to 20fps via 10-frame-segment drop/duplicate; depth matched by temporal distance; clap + cross-correlation for cross-device sync | technical_essence=ROI = mouth 64x64 via nested Viola-Jones (face then mouth); 3 highest-energy 2D-DCT coefficien",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "isca-ghosh24b-lipger",
+   "key": "t:lipgervisuallyconditionedgenerativeerrorcorrectionforrobustautomaticspeechrecogn",
+   "title": "LipGER: Visually-Conditioned Generative Error Correction for Robust Automatic Speech Recognition",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ifecycle=implemented_evaluated | ProcessingStep.hyperparameters=LipGER visual error correction | Dataset.counts_by_unit=multiple datasets | tested_population=healthy_volunteers | metric",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "isca-gowda13b_interspeech",
+   "key": "t:analysisofbreathymodalandpressedphonationbasedonlowfrequencyspectraldensity",
+   "title": "Analysis of breathy, modal and pressed phonation based on low frequency spectral density",
+   "year": 2013,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ve for speakers like M4 where NAQ fails | evidence_relation=supported_within_scope | technical_limits=LFSD range varies across recording setups (like other spectral-slope features); phonation features deteriorate below 10 dB SNR; NAQ+LFSD fusion gave no gain sugg",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "isca-inoue25b_interspeech",
+   "key": "t:asilentspeechdecodingsystemfromeegandemgwithheterogenouselectrodeconfigurations",
+   "title": "A Silent Speech Decoding System from EEG and EMG with Heterogenous Electrode Configurations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ed_experiment | Study.research_objective=decode unvocalized (silent) speech from EEG+EMG with neural networks robust to heterogeneous electrode placements, trained multi-task across large-scale datasets | Study.unit_of_analysis=word classification accuracy in hea",
+   "decision": "include",
+   "reason": "version of arxiv-2506.13835 (merged)"
+  },
+  {
+   "pid": "jneurosci-2875-08-visual-auditory-cortex",
+   "key": "t:visualactivationandaudiovisualinteractionsintheauditorycortexduringspeechpercept",
+   "title": "Visual activation and audiovisual interactions in the auditory cortex during speech perception",
+   "year": 2008,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nds on oscillation phase at sound onset (visual-auditory delay) | extra.Limitation.limitation=10 epilepsy patients with heterogeneous electrode coverage; French syllables only | extra.Limitation.status=acknowledged | 932 | 150 | 30 | 514",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "pmc-11648673-corollary-discharge",
+   "key": "t:acorollarydischargecircuitinhumanspeech",
+   "title": "A corollary discharge circuit in human speech",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "onsequence | extra.Limitation.status=acknowledged | extra.Limitation.limitation=Small clinical cohort (8 patients) with heterogeneous electrode coverage driven by clinical need; left-hemisphere only; corollary-discharge measure is an inferred connectivity prototy",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "pmc-12658044-word-meg",
+   "key": "t:towardsdecodingindividualwordsfromnoninvasivebrainrecordings",
+   "title": "Towards decoding individual words from non-invasive brain recordings",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ecode the meaning of individual words, including words absent from the training set, from non-invasive M/EEG recordings across devices, tasks and languages | Study.unit_of_analysis=723 participants across nine datasets (7 public + 2 new), reading or list",
+   "decision": "exclude",
+   "reason": "perception and reading decoding, not speech production"
+  },
+  {
+   "pid": "pmc-13190260-invasive-connectomics",
+   "key": "t:invasiveneurophysiologyandwholebrainconnectomicsforneuraldecodinginpatientswithb",
+   "title": "Invasive neurophysiology and whole brain connectomics for neural decoding in patients with brain implants",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ies | Claim.claim_scope=Normative connectomics fingerprints let decoders generalize across patients and cohorts despite heterogeneous electrode placement — a missing standard before py_neuromodulation | extra.Limitation.status=acknowledged | extra.Limitation.limi",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "pmc-13421537-ssvep",
+   "key": "t:crossregionneuralsignalreconstructiontoliftelectrodeplacementconstraintsinssvepb",
+   "title": "Cross-region neural signal reconstruction to lift electrode placement constraints in SSVEP brain-computer interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "mework: frontal->occipital SSVEP reconstruction (harmonic cross-region coupling + Granger causality) then cross-subject/cross-device transfer to patient frontal-only EEG | task_encoding=learned_code_or_gesture | task_family=command_selection | target_p",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "pmc-13519809-bcibounds",
+   "key": "t:bciconstraintsofbciinherentlimitationsoncapabilityboundaries",
+   "title": "脑机接口（BCI）固有局限对其能力边界的约束与应对策略分析 (Constraints of BCI inherent limitations on capability boundaries)",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nformation chain | target_population=general_population | modalities=scalp_eeg, other | Acquisition.sensor_geometry=not device-specific: analyzes the neural-information chain (generation, expression, acquisition, use) across BCI routes | representation_ki",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "pmc-13534989-dbsbci",
+   "key": "t:fromdeepbrainstimulationtobraincomputerinterfacescurrentprogressinimplantableneu",
+   "title": "From deep brain stimulation to brain–computer interfaces: current progress in implantable neurotechnology",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ation | Claim.claim_scope=translational pace of all implantable neurotech is set by shared closed-loop bottlenecks, not device-specific challenges | Claim.claim_scope=attempted-speech substrate (present without vocal output) now supports ~62wpm high-accur",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  },
+  {
+   "pid": "pmc-13633113-b2qwerty",
+   "key": "t:noninvasivedecodingoftypedsentencesfromhumanbrainactivity",
+   "title": "Noninvasive decoding of typed sentences from human brain activity",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "rimental_design=Sentence-level CER across 20 training-subset splits; hand/key classification vs keystroke; Mann-Whitney across devices; held-out sentence decode | EvaluationRun.execution_artifacts=MEG CER 29% avg (best 18±2.3%, worst 47±3.2%) vs EEG 65%",
+   "decision": "exclude",
+   "reason": "typing, not speech production; devices compared, not pooled"
+  },
+  {
+   "pid": "pmc13456956-melodyecog",
+   "key": "t:reconstructionofimaginedmelodywithrelativepitchdecodinginelectrocorticography",
+   "title": "Reconstruction of Imagined Melody with Relative Pitch Decoding in Electrocorticography",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ean); only 10 analyzed after exclusions; familiar children songs at fixed 120bpm — no spontaneous/novel-melody imagery; heterogeneous electrode coverage across patients | extra.Limitation.status=acknowledged | test 26.7% | recon r=0.67 | CL 16.7% | 6 pitch classe",
+   "decision": "exclude",
+   "reason": "not a non-invasive speech-production decoder pooling data across recording devices (review, invasive, perception, video or acoustic, or mention only)"
+  }
+ ],
+ "usual_approach": {
+  "design": "cross-device pooling with the patient in the pool, done once before (same group, EEG plus facial EMG); otherwise training within one recording setup",
+  "n": 1,
+  "tier": "confirmed",
+  "population_unique": 1,
+  "pids": [
+   "arxiv-2506.13835"
+  ]
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2506.13835",
+   "role": "sota",
+   "loc": "Sec. 4.1",
+   "quote": "reaching 95.3 ± 2.6% for healthy controls"
+  },
+  {
+   "pid": "arxiv-2506.13835",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "models trained on single-subject data (70.1% and 13.2%)"
+  },
+  {
+   "pid": "arxiv-2407.07595",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "trained on the entire dataset achieved a top-1 accuracy of 48% and a top-10 accuracy of 76%"
+  }
+ ],
+ "filtered_population": {
+  "population_unique_prior": 1,
+  "members": [
+   {
+    "pid": "arxiv-2506.13835",
+    "first_public": "2025-06",
+    "pooled": "participants, five electrode configurations, word and sentence tasks",
+    "patient_in_pool": true,
+    "own_data_vs_pooled": "70.1% to 95.3% (healthy), 13.2% to 54.5% (patient), 64 words"
+   }
+  ],
+  "cited_by_target_decided": [
+   {
+    "pid": "arxiv-2407.07595",
+    "decision": "exclude",
+    "reason": "one participant and one device; data-amount sweep within a participant (same group)",
+    "first_public": "2024-07"
+   },
+   {
+    "pid": "pmc-12658044-word-meg",
+    "decision": "exclude",
+    "reason": "perception and reading"
+   },
+   {
+    "pid": "pmc-13633113-b2qwerty",
+    "decision": "exclude",
+    "reason": "typing"
+   }
+  ],
+  "concurrent": [
+   "arxiv-2606.01264"
+  ],
+  "note": "One earlier non-invasive speech-production decoder pools data across recording devices: the same group's EEG plus EMG decoder, which already pooled a patient with healthy participants. Within-device pooling across participants is common and not counted here."
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2506.13835",
+  "year": 2025,
+  "metric": "64-word accuracy, 8 healthy participants, 63-channel EEG plus 5 facial EMG, pooled over five configurations",
+  "value": 95.3,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "known_item_recall": {
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "missed": []
+ },
+ "used_by": [
+  "large-scale-training-data-enhances-silent-speech-decoding-with-around-ear-eeg"
+ ]
+}
