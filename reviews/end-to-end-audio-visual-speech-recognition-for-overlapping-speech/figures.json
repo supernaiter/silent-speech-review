@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced YouTube speech video, two single-talker utterances mixed with 1-5 s overlap"
+     ],
+     "field": "Voiced audio-visual corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Simulated overlap of single-talker recordings."
+    },
+    "M02": {
+     "choice": [
+      "Transcripts from caption confidence islands; overlap start and end from the mixing script feed the mask loss"
+     ],
+     "field": "Paired transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Overlap timing used in training only."
+    },
+    "M03": {
+     "choice": [
+      "End-to-end training on 18k hours of simulated overlap, summed per-channel transducer losses plus mask loss"
+     ],
+     "field": "Supervised training on simulated mixtures",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Sec. 2.1 names the CTC loss for a transducer model."
+    },
+    "M04": {
+     "choice": [
+      "Overt speech, two overlapping talkers, offline"
+     ],
+     "field": "Overt speech, offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Two talkers only."
+    },
+    "M05": {
+     "choice": [
+      "Single-channel audio; one 128x128 mouth track per talker"
+     ],
+     "field": "Per-talker lip video with single- or multi-channel audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Mouth tracks assumed synchronized for both talkers."
+    },
+    "M06": {
+     "choice": [
+      "One multi-talker transducer over the mixture with a channel per talker; each talker's mouth track per channel or audio-queried attention over both"
+     ],
+     "field": "Per-talker recognition, one pass per talker conditioned on its lips or face location",
+     "n": 8,
+     "matched": 8,
+     "verdict": "ahead",
+     "note": "No earlier audio-visual system trains one model with a transcript per talker (Appendix); Wu et al. 2021 [concurrent]."
+    },
+    "M07": {
+     "choice": [
+      "Transducer prediction network; no external language model described"
+     ],
+     "field": "Recognizer's own decoder",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No language model stated."
+    },
+    "M08": {
+     "choice": [
+      "Two transcripts per mixture, one per channel index, scored by the better reference assignment"
+     ],
+     "field": "One transcript per queried target face",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Attention variant does not tie transcripts to faces."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Human-transcribed YouTube utterances mixed in pairs; silent video filled with repeated, unsynchronized frames"
+     ],
+     "field": "Simulated mixtures of single-talker recordings",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Filler frames mark speaking activity."
+    },
+    "M12": {
+     "choice": [
+      "prWER on 3135 test mixtures, one run each"
+     ],
+     "field": "WER on simulated mixtures",
+     "matched": null,
+     "verdict": "standard",
+     "note": "prWER within 1% relative of cpWER."
+    },
+    "M13": {
+     "choice": [
+      "No parameter count, compute or latency"
+     ],
+     "field": "Cost figures where deployment is implied",
+     "matched": null,
+     "verdict": "missing",
+     "note": "None given."
+    }
+   }
+  }
+ ]
+}

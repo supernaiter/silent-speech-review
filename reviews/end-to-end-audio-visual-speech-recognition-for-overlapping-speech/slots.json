@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced YouTube speech video, two single-talker utterances mixed with 1-5 s overlap"
+  ],
+  "field": "Voiced audio-visual corpora",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Simulated overlap of single-talker recordings.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Transcripts from caption confidence islands; overlap start and end from the mixing script feed the mask loss"
+  ],
+  "field": "Paired transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Overlap timing used in training only.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "End-to-end training on 18k hours of simulated overlap, summed per-channel transducer losses plus mask loss"
+  ],
+  "field": "Supervised training on simulated mixtures",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Sec. 2.1 names the CTC loss for a transducer model.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Overt speech, two overlapping talkers, offline"
+  ],
+  "field": "Overt speech, offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Two talkers only.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Single-channel audio; one 128x128 mouth track per talker"
+  ],
+  "field": "Per-talker lip video with single- or multi-channel audio",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Mouth tracks assumed synchronized for both talkers.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "One multi-talker transducer over the mixture with a channel per talker; each talker's mouth track per channel or audio-queried attention over both"
+  ],
+  "field": "Per-talker recognition, one pass per talker conditioned on its lips or face location",
+  "n": 8,
+  "matched": 8,
+  "matched_tier": "pattern",
+  "verdict": "ahead",
+  "note": "No earlier audio-visual system trains one model with a transcript per talker (Appendix); Wu et al. 2021 [concurrent].",
+  "sota": "14.1% WER, rebuilt two-talker YouTube test and different training set, transformer transducer with visual context attention [@rose2022vcam]"
+ },
+ "M07": {
+  "choice": [
+   "Transducer prediction network; no external language model described"
+  ],
+  "field": "Recognizer's own decoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No language model stated.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Two transcripts per mixture, one per channel index, scored by the better reference assignment"
+  ],
+  "field": "One transcript per queried target face",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Attention variant does not tie transcripts to faces.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Human-transcribed YouTube utterances mixed in pairs; silent video filled with repeated, unsynchronized frames"
+  ],
+  "field": "Simulated mixtures of single-talker recordings",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Filler frames mark speaking activity.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "prWER on 3135 test mixtures, one run each"
+  ],
+  "field": "WER on simulated mixtures",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "prWER within 1% relative of cpWER.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "No parameter count, compute or latency"
+  ],
+  "field": "Cost figures where deployment is implied",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "None given.",
+  "sota": "–"
+ }
+}

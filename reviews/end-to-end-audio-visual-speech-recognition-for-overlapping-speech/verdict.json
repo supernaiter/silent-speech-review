@@ -1,0 +1,12 @@
+{
+ "short": "First end-to-end audio-visual model to transcribe both overlapping talkers jointly: 17.2% vs 20.7% WER without video. Out-of-sync filler frames can mark who is talking; no control isolates lips.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "Transcribing both talkers of simulated two-talker overlapped YouTube speech with one jointly trained end-to-end audio-visual model, scored by permutation-minimum WER",
+  "paper": "17.2% prWER with attention over both mouth tracks, 16.2% with each talker's track given, against 20.7% audio-only [@rose2021overlap]",
+  "prior_best": null,
+  "today": "14.1% WER on the group's rebuilt two-talker YouTube test set (3601 utterances) with a different training set and transformer-transducer encoders; the 2021 design scores 17.4% there [@rose2022vcam] [later]",
+  "basis": "All 8 earlier audio-visual recognizers of simultaneous talkers run one recognition pass per talker, on GRID, LRS2, TCD-TIMIT or robot recordings with other metrics, so no matched earlier result exists; the later result is on a rebuilt test set of the same construction."
+ },
+ "position": "The authors call this the first end-to-end multi-talker recognizer with video (Sec. 5), and that holds (Appendix): 17.2% permutation-minimum WER with attention over both faces, against 20.7% without video, on a two-talker YouTube test set [@rose2021overlap]; no earlier result exists on that set, and today the best on the group's rebuilt test of the same kind is 14.1% [@rose2022vcam] [later]. Their wider Sec. 1 claim, the first to decode overlapping speakers with audio and video, does not hold: all 8 earlier audio-visual recognizers of simultaneous talkers ran one pass per talker, from Nakadai et al.'s three-talker robot [@nakadai2003three] to the target-speaker systems the paper cites [@chao2016speaker; @yu2020multichannel]. The changed component is therefore ahead by design, with Wu et al. presenting a joint design at the same conference [@wu2021cocktail] [concurrent]. The video gain was repeated by the group with new training and test sets built the same way (21.4% to 17.4%) [@rose2022vcam]. What drives it is not isolated: silent stretches of each face are filled with repeated frames that are out of sync with the audio (Sec. 3.1), and test mixtures are formed the same way (Sec. 4), so the model could locate each talker's speech from asynchrony<!--calc-->."
+}
