@@ -27,13 +27,13 @@
   "choice": [
    "Uniform two-label draw, 100-window class averages, mixup at alpha 0.5"
   ],
-  "field": "Same-phoneme averaging in training and test; mixup in 1 earlier neural speech decoder",
-  "n": 1,
-  "matched": 1,
-  "matched_tier": "confirmed (unique studies, prior to target)",
+  "field": "Same-phoneme averaging in training and test (dataset protocol); mixup in an earlier EEG-to-mel decoder",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
   "note": "No row without the sampler; almost every training input blends two classes.",
-  "sota": "100-sample groups reshuffled each epoch, 73.6% holdout macro-F1 [@dezuazo2025megconformer] [concurrent]"
+  "sota": "–"
  },
  "M04": {
   "choice": [
@@ -44,8 +44,8 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "not_reported",
-  "note": "Test balanced accuracy is about eleven times the single-window figure of the dataset paper.",
-  "sota": "73.6% macro-F1 on 100-window averages [@dezuazo2025megconformer] [concurrent]"
+  "note": "Test counts are single windows, but test accuracy implies averaging of unstated depth.",
+  "sota": "73.6% macro-F1 on the final 100-window holdout [@dezuazo2025megconformer] [concurrent]"
  },
  "M05": {
   "choice": [
@@ -63,13 +63,13 @@
   "choice": [
    "Four-kernel convolution, two S5 blocks per sensor"
   ],
-  "field": "Convolutional decoder; state-space layers in 2 earlier listened-speech EEG decoders",
+  "field": "Convolutional decoder; state-space layers in 2 earlier listened-speech EEG decoders, none on MEG or per sensor",
   "n": 2,
   "matched": 2,
   "matched_tier": "confirmed (unique studies, prior to target)",
   "verdict": "standard",
-  "note": "Single-model holdout score level with a Conformer.",
-  "sota": "Conformer, 73.6% holdout macro-F1 (five-seed vote), 55.09% single [@dezuazo2025megconformer] [concurrent]"
+  "note": "Single-model scores similar to a Conformer's (55.74% vs 55.09%, set not stated).",
+  "sota": "Conformer, 73.6% final-holdout macro-F1 against MEGState's 73% [@dezuazo2025megconformer] [@elvers2026pnpl] [concurrent]"
  },
  "M07": {
   "choice": [
@@ -140,7 +140,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Baseline row far below the organisers' figure; ablation gap inside seed spread.",
+  "note": "Baseline row has no stated conditions; reported reference-baseline figures range 6.10-60.39%; ablation gap inside seed spread.",
   "sota": "–"
  },
  "M13": {
