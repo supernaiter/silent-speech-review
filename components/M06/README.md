@@ -1177,6 +1177,21 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses | 2025 |  |
 | Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses | 2025 |  |
 
+## avsr-modality-contrastive-decoding
+
+- Table: [`avsr-modality-contrastive-decoding.csv`](avsr-modality-contrastive-decoding.csv) (7345 slot-filled, 349 pattern match, usual design in 234, 6 read in full)
+- Inclusion rule: AVSR decoders (systems that output a transcript from audio and video), surveys, datasets, perception, voice-activity, visual-only, separation-only and synthesis studies removed, versions merged by title, every AVSR system the target cites added (AV-HuBERT added on that basis), target excluded; dated by first public month against 2026-08 (arXiv:2608.26213): prior before 2026-02, [concurrent] 2026-02 to 2027-02. Each study is labelled for (a) an inference-time contrast between predictions made with and without the visual stream (contrastive decoding, classifier-free guidance on the visual condition, subtraction of single-stream log-probabilities, negative stream weights) and (b) decode-time stream weights set per frame or token from reliability measures of the posteriors (entropy, dispersion, posterior difference). Boundary: fixed or learned fusion layers, gating inside the encoder, training-time modality dropout and CTC/attention weights do not count; reliability or dynamic weight wording without a stated measure is counted as a mention.
+- Used in: [Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition](../../reviews/attention-guided-reliability-scaling-for-contrastive-decoding-in-robust-audio-visual-speech-recognit/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Multimodal Integration for Large-Vocabulary Audio-Visual Speech Recognition |  |  |
+| Large-vocabulary Audio-visual Speech Recognition in Noisy Environments |  |  |
+| Adaptive Decision Fusion for Audio-Visual Speech Recognition | 2008 |  |
+| Dynamic Stream Weight Estimation in Coupled-HMM-based Audio-visual Speech Recognition using Multimodal Trajectory Models | 2014 |  |
+| Comparing Audio- and A-Posteriori-Probability-Based Stream Confidence Measures for Audio-Visual Speech Recognition |  |  |
+| A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition | 2007 |  |
+
 ## avsr-modality-contribution-analysis
 
 - Table: [`avsr-modality-contribution-analysis.csv`](avsr-modality-contribution-analysis.csv) (7345 slot-filled, 51 pattern match, usual design in 4, 4 read in full)
