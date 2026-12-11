@@ -1,0 +1,596 @@
+{
+ "target": {
+  "pid": "isca-taguchi18_interspeech",
+  "title": "Articulatory-to-speech conversion using bi-directional long short-term memory",
+  "authors": [
+   "Taguchi, Fumiaki",
+   "Kaburagi, Tokihiko"
+  ],
+  "venue": "Interspeech 2018, Hyderabad, pp. 2499-2503",
+  "first_public": "2018-09",
+  "version": "ISCA Archive published PDF",
+  "read": {
+   "text": true,
+   "pdf": "Table 1, Fig. 1, Fig. 2, Fig. 4",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "One bi-directional LSTM network maps EMA to static and delta speech parameters (mel-cepstrum, power, band aperiodicity, V/UV flag, continuous log F0), smoothed by MLPG and voiced by WORLD.",
+   "quote": "all the speech features were estimated through a single network",
+   "loc": "Sec. 2.2"
+  },
+  {
+   "id": "t2",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Network: three fully connected layers, layer normalization, a 128-unit sigmoid block, two bi-directional LSTM layers of 256 units; incremental training then minimum generation error training.",
+   "quote": "two layers of bi-directional LSTM with 256 units",
+   "loc": "Sec. 3.1.2"
+  },
+  {
+   "id": "t3",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "mngu0 corpus, one male English speaker, 1336 sentences split 1208 training, 63 validation, 65 test, as distributed.",
+   "quote": "1208 for the training, 63 for the validation, and 65 for the open test",
+   "loc": "Sec. 3.1.1",
+   "condition": "single speaker, standard mngu0 split"
+  },
+  {
+   "id": "t4",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "Six EMA coils (upper lip, lower lip, lower incisor, tongue tip, body, dorsum), midsagittal 2-D positions at 200 Hz.",
+   "quote": "",
+   "loc": "Sec. 3.1.1, Fig. 2",
+   "quote_sha1": "ea2fc1fcf0f09e9fbf378b5693af9ae7fa66dc40"
+  },
+  {
+   "id": "t5",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Objective errors on the mngu0 test set: mcep 4.801 dB, bap 0.1260, power 0.4128, V/UV 10.32 %, F0 RMSE 10.49 Hz.",
+   "quote": "proposed 4.801 0.1260 0.4128 10.32 10.49",
+   "loc": "Table 1",
+   "value": "4.801 dB MCD; 10.32 % V/UV; 10.49 Hz F0",
+   "condition": "mngu0 65-sentence test set, one male speaker"
+  },
+  {
+   "id": "t6",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Table 1 lists GMM-MMSE (Toda et al., MOCHA male speaker, about 20 min) at 5.59 dB and cascaded DNNs (Liu et al., mngu0 subset) at power 0.560, V/UV 20.29 %, F0 22.76 Hz.",
+   "quote": "0.560 20.29 22.76",
+   "loc": "Table 1",
+   "value": "5.59 dB; 20.29 %; 22.76 Hz",
+   "condition": "values copied from other studies on other data"
+  },
+  {
+   "id": "t6b",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "GMM-MMSE value listed in Table 1.",
+   "quote": "",
+   "loc": "Table 1",
+   "value": "5.59",
+   "unit": "dB",
+   "quote_sha1": "cb02ac6569f073dbe5ddda70692ece3e92ef9721"
+  },
+  {
+   "id": "t7",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "The authors estimate the cascaded-DNN training subset at about 30 minutes.",
+   "quote": "the dataset size was estimated as approximately 30 minutes",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t8",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors concede the lower errors may come from the method or from the larger training set and that a unified-dataset comparison is required.",
+   "quote": "performance may have been enhanced by improvement of the estimation method itself, and/or the large datasets used to train the model",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t9",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Authors claim every speech parameter was estimated with smaller error than previous methods.",
+   "quote": "The results showed that the estimation error of every speech parameter was smaller in our method than in previous methods",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t10",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Listener transcription WER: 30.1 % for EMA-driven speech, 14.3 % for analysis-synthesis of the same test sentences; mean per-listener difference 15.1 %.",
+   "quote": "was 30.1% on average and the WER of the target value was 14.3%",
+   "loc": "Sec. 4.2.3",
+   "value": "30.1 / 14.3",
+   "unit": "% WER",
+   "condition": "65 mngu0 test sentences, 10 Mechanical Turk listeners, each sample transcribed by five listeners"
+  },
+  {
+   "id": "t11b",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "130 samples, each transcribed by five listeners; listeners could replay at will.",
+   "quote": "",
+   "loc": "Sec. 4.2.2",
+   "quote_sha1": "f9bfc9824c27694b11da48d34c15f373759f21c9"
+  },
+  {
+   "id": "t11",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Ten crowd-sourced listeners; each heard each sentence once in one version; 130 samples each transcribed by five listeners.",
+   "quote": "A sample of 10 participants took part in the test",
+   "loc": "Sec. 4.2.1"
+  },
+  {
+   "id": "t12",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Authors compare their WER with about 35 % to 40 % for Kello and Plaut on a female MOCHA speaker (about 20 min) and conclude more acceptable speech.",
+   "quote": "was approximately 35% to 40%, indicating that our method was capable of producing more acceptable speech signals",
+   "loc": "Sec. 4.2.3"
+  },
+  {
+   "id": "t13",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Authors note WER varied widely among listeners, attributing it to uncontrolled headphones and noise on Mechanical Turk.",
+   "quote": "WER varied widely among participants",
+   "loc": "Sec. 4.2.3"
+  },
+  {
+   "id": "t14",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Conclusion claims the intelligibility is better than pre-existing methods.",
+   "quote": "The intelligibility of synthesized speech was also better than that of pre-existing methods",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "t15",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Authors state source estimation was examined before [3,6] but on 30 minutes or less of EMA data.",
+   "quote": "Estimation of sound source information has been examined previously [3,6]",
+   "loc": "Sec. 1"
+  },
+  {
+   "id": "t16",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No repeated training runs, seeds or spread over runs are reported for Table 1; no ablation of joint versus separate prediction, of MLPG or of MGE training.",
+   "quote": "",
+   "loc": "Sec. 3-4"
+  },
+  {
+   "id": "t17",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No statistical test on the WER difference with the earlier study; per-listener spread only shown as error bars in Fig. 4.",
+   "quote": "",
+   "loc": "Fig. 4"
+  },
+  {
+   "id": "t18",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Authors claim the single network removes the labour of training and ad hoc tuning compared with cascades.",
+   "quote": "can greatly reduce the labor of training and complicated ad hoc tuning of the hyper-parameters",
+   "loc": "Sec. 2.2"
+  },
+  {
+   "id": "t19",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Training data: 720873 frames for training, 37851 for validation and 39896 for test.",
+   "quote": "The number of data pairs was 720873 for the training, 37851 for the validation, and 39896 for the open test",
+   "loc": "Sec. 3.1.1"
+  },
+  {
+   "id": "t20",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M08",
+   "text": "Planned future work includes a model without the WORLD vocoder and subjective naturalness tests.",
+   "quote": "",
+   "loc": "Sec. 5",
+   "quote_sha1": "ee68a31d1d560a62cc29063e9fe2ec6d29b1f652"
+  },
+  {
+   "id": "p1",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Liu et al. trained on 100 mngu0 utterances, validated on 13 and tested on 20.",
+   "quote": "100 utterances were sampled from the database to build the training set for our experiments. The validation set and test set contained 13 and 20 utterances respectively",
+   "loc": "Sec. 4.1",
+   "condition": "mngu0 subset, 100/13/20 utterances"
+  },
+  {
+   "id": "p2",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Cascaded DNN11 V/UV error 20.29 % on their test set.",
+   "quote": "Error Rate 21.98 20.29 21.49",
+   "loc": "Table 4",
+   "value": "20.29",
+   "unit": "%"
+  },
+  {
+   "id": "p3",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Cascaded DNN F0 RMSE 22.76 Hz on their test set.",
+   "quote": "RMSE 23.74 22.76 23.02",
+   "loc": "Table 5",
+   "value": "22.76",
+   "unit": "Hz"
+  },
+  {
+   "id": "p4",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "EMA-to-spectrum MCD 3.09 dB for LSTM-RNN, computed on non-silent frames.",
+   "quote": "MCD 3.61 3.43 3.09",
+   "loc": "Table 1",
+   "value": "3.09",
+   "unit": "dB"
+  },
+  {
+   "id": "p5",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Liu et al. compute MCD only on non-silent frames.",
+   "quote": "MCDs were calculated only on non-silent frames",
+   "loc": "Sec. 4.2"
+  },
+  {
+   "id": "p6",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Cascaded prediction of power, U/V and F0 from EMA with DNN, LSTM-RNN and GMM.",
+   "quote": "spectral features and excitation features are predicted in a cascaded way from EMA input",
+   "loc": "Sec. 5"
+  },
+  {
+   "id": "p7",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Listener tests in Liu et al. were ABX preferences, not transcription.",
+   "quote": "",
+   "loc": "Sec. 4.2",
+   "quote_sha1": "5f1b2731f99784da7874834c8934d8e648187c5d"
+  },
+  {
+   "id": "g1",
+   "paper": "isca-gonzalez17_interspeech",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "PMA-to-speech with bidirectional RNNs predicting MFCC, band aperiodicities, log F0 and U/V.",
+   "quote": "mapping using bidirectional RNNs (BiRNNs)",
+   "loc": "Abstract"
+  },
+  {
+   "id": "g2",
+   "paper": "isca-gonzalez17_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "BiRNN: MCD 5.52 dB, F0 RMSE 24.87 Hz, U/V error 13.12 %, 10-fold cross-validation over six speakers.",
+   "quote": "BiRNN 5.52 4.52 24.87 13.12",
+   "loc": "Table 2",
+   "value": "5.52 dB; 24.87 Hz; 13.12 %",
+   "condition": "PMA, six speakers, speaker-dependent, 20-35 min each"
+  },
+  {
+   "id": "g3",
+   "paper": "isca-gonzalez17_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Separate speaker-dependent RNNs per speech feature type.",
+   "quote": "",
+   "loc": "Sec. 3.3",
+   "quote_sha1": "f32fff08b80b268c9822c9ce89aa4ae85f648781"
+  },
+  {
+   "id": "g4",
+   "paper": "isca-gonzalez17_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Per-speaker data 20 to 35 minutes.",
+   "quote": "M4 519 35 min",
+   "loc": "Table 1"
+  },
+  {
+   "id": "j1",
+   "paper": "doi-10.1121-1.4978364",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "One LSTM-RNN predicts MFCC, aperiodicities and log F0 together; a second predicts U/V; PMA, laryngectomy motivation.",
+   "quote": "one for predicting the continuous speech features (MFCCs, ﬁve-band aperiodicities and logF0 values) and other for the unvoiced/voiced decision",
+   "loc": "p. EL309"
+  },
+  {
+   "id": "j2",
+   "paper": "doi-10.1121-1.4978364",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Published online 21 March 2017.",
+   "quote": "",
+   "loc": "header",
+   "quote_sha1": "4a465e26d0d4a22335e0ec2be53898d2c53d5520"
+  },
+  {
+   "id": "x1",
+   "paper": "doi-10.1109-taslp-2017-2757263",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "BiRNN best among GMM, DNN, RNN for PMA to speech; open transcription about 75 % words correct on average, up to 92 %.",
+   "quote": "Our results show that the best performing technique is a bidirectional RNN (BiRNN)",
+   "loc": "Abstract"
+  },
+  {
+   "id": "x2",
+   "paper": "doi-10.1109-taslp-2017-2757263",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Average about 75 % words correctly identified, up to about 92 % for some speakers.",
+   "quote": "around 75% words correctly identiﬁed, but it can reach accuracies around 92% for some speakers",
+   "loc": "Sec. VI",
+   "value": "75",
+   "unit": "% words correct"
+  },
+  {
+   "id": "w1",
+   "paper": "arxiv-2209.06337",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "HiFi-CAR reaches 18.5 % human transcription WER on MNGU0 EMA-to-speech.",
+   "quote": "of 18.5% for the EMA-to-speech task",
+   "loc": "Abstract; Table 3",
+   "value": "18.5",
+   "unit": "% WER",
+   "condition": "MNGU0, 1,129 training and 60 test utterances, EMA plus F0 estimated by CREPE from the recorded speech"
+  },
+  {
+   "id": "w2",
+   "paper": "arxiv-2209.06337",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Wu et al. append F0 estimated from the recorded speech to the EMA input.",
+   "quote": "we concatenate them with estimated F0 sequences extracted using CREPE",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "w3",
+   "paper": "arxiv-2209.06337",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M11",
+   "text": "Split: 1,129 training and 60 test utterances.",
+   "quote": "the original train-test split with 1,129 training utterances and 60 test ones",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "w4",
+   "paper": "arxiv-2209.06337",
+   "role": "sota",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "Wu et al. follow the Mechanical Turk method of Taguchi and Kaburagi to compare with 30.1 %.",
+   "quote": "in order to compare with their WER 30.1% result",
+   "loc": "Sec. 7.3"
+  },
+  {
+   "id": "w5",
+   "paper": "arxiv-2209.06337",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "120 transcriptions per model by 70 listeners.",
+   "quote": "",
+   "loc": "Sec. 7.3",
+   "quote_sha1": "9d605750c95d765d60730ed1b8462c75921be103"
+  },
+  {
+   "id": "t21",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Liu et al.'s mel-cepstrum error is left out of Table 1 as computed differently.",
+   "quote": "the calculation procedure of the parameter values seemed to be different from the standard procedure",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t22",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Target F0 is WORLD continuous log F0.",
+   "quote": "continuous log F0",
+   "loc": "Sec. 3.1.1"
+  },
+  {
+   "id": "t23",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "Whether F0 RMSE is computed over voiced frames only, all frames or the continuous contour is not stated.",
+   "quote": "",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t24",
+   "paper": "isca-taguchi18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Listening-test stimuli are the 65 mngu0 test sentences.",
+   "quote": "We used 65 sentences included in the test subset of the mngu0 database",
+   "loc": "Sec. 4.2.2"
+  },
+  {
+   "id": "p8",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "casRNN power RMSE 0.560 (Table 3).",
+   "quote": "RMSE 0.786 0.635 0.632 0.560",
+   "loc": "Table 3",
+   "value": "0.560"
+  },
+  {
+   "id": "p9",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "F0 is extracted with STRAIGHT and interpolated at unvoiced frames by exponential decay.",
+   "quote": "F0 interpolation at unvoiced frames is conducted",
+   "loc": "Sec. 3; Sec. 4.1"
+  },
+  {
+   "id": "p10",
+   "paper": "isca-liu16g_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "System choice in the combined system: power by casRNN, U/V and F0 by casDNN11.",
+   "quote": "U/V ﬂags and F0s were predicted by the casDNN11 models in Table 4 and 5",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "s1",
+   "paper": "arxiv-2409.02451",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M12",
+   "text": "DDSP articulatory vocoder: 6.67% WER on mngu0.",
+   "quote": "word error rate (WER) of 6.67%",
+   "loc": "Abstract",
+   "value": "6.67",
+   "unit": "% WER",
+   "condition": "MNGU0, EMA plus F0 (CREPE) and loudness from the recorded speech, Whisper-Large transcription"
+  },
+  {
+   "id": "s2",
+   "paper": "arxiv-2409.02451",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "F0 and loudness taken from the recorded speech.",
+   "quote": "F0 is extracted from the speech using CREPE",
+   "loc": "Sec. 4.1.1"
+  },
+  {
+   "id": "s3",
+   "paper": "arxiv-2409.02451",
+   "role": "sota",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "WER computed by Whisper-Large.",
+   "quote": "using the SOTA speech recognition model Whisper-Large",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "g5",
+   "paper": "isca-gonzalez17_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Six speakers reading CMU Arctic subsets; the TASLP article reports the same six speakers and comparison.",
+   "quote": "Six non-impaired British subjects participated in this study",
+   "loc": "Sec. 3.1"
+  }
+ ],
+ "questions": [],
+ "cited_in_target": {
+  "M06": [
+   "isca-kaburagi98_icslp",
+   "isca-bocquelet14_interspeech",
+   "isca-bocquelet15_interspeech",
+   "isca-liu16g_interspeech"
+  ]
+ },
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
