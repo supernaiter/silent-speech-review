@@ -1,0 +1,12 @@
+{
+ "short": "First zero-shot AV-ASR results on three benchmarks, since passed (VisSpeech 16.6% vs 14.5% word error); the frozen-recogniser recipe carries the gain, while the added video helps little.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "zero-shot AV-ASR WER (no fine-tuning on the test corpus) on How2, VisSpeech and Ego4D validation",
+  "paper": "13.69 / 16.60 / 64.75% WER with adapters and visual projection trained on 5% of HowTo100M (Table 3)",
+  "prior_best": "no earlier zero-shot report; the authors' AVATAR runs give 17.23 / 35.59 / 71.97% (best per column, Table 3); AVATAR's own paper reports 11.28% on VisSpeech after How2 fine-tuning [@gabeur2022avatar]",
+  "today": "14.5% VisSpeech and 56.5% Ego4D without fine-tuning on either, BPO-AVASR [@wu2025bpo] ([later], How2 fine-tuned)",
+  "basis": "The zero-shot protocol is the paper's own, so the matched prior values are the authors' baseline runs; later works report VisSpeech and Ego4D under the same no-fine-tuning condition but train on How2."
+ },
+ "position": "AVFormer [@seo2023avformer] was the first to report zero-shot AV-ASR on three benchmarks, at 13.69, 16.60 and 64.75% WER on How2, VisSpeech and Ego4D against 17.23, 35.59 and 71.97% for the best AVATAR run in each column (Table 3), although AVATAR's own paper had already reached 11.28% on VisSpeech after How2 fine-tuning [@gabeur2022avatar]; today the [later] BPO-AVASR [@wu2025bpo] reaches 14.5% on VisSpeech and 56.5% on Ego4D without fine-tuning on either. The changed component, M03, is ahead: none of 114 earlier AVSR studies keeps a pretrained audio-only recogniser frozen while training modules inside it (Appendix), and this beats full fine-tuning of the same recogniser on How2 and Ego4D. Most of the gain is audio-domain adaptation, not vision: adapters without video take How2 from 21.90 to 14.66, and video adds 1.03 points (Table 1). The claim to outperform BEST-RQ \"on all\" benchmarks fails on VisSpeech (16.60 against 16.69, inside a spread of 0.17), and the visual gain on Ego4D is inside its own spread of 0.79. The margin over AVATAR comes from a protocol without How2 fine-tuning."
+}
