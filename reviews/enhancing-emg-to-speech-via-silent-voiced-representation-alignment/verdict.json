@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best earlier silent-EMG voicing result (25.14% vs 25.74% WER) within seed spread; its silent-voiced alignment loss has a 2024 precedent and is confounded with training schedule.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "speech synthesized from silent EMG, Gaddy and Klein test split (98 utterances), WER by Whisper medium or medium.en, no use-time language model or text guidance",
+  "paper": "25.14% WER, mean of 10 seeds, mel target (Table 1) [@lee2026sva]",
+  "prior_best": "25.74% WER, released Gaddy and Klein model, Whisper medium.en, one value [@scheck2023softunit]",
+  "today": "11.89% WER with use-time text guidance from a GPT-4-refined recognizer [@lee2026gets] ([concurrent]); no lower value without such guidance",
+  "basis": "The 0.60-point lead over the best earlier value is inside the paper's own 1-point seed SD and the two values use different Whisper variants; the matched lead over the authors' 10-seed rerun is 1.61 points (p=0.002)."
+ },
+ "position": "At publication the paper's best system, 25.14% WER on silent speech synthesized from the Gaddy EMG test set (mean of 10 seeds, Whisper medium) [@lee2026sva], was level with the best earlier value, 25.74% for the released Gaddy and Klein model scored with Whisper medium.en [@scheck2023softunit], a 0.60-point gap inside the 1-point seed spread the paper itself measures<!--calc-->; today the [concurrent] GETS reaches 11.89% with use-time text guidance [@lee2026gets], and no system without such guidance reports a lower value. The silent-voiced alignment loss (training) is standard: MONA aligned silent-EMG latents with the parallel vocalized recording by DTW on the same corpus in 2024 [@benster2024mona]. The 10-seed protocol with paired tests (evaluation) is standard but the paper's most useful part: 7 of 8 classified earlier studies on this corpus give one value per system (Appendix). The 1.61-point gain over the authors' rerun passes their test<!--calc-->, but is not separated from the two-stage schedule only the alignment models receive."
+}

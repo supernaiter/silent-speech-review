@@ -1,0 +1,37 @@
+{
+ "target": "isca-lee26v_interspeech",
+ "changed": [
+  "M03",
+  "M12"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Prompted reading of book sentences, voiced and silent, one speaker (Gaddy and Klein 2020 corpus).",
+  "M02": "Voiced audio and forced-aligned phonemes transferred to silent EMG by DTW (Gaddy and Klein 2020, 2021).",
+  "M04": "Silent articulation at test.",
+  "M05": "8 facial and neck EMG channels of the Gaddy corpus.",
+  "M06": "Gaddy and Klein 2021 convolution-plus-Transformer encoder; mel or soft-unit heads (SU-E2S lineage); HiFi-GAN vocoder.",
+  "M07": "Open vocabulary, no language model.",
+  "M08": "Speech in the recorded speaker's voice.",
+  "M09": "Offline evaluation, no confirmation stage.",
+  "M10": "No correction loop.",
+  "M11": "Gaddy test split, 98 utterances with alphanumeric text.",
+  "M13": "Offline GPU training and inference; no latency reported."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "silent-voiced-representation-alignment",
+   "inclusion_rule": "Speech decoders or synthesizers (any signal) trained on silently articulated (mouthed) recordings that also use overt recordings of the same speakers in that training, first public before 2026-03; classified by how overt data enter: target or label transfer by time alignment, pooled or sequential training without a cross-mode term, signal-level mapping toward the overt mode, domain-adversarial mode invariance, or an explicit distance between silent and overt representations or outputs. Boundary: overt-only training tested on silent data, imagined or inner speech, perception, reviews and corpora without a decoder are excluded; versions count once.",
+   "pattern": "silent/mouthed + vocalized/overt + align/transfer/adversarial/consistency terms in ledger text",
+   "metric": "silent WER under matched scorer, with and without the cross-mode term"
+  },
+  {
+   "slot": "M12",
+   "topic": "gaddy-silent-emg-training-run-spread",
+   "inclusion_rule": "Decoders (voicing or text recognition) evaluated on silently articulated EMG of the Gaddy and Klein open-vocabulary corpus, first public before 2026-03, classified by whether they report a spread or mean over repeated training runs (seeds). Boundary: voiced-only results, other corpora, speech-to-EMG generation and reviews excluded; cited studies outside the collection are labelled from the citing text or left unclassified; versions count once.",
+   "pattern": "Gaddy corpus + silent in ledger text; seed terms in main text",
+   "metric": "WER mean and SD over training seeds"
+  }
+ ]
+}
