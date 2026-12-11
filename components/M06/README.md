@@ -1595,6 +1595,18 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that synthesize a speech waveform or vocoder/spectral features from ultrasound tongue images (with or without lip video), and name the acoustic representation and the waveform generator. Boundary: exclude ultrasound-to-text recognition without synthesis, tongue contour tracking, ultrasound prediction from other signals, and reviews (they inflate the pattern match, an upper bound); count versions once by key.
 - Used in: [Ultrasound-based Articulatory-to-Acoustic Mapping with WaveGlow Speech Synthesis](../../reviews/ultrasound-based-articulatory-to-acoustic-mapping-with-waveglow-speech-synthesis/), [Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder](../../reviews/ultrasound-based-silent-speech-interface-built-on-a-continuous-vocoder/)
 
+## unl-conicet-imagined-speech-classification
+
+- Table: [`unl-conicet-imagined-speech-classification.csv`](unl-conicet-imagined-speech-classification.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders evaluated on the UNL-CONICET imagined-speech EEG recordings (six Spanish words, five Spanish vowels, 15 participants, six electrodes) with multi-class accuracy per class set; boundary: binary word-pair results, pairwise balanced accuracy and 11-target pooling are reported separately and never compared with six-class or five-class accuracy as like-for-like; reviews and dataset descriptions without a decoder excluded.
+- Used in: [Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG](../../reviews/evaluation-of-hyperparameter-optimization-in-machine-and-deep-learning-methods-for-decoding-imagined/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Evaluation of Hyperparameter Optimization in Machine and Deep Learning Methods for Decoding Imagined Speech EEG | 2020 |  |
+| Evaluation of hyperparameter optimization in machine and deep learning methods for decoding imagined speech EEG | 2020 |  |
+| Evaluation of Hyperparameter Optimization in Machine and Deep Learning | 2020 |  |
+
 ## video-to-speech-acoustic-route-and-grid-result
 
 - Table: [`video-to-speech-acoustic-route-and-grid-result.csv`](video-to-speech-acoustic-route-and-grid-result.csv) (7345 slot-filled, 165 pattern match, usual design in 5, 7 read in full)
