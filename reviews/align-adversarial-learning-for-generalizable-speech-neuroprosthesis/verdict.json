@@ -1,0 +1,12 @@
+{
+ "short": "New best on its own cross-day split of the T12 data (46.50% vs 60.01% WER on the first unseen day), but tuned on labelled target-day data and compared with no other cross-session method.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "T12 attempted speech, unseen test days of the authors' 12-4-7 session split, WER, 3-gram LM, no test-time adaptation",
+  "paper": "46.50 ± 0.46% (first test day, 5 seeds)",
+  "prior_best": "60.01 ± 1.44%, time-masked Transformer [@feghhi2025tmt] run by the authors on the same split; GRU [@willett2023] 65.93 ± 0.28%",
+  "today": "no later result on these splits; closest published held-out-day result 26.32-31.74% WER with pseudo-label adaptation on nearer days [@feghhi2025tmt]",
+  "basis": "Same labelled source days on both sides; the 13.51-point gap is over nine times the baseline seed spread, but the split is the authors' own and the baselines are their runs."
+ },
+ "position": "On the first unseen test day of the authors' own 12-4-7 session split of the T12 data, ALIGN [@zhang2026align] decodes at 46.50% WER against 60.01% for the time-masked Transformer [@feghhi2025tmt] and 65.93% for the GRU [@willett2023] (5 seeds, 3-gram model, no adaptation; Sec. 4.3), a new best on that split, untested since; the best published held-out-day result, 26.32-31.74% WER with pseudo-label adaptation [@feghhi2025tmt], is on nearer days and not matched. The one changed component, training (M03), is ahead: none of the 5 earlier intracortical speech or handwriting text decoders trains a session-invariant encoder against a session classifier (Appendix), although adversarial cross-day alignment already stabilised monkey motor decoders [@ma2023adversarial]. The strongest confound is that model selection and hyperparameters use labelled data from the target days (Sec. 4.3), so the \"no phoneme labels\" claim holds for the gradient, not for the pipeline. The ablation crediting the adversarial loss is measured on those target days, not unseen ones, and no other cross-session method is run."
+}

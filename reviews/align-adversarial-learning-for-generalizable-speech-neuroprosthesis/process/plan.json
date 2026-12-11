@@ -1,0 +1,33 @@
+{
+ "target": "arxiv-2603-18299-align",
+ "first_public": "2026-03",
+ "window": "prior before 2025-09; [concurrent] 2025-09 to 2026-09; [later] after 2026-09",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "T12 and T15 cued attempted sentences (Willett et al. 2023; Card et al. 2024).",
+  "M02": "Phoneme CTC targets.",
+  "M04": "Attempted speech.",
+  "M05": "Four 64-channel arrays, 256 electrodes.",
+  "M06": "Time-masked Transformer (Feghhi et al. 2025) for T12, GRU (Willett et al. 2023; Card et al. 2024) for T15.",
+  "M07": "3-gram 125,000-word Kaldi WFST decoder.",
+  "M08": "Sentence text.",
+  "M09": "Offline; no confirmation.",
+  "M10": "Offline; no correction.",
+  "M11": "Benchmark labels.",
+  "M12": "Session-level re-partition; 5 seeds; tuning on target-day validation PER.",
+  "M13": "Laboratory GPU training."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "intracortical-speech-cross-session-adaptation",
+   "inclusion_rule": "Population: intracortical decoders of speech or handwriting to phoneme or character sequences (sentence text) in people with paralysis that state how the decoder copes with change across recording days, first public before 2025-09 (target first public 2026-03; [concurrent] 2025-09 to 2026-09). Excluded: reviews and perspectives, ECoG, EEG and MEG studies, cursor or click decoders, voice synthesis, within-session or benchmark-split-only decoders, neuroscience or stability analyses without a text decoder, and non-human studies; versions of one study merged. Design compared (M03): how new recording days are handled: labelled data from the new day or from use (supervised recalibration, day-specific input layers); retraining or adaptation on language-model pseudo-labels from unlabelled new-day data; or a session-invariant encoder trained with an adversarial session classifier on unlabelled new-day data. Boundary: adversarial cross-day alignment for continuous motor outputs in monkeys (Ma et al. 2023) is outside the population and named as the closest prior design.",
+   "pattern": "intracortical AND speech/phoneme/sentence/handwriting AND cross-session/recalibration/unsupervised/domain adaptation/drift/pseudo-label/test-time adaptation terms (slot records); same terms over main texts",
+   "design_field": "supervision_kind",
+   "metric": "WER on held-out recording days"
+  }
+ ]
+}
