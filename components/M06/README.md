@@ -4414,6 +4414,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Surface-EMG recognizers of isolated speech units (vowels, phones, words); design compared is the input unit (a segmented utterance record versus single short frames) and the classifier family; the dated population is first public before 2003-03, resolved from the papers themselves or from the descriptions in the target and in Betts and Jorgensen 2005. Boundary: EMG studies with no recognizer, reviews, EEG-only or acoustic-microphone systems excluded; versions once; the CHI 2003 extended abstract of the same vowel experiment is merged with the target.
 - Used in: [Speech Recognition Using EMG; Mime Speech Recognition](../../reviews/speech-recognition-using-emg-mime-speech-recognition/)
 
+## emg-session-independent-recognizer-frontend
+
+- Table: [`emg-session-independent-recognizer-frontend.csv`](emg-session-independent-recognizer-frontend.csv) (7345 slot-filled, 34 pattern match, usual design in 3, 2 read in full)
+- Inclusion rule: Surface-EMG speech decoders tested on a recording session not used for training (electrodes re-attached), classified by the frame or token classifier that feeds the decoder: generative Gaussian-mixture HMM, discriminative non-neural (SVM), or neural network. Boundary: same-session splits, pooled random splits without a named held-out session, EMG-to-speech without recognition, non-EMG sensors and reviews excluded; versions merged; prior = first public before 2018-03.
+- Used in: [Domain-Adversarial Training for Session Independent EMG-based Speech Recognition](../../reviews/domain-adversarial-training-for-session-independent-emg-based-speech-recognition/)
+
 ## emg-speech-encoder-input-and-sequence-model
 
 - Table: [`emg-speech-encoder-input-and-sequence-model.csv`](emg-speech-encoder-input-and-sequence-model.csv) (7345 slot-filled, 83 pattern match, usual design in 18, 3 read in full)

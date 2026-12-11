@@ -1,0 +1,804 @@
+{
+ "target": {
+  "pid": "isca-wand18_interspeech",
+  "title": "Domain-Adversarial Training for Session Independent EMG-based Speech Recognition",
+  "authors": [
+   "Wand, Michael",
+   "Schultz, Tanja",
+   "Schmidhuber, Jürgen"
+  ],
+  "venue": "Proc. Interspeech 2018, Hyderabad, India, 2-6 September 2018, pp. 3167-3171",
+  "first_public": "2018-09",
+  "version": "ISCA Archive PDF, doi:10.21437/Interspeech.2018-2318",
+  "read": {
+   "text": true,
+   "pdf": "Tables 1-2; Figs. 1-5 captions and axes",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Domain-adversarial training adapts the DNN frontend to a target session with no transcribed target data",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "7118d62f2cfb78f05f3fe57e8e0b556455253d29"
+  },
+  {
+   "id": "t2",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Each source batch is augmented by an equal amount of target-session frames",
+   "quote": "Each source training data batch is augmented by an equal amount of randomly chosen data from the target session",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "t3",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Adversary is a framewise session classifier attached at the second hidden layer, separating all sessions rather than source vs target",
+   "quote": "This is a variation of the original setup, where the secondary classiﬁer only attempts to distinguish the source and target domains; for us it yielded slightly better results.",
+   "loc": "Sec. 4.3"
+  },
+  {
+   "id": "t4",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "50 sentences per session: 10 test, 40 for training and unsupervised adaptation",
+   "quote": "Each session consists of 50 sentences, 10 of which are used as test set, the remaining 40 sentences per session are used for training and unsupervised adaptation.",
+   "loc": "Sec. 3",
+   "value": "40",
+   "unit": "sentences"
+  },
+  {
+   "id": "t5",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Test sentences identical across sessions",
+   "quote": "The test sentences are identical across sessions.",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "t6",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Six source sessions per system; one target session; one extra session set aside",
+   "quote": "The remaining six sessions form the source data on which supervised training is performed.",
+   "loc": "Sec. 3",
+   "value": "6",
+   "unit": "sessions"
+  },
+  {
+   "id": "t7",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "About 17 minutes of supervised training data per system",
+   "quote": "",
+   "loc": "Sec. 3",
+   "value": "17",
+   "unit": "minutes",
+   "quote_sha1": "98e84070d190e50523c4396cf40b5f0a1a012231"
+  },
+  {
+   "id": "t8",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "All tuning on development blocks; remaining blocks held out for evaluation",
+   "quote": "All parameter tuning is performed on blocks 1 and 3 of speaker 2 and block 1 of speaker 8",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "t9",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Speaker-dependent systems",
+   "quote": "",
+   "loc": "Sec. 3",
+   "quote_sha1": "35fbe20b8f1a84f8cee3743dc21c9a274eedee7d"
+  },
+  {
+   "id": "t10",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Per-session feature normalization, said to greatly improve session-independent accuracy; no number given",
+   "quote": "The features are normalized independently for each session (which greatly improves the accuracy of the session-independent systems).",
+   "loc": "Sec. 4.1"
+  },
+  {
+   "id": "t11",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "DNN frontend: three hidden layers of 600 tanh units with dropout, one network per BDPF tree",
+   "quote": "",
+   "loc": "Sec. 4.2",
+   "value": "600",
+   "unit": "units",
+   "quote_sha1": "2c6bfafe09c6c8ac6daa76c64866e5057e730d53"
+  },
+  {
+   "id": "t12",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Early stopping on the test data of the source sessions",
+   "quote": "early stopping based on the accuracy on the test data of the source sessions",
+   "loc": "Sec. 4.2"
+  },
+  {
+   "id": "t13",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M07",
+   "text": "108-word test vocabulary, trigram Broadcast News LM, perplexity 24.24",
+   "quote": "",
+   "loc": "Sec. 4.2",
+   "value": "108",
+   "unit": "words",
+   "quote_sha1": "d63d7bd5f62890125e6d2d24a92d7a59cb798dd5"
+  },
+  {
+   "id": "t14",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Development: best DNN 18.8% WER (no LDA) vs best GMM 30.6%",
+   "quote": "",
+   "loc": "Sec. 5.1",
+   "value": "18.8 / 30.6",
+   "unit": "% WER",
+   "condition": "24 development target sessions, 6 source sessions, no target transcripts",
+   "quote_sha1": "221b5791072379aadd47e0dbcac0cbeeee390ecb"
+  },
+  {
+   "id": "t15",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Table 2 GMM frontend: 30.6% development, 41.4% evaluation",
+   "quote": "GMM frontend 30.6% 41.4%",
+   "loc": "Table 2",
+   "value": "30.6 / 41.4",
+   "unit": "% WER"
+  },
+  {
+   "id": "t16",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Table 2 DNN frontend: 18.8% development, 29.9% evaluation",
+   "quote": "DNN frontend 18.8% 29.9%",
+   "loc": "Table 2",
+   "value": "18.8 / 29.9",
+   "unit": "% WER"
+  },
+  {
+   "id": "t17",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Table 2 DNN + adversarial training: 15.6% development, 28.5% evaluation",
+   "quote": "DNN + adv. training 15.6% 28.5%",
+   "loc": "Table 2",
+   "value": "15.6 / 28.5",
+   "unit": "% WER"
+  },
+  {
+   "id": "t18",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Development: 18.8% to 15.6% WER, 17.0% relative",
+   "quote": "The average baseline WER (18.8%) is reduced to 15.6% by adversarial training; this is an improvement of 17.0% relative.",
+   "loc": "Sec. 5.2",
+   "value": "17.0",
+   "unit": "% relative"
+  },
+  {
+   "id": "t19",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Held-out evaluation: 4.7% relative improvement",
+   "quote": "The effect of domain-adversarial training is lower than for the development dataset, it amounts to 4.7% relative improvement.",
+   "loc": "Sec. 5.3",
+   "value": "4.7",
+   "unit": "% relative"
+  },
+  {
+   "id": "t20",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Evaluation frontend accuracy 17.2% to 17.4%",
+   "quote": "The average accuracy rises from 17.2% to 17.4%.",
+   "loc": "Sec. 5.3",
+   "value": "17.2 / 17.4",
+   "unit": "% frame accuracy"
+  },
+  {
+   "id": "t21",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Development frontend accuracy 16.4% without, 21.9% with adversarial training",
+   "quote": "",
+   "loc": "Sec. 5.2",
+   "value": "16.4",
+   "unit": "% frame accuracy",
+   "quote_sha1": "16c3cc9461e86be7fc2298308dac8c013e1e151e"
+  },
+  {
+   "id": "t22",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Development frontend accuracy rises to 21.9%",
+   "quote": "",
+   "loc": "Sec. 5.2",
+   "value": "21.9",
+   "unit": "% frame accuracy",
+   "quote_sha1": "f2a0d38a4f860b8c873c58c3a3c588bae21c70a8"
+  },
+  {
+   "id": "t23",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Speaker 8 evaluation sessions: 15.9% to 9.7% WER",
+   "quote": "adversarial training substantially improves the WER (from 15.9% to 9.7%)",
+   "loc": "Sec. 5.3",
+   "value": "15.9 / 9.7",
+   "unit": "% WER"
+  },
+  {
+   "id": "t24",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Speaker 2 often shows no improvement",
+   "quote": "On the sessions of speaker 2, many of which show a generally lower baseline accuracy, we frequently see no improvement at all.",
+   "loc": "Sec. 5.3"
+  },
+  {
+   "id": "t25",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "SVM session classification on seven sessions at the adversary layer: 53% without, 44% with adversarial training",
+   "quote": "Without adversarial training, the SVM accuracy on seven sessions, averaged over the BDPF state classiﬁers, is 53%, with adversarial training this number drops to 44%.",
+   "loc": "Sec. 5.2",
+   "value": "53 / 44",
+   "unit": "% accuracy",
+   "condition": "one session combination (block 3, speaker 2)"
+  },
+  {
+   "id": "t26",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Representations remain session-separable",
+   "quote": "",
+   "loc": "Sec. 5.2",
+   "quote_sha1": "123fb5597ddcf0eb8ba72c08c55dd03a66471b2d"
+  },
+  {
+   "id": "t27",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M03",
+   "text": "Effect varies drastically across session combinations; reasons unknown",
+   "quote": "However, it is also observed that for different training session combinations, the effect of the method varies drastically.",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t28",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Architecture variation differences may not be significant",
+   "quote": "",
+   "loc": "Sec. 5.1",
+   "quote_sha1": "99023c002672bbed163a84fb62dc7d588ccd7281"
+  },
+  {
+   "id": "t29",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Adversary weight schedule 2.5 after 5 epochs, 5.0 after 10 epochs",
+   "quote": "",
+   "loc": "Sec. 5.2",
+   "quote_sha1": "5988e620d6c8cb4cda4971684fac862d8e7aaa8a"
+  },
+  {
+   "id": "t30",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Adversary topology chosen after initial experiments",
+   "quote": "after initial experiments we chose to use two hidden layers with tanh nonlinearity and 100 neurons each",
+   "loc": "Sec. 5.2"
+  },
+  {
+   "id": "t31",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No per-session spread, significance test or repeated training runs for the WERs",
+   "quote": "",
+   "loc": "Secs. 5.1-5.3, Table 2, Figs. 3-5"
+  },
+  {
+   "id": "t32",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M06",
+   "text": "No WER without per-session normalization",
+   "quote": "",
+   "loc": "Secs. 4.1, 5.1"
+  },
+  {
+   "id": "t33",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M01",
+   "text": "Only audible EMG-UKA speech used",
+   "quote": "",
+   "loc": "Sec. 3",
+   "quote_sha1": "d53c6b21650051f8801a07ac52e6cd17eab38451"
+  },
+  {
+   "id": "t34",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M02",
+   "text": "Phone alignments from parallel audio",
+   "quote": "",
+   "loc": "Sec. 3",
+   "quote_sha1": "ebe69bafb73210896347d0d0a5d8624a10506468"
+  },
+  {
+   "id": "t35",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M05",
+   "text": "6 channels recorded, channel 5 dropped, 600 Hz",
+   "quote": "",
+   "loc": "Sec. 3",
+   "value": "600",
+   "unit": "Hz",
+   "quote_sha1": "849169db877b1f2cd3a14680ab126254be9be27d"
+  },
+  {
+   "id": "t36",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "48 sessions of two speakers (32 + 16)",
+   "quote": "From the total of 61 sessions, we use 48 sessions by the two speakers who recorded a large number of sessions",
+   "loc": "Sec. 3",
+   "value": "48",
+   "unit": "sessions"
+  },
+  {
+   "id": "t37",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "24 development and 24 evaluation sessions (Table 1)",
+   "quote": "Dev 2 24 2:53 1:09:17",
+   "loc": "Table 1",
+   "value": "24",
+   "unit": "sessions"
+  },
+  {
+   "id": "t38",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M12",
+   "text": "24 evaluation sessions (Table 1)",
+   "quote": "Eval 2 24 2:41 1:04:30",
+   "loc": "Table 1",
+   "value": "24",
+   "unit": "sessions"
+  },
+  {
+   "id": "t39",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M12",
+   "text": "Evaluation baselines substantially higher than development; authors call this within normal range",
+   "quote": "",
+   "loc": "Sec. 5.3",
+   "quote_sha1": "7f4c4abd9a34fddea5c72fc5109fd8a7d7176d58"
+  },
+  {
+   "id": "t40",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Largest development relative gain, over 33%, for speaker 8",
+   "quote": "",
+   "loc": "Sec. 5.3",
+   "value": "33",
+   "unit": "% relative",
+   "quote_sha1": "ea19e322e517f575bf70d78babbde9a70c7b57b9"
+  },
+  {
+   "id": "t41",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M03",
+   "text": "Conclusion: domain-adversarial training applicable to a state-of-the-art session-independent hybrid system",
+   "quote": "training is applicable to a state-of-the-art session-independent EMG-based speech recognition system with a hybrid DNN + HMM architecture.",
+   "loc": "Sec. 6"
+  },
+  {
+   "id": "t42",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Example combination WER 36% to 25%",
+   "quote": "",
+   "loc": "Sec. 5.2",
+   "value": "36 / 25",
+   "unit": "% WER",
+   "quote_sha1": "e6d3e39c7568d0a27df05e180a7d15514cc24859"
+  },
+  {
+   "id": "t43",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "DNN frontend accuracy and WER correlate at -0.87 without, -0.63 with adversarial training",
+   "quote": "",
+   "loc": "Sec. 5.2",
+   "quote_sha1": "75ee997949ccff85451670d58cc9c9da52278f8e"
+  },
+  {
+   "id": "p1",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "7-session background system: unsupervised MLLR 34.9% to 30.2% WER, 13.5% relative",
+   "quote": "With the 7-session background system, the WER drops from 34.9% to 30.2%, which is a relative improvement of 13.5%.",
+   "loc": "Sec. 6",
+   "value": "34.9 / 30.2",
+   "unit": "% WER",
+   "condition": "EMG-UKA, 2 speakers, 48 target sessions, 280 training utterances of 7 sessions, 40 untranscribed target sentences, 108-word BASE vocabulary, trigram LM"
+  },
+  {
+   "id": "p2",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "15-session background system: 27.0% to 23.3% WER",
+   "quote": "With the 15-session background system, the WER is reduced from 27.0% to 23.3%",
+   "loc": "Sec. 6",
+   "value": "27.0 / 23.3",
+   "unit": "% WER"
+  },
+  {
+   "id": "p3",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Unsupervised MLLR uses the 40 SPEC sentences of the target session",
+   "quote": "Unsupervised adaptation was performed, using the 40 SPEC sentences of the target session.",
+   "loc": "Sec. 6",
+   "value": "40",
+   "unit": "sentences"
+  },
+  {
+   "id": "p4",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "48 systems, 280 utterances of 7 sessions each",
+   "quote": "",
+   "loc": "Sec. 4",
+   "value": "280",
+   "unit": "utterances",
+   "quote_sha1": "0d23b528f5fb1a7c395edbf4e818ec7d03c31f09"
+  },
+  {
+   "id": "p5",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Supervised MLLR with 40 transcribed sentences: 21.3% (7 sessions), 17.5% (15 sessions)",
+   "quote": "with Word Error Rates of 21.3% and 17.5% using the 7-session and 15-session",
+   "loc": "Sec. 6",
+   "value": "21.3 / 17.5",
+   "unit": "% WER"
+  },
+  {
+   "id": "p6",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "GMM-HMM recognizer with bundled phonetic features",
+   "quote": "the emission probabilities are modeled with bundled phonetic features (BDPFs)",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "p7",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M07",
+   "text": "108-word BASE decoding vocabulary",
+   "quote": "",
+   "loc": "Sec. 4",
+   "value": "108",
+   "unit": "words",
+   "quote_sha1": "32f7b38d4b96fab9b54a198690b6f2fb573a52d9"
+  },
+  {
+   "id": "p8",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Significance by paired t-test",
+   "quote": "",
+   "loc": "Sec. 6",
+   "quote_sha1": "5165d305dd0f9a92d816a25559e41b70c8c9cfe9"
+  },
+  {
+   "id": "p9",
+   "paper": "isca-wand16_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "DNN frontend introduced in session-dependent experiments only",
+   "quote": "separate systems are trained on each session of each speaker",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p10",
+   "paper": "isca-wand16_interspeech",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Session-dependent BDPF: GMM 22.5% to DNN 19.5% WER, 13% relative",
+   "quote": "the improvement from 22.5% to 19.5% WER is less drastic, but still a noticeable 13% relative.",
+   "loc": "Sec. 5",
+   "value": "22.5 / 19.5",
+   "unit": "% WER"
+  },
+  {
+   "id": "p11",
+   "paper": "arxiv-1708.01565",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Gradient reversal on a speaker classifier in a lipreader, untranscribed target-speaker data",
+   "quote": "causes the joint part of the network to learn to confuse speakers instead of separating them",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "p12",
+   "paper": "arxiv-1708.01565",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "About 40% relative accuracy gain with 15-20 s of untranscribed target data",
+   "quote": "",
+   "loc": "Abstract",
+   "value": "40",
+   "unit": "% relative",
+   "quote_sha1": "60c4d3f8fd4596a597e32609ea050d5204d107a8"
+  },
+  {
+   "id": "p13",
+   "paper": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Unsupervised feature-space adaptation on the test session using classifier hypotheses",
+   "quote": "unsupervised adaptation is performed on the test data using hypothesis from the computed classiﬁer",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "p14",
+   "paper": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M03",
+   "text": "Supervised and unsupervised adaptation perform equally well",
+   "quote": "",
+   "loc": "Sec. 5",
+   "quote_sha1": "b7e275a39681d52487de44b98e188e74fdce5ae0"
+  },
+  {
+   "id": "p15",
+   "paper": "doi-10.1109-asru.2005.1566521",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "HMM with 12 Gaussians per state per word",
+   "quote": "Markov Model λj with 12 Gaussians per state for every word",
+   "loc": "Sec. 3"
+  },
+  {
+   "id": "p16",
+   "paper": "isca-raugas10_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "SVM word models on sEMG",
+   "quote": "Support Vector Machines (SVMs)",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p17",
+   "paper": "doi-10.5220-0003169702950300",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "BDPF models of continuous-density HMMs",
+   "quote": "bundled phonetic features (BDPFs) for",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "t44",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Dropout introduced and layers widened relative to the 2016 frontend",
+   "quote": "we have introduced Dropout and consequently increased the number of neurons per layer",
+   "loc": "Sec. 5.1"
+  },
+  {
+   "id": "t45",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Best DNN uses no LDA preprocessing",
+   "quote": "",
+   "loc": "Sec. 5.1",
+   "quote_sha1": "9e63761752dd2fd7377f16ca33a8bdb3d59bbb8a"
+  },
+  {
+   "id": "p18",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "Supervised MLLR uses the reference text of the 40 adaptation sentences",
+   "quote": "Supervised adaptation was performed by using the reference text of the 40 adaptation sentences",
+   "loc": "Sec. 6",
+   "value": "40",
+   "unit": "sentences"
+  },
+  {
+   "id": "t46",
+   "paper": "isca-wand18_interspeech",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M03",
+   "text": "SVM session test on one combination chosen for a strong adversarial effect",
+   "quote": "We take a session combination (from block 3 of speaker 2) for which adversarial training has a strong effect",
+   "loc": "Sec. 5.2"
+  },
+  {
+   "id": "p19",
+   "paper": "isca-wand14_interspeech",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Same block scheme: 32 sessions of one speaker and 16 of the other in blocks of eight",
+   "quote": "The 32 sessions of speaker 2 are divided into four blocks of eight sessions, and the 16 sessions of speaker 8 are divided into two blocks of eight sessions.",
+   "loc": "Sec. 4"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Does the target report WER without per-session feature normalization, or any spread across target sessions?",
+   "answer": "No. Sec. 4.1 states normalization greatly improves session-independent accuracy without a number; Secs. 5.1-5.3 and Table 2 give averages only.",
+   "entry_ids": [
+    "t10",
+    "t31",
+    "t32"
+   ]
+  },
+  {
+   "q": "Which earlier held-out-session sEMG decoders used a neural network frontend?",
+   "answer": "None of the four: Maier-Hein et al. 2005 (Gaussian HMM word models), Raugas et al. 2010 (SVM), Wand and Schultz 2011 and 2014 (BDPF GMM-HMM). The DNN frontend of Wand and Schmidhuber 2016 was session-dependent only.",
+   "entry_ids": [
+    "p6",
+    "p9",
+    "p15",
+    "p16",
+    "p17"
+   ]
+  }
+ ],
+ "cited_wiki_ids": {
+  "M03": [
+   "doi-10.5220-0003169702950300",
+   "isca-wand14_interspeech",
+   "doi-10.1109-asru.2005.1566521"
+  ],
+  "M06": [
+   "isca-wand16_interspeech",
+   "doi-10.1016-j.specom.2009.12.002",
+   "isca-jou06_interspeech"
+  ],
+  "M05": [
+   "isca-wand14b_interspeech"
+  ],
+  "M04": [
+   "isca-toth09_interspeech"
+  ],
+  "other": [
+   "doi-10.1109-taslp.2017.2740000"
+  ]
+ },
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}

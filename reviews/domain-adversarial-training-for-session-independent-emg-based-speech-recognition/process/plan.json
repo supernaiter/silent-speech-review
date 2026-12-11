@@ -1,0 +1,63 @@
+{
+ "target": "isca-wand18_interspeech",
+ "versions": {
+  "merged": [],
+  "not_merged": {
+   "isca-wand17_interspeech": "different paper (speaker-independent lipreading, Interspeech 2017)",
+   "doi-10.5220-0003169702950300": "different paper (Session-Independent EMG-Based Speech Recognition, 2011)"
+  }
+ },
+ "first_public": "2018-09",
+ "window": {
+  "prior_before": "2018-03",
+  "concurrent": "2018-03 to 2019-03",
+  "later_after": "2019-03"
+ },
+ "changed": [
+  "M03",
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "audible read EMG-UKA sentences (group lineage)",
+  "M02": "phone alignments from parallel audio (Jou et al. 2006 lineage)",
+  "M04": "audible speech only",
+  "M05": "EMG-UKA layout, 5 of 6 channels, 600 Hz",
+  "M07": "108-word test vocabulary, trigram Broadcast News LM (group lineage)",
+  "M08": "word sequence",
+  "M09": "none (offline)",
+  "M10": "none (offline)",
+  "M11": "read BASE and SPEC prompts",
+  "M12": "session-averaged WER on 24 development and 24 held-out evaluation sessions; points made under claims",
+  "M13": "wired, offline"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "emg-cross-session-recalibration",
+   "inclusion_rule": "As the topic rule, dated against 2018-09: all surface-EMG speech decoders first public before 2018-03, classified by session handling (within one recording, split not by session, pooled random split, held-out re-attached session with or without adaptation); reviews, toolkits and non-EMG sensors excluded; versions merged; same-group papers counted separately; the target reference list checked.",
+   "pattern": "topic-table pattern",
+   "design_field": "session handling",
+   "metric": "WER on held-out target sessions without target transcripts",
+   "extends": "components/M03/emg-cross-session-recalibration.json"
+  },
+  {
+   "slot": "M03",
+   "topic": "adversarial-speaker-removal-from-signal-encoder",
+   "inclusion_rule": "As the topic rule (non-acoustic speech decoders whose encoder is trained against a speaker, subject or session classifier), dated against 2018-09; versions merged; talking-face generation excluded.",
+   "pattern": "topic-table pattern",
+   "design_field": "identity adversary",
+   "metric": "relative gain from the adversary on held-out domains",
+   "extends": "components/M03/adversarial-speaker-removal-from-signal-encoder.json"
+  },
+  {
+   "slot": "M06",
+   "topic": "emg-session-independent-recognizer-frontend",
+   "reuse": null,
+   "inclusion_rule": "Surface-EMG speech decoders tested on a recording session not used for training, classified by the classifier feeding the decoder (Gaussian-mixture HMM, SVM, neural network); same-session and pooled random splits, EMG-to-speech without recognition, non-EMG sensors and reviews excluded; prior before 2018-03.",
+   "pattern": "EMG + speech + session-holdout wording in the ledger text",
+   "design_field": "M06 model_family",
+   "metric": "WER on held-out sessions"
+  }
+ ]
+}
