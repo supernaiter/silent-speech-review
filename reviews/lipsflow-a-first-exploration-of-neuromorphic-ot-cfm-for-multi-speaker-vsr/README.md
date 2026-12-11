@@ -143,7 +143,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Beyond Intelligibility: Minute-Long Lip-to-Speech](../beyond-intelligibility-minute-long-lip-to-speech/) (2026). Passage-level LLM correction carries the gains; the cascade, one-minute test set and content measures are standard; headline ratios omit AlignDiT.
 - [CIF-Query Bridging for Audio-Native ASR Transfer to Visual Speech Recognition](../cif-query-bridging-for-audio-native-asr-transfer-to-visual-speech-recognition/) (2026). CIF-query bridge and ASR-decoder transfer are standard; 7.97% CMLR CER trails the authors' own 7.89%, the bridge adds 0.11 points, and no unseen-speaker test.
 - [LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency](../lipsody-lip-to-speech-synthesis-with-enhanced-prosody-consistency/) (2026). Pitch and energy predicted from lips, face and emotion is standard: Faces-to-Voices did it in 2025. Prosody metrics improve, WER does not; normalization change unablated.
-- [Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconstruction](../phoneme-level-visual-speech-recognition-via-point-visual-fusion-and-language-model-reconstruction/) (2026). Below the best LRS2 result at release (17.4% vs 14.6%); per the authors' later paper the 16.0% camera-ready figure was teacher-forced, 26.9% free-running. Landmark fusion and NLLB are familiar.
+- [Omni-AVSR: Towards Unified Multimodal Speech Recognition with Large Language Models](../omni-avsr-towards-unified-multimodal-speech-recognition-with-large-language-models/) (2026). Behind the best earlier one-model system on LRS3 lip reading (26.8% vs 22.3% WER), level on audio with an added Whisper encoder; its comparison table understates pre-training.
 
 ---
 
