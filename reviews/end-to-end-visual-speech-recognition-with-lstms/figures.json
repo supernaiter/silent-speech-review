@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Read phrases (OuluVS2) and digits (CUAVE), voiced"
+     ],
+     "field": "Read corpus speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Corpora as released."
+    },
+    "M02": {
+     "choice": [
+      "Utterance class labels only, last-frame label"
+     ],
+     "field": "Utterance class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No audio or auxiliary targets."
+    },
+    "M03": {
+     "choice": [
+      "Greedy RBM pre-training, then joint fine-tuning per corpus"
+     ],
+     "field": "Per-corpus supervised training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pre-training recipe of the group's 2016 system [@petridis2016deep]."
+    },
+    "M04": {
+     "choice": [
+      "Pre-segmented utterance clips, video only at test"
+     ],
+     "field": "Pre-segmented clips",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio unused."
+    },
+    "M05": {
+     "choice": [
+      "Mouth ROI, 26 x 44 (OuluVS2) or 30 x 50 (CUAVE)"
+     ],
+     "field": "Camera mouth region",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Frontal view only."
+    },
+    "M06": {
+     "choice": [
+      "Pixel encoders + LSTM per stream (raw and difference images), BLSTM fusion, trained jointly"
+     ],
+     "field": "Prior lip-reading recognizers (143): hand-crafted features with HMM, SVM or template classifier",
+     "n": 143,
+     "matched": 127,
+     "verdict": "ahead",
+     "note": "Two-stream design ahead on the matched CUAVE split (78.6% vs 68.7%); joint training itself precedes it [@wand2016lipreading]."
+    },
+    "M07": {
+     "choice": [
+      "None; closed set of 10 classes"
+     ],
+     "field": "No language model for isolated utterances",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Closed set."
+    },
+    "M08": {
+     "choice": [
+      "10 phrase or 10 digit classes"
+     ],
+     "field": "Utterance class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Softmax per frame, last frame taken."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline classification",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline classification",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Corpus utterance labels"
+     ],
+     "field": "Corpus labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As released."
+    },
+    "M12": {
+     "choice": [
+      "Held-out test speakers, validation speakers for early stopping; one run per cell"
+     ],
+     "field": "Speaker-independent splits",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No spread; baselines on other protocols, as the authors note."
+    },
+    "M13": {
+     "choice": [
+      "Offline laboratory study"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "No device or cost claim."
+    }
+   }
+  }
+ ]
+}

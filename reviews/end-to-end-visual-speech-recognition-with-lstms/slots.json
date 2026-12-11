@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Read phrases (OuluVS2) and digits (CUAVE), voiced"
+  ],
+  "field": "Read corpus speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "standard",
+  "note": "Corpora as released.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Utterance class labels only, last-frame label"
+  ],
+  "field": "Utterance class labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "standard",
+  "note": "No audio or auxiliary targets.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Greedy RBM pre-training, then joint fine-tuning per corpus"
+  ],
+  "field": "Per-corpus supervised training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "standard",
+  "note": "Pre-training recipe of the group's 2016 system [@petridis2016deep].",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Pre-segmented utterance clips, video only at test"
+  ],
+  "field": "Pre-segmented clips",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "standard",
+  "note": "Audio unused.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Mouth ROI, 26 x 44 (OuluVS2) or 30 x 50 (CUAVE)"
+  ],
+  "field": "Camera mouth region",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "standard",
+  "note": "Frontal view only.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Pixel encoders + LSTM per stream (raw and difference images), BLSTM fusion, trained jointly"
+  ],
+  "field": "Prior lip-reading recognizers (143): hand-crafted features with HMM, SVM or template classifier",
+  "n": 143,
+  "matched": 127,
+  "matched_tier": "pattern match",
+  "verdict": "ahead",
+  "note": "Two-stream design ahead on the matched CUAVE split (78.6% vs 68.7%); joint training itself precedes it [@wand2016lipreading].",
+  "sota": "OuluVS2 93.6%, CUAVE 87.3% (ten-run means) [@petridis2020smallscale]"
+ },
+ "M07": {
+  "choice": [
+   "None; closed set of 10 classes"
+  ],
+  "field": "No language model for isolated utterances",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "standard",
+  "note": "Closed set.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "10 phrase or 10 digit classes"
+  ],
+  "field": "Utterance class",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "standard",
+  "note": "Softmax per frame, last frame taken.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline classification",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "Offline"
+  ],
+  "field": "Offline classification",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Corpus utterance labels"
+  ],
+  "field": "Corpus labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "standard",
+  "note": "As released.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Held-out test speakers, validation speakers for early stopping; one run per cell"
+  ],
+  "field": "Speaker-independent splits",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "standard",
+  "note": "No spread; baselines on other protocols, as the authors note.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Offline laboratory study"
+  ],
+  "field": "Offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (not counted on this population)",
+  "verdict": "not_applicable",
+  "note": "No device or cost claim.",
+  "sota": "–"
+ }
+}
