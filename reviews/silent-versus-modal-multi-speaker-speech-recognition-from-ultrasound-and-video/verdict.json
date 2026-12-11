@@ -1,4 +1,12 @@
 {
- "short": "Standard on both changed components: modal-to-silent loss and fMLLR were known; later work narrows the absolute gap but not the fMLLR ratio, and adaptation gains rest on lone runs.",
- "position": "The paper changes M04 (modal training, silent test) and M03 (fMLLR and unsupervised adaptation); both are standard. Its lasting value is the size of the mode gap on a large corpus; its adaptation claim (small silent gains alongside modal losses) and its multi-speaker framing outrun unrepeated, seen-speaker evidence."
+ "short": "First multi-speaker test of silent against modal sentences from ultrasound and lips: 70% vs 40% WER on 81 speakers, all seen in training; later work reaches 47% silent; adaptation gains are small.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "continuous-sentence recognition from ultrasound and lip video, one model trained on modal speech of 82 speakers, tested on prompt-matched silent and modal TaL80 sets",
+  "paper": "70.21% silent vs 39.79% modal WER (fMLLR); 69.84% silent after unsupervised test-set adaptation",
+  "prior_best": null,
+  "today": "47.15% silent vs 26.87% voiced WER for silent-sentence recognition on a filtered 1,179-utterance TaL80 test set [@beeson2023silent]",
+  "basis": "No earlier study measured modal-to-silent transfer for sentence recognition beyond 8 speakers (Appendix); the same group's concurrent corpus paper tested read speech only, and the 2023 system uses a different, filtered test set and the best LM weight."
+ },
+ "position": "First of its kind at publication: 70.21% silent against 39.79% modal WER for one modal-trained ultrasound-and-lip recognizer over 82 speakers; today 47.15% silent on a filtered TaL80 test set [@beeson2023silent]. The modal-to-silent test (M04) is ahead by scale; fMLLR and unsupervised adaptation (M03) and the DNN-HMM recognizer (M06) are standard. The adaptation claim rests on 0.37- to 3.36-point gains measured on the adapted test set with no repeated runs, and every test speaker was seen in training."
 }

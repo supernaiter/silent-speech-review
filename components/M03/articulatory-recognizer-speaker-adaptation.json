@@ -920,6 +920,20 @@
    "loc": "Table 2",
    "quote": "CTM 35.57 0.0008 53.71 0.0087",
    "used_by": "speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm"
+  },
+  {
+   "pid": "isca-wand14_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3; Sec. 5; Sec. 6",
+   "quote": "the WER drops from 34.9% to 30.2%",
+   "by": "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video"
+  },
+  {
+   "pid": "isca-beeson23_interspeech",
+   "role": "sota",
+   "loc": "Table 2; Sec. 5",
+   "quote": "7.55%, while for silent speech it is 15.45%",
+   "by": "silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video"
   }
  ],
  "known_item_recall": {
@@ -1086,5 +1100,379 @@
   "timing": "later",
   "confirmed_in_text": true
  },
- "verdict_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": "standard: Procrustes plus fMLLR with DNN-HMM is the 2015 same-group design (47.5% triphone PER, 5 speakers); the i-vector input is new to the setting (0 of 6) but adds 1.6 PER points to DNN with no per-speaker test of the gain, and alone degrades LSTM and BLSTM"
+ "verdict_speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm": "standard: Procrustes plus fMLLR with DNN-HMM is the 2015 same-group design (47.5% triphone PER, 5 speakers); the i-vector input is new to the setting (0 of 6) but adds 1.6 PER points to DNN with no per-speaker test of the gain, and alone degrades LSTM and BLSTM",
+ "filtered_population_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "cutoff": "prior = first public before 2020-08 (target first public 2021-02, arXiv v1); [concurrent] = 2020-08 to 2021-08; [later] = after 2021-08. Versions of one study are merged; same-group papers count as separate studies.",
+  "setting": "decoders that output text or classes from non-acoustic speech signals (EMA, EMG, ultrasound, lip video, neural recordings) and report adapted against unadapted results",
+  "decisions": [
+   {
+    "pid": "arxiv-2011.07557",
+    "decision": "exclude",
+    "reason": "concurrent; face alignment, not speaker adaptation"
+   },
+   {
+    "pid": "arxiv-2011.09804",
+    "decision": "exclude",
+    "reason": "concurrent same-group corpus paper; no unadapted comparison"
+   },
+   {
+    "pid": "arxiv-2103.00333",
+    "decision": "target"
+   },
+   {
+    "pid": "arxiv-2310.05058",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2507.02800",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2509-26301-neurottt",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2509.24700",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2603.17543",
+    "decision": "exclude",
+    "reason": "inversion, no recognizer"
+   },
+   {
+    "pid": "arxiv-2603.18299",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "arxiv-2605.23416",
+    "decision": "exclude",
+    "reason": "phonetics"
+   },
+   {
+    "pid": "doi-10.1044-1092-4388-2013-12-0030",
+    "decision": "exclude",
+    "reason": "articulatory phonetics, no recognizer"
+   },
+   {
+    "pid": "doi-10.1109-slt48900.2021.9383619",
+    "decision": "exclude",
+    "reason": "version of arxiv-2011.09804"
+   },
+   {
+    "pid": "doi-10.1109-taslp-2017-2758999",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2017",
+    "signal": "EMA",
+    "design": "fmllr_sat",
+    "note": "Procrustes plus fMLLR"
+   },
+   {
+    "pid": "doi-10.1109-taslp.2018.2835719",
+    "decision": "exclude",
+    "reason": "audio source separation"
+   },
+   {
+    "pid": "doi-10.1186-s13636-024-00345-7",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.1186-s13636-025-00403-8",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2021-23",
+    "decision": "target"
+   },
+   {
+    "pid": "doi-10.21437-interspeech.2023-1966",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.3390-s21041399",
+    "decision": "exclude",
+    "reason": "review"
+   },
+   {
+    "pid": "doi-10.3390-s22166056",
+    "decision": "exclude",
+    "reason": "synthesis"
+   },
+   {
+    "pid": "doi-10.5220-0001549601550162",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2008",
+    "signal": "EMG",
+    "design": "fmllr_sat",
+    "note": "speaker adaptive training and MLLR"
+   },
+   {
+    "pid": "icassp2011-babani-transformed-nam-sat",
+    "decision": "exclude",
+    "reason": "body-conducted microphone (acoustic)"
+   },
+   {
+    "pid": "isca-abdelaziz17_turboavsr",
+    "decision": "exclude",
+    "reason": "no adaptation comparison"
+   },
+   {
+    "pid": "isca-abdelaziz17b_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2017-08",
+    "signal": "lip video (visual-only baseline)",
+    "design": "fmllr_sat",
+    "note": "SAT models on fMLLR features"
+   },
+   {
+    "pid": "isca-abdelaziz17b_ntcd",
+    "decision": "merged",
+    "into": "isca-abdelaziz17b_interspeech"
+   },
+   {
+    "pid": "isca-abraham16_interspeech",
+    "decision": "exclude",
+    "reason": "acoustic articulatory-feature classifiers"
+   },
+   {
+    "pid": "isca-aryal15_interspeech",
+    "decision": "exclude",
+    "reason": "accent conversion synthesis"
+   },
+   {
+    "pid": "isca-beeson23_interspeech",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "isca-cao21_interspeech",
+    "decision": "exclude",
+    "reason": "synthesis"
+   },
+   {
+    "pid": "isca-dash19_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2019-09",
+    "signal": "MEG",
+    "design": "unsupervised_adaptation",
+    "note": "speaker adaptation"
+   },
+   {
+    "pid": "isca-gocke08_avsp",
+    "decision": "exclude",
+    "reason": "lip tracking, no adaptation comparison"
+   },
+   {
+    "pid": "isca-huang05e_interspeech",
+    "decision": "exclude",
+    "reason": "audio-visual recognizer with audio input"
+   },
+   {
+    "pid": "isca-huang09b_combineddt",
+    "decision": "merged",
+    "into": "isca-huang09b_interspeech"
+   },
+   {
+    "pid": "isca-huang09b_interspeech",
+    "decision": "exclude",
+    "reason": "discriminative training, no adaptation comparison"
+   },
+   {
+    "pid": "isca-kim17g_dcca",
+    "decision": "merged",
+    "into": "isca-kim17g_interspeech"
+   },
+   {
+    "pid": "isca-kim17g_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2017-08",
+    "signal": "EMA",
+    "design": "fmllr_sat",
+    "note": "deep CCA features further transformed with fMLLR (Sec. 3)"
+   },
+   {
+    "pid": "isca-kim17g_ssr",
+    "decision": "merged",
+    "into": "isca-kim17g_interspeech"
+   },
+   {
+    "pid": "isca-li12c_interspeech",
+    "decision": "exclude",
+    "reason": "articulatory phonetics"
+   },
+   {
+    "pid": "isca-ribeiro21_interspeech",
+    "decision": "target"
+   },
+   {
+    "pid": "isca-sari18_avicar",
+    "decision": "exclude",
+    "reason": "audio-visual recognizer with audio input"
+   },
+   {
+    "pid": "isca-schabus12_interspeech",
+    "decision": "exclude",
+    "reason": "synthesis"
+   },
+   {
+    "pid": "isca-suzuki19_interspeech",
+    "decision": "exclude",
+    "reason": "throat microphone (acoustic)"
+   },
+   {
+    "pid": "isca-telaar14_interspeech",
+    "decision": "exclude",
+    "reason": "decoder toolkit"
+   },
+   {
+    "pid": "isca-thangthai17_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2017-08",
+    "signal": "lip video",
+    "design": "fmllr_sat",
+    "note": "fMLLR SAT in a DNN-HMM lipreader"
+   },
+   {
+    "pid": "isca-thangthai17_lipdnn",
+    "decision": "merged",
+    "into": "isca-thangthai17_interspeech"
+   },
+   {
+    "pid": "isca-thangthai17_lipread",
+    "decision": "merged",
+    "into": "isca-thangthai17_interspeech"
+   },
+   {
+    "pid": "isca-thangthai18_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2018-09",
+    "signal": "lip video",
+    "design": "fmllr_sat",
+    "note": "fMLLR SAT, speaker-independent lipreading"
+   },
+   {
+    "pid": "isca-vachhani18_interspeech",
+    "decision": "exclude",
+    "reason": "acoustic dysarthric ASR"
+   },
+   {
+    "pid": "isca-wand14_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2014-09",
+    "signal": "EMG",
+    "design": "unsupervised_adaptation",
+    "note": "unsupervised confidence-weighted MLLR, adaptation sentences separate from test"
+   },
+   {
+    "pid": "isca-wand18_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2018-09",
+    "signal": "EMG",
+    "design": "unsupervised_adaptation",
+    "note": "domain-adversarial session adaptation"
+   },
+   {
+    "pid": "isca-wang11c_interspeech",
+    "decision": "exclude",
+    "reason": "articulatory phonetics"
+   },
+   {
+    "pid": "isca-wang14g_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2014-09",
+    "signal": "EMA",
+    "design": "procrustes",
+    "note": "Procrustes matching"
+   },
+   {
+    "pid": "isca-wang15g-spkindep",
+    "decision": "merged",
+    "into": "isca-wang15g_interspeech"
+   },
+   {
+    "pid": "isca-wang15g_interspeech",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2015-09",
+    "signal": "EMA",
+    "design": "fmllr_sat",
+    "note": "Procrustes plus fMLLR SAT"
+   },
+   {
+    "pid": "naist-msc2009-nagai-nam-sat",
+    "decision": "exclude",
+    "reason": "body-conducted microphone (acoustic)"
+   },
+   {
+    "pid": "pmc-9147953-reldyn-lipread",
+    "decision": "exclude",
+    "reason": "no adaptation comparison"
+   },
+   {
+    "pid": "pmc-9734147-unsupecog",
+    "decision": "include",
+    "timing": "later"
+   },
+   {
+    "pid": "doi-10.1109-asru.2005.1566521",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2005-11",
+    "signal": "EMG",
+    "design": "other",
+    "note": "session normalization and enrollment adaptation; added from the topic's earlier population"
+   },
+   {
+    "pid": "doi-10.5220-0003169702950300",
+    "decision": "include",
+    "timing": "prior",
+    "first_public": "2011-01",
+    "signal": "EMG",
+    "design": "fmllr_sat",
+    "note": "MLLR session adaptation; added from the topic's earlier population"
+   }
+  ],
+  "prior_unique": 13,
+  "prior_design_counts": {
+   "(f)MLLR or speaker adaptive training": 9,
+   "Procrustes matching only": 1,
+   "domain-adversarial or other speaker adaptation": 2,
+   "session normalization": 1
+  },
+  "note": "Designs checked at the method passage of each study."
+ },
+ "usual_approach_at_target_time_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "design": "(f)MLLR or speaker adaptive training in an HMM-based recognizer",
+  "n": 9,
+  "tier": "confirmed (method passages), unique prior studies",
+  "population_unique": 13,
+  "cutoff": "prior = first public before 2020-08 (target first public 2021-02, arXiv v1); [concurrent] = 2020-08 to 2021-08; [later] = after 2021-08. Versions of one study are merged; same-group papers count as separate studies."
+ },
+ "state_of_the_art_silent-versus-modal-multi-speaker-speech-recognition-from-ultrasound-and-video": {
+  "pid": "isca-beeson23_interspeech",
+  "year": 2023,
+  "metric": "silent-speech WER reduction from fMLLR, TaL80 multi-speaker, voiced training",
+  "value": 15.45,
+  "unit": "WER points",
+  "timing": "later",
+  "confirmed_in_text": true
+ }
 }
