@@ -1,0 +1,12 @@
+# Triage: a-generalizable-speech-neuroprosthesis
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | Sec. 4.3 states cross-participant sentence overlap; Table S5 removes matching training sentences; Table S6 T12: single-user 10.19%, multi-user 7.09% (12-block model). The 3.77% therefore includes other users' trials of T12 test sentences, which no T12-only entry had. | Standing set to "no shared measure" with the 7.09% figure; Verdict sentence 1; M03 State of the art; Questions; next-steps bullet; slots M03 sota cell; short; extra open item |
+| 2 | accept | Levin bioRxiv v1 posted 2026-01-14, more than six months before 2026-07-27; base decoder trained on source users' pooled labels with per-dataset input layers; same group. | Window set to exact days (prior before 2026-01-27); population 11 (9 / 1 / 1); absence wording "final decoder for every training user"; Verdict names Levin as nearest earlier design; reference relabelled prior (the month-based label was removed for this entry); audit slug keys |
+| 3 | accept | Sec. 1: BIT gave about 20.0% relative WER over single-user models for two users. | Verdict sentence 2; ahead basis restated as first demonstration (closed loop, full-data gains in six users) |
+| 4 | accept in part | POSSM (arXiv 2506.05320) reports T12 phoneme error rate only (Sec. 3.3): excluded as no text output. Kunz et al. 2025: inner-speech recordings, excluded. Lessons Learned trains and scores the organisers' own 8.00% model and Lamprou 2025 trains on the Willett T12 data: both kept with reasons recorded. Denominator added to the table cell. | audit decisions (slug key); Appendix exclusions; slots M03 field "9 of 11 earlier" |
+| 5 | accept | 6.5% is offline, 95% CI 4.7-8.2; Card 2024 9.8% online, 95% CI 4.1-16.0; intervals overlap. | Verdict sentence 3 rephrased as shorter calibration, not higher accuracy; few-shot bullet notes possible test-sentence overlap |
+| 6 | accept | The construction is disclosed in Sec. 4.6.1; the overreaching wording is Sec. 1 ("In closed-loop use with three participants, ..."), not the abstract. | Verdict sentence 4 quotes Sec. 1 and credits the disclosure; closed-loop bullet |
+| 7 | accept | Body length after edits. | Cut the parameter description, Boccato sentence (kept in Appendix), M05 next-step bullet and one question; body 6,931 characters |
+| 8 | accept | Process wording. | Appendix recall line and tier line reworded |
