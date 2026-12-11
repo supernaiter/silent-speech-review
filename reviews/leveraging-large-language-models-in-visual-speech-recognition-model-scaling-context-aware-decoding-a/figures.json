@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced broadcast speech video, one speaker"
+     ],
+     "field": "Voiced speech corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No training-time action."
+    },
+    "M02": {
+     "choice": [
+      "Character transcripts"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Text targets only."
+    },
+    "M03": {
+     "choice": [
+      "QLoRA on the LLM; challenge baseline encoder"
+     ],
+     "field": "Supervised fine-tuning",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Encoder freezing not stated."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; video plus preceding transcript"
+     ],
+     "field": "Voiced speech, video only at test",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Context comes from the audio track."
+    },
+    "M05": {
+     "choice": [
+      "96x96 lip crops"
+     ],
+     "field": "Mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Qwen2.5 7B-32B decoder"
+     ],
+     "field": "CTC/attention; 5 of 5 earlier systems on this set",
+     "n": 5,
+     "matched": 5,
+     "verdict": "standard",
+     "note": "Follows VSP-LLM; sizes compared in Llama-AVSR."
+    },
+    "M07": {
+     "choice": [
+      "Preceding 30-s ASR transcript; 4-pass refinement"
+     ],
+     "field": "No text beyond the current clip",
+     "matched": null,
+     "verdict": "ahead",
+     "note": "No earlier lip-only recognizer takes one (Appendix)."
+    },
+    "M08": {
+     "choice": [
+      "Chinese characters"
+     ],
+     "field": "Characters",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "2,881 clips, the official Eval count"
+     ],
+     "field": "Official challenge partitions",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Hours misreported (10 h vs 8.41 h)."
+    },
+    "M12": {
+     "choice": [
+      "One CER per configuration"
+     ],
+     "field": "One number per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Baseline weaker than its source."
+    },
+    "M13": {
+     "choice": [
+      "No cost of 32B or four passes"
+     ],
+     "field": "Mostly not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Four passes multiply cost."
+    }
+   }
+  }
+ ]
+}
