@@ -1094,6 +1094,22 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Same population as M13/wireless-implanted-speech-bci; the design compared is the floor reported for decoding or selection accuracy: a chance level or shuffled or permutation null, and a false-positive (unintended selection) rate. Boundary: full-text pattern counts with the reference list removed (upper bounds; offline classification studies count); a study counts under every design it names.
 - Used in: [Fully Implanted Brain-Computer Interface in a Locked-In Patient with ALS](../../reviews/fully-implanted-brain-computer-interface-in-a-locked-in-patient-with-als/)
 
+## indian-language-lip-reading-evaluation
+
+- Table: [`indian-language-lip-reading-evaluation.csv`](indian-language-lip-reading-evaluation.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: The M01 population (4 prior Indian-language lip-reading studies examined, first public before 2025-03, the three Kannada group reports counted once), each labelled from its data and evaluation passages by whether it states corpus size and test partition (split ratio or held-out speakers) together.
+- Used in: [LIP DECODER: Converting Lip Movements to Text Using NLP and Deep Learning](../../reviews/lip-decoder-converting-lip-movements-to-text-using-nlp-and-deep-learning/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Recognition of Isolated Words using Zernike and MFCC features for Audio Visual Speech Recognition |  |  |
+| Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition |  |  |
+| LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures | 2025 |  |
+| Visual Speech Recognition using VGG16 Convolutional Neural Network | 2021 |  |
+| Visual Speech Recognition for Kannada Language Using VGG16 Convolutional Neural Network | 2023 |  |
+| LipBengal: Pioneering Bengali lip-reading dataset for pronunciation mapping through lip gestures | 2024 |  |
+| Integration of Audio video Speech Recognition using LSTM and Feed Forward Convolutional Neural Network | 2021 |  |
+
 ## inner-speech-versus-rest-epoch-order
 
 - Table: [`inner-speech-versus-rest-epoch-order.csv`](inner-speech-versus-rest-epoch-order.csv) (7345 slot-filled, 5 pattern match, usual design in 4, 5 read in full)
