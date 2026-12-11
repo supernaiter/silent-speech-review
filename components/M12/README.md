@@ -389,6 +389,20 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies in the setting of the M06 topic (decoders that synthesize speech audio or acoustic synthesis parameters from measured articulatory signals: point tracking (EMA, PMA), ultrasound with or without lip video, surface EMG; excluded: acoustic-to-articulatory inversion, talking heads, recognisers, body-conducted acoustic input, articulatory synthesizers driven by targets rather than measurements, corpora and reviews; versions merged by title. Prior = first public before 2014-03 (target first public 2014-09); [concurrent] 2014-03 to 2015-03; [later] after 2015-03.) that test synthesis quality when the articulatory input is degraded at test time: added noise or perturbation, fewer sensors or parameters, or a reduced control space. Boundary: noise in the recorded audio, PCA used only to build input features, articulatory models whose parameter count is fixed by construction without a quality-versus-dimension test, and robustness of recognisers excluded. Later systems that train the acoustic stage on decoded rather than measured articulatory input are counted as the state of the art.
 - Used in: [Robust Articulatory Speech Synthesis using Deep Neural Networks for BCI Applications](../../reviews/robust-articulatory-speech-synthesis-using-deep-neural-networks-for-bci-applications/)
 
+## du-in-seeg-word-evaluation-protocol
+
+- Table: [`du-in-seeg-word-evaluation-protocol.csv`](du-in-seeg-word-evaluation-protocol.csv) (6960 slot-filled, 6 pattern match, usual design in 2, 3 read in full)
+- Inclusion rule: Same population as the M06 topic of this review; design compared: evaluation protocol on the 61-word task (split, repeated seeds, spread reported, whether comparators are re-run or taken from their sources). Boundary: per-subject protocols only; versions merged by title.
+- Used in: [NeuroSketch: A Practical Design Recipe for Neural Decoding](../../reviews/neurosketch-a-practical-design-recipe-for-neural-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Du-IN: Discrete units-guided mask modeling for decoding speech from Intracranial Neural signals | 2024 |  |
+| BrainStratify: Coarse-to-Fine Disentanglement of Intracranial Neural Dynamics | 2025 |  |
+| A Robust Multi-Scale Framework with Test-Time Adaptation for sEEG-Based Speech Decoding | 2025 |  |
+| NeuroSketch: A Practical Design Recipe for Neural Decoding | 2025 |  |
+| Du-IN-v2: Unleashing the Power of Vector Quantization for Decoding Cognitive States from Intracranial Neural Signals | 2024 |  |
+
 ## dvs-lip-benchmark
 
 - Table: [`dvs-lip-benchmark.csv`](dvs-lip-benchmark.csv) (6960 slot-filled, 6 pattern match, usual design in 6, 4 read in full)
