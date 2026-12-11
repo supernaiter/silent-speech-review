@@ -1,0 +1,37 @@
+{
+ "target": "isca-taguchi18_interspeech",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Read-aloud sentences, voiced (mngu0)",
+  "M02": "Direct regression of vocoder parameters from the paired recorded speech",
+  "M03": "Single-speaker training on the distributed mngu0 split; incremental then minimum generation error training",
+  "M04": "Voiced speech with EMA",
+  "M05": "Six EMA coils, midsagittal, 200 Hz (mngu0)",
+  "M07": "No lexicon or language model",
+  "M08": "WORLD waveform with predicted F0 and voicing",
+  "M09": "Offline study",
+  "M10": "Offline study",
+  "M11": "Distributed mngu0 split 1208/63/65",
+  "M12": "Objective parameter errors and listener transcription with an analysis-synthesis ceiling; compared within the M06 setting",
+  "M13": "Laboratory EMA, offline"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "articulography-to-speech-synthesis",
+   "inclusion_rule": "Include studies that synthesize speech audio from measured articulatory kinematics (EMA, PMA or other magnetic tracking) and report how acoustic features are turned into a waveform. Boundary: exclude acoustic-to-articulatory inversion, talking-head animation and articulatory synthesizers driven by model parameters rather than measurements; count versions once.",
+   "pattern": "EMA|PMA|articulograph AND to-speech|synthesis|vocoder|waveform (topic table pattern)",
+   "design_field": "excitation source; mapping network",
+   "design_regex": [
+    "excitation_predicted",
+    "bidirectional_rnn"
+   ],
+   "metric": "F0 RMSE (Hz), voicing error (%), listener transcription WER (%), lower better",
+   "prior_time_rule": "first public before 2018-03; [concurrent] 2018-03 to 2019-03; point-tracking articulography synthesizers only; excitation source from method sections",
+   "setting": "EMA or PMA speech synthesizers first public before 2018-03; also used for the M08 and M12 rows"
+  }
+ ]
+}
