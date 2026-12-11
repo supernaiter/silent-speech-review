@@ -1,0 +1,12 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept in part | Gray and Sejnowski, 5th JSNC (UCSD, 1998), Discussion and Table 1: 91.7% under leave-one-subject-out, stated to surpass Luettin's best. The meeting was in May 1998, exactly 6 months before the target (1998-11), so under the ±6-month rule it is [concurrent], not prior; the prior best stays 90.6%. The claim that Gray 1998 used explicit intensity normalization (logistic gain control) is not in the JSNC text (it states tracked translation and rotation normalization and adaptive scaling of delta vectors), so Gray 1998 is labelled "no grey-level step" for M06. | Verdict sentence 1; standing; short; M03 usual approach; M06 state of the art; Appendix ([concurrent] 5, Tulips1 list); window corrected to prior before 1998-05; new reference; notes g1-g4 |
+| 2 | accept | With the margins of 4 (prior) and 3 ([concurrent]) utterances inside the 2.8-3.2-point standard errors Gray 1998 reports on the same test, "new best" is replaced by "level with the best", and the last Verdict sentence no longer contradicts the first. | standing.at_publication; short; Verdict sentences 1 and 4 |
+| 3 | accept | open_items removed from verification_status; "(pages 751-753)" deleted from the Appendix. | extra.json, <slug>.json, Appendix |
+| 4 | accept | "repeated" replaced by "re-reported, not replicated"; the "Appendix population" hedge removed from the Verdict wording (the absence claim keeps its Appendix reference, as the gate requires). Nankaku et al. 1999 not added (optional, same experiment). | Verdict; M03 state of the art; M03 slot sota |
+| 5 | accept | Comparators also report best settings (Luettin best feature subset, Sec. 7; Gray 1998 best of 9 HMM architectures). | Claims section bullet 1; Verdict last sentence; M12 note |
+| 6 | accept in part | Gray 1998 is [concurrent], so the prior counts stay 6 of 12 (M03) and 4 of 12 (M06); usual approach reworded as half and half. The claim that Tulips1 crops were extracted manually rests on a source not in hand; the review instead cites Gray 1996 Sec. 2.1 (speakers centred their own lips on a display). | M03 usual approach; M03 section; notes p9 |
+| 7 | accept | Interval named as Wilson; it contains both 91.7% and 90.6%. | Claims section bullet 1 |
+| 8 | accept | M06 state-of-the-art cell set to "–"; text names the systems as stating no grey-level step. | slots M06 sota; M06 section |

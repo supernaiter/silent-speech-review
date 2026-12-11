@@ -3390,6 +3390,38 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading decoders (video at test) whose full text names depthwise-separable convolution or a mobile image backbone (MobileNet, ShuffleNet, SqueezeNet, EfficientNet, GhostNet) as part of the recogniser, compared on the 156 prior and 22 [concurrent] studies of the shared population; separately, a depthwise-separable temporal (1D) convolution back end. Boundary: mentions in related work and references are not designs (snippets read for prior and concurrent hits); compression by quantisation or pruning only is out.
 - Used in: [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
 
+## lip-image-intensity-normalization
+
+- Table: [`lip-image-intensity-normalization.csv`](lip-image-intensity-normalization.csv) (7345 slot-filled, 1114 pattern match, usual design in 12, 3 read in full)
+- Inclusion rule: Same population as the M03 topic, each labelled for a grey-level or illumination normalization of the mouth image before feature extraction (mean subtraction, histogram fitting or equalization, grey-value distribution matching, colour transforms against brightness). Boundary: delta features and illumination-robust feature choices without an explicit normalization step do not count.
+- Used in: [HMM-based visual speech recognition using intensity and location normalization](../../reviews/hmm-based-visual-speech-recognition-using-intensity-and-location-normalization/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| PixelRNN: In-pixel Recurrent Neural Networks for End-to-end-optimized Perception with Neural Sensors |  |  |
+| Audio visual speech recognition and segmental master slave HMM |  |  |
+| A multiple deformable template approach for visual speech recognition |  |  |
+| See me, hear me: integrating automatic speech recognition and lip-reading |  |  |
+| Using the multi-stream approach for continuous audio-visual speech recognition: experiments on the M2VTS database | 1998 |  |
+| Speechreading using shape and intensity information |  |  |
+| Audiovisual speech recognition using multiscale nonlinear image decomposition |  |  |
+| isca-matthews98_avsp |  |  |
+| PREPROCESSING OF VISUAL SPEECH UNDER REAL WORLD CONDITIONS | 1997 |  |
+| isca-movellan99_avsp |  |  |
+| INTERPRETED MULTI-STATE LIP MODELS FOR AUDIO-VISUAL SPEECH RECOGNITION | 1997 |  |
+| Lip-reading of Japanese Vowels Using Neural Networks |  |  |
+| A hierarchy probability-based visual features extraction method for speechreading | 1998 |  |
+| A Multimodal Sensor Fusion Architecture for Audio-Visual Speech Recognition | 2007 |  |
+| Lip Location Normalized Training for Visual Speech Recognition | 2000 |  |
+| Combining noise compensation with visual information in speech recognition |  |  |
+| Speaker independent audio-visual database for bimodal ASR |  |  |
+| Adaptive determination of audio and visual weights for automatic speech recognition |  |  |
+| Dynamic Features for Visual Speechreading: A Systematic Comparison |  |  |
+| Channel Separability in the Audio-Visual Integration of Speech: A Bayesian Approach |  |  |
+| Intensity/location normalization for automatic lipreading |  |  |
+| Automatic Computer Lip-Reading using Fuzzy Set Theory |  |  |
+| Local Filter Selection Boosts Performance of Automatic Speechreading | 1998 |  |
+
 ## lip-landmark-geometric-stream
 
 - Table: [`lip-landmark-geometric-stream.csv`](lip-landmark-geometric-stream.csv) (7345 slot-filled, 1116 pattern match, usual design in 368, 5 read in full)

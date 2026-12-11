@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **459 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **460 silent speech interface (SSI) papers** (1998–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (42) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (179) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (6) · [Lip & face video](#lip--face-video) (172) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (17) · [Other sensors](#other-sensors) (6)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (42) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (179) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (6) · [Lip & face video](#lip--face-video) (173) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (17) · [Other sensors](#other-sensors) (6)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 436; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 437; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A First Exploration of Neuromorphic OT-CFM for Multi-Speaker VSR](reviews/lipsflow-a-first-exploration-of-neuromorphic-ot-cfm-for-multi-speaker-vsr/) (2026). Event input and a two-step OT-CFM decoder are standard; the DVS-Lip evaluation is behind: WER on an isolated-word set with no split details or seeds, and baselines that do not match their sources.
@@ -534,6 +534,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2009 | [Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition](reviews/adaptive-multimodal-fusion-by-uncertainty-compensation-with-application-to-audiovisual-speech-recogn/) | Isolated English digit audio-visual recognition on CUAVE Normal (36 speakers) under NOISEX-92 babble on the test audio, clean and 20 to -5 dB, word accuracy | Closed ten-digit vocabulary, whole-digit HMMs | Speaker-independent: six disjoint folds of six test speakers, 30 training speakers per fold; first fold reserved for stream-weight selection | CUAVE studio recordings, frontal and well lit | Voiced speech; offline | Uncertainty compensation adds 4.8 WACC points over equal-weight multi-stream decoding and 2.3 over tuned weights (5.0 and 0.6 with Product-HMMs), averaged over noise levels (Sec. VI-C) |
 | 2008 | [The challenge of multispeaker lip-reading](reviews/the-challenge-of-multispeaker-lip-reading/) | Visual-only and audio-only isolated letter recognition (AVletters2) | 26 alphabet letters | Five speakers; speaker-dependent, multi-speaker and five-fold speaker-held-out tests | One sitting per speaker | Offline, manually segmented words | Speaker-held-out accuracy AAM 0.21, Sieve 0.06, MFCC 0.87 (Sec. 3); Table 2 held-out column 0.044 to 0.132, MLLR 0.324 to 0.894 |
 | 2005 | [Problems associated with current area-based visual speech feature extraction techniques](reviews/problems-associated-with-current-area-based-visual-speech-feature-extraction-techniques/) | Visual-only isolated-digit recognition, CUAVE individual speakers (normal section) | Ten digits | 36 speakers; four repetitions per speaker for training, the fifth for testing; test speakers in training | One recording per speaker | Offline isolated-word recognition with HTK | Mean-removed DCT 42.74% WER without adaptation, 21.03% with per-speaker MLLR (Table 1) |
+| 1998 | [HMM-based visual speech recognition using intensity and location normalization](reviews/hmm-based-visual-speech-recognition-using-intensity-and-location-normalization/) | Visual-only isolated word recognition (lip-reading) | 4 words (English digits one to four) | Speaker-independent, leave one of 12 speakers out | Not stated | Voiced speech, video stream only | 94.8% word accuracy on Tulips1 with intensity and location normalization (78.1% without) |
 
 ## Acoustic, whisper & wearable motion sensors
 

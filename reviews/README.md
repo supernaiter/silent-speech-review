@@ -440,6 +440,7 @@ Each paper judged component by component against the usual approach and the stat
 - [Non-Audible Murmur Recognition Input Interface Using Stethoscopic Microphone Attached to the Skin](non-audible-murmur-recognition-input-interface-using-stethoscopic-microphone-attached-to-the-skin/) (2003). Skin-contact NAM microphone, murmur mode and HMM re-estimation are standard: one speaker; the noise-immunity claim contradicts the paper's own Table 1.
 - [Speech Recognition Using EMG; Mime Speech Recognition](speech-recognition-using-emg-mime-speech-recognition/) (2003). Highest five-vowel EMG accuracy of its day (above 95% on silent Japanese vowels) but not on a shared measure with the 1985 system, and matched later; noise and full-recognition claims are untested.
 - [Continuous Speech Recognition Using Articulatory Data](continuous-speech-recognition-using-articulatory-data/) (2000). First continuous-sentence recognizer helped by measured tongue, velum and palate data (about 6% fewer errors); later work on its corpus cut errors 25%. Crude PCA fusion understates the gain.
+- [HMM-based visual speech recognition using intensity and location normalization](hmm-based-visual-speech-recognition-using-intensity-and-location-normalization/) (1998). Highest Tulips1 lip-reading score of its time (94.8% against 90.6% earlier, 91.7% concurrent), but within the test's error. Choosing lip position with the word models is new.
 
 ## Itemized summaries
 
