@@ -1,0 +1,12 @@
+{
+ "short": "EEG-only recognition of 7 fixed sentences (64.4% word error) trailed the group's own earlier 52.8%, and every test sentence was also in training, so no decoding of new speech is shown.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "Continuous sentence recognition from scalp EEG recorded during overt reading under 65 dB background music, first 7 USC-TIMIT sentences (42 unique words), EEG features only, no language model",
+  "paper": "attention WER 64.4% and CTC CER 67.5% (Table 1, data set A, random 80/10/10 split)",
+  "prior_best": "attention WER 52.8% and CTC CER 66% on the group's data set B with a held-out test subject (Tables II and IV, arXiv v3, 27 Jul 2019) [@krishna2019advancing], two months earlier",
+  "today": "no later result on this closed set; on sentences absent from training, scalp EEG alone during overt speech reaches 36.83% phoneme accuracy [@kim2025reconstructing], a different measure",
+  "basis": "Same lab, sentence set, noise level, feature set and decoders; the earlier report used a harder held-out-subject split and still had lower WER."
+ },
+ "position": "On the first seven USC-TIMIT sentences read aloud under 65 dB music, the paper's EEG-only attention decoder reaches 64.4% WER and its CTC decoder 67.5% CER (Table 1) [@krishna2019sota], worse than the 52.8% WER and level with the 66% CER of the group's own report two months earlier, which tested a held-out subject [@krishna2019advancing] [concurrent]; no later work reports this closed-set measure, and on sentences absent from training, EEG alone during overt speech now reaches 36.83% phoneme accuracy [@kim2025reconstructing] [later]. The changed components, listening and combined EEG (M04), new feature sets, an RNN transducer and MFCC regression (M06), and MFCC output (M08), are all standard: CTC and attention come from [@krishna2019advancing], and the one earlier neural regressor from listening EEG regressed the envelope [@detaillez2018machine] (Appendix). The title's \"state-of-the-art\" claim does not hold, because the paper beats no earlier number and its random split puts every test sentence in training (Sections 3 and 8). The spectrum result is weaker still: listening targets are recordings of the same nine prompts (Sec. 3), and the LSTM's MCD changed from 239.41 in v1 to 1.413 in v5 while its normalized RMSE stayed 0.0291 (Table 8). Decoding of a sentence or sound absent from training is not shown."
+}
