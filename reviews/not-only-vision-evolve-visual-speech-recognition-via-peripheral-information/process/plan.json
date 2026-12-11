@@ -1,0 +1,30 @@
+{
+ "target": "cvf-yuan25-notonlyvision",
+ "first_public": "2025-10",
+ "slots": {
+  "changed": [
+   "M07",
+   "M03"
+  ],
+  "incidental": [],
+  "inherited_lineage": "AV-HuBERT Large encoder with an LLM decoder through a pooled linear projector (VSP-LLM / Llama-AVSR lineage); LRS3 433 h labelled fine-tuning; beam search"
+ },
+ "topics": [
+  {
+   "slot": "M07",
+   "topic": "vsr-test-time-side-context",
+   "inclusion_rule": "Sentence-level lip-reading, VSR and AVSR systems (the population of the use-time language table, 632 unique studies without the target), classified by whether text outside the utterance (video or talk title, description, topic, speaker information, slide text, a contextual biasing list) is given to the recognizer at test time; a keyword match counts as a design only after its passage is read; datasets that only collect such text are excluded from the design count.",
+   "pattern": "sentence-level lip-reading population (as M07/use-time-language-model-visual-speech)",
+   "metric": "LRS3 visual-only WER"
+  },
+  {
+   "slot": "M03",
+   "topic": "llm-avsr-sparse-expert-adaptation",
+   "inclusion_rule": "Published table (VSR and AVSR systems with a WER, CER or accuracy result), dated at 2025-10 and classified by how the LLM is adapted: one LoRA module for all tokens, LoRA experts with a router, scale-selected LoRA modules, a modality-specific LoRA path, expert layers outside an LLM.",
+   "pattern": "published table pattern",
+   "metric": "LRS3 visual-only WER at 1,759 h pretraining and 433 h labelled"
+  }
+ ],
+ "standing_note": "Matched condition: LRS3 VSR, 433 h labelled + 1,326 h unlabelled (1,759 h). USR 22.3 without LM, 21.5 with LM (prior, 2024-11). Target 22.03 needs talk metadata at test time; 24.92-25.03 without it.",
+ "m12_note": "Headline compares a system given talk metadata at test time with systems given none; treated in the claims section."
+}

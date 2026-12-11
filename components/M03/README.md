@@ -2245,7 +2245,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`llm-avsr-sparse-expert-adaptation.csv`](llm-avsr-sparse-expert-adaptation.csv) (0 confirmed, 0 candidates read, 0 unread)
 - Inclusion rule: VSR and AVSR systems with a WER, CER or accuracy result (739 unique studies without the target), classified by how the main text says the recogniser is adapted: end-to-end training or full fine-tuning, adapters, LoRA, a frozen LLM, sparse mixture-of-experts layers (routed or shared experts), and a router shared across token rates. Boundary: a study counts under every regime its text names (related-work mentions included, upper bounds); a mixture-of-experts hit counts as a design only after its passage is read; mixture-of-experts work outside speech recognition and grant names are excluded; versions count once.
-- Used in: [MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition](../../reviews/mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition/)
+- Used in: [MoME: Mixture of Matryoshka Experts for Audio-Visual Speech Recognition](../../reviews/mome-mixture-of-matryoshka-experts-for-audio-visual-speech-recognition/), [Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information](../../reviews/not-only-vision-evolve-visual-speech-recognition-via-peripheral-information/)
 
 ## llm-decoder-hidden-state-regularisation-avsr
 
