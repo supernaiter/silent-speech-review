@@ -1,0 +1,34 @@
+{
+ "target": "arxiv-2403.04245",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "voiced Mandarin conversation in TV rooms (MISP2021, MISP2022)",
+  "M02": "character transcripts; senone labels for visual pre-training from the authors' ICME 2023 system",
+  "M04": "voiced speech",
+  "M05": "far-field microphone array and far-field lip video",
+  "M06": "dual-branch conformer with dual cross-attention fusion from the authors' ICME 2023 system; WPE and GPU-accelerated GSS front end",
+  "M07": "beam 10, transformer LM weight 0.2, ROVER of three systems for the benchmark headline",
+  "M08": "Chinese characters",
+  "M09": "offline study",
+  "M10": "offline study",
+  "M11": "MISP transcripts",
+  "M13": "offline; FLOPs and parameters reported for the audio-only path"
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "modality-dropout-training",
+   "reuse": "components/M03/modality-dropout-training.json (append-only, slug-suffixed keys)",
+   "inclusion_rule": "Studies in the VSR/AVSR population dated against 2024-03-07 that, in their own training, withhold video (whole utterances, segments or frames) or a whole modality at random so the recognizer copes with missing video, and whether the dropped-input model is anchored to a model that sees the complete audio-visual input. Boundary: spatial occlusion, feature generation for absent video, fine-tuning from a checkpoint pre-trained with modality dropout without dropout of its own, and mentions do not count.",
+   "pattern": "modality dropout | video/frame/segment/utterance dropout | dropping a modality or video stream | missing video frames; plus 'teacher' near missing/dropout/occlusion over all population texts",
+   "design_field": "design labels: video or modality dropout; complete-input teacher; frozen supervised complete-input teacher",
+   "metric": "MISP2021 far-field CER (oracle segmentation); CER across test missing rates 0.00-1.00"
+  }
+ ],
+ "standing_plan": "new best on MISP2021 far-field without external data (21.53 ROVER / 22.13 single vs 24.58 ROVER); later M2S-AVSR 21.95 / 18.82 with external pre-training"
+}
