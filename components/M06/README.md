@@ -2825,6 +2825,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that classify imagined, covert or inner speech from scalp EEG (ledger pattern, same population as the published M06 imagined-speech-eeg-word-classification table). Design compared: trial covariance matrices used as features on the SPD/Riemannian manifold or in tangent space (Riemannian/tangent-space terms in the body text), versus other features; the classifier (RVM) is tallied separately. Boundary: a Riemannian term used only for artifact detection, only in related work, or in a review counts as a pattern match but cannot be a deciding prior; covariance used only inside CSP is CSP, not a covariance feature; versions count once; motor-imagery-only BCI studies are outside the population.
 - Used in: [Hierarchical Deep Feature Learning for Decoding Imagined Speech from EEG](../../reviews/hierarchical-deep-feature-learning-for-decoding-imagined-speech-from-eeg/), [Inferring imagined speech using EEG signals: a new approach using Riemannian manifold features](../../reviews/inferring-imagined-speech-using-eeg-signals-a-new-approach-using-riemannian-manifold-features/), [SPEAK YOUR MIND! Towards Imagined Speech Recognition With Hierarchical Deep Learning](../../reviews/speak-your-mind-towards-imagined-speech-recognition-with-hierarchical-deep-learning/)
 
+## covert-speech-noninvasive-sentence-text-generation
+
+- Table: [`covert-speech-noninvasive-sentence-text-generation.csv`](covert-speech-noninvasive-sentence-text-generation.csv) (7345 slot-filled, 531 pattern match, usual design in 7, 5 read in full)
+- Inclusion rule: Decoders of scalp EEG or MEG recorded during covert language production at the sentence or phrase level: imagined or inner speech of sentences or phrases of three or more words, or silent reading of sentences, with an output that is text, tokens or a sentence class. Boundary: single words, syllables, vowels, two-word phrases and words composed into sentences are excluded; overt, mouthed or EMG-based silent articulation is excluded; simulated EEG, datasets without a sentence decoder, analyses without a decoder, reviews and theses are excluded; versions count once. Target first public 2025-08 (Interspeech 2025): prior = first public before 2025-02; [concurrent] 2025-02 to 2026-02; [later] after 2026-02. Design compared: the use-time output mapping, token generation (CTC or a sequence-to-sequence decoder, with or without a pretrained language model) versus closed-set classification of sentences or sentence categories.
+- Used in: [Towards Sentence Level Imagined Speech Generation from EEG signals](../../reviews/towards-sentence-level-imagined-speech-generation-from-eeg-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Continuous Silent Speech Recognition using EEG |  |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Chisco: An EEG-based BCI dataset for decoding of imagined speech | 2024 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+
 ## covert-speech-oscillatory-band-analysis
 
 - Table: [`covert-speech-oscillatory-band-analysis.csv`](covert-speech-oscillatory-band-analysis.csv) (7345 slot-filled, 202 pattern match, usual design in 5, 4 read in full)

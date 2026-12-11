@@ -454,6 +454,24 @@ Topics searched for this component across the whole field, and the confirmed pap
 | TWLip: Exploring Through-Wall Word-Level Lip Reading Based on Coherent SISO Radar |  |  |
 | TWLip-Seq: A Novel Through-Wall Lip-Reading Approach via Sequence-to-Sequence Models and 4-D Radar |  |  |
 
+## covert-speech-noninvasive-sentence-decoder-test
+
+- Table: [`covert-speech-noninvasive-sentence-decoder-test.csv`](covert-speech-noninvasive-sentence-decoder-test.csv) (6960 slot-filled, 531 pattern match, usual design in 6, 8 read in full)
+- Inclusion rule: Decoders of scalp EEG or MEG recorded during covert language production at the sentence or phrase level: imagined or inner speech of sentences or phrases of three or more words, or silent reading of sentences, with an output that is text, tokens or a sentence class. Boundary: single words, syllables, vowels, two-word phrases and words composed into sentences are excluded; overt, mouthed or EMG-based silent articulation is excluded; simulated EEG, datasets without a sentence decoder, analyses without a decoder, reviews and theses are excluded; versions count once. Target first public 2025-08 (Interspeech 2025): prior = first public before 2025-02; [concurrent] 2025-02 to 2026-02; [later] after 2026-02. Design compared: what the headline result is measured on: held-out trials of repeated sentences, sentences absent from training, a noise-input or leak-free control, or the training data.
+- Used in: [Towards Sentence Level Imagined Speech Generation from EEG signals](../../reviews/towards-sentence-level-imagined-speech-generation-from-eeg-signals/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Continuous Silent Speech Recognition using EEG |  |  |
+| Open Vocabulary Electroencephalography-To-Text Decoding and Zero-shot Sentiment Classification |  |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| EEG2TEXT: Open Vocabulary EEG-to-Text Decoding with EEG Pre-Training and Multi-View Transformer |  |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| On Creating A Brain-To-Text Decoder |  |  |
+| Chisco: An EEG-based BCI dataset for decoding of imagined speech | 2024 |  |
+| Evaluating EEG-to-text models through noise-based performance analysis | 2025 |  |
+| Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals | 2020 |  |
+
 ## cross-corpus-avsr-generalization
 
 - Table: [`cross-corpus-avsr-generalization.csv`](cross-corpus-avsr-generalization.csv) (6960 slot-filled, 75 pattern match, usual design in 33, 4 read in full)
