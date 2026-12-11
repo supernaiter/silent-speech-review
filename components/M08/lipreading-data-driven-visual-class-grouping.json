@@ -1,0 +1,900 @@
+{
+ "topic": "lipreading-data-driven-visual-class-grouping",
+ "slot": "M08",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "title keyword over the whole collection: visem|lip shape|mouth shape|visual unit, widened with lip gesture|mouth gesture|mouthing|visual phoneme|lip pattern|articulatory class; plus every work the target cites and sign-language mouthing work cited by the concurrent mouthing study",
+ "scope": "all records of the collection at the commit",
+ "inclusion_rule": "Studies that recognise, or derive for recognition, grouped visual speech classes (visemes, viseme-like groups of phonemes or letters, lip-shape classes) from lip video or lip-shape features, merged by real title. The design compared is how the grouping is obtained: data-driven (clustering of visual features, trajectories or recognizer confusions) versus a fixed linguistic or perceptual map taken as given. Excluded: synthesis and animation, morphology or phonetic analysis without a recognizer, non-video signals, reviews, and decoders whose classes are words, letters or sentences with no grouping (every work the target cites falls here). Dates: target first public 2025-06-13 (Sensors, online; received 2025-04-19; no preprint found); prior before 2024-12-13; [concurrent] 2024-12-13 to 2025-12-13; [later] after.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7433,
+  "slot_filled_unique": 3261,
+  "string_match_unique": 49,
+  "fulltext_only_folders": 0,
+  "note": "45 unique studies match the first title keywords (48 title groups, 3 further merges by real title) and 4 more the synonyms; every one decided; one cited study without a record added; slot_filled_unique = studies with a recorded output-unit component"
+ },
+ "dated_population": {
+  "cutoffs": "target first public 2025-06-13 (Sensors, online; received 2025-04-19; no preprint found); prior before 2024-12-13; [concurrent] 2024-12-13 to 2025-12-13; [later] after",
+  "included_prior": 20,
+  "included_concurrent": 2,
+  "included_later": 4,
+  "excluded": 24
+ },
+ "design_counts": {
+  "prior_population": 20,
+  "data_driven": 9,
+  "fixed_map": 10,
+  "design_not_located": 1,
+  "data_driven_on_visual_features_or_trajectories": 3,
+  "data_driven_on_confusions": 6,
+  "dtw_trajectory_clustering": 1
+ },
+ "usual_approach": {
+  "design": "fixed linguistic or perceptual phoneme-to-viseme map",
+  "n": 10,
+  "tier": "confirmed",
+  "population_unique": 20,
+  "pids": [
+   "isca-shdaifat01_eurospeech",
+   "arxiv-1301.4558",
+   "isca-karpov10_interspeech",
+   "doi-10.5220-0003731903220329",
+   "arxiv-1710.01093",
+   "doi-10.1016-j.imavis.2016.03.003"
+  ],
+  "note": "10 of 20 earlier studies take a fixed map; 9 derive the grouping from data, 3 of them by clustering visual features or trajectories (Melenchon 2007; Hilder 2010, DTW on lip trajectories; UniVPM 2023) and 6 from recognizer confusions"
+ },
+ "known_item_recall": {
+  "seeds": "data-driven viseme studies known before the search: Hilder 2010; Bear and Harvey, Decoding visemes; UniVPM 2023",
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "sota_candidates": [
+  {
+   "pid": "isca-papadimitriou24-fingerspell",
+   "year": 2024,
+   "metric": "letter accuracy, ChicagoFSWild, signer-independent continuous fingerspelling, hand stream",
+   "value": 64.85,
+   "unit": "%"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "isca-papadimitriou24-fingerspell",
+  "year": 2024,
+  "metric": "letter accuracy, ChicagoFSWild, signer-independent continuous fingerspelling, hand stream only (no lip-only fingerspelling letter result in the population)",
+  "value": 64.85,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "read_fulltext": [
+  {
+   "pid": "isca-hilder10_avsp",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.4",
+   "quote": "visemes are created by clustering these gestures using dynamic time warping (DTW)"
+  },
+  {
+   "pid": "acl-2023-848-univpm",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "We build two universal banks to model all the visemes and phonemes via online balanced clustering"
+  },
+  {
+   "pid": "isca-papadimitriou24-fingerspell",
+   "role": "sota",
+   "loc": "Table 2",
+   "quote": "Ours Hand 64.85"
+  },
+  {
+   "pid": "arxiv-2505.13784",
+   "role": "prior",
+   "loc": "Sec. 2; Sec. 3",
+   "quote": "This represents the first use of viseme recognition not only in DGS, but also within the context of sign language recognition."
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "isca-shdaifat01_eurospeech",
+   "key": "isca-shdaifat01_eurospeech",
+   "pids": [
+    "isca-shdaifat01_eurospeech"
+   ],
+   "first_public": "2001",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "viseme classes from a phoneme grouping taken as given; LDA viseme classification"
+  },
+  {
+   "pid": "arxiv-1301.4558",
+   "key": "arxiv-1301.4558",
+   "pids": [
+    "arxiv-1301.4558"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "ALiFE: syllable viseme classes defined in advance (IJCIS 2007)"
+  },
+  {
+   "pid": "isca-melenchon07-viseme",
+   "key": "isca-melenchon07-viseme",
+   "pids": [
+    "isca-melenchon07-viseme",
+    "isca-melenchon07-vis"
+   ],
+   "first_public": "2007",
+   "bin": "prior",
+   "decision": "include",
+   "design": "data-driven",
+   "reason": "objective viseme grouping from visual data distributions (Bhattacharyya distance)"
+  },
+  {
+   "pid": "isca-hilder10_avsp",
+   "key": "isca-hilder10_avsp",
+   "pids": [
+    "isca-hilder10_avsp"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "design": "data-driven",
+   "reason": "lip and jaw AAM trajectories clustered with a DTW cost; cluster count by silhouette, Dunn and Davies-Bouldin indices"
+  },
+  {
+   "pid": "isca-karpov10_interspeech",
+   "key": "isca-karpov10_interspeech",
+   "pids": [
+    "isca-karpov10_interspeech",
+    "isca-karpov10-viswopt"
+   ],
+   "first_public": "2010",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "viseme-dependent stream weights over a predefined viseme set"
+  },
+  {
+   "pid": "doi-10.5220-0003731903220329",
+   "key": "doi-10.5220-0003731903220329",
+   "pids": [
+    "doi-10.5220-0003731903220329"
+   ],
+   "first_public": "2012",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "compares published phoneme-to-viseme maps"
+  },
+  {
+   "pid": "arxiv-1710.01093",
+   "key": "arxiv-1710.01093",
+   "pids": [
+    "arxiv-1710.01093"
+   ],
+   "first_public": "2014",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "compares published phoneme-to-viseme maps"
+  },
+  {
+   "pid": "isca-bear15b_avsp",
+   "key": "isca-bear15b_avsp",
+   "pids": [
+    "isca-bear15b_avsp",
+    "arxiv-1710.01122"
+   ],
+   "first_public": "2015",
+   "bin": "prior",
+   "decision": "include",
+   "design": "data-driven",
+   "reason": "speaker-dependent visemes clustered from phoneme confusions"
+  },
+  {
+   "pid": "doi-10.1016-j.imavis.2016.03.003",
+   "key": "doi-10.1016-j.imavis.2016.03.003",
+   "pids": [
+    "doi-10.1016-j.imavis.2016.03.003",
+    "imavis-58310-visunits"
+   ],
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "phoneme units against a fixed phoneme-to-viseme map (Fisher and others)"
+  },
+  {
+   "pid": "arxiv-1710.01169",
+   "key": "arxiv-1710.01169",
+   "pids": [
+    "arxiv-1710.01169",
+    "arxiv-1710.01288"
+   ],
+   "first_public": "2016",
+   "bin": "prior",
+   "decision": "include",
+   "design": "data-driven",
+   "reason": "visemes of varying set size from speaker-dependent confusion clustering; ICASSP paper and thesis of the same title merged"
+  },
+  {
+   "pid": "arxiv-1704.08035",
+   "key": "arxiv-1704.08035",
+   "pids": [
+    "arxiv-1704.08035"
+   ],
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "design": "data-driven",
+   "reason": "viseme vocabulary built from phoneme confusion matrices"
+  },
+  {
+   "pid": "arxiv-1805.02924",
+   "key": "arxiv-1805.02924",
+   "pids": [
+    "arxiv-1805.02924"
+   ],
+   "first_public": "2017",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "Neti phoneme-to-viseme map"
+  },
+  {
+   "pid": "arxiv-1805.02934",
+   "key": "arxiv-1805.02934",
+   "pids": [
+    "arxiv-1805.02934"
+   ],
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "include",
+   "design": "data-driven",
+   "reason": "speaker-dependent phoneme-to-viseme maps from confusions"
+  },
+  {
+   "pid": "doi-10.17586-2226-1494-2018-18-2-346-349",
+   "key": "doi-10.17586-2226-1494-2018-18-2-346-349",
+   "pids": [
+    "doi-10.17586-2226-1494-2018-18-2-346-349"
+   ],
+   "first_public": "2018",
+   "bin": "prior",
+   "decision": "include",
+   "design": "data-driven",
+   "reason": "speaker-dependent viseme class sets of 2 to 48 classes, optimal set chosen by recognition accuracy"
+  },
+  {
+   "pid": "arxiv-1909.07147",
+   "key": "arxiv-1909.07147",
+   "pids": [
+    "arxiv-1909.07147"
+   ],
+   "first_public": "2019",
+   "bin": "prior",
+   "decision": "include",
+   "design": "data-driven",
+   "reason": "visual units clustered from speaker-dependent confusion matrices"
+  },
+  {
+   "pid": "pmc-8659639-vis2word",
+   "key": "pmc-8659639-vis2word",
+   "pids": [
+    "pmc-8659639-vis2word",
+    "doi-10.3390-s21237890",
+    "pmc-8659639-viseme2word",
+    "pmc-8659639-visemeword"
+   ],
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "viseme classification with a fixed phoneme-to-viseme map, then viseme-to-word conversion"
+  },
+  {
+   "pid": "arxiv-2104.04784",
+   "key": "arxiv-2104.04784",
+   "pids": [
+    "arxiv-2104.04784"
+   ],
+   "first_public": "2021",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "published phoneme-to-viseme map"
+  },
+  {
+   "pid": "acl-2023-848-univpm",
+   "key": "acl-2023-848-univpm",
+   "pids": [
+    "acl-2023-848-univpm",
+    "arxiv-2306.10563"
+   ],
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "design": "data-driven",
+   "reason": "online balanced clustering of visual features into viseme banks"
+  },
+  {
+   "pid": "arxiv-2307.10157",
+   "key": "arxiv-2307.10157",
+   "pids": [
+    "arxiv-2307.10157"
+   ],
+   "first_public": "2023",
+   "bin": "prior",
+   "decision": "include",
+   "design": "fixed map",
+   "reason": "phoneme-to-viseme map applied to transcripts for fine-tuning"
+  },
+  {
+   "pid": "t:koller2014readmylips",
+   "key": "t:koller2014readmylips",
+   "pids": [
+    "t:koller2014readmylips"
+   ],
+   "first_public": "2014-09",
+   "bin": "prior",
+   "decision": "include",
+   "design": "not located",
+   "reason": "Koller, Ney and Bowden, ECCV 2014: signer-independent viseme recognition of mouthings in German Sign Language; no record in the collection, decided on its title and the description in Pham and Avramidis 2025"
+  },
+  {
+   "pid": "arxiv-2501.04204",
+   "key": "arxiv-2501.04204",
+   "pids": [
+    "arxiv-2501.04204"
+   ],
+   "first_public": "2025-01",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not counted",
+   "reason": "viseme-guided lip video generation for VSR; concurrent"
+  },
+  {
+   "pid": "arxiv-2509.16023",
+   "key": "arxiv-2509.16023",
+   "pids": [
+    "arxiv-2509.16023",
+    "arxiv-2509-16023-visemes"
+   ],
+   "first_public": "2025-09",
+   "bin": "concurrent",
+   "decision": "include",
+   "design": "not counted",
+   "reason": "analysis of viseme structure in AVSR features; concurrent"
+  },
+  {
+   "pid": "arxiv-2607.08236",
+   "key": "arxiv-2607.08236",
+   "pids": [
+    "arxiv-2607.08236",
+    "arxiv-2607.08236-tvta",
+    "arxiv-2607-08236-tvta"
+   ],
+   "first_public": "2026-07",
+   "bin": "later",
+   "decision": "include",
+   "design": "not counted",
+   "reason": "event-camera lip reading with viseme guidance; later"
+  },
+  {
+   "pid": "arxiv-2604.00982",
+   "key": "arxiv-2604.00982",
+   "pids": [
+    "arxiv-2604.00982",
+    "arxiv-2604.00982-visg",
+    "arxiv-2604-00982-visg"
+   ],
+   "first_public": "2026-04",
+   "bin": "later",
+   "decision": "include",
+   "design": "not counted",
+   "reason": "viseme-guided AV-HuBERT; later"
+  },
+  {
+   "pid": "arxiv-2603.03811",
+   "key": "arxiv-2603.03811",
+   "pids": [
+    "arxiv-2603.03811",
+    "isca-su26_interspeech",
+    "arxiv-2603-03811-sparseavsr"
+   ],
+   "first_public": "2026-03",
+   "bin": "later",
+   "decision": "include",
+   "design": "not counted",
+   "reason": "visual unit-guided refinement in AVSR; later"
+  },
+  {
+   "pid": "doi-10.3390-electronics15122677",
+   "key": "doi-10.3390-electronics15122677",
+   "pids": [
+    "doi-10.3390-electronics15122677"
+   ],
+   "first_public": "2026",
+   "bin": "later",
+   "decision": "include",
+   "design": "not counted",
+   "reason": "mouth-shape vowel character entry; later"
+  },
+  {
+   "pid": "pmc-3581441-geolipshape",
+   "key": "pmc-3581441-geolipshape",
+   "pids": [
+    "pmc-3581441-geolipshape"
+   ],
+   "first_public": "2013",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "lip morphology analysis, no recognizer"
+  },
+  {
+   "pid": "isca-imaizumi99_avsp",
+   "key": "isca-imaizumi99_avsp",
+   "pids": [
+    "isca-imaizumi99_avsp"
+   ],
+   "first_public": "1999",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "descriptive symbol system for mouth shapes, no recognizer"
+  },
+  {
+   "pid": "isca-mattheyses11_interspeech",
+   "key": "isca-mattheyses11_interspeech",
+   "pids": [
+    "isca-mattheyses11_interspeech"
+   ],
+   "first_public": "2011",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "visual speech synthesis"
+  },
+  {
+   "pid": "pmc-8816571-mouthlyrics",
+   "key": "pmc-8816571-mouthlyrics",
+   "pids": [
+    "pmc-8816571-mouthlyrics"
+   ],
+   "first_public": "2022",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "lyric subtitle timing; no grouped speech classes"
+  },
+  {
+   "pid": "oa-W762097417",
+   "key": "oa-W762097417",
+   "pids": [
+    "oa-W762097417"
+   ],
+   "first_public": "2005",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "lip shape and tongue contact analysis, no recognizer"
+  },
+  {
+   "pid": "isca-thangthai15_avsp",
+   "key": "isca-thangthai15_avsp",
+   "pids": [
+    "isca-thangthai15_avsp"
+   ],
+   "first_public": "2015",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "visual speech synthesis"
+  },
+  {
+   "pid": "isca-rademan15_avsp",
+   "key": "isca-rademan15_avsp",
+   "pids": [
+    "isca-rademan15_avsp"
+   ],
+   "first_public": "2015",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "visual speech synthesis"
+  },
+  {
+   "pid": "acisc-6479124-inlip",
+   "key": "acisc-6479124-inlip",
+   "pids": [
+    "acisc-6479124-inlip"
+   ],
+   "first_public": "2024",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "word recognition stratified by speakers' resting lip-shape types, not grouped speech classes"
+  },
+  {
+   "pid": "isca-musti11_avsp",
+   "key": "isca-musti11_avsp",
+   "pids": [
+    "isca-musti11_avsp"
+   ],
+   "first_public": "2011",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "audiovisual unit-selection synthesis"
+  },
+  {
+   "pid": "isca-magnocaldognetto97_avsp",
+   "key": "isca-magnocaldognetto97_avsp",
+   "pids": [
+    "isca-magnocaldognetto97_avsp"
+   ],
+   "first_public": "1997",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "phonetic analysis of consonant visemes, no recognizer"
+  },
+  {
+   "pid": "isca-hirayama94_icslp",
+   "key": "isca-hirayama94_icslp",
+   "pids": [
+    "isca-hirayama94_icslp"
+   ],
+   "first_public": "1994",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "EMG-to-lip-shape prediction, not video recognition"
+  },
+  {
+   "pid": "isca-krnoul09_avsp",
+   "key": "isca-krnoul09_avsp",
+   "pids": [
+    "isca-krnoul09_avsp"
+   ],
+   "first_public": "2009",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "sign speech synthesis"
+  },
+  {
+   "pid": "isca-mori98b_icslp",
+   "key": "isca-mori98b_icslp",
+   "pids": [
+    "isca-mori98b_icslp"
+   ],
+   "first_public": "1998",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "lip shape and acoustics analysis"
+  },
+  {
+   "pid": "pmc-9549283-dynviseme",
+   "key": "pmc-9549283-dynviseme",
+   "pids": [
+    "pmc-9549283-dynviseme",
+    "doi-10.3389-fnbot.2022.922756"
+   ],
+   "first_public": "2022",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "motion-capture analysis of dynamic visemes, no recognizer"
+  },
+  {
+   "pid": "pmc-7267716-lipshape3d",
+   "key": "pmc-7267716-lipshape3d",
+   "pids": [
+    "pmc-7267716-lipshape3d"
+   ],
+   "first_public": "2020",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "lip morphology analysis"
+  },
+  {
+   "pid": "isca-kshirsagar01_avsp",
+   "key": "isca-kshirsagar01_avsp",
+   "pids": [
+    "isca-kshirsagar01_avsp",
+    "isca-kshirsagar01-visemespace"
+   ],
+   "first_public": "2001",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "speech animation"
+  },
+  {
+   "pid": "isca-thangthai16_interspeech",
+   "key": "isca-thangthai16_interspeech",
+   "pids": [
+    "isca-thangthai16_interspeech"
+   ],
+   "first_public": "2016",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "visual speech synthesis"
+  },
+  {
+   "pid": "isca-aboutabit08_cuedspeech",
+   "key": "isca-aboutabit08_cuedspeech",
+   "pids": [
+    "isca-aboutabit08_cuedspeech",
+    "isca-aboutabit08_cuedvowel"
+   ],
+   "first_public": "2008",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "Cued Speech vowel classes, no grouping of units"
+  },
+  {
+   "pid": "isca-bhat15_interspeech",
+   "key": "isca-bhat15_interspeech",
+   "pids": [
+    "isca-bhat15_interspeech",
+    "isca-bhat15-visemecue"
+   ],
+   "first_public": "2015",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "phonetic distance analysis across accents, no recognizer"
+  },
+  {
+   "pid": "arxiv-2501.14790",
+   "key": "arxiv-2501.14790",
+   "pids": [
+    "arxiv-2501.14790"
+   ],
+   "first_public": "2025-01",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "EEG decoding, not video"
+  },
+  {
+   "pid": "arxiv-2505.13784",
+   "key": "arxiv-2505.13784",
+   "pids": [
+    "arxiv-2505.13784"
+   ],
+   "first_public": "2025-05",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "mouthing recognition in German Sign Language with word classes, no grouping; concurrent; synonym keyword (mouthing)"
+  },
+  {
+   "pid": "pmc-11750490-lipbengal",
+   "key": "pmc-11750490-lipbengal",
+   "pids": [
+    "pmc-11750490-lipbengal",
+    "doi-10.1016-j.dib.2024.111254"
+   ],
+   "first_public": "2024",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "dataset; synonym keyword (lip gestures)"
+  },
+  {
+   "pid": "isca-kjellstrom07_interspeech",
+   "key": "isca-kjellstrom07_interspeech",
+   "pids": [
+    "isca-kjellstrom07_interspeech",
+    "isca-kjellstrom07_capt"
+   ],
+   "first_public": "2007",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "phoneme classes without grouping; synonym keyword (visual phoneme classification)"
+  },
+  {
+   "pid": "pmc-7302908-avemotion",
+   "key": "pmc-7302908-avemotion",
+   "pids": [
+    "pmc-7302908-avemotion"
+   ],
+   "first_public": "2020",
+   "bin": "-",
+   "decision": "exclude",
+   "design": null,
+   "reason": "perception study; synonym keyword"
+  }
+ ],
+ "target_references": [
+  {
+   "ref": 5,
+   "pid": "mdpi-math11071733",
+   "decision": "exclude",
+   "reason": "AVSR on word/sentence targets; no grouped visual classes"
+  },
+  {
+   "ref": 6,
+   "pid": "w2594690981-lrw",
+   "decision": "exclude",
+   "reason": "word classes; no grouping"
+  },
+  {
+   "ref": 7,
+   "pid": "cvf-chung17-lipreadwild",
+   "decision": "exclude",
+   "reason": "sentence-level characters; no grouping"
+  },
+  {
+   "ref": 8,
+   "pid": "t:chung2017profile",
+   "decision": "exclude",
+   "reason": "no record in the collection; word and sentence lip reading"
+  },
+  {
+   "ref": 9,
+   "pid": "doi-10.3390-math11122665",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "ref": 10,
+   "pid": "t:yin2023hometv",
+   "decision": "exclude",
+   "reason": "no record; AVSR"
+  },
+  {
+   "ref": 11,
+   "pid": "pmc-9967234-mobileavsr",
+   "decision": "exclude",
+   "reason": "word and gesture classes; no grouping"
+  },
+  {
+   "ref": 12,
+   "pid": "t:bhaskar2022hoh",
+   "decision": "exclude",
+   "reason": "no record; review"
+  },
+  {
+   "ref": 13,
+   "pid": "doi-10.3390-info14100575",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "ref": 14,
+   "pid": "t:wang2022vit3d",
+   "decision": "exclude",
+   "reason": "no record; LRW word classes"
+  },
+  {
+   "ref": 15,
+   "pid": "t:exarchos2024",
+   "decision": "exclude",
+   "reason": "no record; word classes"
+  },
+  {
+   "ref": 16,
+   "pid": "t:he2022mouthnet",
+   "decision": "exclude",
+   "reason": "no record; phrase/sentence targets"
+  },
+  {
+   "ref": 17,
+   "pid": "t:tsourounis2022sift",
+   "decision": "exclude",
+   "reason": "no record; image and sequence classification"
+  },
+  {
+   "ref": 18,
+   "pid": "t:voutos2022greek",
+   "decision": "exclude",
+   "reason": "no record; word classes"
+  },
+  {
+   "ref": 19,
+   "pid": "pmc-9452506-rflip",
+   "decision": "exclude",
+   "reason": "RF sensing; word classes"
+  },
+  {
+   "ref": 20,
+   "pid": "pmc-9160146-germandl",
+   "decision": "exclude",
+   "reason": "German word classes; no grouping"
+  },
+  {
+   "ref": 21,
+   "pid": "t:kumar2022avsr",
+   "decision": "exclude",
+   "reason": "no record; AVSR"
+  },
+  {
+   "ref": 22,
+   "pid": "t:thahseen2023tamil",
+   "decision": "exclude",
+   "reason": "no record; assistive system"
+  },
+  {
+   "ref": 23,
+   "pid": "t:javaid2023action",
+   "decision": "exclude",
+   "reason": "no record; sign recognition"
+  },
+  {
+   "ref": 24,
+   "pid": "t:javaid2023manual",
+   "decision": "exclude",
+   "reason": "no record; sign recognition with non-manual cues"
+  },
+  {
+   "ref": 25,
+   "pid": "t:jebali2024",
+   "decision": "exclude",
+   "reason": "no record; sign recognition"
+  },
+  {
+   "ref": 26,
+   "pid": "pmc-9963439-avsrnoisy",
+   "decision": "exclude",
+   "reason": "word-level lip reading; no grouping"
+  },
+  {
+   "ref": 27,
+   "pid": "t:amangeldy2022palm",
+   "decision": "exclude",
+   "reason": "no record; same group, hand-shape sign recognition"
+  },
+  {
+   "ref": 28,
+   "pid": "t:aksoy2021turkish",
+   "decision": "exclude",
+   "reason": "no record; sign recognition"
+  },
+  {
+   "ref": 29,
+   "pid": "t:hasanov2023azsl",
+   "decision": "exclude",
+   "reason": "no record; fingerspelling hand recognition"
+  },
+  {
+   "ref": 30,
+   "pid": "t:pan2023tbm",
+   "decision": "exclude",
+   "reason": "no record; time-series clustering outside speech"
+  },
+  {
+   "ref": 31,
+   "pid": "t:amangeldy2023continuous",
+   "decision": "exclude",
+   "reason": "no record; same group, continuous sign recognition"
+  },
+  {
+   "ref": 32,
+   "pid": "t:amangeldy2023variability",
+   "decision": "exclude",
+   "reason": "no record; same group, gesture recognition"
+  },
+  {
+   "ref": "1-4",
+   "pid": "t:web-sources",
+   "decision": "exclude",
+   "reason": "web pages, not studies"
+  }
+ ],
+ "used_by": [
+  "unsupervised-clustering-and-ensemble-learning-for-classifying-lip-articulation-in-fingerspelling"
+ ]
+}
