@@ -976,6 +976,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
 | Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2017 |  |
 
+## imagined-speech-eeg-recording-and-test-unit
+
+- Table: [`imagined-speech-eeg-recording-and-test-unit.csv`](imagined-speech-eeg-recording-and-test-unit.csv) (6960 slot-filled, 8 pattern match, usual design in 3, 7 read in full)
+- Inclusion rule: Scalp-EEG decoders of imagined, covert or inner speech items (phonemes, vowels, words or commands, or imagined speech against rest) that the target cites (its Introduction, Methods and Results; refs. 9-12, 15, 16, 18, 20-22, 24-27, 32-34, 36), all first public before 2026-02-10 (prior; target first public 2026-08-10, window +-6 months); versions merged by title. Boundary: simulations on synthetic EEG (ref. 15), intracranial recordings (ref. 22), connectivity analyses without a decoder (ref. 13), reviews (refs. 2-8, 35) and non-speech EEG or non-EEG work (refs. 14, 17, 19, 23, 28-31, 37) are excluded; cited decoders absent from the collection are counted as unclassified. Design compared: the unit that separates test from training data (whole trials, blocks or recordings held out; overlapping windows or samples of one trial or recording on both sides; unit not stated). Boundary justification: the comparison is with the earlier decoders the target itself builds on and cites; counts describe that cited set, not the whole field, and are stated as such in the review.
+- Used in: [Decoding imagined speech: role of electrode localization and subject-specific classification](../../reviews/decoding-imagined-speech-role-of-electrode-localization-and-subject-specific-classification/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Imagined Speech State Classification for Robust Brain-Computer Interface |  |  |
+| Imagined Speech Classification Using EEG and Deep Learning | 2023 |  |
+| Ensemble-based feature engineering mechanism to decode imagined speech from brain signals |  |  |
+| Evaluation of an English language phoneme-based imagined speech brain computer interface with low-cost electroencephalography | 2023 |  |
+| Imagined Speech Classification Using EEG and Deep Learning |  |  |
+| Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features |  |  |
+| Imagined Speech Classification Using EEG and Deep Learning | 2023 |  |
+| Imagined Speech Classification Using EEG and Deep Learning | 2023 |  |
+| Evaluation of an English language phoneme-based imagined speech brain computer interface with low-cost electroencephalography | 2023 |  |
+| Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning | 2024 |  |
+| Decoding imagined speech from EEG data: a hybrid deep learning approach to capturing spatial and temporal features | 2024 |  |
+| Decoding Imagined Speech from EEG Data: A Hybrid Deep Learning Approach to Capturing Spatial and Temporal Features | 2024 |  |
+
 ## imagined-speech-eeg-split-repetition-and-selection
 
 - Table: [`imagined-speech-eeg-split-repetition-and-selection.csv`](imagined-speech-eeg-split-repetition-and-selection.csv) (6960 slot-filled, 167 pattern match, usual design in 24, 6 read in full)
