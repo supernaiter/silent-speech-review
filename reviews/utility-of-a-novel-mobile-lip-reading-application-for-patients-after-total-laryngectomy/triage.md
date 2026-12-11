@@ -1,0 +1,13 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Decision | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept | The basis already called the comparison unmatched, and the paper's Results, Table 1 title and legend all say "attempts". | verdict.json standing.at_publication changed to "no shared measure", with Musalia 2023 kept as the nearest unmatched figure; Verdict sentence 1 and short rewritten; in State of the art the 86-vs-67 subtraction and the relative percentages were dropped and the rank-1 gap is kept at face value. |
+| 2 | accept | The Cai et al. 2013 I2MTC abstract (DOI 10.1109/I2MTC.2013.6555501) says the system was "tested on three speakers, one of whom has undergone a total laryngectomy", using ultrasound plus video. | Added as a prior and a reference. Population is now 8, with lip video and laryngectomy participants 1 of 8 (laboratory) and laryngectomy patients in the first postoperative days 0 of 7. The `ahead` verdict now rests on first-days ward use. Updated in Verdict, Usual approach, Appendix, the audit and slots. |
+| 3 | accept | The Table 1 header in the JATS XML is "Rank‐1 accuracy (R1 + R2 + R3)", and the patient 1 row shows 5/11 = 45.45%. | Verdict sentence 4 and the first claims bullet rewritten; question added on whether success meant the top candidate or any of the three. |
+| 4 | accept | 80%/20% fits 12/15 and 3/15; 66.7% fits 10/15. 93% is not decisive. 69.7% is a whole share of neither 15 nor 16. | Claims bullet rewritten and 93% dropped; notes entry t32 added. |
+| 5 | accept | del Blanco 2026 appeared at Odyssey, 23-26 June 2026, which is in the concurrent window. Its text says "only the sentence-based recordings for the laryngeal group were used". | Excluded in the audit (both versions); Appendix now reads "[later] 1". |
+| 6 | accept | The paper says "minimal coaching by research personnel" and gives no information on other help. | M13 choice now reads "with minimal coaching by research staff". |
+| 7 | accept in part | The participant section of Meltzner 2017 (Sec. II) was read and recorded. Cai 2013 is available only as an abstract. | Appendix now reads "Read at the participant sections"; the M13 text states that the design rule rests on the participant sections of the priors; Cai is listed as known from its abstract. |
+| 8 | accept | The population differs, and the measure may differ too. | The M13 state-of-the-art cell is labelled "Nearest, unmatched". |
+| 9 | accept | Crossref dates volume 98 to February 2027. The article text says it was "Available online 16 September 2026". | Reference year set to 2027, with the note "online September 2026"; [later] label unchanged. |
