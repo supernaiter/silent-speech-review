@@ -1,0 +1,44 @@
+{
+ "target": "arxiv-2607-06892-ubgnet",
+ "first_public": "2026-07",
+ "window": {
+  "prior_before": "2026-01",
+  "concurrent": [
+   "2026-01",
+   "2026-12"
+  ]
+ },
+ "population": "Shared dated AVSR decoder population (273 unique: prior 231, concurrent 38, date unresolved 4).",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "voiced speech video (LRS2, VoxCeleb2, AVYT)",
+  "M02": "transcripts; baseline recipe",
+  "M03": "Stage 1 baseline fine-tuning; Stage 2 frozen backbone with DoRA adapters",
+  "M04": "overt conversational speech",
+  "M05": "face video plus one audio channel",
+  "M07": "beam search; LM not stated",
+  "M08": "word transcript",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "AVCocktail human transcripts; LRS2 references",
+  "M12": "AVCocktail three segmentations, LRS2 with interferers, 10-run means",
+  "M13": "not reported"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-uncertainty-driven-fusion",
+   "inclusion_rule": "AVSR decoders of the shared lip-reading/AVSR population (decoder rule of the published LRS2 overlapped-speech review: surveys, editorials, perception, sign-language, voice-activity, visual-only, separation-only and synthesis studies removed; versions merged by title; target excluded), dated by first public month against 2026-07: prior before 2026-01, [concurrent] 2026-01 to 2026-12. 273 unique studies: prior 231, [concurrent] 38, date unresolved 4 (year 2026 only). Classified by the fusion design the text names: reliability or dynamic stream weights, gated fusion, fusion driven by estimated feature or observation uncertainty (uncertainty compensation, missing-data likelihoods, uncertainty-aware fusion weights), a Bayesian posterior over fusion or gating weights, and learned per-frame mean and variance of the fused features. Boundary: uncertainty and Bayesian hits decided one by one (design used / mention or reference only); dynamic Bayesian network (graphical model) mentions are not a weight posterior; reliability and gating counts are mentions.",
+   "metric": "AVCocktail WER (ASD, fixed 10 s, gold); LRS2 WER with interferers"
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-sampled-hypothesis-voting",
+   "inclusion_rule": "AVSR decoders of the shared lip-reading/AVSR population (decoder rule of the published LRS2 overlapped-speech review: surveys, editorials, perception, sign-language, voice-activity, visual-only, separation-only and synthesis studies removed; versions merged by title; target excluded), dated by first public month against 2026-07: prior before 2026-01, [concurrent] 2026-01 to 2026-12. 273 unique studies: prior 231, [concurrent] 38, date unresolved 4 (year 2026 only). Classified by how a system turns several hypotheses into one transcript at test time: sampling one stochastic model several times (Monte Carlo dropout or weight sampling) and selecting among the samples, or combining the outputs of separately built recognisers (ROVER, majority voting, system combination). Boundary: Monte Carlo sampling used only in training, ROVER cited or reported for other teams, and length normalisation by vote are excluded; N-best rescoring of one beam is not counted.",
+   "metric": "WER or speaker WER after hypothesis combination"
+  }
+ ]
+}
