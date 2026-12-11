@@ -1,0 +1,1594 @@
+{
+ "topic": "isolated-word-lipreading-frame-attention-and-test-split",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "records 2016-2019 (or undated) with camera input whose title or component text names lip reading or visual speech and a closed-set task (LRW, digits, isolated words, OuluVS, CUAVE, MIRACL, AVLetters, phrases, commands) and a deep network; union with the main-text keyword scan below",
+ "scope": "component text and titles of every record; main text of camera and lip-reading records, reference lists cut",
+ "fulltext_pattern": "digit terms (digits, zero to nine, 0-9, numbers from one to ...) at least twice together with lip-reading terms (lip reading, speechreading, visual speech recognition, VSR, lip movement, mouth region) at least three times, records 2015-2020 or undated",
+ "inclusion_rule": "Deep-network recognizers (learned visual features or a learned temporal model) that report their own visual-only accuracy for a closed set of isolated words, digits, letters or short phrases from camera video, any corpus, merged by real title; first public 2016-01 to 2018-09 = prior, 2018-10 to 2019-10 = [concurrent] (target first public 2019-04). Prior studies are labelled from their method and protocol passages by (a) learned weighting over frames (attention) or none, (b) how test data are separated (held-out speakers; fixed benchmark split; seen speakers; not stated) and (c) public or private corpus; [concurrent] studies by (a) only. Boundary: sentence, connected-digit or continuous transcription, keyword spotting, audio-visual-only or phone-level results, hand-engineered features without a deep network, synthesis, enhancement, separation and synchrony studies, perception studies, surveys and theses are excluded; every recognizer the target cites was checked (traditional recognizers, refs. 3 and 9-12, fall outside the deep-network rule; the deep audio-visual recognizer of ref. 4 reports no visual-only closed-set result).",
+ "counts": {
+  "slot_filled_unique": 77,
+  "string_match_unique": 131,
+  "note": "slot_filled_unique = records selected by component text and title, 2015-2019 (77); string_match_unique = union with the digit keyword scan, 2016-2019 or undated (131 records), plus 2 OuluVS2 phrase recognizers from the topic table ten-phrase-lipreading-temporal-model-and-test-split, 2 word-level decoders from the topic table word-lipreading-phonetic-auxiliary-targets, 1 study described by a read paper and 1 decoder cited by the target; every candidate decided. Window start 2016-01: deep end-to-end isolated-unit recognizers; the earlier CNN lip reader of Noda et al. 2014 (isca-noda14-cnnlip, six speakers, corpus of the authors group, closed-speaker test) is outside the window"
+ },
+ "dated_population": {
+  "prior": 20,
+  "prior_in_collection": 17,
+  "prior_described_outside": 3,
+  "concurrent": 17,
+  "later": "not counted",
+  "unresolved": 0
+ },
+ "design_counts": {
+  "prior": {
+   "population": 20,
+   "learned weighting over frames (attention)": 1,
+   "no learned weighting over frames": 19,
+   "held-out speakers": 9,
+   "fixed benchmark split": 8,
+   "seen speakers only": 2,
+   "test separation not stated": 1,
+   "validation or tuning data stated": 14,
+   "held-out speakers with validation or tuning data": 8,
+   "repeated runs reported": 2,
+   "public corpus": 20,
+   "private corpus": 0
+  },
+  "concurrent": {
+   "population": 17,
+   "learned weighting over frames or features (attention)": 3
+  }
+ },
+ "usual_approach": {
+  "design": "no learned weighting over frames: 19 of 20 prior recognizers (attention in 1, the video-only Watch, Attend and Spell model); test data separated by held-out speakers (9) or a fixed benchmark split (8) in 17 of 20, seen speakers only 2, not stated 1; public corpus 20 of 20",
+  "n": 19,
+  "tier": "confirmed",
+  "population_unique": 20,
+  "pids": [
+   "arxiv-1701.05847",
+   "arxiv-1802.06399",
+   "arxiv-1805.12371",
+   "arxiv-1601.08188",
+   "arxiv-1703.04105"
+  ],
+  "note": "labels assigned per study from the method and protocol passages; 17 studies in the collection, 1 described by Parekh et al. 2018 and 2 listed in a published topic table without source text; validation or tuning data stated in 14, held-out speakers with such data in 8, repeated runs in 2"
+ },
+ "recall_sample": {
+  "rule": "every candidate of the union decided at its title, method or result passage",
+  "n": 137,
+  "with_design": 4,
+  "pids": [
+   "arxiv-1611.05358",
+   "arxiv-1810.06178",
+   "arxiv-1812.09336",
+   "arxiv-1908.11618"
+  ]
+ },
+ "known_item_recall": {
+  "items": "deep prior recognizers listed in the topic tables ten-phrase-lipreading-temporal-model-and-test-split and word-lipreading-phonetic-auxiliary-targets (first public before 2018-10)",
+  "found": 5,
+  "of": 9,
+  "recall": 0.56,
+  "missed": [
+   "arxiv-1709.04343",
+   "arxiv-1709.00443",
+   "t:learningtolipreadwordsbywatchingvideos",
+   "t:lipreadinginprofile"
+  ],
+  "note": "all four added to the population"
+ },
+ "sota_candidates": [
+  {
+   "pid": "arxiv-1805.12371",
+   "year": 2018,
+   "metric": "MIRACL-VC1 ten-word accuracy, seen speakers, separate validation data",
+   "value": 98,
+   "unit": "%"
+  },
+  {
+   "pid": "acisc-6479124-inlip",
+   "year": 2024,
+   "metric": "ten self-recorded Indonesian words, 8 speakers, every speaker in each of the 80:10:10 parts",
+   "value": 95.42,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "year": 2017,
+   "metric": "CUAVE ten isolated digits, held-out speakers",
+   "value": 78.6,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "year": 2018,
+   "metric": "ten English digits, normal speech, 13 held-out participants, mean (s.d. 2.1) of ten runs",
+   "value": 68.0,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "year": 2018,
+   "metric": "MIRACL-VC1 ten-word accuracy, one held-out speaker per fold, mean of 15 folds",
+   "value": 63.22,
+   "unit": "%"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "acisc-6479124-inlip",
+  "year": 2024,
+  "metric": "closest matched design: ten self-recorded words, eight seen speakers, separate test set (80:10:10), LRCN without attention; no shared benchmark with the target",
+  "value": 95.42,
+  "unit": "% accuracy",
+  "timing": "later",
+  "confirmed_in_text": true
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.3390-app9081599",
+   "role": "target",
+   "loc": "Sec. 3.2",
+   "quote": "The out-of-order dataset was randomly divided into 80% training dataset and 20% test dataset."
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "role": "prior",
+   "loc": "Fig. 1 caption",
+   "quote": "The attention vectors are used to select the appropriate period of the input visual and audio sequences."
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "role": "prior",
+   "loc": "Sec. 5.3.2",
+   "quote": "we managed to cross that benchmark with a 63.22% test set"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "role": "prior",
+   "loc": "Table 1",
+   "quote": "Normal 68.0 (2.1) 64.7 (1.3) 59.7 (1.0)"
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "role": "prior",
+   "loc": "Table 2",
+   "quote": "End-to-End (Raw + Diff Images, Fig. 1) 78.6"
+  },
+  {
+   "pid": "arxiv-1601.08188",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "1-9 form the development set that was used to determine the"
+  },
+  {
+   "pid": "acisc-6479124-inlip",
+   "role": "sota",
+   "loc": "Abstract",
+   "quote": "achieving 95.42% accuracy for word test data"
+  },
+  {
+   "pid": "isca-noda14-cnnlip",
+   "role": "prior",
+   "loc": "Sec. 6.3",
+   "quote": "Evaluation is conducted with the 84 test words from the same speaker"
+  },
+  {
+   "pid": "arxiv-1812.09336",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "around 4% for the video only model"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "doi-10.1007-978-3-319-54184-6_6",
+   "key": "p:doi-10.1007-978-3-319-54184-6_6",
+   "title": "",
+   "decision": "exclude",
+   "reason": "version of w2594690981-lrw (merged by title)"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3026579",
+   "key": "t:silentspeechinterfacesforspeechrestorationareview",
+   "title": "Silent Speech Interfaces for Speech Restoration: A Review",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "doi-10.1145-3706598.3714174",
+   "key": "t:m2silentenablingmultiusersilentspeechinteractionsviamultidirectionalspeakersinsh",
+   "title": "M2SILENT: Enabling Multi-user Silent Speech Interactions via Multi-directional Speakers in Shared Spaces",
+   "decision": "exclude",
+   "reason": "first public after 2019-10 ([later]) or a non-visual sensor"
+  },
+  {
+   "pid": "doi-10.3390-s22020649",
+   "key": "t:exploringsilentspeechinterfacesbasedonfrequencymodulatedcontinuouswaveradar",
+   "title": "Exploring Silent Speech Interfaces Based on Frequency-Modulated Continuous-Wave Radar",
+   "decision": "exclude",
+   "reason": "first public after 2019-10 ([later]) or a non-visual sensor"
+  },
+  {
+   "pid": "doi-10.1016-j.imavis.2016.03.003",
+   "key": "t:visualunitsandconfusionmodellingforautomaticlipreading",
+   "title": "Visual Units and Confusion Modelling for Automatic Lip-reading",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472088",
+   "key": "t:deepcomplementarybottleneckfeaturesforvisualspeechrecognition",
+   "title": "Deep Complementary Bottleneck Features for Visual Speech Recognition",
+   "first_public": [
+    2016,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "seen speakers (fixed repetition split)",
+    "validation_or_tuning_data": "not stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "doi-10.1109-icassp.2016.7472088"
+   ]
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472852",
+   "key": "t:lipreadingwithlongshorttermmemory",
+   "title": "Lipreading with Long Short-Term Memory",
+   "decision": "exclude",
+   "reason": "version of arxiv-1601.08188 (merged by title)"
+  },
+  {
+   "pid": "imavis-58310-visunits",
+   "key": "t:visualunitsandconfusionmodellingforautomaticlipreading",
+   "title": "Visual Units and Confusion Modelling for Automatic Lip-reading",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "isca-aides16_avsync",
+   "key": "t:textdependentaudiovisualsynchronydetectionforspoofingdetectioninmobilepersonreco",
+   "title": "Text-Dependent Audiovisual Synchrony Detection for Spoofing Detection in Mobile Person Recognition",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-chao16_interspeech",
+   "key": "t:speakertargetedaudiovisualmodelsforspeechrecognitionincocktailpartyenvironments",
+   "title": "Speaker-Targeted Audio-Visual Models for Speech Recognition in Cocktail-Party Environments",
+   "decision": "exclude",
+   "reason": "audio-visual result only, or phone recognition; no visual-only closed-set result"
+  },
+  {
+   "pid": "isca-tao16b-avsad",
+   "key": "t:improvingboundaryestimationinaudiovisualspeechactivitydetectionusingbayesianinfo",
+   "title": "Improving Boundary Estimation in Audiovisual Speech Activity Detection Using Bayesian Information and Dynamic Programming",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-tao16b_interspeech",
+   "key": "t:improvingboundaryestimationinaudiovisualspeechactivitydetectionusingbayesianinfo",
+   "title": "Improving Boundary Estimation in Audiovisual Speech Activity Detection Using Bayesian Information Criterion",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "oa-W2551678814",
+   "key": "t:cognitiveandvisualspeechcontributionstospeechperceptioninchallenginglisteningcon",
+   "title": "Cognitive and Visual Speech Contributions to Speech Perception in Challenging Listening Conditions",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "pmc-4767644-textsup",
+   "key": "t:textasasupplementtospeechinyoungandolderadults",
+   "title": "Text as a Supplement to Speech in Young and Older Adults",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "pmc-4861936-brainstemfilter",
+   "key": "t:processingcomplexsoundspassingthroughtherostralbrainstemthenewearlyfiltermodel",
+   "title": "Processing Complex Sounds Passing through the Rostral Brainstem: The New Early Filter Model",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "pmc-4942117-listenortav",
+   "key": "t:listeningeffortinyoungerandolderadultsacomparisonofauditoryonlyandauditoryvisual",
+   "title": "Listening effort in younger and older adults: A comparison of auditory-only and auditory-visual presentations",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "pmc-5044772-hearfactor",
+   "key": "t:hearingimpairmentcognitionandspeechunderstandingexploratoryfactoranalysesofacomp",
+   "title": "Hearing impairment, cognition and speech understanding: exploratory factor analyses of a comprehensive test battery for a group of hearing aid users, the n200 study",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "pmc-5703212-lipreadbabble",
+   "key": "t:crossmodalinformationalmaskingoflipreadingbybabble",
+   "title": "Cross-modal Informational Masking of Lipreading by Babble",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "pmc5703212",
+   "key": "t:crossmodalinformationalmaskingoflipreadingbybabble",
+   "title": "Cross-modal Informational Masking of Lipreading by Babble",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "key": "p:w2594690981-lrw",
+   "title": "Lip Reading in the Wild",
+   "first_public": [
+    2016,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "fixed benchmark split (LRW)",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "w2594690981-lrw",
+    "doi-10.1007-978-3-319-54184-6_6"
+   ]
+  },
+  {
+   "pid": "arxiv-1601.05861",
+   "key": "t:manifoldkernelscomparisoninmkplsforvisualspeechrecognition",
+   "title": "Manifold-Kernels Comparison in MKPLS for Visual Speech Recognition",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "arxiv-1601.08188",
+   "key": "t:lipreadingwithlongshorttermmemoryicassp2016",
+   "title": "Lipreading with Long Short-Term Memory",
+   "first_public": [
+    2016,
+    1
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "seen speakers (random per-speaker split; tuning on separate development speakers)",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1601.08188",
+    "doi-10.1109-icassp.2016.7472852"
+   ]
+  },
+  {
+   "pid": "arxiv-1611.01599",
+   "key": "t:lipnetendtoendsentencelevellipreading2016",
+   "title": "LipNet: End-to-End Sentence-level Lipreading (2016)",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "first_public": [
+    2016,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "learned weights over frames (attention decoder; video-only WAS row on LRW)",
+    "test_separation": "fixed benchmark split (LRW)",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1611.05358",
+    "cvf-chung17-lipreadwild"
+   ]
+  },
+  {
+   "pid": "cvf-chung17-lipreadwild",
+   "key": "t:lipreadingsentencesinthewild",
+   "title": "Lip Reading Sentences in the Wild",
+   "decision": "exclude",
+   "reason": "version of arxiv-1611.05358 (merged by title)"
+  },
+  {
+   "pid": "doi-10.1007-s10844-016-0438-z",
+   "key": "t:anaudiovisualcorpusformultimodalautomaticspeechrecognition",
+   "title": "An audio-visual corpus for multimodal automatic speech recognition",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "doi-10.1016-j.lindif.2017.01.003",
+   "key": "t:beyondtheusualcognitivesuspectstheimportanceofspeechreadingandaudiovisualtempora",
+   "title": "Beyond the usual cognitive suspects: The importance of speechreading and audiovisual temporal sensitivity in reading ability",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "doi-10.1016-j.specom.2017.01.005",
+   "key": "t:acascadegraystereovisualfeatureextractionmethodforvisualandaudiovisualspeechreco",
+   "title": "A Cascade Gray-Stereo Visual Feature Extraction Method For Visual and Audio-Visual Speech Recognition",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "doi-10.1109-access.2017.2649838",
+   "key": "t:developmentofnovellipreadingrecognitionalgorithm",
+   "title": "Development of Novel Lip-Reading Recognition Algorithm",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "doi-10.1109-access.2017.2761539",
+   "key": "t:3dconvolutionalneuralnetworksforcrossaudiovisualmatchingrecognition",
+   "title": "3D Convolutional Neural Networks for Cross Audio-Visual Matching Recognition",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2017.2716178",
+   "key": "t:generatingintelligibleaudiospeechfromvisualspeech",
+   "title": "Generating Intelligible Audio Speech from Visual Speech",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-koumparoulis17_avsp",
+   "key": "t:exploringroisizeindeeplearningbasedlipreading",
+   "title": "Exploring ROI size in deep learning based lipreading",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "isca-stafylakis17_interspeech",
+   "key": "p:isca-stafylakis17_interspeech",
+   "title": "",
+   "decision": "exclude",
+   "reason": "version of arxiv-1703.04105 (merged by title)"
+  },
+  {
+   "pid": "isca-stafylakis17_lipread",
+   "key": "t:combiningresidualnetworkswithlstmsforlipreading",
+   "title": "Combining Residual Networks with LSTMs for Lipreading",
+   "decision": "exclude",
+   "reason": "version of arxiv-1703.04105 (merged by title)"
+  },
+  {
+   "pid": "isca-tamura17_avsp",
+   "key": "p:isca-tamura17_avsp",
+   "title": "",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "isca-tao17-bimodalvad",
+   "key": "t:bimodalrecurrentneuralnetworkforaudiovisualvoiceactivitydetection",
+   "title": "Bimodal Recurrent Neural Network for Audiovisual Voice Activity Detection",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-tao17_avvad",
+   "key": "t:bimodalrecurrentneuralnetworkforaudiovisualvoiceactivitydetection",
+   "title": "Bimodal Recurrent Neural Network for Audiovisual Voice Activity Detection",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-tao17_interspeech",
+   "key": "p:isca-tao17_interspeech",
+   "title": "",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-thangthai17-dnnsdt",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "isca-thangthai17_interspeech",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving Computer Lipreading via DNN Sequence Discriminative Training Techniques",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "isca-thangthai17_lipdnn",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "isca-thangthai17_lipread",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques",
+   "title": "Improving computer lipreading via DNN sequence discriminative training techniques",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "isca-wand17-domainadv",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "decision": "exclude",
+   "reason": "version of isca-wand17_lipread (merged by title)"
+  },
+  {
+   "pid": "isca-wand17_dalip",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "decision": "exclude",
+   "reason": "version of isca-wand17_lipread (merged by title)"
+  },
+  {
+   "pid": "isca-wand17_interspeech",
+   "key": "p:isca-wand17_interspeech",
+   "title": "",
+   "decision": "exclude",
+   "reason": "version of isca-wand17_lipread (merged by title)"
+  },
+  {
+   "pid": "isca-wand17_lipread",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtraining",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training",
+   "first_public": [
+    2017,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "held-out speakers",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "isca-wand17_lipread",
+    "arxiv-1708.01565",
+    "isca-wand17-domainadv",
+    "isca-wand17_dalip",
+    "isca-wand17_interspeech"
+   ]
+  },
+  {
+   "pid": "isca-websdale17_avsp",
+   "key": "t:usingvisualspeechinformationandperceptuallymotivatedlossfunctionsforbinarymaskes",
+   "title": "Using visual speech information and perceptually motivated loss functions for binary mask estimation",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "pmc-5703212-crossmask",
+   "key": "t:crossmodalinformationalmaskingoflipreadingbybabble",
+   "title": "Cross-modal Informational Masking of Lipreading by Babble",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "arxiv-1701.00495",
+   "key": "t:vid2speechspeechreconstructionfromsilentvideocvpr2017",
+   "title": "Vid2speech: Speech Reconstruction from Silent Video (CVPR 2017)",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1701.04224",
+   "key": "t:auxiliarymultimodallstmforaudiovisualspeechrecognitionandlipreadingicassp2017",
+   "title": "Auxiliary Multimodal LSTM for Audio-visual Speech Recognition and Lipreading",
+   "first_public": [
+    2017,
+    1
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not stated",
+    "validation_or_tuning_data": "not stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1701.04224"
+   ]
+  },
+  {
+   "pid": "arxiv-1701.05847",
+   "key": "t:endtoendvisualspeechrecognitionwithlstmsicassp2017",
+   "title": "End-to-End Visual Speech Recognition with LSTMs",
+   "first_public": [
+    2017,
+    1
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "held-out speakers with validation speakers",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1701.05847"
+   ]
+  },
+  {
+   "pid": "arxiv-1703.04105",
+   "key": "t:combiningresidualnetworkswithlstmsforlipreadinginterspeech2017",
+   "title": "Combining Residual Networks with LSTMs for Lipreading",
+   "first_public": [
+    2017,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "fixed benchmark split (LRW)",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1703.04105",
+    "isca-stafylakis17_lipread",
+    "isca-stafylakis17_interspeech",
+    "isca-stafylakis17-resnetlstm"
+   ]
+  },
+  {
+   "pid": "arxiv-1704.03152",
+   "key": "t:deepmultimodalrepresentationlearningfromtemporaldatacvprw2017",
+   "title": "Deep Multimodal Representation Learning from Temporal Data (CVPRW 2017)",
+   "decision": "exclude",
+   "reason": "audio-visual result only, or phone recognition; no visual-only closed-set result"
+  },
+  {
+   "pid": "arxiv-1704.08035",
+   "key": "t:automaticvisemevocabularyconstructiontoenhancecontinuouslipreadingiccv2011study",
+   "title": "Automatic Viseme Vocabulary Construction to Enhance Continuous Lip-reading (ICCV 2011 study)",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "arxiv-1708.01204",
+   "key": "t:improvedspeechreconstructionfromsilentvideoephratpelegiccv2017",
+   "title": "Improved Speech Reconstruction from Silent Video (Ephrat & Peleg ICCV 2017)",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1708.01565",
+   "key": "t:improvingspeakerindependentlipreadingwithdomainadversarialtrainingwandschmidhube",
+   "title": "Improving Speaker-Independent Lipreading with Domain-Adversarial Training (Wand & Schmidhuber)",
+   "decision": "exclude",
+   "reason": "version of isca-wand17_lipread (merged by title)"
+  },
+  {
+   "pid": "arxiv-1709.00572",
+   "key": "t:xflowcrossmodaldeepneuralnetworksforaudiovisualclassification",
+   "title": "XFlow: Cross-modal Deep Neural Networks for Audiovisual Classification",
+   "decision": "exclude",
+   "reason": "audio-visual result only, or phone recognition; no visual-only closed-set result"
+  },
+  {
+   "pid": "arxiv-1710.01073",
+   "key": "t:resolutionlimitsonvisualspeechrecognitionbearisvc2015",
+   "title": "Resolution limits on visual speech recognition (Bear ISVC 2015)",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "arxiv-1710.01288",
+   "key": "t:decodingvisemesimprovingmachinelipreadingphdthesisbear2017",
+   "title": "Decoding visemes: improving machine lipreading (PhD thesis, Bear 2017)",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "arxiv-1710.01351",
+   "key": "t:understandingthevisualspeechsignal",
+   "title": "Understanding the visual speech signal",
+   "decision": "exclude",
+   "reason": "thesis collecting work already in the population or outside it"
+  },
+  {
+   "pid": "arxiv-1710.07161",
+   "key": "t:visualspeechrecognitionusingpcanetworksandlstmsinatandemgmmhmmsystem",
+   "title": "Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System",
+   "first_public": [
+    2016,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "held-out speakers (OuluVS2 protocol)",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1710.07161"
+   ]
+  },
+  {
+   "pid": "arxiv-1710.07168",
+   "key": "t:combiningmultipleviewsforvisualspeechrecognition",
+   "title": "Combining Multiple Views for Visual Speech Recognition",
+   "first_public": [
+    2017,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "held-out speakers (OuluVS2 protocol)",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1710.07168",
+    "isca-zimmermann17_avsp"
+   ]
+  },
+  {
+   "pid": "arxiv-1710.09798",
+   "key": "t:lip2audspecspeechreconstructionfromsilentlipmovementsvideo",
+   "title": "Lip2AudSpec: Speech reconstruction from silent lip movements video",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "key": "t:deepwordembeddingsforvisualspeechrecognition",
+   "title": "Deep word embeddings for visual speech recognition",
+   "first_public": [
+    2017,
+    10
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none (attention named in related work only)",
+    "test_separation": "fixed benchmark split (LRW)",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1710.11201"
+   ]
+  },
+  {
+   "pid": "doi-10.1098-rsos.170909",
+   "key": "t:rapidrecalibrationofspeechperceptionafterexperiencingthemcgurkillusion",
+   "title": "Rapid recalibration of speech perception after experiencing the McGurk illusion",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2018.8461596",
+   "key": "t:visualonlyrecognitionofnormalwhisperedandsilentspeech",
+   "title": "Visual-Only Recognition of Normal, Whispered and Silent Speech",
+   "decision": "exclude",
+   "reason": "version of arxiv-1802.06399 (merged by title)"
+  },
+  {
+   "pid": "doi-10.1109-taslp.2018.2835719",
+   "key": "t:usingvisualspeechinformationinmaskingmethodsforaudiospeakerseparation",
+   "title": "Using Visual Speech Information in Masking Methods for Audio Speaker Separation",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "doi-10.1111-ejn.13908",
+   "key": "t:multisensoryintegrationofspeechsoundswithlettersvsvisualspeechonlyvisualspeechin",
+   "title": "Multisensory integration of speech sounds with letters vs. visual speech: only visual speech induces the mismatch negativity",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "doi-10.7494-csci.2018.19.1.2398",
+   "key": "t:audiovisualspeechprocessingsystemforpolishapplicabletohumancomputerinteraction",
+   "title": "Audio-visual speech-processing system for Polish applicable to human-computer interaction",
+   "decision": "exclude",
+   "reason": "no deep network: hand-engineered features with HMM, kernel or rule classifier"
+  },
+  {
+   "pid": "eccv18-stafylakis_zskws",
+   "key": "t:zeroshotkeywordspottingforvisualspeechrecognitioninthewild",
+   "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+   "decision": "exclude",
+   "reason": "keyword spotting, not closed-set classification"
+  },
+  {
+   "pid": "isca-sari18-avicar",
+   "key": "t:speakeradaptiveaudiovisualfusionfortheopenvocabularysectionofavicar",
+   "title": "Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR",
+   "decision": "exclude",
+   "reason": "audio-visual result only, or phone recognition; no visual-only closed-set result"
+  },
+  {
+   "pid": "isca-sari18_avicar",
+   "key": "t:speakeradaptiveaudiovisualfusionfortheopenvocabularysectionofavicar",
+   "title": "Speaker Adaptive Audio-Visual Fusion for the Open-Vocabulary Section of AVICAR",
+   "decision": "exclude",
+   "reason": "audio-visual result only, or phone recognition; no visual-only closed-set result"
+  },
+  {
+   "pid": "isca-tamura18_avvc",
+   "key": "t:audiovisualvoiceconversionusingdeepcanonicalcorrelationanalysisfordeepbottleneck",
+   "title": "Audio-visual Voice Conversion Using Deep Canonical Correlation Analysis for Deep Bottleneck Features",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "pmc-pmc5703212",
+   "key": "t:crossmodalinformationalmaskingoflipreadingbybabble",
+   "title": "Cross-modal Informational Masking of Lipreading by Babble",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "w2812118123-iasiss",
+   "key": "t:lipreadingviadeepneuralnetworksusinghybridvisualfeatures",
+   "title": "Lip-Reading via Deep Neural Networks Using Hybrid Visual Features",
+   "decision": "exclude",
+   "reason": "audio-visual result only, or phone recognition; no visual-only closed-set result"
+  },
+  {
+   "pid": "arxiv-1802.05521",
+   "key": "t:deeplearningforlipreadingusingaudiovisualinformationforurdulanguage",
+   "title": "Deep Learning for Lip Reading using Audio-Visual Information for Urdu Language",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "arxiv-1802.06399",
+   "key": "t:visualonlyrecognitionofnormalwhisperedandsilentspeech",
+   "title": "Visual-Only Recognition of Normal, Whispered and Silent Speech",
+   "first_public": [
+    2018,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "held-out speakers with validation speakers, ten runs",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "yes",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1802.06399",
+    "doi-10.1109-icassp.2018.8461596"
+   ]
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "key": "t:endtoendaudiovisualspeechrecognition",
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "first_public": [
+    2018,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "fixed benchmark split (LRW)",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1802.06424"
+   ]
+  },
+  {
+   "pid": "arxiv-1803.04988",
+   "key": "t:lcanetendtoendlipreadingwithcascadedattentionctc",
+   "title": "LCANet: End-to-End Lipreading with Cascaded Attention-CTC",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "arxiv-1804.03619",
+   "key": "p:arxiv-1804.03619",
+   "title": "",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1804.04121",
+   "key": "p:arxiv-1804.04121",
+   "title": "",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "key": "t:lipreadingusingconvolutionalautoencodersasfeatureextractor",
+   "title": "Lip Reading Using Convolutional Auto Encoders as Feature Extractor",
+   "first_public": [
+    2018,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "held-out speakers (15 folds) and seen speakers, each with validation data",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1805.12371"
+   ]
+  },
+  {
+   "pid": "arxiv-1806.00812",
+   "key": "t:aframeworkforspeechreadingacquisitiontools",
+   "title": "A Framework for Speechreading Acquisition Tools",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication",
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "decision": "exclude",
+   "reason": "sentence transcription on LRS2; LRW used only to pre-train the front end (Sec. 3), no LRW word accuracy reported"
+  },
+  {
+   "pid": "arxiv-1807-08469-zeroshotkws",
+   "key": "t:zeroshotkeywordspottingforvisualspeechrecognitioninthewild",
+   "title": "Zero-shot keyword spotting for visual speech recognition in-the-wild",
+   "decision": "exclude",
+   "reason": "keyword spotting, not closed-set classification"
+  },
+  {
+   "pid": "arxiv-1807.00619",
+   "key": "t:harnessingaiforspeechreconstructionusingmultiviewsilentvideofeed",
+   "title": "Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1807.05162",
+   "key": "t:largescalevisualspeechrecognition",
+   "title": "Large-Scale Visual Speech Recognition",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "arxiv-1807.07860",
+   "key": "p:arxiv-1807.07860",
+   "title": "",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "arxiv-1809.08001",
+   "key": "t:perfectmatchimprovedcrossmodalembeddingsforaudiovisualsynchronisation",
+   "title": "Perfect match: Improved cross-modal embeddings for audio-visual synchronisation",
+   "first_public": [
+    2018,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "fixed benchmark split (LRW)",
+    "validation_or_tuning_data": "not stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1809.08001"
+   ]
+  },
+  {
+   "pid": "arxiv-1810.03414",
+   "key": "p:arxiv-1810.03414",
+   "title": "",
+   "first_public": [
+    2018,
+    10
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "key": "t:3dfeaturepyramidattentionmoduleforrobustvisualspeechrecognition",
+   "title": "3D Feature Pyramid Attention Module for Robust Visual Speech Recognition",
+   "first_public": [
+    2018,
+    10
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "learned weights over frames or features (attention mask)",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "key": "t:lrw1000anaturallydistributedlargescalebenchmarkforlipreadinginthewild",
+   "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+   "first_public": [
+    2018,
+    10
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "key": "t:pushingtheboundariesofaudiovisualwordrecognitionusingresidualnetworksandlstms",
+   "title": "Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs",
+   "first_public": [
+    2018,
+    11
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none (attention named in related work only)",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1812.09336",
+   "key": "t:anempiricalanalysisofdeepaudiovisualmodelsforspeechrecognition",
+   "title": "An Empirical Analysis of Deep Audio-Visual Models for Speech Recognition",
+   "first_public": [
+    2018,
+    12
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "learned weights over frames (attention)",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "doi-10.1109-access.2019.2927166",
+   "key": "t:lipreadingusingcommitteenetworkswithtwodifferenttypesofconcatenatedframeblocks",
+   "title": "Lip Reading Using Committee Networks With Two Different Types of Concatenated Frame Blocks",
+   "first_public": [
+    2019,
+    7
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "doi-10.1109-tpami.2018.2889052",
+   "key": "t:deepaudiovisualspeechrecognition",
+   "title": "Deep Audio-Visual Speech Recognition",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "doi-10.1145-3338533.3366579",
+   "key": "t:acascadesequencetosequencemodelforchinesemandarinlipreading",
+   "title": "A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "doi-10.3389-fpsyg.2019.00658",
+   "key": "t:noselfadvantageforaudiovisualspeechaftereffects",
+   "title": "No “Self” Advantage for Audiovisual Speech Aftereffects",
+   "decision": "exclude",
+   "reason": "not a closed-set word, digit, letter or phrase recognizer (survey, perception, cognition or hearing study)"
+  },
+  {
+   "pid": "doi-10.3390-app9081599",
+   "key": "t:automaticlipreadingsystembasedondeepconvolutionalneuralnetworkandattentionbasedl",
+   "title": "Automatic Lip-Reading System Based on Deep Convolutional Neural Network and Attention-Based Long Short-Term Memory",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "isca-qu19-lipsound",
+   "key": "t:lipsoundneuralmelspectrogramreconstructionforlipreading",
+   "title": "LipSound: Neural Mel-spectrogram Reconstruction for Lip Reading",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-qu19_interspeech",
+   "key": "t:lipsoundneuralmelspectrogramreconstructionforlipreading",
+   "title": "LipSound: Neural Mel-spectrogram Reconstruction for Lip Reading",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-saitoh19_avsp",
+   "key": "p:isca-saitoh19_avsp",
+   "title": "",
+   "first_public": [
+    2019,
+    8
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "isca-shillingford19-largescale",
+   "key": "t:largescalevisualspeechrecognition",
+   "title": "Large-Scale Visual Speech Recognition",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "isca-shillingford19_interspeech",
+   "key": "p:isca-shillingford19_interspeech",
+   "title": "",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "isca-shrivastava19_interspeech",
+   "key": "t:mobivsrefficientandlightweightneuralnetworkforvisualspeechrecognitiononmobiledev",
+   "title": "MobiVSR: Efficient and Light-weight Neural Network for Visual Speech Recognition on Mobile Devices",
+   "decision": "exclude",
+   "reason": "version of arxiv-1905.03968 (merged by title)"
+  },
+  {
+   "pid": "isca-uttam19-hushhush",
+   "key": "t:hushhushspeakspeechreconstructionusingsilentvideos",
+   "title": "Hush-Hush Speak: Speech Reconstruction Using Silent Videos",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-uttam19_interspeech",
+   "key": "t:hushhushspeakspeechreconstructionusingsilentvideos",
+   "title": "Hush-Hush Speak: Speech Reconstruction Using Silent Videos",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "isca-vougioukas19_ganv2s",
+   "key": "t:videodrivenspeechreconstructionusinggenerativeadversarialnetworks",
+   "title": "Video-Driven Speech Reconstruction Using Generative Adversarial Networks",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "w2943974222-isprs",
+   "key": "t:automaticlipreadingofhearingimpairedpeople",
+   "title": "Automatic Lip-Reading of Hearing Impaired People",
+   "first_public": [
+    2019,
+    null
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "w2944749979-turkishcnn",
+   "key": "t:lipreadingusingconvolutionalneuralnetworkswithandwithoutdataaugmentation",
+   "title": "Lip Reading Using Convolutional Neural Networks with and without Data Augmentation",
+   "first_public": [
+    2019,
+    4
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "key": "t:lipreadingwithhahnconvolutionalneuralnetworks",
+   "title": "Lip Reading with Hahn Convolutional Neural Networks",
+   "first_public": [
+    2019,
+    null
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1901.10139",
+   "key": "t:harnessinggansforzeroshotlearningofnewclassesinvisualspeechrecognition",
+   "title": "Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition",
+   "first_public": [
+    2019,
+    1
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1903.09616",
+   "key": "t:ontheimportanceofvideoactionrecognitionforvisuallipreading",
+   "title": "On the Importance of Video Action Recognition for Visual Lipreading",
+   "first_public": [
+    2019,
+    3
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1904.01954",
+   "key": "t:endtoendvisualspeechrecognitionforsmallscaledatasets",
+   "title": "End-to-End Visual Speech Recognition for Small-Scale Datasets",
+   "first_public": [
+    2019,
+    4
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1904.03760",
+   "key": "p:arxiv-1904.03760",
+   "title": "",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1904.04817",
+   "key": "t:learningfromvideoswithdeepconvolutionallstmnetworks",
+   "title": "Learning from Videos with Deep Convolutional LSTM Networks",
+   "first_public": [
+    2019,
+    4
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none (attention named in related work only)",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1905.02540",
+   "key": "t:learningspatiotemporalfeatureswithtwostreamdeep3dcnnsforlipreading",
+   "title": "Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading",
+   "first_public": [
+    2019,
+    5
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1905.03968",
+   "key": "t:mobivsravisualspeechrecognitionsolutionformobiledevices",
+   "title": "MobiVSR: A Visual Speech Recognition Solution for Mobile Devices",
+   "first_public": [
+    2019,
+    5
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1905.12605",
+   "key": "p:arxiv-1905.12605",
+   "title": "",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1906.06337",
+   "key": "p:arxiv-1906.06337",
+   "title": "",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1906.12170",
+   "key": "t:lipreadingwith3d2dcnnblstmhmmandwordctcmodels",
+   "title": "LipReading with 3D-2D-CNN BLSTM-HMM and word-CTC models",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "arxiv-1907.01367",
+   "key": "t:lippersynthesizingthyspeechusingmultiviewlipreading",
+   "title": "Lipper: Synthesizing Thy Speech using Multi-View Lipreading",
+   "decision": "exclude",
+   "reason": "not recognition: synchrony, activity detection, separation, enhancement, synthesis, voice conversion or face generation"
+  },
+  {
+   "pid": "arxiv-1908.04917",
+   "key": "t:acascadesequencetosequencemodelforchinesemandarinlipreading",
+   "title": "A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "arxiv-1908.11618",
+   "key": "t:multigrainedspatiotemporalmodelingforlipreading",
+   "title": "Multi-Grained Spatio-temporal Modeling for Lip-reading",
+   "first_public": [
+    2019,
+    8
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "learned weights over frames (temporal attention)",
+    "test_separation": "not labelled",
+    "corpus": "not labelled"
+   }
+  },
+  {
+   "pid": "arxiv-1909.07147",
+   "key": "t:alternativevisualunitsforanoptimizedphonemebasedlipreadingsystem",
+   "title": "Alternative Visual Units for an Optimized Phoneme-Based Lipreading System",
+   "decision": "exclude",
+   "reason": "sentence, connected-digit or continuous transcription (no isolated-unit classification)"
+  },
+  {
+   "pid": "arxiv-1911.06095",
+   "key": "t:towardsposeinvariantlipreading",
+   "title": "Towards Pose-invariant Lip-Reading",
+   "decision": "exclude",
+   "reason": "first public after 2019-10 ([later]) or a non-visual sensor"
+  },
+  {
+   "pid": "arxiv-1911.12747",
+   "key": "t:asrisallyouneedcrossmodaldistillationforlipreading",
+   "title": "ASR is all you need: cross-modal distillation for lip reading",
+   "decision": "exclude",
+   "reason": "first public after 2019-10 ([later]) or a non-visual sensor"
+  },
+  {
+   "pid": "arxiv-1912.04700",
+   "key": "t:developmentandevaluationofvideorecordingsfortheolsamatrixsentencetest",
+   "title": "Development and Evaluation of Video Recordings for the OLSA Matrix Sentence Test",
+   "decision": "exclude",
+   "reason": "first public after 2019-10 ([later]) or a non-visual sensor"
+  },
+  {
+   "pid": "arxiv-1912.07730",
+   "key": "t:continuousspeechrecognitionusingeegandvideo",
+   "title": "Continuous Speech Recognition using EEG and Video",
+   "decision": "exclude",
+   "reason": "first public after 2019-10 ([later]) or a non-visual sensor"
+  },
+  {
+   "pid": "arxiv-1912.08639",
+   "key": "p:arxiv-1912.08639",
+   "title": "",
+   "decision": "exclude",
+   "reason": "first public after 2019-10 ([later]) or a non-visual sensor"
+  },
+  {
+   "pid": "arxiv-1709.04343",
+   "key": "p:arxiv-1709.04343",
+   "title": "End-to-End Audiovisual Fusion with LSTMs",
+   "first_public": [
+    2017,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "held-out speakers (video-only rows)",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1709.04343"
+   ]
+  },
+  {
+   "pid": "arxiv-1709.00443",
+   "key": "t:endtoendmultiviewlipreadingpetridispanticbmvc2017",
+   "title": "End-to-End Multi-View Lipreading",
+   "first_public": [
+    2017,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "held-out speakers",
+    "validation_or_tuning_data": "stated",
+    "repeated_runs": "yes",
+    "corpus": "public"
+   },
+   "versions": [
+    "arxiv-1709.00443"
+   ]
+  },
+  {
+   "pid": "ext-garg2016-miracl-vgg-lstm",
+   "key": "t:lipreadingusingcnnandlstmgargnoyolaandbagadia2016stanfordcs231nreportmiraclvc1te",
+   "title": "Lip reading using CNN and LSTM (Garg, Noyola and Bagadia 2016, Stanford CS231n report; MIRACL-VC1 ten words)",
+   "first_public": [
+    2016,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none",
+    "test_separation": "held-out speakers (as described by Parekh et al. 2018, Sec. 2)",
+    "validation_or_tuning_data": "not stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "ext-garg2016-miracl-vgg-lstm"
+   ],
+   "basis": "no source text in the collection; design and result as described in Parekh et al. 2018 (arxiv-1805.12371), Secs. 2 and 4.1"
+  },
+  {
+   "pid": "t:learningtolipreadwordsbywatchingvideos",
+   "key": "t:learningtolipreadwordsbywatchingvideoschungandzissermancviu2018",
+   "title": "Learning to lip read words by watching videos (Chung and Zisserman, CVIU 2018)",
+   "first_public": [
+    2018,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none (as described in the topic table word-lipreading-phonetic-auxiliary-targets)",
+    "test_separation": "fixed benchmark split (LRW)",
+    "validation_or_tuning_data": "not stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "t:learningtolipreadwordsbywatchingvideos"
+   ],
+   "basis": "no source text in the collection; listed as a prior word-level decoder in the published topic table word-lipreading-phonetic-auxiliary-targets"
+  },
+  {
+   "pid": "t:lipreadinginprofile",
+   "key": "t:lipreadinginprofilechungandzissermanbmvc2017",
+   "title": "Lip reading in profile (Chung and Zisserman, BMVC 2017)",
+   "first_public": [
+    2017,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": {
+    "frame_weighting": "none (as described in the topic table word-lipreading-phonetic-auxiliary-targets)",
+    "test_separation": "fixed benchmark split (as listed in the topic table)",
+    "validation_or_tuning_data": "not stated",
+    "repeated_runs": "no",
+    "corpus": "public"
+   },
+   "versions": [
+    "t:lipreadinginprofile"
+   ],
+   "basis": "no source text in the collection; listed as a prior word-level decoder in the published topic table word-lipreading-phonetic-auxiliary-targets"
+  },
+  {
+   "pid": "ext-thanda2017-avasr",
+   "key": "t:",
+   "title": "",
+   "decision": "exclude",
+   "reason": "cited by the target (ref. 4); audio-visual recognizer, no source text in the collection; no visual-only closed-set result"
+  }
+ ],
+ "used_by": [
+  "automatic-lip-reading-system-based-on-deep-convolutional-neural-network-and-attention-based-long-sho"
+ ]
+}

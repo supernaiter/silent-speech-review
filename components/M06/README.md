@@ -5994,6 +5994,52 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
 | Spatiotemporal target selection for intracranial neural decoding of abstract and concrete semantics | 2022 |  |
 
+## isolated-word-lipreading-frame-attention-and-test-split
+
+- Table: [`isolated-word-lipreading-frame-attention-and-test-split.csv`](isolated-word-lipreading-frame-attention-and-test-split.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Deep-network recognizers (learned visual features or a learned temporal model) that report their own visual-only accuracy for a closed set of isolated words, digits, letters or short phrases from camera video, any corpus, merged by real title; first public 2016-01 to 2018-09 = prior, 2018-10 to 2019-10 = [concurrent] (target first public 2019-04). Prior studies are labelled from their method and protocol passages by (a) learned weighting over frames (attention) or none, (b) how test data are separated (held-out speakers; fixed benchmark split; seen speakers; not stated) and (c) public or private corpus; [concurrent] studies by (a) only. Boundary: sentence, connected-digit or continuous transcription, keyword spotting, audio-visual-only or phone-level results, hand-engineered features without a deep network, synthesis, enhancement, separation and synchrony studies, perception studies, surveys and theses are excluded; every recognizer the target cites was checked (traditional recognizers, refs. 3 and 9-12, fall outside the deep-network rule; the deep audio-visual recognizer of ref. 4 reports no visual-only closed-set result).
+- Used in: [Automatic Lip-Reading System Based on Deep Convolutional Neural Network and Attention-Based Long Short-Term Memory](../../reviews/automatic-lip-reading-system-based-on-deep-convolutional-neural-network-and-attention-based-long-sho/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Deep Complementary Bottleneck Features for Visual Speech Recognition |  |  |
+| Lip Reading in the Wild |  |  |
+| Lipreading with Long Short-Term Memory |  |  |
+| Lip Reading Sentences in the Wild |  |  |
+| Improving Speaker-Independent Lipreading with Domain-Adversarial Training |  |  |
+| Auxiliary Multimodal LSTM for Audio-visual Speech Recognition and Lipreading |  |  |
+| End-to-End Visual Speech Recognition with LSTMs |  |  |
+| Combining Residual Networks with LSTMs for Lipreading |  |  |
+| Visual Speech Recognition Using PCA Networks and LSTMs in a Tandem GMM-HMM System |  |  |
+| Combining Multiple Views for Visual Speech Recognition |  |  |
+| Deep word embeddings for visual speech recognition |  |  |
+| Visual-Only Recognition of Normal, Whispered and Silent Speech |  |  |
+| End-to-End Audiovisual Speech Recognition |  |  |
+| Lip Reading Using Convolutional Auto Encoders as Feature Extractor |  |  |
+| Perfect match: Improved cross-modal embeddings for audio-visual synchronisation |  |  |
+| arxiv-1810.03414 |  |  |
+| 3D Feature Pyramid Attention Module for Robust Visual Speech Recognition |  |  |
+| LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild |  |  |
+| Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs |  |  |
+| An Empirical Analysis of Deep Audio-Visual Models for Speech Recognition |  |  |
+| Lip Reading Using Committee Networks With Two Different Types of Concatenated Frame Blocks |  |  |
+| isca-saitoh19_avsp |  |  |
+| Automatic Lip-Reading of Hearing Impaired People |  |  |
+| Lip Reading Using Convolutional Neural Networks with and without Data Augmentation |  |  |
+| Lip Reading with Hahn Convolutional Neural Networks |  |  |
+| Harnessing GANs for Zero-shot Learning of New Classes in Visual Speech Recognition |  |  |
+| On the Importance of Video Action Recognition for Visual Lipreading |  |  |
+| End-to-End Visual Speech Recognition for Small-Scale Datasets |  |  |
+| Learning from Videos with Deep Convolutional LSTM Networks |  |  |
+| Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading |  |  |
+| MobiVSR: A Visual Speech Recognition Solution for Mobile Devices |  |  |
+| Multi-Grained Spatio-temporal Modeling for Lip-reading |  |  |
+| End-to-End Audiovisual Fusion with LSTMs |  |  |
+| End-to-End Multi-View Lipreading |  |  |
+| Lip reading using CNN and LSTM (Garg, Noyola and Bagadia 2016, Stanford CS231n report; MIRACL-VC1 ten words) |  |  |
+| Learning to lip read words by watching videos (Chung and Zisserman, CVIU 2018) |  |  |
+| Lip reading in profile (Chung and Zisserman, BMVC 2017) |  |  |
+
 ## joint-end-to-end-lip-to-speech-training
 
 - Table: [`joint-end-to-end-lip-to-speech-training.csv`](joint-end-to-end-lip-to-speech-training.csv) (7345 slot-filled, 165 pattern match, usual design in 15, 3 read in full)
