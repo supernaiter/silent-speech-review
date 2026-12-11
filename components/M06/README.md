@@ -6233,6 +6233,53 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning | 2026 |  |
 | Seeing the Context: Rich Visual Context-Aware Speech Recognition via Multimodal Reasoning |  |  |
 
+## recognizer-text-guidance-emg-to-speech
+
+- Table: [`recognizer-text-guidance-emg-to-speech.csv`](recognizer-text-guidance-emg-to-speech.csv) (7345 slot-filled, 54 pattern match, usual design in 29, 9 read in full)
+- Inclusion rule: Surface-EMG speech synthesis systems (EMG to audible speech), first public before 2026-03 (target first public 2026-09; concurrent window 2026-03 to 2027-03), classified by whether text predicted from the EMG is used at inference: none, a recognition-then-synthesis cascade, or recognizer text guiding an EMG-conditioned generator. Boundary: recognition-only, speech-to-EMG, EMG as an auxiliary channel to audio, non-EMG signals and reviews excluded; text used only as a training loss or as an evaluation reference does not count; versions of one study count once; EMG systems the target cites are added when absent from the collection.
+- Used in: [GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition](../../reviews/gets-guiding-emg-to-speech-synthesis-via-silent-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Digital Voicing of Silent Speech |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion |  |  |
+| Deep Speech Synthesis from Multimodal Articulatory Representations | 2024 |  |
+| Articulatory Feature Prediction from Surface EMG during Speech Production | 2025 |  |
+| Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling | 2025 |  |
+| emg2speech: synthesizing speech from electromyography using self-supervised speech models | 2026 |  |
+| Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only | 2025 |  |
+| EMG-to-Speech with Fewer Channels |  |  |
+| EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | 2017 |  |
+| Digital Voicing of Silent Speech |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control | 2026 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| Towards EMG-to-Speech with a Necklace Form Factor | 2024 |  |
+| Codebook Clustering for Unit Selection based EMG-to-Speech Conversion |  |  |
+| Investigating Objective Intelligibility in Real-Time EMG-to-Speech Conversion |  |  |
+| Articulatory Feature Prediction from Surface EMG during Speech Production |  |  |
+| Hybrid Silent Speech Interface Through Fusion of Electroencephalography and Electromyography |  |  |
+| DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets |  |  |
+| Synthesizing Speech from Electromyography using Voice Transformation Techniques |  |  |
+| Towards EMG-to-Speech with a Necklace Form Factor |  |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language | 2022 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language | 2022 |  |
+| Conversion from Facial Myoelectric Signals to Speech: A Unit Selection Approach | 2014 |  |
+| CSL-EMG Array: An Open Access Corpus for EMG-to-Speech Conversion | 2020 |  |
+| Silent Speech Interface With Vocal Speaker Assistance Based on Convolution-Augmented Transformer | 2023 |  |
+| Cross-Speaker Training and Adaptation for Electromyography-to-Speech Conversion | 2024 |  |
+| Phoneme Classification for Speech Synthesiser Using Differential EMG Signals between Muscles | 2005 |  |
+| An Optimized EMG Encoder to Minimize Soft Speech Loss for Speech to EMG Conversions | 2024 |  |
+| Multiaccent EMG-to-Speech Optimized Transduction With PerFL and MAML Adaptations | 2024 |  |
+| Uncertainty-aware few-shot learning for silent speech decoding | 2025 |  |
+| Speech Synthesis from Surface Electromyogram Signal | 2005 |  |
+| Frame-Based SEMG-to-Speech Conversion | 2006 |  |
+| A Speech Synthesizer Using Facial EMG Signals | 2008 |  |
+| Prediction of Acoustic Feature Parameters Using Myoelectric Signals | 2010 |  |
+| Further Investigations on EMG-to-speech Conversion | 2012 |  |
+
 ## recurrent-network-non-acoustic-speech-recognizer
 
 - Table: [`recurrent-network-non-acoustic-speech-recognizer.csv`](recurrent-network-non-acoustic-speech-recognizer.csv) (7345 slot-filled, 437 pattern match, usual design in 9, 3 read in full)

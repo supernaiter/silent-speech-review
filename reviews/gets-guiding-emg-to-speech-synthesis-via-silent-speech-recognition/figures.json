@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Vocalized and silent recordings of book sentences (one speaker)"
+     ],
+     "field": "Recorded articulation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gaddy and Klein corpus."
+    },
+    "M02": {
+     "choice": [
+      "Voiced audio transferred to silent EMG by feature-space DTW"
+     ],
+     "field": "Voiced-audio targets transferred by DTW",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in Gaddy and Klein; warping on encoder features, training only."
+    },
+    "M03": {
+     "choice": [
+      "One speaker; encoder initialized from Gaddy and Klein 2021"
+     ],
+     "field": "Per-speaker training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Joint fine-tuning with the diffusion decoder."
+    },
+    "M04": {
+     "choice": [
+      "Silent articulation"
+     ],
+     "field": "Silent articulation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gaddy benchmark condition."
+    },
+    "M05": {
+     "choice": [
+      "8-channel monopolar facial EMG, 800 Hz"
+     ],
+     "field": "Facial sEMG montage",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Gaddy corpus."
+    },
+    "M06": {
+     "choice": [
+      "EMG-conditioned DiffWave generator steered by recognizer text (ASR classifier guidance)"
+     ],
+     "field": "No use-time text: EMG to spectral, unit or articulatory features",
+     "n": 31,
+     "matched": 29,
+     "verdict": "ahead",
+     "note": "First for EMG (Appendix); 11.89% against 25.74% WER; without the text guide 32.78%."
+    },
+    "M07": {
+     "choice": [
+      "MONA-LISA recognizer with LLM refinement as the guide"
+     ],
+     "field": "LLM-rescored EMG recognizer (MONA-LISA)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Taken over from MONA-LISA; the reported 8.93% guide WER and GPT-4 tuning match no MONA-LISA configuration."
+    },
+    "M08": {
+     "choice": [
+      "One voice, pretrained HiFi-GAN"
+     ],
+     "field": "One output voice",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No voice control."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Gaddy benchmark transcripts and test split"
+     ],
+     "field": "Benchmark transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Test-utterance count not stated."
+    },
+    "M12": {
+     "choice": [
+      "ASR WER (Whisper-medium, DeepSpeech), one model; prosody on voiced EMG"
+     ],
+     "field": "Benchmark WER, one run",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Lead far beyond the about 1% seed spread; no listening test."
+    },
+    "M13": {
+     "choice": [
+      "Laboratory recordings, offline inference"
+     ],
+     "field": "Offline lab study",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Inference cost (ensemble, LLM, guided diffusion) not reported."
+    }
+   }
+  }
+ ]
+}
