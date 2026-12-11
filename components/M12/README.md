@@ -1843,6 +1843,118 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Deep learning as a tool for neural data analysis: Speech classification | 2019 |  |
 | How Many Bytes Can You Take Out Of Brain-To-Text Decoding? |  |  |
 
+## speech-intent-detection-production-controls
+
+- Table: [`speech-intent-detection-production-controls.csv`](speech-intent-detection-production-controls.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Same population as M06 neural-speech-event-detection. Design classified by the non-speech epochs a detector is scored against: rest or silence only; perceived speech; other speech modes; or a task epoch that shares the cue and memory load without production (instructed delay, working memory). Boundary: mode comparisons (overt, mouthed, imagined) are not production controls; studies without source text are unclassified.
+- Used in: [Decoding speech intent from non-frontal cortical areas](../../reviews/decoding-speech-intent-from-non-frontal-cortical-areas/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| The "Sound of Silence" in EEG -- Cognitive voice activity detection |  |  |
+| Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data | 2024 |  |
+| Imagined Speech State Classification for Robust Brain-Computer Interface |  |  |
+| SACM: SEEG-Audio Contrastive Matching for Chinese Speech Decoding |  |  |
+| LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale | 2025 |  |
+| The 2025 PNPL Competition: Speech Detection and Phoneme Classification in the LibriBrain Dataset | 2025 |  |
+| Subject-Independent Imagined Speech Detection via Cross-Subject Generalization and Calibration |  |  |
+| MEG-to-MEG Transfer Learning and Cross-Task Speech/Silence Detection with Limited Data | 2026 |  |
+| MEBM-Speech: Multi-scale Enhanced BrainMagic for Robust MEG Speech Detection | 2026 |  |
+| Characterization of Speech Imagery in Scalp EEG and Comparison with Motor Imagery | 2026 |  |
+| Characterization of Speech Imagery in Scalp EEG and Comparison with Motor Imagery | 2026 |  |
+| LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale | 2026 |  |
+| LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale | 2026 |  |
+| LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale | 2026 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months | 2023 |  |
+| doi-10.1016-j.celrep.2024.114924 |  |  |
+| Moving beyond the motor cortex: A brain-wide evaluation of target locations for intracranial speech neuroprostheses | 2024 |  |
+| Key considerations in designing a speech brain-computer interface | 2017 |  |
+| Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences | 2025 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| doi-10.1038-s41551-024-01207-5 | 2024 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects | 2024 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| Iterative alignment discovery of speech-associated neural activity | 2024 |  |
+| Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding | 2025 |  |
+| The Nested Hierarchy of Overt, Mouthed, and Imagined Speech Activity Evident in Intracranial Recordings | 2022 |  |
+| doi-10.1101-2024.03.16.585337 |  |  |
+| doi-10.1101-2025.04.09.25325542 |  |  |
+| doi-10.1101-2025.04.24.25326368 |  |  |
+| doi-10.1109-tnsre.2022.3207624 | 2022 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| The limits of imagined-speech decoding from EEG: A cross-dataset comparison and critical evaluation | 2026 |  |
+| doi-10.21437-interspeech.2024-1289 |  |  |
+| Electrocorticographic representations of segmental features in continuous speech | 2015 |  |
+| Keyword Spotting Using Human Electrocorticographic Recordings | 2019 |  |
+| Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings | 2026 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| doi-10.5075-epfl-thesis-7740 | 2017 |  |
+| Probabilistic Modeling of Neural Data for Analysis and Synthesis of Speech | 2012 |  |
+| Using articulated speech EEG signals for imagined speech decoding | 2024 |  |
+| Using articulated speech EEG signals for imagined speech decoding |  |  |
+| The “Sound of Silence” in EEG — Cognitive voice activity detection |  |  |
+| Enhancing Syllabic Recognition via Speech-EEG Phase Analysis and Non-Activity State Modeling | 2025 |  |
+| Enhancing Syllabic Recognition via Speech-EEG Phase Analysis and Non-Activity State Modeling | 2025 |  |
+| MEGConformer: Conformer-Based MEG Decoder for Robust Speech and Phoneme Classification | 2026 |  |
+| Stable Decoding from a Speech BCI Enables Control for an Individual with ALS | 2024 |  |
+| A high-performance neuroprosthesis for speech decoding and avatar control | 2023 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface in an individual with ALS | 2024 |  |
+| Online speech synthesis using a chronically implanted brain-computer interface | 2024 |  |
+| Consistent spectro-spatial features of human ECoG successfully decode naturalistic behavioral states | 2024 |  |
+| Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects | 2024 |  |
+| Imagined speech event detection from electrocorticography and its transfer between speech modes and subjects | 2024 |  |
+| Iterative alignment discovery of speech-associated neural activity | 2024 |  |
+| Iterative alignment discovery of speech-associated neural activity | 2023 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: A pilot study with an ALS participant | 2024 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals | 2024 |  |
+| A bilingual speech neuroprosthesis driven by cortical articulatory representations | 2024 |  |
+| Protocol to perform offline ECoG brain-to-text decoding for natural tonal language | 2024 |  |
+| Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences | 2025 |  |
+| Protocol to perform offline ECoG brain-to-text decoding for natural tonal sentences | 2025 |  |
+| Implications of shared motor and perceptual activations on the sensorimotor | 2025 |  |
+| Implications of shared motor and perceptual activations on the sensorimotor cortex for neuroprosthetic decoding | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals: a pilot study with an ALS participant | 2025 |  |
+| Real-time detection of spoken speech from unlabeled ECoG signals | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Real-time decoding of full-spectrum Chinese using brain-computer interface | 2025 |  |
+| Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings | 2026 |  |
+| Distributed cortico-subcortical networks enable robust speech state detection from sparse intracranial recordings | 2026 |  |
+| Minimally invasive implantation of scalable high-density cortical microelectrode arrays for multimodal neural decoding and stimulation | 2025 |  |
+| Minimally invasive implantation of scalable high-density cortical microelectrode arrays for multimodal neural decoding and stimulation | 2025 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| A Fine-grained Spatiotemporal ECoG Dataset during Speech Perception in Tonal Language | 2026 |  |
+| Joint Spatial-Spectral Feature Space Clustering for Speech Activity Detection from ECoG Signals | 2014 |  |
+| Electrocorticographic representations of segmental features in continuous speech | 2015 |  |
+| Electrocorticographic representations of segmental features in continuous speech | 2015 |  |
+| Unsupervised Decoding of Long-Term, Naturalistic Human Neural Recordings | 2016 |  |
+| Keyword Spotting Using Human Electrocorticographic Recordings. | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human | 2019 |  |
+| Real-time decoding of question-and-answer speech dialogue using human cortical activity | 2019 |  |
+| NeuroVAD: Real-Time Voice Activity Detection from Non-Invasive Neuromagnetic Signals | 2020 |  |
+| Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria | 2021 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| Generalizable spelling using a speech neuroprosthesis in an individual with severe limb and vocal paralysis | 2022 |  |
+| A bilingual speech neuroprosthesis driven by cortical articulatory representations shared between languages | 2024 |  |
+| Imagined Speech detection with EEG and Deep Learning Models | 2026 |  |
+| Decoding speech intent from non-frontal cortical areas | 2025 |  |
+
 ## spelling-language-model-contribution-test
 
 - Table: [`spelling-language-model-contribution-test.csv`](spelling-language-model-contribution-test.csv) (6960 slot-filled, 19 pattern match, usual design in 12, 8 read in full)
