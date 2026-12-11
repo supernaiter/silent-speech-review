@@ -63,13 +63,13 @@
   "choice": [
    "Token-wise audio-reliability gate from a frozen cross-modal router on gated cross-attention in every decoder layer"
   ],
-  "field": "Fusion without a within-utterance reliability signal",
-  "n": 173,
-  "matched": 173,
+  "field": "Fusion without within-utterance weights",
+  "n": 177,
+  "matched": 177,
   "matched_tier": "pattern match (unique studies, all matches classified)",
   "verdict": "standard",
-  "note": "18 of 191 earlier AVSR decoders weight streams by a within-utterance reliability signal, incl. per-token weights in UADF [@chen2024uadf]; no gated cross-attention control without the router.",
-  "sota": "[@su2026avur] 1.70% WER at 0 dB MUSAN babble, LRS3 433 h (2026)"
+  "note": "19 of 196 earlier AVSR decoders weight streams within the utterance, incl. per-token weights in UADF [@chen2024uadf] and MoHAVE's token-level router [@kim2025mohave]; on Whisper-Flamingo the router adds 0.64 points over the existing tanh gate.",
+  "sota": "[@su2026avur] 1.70% WER at 0 dB MUSAN babble, LRS3 433 h, Whisper Medium with LLaMA2-7B (2026)"
  },
  "M07": {
   "choice": [
@@ -140,7 +140,7 @@
   "matched": null,
   "matched_tier": "slot-filled (unique studies)",
   "verdict": "standard",
-  "note": "Noise-fine-tuned Base baseline averages 8.60% against 6.57% for the published Base at 30 h [@shi2022robust].",
+  "note": "The 433-hour baseline is worse at 0 dB babble than the paper's own 30-hour run (14.11% vs 13.48%); AV-HuBERT Base at 433 h averages 3.29% [@kim2025mohave].",
   "sota": "–"
  },
  "M13": {

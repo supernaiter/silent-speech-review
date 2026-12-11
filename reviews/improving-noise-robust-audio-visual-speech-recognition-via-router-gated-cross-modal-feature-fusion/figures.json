@@ -1,0 +1,131 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced LRS3 speech; VoxCeleb2 and LRS3 pre-training"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M02": {
+     "choice": [
+      "Sequence-to-sequence cross-entropy on transcripts"
+     ],
+     "field": "Transcript supervision",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M03": {
+     "choice": [
+      "Public AV-HuBERT Base; LRS3 433 h clean or with MUSAN at 0 dB; router pre-trained separately"
+     ],
+     "field": "Pre-trained encoder, noise-augmented fine-tuning",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The router adds MARLIN, AudioMAE and LRS3 pre-training that the baseline lacks."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; clean, synchronized video assumed"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio-only corruption, as the authors state (Sec. III-D)."
+    },
+    "M05": {
+     "choice": [
+      "Microphone and mouth crops"
+     ],
+     "field": "Camera plus microphone",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Token-wise audio-reliability gate from a frozen cross-modal router on gated cross-attention in every decoder layer"
+     ],
+     "field": "Fusion without within-utterance weights",
+     "n": 177,
+     "matched": 177,
+     "verdict": "standard",
+     "note": "19 of 196 earlier AVSR decoders weight streams within the utterance, incl. per-token weights in UADF [@chen2024uadf] and MoHAVE's token-level router [@kim2025mohave]; on Whisper-Flamingo the router adds 0.64 points over the existing tanh gate."
+    },
+    "M07": {
+     "choice": [
+      "No language model mentioned"
+     ],
+     "field": "Varies",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M08": {
+     "choice": [
+      "Text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 transcripts"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M12": {
+     "choice": [
+      "Clean and MUSAN babble, music, natural at 10, 5, 0 dB; own baselines; one value per cell"
+     ],
+     "field": "One WER per noise condition",
+     "matched": null,
+     "verdict": "standard",
+     "note": "The 433-hour baseline is worse at 0 dB babble than the paper's own 30-hour run (14.11% vs 13.48%); AV-HuBERT Base at 433 h averages 3.29% [@kim2025mohave]."
+    },
+    "M13": {
+     "choice": [
+      "Offline; router encoders run at test time"
+     ],
+     "field": "Offline benchmark",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Inference cost of the router is not reported."
+    }
+   }
+  }
+ ]
+}
