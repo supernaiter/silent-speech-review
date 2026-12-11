@@ -1,0 +1,12 @@
+{
+ "short": "Best on LRW-1000 with word boundaries when published (59.41% vs 58.17%), now 1.3 points behind; level on LRW without distillation; all four baselines are retrained below their sources.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRW-1000 (CAS-VSR-W1K) 1,000-class word recognition, top-1 on the test set, visual input only, word-boundary input, trained on LRW-1000 video only, single model, no distillation or audio",
+  "paper": "59.41% [@park2025swinlip]",
+  "prior_best": "58.17% [@li2022relative] (the target lists 57.5% for [@wang2022cvt] as best). On LRW without distillation: 90.4% [@ma2022training] against 90.67% without boundaries, 92.4% [@xiang2024crotsm] (value listed by the target) against 92.43% with them; a self-distilled single model reaches 92.8% with boundaries [@ma2022training]",
+  "today": "60.72% with word boundaries, video-only training [@xue2025infosyncnet] [later]; TD3Net 59.20 ± 0.11% over three runs [@lee2025td3net] [later]; SyncVSR 58.2% with audio-token targets [@ahn2024syncvsr] [concurrent]",
+  "basis": "Same benchmark, metric and boundary condition, visual input and video-only training on both sides. The encoder gain repeats on four benchmarks against matched baselines (one run each), and the 1.24-point lead is about eleven times the 0.11-point three-run spread TD3Net reports for its own model in this condition. First public 14 Dec 2024 (SSRN), so SyncVSR (18 Jun 2024) is concurrent and TD3Net (19 Jun 2025) and InfoSyncNet (30 Jun 2025) are later."
+ },
+ "position": "On LRW-1000 with word boundaries and video-only training, SwinLip's 59.41% [@park2025swinlip] was the best result when it appeared, 1.24 points above Li et al.'s uncited 58.17% [@li2022relative], and today trails InfoSyncNet's 60.72% [@xue2025infosyncnet] by 1.31<!--calc-->. On LRW, without distillation or audio, it is level with the best single models: 90.67% against 90.4% [@ma2022training] without boundaries and 92.43% against 92.4% [@xiang2024crotsm] with them; a self-distilled single model already reached 92.8% with boundaries [@ma2022training]. The visual encoder (M06) is ahead on the LRW-1000 result and, on LRW, matches ResNet-18 systems at 3.40 instead of 10.67 GFLOPs (Table 7); cost reporting (M13) is standard. The strongest overreach is the size of the gain over ResNet-18: all four retrained baselines score below their sources, and against the published values the gains are 0.27, 0.09, 0.33 and 3.71 points<!--calc-->."
+}
