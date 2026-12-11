@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Read digit strings aloud, two speakers"
+     ],
+     "field": "Read speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Voiced speech; audio recorded by the camera microphones."
+    },
+    "M02": {
+     "choice": [
+      "Digit labels; boundaries from audio forced alignment"
+     ],
+     "field": "Class labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Audio HMMs trained on TIDIGITS give the segment boundaries."
+    },
+    "M03": {
+     "choice": [
+      "Per-speaker HMMs, frontal data only"
+     ],
+     "field": "Training on the test view",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No training data from non-frontal angles."
+    },
+    "M04": {
+     "choice": [
+      "Offline isolated digits, audio-derived boundaries"
+     ],
+     "field": "Offline recognition",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Visual-only test segmented with the acoustic channel."
+    },
+    "M05": {
+     "choice": [
+      "Two cameras; ten angles, 0-90 degrees in 10-degree steps"
+     ],
+     "field": "One frontal view, of 76",
+     "n": 76,
+     "matched": 65,
+     "verdict": "ahead",
+     "note": "No earlier decoder reported more than three poses; an earlier four-view corpus gave no result; two speakers."
+    },
+    "M06": {
+     "choice": [
+      "16x16 DCT with Tri, Even or cross-pose mask; word HMMs"
+     ],
+     "field": "No pose handling, of 76",
+     "n": 76,
+     "matched": 62,
+     "verdict": "ahead",
+     "note": "First cross-pose coefficient criterion; compared at four angles, best only at 60 and 90 degrees; mask shape guided by the test speakers' 0 and 90 degree data."
+    },
+    "M07": {
+     "choice": [
+      "Ten-digit closed vocabulary, no language model"
+     ],
+     "field": "Closed vocabulary",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Isolated digits."
+    },
+    "M08": {
+     "choice": [
+      "One of ten digit words"
+     ],
+     "field": "Word labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No sub-word units."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Prompted digit strings"
+     ],
+     "field": "Prompted transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Two fixed digit strings per recording."
+    },
+    "M12": {
+     "choice": [
+      "Speaker dependent, two speakers averaged; WER only"
+     ],
+     "field": "Fixed partition, one figure per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No per-speaker results or spread; mask size picked per curve on test results."
+    },
+    "M13": {
+     "choice": [
+      "Not reported"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "No hardware or cost figures."
+    }
+   }
+  }
+ ]
+}
