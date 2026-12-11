@@ -2515,7 +2515,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`noninvasive-language-decoder-training-data-scale.csv`](noninvasive-language-decoder-training-data-scale.csv) (1526 slot-filled, 131 pattern match, usual design in 21, 7 read in full)
 - Inclusion rule: Speech or language decoders (production, perception, reading or auditory attention to speech) from non-invasive brain recordings (scalp EEG, MEG, fMRI, fNIRS) whose text states the amount of training data, first public before 2024-01; design compared: whether decoding performance is analysed against training-data amount (within or across participants). Boundary: motor, visual, affective, P300 and clinical-state decoders, reviews, non-neural signals, animal recordings and studies without a decoder are excluded; versions of one study count once; concurrent (2024-01 to 2025-01) and later work is listed but not counted.
-- Used in: [Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data](../../reviews/scaling-law-in-neural-data-non-invasive-speech-decoding-with-175-hours-of-eeg-data/)
+- Used in: [LibriBrain: Over 50 Hours of Within-Subject MEG to Improve Speech Decoding Methods at Scale](../../reviews/libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale/), [Scaling Law in Neural Data: Non-Invasive Speech Decoding with 175 Hours of EEG Data](../../reviews/scaling-law-in-neural-data-non-invasive-speech-decoding-with-175-hours-of-eeg-data/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |

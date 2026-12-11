@@ -109553,6 +109553,20 @@
    "loc": "Appendix, Fig. 5",
    "quote": "a random jitter in the range [0, jitter] to the aligned input samples.",
    "by": "removing-timing-shortcuts-improves-non-invasive-brain-to-text"
+  },
+  {
+   "pid": "arxiv-2609-40359-shortcuts",
+   "role": "sota",
+   "loc": "Appendix A.4",
+   "quote": "On both datasets, the synthetic control performs on par with using real MEG data.",
+   "by": "libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale"
+  },
+  {
+   "pid": "arxiv-2505.13446",
+   "role": "prior",
+   "loc": "Table 3 caption",
+   "quote": "Noise inputs indicates when random noise of the same mean and standard deviation as true samples is input to the trained model.",
+   "by": "libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale"
   }
  ],
  "known_item_recall": {
@@ -109744,6 +109758,7 @@
  },
  "state_of_the_art_selection_towards-decoding-individual-words-from-non-invasive-brain-recordings": "Ledger sota_candidates mix tasks and metrics (speech segments, imagined classes, sentence BLEU); the chosen work reports the same step under the target protocol or a direct control of it.",
  "used_by": [
+  "libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale",
   "removing-timing-shortcuts-improves-non-invasive-brain-to-text",
   "technical-report-meg2text-beyond-alignment-in-non-invasive-brain-to-text",
   "towards-decoding-individual-words-from-non-invasive-brain-recordings",
@@ -110833,5 +110848,93 @@
    "arxiv-2605.24524 ([concurrent], duration shortcut)": "not matched"
   },
   "population_term_search": "the 41 prior studies searched for noise input, random or Gaussian noise baseline, training and testing on noise, shuffled or permuted brain input, surrogate, synthetic signal, null model, chance model and jitter: 8 run a no-brain or shuffled-correspondence control; surrogate and permutation hits elsewhere are significance tests; jitter of real aligned inputs in Jayalath et al. 2025a"
+ },
+ "inclusion_rule_libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale": "Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening to or reading words, sentences or stories), any decoder type. Boundary: production tasks (imagined, covert, mimed, spoken, read aloud, typed), reviews, datasets without a decoder, neurophysiology without a language decoder, acoustic or envelope reconstruction, attention decoding, sub-word units or speech detection only, selection spellers and other signals (fMRI, fNIRS, intracranial) are excluded from the count; versions merged; works the target cites decided by the same rule. Deeper non-invasive corpora excluded from the count (fMRI listening decoders, a read-aloud EEG corpus) are named as cross-signal and cross-task precedents. prior = first public before 2024-12-02; [concurrent] 2024-12-02 to 2025-12-02 (target first public 2025-06-02, arXiv:2506.02098v1); [later] after 2025-12-02. Design compared: a brain-free input control (noise, shuffled, synthetic or language-model-only input to the trained decoder) and whether it preserves the window overlap of real inputs.",
+ "screen_libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale": {
+  "window": "prior = first public before 2024-12-02; [concurrent] 2024-12-02 to 2025-12-02 (target first public 2025-06-02, arXiv:2506.02098v1); [later] after 2025-12-02",
+  "population": "the same 25 prior decoders as the M03 topic of this review",
+  "included_prior_unique": 25,
+  "included_prior": [
+   "arxiv-2006.01261-eegsep",
+   "arxiv-2009.02816",
+   "arxiv-2105.14787",
+   "arxiv-2112.02690",
+   "arxiv-2208.12266-natmi",
+   "arxiv-2309.07701",
+   "arxiv-2309.14030",
+   "arxiv-2309.16457",
+   "arxiv-2312.10987",
+   "arxiv-2403.01748",
+   "arxiv-2405.02165",
+   "arxiv-2406.01512",
+   "arxiv-2410.19986",
+   "arxiv-2410.20916",
+   "doi-10.1101-2023.06.22.546174-megcov",
+   "doi-10.7554-eLife.56972",
+   "isca-monesi21_interspeech",
+   "isca-soman23_interspeech",
+   "osf-6ng2k",
+   "pmc-10913025-eegsem",
+   "pmc-12770527-eegnoise",
+   "pmc-23179-invariance",
+   "pmc-25146-brainwave",
+   "pmc-4319403-bilingual",
+   "pmc-6865374-worddecode"
+  ]
+ },
+ "prior_time_tally_libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale": {
+  "window": "prior = first public before 2024-12-02; [concurrent] 2024-12-02 to 2025-12-02 (target first public 2025-06-02, arXiv:2506.02098v1); [later] after 2025-12-02",
+  "population_prior_unique": 25,
+  "design_counts": [
+   {
+    "design": "no brain-free input control",
+    "n": 19,
+    "of": 25,
+    "tier": "pattern match, unique studies; designs classified per study"
+   },
+   {
+    "design": "brain-free input control (Gaussian noise, shuffled brain input, noise in training and test, or language-model-only null)",
+    "n": 5,
+    "of": 25,
+    "pids": [
+     "arxiv-2403.01748",
+     "arxiv-2406.01512",
+     "arxiv-2309.07701",
+     "arxiv-2312.10987",
+     "pmc-12770527-eegnoise"
+    ],
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "brain-free control preserving the window overlap of real inputs",
+    "n": 0,
+    "of": 25,
+    "tier": "pattern match, unique studies"
+   },
+   {
+    "design": "unclassified (no source text)",
+    "n": 1,
+    "of": 25,
+    "pids": [
+     "arxiv-2309.14030"
+    ]
+   }
+  ],
+  "note": "Labels as classified per study in this topic table for the same decoders, with the 175-hour read-aloud study removed."
+ },
+ "usual_approach_libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale": {
+  "design": "no brain-free input control",
+  "n": 19,
+  "tier": "pattern match",
+  "population_unique": 25,
+  "note": "5 of 25 prior perception decoders feed noise, shuffled or language-model-only input; none preserves window overlap; 1 unclassified."
+ },
+ "state_of_the_art_libribrain-over-50-hours-of-within-subject-meg-to-improve-speech-decoding-methods-at-scale": {
+  "pid": "arxiv-2609-40359-shortcuts",
+  "year": 2026,
+  "timing": "later",
+  "metric": "brain-free synthetic signal with the same window overlap, d'Ascoli joint-window decoder, LibriBrain100 subject 0, balanced top-1 over the 50 most frequent words; real MEG 22.3%",
+  "value": 22.0,
+  "unit": "%"
  }
 }
