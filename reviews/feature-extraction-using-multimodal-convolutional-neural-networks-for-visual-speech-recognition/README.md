@@ -140,7 +140,7 @@ Data behind this review. Full texts of the papers are not included.
 - [Exploring ROI size in deep learning based lipreading](../exploring-roi-size-in-deep-learning-based-lipreading/) (2017). ROI coverage and resolution are standard: compared before, one corpus, no spread reported; the 27% gain mixes coverage with resolution; 5 of 7 within-row rank gaps are within test noise.
 - [Generating Intelligible Audio Speech From Visual Speech](../generating-intelligible-audio-speech-from-visual-speech/) (2017). Codebook classification and training-mean excitation are standard; the controlled gain over windowed regression is 7.2 points, untested, on two speaker-dependent GRID speakers.
 - [Improved Speech Reconstruction from Silent Video](../improved-speech-reconstruction-from-silent-video/) (2017). Optical-flow tower and mel-to-linear post-net are standard: no flow gain in Table 5; trails Le Cornu on S3; no listener test; Lip2Wav's re-run: 27.83% vs 14.08% WER.
-- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal is ahead for non-acoustic decoders and repeats over 10 speakers; the 40% headline is a development figure, multi-speaker 15-20 s gains are not significant.
+- [Improving Speaker-Independent Lipreading with Domain-Adversarial Training](../improving-speaker-independent-lipreading-with-domain-adversarial-training/) (2017). Adversarial speaker removal for lipreading: 18.7% to 24.1% word accuracy with one source speaker; the 40% headline is a development figure and multi-speaker gains are not significant.
 
 ---
 
