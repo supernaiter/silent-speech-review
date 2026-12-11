@@ -1,6 +1,6 @@
 {
  "slug": "mebm-phoneme-multi-scale-enhanced-brainmagic-for-end-to-end-meg-phoneme-classification",
- "stage": "draft",
+ "stage": "final",
  "steps": [
   {
    "step": "reading",
@@ -29,9 +29,28 @@
    "output": "draft.md, claims-draft.md",
    "what": "review written from the notes and counts only; every claim mapped to a note or a count",
    "finished": "2026-12-11T04:49:43+00:00"
+  },
+  {
+   "step": "evaluation",
+   "by": "evaluator (language model separate from the writer; sees the draft, its references and the claim table only)",
+   "output": "../evaluation.md",
+   "finished": "2026-12-11T04:58:40+00:00"
+  },
+  {
+   "step": "triage",
+   "by": "writer (language model), each finding checked in the source text",
+   "output": "../triage.md, ../review.md, claims.md",
+   "findings": "9 accepted, 0 accepted in part, 0 rejected.",
+   "applied": null,
+   "total": null,
+   "finished": "2026-12-11T05:00:55+00:00"
   }
  ],
- "checks": {},
+ "checks": {
+  "quotes found verbatim in the sources": "summary: 52 found, 0 missing, 24 unchecked (unstated, figure-only or no source)",
+  "topic counts M03-perceived-speech-meg-phoneme-class-balancing": "ok",
+  "topic counts M06-perceived-speech-meg-unit-classifier-backbone": "ok"
+ },
  "inputs": {
   "notes_sha256": "6e9d01d586a89f802f30f17e5632737667a0bb51a6dbd54661bd81bbcd8e5778",
   "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
@@ -40,6 +59,6 @@
  },
  "body_chars": {
   "draft": 17293,
-  "final": null
+  "final": 17882
  }
 }
