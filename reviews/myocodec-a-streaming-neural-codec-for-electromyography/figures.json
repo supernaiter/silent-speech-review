@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Vocalized speech EMG (Gaddy corpus) for the speech task"
+     ],
+     "field": "Recorded articulation",
+     "matched": null,
+     "verdict": "standard",
+     "note": "From the corpus."
+    },
+    "M02": {
+     "choice": [
+      "Paired audio as speech-codec latents; auxiliary phoneme loss"
+     ],
+     "field": "Paired audio targets",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Shared across all front ends."
+    },
+    "M03": {
+     "choice": [
+      "Codec pretrained on 12 EMG corpora, frozen downstream"
+     ],
+     "field": "Per-corpus training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pretraining includes the Gaddy corpus; see M06."
+    },
+    "M04": {
+     "choice": [
+      "Vocalized; causal, 100 ms lookahead"
+     ],
+     "field": "Overt speech, offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Silent EMG not tested."
+    },
+    "M05": {
+     "choice": [
+      "8-channel face and neck sEMG"
+     ],
+     "field": "Facial sEMG array",
+     "matched": null,
+     "verdict": "standard",
+     "note": "From the corpus."
+    },
+    "M06": {
+     "choice": [
+      "Frozen causal Transformer codec front end"
+     ],
+     "field": "Encoder trained from scratch on the target corpus",
+     "n": 20,
+     "matched": 14,
+     "verdict": "standard",
+     "note": "Pretrained EMG front ends and an EMG codec are prior; gain not data-matched."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "No language model in synthesis",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Not used."
+    },
+    "M08": {
+     "choice": [
+      "Speech-codec latent to waveform"
+     ],
+     "field": "Synthesized audio",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speech codec from the same lab."
+    },
+    "M09": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "Offline"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Corpus transcripts; Whisper scoring"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Test utterances not identified."
+    },
+    "M12": {
+     "choice": [
+      "One speaker; test utterances unstated"
+     ],
+     "field": "Original test split",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Split and utterance count unstated."
+    },
+    "M13": {
+     "choice": [
+      "Codec 0.482 ms per 20 ms frame; speech at 100 ms lookahead"
+     ],
+     "field": "Offline synthesis",
+     "n": 20,
+     "matched": 15,
+     "verdict": "standard",
+     "note": "Causal EMG-to-speech is prior; end-to-end latency untimed."
+    }
+   }
+  }
+ ]
+}

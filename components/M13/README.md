@@ -77,6 +77,51 @@ Topics searched for this component across the whole field, and the confirmed pap
 | arxiv-2501.06326 |  |  |
 | arxiv-2501.09459 |  |  |
 
+## causal-streaming-emg-to-speech
+
+- Table: [`causal-streaming-emg-to-speech.csv`](causal-streaming-emg-to-speech.csv) (6075 slot-filled, 33 pattern match, usual design in 15, 4 read in full)
+- Inclusion rule: Surface-EMG studies that synthesize speech (waveform, acoustic features, speech units or articulatory features for a synthesizer) from EMG, plus EMG representation models evaluated on such a task; versions merged by title. Boundary: EMG-to-text recognition only, speech-to-EMG generation, non-EMG signals, physiology and perception studies, and reviews are excluded; the codec-design prior BioCodec is excluded because it has no EMG speech task. Design compared: whether synthesis runs causally (real-time, streaming or online use) or offline over whole utterances.
+- Used in: [MyoCodec: A Streaming Neural Codec for Electromyography](../../reviews/myocodec-a-streaming-neural-codec-for-electromyography/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Digital Voicing of Silent Speech |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| Diff-ETS: Learning a Diffusion Probabilistic Model for Electromyography-to-Speech Conversion |  |  |
+| Towards EMG-to-Speech with a Necklace Form Factor | 2024 |  |
+| Deep Speech Synthesis from Multimodal Articulatory Representations | 2024 |  |
+| Articulatory Feature Prediction from Surface EMG during Speech Production | 2025 |  |
+| Confidence-Based Self-Training for EMG-to-Speech: Leveraging Synthetic EMG for Robust Modeling | 2025 |  |
+| From Silent Signals to Natural Language: A Dual-Stage Transformer-LLM Approach |  |  |
+| emg2speech: synthesizing speech from electromyography using self-supervised speech models | 2026 |  |
+| TinyMyo: a tiny foundation model for flexible EMG signal processing at the edge | 2025 |  |
+| Speaking Without Sound: Multi-speaker Silent Speech Voicing with Facial Inputs Only | 2025 |  |
+| EMG-to-Speech with Fewer Channels |  |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading | 2026 |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading |  |  |
+| EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | 2017 |  |
+| Digital Voicing of Silent Speech |  |  |
+| An Improved Model for Voicing Silent Speech |  |  |
+| Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control | 2026 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language |  |  |
+| Towards EMG-to-Speech with a Necklace Form Factor | 2024 |  |
+| Adaptive Phone-Wise Weighted Loss for Silent Speech Restoration in Continuous Spanish | 2026 |  |
+| Codebook Clustering for Unit Selection based EMG-to-Speech Conversion |  |  |
+| Investigating Objective Intelligibility in Real-Time EMG-to-Speech Conversion |  |  |
+| CSL-EMG Array: An Open Access Corpus for EMG-to-Speech Conversion |  |  |
+| TAP-ETS: Time Aligned Phoneme Guiding for EMG-to-Speech Synthesis | 2026 |  |
+| Articulatory Feature Prediction from Surface EMG during Speech Production |  |  |
+| GETS: Guiding EMG-to-Speech Synthesis via Silent Speech Recognition | 2026 |  |
+| Enhancing EMG-to-Speech via Silent-Voiced Representation Alignment | 2026 |  |
+| DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets |  |  |
+| isca-toth09_interspeech |  |  |
+| Emergence of Phonetic Representations in EMG-based Silent Speech Interfaces | 2026 |  |
+| Towards EMG-to-Speech with a Necklace Form Factor |  |  |
+| Noninvasive Speech Restoration After Total Laryngectomy Using Surface Electromyography: Pilot Study | 2026 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language | 2022 |  |
+| Sequence-to-Sequence Voice Reconstruction for Silent Speech in a Tonal Language | 2022 |  |
+
 ## imagined-speech-eeg-online-operation
 
 - Table: [`imagined-speech-eeg-online-operation.csv`](imagined-speech-eeg-online-operation.csv) (6075 slot-filled, 445 pattern match, usual design in 110, 1 read in full)
