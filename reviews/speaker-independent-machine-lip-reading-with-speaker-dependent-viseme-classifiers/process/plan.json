@@ -1,0 +1,61 @@
+{
+ "target": "arxiv-1710.01122",
+ "first_public": "2015-09",
+ "window": "prior before 2015-03, [concurrent] 2015-03 to 2016-03, [later] after 2016-03",
+ "changed": [
+  "M03"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "AVLetters2 alphabet.",
+  "M02": "Flat-start forced alignment.",
+  "M04": "Offline video-only.",
+  "M05": "AAM features of the group's lineage.",
+  "M06": "HTK viseme HMMs.",
+  "M07": "26-letter network.",
+  "M08": "Viseme units from the maps.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Corpus transcripts mapped per map.",
+  "M13": "Offline."
+ },
+ "topics": [
+  {
+   "slot": "M03",
+   "topic": "per-talker-confusion-visemes",
+   "reuse": "components/M03/per-talker-confusion-visemes.json",
+   "inclusion_rule": "See inclusion_rule_speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers in the topic table.",
+   "designs": [
+    "viseme_units",
+    "data_driven_viseme",
+    "speaker_dependent_viseme",
+    "recognizer_confusion_viseme",
+    "cross_speaker_viseme"
+   ],
+   "metric": "word correctness"
+  },
+  {
+   "slot": "M12",
+   "topic": "lipreading-speaker-dependence-protocol",
+   "reuse": "components/M12/lipreading-speaker-dependence-protocol.json",
+   "inclusion_rule": "See inclusion_rule_speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers in the topic table.",
+   "designs": [
+    "speaker_independent_or_held_out"
+   ],
+   "metric": "held-out-speaker accuracy"
+  },
+  {
+   "slot": "M06",
+   "topic": "avletters2-speaker-independent-letter-recognition",
+   "reuse": "components/M06/avletters2-speaker-independent-letter-recognition.json",
+   "inclusion_rule": "See inclusion_rule_speaker-independent-machine-lip-reading-with-speaker-dependent-viseme-classifiers in the topic table.",
+   "designs": [
+    "held-out speaker, 26 letters"
+   ],
+   "metric": "AVLetters2 held-out-speaker accuracy",
+   "serves": "standing"
+  }
+ ]
+}
