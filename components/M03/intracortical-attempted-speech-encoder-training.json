@@ -1,0 +1,1167 @@
+{
+ "topic": "intracortical-attempted-speech-encoder-training",
+ "slot": "M03",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "brain[- ]to[- ]text[ ’']*(benchmark|competition|’?'?2[45]\\b)|b2t ?[’']?2[45]|\\bT12\\b|high-performance speech neuroprosthesis",
+ "scope": "ledger",
+ "fulltext_pattern": null,
+ "inclusion_rule": "Phoneme or sentence decoders trained and scored on the T12 attempted-speech recordings (Willett et al. 2023; Brain-to-Text '24 data), any metric, online or offline. Excluded: other participants, inner-speech-only and error-signal analyses, voice synthesis, non-invasive, lip-reading and EEG work, reviews. Versions of one study count once (merged by title). Timing by first-public month against the target (arXiv v1, 2025-06): prior before 2024-12; [concurrent] 2024-12 to 2025-12; [later] after 2025-12. Design compared: how the encoder is trained before or besides the CTC phoneme objective: supervised on the participant's labelled sentences only, a self-supervised reconstruction phase on the same recordings, or pretraining on other participants or species; and whether noise augmentation is required.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 1608,
+  "slot_filled_unique": 1526,
+  "string_match_folders": 42,
+  "string_match_unique": 29,
+  "fulltext_only_folders": 33
+ },
+ "ledger_tally": {
+  "design_slot": "M03",
+  "design_slot_fill": 0.179,
+  "sparse": false,
+  "design_values": [
+   {
+    "design": "supervision_kind=phoneme_label",
+    "n": 5,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.00025",
+     "arxiv-2607-26751-phonchar",
+     "arxiv-2609.33538",
+     "doi-10.64898-2026.02.27.708564",
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "supervision_kind=text_prompt",
+    "n": 3,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2605.00025",
+     "arxiv-2607-26751-phonchar",
+     "doi-10.64898-2026.07.23.739430"
+    ]
+   },
+   {
+    "design": "supervision_kind=other",
+    "n": 2,
+    "tier": "slot-filled",
+    "pids": [
+     "doi-10.64898-2026.07.08.737343",
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=ce for classifier (bs100, adam, 30ep); reconstruction net per view-subset",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-1907.01367"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=ao 200ep / vo 100ep / av 70ep; vids<400f; swa last10; ablations ao200 vo/av50",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2301.01456"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=invrtf on 1x i7-12700 thread",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2301.01456"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_objective=75ep 64xa100 adamw cos lr1e-3/8e-4(base/large), batch2400/1600fr",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2303.17200"
+    ]
+   },
+   {
+    "design": "TrainingRun.training_hardware=64x nvidia a100",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2303.17200"
+    ]
+   },
+   {
+    "design": "TrainingRun.selection_data=model selection and hyperparameter tuning use validation per.",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299"
+    ]
+   },
+   {
+    "design": "training_production_ids=condition-attempted",
+    "n": 1,
+    "tier": "slot-filled",
+    "pids": [
+     "arxiv-2603.18299"
+    ]
+   }
+  ],
+  "pattern_counts": [],
+  "metric_pattern": null,
+  "better": "lower"
+ },
+ "sota_candidates": [],
+ "recall_sample": [
+  "arxiv-2603-18299-align",
+  "isca-ody26-khanday",
+  "arxiv-2609.04455",
+  "pmc-13483768-speechnp",
+  "pmc-13335209-celrep",
+  "pmc-12363778-anarthria-ibci",
+  "arxiv-2609-36736-bcreview",
+  "isca-huang25j_interspeech",
+  "arxiv-2609-04455-b2snet",
+  "arxiv-2603-12279-icbci",
+  "arxiv-2609.03231",
+  "pmc-12360486-innercell",
+  "pmc-11482094-icbci",
+  "arxiv-2609.04455-brain2speech",
+  "pmc-13489936-mosaic",
+  "pmc-13335209-anarthria",
+  "pmc-12259010-errorenc",
+  "doi-10.1016-j.celrep.2026.117162",
+  "pmc-13142457-premotgeo",
+  "arxiv-2510.21038",
+  "pmc-13251988-deepems",
+  "pmc-13335209-intended-bci",
+  "arxiv-2609-33538-jevres",
+  "arxiv-2609.36736",
+  "pmc-12259010-spcherr",
+  "pmc-13335209-ibcilong",
+  "doi-10.1101-2025.08.12.668516",
+  "pmc-13142457-wordgeom",
+  "isca-huang25j-erroranalysis",
+  "arxiv-2603.11877"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-1907.01367",
+   "key": "t:lippersynthesizingthyspeechusingmultiviewlipreading",
+   "title": "Lipper: Synthesizing Thy Speech using Multi-View Lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ew-clf 5x5; T2 text-acc 3; T4 2x5 single-view; T5/6/7 10/10/5 combos; T8 all-view; T9 OOV 10; T10 5x2 si; T11 delay 10; T12 user 2. | intended_use_cases=speech_restoration, private_communication | extra.Production.scope_note=5 camera angles {0",
+   "decision": "exclude",
+   "reason": "lip reading, not intracortical"
+  },
+  {
+   "pid": "arxiv-2212.11377",
+   "key": "t:reviseselfsupervisedspeechresynthesiswithvisualinputforuniversalandgeneralizedsp",
+   "title": "ReVISE: Self-Supervised Speech Resynthesis with Visual Input for Universal and Generalized Speech Enhancement",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| t1-svtsv mos | t1-svtsv mos ci | t1-revise wer | t1-revise lsec | t1-revise lsed | t1-revise mos | t1-revise mos ci | t12 resyn estoi | t12 resyn mcd | t12 svtsl3 estoi | t12 svtsl3 mcd | t12 svtsv estoi | t12 svtsv mcd | t12 revise estoi |",
+   "decision": "exclude",
+   "reason": "lip-to-speech, not intracortical"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition",
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "5 | t11 our-av 20 | t11 our-avs -5 | t11 our-avs 0 | t11 our-avs 5 | t11 our-avs 10 | t11 our-avs 15 | t11 our-avs 20 | t12 pe-vo -5 | t12 pe-vo 0 | t12 pe-vo 5 | t12 pe-vo 10 | t12 pe-vo 15 | t12 pe-vo 20 | t12 pe-ao -5 | t12 pe-ao 0 | t12 pe",
+   "decision": "exclude",
+   "reason": "audio-visual speech recognition, not intracortical"
+  },
+  {
+   "pid": "arxiv-2303.17200",
+   "key": "t:synthvsrscalingupvisualspeechrecognitionwithsyntheticsupervision",
+   "title": "SynthVSR: Scaling Up Visual Speech Recognition With Synthetic Supervision",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s hrs | t5 cv wer | t5 cv hrs | t5 all wer | t5 all hrs | t6 lrs3 | t6 lbs | t6 ttslbs | t11 small-pre | t11 small-ft | t12 x1 | t12 x2 | impl synth hrs | impl lbs h | impl ted h | impl cv h | impl lrs3 h | impl low-res h | impl pseudo h | imp",
+   "decision": "exclude",
+   "reason": "visual speech recognition, not intracortical"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "key": "t:acrossmodalapproachtosilentspeechwithllmenhancedrecognition",
+   "title": "A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "tent DTW); LISA: LLM rescore of ensemble beam outputs; silent EMG WER 28.8->12.2%, vocal EMG 23.3->3.7%; LISA also tops Brain-to-Text 24 leaderboard 9.8->8.9%. | task_family=sentence_recognition | extra.Task.scope=Open-vocab silent-articulation EMG->text o",
+   "decision": "include",
+   "reason": "LISA; encoder ensemble from the Willett et al. recurrent implementation"
+  },
+  {
+   "pid": "arxiv-2406.11568",
+   "key": "t:towardsanendtoendframeworkforinvasivebrainsignaldecodingwithlargelanguagemodels",
+   "title": "Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models",
+   "year": 2024,
+   "via": [
+    "known item"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "first_public": "2024-06",
+   "timing": "prior",
+   "reason": "Feng et al.; 5-layer GRU feature extractor pre-trained on the participant's labelled sentences"
+  },
+  {
+   "pid": "arxiv-2411.10657",
+   "key": "t:braintotextdecodingwithcontextawareneuralrepresentationsandlargelanguagemodels",
+   "title": "Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "anguage Models | venue=arXiv 2024; v1 | Study.research_objective=DCoND: diphone-based context-aware phoneme decoding on B2T24 + GPT-3.5 LLM merge. PER 15.34 vs NPTL 16.62; WER 5.77 (DCoND-LIFT) vs LISA 8.93 — SOTA on Brain-to-Text 2024 benchmark",
+   "decision": "include",
+   "reason": "DCoND; bidirectional GRU over patched windows; Transformer tried at 39.58% PER and dropped"
+  },
+  {
+   "pid": "arxiv-2412.17227",
+   "key": "t:braintotextbenchmark24lessonslearned",
+   "title": "Brain-to-Text Benchmark '24: Lessons Learned",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2412.17227 | title=Brain-to-Text Benchmark '24: Lessons Learned | venue=NeurIPS 2024 competition report; v1 | Study.research_objective=B2T'24 competition lessons:",
+   "decision": "include",
+   "reason": "Brain-to-Text '24 lessons (posted 2024-12-23); bidirectional GRU; deep SSM (Mamba) tried, level on PER, 1.5 points behind on WER"
+  },
+  {
+   "pid": "arxiv-2506.05320",
+   "key": "t:generalizablerealtimeneuraldecodingwithhybridstatespacemodels",
+   "title": "Generalizable, real-time neural decoding with hybrid state-space models",
+   "year": 2025,
+   "via": [
+    "known item"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-2507.02800",
+   "key": "t:timemaskedtransformerswithlightweighttesttimeadaptationforneuralspeechdecoding",
+   "title": "Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ptation for Neural Speech Decoding | venue=arXiv 2025; v2 | Study.research_objective=Causal time-masked Transformer for B2T24 streaming decoding: WER 12.17 (3g) / 8.18 (5g) vs GRU 15.25/11.12 (-20.2%/-26.4%); 83% fewer params, -52% GPU mem, -43%",
+   "decision": "include",
+   "reason": "causal time-masked Transformer on non-overlapping patches"
+  },
+  {
+   "pid": "arxiv-2510.13281",
+   "key": "t:twoheadsarebetterthanoneaudiovisualspeecherrorcorrectionwithdualhypotheses",
+   "title": "Two Heads Are Better Than One: Audio-Visual Speech Error Correction with Dual Hypotheses",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "8 dhrp-aav10.n | t8 dhrp-aav10.o | t8 dhrp-av10.b | t8 dhrp-av10.s | t8 dhrp-av10.m | t8 dhrp-av10.n | t8 dhrp-av10.o | t12 ger.b | t12 ger.s | t12 ger.m | t12 ger.n | t12 ger.o | t12 ger.o2 | t12 ger-lrs3.b | t12 ger-lrs3.s | t12 ger-lrs3.m |",
+   "decision": "exclude",
+   "reason": "audio-visual error correction, not intracortical"
+  },
+  {
+   "pid": "arxiv-2510.21038",
+   "key": "t:elementarymydearwatsonnoninvasiveneuralkeywordspottinginthelibribraindataset",
+   "title": "Elementary, My Dear Watson: Non-Invasive Neural Keyword Spotting in the LibriBrain Dataset",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "non-invasive keyword spotting"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "key": "t:acrossspeciesneuralfoundationmodelforendtoendspeechdecoding",
+   "title": "A cross-species neural foundation model for end-to-end speech decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sistive_text_entry, research_of_inner_speech | acoustic_mode=no_vocalization | Cohort.demographics=2 human participants T12/T15 with Utah arrays (B2T24/25 + inner speech); plus monkey pretraining subjects (cross-species) | modalities=intracort",
+   "decision": "include",
+   "reason": "BIT; bidirectional Transformer pretrained on human and monkey recordings"
+  },
+  {
+   "pid": "arxiv-2603-12279-icbci",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2603-18299-align",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2603.11877",
+   "key": "t:silentspeechinterfacesintheeraoflargelanguagemodelsacomprehensivetaxonomyandsyst",
+   "title": "Silent Speech Interfaces in the Era of Large Language Models: A Comprehensive Taxonomy and Systematic Review",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "arxiv-2603.12279",
+   "key": "t:towardrobustreproducibleandwidelyaccessibleintracranialspeechbraincomputerinterf",
+   "title": "Toward Robust, Reproducible, and Widely Accessible Intracranial Speech Brain-Computer Interfaces: A Comprehensive Narrative Review of Neural Mechanisms, Hardware, Algorithms, Evaluation, Clinical Pathways and Future Directions",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "stems; multilingual/cross-language agenda proposed | Cohort.demographics=surveyed cohorts: single-participant clinical (T12, T15, Bravo-3) to multi-participant ECoG cohorts (5+); evidential weight explicitly stratified by participant count | m",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2603.13321",
+   "key": "t:brainwhispererleveraginglargescaleasrmodelsforneuralspeechdecoding",
+   "title": "BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "2603.13321 | title=BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding | venue=arXiv 2026; v1; Brain-to-Text 25 Kaggle 4th/466 | Study.research_objective=BrainWhisperer: adapt large-scale pretrained ASR encoder to MEA neural decodi",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2603.14002",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "2026; v1 | Study.research_objective=LightBeam CTC decoder for brain-to-text speech neuroprosthesis vs WFST baseline on B2T24/25: nested homophone beam + N-gram + delayed Llama-1B rescoring + OPT rescoring; memory 320GB->~10GB, RTF<1. | task_fam",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2603.14002-lightbeam",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "es an LLM in first-pass beam search via delayed fusion for B2T neuroprosthesis decoding | Study.unit_of_analysis=WER on B2T’24 and ’25 (public+private) with baseline GRU and time-masked Transformer encoders; peak RAM/VRAM; RTF | task_encoding=att",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2603.18299",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| Study.unit_of_analysis=Sentence-level attempted-speech trials nested within recording sessions for two participants (T12, T15). | question=Does adversarial session alignment, paired with temporal stretch augmentation, improve phoneme and wo",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2603.18299-align",
+   "key": "t:alignadversariallearningforgeneralizablespeechneuroprosthesis",
+   "title": "ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "phoneme info but drop session cues; few-shot unsupervised target alignment, no phoneme labels | Study.unit_of_analysis=T12+T15 attempted-speech intracortical data; per-session splits (12-8-3, 15-5-3, 12-4-7 / 5-13-4); PER+WER vs transformer/G",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2605.00025",
+   "key": "t:modalselfsupervisedneuralmodalitydiscoveryviadecorrelationforspeechneuroprosthes",
+   "title": "MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "r area 6v and two in ventral area 44. Threshold crossings and spike-band power are provided in 20-ms bins. | dataset_id=Brain-to-Text Benchmark ’24 | dataset_description=Attempted-speech neural recordings from participant T12 across 25 sessions over approximately",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2605.00025-modal",
+   "key": "t:modalselfsupervisedneuralmodalitydiscoveryviadecorrelationforspeechneuroprosthes",
+   "title": "MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "arded area 44) via contrastive alignment + decorrelation to cut E2E speech-neuroprosthesis WER | Study.unit_of_analysis=Brain-to-Text Benchmark 24 test/holdout WER, participant T12; ablations over losses/components; cross-correlation/CCA analyses of discovered mo",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2605.24313",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "male participant with ALS, severe dysarthria and tetraparesis, retaining intact cognitive function. | dataset_id=Public Brain-to-Text ’25 benchmark | dataset_description=Public intracortical neural and behavioral dataset from one participant with ALS across",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2607-26751-phonchar",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Gonzalez-Lopez (Univ. Granada CITIC) | venue=arXiv 2607.26751 | Study.research_objective=Controlled 2x2 study on public Brain-to-Text ’25 benchmark: GRU vs hybrid Mamba decoder x phonetic vs character targets, CTC objective, one protocol; phonetic GRU best",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2607.26751",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "comparison of recurrent GRU and ConvMambaGRU decoder architectures with phonetic versus character targets, evaluated on Brain-to-Text ’25 validation data from one participant. | Study.study_design=controlled_experiment | Study.research_objective=Test whethe",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2607.26751-convmamba",
+   "key": "t:phonemevscharacterleveltargetsandselectivestatespacemodelsforintracorticalbraint",
+   "title": "Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ulation=target_users | Cohort.demographics=Single participant: ALS, severe dysarthria + tetraparesis, intact cognition (Brain-to-Text 25 benchmark subject) | intended_use_cases=speech_restoration | production_labels=attempted_speech | modalities=intracorti",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609-03231-pnpl26",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609-04455-b2snet",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextdecoding",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609-33538-jevres",
+   "key": "t:jevmatches7blanguagemodelsforspeechneuroprosthesisrescoring",
+   "title": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609-36736-bcreview",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609-36736-speechbcirev",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609.03231",
+   "key": "t:the2026pnplcompetitionwordclassificationandefficientcrosssubjectgeneralisationin",
+   "title": "The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609.04455",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextdecoding",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609.04455-brain2speech",
+   "key": "t:brain2speechnetfastandintelligiblebraintospeechsynthesiswithouttextdecoding",
+   "title": "Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609.33538",
+   "key": "t:jevmatches7blanguagemodelsforspeechneuroprosthesisrescoring",
+   "title": "Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n_kind=foundation_model | InformationResource.resource_coverage=OPT-6.7b open language model (reference rescorer of the Brain-to-Text benchmark) | InformationResource.resource_size={'parameters': '~6.7B'} | InformationResource.resource_coverage=Qwen2.5-7B open la",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "cell-40816265-innersp",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "g; PCA representational comparison; closed-loop LM-augmented sentence decoding | Dataset.counts_by_unit=4 participants (T12,T15,T16,T17); 2-6 arrays each; 7-word 14-condition set; 125,000-word vocabulary | tested_population=target_users | real",
+   "decision": "exclude",
+   "reason": "journal version of the 2024-10 inner-speech study; same reason"
+  },
+  {
+   "pid": "doi-10.1016-j.cell.2025.06.015",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "n=speech_impairment, motor_impairment | tested_population=target_users | Cohort.demographics=4 BrainGate2 participants: T12+T15 severely dysarthric (ALS), T16 dysarthric (pontine stroke), T17 anarthric ventilator-dependent (ALS); data days 230",
+   "decision": "exclude",
+   "reason": "journal version of the 2024-10 inner-speech study; same reason"
+  },
+  {
+   "pid": "doi-10.1016-j.celrep.2026.117162",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "another participant (not T12); journal version of the 2025-08 preprint"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41586-023-06377-x | doi=10.1038/s41586-023-06377-x | title=A high-performance speech neuroprosthesis | venue=Nature 621:1031-1036 (PMC10468393, NIH public-access OA) | paper_version=PMC OA article via NCBI BioC API | tas",
+   "decision": "include",
+   "reason": "causal 5-layer GRU over overlapping windows of threshold crossings plus spike band power; online phoneme error 19.7%"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552.ae8576",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech brain computer interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d_use_cases=speech_restoration, assistive_text_entry | tested_population=target_users | Cohort.clinical_characteristics=T12: ALS+anarthria, 4x64 Utah, 6v+BA44; T15: ALS severe dysarthria, 4x64 Utah left vPCG; Kunz: T12/T15/T16/T17 re-implanted",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "doi-10.1101-2024.10.04.616375",
+   "key": "t:representationofverbalthoughtinmotorcortexandimplicationsforspeechneuroprosthese",
+   "title": "Representation of verbal thought in motor cortex and implications for speech neuroprostheses",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": ", silent_articulation, spontaneous_inner_speech | Cohort.demographics=3 BrainGate2 participants with severe dysarthria: T12+T15 ALS, T16 pontine stroke; all could partially vocalize but not produce intelligible speech | modalities=intracortica",
+   "decision": "exclude",
+   "reason": "inner-speech study (2024-10); sentence decoders run on other participants, T12 used for word classification only"
+  },
+  {
+   "pid": "doi-10.1101-2025.06.07.658426",
+   "key": "t:errorencodinginhumanspeechmotorcortex",
+   "title": "Error encoding in human speech motor cortex",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cs=BrainGate2 participants: T15 45yo LH male ALS tetraplegic+severe dysarthria (4x64ch Utah left vPCG: 55b,2x6v,area4); T12 67yo LH woman ALS dysarthria (2x64 vPCG + 2x64 IFG area44/Broca); NCT00912041 | modalities=intracortical_microelectrode",
+   "decision": "exclude",
+   "reason": "error-signal analysis, no decoder"
+  },
+  {
+   "pid": "doi-10.1101-2025.08.12.668516",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "another participant (not T12)"
+  },
+  {
+   "pid": "doi-10.64898-2026.02.27.708564",
+   "key": "t:crosssubjectdecodingofhumanneuraldataforspeechbraincomputerinterfaces",
+   "title": "Cross-subject decoding of human neural data for speech Brain Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "h (Brain2Text) | dataset_id=Card et al. 2024 intracortical attempted-speech | dataset_id=Kunz et al. 2025 inner-speech (T12,T15,T16,T17) | dataset_description=24 days, ~9,000 trials | dataset_description=84 sessions across 45 days, >8 months |",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "doi-10.64898-2026.04.02.715749-cocontrol",
+   "key": "t:probabilisticcocontrolinbraincomputerinterfacesuncertaintyasacontrolsignalinbrai",
+   "title": "Probabilistic Co-Control in Brain-Computer Interfaces: Uncertainty as a Control Signal in Brain-to-Text Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "lution (RES) at frame and word levels plus PER/WER | tested_population=target_users | Dataset.counts_by_unit={'days': {'t12': 19, 't15': 45}} | Dataset.content_inventory=Public intracortical datasets T12 (two 96-channel Utah arrays, areas 44/6",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "doi-10.64898-2026.04.27.721195",
+   "key": "t:premotorcortexusesacompositionalneuralgeometrytoplanwords",
+   "title": "Premotor cortex uses a compositional neural geometry to plan words",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "restoration, research_of_inner_speech | tested_population=target_users | Cohort.demographics=2 BrainGate2 participants (T12, T15) with paralysis; 64-ch intracortical arrays in precentral speech areas | Dataset.content_inventory=full-factorial",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "doi-10.64898-2026.06.02.729705",
+   "key": "t:neuraldecodingofspeechusingdeepneuralensembles",
+   "title": "Neural decoding of speech using deep neural ensembles",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ion | production_labels=attempted_speech | tested_population=target_users | Cohort.demographics=BrainGate2 participants T12 (6 bilateral arrays, ALS), T15 (4 left arrays), T16; attempted-speech datasets 67.7h across 3 participants / 4 array co",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.08.737343",
+   "key": "t:diffusionlatentrepresentationsforneuraldecoding",
+   "title": "Diffusion Latent Representations for Neural Decoding",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nit_of_analysis=teacher-forced / autoregressive Word Error Rate per latent-model timestep and per conditioning model on Brain-to-Text 25 validation pairs | task_encoding=attempted_utterance | task_family=speech_reconstruction | target_population=speech_imp",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "doi-10.64898-2026.07.23.739430",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "=speech_restoration, assistive_text_entry | tested_population=target_users | Cohort.clinical_characteristics=BrainGate2 T12/T15/T16/T17/T21/T22; dysarthria or anarthria from ALS or brainstem stroke; strategies mimed→vocalized; informed consent",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "isca-feghhi26_interspeech",
+   "key": "t:lightbeamanaccurateandmemoryefficientctcdecoderforspeechneuroprostheses",
+   "title": "LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ve=memory-efficient non-WFST CTC decoder (LLM delayed-fusion beam search) matching/beating ~320GB WFST SOTA at ~10GB on B2T ’24/’25 | Study.unit_of_analysis=sentence-level WER(%) + peak RAM/VRAM + RTF on held-out test sentences (n=10 seeds) | task",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "isca-huang25j-erroranalysis",
+   "key": "t:wordlevelerroranalysisindecodingsystemsfromspeechrecognitiontobraincomputerinter",
+   "title": "Word-Level Error Analysis in Decoding Systems: From Speech Recognition to Brain-Computer Interfaces",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "error analysis, no decoder"
+  },
+  {
+   "pid": "isca-huang25j_interspeech",
+   "key": "t:wordlevelerroranalysisindecodingsystemsfromspeechrecognitiontobraincomputerinter",
+   "title": "Word-Level Error Analysis in Decoding Systems: From Speech Recognition to Brain-Computer Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "error analysis, no decoder"
+  },
+  {
+   "pid": "isca-ody26-khanday",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "isca-odyssey2026-24",
+   "key": "t:endtoendintracorticalspeechdecodingfromneuralactivity",
+   "title": "End-to-End Intracortical Speech Decoding from Neural Activity",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "d | Study.study_design=controlled_experiment | Study.research_objective=end-to-end Conformer neural-to-text decoding on Brain-to-Text ’25 benchmark w/o LM | Study.unit_of_analysis=validation CER per utterance on held-out sentences | task_encoding=natural_ut",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "pmc-10468393-neuroprosthesis",
+   "key": "t:ahighperformancespeechneuroprosthesis",
+   "title": "A high-performance speech neuroprosthesis",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A high-performance speech neuroprosthesis | authors=Willett; Kunz; Fan et al | Study.research_objective=intracortical speech neuroprosthesis: 9.1% WER 50-vocab,",
+   "decision": "include",
+   "reason": "second record of Willett et al. 2023 (merged by title)"
+  },
+  {
+   "pid": "pmc-11482094-icbci",
+   "key": "t:braincomputerinterfaceswithintracorticalimplantsformotorandcommunicationrestorat",
+   "title": "Brain-Computer Interfaces with Intracortical Implants for Motor and Communication Restoration",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review"
+  },
+  {
+   "pid": "pmc-12259010-errorenc",
+   "key": "t:errorencodinginhumanspeechmotorcortex",
+   "title": "Error encoding in human speech motor cortex",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "error-signal analysis, no decoder"
+  },
+  {
+   "pid": "pmc-12259010-spcherr",
+   "key": "t:errorencodinginhumanspeechmotorcortex",
+   "title": "Error encoding in human speech motor cortex",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "error-signal analysis, no decoder"
+  },
+  {
+   "pid": "pmc-12360486-inner-motor",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ategies preventing speech BCIs from decoding private inner speech | Study.unit_of_analysis=Four BrainGate participants (T12, T15, T16, T17): ALS-dysarthric ×2, pontine-stroke dysarthric, ALS-anarthric ventilator-dependent; intracortical arrays",
+   "decision": "exclude",
+   "reason": "journal version of the 2024-10 inner-speech study; same reason"
+  },
+  {
+   "pid": "pmc-12360486-innercell",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "journal version of the 2024-10 inner-speech study; same reason"
+  },
+  {
+   "pid": "pmc-12360486-innermtrcx",
+   "key": "t:innerspeechinmotorcortexandimplicationsforspeechneuroprostheses",
+   "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "er | task_family=sentence_recognition | tested_population=target_users | Cohort.demographics=4 BrainGate2 participants (T12,T15,T16,T17) with paralysis/dysarthria (e.g. T16: tetraplegia+dysarthria post-pontine stroke, ~19y prior) | intended_us",
+   "decision": "exclude",
+   "reason": "journal version of the 2024-10 inner-speech study; same reason"
+  },
+  {
+   "pid": "pmc-12363778-anarthria-ibci",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "another participant (not T12)"
+  },
+  {
+   "pid": "pmc-12871243-xbrain",
+   "key": "t:crossbraintransferofhighperformanceintracorticalspeechandhandwritingbcis",
+   "title": "Cross-brain transfer of high-performance intracortical speech and handwriting BCIs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "mits=Transfer failed or hurt without trainable input layers; benefit smaller than electrode-permuted same-user data for T12/T15 speech; T18 needed no transfer (saturated ~20 sentences) | Observation.measurement_instrument=character error rate,",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "pmc-13142457-premotgeo",
+   "key": "t:premotorcortexusesacompositionalneuralgeometrytoplanwords",
+   "title": "Premotor cortex uses a compositional neural geometry to plan words",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience analysis, no T12 sentence decoder"
+  },
+  {
+   "pid": "pmc-13142457-premotor-words",
+   "key": "t:premotorcortexusesacompositionalneuralgeometrytoplanwords",
+   "title": "Premotor cortex uses a compositional neural geometry to plan words",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "onUse.access_class=normally_available | Cohort.demographics=2 speech-neuroprosthesis pilot clinical trial participants (T12, T15), paralysis | tested_population=target_users | EvaluationProtocol.experimental_design=factorially-balanced 4-sylla",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "pmc-13142457-wordgeom",
+   "key": "t:premotorcortexusesacompositionalneuralgeometrytoplanwords",
+   "title": "Premotor cortex uses a compositional neural geometry to plan words",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "pmc-13251988-deepems",
+   "key": "t:neuraldecodingofspeechusingdeepneuralensembles",
+   "title": "Neural decoding of speech using deep neural ensembles",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "pmc-13335209-anarthria",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "another participant (not T12); journal version of the 2025-08 preprint"
+  },
+  {
+   "pid": "pmc-13335209-celrep",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "another participant (not T12); journal version of the 2025-08 preprint"
+  },
+  {
+   "pid": "pmc-13335209-ibcilong",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "another participant (not T12); journal version of the 2025-08 preprint"
+  },
+  {
+   "pid": "pmc-13335209-intended-bci",
+   "key": "t:decodingintendedspeechwithanintracorticalbraincomputerinterfaceinapersonwithlong",
+   "title": "Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "another participant (not T12); journal version of the 2025-08 preprint"
+  },
+  {
+   "pid": "pmc-13483768-speechnp",
+   "key": "t:ageneralizablespeechneuroprosthesis",
+   "title": "A generalizable speech neuroprosthesis",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "first public 2026 or later ([later]); outside the prior and [concurrent] windows"
+  },
+  {
+   "pid": "pmc-13489936-mosaic",
+   "key": "t:amosaicofwholebodyrepresentationsonthehumanprecentralgyrus",
+   "title": "A mosaic of whole-body representations on the human precentral gyrus",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "neuroscience mapping, no T12 sentence decoder"
+  },
+  {
+   "pid": "pmc-7457033-longeegstroke",
+   "key": "t:longitudinalelectroencephalographyanalysisinsubacutestrokepatientsduringinterven",
+   "title": "Longitudinal Electroencephalography Analysis in Subacute Stroke Patients During Intervention of Brain-Computer Interface With Exoskeleton Feedback",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "EEG stroke study, no speech decoder"
+  }
+ ],
+ "usual_approach": {
+  "design": "encoder trained only with supervised objectives on the participant's labelled sentences, with white-noise and baseline-shift augmentation",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 4,
+  "pids": [
+   "doi-10.1038-s41586-023-06377-x",
+   "arxiv-2403.05583",
+   "arxiv-2406.11568",
+   "arxiv-2411.10657"
+  ],
+  "other_designs": {
+   "supervised pre-training of the feature extractor on the same participant's sentences": 1,
+   "self-supervised reconstruction phase": 0,
+   "pretraining on other participants or species": 0
+  },
+  "basis": "design labels assigned per prior study from the passages read"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2406.11568",
+   "role": "prior",
+   "loc": "Sec. 3.2",
+   "quote": "To facilitate the training process, we first pre-train the fea"
+  },
+  {
+   "pid": "doi-10.1038-s41586-023-06377-x",
+   "role": "prior",
+   "loc": "Fig. 2 legend",
+   "quote": "The RNN is a five-layer, gated recurrent-unit architecture trained using TensorFlow 2."
+  },
+  {
+   "pid": "arxiv-2411.10657",
+   "role": "prior",
+   "loc": "App. A.6",
+   "quote": "The bidirectional RNN"
+  },
+  {
+   "pid": "arxiv-2511.21740",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "BIT-Human 15.95% 7.61% 19.63% 18.83%"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 3,
+  "recall": 1.0,
+  "missed": []
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2511.21740",
+  "year": 2025,
+  "timing": "concurrent",
+  "metric": "PER, T12 attempted speech, validation split, bidirectional Transformer pretrained on human and monkey recordings, both feature types, no language model",
+  "value": 14.39,
+  "unit": "%"
+ },
+ "population_summary": "8 included: 4 prior (Willett et al. 2023, two records merged; LISA; Feng et al.; DCoND), 3 [concurrent] (Brain-to-Text '24 lessons, time-masked Transformer, BIT), the target excluded from its own count; all other candidates excluded with a reason.",
+ "tally": {
+  "slot_filled_unique": 1526,
+  "string_match_unique": 29,
+  "fulltext_only_folders": 33,
+  "usual_approach": {
+   "design": "encoder trained only with supervised objectives on the participant's labelled sentences, with white-noise and baseline-shift augmentation",
+   "n": 4,
+   "tier": "confirmed",
+   "population_unique": 4
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2511.21740",
+   "year": 2025,
+   "timing": "concurrent",
+   "metric": "PER, T12 attempted speech, validation split, bidirectional Transformer pretrained on human and monkey recordings, both feature types, no language model",
+   "value": 14.39,
+   "unit": "%"
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-2406.11568",
+   "arxiv-2411.10657",
+   "doi-10.1038-s41586-023-06377-x"
+  ],
+  "unread": 0,
+  "confirmed_unique": 7,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "generalizable-real-time-neural-decoding-with-hybrid-state-space-models"
+ ]
+}

@@ -3615,6 +3615,23 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders that classify imagined, covert, inner or internal speech from human electrophysiological recordings (scalp EEG, MEG, ECoG, depth, intracortical); design compared is the decoder input and classifier: time-frequency images (scalograms or spectrograms) fed to a CNN, an ImageNet-pretrained CNN, any CNN, or hand-crafted features with a shallow classifier. Boundary: fMRI and fNIRS, reviews, listening-only or overt-only decoding and analyses without a decoder are excluded; a design term used only in related work does not count; versions once.
 - Used in: [Decoding Imagined and Spoken Phrases From Non-invasive Neural (MEG) Signals](../../reviews/decoding-imagined-and-spoken-phrases-from-non-invasive-neural-meg-signals/)
 
+## intracortical-attempted-speech-phoneme-encoder
+
+- Table: [`intracortical-attempted-speech-phoneme-encoder.csv`](intracortical-attempted-speech-phoneme-encoder.csv) (7345 slot-filled, 29 pattern match, usual design in 4, 6 read in full)
+- Inclusion rule: Phoneme or sentence decoders trained and scored on the T12 attempted-speech recordings (Willett et al. 2023; Brain-to-Text '24 data), any metric, online or offline. Excluded: other participants, inner-speech-only and error-signal analyses, voice synthesis, non-invasive, lip-reading and EEG work, reviews. Versions of one study count once (merged by title). Timing by first-public month against the target (arXiv v1, 2025-06): prior before 2024-12; [concurrent] 2024-12 to 2025-12; [later] after 2025-12. Design compared: the neural encoder: its backbone (GRU, Transformer, state-space), causal or bidirectional, and its input front end (overlapping windows of binned features flattened into the recurrent input, or a per-bin attention tokenizer).
+- Used in: [Generalizable, real-time neural decoding with hybrid state-space models](../../reviews/generalizable-real-time-neural-decoding-with-hybrid-state-space-models/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+
 ## intracortical-cursor-click-communication-decoder
 
 - Table: [`intracortical-cursor-click-communication-decoder.csv`](intracortical-cursor-click-communication-decoder.csv) (7345 slot-filled, 33 pattern match, usual design in 10, 4 read in full)

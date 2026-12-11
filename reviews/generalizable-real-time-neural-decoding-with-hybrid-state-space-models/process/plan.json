@@ -1,0 +1,42 @@
+{
+ "target": "arxiv-2506.05320",
+ "aliases": [],
+ "first_public": "2025-06",
+ "window": "prior before 2024-12; [concurrent] 2024-12 to 2025-12; [later] after 2025-12",
+ "scope": "the speech experiment (T12 attempted speech, phoneme error rate); reaching and handwriting results enter only where they carry a claim about the speech decoder",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "cued attempted sentences of T12, 24 sessions",
+  "M02": "phoneme CTC labels",
+  "M04": "attempted speech",
+  "M05": "four 64-channel arrays; threshold-crossing counts (v1), plus spiking-band power (v2)",
+  "M07": "no language model",
+  "M08": "phoneme sequence",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "benchmark sentence labels; split not stated",
+  "M12": "mean of 3 seeds, SD below 0.1%",
+  "M13": "parameter counts only for speech"
+ },
+ "setting": "one population for both topics: phoneme or sentence decoders trained and scored on the T12 attempted-speech recordings",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracortical-attempted-speech-phoneme-encoder",
+   "design_compared": "encoder backbone, causality and input front end",
+   "metric": "PER (%)",
+   "better": "lower"
+  },
+  {
+   "slot": "M03",
+   "topic": "intracortical-attempted-speech-encoder-training",
+   "design_compared": "supervised-only training vs reconstruction phase vs pretraining on other recordings; dependence on noise augmentation",
+   "metric": "PER (%)",
+   "better": "lower"
+  }
+ ]
+}

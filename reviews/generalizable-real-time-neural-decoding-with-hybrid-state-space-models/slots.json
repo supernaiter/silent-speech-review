@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Cued attempted sentences (T12, 24 sessions)"
+  ],
+  "field": "Cued attempted sentences",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Public recordings.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Phoneme CTC labels"
+  ],
+  "field": "Phoneme CTC labels",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "From sentence text.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "Spike-count reconstruction phase, then CTC; same participant only"
+  ],
+  "field": "Supervised training on the participant's sentences, of 4 prior",
+  "n": null,
+  "matched": 4,
+  "matched_tier": "confirmed",
+  "verdict": "standard",
+  "note": "No single-phase result; robust without noise augmentation.",
+  "sota": "BIT, pretrained on human and monkey recordings, 14.39% PER [@zhang2025bit]"
+ },
+ "M04": {
+  "choice": [
+   "Attempted speech"
+  ],
+  "field": "Attempted speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Same task as the source study.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Four 64-channel arrays; spike counts (v1), plus spike band power (v2)"
+  ],
+  "field": "Threshold crossings plus spike band power",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Fewer input features in v1.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Per-bin attention tokenizer feeding a causal GRU"
+  ],
+  "field": "GRU over overlapping windows, of 4 prior",
+  "n": null,
+  "matched": 4,
+  "matched_tier": "confirmed",
+  "verdict": "standard",
+  "note": "Gain shown only against an in-house GRU.",
+  "sota": "BIT, bidirectional Transformer, 14.39% PER [@zhang2025bit]"
+ },
+ "M07": {
+  "choice": [
+   "None (phoneme output scored)"
+  ],
+  "field": "n-gram decoding with language-model rescoring",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Phoneme-level study.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Phoneme sequence"
+  ],
+  "field": "Phoneme sequence scored before the language model, then sentence text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "PER only.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Confirmation step",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "Correction loop",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Benchmark labels; evaluation split not stated"
+  ],
+  "field": "Benchmark validation or holdout split",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "not_reported",
+  "note": "Split, sentence count and days not given.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Mean of 3 seeds, SD below 0.1% (v2); baselines untuned"
+  ],
+  "field": "Mean over seeds",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "Only POSSM's schedule swept; no test for speech.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "32M parameters (causal); latency measured on reaching only"
+  ],
+  "field": "Parameter counts, rarely latency",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot_filled",
+  "verdict": "standard",
+  "note": "No speech latency.",
+  "sota": "–"
+ }
+}

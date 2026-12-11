@@ -1,0 +1,12 @@
+{
+ "short": "A causal speech decoder with a per-bin attention front end reaches 19.8% phoneme error, behind the 17.0% the 2023 recurrent decoder reached offline; its lead is over a weaker, untuned retrain.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "phoneme error rate (no language model), T12 attempted-speech recordings (Willett et al. 2023; Brain-to-Text '24 data), causal decoder",
+  "paper": "27.32% from threshold-crossing counts only (v1, June 2025; unchanged in v2); 19.80% with spike counts plus spike band power (v2 only) [@ryoo2025possm]",
+  "prior_best": "17.0% offline on the proximal test set and 19.7% online, causal 5-layer GRU, threshold crossings plus spike band power [@willett2023]; 15.34% offline, bidirectional GRU [@li2024]",
+  "today": "14.39% T12 validation PER, bidirectional Transformer pretrained on human and monkey recordings [@zhang2025bit] ([concurrent])",
+  "basis": "No earlier study reports causal PER from threshold-crossing counts alone; with both feature types (v2 only) POSSM's 19.80% is 2.8 points behind the 2023 causal GRU's offline 17.0% (proximal test set) and level with its 19.7% online, under different protocols from POSSM's unstated split."
+ },
+ "position": "At first public (June 2025) the causal POSSM decoder reached 27.32% phoneme error on T12 attempted speech from threshold-crossing counts alone, a condition with no earlier phoneme error figure; with both feature types the same 2023 causal GRU gave 19.7% online and 17.0% offline on test sentences near the training data, and POSSM (v2) gives 19.80%, 2.8 points behind the offline figure, while the best now is the [concurrent] BIT at 14.39%, bidirectional and pretrained on other humans and monkeys. This review judges the speech decoder; generalization and latency are tested on reaching and handwriting (Sec. 3.1, 3.2). The encoder (M06) is standard: none of the 4 earlier decoders on these recordings uses a per-bin attention tokenizer or a state-space backbone (Appendix), but its only measured gain is over an in-house GRU that scores 21.74% with both feature types, 4.74 points above the 2023 offline figure. Training (M03) is standard: the reconstruction phase has no single-phase control. The strongest overreach is the abstract's \"In all of these tasks\" POSSM is \"comparable to state-of-the-art Transformers, at a fraction of the inference cost\": for speech no Transformer is run and no inference time is given (Sec. 3.3, App. B.5), and the best Transformer encoder on these recordings is 5.41 points lower."
+}
