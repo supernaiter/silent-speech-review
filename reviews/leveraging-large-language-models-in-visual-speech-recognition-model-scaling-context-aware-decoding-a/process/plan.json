@@ -1,0 +1,76 @@
+{
+ "target": "arxiv-2506.02012",
+ "first_public": "2025-05",
+ "window": "prior before 2024-11; [concurrent] 2024-11 to 2025-11; [later] after 2025-11",
+ "setting": "Visual and audio-visual speech recognition with text output (740 unique studies in the topic population); like-for-like results on the CNVSRC-Single evaluation set (2,881 clips) with challenge-provided training data",
+ "slots": {
+  "M01": {
+   "class": "inherited",
+   "note": "voiced broadcast speech video"
+  },
+  "M02": {
+   "class": "inherited",
+   "note": "character transcripts"
+  },
+  "M03": {
+   "class": "inherited",
+   "note": "QLoRA fine-tuning of the LLM; encoder from the CNVSRC 2024 baseline"
+  },
+  "M04": {
+   "class": "inherited",
+   "note": "video only at test, plus preceding transcript"
+  },
+  "M05": {
+   "class": "inherited",
+   "note": "96x96 lip crops"
+  },
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "generative-text-decoder-vsr",
+     "reuse": "components/M06/generative-text-decoder-vsr.json",
+     "inclusion_rule": "same VSR/AVSR population dated against 2025-05; classified by whether the text decoder is a pretrained LLM and whether more than one LLM size is compared for lip reading",
+     "metric": "CER on CNVSRC-Single Eval; WER on LRS3 for size studies"
+    }
+   ]
+  },
+  "M07": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "discourse-context-input-lip-reading",
+     "inclusion_rule": "same VSR/AVSR population; classified by use-time text beyond the current clip: preceding or discourse transcript, topic or keyword prompt, a language model only",
+     "metric": "CER change from adding context"
+    },
+    {
+     "topic": "second-pass-refinement-lip-reading",
+     "inclusion_rule": "same VSR/AVSR population; classified by use-time second pass over the first hypothesis: iterative or multi-pass refinement by the recognizer, LLM error correction, N-best or lattice rescoring",
+     "metric": "CER change from refinement"
+    }
+   ]
+  },
+  "M08": {
+   "class": "inherited",
+   "note": "Chinese characters"
+  },
+  "M09": {
+   "class": "not_applicable"
+  },
+  "M10": {
+   "class": "not_applicable"
+  },
+  "M11": {
+   "class": "table_only",
+   "note": "test set appears to be the CNVSRC-Single evaluation set; hours differ"
+  },
+  "M12": {
+   "class": "incidental",
+   "note": "Transformer baseline 9.66 points worse than the source baseline of the reused encoder; no repeated runs"
+  },
+  "M13": {
+   "class": "table_only",
+   "note": "no cost of 32B decoding or four passes"
+  }
+ }
+}

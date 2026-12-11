@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on its set: 38.18% CER with audio-derived preceding transcripts vs 30.47% for an earlier system without an LLM; discourse context is new for lip reading.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "single-speaker Mandarin VSR, CNVSRC-Single evaluation set (2,881 clips), CER; target adds a 32B LLM decoder and preceding transcripts derived from the audio track",
+  "paper": "38.18% CER with context and iterative decoding; 41.86% with the LLM alone [@liu2025leveraging]",
+  "prior_best": "30.47% CER, ROVER over eight CTC/attention systems trained on CN-CVS and CNVSRC-Single development data; best single system 34.27% [@wang2024npuaslp]",
+  "today": "30.47% [@wang2024npuaslp]; no later study in the Appendix population reports this evaluation set",
+  "basis": "Same 2,881-clip evaluation set and metric; the earlier system used no LLM and no context, so the target is behind with more information."
+ },
+ "position": "On the CNVSRC-Single evaluation set (the paper's 2,881-clip test set), the best result, 38.18% CER with a 32B LLM decoder, preceding transcripts and iterative decoding [@liu2025leveraging], was 7.71 points behind the 30.47% NPU-ASLP had reported nine months earlier without an LLM or context, and 3.91 points behind their best single system (34.27%) [@wang2024npuaslp]<!--calc-->; no later study in the Appendix reports this set. The LLM decoder (M06) is standard: it follows VSP-LLM [@yeo2024vspllm], and Llama-AVSR had compared LLM sizes for lip reading [@cappellazzo2025llamaavsr]. Feeding the decoder a transcript of the preceding discourse (M07) is ahead by design, absent from all 440 earlier lip-reading studies (Appendix), and lowers test CER by 2.00 and 2.92 points<!--calc-->. That transcript is ASR output from the audio of the same broadcast, which a silent user cannot supply and the challenge withheld from participants [@liu2025cnvsrc2024]; the authors state that the context is \"presumed to be available\" (Sec. 2.4). The weakest point is the baseline: the paper's Transformer decoder gives 49.32% on the CNVSRC 2024 baseline encoder, whose own system reports 39.66% on the same set [@liu2025cnvsrc2024], and no context-free LLM row (best 41.86%) beats it."
+}
