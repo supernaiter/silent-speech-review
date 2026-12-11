@@ -1,0 +1,43 @@
+{
+ "target": "arxiv-2609.37601-sense",
+ "changed": [
+  "M02",
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "inherited": {
+  "M01": "N400 listening paradigm of the FESDE lineage.",
+  "M03": "Pooled training over 18 subjects from scratch, as in FESDE and FE-Phoneme.",
+  "M04": "Listening at use time.",
+  "M05": "128-channel scalp EEG of the public N400 set, FESDE preprocessing.",
+  "M07": "No lexicon or language model.",
+  "M08": "Speech waveform; phoneme head discarded at inference.",
+  "M09": "Offline study.",
+  "M10": "Offline study.",
+  "M11": "Stimulus audio and transcripts.",
+  "M13": "Offline laboratory setting."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-acoustic-feature-regression-backbone",
+   "reuse": "components/M06/eeg-acoustic-feature-regression-backbone.json",
+   "inclusion_rule": "Neural-network decoders that regress a continuous acoustic feature of heard speech from scalp EEG (the topic table's rule); design compared at the target's time: whether the EEG encoder builds a graph over electrode positions.",
+   "pattern": "topic table pattern (EEG + envelope/mel/MFCC + listening)",
+   "design_field": "backbone",
+   "metric": "MCD (dB) and Mel-Corr on the N400 splits"
+  },
+  {
+   "slot": "M02",
+   "topic": "semantic-embedding-alignment-in-neural-speech-synthesis",
+   "reuse": null,
+   "inclusion_rule": "Same population; design compared: whether training aligns the EEG latent with a pretrained text or semantic embedding. Boundary: contrastive alignment with the speech audio or envelope is a different design.",
+   "pattern": "same as the M06 topic",
+   "design_field": "M03 supervision_kind",
+   "metric": "MCD (dB) and Mel-Corr on the N400 splits"
+  }
+ ],
+ "standing_task": "N400 listened-speech EEG to speech, held-out sentences, MCD and Mel-Corr"
+}

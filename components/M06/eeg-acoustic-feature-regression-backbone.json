@@ -4656,6 +4656,7 @@
  },
  "used_by": [
   "dmf2mel-a-dynamic-multiscale-fusion-network-for-eeg-driven-mel-spectrogram-reconstruction",
+  "sense-semantic-neural-speech-synthesis-from-brain-dynamics-via-spatial-graph-encoding",
   "ssm2mel-state-space-model-to-reconstruct-mel-spectrogram-from-the-eeg"
  ],
  "screen_dmf2mel-a-dynamic-multiscale-fusion-network-for-eeg-driven-mel-spectrogram-reconstruction": {
@@ -4783,5 +4784,136 @@
   "metric": "SparrKULee mel Pearson r on HFFN-ID's own 80/10/10 split; no result on the target's split",
   "value": "0.0723",
   "unit": "Pearson r"
+ },
+ "screen_sense-semantic-neural-speech-synthesis-from-brain-dynamics-via-spatial-graph-encoding": {
+  "window": "prior = first public before 2026-03; [concurrent] 2026-03 to 2027-03; [later] after 2027-03 (target first public 2026-09, arXiv:2609.37601v1)",
+  "population": "the included studies of this topic table, versions merged by title (group keys); every candidate keeps the decision already recorded",
+  "prior_unique": 19,
+  "prior": [
+   "AD24",
+   "BO25",
+   "CC24",
+   "CI19",
+   "DE26",
+   "DM25",
+   "DT17",
+   "FE24",
+   "HQ23",
+   "K19",
+   "KE22",
+   "LE25",
+   "LI24",
+   "SD25",
+   "SW23",
+   "TGT",
+   "TH22",
+   "VL22",
+   "ZH20"
+  ],
+  "concurrent": [
+   "MV26 (2026-05)",
+   "KA26 (2026-05)",
+   "HF26 (2026-08)",
+   "NT26 (2026-10)"
+  ],
+  "later": [],
+  "target": "SE26",
+  "unclassified": 0
+ },
+ "prior_time_tally_sense-semantic-neural-speech-synthesis-from-brain-dynamics-via-spatial-graph-encoding": {
+  "window": "prior = first public before 2026-03",
+  "population_prior_unique": 19,
+  "design_counts": [
+   {
+    "design": "EEG encoder with a graph over electrode positions (GNN, GCN or GAT with an electrode adjacency)",
+    "n": 0,
+    "of": 19,
+    "tier": "confirmed"
+   },
+   {
+    "design": "no electrode graph (convolutional, recurrent, transformer, WaveNet, state-space or fully connected encoder)",
+    "n": 19,
+    "of": 19,
+    "tier": "confirmed"
+   }
+  ],
+  "prior_backbones": {
+   "DT17": "fully connected network (no source text in the collection)",
+   "CI19": "convolutional network",
+   "K19": "LSTM regression",
+   "ZH20": "convolutional network",
+   "KE22": "convolutional network",
+   "TH22": "convolutional and fully connected networks (no source text in the collection)",
+   "VL22": "convolutional network (VLAAI)",
+   "HQ23": "pre-layer-normalized transformer (no source text in the collection)",
+   "SW23": "adapted WaveNet (no source text in the collection)",
+   "CC24": "convolutional network with concatenation (no source text in the collection)",
+   "LI24": "WaveNet with cross-attention",
+   "FE24": "convolution blocks with S4 layers (FESDE)",
+   "AD24": "spatio-temporal convolution with a masked transformer decoder",
+   "LE25": "FESDE modules with a phoneme head (FE-Phoneme)",
+   "SD25": "convolutional codec with subject-identity removal",
+   "TGT": "Mamba and attention hybrid with S4 U-Net (SSM2Mel)",
+   "DM25": "multiscale fusion with convMamba (DMF2Mel)",
+   "BO25": "contrastive transformer, EEG aligned with the speech stimulus",
+   "DE26": "envelope context fusion (DECAF)"
+  },
+  "basis": "backbone of each prior study as recorded in this table; the 14 studies with source text in the collection build no graph over electrodes at their method passage (one cites a graph EEG emotion model among its references); the 5 without source text carry the backbone recorded for them here"
+ },
+ "usual_approach_sense-semantic-neural-speech-synthesis-from-brain-dynamics-via-spatial-graph-encoding": {
+  "design": "EEG encoder without an electrode graph (convolutional, state-space, recurrent or transformer)",
+  "n": 19,
+  "tier": "confirmed",
+  "population_unique": 19,
+  "pids": [
+   "arxiv-2406.08644",
+   "arxiv-2501.04844",
+   "arxiv-2501.10402",
+   "arxiv-2507.07526",
+   "pmc-9842721-vlaai"
+  ]
+ },
+ "recall_sample_sense-semantic-neural-speech-synthesis-from-brain-dynamics-via-spatial-graph-encoding": {
+  "pattern": "graph (neural|convolution|attention)|GCN|GNN|GAT|graph-based (EEG|encoder|network)|ChebNet|adjacency matrix, together with an EEG, ECoG, sEEG, intracortical or MEG term",
+  "scope": "main text of every paper in the collection with source text",
+  "papers_matched": 245,
+  "matched_with_speech_synthesis_terms": "read at the matching passage: none synthesizes speech with an electrode graph before 2026-03; graph EEG models in auditory attention detection and emotion recognition are classifiers; an sEEG Mandarin sentence decoder (2023-11) applies a GNN to articulation-attribute features, not electrodes; an imagined-speech thought-to-speech cascade (IJFMR, Jul-Aug 2026, concurrent) uses a graph attention network before text-to-speech",
+  "known_item_recall_seeds": [
+   "arxiv-2609.37601-sense"
+  ],
+  "known_item_recall": 1.0
+ },
+ "read_fulltext_sense-semantic-neural-speech-synthesis-from-brain-dynamics-via-spatial-graph-encoding": [
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "role": "target",
+   "loc": "Sec. 2",
+   "quote": "Graph-based approaches model electrode geometry with learned or biologically motivated adjacencies [25, 26], but are primarily applied to classification tasks such as emotion recognition."
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "role": "prior",
+   "loc": "Table II",
+   "quote": "CB-0 10.18 ± 0.11 9.58 ± 0.16 10.29 ± 0.35 27.10 ± 1.05 32.03 ± 1.48 28.34 ± 3.17"
+  },
+  {
+   "pid": "doi-10.1101-2023.11.05.562313",
+   "role": "prior",
+   "loc": "Results",
+   "quote": "we address this inherent relationship with a GNN as an articulation"
+  }
+ ],
+ "state_of_the_art_sense-semantic-neural-speech-synthesis-from-brain-dynamics-via-spatial-graph-encoding": {
+  "pid": "uef-kapoor26_thesis",
+  "year": 2026,
+  "timing": "concurrent",
+  "metric": "N400 held-out sentences (unseen speech), MCD and Mel-Corr; LaBraM full fine-tuning, EEG model pretrained on other recordings; meaning of the ± ranges not stated",
+  "value": "9.87 dB / 51.89",
+  "unit": "dB MCD / Mel-Corr"
+ },
+ "verdict_sense-semantic-neural-speech-synthesis-from-brain-dynamics-via-spatial-graph-encoding": {
+  "verdict": "standard",
+  "rule": "design new to the setting (0 of 19 prior) but its contribution is shown once and is small",
+  "basis": "Table 3: with the semantic loss added to both, the graph model leads FE-Phoneme by 0.11 dB MCD and 0.90 Mel-Corr on one held-out pair; training length differs (200k vs 100k iterations) and the 100k SENSE checkpoint (Table A.2) scores 10.24 dB."
  }
 }
