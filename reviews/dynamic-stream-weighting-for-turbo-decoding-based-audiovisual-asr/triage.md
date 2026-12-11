@@ -1,0 +1,14 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accept in part | The 2015 TASLP journal paper (doi:10.1109/TASLP.2015.2409785) is not in the collection and has no open copy, so its blind-estimation average cannot be taken. The 94.23% bound is the target's own re-run (Table 2), so the credit to the 2015 paper was wrong. | Verdict first sentence: 94.23% credited to the paper's Table 2; 90.45% bounded as "the group's 2014 conference result ... on a test set". M06 paragraph names the 2015 journal paper as the fuller test. verdict.json prior_best rewritten. Open item recorded in verification_status. |
+| 2 | accept | Target §4: 16 kHz audio with all 39 dimensions, development-set results. The 2014 paper uses ETSI-AFE features, 33 speakers and a test set. | M06 paragraph: "same corpus, noise types and levels (different audio front end; test rather than development set)". |
+| 3 | accept | Sensors 2022 Table 7 gives All~ 13.75 (*** against None). arXiv 2109.04894 (2021-09) Table III already has OW 17.10, BLSTM-DFN 16.09 and AO 27.83. | State-of-the-art line, Verdict and standing.today now cite 13.75 and date the comparison to 2021. Added notes s6, a1-a4, audit read_fulltext entries and state_of_the_art_<slug>. |
+| 4 | accept | The target's references [4], [12], [15] and [16] are turbo-decoding AVSR works (§2.2). The DOIs were checked: Receveur 2014 (book 2016) 10.1007/978-3-319-21834-2_16, Zeiler 2016 10.1109/ICASSP.2016.7472187. | Usual-approach line: "none in this population ..., although the target cites four earlier or [concurrent] turbo-decoding AVSR works". Both works added to the references and the Appendix. |
+| 5 | accept in part | Meutzner et al., ICASSP 2017 (doi:10.1109/ICASSP.2017.7953172) exists and is same-group and [concurrent]. It is not in the collection, so only its title is used. The evaluator's abstract details are not used. | One sentence in the state-of-the-art paragraph, plus a mention in the Appendix and the audit. |
+| 6 | accept | Target §3 and §3.2 against the EM method of the earlier work (as summarised in the 2014 paper, §4). | Verdict last sentence and the first claims-outrun bullet now name degrees of freedom and criterion, not search size. |
+| 7 | accept | M13 reports no cost; M12 departs from held-out testing by design. | M13 changed to not_reported. M12 note: both oracle comparators share the development set. |
+| 8 | accept | Target §4 states speaker-dependent models, voiced GRID sentences and 51 words. | Row en fields set via --en (task, vocabulary, speaker, mode, key_result, limitations). |
+| 9 | accept | The audit shows known-item recall 0.67 for the dynamic-weighting count. | "upper bounds" removed from the Appendix inclusion rule and the audit note. |
+| 10 | accept | Rule 9. | short now says "coupled-HMM decoder". |
