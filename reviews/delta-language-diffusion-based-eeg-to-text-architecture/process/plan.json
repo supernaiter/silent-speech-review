@@ -1,0 +1,78 @@
+{
+ "slug": "delta-language-diffusion-based-eeg-to-text-architecture",
+ "target": "arxiv-2511.21746",
+ "first_public": "2025-11",
+ "window": "prior before 2025-05; concurrent 2025-05 to 2026-05; later after 2026-05",
+ "slots": {
+  "M06": {
+   "class": "changed",
+   "topics": [
+    {
+     "topic": "pretrained-language-model-brain-text-decoder",
+     "inclusion_rule": "Scalp-EEG (incl. M/EEG) decoders whose output is multi-word text, first public before 2025-05, labelled by text decoder class (pretrained autoregressive LM, CTC, attention from scratch, keystroke classifier, diffusion or iterative masked decoder) and by EEG discretization. Boundary: isolated-unit classifiers, retrieval without generation, ECoG and fMRI decoders, reviews and datasets excluded; target-cited EEG text decoders without source text included.",
+     "pattern": "EEG + (open vocabulary|EEG-to-text|brain-to-text|sentence decoding|text generation|BLEU|ROUGE|BART|T5|GPT-2|LLaMA|language model)",
+     "design_field": "decoder class",
+     "metric": "BLEU-1 / ROUGE-1 F without teacher forcing; content recall vs noise"
+    }
+   ],
+   "note": "Includes the masked pre-training of the decoder LM on EEG tokens (M03 cell refers here)."
+  },
+  "M03": {
+   "class": "changed",
+   "note": "Masked EEG-token pre-training of the decoder; discussed within M06 because it pre-trains the decoder, not an encoder; no audit."
+  },
+  "M12": {
+   "class": "incidental",
+   "topics": [
+    {
+     "topic": "brain-text-generation-test-controls",
+     "inclusion_rule": "Same 18-study population, labelled by input control (trained and tested on shuffled, random or noise input, or scored against a brain-free null) and stated sentence-disjoint split.",
+     "pattern": "random input|shuffled input|Gaussian noise|noise input|chance level|permutation test|null model",
+     "design_field": "input control",
+     "metric": "EEG minus noise score"
+    }
+   ],
+   "note": "Raised because the reprinted baselines and the missing control undo the paper's central claim of gains over SOTA."
+  },
+  "M01": {
+   "class": "inherited",
+   "lineage": "ZuCo"
+  },
+  "M02": {
+   "class": "inherited",
+   "lineage": "ZuCo"
+  },
+  "M04": {
+   "class": "inherited",
+   "lineage": "ZuCo"
+  },
+  "M05": {
+   "class": "inherited",
+   "lineage": "ZuCo / Wang and Ji word-level features"
+  },
+  "M07": {
+   "class": "inherited",
+   "lineage": "pretrained LM decoder (Wang and Ji)"
+  },
+  "M08": {
+   "class": "inherited",
+   "lineage": "Wang and Ji"
+  },
+  "M09": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M10": {
+   "class": "inherited",
+   "lineage": "offline"
+  },
+  "M11": {
+   "class": "inherited",
+   "lineage": "ZuCo"
+  },
+  "M13": {
+   "class": "inherited",
+   "lineage": "offline"
+  }
+ }
+}

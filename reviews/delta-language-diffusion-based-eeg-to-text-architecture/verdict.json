@@ -1,0 +1,12 @@
+{
+ "short": "Level with earlier free-running ZuCo results on splits sharing sentences (21.9 vs 22.0 BLEU-1); its baselines repeat an earlier paper's numbers and no noise test shows the text comes from EEG.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "ZuCo EEG-to-text from word-level features, generation without teacher forcing, BLEU-1 and ROUGE-1 F",
+  "paper": "21.93 BLEU-1, 17.24 ROUGE-1 F (ZuCo 1.0 and 2.0, 2,562 test sentences, split rule ambiguous, one run)",
+  "prior_best": "22.02 BLEU-1, 18.33 ROUGE-1 F for a UniCoRN rerun without teacher forcing on a ZuCo 1.0 split that shares sentences between training and test; 14.02 and 11.95 on a split without shared sentences [@yin2023rethinking]",
+  "today": "[concurrent] SemKey: 8.98 BLEU-1 on standard references with a sentence-disjoint split, and 2.71% content recall from EEG against 0.04% from Gaussian noise [@wang2026escaping]",
+  "basis": "The headline equals the best earlier free-running score only on splits that share sentences; it is 7.91 points above the best sentence-disjoint value, and no noise-input or sentence-disjoint result is reported."
+ },
+ "position": "DELTA's headline, 21.93 BLEU-1 and 17.24 ROUGE-1 F on ZuCo word-level EEG without teacher forcing (Table 1) [@jeon2025delta], is level with the best earlier free-running result on a split sharing sentences between training and test, 22.02 and 18.33 for a UniCoRN rerun, and 7.91 BLEU-1 points above its 14.02 on unseen sentences [@yin2023rethinking]; today the [concurrent] SemKey reaches 8.98 BLEU-1 on a sentence-disjoint split and separates EEG from noise, 2.71% against 0.04% content recall [@wang2026escaping], a test DELTA lacks. The lead of up to 5.37 points over autoregressive baselines (Abstract) does not stand: all 24 word-level baseline values are identical, to two decimals, to Table 2 of Jo and colleagues' 2024 arXiv version, for models on continuous ZuCo 1.0 features [@jo2025evaluating]. The decoder, residual-quantized EEG tokens fed to a masked diffusion language model, is new among 20 earlier EEG text decoders (Appendix) but standard: no ablation credits a gain to it. Evaluation is behind: three earlier EEG decoders test noise or shuffled input [@yin2023rethinking; @jo2025evaluating; @li2025brainecho], and DELTA reports no such control and no repeated runs (Sec. 3)."
+}
