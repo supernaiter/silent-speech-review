@@ -492,6 +492,93 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech-related or neural-signal decoders (any modality) whose text ties test-time or online adaptation, or inference, to latency, runtime, memory, compute, power or wearability. Boundary: training-only cost is excluded; privacy or edge-suitability claims without a measurement count as pattern matches only; versions count once.
 - Used in: [NeuroTTT: Bridging Pretrain–Downstream Task Misalignment in EEG Foundation Models via Test-Time Training](../../reviews/neurottt-bridging-pretraining-downstream-task-misalignment-in-eeg-foundation-models-via-test-tim/)
 
+## video-to-speech-compute-cost-reporting
+
+- Table: [`video-to-speech-compute-cost-reporting.csv`](video-to-speech-compute-cost-reporting.csv) (6075 slot-filled, 165 pattern match, usual design in 32, 5 read in full)
+- Inclusion rule: The 54 video-to-speech systems of the shared population (speech waveform synthesized from talking-face or lip video, audio muted at test; include and exclude decisions as in the M06 video-to-speech-flow-matching-decoder topic table), each labelled by the inference cost its main text reports for its own system: an operation count (FLOPs or multiply-accumulates), a parameter count, a measured run time or latency, an analytic latency estimate, or none. Boundary: motivation-only mentions of real time or mobile use, parameter figures given only to equalize ablation variants, and counts for other systems are not reports; a mobile application front end with server-side inference is not on-device inference; versions count once. Labels are assigned for the 40 systems first public before 2025-02; [concurrent] and [later] reports are listed separately.
+- Used in: [LightL2S: Ultra-Low Complexity Lip-to-Speech Synthesis for Multi-Speaker Scenarios](../../reviews/lightl2s-ultra-low-complexity-lip-to-speech-synthesis-for-multi-speaker-scenarios/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Vid2speech: Speech Reconstruction from Silent Video (CVPR 2017) |  |  |
+| Improved Speech Reconstruction from Silent Video (Ephrat & Peleg ICCV 2017) |  |  |
+| Lip2AudSpec: Speech reconstruction from silent lip movements video |  |  |
+| Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed |  |  |
+| Lipper: Synthesizing Thy Speech using Multi-View Lipreading |  |  |
+| Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis |  |  |
+| End-to-End Video-To-Speech Synthesis using Generative Adversarial Networks |  |  |
+| Towards a practical lip-to-speech conversion system using deep neural networks and mobile application frontend | 2021 |  |
+| Speaker disentanglement in video-to-speech conversion | 2021 |  |
+| Facetron: A Multi-speaker Face-to-Speech Model based on Cross-modal Latent Representations |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| VCVTS: Multi-Speaker Video-to-Speech Synthesis via Cross-Modal Knowledge Transfer from Voice Conversion | 2022 |  |
+| Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video |  |  |
+| Lip to Speech Synthesis with Visual Context Attentional GAN | 2022 |  |
+| SVTS: Scalable Video-to-Speech Synthesis | 2022 |  |
+| Learning Speaker-specific Lip-to-Speech Generation |  |  |
+| FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis | 2022 |  |
+| Lip-to-Speech Synthesis for Arbitrary Speakers in the Wild | 2022 |  |
+| ReVISE: Self-Supervised Speech Resynthesis with Visual Input for Universal and Generalized Speech Enhancement |  |  |
+| Lip-to-Speech Synthesis in the Wild with Multi-task Learning | 2023 |  |
+| On the Audio-visual Synchronization for Lip-to-Speech Synthesis | 2023 |  |
+| Zero-Shot Personalized Lip-to-Speech Synthesis with Face Image Based Voice Control | 2023 |  |
+| Intelligible Lip-to-Speech Synthesis with Speech Units | 2023 |  |
+| LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading |  |  |
+| Large-scale unsupervised audio pre-training for video-to-speech synthesis | 2023 |  |
+| RobustL2S: Speaker-Specific Lip-to-Speech Synthesis exploiting Self-Supervised Representations | 2023 |  |
+| Audio-visual video-to-speech synthesis with synthesized input audio | 2023 |  |
+| DiffV2S: Diffusion-based Video-to-Speech Synthesis with Vision-guided Speaker Embedding | 2023 |  |
+| Let There Be Sound: Reconstructing High Quality Speech from Silent Videos | 2024 |  |
+| Towards Accurate Lip-to-Speech Synthesis in-the-Wild | 2023 |  |
+| V2SFlow: Video-to-Speech Generation with Speech Decomposition and Rectified Flow | 2025 |  |
+| NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing |  |  |
+| DiVISe: Direct Visual-Input Speech Synthesis Preserving Speaker Characteristics And Intelligibility | 2025 |  |
+| Shushing! Let’s Imagine an Authentic Speech from the Silent Video | 2025 |  |
+| From Faces to Voices: Learning Hierarchical Representations for High-quality Video-to-Speech | 2025 |  |
+| LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models | 2025 |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2026 |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2025 |  |
+| LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning | 2026 |  |
+| LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning | 2025 |  |
+| LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency | 2026 |  |
+| LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency | 2026 |  |
+| SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis | 2026 |  |
+| SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis | 2026 |  |
+| Hierarchical Codec Diffusion for Video-to-Speech Generation | 2026 |  |
+| Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | 2026 |  |
+| Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | 2026 |  |
+| From Faces to Voices: Learning Hierarchical Representations for High-quality Video-to-Speech | 2025 |  |
+| On the Audio-visual Synchronization for Lip-to-Speech Synthesis | 2023 |  |
+| On the Audio-visual Synchronization for Lip-to-Speech Synthesis | 2023 |  |
+| Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis | 2020 |  |
+| DiffV2S: Diffusion-based Video-to-Speech Synthesis with Vision-guided Speaker Embedding | 2023 |  |
+| Integrated visual transformer and flash attention for lip-to-speech generation | 2024 |  |
+| doi-10.1109-taslp-2017-2716178 | 2017 |  |
+| Generating Intelligible Audio Speech from Visual Speech | 2017 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| Reconstructing intelligible audio speech from visual speech features | 2015 |  |
+| Silent2Sound: Visual-to-Sound Audio Speech Reconstruction Using Lip-Reading AI | 2026 |  |
+| Intelligible Lip-to-Speech Synthesis with Speech Units | 2023 |  |
+| Intelligible Lip-to-Speech Synthesis with Speech Units | 2023 |  |
+| Reconstructing intelligible audio speech from visual speech features | 2015 |  |
+| Reconstructing intelligible audio speech from visual speech features | 2015 |  |
+| LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
+| LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
+| LightL2S: Ultra-Low Complexity Lip-to-Speech Synthesis for Multi-Speaker Scenarios | 2025 |  |
+| LightL2S: Ultra-Low Complexity Lip-to-Speech Synthesis for Multi-Speaker Scenarios | 2025 |  |
+| Vocoder-Based Speech Synthesis from Silent Videos | 2020 |  |
+| Vocoder-Based Speech Synthesis from Silent Videos |  |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2025 |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2025 |  |
+| LipSound: Neural Mel-spectrogram Reconstruction for Lip Reading | 2019 |  |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos | 2019 |  |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos |  |  |
+| Video-Driven Speech Reconstruction Using Generative Adversarial Networks | 2019 |  |
+| Real-Time Lip Reading and Speech Synthesis Using CTC-CNN-BiLSTM Networks with Flask Deployment | 2024 |  |
+| Integrated visual transformer and flash attention for lip-to-speech generation GAN | 2024 |  |
+| Integrated visual transformer and flash attention for lip-to-speech | 2024 |  |
+| Audio-Visual Speech Reconstruction Using Hybrid Deep Learning with Conditional Random Fields and Intelligent Chasing Optimization | 2024 |  |
+
 ## wearable-speech-sensor-on-device-inference
 
 - Table: [`wearable-speech-sensor-on-device-inference.csv`](wearable-speech-sensor-on-device-inference.csv) (6075 slot-filled, 30 pattern match, usual design in 24, 5 read in full)

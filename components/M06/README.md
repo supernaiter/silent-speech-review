@@ -5619,6 +5619,93 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Include studies that synthesize a speech waveform from video of the talking face or lips (silent or with audio muted at test) and report the acoustic representation and how it is turned into a waveform. Boundary: exclude audio-visual speech enhancement or separation that takes noisy audio at test, talking-head generation (speech to video), text-only lip reading and video-to-text-to-TTS pipelines; count versions of one study once.
 - Used in: [Audio-visual video-to-speech synthesis with synthesized input audio](../../reviews/audio-visual-video-to-speech-synthesis-with-synthesized-input-audio/), [Beyond Intelligibility: Minute-Long Lip-to-Speech](../../reviews/beyond-intelligibility-minute-long-lip-to-speech/), [FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis](../../reviews/fastlts-non-autoregressive-end-to-end-unconstrained-lip-to-speech-synthesis/), [Generating Intelligible Audio Speech From Visual Speech](../../reviews/generating-intelligible-audio-speech-from-visual-speech/), [Improved Speech Reconstruction from Silent Video](../../reviews/improved-speech-reconstruction-from-silent-video/), [Intelligible Lip-to-Speech Synthesis with Speech Units](../../reviews/intelligible-lip-to-speech-synthesis-with-speech-units/), [Large-scale unsupervised audio pre-training for video-to-speech synthesis](../../reviews/large-scale-unsupervised-audio-pre-training-for-video-to-speech-synthesis/), [Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis](../../reviews/learning-individual-speaking-styles-for-accurate-lip-to-speech-synthesis/), [Lip to Speech Synthesis with Visual Context Attentional GAN](../../reviews/lip-to-speech-synthesis-with-visual-context-attentional-gan/), [Lip2AudSpec: Speech Reconstruction from Silent Lip Movements Video](../../reviews/lip2audspec-speech-reconstruction-from-silent-lip-movements-video/), [Lipper: Synthesizing Thy Speech using Multi-View Lipreading](../../reviews/lipper-synthesizing-thy-speech-using-multi-view-lipreading/), [Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video](../../reviews/multi-modality-associative-bridging-through-memory-speech-sound-recollected-from-face-video/), [NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing](../../reviews/naturall2s-end-to-end-high-quality-multispeaker-lip-to-speech-synthesis-with-differential-digita/), [Reconstructing intelligible audio speech from visual speech features](../../reviews/reconstructing-intelligible-audio-speech-from-visual-speech-features/), [RobustL2S: Speaker-Specific Lip-to-Speech Synthesis exploiting Self-Supervised Representations](../../reviews/robustl2s-speaker-specific-lip-to-speech-synthesis-exploiting-self-supervised-representations/), [SVTS: Scalable Video-to-Speech Synthesis](../../reviews/svts-scalable-video-to-speech-synthesis/), [Vid2speech: Speech Reconstruction from Silent Video](../../reviews/vid2speech-speech-reconstruction-from-silent-video/), [Video-Driven Speech Reconstruction using Generative Adversarial Networks](../../reviews/video-driven-speech-reconstruction-using-generative-adversarial-networks/), [Vocoder-Based Speech Synthesis from Silent Videos](../../reviews/vocoder-based-speech-synthesis-from-silent-videos/), [Zero-Shot Personalized Lip-to-Speech Synthesis with Face Image Based Voice Control](../../reviews/zero-shot-personalized-lip-to-speech-synthesis-with-face-image-based-voice-control/)
 
+## video-to-speech-visual-encoder-efficiency
+
+- Table: [`video-to-speech-visual-encoder-efficiency.csv`](video-to-speech-visual-encoder-efficiency.csv) (7345 slot-filled, 165 pattern match, usual design in 16, 4 read in full)
+- Inclusion rule: The 54 video-to-speech systems of the shared population (as in the M13 topic of this review), each prior system labelled by the visual encoder its main text names for its own model: ResNet-based (a 3D stem with a 2D ResNet, or AV-HuBERT, whose video front end is a ResNet), a plain stack of 3D or 2D convolutions, a mobile backbone (MobileNet, ShuffleNet, MoViNet, EfficientNet, GhostNet, SqueezeNet or depthwise-separable blocks), a transformer front end, handcrafted features, or not named; and whether its sequence model is a Zipformer. Boundary: encoders named only in related work, in references or for an auxiliary face or speaker model do not count; versions count once.
+- Used in: [LightL2S: Ultra-Low Complexity Lip-to-Speech Synthesis for Multi-Speaker Scenarios](../../reviews/lightl2s-ultra-low-complexity-lip-to-speech-synthesis-for-multi-speaker-scenarios/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Vid2speech: Speech Reconstruction from Silent Video (CVPR 2017) |  |  |
+| Improved Speech Reconstruction from Silent Video (Ephrat & Peleg ICCV 2017) |  |  |
+| Lip2AudSpec: Speech reconstruction from silent lip movements video |  |  |
+| Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed |  |  |
+| Lipper: Synthesizing Thy Speech using Multi-View Lipreading |  |  |
+| Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis |  |  |
+| End-to-End Video-To-Speech Synthesis using Generative Adversarial Networks |  |  |
+| Towards a practical lip-to-speech conversion system using deep neural networks and mobile application frontend | 2021 |  |
+| Speaker disentanglement in video-to-speech conversion | 2021 |  |
+| Facetron: A Multi-speaker Face-to-Speech Model based on Cross-modal Latent Representations |  |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading |  |  |
+| VCVTS: Multi-Speaker Video-to-Speech Synthesis via Cross-Modal Knowledge Transfer from Voice Conversion | 2022 |  |
+| Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Video |  |  |
+| Lip to Speech Synthesis with Visual Context Attentional GAN | 2022 |  |
+| SVTS: Scalable Video-to-Speech Synthesis | 2022 |  |
+| Learning Speaker-specific Lip-to-Speech Generation |  |  |
+| FastLTS: Non-Autoregressive End-to-End Unconstrained Lip-to-Speech Synthesis | 2022 |  |
+| Lip-to-Speech Synthesis for Arbitrary Speakers in the Wild | 2022 |  |
+| ReVISE: Self-Supervised Speech Resynthesis with Visual Input for Universal and Generalized Speech Enhancement |  |  |
+| Lip-to-Speech Synthesis in the Wild with Multi-task Learning | 2023 |  |
+| On the Audio-visual Synchronization for Lip-to-Speech Synthesis | 2023 |  |
+| Zero-Shot Personalized Lip-to-Speech Synthesis with Face Image Based Voice Control | 2023 |  |
+| Intelligible Lip-to-Speech Synthesis with Speech Units | 2023 |  |
+| LipVoicer: Generating Speech from Silent Videos Guided by Lip Reading |  |  |
+| Large-scale unsupervised audio pre-training for video-to-speech synthesis | 2023 |  |
+| RobustL2S: Speaker-Specific Lip-to-Speech Synthesis exploiting Self-Supervised Representations | 2023 |  |
+| Audio-visual video-to-speech synthesis with synthesized input audio | 2023 |  |
+| DiffV2S: Diffusion-based Video-to-Speech Synthesis with Vision-guided Speaker Embedding | 2023 |  |
+| Let There Be Sound: Reconstructing High Quality Speech from Silent Videos | 2024 |  |
+| Towards Accurate Lip-to-Speech Synthesis in-the-Wild | 2023 |  |
+| V2SFlow: Video-to-Speech Generation with Speech Decomposition and Rectified Flow | 2025 |  |
+| NaturalL2S: End-to-End High-quality Multispeaker Lip-to-Speech Synthesis with Differential Digital Signal Processing |  |  |
+| DiVISe: Direct Visual-Input Speech Synthesis Preserving Speaker Characteristics And Intelligibility | 2025 |  |
+| Shushing! Let’s Imagine an Authentic Speech from the Silent Video | 2025 |  |
+| From Faces to Voices: Learning Hierarchical Representations for High-quality Video-to-Speech | 2025 |  |
+| LipDiffuser: Lip-to-Speech Generation with Conditional Diffusion Models | 2025 |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2026 |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2025 |  |
+| LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning | 2026 |  |
+| LTA-L2S: Lexical Tone-Aware Lip-to-Speech Synthesis for Mandarin with Cross-Lingual Transfer Learning | 2025 |  |
+| LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency | 2026 |  |
+| LipSody: Lip-to-Speech Synthesis with Enhanced Prosody Consistency | 2026 |  |
+| SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis | 2026 |  |
+| SLD-L2S: Hierarchical Subspace Latent Diffusion for High-Fidelity Lip to Speech Synthesis | 2026 |  |
+| Hierarchical Codec Diffusion for Video-to-Speech Generation | 2026 |  |
+| Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | 2026 |  |
+| Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | 2026 |  |
+| From Faces to Voices: Learning Hierarchical Representations for High-quality Video-to-Speech | 2025 |  |
+| On the Audio-visual Synchronization for Lip-to-Speech Synthesis | 2023 |  |
+| On the Audio-visual Synchronization for Lip-to-Speech Synthesis | 2023 |  |
+| Learning Individual Speaking Styles for Accurate Lip to Speech Synthesis | 2020 |  |
+| DiffV2S: Diffusion-based Video-to-Speech Synthesis with Vision-guided Speaker Embedding | 2023 |  |
+| Integrated visual transformer and flash attention for lip-to-speech generation | 2024 |  |
+| doi-10.1109-taslp-2017-2716178 | 2017 |  |
+| Generating Intelligible Audio Speech from Visual Speech | 2017 |  |
+| LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading | 2022 |  |
+| Reconstructing intelligible audio speech from visual speech features | 2015 |  |
+| Silent2Sound: Visual-to-Sound Audio Speech Reconstruction Using Lip-Reading AI | 2026 |  |
+| Intelligible Lip-to-Speech Synthesis with Speech Units | 2023 |  |
+| Intelligible Lip-to-Speech Synthesis with Speech Units | 2023 |  |
+| Reconstructing intelligible audio speech from visual speech features | 2015 |  |
+| Reconstructing intelligible audio speech from visual speech features | 2015 |  |
+| LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
+| LipAdapter: Text-to-Video Alignment is All You Need for Lip-to-Speech | 2026 |  |
+| LightL2S: Ultra-Low Complexity Lip-to-Speech Synthesis for Multi-Speaker Scenarios | 2025 |  |
+| LightL2S: Ultra-Low Complexity Lip-to-Speech Synthesis for Multi-Speaker Scenarios | 2025 |  |
+| Vocoder-Based Speech Synthesis from Silent Videos | 2020 |  |
+| Vocoder-Based Speech Synthesis from Silent Videos |  |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2025 |  |
+| RESOUND: Speech Reconstruction from Silent Videos via Acoustic-Semantic Decomposed Modeling | 2025 |  |
+| LipSound: Neural Mel-spectrogram Reconstruction for Lip Reading | 2019 |  |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos | 2019 |  |
+| Hush-Hush Speak: Speech Reconstruction Using Silent Videos |  |  |
+| Video-Driven Speech Reconstruction Using Generative Adversarial Networks | 2019 |  |
+| Real-Time Lip Reading and Speech Synthesis Using CTC-CNN-BiLSTM Networks with Flask Deployment | 2024 |  |
+| Integrated visual transformer and flash attention for lip-to-speech generation GAN | 2024 |  |
+| Integrated visual transformer and flash attention for lip-to-speech | 2024 |  |
+| Audio-Visual Speech Reconstruction Using Hybrid Deep Learning with Conditional Random Fields and Intelligent Chasing Optimization | 2024 |  |
+
 ## visual-frontend-spatial-pooling
 
 - Table: [`visual-frontend-spatial-pooling.csv`](visual-frontend-spatial-pooling.csv) (7345 slot-filled, 1116 pattern match, usual design in 254, 5 read in full)
