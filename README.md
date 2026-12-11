@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **675 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **676 silent speech interface (SSI) papers** (1994–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (52) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (280) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (256) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (23) · [Other sensors](#other-sensors) (20)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (52) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (280) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (8) · [Lip & face video](#lip--face-video) (256) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (23) · [Other sensors](#other-sensors) (20)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 653; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 654; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -471,6 +471,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2023 | [IR-UWB Radar-Based Contactless Silent Speech Recognition of Vowels, Consonants, Words, and Phrases](reviews/ir-uwb-radar-based-contactless-silent-speech-recognition-of-vowels-consonants-words-and-phrases/) | Contactless silent speech recognition | 56 items: 8 vowels, 11 consonants, 25 words, 12 phrases | Within-speaker; 20 participants for syllables, 4 for words and phrases | Not stated | Silent articulation | 86.47% vowels, 81.59% consonants, 88.95% words, 96.88% phrases (leave-one-out CV, upper radar) |
 | 2022 | [Movement Detection of Tongue and Related Body Parts Using IR-UWB Radar](reviews/movement-detection-of-tongue-and-related-body-parts-using-ir-uwb-radar/) | Binary tongue-movement classification | 2 classes | Speaker-dependent | Not stated | Offline | >=90% accuracy per participant, 2 tongue states, 4 participants |
 | 2021 | [RaSSpeR: Radar-based Silent Speech Recognition](reviews/rassper-radar-based-silent-speech-recognition/) | Isolated-word recognition from FMCW radar | 13 European Portuguese words | 3 speakers, per-speaker models | One session per speaker | Not stated (speak at a normal rhythm) | 0.826 mean accuracy, Bagging, per-speaker 5-fold CV |
+| 2016 | [Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar](reviews/towards-contactless-silent-speech-recognition-based-on-detection-of-active-and-visible-articulators/) | Isolated silent word recognition | 10 English digits; 5 vowels | 5 male speakers, per-speaker templates | One session per speaker | Silent articulation | 84.5% mean accuracy on 10 digits (Table 4) against 61.4% with conventional CLEAN |
 
 ## Lip & face video
 

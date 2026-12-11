@@ -7914,7 +7914,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`radar-word-recognition-features-and-classifier.csv`](radar-word-recognition-features-and-classifier.csv) (7345 slot-filled, 35 pattern match, usual design in 2, 4 read in full)
 - Inclusion rule: Recognition (classification or decoding) of speech items from radar or other RF sensing of the face or articulators (impulse, FMCW, SFCW or CW radar, microwave antennas, Wi-Fi channel sensing, RFID or backscatter), first public at any date, versions merged by title. Excluded: acoustic sonar and ultrasonic sensing, throat microphones, neural telemetry, articulator characterization or movement detection without speech items, voiced-speech audio recovery without recognition, datasets without a recognizer, reviews, and works the target cites that use other signals. Chronology from the first-public month: prior before 2021-02, concurrent 2021-02 to 2022-02, later after.
-- Used in: [RaSSpeR: Radar-based Silent Speech Recognition](../../reviews/rassper-radar-based-silent-speech-recognition/)
+- Used in: [RaSSpeR: Radar-based Silent Speech Recognition](../../reviews/rassper-radar-based-silent-speech-recognition/), [Towards Contactless Silent Speech Recognition Based on Detection of Active and Visible Articulators Using IR-UWB Radar](../../reviews/towards-contactless-silent-speech-recognition-based-on-detection-of-active-and-visible-articulators/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
