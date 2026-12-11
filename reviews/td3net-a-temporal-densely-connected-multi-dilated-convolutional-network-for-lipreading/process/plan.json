@@ -1,0 +1,35 @@
+{
+ "target": "arxiv-2506.16073",
+ "pids": [
+  "arxiv-2506.16073"
+ ],
+ "first_public": "2025-06",
+ "window": "prior before 2024-12; [concurrent] 2024-12 to 2025-12; [later] after 2025-12",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "LRW and LRW-1000 broadcast word clips",
+  "M02": "Word labels only",
+  "M03": "From scratch; AdamW, cosine schedule, crop, flip, mixup; no time masking",
+  "M04": "Overt speech video, visual only",
+  "M05": "Grey-scale mouth crop, 96x96, random 88x88 crop",
+  "M07": "Word-boundary input in one variant only",
+  "M08": "One of 500 or 1000 words",
+  "M09": "Offline",
+  "M10": "Offline",
+  "M11": "Benchmark labels and official splits",
+  "M12": "Mean and SD of three runs; grid and checkpoint scored on the test split",
+  "M13": "Back-end parameters, FLOPs and test-set throughput; causal use claimed"
+ },
+ "topics": [
+  {
+   "topic": "word-lipreading-back-end-dilation-design",
+   "slot": "M06",
+   "reuse": null,
+   "inclusion_rule": "Lip-reading decoders whose text or component records mention LRW or LRW-1000 / CAS-VSR-W1K (a mention filter; some report results only on other data) in the shared lip-reading population (decoders named in title or component records; surveys, datasets, perception, synthesis and other non-decoder titles removed; versions merged by real title; target excluded), dated against the target's first public month 2025-06: prior before 2024-12, [concurrent] 2024-12 to 2025-12, [later] after; plus the four LRW decoders the target cites that are outside the collection. Classified by temporal back end: MS-TCN or DC-TCN used as the system's own back end (every multi-scale-TCN and dense-TCN keyword hit classified at the matching passage as used or mentioned), and by dilation design: one dilation per layer versus a separate dilation for each skip-connected input (every dilation keyword hit classified; per-input dilation terms also run over the whole collection). Boundary: a study that only compares or cites a back end is not a user; generic TCN hits outside the MS-TCN / DC-TCN family are not classified, so the 13 users are a lower bound for temporal-convolution back ends.",
+   "metric": "LRW top-1 accuracy, no word-boundary input; higher is better"
+  }
+ ]
+}

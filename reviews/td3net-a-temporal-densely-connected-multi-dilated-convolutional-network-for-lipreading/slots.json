@@ -1,0 +1,132 @@
+{
+ "M01": {
+  "choice": "LRW and LRW-1000 broadcast word clips",
+  "field": "As in the benchmarks",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Benchmark recordings.",
+  "sota": "–",
+  "n": null
+ },
+ "M02": {
+  "choice": "Word labels only",
+  "field": "Word labels",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "No auxiliary or audio-derived targets.",
+  "sota": "–",
+  "n": null
+ },
+ "M03": {
+  "choice": "From scratch; AdamW, cosine schedule, crop, flip, mixup; no time masking",
+  "field": "Recipe of [@ma2021dctcn]",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Time masking, the strongest augmentation in [@ma2022training], is not used.",
+  "sota": "–",
+  "n": null
+ },
+ "M04": {
+  "choice": "Overt speech video, visual only",
+  "field": "As in LRW",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Audio unused.",
+  "sota": "–",
+  "n": null
+ },
+ "M05": {
+  "choice": "Grey-scale mouth crop, 96x96, random 88x88 crop",
+  "field": "As in [@martinez2020tcn]",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Landmark-aligned crops on LRW; provided crops on LRW-1000.",
+  "sota": "–",
+  "n": null
+ },
+ "M06": {
+  "choice": "Dense temporal back end with a separate dilation for each skip-connected input, nested dense blocks",
+  "field": "MS-TCN or DC-TCN back end, one dilation per layer",
+  "matched": 13,
+  "matched_tier": "confirmed",
+  "verdict": "ahead",
+  "note": "0 of 82 earlier LRW decoders use per-input dilation; +1.62 points over re-implemented DC-TCN under one recipe, three runs, fewer parameters and FLOPs.",
+  "sota": "[@ahn2024syncvsr] (2024): 93.2% LRW, not a back-end test",
+  "n": 82
+ },
+ "M07": {
+  "choice": "Word-boundary input in one variant only",
+  "field": "As in [@ma2022training]",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Boundaries lift LRW from 89.54% to 91.41%.",
+  "sota": "–",
+  "n": null
+ },
+ "M08": {
+  "choice": "One of 500 or 1000 words",
+  "field": "As in the benchmarks",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Closed vocabulary; isolated words only.",
+  "sota": "–",
+  "n": null
+ },
+ "M09": {
+  "choice": "Offline",
+  "field": "Offline",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "not_applicable",
+  "note": "Offline classification.",
+  "sota": "–",
+  "n": null
+ },
+ "M10": {
+  "choice": "Offline",
+  "field": "Offline",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "not_applicable",
+  "note": "Offline classification.",
+  "sota": "–",
+  "n": null
+ },
+ "M11": {
+  "choice": "Benchmark labels and official splits",
+  "field": "As in the benchmarks",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "No new references.",
+  "sota": "–",
+  "n": null
+ },
+ "M12": {
+  "choice": "Mean and SD of three runs; grid and checkpoint scored on the test split",
+  "field": "One value per system",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "standard",
+  "note": "Table 1 omits the 90.4% of reference [5]; test-set selection does not undo the back-end ranking.",
+  "sota": "–",
+  "n": null
+ },
+ "M13": {
+  "choice": "Back-end parameters, FLOPs and test-set throughput; causal use claimed",
+  "field": "Parameters or FLOPs where reported",
+  "matched": null,
+  "matched_tier": "slot-filled (no count shown)",
+  "verdict": "not_reported",
+  "note": "No causal-mode accuracy or per-clip latency; released layers pad over future frames.",
+  "sota": "–",
+  "n": null
+ }
+}

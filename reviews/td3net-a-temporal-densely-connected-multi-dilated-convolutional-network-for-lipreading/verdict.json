@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on LRW (89.54% against an earlier 90.4% it cites but omits), best on LRW-1000 with boundaries. Per-input dilation is a real back-end gain; the causal claim is untested.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRW word-level lip reading, top-1 accuracy, visual only, single model, no word-boundary input, trained on LRW only",
+  "paper": "89.54% (ResNet-18 front end; 89.86% with EfficientNetV2-S), mean of three runs",
+  "prior_best": "90.4% [@ma2022training], same ResNet-18 + DC-TCN pipeline from scratch; 93.2% [@ahn2024syncvsr] with audio-token targets",
+  "today": "93.2% [@ahn2024syncvsr]; 90.4% [@ma2022training] without audio targets or external data",
+  "basis": "Matched on benchmark, front end, training data and boundary use; the 90.4% recipe adds time masking. On LRW-1000 with boundaries the paper (59.20%) was above every earlier value (58.2%), and [concurrent] [@xue2025infosyncnet] now reports 60.7%."
+ },
+ "position": "On LRW without word boundaries the single model of [@lee2025td3net] at 89.54% stood 0.86 points below the 90.4% of an earlier ResNet-18 + DC-TCN trained on LRW alone [@ma2022training] and 3.66 points below the 93.2% of [@ahn2024syncvsr], which adds audio-token targets; on LRW-1000 with boundaries its 59.20% topped every earlier value (58.2% [@ahn2024syncvsr]), and [concurrent] [@xue2025infosyncnet] now reports 60.7%. The one changed component, the temporal back end, is ahead: none of 82 earlier LRW / LRW-1000 decoders gives each skip-connected input its own dilation (Appendix), and under the training recipe of [@ma2021dctcn] it beats that back end by 1.62 points over three runs (Table 2). The claim to beat all existing methods under single inference (§4.3) fails against that 90.4%, which the paper cites but leaves out of Table 1, and the back-end lead was never measured with time masking. The causal, real-time suitability argued in §5.3 is untested, and the released back end reads future frames."
+}
