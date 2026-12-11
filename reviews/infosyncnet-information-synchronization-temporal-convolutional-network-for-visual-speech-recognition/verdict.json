@@ -1,0 +1,12 @@
+{
+ "short": "Its 60.7% on LRW-1000 beat the best earlier 58.17%, but its 92.0% on LRW trailed earlier results; the added attention layers repeat a Transformer-plus-TCN design and beat a weak baseline.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRW-1000 (CAS-VSR-W1K) word recognition, top-1, word-boundary input, video only at test, single model, no outside video; LRW under the same conditions as a second benchmark",
+  "paper": "60.72% on LRW-1000; 91.98% on LRW (Table 3)",
+  "prior_best": "58.17% on LRW-1000 [@li2022relative] (58.2% with audio-token training targets [@ahn2024syncvsr]); 92.1% single model, 92.8% self-distilled on LRW [@ma2022training]",
+  "today": "60.72% still leads LRW-1000 ([concurrent] 59.41% [@park2025swinlip], 59.20% [@lee2025td3net]); 95.0% on LRW [@ahn2024syncvsr]",
+  "basis": "Target Tables 1-3 and 5 against Table 8 of the relative-dynamics study, Table 3 of the recipe study, Table 1 of SyncVSR, Table 10 of SwinLip and Table 1 of TD3Net, all with word boundaries."
+ },
+ "position": "On LRW-1000 with word-boundary input its 60.7% [@xue2025infosyncnet] was a new best at publication, 2.55 points above the earlier video-only 58.17% [@li2022relative], and the [concurrent] SwinLip (59.41%) and TD3Net (59.20%) stay below it [@park2025swinlip], [@lee2025td3net]; on LRW its 92.0% sat below the earlier 92.8% single model of the recipe it builds on [@ma2022training] and SyncVSR's 95.0% [@ahn2024syncvsr], all with word boundaries. The one changed component, six Transformer encoder layers before the DC-TCN back end, is ahead only by that LRW-1000 result: the design repeats the Transformer-plus-TCN back end of [@koumparoulis2022accurate], listed in the paper's own Table 1, and without the layers the pipeline already reaches 59.54% (Table 3). The strongest confound is the baseline: the 0.73-point LRW gain of the layers is measured against a DC-TCN at 91.25%, below the 92.1% the source recipe reports for the same augmentations and boundaries [@ma2022training]. The LRW \"state of the art\" claim cites that study's no-boundary ensemble (91.6%, Table 1), and the 5.0-point LRW-1000 lead omits the two strongest earlier results."
+}
