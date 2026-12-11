@@ -1,0 +1,44 @@
+{
+ "target": "doi-10.64898-2026.07.08.737343",
+ "versions": [],
+ "first_public": "2026-07",
+ "window": "prior before 2026-01; [concurrent] 2026-01 to 2027-01; [later] after 2027-01",
+ "changed": [
+  "M06"
+ ],
+ "incidental": [
+  "M12"
+ ],
+ "unchanged": {
+  "M01": "cued attempted sentences (benchmark recordings)",
+  "M02": "text-to-speech audio of the cued sentences as targets",
+  "M03": "encoders trained from scratch with teacher forcing; frozen DiffWave and EnCodec",
+  "M04": "attempted speech",
+  "M05": "256-electrode intracortical array",
+  "M07": "no language model in the decoder",
+  "M08": "synthesized audio",
+  "M09": "offline",
+  "M10": "offline",
+  "M11": "cued sentence text against Whisper transcripts",
+  "M13": "offline, four GPUs"
+ },
+ "setting": "speech-audio synthesis from neural recordings, any signal, for novelty; intracortical synthesizers for the usual approach; autoregressive brain-signal language decoders for the evaluation mode",
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "diffusion-latent-targets-in-neural-speech-synthesis",
+   "inclusion_rule": "speech-audio synthesis or reconstruction from neural recordings, any task; labelled by whether a diffusion model generates the audio and whether neural activity is mapped into an intermediate latent of a frozen diffusion model; diffusion only in references, reviews or future work does not count",
+   "design_field": "architecture|representation_kind",
+   "metric": "WER of synthesized speech",
+   "better": "lower"
+  },
+  {
+   "slot": "M12",
+   "topic": "brain-text-generation-test-controls",
+   "inclusion_rule": "topic table reused append-only; earlier autoregressive brain-signal language decoders labelled by free-running or teacher-forced headline output",
+   "design_field": "EvaluationProtocol",
+   "metric": "free-running WER with a reference floor",
+   "better": "lower"
+  }
+ ]
+}
