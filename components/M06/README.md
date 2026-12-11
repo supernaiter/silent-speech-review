@@ -5489,6 +5489,59 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Unified Audio-Visual Modeling to Recognize Which Face Spoke When and What in Scenarios with On- and Off-Screen Participants |  |  |
 | The NPU-ASLP System for Audio-Visual Speech Recognition in MISP 2022 Challenge |  |  |
 
+## nam-whisper-converter-time-mapping
+
+- Table: [`nam-whisper-converter-time-mapping.csv`](nam-whisper-converter-time-mapping.csv) (7345 slot-filled, 60 pattern match, usual design in 18, 5 read in full)
+- Inclusion rule: Systems converting non-audible murmur or whispered speech into audible speech audio (same candidate pattern as the published whisper-conversion tables, plus a main-text keyword search for sequence-to-sequence or autoregressive terms near murmur or whisper over the whole collection), each classified by how the input and output time axes are paired: frame-synchronous mapping on time-aligned or duration-matched pairs (DTW, stretching, simultaneous recording); length-preserving mapping without aligned pairs (unpaired, self-supervised units, rules); non-autoregressive decoding with durations onto a time-aligned simulated target; or autoregressive decoding with no input-output time correspondence. Boundary: electrolaryngeal input, recognition-only systems, enhancement without conversion, speech-to-speech translation from voiced speech, corpora without a converter, reviews excluded; versions merged by real title; dated at 2025-08.
+- Used in: [NAM-to-Speech Conversion with Multitask-Enhanced Autoregressive Models](../../reviews/nam-to-speech-conversion-with-multitask-enhanced-autoregressive-models/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Acoustic Compensation Method for Accepting Different Recording Devices in Body-Conducted Voice Conversion | 2010 |  |
+| Whispered-to-voiced Alaryngeal Speech Conversion with Generative Adversarial Networks |  |  |
+| End-to-End Whisper to Natural Speech Conversion using Modified Transformer Network |  |  |
+| Attention-Guided Generative Adversarial Network for Whisper to Normal Speech Conversion (AGAN-W2SC) |  |  |
+| Generative Models for Improved Naturalness, Intelligibility, and Voicing of Whispered Speech |  |  |
+| WESPER: Zero-shot and Realtime Whisper to Normal Voice Conversion for Whisper-based Speech Interactions |  |  |
+| Vocoder-Free Non-Parallel Conversion of Whispered Speech With Masked Cycle-Consistent Generative Adversarial Networks |  |  |
+| Towards Improving NAM-to-Speech Synthesis Intelligibility using Self-Supervised Speech Models | 2024 |  |
+| MaskCycleGAN-based Whisper to Normal Speech Conversion | 2024 |  |
+| Advancing NAM-to-Speech Conversion with Novel Methods and the MultiNAM Dataset | 2025 |  |
+| WhisperVC: Decoupled Cross-Domain Alignment and Speech Generation for Low-Resource Whisper-to-Normal Conversion |  |  |
+| FlowW2N: Whispered-to-Normal Speech Conversion via Flow-Matching | 2026 |  |
+| WhispEar: A Bi-directional Framework for Scaling Whispered Speech Conversion via Pseudo-Parallel Whisper Generation | 2026 |  |
+| Improvement to a NAM-captured whisper-to-speech system | 2009 |  |
+| doi-10.1088-1742-6596-1237.2.022106 |  |  |
+| Voice conversion for various types of body transmitted speech | 2009 |  |
+| Voice conversion for enhancing various types of body-conducted speech detected with non-audible murmur microphone | 2010 |  |
+| doi-10.1145-3544548.3580706 |  |  |
+| Conversion of body conducted unvoiced speech (murmur) to normal speech using hidden Markov model (HMM) | 2018 |  |
+| Integrating Gray Wolf Optimization with Deep Learning for Enhancing NAM-to-Speech Conversion | 2024 |  |
+| Non-audible murmur enhancement based on statistical conversion using air- and body-conductive microphones in noisy environments | 2015 |  |
+| Predicting F0 and voicing from NAM-captured whispered speech | 2008 |  |
+| VocalHUM: real-time whisper-to-speech enhancement for patients with vocal frailty | 2023 |  |
+| Voicing decision based on phonemes classification and spectral moments for whisper-to-speech conversion | 2022 |  |
+| Voicing decision based on phonemes classification and spectral moments for whisper-to-speech conversion |  |  |
+| Improvement Speaker Similarity for Zero-Shot Any-to-Any Voice Conversion of Whispered and Regular Speech |  |  |
+| Reconstruction of continuous voiced speech from whispers |  |  |
+| Whispered speech to neutral speech conversion using bidirectional LSTMs | 2018 |  |
+| Whispered speech to neutral speech conversion using bidirectional LSTMs |  |  |
+| A Digital Signal Processor Implementation of Silent/Electrolaryngeal Speech Enhancement based on Real-Time Statistical Voice Conversion |  |  |
+| Effectiveness of Generative Adversarial Network for Non-Audible Murmur-to-Whisper Speech Conversion | 2018 |  |
+| Effectiveness of Generative Adversarial Network for Non-Audible Murmur-to-Whisper Speech Conversion |  |  |
+| Towards Improving NAM-to-Speech Synthesis Intelligibility using Self-Supervised Speech Models | 2024 |  |
+| Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones in Noisy Environments |  |  |
+| Improvement to a NAM captured whisper-to-speech system | 2008 |  |
+| Improving Intelligibility of Enhanced Non-Audible Murmur Speech in Noisy Environments | 2015 |  |
+| Improving intelligibility of Nonaudible Murmur Enhancement in Noisy Environments / 非可聴つぶやき強調音声の雑音環境下における明瞭性改善 | 2015 |  |
+| リアルタイム統計的声質変換のDSP上への実装 (Real-time statistical voice conversion implementation on DSP) | 2013 |  |
+| Silent Communication: whispered speech-to-clear speech conversion | 2010 |  |
+| Acoustic compensation method for accepting different recording devices in body-conducted voice conversion | 2010 |  |
+| isca-toda05_interspeech |  |  |
+| isca-nakagiri06_interspeech |  |  |
+| Non-Audible Murmur Enhancement based on Statistical Conversion using Air- and Body-Conductive Microphones | 2015 |  |
+| 非可聴つぶやき強調音声の雑音環境下における明瞭性改善 | 2015 |  |
+
 ## neural-encoder-decoder-text-decoding
 
 - Table: [`neural-encoder-decoder-text-decoding.csv`](neural-encoder-decoder-text-decoding.csv) (7345 slot-filled, 145 pattern match, usual design in 63, 4 read in full)
