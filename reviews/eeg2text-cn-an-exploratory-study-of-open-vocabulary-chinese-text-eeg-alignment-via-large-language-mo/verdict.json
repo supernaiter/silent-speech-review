@@ -1,0 +1,12 @@
+{
+ "short": "First reported score for EEG-to-Chinese sentence generation, but not a working result: a one-character-repeating ablation scores higher and test sentences were in training.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "open-vocabulary sentence generation from ChineseEEG reading EEG, Garnett Dream, held-out reader",
+  "paper": "6.38% BLEU-1 (sub-06, 300 test sentences also in training)",
+  "prior_best": null,
+  "today": "0.710 BLEU of unstated order after per-reader calibration and corpus pretraining, another protocol [@zhao2026reconstructing]; not comparable",
+  "basis": "No earlier ChineseEEG sentence-generation score exists among the 8 classified earlier EEG or MEG text generators (all English or Dutch); the paper reports the first score for the language but not a working result, since its encoder-only ablation scores 6.74% BLEU-1 and the test sentences were in training."
+ },
+ "position": "The paper reports the first sentence-generation score on ChineseEEG, 6.38% BLEU-1 on one held-out reader, but not a working result: its encoder-only ablation, whose shown outputs repeat one character, scores 6.74%, and the test sentences were in training; the best later result, 0.710 BLEU of unstated order after per-reader calibration, shares no measure with it. The changed component, a per-character encoder with an autoregressive decoder (M06), is standard: all 8 classified earlier generators use a pretrained decoder (Appendix), and removing it raises BLEU-1 (0.0674 against 0.0638; Tables 1, 3). Its evaluation (M12) is behind: the test sentences are the training sentences, read by another person (Sec. 3.4), and no noise or chance control is reported, while 6 and 5 of 8 earlier generators meet these conditions (Appendix). The authors concede low BLEU and a strong lexical bias (Secs. 4, 6), but a held-out reader does not make decoding of trained sentences \"zero-shot\" (Abstract), and no result in Tables 1-4 shows that the output depends on the EEG."
+}
