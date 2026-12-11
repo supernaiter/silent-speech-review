@@ -601,6 +601,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Optopalatograph: real-time feedback of tongue movement in 3D | 1998 |  |
 | 3d tongue motion visualization based on ultrasound image sequences | 2014 |  |
 
+## fmri-language-decoder-brain-free-control
+
+- Table: [`fmri-language-decoder-brain-free-control.csv`](fmri-language-decoder-brain-free-control.csv) (6960 slot-filled, 47 pattern match, usual design in 8, 10 read in full)
+- Inclusion rule: fMRI decoders of language stimuli (heard, read or imagined words, sentences or stories) whose output is multi-word language: generated word sequences, language-model candidates selected by a brain model, or retrieval of sentences or captions, first public before 2026-01 (prior); 2026-01 to 2027-01 is [concurrent] (target first public 2026-07). Boundary: decoders of image- or video-evoked activity into captions are excluded (non-linguistic stimuli); EEG, MEG and intracranial decoders are excluded; encoding-only and neuroscience studies, commentaries, reviews, theses and datasets are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule.
+- Used in: [The Capacity of Thought: Benchmarking Llama 3.2 in Semantic fMRI Neural Language Decoding and Improving the Huth Encoding-Model Baseline](../../reviews/the-capacity-of-thought-benchmarking-llama-3-2-in-semantic-fmri-neural-language-decoding-and-improvi/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Language Reconstruction with Brain Predictive Coding from fMRI Data | 2026 |  |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| BrainLLM: Generative Language Decoding from Brain Recordings | 2023 |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| Modality-Agnostic fMRI Decoding of Vision and Language | 2024 |  |
+| MapGuide: A Simple yet Effective Method to Reconstruct Continuous Language from Brain Activities |  |  |
+| Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM | 2024 |  |
+| How Many Bytes Can You Take Out Of Brain-To-Text Decoding? |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants | 2025 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+| Decoding concept representations in aphasia after stroke | 2025 |  |
+| Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses | 2014 |  |
+
 ## grid-sentence-lipreading-protocol
 
 - Table: [`grid-sentence-lipreading-protocol.csv`](grid-sentence-lipreading-protocol.csv) (6960 slot-filled, 93 pattern match, usual design in 54, 5 read in full)

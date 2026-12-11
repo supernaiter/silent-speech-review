@@ -1054,6 +1054,29 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Surface-EMG decoders scored with WER or CER (the 64-study population of the M12 unseen-sentence table), classified by the use-time linguistic constraint their full text names: hand-written or rule grammar, n-gram language model, neural or large language model, or no language model. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions once; acoustic-only ASR excluded.
 - Used in: [Development of sEMG sensors and algorithms for silent speech recognition](../../reviews/development-of-semg-sensors-and-algorithms-for-silent-speech-recognition/), [Session-Independent EMG-Based Speech Recognition](../../reviews/session-independent-emg-based-speech-recognition/), [Silent Speech Recognition as an Alternative Communication Device for Persons with Laryngectomy](../../reviews/silent-speech-recognition-as-an-alternative-communication-device-for-persons-with-laryngectomy/), [Towards a Practical Silent Speech Recognition System](../../reviews/towards-a-practical-silent-speech-recognition-system/), [Towards Continuous Speech Recognition Using Surface Electromyography](../../reviews/towards-continuous-speech-recognition-using-surface-electromyography/), [Towards Real-life Application of EMG-based Speech Recognition by using Unsupervised Adaptation](../../reviews/towards-real-life-application-of-emg-based-speech-recognition-by-using-unsupervised-adaptation/)
 
+## fmri-language-decoder-use-time-language-model
+
+- Table: [`fmri-language-decoder-use-time-language-model.csv`](fmri-language-decoder-use-time-language-model.csv) (119 slot-filled, 47 pattern match, usual design in 11, 4 read in full)
+- Inclusion rule: fMRI decoders of language stimuli (heard, read or imagined words, sentences or stories) whose output is multi-word language: generated word sequences, language-model candidates selected by a brain model, or retrieval of sentences or captions, first public before 2026-01 (prior); 2026-01 to 2027-01 is [concurrent] (target first public 2026-07). Boundary: decoders of image- or video-evoked activity into captions are excluded (non-linguistic stimuli); EEG, MEG and intracranial decoders are excluded; encoding-only and neuroscience studies, commentaries, reviews, theses and datasets are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule.
+- Used in: [The Capacity of Thought: Benchmarking Llama 3.2 in Semantic fMRI Neural Language Decoding and Improving the Huth Encoding-Model Baseline](../../reviews/the-capacity-of-thought-benchmarking-llama-3-2-in-semantic-fmri-neural-language-decoding-and-improvi/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Language Reconstruction with Brain Predictive Coding from fMRI Data | 2026 |  |
+| Brain2Word: Decoding Brain Activity for Language Generation | 2020 |  |
+| BrainLLM: Generative Language Decoding from Brain Recordings | 2023 |  |
+| Rethinking Cross-Subject Data Splitting for Brain-to-Text Decoding |  |  |
+| Modality-Agnostic fMRI Decoding of Vision and Language | 2024 |  |
+| MapGuide: A Simple yet Effective Method to Reconstruct Continuous Language from Brain Activities |  |  |
+| Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM | 2024 |  |
+| How Many Bytes Can You Take Out Of Brain-To-Text Decoding? |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| Optimizing fMRI Data Acquisition for Decoding Natural Speech with Limited Participants | 2025 |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| Semantic language decoding across participants and stimulus modalities | 2025 |  |
+| Decoding concept representations in aphasia after stroke | 2025 |  |
+| Simultaneously uncovering the patterns of brain regions involved in different story reading subprocesses | 2014 |  |
+
 ## intracortical-communication-language-assistance
 
 - Table: [`intracortical-communication-language-assistance.csv`](intracortical-communication-language-assistance.csv) (119 slot-filled, 33 pattern match, usual design in 6, 2 read in full)
