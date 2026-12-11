@@ -1,0 +1,12 @@
+{
+ "short": "Level with the best N400 EEG-to-speech result (9.87 vs 10.18 dB, copied baseline); the 41% gain is on held-out subjects who heard the training sentences, and new sentences get worse.",
+ "standing": {
+  "at_publication": "level with the best",
+  "task": "Listened-speech decoding on the N400 EEG set, held-out sentences (MCD dB)",
+  "paper": "9.87 dB (LaBraM, full fine-tuning, unseen speech)",
+  "prior_best": "10.18 dB, copied by the thesis [@lee2025phoneme]",
+  "today": "SENSE 10.44 dB with retrained baselines over five seeds, rerunning the prior system at 10.73 dB [@park2026sense]",
+  "basis": "Same split and metric, but the baseline was copied rather than retrained; the 0.31 dB lead is smaller than the 0.55 dB gap between that baseline's published value and its five-seed rerun."
+ },
+ "position": "On the N400 held-out-sentence split the thesis reports 9.87 dB MCD with a fine-tuned LaBraM encoder (Table 7.2) [@kapoor2026thesis], 0.31 dB below the 10.18 dB it copies from the best prior system [@lee2025phoneme]: level with it, not ahead, since a five-seed rerun of that system gives 10.73 dB; today the [concurrent] SENSE, with retrained baselines, reports 10.44 dB [@park2026sense]. Both changes are to training (M03) and both are standard: gradient reversal against speaker or subject identity has been used on lip, EMG and EEG-EMG speech encoders since 2017 [@wand2017dat; @zhuang2025catnet], and 8 of the 9 earlier speech decoders built on a general neural checkpoint fine-tune it the same way (Appendix) [@wang2025neurottt; @zhou2025lblm; @zhang2025bit]; none of 17 classified earlier listened-speech decoders tried either (Appendix). The headline 41% MCD reduction (Abstract) comes from the held-out-subject test set, whose sentences were heard in training, while the same model is 0.69 dB worse than the baseline on new sentences (10.87 against 10.18 dB, Table 6.2). Mel-Corr roughly doubles in every variant, even where MCD worsens, against a copied baseline (Sec. 6.4), so the conclusion that subject entanglement is \"the primary bottleneck\" (Sec. 8.2) is unsupported."
+}
