@@ -589,6 +589,31 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech, word or language decoding studies from any non-acoustic or audio-visual signal (EMG, EEG, ECoG, intracortical, lip video, ultrasound, wearable strain or inertial sensors) that train a student model on teacher outputs or representations (knowledge distillation, teacher-student, self-distillation), found by ledger text or full text; design compared: where the teacher comes from (audio/ASR or cross-modal teacher, an ensemble of teachers, a larger same-modality model) and whether distillation is used for model compression. Boundary: full-text counts are pattern matches and include mentions in related work; acoustic-only ASR distillation is out of scope when read; versions count once.
 - Used in: [ASR is all you need: cross-modal distillation for lip reading](../../reviews/asr-is-all-you-need-cross-modal-distillation-for-lip-reading/), [Deformation Flow Based Two-Stream Network for Lip Reading](../../reviews/deformation-flow-based-two-stream-network-for-lip-reading/), [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../../reviews/hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/), [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../../reviews/knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/), [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../../reviews/learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
 
+## noninvasive-listened-sentence-text-decoding-target
+
+- Table: [`noninvasive-listened-sentence-text-decoding-target.csv`](noninvasive-listened-sentence-text-decoding-target.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders that output text (word sequences or sentences) from non-invasive recordings (scalp EEG, MEG, fMRI, fNIRS) while participants listen to spoken language, scored as text. Boundary: reading, typing, imagery and other production tasks, visual or video stimuli, intracranial recordings, closed-set word or segment classification reported per item, datasets and competitions without a text decoder, re-evaluations without a new decoder, reviews and neurophysiology are excluded; versions and further reports of one study are merged; works the target cites are screened by the same rule, including one without source text in the collection (BrainECHO). Design compared: the representation through which text is produced. prior = first public before 2026-03; [concurrent] 2026-03 to 2027-03 (target arXiv v1, 9 Sep 2026); [later] after 2027-03.
+- Used in: [The Semantic Bottleneck: Leveraging Semantic Representations for Non-Invasive Speech Decoding](../../reviews/the-semantic-bottleneck-leveraging-semantic-representations-for-non-invasive-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Semantic reconstruction of continuous language from MEG signals | 2023 |  |
+| BrainLLM: Generative Language Decoding from Brain Recordings | 2023 |  |
+| NeuSpeech: Decode Neural signal as Speech |  |  |
+| MapGuide: A Simple yet Effective Method to Reconstruct Continuous Language from Brain Activities |  |  |
+| Open-vocabulary Auditory Neural Decoding Using fMRI-prompted LLM | 2024 |  |
+| How Many Bytes Can You Take Out Of Brain-To-Text Decoding? |  |  |
+| MAD: Multi-Alignment MEG-to-Text Decoding | 2024 |  |
+| NeuGPT: Unified multi-modal Neural GPT |  |  |
+| Decoding EEG Speech Perception with Transformers and VAE-based Data Augmentation |  |  |
+| Decoding the Multimodal Mind: Generalizable Brain-to-Text Translation via Multimodal Alignment and Adaptive Routing |  |  |
+| Unlocking Non-Invasive Brain-to-Text |  |  |
+| Semantic reconstruction of continuous language from non-invasive brain recordings | 2023 |  |
+| BrainECHO: Semantic Brain Signal Decoding through Vector-Quantized Spectrogram Reconstruction for Whisper-Enhanced Text Generation |  |  |
+| arxiv-1908.05743-eegasr |  |  |
+| arxiv-2001.00501-eegtransformer |  |  |
+| arxiv-2006.01261-eegsep |  |  |
+
 ## noninvasive-perceived-word-training-target
 
 - Table: [`noninvasive-perceived-word-training-target.csv`](noninvasive-perceived-word-training-target.csv) (31 slot-filled, 503 pattern match, usual design in 11, 4 read in full)
