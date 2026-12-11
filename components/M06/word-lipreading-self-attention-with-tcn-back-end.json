@@ -1,0 +1,3077 @@
+{
+ "topic": "word-lipreading-self-attention-with-tcn-back-end",
+ "slot": "M06",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "population: lip-reading decoder rows (video at test, model named, surveys, datasets, synthesis, spotting and forgery titles removed, versions merged by title and key) whose main text names LRW, LRW-1000 or CAS-VSR-W1K; design keywords: transformer / self-attention / attention / conformer within 150-250 characters of TCN, MS-TCN or DC-TCN",
+ "scope": "main text, reference lists cut",
+ "fulltext_pattern": "transformer.{0,250}\\btcn\\b|\\btcn\\b.{0,250}transformer|self-attention.{0,250}\\btcn\\b|attention.{0,150}\\b(ms-|dc-)?tcn\\b|conformer.{0,150}\\btcn\\b (and the reversed orders)",
+ "inclusion_rule": "Lip-reading decoders whose main text names LRW, LRW-1000 or CAS-VSR-W1K, merged by real title, plus every word-level decoder the target cites (sentence-level and audio-visual studies that name these benchmarks stay in); each is labelled by whether self-attention layers are combined with a temporal-convolution back end, and where: before the TCN on the visual stream (the target's design; a Transformer combined with a TCN in unstated order counts here), on an auxiliary stream before the TCN, or after the TCN. Boundary: related-work mentions, comparison-table rows, separate Transformer or TCN back ends compared one at a time, squeeze-and-excitation channel attention, spatial window attention in the front end and attention-weighted pooling count as no combination; dataset papers, keyword spotting, synthesis and surveys are excluded; dated against 2025-08 (prior before 2025-02, [concurrent] 2025-02 to 2026-02, [later] after).",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 8925,
+  "slot_filled_unique": 7345,
+  "string_match_folders": 265,
+  "string_match_unique": 161,
+  "fulltext_only_folders": 0
+ },
+ "dated_population": {
+  "prior": 120,
+  "prior_with_cited_outside": 126,
+  "concurrent": 15,
+  "later": 6,
+  "unresolved": 20,
+  "total": 161
+ },
+ "design_counts": {
+  "prior": {
+   "self-attention combined with a TCN on the visual stream (before it, or order unstated)": 2,
+   "self-attention on an auxiliary stream before a TCN": 1,
+   "self-attention after a TCN": 1,
+   "no combination": 122,
+   "population": 126
+  },
+  "concurrent": {
+   "self-attention before a TCN on the visual stream": 1,
+   "population": 15
+  },
+  "unresolved": {
+   "self-attention before a TCN on the visual stream": 0,
+   "population": 20
+  },
+  "later": {
+   "self-attention before a TCN on the visual stream": 0,
+   "population": 6
+  }
+ },
+ "usual_approach": {
+  "design": "a single temporal model after the visual front end (TCN, recurrent or Transformer), with no self-attention combined with a TCN: 122 of 126 prior lip-reading studies naming LRW or LRW-1000; self-attention before a TCN on the visual stream in 2 (LiRA, six conformer blocks then MS-TCN; Koumparoulis and Potamianos 2022, Transformer encoder with a TCN), on an auxiliary landmark stream in 1, after a TCN in 1",
+  "n": 122,
+  "tier": "pattern match",
+  "population_unique": 126,
+  "pids": [
+   "arxiv-2209.01383",
+   "arxiv-2011.07557",
+   "arxiv-2009.14233",
+   "arxiv-2001.08702",
+   "arxiv-2406.12233"
+  ],
+  "note": "labels assigned per study from every keyword passage of prior, [concurrent] and unresolved hits; 120 studies in the collection plus 6 word-level decoders cited by the target and absent from it. [concurrent] 1 of 15 (SwinLip, temporal multi-head self-attention before DC-TCN); unresolved 0 of 20; [later] 0 of 6."
+ },
+ "recall_sample": {
+  "rule": "prior studies naming both a TCN and a Transformer or self-attention outside the keyword windows",
+  "n": 16,
+  "with_design": 0,
+  "pids": [
+   "acisc-6479124-inlip",
+   "arxiv-2007.06504",
+   "arxiv-2011.07557",
+   "arxiv-2104.04784",
+   "arxiv-2202.07428",
+   "arxiv-2208.04498",
+   "arxiv-2302.08102",
+   "arxiv-2303.08536",
+   "arxiv-2308.07593",
+   "arxiv-2308.09311",
+   "arxiv-2407.06606",
+   "cvf-ren21-master-kd",
+   "cvf-tan22-dvs-lip-mstp",
+   "doi-10.3390-s23042053",
+   "doi-10.9766-kimst.2024.27.2.167",
+   "mdpi-math11071733"
+  ]
+ },
+ "known_item_recall": {
+  "items": "word-level LRW / LRW-1000 decoders cited by the target and present in the collection",
+  "found": 18,
+  "of": 18,
+  "recall": 1.0
+ },
+ "sota_candidates": [
+  {
+   "pid": "arxiv-2406.12233",
+   "year": 2024,
+   "metric": "LRW top-1 with word boundaries (93.2 without; CAS-VSR-W1K 58.2)",
+   "value": 95.0,
+   "unit": "%"
+  },
+  {
+   "pid": "pmc-9147953-reldyn",
+   "year": 2022,
+   "metric": "LRW-1000 top-1, video only, word boundaries",
+   "value": 58.17,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "year": 2025,
+   "metric": "LRW-1000 top-1, word boundaries ([concurrent])",
+   "value": 59.41,
+   "unit": "%"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "year": 2025,
+   "metric": "LRW-1000 top-1, word boundaries, mean of three runs ([concurrent])",
+   "value": 59.2,
+   "unit": "%"
+  }
+ ],
+ "state_of_the_art": {
+  "pid": "arxiv-2406.12233",
+  "year": 2024,
+  "metric": "LRW top-1, visual only at test, word-boundary input, Transformer back end, LRW video (157 h) with audio-token targets in training, mean of three runs (93.2 without word boundaries; CAS-VSR-W1K 58.2)",
+  "value": 95.0,
+  "unit": "%",
+  "timing": "prior"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2508.02460",
+   "role": "target",
+   "loc": "Table 3",
+   "quote": "InfoSyncNet* × 91.25 59.54"
+  },
+  {
+   "pid": "arxiv-2106.09171",
+   "role": "prior",
+   "loc": "Sec. 3.4; Sec. 3.5",
+   "quote": "task (6 blocks for LRW, 12 blocks for LRS2)"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "role": "prior",
+   "loc": "Table 3",
+   "quote": "Ours (w/o S.D., Scratch) 92.1"
+  },
+  {
+   "pid": "pmc-9147953-reldyn",
+   "role": "prior",
+   "loc": "Table 8",
+   "quote": "Ours (2D + 3D LSF) 88.52% 58.17%"
+  },
+  {
+   "pid": "arxiv-2011.07557",
+   "role": "prior",
+   "loc": "Table 5",
+   "quote": "+ Word Boundary 88.4% 55.7%"
+  },
+  {
+   "pid": "arxiv-2012.14360",
+   "role": "prior",
+   "loc": "Fig. 1",
+   "quote": "3D Conv HP-ResNet-18 Average Pooling MS-TCN Self-attention FC+SoftMax"
+  },
+  {
+   "pid": "arxiv-2402.11520",
+   "role": "prior",
+   "loc": "Fig. 1",
+   "quote": "Transformer encoder"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SyncVSR Transformer 157 93.2 ± 0.1 95.0 ± 0.0 58.2 ± 0.0"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "role": "sota",
+   "loc": "Table 10",
+   "quote": "SwinLip + Bi-GRU + WB (Ours) 59.41",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "role": "sota",
+   "loc": "Table 1; Sec. 2.2",
+   "quote": "3D+ResNet 91.41±0.10 59.20±0.11✓",
+   "timing": "concurrent"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "role": "sota",
+   "loc": "Table 9",
+   "quote": "ResNet18 + DC-TCN + WB + CRO-TSM [59] 92.4",
+   "timing": "concurrent"
+  }
+ ],
+ "candidates": [
+  {
+   "pid": "aaai-29926-vishallu",
+   "versions": [
+    "aaai-29926-vishallu"
+   ],
+   "title": "Visual Hallucination Elevates Speech Recognition",
+   "first_public": [
+    2025,
+    2
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:visualhallucinationelevatesspeechrecognition"
+  },
+  {
+   "pid": "arxiv-2502.04834",
+   "versions": [
+    "arxiv-2502.04834"
+   ],
+   "title": "Lightweight Operations for Visual Speech Recognition",
+   "first_public": [
+    2025,
+    2
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lightweightoperationsforvisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-2502.05758",
+   "versions": [
+    "arxiv-2502.05758"
+   ],
+   "title": "Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adapta",
+   "first_public": [
+    2025,
+    2
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:targetspeakerlipreadingbyaudiovisualselfdistillationpretrainingandspeakeradapta"
+  },
+  {
+   "pid": "arxiv-2503.06273",
+   "versions": [
+    "arxiv-2503.06273",
+    "cvf-yeo25-zeroavsr",
+    "iccv25-yeo_zeroavsr"
+   ],
+   "title": "Zero-AVSR: Zero-Shot Audio-Visual Speech Recognition with LLMs by Learning Language-Agnost",
+   "first_public": [
+    2025,
+    3
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:zeroavsrzeroshotaudiovisualspeechrecognitionwithllmsbylearninglanguageagnost"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "versions": [
+    "arxiv-2503.21408",
+    "iccv25-thomas_vallr"
+   ],
+   "title": "VALLR: Visual ASR Language Model for Lip Reading",
+   "first_public": [
+    2025,
+    3
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:vallrvisualasrlanguagemodelforlipreading"
+  },
+  {
+   "pid": "arxiv-2504.15792",
+   "versions": [
+    "arxiv-2504.15792",
+    "doi-10.1007-s00106-021-01143-9",
+    "pmc-9160146-germandl"
+   ],
+   "title": "Development and evaluation of a deep learning algorithm for German word recognition from l",
+   "first_public": [
+    2025,
+    4
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:developmentandevaluationofadeeplearningalgorithmforgermanwordrecognitionfroml"
+  },
+  {
+   "pid": "arxiv-2505.04394",
+   "versions": [
+    "arxiv-2505.04394"
+   ],
+   "title": "SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer",
+   "first_public": [
+    2025,
+    5
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "temporal multi-head self-attention module before a DC-TCN back end",
+   "key": "t:swinlipanefficientvisualspeechencoderforlipreadingusingswintransformer"
+  },
+  {
+   "pid": "arxiv-2505.13784",
+   "versions": [
+    "arxiv-2505.13784"
+   ],
+   "title": "Transfer Learning from Visual Speech Recognition to Mouthing Recognition in German Sign La",
+   "first_public": [
+    2025,
+    5
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:transferlearningfromvisualspeechrecognitiontomouthingrecognitioningermansignla"
+  },
+  {
+   "pid": "arxiv-2506.16073",
+   "versions": [
+    "arxiv-2506.16073"
+   ],
+   "title": "TD3Net: A temporal densely connected multi-dilated convolutional network for lipreading",
+   "first_public": [
+    2025,
+    6
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:td3netatemporaldenselyconnectedmultidilatedconvolutionalnetworkforlipreading"
+  },
+  {
+   "pid": "arxiv-2507.18863",
+   "versions": [
+    "arxiv-2507.18863"
+   ],
+   "title": "Phoneme-Level Visual Speech Recognition via Point-Visual Fusion and Language Model Reconst",
+   "first_public": [
+    2025,
+    7
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:phonemelevelvisualspeechrecognitionviapointvisualfusionandlanguagemodelreconst"
+  },
+  {
+   "pid": "arxiv-2508.07233",
+   "versions": [
+    "arxiv-2508.07233"
+   ],
+   "title": "Landmark Guided Visual Feature Extractor for Visual Speech Recognition with Limited Resour",
+   "first_public": [
+    2025,
+    8
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:landmarkguidedvisualfeatureextractorforvisualspeechrecognitionwithlimitedresour"
+  },
+  {
+   "pid": "arxiv-2508.13576",
+   "versions": [
+    "arxiv-2508.13576"
+   ],
+   "title": "End-to-End Audio-Visual Learning for Cochlear Implant Sound Coding Simulations in Noisy En",
+   "first_public": [
+    2025,
+    8
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:endtoendaudiovisuallearningforcochlearimplantsoundcodingsimulationsinnoisyen"
+  },
+  {
+   "pid": "arxiv-2508.17894",
+   "versions": [
+    "arxiv-2508.17894"
+   ],
+   "title": "Designing Practical Models for Isolated Word Visual Speech Recognition",
+   "first_public": [
+    2025,
+    8
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:designingpracticalmodelsforisolatedwordvisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-2509-16031-glip",
+   "versions": [
+    "arxiv-2509-16031-glip",
+    "arxiv-2509.16031"
+   ],
+   "title": "GLip: A Global-Local Integrated Progressive Framework for Robust Visual Speech Recognition",
+   "first_public": [
+    2025,
+    9
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:glipagloballocalintegratedprogressiveframeworkforrobustvisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "versions": [
+    "arxiv-2512.14083"
+   ],
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "first_public": [
+    2025,
+    12
+   ],
+   "timing": "concurrent",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition"
+  },
+  {
+   "pid": "aaai-38133-linprovsr",
+   "versions": [
+    "aaai-38133-linprovsr"
+   ],
+   "title": "LinProVSR: Linguistics-Knowledge Guided Progressive Disambiguation Network for Visual Spee",
+   "first_public": [
+    2026,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:linprovsrlinguisticsknowledgeguidedprogressivedisambiguationnetworkforvisualspee"
+  },
+  {
+   "pid": "cmc-nestlipgnn",
+   "versions": [
+    "cmc-nestlipgnn"
+   ],
+   "title": "NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Le",
+   "first_public": [
+    2026,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:nestlipgnnahierarchicalgraphneuralnetworkframeworkwithnestedmultigranularityle"
+  },
+  {
+   "pid": "cmes-2025-063186",
+   "versions": [
+    "cmes-2025-063186",
+    "cmes-63186-rehab",
+    "doi-10.32604-cmes.2025.063186"
+   ],
+   "title": "Deep Learning-Based Lip-Reading for Vocal Impaired Patient Rehabilitation",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:deeplearningbasedlipreadingforvocalimpairedpatientrehabilitation"
+  },
+  {
+   "pid": "cseij-15110-hybatten",
+   "versions": [
+    "cseij-15110-hybatten"
+   ],
+   "title": "Hybrid Attention Mechanisms in 3D CNN for Noise-Resilient Lip Reading in Complex Environme",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:hybridattentionmechanismsin3dcnnfornoiseresilientlipreadingincomplexenvironme"
+  },
+  {
+   "pid": "cvf-yuan25-notonlyvision",
+   "versions": [
+    "cvf-yuan25-notonlyvision",
+    "iccv25-yuan-notonlyvision",
+    "iccv25-yuan_nov",
+    "w7160108862-periphvsr"
+   ],
+   "title": "Not Only Vision: Evolve Visual Speech Recognition via Peripheral Information",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:notonlyvisionevolvevisualspeechrecognitionviaperipheralinformation"
+  },
+  {
+   "pid": "doi-10.1038-s41598-025-26303-7",
+   "versions": [
+    "doi-10.1038-s41598-025-26303-7",
+    "pmc-12749688-multistream",
+    "pmc-12749688-signkeynet",
+    "pmc-12749688-signkeynet-miracl"
+   ],
+   "title": "A multistream attention based neural network for visual speech recognition and sign langua",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:amultistreamattentionbasedneuralnetworkforvisualspeechrecognitionandsignlangua"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-53299-5",
+   "versions": [
+    "doi-10.1038-s41598-026-53299-5",
+    "pmc-13527132-ulra",
+    "pmc-13527132-urdu",
+    "pmc-13527132-urdulip",
+    "pmc-13527132-urdulr",
+    "w7164654225-urdu"
+   ],
+   "title": "Lip reading systems for Urdu alphabets in diverse environments",
+   "first_public": [
+    2026,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadingsystemsforurdualphabetsindiverseenvironments"
+  },
+  {
+   "pid": "doi-10.1038-s41598-026-62988-0",
+   "versions": [
+    "doi-10.1038-s41598-026-62988-0",
+    "scirep-62988-livevsr-net"
+   ],
+   "title": "E-commerce video & content understanding via vision: a comprehensive study on lip reading ",
+   "first_public": [
+    2026,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:ecommercevideocontentunderstandingviavisionacomprehensivestudyonlipreading"
+  },
+  {
+   "pid": "doi-10.20944-preprints202505.0540.v1",
+   "versions": [
+    "doi-10.20944-preprints202505.0540.v1",
+    "doi-10.3390-electronics14122310",
+    "mdpi-e14122310_multiavsr"
+   ],
+   "title": "MultiAVSR: Robust Speech Recognition via Supervised Multi-Task Audio-Visual Learning",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:multiavsrrobustspeechrecognitionviasupervisedmultitaskaudiovisuallearning"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-11207165-v1",
+   "versions": [
+    "doi-10.21203-rs.3.rs-11207165-v1",
+    "doi-10.21203-rs.3.rs-11207165.v1",
+    "rs-11207165-bangla-vsr"
+   ],
+   "title": "The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results",
+   "first_public": [
+    2026,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:thefirstcharacterlevelvisualspeechrecognitionforbanglataskprotocolandresults"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-6502053.v1",
+   "versions": [
+    "doi-10.21203-rs.3.rs-6502053.v1"
+   ],
+   "title": "Lip Reading with Deep Learning: A Comprehensive Analysis of Model Architectures",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadingwithdeeplearningacomprehensiveanalysisofmodelarchitectures"
+  },
+  {
+   "pid": "doi-10.22452-mjcs.vol38no4.4",
+   "versions": [
+    "doi-10.22452-mjcs.vol38no4.4",
+    "mjcs-38-4-lipcoordnet"
+   ],
+   "title": "LIPCOORDNET: A Dual-Stream Deep Learning Architecture for Visual Speech Recognition Using ",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:lipcoordnetadualstreamdeeplearningarchitectureforvisualspeechrecognitionusing"
+  },
+  {
+   "pid": "doi-10.23939-mmc2025.01.090",
+   "versions": [
+    "doi-10.23939-mmc2025.01.090"
+   ],
+   "title": "Automatic lipreading using convolutional neural networks and orthogonal moments",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:automaticlipreadingusingconvolutionalneuralnetworksandorthogonalmoments"
+  },
+  {
+   "pid": "doi-10.3390-e27111121",
+   "versions": [
+    "doi-10.3390-e27111121",
+    "entropy-27-01121-mviblip",
+    "entropy-27-1121-mvib",
+    "pmc-12651204-mviblip"
+   ],
+   "title": "MVIB-Lip: Multi-View Information Bottleneck for Visual Speech Recognition via Time Series ",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:mviblipmultiviewinformationbottleneckforvisualspeechrecognitionviatimeseries"
+  },
+  {
+   "pid": "doi-10.3390-s25082366",
+   "versions": [
+    "doi-10.3390-s25082366",
+    "mdpi-s25082366_ptm",
+    "pmc-12031098-ptmst3d",
+    "pmc-12031098-st3d-ptm"
+   ],
+   "title": "A Novel Approach for Visual Speech Recognition Using the Partition-Time Masking and Swin T",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:anovelapproachforvisualspeechrecognitionusingthepartitiontimemaskingandswint"
+  },
+  {
+   "pid": "ijigsp-2026-kanavnet",
+   "versions": [
+    "ijigsp-2026-kanavnet"
+   ],
+   "title": "KanAVNet: A CNN-BiLSTM-CTC-Based Audio-Visual Speech Recognition System for Kannada to Ass",
+   "first_public": [
+    2026,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:kanavnetacnnbilstmctcbasedaudiovisualspeechrecognitionsystemforkannadatoass"
+  },
+  {
+   "pid": "ijraset-77475-deeplip",
+   "versions": [
+    "ijraset-77475-deeplip"
+   ],
+   "title": "DeepLip: A Hybrid CNN-RNN-LSTM Framework for End-to-End Visual Speech Recognition using CT",
+   "first_public": [
+    2026,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:deeplipahybridcnnrnnlstmframeworkforendtoendvisualspeechrecognitionusingct"
+  },
+  {
+   "pid": "irjmets-83126-lipdecoder",
+   "versions": [
+    "irjmets-83126-lipdecoder"
+   ],
+   "title": "LIP DECODER: Converting Lip Movements to Text Using NLP and Deep Learning",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipdecoderconvertinglipmovementstotextusingnlpanddeeplearning"
+  },
+  {
+   "pid": "stj-13-1-18-assamese-lip",
+   "versions": [
+    "stj-13-1-18-assamese-lip"
+   ],
+   "title": "Analysis of Lip Reading of Assamese Digits using Deep Learning",
+   "first_public": [
+    2025,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:analysisoflipreadingofassamesedigitsusingdeeplearning"
+  },
+  {
+   "pid": "zenodo-22978645-tagalogvsr",
+   "versions": [
+    "zenodo-22978645-tagalogvsr"
+   ],
+   "title": "Development and Evaluation of a 2D Convolutional Neural Network with Temporal Shift Module",
+   "first_public": [
+    2026,
+    null
+   ],
+   "timing": "unresolved",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:developmentandevaluationofa2dconvolutionalneuralnetworkwithtemporalshiftmodule"
+  },
+  {
+   "pid": "acisc-6479124-inlip",
+   "versions": [
+    "acisc-6479124-inlip"
+   ],
+   "title": "Indonesian Lip-Reading Detection and Recognition Based on Lip Shape Using Face Mesh and Lo",
+   "first_public": [
+    2024,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:indonesianlipreadingdetectionandrecognitionbasedonlipshapeusingfacemeshandlo"
+  },
+  {
+   "pid": "arxiv-1611.05358",
+   "versions": [
+    "arxiv-1611.05358",
+    "cvf-chung17-lipreadwild"
+   ],
+   "title": "Lip Reading Sentences in the Wild",
+   "first_public": [
+    2016,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadingsentencesinthewild"
+  },
+  {
+   "pid": "arxiv-1703.04105",
+   "versions": [
+    "arxiv-1703.04105",
+    "isca-stafylakis17-resnetlstm",
+    "isca-stafylakis17_lipread"
+   ],
+   "title": "Combining Residual Networks with LSTMs for Lipreading (Interspeech 2017)",
+   "first_public": [
+    2017,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:combiningresidualnetworkswithlstmsforlipreadinginterspeech2017"
+  },
+  {
+   "pid": "arxiv-1710.07168",
+   "versions": [
+    "arxiv-1710.07168",
+    "isca-zimmermann17_avsp"
+   ],
+   "title": "Combining Multiple Views for Visual Speech Recognition",
+   "first_public": [
+    2017,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:combiningmultipleviewsforvisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-1710.11201",
+   "versions": [
+    "arxiv-1710.11201"
+   ],
+   "title": "Deep word embeddings for visual speech recognition",
+   "first_public": [
+    2017,
+    10
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:deepwordembeddingsforvisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-1802.06424",
+   "versions": [
+    "arxiv-1802.06424"
+   ],
+   "title": "End-to-End Audiovisual Speech Recognition",
+   "first_public": [
+    2018,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:endtoendaudiovisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-1803.04988",
+   "versions": [
+    "arxiv-1803.04988"
+   ],
+   "title": "LCANet: End-to-End Lipreading with Cascaded Attention-CTC",
+   "first_public": [
+    2018,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lcanetendtoendlipreadingwithcascadedattentionctc"
+  },
+  {
+   "pid": "arxiv-1805.12371",
+   "versions": [
+    "arxiv-1805.12371"
+   ],
+   "title": "Lip Reading Using Convolutional Auto Encoders as Feature Extractor",
+   "first_public": [
+    2018,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadingusingconvolutionalautoencodersasfeatureextractor"
+  },
+  {
+   "pid": "arxiv-1806.06053",
+   "versions": [
+    "arxiv-1806.06053",
+    "isca-afouras18b_deeplipread",
+    "isca-afouras18b_interspeech"
+   ],
+   "title": "Deep Lip Reading: a comparison of models and an online application",
+   "first_public": [
+    2018,
+    6
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:deeplipreadingacomparisonofmodelsandanonlineapplication"
+  },
+  {
+   "pid": "arxiv-1809.02108",
+   "versions": [
+    "arxiv-1809.02108",
+    "doi-10.1109-tpami.2018.2889052"
+   ],
+   "title": "Deep Audio-Visual Speech Recognition",
+   "first_public": [
+    2018,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:deepaudiovisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-1810.00108",
+   "versions": [
+    "arxiv-1810.00108",
+    "doi-10.1109-slt.2018.8639643"
+   ],
+   "title": "Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture",
+   "first_public": [
+    2018,
+    10
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:audiovisualspeechrecognitionwithahybridctcattentionarchitecture"
+  },
+  {
+   "pid": "arxiv-1810.06178",
+   "versions": [
+    "arxiv-1810.06178"
+   ],
+   "title": "3D Feature Pyramid Attention Module for Robust Visual Speech Recognition",
+   "first_public": [
+    2018,
+    10
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:3dfeaturepyramidattentionmoduleforrobustvisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-1811.01194",
+   "versions": [
+    "arxiv-1811.01194"
+   ],
+   "title": "Pushing the boundaries of audiovisual word recognition using Residual Networks and LSTMs",
+   "first_public": [
+    2018,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:pushingtheboundariesofaudiovisualwordrecognitionusingresidualnetworksandlstms"
+  },
+  {
+   "pid": "arxiv-1812.09336",
+   "versions": [
+    "arxiv-1812.09336"
+   ],
+   "title": "An Empirical Analysis of Deep Audio-Visual Models for Speech Recognition",
+   "first_public": [
+    2018,
+    12
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:anempiricalanalysisofdeepaudiovisualmodelsforspeechrecognition"
+  },
+  {
+   "pid": "arxiv-1903.09616",
+   "versions": [
+    "arxiv-1903.09616"
+   ],
+   "title": "On the Importance of Video Action Recognition for Visual Lipreading",
+   "first_public": [
+    2019,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:ontheimportanceofvideoactionrecognitionforvisuallipreading"
+  },
+  {
+   "pid": "arxiv-1904.04817",
+   "versions": [
+    "arxiv-1904.04817"
+   ],
+   "title": "Learning from Videos with Deep Convolutional LSTM Networks",
+   "first_public": [
+    2019,
+    4
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:learningfromvideoswithdeepconvolutionallstmnetworks"
+  },
+  {
+   "pid": "arxiv-1905.02540",
+   "versions": [
+    "arxiv-1905.02540"
+   ],
+   "title": "Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading",
+   "first_public": [
+    2019,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:learningspatiotemporalfeatureswithtwostreamdeep3dcnnsforlipreading"
+  },
+  {
+   "pid": "arxiv-1905.03968",
+   "versions": [
+    "arxiv-1905.03968",
+    "isca-shrivastava19-mobivsr",
+    "isca-shrivastava19_interspeech"
+   ],
+   "title": "MobiVSR: A Visual Speech Recognition Solution for Mobile Devices",
+   "first_public": [
+    2019,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:mobivsravisualspeechrecognitionsolutionformobiledevices"
+  },
+  {
+   "pid": "arxiv-1908.04917",
+   "versions": [
+    "arxiv-1908.04917",
+    "doi-10.1145-3338533.3366579"
+   ],
+   "title": "A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading",
+   "first_public": [
+    2019,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:acascadesequencetosequencemodelforchinesemandarinlipreading"
+  },
+  {
+   "pid": "arxiv-1908.11618",
+   "versions": [
+    "arxiv-1908.11618"
+   ],
+   "title": "Multi-Grained Spatio-temporal Modeling for Lip-reading",
+   "first_public": [
+    2019,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:multigrainedspatiotemporalmodelingforlipreading"
+  },
+  {
+   "pid": "arxiv-1911.04890",
+   "versions": [
+    "arxiv-1911.04890",
+    "doi-10.1109-asru46091.2019.9004036"
+   ],
+   "title": "Recurrent Neural Network Transducer for Audio-Visual Speech Recognition",
+   "first_public": [
+    2019,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:recurrentneuralnetworktransducerforaudiovisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-1911.06095",
+   "versions": [
+    "arxiv-1911.06095",
+    "doi-10.1109-icassp40776.2020.9054384"
+   ],
+   "title": "Towards Pose-invariant Lip-Reading",
+   "first_public": [
+    2019,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:towardsposeinvariantlipreading"
+  },
+  {
+   "pid": "arxiv-2001.08702",
+   "versions": [
+    "arxiv-2001.08702"
+   ],
+   "title": "Lipreading using Temporal Convolutional Networks",
+   "first_public": [
+    2020,
+    1
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadingusingtemporalconvolutionalnetworks"
+  },
+  {
+   "pid": "arxiv-2003.03206",
+   "versions": [
+    "arxiv-2003.03206"
+   ],
+   "title": "Can We Read Speech Beyond the Lips? Rethinking RoI Selection for Deep Visual Speech Recogn",
+   "first_public": [
+    2020,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:canwereadspeechbeyondthelipsrethinkingroiselectionfordeepvisualspeechrecogn"
+  },
+  {
+   "pid": "arxiv-2003.03983",
+   "versions": [
+    "arxiv-2003.03983"
+   ],
+   "title": "Pseudo-Convolutional Policy Gradient for Sequence-to-Sequence Lip-Reading",
+   "first_public": [
+    2020,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:pseudoconvolutionalpolicygradientforsequencetosequencelipreading"
+  },
+  {
+   "pid": "arxiv-2003.05709",
+   "versions": [
+    "arxiv-2003.05709"
+   ],
+   "title": "Deformation Flow Based Two-Stream Network for Lip Reading",
+   "first_public": [
+    2020,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:deformationflowbasedtwostreamnetworkforlipreading"
+  },
+  {
+   "pid": "arxiv-2003.06439",
+   "versions": [
+    "arxiv-2003.06439"
+   ],
+   "title": "Mutual Information Maximization for Effective Lip Reading",
+   "first_public": [
+    2020,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:mutualinformationmaximizationforeffectivelipreading"
+  },
+  {
+   "pid": "arxiv-2005.03846",
+   "versions": [
+    "arxiv-2005.03846"
+   ],
+   "title": "Synchronous Bidirectional Learning for Multilingual Lip Reading",
+   "first_public": [
+    2020,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:synchronousbidirectionallearningformultilinguallipreading"
+  },
+  {
+   "pid": "arxiv-2005.10903",
+   "versions": [
+    "arxiv-2005.10903"
+   ],
+   "title": "SpotFast Networks with Memory Augmented Lateral Transformers for Lipreading",
+   "first_public": [
+    2020,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:spotfastnetworkswithmemoryaugmentedlateraltransformersforlipreading"
+  },
+  {
+   "pid": "arxiv-2006.08599",
+   "versions": [
+    "arxiv-2006.08599"
+   ],
+   "title": "\"Notic My Speech\" -- Blending Speech Patterns With Multimedia",
+   "first_public": [
+    2020,
+    6
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:noticmyspeechblendingspeechpatternswithmultimedia"
+  },
+  {
+   "pid": "arxiv-2007.06504",
+   "versions": [
+    "arxiv-2007.06504"
+   ],
+   "title": "Towards Practical Lipreading with Distilled and Efficient Models",
+   "first_public": [
+    2020,
+    7
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:towardspracticallipreadingwithdistilledandefficientmodels"
+  },
+  {
+   "pid": "arxiv-2009.14233",
+   "versions": [
+    "arxiv-2009.14233",
+    "cvf-ma21-dctcn"
+   ],
+   "title": "Lip-reading with Densely Connected Temporal Convolutional Networks",
+   "first_public": [
+    2020,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:lipreadingwithdenselyconnectedtemporalconvolutionalnetworks"
+  },
+  {
+   "pid": "arxiv-2011.07557",
+   "versions": [
+    "arxiv-2011.07557"
+   ],
+   "title": "Learn an Effective Lip Reading Model without Pains",
+   "first_public": [
+    2020,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:learnaneffectivelipreadingmodelwithoutpains"
+  },
+  {
+   "pid": "arxiv-2012.14360",
+   "versions": [
+    "arxiv-2012.14360",
+    "isca-chen21k-hpc",
+    "isca-chen21k_interspeech"
+   ],
+   "title": "Lip-reading with Hierarchical Pyramidal Convolution and Self-Attention",
+   "first_public": [
+    2020,
+    12
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "self-attention after an MS-TCN back end (consensus)",
+   "key": "t:lipreadingwithhierarchicalpyramidalconvolutionandselfattention"
+  },
+  {
+   "pid": "arxiv-2102.06657",
+   "versions": [
+    "arxiv-2102.06657"
+   ],
+   "title": "End-to-End Audio-Visual Speech Recognition with Conformers",
+   "first_public": [
+    2021,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:endtoendaudiovisualspeechrecognitionwithconformers"
+  },
+  {
+   "pid": "arxiv-2104.04784",
+   "versions": [
+    "arxiv-2104.04784"
+   ],
+   "title": "Lip reading using external viseme decoding",
+   "first_public": [
+    2021,
+    4
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:lipreadingusingexternalvisemedecoding"
+  },
+  {
+   "pid": "arxiv-2104.05418",
+   "versions": [
+    "arxiv-2104.05418"
+   ],
+   "title": "Contrastive Learning of Global-Local Video Representations",
+   "first_public": [
+    2021,
+    4
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:contrastivelearningofgloballocalvideorepresentations"
+  },
+  {
+   "pid": "arxiv-2106.09171",
+   "versions": [
+    "arxiv-2106.09171",
+    "isca-ma21c_interspeech"
+   ],
+   "title": "LiRA: Learning Visual Speech Representations from Audio through Self-supervision",
+   "first_public": [
+    2021,
+    6
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "self-attention before a TCN on the visual stream (six conformer blocks, then MS-TCN for LRW words)",
+   "key": "t:liralearningvisualspeechrepresentationsfromaudiothroughselfsupervision"
+  },
+  {
+   "pid": "arxiv-2108.03543",
+   "versions": [
+    "arxiv-2108.03543"
+   ],
+   "title": "Spatio-Temporal Attention Mechanism and Knowledge Distillation for Lip Reading",
+   "first_public": [
+    2021,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:spatiotemporalattentionmechanismandknowledgedistillationforlipreading"
+  },
+  {
+   "pid": "arxiv-2109.09536",
+   "versions": [
+    "arxiv-2109.09536"
+   ],
+   "title": "Audio-Visual Speech Recognition is Worth 32x32x8 Voxels",
+   "first_public": [
+    2021,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:audiovisualspeechrecognitionisworth32x32x8voxels"
+  },
+  {
+   "pid": "arxiv-2110.07603",
+   "versions": [
+    "arxiv-2110.07603",
+    "cvf-prajwal22-subword-vtp",
+    "cvpr22-prajwal"
+   ],
+   "title": "Sub-word Level Lip Reading With Visual Attention",
+   "first_public": [
+    2021,
+    10
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:subwordlevellipreadingwithvisualattention"
+  },
+  {
+   "pid": "arxiv-2111.01740",
+   "versions": [
+    "arxiv-2111.01740"
+   ],
+   "title": "Personalized One-Shot Lipreading for an ALS Patient",
+   "first_public": [
+    2021,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:personalizedoneshotlipreadingforanalspatient"
+  },
+  {
+   "pid": "arxiv-2202.07428",
+   "versions": [
+    "arxiv-2202.07428"
+   ],
+   "title": "Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recogniti",
+   "first_public": [
+    2022,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:learningcontextuallyfusedaudiovisualrepresentationsforaudiovisualspeechrecogniti"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "versions": [
+    "arxiv-2202.13084",
+    "doi-10.1038-s42256-022-00550-z",
+    "doi-10.21203-rs.3.rs-1386805-v1"
+   ],
+   "title": "Visual Speech Recognition for Multiple Languages in the Wild",
+   "first_public": [
+    2022,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:visualspeechrecognitionformultiplelanguagesinthewild"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "versions": [
+    "arxiv-2203.07996",
+    "doi-10.18653-v1-2022.acl-long.308"
+   ],
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognitio",
+   "first_public": [
+    2022,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio"
+  },
+  {
+   "pid": "arxiv-2204.01265",
+   "versions": [
+    "arxiv-2204.01265",
+    "cvf-kim21-mabm"
+   ],
+   "title": "Multi-modality Associative Bridging through Memory: Speech Sound Recollected from Face Vid",
+   "first_public": [
+    2021,
+    10
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:multimodalityassociativebridgingthroughmemoryspeechsoundrecollectedfromfacevid"
+  },
+  {
+   "pid": "arxiv-2204.01725",
+   "versions": [
+    "arxiv-2204.01725"
+   ],
+   "title": "Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading",
+   "first_public": [
+    2022,
+    4
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:distinguishinghomophenesusingmultiheadvisualaudiomemoryforlipreading"
+  },
+  {
+   "pid": "arxiv-2207.05692",
+   "versions": [
+    "arxiv-2207.05692"
+   ],
+   "title": "Lip-Listening: Mixing Senses to Understand Lips using Cross Modality Knowledge Distillatio",
+   "first_public": [
+    2022,
+    7
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:liplisteningmixingsensestounderstandlipsusingcrossmodalityknowledgedistillatio"
+  },
+  {
+   "pid": "arxiv-2208.04498",
+   "versions": [
+    "arxiv-2208.04498",
+    "ecva-kim22-udp"
+   ],
+   "title": "Speaker-adaptive Lip Reading with User-dependent Padding",
+   "first_public": [
+    2022,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:speakeradaptivelipreadingwithuserdependentpadding"
+  },
+  {
+   "pid": "arxiv-2209.01383",
+   "versions": [
+    "arxiv-2209.01383"
+   ],
+   "title": "Training Strategies for Improved Lip-reading",
+   "first_public": [
+    2022,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:trainingstrategiesforimprovedlipreading"
+  },
+  {
+   "pid": "arxiv-2209.09735",
+   "versions": [
+    "arxiv-2209.09735"
+   ],
+   "title": "Relaxed Attention for Transformer Models",
+   "first_public": [
+    2022,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:relaxedattentionfortransformermodels"
+  },
+  {
+   "pid": "arxiv-2211.11275",
+   "versions": [
+    "arxiv-2211.11275"
+   ],
+   "title": "VATLM: Visual-Audio-Text Pre-Training with Unified Masked Prediction for Speech Representa",
+   "first_public": [
+    2022,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:vatlmvisualaudiotextpretrainingwithunifiedmaskedpredictionforspeechrepresenta"
+  },
+  {
+   "pid": "arxiv-2301.01456",
+   "versions": [
+    "arxiv-2301.01456",
+    "cvf-burchi23-avec"
+   ],
+   "title": "Audio-Visual Efficient Conformer for Robust Speech Recognition",
+   "first_public": [
+    2023,
+    1
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:audiovisualefficientconformerforrobustspeechrecognition"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "versions": [
+    "arxiv-2302.02141",
+    "doi-10.1109-tcsvt.2023.3282224"
+   ],
+   "title": "LipFormer: Learning to Lipread Unseen Speakers based on Visual-Landmark Transformers",
+   "first_public": [
+    2023,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipformerlearningtolipreadunseenspeakersbasedonvisuallandmarktransformers"
+  },
+  {
+   "pid": "arxiv-2302.05907",
+   "versions": [
+    "arxiv-2302.05907",
+    "doi-10.1145-3544548.3581465"
+   ],
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "first_public": [
+    2023,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices"
+  },
+  {
+   "pid": "arxiv-2302.08102",
+   "versions": [
+    "arxiv-2302.08102"
+   ],
+   "title": "Prompt Tuning of Deep Neural Networks for Speaker-adaptive Visual Speech Recognition",
+   "first_public": [
+    2023,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:prompttuningofdeepneuralnetworksforspeakeradaptivevisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-2303.08536",
+   "versions": [
+    "arxiv-2303.08536",
+    "cvf-hong23-avrelscore",
+    "cvf-hong23-watchlisten",
+    "cvf-hong23-wol",
+    "doi-10.1109-cvpr52729.2023.01801"
+   ],
+   "title": "Watch or Listen: Robust Audio-Visual Speech Recognition with Visual Corruption Modeling an",
+   "first_public": [
+    2023,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:watchorlistenrobustaudiovisualspeechrecognitionwithvisualcorruptionmodelingan"
+  },
+  {
+   "pid": "arxiv-2303.17200",
+   "versions": [
+    "arxiv-2303.17200",
+    "cvf23-liu_synthvsr"
+   ],
+   "title": "SynthVSR: Scaling Up Visual Speech Recognition With Synthetic Supervision",
+   "first_public": [
+    2023,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:synthvsrscalingupvisualspeechrecognitionwithsyntheticsupervision"
+  },
+  {
+   "pid": "arxiv-2305.04542",
+   "versions": [
+    "arxiv-2305.04542"
+   ],
+   "title": "Multi-Temporal Lip-Audio Memory for Visual Speech Recognition",
+   "first_public": [
+    2023,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:multitemporallipaudiomemoryforvisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-2307.10157",
+   "versions": [
+    "arxiv-2307.10157"
+   ],
+   "title": "Leveraging Visemes for Better Visual Speech Representation and Lip Reading",
+   "first_public": [
+    2023,
+    7
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:leveragingvisemesforbettervisualspeechrepresentationandlipreading"
+  },
+  {
+   "pid": "arxiv-2308.07593",
+   "versions": [
+    "arxiv-2308.07593"
+   ],
+   "title": "AKVSR: Audio Knowledge Empowered Visual Speech Recognition by Compressing Audio Knowledge ",
+   "first_public": [
+    2023,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:akvsraudioknowledgeempoweredvisualspeechrecognitionbycompressingaudioknowledge"
+  },
+  {
+   "pid": "arxiv-2308.08488",
+   "versions": [
+    "arxiv-2308.08488"
+   ],
+   "title": "Improving Audio-Visual Speech Recognition by Lip-Subword Correlation Based Visual Pre-trai",
+   "first_public": [
+    2023,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:improvingaudiovisualspeechrecognitionbylipsubwordcorrelationbasedvisualpretrai"
+  },
+  {
+   "pid": "arxiv-2308.09311",
+   "versions": [
+    "arxiv-2308.09311",
+    "cvf-kim23-lowresource-lipread",
+    "cvf23-kim_lowres",
+    "doi-10.1109-iccv51070.2023.01409"
+   ],
+   "title": "Lip Reading for Low-resource Languages by Learning and Combining General Speech Knowledge ",
+   "first_public": [
+    2023,
+    8
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:lipreadingforlowresourcelanguagesbylearningandcombininggeneralspeechknowledge"
+  },
+  {
+   "pid": "arxiv-2309.08535",
+   "versions": [
+    "arxiv-2309.08535"
+   ],
+   "title": "Visual Speech Recognition for Languages with Limited Labeled Data using Automatic Labels f",
+   "first_public": [
+    2023,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:visualspeechrecognitionforlanguageswithlimitedlabeleddatausingautomaticlabelsf"
+  },
+  {
+   "pid": "arxiv-2310-04858-romanian",
+   "versions": [
+    "arxiv-2310-04858-romanian",
+    "arxiv-2310.04858"
+   ],
+   "title": "End-to-End Lip Reading in Romanian with Cross-Lingual Domain Adaptation and Lateral Inhibi",
+   "first_public": [
+    2023,
+    10
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:endtoendlipreadinginromanianwithcrosslingualdomainadaptationandlateralinhibi"
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "versions": [
+    "arxiv-2310.05058",
+    "bmvc23-separable-vsr"
+   ],
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "first_public": [
+    2023,
+    10
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:learningseparablehiddenunitcontributionsforspeakeradaptivelipreading"
+  },
+  {
+   "pid": "arxiv-2311.14063",
+   "versions": [
+    "arxiv-2311.14063"
+   ],
+   "title": "Do VSR Models Generalize Beyond LRS3?",
+   "first_public": [
+    2023,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:dovsrmodelsgeneralizebeyondlrs3"
+  },
+  {
+   "pid": "arxiv-2402.11520",
+   "versions": [
+    "arxiv-2402.11520"
+   ],
+   "title": "Cross-Attention Fusion of Visual and Geometric Features for Large Vocabulary Arabic Liprea",
+   "first_public": [
+    2024,
+    2
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "self-attention on an auxiliary landmark stream before an MS-TCN back end",
+   "key": "t:crossattentionfusionofvisualandgeometricfeaturesforlargevocabularyarabicliprea"
+  },
+  {
+   "pid": "arxiv-2403.04245",
+   "versions": [
+    "arxiv-2403.04245",
+    "cvf-dai24-modalbias",
+    "cvf-dai24-modalitybias"
+   ],
+   "title": "A Study of Dropout-Induced Modality Bias on Robustness to Missing Video Frames for Audio-V",
+   "first_public": [
+    2024,
+    3
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:astudyofdropoutinducedmodalitybiasonrobustnesstomissingvideoframesforaudiov"
+  },
+  {
+   "pid": "arxiv-2405.12983",
+   "versions": [
+    "arxiv-2405.12983"
+   ],
+   "title": "Multilingual Audio-Visual Speech Recognition with Hybrid CTC/RNN-T Fast Conformer",
+   "first_public": [
+    2024,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:multilingualaudiovisualspeechrecognitionwithhybridctcrnntfastconformer"
+  },
+  {
+   "pid": "arxiv-2406.12233",
+   "versions": [
+    "arxiv-2406.12233",
+    "in24-syncvsr",
+    "isca-ahn24-syncvsr",
+    "isca-ahn24_interspeech"
+   ],
+   "title": "SyncVSR: Data-Efficient Visual Speech Recognition with End-to-End Crossmodal Audio Token S",
+   "first_public": [
+    2024,
+    6
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:syncvsrdataefficientvisualspeechrecognitionwithendtoendcrossmodalaudiotokens"
+  },
+  {
+   "pid": "arxiv-2407.06606",
+   "versions": [
+    "arxiv-2407.06606"
+   ],
+   "title": "Tailored Design of Audio-Visual Speech Recognition Models using Branchformers",
+   "first_public": [
+    2024,
+    7
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:tailoreddesignofaudiovisualspeechrecognitionmodelsusingbranchformers"
+  },
+  {
+   "pid": "arxiv-2409.00481",
+   "versions": [
+    "arxiv-2409.00481"
+   ],
+   "title": "DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module",
+   "first_public": [
+    2024,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:dcimavsrefficientaudiovisualspeechrecognitionviadualconformerinteractionmodule"
+  },
+  {
+   "pid": "arxiv-2409.00986",
+   "versions": [
+    "arxiv-2409.00986"
+   ],
+   "title": "Personalized Lip Reading: Adapting to Your Unique Lip Movements with Vision and Language",
+   "first_public": [
+    2024,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:personalizedlipreadingadaptingtoyouruniquelipmovementswithvisionandlanguage"
+  },
+  {
+   "pid": "arxiv-2409.05307",
+   "versions": [
+    "arxiv-2409.05307",
+    "arxiv-2409.05307-ral-lipreading"
+   ],
+   "title": "RAL: Redundancy-Aware Lipreading Model Based on Differential Learning with Symmetric Views",
+   "first_public": [
+    2024,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:ralredundancyawarelipreadingmodelbasedondifferentiallearningwithsymmetricviews"
+  },
+  {
+   "pid": "arxiv-2412.17129",
+   "versions": [
+    "arxiv-2412.17129"
+   ],
+   "title": "Uncovering the Visual Contribution in Audio-Visual Speech Recognition",
+   "first_public": [
+    2024,
+    12
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:uncoveringthevisualcontributioninaudiovisualspeechrecognition"
+  },
+  {
+   "pid": "arxiv-2501.04204",
+   "versions": [
+    "arxiv-2501.04204"
+   ],
+   "title": "LipGen: Viseme-Guided Lip Video Generation for Enhancing Visual Speech Recognition",
+   "first_public": [
+    2025,
+    1
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:lipgenvisemeguidedlipvideogenerationforenhancingvisualspeechrecognition"
+  },
+  {
+   "pid": "cea-4613773-sgrulip",
+   "versions": [
+    "cea-4613773-sgrulip"
+   ],
+   "title": "Neuromorphic Lip-reading with signed spiking gated recurrent units",
+   "first_public": [
+    2024,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:neuromorphiclipreadingwithsignedspikinggatedrecurrentunits"
+  },
+  {
+   "pid": "cvf-ren21-master-kd",
+   "versions": [
+    "cvf-ren21-master-kd",
+    "cvpr21-ren"
+   ],
+   "title": "Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading",
+   "first_public": [
+    2021,
+    6
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:learningfromthemasterdistillingcrossmodaladvancedknowledgeforlipreading"
+  },
+  {
+   "pid": "cvf-tan22-dvs-lip-mstp",
+   "versions": [
+    "cvf-tan22-dvs-lip-mstp"
+   ],
+   "title": "Multi-grained Spatio-Temporal Features Perceived Network for Event-based Lip-Reading",
+   "first_public": [
+    2022,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:multigrainedspatiotemporalfeaturesperceivednetworkforeventbasedlipreading"
+  },
+  {
+   "pid": "cvf-xu20-aemsr",
+   "versions": [
+    "cvf-xu20-aemsr",
+    "cvf-xu20-msr"
+   ],
+   "title": "Discriminative Multi-modality Speech Recognition",
+   "first_public": [
+    2020,
+    6
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:discriminativemultimodalityspeechrecognition"
+  },
+  {
+   "pid": "cvf-zhang19-stfcsl",
+   "versions": [
+    "cvf-zhang19-stfcsl"
+   ],
+   "title": "Spatio-Temporal Fusion based Convolutional Sequence Learning for Lip Reading",
+   "first_public": [
+    2019,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:spatiotemporalfusionbasedconvolutionalsequencelearningforlipreading"
+  },
+  {
+   "pid": "doi-10.1109-access.2017.2761539",
+   "versions": [
+    "doi-10.1109-access.2017.2761539"
+   ],
+   "title": "3D Convolutional Neural Networks for Cross Audio-Visual Matching Recognition",
+   "first_public": [
+    2017,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:3dconvolutionalneuralnetworksforcrossaudiovisualmatchingrecognition"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3040906",
+   "versions": [
+    "doi-10.1109-access.2020.3040906",
+    "ieee-9272286-vislrs2"
+   ],
+   "title": "Lip Reading Sentences Using Deep Learning With Only Visual Cues",
+   "first_public": [
+    2020,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadingsentencesusingdeeplearningwithonlyvisualcues"
+  },
+  {
+   "pid": "doi-10.1109-cvprw59228.2023.00609",
+   "versions": [
+    "doi-10.1109-cvprw59228.2023.00609"
+   ],
+   "title": "Visual Speech-Aware Perceptual 3D Facial Expression Reconstruction from Videos (SPECTRE)",
+   "first_public": [
+    2022,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:visualspeechawareperceptual3dfacialexpressionreconstructionfromvideosspectre"
+  },
+  {
+   "pid": "doi-10.14569-ijacsa.2024.01506156",
+   "versions": [
+    "doi-10.14569-ijacsa.2024.01506156"
+   ],
+   "title": "Text Extraction and Translation Through Lip Reading using Deep Learning",
+   "first_public": [
+    2024,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:textextractionandtranslationthroughlipreadingusingdeeplearning"
+  },
+  {
+   "pid": "doi-10.17576-jkukm-2024-36-1-14",
+   "versions": [
+    "doi-10.17576-jkukm-2024-36-1-14"
+   ],
+   "title": "Deep Learning-Based Audio-Visual Speech Recognition for Bosnian Digits",
+   "first_public": [
+    2024,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:deeplearningbasedaudiovisualspeechrecognitionforbosniandigits"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-173380-v1",
+   "versions": [
+    "doi-10.21203-rs.3.rs-173380-v1"
+   ],
+   "title": "Integration of Audio video Speech Recognition using LSTM and Feed Forward Convolutional Ne",
+   "first_public": [
+    2021,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:integrationofaudiovideospeechrecognitionusinglstmandfeedforwardconvolutionalne"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-177220-v1",
+   "versions": [
+    "doi-10.21203-rs.3.rs-177220-v1"
+   ],
+   "title": "Visual Speech Recognition using VGG16 Convolutional Neural Network",
+   "first_public": [
+    2021,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:visualspeechrecognitionusingvgg16convolutionalneuralnetwork"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-2932736-v1",
+   "versions": [
+    "doi-10.21203-rs.3.rs-2932736-v1"
+   ],
+   "title": "Lip reading of Sentence with combined model of long short-term memory network and temporal",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:lipreadingofsentencewithcombinedmodeloflongshorttermmemorynetworkandtemporal"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-3852300-v1",
+   "versions": [
+    "doi-10.21203-rs.3.rs-3852300-v1"
+   ],
+   "title": "Lip2Text: Sentence-Level Lipreading on English Speakers Using the Deep Learning Approach",
+   "first_public": [
+    2024,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lip2textsentencelevellipreadingonenglishspeakersusingthedeeplearningapproach"
+  },
+  {
+   "pid": "doi-10.28991-esj-2024-08-06-024",
+   "versions": [
+    "doi-10.28991-esj-2024-08-06-024",
+    "esj-2024-08-06-024"
+   ],
+   "title": "SlowFast-TCN: A Deep Learning Approach for Visual Speech Recognition",
+   "first_public": [
+    2024,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:slowfasttcnadeeplearningapproachforvisualspeechrecognition"
+  },
+  {
+   "pid": "doi-10.3390-acoustics5010020",
+   "versions": [
+    "doi-10.3390-acoustics5010020"
+   ],
+   "title": "Visual Speech Recognition for Kannada Language Using VGG16 Convolutional Neural Network",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:visualspeechrecognitionforkannadalanguageusingvgg16convolutionalneuralnetwork"
+  },
+  {
+   "pid": "doi-10.3390-e22121367",
+   "versions": [
+    "doi-10.3390-e22121367",
+    "pmc-7761847-gabor-vsr"
+   ],
+   "title": "Visual Speech Recognition with Lightweight Psychologically Motivated Gabor Features",
+   "first_public": [
+    2020,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:visualspeechrecognitionwithlightweightpsychologicallymotivatedgaborfeatures"
+  },
+  {
+   "pid": "doi-10.3390-info14100575",
+   "versions": [
+    "doi-10.3390-info14100575"
+   ],
+   "title": "Generative Adversarial Networks (GANs) for Audio-Visual Speech Recognition in Artificial I",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:generativeadversarialnetworksgansforaudiovisualspeechrecognitioninartificiali"
+  },
+  {
+   "pid": "doi-10.3390-jimaging7050091",
+   "versions": [
+    "doi-10.3390-jimaging7050091",
+    "pmc-8321361-altconv-lipread"
+   ],
+   "title": "Lip Reading by Alternating between Spatiotemporal and Spatial Convolutions",
+   "first_public": [
+    2021,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "attention-weighted averaging of TCN outputs; no self-attention layers",
+   "key": "t:lipreadingbyalternatingbetweenspatiotemporalandspatialconvolutions"
+  },
+  {
+   "pid": "doi-10.3390-s22103732",
+   "versions": [
+    "doi-10.3390-s22103732",
+    "pmc-9147953-reldyn-lipread"
+   ],
+   "title": "Learning the Relative Dynamic Features for Word-Level Lipreading",
+   "first_public": [
+    2022,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:learningtherelativedynamicfeaturesforwordlevellipreading"
+  },
+  {
+   "pid": "doi-10.3390-s23041834",
+   "versions": [
+    "doi-10.3390-s23041834",
+    "pmc-9959127-avsrwild",
+    "pmc-9959127-wav2lip-avsr"
+   ],
+   "title": "Multimodal Sensor-Input Architecture with Deep Learning for Audio-Visual Speech Recognitio",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:multimodalsensorinputarchitecturewithdeeplearningforaudiovisualspeechrecognitio"
+  },
+  {
+   "pid": "doi-10.3390-s23041971",
+   "versions": [
+    "doi-10.3390-s23041971"
+   ],
+   "title": "Future Speech Interfaces with Sensors and Machine Intelligence",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:futurespeechinterfaceswithsensorsandmachineintelligence"
+  },
+  {
+   "pid": "doi-10.3390-s23042053",
+   "versions": [
+    "doi-10.3390-s23042053",
+    "pmc-9963439-avsrnoisy",
+    "pmc-9963439-lipnoise"
+   ],
+   "title": "Improving Speech Recognition Performance in Noisy Environments by Enhancing Lip Reading Ac",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:improvingspeechrecognitionperformanceinnoisyenvironmentsbyenhancinglipreadingac"
+  },
+  {
+   "pid": "doi-10.3390-s23042284",
+   "versions": [
+    "doi-10.3390-s23042284",
+    "pmc-9967234-mobavsr",
+    "pmc-9967234-mobileavsr"
+   ],
+   "title": "Audio-Visual Speech and Gesture Recognition by Sensors of Mobile Devices",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:audiovisualspeechandgesturerecognitionbysensorsofmobiledevices"
+  },
+  {
+   "pid": "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021",
+   "versions": [
+    "doi-10.5194-isprs-archives-xliv-2-w1-2021-85-2021"
+   ],
+   "title": "A Novel Task-Oriented Approach Toward Automated Lip-Reading System Implementation",
+   "first_public": [
+    2021,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:anoveltaskorientedapproachtowardautomatedlipreadingsystemimplementation"
+  },
+  {
+   "pid": "doi-10.9766-kimst.2024.27.2.167",
+   "versions": [
+    "doi-10.9766-kimst.2024.27.2.167"
+   ],
+   "title": "Korean Lip-Reading: Data Construction and Sentence-Level Lip-Reading",
+   "first_public": [
+    2024,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:koreanlipreadingdataconstructionandsentencelevellipreading"
+  },
+  {
+   "pid": "hal-3326002-frontal",
+   "versions": [
+    "hal-3326002-frontal"
+   ],
+   "title": "Robust Face Frontalization For Visual Speech Recognition",
+   "first_public": [
+    2021,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:robustfacefrontalizationforvisualspeechrecognition"
+  },
+  {
+   "pid": "hal-4183135-neurolip",
+   "versions": [
+    "hal-4183135-neurolip"
+   ],
+   "title": "End-to-end Neuromorphic Lip Reading",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:endtoendneuromorphiclipreading"
+  },
+  {
+   "pid": "ieee-9777678-dmclr",
+   "versions": [
+    "ieee-9777678-dmclr"
+   ],
+   "title": "Using Lip Reading Recognition to Predict Daily Mandarin Conversation",
+   "first_public": [
+    2022,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:usinglipreadingrecognitiontopredictdailymandarinconversation"
+  },
+  {
+   "pid": "ijai-2024-turkish",
+   "versions": [
+    "ijai-2024-turkish",
+    "w4400733400-turkish24"
+   ],
+   "title": "Lip reading using deep learning in Turkish language",
+   "first_public": [
+    2024,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadingusingdeeplearninginturkishlanguage"
+  },
+  {
+   "pid": "interspeech-2023-969-pov",
+   "versions": [
+    "interspeech-2023-969-pov",
+    "isca-pouthier23_interspeech"
+   ],
+   "title": "Another Point of View on Visual Speech Recognition",
+   "first_public": [
+    2023,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:anotherpointofviewonvisualspeechrecognition"
+  },
+  {
+   "pid": "isca-botelho21_interspeech",
+   "versions": [
+    "isca-botelho21_interspeech"
+   ],
+   "title": "Visual Speech for Obstructive Sleep Apnea Detection",
+   "first_public": [
+    2021,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:visualspeechforobstructivesleepapneadetection"
+  },
+  {
+   "pid": "isca-koumparoulis19-mobilipnet",
+   "versions": [
+    "isca-koumparoulis19-mobilipnet",
+    "isca-koumparoulis19_interspeech"
+   ],
+   "title": "MobiLipNet: Resource-efﬁcient deep learning based lipreading",
+   "first_public": [
+    2019,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:mobilipnetresourceefcientdeeplearningbasedlipreading"
+  },
+  {
+   "pid": "isca-li23k_interspeech",
+   "versions": [
+    "isca-li23k_interspeech"
+   ],
+   "title": "An Efficient and Noise-Robust Audiovisual Encoder for Audiovisual Speech Recognition",
+   "first_public": [
+    2023,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:anefficientandnoiserobustaudiovisualencoderforaudiovisualspeechrecognition"
+  },
+  {
+   "pid": "isca-prajwal24_interspeech",
+   "versions": [
+    "isca-prajwal24_interspeech"
+   ],
+   "title": "Speech Recognition Models are Strong Lip-readers",
+   "first_public": [
+    2024,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:speechrecognitionmodelsarestronglipreaders"
+  },
+  {
+   "pid": "isca-thangthai17_interspeech",
+   "versions": [
+    "isca-thangthai17_interspeech",
+    "isca-thangthai17_lipdnn",
+    "isca-thangthai17_lipread"
+   ],
+   "title": "Improving Computer Lipreading via DNN Sequence Discriminative Training Techniques",
+   "first_public": [
+    2017,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:improvingcomputerlipreadingviadnnsequencediscriminativetrainingtechniques"
+  },
+  {
+   "pid": "isca-wu21e_interspeech",
+   "versions": [
+    "isca-wu21e_interspeech"
+   ],
+   "title": "Audio-Visual Multi-Talker Speech Recognition in A Cocktail Party",
+   "first_public": [
+    2021,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:audiovisualmultitalkerspeechrecognitioninacocktailparty"
+  },
+  {
+   "pid": "isca-yang23w-e2eavsr",
+   "versions": [
+    "isca-yang23w-e2eavsr",
+    "isca-yang23w_interspeech"
+   ],
+   "title": "An Improved End-to-End Audio-Visual Speech Recognition Model",
+   "first_public": [
+    2023,
+    9
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (keyword passage: mention, comparison table or other design)",
+   "key": "t:animprovedendtoendaudiovisualspeechrecognitionmodel"
+  },
+  {
+   "pid": "isprs-xlviii2w3-89-lipread",
+   "versions": [
+    "isprs-xlviii2w3-89-lipread"
+   ],
+   "title": "Improved Automatic Lip-Reading Based on the Evaluation of Intensity Level of Speaker’s Emo",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:improvedautomaticlipreadingbasedontheevaluationofintensitylevelofspeakersemo"
+  },
+  {
+   "pid": "mdpi-math11071733",
+   "versions": [
+    "mdpi-math11071733"
+   ],
+   "title": "Research on Robust Audio-Visual Speech Recognition Algorithms",
+   "first_public": [
+    2023,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (recall sample)",
+   "key": "t:researchonrobustaudiovisualspeechrecognitionalgorithms"
+  },
+  {
+   "pid": "w2594690981-lrw",
+   "versions": [
+    "w2594690981-lrw"
+   ],
+   "title": "Lip Reading in the Wild",
+   "first_public": [
+    2016,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadinginthewild"
+  },
+  {
+   "pid": "w2944749979-turkishcnn",
+   "versions": [
+    "w2944749979-turkishcnn"
+   ],
+   "title": "Lip Reading Using Convolutional Neural Networks with and without Data Augmentation",
+   "first_public": [
+    2019,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadingusingconvolutionalneuralnetworkswithandwithoutdataaugmentation"
+  },
+  {
+   "pid": "w3082193865-hahncnn",
+   "versions": [
+    "w3082193865-hahncnn"
+   ],
+   "title": "Lip Reading with Hahn Convolutional Neural Networks",
+   "first_public": [
+    2019,
+    null
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:lipreadingwithhahnconvolutionalneuralnetworks"
+  },
+  {
+   "pid": "arxiv-2606-00751-filmhp",
+   "versions": [
+    "arxiv-2606-00751-filmhp",
+    "arxiv-2606-00751-hpvsr",
+    "arxiv-2606.00751"
+   ],
+   "title": "Head-Pose-Aware Visual Speech Recognition with FiLM Modulation",
+   "first_public": [
+    2026,
+    6
+   ],
+   "timing": "later",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:headposeawarevisualspeechrecognitionwithfilmmodulation"
+  },
+  {
+   "pid": "arxiv-2606-05763-m2savsr",
+   "versions": [
+    "arxiv-2606-05763-m2savsr",
+    "arxiv-2606.05763",
+    "arxiv-2606.05763-m2savsr"
+   ],
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual",
+   "first_public": [
+    2026,
+    6
+   ],
+   "timing": "later",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisual"
+  },
+  {
+   "pid": "arxiv-2606-07259-genvsr",
+   "versions": [
+    "arxiv-2606-07259-genvsr",
+    "arxiv-2606.07259",
+    "arxiv-2606.07259-mv2lrs3",
+    "isca-lin26m_interspeech"
+   ],
+   "title": "Assessing True Generalisability of Audio-Visual Speech Recognisers",
+   "first_public": [
+    2026,
+    6
+   ],
+   "timing": "later",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:assessingtruegeneralisabilityofaudiovisualspeechrecognisers"
+  },
+  {
+   "pid": "arxiv-2607-08236-tvta",
+   "versions": [
+    "arxiv-2607-08236-tvta",
+    "arxiv-2607.08236",
+    "arxiv-2607.08236-tvta"
+   ],
+   "title": "TVTA: Trajectory-Aware Viseme-Guided Temporal Aggregation for Event-Based Lip Reading",
+   "first_public": [
+    2026,
+    7
+   ],
+   "timing": "later",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:tvtatrajectoryawarevisemeguidedtemporalaggregationforeventbasedlipreading"
+  },
+  {
+   "pid": "arxiv-2609-24391-navir",
+   "versions": [
+    "arxiv-2609-24391-navir",
+    "arxiv-2609.24391",
+    "arxiv-2609.24391-navir"
+   ],
+   "title": "NAVIR: Neuromorphic Audio-Visual Speech Recognition for Robust Human-Robot Interaction on ",
+   "first_public": [
+    2026,
+    9
+   ],
+   "timing": "later",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:navirneuromorphicaudiovisualspeechrecognitionforrobusthumanrobotinteractionon"
+  },
+  {
+   "pid": "arxiv-2609.10366-avsrbench",
+   "versions": [
+    "arxiv-2609.10366-avsrbench"
+   ],
+   "title": "AVSRBench: A Multi-Condition AVSR Benchmark",
+   "first_public": [
+    2026,
+    9
+   ],
+   "timing": "later",
+   "decision": "include",
+   "design": "no self-attention combined with a TCN back end (no keyword match)",
+   "key": "t:avsrbenchamulticonditionavsrbenchmark"
+  },
+  {
+   "pid": "nosrc-koumparoulis2022",
+   "key": "koumparoulis2022",
+   "title": "Accurate and Resource-Efficient Lipreading with EfficientNetV2 and Transformers",
+   "first_public": [
+    2022,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "Transformer encoder combined with a TCN in the back end (target Table 1: EfficientNetV2-L + TransformerTCN; TD3Net Sec. 2.2); order not stated in a readable source",
+   "note": "cited by the target; not in the collection"
+  },
+  {
+   "pid": "nosrc-axyonov2024",
+   "key": "axyonov2024",
+   "title": "Audio-visual speech recognition in-the-wild: multi-angle vehicle cabin corpus and attention-based method",
+   "first_public": [
+    2024,
+    4
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "self-attention with a BiLSTM back end (target Table 1: 3DResNet18 + SA + BiLSTM); no TCN",
+   "note": "cited by the target; not in the collection"
+  },
+  {
+   "pid": "nosrc-yang2022netvlad",
+   "key": "yang2022netvlad",
+   "title": "Improved word-level lipreading with temporal shrinkage network and NetVLAD",
+   "first_public": [
+    2022,
+    11
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "MS-TCN with NetVLAD (target Table 1); no self-attention",
+   "note": "cited by the target; not in the collection"
+  },
+  {
+   "pid": "nosrc-tian2022wpcl",
+   "key": "tian2022wpcl",
+   "title": "Lipreading model based on whole-part collaborative learning",
+   "first_public": [
+    2022,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "MS-TCN (target Table 1); no self-attention",
+   "note": "cited by the target; not in the collection"
+  },
+  {
+   "pid": "nosrc-jiang2024gslip",
+   "key": "jiang2024gslip",
+   "title": "GSLip: a global lip-reading framework with solid dilated convolutions",
+   "first_public": [
+    2024,
+    6
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "ResGNet + C-TCN (target Table 1); no self-attention",
+   "note": "cited by the target; not in the collection"
+  },
+  {
+   "pid": "nosrc-ryumin2024regulated",
+   "key": "ryumin2024regulated",
+   "title": "Audio-visual speech recognition based on regulated transformer and spatio-temporal fusion strategy for driver assistive systems",
+   "first_public": [
+    2024,
+    5
+   ],
+   "timing": "prior",
+   "decision": "include",
+   "design": "BiLSTM + Transformer (TD3Net Table 1); no TCN",
+   "note": "cited by the target; not in the collection"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "title": "LRW-1000 benchmark",
+   "decision": "exclude",
+   "reason": "dataset paper",
+   "key": "t:lrw1000benchmark"
+  },
+  {
+   "pid": "arxiv-1809.00496",
+   "title": "LRS3-TED dataset",
+   "decision": "exclude",
+   "reason": "dataset paper",
+   "key": "t:lrs3teddataset"
+  },
+  {
+   "pid": "arxiv-2109.06692",
+   "title": "LRWR benchmark",
+   "decision": "exclude",
+   "reason": "dataset paper",
+   "key": "t:lrwrbenchmark"
+  },
+  {
+   "pid": "arxiv-2202.13403",
+   "title": "German lip-reading dataset",
+   "decision": "exclude",
+   "reason": "dataset paper",
+   "key": "t:germanlipreadingdataset"
+  },
+  {
+   "pid": "arxiv-2304.04068",
+   "title": "Persian lipreading dataset",
+   "decision": "exclude",
+   "reason": "dataset paper",
+   "key": "t:persianlipreadingdataset"
+  },
+  {
+   "pid": "arxiv-2510.22716",
+   "title": "LRW-Persian dataset",
+   "decision": "exclude",
+   "reason": "dataset paper",
+   "key": "t:lrwpersiandataset"
+  },
+  {
+   "pid": "arxiv-2301.10180",
+   "title": "Arman-AV corpus",
+   "decision": "exclude",
+   "reason": "dataset paper",
+   "key": "t:armanavcorpus"
+  },
+  {
+   "pid": "pmc-12675527-qazlip",
+   "title": "Kazakh lip dataset",
+   "decision": "exclude",
+   "reason": "dataset paper",
+   "key": "t:kazakhlipdataset"
+  },
+  {
+   "pid": "arxiv-1807-08469-zeroshotkws",
+   "title": "zero-shot keyword spotting",
+   "decision": "exclude",
+   "reason": "keyword spotting",
+   "key": "t:zeroshotkeywordspotting"
+  },
+  {
+   "pid": "arxiv-2009.01225",
+   "title": "audio-visual keyword spotting",
+   "decision": "exclude",
+   "reason": "keyword spotting",
+   "key": "t:audiovisualkeywordspotting"
+  },
+  {
+   "pid": "arxiv-2110.15957",
+   "title": "visual keyword spotting with attention",
+   "decision": "exclude",
+   "reason": "keyword spotting",
+   "key": "t:visualkeywordspottingwithattention"
+  },
+  {
+   "pid": "arxiv-2302.13523-vekws",
+   "title": "VE-KWS",
+   "decision": "exclude",
+   "reason": "keyword spotting",
+   "key": "t:vekws"
+  },
+  {
+   "pid": "arxiv-1809.08001",
+   "title": "cross-modal synchronisation embeddings",
+   "decision": "exclude",
+   "reason": "not a word recogniser",
+   "key": "t:crossmodalsynchronisationembeddings"
+  },
+  {
+   "pid": "arxiv-2510.10069-synclipmae",
+   "title": "talking-face pretraining",
+   "decision": "exclude",
+   "reason": "not a word recogniser",
+   "key": "t:talkingfacepretraining"
+  },
+  {
+   "pid": "arxiv-2012.07657",
+   "title": "face forgery detection",
+   "decision": "exclude",
+   "reason": "not a recogniser",
+   "key": "t:faceforgerydetection"
+  },
+  {
+   "pid": "arxiv-2110.06507",
+   "title": "critical learning periods",
+   "decision": "exclude",
+   "reason": "not a recogniser",
+   "key": "t:criticallearningperiods"
+  },
+  {
+   "pid": "arxiv-2005.08209",
+   "title": "lip-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:liptospeech"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "title": "video-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:videotospeech"
+  },
+  {
+   "pid": "arxiv-2202.09081-vcvts",
+   "title": "video-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:videotospeech"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "title": "lip-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:liptospeech"
+  },
+  {
+   "pid": "arxiv-2205.02058",
+   "title": "video-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:videotospeech"
+  },
+  {
+   "pid": "arxiv-2209.00642",
+   "title": "lip-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:liptospeech"
+  },
+  {
+   "pid": "arxiv-2302.08841",
+   "title": "lip-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:liptospeech"
+  },
+  {
+   "pid": "arxiv-2306.15464-v2apretrain",
+   "title": "video-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:videotospeech"
+  },
+  {
+   "pid": "arxiv-2307.16584-av2acascade",
+   "title": "video-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:videotospeech"
+  },
+  {
+   "pid": "arxiv-2403.01087",
+   "title": "lip-to-speech",
+   "decision": "exclude",
+   "reason": "synthesis",
+   "key": "t:liptospeech"
+  },
+  {
+   "pid": "arxiv-2110.07879",
+   "title": "advances and challenges in deep lip reading",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "t:advancesandchallengesindeeplipreading"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "title": "visual speech analysis survey",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "t:visualspeechanalysissurvey"
+  },
+  {
+   "pid": "arxiv-2306.08314",
+   "title": "speaker-independent VSR survey",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "t:speakerindependentvsrsurvey"
+  },
+  {
+   "pid": "doi-10.1109-access.2020.3036865",
+   "title": "lipreading survey",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "t:lipreadingsurvey"
+  },
+  {
+   "pid": "doi-10.1109-access.2021.3107946",
+   "title": "lip-reading survey",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "t:lipreadingsurvey"
+  },
+  {
+   "pid": "doi-10.48175-ijarsct-29758",
+   "title": "lip reading review",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "t:lipreadingreview"
+  },
+  {
+   "pid": "w4402925227-kuey",
+   "title": "VSR review",
+   "decision": "exclude",
+   "reason": "survey",
+   "key": "t:vsrreview"
+  },
+  {
+   "pid": "doi-10.1109-icassp.2016.7472088",
+   "title": "deep complementary bottleneck features (cited by the target)",
+   "decision": "exclude",
+   "reason": "no LRW or LRW-1000 evaluation",
+   "key": "t:deepcomplementarybottleneckfeaturescitedbythetarget"
+  },
+  {
+   "pid": "arxiv-2508.02460",
+   "title": "InfoSyncNet",
+   "decision": "exclude",
+   "reason": "target",
+   "key": "t:infosyncnet"
+  }
+ ],
+ "used_by": [
+  "infosyncnet-information-synchronization-temporal-convolutional-network-for-visual-speech-recognition"
+ ],
+ "tally": {
+  "slot_filled_unique": 7345,
+  "string_match_unique": 161,
+  "fulltext_only_folders": 0,
+  "usual_approach": {
+   "design": "a single temporal model after the visual front end (TCN, recurrent or Transformer), with no self-attention combined with a TCN: 122 of 126 prior lip-reading studies naming LRW or LRW-1000; self-attention before a TCN on the visual stream in 2 (LiRA, six conformer blocks then MS-TCN; Koumparoulis and Potamianos 2022, Transformer encoder with a TCN), on an auxiliary landmark stream in 1, after a TCN in 1",
+   "n": 122,
+   "tier": "pattern match",
+   "population_unique": 126
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2406.12233",
+   "year": 2024,
+   "metric": "LRW top-1, visual only at test, word-boundary input, Transformer back end, LRW video (157 h) with audio-token targets in training, mean of three runs (93.2 without word boundaries; CAS-VSR-W1K 58.2)",
+   "value": 95.0,
+   "unit": "%",
+   "timing": "prior"
+  },
+  "read": 10,
+  "read_prior": [
+   "arxiv-2011.07557",
+   "arxiv-2012.14360",
+   "arxiv-2106.09171",
+   "arxiv-2209.01383",
+   "arxiv-2402.11520",
+   "pmc-9147953-reldyn"
+  ],
+  "unread": 0,
+  "confirmed_unique": 167,
+  "known_item_recall": 1.0
+ }
+}
