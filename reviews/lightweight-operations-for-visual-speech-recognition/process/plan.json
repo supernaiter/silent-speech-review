@@ -1,0 +1,49 @@
+{
+ "slug": "lightweight-operations-for-visual-speech-recognition",
+ "target": "arxiv-2502.04834",
+ "first_public": "2025-02",
+ "window": {
+  "prior": "before 2024-08",
+  "concurrent": "2024-08 to 2025-08",
+  "later": "after 2025-08"
+ },
+ "slots": {
+  "changed": [
+   "M06"
+  ],
+  "incidental": [
+   "M13",
+   "M12"
+  ],
+  "inherited": {
+   "M01": "LRW lineage [Chung 2016]",
+   "M02": "word labels only",
+   "M03": "MS-TCN training lineage with mixup and variable-length augmentation",
+   "M04": "LRW lineage",
+   "M05": "LRW mouth crops",
+   "M07": "closed 500-word softmax",
+   "M08": "one word class",
+   "M09": "offline",
+   "M10": "offline",
+   "M11": "LRW labels"
+  }
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "lightweight-lipreading-network",
+   "inclusion_rule": "Lip-reading decoders (video at test) whose recogniser uses an efficient-operation design to cut cost: depthwise-separable convolution, a mobile image backbone (MobileNet, ShuffleNet, SqueezeNet, EfficientNet, GhostNet), Ghost modules or a channel-split (partial) block; Ghost modules or other cheap operations inside the temporal back end, and channel-split temporal blocks, are labelled separately. Boundary: mentions in related work, a borrowed lip reader used only as a guidance module, Conformer depthwise convolutions, and compression by pruning, quantisation, distillation or hypercomplex layers alone are out.",
+   "pattern": "see dated_pattern_counts",
+   "metric": "LRW top-1 at stated GFLOPs and parameters",
+   "better": "higher"
+  },
+  {
+   "slot": "M13",
+   "topic": "lipreading-compute-cost-reporting",
+   "inclusion_rule": "Lip-reading or audio-visual recognisers (video at test) that time inference on named hardware (processor, phone, board), labelled per study; FLOPs and parameter mentions are counted as keyword matches only. Boundary: durations of speech units, training time, and claims of real-time use without a measurement are out.",
+   "pattern": "see dated_pattern_counts",
+   "metric": "latency or throughput on named hardware",
+   "better": "n/a"
+  }
+ ]
+}
