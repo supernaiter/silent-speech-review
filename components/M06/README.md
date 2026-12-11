@@ -1882,6 +1882,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Lip-reading, VSR or AVSR decoders of the one filtered population (ledger names optical-camera input and lip reading, VSR or AVSR; non-decoders removed), classified by the visual front end their full text names: bottleneck features, deep autoencoder, learned deep features (CNN, DBN, autoencoder, DNN), a neural network on pixel input, hand-crafted features (DCT, PCA, AAM, HOG, LBP), and hand-crafted features injected into a hidden or bottleneck layer during training or trained to be complementary to them. Boundary: a study counts under every design its text names, related-work mentions included (upper bound); versions count once; dated against 2016-03; bottleneck features computed from PCA, LBP or scattering inputs are not pixel input; priors found by citation tracking outside this population (Sui et al. ICASSP 2015, target ref. [8]; Takashima et al. 2015) are named and read separately.
 - Used in: [Deep Complementary Bottleneck Features for Visual Speech Recognition](../../reviews/deep-complementary-bottleneck-features-for-visual-speech-recognition/), [Integration of Deep Bottleneck Features for Audio-Visual Speech Recognition](../../reviews/integration-of-deep-bottleneck-features-for-audio-visual-speech-recognition/)
 
+## diffusion-llm-text-decoder-vsr
+
+- Table: [`diffusion-llm-text-decoder-vsr.csv`](diffusion-llm-text-decoder-vsr.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Same population as the topic rule (VSR/AVSR studies with a WER, CER or accuracy result; 739 unique studies once the three versions of the target are removed), dated against the target's first public month 2026-05: prior before 2025-11 (529), [concurrent] 2025-11 to 2026-11 (57), year without month inside that window (153, each checked for the design). Design compared: the text decoder, in particular a pretrained masked-diffusion language model or another iterative or non-autoregressive token decoder. Boundary: masked prediction used only for self-supervised encoder pre-training, speech-audio or video generation, and citations in reference lists do not count.
+- Used in: [Diffusion Large Language Models for Visual Speech Recognition](../../reviews/diffusion-large-language-models-for-visual-speech-recognition/)
+
 ## diffusion-model-eeg-decoding
 
 - Table: [`diffusion-model-eeg-decoding.csv`](diffusion-model-eeg-decoding.csv) (7345 slot-filled, 13 pattern match, usual design in 3, 3 read in full)

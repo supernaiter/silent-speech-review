@@ -1,0 +1,130 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech in TED and BBC video"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in earlier LRS3 work."
+    },
+    "M02": {
+     "choice": [
+      "LRS3 transcripts (decoder); encoder checkpoint's labels not stated"
+     ],
+     "field": "Sentence transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Checkpoint not named (Sec. 4.2)."
+    },
+    "M03": {
+     "choice": [
+      "Frozen encoder and LLM; projector and LoRA, two stages"
+     ],
+     "field": "Frozen encoder with LoRA-adapted LLM in the LLM line",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in [@cappellazzo2025llamaavsr]; stage 2 adds length."
+    },
+    "M04": {
+     "choice": [
+      "Silent video of voiced speech at test"
+     ],
+     "field": "Voiced speech video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No change."
+    },
+    "M05": {
+     "choice": [
+      "Grayscale 88×88 mouth crops, 25 fps"
+     ],
+     "field": "Mouth-region video",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No change."
+    },
+    "M06": {
+     "choice": [
+      "Masked-diffusion LLM (Dream-7B), confidence-ordered"
+     ],
+     "field": "Autoregressive attention, CTC/attention or LLM decoder",
+     "matched": null,
+     "verdict": "ahead",
+     "note": "First in lip reading (Appendix); order effect 1.2 points."
+    },
+    "M07": {
+     "choice": [
+      "Up to 11 length hypotheses, reranked"
+     ],
+     "field": "Closest prior: length offsets with rescoring",
+     "matched": null,
+     "verdict": "standard",
+     "note": "As in [@liu2020fastlr]."
+    },
+    "M08": {
+     "choice": [
+      "English text"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No change."
+    },
+    "M09": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M10": {
+     "choice": [
+      "None (offline)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline benchmark."
+    },
+    "M11": {
+     "choice": [
+      "LRS3 and LRS2 test transcripts"
+     ],
+     "field": "Corpus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "WER normalization not stated."
+    },
+    "M12": {
+     "choice": [
+      "433 labelled h stated; frozen checkpoint not named; one run each"
+     ],
+     "field": "Labelled hours counted for every component",
+     "matched": null,
+     "verdict": "missing",
+     "note": "Checkpoint (self-supervised or fine-tuned) not stated."
+    },
+    "M13": {
+     "choice": [
+      "8 RTX 3090 for training; RTF on one GPU"
+     ],
+     "field": "Compute reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Full decoding RTF 1.53."
+    }
+   }
+  }
+ ]
+}
