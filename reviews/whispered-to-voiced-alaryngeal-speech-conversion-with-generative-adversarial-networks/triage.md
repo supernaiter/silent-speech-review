@@ -1,0 +1,13 @@
+# Triage of the independent evaluation (2026-12-11)
+
+| # | Verdict | Evidence | Where applied |
+|---|---|---|---|
+| 1 | accepted | The PMA-to-whisper mapping is the regression RNN of target ref. [13] (Sec. 3.1); the GAN is a post-filter ("acts as a post-filter", Sec. 3.1). Crediting both the loss (M02) and the output (M08) counted one design twice. | M02 set to standard (paired-audio supervision), section removed; M08 rewritten as "adversarially trained post-filter on decoded whisper"; M02 topic recast as "adversarial loss at any stage (mapping or post-filter)": still 0 of 44; audit, slots, extra updated. |
+| 2 | accepted | Kaneko et al. 2017 (doi:10.1109/ICASSP.2017.7953090) and SEGAN predate the target outside the population; Shah et al. 2018 (isca-shah18b_interspeech, Interspeech 2018) is concurrent. Parmar et al. 2018 not added: no locator in the collection. | Verdict, M08 section, Appendix (outside-population line), short ("new for articulator-sensor decoding"), verification_status. |
+| 3 | accepted | Two speaker-dependent models (M4, F1; Sec. 3.1) and two seeds (Fig. 4), no quantitative result. Ahead kept by design, with the repetition basis stated. | M08 section; slots note. |
+| 4 | accepted in part | Gonzalez-Lopez et al. 2022 Table 2 (four PMA speakers): Oracle 14.75 Hz / 23.79%, best F0 row 14.58 Hz / 23.68%. Read and added as later PMA state of the art. Otani 2023 rejected: rtMRI images the larynx and is outside the population boundary of the topic table. | standing.today, Verdict, M08 and M12 state-of-the-art lines, audit state_of_the_art_later key, notes l1-l3. |
+| 5 | accepted in part | Per-contour F0 error would penalise a plausible different contour; the matching test of "more natural" is a listener naturalness score, as in Gonzalez et al. 2017 (Fig. 8, 12 listeners). Design count over the 7 F0-predicting studies not added: no per-study labels for scoring method; the yardstick stays the three read works. | M12 section rewritten; reviewer reasoning marked. |
+| 6 | accepted | Table 2 of Gonzalez et al. 2017: RNN 23.77 Hz / 13.23% (the target's baseline), BiRNN 24.87 Hz / 13.12%. | Verdict first sentence, standing.prior_best, notes p12. |
+| 7 | accepted in part | The keyword check covered the main text of every one of the 40 prior studies with text, not a sample, so no recall sample is needed; the Appendix now says so. | Appendix M02 line, audit basis. |
+| 8 | accepted | "Appendix tally" removed from the Verdict; verification_status rewritten as plain classifications. | Verdict, extra.json. |
+| 9 | accepted | Baseline input is articulation, not whisper (Sec. 3.3). | Verdict third sentence. |
