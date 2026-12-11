@@ -54,7 +54,7 @@ FIRST = re.compile(r'\b(?:the first (?:to|study|work|paper|system|report|demonst
 ABSOLUTE = re.compile(r"\b(?:does not hold|nothing|never|no (?:prior|earlier|other) (?:work|study|paper)s?|none of|first to|the first (?:to|work|study|paper|system|demonstration)|the only|only (?:work|study|paper)|already|always|cannot|fails? to)\b", re.I)
 GROUND = re.compile(r'\[\[\d+\]\]\(#ref-\d+\)|\[\d+\]|§\s?\d|\b(?:Table|Fig\.|Figure|Sec\.|Section|Eq\.|p\.)\s?[\dA-Z]|Appendix|\(inference\)|<!--calc-->', re.I)
 # reader-facing text (first heading to Appendix) must not carry the pipeline's own vocabulary; tiers belong in the Appendix
-JARGON = re.compile(r'slot[- ]filled|pattern match|keyword match(?:es)?|\bledgers?\b|\bwiki\b|\(inference\)', re.I)
+JARGON = re.compile(r'slot[- ]filled|pattern match|keyword match(?:es)?|\bledgers?\b|\bwiki\b|\(inference\)|\b(?:text_prompt|paired_audio|self_supervised|supervision_kind|slot_filled)\b', re.I)
 STANDING = ('new best', 'level with the best', 'below the best', 'first of its kind', 'no shared measure')
 HEDGE = re.compile(r'\b(?:may|might|possibly|perhaps|arguably|somewhat|it is possible|on the other hand|on balance)\b', re.I)
 CIT = re.compile(r'\[\[(\d+)\]\]\(#ref-(\d+)\)')

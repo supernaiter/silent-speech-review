@@ -4,7 +4,7 @@ Jun Rekimoto. CHI '23, 2023. DOI: [10.1145/3544548.3580706](https://doi.org/10.1
 
 ## Verdict
 
-WESPER [[1]](#ref-1) changes two components: training without paired recordings (M02), which is ahead, and conversion through self-supervised units (M06), which is standard because it is never compared with a spectral or paired baseline. Later work also trains on synthetic whisper without real pairs [[2]](#ref-2). The speech-recognition claim is the weakest: conversion lowers cloud-ASR WER from 44.70% to 26.68% on an unstated wTIMIT subset that pretraining also used, while its own Table 2 gives 13.75% without conversion for a HuBERT recognizer fine-tuned on labelled wTIMIT speech. "Zero-shot" covers the input speaker only, since each target voice needs 26 hours of decoder training time, and "realtime" is an utterance-level processing ratio without latency (M13). The disorder results rest on five and four speakers, one sentence each, rated for quality rather than intelligibility.
+WESPER [[1]](#ref-1) shares no test with earlier whisper converters, so its standing rests on its own numbers: cloud-ASR WER on converted wTIMIT whisper falls from 44.70% to 26.68%; FlowW2N now reaches 14.0% with another recognizer [[2]](#ref-2) [later]. Its new part is conversion through self-supervised units (M06), ahead by design though never compared with a spectral or paired baseline; training without paired recordings (M02) is standard, since its own Table 1 lists CycleGAN-VC as unpaired and unlabelled. The speech-recognition claim is the weakest: the test is an unstated wTIMIT subset that pretraining also used, while its own Table 2 gives 13.75% without conversion for a HuBERT recognizer fine-tuned on labelled wTIMIT speech. "Zero-shot" covers the input speaker only, since each target voice needs 26 hours of decoder training time, and "realtime" is an utterance-level processing ratio without latency (M13). The disorder results rest on five and four speakers, one sentence each, rated for quality rather than intelligibility.
 
 ## Against the field, component by component
 
@@ -14,15 +14,15 @@ WESPER [[1]](#ref-1) changes two components: training without paired recordings 
 
 **State of the art:** FlowW2N (2026) [[2]](#ref-2) [later] also avoids real pairs, training on synthetic whisper (one of four simulators is WESPER's LPC tool), and reaches 14.0% WER on 1,404 held-out wTIMIT utterances against 26.0% for QuickVC trained on real pairs (NeMo, Table 1); fine-tuning on real pairs fails (102% WER, 79.9% after DTW).
 
-The deciding priors all pair: AGAN-W2SC [[3]](#ref-3) and its GMM, BLSTM and CycleGAN baselines train on DTW-aligned pairs (§III); Niranjan et al. [[4]](#ref-4) train on 18,620 parallel utterances and use non-parallel Librispeech only for pretraining (§4.1, §5.1); the [concurrent] converters of Wagner et al. [[5]](#ref-5) align pairs by DTW. Pre-WESPER studies among the 15 unpaired matching studies (Appendix) mention non-parallel data only in related work or pretraining. WESPER's converter is tested on three corpora (§5.2–5.4) with 50 raters per study. Verdict: ahead. It shows pairs are unnecessary, not that dropping them is free: no paired baseline uses the same data.
+Most priors pair: AGAN-W2SC [[3]](#ref-3) and its GMM, BLSTM and CycleGAN baselines train on DTW-aligned pairs (§III); Niranjan et al. [[4]](#ref-4) train on 18,620 parallel utterances and use non-parallel Librispeech only for pretraining (§4.1, §5.1); the [concurrent] converters of Wagner et al. [[5]](#ref-5) align pairs by DTW. But unpaired training predates WESPER: CinC-GAN [[6]](#ref-6) converted wTIMIT whisper in a non-parallel setting in 2020 and tested unseen speakers. WESPER's converter is tested on three corpora (§5.2–5.4) with 50 raters per study. Verdict: standard. New is one model for any input speaker, not pair-free training; no paired baseline uses the same data.
 
 ### M06 Processing: intermediate representation
 
 **Usual approach:** 50 of the 60 studies map frame-level spectral features (Appendix). WESPER maps through 100 discrete units and 256-dimensional vectors every 20 ms (§3.1).
 
-**State of the art:** FlowW2N (2026) [later] finds that SSL-unit converters such as WESPER raise WER above the input whisper; with NeMo on wTIMIT, its HuBERT-Soft comparator scores 37.5%, FlowW2N 14.0%, raw whisper 8.3% (Table 1).
+**State of the art:** FlowW2N (2026) [later] does not test WESPER; with NeMo on wTIMIT its HuBERT-Soft comparator scores 37.5%, FlowW2N 14.0% and raw whisper 8.3% (Table 1).
 
-Before WESPER, the only study in the population using self-supervised features is the [concurrent] Wagner et al., only for evaluation (Appendix). Verdict: standard. The design departs from spectral mapping, but is never isolated: no spectral baseline, no ablation of unit count or synthetic-whisper share, no repeated runs. Even FlowW2N, the strongest converter in the surveyed literature, loses to raw whisper, 14.0% against 8.3%.
+Before WESPER, the only study in the population using self-supervised features is the [concurrent] Wagner et al., only for evaluation (Appendix). Verdict: ahead by design, the first unit route for whisper conversion; its gain is never isolated by a spectral baseline or a unit-count ablation. Even FlowW2N loses to raw whisper, 14.0% against 8.3%.
 
 ### M12 Evaluation: test conditions
 
@@ -37,11 +37,11 @@ WESPER does not state the wTIMIT split, utterance count, recognizer version or t
 | Component | This paper | Usual approach (count) | State of the art | Verdict |
 |---|---|---|---|---|
 | M01 Training-time action | Whispered or dysphonic speech | Reading tasks (4,015) | – | standard |
-| M02 Training-only supervision | No pairs; real and LPC-synthetic whisper | DTW pairs (39) (of 60) | 14.0% WER [[2]](#ref-2) | ahead |
+| M02 Training-only supervision | No pairs; real and LPC-synthetic whisper | DTW pairs (39) (of 60) | 14.0% WER [[2]](#ref-2) | standard |
 | M03 Training and adaptation | 26 h decoder training time per target voice | Per-pair training (1,608) | – | standard |
 | M04 Use-time action | Whisper or hoarse voice | Overt speech (6,538) | – | standard |
 | M05 Sensors | Air microphones | Air or body mic (8,898) | – | standard |
-| M06 Processing and decoding | 100 SSL units, FastSpeech2-style decoder | Spectral mapping (50) (of 60) | 14.0% WER [[2]](#ref-2) | standard |
+| M06 Processing and decoding | 100 SSL units, FastSpeech2-style decoder | Spectral mapping (50) (of 60) | 14.0% WER [[2]](#ref-2) | ahead |
 | M07 Lexicon and LM | None; cloud ASR downstream | None (120) | – | standard |
 | M08 Output | One target voice | Fixed voice (3,760) | – | standard |
 | M09 Confirmation | Utterance playback | Rarely reported (82) | – | not reported |
@@ -86,3 +86,4 @@ Numbered by first citation. BibTeX in the same order and keys: [refs.bib](refs.b
 3. <a id="ref-3"></a>Gao, T., Zhou, J., Wang, H., Tao, L., Kwan, H. K. “Attention-Guided Generative Adversarial Network for Whisper to Normal Speech Conversion.” *arXiv preprint*, 2021. arXiv:[2111.01342](https://arxiv.org/abs/2111.01342). [wiki: arxiv-2111.01342](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2111.01342/article.md)
 4. <a id="ref-4"></a>Niranjan, A., Sharma, M. C., Gutha, S. B. C., Shaik, M. A. B. “End-to-End Whisper to Natural Speech Conversion using Modified Transformer Network.” *arXiv preprint*, 2020. arXiv:[2004.09347](https://arxiv.org/abs/2004.09347). [wiki: arxiv-2004.09347](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2004.09347/article.md)
 5. <a id="ref-5"></a>Wagner, D., Bayerl, S. P., Cordourier Maruri, H. A., Bocklet, T. “Generative Models for Improved Naturalness, Intelligibility, and Voicing of Whispered Speech.” *2022 IEEE Spoken Language Technology Workshop (SLT)*, 2023. doi:[10.1109/SLT54892.2023.10022796](https://doi.org/10.1109/SLT54892.2023.10022796). arXiv:[2212.01775](https://arxiv.org/abs/2212.01775). [concurrent] [wiki: arxiv-2212.01775](https://github.com/supernaiter/deep-research-wiki-for-silent-speech/blob/main/papers/arxiv-2212.01775/article.md)
+6. <a id="ref-6"></a>Patel, M., Purohit, M., Shah, J., Patil, H. A. “CinC-GAN for Effective F0 prediction for Whisper-to-Normal Speech Conversion.” *28th European Signal Processing Conference (EUSIPCO)*, 2020. arXiv:[2008.07788](https://arxiv.org/abs/2008.07788).
