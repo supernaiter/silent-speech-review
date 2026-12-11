@@ -1,0 +1,30 @@
+{
+ "target": "arxiv-2502.10447",
+ "first_public": "2025-02",
+ "slots": {
+  "changed": [
+   "M06"
+  ],
+  "incidental": [
+   "M12"
+  ],
+  "inherited_lineage": "AV-HuBERT robust fine-tuning recipe (noise-augmented pretraining, noise added in fine-tuning, attention decoder, beam search)"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "avsr-modality-grouped-sparse-experts",
+   "inclusion_rule": "AVSR decoders (surveys, corpora, datasets, benchmarks, perception studies and the target excluded), classified by sparse expert layers, modality-tied expert groups and a learned router; a mixture-of-experts match counts only after its passage is read; expert-group models outside speech recognition that the target cites are named as antecedents.",
+   "pattern": "audio[- ]visual speech recognition|audiovisual speech recognition|\\bavsr\\b",
+   "metric": "LRS3 N-WER (four noise types, -10 to 10 dB)"
+  },
+  {
+   "slot": "M06",
+   "topic": "avsr-stream-fusion-and-weighting",
+   "inclusion_rule": "Same population, classified by how the text weights the two streams: concatenation, cross-attention, reliability or stream weighting, modality dropping, router over expert groups.",
+   "pattern": "same",
+   "metric": "LRS3 N-WER"
+  }
+ ],
+ "m12_note": "Table 3 comparison with CMA: babble source of each row not stated; lead 0.1 point alone, no repeated runs; handled in the claims section, not as a component section."
+}

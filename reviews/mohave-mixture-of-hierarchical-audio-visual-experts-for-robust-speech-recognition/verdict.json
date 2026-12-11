@@ -1,0 +1,12 @@
+{
+ "short": "Best noisy-LRS3 result at publication (4.2% against 4.6% word error averaged over noise types) via audio and visual expert groups; alone it leads by 0.1 point, and baseline training is unclear.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "LRS3 AVSR, N-WER averaged over babble, speech, music and natural noise at -10 to 10 dB SNR; AV-HuBERT Large encoder pretrained on noise-augmented LRS3 + VoxCeleb2; 433 h labelled",
+  "paper": "4.2% combined with CMA, 4.5% alone (Table 3)",
+  "prior_best": "4.6% CMA with MUSAN babble (its Table 1, black cells); its 4.9% is the LRS3-babble value, a different test set [@kim2024cma]",
+  "today": "4.2% (this paper); no later study reports a lower value under this protocol; the [later] dissertation [@kim2025scalable] reports 4.9% for CAV-MoHAVE on a different protocol with occluded video",
+  "basis": "Same encoder, labelled data and noise protocol as CMA; on noisy MuAViC non-English AVSR the paper also lowers the average WER from 41.2% (XLAVS-R 2B [@han2024xlavsr]) to 37.4%, 1.5 points of it over the authors own stronger-encoder baseline."
+ },
+ "position": "At publication MoHAVE [@kim2025mohave] set the best result under the common noisy-LRS3 protocol (N-WER over four noise types at -10 to 10 dB, AV-HuBERT Large encoder, 433 h labelled): 4.2% combined with CMA and 4.5% alone, against 4.6% for the best prior system, CMA [@kim2024cma], still unbeaten under that protocol (Appendix); on noisy MuAViC it lowers the eight-language average WER from 41.2% (XLAVS-R 2B [@han2024xlavsr]) to 37.4%. The gain is carried by M06, decoder experts split into an audio and a visual group: ahead, since none of 173 earlier AVSR decoders uses sparse expert layers (Appendix) and, at equal active parameters, grouping lowers N-WER from 5.7% (plain experts) to 4.5%. Most of that comes from the grouping, not from the learned group router the title names: fixed equal group weights reach 4.8% (Table 2). The strongest confound is that grouped variants drop audio or video on 25% of training samples and the baselines' recipe is not stated. Alone, the lead over CMA is 0.1 point with no repeated runs."
+}
