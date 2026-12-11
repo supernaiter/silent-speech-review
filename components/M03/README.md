@@ -420,6 +420,43 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A high-performance speech neuroprosthesis | 2023 |  |
 | Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication | 2023 |  |
 
+## intracortical-speech-day-specific-input-transform
+
+- Table: [`intracortical-speech-day-specific-input-transform.csv`](intracortical-speech-day-specific-input-transform.csv) (1526 slot-filled, 151 pattern match, usual design in 6, 9 read in full)
+- Inclusion rule: Population: decoders that map the intracortical attempted-speech recordings of participant T12 (Willett et al. 2023 data, released as the Brain-to-Text '24 benchmark) to phoneme, character or word sequences, any architecture, online or offline. Timing by first-public month against the target (arXiv v1, 2026-03): prior before 2025-09, [concurrent] 2025-09 to 2026-09, [later] after 2026-09. Excluded: reviews, perspectives and benchmark-metric papers, voice synthesis, handwriting, typing and cursor decoders, neuroscience or interpretability analyses without a new sentence decoder, isolated phoneme or word classification, ECoG, sEEG, EEG and MEG studies, and intracortical decoders of other participants (T15, T16, T17 and others); versions of one study merged. Design compared (M03): how the decoder handles day-to-day change in the recorded features: a learned per-day input layer (linear or affine, optionally followed by a fixed nonlinearity), learned session embeddings, no day-specific parameters, or a day-conditioned feature-wise modulation combined with an affine map. Boundary: z-scoring within recording blocks is preprocessing and is not counted; a study that reuses the model of Willett et al. 2023 counts under its per-day input layer.
+- Used in: [Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding](../../reviews/decoding-the-decoder-contextual-sequence-to-sequence-modeling-for-intracortical-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| arxiv-2501.09459 |  |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| Cross-subject decoding of human neural data for speech Brain Computer Interfaces | 2026 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | 2026 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+
 ## intracranial-closed-loop-decoder-recalibration
 
 - Table: [`intracranial-closed-loop-decoder-recalibration.csv`](intracranial-closed-loop-decoder-recalibration.csv) (1526 slot-filled, 223 pattern match, usual design in 5, 2 read in full)

@@ -1,0 +1,38 @@
+{
+ "target": "arxiv-2603.20246",
+ "first_public": "2026-03",
+ "window": "prior before 2025-09; [concurrent] 2025-09 to 2026-09; [later] after 2026-09",
+ "changed": [
+  "M06",
+  "M03"
+ ],
+ "incidental": [
+  "M07"
+ ],
+ "inherited": {
+  "M01": "Cued attempted sentences of the T12 data (Willett et al. 2023).",
+  "M02": "Phoneme and word labels; auxiliary MFCC regression as in Makin et al. 2020.",
+  "M04": "Attempted speech.",
+  "M05": "128 area-6v electrodes.",
+  "M08": "Phonemes and sentence text.",
+  "M09": "Offline.",
+  "M10": "Offline.",
+  "M11": "Benchmark labels.",
+  "M12": "880-sentence partition, 5 seeds.",
+  "M13": "Offline GPU decoding."
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "intracortical-speech-sequence-decoder-output",
+   "inclusion_rule": "Population: decoders that map the intracortical attempted-speech recordings of participant T12 (Willett et al. 2023 data, released as the Brain-to-Text '24 benchmark) to phoneme, character or word sequences, any architecture, online or offline. Timing by first-public month against the target (arXiv v1, 2026-03): prior before 2025-09, [concurrent] 2025-09 to 2026-09, [later] after 2026-09. Excluded: reviews, perspectives and benchmark-metric papers, voice synthesis, handwriting, typing and cursor decoders, neuroscience or interpretability analyses without a new sentence decoder, isolated phoneme or word classification, ECoG, sEEG, EEG and MEG studies, and intracortical decoders of other participants (T15, T16, T17 and others); versions of one study merged. Design compared (M06): how the decoder emits its output sequence: framewise phoneme, diphone or character outputs trained with CTC, or an autoregressive attention decoder (phonemes or words) conditioned on the encoded sequence; the encoder family (recurrent, Transformer, state-space) is recorded alongside. Boundary: an external language model applied after a CTC decoder does not make the decoder autoregressive.",
+   "metric": "PER on the 880-sentence T12 partition"
+  },
+  {
+   "slot": "M03",
+   "topic": "intracortical-speech-day-specific-input-transform",
+   "inclusion_rule": "Population: decoders that map the intracortical attempted-speech recordings of participant T12 (Willett et al. 2023 data, released as the Brain-to-Text '24 benchmark) to phoneme, character or word sequences, any architecture, online or offline. Timing by first-public month against the target (arXiv v1, 2026-03): prior before 2025-09, [concurrent] 2025-09 to 2026-09, [later] after 2026-09. Excluded: reviews, perspectives and benchmark-metric papers, voice synthesis, handwriting, typing and cursor decoders, neuroscience or interpretability analyses without a new sentence decoder, isolated phoneme or word classification, ECoG, sEEG, EEG and MEG studies, and intracortical decoders of other participants (T15, T16, T17 and others); versions of one study merged. Design compared (M03): how the decoder handles day-to-day change in the recorded features: a learned per-day input layer (linear or affine, optionally followed by a fixed nonlinearity), learned session embeddings, no day-specific parameters, or a day-conditioned feature-wise modulation combined with an affine map. Boundary: z-scoring within recording blocks is preprocessing and is not counted; a study that reuses the model of Willett et al. 2023 counts under its per-day input layer.",
+   "metric": "PER and WER with and without the day transform"
+  }
+ ]
+}

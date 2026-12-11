@@ -1239,6 +1239,43 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Intracortical BCI studies (ledger population: 33 unique studies (46 folders) whose ledger text names an intracortical recording (intracortical, Utah array, microelectrode array) together with cursor, point-and-click, keyboard, typing, text entry, characters per minute, ccpm or grid task); the design compared is the decoder that turns neural activity into text-entry selections: continuous Kalman-family cursor decoder (ReFIT-KF or Kalman filter), discrete click decoder (HMM or LDA state classifier), dwell selection, recurrent-network decoders of characters or words. Boundary: full-text pattern counts with the reference list removed, so related-work mentions and reviews count (upper bound); a study counts under every design it names; the target is included; versions counted once.
 - Used in: [High performance communication by people with paralysis using an intracortical brain-computer interface](../../reviews/high-performance-communication-by-people-with-paralysis-using-an-intracortical-brain-computer-interf/)
 
+## intracortical-speech-sequence-decoder-output
+
+- Table: [`intracortical-speech-sequence-decoder-output.csv`](intracortical-speech-sequence-decoder-output.csv) (7345 slot-filled, 151 pattern match, usual design in 7, 10 read in full)
+- Inclusion rule: Population: decoders that map the intracortical attempted-speech recordings of participant T12 (Willett et al. 2023 data, released as the Brain-to-Text '24 benchmark) to phoneme, character or word sequences, any architecture, online or offline. Timing by first-public month against the target (arXiv v1, 2026-03): prior before 2025-09, [concurrent] 2025-09 to 2026-09, [later] after 2026-09. Excluded: reviews, perspectives and benchmark-metric papers, voice synthesis, handwriting, typing and cursor decoders, neuroscience or interpretability analyses without a new sentence decoder, isolated phoneme or word classification, ECoG, sEEG, EEG and MEG studies, and intracortical decoders of other participants (T15, T16, T17 and others); versions of one study merged. Design compared (M06): how the decoder emits its output sequence: framewise phoneme, diphone or character outputs trained with CTC, or an autoregressive attention decoder (phonemes or words) conditioned on the encoded sequence; the encoder family (recurrent, Transformer, state-space) is recorded alongside. Boundary: an external language model applied after a CTC decoder does not make the decoder autoregressive.
+- Used in: [Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding](../../reviews/decoding-the-decoder-contextual-sequence-to-sequence-modeling-for-intracortical-speech-decoding/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| arxiv-2501.09459 |  |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| Cross-subject decoding of human neural data for speech Brain Computer Interfaces | 2026 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | 2026 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+
 ## intracranial-continuous-speech-sequence-decoder
 
 - Table: [`intracranial-continuous-speech-sequence-decoder.csv`](intracranial-continuous-speech-sequence-decoder.csv) (7345 slot-filled, 618 pattern match, usual design in 8, 6 read in full)
