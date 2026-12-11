@@ -1,0 +1,38 @@
+{
+ "target": "arxiv-2603.03312",
+ "first_public": "2026-02",
+ "window": "prior before 2025-08; concurrent 2025-08 to 2026-08; later after 2026-08",
+ "changed": [
+  "M06",
+  "M12"
+ ],
+ "incidental": [],
+ "unchanged": {
+  "M01": "silent reading of ZuCo sentences",
+  "M02": "stimulus text, LLM paraphrases (GLIM lineage) and text-derived attribute labels",
+  "M03": "two-stage training, GLIM-style encoder with subject, dataset and task prompts",
+  "M04": "silent reading",
+  "M05": "ZuCo 128-channel EEG reduced to 104 channels, padded to 10 s (GLIM preprocessing)",
+  "M07": "frozen Flan-T5-Large, no external language model (GLIM lineage)",
+  "M08": "open-vocabulary sentence text",
+  "M09": "none, offline",
+  "M10": "none, offline",
+  "M11": "displayed sentences plus paraphrased references",
+  "M13": "offline analysis of public data"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "eeg-text-decoder-language-model-conditioning",
+   "inclusion_rule": "Scalp EEG or MEG decoders with open-vocabulary multi-word text output; design compared: how decoded brain information reaches the language model (continuous representation, decoded units then LM search or rewriting, decoded labels as a text prompt, decoder from scratch).",
+   "metric": "N-way retrieval of generated text, content recall, no teacher forcing, ZuCo"
+  },
+  {
+   "slot": "M12",
+   "topic": "brain-text-generation-test-controls",
+   "inclusion_rule": "Same population; design compared: headline text metric and input controls (BLEU or ROUGE overlap, noise-input control, teacher-forced test output).",
+   "metric": "noise-input control and retrieval protocol",
+   "reuse": "components/M12/brain-text-generation-test-controls.json"
+  }
+ ]
+}
