@@ -5385,6 +5385,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Stochasticity as a solution for overfitting (Radwan et al.) | 2025 |  |
 | CBraMod | 2024 |  |
 
+## imagined-speech-eeg-channel-as-sample-vote
+
+- Table: [`imagined-speech-eeg-channel-as-sample-vote.csv`](imagined-speech-eeg-channel-as-sample-vote.csv) (7345 slot-filled, 167 pattern match, usual design in 22, 7 read in full)
+- Inclusion rule: Scalp-EEG decoders of imagined, covert or inner speech into a closed set of words, syllables, vowels or commands that report accuracy, first public before 2019-04 (target first public 2019-10, AIBEC 2019). Design compared: channels (or channel groups) classified as separate samples and fused by a vote per trial, against one feature vector or matrix per trial from all channels; decoder family (hand-crafted features with a shallow classifier, deep network, other) recorded. Boundary: per-sensor classifiers reported only for the best sensor count as per-channel, not as a vote; reviews, overt-only, perception-only, MEG, intracranial and synthetic-data studies excluded; versions once; papers of one group counted separately.
+- Used in: [A Novel Deep Learning Architecture for Decoding Imagined Speech from EEG](../../reviews/a-novel-deep-learning-architecture-for-decoding-imagined-speech-from-eeg/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Hierarchical Deep Feature Learning For Decoding Imagined Speech From EEG |  |  |
+| The Relative Contribution of High-Gamma Linguistic Processing Stages of Word Production, and Motor Imagery of Articulation in Class Separability of Covert Speech Tasks in EEG Data | 2018 |  |
+| doi-10.1088-1741-2560-7-4-046006 |  |  |
+| Adaptive multi-degree of freedom Brain Computer Interface using online feedback: Towards novel methods and metrics of mutual adaptation between humans and machines for BCI | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Brain wave recognition of words | 1997 |  |
+| doi-10.5220-0003769603700373 | 2012 |  |
+| A Communication Paradigm Using Subvocalized Speech: Translating Brain Signals into Speech |  |  |
+| Vowel Imagery Decoding toward Silent Speech BCI Using Extreme Learning Machine with Electroencephalogram | 2016 |  |
+| Decoding of Covert Vowel Articulation Using Electroencephalography Cortical Currents | 2016 |  |
+| ICA-Based Imagined Conceptual Words Classification on EEG Signals | 2017 |  |
+| doi-10.1088-1741-2552-aa8235 |  |  |
+
 ## imagined-speech-eeg-connectivity-feature-decoder
 
 - Table: [`imagined-speech-eeg-connectivity-feature-decoder.csv`](imagined-speech-eeg-connectivity-feature-decoder.csv) (7345 slot-filled, 21 pattern match, usual design in 3, 1 read in full)
