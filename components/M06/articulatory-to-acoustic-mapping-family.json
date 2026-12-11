@@ -2497,6 +2497,208 @@
   }
  },
  "used_by": [
+  "conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach",
   "robust-articulatory-speech-synthesis-using-deep-neural-networks-for-bci-applications"
- ]
+ ],
+ "inclusion_rule_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": "Decoders that synthesize speech audio or acoustic synthesis parameters (spectrum or F0) from measured articulatory signals (EMA, PMA, ultrasound with or without lip video, surface EMG); excluded: acoustic-to-articulatory inversion, talking heads, recognisers, body-conducted or acoustic input (NAM, voice conversion), synthesizers driven by targets rather than measurements, corpora and reviews; versions merged by title; prior = first public before 2014-03. Every decoder the target cites is decided: Toth et al. 2009 (ref. 3), Nakamura et al. 2011 (ref. 5, F0 from EMG) and Janke et al. 2012 (ref. 8) included; Toda et al. 2001 and Wu et al. 2013 (voice conversion, acoustic input), Toda and Shikano 2005 (NAM, body-conducted acoustic input), Hunt and Black 1996 (text-to-speech), and the EMG recognisers and classifiers of refs. 2, 9, 10, 11, 16, 17 and 18 excluded. Classified by mapping family; within lookup or unit selection, whether the search is restricted to a known or recognised phone identity.",
+ "decisions_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": {
+  "note": "Every candidate of the topic table keeps its include or exclude decision and the dating of tally_at_target_time_robust-articulatory-speech-synthesis-using-deep-neural-networks-for-bci-applications, whose window equals this target's (first public 2014-09); rows below add the decoders this target cites that the table lacks.",
+  "Janke, Wand, Nakamura and Schultz 2012, doi:10.1109/ICASSP.2012.6287892": {
+   "decision": "include, prior",
+   "family": "GMM or HMM regression",
+   "basis": "described by the target as frame-based Gaussian mapping (Sec. 1, Sec. 4.5); no source text in the collection"
+  },
+  "Nakamura, Janke, Wand and Schultz 2011, doi:10.1109/ICASSP.2011.5946468": {
+   "decision": "include, prior",
+   "family": "unclassified",
+   "basis": "F0 generated from EMG (target Sec. 1); no source text in the collection"
+  },
+  "isca-toth09_interspeech": {
+   "decision": "include, prior (already in the table)",
+   "family": "GMM"
+  },
+  "Toda, Saruwatari and Shikano 2001 (ref. 4)": {
+   "decision": "exclude",
+   "reason": "acoustic voice conversion"
+  },
+  "Wu, Virtanen, Kinnunen, Chng and Li 2013 (ref. 13)": {
+   "decision": "exclude",
+   "reason": "acoustic voice conversion; source of the overlap smoothing"
+  },
+  "Toda and Shikano 2005 (ref. 7)": {
+   "decision": "exclude",
+   "reason": "NAM microphone, body-conducted acoustic input"
+  },
+  "Hunt and Black 1996 (ref. 6)": {
+   "decision": "exclude",
+   "reason": "text-to-speech unit selection, no measured articulatory input"
+  },
+  "EMG recognisers and classifiers (refs. 2, 9, 10, 11, 16, 17, 18)": {
+   "decision": "exclude",
+   "reason": "recognisers or classifiers, no synthesis"
+  }
+ },
+ "population_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": {
+  "prior_population_unique": 23,
+  "base": "21 prior studies of tally_at_target_time_robust-articulatory-speech-synthesis-using-deep-neural-networks-for-bci-applications plus Janke et al. 2012 and Nakamura et al. 2011",
+  "in_collection": 13,
+  "no_source_text": 10,
+  "counts": {
+   "gmm_or_hmm_regression": {
+    "n": 7,
+    "of": 23
+   },
+   "lookup_or_unit_selection": {
+    "n": 5,
+    "of": 23,
+    "pids": [
+     "isca-kaburagi98_icslp",
+     "icphs2007-hueber-ouisper",
+     "isca-hueber08_segvocoder",
+     "isca-felps10_interspeech",
+     "Felps, Geng and Gutierrez-Osuna 2012, IEEE TASLP"
+    ]
+   },
+   "network": {
+    "n": 4,
+    "of": 23
+   },
+   "model_based_synthesizer": {
+    "n": 4,
+    "of": 23
+   },
+   "linear": {
+    "n": 1,
+    "of": 23
+   },
+   "unclassified": {
+    "n": 2,
+    "of": 23
+   },
+   "surface_emg_input": {
+    "n": 3,
+    "of": 23,
+    "pids": [
+     "isca-toth09_interspeech",
+     "Janke et al. 2012",
+     "Nakamura et al. 2011"
+    ],
+    "note": "all from the target's group, all frame-wise"
+   },
+   "lookup_or_unit_selection_breakdown": {
+    "cost_plus_viterbi_constrained_by_recognised_phones": [
+     "icphs2007-hueber-ouisper",
+     "isca-hueber08_segvocoder"
+    ],
+    "lookup_restricted_to_known_phone": [
+     "isca-felps10_interspeech"
+    ],
+    "lookup_with_and_without_phoneme_categorization": [
+     "isca-kaburagi98_icslp"
+    ],
+    "no_source_text": [
+     "Felps, Geng and Gutierrez-Osuna 2012, IEEE TASLP"
+    ]
+   }
+  },
+  "concurrent": [
+   "isca-berry14_interspeech (2014-09)",
+   "isca-tobing14_interspeech (2014-09)",
+   "Aryal and Gutierrez-Osuna 2014 (2014-05)",
+   "doi-10.1016-j.csl.2015.02.003 (online 2015-03)"
+  ],
+  "later_same_topic": [
+   "isca-diener15_interspeech (2015-09, codebook-clustered unit selection, same four sessions)",
+   "Janke 2016 KIT dissertation (unit selection, GMM, DNN, LSTM on EMG-ArraySingle-A-500+)"
+  ],
+  "tier": "confirmed"
+ },
+ "usual_approach_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": {
+  "design": "data-driven mapping from parallel articulatory-acoustic recordings; frame-wise GMM or HMM regression the most frequent family",
+  "n": 7,
+  "of": 23,
+  "tier": "confirmed",
+  "pids": [
+   "isca-toth09_interspeech",
+   "isca-hueber11-usmapping",
+   "isca-hueber12-trajhmm",
+   "Janke et al. 2012"
+  ],
+  "other": "lookup or unit selection 5 of 23; only the two Hueber studies combine target cost, concatenation cost and Viterbi"
+ },
+ "state_of_the_art_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": {
+  "pid": "isca-diener15_interspeech",
+  "year": 2015,
+  "timing": "later",
+  "metric": "mean MCD over the target's four sessions, evaluation sets, later cosine-distance exhaustive-search unit selection with codebook clustering, MCD after DTW alignment (the target scores without alignment); 4.93 Spk1-Single and 4.65 Spk2-Single",
+  "value": 4.71,
+  "unit": "dB MCD",
+  "confirmed_in_text": true,
+  "broader": {
+   "pid": "Janke 2016, KIT dissertation, publikationen.bibliothek.kit.edu/1000054490",
+   "metric": "mean DTW-MCD over six sessions (the target's four plus two large sessions, 10% development split): DNN 5.21, unit selection 5.42, LSTM 5.46, Gaussian mapping 5.69",
+   "value": 5.21,
+   "timing": "later"
+  }
+ },
+ "read_fulltext_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": [
+  {
+   "pid": "isca-hueber08_segvocoder",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.1, 3.3",
+   "quote": "The phonetic target constrains the search for the optimal sequence of diphones that maximizes similarity to the input test data in visual space subject to a unit concatenation cost in the acoustic domain."
+  },
+  {
+   "pid": "isca-felps10_interspeech",
+   "role": "prior",
+   "loc": "Sec. 1, Sec. 2",
+   "quote": "The method finds the nearest neighbors of an unknown articulatory configuration"
+  },
+  {
+   "pid": "isca-toth09_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3, Table 2",
+   "quote": "6.37 (2.34)"
+  },
+  {
+   "pid": "isca-diener15_interspeech",
+   "role": "sota",
+   "loc": "Sec. 4.3, Sec. 5.3, Table 2",
+   "quote": "With our codebook clustering approach we obtain an average MCD of 4.71."
+  },
+  {
+   "pid": "Janke 2016, KIT dissertation, publikationen.bibliothek.kit.edu/1000054490",
+   "role": "sota",
+   "loc": "Sec. 9.1.1",
+   "quote": "DNNs significantly (p < 0.01) give the best results with an average MCD of 5.21."
+  },
+  {
+   "pid": "isca-kaburagi98_icslp",
+   "role": "prior",
+   "loc": "Abstract, Sec. 4",
+   "quote": "with phoneme categorization were preferred in quality to those without categorization"
+  }
+ ],
+ "deciding_priors_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": {
+  "pids": [
+   "isca-hueber08_segvocoder",
+   "isca-felps10_interspeech",
+   "isca-toth09_interspeech"
+  ],
+  "note": "Hueber 2008: visual target cost, acoustic concatenation cost and Viterbi over a diphone dictionary, constrained by recognised phones. Felps 2010 (extending Kaburagi and Honda 1998): frame-wise table lookup restricted to the known phone. Toth 2009: same group's frame-wise GMM, MCD 6.37 on audible EMG. Janke 2012, the comparator of the target's Sec. 4.5, has no source text in the collection; its values are those the target reports."
+ },
+ "known_item_recall_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": {
+  "seeds": "decoders in the setting cited by the target and present in the collection",
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "pids": [
+   "isca-toth09_interspeech"
+  ],
+  "cited_without_source_text": [
+   "Janke et al. 2012",
+   "Nakamura et al. 2011"
+  ]
+ },
+ "window_conversion-from-facial-myoelectric-signals-to-speech-a-unit-selection-approach": "prior before 2014-03; [concurrent] 2014-03 to 2015-03; [later] after 2015-03 (Interspeech 2014, 14-18 September 2014)"
 }
