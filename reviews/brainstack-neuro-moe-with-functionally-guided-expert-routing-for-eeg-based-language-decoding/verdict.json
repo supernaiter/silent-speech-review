@@ -1,0 +1,12 @@
+{
+ "short": "Best result on its own new 24-word silent-speech EEG set (42%, 10 subjects), but its ablation credits distillation, not the brain-region experts; the dataset is unreleased.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "24-word silent (covert) word classification from 128-channel scalp EEG on the authors' SS-EEG, within subject, one held-out session per subject, 10 subjects, chance 1 in 24",
+  "paper": "41.87% mean accuracy [@zhao2026brainstack]",
+  "prior_best": null,
+  "today": null,
+  "basis": "The dataset is new and unreleased at first public, so no earlier or later study reports on it (Appendix); among earlier architectures re-run by the authors on the same sessions the best is TCNet at 29.50%, and the uncited CTNet global expert [@zhao2024ctnet] alone scores 35.50% (Table 3)."
+ },
+ "position": "At first public (January 2026) the paper's 41.87% mean accuracy on 24 silently repeated words over 10 subjects (chance 1 in 24) [@zhao2026brainstack] had no earlier result to stand against, because its dataset is new and unreleased, and none has appeared since (Appendix); on the same held-out sessions it leads TCNet, the best earlier architecture the authors re-ran, at 29.50%, and its own uncited CTNet global expert [@zhao2024ctnet] alone at 35.50%. Both changed components are standard: region-partitioned experts, which a covert-speech EEG decoder had ten months earlier [@jiang2025fast], and distillation from the global expert to the regional experts, used for EEG ensembles since 2022 [@zoumpourlis2024ensemble]. The paper's own ablation undoes its title claim: without distillation the seven regional experts and the gate add 0.19 points over the global expert alone (Table 3), so the gain belongs to the training objective, not to functional modularity. The text also overstates its subject-level wins, and its generalization results are absent from the arXiv version."
+}
