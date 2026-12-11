@@ -72,6 +72,76 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that recognize phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (ultrasound, surface or intramuscular EMG, EMA/PMA or magnetic sensing, EPG, radar, ECoG, intracortical, EEG/MEG), classified by full-text pattern (reference list removed) by recognizer family: HMM (with GMM or other emission models), neural network, SVM, DTW. Boundary: exclude studies whose recognizer takes acoustic input at test (AVSR with audio, NAM or whisper microphones, acoustic-to-articulatory inversion), lip-video-only lipreading, perception or neuroscience studies without a recognizer, and reviews; versions of one study count once; earlier versions of the target system are merged with the target.
 - Used in: [Development of a Silent Speech Interface Driven by Ultrasound and Optical Images of the Tongue and Lips](../../reviews/development-of-a-silent-speech-interface-driven-by-ultrasound-and-optical-images-of-the-tongue-and-l/), [Evaluation of a Silent Speech Interface Based on Magnetic Sensing](../../reviews/evaluation-of-a-silent-speech-interface-based-on-magnetic-sensing/), [Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph](../../reviews/preliminary-test-of-a-real-time-interactive-silent-speech-interface-based-on-electromagnetic-articul/), [Speaker-Independent Silent Speech Recognition From Flesh-Point Articulatory Movements Using an LSTM Neural Network](../../reviews/speaker-independent-silent-speech-recognition-from-flesh-point-articulatory-movements-using-an-lstm/), [Speech Recognition for Vocalized and Subvocal Modes of Production using Surface EMG Signals from the Neck and Face](../../reviews/speech-recognition-for-vocalized-and-subvocal-modes-of-production-using-surface-emg-signals-from-the/)
 
+## articulatory-speech-synthesis-recognition-intermediate
+
+- Table: [`articulatory-speech-synthesis-recognition-intermediate.csv`](articulatory-speech-synthesis-recognition-intermediate.csv) (7345 slot-filled, 202 pattern match, usual design in 40, 4 read in full)
+- Inclusion rule: Systems that generate speech audio from measured non-acoustic articulatory or muscle signals of a speaker (EMA, PMA, ultrasound, real-time MRI, surface EMG, articulator video), classified by whether the signal is mapped directly to acoustic or synthesizer parameters or first decoded into phones, phone states or text that then drive synthesis. Boundary: acoustic-to-articulatory inversion, talking heads, articulatory synthesizers driven by model parameters rather than measurements, neural-recording decoders, recognition-only systems, reviews and corpora without a synthesis result are excluded; auxiliary phone losses inside a direct mapping count as direct; versions merged.
+- Used in: [Investigating Speech Reconstruction for Laryngectomees for Silent Speech Interfaces](../../reviews/investigating-speech-reconstruction-for-laryngectomees-for-silent-speech-interfaces/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Autoencoder-Based Articulatory-to-Acoustic Mapping for Ultrasound Silent Speech Interfaces | 2019 |  |
+| Speaker dependent articulatory-to-acoustic mapping using real-time MRI of the vocal tract |  |  |
+| Digital Voicing of Silent Speech |  |  |
+| TaL: a synchronised multi-speaker corpus of ultrasound tongue imaging, audio, and lip videos |  |  |
+| Multi-view Temporal Alignment for Non-parallel Articulatory-to-Acoustic Speech Synthesis | 2020 |  |
+| F0 Estimation for DNN-Based Ultrasound Silent Speech Interfaces | 2018 |  |
+| Data driven articulatory synthesis with deep neural networks | 2016 |  |
+| Statistical Conversion of Silent Articulation into Audible Speech using Full-Covariance HMM | 2016 |  |
+| A silent speech system based on permanent magnet articulography and direct synthesis |  |  |
+| A Real-Time Silent Speech System for Voice Restoration after Total Laryngectomy | 2018 |  |
+| TaL: A Synchronised Multi-Speaker Corpus of Ultrasound Tongue Imaging, Audio, and Lip Videos | 2021 |  |
+| EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | 2017 |  |
+| doi-10.1109-taslp-2017-2757263 | 2017 |  |
+| Restoring speech following total removal of the larynx by a learned transformation from sensor data to acoustics | 2017 |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+| Real-Time Control of an Articulatory-Based Speech Synthesizer for Brain Computer Interfaces | 2016 |  |
+| doi-10.1587-transinf-2019edp7211 | 2020 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Robust Articulatory Speech Synthesis using Deep Neural Networks for BCI Applications | 2014 |  |
+| Direct Speech Generation for a Silent Speech Interface based on Permanent Magnet Articulography | 2016 |  |
+| Ouisper: Corpus Based Synthesis Driven by Articulatory Data | 2007 |  |
+| Articulatory-based conversion of foreign accents with deep neural networks | 2015 |  |
+| Robust articulatory speech synthesis using deep neural networks for BCI applications | 2014 |  |
+| Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a Pilot Study | 2015 |  |
+| Real-time Control of a DNN-based Articulatory Synthesizer for Silent Speech Conversion: a pilot study |  |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface |  |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| DNN-based Ultrasound-to-Speech Conversion for a Silent Speech Interface | 2017 |  |
+| isca-csapo20b_interspeech |  |  |
+| Codebook Clustering for Unit Selection based EMG-to-Speech Conversion |  |  |
+| Investigating Objective Intelligibility in Real-Time EMG-to-Speech Conversion |  |  |
+| CSL-EMG Array: An Open Access Corpus for EMG-to-Speech Conversion |  |  |
+| Articulatory synthesis using corpus-based estimation of line spectrum pairs | 2005 |  |
+| Relying on critical articulators to estimate vocal tract spectra in an articulatory-acoustic database | 2010 |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary |  |  |
+| Evaluation of a Silent Speech Interface based on Magnetic Sensing and Deep Learning for a Phonetically Rich Vocabulary | 2017 |  |
+| Speech Synthesis Parameter Generation for the Assistive Silent Speech Interface MVOCA |  |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface | 2011 |  |
+| Statistical Mapping between Articulatory and Acoustic Data for an Ultrasound-based Silent Speech Interface |  |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface | 2012 |  |
+| Continuous Articulatory-to-Acoustic Mapping using Phone-based Trajectory HMM for a Silent Speech Interface |  |  |
+| An Articulatory-Based Singing Voice Synthesis Using Tongue and Lips Imaging |  |  |
+| Determination of the vocal tract spectrum from the articulatory movements based on the search of an articulatory-acoustic database | 1998 |  |
+| Articulatory copy synthesis from cine X-ray films | 2013 |  |
+| Articulatory-to-Acoustic Conversion with Cascaded Prediction of Spectral and Excitation Features Using Neural Networks |  |  |
+| Towards unsupervised articulatory resynthesis of German utterances using EMA data | 2009 |  |
+| isca-taguchi18_interspeech |  |  |
+| isca-toth09_interspeech |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces |  |  |
+| Multi-Task Learning of Speech Recognition and Speech Synthesis Parameters for Ultrasound-based Silent Speech Interfaces | 2018 |  |
+| Articulatory VCV Synthesis from EMA Data | 2012 |  |
+| Articulatory Synthesis of French Connected Speech from EMA Data | 2013 |  |
+| Articulatory Synthesis based on Real-Time Magnetic Resonance Imaging Data |  |  |
+| SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
+| Ultrasound-based Silent Speech Interface Built on a Continuous Vocoder |  |  |
+| isca-hueber08_interspeech |  |  |
+| Development of a silent speech interface driven by ultrasound and optical images of the tongue and lips |  |  |
+| Preliminary Test of a Real-Time, Interactive Silent Speech Interface Based on Electromagnetic Articulograph |  |  |
+
 ## articulatory-to-acoustic-mapping-family
 
 - Table: [`articulatory-to-acoustic-mapping-family.csv`](articulatory-to-acoustic-mapping-family.csv) (0 confirmed, 0 candidates read, 0 unread)

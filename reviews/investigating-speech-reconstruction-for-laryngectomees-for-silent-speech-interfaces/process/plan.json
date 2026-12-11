@@ -1,0 +1,42 @@
+{
+ "target": "isca-cao21_interspeech",
+ "first_public": "2021-08",
+ "window": "prior = first public before 2021-02; [concurrent] = 2021-02 to 2022-02; [later] = after 2022-02",
+ "setting": "Speech decoders (recognition or synthesis) from non-acoustic speech-production signals measured on the speaker; M12 counts the subset whose text names laryngectomy as an intended user; M06 counts systems that synthesize speech from measured articulatory or muscle signals. Same-group papers count as separate prior designs; versions merged.",
+ "changed": [
+  "M06",
+  "M12"
+ ],
+ "incidental": [],
+ "inherited": {
+  "M01": "Read 132-phrase AAC list (group lineage, Kim et al. 2017).",
+  "M02": "Frame phoneme labels from Festival alignment of the recorded audio; manual tagging for TEP.",
+  "M03": "mngu0 single-speaker pretraining, fine-tuning on each patient for the recognizer; ATS mngu0 only.",
+  "M04": "Articulation recorded while speaking with the alaryngeal voice (TEP or EL).",
+  "M05": "NDI Wave EMA, four flesh points (TT, TB, UL, LL), two dimensions, group lineage.",
+  "M07": "No language model; frame classification.",
+  "M08": "WORLD vocoder features from a Merlin-style LSTM trained on mngu0.",
+  "M09": "Frame-streaming design, latency not measured.",
+  "M10": "Offline study.",
+  "M11": "Patients own alaryngeal recording as the comparison reference.",
+  "M13": "Two male laryngectomees, one session each."
+ },
+ "topics": [
+  {
+   "slot": "M12",
+   "topic": "laryngectomy-participant-silent-speech-evaluation",
+   "reuse": "components/M12/laryngectomy-participant-silent-speech-evaluation.json",
+   "inclusion_rule": "Non-acoustic speech decoders (recognition, classification or synthesis) whose full text names laryngectomy as an intended user, classified by whether people with a laryngectomy are tested; every wiki source text containing \"laryngect\" is dispositioned; acoustic aids (electrolarynx, NAM or body-conducted microphones), lip-video-only systems, sEMG pitch control of an electrolarynx, text-to-speech, reviews and measurement-only studies excluded.",
+   "metric": "listener judgment of synthesized speech from laryngectomy participants",
+   "better": "higher"
+  },
+  {
+   "slot": "M06",
+   "topic": "articulatory-speech-synthesis-recognition-intermediate",
+   "reuse": null,
+   "inclusion_rule": "Systems that generate speech audio from measured non-acoustic articulatory or muscle signals of a speaker (EMA, PMA, ultrasound, real-time MRI, surface EMG, articulator video), classified by whether the signal is mapped directly to acoustic or synthesizer parameters or first decoded into phones, phone states or text that then drive synthesis. Boundary: acoustic-to-articulatory inversion, talking heads, articulatory synthesizers driven by model parameters rather than measurements, neural-recording decoders, recognition-only systems, reviews and corpora without a synthesis result are excluded; auxiliary phone losses inside a direct mapping count as direct; versions merged.",
+   "metric": "listener WER, MOS or MCD of synthesized speech",
+   "better": "lower"
+  }
+ ]
+}
