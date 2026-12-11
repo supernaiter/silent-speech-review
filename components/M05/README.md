@@ -1371,6 +1371,31 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Optimizing the Ultrasound Tongue Image Representation for Residual Network-Based Articulatory-to-Acoustic Mapping | 2022 |  |
 | SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
 
+## ultrasound-recognizer-lip-camera-view
+
+- Table: [`ultrasound-recognizer-lip-camera-view.csv`](ultrasound-recognizer-lip-camera-view.csv) (7329 slot-filled, 81 pattern match, usual design in 2, 6 read in full)
+- Inclusion rule: Recognizers that output phones, words or sentences as text from non-acoustic speech-production signals measured on the speaker (ultrasound tongue imaging with or without lip video, surface EMG, EMA or EPG, a laryngograph only together with such a signal, EEG) and report a recognition score; the design label is the sensor set and, where a lip camera is used, its view (frontal, profile, both). Dated against the target first public 2008-09 (prior before 2008-03; [concurrent] 2008-03 to 2009-03; later after 2009-03). Boundary: systems that take the speech signal at test, visuo-acoustic mappings without a recognizer, acquisition, phonetics and training studies, lip-video-only recognizers and reviews are excluded; versions of one paper are merged by title; a different paper reporting the same experiment counts as a separate same-group study. Population: candidates whose main text pairs ultrasound with lip, optical, camera or video terms, plus the recognizers of non-acoustic signals dated up to 2008 from the topic table articulatory-signal-continuous-phone-recognition.
+- Used in: [Phone Recognition from Ultrasound and Optical Video Sequences for a Silent Speech Interface](../../reviews/phone-recognition-from-ultrasound-and-optical-video-sequences-for-a-silent-speech-interface/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Session Independent Non-Audible Speech Recognition Using Surface Electromyograph | 2005 |  |
+| Continuous Electromyographic Speech Recognition with a Multi-Stream Decoding Arc | 2007 |  |
+| Towards Speaker-Adaptive Speech Recognition Based on Surface Electromyography | 2009 |  |
+| Hidden Markov Model Classification of Myoelectric Signals in Speech | 2001 |  |
+| Ouisper: Corpus Based Synthesis Driven by Articulatory Data | 2007 |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Continuous-Speech Phone Recognition from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Continuous-Speech Phone Recognition   from Ultrasound and Optical Images of the Tongue and Lips | 2007 |  |
+| Towards Continuous Speech Recognition Using Surface Electromyography | 2006 |  |
+| Speech Recognition Using EMG; Mime Speech Recognition | 2003 |  |
+| Speech Recognition for Vocalized and Subvocal Modes of Production using Surface | 2008 |  |
+| Automatic Speech Recognition Experiments with Articulatory Data | 2006 |  |
+| Sub-Word Unit based Non-Audible Speech Recognition using Surface Electromyography | 2006 |  |
+| Wavelet-based Front-End for Electromyographic Speech Recognition | 2007 |  |
+| Continuous Speech Recognition Using Articulatory Data | 2000 |  |
+| Brain wave recognition of words | 1997 |  |
+
 ## ultrasound-to-speech-input-streams
 
 - Table: [`ultrasound-to-speech-input-streams.csv`](ultrasound-to-speech-input-streams.csv) (7329 slot-filled, 51 pattern match, usual design in 7, 4 read in full)
