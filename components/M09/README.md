@@ -84,6 +84,27 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Towards a Practical Silent Speech Interface Based on Vocal Tract Imaging | 2011 |  |
 | SottoVoce: An Ultrasound Imaging-Based Silent Speech Interaction Using Deep Neural Networks | 2019 |  |
 
+## imagined-speech-closed-loop-multi-day-user-training
+
+- Table: [`imagined-speech-closed-loop-multi-day-user-training.csv`](imagined-speech-closed-loop-multi-day-user-training.csv) (82 slot-filled, 70 pattern match, usual design in 6, 7 read in full)
+- Inclusion rule: Human closed-loop BCIs (online, real-time or closed-loop with feedback to the user) whose control action is imagined, covert, inner or internal speech (including thinking yes/no answers), any signal type; prior = first public before 2023-03 (target bioRxiv v1, 2023-09); [concurrent] 2023-03 to 2024-03; [later] after. Excluded: offline decoders, reviews and theses that only summarise others' online work, perception or evoked-potential (P300) paradigms, attempted or overt speech control (Guenther et al. 2009), and limb motor imagery driving a speech synthesizer (Brumberg et al. 2018), the last two named as boundary cases. Versions and repeated reports of one experiment counted once. Design compared: closed-loop operation repeated on three or more separate days with the user's change in online performance across days as the tested outcome.
+- Used in: [Learning to operate an imagined speech Brain-Computer Interface involves the spatial and frequency tuning of neural activity](../../reviews/learning-to-operate-an-imagined-speech-brain-computer-interface-involves-the-spatial-and-frequency-tu/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Online classification of imagined speech using functional near-infrared spectroscopy signals |  |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| doi-10.1088-1741-2560-8-3-036004 |  |  |
+| Online decoding of covert speech based on the passive perception of speech | 2022 |  |
+| Adaptive multi-degree of freedom Brain Computer Interface using online feedback: Towards novel methods and metrics of mutual adaptation between humans and machines for BCI | 2019 |  |
+| Development of a Hybrid BCI Based on Imagined Speech Using EEG and fNIRS (PhD thesis) | 2018 |  |
+| Training a Covert Speech Brain-Computer Interface Through the Passive Perception of Speech | 2022 |  |
+| Representation of internal speech by single neurons in human supramarginal gyrus | 2024 |  |
+| Using the Electrocorticographic Speech Network to Control a Brain-Computer Interface | 2014 |  |
+| Real-time synthesis of imagined speech processes from minimally invasive recordings of neural activity | 2021 |  |
+| Brain-Computer Interface-Based Communication in the Completely Locked-In State | 2017 |  |
+
 ## neural-speech-bci-output-gating
 
 - Table: [`neural-speech-bci-output-gating.csv`](neural-speech-bci-output-gating.csv) (82 slot-filled, 223 pattern match, usual design in 9, 4 read in full)
