@@ -5392,6 +5392,33 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders of the shared population (lip-reading, VSR and AVSR, 610 unique) classified by whether their full text names optical flow; every prior and [concurrent] hit read and classified as optical flow used as (part of) the visual input or as a mention only. Boundary: the population is not restricted to LRW because the claim tested is stated for visual lipreading in general; flow-like learned deformation fields count only if the paper calls them optical flow; reference lists removed.
 - Used in: [Deformation Flow Based Two-Stream Network for Lip Reading](../../reviews/deformation-flow-based-two-stream-network-for-lip-reading/), [Learning Spatio-Temporal Features with Two-Stream Deep 3D CNNs for Lipreading](../../reviews/learning-spatio-temporal-features-with-two-stream-deep-3d-cnns-for-lipreading/)
 
+## visual-speech-unit-representation-analysis
+
+- Table: [`visual-speech-unit-representation-analysis.csv`](visual-speech-unit-representation-analysis.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Visual or audio-visual speech recognisers (lip reading, visual and audio-visual speech recognition, cued speech; any year) whose paper analyses the trained model's learned representations against speech units (phones, visemes, consonant classes, word-model states): unit-labelled projection or clustering, a cluster or separability score, probing classifiers, or layer-wise comparison. Boundary: projections labelled by speaker, emotion, modality, data source or authenticity; synthesis, separation, voice-activity and deepfake models; viseme clustering of hand-crafted features without a trained model; dimensionality reduction used as a feature step; terms in reference lists; versions of one study count once.
+- Used in: [Interpreting the Role of Visemes in Audio-Visual Speech Recognition](../../reviews/interpreting-the-role-of-visemes-in-audio-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Hearing Lips in Noise: Universal Viseme-Phoneme Mapping and Transfer for Robust Audio-Visual Speech Recognition | 2023 |  |
+| Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | 2022 |  |
+| A Single Self-Supervised Model for Many Speech Modalities Enables Zero-Shot Modality Transfer (u-HuBERT) | 2022 |  |
+| A Multi-Purpose Audio-Visual Corpus for Multi-Modal Persian Speech Recognition: the Arman-AV Dataset |  |  |
+| Hearing Lips in Noise: Universal Viseme-Phoneme Mapping and Transfer for Robust Audio-Visual Speech Recognition |  |  |
+| Leveraging Visemes for Better Visual Speech Representation and Lip Reading |  |  |
+| Cuing Without Sharing: A Federated Cued Speech Recognition Framework via Mutual Knowledge Distillation |  |  |
+| Audio-Visual Representation Learning via Knowledge Distillation from Speech Foundation Models |  |  |
+| UniCUE: Unified Recognition and Generation Framework for Chinese Cued Speech Video-to-Speech Generation |  |  |
+| Interpreting the Role of Visemes in Audio-Visual Speech Recognition | 2025 |  |
+| Interpreting the Role of Visemes in Audio-Visual Speech Recognition |  |  |
+| A Cascade Gray-Stereo Visual Feature Extraction Method For Visual and Audio-Visual Speech Recognition | 2017 |  |
+| Listening With Your Eyes: Towards a Practical Visual Speech Recognition System Using Deep Boltzmann Machines | 2015 |  |
+| Consonant Classification in Mandarin Based on the Depth Image Feature: A Pilot Study | 2019 |  |
+| Building large-vocabulary speaker-independent lipreading systems | 2018 |  |
+| Building Large-Vocabulary Speaker-Independent Lipreading Systems |  |  |
+| Building Large-vocabulary Speaker-independent Lipreading Systems | 2018 |  |
+| The role of audio-visual integration in the time course of phonetic encoding in self-supervised speech models | 2025 |  |
+
 ## wearable-silent-sentence-decoding
 
 - Table: [`wearable-silent-sentence-decoding.csv`](wearable-silent-sentence-decoding.csv) (7345 slot-filled, 54 pattern match, usual design in 30, 6 read in full)

@@ -1,0 +1,479 @@
+{
+ "target": {
+  "pid": "arxiv-2509-16023-visemes",
+  "aliases": [
+   "arxiv-2509.16023"
+  ],
+  "title": "Interpreting the Role of Visemes in Audio-Visual Speech Recognition",
+  "authors": [
+   "Papadopoulos, Aristeidis",
+   "Harte, Naomi"
+  ],
+  "venue": "arXiv preprint (eess.AS)",
+  "first_public": "2025-09",
+  "version": "arXiv:2509.16023v1, 19 Sep 2025",
+  "read": {
+   "text": true,
+   "pdf": "Fig. 1 counts, Figs. 4-6 values as printed in the text",
+   "code": null
+  }
+ },
+ "entries": [
+  {
+   "id": "t1",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Claims to be the first comprehensive analysis of how the visual modality is encoded in an AVSR model",
+   "quote": "To the best of our knowledge, this work is the first to provide a comprehensive analysis of how the visual modality is encoded in the representations of an AVSR model.",
+   "loc": "Sec. I"
+  },
+  {
+   "id": "t2",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "One model: AV-HuBERT Base fine-tuned for AVSR on the 433-hour LRS3 split, 12 layers, 768 dimensions",
+   "value": "433",
+   "unit": "hours",
+   "quote": "",
+   "loc": "Sec. III",
+   "quote_sha1": "6dc11294360e4211bdb98c1fc13bc419cd87f67f"
+  },
+  {
+   "id": "t3",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Viseme segments from Montreal Forced Aligner phone alignments; middle third of frames averaged to one 768-d vector per viseme",
+   "value": "768",
+   "quote": "for each viseme, we discard the first and the last third of its frames, to reduce the impact of co-articulation and transitional effects. The remaining frames are averaged, resulting in a [1x768] feature vector per viseme.",
+   "loc": "Sec. IV-A"
+  },
+  {
+   "id": "t4",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Three input conditions: clean AV, video only, noisy AV; no audio-only condition",
+   "quote": "We test under three inputs: clean audio-visual input (clean AV), video only input (video only) and noisy audio-visual input (noisy AV).",
+   "loc": "Sec. IV-A"
+  },
+  {
+   "id": "t5",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Noisy condition is babble at -5 dB only",
+   "value": "-5",
+   "unit": "dB",
+   "quote": "The decision to mix babble noise at -5dB is derived from the work of Lin et al. [44]",
+   "loc": "Sec. IV-A"
+  },
+  {
+   "id": "t6",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "t-SNE run three times and plots selected for low KL, high trustworthiness and visual appeal",
+   "value": "3",
+   "quote": "we run t-SNE three times and select the plots that have low KL Divergence loss, high trustworthiness and that are visually appealing.",
+   "loc": "Sec. IV-B"
+  },
+  {
+   "id": "t7",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "t-SNE on 500 random samples per viseme class from the LRS3 test set",
+   "value": "500",
+   "quote": "",
+   "loc": "Sec. IV-B",
+   "quote_sha1": "f01f4980772e37418d687fe3f4ef6686ef2cb609"
+  },
+  {
+   "id": "t8",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Probe: FFN with one 200-unit hidden layer, 14 viseme classes, Adam, early stopping",
+   "value": "14",
+   "quote": "a simple FFN, consisting of a hidden layer with 200 units and a RELU activation function. The output layer is made up of 14 viseme classes.",
+   "loc": "Sec. IV-C"
+  },
+  {
+   "id": "t9",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "condition",
+   "slot": "M12",
+   "text": "Probes trained on fine-tuning data only; adding pre-training data changed accuracy by 1-3%",
+   "value": "1-3",
+   "unit": "%",
+   "quote": "",
+   "loc": "Sec. IV-C",
+   "quote_sha1": "09b85ebca4f906609d85a2c8875553cd6398cd6e"
+  },
+  {
+   "id": "t10",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Final-layer viseme probe accuracy: video only 69.45%, noisy AV 84.82%, clean AV 93.3%",
+   "value": "69.45; 84.82; 93.3",
+   "unit": "% accuracy",
+   "condition": "LRS3 test set, 14 Lee viseme classes, last layer",
+   "quote": "the lowest accuracies are observed for video only input (69.45%), with noisy AV input (84.82%) following and the highest accuracy reached with clean AV input (93.3%), a clear improvement attributed to the availability of the audio.",
+   "loc": "Sec. V-B, Fig. 4"
+  },
+  {
+   "id": "t11",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Viseme F gains least from audio, 0.06 F1 on average",
+   "value": "0.06",
+   "unit": "F1",
+   "quote": "",
+   "loc": "Sec. V-B, Fig. 5",
+   "quote_sha1": "cd5a9db346981aca9cfe46289d3217bc57c28943"
+  },
+  {
+   "id": "t12",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Viseme ER gains most from clean audio, +0.405 F1; ER has 739 samples",
+   "value": "0.405; 739",
+   "unit": "F1; samples",
+   "quote": "",
+   "loc": "Sec. V-B, Fig. 5",
+   "quote_sha1": "0d84ce14c1268fd6322b5ee416cb78e666c41ac3"
+  },
+  {
+   "id": "t13",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "ER described as highly visible with very few samples, 739",
+   "value": "739",
+   "unit": "samples",
+   "quote": "another highly visible viseme with very few samples in the dataset (ER, 739 samples)",
+   "loc": "Sec. V-B"
+  },
+  {
+   "id": "t14",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Viseme F has 1095 frames in the LRS3 test set; CH 607 and UH 673; T 7782 (Fig. 1)",
+   "value": "1095; 607; 673; 7782",
+   "unit": "frames",
+   "quote": "Fig. 1. Number of frames per viseme label found in the LRS3 test set.",
+   "loc": "Fig. 1"
+  },
+  {
+   "id": "t15",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "K has 6100 samples, second after T; F1 gain 0.342 from video only to clean AV",
+   "value": "6100; 0.342",
+   "unit": "samples; F1",
+   "quote": "with K being the second most sampled (6100 samples) viseme, after T. It is evident that the audio modality also enhances the performance for this viseme, with an F1 improvement of 0.342 between video-only and clean AV.",
+   "loc": "Sec. V-B, Fig. 6"
+  },
+  {
+   "id": "t16",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Audio boosts representations of under-represented (ER) and less visible (K) visemes",
+   "quote": "This suggest that audio boosts the quality of the representations in two cases: when a viseme is under-represented in the dataset, as is the case with viseme ER, and when it is less visible, as viseme K.",
+   "loc": "Sec. V-B"
+  },
+  {
+   "id": "t17",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Four of seven vowel classes improve more than 30% with audio, against two of six consonant classes",
+   "value": "4 of 7; 2 of 6; 30",
+   "unit": "%",
+   "quote": "four out of seven vowel classes improve more than 30%, when comparing them to consonant classes, where only two out of the six classes improve as much.",
+   "loc": "Sec. V-B"
+  },
+  {
+   "id": "t18",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "No layer-specific sensitivity, in contrast to mid-layer peaks in ASR probing",
+   "quote": "",
+   "loc": "Sec. V-B",
+   "quote_sha1": "06fd06b6cbaf38008a0008b2747a2df3fa08fc01"
+  },
+  {
+   "id": "t19",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Conclusion: audio is crucial for disambiguating similar-looking visemes",
+   "quote": "",
+   "loc": "Sec. VI",
+   "quote_sha1": "b382cb6ba533b33c5ad9807259462cb04973b09b"
+  },
+  {
+   "id": "t20",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors concede dependence on the chosen phoneme-to-viseme mapping",
+   "quote": "",
+   "loc": "Sec. VI",
+   "quote_sha1": "02049bba8503c4390da4adef71835b44e16f9d32"
+  },
+  {
+   "id": "t21",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Authors concede prior AVSR-model analyses (Pasad et al.) used audio only",
+   "quote": "while they studied AVSR models, they only used the audio modality, without exploring the visual contributions.",
+   "loc": "Sec. II-A"
+  },
+  {
+   "id": "t22",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "caveat",
+   "slot": "M06",
+   "text": "Only Layer 11 plots shown; noisy-AV plots not presented",
+   "quote": "we only present the most representative examples, due to space limitations. These are from Layer 11, the last layer before the decoder.",
+   "loc": "Sec. V-A"
+  },
+  {
+   "id": "t23",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M12",
+   "text": "No repeated probe training runs, no spread, no control task or untrained-model baseline, no audio-only input condition; Secs. IV-V checked",
+   "quote": "",
+   "loc": "Secs. IV-V"
+  },
+  {
+   "id": "t24",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M06",
+   "text": "Whether the 739 and 6100 counts are frames or averaged viseme segments, and which split serves validation for early stopping, is not stated; Fig. 1 says frames, Sec. V-B says samples",
+   "quote": "",
+   "loc": "Fig. 1; Sec. IV-C; Sec. V-B"
+  },
+  {
+   "id": "t25",
+   "paper": "arxiv-2509-16023-visemes",
+   "role": "target",
+   "kind": "unstated",
+   "slot": "M06",
+   "text": "The pre-trained (not fine-tuned) AV-HuBERT checkpoint and a video-only fine-tuned checkpoint are not probed",
+   "quote": "",
+   "loc": "Secs. III-IV"
+  },
+  {
+   "id": "p1",
+   "paper": "arxiv-2307.10157",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Peymanfard et al. 2023 average the visual AV-HuBERT embedding per phoneme, project with t-SNE and score viseme-group clusters by silhouette",
+   "quote": "For each phoneme, we compute the average visual embedding. We then analyze these embeddings using two methods. The first method involves mapping the 768-dimensional vector for each model to a twodimensional space using t-SNE (Figure 2).",
+   "loc": "Sec. V"
+  },
+  {
+   "id": "p2",
+   "paper": "arxiv-2307.10157",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Silhouette metric over phoneme embeddings grouped by lip movements",
+   "quote": "The embeddings of the phonemes are compared using a clustering evaluation metric called Silhouette.",
+   "loc": "Sec. V"
+  },
+  {
+   "id": "p3",
+   "paper": "arxiv-2502.05766",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Zhang et al. 2025 compare per-phoneme audio and visual representations layer by layer (layers 0, 4, 8, 12) with distance matrices, hierarchical clustering and t-SNE",
+   "quote": "Using these representations, Euclidean distances between each pairs of phonemes were computed. A hierarchical clustering algorithm was subsequently employed to cluster the phonemes according to their distances.",
+   "loc": "Sec. on representation analysis, Fig. 5"
+  },
+  {
+   "id": "p4",
+   "paper": "arxiv-2502.05766",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Audio representations more phoneme-discriminative than visual; audio and visual representations of a phoneme converge in deeper layers",
+   "quote": "As expected, audio representations exhibit better discriminability for phonemes compared to visual ones.",
+   "loc": "Fig. 5 discussion"
+  },
+  {
+   "id": "p5",
+   "paper": "arxiv-2502.05766",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Layer-wise t-SNE of audio and visual representations",
+   "quote": "Figure 6: t-SNE visualization of audio and visual representations from the student model.",
+   "loc": "Fig. 6"
+  },
+  {
+   "id": "p6",
+   "paper": "arxiv-2301.10180",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Peymanfard et al. 2023 (Arman-AV) project AV-HuBERT phoneme embeddings with PCA and t-SNE and derive Persian viseme classes by clustering",
+   "quote": "2D and 3D projection of A V-HuBERT for persian phonemes using our dataset.",
+   "loc": "Fig. 3, Table III"
+  },
+  {
+   "id": "c1",
+   "paper": "isca-wang25w_interspeech",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Wang, Liu and Bell (Interspeech 2025, concurrent) probe pre-trained AV-HuBERT and HuBERT with linear classifiers for phone identity over time and over layers 3/6/9/12",
+   "quote": "We compared A VHuBERT, an audio-visual model, with audio-only HuBERT, by using linear classifiers to track their phonetic decodability over time.",
+   "loc": "Abstract; Sec. 4.4, Table 1"
+  },
+  {
+   "id": "c2",
+   "paper": "isca-wang25w_interspeech",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "Their finding: phoneme information appears in AV-HuBERT only about 20 ms before HuBERT",
+   "value": "20",
+   "unit": "ms",
+   "quote": "We found that phoneme information becomes available in A V-HuBERT embeddings only about 20 ms before HuBERT",
+   "loc": "Abstract"
+  },
+  {
+   "id": "p7",
+   "paper": "arxiv-2207.07036",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M12",
+   "text": "Hsu and Shi 2022 (u-HuBERT): phone-normalised mutual information (PNMI) of k-means clusters for audio-visual, audio-only and visual-only features of one model with modality dropout: 43.60, 43.72, 38.01",
+   "value": "43.60; 43.72; 38.01",
+   "unit": "PNMI (%)",
+   "condition": "LRS3 validation, union codebook, model pre-trained with modality dropout",
+   "quote": "∪mCm 43.60 43.72 38.01",
+   "loc": "Table 1"
+  },
+  {
+   "id": "p8",
+   "paper": "arxiv-2207.07036",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M12",
+   "text": "u-HuBERT measures cluster quality with PNMI for each input modality",
+   "quote": "We next adopt the phone normalized mutual information (PNMI) metric",
+   "loc": "Sec. 4"
+  },
+  {
+   "id": "l1",
+   "paper": "arxiv-2604.00982-visg",
+   "role": "sota",
+   "kind": "number",
+   "slot": "M06",
+   "text": "Later same-group follow-up adds auxiliary viseme classification to AV-HuBERT fine-tuning; WER 13.59% to 6.60% at -10 dB speech noise on LRS3",
+   "value": "13.59; 6.60; 51.4",
+   "unit": "% WER",
+   "condition": "LRS3, -10 dB SNR speech noise, against baseline AV-HuBERT",
+   "quote": "from 13.59% to 6.60% (51.4% relative improvement)",
+   "loc": "Abstract"
+  },
+  {
+   "id": "l2",
+   "paper": "arxiv-2604.00982-visg",
+   "role": "sota",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "The follow-up builds on the target's finding",
+   "quote": "",
+   "loc": "Sec. 1",
+   "quote_sha1": "786fba19b9d7b9adab290a1980f480c1df2d6713"
+  },
+  {
+   "id": "p9",
+   "paper": "arxiv-2207.07036",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "u-HuBERT reports PNMI of layer-wise clusters per input modality (audio-only, video-only, audio-visual)",
+   "quote": "we report PNMI of layerwise clusters per modality",
+   "loc": "App. B.3, Fig. 4"
+  },
+  {
+   "id": "p10",
+   "paper": "arxiv-2201.02184",
+   "role": "prior",
+   "kind": "number",
+   "slot": "M06",
+   "text": "AV-HuBERT: cluster purity and NMI against forced-aligned phones; audio-visual clusters NMI 44.2% against audio-only 39.7%",
+   "value": "44.2; 39.7",
+   "unit": "% NMI",
+   "quote": "rs (NMI: 44.2%) are of better quality than pure audio-based clusters (NMI: 39.7%)",
+   "loc": "App. E.1, Table E.1"
+  },
+  {
+   "id": "p11",
+   "paper": "arxiv-2201.02184",
+   "role": "prior",
+   "kind": "claim",
+   "slot": "M06",
+   "text": "AV-HuBERT reports cluster quality per layer across iterations",
+   "quote": "Figure E.1 shows the clustering quality of features of different layers in different iterations.",
+   "loc": "App. E.3, Fig. E.1"
+  },
+  {
+   "id": "p12",
+   "paper": "arxiv-2201.02184",
+   "role": "prior",
+   "kind": "condition",
+   "slot": "M06",
+   "text": "Phone labels from forced alignment; purity and NMI as metrics",
+   "quote": "we use clustering purity and Normalize Mutual Information (NMI) as the evaluation metrics.",
+   "loc": "App. E.1"
+  }
+ ],
+ "questions": [],
+ "quotes_kept_for": "entries the claim table cites; other quotes are replaced by quote_sha1"
+}
