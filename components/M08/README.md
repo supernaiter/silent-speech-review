@@ -480,7 +480,7 @@ Topics searched for this component across the whole field, and the confirmed pap
 
 - Table: [`multi-talker-av-recognition-face-attributed-output.csv`](multi-talker-av-recognition-face-attributed-output.csv) (3271 slot-filled, 101 pattern match, usual design in 6, 7 read in full)
 - Inclusion rule: Audio-visual speech recognizers whose test input contains two or more simultaneously transcribed talkers (overlapped or multi-talker speech) and whose output transcripts are tied to talkers, merged by real title, plus every decoder the target cites. Boundary: single-target systems that treat interfering speech as noise, multi-person video with one talker at a time, separation or extraction without transcription, active speaker detection or diarization without transcription, synthesis, datasets, perception studies and audio-only systems are excluded.
-- Used in: [Unified Audio-Visual Modeling for Recognizing Which Face Spoke When and What in Multi-Talker Overlapped Speech and Video](../../reviews/unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap/)
+- Used in: [Unified Audio-Visual Modeling for Recognizing Which Face Spoke When and What in Multi-Talker Overlapped Speech and Video](../../reviews/unified-audio-visual-modeling-for-recognizing-which-face-spoke-when-and-what-in-multi-talker-overlap/), [Unified Audio-Visual Modeling to Recognize Which Face Spoke When and What in Scenarios with On- and Off-Screen Participants](../../reviews/unified-audio-visual-modeling-to-recognize-which-face-spoke-when-and-what-in-scenarios-with-on-and-o/)
 
 | Paper | Year | Evidence |
 | --- | --- | --- |
