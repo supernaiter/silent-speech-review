@@ -1,12 +1,12 @@
 # Silent Speech Interface Review
 
-Reviews of **630 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
+Reviews of **631 silent speech interface (SSI) papers** (2000–2026), each with the conditions its results were measured under. Maintained by [Naoki Kimura](https://nao-ki-mura.com/) ([ORCID 0000-0001-9167-1923](https://orcid.org/0000-0001-9167-1923)). Last updated 2026-12-11.
 
 Silent speech interfaces turn articulation without audible voice into text or speech, using lip video, ultrasound tongue imaging, EMG, EEG, electropalatography, radar, acoustic sensing and more. Accuracies in this field are hard to compare: one paper recognizes 10 words from one speaker in one session, another decodes open sentences from new speakers on a later day. This review puts those conditions next to every headline number.
 
 Topics covered: silent speech recognition, lip reading and visual speech recognition (VSR), lip-to-speech and video-to-speech synthesis, EMG-to-speech, ultrasound tongue imaging, imagined and inner speech decoding from EEG and MEG, brain-to-text and speech neuroprostheses, radar and Wi-Fi sensing, and wearable silent speech text entry.
 
-**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (48) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (268) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (232) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (21) · [Other sensors](#other-sensors) (17)
+**Sections:** [Surveys](#surveys) (8) · [Electropalatography & in-mouth sensors](#electropalatography--in-mouth-sensors) (1) · [Ultrasound & tongue imaging](#ultrasound--tongue-imaging) (28) · [Surface EMG](#surface-emg) (48) · [Brain signals (EEG, MEG, intracortical)](#brain-signals-eeg-meg-intracortical) (268) · [Radar, RF & Wi-Fi](#radar-rf--wi-fi) (7) · [Lip & face video](#lip--face-video) (233) · [Acoustic, whisper & wearable motion sensors](#acoustic-whisper--wearable-motion-sensors) (21) · [Other sensors](#other-sensors) (17)
 
 ## Start here
 
@@ -22,7 +22,7 @@ Topics covered: silent speech recognition, lip reading and visual speech recogni
 
 ## Latest component reviews
 
-Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 608; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
+Each paper judged component by component against the usual approach and the current state of the art. Newest 12 of 609; see [all component reviews](reviews/README.md#component-reviews). The remaining papers have itemized summaries in the earlier format.
 
 - [A Common Measure of Communication for Speech Brain-Computer Interfaces](reviews/a-common-measure-of-communication-for-speech-brain-computer-interfaces/) (2026). First speech-BCI score to weight decoded information by vocabulary coverage; its vocabulary-selection gain (up to 16.3%) uses a decoder that same-group work shows leans on word timing.
 - [A Deep Learning Framework for Visual Speech Recognition Using 3D Convolutional Networks and Attention Mechanisms](reviews/a-deep-learning-framework-for-visual-speech-recognition-using-3d-convolutional-networks-and-attentio/) (2026). 3.0% GRID error on unseen speakers, below the best earlier unadapted 5.059%, but on three unnamed speakers of its own split; the attention design is familiar and its gain not isolated.
@@ -523,6 +523,7 @@ Every speech-intention decoder, whatever its sensor, can be described by the sam
 | 2025 | [CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization](reviews/cogenav-versatile-audio-visual-representation-learning-via-contrastive-generative-synchronization/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [Designing Practical Models for Isolated Word Visual Speech Recognition](reviews/designing-practical-models-for-isolated-word-visual-speech-recognition/) | Word-level lip reading (LRW) | 500 English words | Benchmark speakers (over 1,000) | Not stated | Offline | 88.1% LRW top-1 without word boundaries at 14.0 M parameters and 2.0 GFLOPs (MobileNetV4-S + Star-V TCN); 90.0% with a ResNet-18 front end |
 | 2025 | [Dual-Stream Former: A Dual-Branch Transformer Architecture for Visual Speech Recognition](reviews/dual-stream-former-a-dual-branch-transformer-architecture-for-visual-speech-recognition/) |  |  | Not stated | Not stated | Not stated |  |
+| 2025 | [Efficient Noise-Robust Hybrid Audiovisual Encoder with Joint Distillation and Pruning for Audiovisual Speech Recognition](reviews/efficient-noise-robust-hybrid-audiovisual-encoder-with-joint-distillation-and-pruning-for-audiovisua/) | Audio-visual speech recognition (LRS3), compressed encoder | Open vocabulary, 1,000 subword units | Not stated | Not stated | Not stated | 3.1% clean LRS3 test WER with a 31.0M-parameter encoder (vs 4.6% for the 2023 distilled student) |
 | 2025 | [Evaluation of End-to-End Continuous Spanish Lipreading in Different Data Conditions](reviews/evaluation-of-end-to-end-continuous-spanish-lipreading-in-different-data-conditions/) |  |  | Not stated | Not stated | Not stated |  |
 | 2025 | [From Faces to Voices: Learning Hierarchical Representations for High-quality Video-to-Speech](reviews/from-faces-to-voices-learning-hierarchical-representations-for-high-quality-video-to-speech/) | Video-to-speech synthesis from silent talking-face video (LRS3 training; LRS3 and LRS2 test) | Open vocabulary | Unseen speakers (speaker-disjoint LRS3 split) | Not stated | Offline | LRS3 UTMOS 4.031, listener naturalness 4.49, WER 30.45% (Whisper Medium) |
 | 2025 | [GLip: A Global-Local Integrated Progressive Framework for Robust Visual Speech Recognition](reviews/glip-a-global-local-integrated-progressive-framework-for-robust-visual-speech-recognition/) |  |  | Not stated | Not stated | Not stated |  |

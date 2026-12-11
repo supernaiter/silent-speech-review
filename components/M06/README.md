@@ -326,6 +326,68 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies whose ledger names audio-visual speech recognition (AVSR), classified by the audio-stream input their full text names: raw waveform fed to a learned front-end, or hand-designed spectral features (log-Mel filterbank, MFCC, spectrogram). Boundary: a study counts under every representation its text names (upper bound); visual-only lip reading without an audio stream is out; audio-visual speech enhancement without recognition is out unless the ledger names AVSR; versions count once by key.
 - Used in: [End-to-End Audio-Visual Speech Recognition with Conformers](../../reviews/end-to-end-audio-visual-speech-recognition-with-conformers/), [End-to-End Audiovisual Speech Recognition](../../reviews/end-to-end-audiovisual-speech-recognition/), [Recurrent Neural Network Transducer for Audio-Visual Speech Recognition](../../reviews/recurrent-neural-network-transducer-for-audio-visual-speech-recognition/)
 
+## avsr-encoder-compression
+
+- Table: [`avsr-encoder-compression.csv`](avsr-encoder-compression.csv) (7345 slot-filled, 83 pattern match, usual design in 262, 7 read in full)
+- Inclusion rule: Studies of the shared sentence-level lip-reading / VSR / AVSR decoder population (403 unique) labelled by the compression stage applied to the recogniser: (a) teacher-student distillation into a smaller student for efficiency, (b) pruning or sparsity (structured or unstructured), (c) joint distillation and structured pruning, (d) none. Labels come from reading every keyword hit (distil, student, prune, sparsity, model compression; reference lists cut) for prior, [concurrent] and date-unresolved studies. Boundary: related-work or future-work mentions, beam or lattice pruning in decoding, data sparsity, mixture-of-experts gating, self-distillation for representation learning and audio-to-video distillation without a smaller student are not compression designs; efficient architectures designed from scratch (AVEC, Branchformer, DCIM-AVSR) are design choices, not compression stages.
+- Used in: [Efficient Noise-Robust Hybrid Audiovisual Encoder with Joint Distillation and Pruning for Audiovisual Speech Recognition](../../reviews/efficient-noise-robust-hybrid-audiovisual-encoder-with-joint-distillation-and-pruning-for-audiovisua/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Deep Audio-Visual Speech Recognition |  |  |
+| Audio-Visual Speech Recognition With A Hybrid CTC/Attention Architecture |  |  |
+| Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers |  |  |
+| ASR is all you need: cross-modal distillation for lip reading |  |  |
+| End-to-End Audio-Visual Speech Recognition with Conformers | 2021 |  |
+| Audio-Visual Speech Recognition is Worth 32x32x8 Voxels |  |  |
+| Robust Self-Supervised Audio-Visual Speech Recognition |  |  |
+| Learning Audio-Visual Speech Representation by Masked Multimodal Cluster Prediction | 2022 |  |
+| Transformer-Based Video Front-Ends for Audio-Visual Speech Recognition for Single and Multi-Person Video |  |  |
+| Training Strategies for Improved Lip-reading |  |  |
+| Self-Supervised Audio-Visual Speech Representations Learning by Multimodal Self-Distillation | 2022 |  |
+| Audio-Visual Efficient Conformer for Robust Speech Recognition |  |  |
+| Hearing Lips in Noise: Universal Viseme-Phoneme Mapping and Transfer for Robust Audio-Visual Speech Recognition |  |  |
+| MIR-GAN: Refining Frame-Level Modality-Invariant Representations with Adversarial Network for Audio-Visual Speech Recognition |  |  |
+| SparseVSR: Lightweight and Noise Robust Visual Speech Recognition |  |  |
+| LiteVSR: Efficient Visual Speech Recognition by Learning from Speech Representations of Unlabeled Data |  |  |
+| MLCA-AVSR: Multi-Layer Cross Attention Fusion based Audio-Visual Speech Recognition |  |  |
+| JEP-KD: Joint-Embedding Predictive Architecture Based Knowledge Distillation for Visual Speech Recognition |  |  |
+| Whisper-Flamingo: Integrating Visual Features into Whisper for Audio-Visual Speech Recognition and Translation |  |  |
+| MSRS: Training Multimodal Speech Recognition Models from Scratch with Sparse Mask Optimization |  |  |
+| Tailored Design of Audio-Visual Speech Recognition Models using Branchformers |  |  |
+| DCIM-AVSR: Efficient Audio-Visual Speech Recognition via Dual Conformer Interaction Module |  |  |
+| Enhancing CTC-Based Visual Speech Recognition |  |  |
+| Large Language Models are Strong Audio-Visual Speech Recognition Learners |  |  |
+| Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation |  |  |
+| Audio-Visual Representation Learning via Knowledge Distillation from Speech Foundation Models |  |  |
+| arxiv-2507.02530 | 2025 |  |
+| Adapting Speech Foundation Models for Unified Multimodal Speech Recognition with Large Language Models |  |  |
+| OCR-Enhanced Multimodal ASR Can Read While Listening |  |  |
+| Assessing True Generalisability of Audio-Visual Speech Recognisers | 2026 |  |
+| Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading |  |  |
+| DoubleHelix: Structured Cross-Modal Fusion for Audio-Visual Speech Recognition with LLMs | 2026 |  |
+| Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading | 2021 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading | 2021 |  |
+| Target Speaker Lipreading by Audio-Visual Self-Distillation Pretraining and Speaker Adaptation | 2025 |  |
+| doi-10.1186-s13636-024-00345-7 | 2024 |  |
+| Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers | 2020 |  |
+| The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results | 2026 |  |
+| The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results | 2026 |  |
+| Towards Parameter-Efficient Non-Autoregressive Spanish Audio-Visual Speech Recognition | 2024 |  |
+| Interleaved Audio/Audiovisual Transfer Learning for AV-ASR in Low-Resourced Languages | 2024 |  |
+| isca-bilmes10_interspeech |  |  |
+| isca-dong05_interspeech |  |  |
+| SparseVSR: Lightweight and Noise Robust Visual Speech Recognition | 2023 |  |
+| MSRS: Training Multimodal Speech Recognition Models from Scratch with Sparse Mask Optimization | 2024 |  |
+| An audio-visual speech recognition framework based on articulatory features | 2007 |  |
+| isca-hakamata06_interspeech |  |  |
+| isca-hori05b_interspeech |  |  |
+| isca-kristjansson06_interspeech |  |  |
+| isca-shillingford19_interspeech |  |  |
+| isca-yang10_interspeech |  |  |
+| The First Character-Level Visual Speech Recognition for Bangla: Task, Protocol and Results | 2026 |  |
+
 ## avsr-frame-classifier-hybrid
 
 - Table: [`avsr-frame-classifier-hybrid.csv`](avsr-frame-classifier-hybrid.csv) (7345 slot-filled, 1011 pattern match, usual design in 29, 4 read in full)
