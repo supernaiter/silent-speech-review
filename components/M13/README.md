@@ -525,6 +525,45 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Decoders that transcribe or recognise speech from lip, face or articulator video (alone or with audio) and claim online, streaming, simultaneous or real-time operation, classified by whether the full text reports a measured latency, algorithmic delay or real-time factor and an online-scored error rate. Boundary: human-perception studies, speech enhancement or separation, talking-head synthesis and phonetic analyses are excluded on reading of the ledger text; reference-list mentions do not count; versions count once; Cai et al. 2011 (isca-cai11-lightssi) and a 2017 real-time lip vowel recogniser (doi-10.1109-access.2017.2649838) are added from the whole-wiki recall check.
 - Used in: [Deep Lip Reading: a comparison of models and an online application](../../reviews/deep-lip-reading-a-comparison-of-models-and-an-online-application/)
 
+## streaming-voice-selectable-emg-to-speech
+
+- Table: [`streaming-voice-selectable-emg-to-speech.csv`](streaming-voice-selectable-emg-to-speech.csv) (6075 slot-filled, 7 pattern match, usual design in 16, 4 read in full)
+- Inclusion rule: Surface-EMG speech synthesis systems classified by whether synthesis runs causally (real-time, streaming or online) and whether the output voice can be selected (reference audio, speaker embedding, face image). Boundary: recognition-only, speech-to-EMG, other signals and reviews excluded; offline whole-utterance synthesis counts as offline even if fast; versions of one study count once; cited studies outside the collection added by DOI.
+- Used in: [Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control](../../reviews/personalizing-myoelectric-silent-speech-interfaces-via-cross-speaker-training-and-voice-timbre-contr/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| emg2speech: synthesizing speech from electromyography using self-supervised speech models | 2026 |  |
+| EMG-to-Speech: Direct Generation of Speech from Facial Electromyographic Signals | 2017 |  |
+| Personalizing Myoelectric Silent Speech Interfaces via Cross-Speaker Training and Voice Timbre Control | 2026 |  |
+| CSL-EMG Array: An Open Access Corpus for EMG-to-Speech Conversion |  |  |
+| Lam et al. 2005 | 2005 |  |
+| Toth et al. 2009 | 2009 |  |
+| Zahner et al. 2014 | 2014 |  |
+| Diener et al. 2015 | 2015 |  |
+| Diener et al. 2016 | 2016 |  |
+| Diener and Schultz 2018 | 2018 |  |
+| Gaddy and Klein 2020 | 2020 |  |
+| Gaddy and Klein 2021 | 2021 |  |
+| Li et al. 2021 (tonal language) | 2021 |  |
+| Li et al. 2023 | 2023 |  |
+| Scheck and Schultz 2023 (SU-E2S) | 2023 |  |
+| Scheck et al. 2023 (Stream-ETS) | 2023 |  |
+| Ren et al. 2023 | 2023 |  |
+| Ren et al. 2024 (Diff-ETS) | 2024 |  |
+| Scheck et al. 2024 (EMG-Vox, 4 speakers) | 2024 |  |
+| Hou et al. 2024 (emg2vec) | 2024 |  |
+| Wu et al. 2024 (necklace) | 2024 |  |
+| Ullah and Kim 2024 (8 speakers) | 2024 |  |
+| Del Blanco et al. 2024 (3 speakers) | 2024 |  |
+| Wu et al. 2024 (multimodal) | 2024 |  |
+| Sualiheen and Kim 2025 (EMGVox-GAN) | 2024 |  |
+| Lee et al. 2025 (face-image voice) | 2025 |  |
+| Littlejohn et al. 2025 (EMG transfer of a streaming model) | 2025 |  |
+| Lee et al. 2025 (articulatory features) | 2025 |  |
+| CoM2S 2025 (synthetic multi-speaker EMG, one real speaker) | 2025 |  |
+| Zeng et al. 2025 (11 speakers) | 2025 |  |
+
 ## ultrasound-tongue-tracker-runtime
 
 - Table: [`ultrasound-tongue-tracker-runtime.csv`](ultrasound-tongue-tracker-runtime.csv) (0 confirmed, 0 candidates read, 0 unread)
