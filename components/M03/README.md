@@ -707,6 +707,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Vowel decoding from single-trial speech-evoked electrophysiological responses: A feature-based machine learning approach | 2017 |  |
 | Sensorimotor Representation of Speech Perception. Cross-Decoding of Place | 2018 |  |
 
+## perceived-word-decoder-brain-encoder-pretraining
+
+- Table: [`perceived-word-decoder-brain-encoder-pretraining.csv`](perceived-word-decoder-brain-encoder-pretraining.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Decoders of words, speech segments or sentences from scalp EEG or MEG recorded while participants perceive language (listening or reading), any decoder type; production-only tasks, reviews, datasets without a decoder, neurophysiology without a language decoder, acoustic or envelope reconstruction, sub-word units only, spellers and other signals excluded; versions merged. Population: the 39 prior perception decoders of this topic table's screen at 2026-05 plus the works the target cites that decode words (LibriBrain baseline, DeWave and Ridge and Parker Jones 2024 from the 2025-05 screen), re-dated to the target window. Design compared: whether the brain encoder is pre-trained with a self-supervised objective before supervised word or text decoding, on the task recordings or on other recordings; a pretrained speech or language model on the stimulus or output side does not count. prior = first public before 2025-08-02; [concurrent] 2025-08-02 to 2026-08-02 (target first public 2026-02-02, arXiv:2602.02494v1); [later] after 2026-08-02
+- Used in: [MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training](../../reviews/meg-xl-data-efficient-brain-to-text-via-long-context-pre-training/)
+
 ## phoneme-error-augmentation-for-text-reconstruction
 
 - Table: [`phoneme-error-augmentation-for-text-reconstruction.csv`](phoneme-error-augmentation-for-text-reconstruction.csv) (0 confirmed, 0 candidates read, 0 unread)

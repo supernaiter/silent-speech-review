@@ -1,0 +1,51 @@
+Evaluator: a language model separate from the writer
+
+# Evaluation: MEG-XL (arXiv 2602.02494, ICML 2026)
+
+Sources checked: target text.txt and PDF p. 6 (Fig. 3 rendered and read), Tables 1, 4, 5, Appendix A.3/A.4; LibriBrain100 (arXiv 2608.25204v1 first page); timing-shortcut study (arXiv 2609.40359, Sec. 3, App. A, B); Unlocking (arXiv 2505.13446, Table 3 caption and noise baseline text); the two audits, notes.json, slots.json, verdict.json, claims.md; Crossref for the d'Ascoli and Jo DOIs; arXiv API for 2402.17433.
+
+## Findings
+
+1. **major — Standing anchors on the wrong prior best (LaBraM re-run instead of the d'Ascoli re-run).**
+   Text: Verdict sentence 1, "against 40.3% for the best re-trained earlier model, LaBraM [2]"; verdict.json `standing.prior_best` "40.3% LibriBrain ... LaBraM re-trained in the target"; `at_publication: "new best"`.
+   Evidence: the target re-runs the prior supervised method of d'Ascoli et al. (arXiv 2412.17829, Dec 2024, i.e. prior) with the released code on the same split, metric and retrieval set (Sec. 3, App. A.4) and plots it in Fig. 3. On LibriBrain, 13% of the training data is about 5.4 h<!-- 52 h x 0.8 x 0.13 -->, past the 2.5 h at which "the d'Ascoli et al. (2025) method pulls ahead" (Sec. 3.2; notes t30). Read from Fig. 3, d'Ascoli at the 0.13 ratio is about 0.63 against MEG-XL's 0.573; on MEG-MASC about 0.21 against 0.470; on Armeni about 0.43 against 0.549. Table 1 contains only foundation models, so LaBraM is the best *foundation-model* baseline, not the best prior result on the condition. No earlier paper reports matched published numbers: Brain's Bitter Lesson reports speech detection and voicing only (App. A.3 says so), Défossez 2023 uses segment retrieval with a different metric, and d'Ascoli's own published numbers use other splits; the d'Ascoli re-run in Fig. 3 is therefore the right anchor.
+   Fix: standing becomes "new best on MEG-MASC and Armeni at 13% (47.0% vs about 21% and 54.9% vs about 43% for the re-run supervised d'Ascoli decoder, values read from Fig. 3); below the best on LibriBrain (57.3% vs about 63%)". Set `at_publication` to a split statement or "new best" restricted to the two multi-subject corpora, give d'Ascoli [4] as `prior_best`, and keep LaBraM as the best foundation-model baseline. Mark figure-read values as approximate (Fig. 3).
+
+2. **major — M03 "ahead by result" margins and the 100-Hz sentence omit the stronger supervised comparator, and full-data standing is misstated.**
+   Text: "At 13% of the data the margins over the best baseline are 13.8, 28.6 and 17.0 points on MEG-MASC, Armeni and LibriBrain"; "still 8.7 to 25.4 points above every baseline (Table 5)"; "At full data it trails BrainOmni on Armeni by 1.1 points and ties it on LibriBrain at 63.0%."
+   Evidence: arithmetic against Table 1/Table 5 is correct (13.8, 28.6, 17.0; 8.7–25.4), but "every baseline" is false once Fig. 3 is included: on LibriBrain the 100-Hz model (52.2%) and the 50-Hz model (57.3%) are both below d'Ascoli at 13% (about 0.63). At 100% the supervised decoder is about 0.74 on LibriBrain and 0.68 on Armeni (Fig. 3) against 63.0% and 61.2%, so MEG-XL trails the supervised prior by about 11 and 7 points; the paper's "joint best with all data" (Sec. 3.1) holds only among foundation models. The `ahead` verdict itself survives on MEG-MASC and Armeni (matched split and metric, three seeds, gaps far beyond the error bars, plus the random-init ablation).
+   Fix: restate M03 as "ahead by result on the multi-subject corpora (MEG-MASC, Armeni) against both the best foundation model and the re-run supervised prior; behind the supervised prior on the deep single-subject corpus from about 2.5 h, as the authors concede (Sec. 3.2, Fig. 3)"; replace "every baseline" with "every foundation-model baseline"; add the full-data gap to the supervised decoder (marked as read from Fig. 3).
+
+3. **major — The claim table is a skeleton, not a mapping.**
+   Text: claims.md rows 1–23 carry guessed entries with "?" (e.g. row 1 maps the standing numbers to t5?/t6?/t7? and a BioCodec tokenizer quote; rows 13–18 and 21 all map to the masking quote from Sec. 2.3); rows 2, 3, 6 have no notes entry; rows 24–33 say only "tally".
+   Evidence: none of the quoted passages in rows 1, 4, 7–23 support the claim on the row.
+   Fix needed per row: Table 1 entries for 57.3/40.3/47.0/33.2/54.9/26.3 (row 1, 9, 10); l1 (LibriBrain100 Fig. 14) for 0.478/0.328/0.585/0.739 (rows 1, 8); s1/s3 for 22.3/22.0/5.8/99.9996 (rows 4, 14); u1 for the Unlocking noise control (row 13); t2 for 5–300× (row 7); t27 for "1hr vs 50hrs" and the Sec. 3.1 quote (row 5); Table 5 entry for 41.9/51.7/52.2 (row 11); App. A.3 quote for 24 s / 15 s (row 12); the Fig. 4 caption "7% of the training data" (row 17); a code_condition entry with the YAML path for session 010 / subjects 03, 11 (rows 18, 21); c2 (0.3621, random 0.0400) and Table 4 (25.4) for row 19; audit design_counts with pids for rows 2, 6, 24–33. Every `<!--calc-->` row should show its operands.
+
+4. **minor — LibriBrain100 is [later], not [concurrent], and is used as a same-condition "today" result when it is not.**
+   Text: "today a [concurrent] benchmark from the same lab" (Verdict); reference 3 "[concurrent]"; M03 table cell "0.478 vs 0.328 supervised, shallow subjects, 2026"; `standing.today`.
+   Evidence: arXiv 2608.25204v1 is dated 25 Aug 2026 on its first page; the target's v1 is 2 Feb 2026, so the ±6-month window closes on 2 Aug 2026. The LibriBrain100 numbers are on a different dataset and subject set (Fig. 14, chance 0.2), not the target's Table 1 condition.
+   Fix: label [later] throughout (Appendix window "after 2026-08-02"); in `standing.today` and the M03 cell either state the condition explicitly ("LibriBrain100, 32 shallow subjects, different data") or put "–" in the state-of-the-art cell, per the same-task-and-condition rule.
+
+5. **minor — M12 state-of-the-art cell is not a state-of-the-art result.**
+   Text: M12 cell "22.0% no-brain vs 22.3% real MEG, 2026 [5]"; section line "**State of the art:** the [later] timing-shortcut study ...".
+   Evidence: these are a control result for the d'Ascoli decoder in balanced top-1 accuracy on LibriBrain100 subject 0 (arXiv 2609.40359, Sec. 3), not a best evaluation practice value on the target's condition (top-10, three corpora).
+   Fix: cell "–"; in the text describe the later study as the best evaluation protocol now (overlap-preserving synthetic input plus overlap removal), without presenting its numbers as a state-of-the-art value.
+
+6. **minor — The later study is applied to MEG-XL by inference without saying so, and the named "best comparable" control would not catch the cue.**
+   Text: Verdict "a design that scores 22.0% with no brain signal against 22.3% on real MEG in a [later] test"; M12 "Verdict: behind the best comparable work, the authors' own 2025 decoder with a no-brain control."
+   Evidence: arXiv 2609.40359 tests the d'Ascoli decoder; MEG-XL appears only in its reference list and in the sentence listing later studies that used the method (notes s4). Using a later study to motivate the M12 point is allowed (rule 10: it undoes the named "47–57% against a 20% random baseline" conclusion), and the `behind` itself rests on prior work: 6 of 35 prior decoders ran a no-brain input control, the best (Unlocking, arXiv 2505.13446) read. These 6 are design counts from a screened population with named studies, so the "6 of 35" rule is met. But the Unlocking control feeds "random noise of the same mean and standard deviation as true samples ... to the trained model" (Table 3 caption), which does not preserve window overlap, so even that control would not expose the timing cue; no prior work ran an overlap-preserving control.
+   Fix: write "MEG-XL uses the same input construction, so the same shortcut probably applies" (inference wording); state that the `behind` yardstick is a generic no-brain control run by 6 of 35 prior decoders (best: Unlocking), and that the overlap-preserving control MEG-XL needs had no precedent before the [later] study. In slots.json the tier for M03/M12 should be the screened design-count tier, not "pattern match"; the rendered field "No no-brain control (of 35) (29)" double-prints the denominator — drop "(of 35)" from `field`.
+
+7. **minor — M03 population misses a prior self-supervised EEG-to-text pre-training decoder.**
+   Text: "EEG2TEXT [7] and DeWave [8] pre-train on the task EEG itself" (2 of 35).
+   Evidence: CET-MAE (Wang et al., "Enhancing EEG-to-Text Decoding through Transferable Representations from Pre-trained Contrastive EEG-Text Masked Autoencoder", ACL 2024, arXiv 2402.17433, first public 2024-02-27) pre-trains the EEG encoder with a masked objective on ZuCo before text decoding; it is cited by arXiv 2506.00854, which is inside the population. It does not use other recordings, so "on other recordings 0" and the `ahead` hold.
+   Fix: add CET-MAE (3 of 36 on task recordings; denominators updated in Appendix and table), or state the boundary that excludes it.
+
+8. **minor — Deciding comparator for M03 not listed as read.**
+   Text: Appendix M03 "Read in full: [7], [14], [3]."
+   Evidence: after finding 1–2, d'Ascoli et al. [4] (Fig. 3 re-run) decides both standing and the M03 verdict; DeWave is counted as a design without being read.
+   Fix: list [4] (and DeWave if kept as a design instance) among the papers read for M03.
+
+Checked and correct: Table 1 values and margins (13.8/28.6/17.0), Table 5 values (41.9/51.7/52.2; 8.7–25.4 against foundation models), Table 4 25.4%, "1hr vs 50hrs" and "47–57% accuracy against a 20% random baseline" quotes, 99.9996% / 22.3 / 22.0 / 5.8 (top-1, LibriBrain100 subject 0), BIOT/LaBraM 24 s / 15 s, linear probes at 7%, LibriBrain 0.3621 and random 0.0400; DOIs 10.1038/s41467-025-65499-0 and 10.1038/s41598-025-29587-x match their titles (Crossref, vol. 16, 2025); arXiv ids of LaBraM, BBL, BrainOmni, DeWave, EEG2TEXT, NeuSpeech, MAD, LibriBrain, Unlocking match their titles. Body before the Appendix without the table is 6,010 characters; no Japanese, no pipeline words before the Appendix; `short` has no slot codes.
+
+Count: 8 findings (3 major, 5 minor).
