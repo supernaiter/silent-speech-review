@@ -1,0 +1,12 @@
+{
+ "short": "Beat the only earlier result on the ten OuluVS2 phrases (79% vs 74.8%, cross-validated); now about 20 points behind, with no test-set baseline and no test of what the PCA network adds.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "ten OuluVS2 phrases, frontal view, video only; leave-one-speaker-out cross-validation (the challenge baseline protocol) and the 40/12 challenge test split",
+  "paper": "79% sentence correctness in cross-validation, 73.1% on the 12 test speakers [@zimmermann2017visual]",
+  "prior_best": "74.8% DCT and HMM challenge baseline, leave-one-subject-out [@anina2015ouluvs2], value as reported in [@petridis2017endtoend]",
+  "today": "93.6% mean of ten runs (max 95.6%) on the same 12 test speakers [@petridis2020endtoend]; [concurrent] 84.5% [@petridis2017endtoend] and 93.2% with BBC pre-training [@chung2017lip]",
+  "basis": "The challenge baseline is the only earlier result on this task; the target beats it under the same cross-validation protocol (Sec. 4.2), while its test-set score has no baseline counterpart and is about 20 points below the later end-to-end result on the same speakers (Table 1 here; Table 1 of Petridis et al. 2019)."
+ },
+ "position": "At publication its 79% of frontal-view phrases correct under leave-one-speaker-out cross-validation beat the only earlier result on the ten OuluVS2 phrases, the 74.8% DCT-and-HMM challenge baseline, by about 4 points [@zimmermann2017visual] [@petridis2017endtoend] <!--calc-->; on the 12 held-out test speakers it reached 73.1%, against 93.6% today on the same split (mean of ten runs) [@petridis2020endtoend]. The one changed component is the visual front end, a PCA network feeding an LSTM whose phoneme posteriors become GMM-HMM observations; no earlier lip-reading decoder used a PCA network (Appendix), and we rate it ahead, by design and by the cross-validated margin. The tandem idea itself is earlier [@noda2014lipreading], and no experiment in the paper isolates what the PCA network adds (Secs. 4-5). The headline comparison rests on cross-validation alone; the test-set figure has no baseline counterpart. [Concurrent] networks scored 84.5% on the same 12 test speakers [@petridis2017endtoend] and 93.2% with BBC pre-training [@chung2017lip], and the design was not taken up outside the authors' own follow-up [@zimmermann2017combining]."
+}
