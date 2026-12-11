@@ -579,6 +579,34 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Brain-signal decoders with multi-word language output (the population of the M06 region-grouped encoder table, any modality, versions merged). Design compared: a training-only loss that makes a brain-signal branch predict words that come after the current time step or window (future or upcoming words), versus no such target. Boundary: a language model's own next-word prediction over decoded text does not count; training-only targets on concurrent speech features (acoustics, articulators) are recorded separately as the closest design. prior = first public before 2023-11; [concurrent] 2023-11 to 2024-11 (target first public 2024-05, arXiv v1); [later] after 2024-11.
 - Used in: [Language Reconstruction with Brain Predictive Coding from fMRI Data](../../reviews/language-reconstruction-with-brain-predictive-coding-from-fmri-data/)
 
+## handwriting-decoder-training-targets
+
+- Table: [`handwriting-decoder-training-targets.csv`](handwriting-decoder-training-targets.csv) (31 slot-filled, 32 pattern match, usual design in 6, 5 read in full)
+- Inclusion rule: Decoders that turn neural activity (any signal: intracortical, ECoG, EEG) during attempted, imagined or executed handwriting into characters, text or pen kinematics, first public before 2025-09 (target first public 2026-03: prior before 2025-09, [concurrent] 2025-09 to 2026-09). Design compared: what the decoder is trained to output (character labels; 2D pen velocity from the visual cue; the participant's own recorded kinematics; out-of-plane or kinetic pen variables such as z velocity, grip force or pressure recorded from other writers). Reviews, typing, speech, grasp-force and non-decoder studies excluded; versions counted once; the handwriting decoders cited by the target (refs 6-10) and by Xu et al. 2024 are included; three decoders outside the collection (Wang et al. 2024 ICBBE, Yang et al. 2024, Ravishankar and de Sa 2026) are added. Boundary: grasp-force decoding from motor cortex (Rastogi et al. 2020) is a different task and is named, not counted.
+- Used in: [Cortical representation of multidimensional handwriting movement and implications for neuroprostheses](../../reviews/cortical-representation-of-multidimensional-handwriting-movement-and-implications-for-neuroprost/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication |  |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+| Handwriting Imagery EEG Classification based on Convolutional Neural Networks |  |  |
+| Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals | 2025 |  |
+| Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | 2025 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| Neural Spelling: A Spell-Based BCI System for Language Neural Decoding | 2025 |  |
+| Temporal-spatial cross attention network for recognizing imagined characters | 2024 |  |
+| Human motor cortex encodes complex handwriting through a sequence of stable neural states | 2025 |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | 2026 |  |
+| An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels | 2026 |  |
+| Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | 2026 |  |
+| Online recognition of handwritten characters from scalp-recorded brain activities during handwriting | 2021 |  |
+| Handwritten character classification from EEG through continuous kinematic decoding | 2024 |  |
+| Tripathi et al., IEEE Trans. Instrum. Meas. 73:2515313 (2024) | 2024 |  |
+| Ding et al., Research Square preprint 5350539 (2024) | 2024 |  |
+| Neural encoding of multidimensional handwriting movements for brain-computer interfaces | 2024 |  |
+| Reconstructing Multi-Stroke Characters From Brain Signals Toward Generalizable Handwriting Brain-Computer Interfaces | 2024 |  |
+| Conserved Kinematic Representations enable Zero-Shot Decoding in Handwriting BCIs | 2026 |  |
+
 ## imagined-speech-eeg-reconstruction-auxiliary-loss
 
 - Table: [`imagined-speech-eeg-reconstruction-auxiliary-loss.csv`](imagined-speech-eeg-reconstruction-auxiliary-loss.csv) (31 slot-filled, 167 pattern match, usual design in 27, 4 read in full)

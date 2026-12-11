@@ -1,0 +1,1583 @@
+{
+ "topic": "handwriting-decoder-training-targets",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "handwrit|hand-writ",
+ "scope": "ledger",
+ "fulltext_pattern": "grip force|writing pressure|pen pressure|pen lifts?|pen-lift|in-air movement",
+ "inclusion_rule": "Decoders that turn neural activity (any signal: intracortical, ECoG, EEG) during attempted, imagined or executed handwriting into characters, text or pen kinematics, first public before 2025-09 (target first public 2026-03: prior before 2025-09, [concurrent] 2025-09 to 2026-09). Design compared: what the decoder is trained to output (character labels; 2D pen velocity from the visual cue; the participant's own recorded kinematics; out-of-plane or kinetic pen variables such as z velocity, grip force or pressure recorded from other writers). Reviews, typing, speech, grasp-force and non-decoder studies excluded; versions counted once; the handwriting decoders cited by the target (refs 6-10) and by Xu et al. 2024 are included; three decoders outside the collection (Wang et al. 2024 ICBBE, Yang et al. 2024, Ravishankar and de Sa 2026) are added. Boundary: grasp-force decoding from motor cortex (Rastogi et al. 2020) is a different task and is named, not counted.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 31,
+  "slot_filled_unique": 31,
+  "string_match_folders": 43,
+  "string_match_unique": 32,
+  "fulltext_only_folders": 56
+ },
+ "ledger_tally": {
+  "design_slot": "M02",
+  "design_slot_fill": 0.003,
+  "sparse": true,
+  "design_values": [],
+  "pattern_counts": [
+   {
+    "design": "kinetic_targets",
+    "n": 57,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s41467-026-70536-7",
+     "pmc-13317629-fullstack",
+     "pmc-13317701-bcireview",
+     "pmc-13618355-lips",
+     "doi-10.1162-imag.a.974"
+    ]
+   },
+   {
+    "design": "z_velocity",
+    "n": 4,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s41467-026-70536-7",
+     "doi-10.1002-advs.202505492",
+     "pmc-12561361-handtraj",
+     "pmc-13133357-handwmv"
+    ]
+   },
+   {
+    "design": "healthy_writer_targets",
+    "n": 2,
+    "tier": "pattern match",
+    "pids": [
+     "doi-10.1038-s41467-026-70536-7",
+     "pmc-13133357-handwmv"
+    ]
+   }
+  ],
+  "metric_pattern": "recogni|accura|character",
+  "better": "higher"
+ },
+ "sota_candidates": [
+  {
+   "metric": "character display duration",
+   "value": 500,
+   "unit": "ms",
+   "raw": "the character (in dark green) on the screen (500 ms)",
+   "pid": "doi-10.1101-2024.07.02.24309802",
+   "year": 2024,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "Willett offline accuracy",
+   "value": 99,
+   "unit": "%",
+   "raw": "99",
+   "pid": "doi-10.3390-s23125575",
+   "year": 2023,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy",
+   "value": 96.7,
+   "unit": "percent",
+   "raw": "96.7%",
+   "pid": "pmc-13133357-handwriting3d",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "accuracy",
+   "value": 94.1,
+   "unit": "percent",
+   "raw": "94.1%",
+   "pid": "pmc-12561361-b2text",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "94.1% raw accuracy online; >99% offline with autocorrect",
+   "value": 94.1,
+   "unit": "percent",
+   "raw": "94.1% raw accuracy online",
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "year": 2021,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "CORP mean accuracy",
+   "value": 93.84,
+   "unit": "percent",
+   "raw": "93.84",
+   "pid": "arxiv-2311.03611",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "word-reconstruction accuracy LOSO simulated streaming",
+   "value": 93.49,
+   "unit": "percent",
+   "raw": "93.49 ± 4.57%",
+   "pid": "rs-10911750-handwrieeg",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "EEdGeNet 85-feature accuracy",
+   "value": 89.83,
+   "unit": "percent",
+   "raw": "89.83+-.19%",
+   "pid": "pmc-12635066-eeg-handwrite",
+   "year": 2025,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "max accuracy perceived-Q dialogue",
+   "value": 76,
+   "unit": "percent",
+   "raw": "76",
+   "pid": "arxiv-2609.36736",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "three-way classification accuracy",
+   "value": 72,
+   "unit": "percent accuracy",
+   "raw": "72 +/- 9,34% three-class classification",
+   "pid": "doi-10.21203-rs.3.rs-7306546-v1",
+   "year": 2025,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "pmc-6625947-kinkin",
+  "pmc-9959820-sonomyography",
+  "pmc-6435838-cmcreview",
+  "pmc-13618355-lips",
+  "doi-10.3389-fnins.2020.00123",
+  "pmc-10275400-tactileerd",
+  "pmc-7920535-graspforce",
+  "pmc-8528199-bcidataclean",
+  "pmc-6558147-neuroergo",
+  "pmc-7994768-itbsbci",
+  "pmc-9397846-hapticsleeve",
+  "pmc-9886603-lfpphysiomarkers",
+  "pmc-6052126-contextmotor",
+  "pmc-4970242-spiketrain-decon",
+  "isca-zhang26y-sonispeech",
+  "pmc-5453670-s1-reward",
+  "pmc-6220062-graspforce",
+  "pmc-5893794-handfunc",
+  "pmc-7438059-fingerforce",
+  "pmc-8888535-microstimsomato",
+  "pmc-9142148-ecogvsstn",
+  "pmc-6694754-negation",
+  "pmc-8437134-phantomdecoding",
+  "pmc-7266674-hfgrasp",
+  "pmc-6331001-electrotact",
+  "pmc-5528155-graspepi",
+  "pmc-6989675-graspforce",
+  "pmc-7717497-icmsfeedback",
+  "pmc-7063740-pnsif",
+  "pmc-8540117-biosignhmi"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "arxiv-2311.03611",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesaoneyeardemonstration",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Brain-to-Text Communication | venue=NeurIPS 2023; v1 | Study.research_objective=CORP continual online recalibration for handwriting iBCI (T5, 403 days): unsupervised recalibration after each sentence maintains 93.84%±2.28 accuracy, CER 6.35±1.75 vs",
+   "decision": "include",
+   "chronology": "prior",
+   "design": "character_labels",
+   "reason": "prior: 2023-11; Fan et al.; character labels with CTC on the Willett participant"
+  },
+  {
+   "pid": "arxiv-2506.05320",
+   "key": "t:generalizablerealtimeneuraldecodingwithhybridstatespacemodels",
+   "title": "Generalizable, real-time neural decoding with hybrid state-space models",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "st causal online decoding + multi-dataset pretraining generalization across sessions/animals/tasks (NHP reaching, human handwriting, human attempted-speech phonemes) | Study.unit_of_analysis=per-task decoding: mean R2 NHP reaching, character acc ha",
+   "decision": "include",
+   "chronology": "prior",
+   "design": "character_labels",
+   "reason": "prior: 2025-06; POSSM; character labels on the Willett data"
+  },
+  {
+   "pid": "arxiv-2509.03111",
+   "key": "t:handwritingimageryeegclassificationbasedonconvolutionalneuralnetworks",
+   "title": "Handwriting Imagery EEG Classification based on Convolutional Neural Networks",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2509.03111 | title=Handwriting Imagery EEG Classification based on Convolutional Neural Networks | venue=arXiv 2025; v1 | Study.research_objective=",
+   "decision": "include",
+   "chronology": "concurrent",
+   "design": "character_labels",
+   "reason": "[concurrent]: 2025-09; EEG handwriting-imagery classification"
+  },
+  {
+   "pid": "arxiv-2510.19832",
+   "key": "t:lowlatencyneuralinferenceonanedgedeviceforrealtimehandwritingrecognitionfromeegs",
+   "title": "Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2510.19832 | title=Low-Latency Neural Inference on an Edge Device for Real-Time Handwriting Recognition from EEG Signals | authors=Ovishake Sen, Raghav Soni, Darpan Virmani, Akshar Parekh, Patrick Lehman, Sar",
+   "decision": "include",
+   "chronology": "concurrent",
+   "design": "character_labels",
+   "reason": "[concurrent]: 2025-10; EEG handwriting recognition on an edge device (classification)"
+  },
+  {
+   "pid": "arxiv-2604.15374-lfa",
+   "key": "t:aligningtheimaginedlatentfunctionalalignmentinvisualimagerydecodingfromfmridata",
+   "title": "Aligning the Imagined: Latent Functional Alignment in Visual Imagery Decoding from fMRI Data",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "cts 1,2,5,7 (most runs); retrieval pool = NSD train (excl. shared1000 test); COCO captions for 5 shared1000 stimuli + 1 handwritten | Claim.claim_scope=A small voxel-space latent functional alignment module added to a frozen perception decoder, wit",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "arxiv-2608.00803",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "arxiv-2609.36736",
+   "key": "t:fromneuronstoconversationspeechbraincomputerinterfaces",
+   "title": "From Neurons to Conversation: Speech Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ency, LM fluency vs faithful neural evidence | max accuracy perceived-Q dialogue | median WER Moses ECoG | median speed handwriting/attempted | WER 50-word vocab | WPM Card 2024 | WER 125,000-word vocab | Utah array electrodes | typical ECoG partic",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "doi-10.1002-advs.202505492",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=10.1002/advs.202505492 | title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | authors=Guangxiang Xu, Zebin Wang, K",
+   "decision": "include",
+   "chronology": "prior",
+   "design": "cue_2d_velocity",
+   "reason": "prior: medRxiv 2024-07; Xu et al. (same group, same participant); 2D velocity from the guiding video; authors state the model is 2D only"
+  },
+  {
+   "pid": "doi-10.1007-s00415-026-13734-z",
+   "key": "t:theevolutionofspeechcommunicationdevicesforanarthriaareview",
+   "title": "The evolution of speech communication devices for anarthria: a review",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "event-related-potential letter selection on 5×5 grid; MI linear/nonlinear dependency decoding; intracortical attempted-handwriting and speech-gesture decoders | EvaluationProtocol.test_material_selection=communication rate/accuracy reported for co",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1016-j.clinph.2025.2110942",
+   "key": "t:emergenttechnologiesinclinicalneurophysiologytostudythecentralnervoussystemifcnh",
+   "title": "Emergent technologies in clinical neurophysiology to study the central nervous system: IFCN handbook chapter",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Dataset.content_inventory=reviewed datasets/paradigms: attempted/inner speech decoding, spelling in locked-in patient, handwriting brain-to-text | EvaluationProtocol.experimental_design=review protocol: synthesis of breakthroughs; notes BCI calibr",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1038-s41467-026-70536-7",
+   "key": "t:corticalrepresentationofmultidimensionalhandwritingmovementandimplicationsforneu",
+   "title": "Cortical representation of multidimensional handwriting movement and implications for neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=doi/10.1038/s41467-026-70536-7 | title=Cortical representation of multidimensional handwriting movement and implications for neuroprostheses | authors=Zebin Wang, Guangxiang Xu, Bowen Yu, Kedi Xu, Junming Zhu, G",
+   "decision": "exclude",
+   "reason": "target (version counted once)"
+  },
+  {
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "key": "t:highperformancebraintotextcommunicationviahandwriting",
+   "title": "High-performance brain-to-text communication via handwriting",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1038-s41586-021-03506-2 | title=High-performance brain-to-text communication via handwriting | authors=Francis R. Willett, Donald T. Avansino, Leigh R. Hochberg, Jaimie M. Henderson, Krishna V. Shenoy | review",
+   "decision": "include",
+   "chronology": "prior",
+   "design": "character_labels",
+   "reason": "prior: 2021-05; Willett et al.; character labels aligned by HMM; 2D pen velocity decoded only from trial-averaged activity"
+  },
+  {
+   "pid": "doi-10.1080-2326263x.2023.2283345",
+   "key": "t:whatstakeholderswithneurodegenerativeconditionsvalueaboutspeechandaccuracyindeve",
+   "title": "What stakeholders with neurodegenerative conditions value about speech and accuracy in development of BCI systems for communication",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "qualitative, no quantitative performance measures; self-selected sample | themes + vignette responses | 90 WPM imagined-handwriting BCI",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "doi-10.1101-2024.07.02.24309802",
+   "key": "t:decodingimaginaryhandwritingtrajectorieswithshapeandtimedistortionlossforbrainto",
+   "title": "Decoding imaginary handwriting trajectories with shape and time distortion loss for brain-to-text communication",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.1101-2024.07.02.24309802 | doi=10.1101/2024.07.02.24309802 | title=Decoding imaginary handwriting trajectories with shape and time distortion loss for brain-to-text communication | authors=Guangxiang Xu, Zebin Wang",
+   "decision": "exclude",
+   "reason": "version of doi-10.1002-advs.202505492, counted once"
+  },
+  {
+   "pid": "doi-10.1109-msp.2024.3484629",
+   "key": "t:emergingbraintocontenttechnologiesfromgenerativeaianddeeprepresentationlearning",
+   "title": "Emerging Brain-to-Content Technologies from Generative AI and Deep Representation Learning",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "s, epilepsy ECoG patients, anarthric paralysis patient, healthy MEG/EEG listeners | Dataset.content_inventory=examples: handwriting-sentences BrainGate, ECoG overt/attempted speech, imagined speech, MEG/EEG story-listening | modalities=intracortica",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.1109-tbme.2026.3691322",
+   "key": "t:neuralspellingaspellbasedbcisystemforlanguageneuraldecoding",
+   "title": "Neural Spelling: A Spell-Based BCI System for Language Neural Decoding",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "Study.study_design=controlled_experiment | Study.research_objective=full-alphabet non-invasive EEG letter decoding via handwriting-trajectory curriculum + GenAI/LLM sentence-level correction | Study.unit_of_analysis=letter-level top-1/3/5 accuracy",
+   "decision": "include",
+   "chronology": "prior",
+   "design": "character_labels_plus_own_trajectory",
+   "reason": "prior: arXiv 2501.17489 (2025-01); Jiang et al.; letter labels plus an embedding of the healthy participant's own tablet trajectory"
+  },
+  {
+   "pid": "doi-10.1162-imag.a.974",
+   "key": "t:multimodalfnirseegsensorfusionreviewofdatadrivenmethodsandperspectivefornaturali",
+   "title": "Multimodal fNIRS–EEG sensor fusion: Review of data-driven methods and perspective for naturalistic brain imaging",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.21203-rs.3.rs-7306546-v1",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "nventory=15 bisyllabic Russian words, 5 presentations per session; 3 speech conditions (overt, articulated, imagined) + handwriting task; 75 trials/participant/session; 6s epochs | Acquisition.signal_quality=sEEG depth electrodes (Ad-Tech Probe Dep",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "doi-10.3389-fnins.2020.00123",
+   "key": "t:thepotentialofstereotacticeegforbraincomputerinterfacescurrentprogressandfutured",
+   "title": "The Potential of Stereotactic-EEG for Brain-Computer Interfaces: Current Progress and Future Directions",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.3390-s23125575",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuralsignalsareview",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-s23125575 | doi=10.3390/s23125575 | title=Machine-Learning Methods for Speech and Handwriting Detection Using Neural Signals: A Review | authors=Nigam, Singh, Mirza | venue=Sensors 23(12):5575 | extra.Task.targ",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "doi-10.3390-s25133987",
+   "key": "t:towardspredictivecommunicationthefusionoflargelanguagemodelsandbraincomputerinte",
+   "title": "Towards Predictive Communication: The Fusion of Large Language Models and Brain-Computer Interface",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "| production_labels=instructed_imagery, attempted_speech, other | Dataset.content_inventory=reviewed corpora: imagined-handwriting ECoG, P300 speller sessions, inner-speech EEG datasets (Thinking-out-loud, Chisco) | Dataset.collection_protocol=per",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "isca-zhang26y-sonispeech",
+   "key": "t:sonispeechalargescaleopenvocabularytrimodaldatasetforwearablesilentspeechinterfa",
+   "title": "SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of arxiv-2608.00803, counted once"
+  },
+  {
+   "pid": "pmc-10076878-closedloopqol",
+   "key": "t:onclosedloopbrainstimulationsystemsforimprovingthequalityoflifeofpatientswithneu",
+   "title": "On closed-loop brain stimulation systems for improving the quality of life of patients with neurological disorders",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-10275400-tactileerd",
+   "key": "t:eventrelateddesynchronizationinducedbytactileimageryaneegstudy",
+   "title": "Event-Related Desynchronization Induced by Tactile Imagery: an EEG Study",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-10303480-speechhand",
+   "key": "t:machinelearningmethodsforspeechandhandwritingdetectionusingneuraldata",
+   "title": "Machine-Learning Methods for Speech and Handwriting Detection Using Neural Data",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Machine-Learning Methods for Speech and Handwriting Detection Using Neural Data | authors=Sen, Sheehan, Raman | Study.research_objective=machine-learning methods for sp",
+   "decision": "exclude",
+   "reason": "not a neural handwriting decoder"
+  },
+  {
+   "pid": "pmc-10955865-sensoryaug",
+   "key": "t:impactofsupplementarysensoryfeedbackonthecontrolandembodimentinhumanmovementaugm",
+   "title": "Impact of supplementary sensory feedback on the control and embodiment in human movement augmentation",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-11133703-pdspeech",
+   "key": "t:aneurocomputationalviewoftheeffectsofparkinsonsdiseaseonspeechproduction",
+   "title": "A neurocomputational view of the effects of Parkinsons disease on speech production",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-11224314-imgchars",
+   "key": "t:temporalspatialcrossattentionnetworkforrecognizingimaginedcharacters",
+   "title": "Temporal-spatial cross attention network for recognizing imagined characters",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "le=implemented_evaluated | ProcessingStep.hyperparameters=temporal-spatial cross-attention network classifying imagined handwritten characters from EEG | Dataset.counts_by_unit=EEG recordings with 192 electrodes | tested_population=healthy_voluntee",
+   "decision": "include",
+   "chronology": "prior",
+   "design": "character_labels",
+   "reason": "prior: 2024-07; TSCA-Net; character labels on the Willett data"
+  },
+  {
+   "pid": "pmc-11561076-icn-review",
+   "key": "t:implantedcorticalneuroprostheticsforspeechandmovementrestoration",
+   "title": "Implanted cortical neuroprosthetics for speech and movement restoration",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "ntational drift countered by continuous online recalibration, achieving >90% accuracy without retraining for >1 year on handwriting | EvaluationProtocol.experimental_design=Decoding evaluated in laboratory trials: BrainGate cursor/handwriting tasks",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-11561076-impnp",
+   "key": "t:implantedcorticalneuroprostheticsforspeechandmovementrestoration",
+   "title": "Implanted cortical neuroprosthetics for speech and movement restoration",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "_lifecycle=implemented_evaluated | ProcessingStep.hyperparameters=review of implanted cortical neuroprostheses covering handwriting and speech decoding demonstrations | Dataset.counts_by_unit=patients with paralysis or speech loss | tested_populati",
+   "decision": "exclude",
+   "reason": "version of pmc-11561076-icn-review, counted once"
+  },
+  {
+   "pid": "pmc-12185313-hwstates",
+   "key": "t:humanmotorcortexencodescomplexhandwritingthroughasequenceofstableneuralstates",
+   "title": "Human motor cortex encodes complex handwriting through a sequence of stable neural states",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Human motor cortex encodes complex handwriting through a sequence of stable neural states | authors=Li, Wang, et al. | venue=Nature Human Behaviour | Study.researc",
+   "decision": "include",
+   "chronology": "prior",
+   "design": "cue_2d_velocity",
+   "reason": "prior: bioRxiv 2024-02; Qi et al.; 2D stroke velocity from the instructional video; pen-lift transitions predefined online"
+  },
+  {
+   "pid": "pmc-12561361-b2text",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | authors=Xu, Wang, Xu, Zhu | venue=Ad",
+   "decision": "exclude",
+   "reason": "version of doi-10.1002-advs.202505492, counted once"
+  },
+  {
+   "pid": "pmc-12561361-handtraj",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignals",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Decoding Handwriting Trajectories from Intracortical Brain Signals | authors=handwriting-traj group | Study.research_objective=intracorti",
+   "decision": "exclude",
+   "reason": "version of doi-10.1002-advs.202505492, counted once"
+  },
+  {
+   "pid": "pmc-12561361-handwrite-b2t",
+   "key": "t:decodinghandwritingtrajectoriesfromintracorticalbrainsignalsforbraintotextcommun",
+   "title": "Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=pmc-12561361-handwrite-b2t | title=Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain-to-Text Communication | autho",
+   "decision": "exclude",
+   "reason": "version of doi-10.1002-advs.202505492, counted once"
+  },
+  {
+   "pid": "pmc-12635066-eeg-handwrite",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A low-latency neural inference framework for real-time handwriting recognition from EEG signals on an edge device | venue=Scientific Reports (2025) | doi=10.1038/s41598-025-24972-y |",
+   "decision": "exclude",
+   "reason": "version of arxiv-2510.19832, counted once"
+  },
+  {
+   "pid": "pmc-12635066-eeghandw",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwritingrecognitionfromeegsigna",
+   "title": "A low-latency neural inference framework for real-time handwriting recognition from EEG signals",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A low-latency neural inference framework for real-time handwriting recognition from EEG signals | authors=Sen, Soni, Virmani, Parekh | venue=Scientific Reports | Study.research_object",
+   "decision": "exclude",
+   "reason": "version of arxiv-2510.19832, counted once"
+  },
+  {
+   "pid": "pmc-12635066-lowlat",
+   "key": "t:alowlatencyneuralinferenceframeworkforrealtimehandwriting",
+   "title": "A low-latency neural inference framework for real-time handwriting",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=A low-latency neural inference framework for real-time handwriting | authors=low-latency group | Study.research_objective=low-latency real-time neural handwriting inference | Study.st",
+   "decision": "exclude",
+   "reason": "version of arxiv-2510.19832, counted once"
+  },
+  {
+   "pid": "pmc-12871243-xbrain",
+   "key": "t:crossbraintransferofhighperformanceintracorticalspeechandhandwritingbcis",
+   "title": "Cross-brain transfer of high-performance intracortical speech and handwriting BCIs",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | authors=Levin AD; Avansino DT; Kamdar FB; Card NS; Wairagkar M; Jacques BG; Jude JJ; Iacobacci C; Lacayo BE;",
+   "decision": "include",
+   "chronology": "concurrent",
+   "design": "character_labels",
+   "reason": "[concurrent]: 2026; Levin et al.; cross-brain transfer of handwriting and speech sentence decoders"
+  },
+  {
+   "pid": "pmc-12966342-ccshi",
+   "key": "t:aneegdatasetforhandwritingimagerydecodingofchinesecharacterstrokesandpinyinsingl",
+   "title": "An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-12966342-ccshi | title=An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin single vowels | authors=Wang Fan, Chen Yanxiao, Wang Peng,",
+   "decision": "include",
+   "chronology": "concurrent",
+   "design": "character_labels",
+   "reason": "[concurrent]: 2026; EEG Chinese-stroke and Pinyin handwriting-imagery dataset with classification baselines"
+  },
+  {
+   "pid": "pmc-12966342-hwieeg",
+   "key": "t:aneegdatasetforhandwritingimagerydecodingofchinesecharacterstrokesandpinyin",
+   "title": "An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=An EEG dataset for handwriting imagery decoding of Chinese character strokes and Pinyin | authors=Wang, Chen, Wang, Gong, Xu | venue=Scientific Dat",
+   "decision": "exclude",
+   "reason": "version of pmc-12966342-ccshi, counted once"
+  },
+  {
+   "pid": "pmc-13133357-handwmv",
+   "key": "t:corticalrepresentationofmultidimensionalhandwritingmovementandi",
+   "title": "Cortical representation of multidimensional handwriting movement and i",
+   "year": 2025,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Cortical representation of multidimensional handwriting movement and i | authors=handwriting group | Study.research_objective=handwriting-movement cortical 96.7% | Study.st",
+   "decision": "exclude",
+   "reason": "target (version counted once)"
+  },
+  {
+   "pid": "pmc-13133357-handwriting3d",
+   "key": "t:corticalrepresentationofmultidimensionalhandwritingmovementandimplicationsforneu",
+   "title": "Cortical representation of multidimensional handwriting movement and implications for neuroprostheses",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=Cortical representation of multidimensional handwriting movement and implications for neuroprostheses | authors=Wang, Xu, Yu, Xu, Zhu | venue=Nature Communications | Study.",
+   "decision": "exclude",
+   "reason": "target (version counted once)"
+  },
+  {
+   "pid": "pmc-13317629-fullstack",
+   "key": "t:fullstackarchitecturesforintelligentbraincomputerinterfaces",
+   "title": "Full-Stack Architectures for Intelligent Brain-Computer Interfaces",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "wireless, decoding algorithms (CNN/RNN/Transformer); benchmark table incl. brain-to-voice PER 37.1% <10ms and attempted-handwriting WER 1.5% | task_encoding=attempted_utterance | task_family=speech_reconstruction | target_population=combined_impair",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-13317701-bcireview",
+   "key": "t:braincomputerinterfacesthedawnofaneweraindiseasetreatment",
+   "title": "Brain-Computer Interfaces: The Dawn of a New Era in Disease Treatment.",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-13601420-seeginner",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "sis=11 epilepsy patients under presurgical sEEG monitoring; tasks: overt, articulated, and imagined (inner) speech plus handwriting; time/frequency spectral analyses in alpha 8-12 Hz and gamma 50-80 Hz over temporal/frontal regions; 3-way ML decodi",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-13618355-lips",
+   "key": "t:roleoftheleftintraparietalsulcusinthecomprehensionofactionintensitydescribedinse",
+   "title": "Role of the left intraparietal sulcus in the comprehension of action intensity described in sentences",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-13633126-bitype",
+   "key": "t:restoringrapidnaturalbimanualtypingwithaneuroprosthesisafterparalysis",
+   "title": "Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "; per-block chars/min and raw/post-LM char+word error rates across sessions; calibration-scaling test (30→70 trials) vs handwriting decode | EvaluationRun.execution_artifacts=T18: peak 110 chars/min → 22 WPM (81% of able-bodied 27.3 WPM smartphone)",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-4970242-spiketrain-decon",
+   "key": "t:analysisofneuronalspiketrainsdeconstructed",
+   "title": "Analysis of Neuronal Spike Trains, Deconstructed.",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-5453670-s1-reward",
+   "key": "t:rewardvalueisencodedinprimarysomatosensorycortexandcanbedecodedfromneuralactivit",
+   "title": "Reward value is encoded in primary somatosensory cortex and can be decoded from neural activity during performance of a psychophysical task.",
+   "year": 2016,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-5528155-graspepi",
+   "key": "t:continuousdecodingofhumangraspkinematicsusingepiduralandsubduralsignals",
+   "title": "Continuous decoding of human grasp kinematics using epidural and subdural signals.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-5594542-bci-forceload",
+   "key": "t:abraincomputerinterfacedrivenbyimaginingdifferentforceloadsonasinglehandanonline",
+   "title": "A brain-computer interface driven by imagining different force loads on a single hand: an online feasibility study.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-5671609-nerverev",
+   "key": "t:selectivityandlongevityofperipheralnerveandmachineinterfacesareview",
+   "title": "Selectivity and Longevity of Peripheral-Nerve and Machine Interfaces: A Review.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-5893794-handfunc",
+   "key": "t:dexterouscontrolofsevenfunctionalhandmovementsusingcorticallycontrolledtranscuta",
+   "title": "Dexterous Control of Seven Functional Hand Movements Using Cortically-Controlled Transcutaneous Muscle Stimulation in a Person With Tetraplegia.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-5937559-synergies",
+   "key": "t:asystematicreviewonmusclesynergiesfrombuildingblocksofmotorbehaviortoaneurorehab",
+   "title": "A Systematic Review on Muscle Synergies: From Building Blocks of Motor Behavior to a Neurorehabilitation Tool.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-6044421-gripforce",
+   "key": "t:towardsrealtimecontinuousdecodingofgrippingforcefromdeepbrainlocalfieldpotential",
+   "title": "Towards Real-Time, Continuous Decoding of Gripping Force From Deep Brain Local Field Potentials.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6052126-contextmotor",
+   "key": "t:behavioralcontextdeterminesnetworkstateandvariabilitydynamicsinmonkeymotorcortex",
+   "title": "Behavioral Context Determines Network State and Variability Dynamics in Monkey Motor Cortex",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6220062-graspforce",
+   "key": "t:implicitgraspforcerepresentationinhumanmotorcorticalrecordings",
+   "title": "Implicit Grasp Force Representation in Human Motor Cortical Recordings.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6264383-kinesthetic",
+   "key": "t:theboldresponseinprimarymotorcortexandsupplementarymotorareaduringkinestheticmot",
+   "title": "The BOLD response in primary motor cortex and supplementary motor area during kinesthetic motor imagery based graded fMRI neurofeedback.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6331001-electrotact",
+   "key": "t:objectdiscriminationusingelectrotactilefeedback",
+   "title": "Object discrimination using electrotactile feedback.",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6435838-cmcreview",
+   "key": "t:corticomuscularcoherenceanditsapplicationsareview",
+   "title": "Corticomuscular Coherence and Its Applications: A Review.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-6558147-neuroergo",
+   "key": "t:neuroergonomicsapplicationsofelectroencephalographyinphysicalactivitiesasystemat",
+   "title": "Neuroergonomics Applications of Electroencephalography in Physical Activities: A Systematic Review.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-6603430-strokenet",
+   "key": "t:brainnetworksandtheirrelevanceforstrokerehabilitation",
+   "title": "Brain networks and their relevance for stroke rehabilitation",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6625947-kinkin",
+   "key": "t:encodingofkineticandkinematicmovementparametersinthesensorimotorcortexabraincomp",
+   "title": "Encoding of kinetic and kinematic movement parameters in the sensorimotor cortex: A Brain-Computer Interface perspective",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6694754-negation",
+   "key": "t:braininhibitorymechanismsareinvolvedintheprocessingofsententialnegationregardles",
+   "title": "Brain Inhibitory Mechanisms Are Involved in the Processing of Sentential Negation, Regardless of Its Content. Evidence From EEG Theta and Beta Rhythms.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6795534-tactileclose",
+   "key": "t:restoringtactilesensationsvianeuralinterfacesforrealtimeforceandslippageclosedlo",
+   "title": "Restoring Tactile sensations via neural interfaces for real-time force-and-slippage closed-loop control of bionic hands.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6933951-corticosp",
+   "key": "t:fluctuationsinhumancorticospinalactivitypriortograsp",
+   "title": "Fluctuations in Human Corticospinal Activity Prior to Grasp",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-6989675-graspforce",
+   "key": "t:neuralrepresentationofobservedimaginedandattemptedgraspingforceinmotorcortexofin",
+   "title": "Neural Representation of Observed, Imagined, and Attempted Grasping Force in Motor Cortex of Individuals with Chronic Tetraplegia",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-7033626-ecogforce",
+   "key": "t:powermodulationsofecogalphabetaandgammabandscorrelatewithtimederivativeofforcedu",
+   "title": "Power Modulations of ECoG Alpha/Beta and Gamma Bands Correlate With Time-Derivative of Force During Hand Grasp",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-7056827-seegbci",
+   "key": "t:thepotentialofstereotacticeegforbraincomputerinterfacescurrentprogressandfutured",
+   "title": "The Potential of Stereotactic-EEG for Brain-Computer Interfaces: Current Progress and Future Directions",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "version of doi-10.3389-fnins.2020.00123, counted once"
+  },
+  {
+   "pid": "pmc-7063740-pnsif",
+   "key": "t:interfaceswiththeperipheralnervoussystemforthecontrolofaneuroprostheticlimbarevi",
+   "title": "Interfaces with the peripheral nervous system for the control of a neuroprosthetic limb: a review",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-7266674-hfgrasp",
+   "key": "t:highfrequencybandtemporaldynamicsinresponsetoagraspforcetask",
+   "title": "High-frequency band temporal dynamics in response to a grasp force task",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-7438059-fingerforce",
+   "key": "t:therepresentationoffingermovementandforceinhumanmotorandpremotorcortices",
+   "title": "The Representation of Finger Movement and Force in Human Motor and Premotor Cortices",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-7717497-icmsfeedback",
+   "key": "t:intracorticalmicrostimulationfeedbackimprovesgraspforceaccuracyinahumanusingabra",
+   "title": "Intracortical Microstimulation Feedback Improves Grasp Force Accuracy in a Human Using a Brain-Computer Interface()",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-7732541-hgtbi",
+   "key": "t:refinementofhighgammaeegfeaturesfromtbipatientswithhemicraniectomyusinganicainfo",
+   "title": "Refinement of High-Gamma EEG Features From TBI Patients With Hemicraniectomy Using an ICA Informed by Simulated Myoelectric Artifacts",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-7819250-intraneural",
+   "key": "t:discriminabilityofmultiplecutaneousandproprioceptivehandperceptsevokedbyintraneu",
+   "title": "Discriminability of multiple cutaneous and proprioceptive hand percepts evoked by intraneural stimulation with Utah slanted electrode arrays in human amputees",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-7920535-graspforce",
+   "key": "t:theneuralrepresentationofforceacrossgrasptypesinmotorcortexofhumanswithtetrapleg",
+   "title": "The Neural Representation of Force across Grasp Types in Motor Cortex of Humans with Tetraplegia",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-7994768-itbsbci",
+   "key": "t:influenceofitbsontheacuteneuroplasticchangeafterbcitraining",
+   "title": "Influence of iTBS on the Acute Neuroplastic Change After BCI Training",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-8064233-semggloves",
+   "key": "t:activetriggeringcontrolofpneumaticrehabilitationglovesbasedonsurfaceelectromyogr",
+   "title": "Active triggering control of pneumatic rehabilitation gloves based on surface electromyography sensors",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-8163299-b2thand",
+   "key": "t:highperformancebraintotextcommunicationviahandwriting",
+   "title": "High-performance brain-to-text communication via handwriting",
+   "year": 2021,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=High-performance brain-to-text communication via handwriting | authors=Willett group | Study.research_objective=brain-to-text handwriting 90cpm 94.1% | Study.study_design=contro",
+   "decision": "exclude",
+   "reason": "version of doi-10.1038-s41586-021-03506-2, counted once"
+  },
+  {
+   "pid": "pmc-8231488-correntropyfilter",
+   "key": "t:anonlinearmaximumcorrentropyinformationfilterforhighdimensionalneuraldecoding",
+   "title": "A Nonlinear Maximum Correntropy Information Filter for High-Dimensional Neural Decoding",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-8376245-microstimsomato",
+   "key": "t:perceptionofmicrostimulationfrequencyinhumansomatosensorycortex",
+   "title": "Perception of microstimulation frequency in human somatosensory cortex",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-8437134-phantomdecoding",
+   "key": "t:sensorystimulationenhancesphantomlimbperceptionandmovementdecoding",
+   "title": "Sensory stimulation enhances phantom limb perception and movement decoding",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-8456563-ibcihistory",
+   "key": "t:historicalperspectiveschallengesandfuturedirectionsofimplantablebraincomputerint",
+   "title": "Historical perspectives, challenges, and future directions of implantable brain-computer interfaces for sensorimotor applications",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-8528199-bcidataclean",
+   "key": "t:investigatingdatacleaningmethodstoimproveperformanceofbraincomputerinterfacesbas",
+   "title": "Investigating Data Cleaning Methods to Improve Performance of Brain-Computer Interfaces Based on Stereo-Electroencephalography",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-8540117-biosignhmi",
+   "key": "t:biosignalbasedhumanmachineinterfacesforassistanceandrehabilitationasurvey",
+   "title": "Biosignal-Based Human-Machine Interfaces for Assistance and Rehabilitation: A Survey",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-8631820-motorplanerd",
+   "key": "t:brainprocessesinvolvedinmotorplanningareadominantfactorforinducingeventrelatedde",
+   "title": "Brain Processes Involved in Motor Planning Are a Dominant Factor for Inducing Event-Related Desynchronization",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-8837642-haptichand",
+   "key": "t:multichannelhapticfeedbackunlocksprosthetichanddexterity",
+   "title": "Multichannel haptic feedback unlocks prosthetic hand dexterity",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-8888535-microstimsomato",
+   "key": "t:similaritiesbetweensomatosensorycorticalresponsesinducedvianaturaltouchandmicros",
+   "title": "Similarities Between Somatosensory Cortical Responses Induced via Natural Touch and Microstimulation in the Ventral Posterior Lateral Thalamus in Macaques",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-9142148-ecogvsstn",
+   "key": "t:electrocorticographyissuperiortosubthalamiclocalfieldpotentialsformovementdecodi",
+   "title": "Electrocorticography is superior to subthalamic local field potentials for movement decoding in Parkinsons disease",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-9169115-dexterity",
+   "key": "t:theneuralmechanismsofmanualdexterity",
+   "title": "The neural mechanisms of manual dexterity",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-9223346-graspdyn",
+   "key": "t:exploringeegspectralandtemporaldynamicsunderlyingahandgraspmovement",
+   "title": "Exploring EEG spectral and temporal dynamics underlying a hand grasp movement",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-9397846-hapticsleeve",
+   "key": "t:ahapticsleeveasamethodofmechanotactilefeedbackrestorationformyoelectrichandprost",
+   "title": "A Haptic Sleeve as a Method of Mechanotactile Feedback Restoration for Myoelectric Hand Prosthesis Users",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "pmc-9886603-lfpphysiomarkers",
+   "key": "t:asystematicreviewoflocalfieldpotentialphysiomarkersinparkinsonsdiseasefromclinic",
+   "title": "A systematic review of local field potential physiomarkers in Parkinson's disease: from clinical to deep brain stimulation applications",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-9959820-sonomyography",
+   "key": "t:controllingupperlimbprosthesesusingsonomyographysmgareview",
+   "title": "Controlling Upper Limb Prostheses Using Sonomyography (SMG): A Review",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "review or survey, no decoder"
+  },
+  {
+   "pid": "pmc-pmc11086983",
+   "key": "t:plugandplaystabilityforintracorticalbraincomputerinterfacesaoneyeardemonstration",
+   "title": "Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "eudo-labels for continual online decoder updates | Study.unit_of_analysis=word error rate / decoding accuracy of online handwriting iBCI over 403 days vs recalibration baselines | task_encoding=attempted_utterance | task_family=spelling_text_entry",
+   "decision": "exclude",
+   "reason": "version of arxiv-2311.03611, counted once"
+  },
+  {
+   "pid": "rs-10911750-eeg-handwriting-trie",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=rs-10911750-eeg-handwriting-trie | title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagin",
+   "decision": "include",
+   "chronology": "concurrent",
+   "design": "character_labels",
+   "reason": "[concurrent]: 2026; EEG imagined-handwriting recognition with cross-subject adaptation and trie decoding"
+  },
+  {
+   "pid": "rs-10911750-handwrieeg",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | Study.study_design=controlled_experiment | Study.research_objective=cross-subject personalization with",
+   "decision": "exclude",
+   "reason": "version of rs-10911750-eeg-handwriting-trie, counted once"
+  },
+  {
+   "pid": "rs-10911750-xsadapt",
+   "key": "t:supervisedcrosssubjectadaptationandlowlatencyconfidenceawaretriedecodingforeegba",
+   "title": "Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition | authors=Soni, Sen, Chatterjee (University of Florida) | venue=Research Square preprint 10.21203/rs.3.r",
+   "decision": "exclude",
+   "reason": "version of rs-10911750-eeg-handwriting-trie, counted once"
+  },
+  {
+   "pid": "rs-7306546-seeg-innerspeech",
+   "key": "t:astereoencephalographystudyofinternalspeech",
+   "title": "A stereoencephalography study of internal speech",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "test whether imagined (inner) speech is a neurally distinct phenomenon vs overt/articulated speech and vs a motor task (handwriting). | Study.study_design=controlled_experiment | task_family=speech_activity_detection | elicitation=instructed_conten",
+   "decision": "exclude",
+   "reason": "not a handwriting decoder (grasp or force study, sensory feedback, speech or other topic)"
+  },
+  {
+   "pid": "cite:pei2021online",
+   "key": "cite:cite:pei2021online",
+   "title": "Online recognition of handwritten characters from scalp-recorded brain activities during handwriting",
+   "year": 2021,
+   "decision": "include",
+   "chronology": "prior",
+   "design": "character_labels",
+   "reason": "prior: 2021-05; Pei and Ouyang, J. Neural Eng. 18:046070; EEG character classification; target ref. 8"
+  },
+  {
+   "pid": "cite:crell2024handwritten",
+   "key": "cite:cite:crell2024handwritten",
+   "title": "Handwritten character classification from EEG through continuous kinematic decoding",
+   "year": 2024,
+   "decision": "include",
+   "chronology": "prior",
+   "design": "own_executed_kinematics",
+   "reason": "prior: bioRxiv 2024-04; Crell and Mueller-Putz; hand kinematics of the 20 healthy participants' own writing, then classification of ten letters; target ref. 9"
+  },
+  {
+   "pid": "cite:tripathi2024",
+   "key": "cite:cite:tripathi2024",
+   "title": "Tripathi et al., IEEE Trans. Instrum. Meas. 73:2515313 (2024)",
+   "year": 2024,
+   "decision": "include",
+   "chronology": "prior",
+   "design": null,
+   "reason": "prior: 2024; EEG handwriting decoder; training target not determinable from the citation in Xu et al. 2024 (unclassified)"
+  },
+  {
+   "pid": "cite:ding2024",
+   "key": "cite:cite:ding2024",
+   "title": "Ding et al., Research Square preprint 5350539 (2024)",
+   "year": 2024,
+   "decision": "include",
+   "chronology": "prior",
+   "design": null,
+   "reason": "prior: 2024; EEG handwriting decoder; training target not determinable from the citation in Xu et al. 2024 (unclassified)"
+  },
+  {
+   "pid": "cite:wang2024icbbe",
+   "key": "cite:wang2024icbbe",
+   "title": "Neural encoding of multidimensional handwriting movements for brain-computer interfaces",
+   "year": 2024,
+   "decision": "include",
+   "chronology": "prior",
+   "design": "healthy_writer_2d_trajectory",
+   "reason": "prior: 2024-11; Wang et al. (same group, same participant), ICBBE 2024, doi:10.1145/3707127.3707144; 2D trajectories decoded against healthy writers' movements; encoding of 3D velocity, grip force, pressure and EMG; assigned from its abstract"
+  },
+  {
+   "pid": "cite:yang2024reconstructing",
+   "key": "cite:yang2024reconstructing",
+   "title": "Reconstructing Multi-Stroke Characters From Brain Signals Toward Generalizable Handwriting Brain-Computer Interfaces",
+   "year": 2024,
+   "decision": "include",
+   "chronology": "prior",
+   "design": "trajectory_2d_stroke_penlift",
+   "reason": "prior: 2024-11; Yang et al., IEEE TNSRE 32:4230-4239, doi:10.1109/TNSRE.2024.3492191; stroke and pen-lift trajectories decoded separately, 86% with 400 characters; assigned from its abstract"
+  },
+  {
+   "pid": "cite:ravishankar2026conserved",
+   "key": "cite:ravishankar2026conserved",
+   "title": "Conserved Kinematic Representations enable Zero-Shot Decoding in Handwriting BCIs",
+   "year": 2026,
+   "decision": "include",
+   "chronology": "concurrent",
+   "design": "aligned_imagined_2d_kinematics",
+   "reason": "[concurrent]: arXiv 2605.19048 (2026-05); decoder trained on neural activity aligned to imagined kinematics; assigned from its abstract"
+  }
+ ],
+ "usual_approach": {
+  "design": "character labels (classification), no pen-kinematic targets",
+  "n": 6,
+  "tier": "confirmed",
+  "population_unique": 13,
+  "pids": [
+   "doi-10.1038-s41586-021-03506-2",
+   "arxiv-2311.03611",
+   "pmc-11224314-imgchars",
+   "arxiv-2506.05320",
+   "doi-10.1109-tbme.2026.3691322",
+   "cite:pei2021online"
+  ],
+  "note": "Of 13 earlier handwriting decoders, 11 have an assignable training target: 6 character labels (one with an auxiliary embedding of the participant's own trajectory), 3 two-dimensional trajectories (cue velocity: Qi et al. 2024, Xu et al. 2024; stroke and pen-lift decoded separately: Yang et al. 2024), 1 healthy writers' two-dimensional movements (Wang et al. 2024, same group), 1 the participants' own executed kinematics (Crell and Mueller-Putz 2024); 0 of 11 decode out-of-plane or kinetic pen variables (z velocity, grip force, pressure); 2 unclassified (Tripathi 2024, Ding 2024). Of 6 [concurrent] decoders, 5 train on character labels and 1 on aligned imagined two-dimensional kinematics."
+ },
+ "read_fulltext": [
+  {
+   "pid": "doi-10.1038-s41586-021-03506-2",
+   "role": "prior",
+   "loc": "Results; Fig. 1d",
+   "quote": "we attempted to reconstruct each character by linearly decoding pen tip velocity from the trial-averaged neural activity"
+  },
+  {
+   "pid": "arxiv-2311.03611",
+   "role": "prior",
+   "loc": "Sec. 4",
+   "quote": "We used the Connectionist Temporal Classification (CTC) loss [16] as opposed to the cross-entropy (CE) loss when training the GRU."
+  },
+  {
+   "pid": "pmc-12185313-hwstates",
+   "role": "prior",
+   "loc": "Methods",
+   "quote": "the participant attempted the handwriting of characters guided by instructional videos"
+  },
+  {
+   "pid": "doi-10.1002-advs.202505492",
+   "role": "prior",
+   "loc": "Discussion",
+   "quote": "Second, our study still considered handwriting as a 2D plane movement, rather than employing a 3D or multi‐dimensional model."
+  },
+  {
+   "pid": "doi-10.1002-advs.202505492",
+   "role": "sota",
+   "loc": "Sec. 2.1",
+   "quote": "Velocity decoding with ESA feature achieved the highest recognition rate, and ≈81.7% of the trajectories could be correctly recognized within 180 characters"
+  },
+  {
+   "pid": "pmc-6989675-graspforce",
+   "role": "prior",
+   "loc": "Discussion",
+   "quote": "grasping forces are reliably decoded when attempted, but not always when observed or imagined"
+  },
+  {
+   "pid": "doi-10.1002-advs.202505492",
+   "role": "prior",
+   "loc": "Abstract (medRxiv v1)",
+   "quote": "With a dynamic time warping approach, the recognition rate achieved up to 91.1% within a 1000-character database."
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 4,
+  "found": 4,
+  "recall": 1.0,
+  "missed": [],
+  "basis": "4 handwriting decoders cited by the target and present in the collection (Willett 2021, Fan 2023, Qi 2024, Xu 2024): all 4 found by the topic search"
+ },
+ "state_of_the_art": {
+  "pid": "doi-10.1002-advs.202505492",
+  "year": 2024,
+  "metric": "DTW recognition of decoded attempted-handwriting trajectories, same participant, 1000-character library, multi-day decoder with entire spiking activity and DILATE loss (single-day 81.7% in a 180-character library)",
+  "value": "91.1%",
+  "timing": "prior"
+ },
+ "recall_sample_decisions": "all 30 sampled keyword matches excluded: none is a handwriting decoder; grasp-force decoding (Rastogi et al. 2020) named as a boundary case",
+ "tally": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 32,
+  "fulltext_only_folders": 56,
+  "usual_approach": {
+   "design": "character labels (classification), no pen-kinematic targets",
+   "n": 6,
+   "tier": "confirmed",
+   "population_unique": 13
+  },
+  "state_of_the_art": {
+   "pid": "doi-10.1002-advs.202505492",
+   "year": 2024,
+   "metric": "DTW recognition of decoded attempted-handwriting trajectories, same participant, 1000-character library, multi-day decoder with entire spiking activity and DILATE loss (single-day 81.7% in a 180-character library)",
+   "value": "91.1%",
+   "timing": "prior"
+  },
+  "read": 5,
+  "read_prior": [
+   "arxiv-2311.03611",
+   "doi-10.1002-advs.202505492",
+   "doi-10.1038-s41586-021-03506-2",
+   "pmc-12185313-hwstates",
+   "pmc-6989675-graspforce"
+  ],
+  "unread": 0,
+  "confirmed_unique": 19,
+  "known_item_recall": 1.0
+ },
+ "used_by": [
+  "cortical-representation-of-multidimensional-handwriting-movement-and-implications-for-neuroprost"
+ ]
+}
