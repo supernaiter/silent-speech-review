@@ -1,0 +1,1743 @@
+{
+ "topic": "lipreading-contrastive-negative-construction",
+ "slot": "M02",
+ "wiki_commit": "730b0b4a902b72d5b9848eeddc75806d09f7b01f",
+ "pattern": "(?s)(?=.*optical_camera)(?=.*(lip ?reading|lipreading|visual speech recognition|VSR|lip-reading))(?=.*(contrastive|triplet|hard negative|InfoNCE|metric learning))",
+ "scope": "ledger",
+ "fulltext_pattern": "hard negative|negative samples",
+ "inclusion_rule": "Lip-reading text decoders (word or sentence level, video only at test, including the lip-reading results of audio-visual pre-training methods) whose own training uses a contrastive, triplet or metric-learning objective, classified by how the negatives or targets of that objective are built: audio-visual pairing (the matching audio clip is the positive, other clips the negatives); visual instance discrimination (augmented views or momentum encoders); memory-slot or speaker terms (diversity among stored audio slots, speaker triplets); viseme-label metric learning with positives only; visual-text alignment with negatives from randomly substituted transcript labels; negatives built from viseme-confusable text. Boundary: papers that name contrastive learning only in related work, audio-visual recognizers tested with audio, talking-face and video-to-speech generation, synchronisation or speaker-embedding models without a lip-reading decoder, surveys, perception studies and non-visual decoders are excluded; versions count once. Dated against 2026-03: prior before 2025-09, [concurrent] 2025-09 to 2026-09.",
+ "counts": {
+  "scanned_folders": 8995,
+  "scanned_unique": 7388,
+  "slot_filled_folders": 31,
+  "slot_filled_unique": 31,
+  "string_match_folders": 41,
+  "string_match_unique": 33,
+  "fulltext_only_folders": 69
+ },
+ "ledger_tally": {
+  "design_slot": "M02",
+  "design_slot_fill": 0.003,
+  "sparse": true,
+  "design_values": [],
+  "pattern_counts": [
+   {
+    "design": "audio_visual_contrastive",
+    "n": 33,
+    "tier": "pattern match",
+    "pids": [
+     "arxiv-2606-05763-m2savsr",
+     "arxiv-2606.05763-m2savsr",
+     "arxiv-2607.25626",
+     "arxiv-2608-26213-agrs",
+     "arxiv-2608.14812"
+    ]
+   },
+   {
+    "design": "text_contrastive",
+    "n": 18,
+    "tier": "pattern match",
+    "pids": [
+     "aaai-38133-linprovsr",
+     "arxiv-2603-21808-mandarin",
+     "arxiv-2607.09001-otavsr",
+     "arxiv-2607.25626",
+     "arxiv-2608-26213-agrs"
+    ]
+   },
+   {
+    "design": "triplet",
+    "n": 7,
+    "tier": "pattern match",
+    "pids": [
+     "aaai-38133-linprovsr",
+     "arxiv-2604.20229",
+     "arxiv-2610.00397",
+     "isca-ishikawa25-avmae",
+     "pmc-4499841-visemediscrim"
+    ]
+   },
+   {
+    "design": "confusable_negatives",
+    "n": 1,
+    "tier": "pattern match",
+    "pids": [
+     "cmc-nestlipgnn"
+    ]
+   }
+  ],
+  "metric_pattern": "WER|CER|error",
+  "better": "lower"
+ },
+ "sota_candidates": [
+  {
+   "metric": "t1 lipnet-ch cer se",
+   "value": 0.5,
+   "unit": "percent",
+   "raw": "0.5",
+   "pid": "arxiv-1807.05162",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (%)",
+   "value": 0.65,
+   "unit": "percent",
+   "raw": "0.65",
+   "pid": "arxiv-2606.05763",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "best clean WER",
+   "value": 0.71,
+   "unit": "percent",
+   "raw": "Best clean WER (alpha=0.3)",
+   "pid": "arxiv-2607.09001-otavsr",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "LRS3 WER / MuAViC BLEU",
+   "value": 0.74,
+   "unit": "percent",
+   "raw": "WER 0.74% LRS3; BLEU 28.1 Es / 26.3 Fr / 21.8 Pt (new records)",
+   "pid": "isca-a26-mtcavsr",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER (fraction in table)",
+   "value": 0.81,
+   "unit": "percent",
+   "raw": "0.0081",
+   "pid": "arxiv-2608.26213",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "WER GRID",
+   "value": 0.99,
+   "unit": "percent",
+   "raw": "0.99% GRID (-1.49 vs CALLip)",
+   "pid": "aaai-38133-linprovsr",
+   "year": 2026,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 lrs2 uhub",
+   "value": 1.2,
+   "unit": "wer",
+   "raw": "1.2",
+   "pid": "arxiv-2305.09212",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t3s xu grid",
+   "value": 1.3,
+   "unit": "cer",
+   "raw": "1.3",
+   "pid": "arxiv-2205.10839",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t42 avhub-large.cwer",
+   "value": 1.4,
+   "unit": "percent",
+   "raw": "1.4",
+   "pid": "arxiv-2512.14083",
+   "year": null,
+   "tier": "ledger only"
+  },
+  {
+   "metric": "t2 stf cer-1h",
+   "value": 1.82,
+   "unit": "percent",
+   "raw": "1.82",
+   "pid": "arxiv-2503.21785",
+   "year": null,
+   "tier": "ledger only"
+  }
+ ],
+ "recall_sample": [
+  "arxiv-2510.08059",
+  "arxiv-2505.19652",
+  "arxiv-2512.14083-scalableavsr",
+  "arxiv-2512.14083",
+  "arxiv-2306.10567",
+  "pmc-8260935-peripheralnerve",
+  "arxiv-2012.02515",
+  "arxiv-2403.01700-flcma",
+  "isca-ashihara19-whisperdet",
+  "scirep-13646-eegcontrast",
+  "isca-eshky19_interspeech",
+  "pmc-9147953-reldyn-lipread",
+  "arxiv-2202.09081-vcvts",
+  "arxiv-2606-05763-m2savsr",
+  "arxiv-2303.02348-dkuwws",
+  "arxiv-2205.10839-vsa-survey",
+  "arxiv-2202.08509-lthwws",
+  "bmvc23-separable-vsr",
+  "isca-ashihara19_interspeech",
+  "doi-10.1088-1741-2552-ace73f",
+  "arxiv-2302.13523-vekws",
+  "arxiv-2608.16975",
+  "pmc-8322190-aadrl",
+  "arxiv-2512.04618",
+  "arxiv-2607.25626",
+  "arxiv-2305.00552",
+  "arxiv-2302-05907-liplearner",
+  "isca-eshky19-sync",
+  "pmc-9147953-reldyn",
+  "pmc-6527330-spindles"
+ ],
+ "recall_sample_seed": 1,
+ "candidates": [
+  {
+   "pid": "aaai-38133-linprovsr",
+   "key": "t:linprovsrlinguisticsknowledgeguidedprogressivedisambiguationnetworkforvisualspee",
+   "title": "LinProVSR: Linguistics-Knowledge Guided Progressive Disambiguation Network for Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=LinProVSR: Linguistics-Knowledge Guided Progressive Disambiguation Network for Visual Speech Recognition | authors",
+   "decision": "exclude",
+   "reason": "target"
+  },
+  {
+   "pid": "arxiv-1807.05162",
+   "key": "t:largescalevisualspeechrecognition",
+   "title": "Large-Scale Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-1807.07860",
+   "key": "p:arxiv-1807.07860",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=arXiv 1807.07860v2 AAAI 2019; Zhou, Liu, Liu, Luo, Wang; Chinese University of Hong Kong; SenseTime + RGC HK ITS/1",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-1809.08001",
+   "key": "t:perfectmatchimprovedcrossmodalembeddingsforaudiovisualsynchronisation",
+   "title": "Perfect match: Improved cross-modal embeddings for audio-visual synchronisation",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-1809.08001 | title=Perfect match: Improved cross-modal embeddings for audio-visual synchronisation | Stud",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-1810.06990",
+   "key": "t:lrw1000anaturallydistributedlargescalebenchmarkforlipreadinginthewild",
+   "title": "LRW-1000: A Naturally-Distributed Large-Scale Benchmark for Lip Reading in the Wild",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2012.02515",
+   "key": "t:authnetadeeplearningbasedauthenticationmechanismusingtemporalfacialfeaturemoveme",
+   "title": "AuthNet: A Deep Learning based Authentication Mechanism using Temporal Facial Feature Movements",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2104.05418",
+   "key": "t:contrastivelearningofgloballocalvideorepresentations",
+   "title": "Contrastive Learning of Global-Local Video Representations",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2104.05418 | title=Contrastive Learning of Global-Local Video Representations | Study.research_objective=",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2021-04",
+   "design": "audio-visual pairing"
+  },
+  {
+   "pid": "arxiv-2202.07428",
+   "key": "t:learningcontextuallyfusedaudiovisualrepresentationsforaudiovisualspeechrecogniti",
+   "title": "Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2202.07428 | title=Learning Contextually Fused Audio-visual Representations for Audio-visual Speech Recog",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2202.08509-lthwws",
+   "key": "t:astudyofdesigningcompactaudiovisualwakewordspottingsystembasedoniterativefinetun",
+   "title": "A Study of Designing Compact Audio-Visual Wake Word Spotting System Based on Iterative Fine-Tuning in Neural Network Pruning",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2202.09081-vcvts",
+   "key": "t:vcvtsmultispeakervideotospeechsynthesisviacrossmodalknowledgetransferfromvoiceco",
+   "title": "VCVTS: Multi-Speaker Video-to-Speech Synthesis via Cross-Modal Knowledge Transfer from Voice Conversion",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2204.01726",
+   "key": "t:liptospeechsynthesiswithvisualcontextattentionalgan",
+   "title": "Lip to Speech Synthesis with Visual Context Attentional GAN",
+   "year": 2022,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arXiv:2204.01726 | title=Lip to Speech Synthesis with Visual Context Attentional GAN | authors=Minsu Kim, Joann",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2205.10839",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2205.10839 | title=Deep Learning for Visual Speech Analysis: A Survey | Study.research_objective=survey o",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2205.10839-vsa-survey",
+   "key": "t:deeplearningforvisualspeechanalysisasurvey",
+   "title": "Deep Learning for Visual Speech Analysis: A Survey",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2208.12266-natmi",
+   "key": "t:decodingspeechperceptionfromnoninvasivebrainrecordings",
+   "title": "Decoding speech perception from non-invasive brain recordings",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2302-05907-liplearner",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2023-02",
+   "design": "visual instance discrimination",
+   "note": "version of arxiv-2302.05907"
+  },
+  {
+   "pid": "arxiv-2302.01736",
+   "key": "t:relatingeegtocontinuousspeechusingdeepneuralnetworksareview",
+   "title": "Relating EEG to continuous speech using deep neural networks: a review",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2302.05907",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2302.05907 | title=LipLearner: Customizable Silent Speech Interactions on Mobile Devices | venue=CHI 2023",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2023-02",
+   "design": "visual instance discrimination"
+  },
+  {
+   "pid": "arxiv-2302.13523-vekws",
+   "key": "t:vekwsvisualmodalityenhancedendtoendkeywordspotting",
+   "title": "VE-KWS: Visual Modality Enhanced End-to-End Keyword Spotting",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2303.02348-dkuwws",
+   "key": "t:thedkupostchallengeaudiovisualwakewordspottingsystemforthe2021mispchallengedeepa",
+   "title": "The DKU Post-Challenge Audio-Visual Wake Word Spotting System for the 2021 MISP Challenge: Deep Analysis",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2303.17480",
+   "key": "p:arxiv-2303.17480",
+   "title": null,
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "venue=ICASSP 2023 (arXiv:2303.17480); Wang, Qian, Zhang, Tan, Li; NUS/USTB/UESTC/CUHK-SZ | task_encoding=natural_utteran",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2305.00552",
+   "key": "t:deeplearningbasedspatiotemporalfacialfeaturevisualspeechrecognition",
+   "title": "Deep Learning-based Spatio Temporal Facial Feature Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2305.09212",
+   "key": "t:crossmodalglobalinteractionandlocalalignmentforaudiovisualspeechrecognition",
+   "title": "Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2305.09212 | title=Cross-Modal Global Interaction and Local Alignment for Audio-Visual Speech Recognition",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2305.14203",
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2305.14203 | title=Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2023-05",
+   "design": "viseme-label metric learning, positives only",
+   "note": "version of isca-kashiwagi23-silentvsr"
+  },
+  {
+   "pid": "arxiv-2306.10567",
+   "key": "t:mirganrefiningframelevelmodalityinvariantrepresentationswithadversarialnetworkfo",
+   "title": "MIR-GAN: Refining Frame-Level Modality-Invariant Representations with Adversarial Network for Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2309.07701",
+   "key": "t:semanticreconstructionofcontinuouslanguagefrommegsignals",
+   "title": "Semantic reconstruction of continuous language from MEG signals",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2310.05058",
+   "key": "t:learningseparablehiddenunitcontributionsforspeakeradaptivelipreading",
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2310.05058 | title=Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading | Study.",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2023-10",
+   "design": "memory-slot or speaker terms"
+  },
+  {
+   "pid": "arxiv-2311.04766",
+   "key": "p:arxiv-2311.04766",
+   "title": null,
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2401.03468",
+   "key": "t:multichannelavwav2vec2aframeworkforlearningmultichannelmultimodalspeechrepresent",
+   "title": "Multichannel AV-wav2vec2: A Framework for Learning Multichannel Multi-Modal Speech Representation",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2401.03468 | title=Multichannel AV-wav2vec2: A Framework for Learning Multichannel Multi-Modal Speech Rep",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2402.13152",
+   "key": "t:annotheiaasemiautomaticannotationtoolkitforaudiovisualspeechtechnologies",
+   "title": "AnnoTheia: A Semi-Automatic Annotation Toolkit for Audio-Visual Speech Technologies",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2403.01700-flcma",
+   "key": "t:robustwakewordspottingwithframelevelcrossmodalattentionbasedaudiovisualconformer",
+   "title": "Robust Wake Word Spotting With Frame-Level Cross-Modal Attention Based Audio-Visual Conformer",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2404.12888",
+   "key": "t:learn2talk3dtalkingfacelearnsfrom2dtalkingface",
+   "title": "Learn2Talk: 3D Talking Face Learns from 2D Talking Face",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2404.12888 | title=Learn2Talk: 3D Talking Face Learns from 2D Talking Face | Study.research_objective=Lea",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2412.06695",
+   "key": "t:towardsbrainpassageretrievalaninvestigationofeegqueryrepresentations",
+   "title": "Towards Brain Passage Retrieval -- An Investigation of EEG Query Representations",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2412.19005",
+   "key": "t:enhancingaudiovisualspeechrecognitionthroughbifocalpreferenceoptimization",
+   "title": "Enhancing Audiovisual Speech Recognition through Bifocal Preference Optimization",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2412.19005 | title=Enhancing Audiovisual Speech Recognition through Bifocal Preference Optimization | aut",
+   "decision": "exclude",
+   "reason": "audio-visual recognizer tested with audio; excluded from the lip-reading count but named as the cross-signal precedent for negatives built from confusable (homophone) text"
+  },
+  {
+   "pid": "arxiv-2503.21785",
+   "key": "t:lendahandsemitrainingfreecuedspeechrecognitionviamllmdrivenhandmodelingforbarrie",
+   "title": "Lend a Hand: Semi Training-Free Cued Speech Recognition via MLLM-Driven Hand Modeling for Barrier-free Communication",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2503.21785 | title=Lend a Hand: Semi Training-Free Cued Speech Recognition via MLLM-Driven Hand Modeling",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2505.03186",
+   "key": "t:cogenavversatileaudiovisualrepresentationlearningviacontrastivegenerativesynchro",
+   "title": "CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2505.03186 | title=CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Syn",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2025-05",
+   "design": "audio-visual pairing"
+  },
+  {
+   "pid": "arxiv-2505.19652",
+   "key": "t:sacmseegaudiocontrastivematchingforchinesespeechdecoding",
+   "title": "SACM: SEEG-Audio Contrastive Matching for Chinese Speech Decoding",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "key": "t:learningspeakerinvariantvisualfeaturesforlipreading",
+   "title": "Learning Speaker-Invariant Visual Features for Lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2506.07572 | title=Learning Speaker-Invariant Visual Features for Lipreading | Study.research_objective=S",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2025-06",
+   "design": "visual-text alignment, randomly substituted label negatives"
+  },
+  {
+   "pid": "arxiv-2510.08059",
+   "key": "t:mitigatingsubjectdependencyineegdecodingwithsubjectspecificlowrankadapters",
+   "title": "Mitigating Subject Dependency in EEG Decoding with Subject-Specific Low-Rank Adapters",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2510.10069-synclipmae",
+   "key": "t:synclipmaecontrastivemaskedpretrainingforaudiovisualtalkingfacerepresentations",
+   "title": "SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations | authors=Zeyu Ling, Xiao",
+   "decision": "include",
+   "bin": "concurrent",
+   "first_public": "2025-10",
+   "design": "audio-visual pairing"
+  },
+  {
+   "pid": "arxiv-2511.04691",
+   "key": "t:apennyforyourthoughtsdecodingspeechfrominexpensivebrainsignals",
+   "title": "A Penny for Your Thoughts: Decoding Speech from Inexpensive Brain Signals",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2512.04618",
+   "key": "p:arxiv-2512.04618",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2512.14083",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2512.14083-scalableavsr",
+   "key": "t:scalableframeworksforrealworldaudiovisualspeechrecognition",
+   "title": "Scalable Frameworks for Real-World Audio-Visual Speech Recognition",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2603-21808-mandarin",
+   "key": "t:cascadefreemandarinvisualspeechrecognitionviasemanticguidedcrossrepresentational",
+   "title": "Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment | authors=Yang,",
+   "decision": "include",
+   "bin": "concurrent",
+   "first_public": "2026-03",
+   "design": "visual-text (phoneme-viseme) local alignment"
+  },
+  {
+   "pid": "arxiv-2603.21808",
+   "key": "t:cascadefreemandarinvisualspeechrecognitionviasemanticguidedcrossrepresentational",
+   "title": "Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2603.21808 | title=Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representati",
+   "decision": "include",
+   "bin": "concurrent",
+   "first_public": "2026-03",
+   "design": "visual-text (phoneme-viseme) local alignment"
+  },
+  {
+   "pid": "arxiv-2604.20229",
+   "key": "t:enhancingspeakerverificationwithwhisperedspeechviapostprocessing",
+   "title": "Enhancing Speaker Verification with Whispered Speech via Post-Processing",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2606-05763-m2savsr",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2606.05763",
+   "key": "t:m2savsrmodalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspe",
+   "title": "M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_version=2606.05763v2 | title=M2S-AVSR: Modality-aware Multi-view Self-supervised Representation for Robust Audio-V",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2606.05763-m2savsr",
+   "key": "t:modalityawaremultiviewselfsupervisedrepresentationforrobustaudiovisualspeechreco",
+   "title": "Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=arxiv-2606.05763-m2savsr | title=Modality-aware Multi-view Self-supervised Representation for Robust Audio-Visu",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2607.09001-otavsr",
+   "key": "t:optimaltransportbasedsemanticalignmentforllmbasedaudiovisualspeechrecognition",
+   "title": "Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2607.09001-otavsr | title=Optimal Transport-based Semantic Alignment for LLM-based Audio-Visual Speech Re",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2607.25626",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2607.25626-eegalign",
+   "key": "t:jointtextaudioalignmentforeegtotextdecodinginchinesespeechproductionandperceptio",
+   "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2608-26213-agrs",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition | authors=",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2608.14812",
+   "key": "t:separatefirstthenassociateatwostageapproachforrealworldaudiovisualspeechenhancem",
+   "title": "Separate First, Then Associate: A Two-Stage Approach for Real-World Audio-Visual Speech Enhancement",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2608.16975",
+   "key": "t:marginregularizedstructuredsemanticalignmentforbrainlanguagecorrespondence",
+   "title": "Margin-Regularized Structured Semantic Alignment for Brain-Language Correspondence",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2608.16975-mdsiglip",
+   "key": "t:marginregularizedstructuredsemanticalignmentforbrainlanguagecorrespondence",
+   "title": "Margin-Regularized Structured Semantic Alignment for Brain-Language Correspondence",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2608.26213",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "system_name=Llama-AVSR (Llama-3.1-8B) — full audio-video Expert | SystemConfiguration.component_versions={'llm': 'Llama-",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2608.26213-relacd",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=arxiv-2608.26213-relacd | title=Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-V",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2610.00397",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2610.00397-neurotoken-aad",
+   "key": "t:neurotokenjointsourceanddirectionalaadwithenvelopedecodingviaconditionalflowmatc",
+   "title": "NEUROTOKEN: Joint Source and Directional AAD with Envelope Decoding via Conditional Flow Matching",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "bmvc23-separable-vsr",
+   "key": "t:learningseparablehiddenunitcontributionsforspeakeradaptivelipreading",
+   "title": "Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2023-10",
+   "design": "memory-slot or speaker terms",
+   "note": "version of arxiv-2310.05058"
+  },
+  {
+   "pid": "cmc-nestlipgnn",
+   "key": "t:nestlipgnnahierarchicalgraphneuralnetworkframeworkwithnestedmultigranularitylear",
+   "title": "NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual",
+   "decision": "include",
+   "bin": "concurrent",
+   "first_public": "2026-05",
+   "design": "negatives from homophene (viseme-confusable) words, graph contrastive"
+  },
+  {
+   "pid": "cvf-zhang24-es3",
+   "key": "t:es3evolvingselfsupervisedlearningofrobustaudiovisualspeechrepresentations",
+   "title": "ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations",
+   "year": 2024,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "paper_id=cvf-zhang24-es3 | title=ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations |",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2024-06",
+   "design": "audio-visual pairing"
+  },
+  {
+   "pid": "cvf24-zhang_es3",
+   "key": "t:es3evolvingselfsupervisedlearningofrobustaudiovisualspeechrepresentations",
+   "title": "ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2024-06",
+   "design": "audio-visual pairing",
+   "note": "version of cvf-zhang24-es3"
+  },
+  {
+   "pid": "doi-10.1007-s00521-024-10456-z",
+   "key": "t:decodingsilentspeechamachinelearningperspectiveondatamethodsandframeworks",
+   "title": "Decoding silent speech: a machine learning perspective on data, methods, and frameworks",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "doi-10.1088-1741-2552-ace73f",
+   "key": "t:relatingeegtocontinuousspeechusingdeepneuralnetworksareview",
+   "title": "Relating EEG to continuous speech using deep neural networks: a review",
+   "year": 2023,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "doi-10.1101-2024.12.16.628596",
+   "key": "t:naturalspeechresynthesisfromdirectcorticalrecordingsusingapretrainedencoderdecod",
+   "title": "Natural speech re-synthesis from direct cortical recordings using a pre-trained encoder-decoder framework",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "doi-10.1109-ojemb.2024.3374966",
+   "key": "p:doi-10.1109-ojemb.2024.3374966",
+   "title": null,
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "doi-10.1145-3544548.3581465",
+   "key": "t:liplearnercustomizablesilentspeechinteractionsonmobiledevices",
+   "title": "LipLearner: Customizable Silent Speech Interactions on Mobile Devices",
+   "year": 2023,
+   "via": [
+    "ledger",
+    "fulltext"
+   ],
+   "snippet": "title=LipLearner: Customizable Silent Speech Interactions on Mobile Devices | authors=Zixiong Su; Shitao Fang; Yuta Ito;",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2023-02",
+   "design": "visual instance discrimination",
+   "note": "version of arxiv-2302.05907"
+  },
+  {
+   "pid": "doi-10.21437-interspeech.2026-266",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.21437-interspeech.2026-266 | title=MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "doi-10.3390-app9081599",
+   "key": "t:automaticlipreadingsystembasedondeepconvolutionalneuralnetworkandattentionbasedl",
+   "title": "Automatic Lip-Reading System Based on Deep Convolutional Neural Network and Attention-Based Long Short-Term Memory",
+   "year": 2019,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=doi-10.3390-app9081599 | title=Automatic Lip-Reading System Based on Deep Convolutional Neural Network and Atte",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "doi-10.3390-bioengineering11121216",
+   "key": "t:selectiveauditoryattentiondetectionusingcombinedtransformerandconvolutionalgraph",
+   "title": "Selective Auditory Attention Detection Using Combined Transformer and Convolutional Graph Neural Networks",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "doi-10.3390-s22103732",
+   "key": "t:learningtherelativedynamicfeaturesforwordlevellipreading",
+   "title": "Learning the Relative Dynamic Features for Word-Level Lipreading",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "in24-mamauv",
+   "key": "t:tacklingmissingmodalitiesinaudiovisualrepresentationlearningusingmaskedautoencod",
+   "title": "Tackling Missing Modalities in Audio-Visual Representation Learning Using Masked Autoencoders",
+   "year": 2024,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Tackling Missing Modalities in Audio-Visual Representation Learning Using Masked Autoencoders | authors=Georgios C",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-a26-mtcavsr",
+   "key": "t:mtcavsrcompressedtokenbasedaudiovisualspeechrecognitionandtranslationwithcontras",
+   "title": "MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignment",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MTC-AVSR: Compressed-Token-based Audio-Visual Speech Recognition and Translation with Contrastive Language Alignme",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-alku98_icslp",
+   "key": "t:analyzingtheeffectofsecondaryexcitationsofthevocaltractonvocalintensityindiffere",
+   "title": "Analyzing the effect of secondary excitations of the vocal tract on vocal intensity in different loudness conditions",
+   "year": 1998,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-ashihara19-whisperdet",
+   "key": "t:neuralwhisperedspeechdetectionwithimbalancedlearning",
+   "title": "Neural Whispered Speech Detection with Imbalanced Learning",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-ashihara19_interspeech",
+   "key": "t:neuralwhisperedspeechdetectionwithimbalancedlearning",
+   "title": "Neural Whispered Speech Detection with Imbalanced Learning",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-borys05_interspeech",
+   "key": "p:isca-borys05_interspeech",
+   "title": null,
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-eshky19-sync",
+   "key": "t:synchronisingaudioandultrasoundbylearningcrossmodalembeddings",
+   "title": "Synchronising audio and ultrasound by learning cross-modal embeddings",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-eshky19_interspeech",
+   "key": "t:synchronisingaudioandultrasoundbylearningcrossmodalembeddings",
+   "title": "Synchronising audio and ultrasound by learning cross-modal embeddings",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-gurbuz05_interspeech",
+   "key": "t:realtimeouterlipcontourtrackingforhciapplications",
+   "title": "Real-time Outer Lip Contour Tracking for HCI Applications",
+   "year": 2005,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca/gurbuz05-interspeech | title=Real-time Outer Lip Contour Tracking for HCI Applications | authors=Sabri Gur",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-hassan26-scans",
+   "key": "t:scanssupervisedcontrastivetemporalalignmentofneuralresponsesandspeechstimuli",
+   "title": "SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Speech Stimuli",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-hassan26_interspeech",
+   "key": "t:scanssupervisedcontrastivetemporalalignmentofneuralresponsesandspeechstimuli",
+   "title": "SCANS: Supervised Contrastive Temporal Alignment of Neural Responses and Speech Stimuli",
+   "year": 2026,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-hsu19b_interspeech",
+   "key": "t:transferlearningfromaudiovisualgroundingtospeechrecognition",
+   "title": "Transfer Learning from Audio-Visual Grounding to Speech Recognition",
+   "year": null,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-ishikawa25-avmae",
+   "key": "t:languageguidedcontrastiveaudiovisualmaskedautoencoderwithautomaticallygenerateda",
+   "title": "Language-Guided Contrastive Audio-Visual Masked Autoencoder with Automatically Generated Audio",
+   "year": 2025,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Language-Guided Contrastive Audio-Visual Masked Autoencoder with Automatically Generated Audio | authors=Ishikawa,",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-kashiwagi23-silentvsr",
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning",
+   "year": 2023,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning | authors",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2023-05",
+   "design": "viseme-label metric learning, positives only"
+  },
+  {
+   "pid": "isca-kashiwagi23_interspeech",
+   "key": "t:improvingthegapinvisualspeechrecognitionbetweennormalandsilentspeechbasedonmetri",
+   "title": "Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning | system_",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2023-05",
+   "design": "viseme-label metric learning, positives only",
+   "note": "version of isca-kashiwagi23-silentvsr"
+  },
+  {
+   "pid": "isca-kim26h_interspeech",
+   "key": "t:attentionguidedreliabilityscalingforcontrastivedecodinginrobustaudiovisualspeech",
+   "title": "Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-Visual Speech Recognition",
+   "year": 2026,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=isca-kim26h_interspeech | title=Attention-Guided Reliability Scaling for Contrastive Decoding in Robust Audio-V",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-koumparoulis19_interspeech",
+   "key": "t:mobilipnetresourceefficientdeeplearningbasedlipreading",
+   "title": "MobiLipNet: Resource-Efficient Deep Learning Based Lipreading",
+   "year": null,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "title=MobiLipNet: Resource-Efficient Deep Learning Based Lipreading | task_family=sentence_recognition | Study.study_des",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "isca-lee25b-zeroshotav",
+   "key": "t:bridgingaudioandvisionzeroshotaudiovisualsegmentationbyconnectingpretrainedmodel",
+   "title": "Bridging Audio and Vision: Zero-Shot Audiovisual Segmentation by Connecting Pretrained Models",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-11555120-signlangrec",
+   "key": "t:continuoussignlanguagerecognitionalgorithmbasedonobjectdetectionandvariablelengt",
+   "title": "Continuous sign language recognition algorithm based on object detection and variable-length coding sequence",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-11673410-tragcnn-saad",
+   "key": "t:selectiveauditoryattentiondetectionusingcombinedtransformerandconvolutionalgraph",
+   "title": "Selective Auditory Attention Detection Using Combined Transformer and Convolutional Graph Neural Networks",
+   "year": 2024,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-12218155-emobci",
+   "key": "t:improvingeegbasedbraincomputerinterfaceemotiondetectionwith",
+   "title": "Improving EEG based brain computer interface emotion detection with",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-12329020-contrastaad",
+   "key": "t:contrastiverepresentationlearningwithtransformersforrobustauditory",
+   "title": "Contrastive representation learning with transformers for robust auditory",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-4499841-visemediscrim",
+   "key": "t:visualspeechdiscriminationandidentificationofnaturalandsyntheticconsonantstimuli",
+   "title": "Visual speech discrimination and identification of natural and synthetic consonant stimuli",
+   "year": 2015,
+   "via": [
+    "ledger"
+   ],
+   "snippet": "paper_id=pmc-4499841-visemediscrim | title=Visual speech discrimination and identification of natural and synthetic cons",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-5679238-paincodes",
+   "key": "t:decipheringneuronalpopulationcodesforacutethermalpain",
+   "title": "Deciphering neuronal population codes for acute thermal pain.",
+   "year": 2017,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-6527330-spindles",
+   "key": "t:adeeplearningapproachforrealtimedetectionofsleepspindles",
+   "title": "A deep learning approach for real-time detection of sleep spindles.",
+   "year": 2019,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-6953975-facetrack",
+   "key": "t:acomprehensiveperformanceevaluationofdeformablefacetrackinginthewild",
+   "title": "A Comprehensive Performance Evaluation of Deformable Face Tracking In-the-Wild",
+   "year": 2018,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-7021904-rtburst",
+   "key": "t:realtimedetectionofneuraloscillationburstsallowsbehaviourallyrelevantneurofeedba",
+   "title": "Real-time detection of neural oscillation bursts allows behaviourally relevant neurofeedback",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-7546699-memristor",
+   "key": "t:multichannelparallelprocessingofneuralsignalsinmemristorarrays",
+   "title": "Multichannel parallel processing of neural signals in memristor arrays",
+   "year": 2020,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-8150766-ieegmultibranch",
+   "key": "t:computeraidedintracranialeegsignalidentificationmethodbasedonamultibranchdeeplea",
+   "title": "Computer-Aided Intracranial EEG Signal Identification Method Based on a Multi-Branch Deep Learning Fusion Model and Clinical Validation",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-8260935-peripheralnerve",
+   "key": "t:deeplearningbasedapproachesfordecodingmotorintentfromperipheralnervesignals",
+   "title": "Deep Learning-Based Approaches for Decoding Motor Intent From Peripheral Nerve Signals",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-8322190-aadrl",
+   "key": "t:dynamicselectiveauditoryattentiondetectionusingrnnandreinforcementlearning",
+   "title": "Dynamic selective auditory attention detection using RNN and reinforcement learning",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-8632362-megdenoise",
+   "key": "t:singletrialmegdatacanbedenoisedthroughcrosssubjectpredictivemodeling",
+   "title": "Single-Trial MEG Data Can Be Denoised Through Cross-Subject Predictive Modeling",
+   "year": 2021,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-8933408-semimgctrl",
+   "key": "t:voluntarycontrolofsemanticneuralrepresentationsbyimagerywithconflictingvisualsti",
+   "title": "Voluntary control of semantic neural representations by imagery with conflicting visual stimulation",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-9147953-reldyn",
+   "key": "t:learningtherelativedynamicfeaturesforwordlevellipreading",
+   "title": "Learning the Relative Dynamic Features for Word-Level Lipreading",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "pmc-9147953-reldyn-lipread",
+   "key": "t:learningtherelativedynamicfeaturesforwordlevellipreading",
+   "title": "Learning the Relative Dynamic Features for Word-Level Lipreading",
+   "year": 2022,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "scirep-13646-eegcontrast",
+   "key": "t:contrastiverepresentationlearningwithtransformersforrobustauditoryeegdecoding",
+   "title": "Contrastive representation learning with transformers for robust auditory EEG decoding",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "tel-5219015-ecogthesis",
+   "key": "t:reconstructionofovertspeechfromelectrocorticographicecogdatausingdeepneuralnetwo",
+   "title": "Reconstruction of overt speech from Electrocorticographic (ECoG) data using deep neural networks",
+   "year": 2025,
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "",
+   "decision": "exclude",
+   "reason": "no contrastive, triplet or metric objective of its own in a lip-reading text decoder (related-work mention, audio-visual recognizer tested with audio, generation, synchronisation, wake-word, survey, perception or non-visual study)"
+  },
+  {
+   "pid": "arxiv-2004.14326",
+   "title": "Seeing voices and hearing voices: learning discriminative embeddings using cross-modal self-supervision",
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "added from the source-text search for contrastive, triplet and InfoNCE objectives in lip-reading papers",
+   "key": "t:seeingvoicesandhearingvoiceslearningdiscriminativeembeddingsusingcrossmodalselfs",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2020-04",
+   "design": "audio-visual pairing"
+  },
+  {
+   "pid": "arxiv-2203.07996",
+   "title": "Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition",
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "added from the source-text search for contrastive, triplet and InfoNCE objectives in lip-reading papers",
+   "key": "t:leveragingunimodalselfsupervisedlearningformultimodalaudiovisualspeechrecognitio",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2022-03",
+   "design": "visual instance discrimination"
+  },
+  {
+   "pid": "arxiv-2204.01725",
+   "title": "Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading",
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "added from the source-text search for contrastive, triplet and InfoNCE objectives in lip-reading papers",
+   "key": "t:distinguishinghomophenesusingmultiheadvisualaudiomemoryforlipreading",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2022-04",
+   "design": "memory-slot or speaker terms"
+  },
+  {
+   "pid": "arxiv-2305.04542",
+   "title": "Multi-Temporal Lip-Audio Memory for Visual Speech Recognition",
+   "via": [
+    "fulltext"
+   ],
+   "snippet": "added from the source-text search for contrastive, triplet and InfoNCE objectives in lip-reading papers",
+   "key": "t:multitemporallipaudiomemoryforvisualspeechrecognition",
+   "decision": "include",
+   "bin": "prior",
+   "first_public": "2023-05",
+   "design": "memory-slot or speaker terms"
+  }
+ ],
+ "usual_approach": {
+  "design": "audio-visual pairing (matching audio as the positive, other clips as negatives)",
+  "n": 4,
+  "tier": "confirmed",
+  "population_unique": 11,
+  "pids": [
+   "arxiv-2004.14326",
+   "arxiv-2104.05418",
+   "cvf-zhang24-es3",
+   "arxiv-2505.03186"
+  ],
+  "note": "prior lip-reading decoders with a contrastive, triplet or metric objective (before 2025-09): audio-visual pairing 4, memory-slot or speaker terms 3, visual instance discrimination 2, viseme-label metric learning with positives only 1 (Kashiwagi et al. 2023), visual-text alignment with randomly substituted label negatives 1 (SIFLip 2025, same group), negatives from viseme-confusable text 0; CALLip unclassified (no source text)"
+ },
+ "read_fulltext": [
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "prior",
+   "loc": "Sec. 3.2; Fig. 3",
+   "quote": "To create a negative sample, we replace all characters in the labels of the positive sample with alternatives randomly selected from the lexicon"
+  },
+  {
+   "pid": "isca-kashiwagi23-silentvsr",
+   "role": "prior",
+   "loc": "Sec. 3.3",
+   "quote": "we bring all distributions close to a representative distribution if they show the same viseme"
+  },
+  {
+   "pid": "arxiv-2204.01725",
+   "role": "prior",
+   "loc": "Sec. 3; Eq. Lcont",
+   "quote": "we propose to use contrastive learning on the value memory"
+  },
+  {
+   "pid": "arxiv-2412.19005",
+   "role": "prior",
+   "loc": "Sec. 3.1; Table 2",
+   "quote": "we prompt ChatGPT to replace the word with their homophone"
+  },
+  {
+   "pid": "arxiv-2506.07572",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "SIFLip 20.55 32.16 0.79 6.23"
+  }
+ ],
+ "known_item_recall": {
+  "seeds_in_wiki": 3,
+  "found": 1,
+  "recall": 0.33,
+  "missed": [
+   "arxiv-2406.12233",
+   "doi-10.21203-rs.3.rs-10510743-v1"
+  ],
+  "note": "the two missed seeds have no contrastive objective of their own and fall outside the inclusion rule"
+ },
+ "population_linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition": {
+  "prior_classified": 11,
+  "prior_unclassified": 1,
+  "prior_unclassified_titles": [
+   "CALLip (2021), cited by the target; no source text"
+  ],
+  "prior_designs": {
+   "audio-visual pairing": 4,
+   "visual instance discrimination": 2,
+   "memory-slot or speaker terms": 3,
+   "viseme-label metric learning, positives only": 1,
+   "visual-text alignment, randomly substituted label negatives": 1,
+   "negatives built from viseme-confusable text": 0
+  },
+  "concurrent_or_later": {
+   "arxiv-2510.10069-synclipmae": "audio-visual pairing",
+   "arxiv-2603.21808": "phoneme-viseme local alignment",
+   "cmc-nestlipgnn": "homophene hard negatives (published 2026-05)"
+  },
+  "cross_signal_prior": "arxiv-2412.19005 (BPO-AVSR, 2024-12, audio-visual recognizer): rejected transcripts built by homophone substitution for preference optimisation; outside the lip-reading population, counted as a precedent for negatives from confusable text",
+  "same_group_prior": "arxiv-2506.07572 (SIFLip; Li, Xue, Li, Zhang, Yang, Guo, Hong), not cited by the target",
+  "search": "keyword matches for contrastive loss or learning, triplet loss and InfoNCE in the main text of every study with at least three lip-reading mentions (92 studies), plus the candidates of this table; each classified at its method passage"
+ },
+ "state_of_the_art": {
+  "pid": "arxiv-2506.07572",
+  "year": 2025,
+  "metric": "CMLR seen-speaker CER on the CSSMCM division followed by LipFormer (same 20,418-clip test set as the target), visual-text contrastive training with randomly substituted negatives, no language model stated, word boundaries from audio forced alignment; GRID seen 0.79",
+  "value": 20.55,
+  "unit": "% CER",
+  "timing": "prior"
+ },
+ "tally": {
+  "slot_filled_unique": 31,
+  "string_match_unique": 33,
+  "fulltext_only_folders": 69,
+  "usual_approach": {
+   "design": "audio-visual pairing (matching audio as the positive, other clips as negatives)",
+   "n": 4,
+   "tier": "confirmed",
+   "population_unique": 11
+  },
+  "state_of_the_art": {
+   "pid": "arxiv-2506.07572",
+   "year": 2025,
+   "metric": "CMLR seen-speaker CER on the CSSMCM division followed by LipFormer (same 20,418-clip test set as the target), visual-text contrastive training with randomly substituted negatives, no language model stated, word boundaries from audio forced alignment; GRID seen 0.79",
+   "value": 20.55,
+   "unit": "% CER",
+   "timing": "prior"
+  },
+  "read": 4,
+  "read_prior": [
+   "arxiv-2204.01725",
+   "arxiv-2412.19005",
+   "arxiv-2506.07572",
+   "isca-kashiwagi23-silentvsr"
+  ],
+  "unread": 0,
+  "confirmed_unique": 14,
+  "known_item_recall": 0.33
+ },
+ "verdict_linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition": "standard: negatives from confusable text predate the target across signals (BPO-AVSR, 2024-12) and the text-side contrast predates it in lip reading (SIFLip, 2025-06); the viseme-group selection rule is new but untested against random substitution",
+ "used_by": [
+  "linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition"
+ ]
+}

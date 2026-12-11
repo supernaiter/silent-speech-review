@@ -744,6 +744,36 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Speech, word or language decoding studies from any non-acoustic or audio-visual signal (EMG, EEG, ECoG, intracortical, lip video, ultrasound, wearable strain or inertial sensors) that train a student model on teacher outputs or representations (knowledge distillation, teacher-student, self-distillation), found by ledger text or full text; design compared: where the teacher comes from (audio/ASR or cross-modal teacher, an ensemble of teachers, a larger same-modality model) and whether distillation is used for model compression. Boundary: full-text counts are pattern matches and include mentions in related work; acoustic-only ASR distillation is out of scope when read; versions count once.
 - Used in: [ASR is all you need: cross-modal distillation for lip reading](../../reviews/asr-is-all-you-need-cross-modal-distillation-for-lip-reading/), [Deformation Flow Based Two-Stream Network for Lip Reading](../../reviews/deformation-flow-based-two-stream-network-for-lip-reading/), [Hearing Lips: Improving Lip Reading by Distilling Speech Recognizers](../../reviews/hearing-lips-improving-lip-reading-by-distilling-speech-recognizers/), [Knowledge Distilled Ensemble Model for sEMG-based Silent Speech Interface](../../reviews/knowledge-distilled-ensemble-model-for-semg-based-silent-speech-interface/), [Learning from the Master: Distilling Cross-modal Advanced Knowledge for Lip Reading](../../reviews/learning-from-the-master-distilling-cross-modal-advanced-knowledge-for-lip-reading/), [Towards Practical Lipreading with Distilled and Efficient Models](../../reviews/towards-practical-lipreading-with-distilled-and-efficient-models/)
 
+## lipreading-contrastive-negative-construction
+
+- Table: [`lipreading-contrastive-negative-construction.csv`](lipreading-contrastive-negative-construction.csv) (31 slot-filled, 33 pattern match, usual design in 4, 4 read in full)
+- Inclusion rule: Lip-reading text decoders (word or sentence level, video only at test, including the lip-reading results of audio-visual pre-training methods) whose own training uses a contrastive, triplet or metric-learning objective, classified by how the negatives or targets of that objective are built: audio-visual pairing (the matching audio clip is the positive, other clips the negatives); visual instance discrimination (augmented views or momentum encoders); memory-slot or speaker terms (diversity among stored audio slots, speaker triplets); viseme-label metric learning with positives only; visual-text alignment with negatives from randomly substituted transcript labels; negatives built from viseme-confusable text. Boundary: papers that name contrastive learning only in related work, audio-visual recognizers tested with audio, talking-face and video-to-speech generation, synchronisation or speaker-embedding models without a lip-reading decoder, surveys, perception studies and non-visual decoders are excluded; versions count once. Dated against 2026-03: prior before 2025-09, [concurrent] 2025-09 to 2026-09.
+- Used in: [LinProVSR: Linguistics-Knowledge Guided Progressive Disambiguation Network for Visual Speech Recognition](../../reviews/linprovsr-linguistics-knowledge-guided-progressive-disambiguation-network-for-visual-speech-recognition/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Contrastive Learning of Global-Local Video Representations |  |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices |  |  |
+| Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning |  |  |
+| Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading |  |  |
+| CoGenAV: Versatile Audio-Visual Representation Learning via Contrastive-Generative Synchronization |  |  |
+| Learning Speaker-Invariant Visual Features for Lipreading |  |  |
+| SyncLipMAE: Contrastive Masked Pretraining for Audio-Visual Talking-Face Representations | 2025 |  |
+| Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment | 2026 |  |
+| Cascade-Free Mandarin Visual Speech Recognition via Semantic-Guided Cross-Representation Alignment |  |  |
+| Learning Separable Hidden Unit Contributions for Speaker-Adaptive Lip-Reading | 2023 |  |
+| NestLipGNN: A Hierarchical Graph Neural Network Framework with Nested Multi-Granularity Learning for Robust Visual Speech Recognition | 2026 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| ES3: Evolving Self-Supervised Learning of Robust Audio-Visual Speech Representations | 2024 |  |
+| LipLearner: Customizable Silent Speech Interactions on Mobile Devices | 2023 |  |
+| Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning | 2023 |  |
+| Improving the Gap in Visual Speech Recognition Between Normal and Silent Speech Based on Metric Learning |  |  |
+| Seeing voices and hearing voices: learning discriminative embeddings using cross-modal self-supervision |  |  |
+| Leveraging Unimodal Self-Supervised Learning for Multimodal Audio-Visual Speech Recognition |  |  |
+| Distinguishing Homophenes Using Multi-Head Visual-Audio Memory for Lip Reading |  |  |
+| Multi-Temporal Lip-Audio Memory for Visual Speech Recognition |  |  |
+
 ## llm-avsr-ot-text-space-alignment
 
 - Table: [`llm-avsr-ot-text-space-alignment.csv`](llm-avsr-ot-text-space-alignment.csv) (0 confirmed, 0 candidates read, 0 unread)
