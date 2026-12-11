@@ -690,6 +690,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Neural speech recognition: Continuous phoneme decoding using spatiotemporal representations of human cortical activity | 2016 |  |
 | Speech Recognition via fNIRS Based Brain Signals | 2018 |  |
 
+## emg-command-evaluation-reporting
+
+- Table: [`emg-command-evaluation-reporting.csv`](emg-command-evaluation-reporting.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Surface-EMG closed-set classifiers of isolated words, phrases, syllables, letters or commands, first public before 2025-11; the design compared is how test samples are separated from training samples (trials from the training recordings by random split or cross-validation, held-out session, electrode shift or held-out users). Boundary: same population as the M05 topic; a study whose separation is not stated in the source is not resolved.
+- Used in: [EMG Based Silent Speech Recognition](../../reviews/emg-based-silent-speech-recognition/)
+
 ## emg-decoder-speaker-and-session-count
 
 - Table: [`emg-decoder-speaker-and-session-count.csv`](emg-decoder-speaker-and-session-count.csv) (6960 slot-filled, 126 pattern match, usual design in 80, 5 read in full)

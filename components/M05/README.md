@@ -1108,6 +1108,12 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Silent speech command word recognition using stepped frequency continuous wave radar | 2022 |  |
 | Pushing the limits of remote RF sensing by reading lips under the face mask | 2022 |  |
 
+## single-channel-emg-command-sensing
+
+- Table: [`single-channel-emg-command-sensing.csv`](single-channel-emg-command-sensing.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Surface-EMG closed-set classifiers of isolated words, phrases, syllables, letters or commands, first public before 2025-11; the design compared is the number of EMG channels recorded (one channel versus several). Boundary: a study fusing one EMG channel with a non-EMG sensor counts as one EMG channel; continuous recognizers, EMG-to-speech synthesis, EEG-led hybrids, non-EMG sensors and reviews excluded; versions count once.
+- Used in: [EMG Based Silent Speech Recognition](../../reviews/emg-based-silent-speech-recognition/)
+
 ## skin-strain-sensor-channel-count
 
 - Table: [`skin-strain-sensor-channel-count.csv`](skin-strain-sensor-channel-count.csv) (7329 slot-filled, 27 pattern match, usual design in 18, 3 read in full)
