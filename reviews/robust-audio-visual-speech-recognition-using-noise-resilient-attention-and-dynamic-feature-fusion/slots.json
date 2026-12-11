@@ -1,0 +1,158 @@
+{
+ "M01": {
+  "choice": [
+   "Voiced LRS3 speech"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Sequence-to-sequence training on transcripts; per-stream CTC heads for confidence"
+  ],
+  "field": "Transcript supervision",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "CTC heads serve the confidence weights.",
+  "sota": "–"
+ },
+ "M03": {
+  "choice": [
+   "MIR-GAN configuration on LRS3 with MUSAN augmentation; pre-training unstated"
+  ],
+  "field": "Pre-trained audio-visual encoder, noise-augmented fine-tuning",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "Whether the front-ends start from AV-HuBERT is not stated (Sec. 4.1), nor how the baselines were trained.",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Voiced speech; noise added to the audio only"
+  ],
+  "field": "Voiced speech",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "Microphone and mouth crops"
+  ],
+  "field": "Camera plus microphone",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Per-frame audio quality weights on cross-modal attention logits, entropy-based CTC confidence weights, 7-frame window"
+  ],
+  "field": "Fusion without within-utterance weights",
+  "n": 203,
+  "matched": 203,
+  "matched_tier": "pattern match (unique studies, all matches classified)",
+  "verdict": "standard",
+  "note": "20 of 223 earlier AVSR decoders weight streams within the utterance, 6 by posterior entropy [@potamianos2000stream] [@chen2024uadf]; per-time-step reliability in [@hong2023watch], token-wise gate in [@lim2025routergated]; window as in [@sterpu2020avtaris].",
+  "sota": "[@kim2025mohave] 21.0% WER at -10 dB MUSAN babble (2025); [@kim2024cma] 4.0% at 0 dB (2024); LRS3 433 h, no language model"
+ },
+ "M07": {
+  "choice": [
+   "No language model mentioned"
+  ],
+  "field": "Varies",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Text"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None (offline)"
+  ],
+  "field": "None offline",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline benchmark.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "LRS3 transcripts"
+  ],
+  "field": "Corpus transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Unchanged.",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Babble, music and speech noise at -10 to 10 dB plus three unseen noises; one WER per cell; no clean or natural-noise result"
+  ],
+  "field": "One WER per noise condition",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "AV-HuBERT rows copied from [@shi2022robust]; MIR-GAN rows re-run without a stated recipe; ablation settings undefined.",
+  "sota": "–"
+ },
+ "M13": {
+  "choice": [
+   "Offline; cost not reported"
+  ],
+  "field": "Offline benchmark",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_reported",
+  "note": "The paper argues on overhead against expert and LLM methods but gives no parameter count or runtime; MoHAVE-Large has 1.0B parameters [@kim2025mohave].",
+  "sota": "–"
+ }
+}

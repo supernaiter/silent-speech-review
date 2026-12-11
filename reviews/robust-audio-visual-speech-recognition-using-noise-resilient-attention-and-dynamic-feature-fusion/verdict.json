@@ -1,0 +1,12 @@
+{
+ "short": "Below the best on noisy LRS3 (23.08% vs 21.0% WER at -10 dB babble, 4.09% vs 4.0% at 0 dB); its reliability- and entropy-weighted fusion follows earlier designs, and its baselines are unclear.",
+ "standing": {
+  "at_publication": "below the best",
+  "task": "LRS3 audio-visual WER with MUSAN babble added to the audio at -10 to 10 dB, 433 h of transcribed LRS3, no language model",
+  "paper": "23.08% at -10 dB, 4.09% at 0 dB, babble average 8.25% (Table 1); music average 3.23%",
+  "prior_best": "21.0% at -10 dB, MoHAVE-Large [@kim2025mohave]; 4.0% at 0 dB, CMA [@kim2024cma]; babble average 7.3%, CMA with MoHAVE [@kim2025mohave]; music average 3.7%, MoHAVE-Large",
+  "today": "unchanged under this protocol among the works cited: 21.0%, 4.0% and 7.3% (prior); the [concurrent] AVUR-LLM [@su2026avur] reports 12.9% at -10 dB with LLaMA2-7B on LRS3-mixed babble, a different protocol",
+  "basis": "Same corpus, labelled hours and MUSAN babble at five SNRs, but noise clips are drawn separately in each paper, MoHAVE-Large has 1.0B parameters while NRCD-AVSR states no size, decoding or pre-training, and MoHAVE's speech noise comes from LRS3 while the target's caption names MUSAN; on music the target is lower than MoHAVE-Large at every SNR, with one run per cell."
+ },
+ "position": "On LRS3 with MUSAN babble, NRCD-AVSR [@chen2026nrcd] was below the best when it appeared and still is: 23.08% WER at -10 dB, 4.09% at 0 dB and an 8.25% average, against 21.0% for MoHAVE-Large [@kim2025mohave], 4.0% for CMA [@kim2024cma] and 7.3% for CMA with MoHAVE, all prior<!--calc-->. Under music noise it is lower than MoHAVE-Large at every SNR (average 3.23% against 3.7%)<!--calc-->, but with one run per cell, separately drawn noise clips and unstated pre-training this is no matched win. Its one changed component, fusion, is standard: 20 of 223 earlier AVSR decoders already weight the streams by a reliability signal that varies within the utterance, 6 of them by posterior entropy, and AV Taris [@sterpu2020avtaris] windowed cross-modal attention (Appendix). The claim to outperform the state of the art rests on two baselines whose training is not stated, one identical, cell for cell, to published results [@shi2022robust]."
+}
