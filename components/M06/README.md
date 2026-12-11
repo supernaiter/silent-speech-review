@@ -4282,6 +4282,81 @@ Topics searched for this component across the whole field, and the confirmed pap
 | A generalizable speech neuroprosthesis | 2026 |  |
 | A generalizable speech neuroprosthesis | 2026 |  |
 
+## intracortical-text-decoder-training-objective
+
+- Table: [`intracortical-text-decoder-training-objective.csv`](intracortical-text-decoder-training-objective.csv) (7345 slot-filled, 240 pattern match, usual design in 11, 4 read in full)
+- Inclusion rule: Sentence or free-text decoders driven by intracortical microelectrode recordings (attempted speech, handwriting, inner speech), online or offline, first public before 2025-10 for the design count (the target's +-6-month window is 2025-10 to 2026-10). Excluded: isolated-word or phoneme classifiers, voice synthesis, ECoG, sEEG and non-invasive recordings, reviews; versions of one study count once. Design compared: the training objective of the neural decoder (CTC over unaligned labels, or framewise targets from a forced alignment trained with cross-entropy). Classified at the passage that names the loss.
+- Used in: [Probabilistic Co-Control in Brain-Computer Interfaces: Uncertainty as a Control Signal in Brain-to-Text Decoding](../../reviews/probabilistic-co-control-in-brain-computer-interfaces-uncertainty-as-a-control-signal-in-brain-t/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication |  |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Brain-to-Text Decoding with Context-Aware Neural Representations and Large Language Models |  |  |
+| Brain-to-Text Benchmark '24: Lessons Learned |  |  |
+| arxiv-2501.09459 |  |  |
+| Generalizable, real-time neural decoding with hybrid state-space models | 2025 |  |
+| Time-Masked Transformers with Lightweight Test-Time Adaptation for Neural Speech Decoding |  |  |
+| A cross-species neural foundation model for end-to-end speech decoding |  |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | 2026 |  |
+| Towards unified brain-to-text decoding across speech production and perception |  |  |
+| BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses |  |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis |  |  |
+| ALIGN: Adversarial Learning for Generalizable Speech Neuroprosthesis | 2026 |  |
+| Decoding the decoder: Contextual sequence-to-sequence modeling for intracortical speech decoding |  |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| iPhoneme: Brain-to-Text Communication for ALS Using ConformerXL Decoding | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| MoDAl: Self-Supervised Neural Modality Discovery via Decorrelation for Speech Neuroprosthesis | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text |  |  |
+| Phoneme- vs. Character-Level Targets and Selective State-Space Models for Intracortical Brain-to-Text | 2026 |  |
+| Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring | 2026 |  |
+| Jev Matches 7B Language Models for Speech-Neuroprosthesis Rescoring | 2026 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| A high-performance speech neuroprosthesis | 2023 |  |
+| doi-10.1038-s41591-026-04414-6 |  |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis | 2026 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| An accurate and rapidly calibrating speech neuroprosthesis | 2024 |  |
+| Cross-subject decoding of human neural data for speech brain computer interfaces | 2026 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with longstanding anarthria and locked-in syndrome | 2025 |  |
+| Restoring brain-to-text communication in a person with dysarthria from pontine stroke using an intracortical brain-computer interface | 2026 |  |
+| Cross-subject decoding of human neural data for speech Brain Computer Interfaces | 2026 |  |
+| Probabilistic Co-Control in Brain-Computer Interfaces: Uncertainty as a Control Signal in Brain-to-Text Decoding | 2026 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| Diffusion Latent Representations for Neural Decoding | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| LightBeam: An Accurate and Memory-Efficient CTC Decoder for Speech Neuroprostheses | 2026 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| Towards an End-to-End Framework for Invasive Brain Signal Decoding with Large Language Models | 2024 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| End-to-End Intracortical Speech Decoding from Neural Activity | 2026 |  |
+| An Accurate and Rapidly Calibrating Speech Neuroprosthesis | 2024 |  |
+| Inner speech in motor cortex and implications for speech neuroprostheses | 2025 |  |
+| Cross-brain transfer of high-performance intracortical speech and handwriting BCIs | 2026 |  |
+| Neural decoding of speech using deep neural ensembles | 2026 |  |
+| Decoding intended speech with an intracortical brain-computer interface in a person with long-standing anarthria and locked-in syndrome | 2026 |  |
+| Long-term independent use of an intracortical brain-computer interface for speech and cursor control | 2026 |  |
+| Long-term independent use of an intracortical brain–computer interface for speech and cursor control | 2026 |  |
+| A generalizable speech neuroprosthesis | 2026 |  |
+| Simultaneous speech and gesture decoding for multimodal communication in paralysis | 2026 |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis | 2026 |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis | 2026 |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis | 2026 |  |
+| Restoring rapid natural bimanual typing with a neuroprosthesis after paralysis | 2026 |  |
+| High-performance brain-to-text communication via handwriting | 2021 |  |
+| Plug-and-Play Stability for Intracortical Brain-Computer Interfaces: A One-Year Demonstration of Seamless Brain-to-Text Communication | 2023 |  |
+| arxiv-2403.05583 | 2024 |  |
+| arxiv-2501.06326 | 2025 |  |
+
 ## intracranial-continuous-speech-sequence-decoder
 
 - Table: [`intracranial-continuous-speech-sequence-decoder.csv`](intracranial-continuous-speech-sequence-decoder.csv) (7345 slot-filled, 618 pattern match, usual design in 8, 6 read in full)

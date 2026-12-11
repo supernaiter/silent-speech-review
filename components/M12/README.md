@@ -466,6 +466,19 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that test already trained visual-only or audio-visual sentence recognizers on at least one corpus or recording condition outside the training domain (another corpus, in-the-wild or conversational video, video calls, Lombard speech, non-frontal views) and report WER per condition. Boundary: in-domain tests with only synthetic noise added are excluded; word-level classification (LRW-type) is excluded; benchmark papers built for such testing are included; versions count once.
 - Used in: [Assessing True Generalisability of Audio-Visual Speech Recognisers](../../reviews/assessing-true-generalisability-of-audio-visual-speech-recognisers/), [AVSRBench: A Multi-Condition AVSR Benchmark](../../reviews/avsrbench-a-multi-condition-avsr-benchmark/)
 
+## decoder-confidence-calibration-evaluation
+
+- Table: [`decoder-confidence-calibration-evaluation.csv`](decoder-confidence-calibration-evaluation.csv) (6960 slot-filled, 10 pattern match, usual design in 13, 3 read in full)
+- Inclusion rule: Speech, language or text decoders from any input signal in the collection (intracortical, ECoG, EEG, MEG, EMG, articulatory, video, audio-visual) that measure how well the decoder's output confidence matches its accuracy: calibration error, reliability diagram, Brier-score decomposition, confidence-versus-accuracy curve or coverage of calibrated prediction sets. Boundary: confidence thresholds without a calibration measure, temperature scaling or label smoothing applied without measuring calibration, statistical uncertainty of results (confidence intervals, fold spread), reviews and perspectives that recommend calibration, and calibration of equipment are excluded; versions merged. Acoustic speech recognition and text-only NLP calibration studies cited by the target (refs. 84-89) lie outside the collection and are named as the method's origin. Timing against the target's first public month (2026-04): prior before 2025-10.
+- Used in: [Probabilistic Co-Control in Brain-Computer Interfaces: Uncertainty as a Control Signal in Brain-to-Text Decoding](../../reviews/probabilistic-co-control-in-brain-computer-interfaces-uncertainty-as-a-control-signal-in-brain-t/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| Brain-inspired cascaded EEG speech decoding with conformal calibration and adaptive exit: simulation validation and five-stage real-data assessment | 2026 |  |
+| Semantic-Aware Decoding of Covert Inner Speech: A Multimodal EEG–EMG–Audio Framework | 2026 |  |
+| Probabilistic Co-Control in Brain-Computer Interfaces: Uncertainty as a Control Signal in Brain-to-Text Decoding | 2026 |  |
+| Interpretable Brain-Computer Interface For Emotion-Aware Thought-To-Speech Using EEG Signal Decoding | 2026 |  |
+
 ## degraded-articulatory-input-test
 
 - Table: [`degraded-articulatory-input-test.csv`](degraded-articulatory-input-test.csv) (0 confirmed, 0 candidates read, 0 unread)
