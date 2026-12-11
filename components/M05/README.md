@@ -169,6 +169,19 @@ Topics searched for this component across the whole field, and the confirmed pap
 | Towards optimizing electrode configurations for silent speech recognition based on high-density surface electromyography | 2021 | Abstract |
 | Mutual Information Analysis for Feature and Sensor Subset Selection in Surface Electromyography Based Speech Recognition | 2010 | Abstract |
 
+## emg-with-mechanical-sensor-fusion-for-silent-speech
+
+- Table: [`emg-with-mechanical-sensor-fusion-for-silent-speech.csv`](emg-with-mechanical-sensor-fusion-for-silent-speech.csv) (0 confirmed, 0 candidates read, 0 unread)
+- Inclusion rule: Speech recognizers, silent or voiced (isolated letters, words, phrases or sentences) whose hardware records surface EMG together with a mechanical channel (strain, pressure, piezoelectric, accelerometer or IMU), classified by whether the mechanical channel enters the recognizer as an input. Boundary: strain-only, piezoelectric-only, accelerometer-only, radar and RF wearables without EMG are excluded; EEG or EEG-plus-EMG decoders without a mechanical channel are excluded; reviews and datasets without a decoder are excluded; versions count once; works the target cites are included when they meet the rule; works first public after 2025-10 are later, 2024-10 to 2025-10 concurrent.
+- Used in: [A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors](../../reviews/a-wearable-silent-text-input-system-using-emg-and-piezoelectric-sensors/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| A silent speech interface with machine learning recognition model using microneedle array electrodes and polymer-based strain sensors |  |  |
+| A Wearable Silent Text Input System Using EMG and Piezoelectric Sensors | 2025 |  |
+| A Fusion of EMG and IMU for an Augmentative Speech Detection and Recognition System | 2024 |  |
+| Bioinspired dual-channel speech recognition using graphene-based electromyographic and mechanical sensors | 2022 |  |
+
 ## emotion-related-vocal-tract-shape-deviation
 
 - Table: [`emotion-related-vocal-tract-shape-deviation.csv`](emotion-related-vocal-tract-shape-deviation.csv) (7329 slot-filled, 88 pattern match, usual design in 14, 1 read in full)
