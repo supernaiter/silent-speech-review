@@ -1,0 +1,12 @@
+{
+ "short": "First sentence-generation result on Chinese reading EEG (6.38% BLEU-1), but a constant one-character output scores higher and test sentences were in training, so no EEG decoding is shown.",
+ "standing": {
+  "at_publication": "first of its kind",
+  "task": "open-vocabulary sentence generation from ChineseEEG reading EEG, Garnett Dream, held-out reader",
+  "paper": "6.38% BLEU-1 (sub-06, 300 test sentences also in training)",
+  "prior_best": null,
+  "today": "0.710 BLEU on Garnett Dream after 100 calibration sentences per held-out subject, BLEU order not stated, another protocol [@zhao2026reconstructing]",
+  "basis": "No earlier sentence-generation result on ChineseEEG exists among the 8 classified earlier EEG or MEG text generators, all English or Dutch; the paper result sits below its own constant-output ablation (6.74% BLEU-1), and the later result uses subject calibration under which a Wang and Ji rerun scores 0.481."
+ },
+ "position": "The paper's 6.38% BLEU-1 on one held-out reader was the first sentence-generation result on ChineseEEG, with no earlier value to beat; the only later one, 0.710 BLEU on the same book, follows per-subject calibration under a protocol where a Wang and Ji rerun scores 0.481, so no like-for-like comparison exists. The changed component, a per-character encoder with an autoregressive decoder (M06), is standard: 7 of 8 earlier open-vocabulary EEG and MEG text generators use a pretrained decoder (Appendix), and the paper's encoder-only ablation, which repeats one character, scores higher BLEU-1 (0.0674 against 0.0638; Tables 1, 3, 4). Its evaluation (M12) is behind: the test reader saw the training sentences (Sec. 3.4) and no noise or chance control is reported, while 5 and 4 of 8 earlier generators meet these conditions (Appendix). The authors concede low BLEU and a strong lexical bias (Secs. 4, 6), but decoding \"in a zero-shot setting\" (Abstract) and predicting \"full Chinese sentences from raw EEG data\" (Sec. 6) are unsupported: no result in Tables 1-4 shows that the output depends on the EEG."
+}

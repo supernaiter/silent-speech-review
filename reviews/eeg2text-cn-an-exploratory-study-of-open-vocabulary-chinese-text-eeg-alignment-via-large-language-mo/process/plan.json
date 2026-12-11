@@ -1,0 +1,36 @@
+{
+ "target": "arxiv-2506.00854",
+ "first_public": "2025-06",
+ "window": "prior before 2024-12; concurrent 2024-12 to 2025-12; later after 2025-12",
+ "changed": {
+  "M06": "per-character NICE-EEG convolutional encoder with an autoregressive Transformer decoder and a frozen sentence-embedding text anchor, applied to Chinese reading EEG"
+ },
+ "incidental": {
+  "M12": "test sentences shared with training; no input or chance control; the encoder-only ablation is itself a constant-output baseline that scores higher BLEU-1",
+  "M03": "masked pretraining and contrastive learning named in the abstract and Fig. 1 but not specified in the method"
+ },
+ "inherited": {
+  "M01": "ChineseEEG silent reading",
+  "M02": "displayed text",
+  "M04": "silent reading",
+  "M05": "ChineseEEG 128-channel EGI net",
+  "M07": "none",
+  "M08": "characters",
+  "M11": "novel text",
+  "M13": "offline"
+ },
+ "topics": [
+  {
+   "slot": "M06",
+   "topic": "pretrained-language-model-brain-text-decoder",
+   "inclusion_rule": "Scalp-EEG or MEG decoders that generate open-vocabulary multi-word text from language that is read or heard; versions merged; closed sentence sets, isolated units, retrieval, acoustic output, datasets and reviews excluded. Design compared: whether a pretrained language or speech model serves as decoder or generator.",
+   "metric": "BLEU on held-out readers"
+  },
+  {
+   "slot": "M12",
+   "topic": "brain-text-generation-test-controls",
+   "inclusion_rule": "Same population. Design compared: test sentences absent from training, and a noise, shuffled, null or chance-output control.",
+   "metric": "BLEU against a control"
+  }
+ ]
+}
