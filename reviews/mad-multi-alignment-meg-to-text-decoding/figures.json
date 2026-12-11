@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Passive listening to four English stories"
+     ],
+     "field": "Listening to speech or stories",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Perception task; the authors note it differs from silent speech (v1 Sec. 5)."
+    },
+    "M02": {
+     "choice": [
+      "Mel CLIP loss and MMD to Whisper encoder states of the heard audio; text loss dropped in the best model"
+     ],
+     "field": "Text labels only",
+     "n": 3,
+     "matched": 2,
+     "verdict": "standard",
+     "note": "Speech-derived auxiliary target for a text decoder exists on ECoG (Makin et al. 2020); 0 of 3 earlier listened-speech text decoders; no text-only row with the same trainable module."
+    },
+    "M03": {
+     "choice": [
+      "27 listeners pooled; brain module trained; encoder described as AdaLoRA-tuned (Sec. 3.1) but listed as untrained in Tables 2 and 4; 5 epochs"
+     ],
+     "field": "Pooled or per-subject training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LoRA on the encoder overfits, as the authors report (Sec. 4.5)."
+    },
+    "M04": {
+     "choice": [
+      "Perception only"
+     ],
+     "field": "Perception",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline listening study."
+    },
+    "M05": {
+     "choice": [
+      "MEG-MASC MEG, 1-40 Hz, 100 Hz"
+     ],
+     "field": "Laboratory MEG or EEG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Dataset as released."
+    },
+    "M06": {
+     "choice": [
+      "Brain module of Défossez et al. feeding a pretrained Whisper encoder-decoder"
+     ],
+     "field": "Recogniser trained on brain features",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same route as the group's [concurrent] NeuSpeech; brain module from Défossez et al."
+    },
+    "M07": {
+     "choice": [
+      "Whisper decoder, no external language model"
+     ],
+     "field": "No external language model",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Generation without word timings."
+    },
+    "M08": {
+     "choice": [
+      "Open-vocabulary text from 4-second windows"
+     ],
+     "field": "Text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Window text, not sentence-aligned output."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline."
+    },
+    "M11": {
+     "choice": [
+      "Story transcripts aligned to 4-second windows"
+     ],
+     "field": "Stimulus transcripts",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No sentence overlap between train and test stories (Table 1)."
+    },
+    "M12": {
+     "choice": [
+      "Held-out story, noise input and random-sentence baselines, no teacher forcing; no repeated runs"
+     ],
+     "field": "Test text seen in training, no brain-free control",
+     "n": 3,
+     "matched": 2,
+     "verdict": "standard",
+     "note": "Margin over random sentences 1.00 BLEU-1 (rescored MAD row against v1 baselines); ROUGE-1, BERTScore and CER below random sentences."
+    },
+    "M13": {
+     "choice": [
+      "Laboratory MEG, offline"
+     ],
+     "field": "Laboratory",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "M01": {
+  "choice": [
+   "Passive listening to four English stories"
+  ],
+  "field": "Listening to speech or stories",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Perception task; the authors note it differs from silent speech (v1 Sec. 5).",
+  "sota": "–"
+ },
+ "M02": {
+  "choice": [
+   "Mel CLIP loss and MMD to Whisper encoder states of the heard audio; text loss dropped in the best model"
+  ],
+  "field": "Text labels only",
+  "n": 3,
+  "matched": 2,
+  "matched_tier": "confirmed (unique studies, prior)",
+  "verdict": "standard",
+  "note": "Speech-derived auxiliary target for a text decoder exists on ECoG (Makin et al. 2020); 0 of 3 earlier listened-speech text decoders; no text-only row with the same trainable module.",
+  "sota": "NeuGPT 12.92 BLEU-1, same split, no word timings, 2024 [concurrent] [@yang2024neugpt]",
+  "usual": "Text labels only, of 3 earlier listened-speech text decoders"
+ },
+ "M03": {
+  "choice": [
+   "27 listeners pooled; brain module trained; encoder described as AdaLoRA-tuned (Sec. 3.1) but listed as untrained in Tables 2 and 4; 5 epochs"
+  ],
+  "field": "Pooled or per-subject training",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "LoRA on the encoder overfits, as the authors report (Sec. 4.5).",
+  "sota": "–"
+ },
+ "M04": {
+  "choice": [
+   "Perception only"
+  ],
+  "field": "Perception",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline listening study.",
+  "sota": "–"
+ },
+ "M05": {
+  "choice": [
+   "MEG-MASC MEG, 1-40 Hz, 100 Hz"
+  ],
+  "field": "Laboratory MEG or EEG",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Dataset as released.",
+  "sota": "–"
+ },
+ "M06": {
+  "choice": [
+   "Brain module of Défossez et al. feeding a pretrained Whisper encoder-decoder"
+  ],
+  "field": "Recogniser trained on brain features",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Same route as the group's [concurrent] NeuSpeech; brain module from Défossez et al.",
+  "sota": "–"
+ },
+ "M07": {
+  "choice": [
+   "Whisper decoder, no external language model"
+  ],
+  "field": "No external language model",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Generation without word timings.",
+  "sota": "–"
+ },
+ "M08": {
+  "choice": [
+   "Open-vocabulary text from 4-second windows"
+  ],
+  "field": "Text",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "Window text, not sentence-aligned output.",
+  "sota": "–"
+ },
+ "M09": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–"
+ },
+ "M10": {
+  "choice": [
+   "None"
+  ],
+  "field": "None",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline.",
+  "sota": "–"
+ },
+ "M11": {
+  "choice": [
+   "Story transcripts aligned to 4-second windows"
+  ],
+  "field": "Stimulus transcripts",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "standard",
+  "note": "No sentence overlap between train and test stories (Table 1).",
+  "sota": "–"
+ },
+ "M12": {
+  "choice": [
+   "Held-out story, noise input and random-sentence baselines, no teacher forcing; no repeated runs"
+  ],
+  "field": "Test text seen in training, no brain-free control",
+  "n": 3,
+  "matched": 2,
+  "matched_tier": "confirmed (unique studies, prior)",
+  "verdict": "standard",
+  "note": "Margin over random sentences 1.00 BLEU-1 (rescored MAD row against v1 baselines); ROUGE-1, BERTScore and CER below random sentences.",
+  "sota": "NeuGPT 12.92 BLEU-1, CER 99.8, no word timings, 2024 [concurrent] [@yang2024neugpt]",
+  "usual": "Test text seen in training, no brain-free control, of 3"
+ },
+ "M13": {
+  "choice": [
+   "Laboratory MEG, offline"
+  ],
+  "field": "Laboratory",
+  "n": null,
+  "matched": null,
+  "matched_tier": "slot-filled (unique studies)",
+  "verdict": "not_applicable",
+  "note": "Offline study.",
+  "sota": "–"
+ }
+}
