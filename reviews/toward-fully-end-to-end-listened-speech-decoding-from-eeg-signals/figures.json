@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Listening to English sentences (public N400 set)"
+     ],
+     "field": "Listening to speech stimuli",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Paired EEG and stimulus audio."
+    },
+    "M02": {
+     "choice": [
+      "None beyond mel, KL and adversarial losses on the paired audio"
+     ],
+     "field": "Acoustic targets only",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No auxiliary text or phoneme loss."
+    },
+    "M03": {
+     "choice": [
+      "Pretrained VITS speech module and self-supervised EEG module, five configurations"
+     ],
+     "field": "Supervised training from scratch",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pretrained speech generator as in Neural2Speech 2023; ranking within training-run spread."
+    },
+    "M04": {
+     "choice": [
+      "Listening"
+     ],
+     "field": "Listening",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Offline perception task."
+    },
+    "M05": {
+     "choice": [
+      "128-channel scalp EEG"
+     ],
+     "field": "Research-grade scalp EEG",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Parietal and temporal subset lowers scores (Table 2)."
+    },
+    "M06": {
+     "choice": [
+      "S4 EEG encoder, flow connector, HiFi-GAN"
+     ],
+     "field": "Acoustic-feature regression plus vocoder; on ECoG, a speech-latent adaptor (Neural2Speech)",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Same bridge as Neural2Speech; mechanism of the M08 change."
+    },
+    "M07": {
+     "choice": [
+      "None"
+     ],
+     "field": "None for acoustic output",
+     "matched": null,
+     "verdict": "na",
+     "note": "Acoustic output only."
+    },
+    "M08": {
+     "choice": [
+      "Waveform from one network, no intermediate acoustic feature"
+     ],
+     "field": "Acoustic feature target; of 3 prior acoustic decoders",
+     "n": 3,
+     "matched": 3,
+     "verdict": "standard",
+     "note": "New for scalp EEG; Neural2Speech did it on listening ECoG in 2023."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Stimulus audio paired with EEG"
+     ],
+     "field": "Stimulus audio or text",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Speech resampled to 22,050 Hz for the pretrained speech module."
+    },
+    "M12": {
+     "choice": [
+      "MCD, Mel-Corr, 95% intervals over test pairs; no EEG-free reference"
+     ],
+     "field": "No EEG-free reference; of 3 prior acoustic decoders",
+     "n": 3,
+     "matched": 3,
+     "verdict": "standard",
+     "note": "Configuration ranking within the intervals; baseline an adapted envelope network."
+    },
+    "M13": {
+     "choice": [
+      "Offline, public data, one A40 GPU per configuration"
+     ],
+     "field": "Offline",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No runtime reported."
+    }
+   }
+  }
+ ]
+}

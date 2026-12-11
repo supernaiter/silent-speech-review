@@ -3559,7 +3559,8 @@
  },
  "used_by": [
   "enhancing-listened-speech-decoding-from-eeg-via-parallel-phoneme-sequence-prediction",
-  "mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors"
+  "mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors",
+  "toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals"
  ],
  "window_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": "prior = first public before 2025-11-29; [concurrent] 2025-11-29 to 2026-11-29; [later] after (target arXiv v1 2026-05-29)",
  "screen_additions_mindvoice-reconstructing-intelligible-speech-from-non-invasive-neural-signals-with-pretrained-priors": {
@@ -3744,5 +3745,261 @@
   "recall": 0.35,
   "note": "keyword pattern of this topic against the 23 records (versions included) of the 19 prior studies",
   "known_items": 23
+ },
+ "window_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": "prior = first public before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12 (target first public 2024-06, arXiv:2406.08644v1)",
+ "screen_additions_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "nosrc-arxiv-2002.12756": {
+   "title": "Speech Synthesis Using EEG (Krishna et al., ICASSP 2020)",
+   "first_public": "2020-02",
+   "decision": "include",
+   "output": "acoustic (MFCC, audio by Griffin-Lim)"
+  },
+  "nosrc-arxiv-2004.04731": {
+   "title": "Advancing Speech Synthesis using EEG (Krishna et al.)",
+   "first_public": "2020-04",
+   "decision": "exclude",
+   "reason": "speaking EEG only"
+  },
+  "arxiv-2301.07173": {
+   "title": "Towards Voice Reconstruction from EEG during Imagined Speech",
+   "first_public": "2023-01",
+   "decision": "exclude",
+   "reason": "spoken and imagined speech; any-signal reference for the mel-plus-vocoder design"
+  },
+  "arxiv-2104.13332": {
+   "title": "End-to-End Video-To-Speech Synthesis using GANs",
+   "first_public": "2021-04",
+   "decision": "exclude",
+   "reason": "video, not a brain signal; any-signal precedent for waveform output with no intermediate representation"
+  },
+  "doi-10.1038-s41598-022-27332-2": {
+   "title": "VLAAI envelope decoder",
+   "decision": "exclude",
+   "reason": "envelope-only reconstruction (cited by the target as its baseline)"
+  },
+  "arxiv-2310.04644": {
+   "title": "Neural2Speech (Li et al.)",
+   "first_public": "2023-10",
+   "decision": "exclude",
+   "reason": "intracranial (listening ECoG); cited by the target; deciding precedent for waveform output through a pretrained speech latent and HiFi-GAN"
+  },
+  "cited-angrick2019": {
+   "title": "Angrick et al. 2019",
+   "decision": "exclude",
+   "reason": "intracranial, production"
+  },
+  "cited-defossez2023": {
+   "title": "Defossez et al. 2023",
+   "decision": "exclude",
+   "reason": "retrieval of heard segments"
+  }
+ },
+ "prior_time_tally_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "window": "prior = first public before 2023-12; [concurrent] 2023-12 to 2024-12; [later] after 2024-12 (target first public 2024-06, arXiv:2406.08644v1)",
+  "population_prior_unique": 6,
+  "prior": {
+   "K19": {
+    "pids": [
+     "arxiv-1908.05743-eegasr"
+    ],
+    "first_public": "2019-08",
+    "output": "text and MFCC (separate models)",
+    "acoustic_form": "MFCC target",
+    "null_reference": false
+   },
+   "K20a": {
+    "pids": [
+     "arxiv-2001.00501-eegtransformer"
+    ],
+    "first_public": "2019-12",
+    "output": "text"
+   },
+   "KS20": {
+    "pids": [
+     "nosrc-arxiv-2002.12756"
+    ],
+    "first_public": "2020-02",
+    "output": "acoustic",
+    "acoustic_form": "MFCC target, audio by Griffin-Lim",
+    "null_reference": false,
+    "note": "listening and speaking EEG; listening condition included; quotes from arXiv v1"
+   },
+   "K20b": {
+    "pids": [
+     "arxiv-2006.01261-eegsep"
+    ],
+    "first_public": "2020-05",
+    "output": "text"
+   },
+   "CL20": {
+    "pids": [
+     "isca-clayton20_interspeech"
+    ],
+    "first_public": "2020-10",
+    "output": "acoustic",
+    "acoustic_form": "WORLD vocoder features through a VCTK-trained denoising autoencoder",
+    "null_reference": false
+   },
+   "SR23": {
+    "pids": [
+     "arxiv-2309.07701"
+    ],
+    "first_public": "2023-09",
+    "output": "text"
+   }
+  },
+  "concurrent": {
+   "CCN24": "acoustic (mel)",
+   "NS24": "text",
+   "FANG24": "acoustic (mel)",
+   "MAD24": "text",
+   "NGPT24": "text",
+   "ECHO24": "text"
+  },
+  "design_counts": [
+   {
+    "design": "text output only",
+    "n": 3,
+    "of": 6
+   },
+   {
+    "design": "acoustic output",
+    "n": 3,
+    "of": 6
+   },
+   {
+    "design": "acoustic feature target (MFCC or vocoder features)",
+    "n": 3,
+    "of": 3
+   },
+   {
+    "design": "waveform generated with no intermediate acoustic feature",
+    "n": 0,
+    "of": 3,
+    "note": "of the 3 acoustic decoders; 6 prior studies in all"
+   },
+   {
+    "design": "audio produced from predicted features (Griffin-Lim)",
+    "n": 1,
+    "of": 3,
+    "pids": [
+     "nosrc-arxiv-2002.12756"
+    ]
+   }
+  ]
+ },
+ "usual_approach_at_target_time_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "design": "acoustic feature target (MFCC or vocoder features), audio if any by Griffin-Lim",
+  "n": 3,
+  "of": 3,
+  "matched": 3,
+  "tier": "confirmed"
+ },
+ "novelty_check_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "search": "main text of every record with a brain-recording term and a direct waveform generation phrase (directly or end-to-end generating, synthesizing, reconstructing or predicting a waveform)",
+  "records": 13,
+  "read_at_matching_passage": "all 13",
+  "result": "no earlier decoder of a brain signal generates a waveform with no intermediate acoustic feature: background sentences in Angrick et al. 2019 (three records) and a dataset paper (two records), the avatar study (an evaluation sentence; spectral pipeline), a brain-assisted speech-enhancement network (noisy audio input), the target's two versions, and later work (a 2025 review stating that almost all studies decode speech features such as spectrograms first, two records; MindVoice, two records). The phrase set missed Neural2Speech (see missed_by_phrases), a brain-signal precedent with the same design.",
+  "any_signal_precedent": {
+   "arxiv-2104.13332": "video-to-speech, waveform end-to-end with no intermediate representation, 2021-04",
+   "arxiv-2310.04644": "listening ECoG, same latent-bridge design, 2023-10"
+  },
+  "missed_by_phrases": {
+   "arxiv-2310.04644": "listening ECoG, 2023-10: adaptor into a Wav2Vec2.0 latent, pretrained HiFi-GAN generator decodes waveforms; found by screening the target's reference list"
+  }
+ },
+ "read_fulltext_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": [
+  {
+   "pid": "isca-lee24c-e2eeeg",
+   "role": "target",
+   "loc": "Sec. 1",
+   "quote": "It enables single-step inference and does not require any additional pipelines such as a vocoder."
+  },
+  {
+   "pid": "nosrc-arxiv-2002.12756",
+   "role": "prior",
+   "loc": "Sec. 4 (arXiv v1)",
+   "quote": "We used Griffin Lim reconstruction [14] algorithm to convert the predicted test time MFCC or acoustic features to audio or speech waveforms."
+  },
+  {
+   "pid": "isca-clayton20_interspeech",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The latter model is trained on the VCTK speech corpus [21] to autoencode WORLD vocoder features [22]."
+  },
+  {
+   "pid": "arxiv-1908.05743-eegasr",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "to decode the Mel-frequency cepstral coefﬁcients (MFCC) features of the audio that the subjects were listening from the EEG signals"
+  },
+  {
+   "pid": "arxiv-2104.13332",
+   "role": "prior",
+   "loc": "Abstract",
+   "quote": "translates spoken video to waveform end-to-end without using any intermediate representation or separate waveform synthesis algorithm"
+  },
+  {
+   "pid": "arxiv-2301.07173",
+   "role": "prior",
+   "loc": "Sec. 3",
+   "quote": "The pretrained vocoder converts the mel-spectrogram to a reconstructed voice, which is then transformed into characters by the pretrained ASR model."
+  },
+  {
+   "pid": "arxiv-2609.37601-sense",
+   "role": "sota",
+   "loc": "Table 1",
+   "quote": "Audio FESDE [17] 11.71 ±0.04 19.14 ±0.47 0.2792 1.2125 0.0289 0.7601 FE-Phoneme [13] 10.73 ±0.06 26.53 ±0.30 0.3918 1.1360 0.0602 0.7554 SENSE 10.44 ±0.01 28.50 ±0.24 0.4039 1.0375"
+  },
+  {
+   "pid": "arxiv-2501.04844",
+   "role": "sota",
+   "loc": "Table II",
+   "quote": "CB-0 10.18 ± 0.11 9.58 ± 0.16 10.29 ± 0.35 27.10 ± 1.05 32.03 ± 1.48 28.34 ± 3.17"
+  },
+  {
+   "pid": "arxiv-2310.04644",
+   "role": "prior",
+   "loc": "Abstract; Sec. 3.1.1",
+   "quote": "a speech autoencoder is pre-trained on readily available speech corpora to decode speech waveforms from the encoded speech representations"
+  },
+  {
+   "pid": "uef-kapoor26_thesis",
+   "role": "sota",
+   "loc": "Sec. 7.4; Table 7.2",
+   "quote": "Full ﬁnetuning gives the best overall MCD for the unseen speech and unseen both test cases, improving from 10.18 to 9.87 and from 10.29 to 10.07 respectively."
+  }
+ ],
+ "state_of_the_art_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "pid": "arxiv-2609.37601-sense",
+  "year": 2026,
+  "timing": "later",
+  "metric": "N400 held-out sentences, MCD and Mel-Corr, five seeds, all models retrained",
+  "value": "10.44 dB MCD, 28.50 Mel-Corr; rerun FESDE 11.71 dB, 19.14",
+  "successor": {
+   "pid": "arxiv-2501.04844",
+   "value": "10.18 dB, 27.10 (Table II)",
+   "timing": "later"
+  },
+  "lowest_mcd_other_scorer": {
+   "pid": "uef-kapoor26_thesis",
+   "value": "9.87 dB, 51.89 Mel-Corr (other scale), Table 7.2",
+   "timing": "later",
+   "note": "master's thesis; baseline row copied from the successor"
+  },
+  "matched_gap": "SENSE reruns: 1.27 dB, 9.36 Mel-Corr; successor scorer: 1.66 dB, 13.13 Mel-Corr"
+ },
+ "known_item_recall_toward-fully-end-to-end-listened-speech-decoding-from-eeg-signals": {
+  "seeds": [
+   "arxiv-1908.05743-eegasr",
+   "arxiv-2001.00501-eegtransformer",
+   "arxiv-2006.01261-eegsep",
+   "isca-clayton20_interspeech",
+   "arxiv-2309.07701"
+  ],
+  "seed_basis": "prior studies of this review's window with source text",
+  "found": 5,
+  "recall": 1.0,
+  "pattern": "topic table pattern, this run"
  }
 }
