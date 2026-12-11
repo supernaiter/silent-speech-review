@@ -1,0 +1,12 @@
+{
+ "short": "Nothing earlier or later tests quiet whispers (45-50 dB) on held-out users; the 7.3% error is on sentences seen in training, and on new ones fine-tuning does not beat off-the-shelf Whisper.",
+ "standing": {
+  "at_publication": "no shared measure",
+  "task": "recognition of air-microphone whispers held to 45-50 dB, users held out of training",
+  "paper": "7.3% CER (9.6% WER), 13 held-out users, 100 TIMIT sentences also read by every training user; on unseen sentences 9.1% CER against 8.5% untuned [@hiraki2025silentwhisper]",
+  "prior_best": null,
+  "today": null,
+  "basis": "No earlier or later study tests this loudness and protocol; nearest earlier: one speaker at 40 dB(A), untuned Whisper large-v3, WER mostly below 10% [@fukumoto2025whisphone], and 9.22% WER on unseen speakers' ordinary whispers [@farhadipour2024wavlm]."
+ },
+ "position": "The headline, 7.3% CER (9.6% WER) for 13 users held out of training [@hiraki2025silentwhisper], has no shared measure before or since; the nearest earlier results are one speaker's faint whisper at 40 dB(A) read by untuned Whisper at mostly below 10% WER [@fukumoto2025whisphone] and 9.22% WER on unseen speakers' ordinary whispers [@farhadipour2024wavlm]. Its own extended test undoes the main claim: on sentences absent from training the fine-tuned model scores 9.1% CER against 8.5% untuned (Fig. 4), so the 17.0% to 7.3% gain rests on the 100 sentences every training user also read. Evaluation (M12) is behind: such overlap cut whisper phone error from 35.9% to 13.7% in [@chang2020whisper], and 3 of 5 earlier trained recognizers whose split was read test on unseen sentences (Appendix). The training recipe (M03) is standard: fine-tuning a large pretrained speech model on whispers predates it [@rekimoto2022dualvoice; @farhadipour2024wavlm]. The speaking mode (M04) is standard: inaudible murmur was recognized from 2003 [@nakajima2003nam] and soft or faint whisper by 2 of 38 earlier recognizers (Appendix), and the new loudness bar reports no calibration (§III.B)."
+}

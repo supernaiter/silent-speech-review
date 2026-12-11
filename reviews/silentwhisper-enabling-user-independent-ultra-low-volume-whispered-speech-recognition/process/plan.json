@@ -1,0 +1,52 @@
+{
+ "target": "doi-10.1109-access.2025.3612004",
+ "all_pids": [
+  "doi-10.1109-access.2025.3612004"
+ ],
+ "changed": [
+  "M03",
+  "M04"
+ ],
+ "incidental": [
+  "M12",
+  "M13"
+ ],
+ "inherited": {
+  "M01": "Prompted read TIMIT sentences, as in wTIMIT-style whisper corpora",
+  "M02": "Text transcripts",
+  "M05": "Air microphone, as in whisper recognition",
+  "M06": "Whisper large-v3 (Radford et al.)",
+  "M07": "Open vocabulary of the base model",
+  "M08": "Text",
+  "M09": "None",
+  "M10": "None",
+  "M11": "Prompted labels"
+ },
+ "topics": [
+  {
+   "slot": "M04",
+   "topic": "quiet-speech-recognition-production-mode",
+   "inclusion_rule": "Speech recognizers with text output whose test input is an acoustic recording of unvoiced or quiet speech (whisper at any loudness, soft or faint whisper, non-audible murmur, ingressive or subvocal speech); classified by speaking mode and whether loudness is held to a measured target.",
+   "pattern": "whisper|murmur|NAM|low volume|soft whisper|ingressive in titles and component text, plus the target reference list",
+   "design_field": "speaking mode and loudness at test",
+   "metric": "CER/WER with speakers, sentences and loudness"
+  },
+  {
+   "slot": "M03",
+   "topic": "whispered-speech-recognizer-training-and-test-speakers",
+   "inclusion_rule": "Same population; classified by how the recognizer is obtained.",
+   "pattern": "same",
+   "design_field": "training approach",
+   "metric": "WER/CER on whispered test speakers"
+  },
+  {
+   "slot": "M12",
+   "topic": "quiet-speech-recognition-test-sentence-overlap",
+   "inclusion_rule": "Same population; among prior trained recognizers whose split was read, whether test sentences occur in training.",
+   "pattern": "same",
+   "design_field": "test sentence overlap",
+   "metric": "error rate with and without sentence overlap"
+  }
+ ],
+ "notes": "M12 gets a section because the unseen-sentence result undercuts the claims that fine-tuning learned general features of quiet whispers and offers a scalable path (Sec. VI.A-B). M04 is ahead by design (live loudness band, absent among 38 prior recognizers and in a full-text check); its calibration and value are separate findings."
+}
