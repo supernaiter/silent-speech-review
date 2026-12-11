@@ -1,0 +1,12 @@
+{
+ "short": "Best published CER on the multi-speaker CNVSRC split under 2025 challenge data (28.39% vs a 31.91% baseline); new LLM rewriting of N-best lists; test partition appears to be a dev subset.",
+ "standing": {
+  "at_publication": "new best",
+  "task": "multi-speaker Mandarin VSR, CNVSRC-Multi development split, CNVSRC 2025 fixed-track training data, CER",
+  "paper": "28.39% CER (v1 and v2 Table I); 7.89% CMLR added in v2",
+  "prior_best": "31.91% CNVSRC 2025 baseline as reported in Table I [@sun2025vallrpin]; best earlier challenge system on the development split 43.23% with less data [@wang2024npuaslp]; CMLR: 9.1% CMLR-only and 8.0% best of ten runs with 1,520 h extra pre-training [@ma2022visual]",
+  "today": "28.39% [@sun2025vallrpin]; no later study in the Appendix population reports this split",
+  "basis": "No other published system uses the same split and training data; the CNVSRC 2024 winner's 34.29% is on the Eval partition with less data [@wang2024npuaslp]."
+ },
+ "position": "At first public in December 2025, VALLR-Pin's 28.39% CER on the multi-speaker CNVSRC development split with CNVSRC 2025 fixed-track data was the best published figure there, 3.52 points below the 31.91% challenge baseline [@sun2025vallrpin]<!--calc-->; the best earlier challenge system had 43.23% there with less data [@wang2024npuaslp]. The 7.89% CMLR result added in the second version is 1.21 points below the 9.1% of Ma et al.'s CMLR-only model, which its 9.10% baseline matches, and 0.11 points below their best of ten runs, 8.0%, which used 1,520 h of extra audio-visual pre-training [@ma2022visual]<!--calc-->. The language stage (M07, ahead) is new by design: no earlier Mandarin lip reader in the Appendix rewrites an N-best list with predicted pinyin through an LLM fine-tuned on its own errors, and on the self-collected set it gives most of the measured gain (1.74 of 3.11 points), while on CNVSRC and CMLR the two stages are not separated<!--calc-->. The parallel pinyin decoder (M06) is standard, since LipFormer already trained pinyin and characters jointly [@xue2023lipformer]. The weakest point is the test partition, which appears to be a development subset under a column the first version labels \"Eval\", and no run tests whether pinyin helps the LLM beyond the N-best list."
+}

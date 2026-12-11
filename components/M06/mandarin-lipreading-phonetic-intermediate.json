@@ -2244,6 +2244,34 @@
    "loc": "Table IV",
    "quote": "w/o phoneme and viseme 35.25 49.78",
    "timing": "later"
+  },
+  {
+   "pid": "arxiv-1908.04917",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "a three-stage cascade network, CSSMCM, is proposed",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
+  },
+  {
+   "pid": "arxiv-2302.02141",
+   "role": "prior",
+   "loc": "Sec. III-G",
+   "quote": "We jointly optimize the loss function of these two processes.",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
+  },
+  {
+   "pid": "arxiv-2308.08488",
+   "role": "prior",
+   "loc": "Sec. I",
+   "quote": "a direct frame-level mapping from lip shapes to syllables",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
+  },
+  {
+   "pid": "arxiv-2202.13084",
+   "role": "sota",
+   "loc": "Table 3",
+   "quote": "Ours LRW+LRS2+LRS3+AVSpeech CMLR 1 520 8.1±0.05 8.0",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
   }
  ],
  "known_item_recall": {
@@ -2262,7 +2290,8 @@
   "confirmed_in_text": true
  },
  "used_by": [
-  "a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading"
+  "a-cascade-sequence-to-sequence-model-for-chinese-mandarin-lip-reading",
+  "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
  ],
  "tally": {
   "slot_filled_unique": 7345,
@@ -2293,5 +2322,768 @@
   "unread": 190,
   "confirmed_unique": 0,
   "known_item_recall": 1.0
+ },
+ "inclusion_rule_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": "Mandarin lip-reading decoders: text-output lip-reading, VSR or AVSR systems that take lip or face video at test and report a result on a Mandarin corpus (LRW-1000, CMLR, CAS-VSR, CN-CVS, CNVSRC, MAVD, MISP, Chinese-LiPS, own corpora), including dataset and challenge papers that report baseline decoders. Excluded: surveys, analyses without a Mandarin decoder, citation-only mentions, non-Mandarin decoders, synthesis. Candidates: every collection paper whose main text names a Mandarin lip-reading corpus at least twice, plus the studies of the topic table and every decoder the target cites; versions merged by title. Dated by first-public month against 2025-12 (prior before 2025-06; concurrent 2025-06 to 2026-06). Design compared: how pinyin or syllables enter training: a pinyin cascade (characters decoded from predicted pinyin), a parallel auxiliary pinyin or syllable target on a shared visual encoder, or direct characters or word classes with no pinyin target. Each study labelled once from its method section.",
+ "dated_counts_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": {
+  "population_unique": 58,
+  "prior": 46,
+  "concurrent": 9,
+  "later": 1,
+  "prior_designs": {
+   "direct characters or word classes": 40,
+   "pinyin cascade": 3,
+   "syllable auxiliary pre-training": 1,
+   "no source text": 2
+  },
+  "prior_pinyin_cascade": [
+   "doi-10.1609-aaai.v33i01.33019211",
+   "arxiv-1908.04917",
+   "arxiv-2302.02141"
+  ],
+  "prior_syllable_auxiliary": [
+   "arxiv-2308.08488"
+  ],
+  "concurrent_pinyin_cascade": [
+   "aaai-38133-linprovsr"
+  ],
+  "named_by_target_citation": "CTCH-LipNet (cascaded pinyin and character transformers), cited in LipFormer Sec. II; Luo et al. 2025 hard-sample semantic reconstruction (target reference 3, same group)",
+  "studies": [
+   {
+    "study": "LRW-1000",
+    "pids": [
+     "arxiv-1810.06990"
+    ],
+    "first_public": "2018-10",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "LipCH-Net",
+    "pids": [
+     "doi-10.1609-aaai.v33i01.33019211"
+    ],
+    "first_public": "2019-01",
+    "timing": "prior",
+    "design": "pinyin_cascade"
+   },
+   {
+    "study": "CSSMCM",
+    "pids": [
+     "arxiv-1908.04917",
+     "doi-10.1145-3338533.3366579"
+    ],
+    "first_public": "2019-08",
+    "timing": "prior",
+    "design": "pinyin_cascade"
+   },
+   {
+    "study": "Multi-Grained ST",
+    "pids": [
+     "arxiv-1908.11618"
+    ],
+    "first_public": "2019-08",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "LIBS",
+    "pids": [
+     "arxiv-1911.11502",
+     "doi-10.1609-aaai.v34i04.6174"
+    ],
+    "first_public": "2019-11",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "TCN lipreading",
+    "pids": [
+     "arxiv-2001.08702"
+    ],
+    "first_public": "2020-01",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "RoI selection",
+    "pids": [
+     "arxiv-2003.03206"
+    ],
+    "first_public": "2020-03",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "PCPG",
+    "pids": [
+     "arxiv-2003.03983"
+    ],
+    "first_public": "2020-03",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Deformation flow",
+    "pids": [
+     "arxiv-2003.05709"
+    ],
+    "first_public": "2020-03",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "MIM",
+    "pids": [
+     "arxiv-2003.06439"
+    ],
+    "first_public": "2020-03",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "SBL multilingual",
+    "pids": [
+     "arxiv-2005.03846"
+    ],
+    "first_public": "2020-05",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Distilled efficient",
+    "pids": [
+     "arxiv-2007.06504"
+    ],
+    "first_public": "2020-07",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "DC-TCN",
+    "pids": [
+     "arxiv-2009.14233",
+     "cvf-ma21-dctcn"
+    ],
+    "first_public": "2020-09",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Without pains",
+    "pids": [
+     "arxiv-2011.07557"
+    ],
+    "first_public": "2020-11",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "LipSound2",
+    "pids": [
+     "arxiv-2112.04748",
+     "doi-10.1109-tnnls.2022.3191677"
+    ],
+    "first_public": "2021-12",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "DMCLR",
+    "pids": [
+     "ieee-9777678-dmclr"
+    ],
+    "first_public": "2022",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Relative dynamic",
+    "pids": [
+     "pmc-9147953-reldyn",
+     "pmc-9147953-reldyn-lipread",
+     "doi-10.3390-s22103732"
+    ],
+    "first_public": "2022",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Ma et al. multilingual",
+    "pids": [
+     "arxiv-2202.13084",
+     "doi-10.1038-s42256-022-00550-z",
+     "doi-10.21203-rs.3.rs-1386805-v1"
+    ],
+    "first_public": "2022-02",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "MABM",
+    "pids": [
+     "arxiv-2204.01265",
+     "cvf-kim21-mabm"
+    ],
+    "first_public": "2022-04",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Multi-head visual-audio memory",
+    "pids": [
+     "arxiv-2204.01725"
+    ],
+    "first_public": "2022-04",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "LipFormer",
+    "pids": [
+     "arxiv-2302.02141",
+     "doi-10.1109-tcsvt.2023.3282224"
+    ],
+    "first_public": "2023-02",
+    "timing": "prior",
+    "design": "pinyin_cascade"
+   },
+   {
+    "study": "MixSpeech",
+    "pids": [
+     "arxiv-2303.05309",
+     "cvf23-cheng_mixspeech"
+    ],
+    "first_public": "2023-03",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Cross-lingual VSR reps",
+    "pids": [
+     "arxiv-2303.09455"
+    ],
+    "first_public": "2023-03",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "MTLAM",
+    "pids": [
+     "arxiv-2305.04542"
+    ],
+    "first_public": "2023-05",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "MAVD",
+    "pids": [
+     "arxiv-2306.02263",
+     "isca-wang23o-mavd"
+    ],
+    "first_public": "2023-06",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Lip-subword AVSR",
+    "pids": [
+     "arxiv-2308.08488"
+    ],
+    "first_public": "2023-08",
+    "timing": "prior",
+    "design": "syllable_aux"
+   },
+   {
+    "study": "Separable hidden units",
+    "pids": [
+     "arxiv-2310.05058",
+     "bmvc23-separable-vsr"
+    ],
+    "first_public": "2023-10",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "GUA-Speech CNVSRC 2023",
+    "pids": [
+     "arxiv-2312.07254"
+    ],
+    "first_public": "2023-12",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "NPU-ASLP-LiAuto CNVSRC 2023",
+    "pids": [
+     "arxiv-2401.06788"
+    ],
+    "first_public": "2024-01",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Dropout modality bias",
+    "pids": [
+     "arxiv-2403.04245",
+     "cvf-dai24-modalbias",
+     "cvf-dai24-modalitybias",
+     "cvf24-dai_modality"
+    ],
+    "first_public": "2024-03",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "JEP-KD (same group)",
+    "pids": [
+     "arxiv-2403.18843"
+    ],
+    "first_public": "2024-03",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Multi-scale multi-encoder",
+    "pids": [
+     "arxiv-2404.05466"
+    ],
+    "first_public": "2024-04",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "CNVSRC 2023",
+    "pids": [
+     "arxiv-2406.10313",
+     "isca-chen24y-cnvsrc"
+    ],
+    "first_public": "2024-06",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "SyncVSR",
+    "pids": [
+     "arxiv-2406.12233",
+     "isca-ahn24-syncvsr",
+     "in24-syncvsr",
+     "isca-ahn24_interspeech"
+    ],
+    "first_public": "2024-06",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "NPU-ASLP CNVSRC 2024",
+    "pids": [
+     "arxiv-2408.02369"
+    ],
+    "first_public": "2024-08",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "RAL",
+    "pids": [
+     "arxiv-2409.05307",
+     "arxiv-2409.05307-ral-lipreading"
+    ],
+    "first_public": "2024-09",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Information-theoretic AV analysis",
+    "pids": [
+     "arxiv-2409.19575"
+    ],
+    "first_public": "2024-09",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "AlignVSR",
+    "pids": [
+     "arxiv-2410.16438",
+     "arxiv-2410-16438-alignvsr"
+    ],
+    "first_public": "2024-10",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "AudioVSR",
+    "pids": [
+     "acl-2024emnlp858-audiovsr"
+    ],
+    "first_public": "2024",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Target speaker lipreading",
+    "pids": [
+     "arxiv-2502.05758",
+     "doi-10.1016-j.eswa.2025.126741"
+    ],
+    "first_public": "2025-02",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "Chinese-LiPS",
+    "pids": [
+     "arxiv-2504.15066"
+    ],
+    "first_public": "2025-04",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "PTM Swin3D",
+    "pids": [
+     "doi-10.3390-s25082366",
+     "mdpi-s25082366_ptm",
+     "pmc-12031098-ptmst3d",
+     "pmc-12031098-st3d-ptm"
+    ],
+    "first_public": "2025-04",
+    "timing": "prior",
+    "design": "no_text"
+   },
+   {
+    "study": "SwinLip",
+    "pids": [
+     "arxiv-2505.04394"
+    ],
+    "first_public": "2025-05",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "CNVSRC 2024",
+    "pids": [
+     "arxiv-2506.02010",
+     "isca-liu25g-cnvsrc2024"
+    ],
+    "first_public": "2025-05",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "LLM VSR (Liu et al.)",
+    "pids": [
+     "arxiv-2506.02012"
+    ],
+    "first_public": "2025-05",
+    "timing": "prior",
+    "design": "direct"
+   },
+   {
+    "study": "SIFLip",
+    "pids": [
+     "arxiv-2506.07572"
+    ],
+    "first_public": "2025-06",
+    "timing": "concurrent",
+    "design": "direct"
+   },
+   {
+    "study": "TD3Net",
+    "pids": [
+     "arxiv-2506.16073"
+    ],
+    "first_public": "2025-06",
+    "timing": "concurrent",
+    "design": "direct"
+   },
+   {
+    "study": "GLip",
+    "pids": [
+     "arxiv-2509.16031",
+     "arxiv-2509-16031-glip"
+    ],
+    "first_public": "2025-09",
+    "timing": "concurrent",
+    "design": "direct"
+   },
+   {
+    "study": "MVIB-Lip",
+    "pids": [
+     "entropy-27-01121-mviblip",
+     "doi-10.3390-e27111121",
+     "entropy-27-1121-mvib",
+     "pmc-12651204-mviblip"
+    ],
+    "first_public": "2025",
+    "timing": "concurrent",
+    "design": "direct"
+   },
+   {
+    "study": "LinProVSR",
+    "pids": [
+     "aaai-38133-linprovsr"
+    ],
+    "first_public": "2026",
+    "timing": "concurrent",
+    "design": "pinyin_cascade"
+   },
+   {
+    "study": "CMTD",
+    "pids": [
+     "rs-10510743-cmtd",
+     "rsquare-10510743-cmtd",
+     "doi-10.21203-rs.3.rs-10510743-v1",
+     "doi-10.21203-rs.3.rs-10510743.v1",
+     "doi-10.21203-rs.3.rs-10510743v1"
+    ],
+    "first_public": "2026",
+    "timing": "date unresolved (2026)",
+    "design": "direct"
+   },
+   {
+    "study": "MA-LipNet",
+    "pids": [
+     "arxiv-2601.20881",
+     "arxiv-2601-20881-malipnet",
+     "arxiv-2601.20881-malipnet"
+    ],
+    "first_public": "2026-01",
+    "timing": "concurrent",
+    "design": "direct"
+   },
+   {
+    "study": "Cascade-free",
+    "pids": [
+     "arxiv-2603.21808",
+     "arxiv-2603-21808-mandarin"
+    ],
+    "first_public": "2026-03",
+    "timing": "concurrent",
+    "design": "direct"
+   },
+   {
+    "study": "Seeing the Context",
+    "pids": [
+     "arxiv-2603.07263",
+     "arxiv-2603-07263-cavsr",
+     "arxiv-2603-07263-ctxavsr"
+    ],
+    "first_public": "2026-03",
+    "timing": "concurrent",
+    "design": "direct"
+   },
+   {
+    "study": "M2S-AVSR",
+    "pids": [
+     "arxiv-2606.05763",
+     "arxiv-2606-05763-m2savsr"
+    ],
+    "first_public": "2026-06",
+    "timing": "concurrent",
+    "design": "direct"
+   },
+   {
+    "study": "LoopVSR",
+    "pids": [
+     "arxiv-2608.13610",
+     "arxiv-2608-13610-loopvsr"
+    ],
+    "first_public": "2026-08",
+    "timing": "later",
+    "design": "direct"
+   },
+   {
+    "study": "DeepLip",
+    "pids": [
+     "ijraset-77475-deeplip"
+    ],
+    "first_public": "2026",
+    "timing": "date unresolved (2026)",
+    "design": "direct"
+   },
+   {
+    "study": "Luo et al. 2025, hard-sample semantic reconstruction (same group; target reference 3)",
+    "pids": [],
+    "doi": "10.1016/j.dsp.2025.105066",
+    "first_public": "2025-02",
+    "timing": "prior",
+    "design": "no_text"
+   }
+  ],
+  "excluded": [
+   {
+    "pid": "ieee-9272286-vislrs2",
+    "reason": "no Mandarin result"
+   },
+   {
+    "pid": "ieee-9522117-alrsurvey",
+    "reason": "survey"
+   },
+   {
+    "pid": "arxiv-2109.06692",
+    "reason": "non-Mandarin dataset"
+   },
+   {
+    "pid": "arxiv-2110.06507",
+    "reason": "viseme analysis, no Mandarin decoder"
+   },
+   {
+    "pid": "arxiv-2110.07879",
+    "reason": "survey"
+   },
+   {
+    "pid": "arxiv-2202.13403",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2205.10839",
+    "reason": "survey"
+   },
+   {
+    "pid": "arxiv-2205.10839-vsa-survey",
+    "reason": "survey"
+   },
+   {
+    "pid": "isca-anwar23-muavic",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2301.10180",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2303.00628",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2304.04068",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2306.08314",
+    "reason": "survey"
+   },
+   {
+    "pid": "arxiv-2310-04858-romanian",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2310.04858",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "acisc-6479124-inlip",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "pmc-10894270-liptospeech",
+    "reason": "lip-to-speech synthesis"
+   },
+   {
+    "pid": "w4400733400-turkish24",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2402.11520",
+    "reason": "no Mandarin result"
+   },
+   {
+    "pid": "arxiv-2403.16071",
+    "reason": "citation only"
+   },
+   {
+    "pid": "isca-nguyen25d-vicocktail",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2506.04635",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2508.07233",
+    "reason": "citation only"
+   },
+   {
+    "pid": "arxiv-2508.07233-landvfe",
+    "reason": "citation only"
+   },
+   {
+    "pid": "arxiv-2510-22716-lrwpersian",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2510.22716",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "pmc-12943970-jmsc",
+    "reason": "audio-visual event task, CMLR is a module name"
+   },
+   {
+    "pid": "pmc-13527132-urdu",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "pmc-13527132-urdulip",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "w7164654225-urdu",
+    "reason": "non-Mandarin"
+   },
+   {
+    "pid": "arxiv-2603.11877",
+    "reason": "survey"
+   },
+   {
+    "pid": "arxiv-2512-20032-vallrpin",
+    "reason": "target"
+   },
+   {
+    "pid": "arxiv-2512.20032",
+    "reason": "target"
+   }
+  ],
+  "date_unresolved": 2,
+  "dating": "first-public month from the v1 stamp; window by month",
+  "same_group_prior": "Luo et al. 2025 (doi 10.1016/j.dsp.2025.105066), no source text, design unclassified; JEP-KD 2024 (direct characters)"
+ },
+ "usual_approach_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": {
+  "design": "direct characters or word classes with no pinyin target",
+  "n": 40,
+  "tier": "pattern match",
+  "population_unique": 46,
+  "pids": [
+   "arxiv-2202.13084",
+   "arxiv-2408.02369",
+   "arxiv-2410.16438",
+   "arxiv-1911.11502"
+  ],
+  "note": "prior Mandarin lip-reading decoders before 2025-06 (v1 month); pinyin cascade 3 (LipCH-Net, CSSMCM, LipFormer, all read); syllable auxiliary pre-training 1 (Dai et al., read); no source text 2 (incl. same-group Luo et al. 2025)"
+ },
+ "state_of_the_art_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": {
+  "pid": "arxiv-2202.13084",
+  "year": 2022,
+  "metric": "CMLR test CER, best of ten runs with 1,520 h extra audio-visual pre-training and an external-text LM (mean 8.1±0.05); CMLR-only model 9.1±0.05, matching the target's 9.10 baseline. Target v2: 7.89",
+  "value": 8.0,
+  "unit": "% CER",
+  "timing": "prior"
+ },
+ "known_item_recall_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": {
+  "seeds_in_wiki": 7,
+  "found": 7,
+  "recall": 1.0,
+  "missed": [],
+  "seeds": [
+   "arxiv-2202.13084",
+   "arxiv-1911.11502",
+   "arxiv-1908.04917",
+   "arxiv-2406.10313",
+   "arxiv-2506.02010",
+   "arxiv-2506.02012",
+   "arxiv-2505.04394"
+  ]
  }
 }

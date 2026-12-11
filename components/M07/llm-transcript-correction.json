@@ -4844,6 +4844,48 @@
    "loc": "Sec. 3.5; Sec. 4.3",
    "quote": "we apply generative error correction by producing 10 candidate sentences using 10 random seeds of the same encoder model",
    "used_by": "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition"
+  },
+  {
+   "pid": "arxiv-2506.02012",
+   "role": "prior",
+   "loc": "Sec. 2.3",
+   "quote": "Through this iterative process, the model learns self",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
+  },
+  {
+   "pid": "arxiv-2506.02012",
+   "role": "sota",
+   "loc": "Table 4",
+   "quote": "+ CAID 39.90% 38.18%",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
+  },
+  {
+   "pid": "arxiv-2501.04038",
+   "role": "prior",
+   "loc": "Sec. 1",
+   "quote": "GER employs LLMs to map the correct transcription from the N-best hypotheses decoded by ASR systems",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
+  },
+  {
+   "pid": "arxiv-2503.21408",
+   "role": "prior",
+   "loc": "Sec. 3.6",
+   "quote": "on text-based phoneme→sentence datasets",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
+  },
+  {
+   "pid": "arxiv-2403.05583",
+   "role": "prior",
+   "loc": "Sec. 4.5",
+   "quote": "the topk beams from beam search or from an ensemble of models",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
+  },
+  {
+   "pid": "arxiv-2408.02369",
+   "role": "prior",
+   "loc": "Sec. 3; Table 1",
+   "quote": "we achieve CERs of 30.4679% for Task 1 and 34.2955% for Task 2",
+   "by": "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
   }
  ],
  "known_item_recall": {
@@ -4894,7 +4936,8 @@
  "used_by": [
   "a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition",
   "eeg-to-voice-decoding-of-spoken-and-imagined-speech-using-non-invasive-eeg",
-  "from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach"
+  "from-silent-signals-to-natural-language-a-dual-stage-transformer-llm-approach",
+  "vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance"
  ],
  "inclusion_rule_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": "Published rule, applied to the setting population and dated against 2024-03: the use-time language prior of non-acoustic text decoders, with the design of interest being a pretrained neural or large language model applied to several decoder hypotheses (beam list or outputs of several models) to rescore, select or rewrite the transcript. Boundary: language models used only to build training targets, decoders whose language model works inside the network, and related-work mentions are excluded; versions merged by title.",
  "dated_counts_a-cross-modal-approach-to-silent-speech-with-llm-enhanced-recognition": {
@@ -5031,6 +5074,69 @@
    "arxiv-2412.17227",
    "arxiv-2603.14002",
    "doi-10.1038-s41586-023-06377-x"
+  ]
+ },
+ "inclusion_rule_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": "Mandarin lip-reading decoders: text-output lip-reading, VSR or AVSR systems that take lip or face video at test and report a result on a Mandarin corpus (LRW-1000, CMLR, CAS-VSR, CN-CVS, CNVSRC, MAVD, MISP, Chinese-LiPS, own corpora), including dataset and challenge papers that report baseline decoders. Excluded: surveys, analyses without a Mandarin decoder, citation-only mentions, non-Mandarin decoders, synthesis. Candidates: every collection paper whose main text names a Mandarin lip-reading corpus at least twice, plus the studies of the topic table and every decoder the target cites; versions merged by title. Dated by first-public month against 2025-12 (prior before 2025-06; concurrent 2025-06 to 2026-06). Narrowed for this review to the same Mandarin lip-reading population, classified by the use-time language stage its method names: a large language model that decodes or rewrites the transcript, a text-side pinyin-to-character model, system combination (ROVER), or none beyond the recognizer's own beam search.",
+ "dated_counts_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": {
+  "population_unique": 58,
+  "prior": 46,
+  "prior_designs": {
+   "large language model as decoder": 1,
+   "LLM rewriting an N-best list": 0,
+   "no large language model stage": 43,
+   "no source text": 2
+  },
+  "prior_llm": [
+   "arxiv-2506.02012"
+  ],
+  "prior_text_side_pinyin_stage": [
+   "doi-10.1609-aaai.v33i01.33019211",
+   "arxiv-1908.04917",
+   "arxiv-2302.02141"
+  ],
+  "prior_rover": [
+   "arxiv-2408.02369"
+  ],
+  "cross_signal_priors_read": {
+   "fine-tuned LLM over recognizer outputs, silent EMG": "arxiv-2403.05583",
+   "LLM generative error correction over N-best, audio-visual": "arxiv-2501.04038",
+   "LLM fine-tuned on text-derived phonemes, English VSR": "arxiv-2503.21408"
+  },
+  "note": "LLM-term mentions in two other prior studies are a loss name (SyncVSR) and a future-work remark (CNVSRC 2024)",
+  "within_no_llm": {
+   "text-side pinyin-to-character stage": 3,
+   "ROVER system combination named": 1
+  },
+  "dating": "first-public month from the v1 stamp",
+  "acoustic_asr_priors_named_by_target": "Li et al. 2025 pinyin-aware LLM correction for Mandarin ASR (target reference 16); ProGRes, LLM over ASR N-best lists (target reference 15)"
+ },
+ "usual_approach_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": {
+  "design": "no large language model stage (recognizer beam search, some with an external language model or a pinyin-to-character stage)",
+  "n": 43,
+  "tier": "pattern match",
+  "population_unique": 46,
+  "pids": [
+   "arxiv-2202.13084",
+   "arxiv-2408.02369",
+   "arxiv-1908.04917"
+  ],
+  "note": "prior Mandarin lip-reading decoders; one uses an LLM as the decoder (Liu et al., read); none rewrites an N-best list with an LLM"
+ },
+ "state_of_the_art_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": {
+  "pid": "arxiv-2506.02012",
+  "year": 2025,
+  "metric": "CNVSRC.Single test CER, Qwen2.5-32B-Instruct decoder with context-aware iterative decoding (single speaker; not the multi-speaker set)",
+  "value": 38.18,
+  "unit": "% CER",
+  "timing": "prior"
+ },
+ "known_item_recall_vallr-pin-uncertainty-factorized-visual-speech-recognition-for-mandarin-with-pinyin-guidance": {
+  "seeds_in_wiki": 1,
+  "found": 1,
+  "recall": 1.0,
+  "missed": [],
+  "seeds": [
+   "arxiv-2506.02012"
   ]
  }
 }

@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Voiced speech video (CN-CVS, CNVSRC)"
+     ],
+     "field": "Voiced speech corpora",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No participant action at training time."
+    },
+    "M02": {
+     "choice": [
+      "Character transcripts; toneless pinyin from text"
+     ],
+     "field": "Text labels",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Pinyin labels derived from transcripts."
+    },
+    "M03": {
+     "choice": [
+      "Supervised training; LLM LoRA on own errors"
+     ],
+     "field": "Supervised training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "LLM tuning judged under M07."
+    },
+    "M04": {
+     "choice": [
+      "Voiced speech; video only at test"
+     ],
+     "field": "Voiced speech",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M05": {
+     "choice": [
+      "RGB lip crops"
+     ],
+     "field": "Mouth crops",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M06": {
+     "choice": [
+      "Parallel toneless-pinyin decoder, 397 units"
+     ],
+     "field": "Direct characters or words; of 46 prior",
+     "n": 46,
+     "matched": 40,
+     "verdict": "standard",
+     "note": "Joint pinyin and character loss in [@xue2023lipformer]."
+    },
+    "M07": {
+     "choice": [
+      "Qwen3-4B with LoRA on N-best plus pinyin"
+     ],
+     "field": "No LLM stage; of 46 prior",
+     "n": 46,
+     "matched": 43,
+     "verdict": "ahead",
+     "note": "LLM decoder in [@liu2025leveraging]; no prior N-best rewriting."
+    },
+    "M08": {
+     "choice": [
+      "Mandarin characters"
+     ],
+     "field": "Characters",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Unchanged."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "Mostly absent",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Appears to be the validation part of CNVSRC-Multi.Dev"
+     ],
+     "field": "Official test partitions",
+     "matched": null,
+     "verdict": "missing",
+     "note": "v1 header says Eval, v2 says Dev."
+    },
+    "M12": {
+     "choice": [
+      "One CER per system; no spread"
+     ],
+     "field": "One number per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Self-collected set undescribed."
+    },
+    "M13": {
+     "choice": [
+      "No latency or cost of the 4B stage"
+     ],
+     "field": "Mostly not reported",
+     "matched": null,
+     "verdict": "missing",
+     "note": "LLM stage adds inference cost."
+    }
+   }
+  }
+ ]
+}
