@@ -1,0 +1,132 @@
+{
+ "figures": [
+  {
+   "id": "components",
+   "kind": "mechanism",
+   "title": "This paper in the 13 components, against the field",
+   "subtitle": "Each box: what this paper does, then common practice across all sensors and how many ledger papers share it.",
+   "caption": "Verdicts compare the paper's choice for each component with common practice across 8,995 ledger entries on any sensor (silent speech, brain-to-text, lip reading).",
+   "slots": {
+    "M01": {
+     "choice": [
+      "Read letters and digits (benchmark corpora)"
+     ],
+     "field": "Benchmark corpora as released",
+     "matched": null,
+     "verdict": "standard",
+     "note": "AVLetters, CUAVE; extra unlabeled AVLetters2, Stanford and TIMIT data for feature learning."
+    },
+    "M02": {
+     "choice": [
+      "Audio as unlabeled reconstruction target for video features"
+     ],
+     "field": "No audio in visual feature training, of 12 earlier",
+     "n": 7388,
+     "matched": 12,
+     "verdict": "ahead",
+     "note": "AVLetters lead over the best earlier result disappears when audio reconstruction is removed (Sec. 4.7); extra unlabeled corpora in feature learning."
+    },
+    "M03": {
+     "choice": [
+      "Sparse RBM pretraining, autoencoder fine-tuning, linear SVM"
+     ],
+     "field": "Supervised HMM or SVM training",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Selection data for the sparsity target not stated (Sec. 4)."
+    },
+    "M04": {
+     "choice": [
+      "Zero input for absent modality; feature fusion"
+     ],
+     "field": "Test-time stream fusion in HMMs",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Fusion helps only at 0 dB; shared representation below its own CCA baseline (Table 4)."
+    },
+    "M05": {
+     "choice": [
+      "Detector-cropped mouth region; spectrogram"
+     ],
+     "field": "Tracked mouth region",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Authors concede no pose or perspective correction (Sec. 4.3)."
+    },
+    "M06": {
+     "choice": [
+      "Stacked sparse RBM and deep autoencoder features"
+     ],
+     "field": "Hand-engineered visual features, of 12 earlier",
+     "n": 7388,
+     "matched": 11,
+     "verdict": "standard",
+     "note": "Without the audio cue the learned features stay below local binary patterns (54.2% against 58.85%)."
+    },
+    "M07": {
+     "choice": [
+      "None (isolated classes)"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Closed-set classification."
+    },
+    "M08": {
+     "choice": [
+      "Letter, digit or syllable class"
+     ],
+     "field": "Letter or word class",
+     "matched": null,
+     "verdict": "standard",
+     "note": "McGurk test uses three syllable classes."
+    },
+    "M09": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M10": {
+     "choice": [
+      "None"
+     ],
+     "field": "None",
+     "matched": null,
+     "verdict": "na",
+     "note": "Offline study."
+    },
+    "M11": {
+     "choice": [
+      "Own odd/even CUAVE speaker split"
+     ],
+     "field": "Per-paper CUAVE splits",
+     "matched": null,
+     "verdict": "standard",
+     "note": "No fixed CUAVE protocol existed (Sec. 4.2); the split is reused by later deep-learning work."
+    },
+    "M12": {
+     "choice": [
+      "Accuracy, ± 2 s.d., run count not given"
+     ],
+     "field": "One accuracy per system",
+     "matched": null,
+     "verdict": "standard",
+     "note": "AVLetters lead exceeds the stated spread; no significance test."
+    },
+    "M13": {
+     "choice": [
+      "Not reported"
+     ],
+     "field": "Not reported",
+     "matched": null,
+     "verdict": "standard",
+     "note": "Offline benchmark study."
+    }
+   }
+  }
+ ]
+}

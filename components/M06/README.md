@@ -135,6 +135,46 @@ Topics searched for this component across the whole field, and the confirmed pap
 - Inclusion rule: Studies that restore a target speaker's speech from talking-face or lip video together with damaged input audio (additive noise, competing talkers, or missing segments): audio-visual speech enhancement, separation, inpainting or resynthesis. The design compared is how the restored speech is produced: a mask or filter applied to the noisy mixture, generative resynthesis (vocoder, diffusion, flow matching), inpainting of gaps from the audio context and the video, and conditioning on a transcript or predicted text. Boundary: video-to-speech without input audio, text-only audio-visual recognition and talking-head generation are excluded; a study counts under every design its full text names (upper bound, related-work mentions included); versions count once by ledger key.
 - Used in: [Read My Lips: Context-aware Lip Reading Using Language and Audio-Visual Models](../../reviews/read-my-lips-context-aware-lip-reading-using-language-and-audio-visual-models/)
 
+## avletters-cuave-learned-visual-features
+
+- Table: [`avletters-cuave-learned-visual-features.csv`](avletters-cuave-learned-visual-features.csv) (7345 slot-filled, 91 pattern match, usual design in 11, 6 read in full)
+- Inclusion rule: Speech recognizers (visual-only or audio-visual) that report recognition results on AVLetters, AVLetters2 or CUAVE, merged by real title, plus every speech decoder the target cites that has a record in the collection; candidates are the records whose title or component text names AVLetters or CUAVE and every record whose main text names them. Boundary: speaker identification, voice activity detection, mouth tracking, annotation tools, surveys, theses and works that name the corpora only in related work or references are excluded. Prior = first public before 2010-12, [concurrent] 2010-12 to 2011-12, [later] after (target first public 2011-06, ICML 2011).
+- Used in: [Multimodal Deep Learning](../../reviews/multimodal-deep-learning/)
+
+| Paper | Year | Evidence |
+| --- | --- | --- |
+| See me, hear me: integrating automatic speech recognition and lip-reading |  |  |
+| Lipreading Using Shape, Shading and Scale |  |  |
+| An Investigation of HMM Classifier Combination Strategies for Improved Audio-Visual Speech Recognition |  |  |
+| Problems associated with current area-based visual speech feature extraction techniques |  |  |
+| Improved speech reading through a free-parts representation |  |  |
+| An Extension 2DPCA based Visual Feature Extraction Method for Audio-Visual Speech Recognition |  |  |
+| Continuous Pose-Invariant Lipreading |  |  |
+| The challenge of multispeaker lip-reading |  |  |
+| Adaptive Multimodal Fusion by Uncertainty Compensation With Application to Audiovisual Speech Recognition |  |  |
+| Information Theoretic Feature Extraction for Audio-Visual Speech Recognition |  |  |
+| Comparison of human and machine-based lip-reading |  |  |
+| Space-time audio-visual speech recognition with multiple multi-class probabilistic Support Vector Machines |  |  |
+| Efficient Face Model for Lip Reading |  |  |
+| Visual Speech Recognition using Histogram of Oriented Displacements |  |  |
+| Speaker-independent machine lip-reading with speaker-dependent viseme classifiers |  |  |
+| Deep Complementary Bottleneck Features for Visual Speech Recognition |  |  |
+| Manifold-Kernels Comparison in MKPLS for Visual Speech Recognition |  |  |
+| Auxiliary Multimodal LSTM for Audio-visual Speech Recognition and Lipreading |  |  |
+| Deep Multimodal Representation Learning from Temporal Data |  |  |
+| XFlow: Cross-modal Deep Neural Networks for Audiovisual Classification |  |  |
+| Which phoneme-to-viseme maps best improve visual-only computer lip-reading? |  |  |
+| Phoneme-to-viseme mappings: the good, the bad, and the ugly |  |  |
+| Comparing heterogeneous visual gestures for measuring the diversity of visual speech signals |  |  |
+| Dense Multimodal Fusion for Hierarchically Joint Representation |  |  |
+| Lip-Reading via Deep Neural Networks Using Hybrid Visual Features |  |  |
+| Lip Reading Using Convolutional Neural Networks with and without Data Augmentation |  |  |
+| Lip Reading with Hahn Convolutional Neural Networks |  |  |
+| End-to-End Visual Speech Recognition for Small-Scale Datasets |  |  |
+| Dynamical predictive coding with reservoir computing performs noise-robust multi-sensory speech recognition |  |  |
+| Automatic lipreading using convolutional neural networks and orthogonal moments |  |  |
+| Neural Network Based on Convolutional, Recurrent Layers and an Attention Mechanism for Visual Speech Recognition |  |  |
+
 ## avsr-audio-feature-denoising
 
 - Table: [`avsr-audio-feature-denoising.csv`](avsr-audio-feature-denoising.csv) (7345 slot-filled, 349 pattern match, usual design in 29, 2 read in full)
